@@ -45,6 +45,10 @@ Then open https://localhost:8443. It uses a local test certificate, so your brow
 pnpm stack:down
 ```
 
+## Hosting
+
+For a hosted pilot, see [Run Ensemus on Google Compute Engine](infrastructure/gcloud/README.md).
+
 ## Check it
 
 Run `pnpm stack:secrets --federation` before running the full air-gap gate directly.
