@@ -34,6 +34,7 @@ import { canonicalJson } from '@ensemus/domain/approval';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { emit } from '../events';
+import { idSchema } from '../ids';
 import { CHECK_GIVEN_UP_AFTER_MS } from './agent-evaluations';
 import { createEgressLog } from './egress-log';
 import type { EgressLog, TurnStore, UsageLedger } from './ports';
@@ -42,9 +43,9 @@ import { billingPeriodOf } from './usage';
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
 const requestSchema = z.object({
-  publish_review_id: z.uuid(),
-  agent_draft_id: z.uuid(),
-  simulation_run_id: z.uuid(),
+  publish_review_id: idSchema,
+  agent_draft_id: idSchema,
+  simulation_run_id: idSchema,
   spec_sha256: z.string().regex(/^[0-9a-f]{64}$/),
 });
 
