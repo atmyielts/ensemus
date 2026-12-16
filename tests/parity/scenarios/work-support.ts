@@ -319,7 +319,12 @@ export async function withUpkeep<T>(
 
 /** Reads the one accountable owner a work page names, and how many it names. */
 export function ownersOn(ownerSection: string) {
-  const named = [...ownerSection.matchAll(/<dt>Accountable owner<\/dt><dd>([^<]*)<\/dd>/g)];
+  // The name leads to that person's page, so it is the text inside the link.
+  const named = [
+    ...ownerSection.matchAll(
+      /<dt>Accountable owner<\/dt><dd>(?:<a [^>]*>)?([^<]*)(?:<\/a>)?<\/dd>/g,
+    ),
+  ];
   return { count: named.length, name: named[0]?.[1] };
 }
 

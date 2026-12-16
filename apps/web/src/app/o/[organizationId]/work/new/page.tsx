@@ -11,10 +11,10 @@ export default async function NewWorkPage({
   searchParams,
 }: {
   params: Promise<{ organizationId: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; project?: string }>;
 }) {
   const { organizationId } = await params;
-  const { error } = await searchParams;
+  const { error, project } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
   const [projects, actionConnections] = await Promise.all([
     listProjects(database, context),
@@ -31,6 +31,8 @@ export default async function NewWorkPage({
       <NewWorkForm
         organizationId={organizationId}
         projects={projects}
+        // From a project's page, that project is already chosen. One nobody can pick is ignored.
+        chosenProjectId={projects.find((row) => row.id === project)?.id ?? ''}
         requestKey={randomUUID()}
         canAskForReceipt={actionConnections.length > 0}
       />

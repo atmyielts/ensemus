@@ -126,7 +126,16 @@ export async function getPersonPage(
       openWork: (await countWork(tx, context, owned)).open,
       work: await workLines(tx, context, and(owned, openWork)),
       decisions,
-      toConfirm: await workLines(tx, context, and(owned, eq(workUnits.status, 'verifying'))),
+      // Work with nothing to check rests on its owner's word, so at Checking it is waiting on them.
+      toConfirm: await workLines(
+        tx,
+        context,
+        and(
+          owned,
+          eq(workUnits.status, 'verifying'),
+          sql`${workUnits.completionCriteria} = '[]'::jsonb`,
+        ),
+      ),
     };
   });
 }

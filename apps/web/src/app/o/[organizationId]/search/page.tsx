@@ -15,6 +15,8 @@ const KIND: Record<string, string> = {
   person: 'Person',
   team: 'Team',
   document: 'Source passage',
+  record: 'Custom record',
+  fact: 'Fact',
 };
 export default async function SearchPage({
   params,
@@ -39,7 +41,7 @@ export default async function SearchPage({
     <div className="stack">
       <PageHead
         title="Search the company"
-        description="Find work, people, teams, clients, projects and passages in documents. You only see what you are allowed to see."
+        description="Find work, people, teams, clients, projects, custom records, facts and passages in documents. You only see what you are allowed to see."
       />
       <ErrorNotice code={error} />
       <form method="get" role="search" className="card inline-form company-search-form">

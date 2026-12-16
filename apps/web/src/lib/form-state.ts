@@ -32,6 +32,9 @@ export type NewWorkFormState = {
   };
 };
 
+/** A name that was refused, with what was typed still in it. */
+export type RenameFormState = { code?: string; value?: string };
+
 export type InviteFormState = {
   code?: string;
   values?: { email: string; role: string };

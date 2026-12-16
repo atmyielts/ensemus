@@ -15,6 +15,7 @@ import type { ReactNode } from 'react';
 import { ConfirmForm } from '@/components/confirm-form';
 import { DraftScope, KeptTextarea } from '@/components/kept-field';
 import { ExactEmail } from '@/components/receipt-email';
+import { PersonLink } from '@/components/relationship-parts';
 import { SubmitButton } from '@/components/submit-button';
 import {
   BackLink,
@@ -429,17 +430,37 @@ export default async function ApprovalPage({
                 ) : (
                   <div>
                     <dt>Asked by</dt>
-                    <dd>{requester}</dd>
+                    <dd>
+                      {requesterName && approval.requestedByMembershipId ? (
+                        <PersonLink
+                          base={`/o/${organizationId}`}
+                          membershipId={approval.requestedByMembershipId}
+                          name={requesterName}
+                        />
+                      ) : (
+                        requester
+                      )}
+                    </dd>
                   </div>
                 )}
                 <div>
                   <dt>Who decides</dt>
                   <dd>
-                    {isMine
-                      ? approverName
-                        ? `You (${approverName})`
-                        : 'You'
-                      : (approverName ?? 'Someone no longer here')}
+                    {isMine ? (
+                      approverName ? (
+                        `You (${approverName})`
+                      ) : (
+                        'You'
+                      )
+                    ) : approverName ? (
+                      <PersonLink
+                        base={`/o/${organizationId}`}
+                        membershipId={approval.approverMembershipId}
+                        name={approverName}
+                      />
+                    ) : (
+                      'Someone no longer here'
+                    )}
                   </dd>
                 </div>
                 {approval.decidedAt && (
