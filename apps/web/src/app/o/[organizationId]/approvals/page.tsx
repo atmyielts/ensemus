@@ -1,6 +1,7 @@
 import { listDecided, listWaitingOnMe } from '@ensemus/application/decisions';
 import Link from 'next/link';
 import { ActionLink, Empty, ErrorNotice, PageHead } from '@/components/ui';
+import { RefreshOnNews } from '@/components/live-workspace';
 import { requireTenant } from '@/server/tenant';
 import { DecidedRows, WaitingRows } from './decision-rows';
 
@@ -32,6 +33,7 @@ export default async function ApprovalsPage({
         description="Every decision your team, assistants and workflows need from you, in one place. The ones with a deadline come first."
       />
       <ErrorNotice code={error} />
+      <RefreshOnNews />
       <nav className="workbench-tabs" aria-label="Approvals">
         <Link
           className="workbench-tab"

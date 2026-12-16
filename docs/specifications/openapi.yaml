@@ -235,6 +235,39 @@ paths:
           $ref: "#/components/responses/InternalError"
         "503":
           $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/events:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+    get:
+      tags:
+        - work
+      summary: Follow what is waiting for the signed-in person as server-sent events
+      description: Sends an event named workspace at once, and again whenever
+        something of this person's moves. Its data is a JSON object with
+        unread, the notices they have not opened, waiting, the decisions
+        waiting on them, and stamp, an opaque value to compare that says
+        nothing about what moved. Only work they can read is counted. State
+        comes from PostgreSQL about every five seconds, so a reconnect to any
+        replica starts from the present. Membership is checked again on every
+        poll, and the stream ends when it is lost. Connections close after
+        about 15 minutes, and EventSource reconnects by itself.
+      responses:
+        "200":
+          description: Event stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
   /organizations/{organization_id}/work-units/{work_unit_id}/events:
     parameters:
       - $ref: "#/components/parameters/OrganizationID"
@@ -255,8 +288,8 @@ paths:
         again on every poll, and the stream ends when access is lost.
         Connections close after about 15 minutes, and EventSource reconnects by
         itself. With include=evidence it also sends an event named evidence,
-        with no id, at once and whenever the Work Unit's files or reviews
-        change, since those can change without the version moving. Its data is
+        with no id, at once and whenever the Work Unit's files, reviews or
+        comments change, since those can change without the version moving. Its data is
         an opaque value to compare, and says nothing about them.
       parameters:
         - name: Last-Event-ID

@@ -15,6 +15,7 @@ import {
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HomeNews } from '@/components/home/news';
+import { RefreshOnNews } from '@/components/live-workspace';
 import { Button } from '@/components/ui/button';
 import {
   ActionLink,
@@ -92,6 +93,7 @@ export default async function HomePage({
         title="My work"
         actions={<ActionLink href={`${base}/work/new`}>New work</ActionLink>}
       />
+      <RefreshOnNews />
       <nav className="workbench-tabs" aria-label="My work views">
         <Link
           className="workbench-tab"

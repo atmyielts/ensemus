@@ -1090,6 +1090,29 @@ describe('public API', () => {
       await expect.poll(() => lastId(current), POLL).toBe('4');
     });
 
+    it('follows what is waiting for one person, and nothing about work they cannot see', async () => {
+      const workspace = `/api/v1/organizations/${org}/events`;
+      // Another organization's stream looks the same as one that does not exist.
+      expectError(
+        await call(owner, 'GET', `/api/v1/organizations/${rivalOrg}/events`),
+        404,
+        'NOT_FOUND',
+      );
+      const stream = await follow(owner.jar, workspace);
+      expect(stream.response.status).toBe(200);
+      expect(stream.response.headers.get('content-type')).toContain('text/event-stream');
+      const seen = () => stream.received.filter((event) => event.event === 'workspace');
+      await expect.poll(() => seen().length, POLL).toBe(1);
+      const first = JSON.parse(seen()[0]!.data) as Record<string, unknown>;
+      expect(Object.keys(first).sort()).toEqual(['stamp', 'unread', 'waiting']);
+      expect(first.stamp).toMatch(/^[0-9a-f]{32}$/);
+      const title = `Canary ${randomUUID()}`;
+      await createWork(owner, org, title);
+      await expect.poll(() => seen().length, { timeout: 20_000, interval: 500 }).toBe(2);
+      expect(JSON.stringify(stream.received)).not.toContain(title);
+      stream.close();
+    });
+
     it('treats a malformed Last-Event-ID as none at all', async () => {
       const work = await createWork();
       const stream = await follow(owner.jar, events(org, work.id), 'not-a-version');

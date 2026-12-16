@@ -6,6 +6,7 @@ import {
   withTenantTx,
   type AppDatabase,
   type TenantContext,
+  type Tx,
 } from '@ensemus/database';
 import { and, eq, isNull, lte, sql } from 'drizzle-orm';
 import { AppError } from './errors';
@@ -60,15 +61,16 @@ export function listMyNotifications(database: AppDatabase, context: TenantContex
   );
 }
 
-export async function countUnread(database: AppDatabase, context: TenantContext) {
-  const [row] = await withTenantTx(database, context, (tx) =>
-    tx
-      .select({ n: sql<number>`count(*)::int` })
-      .from(notifications)
-      .where(and(isForMe(context), isNull(notifications.readAt))),
-  );
+export async function countUnreadInTx(tx: Tx, context: TenantContext) {
+  const [row] = await tx
+    .select({ n: sql<number>`count(*)::int` })
+    .from(notifications)
+    .where(and(isForMe(context), isNull(notifications.readAt)));
   return row?.n ?? 0;
 }
+
+export const countUnread = (database: AppDatabase, context: TenantContext) =>
+  withTenantTx(database, context, (tx) => countUnreadInTx(tx, context));
 
 export async function markRead(database: AppDatabase, context: TenantContext, id: string) {
   // Checked here, because a value the database cannot read as an ID would otherwise fail in SQL.

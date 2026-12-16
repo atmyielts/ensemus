@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { cursorFrom } from '@/components/assistants/present';
 import { readAssistantsPage } from '@/components/assistants/read';
 import { AssistantsUnavailable, RunList } from '@/components/assistants/run-views';
+import { RefreshOnNews } from '@/components/live-workspace';
 import { ActionLink, Empty, ErrorNotice, PageHead } from '@/components/ui';
 import { webProductPorts } from '@/server/product-ports';
 import { requireTenant } from '@/server/tenant';
@@ -33,6 +34,7 @@ export default async function AssistantsPage({
         description="An assistant can read your work and write drafts for you. Anything that would send, share or change something outside Ensemus waits for a person to approve it, and you can ask an assistant to stop while it works."
       />
       <ErrorNotice code={error} />
+      <RefreshOnNews />
       {state.kind === 'unavailable' ? (
         <AssistantsUnavailable subject="list" workHref={`${base}/work`} />
       ) : (

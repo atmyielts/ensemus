@@ -11,6 +11,7 @@ import {
 import { countUnread, INBOX_SIZE, listMyNotifications } from '@ensemus/application';
 import { listWaitingOnMe, type DecisionKind } from '@ensemus/application/decisions';
 import { ChevronRightIcon } from 'lucide-react';
+import { RefreshOnNews } from '@/components/live-workspace';
 import { SubmitButton } from '@/components/submit-button';
 import { Badge } from '@/components/ui/badge';
 import { ActionLink, Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
@@ -77,6 +78,7 @@ export default async function InboxPage({
         }
       />
       <ErrorNotice code={error} />
+      <RefreshOnNews />
       {unread > INBOX_SIZE && (
         <p className="notice" role="status">
           You have {unread} unopened items, and this shows {INBOX_SIZE} of them. Each one you open

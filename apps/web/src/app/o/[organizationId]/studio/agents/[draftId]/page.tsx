@@ -22,6 +22,7 @@ import {
   StatusBadge,
   formatDateTime,
 } from '@/components/ui';
+import { ResourceRefresh } from '@/components/resource-refresh';
 import { SubmitButton } from '@/components/submit-button';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
 import { requireStudio, studioRead } from '@/server/studio-pages';
@@ -292,6 +293,9 @@ export default async function AgentDraftPage({
               ) : (
                 <p className="muted">Once the checks above pass, you can rehearse it here.</p>
               )}
+              <ResourceRefresh
+                active={runs.some((run) => run.status === 'queued' || run.status === 'running')}
+              />
               {runs.length ? (
                 <ul className="list gap-above" aria-label="Recent rehearsals">
                   {runs.slice(0, 10).map((run) => (

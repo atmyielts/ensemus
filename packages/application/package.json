@@ -66,6 +66,7 @@
     "./pulse": "./src/product/pulse.ts",
     "./decisions": "./src/decisions.ts",
     "./home": "./src/home.ts",
+    "./live": "./src/live.ts",
     "./pulse-metadata": "./src/product/pulse-metadata.ts",
     "./outcomes": "./src/product/outcomes.ts",
     "./onboarding": "./src/product/onboarding.ts",

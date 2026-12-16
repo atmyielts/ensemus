@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { isInTheMiddle } from '@/lib/live-news';
 
 /** Follow a durable background result by repeating the authorized server read, never its mutation.
  * A bounded watch avoids endlessly polling a stopped worker. The page always retains a native link. */
@@ -18,7 +19,8 @@ export function ResourceRefresh({
     let count = 0;
     setWatching(true);
     const timer = setInterval(() => {
-      if (document.visibilityState !== 'visible') return;
+      // Nobody is looking, or somebody is writing: the next turn comes soon enough.
+      if (document.visibilityState !== 'visible' || isInTheMiddle(document)) return;
       router.refresh();
       if (++count >= 60) {
         clearInterval(timer);
