@@ -135,6 +135,28 @@ describe('loadEvaluationTrustSettings', () => {
     ).toEqual(['ci-2026', 'ci-2027']);
   });
 
+  it("trusts this installation's own agent worker beside any other evaluator", () => {
+    const file = join(mkdtempSync(join(tmpdir(), 'cfg-')), 'worker-key');
+    writeFileSync(file, `ensemus-worker:${'E'.repeat(43)}\n`);
+    const own = { ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE: file };
+    expect(loadEvaluationTrustSettings(own).publicKeys.map((entry) => entry.keyId)).toEqual([
+      'ensemus-worker',
+    ]);
+    expect(
+      loadEvaluationTrustSettings({
+        ...own,
+        ENSEMUS_EVALUATION_PUBLIC_KEYS: `ci-2026:${key}`,
+      }).publicKeys.map((entry) => entry.keyId),
+    ).toEqual(['ci-2026', 'ensemus-worker']);
+    // No one else can be listed under the worker's name.
+    expect(() =>
+      loadEvaluationTrustSettings({
+        ...own,
+        ENSEMUS_EVALUATION_PUBLIC_KEYS: `ensemus-worker:${key}`,
+      }),
+    ).toThrow(ConfigError);
+  });
+
   it.each([
     ['no key id', `:${key}`],
     ['a key of the wrong length', 'ci:abc'],

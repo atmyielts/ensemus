@@ -106,15 +106,42 @@ When you set it:
 
 `node infrastructure/scripts/check-proxy.mjs` runs the deployed `Caddyfile` in containers with no network and proves what this proxy does with both settings and with a forged address, whether or not the connection is listed. It cannot prove what your own proxy does. It runs in CI.
 
+## Hosted model providers
+
+**Off by default, and no install needs it.** `agent-worker` holds model keys and sits on the `agents` network alone, which is internal, so it has no route out. A model on your own network needs only `ENSEMUS_PRIVATE_MODEL_ENDPOINTS`. For a provider on the internet, add `infrastructure/compose/compose.models.yaml` and start that provider's own gateway. Each gateway forwards bytes to one target and nothing else. It holds no secret and reaches no database, and TLS runs through it with the certificate checked against the provider's own name, so it sees only ciphertext.
+
+```bash
+ENSEMUS_EGRESS_OPENAI_TARGET=api.openai.com:443 \
+docker compose -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.models.yaml \
+  --profile model-openai up -d
+```
+
+| Provider | Profile | Target setting | Target |
+|---|---|---|---|
+| OpenAI | `model-openai` | `ENSEMUS_EGRESS_OPENAI_TARGET` | `api.openai.com:443`, or a site relay to it |
+| Anthropic | `model-anthropic` | `ENSEMUS_EGRESS_ANTHROPIC_TARGET` | `api.anthropic.com:443`, or a site relay to it |
+| Google Gemini | `model-gemini` | `ENSEMUS_EGRESS_GEMINI_TARGET` | `generativelanguage.googleapis.com:443`, or a site relay to it |
+| Azure OpenAI | `model-azure-openai` | `ENSEMUS_EGRESS_AZURE_OPENAI_TARGET` | Your own resource's host and 443. The route carries that host alone |
+| Amazon Bedrock | `model-bedrock` | `ENSEMUS_EGRESS_BEDROCK_TARGET` | One region's runtime host and 443. The same rule |
+| Cohere, Voyage | `model-cohere`, `model-voyage` | `ENSEMUS_EGRESS_COHERE_TARGET`, `ENSEMUS_EGRESS_VOYAGE_TARGET` | `api.cohere.com:443` and `api.voyageai.com:443`, or a site relay to each. These rank search results only |
+| One OpenAI-compatible service | `model-openai-compatible` | `ENSEMUS_EGRESS_OPENAI_COMPATIBLE_TARGET` | Its public host and 443. The same rule as Azure |
+
+Keep both files and the profile on every Compose command. `web` and `agent-worker` read the same target settings, the same `ENSEMUS_PRIVATE_MODEL_ENDPOINTS` and the same `ENSEMUS_MODEL_CREDENTIALS_REVIEWED`, all from `compose.yaml`, so the Models page says what the worker will do. Set them in the one environment file both read and recreate both services after a change. `tests/unit/model-settings-agree.test.ts` fails if a Compose file lets them differ.
+
+`ENSEMUS_MODEL_CREDENTIALS_REVIEWED` is a separate decision and is empty by default. Until it holds a review reference, no key for a model outside your network can be stored or opened, whatever route exists. Set it only after the outside review in ADR-028 FD-21.
+
 ## Publishing agents: signed evaluation reports
 
-An agent version publishes only with an evaluation report that an evaluator signed (AGENT-16). The evaluator, which is CI's harness today and the agent worker later, holds an Ed25519 private key. `web` holds only public keys, so it can check a report and never make one. With no public key set, no report is accepted and nothing can be published.
+An agent version publishes only with an evaluation report that an evaluator signed (AGENT-16). The evaluator is `agent-worker`, which runs the checks a person asks for on the review page, or CI's harness. Each holds an Ed25519 private key of its own. `web` holds only public keys, so it can check a report and never make one.
+
+`generate-install-secrets.mjs` makes the worker's pair: `evaluation_signing_key.pem`, mounted into `agent-worker` alone, and `evaluation_public_key`, mounted into `web`. **An installation made before this release has neither, and Compose will not start without them.** Add them once, before the upgrade, with `node infrastructure/scripts/generate-install-secrets.mjs --add-evaluation-key`. A Sovereign site puts the same two files in its `ENSEMUS_SECRETS_DIR`. To replace the pair, delete both files, run the command again and recreate `web` and `agent-worker`. Reports signed with the old key are refused from then on, so run the checks again for anything not yet published.
 
 | Setting | Read by | What it does |
 |---|---|---|
 | `ENSEMUS_EVALUATION_PUBLIC_KEYS`, or `ENSEMUS_EVALUATION_PUBLIC_KEYS_FILE` | `web` | The evaluators this deployment trusts, as `key-id:<public key>` separated by commas or lines. The public key is the 32-byte Ed25519 key in base64url (a JWK's `x`). A file wins over the variable. A value that cannot be read stops publishing with an error, and never means "trust anything" |
 | `ENSEMUS_EVALUATION_REPORT_MAX_AGE_HOURS` | `web` | How old a report may be. 168 (a week) when unset, at most 8784. A change of policy already voids a report. This also bounds how long a retired key's reports still count |
-| `ENSEMUS_EVALUATION_SIGNING_KEY_ID`, `ENSEMUS_EVALUATION_SIGNING_KEY_FILE` | CI, and later `agent-worker` | The signer's key id and its PKCS#8 PEM private key, as a mounted file. Never give either to `web` |
+| `ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE` | `web` | The public half of this installation's own pair. Trusted beside any evaluator listed above, and set by `compose.yaml` |
+| `ENSEMUS_EVALUATION_SIGNING_KEY_ID`, `ENSEMUS_EVALUATION_SIGNING_KEY_FILE` | `agent-worker`, and CI for its own key | The signer's key id and its PKCS#8 PEM private key, as a mounted file. Never give either to `web` |
 
 **Rotating a key.** Add the new key to `ENSEMUS_EVALUATION_PUBLIC_KEYS` beside the old one, switch the signer to it, and remove the old key once its last reports are older than the maximum age. Removing a key refuses every report it signed, at once.
 

@@ -1,0 +1,106 @@
+# Optional routes to hosted model providers (ADR-027 D5, ADR-028 FD-2, FD-10). agent-worker sits on an internal
+# network with no route out. Each gateway here forwards bytes to the one target an operator named and to nothing
+# else. It holds no secret and reaches no database, and TLS runs through it with the certificate checked
+# against the provider's own name, so it sees only ciphertext.
+#
+# Use with compose.yaml, on every command. Nothing here starts without its own profile, and a gateway with no
+# target refuses to start:
+#   ENSEMUS_EGRESS_OPENAI_TARGET=api.openai.com:443 \
+#   docker compose -f compose.yaml -f compose.models.yaml --profile model-openai up -d
+# web and agent-worker read the same targets from compose.yaml, so restart both when one changes. Storing a
+# provider's key needs ENSEMUS_MODEL_CREDENTIALS_REVIEWED as well, which is the owner's decision.
+x-model-gateway: &model-gateway
+  restart: unless-stopped
+  init: true
+  build:
+    context: ../..
+    dockerfile: infrastructure/containers/Dockerfile.worker
+  image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
+  command: ['node', 'dist/egress-gateway.js']
+  read_only: true
+  tmpfs: ['/tmp']
+  deploy:
+    resources: { limits: { memory: 128M } }
+# A model can think for minutes before its first byte, so a quiet connection is kept longer than a mail relay's.
+x-model-idle: &model-idle '900'
+services:
+  # OpenAI: api.openai.com:443, or a site's relay to it.
+  egress-openai:
+    <<: *model-gateway
+    profiles: ['model-openai']
+    networks:
+      agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.30' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_OPENAI_TARGET:-}
+      ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle
+  # Anthropic: api.anthropic.com:443, or a site's relay to it.
+  egress-anthropic:
+    <<: *model-gateway
+    profiles: ['model-anthropic']
+    networks:
+      agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.31' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_ANTHROPIC_TARGET:-}
+      ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle
+  # Google Gemini: generativelanguage.googleapis.com:443, or a site's relay to it.
+  egress-gemini:
+    <<: *model-gateway
+    profiles: ['model-gemini']
+    networks:
+      agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.32' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_GEMINI_TARGET:-}
+      ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle
+  # Azure OpenAI: your own resource, such as example.openai.azure.com:443. Not a relay: this route carries that host alone.
+  egress-azure-openai:
+    <<: *model-gateway
+    profiles: ['model-azure-openai']
+    networks:
+      agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.33' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_AZURE_OPENAI_TARGET:-}
+      ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle
+  # Amazon Bedrock: one region, such as bedrock-runtime.eu-central-1.amazonaws.com:443. Not a relay, as above.
+  egress-bedrock:
+    <<: *model-gateway
+    profiles: ['model-bedrock']
+    networks:
+      agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.34' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_BEDROCK_TARGET:-}
+      ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle
+  # Cohere: api.cohere.com:443, or a site's relay to it.
+  egress-cohere:
+    <<: *model-gateway
+    profiles: ['model-cohere']
+    networks:
+      agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.35' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_COHERE_TARGET:-}
+      ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle
+  # Voyage: api.voyageai.com:443, or a site's relay to it.
+  egress-voyage:
+    <<: *model-gateway
+    profiles: ['model-voyage']
+    networks:
+      agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.36' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_VOYAGE_TARGET:-}
+      ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle
+  # one OpenAI-compatible service: its public host and 443. Not a relay, as above.
+  egress-openai-compatible:
+    <<: *model-gateway
+    profiles: ['model-openai-compatible']
+    networks:
+      agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.37' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_OPENAI_COMPATIBLE_TARGET:-}
+      ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle

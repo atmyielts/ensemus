@@ -220,6 +220,12 @@ secrets:
     { file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/sealing_public_key.pem' }
   sealing_private_key.pem:
     { file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/sealing_private_key.pem' }
+  evaluation_public_key:
+    { file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/evaluation_public_key' }
+  evaluation_signing_key.pem:
+    {
+      file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/evaluation_signing_key.pem',
+    }
   # Public keys only, and the operator's own copy, delivered with the contract. Never one from a bundle.
   license_trust_root:
     file: '${ENSEMUS_LICENSE_TRUST_ROOT_PATH:?the trust root file delivered with your contract}'

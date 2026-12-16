@@ -144,7 +144,10 @@ const MAX_EVALUATION_MAX_AGE_HOURS = 24 * 366;
 export function loadEvaluationTrustSettings(env: NodeJS.ProcessEnv = process.env) {
   const file = env.ENSEMUS_EVALUATION_PUBLIC_KEYS_FILE;
   const listed = file ? readFileSync(file, 'utf8') : (env.ENSEMUS_EVALUATION_PUBLIC_KEYS ?? '');
-  const entries = listed
+  // This installation's own agent worker (ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE), trusted beside any
+  // evaluator the operator lists. A setting of its own, so listing another evaluator cannot drop it.
+  const workerFile = env.ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE;
+  const entries = `${listed}\n${workerFile ? readFileSync(workerFile, 'utf8') : ''}`
     .split(/[,\n]/)
     .map((entry) => entry.trim())
     .filter(Boolean);

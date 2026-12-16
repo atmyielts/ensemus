@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { generateKeyPairSync, randomBytes } from 'node:crypto';
-import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
+import { evaluationKeyFiles } from './evaluation-key.mjs';
 
 const bucket = process.env.OBJECT_STORAGE_BUCKET ?? 'ensemus';
 if (!/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
@@ -10,6 +11,30 @@ if (!/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
   process.exit(1);
 }
 const dir = fileURLToPath(new URL('../../.local/secrets', import.meta.url));
+
+// Protect the host directory. Compose bind mounts keep the file mode, so nonroot
+// services need to read the files mounted in their own containers.
+function writeSecrets(files) {
+  for (const [name, value] of Object.entries(files)) {
+    const path = join(dir, name);
+    writeFileSync(path, value, { mode: 0o600, flag: 'wx' });
+    chmodSync(path, 0o644);
+  }
+}
+
+// For an installation made before the agent worker signed its own checks. It adds that one key pair and
+// touches nothing else.
+if (process.argv.includes('--add-evaluation-key')) {
+  const files = evaluationKeyFiles();
+  if (!existsSync(dir) || Object.keys(files).some((name) => existsSync(join(dir, name)))) {
+    console.error('Nothing was changed. The secrets directory is missing or already has this key.');
+    process.exit(1);
+  }
+  writeSecrets(files);
+  console.log('The key for checking assistants was added to .local/secrets.');
+  process.exit(0);
+}
+
 mkdirSync(dirname(dir), { recursive: true, mode: 0o700 });
 try {
   mkdirSync(dir, { mode: 0o700 });
@@ -75,12 +100,7 @@ const { publicKey, privateKey } = generateKeyPairSync('rsa', {
 });
 files['sealing_public_key.pem'] = publicKey;
 files['sealing_private_key.pem'] = privateKey;
+Object.assign(files, evaluationKeyFiles());
 
-// Protect the host directory. Compose bind mounts keep the file mode, so nonroot
-// services need to read the files mounted in their own containers.
-for (const [name, value] of Object.entries(files)) {
-  const path = join(dir, name);
-  writeFileSync(path, value, { mode: 0o600, flag: 'wx' });
-  chmodSync(path, 0o644);
-}
+writeSecrets(files);
 console.log('Install secrets created in .local/secrets.');

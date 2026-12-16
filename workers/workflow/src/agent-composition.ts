@@ -30,6 +30,7 @@ import { createDelegatedWorkPurge } from '@ensemus/application/knowledge/delegat
 import { createDelegatedRecordPurge } from '@ensemus/application/knowledge/delegated-record-purge';
 import { createEntitlements } from '@ensemus/commercial';
 import { loadModelEgressSettings, loadResidencyPolicy, loadSaasConfig } from '@ensemus/config';
+import { loadModelRoutes } from '@ensemus/config/model-routes';
 import { createResidencyGate } from '@ensemus/application';
 import { withTenantTx, type AgentContext, type AppDatabase } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
@@ -84,7 +85,7 @@ export function createAgentServices(deps: {
   const bundle = (context: AgentContext) => loadTenantPolicyBundle(database, context);
   const profiles = createProfileStore(database);
   const adapter = createModelAdapter();
-  const guard = createEndpointGuard();
+  const guard = createEndpointGuard({ routes: loadModelRoutes(env) });
   const credentials = createCredentialLender({
     secrets: deps.secrets,
     reviewInterlock: settings.credentialsReviewed,

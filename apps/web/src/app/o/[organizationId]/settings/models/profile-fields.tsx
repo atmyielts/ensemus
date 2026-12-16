@@ -84,18 +84,23 @@ export function ProfileFields({
         {text({
           name: 'endpointUrl',
           defaultValue: profile?.endpoint_url ?? '',
-          required: true,
+          required: profile !== null,
           maxLength: 500,
           type: 'url',
         })}
         <small>
-          Changing this removes the key and sends the model back to be tested, because a key is only
-          ever good for the address it was given for.
+          {profile
+            ? 'Changing this removes the key and sends the model back to be tested, because a key is only ever good for the address it was given for.'
+            : 'Leave this empty for OpenAI, Anthropic and Google Gemini. For any other, use the address your provider or your own team gave you.'}
         </small>
       </Label>
       <Label>
         Region (optional)
         {text({ name: 'region', defaultValue: profile?.region ?? '', maxLength: 64 })}
+        <small>
+          Where the provider processes what it is sent, such as eu or us-east-1. A provider outside
+          your company needs one before it can be sent internal information.
+        </small>
       </Label>
       <section className="form-section" aria-labelledby="model-limits">
         <h3 id="model-limits">Limits</h3>
@@ -134,13 +139,14 @@ export function ProfileFields({
         />
         <Choices
           legend="What it may be sent, by who can see it"
-          help="Work marked with a level you leave clear is never sent to this model."
+          help="Work marked with a level you leave clear is never sent to this model. Assistants need Internal at least."
           name="allowedClasses"
           labels={CLASS_LABEL}
           chosen={profile?.allowed_classes ?? ['public']}
         />
         <Choices
           legend="What it may be used for"
+          help="Assistants need “Working things out”."
           name="allowedPurposes"
           labels={PURPOSE_LABEL}
           chosen={profile?.allowed_purposes ?? []}

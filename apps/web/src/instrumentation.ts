@@ -21,6 +21,11 @@ export async function register() {
     ]);
     installConsoleGuard(createLogger('web'));
 
+    // The agent worker stops on a route setting it cannot read. This stops on the same one, so the Models
+    // page can never describe a route the worker does not have.
+    const { loadModelRoutes } = await import('@ensemus/config/model-routes');
+    loadModelRoutes();
+
     const tracing = loadTelemetryConfig();
     if (tracing.enabled) {
       // Imported only here, so a default install never loads the SDK, and it cannot try to send.
