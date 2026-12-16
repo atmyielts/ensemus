@@ -227,6 +227,7 @@ const peopleReader: KindReader = {
         id: memberships.id,
         role: memberships.role,
         status: memberships.status,
+        managerMembershipId: memberships.managerMembershipId,
         createdAt: memberships.createdAt,
         at: timeText(memberships.createdAt),
         name: users.name,
@@ -252,6 +253,7 @@ const peopleReader: KindReader = {
         email: row.email,
         role: row.role,
         status: row.status,
+        ...(row.managerMembershipId ? { manager_membership_id: row.managerMembershipId } : {}),
         created_at: isoDate(row.createdAt),
       })),
     };
@@ -341,6 +343,7 @@ const clientsReader: KindReader = {
         id: clients.id,
         displayName: clients.displayName,
         classification: clients.classification,
+        archivedAt: clients.archivedAt,
         createdAt: clients.createdAt,
         at: timeText(clients.createdAt),
       })
@@ -363,6 +366,7 @@ const clientsReader: KindReader = {
         id: row.id,
         display_name: row.displayName,
         classification: row.classification,
+        ...(row.archivedAt ? { archived_at: isoDate(row.archivedAt) } : {}),
         created_at: isoDate(row.createdAt),
       })),
       ...(excluded ? { excluded } : {}),
@@ -379,6 +383,7 @@ const projectsReader: KindReader = {
         id: projects.id,
         clientId: projects.clientId,
         name: projects.name,
+        archivedAt: projects.archivedAt,
         createdAt: projects.createdAt,
         at: timeText(projects.createdAt),
         clientRestricted: sql<boolean>`${CLIENT_RESTRICTED}`,
@@ -400,6 +405,7 @@ const projectsReader: KindReader = {
         id: row.id,
         client_id: row.clientRestricted ? null : row.clientId,
         name: row.name,
+        ...(row.archivedAt ? { archived_at: isoDate(row.archivedAt) } : {}),
         created_at: isoDate(row.createdAt),
       })),
     };

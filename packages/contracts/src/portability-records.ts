@@ -87,6 +87,8 @@ export const personRecordSchema = z.strictObject({
   email: z.email().max(254),
   role: z.enum(['owner', 'admin', 'member']),
   status: z.enum(['invited', 'active', 'disabled']),
+  /** Who they reported to. An import keeps it here only: someone sets managers again once people have joined. */
+  manager_membership_id: id.optional(),
   created_at: moment,
 });
 
@@ -109,6 +111,8 @@ export const clientRecordSchema = z.strictObject({
   id,
   display_name: shortText,
   classification,
+  /** Present only on one that was put away, so it comes back put away. */
+  archived_at: moment.optional(),
   created_at: moment,
 });
 
@@ -117,6 +121,7 @@ export const projectRecordSchema = z.strictObject({
   id,
   client_id: id.nullable(),
   name: shortText,
+  archived_at: moment.optional(),
   created_at: moment,
 });
 
