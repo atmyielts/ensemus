@@ -3,13 +3,14 @@
 # Prints its plan and changes nothing until it is run again with --apply.
 set -euo pipefail
 
-if [[ $# -lt 1 || $# -gt 3 || ("$#" -eq 3 && "$3" != "--apply") ]]; then
-  echo "Usage: bash $0 REGION [NAME] [--apply]" >&2
+if [[ $# -lt 1 || $# -gt 4 || ("$#" -ge 3 && "$3" != "--apply") || "$#" -eq 3 ]]; then
+  echo "Usage: bash $0 REGION [NAME] [--apply ACCOUNT_ID]" >&2
   exit 2
 fi
 region=$1
 name=${2:-ensemus}
 action=${3:-}
+expected=${4:-}
 if [[ ! $region =~ ^[a-z]{2}(-[a-z]+)+-[0-9]$ || ! $name =~ ^[a-z]([a-z0-9-]{0,33}[a-z0-9])?$ ]]; then
   echo "Provide an AWS region, such as eu-central-1, and a name of up to 35 characters." >&2
   exit 2
@@ -33,8 +34,15 @@ These use Free Tier credit, or cost money once it is gone or on an older account
 PLAN
 if [[ $action != --apply ]]; then
   echo
-  echo "Plan only. Run: bash $0 $region $name --apply"
+  echo "Plan only. Run it again with: $region $name --apply ACCOUNT_ID"
+  echo "ACCOUNT_ID is the 12-digit number of the AWS account to use, so it cannot land in another one."
   exit 0
+fi
+
+account=$("${aws[@]}" sts get-caller-identity --query Account --output text)
+if [[ $account != "$expected" ]]; then
+  echo "This session is signed in to account $account, not $expected. Nothing was changed." >&2
+  exit 1
 fi
 
 existing=$("${aws[@]}" ec2 describe-instances --query 'Reservations[].Instances[].InstanceId' --output text \

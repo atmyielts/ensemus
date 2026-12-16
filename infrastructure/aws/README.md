@@ -4,11 +4,11 @@ One Ubuntu server for a pilot or for people testing. It runs the same release as
 
 ## What it costs
 
-| | AWS |
-|---|---|
-| Server | `m7i-flex.large`: 2 vCPU, 8 GB. AWS [lists it as Free Tier eligible](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html) |
-| New account credit | 100 USD at sign-up, and up to 100 USD more for trying set services |
-| Free plan | Ends after 6 months, or when the credit is used, whichever is first |
+|                    | AWS                                                                                                                                                |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Server             | `m7i-flex.large`: 2 vCPU, 8 GB. AWS [lists it as Free Tier eligible](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html) |
+| New account credit | 100 USD at sign-up, and up to 100 USD more for trying set services                                                                                 |
+| Free plan          | Ends after 6 months, or when the credit is used, whichever is first                                                                                |
 
 Left running all day, the server, its address and its disk use roughly 90 USD of credit a month in Frankfurt, so 100 USD lasts about a month and 200 USD about two. Stopping the server at night uses less. Check the price for your region before you start, because this is an estimate from December 2026.
 
@@ -24,10 +24,10 @@ Sign in to the AWS console as a person with administrator access, not as the roo
 bash infrastructure/aws/provision.sh eu-central-1 ensemus
 ```
 
-Then create it:
+Then create it, with your own 12-digit account number in place of this one. It stops if the session is signed in to any other account:
 
 ```bash
-bash infrastructure/aws/provision.sh eu-central-1 ensemus --apply
+bash infrastructure/aws/provision.sh eu-central-1 ensemus --apply 123456789012
 ```
 
 It prints a public address. Only web traffic can reach the server. To work on it, open **EC2, Instances, ensemus, Connect, Session Manager** in the console, then run `sudo su - ubuntu`.
