@@ -106,7 +106,13 @@ import { S3ObjectStore } from '@ensemus/storage';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { withSpan } from '@ensemus/telemetry/tracing';
 import { AesGcmPayloadCodec } from '@ensemus/workflows/codec';
-import { modelProbeInputSchema, modelProbeWorkflowIdFor } from '@ensemus/workflows/agent-schemas';
+import {
+  agentEvaluationInputSchema,
+  agentEvaluationWorkflowIdFor,
+  modelProbeInputSchema,
+  modelProbeWorkflowIdFor,
+} from '@ensemus/workflows/agent-schemas';
+import { AGENT_EVALUATION_REQUESTED, AGGREGATE_AGENT_EVALUATION } from '@ensemus/domain/ai-events';
 import { AGENT_RUN_CONTROL_SIGNAL, PLATFORM_TASK_QUEUE } from '@ensemus/workflows/constants';
 import {
   clientOnboardingInputSchema,
@@ -416,6 +422,18 @@ async function main() {
         }
         return;
       }
+
+      // Each request is a check of its own and runs once, ever, so an event delivered twice finds the first.
+      case AGENT_EVALUATION_REQUESTED:
+        if (event.aggregateType !== AGGREGATE_AGENT_EVALUATION) return;
+        await startOnce('agentEvaluationWorkflow', {
+          input: agentEvaluationInputSchema.parse({
+            organizationId: event.organizationId,
+            evaluationId: event.aggregateId,
+          }),
+          workflowIdFor: agentEvaluationWorkflowIdFor,
+        });
+        return;
 
       case 'organization.created':
         await ensureReminderSchedules(event.organizationId);

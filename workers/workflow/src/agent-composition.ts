@@ -1,5 +1,13 @@
 import { createMinimalContextCompiler } from '@ensemus/agent-runtime/context';
+import { createAssistantChecks } from '@ensemus/agent-runtime/assistant-checks';
 import { createToolGateway } from '@ensemus/agent-runtime/tools';
+import {
+  createEvaluationEgressLog,
+  createEvaluationLedger,
+  evaluationTurnStore,
+  type ClaimedEvaluation,
+} from '@ensemus/application/ai-agent-evaluation-store';
+import { evaluationSigner } from '@ensemus/application/ai-evaluation-attestation';
 import { createContextSource } from '@ensemus/application/ai-context-source';
 import {
   checkRunInputDispatch,
@@ -29,11 +37,19 @@ import type { CompileDeps } from '@ensemus/application/knowledge/compiler';
 import { createDelegatedWorkPurge } from '@ensemus/application/knowledge/delegated-work-purge';
 import { createDelegatedRecordPurge } from '@ensemus/application/knowledge/delegated-record-purge';
 import { createEntitlements } from '@ensemus/commercial';
-import { loadModelEgressSettings, loadResidencyPolicy, loadSaasConfig } from '@ensemus/config';
+import {
+  loadEvaluationSigningSettings,
+  loadModelEgressSettings,
+  loadResidencyPolicy,
+  loadSaasConfig,
+  loadScriptedModelEndpoints,
+} from '@ensemus/config';
 import { loadModelRoutes } from '@ensemus/config/model-routes';
 import { createResidencyGate } from '@ensemus/application';
 import { withTenantTx, type AgentContext, type AppDatabase } from '@ensemus/database';
+import { createAgentContext } from '@ensemus/database/agent';
 import { createServiceContext } from '@ensemus/database/service';
+import { usdToMicros } from '@ensemus/domain/ai';
 import {
   createCredentialLender,
   createEndpointGuard,
@@ -49,6 +65,10 @@ import type { S3ObjectStore } from '@ensemus/storage';
 import type { Logger } from '@ensemus/telemetry';
 import { createAgentActivities } from '@ensemus/workflows/agent-activities';
 import { createModelProbeActivities } from '@ensemus/workflows/model-probe-activities';
+import {
+  createAgentEvaluationActivities,
+  evaluationStoreOver,
+} from '@ensemus/workflows/agent-evaluation-activities';
 import { createKnowledgeTranscriptActivities } from '@ensemus/workflows/knowledge-purge-activities';
 import { createGovernedMeetingActivities } from '@ensemus/workflows/meeting-derivation-activities';
 import { createGovernedMeetingModel } from './meeting-model';
@@ -177,6 +197,54 @@ export function createAgentServices(deps: {
     privateEndpoints: settings.privateEndpoints,
     onFailed: (reasonCode) => log.warn('model_probe.failed', { reasonCode }),
   });
+  const signing = loadEvaluationSigningSettings(env);
+  const isScripted = loadScriptedModelEndpoints(env);
+  // An assistant's checks go through the same gateway as a run. Only what is kept by run is different: a check
+  // has none, so its spending is held to its own limit and its data decisions are recorded without one.
+  const evaluate = async (
+    organizationId: string,
+    claim: ClaimedEvaluation,
+    signal: AbortSignal,
+  ) => {
+    const service = createServiceContext(organizationId);
+    const context = await createAgentContext(database, {
+      organizationId,
+      initiatorMembershipId: claim.requestedByMembershipId,
+      agentRunId: claim.evaluationId,
+    });
+    const evaluationEgress = createEvaluationEgressLog(database, service);
+    const evaluationRouter = createModelRouter({ profiles, egress: evaluationEgress, bundle });
+    return createAssistantChecks({
+      router: evaluationRouter,
+      getProfile: (profileId) => profiles.getProfile(context, profileId),
+      isScripted,
+      gateway: createInferenceGateway({
+        residency,
+        entitlements,
+        ledger: createEvaluationLedger(database, service, {
+          maxCostMicros: usdToMicros(claim.spec.execution.max_cost_usd),
+        }),
+        withTx: (_context, use) => withTenantTx(database, service, use),
+        router: evaluationRouter,
+        egress: evaluationEgress,
+        guard,
+        credentials,
+        adapter,
+        turns: evaluationTurnStore,
+        halt,
+        privateEndpoints: settings.privateEndpoints,
+        canaries: async () => canaries,
+        bundle,
+      }),
+    }).run({
+      context,
+      evaluationId: claim.evaluationId,
+      agentDraftId: claim.agentDraftId,
+      spec: claim.spec,
+      policyVersion: claim.policyVersion,
+      signal,
+    });
+  };
   return {
     watcher,
     /** Root's actual main compiler/purpose policy binds this with the current real step and signal. */
@@ -220,6 +288,13 @@ export function createAgentServices(deps: {
         }),
       ),
       ...createModelProbeActivities({ database, probe }),
+      ...createAgentEvaluationActivities({
+        store: evaluationStoreOver(database),
+        signer: signing ? evaluationSigner(signing) : null,
+        evaluate,
+        watchHalt: (organizationId, evaluationId, use) =>
+          watcher.watch({ organizationId, agentVersionId: evaluationId }, use),
+      }),
       ...createKnowledgeModelJobActivities({
         database,
         calls: knowledgeCalls,

@@ -180,3 +180,23 @@ export type ModelProbeInput = z.infer<typeof modelProbeInputSchema>;
 export const modelProbeWorkflowIdFor = (input: ModelProbeInput) =>
   `model-probe-${input.organizationId}-${input.modelProfileId}`;
 export type ModelProbeOutcome = 'passed' | 'failed' | 'skipped';
+
+// --- An assistant's checks before it is published (AGENT-16).
+
+export const agentEvaluationInputSchema = z.strictObject({
+  organizationId: z.uuid().toLowerCase(),
+  evaluationId: z.uuid().toLowerCase(),
+});
+export type AgentEvaluationInput = z.infer<typeof agentEvaluationInputSchema>;
+/** One workflow for one check, ever. Asking again is another check with an ID of its own. */
+export const agentEvaluationWorkflowIdFor = (input: AgentEvaluationInput) =>
+  `agent-evaluation-${input.organizationId}-${input.evaluationId}`;
+export type AgentEvaluationOutcome =
+  | 'passed'
+  | 'failed'
+  /** It ended without a verdict, and the row says why. */
+  | 'stopped'
+  | 'interrupted'
+  | 'finished'
+  | 'refused'
+  | 'lost';

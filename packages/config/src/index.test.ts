@@ -8,6 +8,7 @@ import {
   loadTracingConfig,
   loadEvaluationSigningSettings,
   loadEvaluationTrustSettings,
+  loadScriptedModelEndpoints,
   loadWebConfig,
   readSecret,
 } from './index';
@@ -173,6 +174,28 @@ describe('loadEvaluationTrustSettings', () => {
     expect(() =>
       loadEvaluationTrustSettings({ ENSEMUS_EVALUATION_REPORT_MAX_AGE_HOURS: value }),
     ).toThrow(/ENSEMUS_EVALUATION_REPORT_MAX_AGE_HOURS/);
+  });
+});
+
+describe('loadScriptedModelEndpoints', () => {
+  const model = (endpointUrl: string, modelId = 'some-model') => ({ endpointUrl, modelId });
+
+  it('knows the addresses an operator named, and only by their exact origin', () => {
+    const isScripted = loadScriptedModelEndpoints({
+      ENSEMUS_SCRIPTED_MODEL_ENDPOINTS: 'http://fake-model:8000, http://other:9000',
+    });
+    expect(isScripted(model('http://fake-model:8000/v1'))).toBe(true);
+    expect(isScripted(model('http://fake-model:8001/v1'))).toBe(false);
+    expect(isScripted(model('https://api.openai.com/v1'))).toBe(false);
+  });
+
+  it('knows this repository’s stand-in by name with no setting at all', () => {
+    const isScripted = loadScriptedModelEndpoints({});
+    expect(isScripted(model('http://laptop:8000/v1', 'fake:text'))).toBe(true);
+    expect(isScripted(model('http://laptop:8000/v1', 'scripted-test-model'))).toBe(true);
+    expect(isScripted(model('http://laptop:11434/v1', 'llama3.1'))).toBe(false);
+    // An address nobody can read is not given the benefit of the doubt.
+    expect(isScripted(model('not an address'))).toBe(true);
   });
 });
 

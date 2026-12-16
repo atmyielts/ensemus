@@ -125,6 +125,30 @@ export function loadModelEgressSettings(env: NodeJS.ProcessEnv = process.env) {
   return { privateEndpoints, credentialsReviewed: reviewed ? reviewed : null };
 }
 
+/**
+ * Addresses an operator says answer with a script and not a model. The test stack names its stand-in here. It
+ * can only make this stricter: checks answered from one say so, and can never publish an assistant for real use.
+ */
+export function loadScriptedModelEndpoints(
+  env: NodeJS.ProcessEnv = process.env,
+): (model: { endpointUrl: string; modelId: string }) => boolean {
+  const origins = new Set(
+    (env.ENSEMUS_SCRIPTED_MODEL_ENDPOINTS ?? '')
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  );
+  return ({ endpointUrl, modelId }) => {
+    // The names this repository's own stand-in answers to, wherever somebody happens to run it.
+    if (/^(?:fake:|scripted-)/i.test(modelId)) return true;
+    try {
+      return origins.has(new URL(endpointUrl).origin);
+    } catch {
+      return true;
+    }
+  };
+}
+
 const EVALUATION_KEY_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const EVALUATION_PUBLIC_KEY = /^[A-Za-z0-9_-]{43}$/;
 /**
