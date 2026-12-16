@@ -1,7 +1,6 @@
 // Who may trust an email address, against the real auth role and Better Auth (RC2 security review, 1 and
 // 2). FLAGGED FOR HUMAN SECURITY REVIEW, with 0840. Every address and password is a generated test value.
 import { randomUUID } from 'node:crypto';
-import { parseSetCookieHeader } from 'better-auth/cookies';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { acceptInvitation, createInvitation } from '@ensemus/application';
@@ -65,10 +64,7 @@ describe('who an email address is trusted for', () => {
       ...(cookie ? { cookie } : {}),
       'x-forwarded-for': `198.51.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`,
     });
-  const cookieOf = (setCookie: string | null) =>
-    [...parseSetCookieHeader(setCookie ?? '')]
-      .map(([name, value]) => `${name}=${value.value}`)
-      .join('; ');
+  const cookieOf = (setCookie: string | null) => setCookie?.split(';')[0] ?? '';
   const register = async (email: string, password: string) => {
     const answer = await runtime.submitCredentials(
       { path: '/sign-up/email', body: { name: 'Generated person', email, password } },
