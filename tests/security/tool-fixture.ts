@@ -122,6 +122,12 @@ export function toolFixture(input: {
   };
   const transaction = {} as Tx;
   const store: ToolStepStore = {
+    readReviewedTool: () =>
+      Promise.resolve({
+        ok: false,
+        code: 'RESOURCE_NOT_PERMITTED',
+        auditAs: 'CONNECTED_TOOL_NOT_FOUND',
+      }),
     async withTx(_context, fn) {
       const before = structuredClone(state);
       try {

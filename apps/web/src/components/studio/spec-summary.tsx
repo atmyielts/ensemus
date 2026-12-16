@@ -8,9 +8,11 @@ type FrozenSpec = Awaited<ReturnType<typeof getPublishReviewSnapshot>>;
 export function SpecSummary({
   snapshot,
   sourceNames = {},
+  toolNames = {},
 }: {
   snapshot: FrozenSpec;
   sourceNames?: Readonly<Record<string, string>>;
+  toolNames?: Readonly<Record<string, string>>;
 }) {
   if (snapshot.kind === 'process_draft') {
     const spec = snapshot.spec;
@@ -162,7 +164,7 @@ export function SpecSummary({
       {spec.tools.allow.length ? (
         <ul>
           {spec.tools.allow.map((tool) => (
-            <li key={tool}>{toolName(tool)}</li>
+            <li key={tool}>{toolName(tool, toolNames)}</li>
           ))}
         </ul>
       ) : (
@@ -173,7 +175,7 @@ export function SpecSummary({
           <h3 className="gap-above">Never allowed</h3>
           <ul>
             {spec.tools.deny.map((tool) => (
-              <li key={tool}>{toolName(tool)}</li>
+              <li key={tool}>{toolName(tool, toolNames)}</li>
             ))}
           </ul>
         </>

@@ -20,6 +20,7 @@ import { and, desc, eq, sql, type SQL } from 'drizzle-orm';
 import { AppError } from '../errors';
 import { idSchema } from '../ids';
 import { loadReadable } from '../work';
+import { showInvisible } from '../ai/tool-approvals';
 import { listReviewedToolsInTx } from '../connected-tools';
 import { databaseInTransaction } from '../transaction-database';
 import {
@@ -236,8 +237,9 @@ export function createRuntimeProductPorts(
                       version: manifest.version,
                       class: manifest.class,
                       requiresApproval: manifest.requiresApproval,
-                      label: tool.toolName,
-                      serverName: tool.serverName,
+                      // The server chose its tool's name, so nothing hidden in it reaches a page.
+                      label: showInvisible(tool.toolName),
+                      serverName: showInvisible(tool.serverName),
                     },
                   ]
                 : [];

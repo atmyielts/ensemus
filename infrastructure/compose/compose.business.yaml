@@ -47,3 +47,13 @@ services:
       outbound: {}
     environment:
       ENSEMUS_EGRESS_TARGET: ${ENSEMUS_MEETING_NOTES_ADAPTER_TARGET:-}
+
+  # One server whose tools an administrator reviews (ADR-029 D11). ENSEMUS_MCP_TLS_NAME names its certificate.
+  egress-mcp:
+    <<: *business-relay
+    profiles: ['business-mcp']
+    networks:
+      connectors: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.5.25' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_MCP_SERVER_TARGET:-}

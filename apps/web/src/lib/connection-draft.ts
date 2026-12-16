@@ -9,6 +9,7 @@ export type ConnectionDraft = {
   fromAddress: string;
   fromName: string;
   tlsServerName: string;
+  toolPath: string;
   streams: string[];
   allowWrites: boolean;
 };
@@ -23,6 +24,7 @@ export function connectionDraft(form: FormData): ConnectionDraft {
     fromAddress: text('fromAddress'),
     fromName: text('fromName'),
     tlsServerName: text('tlsServerName'),
+    toolPath: text('toolPath'),
     streams: form.getAll('streams').filter((value): value is string => typeof value === 'string'),
     allowWrites: text('allowWrites') === 'yes',
   };
@@ -37,6 +39,7 @@ export function connectionSettings(draft: ConnectionDraft): Record<string, unkno
         ...(draft.allowWrites ? [writeScopeFor(draft.connectorType)] : []),
       ],
     };
+  if (draft.connectorType === 'mcp_server') return { path: draft.toolPath.trim() || '/mcp' };
   if (draft.connectorType === 'meeting_notes_http')
     return draft.tlsServerName.trim() ? { tlsServerName: draft.tlsServerName.trim() } : {};
   return draft.connectorType === 'email_smtp'

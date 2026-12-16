@@ -109,6 +109,25 @@ export function NewConnectionForm({
             <Input name="credential" type="password" maxLength={4096} autoComplete="off" />
           </Label>
         </fieldset>
+        {connectors.some(({ type }) => type === 'mcp_server') && (
+          <fieldset className="group">
+            <legend>For tools from another system</legend>
+            <Label>
+              Where its tools are
+              <small>
+                The last part of its address, starting with a slash. Leave it empty for /mcp.
+                Whoever set up Ensemus for your company chose which system this is.
+              </small>
+              <Input
+                name="toolPath"
+                maxLength={256}
+                placeholder="/mcp"
+                autoComplete="off"
+                defaultValue={values?.toolPath ?? ''}
+              />
+            </Label>
+          </fieldset>
+        )}
         <div>
           <SubmitButton>Add connection</SubmitButton>
         </div>

@@ -8,6 +8,7 @@ import { Table, TableBody, TableRow, TableHead, TableCell } from '@/components/u
 // Everything in the payload was written by a model, which a document may have told what to say. React stops
 // it being markup, `showInvisible` stops it hiding anything, and the words around it say whose words they are.
 import { showInvisible, type AgentActionView } from '@ensemus/application/ai-tool-approvals';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import { ClassificationBadge } from '@/components/ui';
 import { suiteActionView, type SuiteActionView, type ViewField } from '@/lib/suite-action-view';
 
@@ -30,7 +31,9 @@ const TOOL_WORDS: Record<string, string> = {
 const SENSITIVE = new Set(['confidential', 'restricted']);
 
 /** What the assistant asks to do, in plain words, or null when Ensemus has no words for it. */
-export const agentToolWords = (view: AgentActionView) => TOOL_WORDS[view.toolId] ?? null;
+export const agentToolWords = (view: AgentActionView) =>
+  TOOL_WORDS[view.toolId] ??
+  (parseConnectedToolId(view.toolId) ? 'Change something in a connected system' : null);
 
 /** The reviewer's view of a change through Google Workspace or Microsoft 365, or null for any other. */
 export function suiteOf(view: AgentActionView): SuiteActionView | null {

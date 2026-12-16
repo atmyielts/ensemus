@@ -120,6 +120,8 @@ export const EMAIL_CONNECTOR_TYPE = 'email_smtp';
 export const ACTION_CONNECTOR_TYPES: readonly string[] = [
   ...TOOL_CONNECTOR_TYPES,
   ...BUSINESS_CONNECTOR_TYPES,
+  // A connected server's reviewed tool that changes something leaves a receipt like any other.
+  'mcp_server',
 ];
 
 /** The ones that send email from a sender written in the connection's settings: M3's form and receipts. */

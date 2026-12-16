@@ -2,7 +2,11 @@
 // (ADR-038 D6). One view per suite tool that writes or drafts, built only from the payload the approval
 // binds and this organization's own rows: never from anything a provider said. Pure, so every tool's view
 // is tested without a page. The page writes each text out with `showInvisible`, and React keeps it text.
-import { parseSuiteActionPayload } from '@ensemus/contracts/ai-tools';
+import {
+  connectedToolPayloadSchema,
+  isConnectedToolId,
+  parseSuiteActionPayload,
+} from '@ensemus/contracts/ai-tools';
 import { looksLikeFormula, type SuiteToolArgs } from '@ensemus/contracts/suite-tools';
 import { toolManifest } from '@ensemus/domain/ai-tools';
 import type { SuiteToolId } from '@ensemus/domain/suite-tools';
@@ -451,6 +455,55 @@ export const SUITE_ACTION_VIEWS: { readonly [Id in SuiteWriteToolId]: Build<Id> 
   'teams.post_message': teamsPost,
 };
 
+const CONNECTED_MAX_FIELDS = 60;
+
+/** Each value on its own line, under the name of the thing it belongs to. Every value is shown as text. */
+function argumentFields(value: unknown, label: string, into: ViewField[]): number {
+  if (typeof value === 'object' && value !== null) {
+    const entries = Array.isArray(value)
+      ? value.map((item, index) => [String(index + 1), item] as const)
+      : Object.entries(value);
+    return entries.reduce(
+      (left, [name, item]) => left + argumentFields(item, label ? `${label}, ${name}` : name, into),
+      0,
+    );
+  }
+  if (into.length >= CONNECTED_MAX_FIELDS) return 1;
+  const words =
+    value === null ? 'Nothing' : value === true ? 'Yes' : value === false ? 'No' : String(value);
+  into.push(words.length > 80 || words.includes('\n') ? body(label, words) : text(label, words));
+  return 0;
+}
+
+/** A reviewed tool on a connected server. The server named it, so the page says whose name it is. */
+function connectedView(payload: unknown, facts: SuiteViewFacts): SuiteActionView | null {
+  const parsed = connectedToolPayloadSchema.safeParse(payload);
+  if (!parsed.success) return null;
+  const server = facts.connection?.displayName ?? 'A connection that is no longer there';
+  const fields: ViewField[] = [];
+  const left = argumentFields(parsed.data.arguments, '', fields);
+  return {
+    heading: 'What it would ask the connected system to do',
+    reach: `This changes something in ${server}, and Ensemus cannot take it back. An administrator reviewed this tool, but only that system knows exactly what it does with what is sent.`,
+    fields: [
+      text('Connected system', server),
+      text('Its name for this action', parsed.data.tool_name),
+      ...fields,
+      ...(fields.length === 0 ? [text('What is sent', 'Nothing more')] : []),
+      ...(left > 0
+        ? [
+            {
+              kind: 'warning' as const,
+              label: 'More than fits here',
+              text: `${left} more values are in the technical details below, and approving covers all of them.`,
+              items: [],
+            },
+          ]
+        : []),
+    ],
+  };
+}
+
 /**
  * The view of one stored suite action, or null: a tool with no view, a tool that is not a change, or a
  * payload that no longer fits its tool's schema. Null sends the page to the stored action as JSON, and the
@@ -462,6 +515,8 @@ export function suiteActionView(
   payload: unknown,
   facts: SuiteViewFacts,
 ): SuiteActionView | null {
+  if (isConnectedToolId(toolId) && toolManifest(toolId)?.class === 'external_write')
+    return connectedView(payload, facts);
   if (!Object.hasOwn(SUITE_ACTION_VIEWS, toolId)) return null;
   const manifest = toolManifest(toolId);
   if (manifest?.class !== 'external_write' && manifest?.class !== 'draft_only') return null;

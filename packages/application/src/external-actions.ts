@@ -354,7 +354,11 @@ async function freezeConnectedPayload(
   payload: unknown,
   dataClass: AiClassification,
 ): Promise<ConnectedToolPayload> {
-  const parsed = connectedToolArgsSchema.safeParse(payload);
+  // Asking again after one failed brings back what was frozen then. It is frozen afresh, for a new approval.
+  const again = connectedToolPayloadSchema.safeParse(payload);
+  const parsed = connectedToolArgsSchema.safeParse(
+    again.success ? { arguments: again.data.arguments } : payload,
+  );
   if (!parsed.success) throw new AppError('INVALID_INPUT');
   const tool = await readReviewedToolInTx(tx, {
     toolId: toolName,

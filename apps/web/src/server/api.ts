@@ -8,6 +8,7 @@ import {
   MEETING_NOTES_CONNECTOR_MANIFEST,
 } from '@ensemus/connectors/manifest-business';
 import { meetingNotesConnectorConfigSchema } from '@ensemus/contracts/business-adapter';
+import { mcpConnectionSettingsSchema } from '@ensemus/contracts/knowledge';
 import {
   isBusinessConnectorType,
   BUSINESS_STREAMS,
@@ -488,18 +489,41 @@ const MEETING_NOTES_CATALOG = {
   manifest: MEETING_NOTES_CONNECTOR_MANIFEST,
   settings: meetingNotesConnectorConfigSchema,
 };
+/** Offered only where an operator gave a tool server its gateway. Its tools then wait for a review each. */
+const TOOL_SERVER_CATALOG = {
+  manifest: {
+    type: 'mcp_server',
+    version: '1',
+    displayName: 'Tools from another system (MCP)',
+    capabilities: {
+      actions: [],
+      reconcile: 'none',
+      nativeIdempotency: false,
+      sync: null,
+      aclMapping: false,
+      webhooks: null,
+      network: 'egress_gateway',
+    },
+    credential: { required: false, purpose: SECRET_PURPOSE_CONNECTOR_CREDENTIAL },
+  } satisfies ConnectorManifest,
+  settings: mcpConnectionSettingsSchema,
+};
 export function connectorCatalog() {
   const routes = loadBusinessConnectorRoutes();
   return [
     ...BASIC_CONNECTOR_CATALOG,
     ...BUSINESS_CATALOG.filter(({ manifest }) => Object.hasOwn(routes, manifest.type)),
     ...(routes.meeting_notes_http ? [MEETING_NOTES_CATALOG] : []),
+    ...(routes.mcp_server ? [TOOL_SERVER_CATALOG] : []),
   ];
 }
 export const manifestOf = (type: string) =>
-  [...BASIC_CONNECTOR_CATALOG, ...BUSINESS_CATALOG, MEETING_NOTES_CATALOG].find(
-    (entry) => entry.manifest.type === type,
-  )?.manifest;
+  [
+    ...BASIC_CONNECTOR_CATALOG,
+    ...BUSINESS_CATALOG,
+    MEETING_NOTES_CATALOG,
+    TOOL_SERVER_CATALOG,
+  ].find((entry) => entry.manifest.type === type)?.manifest;
 
 /** So no row can wait for a worker that is not coming, and nothing pretends to be connected. */
 export function assertConnectorsEnabled() {

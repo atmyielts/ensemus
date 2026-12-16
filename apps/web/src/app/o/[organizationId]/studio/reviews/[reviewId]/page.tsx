@@ -17,6 +17,8 @@ import { SubmitButton } from '@/components/submit-button';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
 import { AssistantChecks } from '@/components/studio/assistant-checks';
 import { SpecSummary } from '@/components/studio/spec-summary';
+import { connectedToolNames } from '@/components/studio/tool-words';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import { summariseChecks } from '@/lib/assistant-checks';
 import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
@@ -96,6 +98,11 @@ export default async function PublishReviewPage({
     : null;
   const checked = summariseChecks(checks).usable;
   const sourceNames: Record<string, string> = {};
+  const toolNames =
+    snapshot.kind === 'agent_draft' &&
+    snapshot.spec.tools.allow.some((id) => parseConnectedToolId(id))
+      ? connectedToolNames(await studioRead(webProductPorts().toolCatalog.list(context)))
+      : {};
   if (snapshot.kind === 'agent_draft') {
     const ids = snapshot.spec.context.allowed_scopes.flatMap((scope) => {
       const match = /^knowledge\.([0-9a-f-]{36})\.read$/i.exec(scope);
@@ -162,7 +169,7 @@ export default async function PublishReviewPage({
                 draft do not change it.
               </p>
               <div className="gap-above">
-                <SpecSummary snapshot={snapshot} sourceNames={sourceNames} />
+                <SpecSummary snapshot={snapshot} sourceNames={sourceNames} toolNames={toolNames} />
               </div>
               {review.riskSummary.length > 0 && (
                 <>

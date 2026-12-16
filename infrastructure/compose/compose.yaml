@@ -81,6 +81,7 @@ services:
       ENSEMUS_EGRESS_GATEWAY_TICKETING: ${ENSEMUS_EGRESS_GATEWAY_TICKETING:-}
       ENSEMUS_EGRESS_GATEWAY_ACCOUNTING: ${ENSEMUS_EGRESS_GATEWAY_ACCOUNTING:-}
       ENSEMUS_EGRESS_GATEWAY_MEETING_NOTES: ${ENSEMUS_EGRESS_GATEWAY_MEETING_NOTES:-}
+      ENSEMUS_EGRESS_GATEWAY_MCP: ${ENSEMUS_EGRESS_GATEWAY_MCP:-}
       # The public keys of the evaluators whose reports may publish an agent (AGENT-16). Unset means no
       # report is accepted. Public only: the signing key belongs to CI or the agent worker, never to web.
       ENSEMUS_EVALUATION_PUBLIC_KEYS: ${ENSEMUS_EVALUATION_PUBLIC_KEYS:-}
@@ -421,6 +422,7 @@ services:
       - egress-ticketing:${ENSEMUS_NETWORK_PREFIX:-172.30}.5.22
       - egress-accounting:${ENSEMUS_NETWORK_PREFIX:-172.30}.5.23
       - egress-meeting-notes:${ENSEMUS_NETWORK_PREFIX:-172.30}.5.24
+      - egress-mcp:${ENSEMUS_NETWORK_PREFIX:-172.30}.5.25
     environment:
       TEMPORAL_ADDRESS: temporal:7233
       TEMPORAL_NAMESPACE: ${TEMPORAL_NAMESPACE:-default}
@@ -435,7 +437,9 @@ services:
       ENSEMUS_EGRESS_GATEWAY_TICKETING: ${ENSEMUS_EGRESS_GATEWAY_TICKETING:-}
       ENSEMUS_EGRESS_GATEWAY_ACCOUNTING: ${ENSEMUS_EGRESS_GATEWAY_ACCOUNTING:-}
       ENSEMUS_EGRESS_GATEWAY_MEETING_NOTES: ${ENSEMUS_EGRESS_GATEWAY_MEETING_NOTES:-}
+      ENSEMUS_EGRESS_GATEWAY_MCP: ${ENSEMUS_EGRESS_GATEWAY_MCP:-}
       ENSEMUS_MODE: ${ENSEMUS_MODE:-sovereign}
+      ENSEMUS_MCP_TLS_NAME: ${ENSEMUS_MCP_TLS_NAME:-}
       ENSEMUS_BUSINESS_TLS: ${ENSEMUS_BUSINESS_TLS:-required}
       ENSEMUS_BUSINESS_CA_PEM: ${ENSEMUS_BUSINESS_CA_PEM:-}
       # `none` is for a relay on a trusted site network, and only if an operator says so.
