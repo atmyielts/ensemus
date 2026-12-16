@@ -187,7 +187,7 @@ describe('opening a customer workspace from the command line', () => {
     try {
       for (const statement of [
         `select * from operations.prepare_tenant('${owner.email}', 'test', '${hash}', '${hash}')`,
-        'select * from operations.tenant_provisionings',
+        'select * from billing.operator_actions',
       ])
         expect(await refusal(client.query(statement))).toBe('42501');
     } finally {
@@ -195,7 +195,7 @@ describe('opening a customer workspace from the command line', () => {
     }
     // The operator's role may ask, and can touch nothing else here.
     for (const statement of [
-      'select * from operations.tenant_provisionings',
+      `select operations.tenant_request_used('${hash}')`,
       `select operations.accept_owner_invitation('${hash}')`,
       `insert into org.organizations (name, commercial_mode) values ('Generated', 'byom')`,
       'select * from identity.users',
