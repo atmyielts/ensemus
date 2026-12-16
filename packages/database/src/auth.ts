@@ -22,6 +22,7 @@ export {
   reserveReauthentication,
   type AccountMailKind,
 } from './auth-mail';
+export { claimMailbox, finishEmailChange, readMailbox, type Mailbox } from './auth-mailbox';
 export type { SealedLink } from './mailer';
 export {
   prepareNativeSamlLinkSource,

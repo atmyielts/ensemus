@@ -65,14 +65,34 @@ export async function verifyEmailAction(form: FormData) {
   const token = tokenOf(form);
   if (!token) redirect('/verify-email?state=invalid');
   const purpose = field(form, 'purpose');
-  const { outcome, setCookie } = await account.verifyEmail(token, await headers());
-  if (outcome === 'done') {
-    await forwardCookies(setCookie);
+  const { outcome } = await account.verifyEmail(token, await headers());
+  if (outcome === 'done')
     redirect(
       `/verify-email?state=${purpose === 'approve_change' ? 'approved' : purpose === 'finish_change' ? 'changed' : 'verified'}`,
     );
-  }
-  if (outcome === 'rate_limited') redirect(`/verify-email/${encodeURIComponent(token)}?error=rate`);
+  const back = `/verify-email/${encodeURIComponent(token)}`;
+  if (outcome === 'restoring') redirect('/restoring');
+  if (outcome === 'rate_limited') redirect(`${back}?error=rate`);
+  // Signed out since the page was drawn. It now says what the link needs instead.
+  if (outcome === 'password_needed' || outcome === 'sign_in_needed') redirect(back);
+  redirect(`/verify-email?state=${outcome === 'expired' ? 'expired' : 'invalid'}`);
+}
+
+/**
+ * Confirms an address for whoever holds its mailbox, when nobody here is signed in to its account. They
+ * choose the password, and everyone who had a way in before is signed out.
+ */
+export async function claimMailboxAction(form: FormData) {
+  const { account } = getRuntime();
+  const token = tokenOf(form);
+  if (!token) redirect('/verify-email?state=invalid');
+  const back = `/verify-email/${encodeURIComponent(token)}`;
+  const password = field(form, 'password');
+  if (password !== field(form, 'confirm')) redirect(`${back}?error=match`);
+  const outcome = await account.claimMailbox(token, password, await headers());
+  if (outcome === 'done') redirect('/verify-email?state=claimed');
+  if (outcome === 'weak') redirect(`${back}?error=weak`);
+  if (outcome === 'restoring') redirect('/restoring');
   redirect(`/verify-email?state=${outcome === 'expired' ? 'expired' : 'invalid'}`);
 }
 

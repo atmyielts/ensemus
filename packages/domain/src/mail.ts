@@ -12,7 +12,11 @@ export const ACCOUNT_MAIL_KINDS = [
   /** Sent to the new address, proving it works. */
   'email_change_verify',
   'password_changed',
+  /** Sent to the address an account has just left. */
+  'email_changed',
 ] as const;
+/** Tell someone what happened to their account. Nobody can ask for one, and none carries a link to use. */
+export const ACCOUNT_NOTICE_KINDS = ['password_changed', 'email_changed'] as const;
 export type AccountMailKind = (typeof ACCOUNT_MAIL_KINDS)[number];
 
 export const TENANT_MAIL_KINDS = ['invitation', 'notification', 'digest'] as const;
@@ -91,12 +95,14 @@ export function mailRetryDelayMs(attempt: number, random: () => number = Math.ra
 export const MAIL_SEND_LEASE_MS = 5 * 60_000;
 
 /**
- * Limits, per hour, enforced by 0571 when a message is queued. Over a limit the message is kept as
+ * Limits, per hour, enforced by 0571 and 0840 when a message is queued. Over a limit the message is kept as
  * `suppressed`, so the person who asked still sees the same answer and nobody learns which addresses exist.
  */
 export const MAIL_LIMITS = {
-  /** Account mail to one address. Enough to ask for a reset and then ask again. */
-  accountPerRecipientPerHour: 5,
+  /** Account mail of one kind to one address. Enough to ask for a reset and then ask again. */
+  accountPerKindPerRecipientPerHour: 5,
+  /** The same for a security notice, which no request from a stranger may use up. */
+  accountNoticesPerKindPerRecipientPerHour: 20,
   /** Notification and invitation mail to one address. Beyond this, the rest waits for the digest. */
   notificationsPerRecipientPerHour: 20,
   /** Everything one tenant sends. Past this, notification mail waits for the digest. */
@@ -113,6 +119,7 @@ export const MAIL_VALIDITY_SECONDS: Readonly<Record<MailKind, number>> = {
   email_change_confirm: 24 * 60 * 60,
   email_change_verify: 24 * 60 * 60,
   password_changed: 24 * 60 * 60,
+  email_changed: 24 * 60 * 60,
   invitation: 7 * 24 * 60 * 60,
   notification: 3 * 24 * 60 * 60,
   digest: 2 * 24 * 60 * 60,

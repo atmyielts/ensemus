@@ -243,6 +243,7 @@ async function sendAccount(deps: MailDeps, claimed: ClaimedAccountMail) {
       claimed.recipientName,
       payload,
       deps.publicUrl,
+      claimed.address,
     );
     return content ? render(deps, claimed.address, claimed.messageId, content, null, now) : null;
   });

@@ -171,16 +171,36 @@ describe('what a tenant message says', () => {
 
 describe('account mail', () => {
   it('needs its link, except the notice of a changed password', () => {
-    expect(accountMailContent('password_reset', 'Ada', null, URL)).toBeNull();
+    const to = 'ada@example.com';
+    expect(accountMailContent('password_reset', 'Ada', null, URL, to)).toBeNull();
     expect(
-      accountMailContent('password_reset', 'Ada', { link: `${URL}/reset-password/t` }, URL),
+      accountMailContent('password_reset', 'Ada', { link: `${URL}/reset-password/t` }, URL, to),
     ).toMatchObject({ kind: 'password_reset', validMinutes: 30 });
-    expect(accountMailContent('password_changed', 'Ada', null, URL)).toMatchObject({
+    expect(accountMailContent('password_changed', 'Ada', null, URL, to)).toMatchObject({
       resetLink: `${URL}/forgot-password`,
     });
     expect(
-      accountMailContent('email_change_confirm', 'Ada', { link: `${URL}/verify-email/t` }, URL),
+      accountMailContent('email_change_confirm', 'Ada', { link: `${URL}/verify-email/t` }, URL, to),
     ).toBeNull();
+    expect(accountMailContent('email_changed', 'Ada', null, URL, to)).toEqual({
+      kind: 'email_changed',
+      recipientName: 'Ada',
+      account: to,
+    });
+  });
+
+  it('carries the account a confirmation is about from the seal to the words', () => {
+    const payload = parseSealedPayload(
+      Buffer.from(JSON.stringify({ link: `${URL}/verify-email/t`, account: 'old@example.com' })),
+      URL,
+    );
+    expect(
+      accountMailContent('email_change_verify', 'Ada', payload, URL, 'new@example.com'),
+    ).toMatchObject({ account: 'old@example.com' });
+    // Queued before the address was kept in the seal: still sent, and says nothing false.
+    expect(
+      accountMailContent('email_verification', 'Ada', { link: `${URL}/verify-email/t` }, URL, 'x'),
+    ).toMatchObject({ account: null });
   });
 
   it('opens only a link back to this Ensemus', () => {

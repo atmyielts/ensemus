@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const queued: Record<string, unknown>[] = [];
 let failNext = false;
+const claims: Record<string, unknown>[] = [];
+let failClaim = false;
 vi.mock('@ensemus/database/auth', () => ({
   queueAccountMail: async (_db: unknown, input: Record<string, unknown>) => {
     if (failNext) {
@@ -12,11 +14,19 @@ vi.mock('@ensemus/database/auth', () => ({
   },
   clearMailSuppression: async () => undefined,
   reserveReauthentication: async () => true,
+  readAuthRestoreAdmission: async () => null,
+  isRestoreAdmissionDenied: () => false,
+  readMailbox: async () => null,
+  finishEmailChange: async () => 'unavailable',
+  claimMailbox: async (_db: unknown, input: Record<string, unknown>) => {
+    claims.push(input);
+    if (failClaim) throw new Error('database gone');
+    return true;
+  },
   revokeSessionAssurances: async () => undefined,
 }));
 
-const { accountMailSettings, verificationPurposeOf, ACCOUNT_MAIL_LINK_SCOPE } =
-  await import('./account-mail');
+const { accountMailSettings, ACCOUNT_MAIL_LINK_SCOPE } = await import('./account-mail');
 
 const BASE = 'https://ensemus.example.com';
 const sealedWith: { plaintext: string; secretId: string; organizationId: string }[] = [];
@@ -39,6 +49,8 @@ const jwt = (payload: object) =>
 beforeEach(() => {
   queued.length = 0;
   sealedWith.length = 0;
+  claims.length = 0;
+  failClaim = false;
 });
 
 describe('account mail settings', () => {
@@ -63,7 +75,12 @@ describe('account mail settings', () => {
   });
 
   it('tells a new address apart from a first one', async () => {
-    const moving = jwt({ email: 'old@example.com', requestType: 'change-email-verification' });
+    const moving = jwt({
+      email: 'old@example.com',
+      updateTo: 'new@example.com',
+      userId: user.id,
+      requestType: 'change-email-verification',
+    });
     await settings.emailVerification.sendVerificationEmail({
       user: { ...user, email: 'new@example.com' },
       token: moving,
@@ -75,6 +92,11 @@ describe('account mail settings', () => {
     expect(queued.map((row) => [row.kind, row.address])).toEqual([
       ['email_change_verify', 'new@example.com'],
       ['email_verification', user.email],
+    ]);
+    // Each says which account it is about, inside the seal.
+    expect(sealedWith.map((sealed) => JSON.parse(sealed.plaintext).account)).toEqual([
+      'old@example.com',
+      user.email,
     ]);
   });
 
@@ -101,21 +123,24 @@ describe('account mail settings', () => {
     expect(logged).not.toContain('ada@example.com');
   });
 
+  it('tells the address being left, and not the new one, that it was left', async () => {
+    await settings.emailChanged({ ...user, email: 'new@example.com' }, user.email);
+    expect(queued[0]).toMatchObject({ kind: 'email_changed', address: user.email, link: null });
+  });
+
+  it('clears out an account whose address nobody had proven, when its password is reset', async () => {
+    await settings.emailAndPassword.onPasswordReset({ user: { ...user, emailVerified: true } });
+    expect(claims).toEqual([]);
+    await settings.emailAndPassword.onPasswordReset({ user: { ...user, emailVerified: false } });
+    expect(claims).toEqual([{ userId: user.id, email: user.email, passwordHash: null }]);
+    failClaim = true;
+    await expect(
+      settings.emailAndPassword.onPasswordReset({ user: { ...user, emailVerified: false } }),
+    ).rejects.toThrow();
+  });
+
   it('ends every session on a reset', () => {
     expect(settings.emailAndPassword.revokeSessionsOnPasswordReset).toBe(true);
     expect(settings.emailAndPassword.resetPasswordTokenExpiresIn).toBe(30 * 60);
-  });
-});
-
-describe('verification links', () => {
-  it('say what they are for, for the words on the page', () => {
-    expect(verificationPurposeOf(jwt({ requestType: 'change-email-confirmation' }))).toBe(
-      'approve_change',
-    );
-    expect(verificationPurposeOf(jwt({ requestType: 'change-email-verification' }))).toBe(
-      'finish_change',
-    );
-    expect(verificationPurposeOf(jwt({}))).toBe('verify');
-    expect(verificationPurposeOf('not-a-jwt')).toBe('verify');
   });
 });

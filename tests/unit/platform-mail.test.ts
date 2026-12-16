@@ -7,6 +7,8 @@ import { ACCOUNT_MAIL_LINK_PURPOSE, ACCOUNT_MAIL_LINK_SCOPE } from '@ensemus/aut
 import {
   ACCOUNT_MAIL_KINDS,
   ACCOUNT_MAIL_SCOPE,
+  ACCOUNT_NOTICE_KINDS,
+  MAIL_LIMITS,
   MAIL_LINK_PURPOSE,
   MAIL_STATUSES,
   MAIL_TRANSITIONS,
@@ -20,6 +22,7 @@ const read = (path: string) => readFileSync(join(repoRoot, path), 'utf8');
 const migrations = 'packages/database/migrations';
 const tables = read(`${migrations}/0570_platform_mail.sql`);
 const security = read(`${migrations}/0571_platform_mail_security.sql`);
+const notices = read(`${migrations}/0840_account_mail_notices_security.sql`);
 const compose = read('infrastructure/compose/compose.yaml');
 const testCompose = read('infrastructure/compose/compose.test.yaml');
 
@@ -63,11 +66,28 @@ describe('the reviewed SQL', () => {
           new RegExp(`"${constraint}" CHECK \\([^)]*in \\(([^)]*)\\)`).exec(sql)?.[1] ?? ''
         ).matchAll(/'([a-z_]+)'/g),
       ].map((m) => m[1]);
-    expect(list('account_mail_outbox_kind', tables)).toEqual([...ACCOUNT_MAIL_KINDS]);
+    // 0840 replaced 0570's list when the notice of a changed address was added.
+    const kinds = /CONSTRAINT account_mail_outbox_kind CHECK \(kind in \(([^)]*)\)/.exec(
+      notices,
+    )?.[1];
+    expect([...(kinds ?? '').matchAll(/'([a-z_]+)'/g)].map((m) => m[1])).toEqual([
+      ...ACCOUNT_MAIL_KINDS,
+    ]);
     expect(list('mail_outbox_kind', tables)).toEqual([...TENANT_MAIL_KINDS]);
     expect(list('mail_outbox_status', tables)).toEqual([...MAIL_STATUSES]);
     expect(list('notification_preferences_topic', tables)).toEqual([...NOTIFICATION_TOPICS]);
     expect(list('notification_preferences_delivery', tables)).toEqual([...NOTIFICATION_DELIVERIES]);
+  });
+
+  it('counts each kind of account mail on its own, and a notice never against a request', () => {
+    expect(notices.split(/\r?\n/)[0]).toBe('-- FLAGGED FOR HUMAN SECURITY REVIEW');
+    expect(/notice constant boolean := NEW\.kind IN \(([^)]*)\)/.exec(notices)?.[1]).toBe(
+      ACCOUNT_NOTICE_KINDS.map((kind) => `'${kind}'`).join(','),
+    );
+    expect(notices).toMatch(/m\.recipient_sha256=NEW\.recipient_sha256 AND m\.kind=NEW\.kind/);
+    expect(notices).toContain(
+      `CASE WHEN notice THEN ${MAIL_LIMITS.accountNoticesPerKindPerRecipientPerHour} ELSE ${MAIL_LIMITS.accountPerKindPerRecipientPerHour} END`,
+    );
   });
 
   it('gives the dispatcher nothing, and the agent no preferences or unsubscribe links', () => {

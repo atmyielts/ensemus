@@ -7,13 +7,17 @@ const STATES: Record<string, { title: string; lede: string }> = {
     title: 'Your email address is confirmed',
     lede: 'Thank you. We’ll use it to tell you when something needs you.',
   },
+  claimed: {
+    title: 'Your email address is confirmed',
+    lede: 'Your new password is saved, and everyone was signed out. Sign in with it now. If someone invited you to their company, open the invitation again after that.',
+  },
   approved: {
     title: 'Nearly done',
-    lede: 'We’ve sent a link to your new email address. Open it there to finish the move.',
+    lede: 'We’ve sent a link to your new email address. Open it where you’re signed in to Ensemus to finish the move.',
   },
   changed: {
     title: 'Your email address is changed',
-    lede: 'Sign in with your new address from now on.',
+    lede: 'Sign in with your new address from now on. You’re signed out everywhere but here, and we’ve told your old address.',
   },
   expired: {
     title: 'That link has run out',
@@ -39,7 +43,11 @@ export default async function VerifyEmailStatePage({
         <h1>{words.title}</h1>
         <p className="lede">{words.lede}</p>
         <div className="row">
-          <ActionLink href="/">Go to Ensemus</ActionLink>
+          {state === 'claimed' ? (
+            <ActionLink href="/sign-in">Sign in</ActionLink>
+          ) : (
+            <ActionLink href="/">Go to Ensemus</ActionLink>
+          )}
         </div>
       </div>
     </main>
