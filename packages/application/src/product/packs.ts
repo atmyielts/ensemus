@@ -41,7 +41,9 @@ import {
   PACK_ACTIVATED,
   PACK_ROLLED_BACK,
   NOTIFY_PACK_REVIEW_REQUESTED,
+  NOTIFY_PUBLISH_REVIEW_REQUESTED,
   packInstallationTargetRef,
+  publishReviewTargetRef,
 } from '@ensemus/domain/product-events';
 import { canProduct } from '@ensemus/domain/product-policy';
 import { PACK_CATALOG } from '@ensemus/packs';
@@ -563,8 +565,8 @@ async function makeItems(
 /** Archives each draft the plan names, and cancels any review open on it. A published one is never touched. */
 async function archiveDrafts(tx: Tx, context: TenantContext, items: readonly PackItemRow[]) {
   const now = new Date();
-  const cancelReviews = (subjectKind: string, ids: readonly string[]) =>
-    tx
+  const cancelReviews = async (subjectKind: string, ids: readonly string[]) => {
+    const closed = await tx
       .update(publishReviews)
       .set({ status: 'cancelled', version: sql`${publishReviews.version} + 1`, updatedAt: now })
       .where(
@@ -574,7 +576,13 @@ async function archiveDrafts(tx: Tx, context: TenantContext, items: readonly Pac
           inArray(publishReviews.subjectId, [...ids]),
           inArray(publishReviews.status, ['pending', 'approved']),
         ),
-      );
+      )
+      .returning({ id: publishReviews.id });
+    for (const review of closed)
+      await settleDecisionNotices(tx, publishReviewTargetRef(review.id), [
+        NOTIFY_PUBLISH_REVIEW_REQUESTED,
+      ]);
+  };
   const agentIds = items.filter((item) => item.kind === 'agent_draft').map((item) => item.id);
   if (agentIds.length > 0) {
     await tx

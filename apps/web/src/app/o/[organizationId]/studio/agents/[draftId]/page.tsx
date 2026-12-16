@@ -29,6 +29,7 @@ import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
 import { simulateAgentAction, requestStudioReviewAction } from '@/server/studio-actions';
 import { studioRiskText, studioScenarioName } from '@/lib/studio-present';
+import { DraftArchive } from '@/components/studio/draft-archive';
 import { toolName } from '@/components/studio/tool-words';
 
 export const metadata = { title: 'Assistant draft | Ensemus' };
@@ -444,6 +445,7 @@ export default async function AgentDraftPage({
               </p>
             </div>
           )}
+          <DraftArchive organizationId={organizationId} kind="agent" draft={draft} />
           <p className="muted divided">
             <small>
               The spending limit is a ceiling, not a charge. Your organization’s model and budget

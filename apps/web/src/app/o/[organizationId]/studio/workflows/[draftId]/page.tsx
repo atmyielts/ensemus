@@ -21,6 +21,7 @@ import {
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
 import { ResourceRefresh } from '@/components/resource-refresh';
 import { SubmitButton } from '@/components/submit-button';
+import { DraftArchive } from '@/components/studio/draft-archive';
 import { WorkflowIssues, WorkflowOverview } from '@/components/studio/workflow-overview';
 import { WorkflowMap } from '@/components/studio/workflow-map';
 import { layoutWorkflowGraph } from '@/lib/graph-layout';
@@ -330,6 +331,7 @@ export default async function WorkflowPage({
               </p>
             </div>
           )}
+          <DraftArchive organizationId={organizationId} kind="workflow" draft={draft} />
           <details className="divided">
             <summary>Technical details</summary>
             <dl className="details gap-above-small">
