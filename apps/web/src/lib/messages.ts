@@ -407,6 +407,30 @@ const MESSAGE_FOR = new Map<string, string>([
   ['RESIDENCY_REGION_NOT_OFFERED', 'This deployment does not run in that region.'],
   ['RESIDENCY_DENIED', 'Your organization requires its data to stay in a region this would leave.'],
   ['TENANCY_SINGLE_ORGANIZATION', 'This deployment is dedicated to one organization.'],
+  [
+    'CLIENT_HAS_OPEN_WORK',
+    'Some of this client’s work is still open, so it was not archived. Finish or stop the work listed here, then try again.',
+  ],
+  [
+    'PROJECT_HAS_OPEN_WORK',
+    'Some of this project’s work is still open, so it was not archived. Finish or stop the work listed here, then try again.',
+  ],
+  [
+    'CLIENT_ARCHIVED',
+    'That client is archived, so nothing was changed. Bring the client back first.',
+  ],
+  [
+    'PROJECT_ARCHIVED',
+    'That project is archived, so nothing was changed. Bring the project back first, or choose another.',
+  ],
+  [
+    'ACCESS_CHANGE_UNCONFIRMED',
+    'That would change who can see this, so nothing was changed. Check who gains or loses sight of it, then confirm.',
+  ],
+  [
+    'MANAGER_CYCLE',
+    'Someone cannot report to themselves, or to anyone who reports to them. Choose a different manager.',
+  ],
   ['UNEXPECTED', 'Something went wrong on our side. Please try again.'],
 ]);
 

@@ -149,10 +149,21 @@ export const memberships = orgSchema.table(
       .references(() => users.id),
     role: text().notNull().default('member'),
     status: text().notNull().default('active'),
+    /** Who they report to (0811). Set by someone who manages members, and never part of a loop. */
+    managerMembershipId: uuid(),
     createdAt: createdAt(),
   },
   (t) => [
     primaryKey({ columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'memberships_manager_tenant_fk',
+      columns: [t.organizationId, t.managerMembershipId],
+      foreignColumns: [t.organizationId, t.id],
+    }),
+    index('memberships_manager_idx')
+      .on(t.organizationId, t.managerMembershipId)
+      .where(sql`${t.managerMembershipId} is not null`),
+    check('memberships_manager_not_self', sql`${t.managerMembershipId} <> ${t.id}`),
     unique('memberships_org_user_key').on(t.organizationId, t.userId),
     index('memberships_user_idx').on(t.userId),
     check('memberships_status_check', sql`${t.status} in ('invited','active','disabled')`),

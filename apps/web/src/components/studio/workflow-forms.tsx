@@ -297,13 +297,12 @@ export function WorkflowPointForm({
           <option value="named_reviewer">
             A person assigned as reviewer on the run’s main Work
           </option>
-          {selectedApprover === 'starter_manager' && (
-            <option value="starter_manager">Saved manager selection — unavailable here</option>
-          )}
+          <option value="starter_manager">The manager of the person who starts the run</option>
         </NativeSelect>
         <p id={`${prefix}-approver-help`} className="muted">
           The approver has to be able to read the work and cannot be the person asking. This chooses
-          how the approver is found; it does not assign anyone.
+          how the approver is found; it does not assign anyone. A manager is set on each person’s
+          page. If the person who starts the run has none, the step waits until one is set.
         </p>
         <Label htmlFor={`${prefix}-evidence`}>For an evidence point: what must exist?</Label>
         <NativeSelect id={`${prefix}-evidence`} name="evidence" defaultValue={selectedEvidence}>

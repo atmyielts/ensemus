@@ -18,6 +18,7 @@ const TITLES: Readonly<Record<string, string>> = {
   'work.assigned': 'You were put on some work',
   'work.owner_recovered':
     'Another owner chose a new owner for restricted work whose owner was disabled',
+  'client.assigned': 'You were made the owner of a client',
   'member.join_requested': 'Someone is asking to join, and needs confirming',
   'external_action.unknown': "We don't know whether something was sent, and it needs you to look",
   'external_action.failed': 'Something you asked to send was not sent',
@@ -81,6 +82,8 @@ export function notificationPath(base: string, targetRef: string): string {
         return withId('/approvals');
       case 'work_unit':
         return withId('/work');
+      case 'client':
+        return withId('/clients');
       case 'external_action':
         return withId('/external-actions');
       case 'knowledge_answer':

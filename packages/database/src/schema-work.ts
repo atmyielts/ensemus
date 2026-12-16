@@ -105,7 +105,10 @@ export const clients = workSchema.table(
     displayName: text().notNull(),
     classification: text().notNull().default('internal'),
     ownerMembershipId: uuid().default(sql`app.current_membership_id()`),
+    /** The one version of everything an owner can change here: name, owner, who can see it, archiving. */
     accessVersion: integer().notNull().default(1),
+    /** Put away (0810). It leaves lists and pickers, and stays readable to whoever could read it. */
+    archivedAt: timestamp({ withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [
@@ -127,6 +130,9 @@ export const projects = workSchema.table(
     id: uuid().notNull().defaultRandom(),
     clientId: uuid(),
     name: text().notNull(),
+    version: integer().notNull().default(1),
+    /** Put away (0810). A project also counts as put away while its client is. */
+    archivedAt: timestamp({ withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [
@@ -135,6 +141,7 @@ export const projects = workSchema.table(
       columns: [t.organizationId, t.clientId],
       foreignColumns: [clients.organizationId, clients.id],
     }),
+    check('projects_version_positive', sql`${t.version}>0`),
   ],
 );
 
