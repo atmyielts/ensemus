@@ -406,7 +406,11 @@ describe('who reads a record', () => {
 
 describe('consent', () => {
   const said = (...decisions: ('granted' | 'declined' | 'withdrawn' | null)[]) =>
-    decisions.map((decision, index) => ({ participantId: String(index), decision }));
+    decisions.map((decision, index) => ({
+      participantId: String(index),
+      decision,
+      noticeCurrent: decision !== null,
+    }));
 
   it.each([
     ['nobody listed', said(), 'none_listed'],
@@ -419,6 +423,18 @@ describe('consent', () => {
     ['a withdrawal beats a no', said('declined', 'withdrawn'), 'withdrawn'],
   ] as const)('with %s', (_name, participants, expected) => {
     expect(consentStateOf(participants)).toBe(expected);
+  });
+
+  it('asks again when the notice changes, and leaves a no and a withdrawal as they were', () => {
+    const earlier = (decision: 'granted' | 'declined' | 'withdrawn') => ({
+      participantId: 'earlier',
+      decision,
+      noticeCurrent: false,
+    });
+    expect(consentStateOf([earlier('granted')])).toBe('pending');
+    expect(consentStateOf([...said('granted'), earlier('granted')])).toBe('pending');
+    expect(consentStateOf([...said('granted'), earlier('declined')])).toBe('refused');
+    expect(consentStateOf([...said('granted'), earlier('withdrawn')])).toBe('withdrawn');
   });
 
   const organizer = 'organizer';

@@ -2,7 +2,7 @@ import { updateSecurityPolicy } from '@ensemus/application/security-policy';
 // Manual meeting notes through the real services, native sessions, forced RLS and consent triggers.
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import {
   domainEvents,
   meetingConsentRecords,
@@ -330,6 +330,64 @@ describe('manual meeting registration, consent and notes', () => {
         noticeRef: notice,
       }),
     ).toMatchObject({ consent: 'pending' });
+  });
+  it('asks everyone again when the notice changes, and stops until they agree (RC2 finding 4)', async () => {
+    const m = await meeting();
+    const p = await addMeetingParticipant(app.db, owner, {
+      meetingId: m.id,
+      expectedVersion: m.version,
+      participant: { kind: 'member', membershipId: member.membershipId },
+    });
+    const agree = (who: TenantContext, participantId: string, noticeRef: string) =>
+      recordMeetingConsent(app.db, who, {
+        meetingId: m.id,
+        participantId,
+        decision: 'granted',
+        noticeRef,
+      });
+    await agree(owner, m.participants[0]!.id, notice);
+    expect(await agree(member, p.id, notice)).toMatchObject({ consent: 'complete' });
+    await importMeetingNotes(app.db, owner, { meetingId: m.id, text: 'Generated agreed notes' });
+
+    const changed = `changed-notice-${randomUUID()}`;
+    const before = await getMeetingSettings(app.db, owner);
+    await updateMeetingSettings(app.db, owner, {
+      enabled: true,
+      noticeRef: changed,
+      expectedVersion: before.version,
+    });
+    try {
+      const complete = () =>
+        withTenantTx(app.db, owner, async (tx) => {
+          const { rows } = await tx.execute<{ ok: boolean }>(
+            sql`select meetings.consent_complete(${owner.organizationId}::uuid, ${m.id}::uuid) as ok`,
+          );
+          return rows[0]?.ok;
+        });
+      expect(await complete()).toBe(false);
+      const asked = await getMeeting(app.db, member, m.id);
+      expect(asked.consent).toBe('pending');
+      expect(asked.participants.map((row) => [row.decision, row.noticeCurrent])).toEqual([
+        ['granted', false],
+        ['granted', false],
+      ]);
+      await expect(
+        importMeetingNotes(app.db, owner, { meetingId: m.id, text: 'Generated later notes' }),
+      ).rejects.toEqual(refused('CONSENT_INCOMPLETE'));
+      const told = await withTenantTx(app.db, member, async (tx) =>
+        tx.execute(sql`select 1 from platform.notifications
+          where recipient_membership_id = ${member.membershipId}
+            and kind = 'meeting.consent_requested' and target_ref = ${`meeting:${m.id}`}`),
+      );
+      // Once when added to the meeting, and once more now.
+      expect(told.rows).toHaveLength(2);
+      await agree(owner, m.participants[0]!.id, changed);
+      expect(await complete()).toBe(false);
+      expect(await agree(member, p.id, changed)).toMatchObject({ consent: 'complete' });
+      expect(await complete()).toBe(true);
+    } finally {
+      await enable();
+    }
   });
   it("records an outside answer as the organizer's attestation, never another member's", async () => {
     const m = await meeting();

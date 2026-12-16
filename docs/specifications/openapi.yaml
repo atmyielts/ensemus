@@ -17834,6 +17834,7 @@ components:
         - decision
         - basis
         - decided_at
+        - notice_current
       properties:
         id:
           type: string
@@ -17874,6 +17875,10 @@ components:
             - string
             - "null"
           format: date-time
+        notice_current:
+          type: boolean
+          description: Whether they answered the notice the organization uses now. A `granted`
+            answer to an earlier notice no longer counts, and they are asked again.
     AddMeetingParticipant:
       oneOf:
         - type: object

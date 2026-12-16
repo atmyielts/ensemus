@@ -30,6 +30,8 @@ export type MeetingParticipantView = {
   decision: ConsentDecision | null;
   basis: ConsentBasis | null;
   decidedAt: Date | null;
+  /** False once the organization has changed its notice since they answered, and before they answer. */
+  noticeCurrent: boolean;
 };
 
 /** What an owner or admin who was not there gets. It names no content. */

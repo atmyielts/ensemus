@@ -121,6 +121,8 @@ export type ParticipantConsent = {
   participantId: string;
   /** The newest decision on record for them, or null when nobody has said anything. */
   decision: ConsentDecision | null;
+  /** Whether that decision was made on the notice the organization uses now. False when there is none. */
+  noticeCurrent: boolean;
 };
 
 export type ConsentState = 'none_listed' | 'pending' | 'complete' | 'refused' | 'withdrawn';
@@ -128,12 +130,18 @@ export type ConsentState = 'none_listed' | 'pending' | 'complete' | 'refused' | 
 /**
  * Consent is all or nothing: everyone listed has said yes. One no stops it, and one withdrawal after a yes
  * ends it for good, because the content goes (ADR-033 D5). A meeting with nobody listed has no consent.
+ *
+ * A yes is to one notice. When the organization changes it, that yes no longer counts and the person is
+ * asked again. A no is never turned into a question by a new notice: it stands until they say otherwise.
+ * 0841's `consent_complete` is the same rule, and is what decides.
  */
 export function consentStateOf(participants: readonly ParticipantConsent[]): ConsentState {
   if (participants.length === 0) return 'none_listed';
   if (participants.some((person) => person.decision === 'withdrawn')) return 'withdrawn';
   if (participants.some((person) => person.decision === 'declined')) return 'refused';
-  return participants.every((person) => person.decision === 'granted') ? 'complete' : 'pending';
+  return participants.every((person) => person.decision === 'granted' && person.noticeCurrent)
+    ? 'complete'
+    : 'pending';
 }
 
 export type ConsentRecordingFacts = {
