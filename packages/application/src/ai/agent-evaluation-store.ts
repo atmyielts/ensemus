@@ -22,6 +22,7 @@ import {
   type TenantContext,
   type Tx,
 } from '@ensemus/database';
+import { createAgentContext } from '@ensemus/database/agent';
 import { simulationInputs } from '@ensemus/database/product';
 import {
   AGENT_EVALUATION_FINISHED,
@@ -254,6 +255,21 @@ export async function recordAgentEvaluation(
     if (request) await writeResult(tx, context, evaluationId, request, result);
   });
 }
+
+/**
+ * Whom a check speaks for: the person who asked, read again now, so one who has left can no longer have
+ * anything sent. The check's own ID stands where a run's would, and no run has it.
+ */
+export const createEvaluationContext = (
+  database: AppDatabase,
+  organizationId: string,
+  claim: Pick<ClaimedEvaluation, 'evaluationId' | 'requestedByMembershipId'>,
+): Promise<AgentContext> =>
+  createAgentContext(database, {
+    organizationId,
+    initiatorMembershipId: claim.requestedByMembershipId,
+    agentRunId: claim.evaluationId,
+  });
 
 /**
  * The egress log for a check. Every decision is still a row, written before anything leaves. It names no run,

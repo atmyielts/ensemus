@@ -48,7 +48,23 @@ const MESSAGE_FOR = new Map<string, string>([
   ['AGENT_SPEC_INVALID', 'This agent definition is not valid.'],
   [
     'AGENT_EVALUATION_REQUIRED',
-    'This version needs a passing evaluation before it can be published. Attach a report that passes, then publish again.',
+    'This assistant has to pass its checks before it can be published. Run the checks on its review page, then publish again.',
+  ],
+  [
+    'AGENT_EVALUATION_UNVERIFIED',
+    'That result could not be confirmed as genuine, so nothing was published. Run the checks again on the review page.',
+  ],
+  [
+    'AGENT_EVALUATION_STALE',
+    'Those checks are too old to publish on. Run them again, then publish.',
+  ],
+  [
+    'AGENT_EVALUATION_SCRIPTED',
+    'The checks were answered by a practice model, so this cannot be published for real use. Turn on a real AI model and run the checks again.',
+  ],
+  [
+    'AGENT_EVALUATION_MODEL_CHANGED',
+    'The AI model has changed since this assistant was checked. Run the checks again, then publish.',
   ],
   [
     'AGENT_RUN_ACTIVE',

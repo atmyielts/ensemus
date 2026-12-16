@@ -4,6 +4,7 @@ import { createAgentDraft, updateAgentDraft } from '@ensemus/application/agent-d
 import { requestSimulation } from '@ensemus/application/simulations';
 import {
   requestPublishReview,
+  requestAgentEvaluation,
   decidePublishReview,
   publishApproved,
   cancelPublishReview,
@@ -155,6 +156,21 @@ export async function decideStudioReviewAction(form: FormData) {
       input,
       (db) => decidePublishReview(db, context, { sessionId: actor.sessionId }, input),
       200,
+    );
+    return `/o/${org}/studio/reviews/${input.reviewId}`;
+  });
+}
+export async function runAssistantChecksAction(form: FormData) {
+  return native(form, async ({ database, context }, org) => {
+    const input = { reviewId: idOf(form, 'reviewId') };
+    await studioOnce(
+      database,
+      context,
+      idOf(form, 'requestKey'),
+      'agent-evaluation.request',
+      input,
+      (db) => requestAgentEvaluation(db, context, input),
+      202,
     );
     return `/o/${org}/studio/reviews/${input.reviewId}`;
   });

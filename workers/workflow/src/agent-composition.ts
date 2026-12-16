@@ -2,6 +2,7 @@ import { createMinimalContextCompiler } from '@ensemus/agent-runtime/context';
 import { createAssistantChecks } from '@ensemus/agent-runtime/assistant-checks';
 import { createToolGateway } from '@ensemus/agent-runtime/tools';
 import {
+  createEvaluationContext,
   createEvaluationEgressLog,
   createEvaluationLedger,
   evaluationTurnStore,
@@ -47,7 +48,6 @@ import {
 import { loadModelRoutes } from '@ensemus/config/model-routes';
 import { createResidencyGate } from '@ensemus/application';
 import { withTenantTx, type AgentContext, type AppDatabase } from '@ensemus/database';
-import { createAgentContext } from '@ensemus/database/agent';
 import { createServiceContext } from '@ensemus/database/service';
 import { usdToMicros } from '@ensemus/domain/ai';
 import {
@@ -207,11 +207,7 @@ export function createAgentServices(deps: {
     signal: AbortSignal,
   ) => {
     const service = createServiceContext(organizationId);
-    const context = await createAgentContext(database, {
-      organizationId,
-      initiatorMembershipId: claim.requestedByMembershipId,
-      agentRunId: claim.evaluationId,
-    });
+    const context = await createEvaluationContext(database, organizationId, claim);
     const evaluationEgress = createEvaluationEgressLog(database, service);
     const evaluationRouter = createModelRouter({ profiles, egress: evaluationEgress, bundle });
     return createAssistantChecks({

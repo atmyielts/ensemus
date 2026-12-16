@@ -402,6 +402,8 @@ const agentWorkerFiles = [
   'packages/application/src/ai/delegation.ts',
   'packages/application/src/ai/context-source.ts',
   'packages/application/src/ai/model-probe-store.ts',
+  // The results of an assistant's checks, which only the agent role may write (0800).
+  'packages/application/src/ai/agent-evaluation-store.ts',
 ];
 
 const saasBoundarySelectors = [
