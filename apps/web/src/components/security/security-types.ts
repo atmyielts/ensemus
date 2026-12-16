@@ -5,3 +5,4 @@ export type SecretState = {
   secret?: string;
   backupCodes?: readonly string[];
 };
+export type NameState = { error?: 'name' | 'rate' | 'failed'; name?: string };

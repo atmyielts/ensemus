@@ -4,9 +4,12 @@
 // limits apply, and none says whether an address has an account. A token travels in the form and the
 // path, never in a query string, and no page here echoes one back.
 import { parseSetCookieHeader, toCookieOptions } from 'better-auth/cookies';
+import { revalidatePath } from 'next/cache';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { personName, recordOwnNameChange } from '@ensemus/application';
 import { errorCode } from '@ensemus/telemetry';
+import type { NameState } from '@/components/security/security-types';
 import { getRuntime } from './runtime';
 import { requireTenant } from './tenant';
 
@@ -131,4 +134,28 @@ export async function changeEmailAction(organizationId: string, form: FormData) 
   redirect(
     `${page}?error=${outcome === 'invalid' ? 'password' : outcome === 'rate_limited' ? 'rate' : 'failed'}`,
   );
+}
+
+/** The name is the same in every company the person belongs to, so it takes only their own session. */
+export async function changeNameAction(
+  organizationId: string,
+  _state: NameState,
+  form: FormData,
+): Promise<NameState> {
+  const { actor, context, database } = await requireTenant(organizationId);
+  const { account, log } = getRuntime();
+  const typed = field(form, 'name').slice(0, 400);
+  const name = personName(typed);
+  if (!name) return { error: 'name', name: typed };
+  if (name !== actor.name) {
+    const { outcome, setCookie } = await account.changeName(name, await headers());
+    if (outcome !== 'done')
+      return { error: outcome === 'rate_limited' ? 'rate' : 'failed', name: typed };
+    await forwardCookies(setCookie);
+    await recordOwnNameChange(database, context).catch((error: unknown) =>
+      log.error('audit.name_change_failed', { errorCode: errorCode(error) }),
+    );
+    revalidatePath(`/o/${organizationId}`, 'layout');
+  }
+  redirect(`/o/${organizationId}/security?notice=name`);
 }

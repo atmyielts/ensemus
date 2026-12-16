@@ -11,6 +11,7 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { headers } from 'next/headers';
+import Link from 'next/link';
 import { getSecurityPolicy, listMemberSecondFactors } from '@ensemus/application/security-policy';
 import {
   getDomainGrantAudience,
@@ -50,17 +51,19 @@ export default async function SecurityPage({
       ])
     : null;
   const notice =
-    query.notice === 'saved'
-      ? 'Security settings saved.'
-      : query.notice === 'enrolled'
-        ? 'Two-step sign-in is on.'
-        : query.notice === 'disabled'
-          ? 'Two-step sign-in is off.'
-          : query.notice === 'sharing_on'
-            ? 'Files shared with your whole company now reach the people listed below.'
-            : query.notice === 'sharing_off'
-              ? 'Files shared with your whole company no longer reach anyone here by themselves.'
-              : null;
+    query.notice === 'name'
+      ? 'Your name is saved.'
+      : query.notice === 'saved'
+        ? 'Security settings saved.'
+        : query.notice === 'enrolled'
+          ? 'Two-step sign-in is on.'
+          : query.notice === 'disabled'
+            ? 'Two-step sign-in is off.'
+            : query.notice === 'sharing_on'
+              ? 'Files shared with your whole company now reach the people listed below.'
+              : query.notice === 'sharing_off'
+                ? 'Files shared with your whole company no longer reach anyone here by themselves.'
+                : null;
   return (
     <>
       <PageHead
@@ -95,6 +98,39 @@ export default async function SecurityPage({
                 {enrolled ? 'Manage authenticator app' : 'Set up authenticator app'}
               </ActionLink>
             </div>
+          </section>
+        </Card>
+        <Card asChild>
+          <section className="card" aria-labelledby="your-details">
+            <h2 id="your-details">Your details</h2>
+            <dl className="facts gap-above-small">
+              <dt>Name</dt>
+              <dd>
+                {actor.name}{' '}
+                <Link href={`/o/${organizationId}/security/name`} aria-label="Change your name">
+                  Change
+                </Link>
+              </dd>
+              <dt>Email address</dt>
+              <dd>
+                {actor.email}{' '}
+                <Link
+                  href={`/o/${organizationId}/security/email`}
+                  aria-label="Change your email address"
+                >
+                  Change
+                </Link>
+              </dd>
+              <dt>Password</dt>
+              <dd>
+                <Link
+                  href={`/o/${organizationId}/security/password`}
+                  aria-label="Change your password"
+                >
+                  Change
+                </Link>
+              </dd>
+            </dl>
           </section>
         </Card>
         {canProduct(context.role, 'sso.manage') && (

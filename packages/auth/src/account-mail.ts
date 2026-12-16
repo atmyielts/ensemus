@@ -304,6 +304,21 @@ export function createAccountRecovery(deps: {
       return response.ok ? 'done' : refusal(response);
     },
 
+    /** Changes the signed-in person's own name, everywhere they are shown. The caller checks the name. */
+    async changeName(
+      name: string,
+      incoming: Headers,
+    ): Promise<{ outcome: RecoveryOutcome; setCookie: string | null }> {
+      const response = await call('/update-user', incoming, {
+        method: 'POST',
+        body: { name },
+        withSession: true,
+      });
+      return response.ok
+        ? { outcome: 'done', setCookie: response.headers.get('set-cookie') }
+        : { outcome: await refusal(response), setCookie: null };
+    },
+
     /** Follows a verification link's token, and passes back the cookie an address change updates. */
     async verifyEmail(
       token: string,
