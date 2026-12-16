@@ -213,6 +213,25 @@ describe('loadEvaluationSigningSettings', () => {
     ).toEqual({ keyId: 'ci-2026', privateKeyPem: 'pem' });
   });
 
+  it('names the one command that makes a missing pair, from either side', () => {
+    const command =
+      /Run: node infrastructure\/scripts\/generate-install-secrets\.mjs --add-evaluation-key$/;
+    const folder = mkdtempSync(join(tmpdir(), 'cfg-'));
+    const empty = join(folder, 'empty');
+    writeFileSync(empty, '');
+    for (const path of [join(folder, 'absent'), folder, empty]) {
+      expect(() =>
+        loadEvaluationSigningSettings({
+          ENSEMUS_EVALUATION_SIGNING_KEY_ID: 'ensemus-worker',
+          ENSEMUS_EVALUATION_SIGNING_KEY_FILE: path,
+        }),
+      ).toThrow(command);
+      expect(() =>
+        loadEvaluationTrustSettings({ ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE: path }),
+      ).toThrow(command);
+    }
+  });
+
   it('refuses a key id without its key, and a malformed id', () => {
     expect(() =>
       loadEvaluationSigningSettings({ ENSEMUS_EVALUATION_SIGNING_KEY_ID: 'ci-2026' }),

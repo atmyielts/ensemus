@@ -149,6 +149,22 @@ export function loadScriptedModelEndpoints(
   };
 }
 
+/** The one command that fixes either half of the agent worker's pair being missing. */
+const MISSING_EVALUATION_KEY =
+  'The key for checking assistants is missing or cannot be read. Run: node infrastructure/scripts/generate-install-secrets.mjs --add-evaluation-key';
+
+/** One line, a key id and a public key. A file that is absent, a folder or empty is never "trust nobody". */
+function workerPublicKey(path: string): string {
+  let text = '';
+  try {
+    text = readFileSync(path, 'utf8').trim();
+  } catch {
+    // Said below, with what to do about it. The path is the operator's, and is not repeated.
+  }
+  if (!text) throw new ConfigError(MISSING_EVALUATION_KEY);
+  return text;
+}
+
 const EVALUATION_KEY_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const EVALUATION_PUBLIC_KEY = /^[A-Za-z0-9_-]{43}$/;
 /**
@@ -171,7 +187,7 @@ export function loadEvaluationTrustSettings(env: NodeJS.ProcessEnv = process.env
   // This installation's own agent worker (ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE), trusted beside any
   // evaluator the operator lists. A setting of its own, so listing another evaluator cannot drop it.
   const workerFile = env.ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE;
-  const entries = `${listed}\n${workerFile ? readFileSync(workerFile, 'utf8') : ''}`
+  const entries = `${listed}\n${workerFile ? workerPublicKey(workerFile) : ''}`
     .split(/[,\n]/)
     .map((entry) => entry.trim())
     .filter(Boolean);
@@ -214,7 +230,14 @@ export function loadEvaluationSigningSettings(env: NodeJS.ProcessEnv = process.e
   if (!EVALUATION_KEY_ID.test(keyId)) {
     throw new ConfigError('Invalid ENSEMUS_EVALUATION_SIGNING_KEY_ID');
   }
-  return { keyId, privateKeyPem: readSecret('ENSEMUS_EVALUATION_SIGNING_KEY', env) };
+  let privateKeyPem = '';
+  try {
+    privateKeyPem = readSecret('ENSEMUS_EVALUATION_SIGNING_KEY', env).trim();
+  } catch {
+    // Said below. Why a secret could not be read is not worth the risk of repeating any of it.
+  }
+  if (!privateKeyPem) throw new ConfigError(MISSING_EVALUATION_KEY);
+  return { keyId, privateKeyPem };
 }
 
 export type TelemetryConfig =

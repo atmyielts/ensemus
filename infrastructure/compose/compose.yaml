@@ -1179,5 +1179,7 @@ secrets:
   next_server_actions_key: { file: ../../.local/secrets/next_server_actions_key }
   sealing_public_key.pem: { file: ../../.local/secrets/sealing_public_key.pem }
   sealing_private_key.pem: { file: ../../.local/secrets/sealing_private_key.pem }
+  # New in this release. An older installation adds both, and nothing else, with:
+  #   node infrastructure/scripts/generate-install-secrets.mjs --add-evaluation-key
   evaluation_public_key: { file: ../../.local/secrets/evaluation_public_key }
   evaluation_signing_key.pem: { file: ../../.local/secrets/evaluation_signing_key.pem }

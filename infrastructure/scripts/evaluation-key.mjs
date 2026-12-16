@@ -5,6 +5,10 @@ import { generateKeyPairSync } from 'node:crypto';
 /** The key id compose.yaml gives agent-worker, and the one web reads from the public file. */
 export const WORKER_EVALUATION_KEY_ID = 'ensemus-worker';
 
+/** What fixes an installation made before this pair existed. Named wherever its absence is noticed. */
+export const ADD_EVALUATION_KEY_COMMAND =
+  'node infrastructure/scripts/generate-install-secrets.mjs --add-evaluation-key';
+
 export function evaluationKeyFiles() {
   const { publicKey, privateKey } = generateKeyPairSync('ed25519');
   return {

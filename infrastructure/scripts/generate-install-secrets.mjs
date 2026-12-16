@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { generateKeyPairSync, randomBytes } from 'node:crypto';
-import { chmodSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { evaluationKeyFiles } from './evaluation-key.mjs';
 
@@ -14,9 +14,9 @@ const dir = fileURLToPath(new URL('../../.local/secrets', import.meta.url));
 
 // Protect the host directory. Compose bind mounts keep the file mode, so nonroot
 // services need to read the files mounted in their own containers.
-function writeSecrets(files) {
+function writeSecrets(files, folder = dir) {
   for (const [name, value] of Object.entries(files)) {
-    const path = join(dir, name);
+    const path = join(folder, name);
     writeFileSync(path, value, { mode: 0o600, flag: 'wx' });
     chmodSync(path, 0o644);
   }
@@ -25,13 +25,22 @@ function writeSecrets(files) {
 // For an installation made before the agent worker signed its own checks. It adds that one key pair and
 // touches nothing else.
 if (process.argv.includes('--add-evaluation-key')) {
-  const files = evaluationKeyFiles();
-  if (!existsSync(dir) || Object.keys(files).some((name) => existsSync(join(dir, name)))) {
-    console.error('Nothing was changed. The secrets directory is missing or already has this key.');
+  // A site that keeps its secrets elsewhere, as a bundle install does, names that folder as it does for Compose.
+  const folder = process.env.ENSEMUS_SECRETS_DIR ? resolve(process.env.ENSEMUS_SECRETS_DIR) : dir;
+  if (!existsSync(folder)) {
+    console.error('There is no secrets directory here, so nothing was changed.');
     process.exit(1);
   }
-  writeSecrets(files);
-  console.log('The key for checking assistants was added to .local/secrets.');
+  const files = evaluationKeyFiles();
+  const present = Object.keys(files).filter((name) => existsSync(join(folder, name)));
+  if (present.length === Object.keys(files).length) {
+    console.log('The key for checking assistants is already there. Nothing was changed.');
+    process.exit(0);
+  }
+  // One half is no use without the other, so a half-made pair is made again.
+  for (const name of present) rmSync(join(folder, name));
+  writeSecrets(files, folder);
+  console.log('The key for checking assistants was added. Nothing else was changed.');
   process.exit(0);
 }
 
