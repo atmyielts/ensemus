@@ -1,6 +1,7 @@
 import { BrandIdentity, BrandMark } from '@/components/brand-identity';
 import { OrganizationSwitcher } from '@/components/organization-switcher';
-import { countUnread, listMyPendingApprovals } from '@ensemus/application';
+import { countUnread } from '@ensemus/application';
+import { countWaitingOnMe } from '@ensemus/application/decisions';
 import { getOrganization, hasOtherAccessibleOrganization } from '@ensemus/database';
 import { LogOutIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -39,7 +40,7 @@ export default async function OrganizationLayout({
   const [organization, unread, pending, hasOtherWorkspace, cookieStore] = await Promise.all([
     getOrganization(database, context),
     countUnread(database, context),
-    listMyPendingApprovals(database, context),
+    countWaitingOnMe(database, context),
     hasOtherAccessibleOrganization(database, actor.userId, organizationId),
     cookies(),
   ]);
@@ -49,7 +50,7 @@ export default async function OrganizationLayout({
     base,
     role: context.role,
     unread,
-    pending: pending.length,
+    pending,
   });
   const workspaceSwitcher = hasOtherWorkspace && <OrganizationSwitcher current={organizationId} />;
   const account = (

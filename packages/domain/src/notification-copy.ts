@@ -25,6 +25,9 @@ const TITLES: Readonly<Record<string, string>> = {
   'external_action.sent': 'Something you asked to send was sent',
   'knowledge.answer_ready': 'The answer to your question is ready',
   'knowledge.fact_disputed': 'Someone questioned a fact, and it needs checking',
+  'knowledge.fact_proposed': 'A company fact needs someone to check it',
+  'model_use.ready': 'A model passed its test and needs your approval before it is used',
+  'pack.review_requested': 'A department pack is waiting for you to decide what it may do',
   'publish_review.requested': 'A change is waiting for your review before it goes live',
   'publish_review.decided': 'Your change was reviewed',
   'process_run.finished': 'A process you started has finished',
@@ -92,6 +95,18 @@ export function notificationPath(base: string, targetRef: string): string {
         return withId('/knowledge/sources');
       case 'publish_review':
         return withId('/studio/reviews');
+      case 'pack_installation':
+        return withId('/packs/installations');
+      case 'model_use':
+        return `${base}/settings/models/workloads`;
+      case 'skill_version':
+        return withId('/skills/versions');
+      case 'federation_item':
+        return withId('/collaboration/received');
+      case 'federation_grant':
+        return ID.test(id) ? `${base}/collaboration#grant-${id.toLowerCase()}` : null;
+      case 'meeting':
+        return withId('/meetings');
       case 'process_run':
         return withId('/studio/runs');
       case 'invoice':

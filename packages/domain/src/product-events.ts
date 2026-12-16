@@ -44,5 +44,8 @@ export const SECURITY_POLICY_CHANGED = 'security_policy.changed';
 export const NOTIFY_PUBLISH_REVIEW_REQUESTED = 'publish_review.requested';
 export const NOTIFY_PUBLISH_REVIEW_DECIDED = 'publish_review.decided';
 export const NOTIFY_PROCESS_RUN_FINISHED = 'process_run.finished';
+/** Anyone who manages packs can settle what one asks for. */
+export const NOTIFY_PACK_REVIEW_REQUESTED = 'pack.review_requested';
+export const packInstallationTargetRef = (id: string) => `pack_installation:${id}`;
 export const publishReviewTargetRef = (id: string) => `publish_review:${id}`;
 export const processRunTargetRef = (id: string) => `process_run:${id}`;

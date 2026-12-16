@@ -33,6 +33,7 @@ import {
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { AppError, foreignReference } from '../errors';
 import { idSchema } from '../ids';
+import { settleDecisionNotices } from '../decision-notices';
 import { auditAction, notify } from '../work';
 import { emit } from '../events';
 
@@ -116,6 +117,8 @@ async function customerRecord(
       classification: 'internal',
       payload: { request_id: row.id },
     });
+  // Settled for everyone who was asked, before they are told how.
+  await settleDecisionNotices(tx, breakGlassTargetRef(row.id), [NOTIFY_BREAK_GLASS]);
   const owners = await tx
     .select({ id: memberships.id })
     .from(memberships)

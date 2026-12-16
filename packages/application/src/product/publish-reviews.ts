@@ -44,6 +44,7 @@ import { and, desc, eq, sql } from 'drizzle-orm';
 import { AppError, pgCode } from '../errors';
 import { emit } from '../events';
 import { canonicalId } from '../ids';
+import { peopleWhoCan, settleDecisionNotices } from '../decision-notices';
 import { auditAction, notify } from '../work';
 import type { ProductPorts } from './ports';
 import { assertRecentMfa, type SessionProof } from './privileged';
@@ -294,7 +295,13 @@ export async function requestPublishReview(
       await notify(
         tx,
         actor,
-        [reviewer],
+        // With nobody named, anyone who may review can take it, so each of them hears. A restricted
+        // workflow is its owner's alone, and nobody else is told that it exists.
+        reviewer
+          ? [reviewer]
+          : 'classification' in current.row && current.row.classification === 'restricted'
+            ? [current.row.ownerMembershipId]
+            : await peopleWhoCan(tx, (role) => canProduct(role, 'studio.review')),
         NOTIFY_PUBLISH_REVIEW_REQUESTED,
         publishReviewTargetRef(row.id),
       );
@@ -415,6 +422,7 @@ export async function cancelPublishReview(
         .update(table)
         .set({ status: 'editing', version: draft.version + 1, updatedAt: new Date() })
         .where(eq(table.id, draft.id));
+    await settleDecisionNotices(tx, publishReviewTargetRef(id), [NOTIFY_PUBLISH_REVIEW_REQUESTED]);
     await auditAction(tx, actor, 'publish_review.cancelled', `publish_review:${id}`, 'CANCELLED');
     return view(saved);
   });
@@ -523,6 +531,9 @@ export async function decidePublishReview(
         .set({ status: 'editing', version: current.row.version + 1, updatedAt: new Date() })
         .where(eq(table.id, current.row.id));
     }
+    await settleDecisionNotices(tx, publishReviewTargetRef(review.id), [
+      NOTIFY_PUBLISH_REVIEW_REQUESTED,
+    ]);
     await notify(
       tx,
       actor,
