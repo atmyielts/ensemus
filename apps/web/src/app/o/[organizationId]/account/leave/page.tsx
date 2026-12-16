@@ -98,18 +98,16 @@ export default async function LeavePage({
             <details>
               <summary>Recorded erasure report</summary>
               <p>
-                {offboarding.report.rowsRemoved} rows removed across{' '}
-                {offboarding.report.erasedTables} verified empty tables.{' '}
-                {offboarding.report.blobsRemoved} stored objects removed.
+                {offboarding.report.rowsRemoved} records and {offboarding.report.blobsRemoved} files
+                were erased. {offboarding.report.erasedTables} kinds of record were checked and are
+                now empty.
               </p>
               {offboarding.report.leftOver.length > 0 && (
-                <ul>
-                  {offboarding.report.leftOver.map((item) => (
-                    <li key={item.tableRef}>
-                      {item.tableRef}: {item.rows} remaining ({item.reasonCode})
-                    </li>
-                  ))}
-                </ul>
+                <p>
+                  {offboarding.report.leftOver.reduce((total, item) => total + item.rows, 0)}{' '}
+                  records are still here. Whoever runs Ensemus for you can see which, and has to
+                  finish removing them.
+                </p>
               )}
               <p className="muted">
                 Billing records, audit, deletion evidence, account identities and backups retained

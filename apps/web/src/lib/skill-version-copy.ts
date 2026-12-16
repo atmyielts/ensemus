@@ -5,7 +5,7 @@ const VERIFICATION_ERRORS: Readonly<Record<string, string>> = {
   SIGNER_REVOKED: 'The publisher key was revoked.',
   VERSION_TAKEN: 'That version number is already in use.',
   TESTS_FAILED: 'The bundle did not pass its fixture checks.',
-  SANDBOX_UNAVAILABLE: 'This deployment cannot run the bundle’s code tests.',
+  SANDBOX_UNAVAILABLE: 'The bundle’s code tests cannot be run here.',
 };
 
 export function verificationError(code: string) {

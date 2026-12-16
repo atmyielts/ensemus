@@ -22,6 +22,7 @@ import {
   formatDateTime,
   PageHead,
 } from '@/components/ui';
+import { sharingReason } from '@/lib/reason-words';
 import { simulateKnowledgeEgressAction } from '@/server/knowledge-actions';
 import { getKnowledgeReadPorts } from '@/server/knowledge-ports';
 import { requireTenant } from '@/server/tenant';
@@ -82,7 +83,7 @@ export default async function EgressPage({
               }
               download="model-sharing-decisions.json"
             >
-              Download these decisions as JSON
+              Download these decisions
             </a>
           </div>
           {!page.items.length ? (
@@ -125,13 +126,7 @@ export default async function EgressPage({
                       <TableCell>{row.destinationHost ?? 'No destination selected'}</TableCell>
                       <TableCell>
                         {row.decision === 'allow' ? 'Allowed' : 'Refused'}
-                        <details>
-                          <summary>Technical details</summary>
-                          <p>
-                            {row.reasonCode} · Policy {row.policyVersion}
-                          </p>
-                          {row.requestSha256 && <p>Request digest: {row.requestSha256}</p>}
-                        </details>
+                        <p className="muted">{sharingReason(row.reasonCode)}</p>
                       </TableCell>
                     </TableRow>
                   ))}

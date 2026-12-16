@@ -75,12 +75,6 @@ export default async function AnswerPage({
                   : 'The answer could not be finished. Check that the documents are still available, then ask again.'}
             </p>
           )}
-          {answer.refusalCode && (
-            <details>
-              <summary>Technical details</summary>
-              <p className="technical-reference">{answer.refusalCode}</p>
-            </details>
-          )}
         </div>
         <aside className="card">
           <dl className="details">

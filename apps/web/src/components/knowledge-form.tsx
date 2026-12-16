@@ -18,6 +18,7 @@ import Link from 'next/link';
 import { useActionState, useEffect, useId, useRef } from 'react';
 import { KNOWLEDGE_FILE_ACCEPT } from '@/lib/knowledge-files';
 import type { KnowledgeField, KnowledgeFormState } from '@/lib/knowledge-form-state';
+import { sharingReason } from '@/lib/reason-words';
 import { DescribedChoices, type DescribedChoice } from './knowledge-view';
 import { SubmitButton } from './submit-button';
 import { ClassificationBadge, Empty, ErrorNotice } from './ui';
@@ -208,8 +209,8 @@ export function KnowledgeForm({
           </h2>
           {state.coverage !== 'complete' && (
             <p className="notice">
-              This deployment has not connected the complete agent policy reader. These results
-              cover knowledge only and refuse every transmission until the real policy is available.
+              These results cover company knowledge only. Everything else is shown as not permitted,
+              because the rules for assistants cannot be compared here yet.
             </p>
           )}
           {!state.simulation.length ? (
@@ -240,7 +241,7 @@ export function KnowledgeForm({
                       <TableCell>
                         {row.wouldTransmit ? 'Compatible with this proposal' : 'Not permitted'}
                       </TableCell>
-                      <TableCell>{row.reasonCode}</TableCell>
+                      <TableCell>{sharingReason(row.reasonCode)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

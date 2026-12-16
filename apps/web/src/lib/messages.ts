@@ -164,7 +164,10 @@ const MESSAGE_FOR = new Map<string, string>([
     'CONNECTION_NOT_ACTIVE',
     'This connection is not working right now. Reconnect it, then try again.',
   ],
-  ['CONNECTOR_NOT_AVAILABLE', 'This connector is not available on this deployment.'],
+  [
+    'CONNECTOR_NOT_AVAILABLE',
+    'That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on.',
+  ],
   [
     'RESTRICTED_NOT_ALLOWED',
     'Restricted work cannot be sent to outside services, so nothing was sent.',
@@ -325,7 +328,7 @@ const MESSAGE_FOR = new Map<string, string>([
   ],
   [
     'OAUTH_CLIENT_NOT_CONFIGURED',
-    'The app chosen to connect through is not set up on this deployment, so nothing was connected. Start again with your own app’s details, or ask whoever runs Ensemus to set up its app.',
+    'The app chosen to connect through is not set up here, so nothing was connected. Start again with your own app’s details, or ask whoever runs Ensemus for you to set up its app.',
   ],
   ['OAUTH_CAPABILITY_UNAVAILABLE', 'That kind of access cannot be connected yet.'],
   [
@@ -336,7 +339,10 @@ const MESSAGE_FOR = new Map<string, string>([
     'DIRECTORY_TEAM_READ_ONLY',
     'This team comes from your directory, so it changes only there. Change the group at the provider.',
   ],
-  ['RESTRICTED_NOT_ALLOWED', 'Restricted work cannot be sent outside this deployment.'],
+  [
+    'RESTRICTED_NOT_ALLOWED',
+    'Restricted work cannot be sent outside Ensemus, so nothing was sent.',
+  ],
   [
     'RECORD_VERSION_REQUIRED',
     'The source did not provide a record version, so changes cannot be safely proposed here. Make the change in the source system.',
@@ -351,7 +357,10 @@ const MESSAGE_FOR = new Map<string, string>([
   ['MEETING_PURGED', 'This meeting was removed when someone withdrew their consent.'],
   ['MEETING_PARTICIPANTS_FROZEN', 'Notes exist, so who was there can no longer change.'],
   ['PROPOSAL_ALREADY_DECIDED', 'Someone has already decided this.'],
-  ['FEATURE_NOT_ENABLED', 'This is not switched on for this deployment.'],
+  [
+    'FEATURE_NOT_ENABLED',
+    'This is not turned on here. Whoever runs Ensemus for you can turn it on.',
+  ],
   ['SKILL_NAME_TAKEN', 'A skill with that name already exists here. Choose another.'],
   ['SKILL_SIGNER_KEY_INVALID', 'That is not a valid Ed25519 public key.'],
   [
@@ -409,9 +418,15 @@ const MESSAGE_FOR = new Map<string, string>([
     'This is more sensitive than this arrangement allows, so it was not sent.',
   ],
   ['FEDERATION_ITEM_NOT_WITHDRAWABLE', 'This can no longer be withdrawn.'],
-  ['RESIDENCY_REGION_NOT_OFFERED', 'This deployment does not run in that region.'],
+  [
+    'RESIDENCY_REGION_NOT_OFFERED',
+    'Ensemus does not run in that region here, so it was not saved.',
+  ],
   ['RESIDENCY_DENIED', 'Your organization requires its data to stay in a region this would leave.'],
-  ['TENANCY_SINGLE_ORGANIZATION', 'This deployment is dedicated to one organization.'],
+  [
+    'TENANCY_SINGLE_ORGANIZATION',
+    'This Ensemus is set aside for one organization, so another cannot be added.',
+  ],
   ['TIME_INVALID', 'That is not a date and time. Check it and try again.'],
   ['TIME_ZONE_MISSING', 'Choose the time zone that time is in, then try again.'],
   [

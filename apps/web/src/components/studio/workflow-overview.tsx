@@ -26,18 +26,6 @@ export function WorkflowIssues({
           </li>
         ))}
       </ul>
-      <details>
-        <summary>Technical details</summary>
-        <ul>
-          {issues.map((issue, index) => (
-            <li key={index}>
-              <code>
-                {issue.nodeId ?? 'workflow'}: {issue.code}
-              </code>
-            </li>
-          ))}
-        </ul>
-      </details>
     </>
   ) : (
     <p>The steps and their links pass every check. Rehearse it next, then ask for a review.</p>

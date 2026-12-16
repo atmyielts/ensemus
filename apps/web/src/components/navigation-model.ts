@@ -88,8 +88,8 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
   },
   {
     path: 'deployment',
-    label: 'Deployment posture',
-    description: 'Review isolation checks and declared data regions.',
+    label: 'Where your data is kept',
+    description: 'See which regions handle your data, and how it is kept apart from others.',
     icon: 'safety',
     any: ['tenancy.view'],
   },

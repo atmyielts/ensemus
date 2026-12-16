@@ -41,15 +41,15 @@ export function ResidencyRequirements({
   return (
     <Card asChild>
       <section className="card min-w-0" aria-labelledby="residency-requirements">
-        <h2 id="residency-requirements">Residency requirements</h2>
+        <h2 id="residency-requirements">Where your data must stay</h2>
         <ErrorNotice code={error} />
         {saved && !error && (
           <p className="notice good" role="status">
-            Residency requirements saved.
+            Your choice is saved.
           </p>
         )}
         {requirements.length ? (
-          <ul className="list" aria-label="Saved residency requirements">
+          <ul className="list" aria-label="Where your data must stay">
             {requirements.map((requirement) => (
               <li key={requirement.scope} className="flex-wrap">
                 <div className="min-w-0">
@@ -73,7 +73,7 @@ export function ResidencyRequirements({
                     }
                     summary="Remove"
                     summaryLabel={`Remove the ${SCOPE_LABELS[requirement.scope].toLowerCase()} requirement`}
-                    consequence="This removes the region restriction for this scope. Any requirement for all data still applies."
+                    consequence="This information may then be handled in other regions. A requirement for all data still applies."
                     confirmLabel="Remove requirement"
                   />
                 )}
@@ -81,7 +81,7 @@ export function ResidencyRequirements({
             ))}
           </ul>
         ) : (
-          <p className="muted">This organization has no saved residency requirements.</p>
+          <p className="muted">Your company has not said where its data must stay.</p>
         )}
         {owner && !ready && (homeRegion || requirements.length > 0) && (
           <Button asChild variant="outline">
@@ -99,7 +99,7 @@ export function ResidencyRequirements({
               <span className="wrap-anywhere font-medium text-foreground">{homeRegion}</span>
             </p>
             <Label>
-              Data scope
+              Which information
               <NativeSelect name="selection" required>
                 {RESIDENCY_SCOPES.map((scope) => (
                   <option

@@ -92,7 +92,7 @@ export function LicenseSummary({ status }: { status: LicenseStatusView }) {
 
       <Card asChild>
         <section className="card" aria-labelledby="license-release">
-          <h2 id="license-release">This deployment</h2>
+          <h2 id="license-release">The version you are running</h2>
           {runningRelease ? (
             <dl>
               <dt>Running release</dt>
@@ -108,8 +108,8 @@ export function LicenseSummary({ status }: { status: LicenseStatusView }) {
             </dl>
           ) : (
             <p className="muted">
-              This deployment has no signed bundle manifest it can verify, so the release it runs is
-              not shown here.
+              The version running here could not be confirmed from a signed release, so it is not
+              shown. The software keeps running.
             </p>
           )}
         </section>
@@ -130,9 +130,9 @@ export function LicenseSummary({ status }: { status: LicenseStatusView }) {
               </dd>
               <dt>Organizations</dt>
               <dd>{shown(license.footprint.organizations)}</dd>
-              <dt>Production deployments</dt>
+              <dt>Live installations</dt>
               <dd>{shown(license.footprint.production_deployments)}</dd>
-              <dt>Other deployments</dt>
+              <dt>Test and other installations</dt>
               <dd>{shown(license.footprint.nonproduction_deployments)}</dd>
               {updateRightWords(license.updateRights).map(([label, value]) => (
                 <div key={label} className="contents">

@@ -5,6 +5,7 @@ import { createPulseMetadataReaders } from '@ensemus/application/pulse-metadata'
 import { notFound } from 'next/navigation';
 import { BackLink, Empty, PageHead, formatDateTime } from '@/components/ui';
 import { PulseSignalRow } from '@/components/pulse/view';
+import { pulseReason } from '@/lib/reason-words';
 import { requireTenant } from '@/server/tenant';
 export const metadata = { title: 'Pulse source evidence | Ensemus' };
 export default async function PulseEvidencePage({
@@ -53,20 +54,17 @@ export default async function PulseEvidencePage({
             </div>
           </Card>
         </section>
-        <details className="card">
-          <summary>Technical details</summary>
-          <dl className="facts gap-above">
+        <section aria-labelledby="reason-heading">
+          <h2 id="reason-heading">Why it is pointed out</h2>
+          <ul className="list">
             {signal.evidence.map((item) => (
-              <div key={`${item.kind}:${item.id}`}>
-                <dt>{item.kind.replaceAll('_', ' ')}</dt>
-                <dd>
-                  <span className="technical-reference">{item.id}</span> · {item.reasonCode} ·{' '}
-                  {formatDateTime(item.observedAt)}
-                </dd>
-              </div>
+              <li key={`${item.kind}:${item.id}`}>
+                <span>{pulseReason(item.reasonCode)}</span>
+                <span className="muted">{formatDateTime(item.observedAt)}</span>
+              </li>
             ))}
-          </dl>
-        </details>
+          </ul>
+        </section>
       </div>
     </>
   );

@@ -16,10 +16,12 @@ test('an owner reads the deployment posture through Administration and the API; 
   const api = `/api/v1/organizations/${organization}/tenancy/posture`;
   const page = await open(owner, { width: 375, colorScheme: 'dark' });
   await page.goto(`${base}/settings`);
-  await page.getByRole('link', { name: /^Deployment posture/ }).click();
-  await expect(page.getByRole('heading', { name: 'Deployment posture', level: 1 })).toBeVisible();
+  await page.getByRole('link', { name: /^Where your data is kept/ }).click();
   await expect(
-    page.getByRole('list', { name: 'Isolation check results' }).getByRole('listitem'),
+    page.getByRole('heading', { name: 'Where your data is kept', level: 1 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('list', { name: 'What is kept apart' }).getByRole('listitem'),
   ).toHaveCount(9);
   await expect(
     page.getByRole('list', { name: 'Data handling regions' }).getByRole('listitem'),
@@ -48,15 +50,15 @@ test('an owner reads the deployment posture through Administration and the API; 
   const nativeOwnerPage = await open(owner, { javaScriptEnabled: false, width: 320 });
   await nativeOwnerPage.goto(`${base}/deployment`);
   await expect(
-    nativeOwnerPage.getByRole('heading', { name: 'Deployment posture', level: 1 }),
+    nativeOwnerPage.getByRole('heading', { name: 'Where your data is kept', level: 1 }),
   ).toBeVisible();
   expect(await sidewaysOverflow(nativeOwnerPage)).toBeLessThanOrEqual(1);
   const memberPage = await open(member, { javaScriptEnabled: false });
   await memberPage.goto(`${base}/settings`);
-  await expect(memberPage.getByRole('link', { name: /^Deployment posture/ })).toHaveCount(0);
+  await expect(memberPage.getByRole('link', { name: /^Where your data is kept/ })).toHaveCount(0);
   await memberPage.goto(`${base}/deployment`);
   await expect(
-    memberPage.getByRole('heading', { name: 'Deployment posture', level: 1 }),
+    memberPage.getByRole('heading', { name: 'Where your data is kept', level: 1 }),
   ).toHaveCount(0);
   expect((await memberPage.request.get(api)).status()).toBe(404);
   const outsiderPage = await open(outsider);
@@ -102,16 +104,14 @@ test('owners can remove a saved requirement on a phone without scripts; members 
     ).toEqual([]);
 
     await page.goto(path);
-    const settings = page.getByRole('region', { name: 'Residency requirements' });
-    await expect(
-      settings.getByRole('list', { name: 'Saved residency requirements' }),
-    ).toContainText(home);
+    const settings = page.getByRole('region', { name: 'Where your data must stay' });
+    await expect(settings.getByRole('list', { name: 'Where your data must stay' })).toContainText(
+      home,
+    );
     await settings.getByLabel('Remove the confidential requirement', { exact: true }).click();
     await settings.getByRole('checkbox').check();
     await settings.getByRole('button', { name: 'Remove requirement', exact: true }).click();
-    await expect(
-      settings.getByText('Residency requirements saved.', { exact: true }),
-    ).toBeVisible();
+    await expect(settings.getByText('Your choice is saved.', { exact: true })).toBeVisible();
     expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(1);
     expect(await (await page.request.get(api)).json()).toEqual({ items: [] });
   } finally {

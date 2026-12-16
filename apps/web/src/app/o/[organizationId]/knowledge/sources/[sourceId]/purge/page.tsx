@@ -3,6 +3,7 @@ import { ResourceRefresh } from '@/components/resource-refresh';
 import { getPurgeStatus } from '@ensemus/application/knowledge/purge';
 import Link from 'next/link';
 import { PageHead, StatusBadge, BackLink, formatDateTime } from '@/components/ui';
+import { removalReason } from '@/lib/reason-words';
 import { requireTenant } from '@/server/tenant';
 import { knowledgeOrNotFound as orNotFound } from '@/server/knowledge-page';
 export const metadata = { title: 'Source removal | Ensemus' };
@@ -97,12 +98,7 @@ export default async function PurgePage({
           </dl>
         </section>
       </Card>
-      {job.lastErrorCode && (
-        <details>
-          <summary>Technical details</summary>
-          <p className="technical-reference">{job.lastErrorCode}</p>
-        </details>
-      )}
+      {job.lastErrorCode && <p className="notice warn">{removalReason(job.lastErrorCode)}</p>}
       <p>
         <Link
           className="button secondary"

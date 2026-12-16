@@ -186,7 +186,7 @@ export default async function SkillVersionPage({
               href={`${root}/skills/versions/${version.id}`}
               operation="submit"
               targetId={version.id}
-              confirmation="Other organizations on this deployment will be able to see this package if it is listed."
+              confirmation="Other organizations using this Ensemus will be able to see this package if it is listed."
               label="Submit for review"
               working="Submitting for review"
             />

@@ -100,7 +100,7 @@ export default async function InvoicePage({
             {invoice.lines.map((line) => (
               <TableRow key={line.lineNo}>
                 <TableHead scope="row">
-                  {kinds[line.kind] ?? line.kind}
+                  {kinds[line.kind] ?? 'Other charge'}
                   {line.meter && <p className="muted">{line.meter}</p>}
                 </TableHead>
                 <TableCell>

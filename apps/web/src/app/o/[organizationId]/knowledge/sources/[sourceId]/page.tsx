@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { KnowledgeForm } from '@/components/knowledge-form';
 import { SourceLink, sourceLevelChoices } from '@/components/knowledge-view';
 import { KNOWLEDGE_FILE_HELP } from '@/lib/knowledge-files';
+import { documentReason } from '@/lib/reason-words';
 import { sourceSharingChoices } from '@/lib/knowledge-source-view';
 import {
   PageHead,
@@ -144,10 +145,10 @@ export default async function SourcePage({
                     <SourceLink url={source.sourceUrl} />
                   </div>
                   {source.rejectCode && (
-                    <details className="gap-above">
-                      <summary>Technical details</summary>
-                      <p className="technical-reference">{source.rejectCode}</p>
-                    </details>
+                    <p className="notice warn gap-above">
+                      This document could not be made searchable.{' '}
+                      {documentReason(source.rejectCode)}
+                    </p>
                   )}
                 </section>
               </Card>
@@ -189,10 +190,9 @@ export default async function SourcePage({
                         </p>
                       )}
                     {source.latestVersion.rejectCode && (
-                      <details>
-                        <summary>Technical details about the latest version</summary>
-                        <p className="technical-reference">{source.latestVersion.rejectCode}</p>
-                      </details>
+                      <p className="notice warn">
+                        About the latest version: {documentReason(source.latestVersion.rejectCode)}
+                      </p>
                     )}
                     {['received', 'parsing'].includes(source.latestVersion.state) ? (
                       <p>
