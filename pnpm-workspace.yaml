@@ -18,3 +18,6 @@ ignoredOptionalDependencies:
 # the version drizzle-kit itself already uses, so no second esbuild comes in (ADR-037 D8).
 overrides:
   '@esbuild-kit/core-utils>esbuild': 0.25.12
+  # Build tools only (shadcn's CSS, and what starts a process from them). GHSA-ghv9-86vm-4v8m,
+  # GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f are fixed from 7.1.1, inside the same major version.
+  'cross-spawn@7': 7.1.2

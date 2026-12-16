@@ -567,7 +567,9 @@ describe('the whole path', () => {
       expect(message?.raw).toContain(email.subject);
       expect(message?.raw).toContain(email.text_body);
       expect(message?.raw).toContain(`Message-ID: <${action.id}@${MESSAGE_ID_DOMAIN}>`);
-      expect(message?.raw.toLowerCase()).not.toContain('bcc');
+      // The header and the address, not the letters: a random Message-ID is hex and can contain "bcc".
+      expect(message?.raw).not.toMatch(/^bcc:/im);
+      expect(message?.raw.toLowerCase()).not.toContain('bcc@example.invalid');
 
       // The receipts read the real rows that left.
       const detail = await getExternalActionDetail(app.db, tenant.owner, action.id);
