@@ -531,9 +531,14 @@ export default async function WorkDetailPage({
             {status === 'awaiting_approval' &&
               (openReview ? (
                 <p>
-                  {nameOf.get(openReview.approverMembershipId) ?? 'The reviewer'} has until{' '}
-                  {formatDateTime(openReview.expiresAt)} to decide. Approving lets it carry on. If
-                  they deny it, or nobody decides in time, it stops for good.
+                  <PersonLink
+                    base={base}
+                    membershipId={openReview.approverMembershipId}
+                    name={nameOf.get(openReview.approverMembershipId)}
+                    fallback="The reviewer"
+                  />{' '}
+                  has until {formatDateTime(openReview.expiresAt)} to decide. Approving lets it
+                  carry on. If they deny it, or nobody decides in time, it stops for good.
                 </p>
               ) : (
                 <p>

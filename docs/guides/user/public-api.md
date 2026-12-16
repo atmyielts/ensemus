@@ -5,7 +5,7 @@ area: work
 tickets: [API-12]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [docs/specifications/openapi.yaml, apps/web/src/server/api.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/dependencies/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/events/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/decisions/route.ts, packages/application/src/errors.ts, packages/application/src/idempotency.ts, packages/application/src/work.ts, packages/application/src/approvals.ts, tests/stack/api.test.ts]
+sources: [docs/specifications/openapi.yaml, apps/web/src/server/api.ts, apps/web/src/server/relationship-api.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/dependencies/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/events/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/decisions/route.ts, packages/application/src/errors.ts, packages/application/src/idempotency.ts, packages/application/src/work.ts, packages/application/src/approvals.ts, tests/stack/api.test.ts]
 tests: []
 ---
 
@@ -13,7 +13,7 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-The API reads and changes work and approvals with the same rules as the pages. Every path below starts with `/api/v1`, on your deployment's own address. The examples use `https://localhost:8443` in its place.
+The API reads and changes work, approvals, clients, projects, people and teams with the same rules as the pages. Every path below starts with `/api/v1`, on your deployment's own address. The examples use `https://localhost:8443` in its place.
 
 | What | Method and path |
 |---|---|
@@ -26,6 +26,13 @@ The API reads and changes work and approvals with the same rules as the pages. E
 | List approvals waiting for you | `GET /organizations/{organization_id}/approvals` |
 | Read one approval | `GET /organizations/{organization_id}/approvals/{approval_id}` |
 | Decide one | `POST /organizations/{organization_id}/approvals/{approval_id}/decisions` |
+| List clients or projects | `GET /organizations/{organization_id}/clients` or `.../projects` |
+| Read a client or a project | `GET /organizations/{organization_id}/clients/{client_id}` or `.../projects/{project_id}` |
+| Rename, hand over, move or archive one | `PATCH /organizations/{organization_id}/clients/{client_id}` or `.../projects/{project_id}` |
+| See who a change would let in or shut out | `GET /organizations/{organization_id}/clients/{client_id}/access-change` or `.../projects/{project_id}/access-change` |
+| Read someone's responsibilities | `GET /organizations/{organization_id}/members/{membership_id}` |
+| Set who someone reports to | `PUT /organizations/{organization_id}/members/{membership_id}/manager` |
+| Read, rename or delete a team | `GET /organizations/{organization_id}/teams/{team_id}`, also `PATCH` and `DELETE` |
 
 ## How you sign in
 
@@ -108,7 +115,7 @@ Connections close after about 15 minutes, and a browser's `EventSource` reconnec
 ## What it will not do
 
 - It has no way to change a status, stop work or reopen it, attach or delete files, or remove a dependency. Use the work's page.
-- It has no way to set a work's sensitivity or a plan, or to manage people, teams, clients, projects or the inbox.
+- It has no way to set a work's sensitivity or a plan, to create clients, projects or teams, to invite people or change their access, or to manage the inbox.
 - Anything not in the table at the top of this page is not available through this API.
 
 ## When it refuses

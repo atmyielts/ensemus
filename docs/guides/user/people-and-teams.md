@@ -5,7 +5,7 @@ area: start
 tickets: [UX-15, CONNECT-08]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/people/page.tsx, apps/web/src/components/confirm-form.tsx, apps/web/src/server/work-actions.ts, apps/web/src/lib/messages.ts, packages/application/src/people.ts, packages/application/src/work.ts, packages/domain/src/policy.ts, tests/stack/product-flows.test.ts]
+sources: [apps/web/src/app/o/[organizationId]/people/page.tsx, apps/web/src/app/o/[organizationId]/people/[membershipId]/page.tsx, apps/web/src/app/o/[organizationId]/people/teams/[teamId]/page.tsx, packages/application/src/person-pages.ts, packages/application/src/team-pages.ts, apps/web/src/components/confirm-form.tsx, apps/web/src/server/work-actions.ts, apps/web/src/lib/messages.ts, packages/application/src/people.ts, packages/application/src/work.ts, packages/domain/src/policy.ts, tests/stack/product-flows.test.ts]
 tests: []
 ---
 
@@ -26,11 +26,22 @@ tests: []
 | Change access and disable people | No | Not owners | Yes |
 | Make someone an owner | No | No | Yes |
 | Manage teams | No | Yes | Yes |
+| Choose who someone reports to | No | Not for owners | Yes |
 | Choose a new owner for restricted work nobody can reach | No | No | Yes |
 
 ## Members
 
 Each member shows their name, **Active** or **Disabled**, and their access. If you cannot manage them, you see their access as text. An admin looking at an owner sees **and only an owner can change this**. An organization with one owner shows **the only owner**, and that owner cannot be changed or disabled until there is another.
+
+### Open someone's page
+
+Select a person's name, here or wherever it appears as an owner. Their page shows their access, the teams you share with them, what they are responsible for, and what is waiting on them. It holds only work and clients you can see yourself.
+
+### Choose someone's manager
+
+Owners and admins choose under **Reports to** on that person's page, and press **Save manager**. Each person has one manager or none. Two people cannot report to each other, directly or through others.
+
+A workflow can ask for the approval of the manager of whoever started it. If that person has no manager, or the manager has left, the step waits and says so until one is chosen. Being a manager gives no access to anything.
 
 ### Change someone's access
 
@@ -64,12 +75,14 @@ Owners and admins can create and arrange teams.
 - To take someone off, press **Remove** next to their name.
 - To move a team, use **Move** and the team's name, choose a team or **No parent team**, and press **Move**.
 
+- To rename a team, select its name, open **Rename**, and press **Save name**.
+- To delete one, select its name. **Delete this team** lists what happens: the people on it stay, teams inside it move up, and documents shared with it stop being shared with it. Press **Delete**, tick the box, and press **Delete team**. This cannot be undone.
+
 Everyone sees which teams there are, how they nest, and how many people each has. Who is on a team is shown only to the people on it, and to owners and admins.
 
 ## What it will not do
 
 - **A team gives no access to work.** Access comes from a work's sensitivity, and from being its owner or on it. See [Work Units](work-units.md).
-- It has no way to rename or delete a team. Members can be removed from it.
 - You are not offered **Disable** next to your own name.
 - An organization always keeps at least one active owner.
 
@@ -80,6 +93,8 @@ Everyone sees which teams there are, how they nest, and how many people each has
 | An organization must keep at least one owner. | This would leave no active owner | Make someone else an owner first |
 | You do not have permission to do that. | Your role cannot do this. An admin cannot change an owner, for example | Ask an owner |
 | A team cannot sit inside itself or inside one of its own teams. Choose a different parent. | This would make a loop of teams | Choose a different parent |
+| Someone cannot report to themselves, or to anyone who reports to them. | This would make a loop | Choose a different manager |
+| This team comes from your directory, so it changes only there. | It mirrors a Google or Microsoft group | Change the group at the provider |
 | Please check the details and try again. | The box was not ticked, the name is empty or too long, or the person is disabled or is not in this organization | Check the form, and try again |
 | Not found, or you do not have access. | That person or team no longer exists here, or is not in this organization | Reload the page |
 

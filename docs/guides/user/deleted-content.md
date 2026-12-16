@@ -51,7 +51,7 @@ When Ensemus finds the restored organization is behind that record, you see **Th
 ## What it will not do
 
 - It has no undo, and no recycle bin.
-- It has no way to delete a piece of work, a client, a project, a team or a person. Work can be stopped, and people can be disabled. See [Work Units](work-units.md) and [People and teams](people-and-teams.md).
+- It has no way to delete a piece of work, a client, a project or a person. Work can be stopped, clients and projects can be archived, and people can be disabled. A team can be deleted. See [Work Units](work-units.md), [Clients and projects](clients-and-projects.md) and [People and teams](people-and-teams.md).
 - This page does not say how long a backup copy lasts. Your operator or your agreement decides that. See [Retention](retention.md).
 
 ## When it refuses
