@@ -16055,6 +16055,8 @@ components:
                 type: string
                 enum:
                   - responsibility_statement
+                  - data_region
+                  - data_retention
                   - invite_team
                   - company_structure
                   - first_knowledge_source

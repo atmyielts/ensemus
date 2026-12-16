@@ -1,6 +1,6 @@
 import { type AppDatabase, type TenantContext, type Tx } from '@ensemus/database';
 import { onboardingCompletions, onboardingSteps } from '@ensemus/database/product';
-import { type OnboardingStepKey } from '@ensemus/domain/onboarding';
+import { isSkippableStep, type OnboardingStepKey } from '@ensemus/domain/onboarding';
 import { ONBOARDING_FINISHED } from '@ensemus/domain/product-events';
 import { BUNDLED_WORKFLOWS } from '@ensemus/packs/bundled';
 import { sql } from 'drizzle-orm';
@@ -69,8 +69,7 @@ export async function decideOnboardingStep(
 ): Promise<CompanyOnboardingView> {
   const valid =
     (input.step === 'responsibility_statement' && input.decision === 'acknowledged') ||
-    ((input.step === 'first_knowledge_source' || input.step === 'model_provider') &&
-      input.decision === 'skipped');
+    (isSkippableStep(input.step) && input.decision === 'skipped');
   if (!valid) throw new AppError('INVALID_INPUT');
   const optional = await optionalSetup(database, context, ports);
   return companyTx(database, context, async (tx) => {

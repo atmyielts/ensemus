@@ -1415,6 +1415,13 @@
       "when": 1794201807674,
       "tag": "0794_federation_withdrawal_authority",
       "breakpoints": true
+    },
+    {
+      "idx": 202,
+      "version": "7",
+      "when": 1794201807675,
+      "tag": "0830_onboarding_data_choices",
+      "breakpoints": true
     }
   ]
 }

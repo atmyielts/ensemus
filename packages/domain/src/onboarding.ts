@@ -3,6 +3,8 @@
 
 export const ONBOARDING_STEPS = [
   'responsibility_statement',
+  'data_region',
+  'data_retention',
   'invite_team',
   'company_structure',
   'first_knowledge_source',
@@ -13,9 +15,23 @@ export const ONBOARDING_STEPS = [
 ] as const;
 export type OnboardingStepKey = (typeof ONBOARDING_STEPS)[number];
 
+/** Steps a person may leave for later. They never hold up the rest, and a later record replaces the skip. */
+export const SKIPPABLE_STEPS = [
+  'data_region',
+  'data_retention',
+  'first_knowledge_source',
+  'model_provider',
+] as const satisfies readonly OnboardingStepKey[];
+export type SkippableStep = (typeof SKIPPABLE_STEPS)[number];
+export const isSkippableStep = (key: string): key is SkippableStep =>
+  (SKIPPABLE_STEPS as readonly string[]).includes(key);
+
 /** What is true right now, read from the records themselves. */
 export type OnboardingFacts = {
   responsibilityAcknowledged: boolean;
+  /** Null while this installation has no confirmed home region, so none can be required. */
+  residencyRequirements: number | null;
+  retentionRules: number;
   activeMembers: number;
   pendingInvitations: number;
   teams: number;
@@ -42,9 +58,10 @@ export type OnboardingStatus = {
 /** Pure. The model provider is optional: incomplete provider setup never blocks the core. */
 export function onboardingStatus(facts: OnboardingFacts): OnboardingStatus {
   const positive = (n: number) => Number.isSafeInteger(n) && n > 0;
-  const optional = new Set<OnboardingStepKey>(['first_knowledge_source', 'model_provider']);
   const done: Record<OnboardingStepKey, boolean> = {
     responsibility_statement: facts.responsibilityAcknowledged === true,
+    data_region: facts.residencyRequirements !== null && positive(facts.residencyRequirements),
+    data_retention: positive(facts.retentionRules),
     invite_team:
       (Number.isSafeInteger(facts.activeMembers) && facts.activeMembers > 1) ||
       positive(facts.pendingInvitations),
@@ -57,13 +74,14 @@ export function onboardingStatus(facts: OnboardingFacts): OnboardingStatus {
   };
   const steps = ONBOARDING_STEPS.map((key) => ({
     key,
-    optional: optional.has(key),
+    optional: isSkippableStep(key),
     state: (done[key]
       ? 'done'
-      : optional.has(key) && facts.skipped.includes(key)
+      : isSkippableStep(key) && facts.skipped.includes(key)
         ? 'skipped'
         : (key === 'first_knowledge_source' && facts.knowledgeSources === null) ||
-            (key === 'model_provider' && facts.activeModelProfiles === null)
+            (key === 'model_provider' && facts.activeModelProfiles === null) ||
+            (key === 'data_region' && facts.residencyRequirements === null)
           ? 'unavailable'
           : 'to_do') as OnboardingStepState,
   }));

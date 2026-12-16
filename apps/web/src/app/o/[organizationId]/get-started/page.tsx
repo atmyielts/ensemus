@@ -45,7 +45,7 @@ export default async function CompanySetupPage({
     <OneActionAtATime>
       <PageHead
         title="Set up your company"
-        description="A few steps to get your company ready. Adding AI models and knowledge sources is optional: everything else works without them."
+        description="A few steps to get your company ready. Steps marked optional can wait: everything else works without them."
       />
       <Card asChild>
         <section className="card stack" aria-labelledby="setup-responsibilities">
@@ -76,7 +76,7 @@ export default async function CompanySetupPage({
             : 'The required records are present. Confirm core setup below.'
           : view.completionRecorded
             ? 'Core setup was confirmed earlier. Some required records need attention now.'
-            : 'Complete the required steps below. Optional AI setup does not block your company.'}
+            : 'Complete the required steps below. The optional ones can wait.'}
       </p>
       <div className="stack">
         {view.steps.map((step) => {
@@ -92,7 +92,9 @@ export default async function CompanySetupPage({
                     {setupStateLabel(step.state)}
                   </span>
                 </div>
-                <p className="muted">{copy.description}</p>
+                <p className="muted">
+                  {(step.state === 'unavailable' && copy.unavailable) || copy.description}
+                </p>
                 <p className="link-line">
                   <Link href={base + copy.path}>{copy.link}</Link>
                 </p>
@@ -108,13 +110,16 @@ export default async function CompanySetupPage({
                     </Label>
                   </ExperienceActionForm>
                 )}
-                {step.optional && step.state !== 'done' && step.state !== 'skipped' && (
-                  <ExperienceActionForm
-                    action={decideSetupAction}
-                    hidden={{ organizationId, step: step.key, decision: 'skipped' }}
-                    label={`Skip ${step.key === 'model_provider' ? 'model setup' : 'a knowledge source'} for now`}
-                  />
-                )}
+                {copy.skip &&
+                  step.state !== 'done' &&
+                  step.state !== 'skipped' &&
+                  !(step.state === 'unavailable' && copy.unavailable) && (
+                    <ExperienceActionForm
+                      action={decideSetupAction}
+                      hidden={{ organizationId, step: step.key, decision: 'skipped' }}
+                      label={`Skip ${copy.skip} for now`}
+                    />
+                  )}
                 {step.key === 'first_simulation' && first && (
                   <>
                     <ExperienceActionForm
