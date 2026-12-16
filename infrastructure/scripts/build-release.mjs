@@ -33,7 +33,8 @@ const controls = join(root, '.local', 'release-controls');
 mkdirSync(out, { recursive: true });
 mkdirSync(trust, { recursive: true });
 
-const NODE = 'node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7';
+const NODE =
+  'node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7';
 const IMAGES = releaseImages();
 
 const run = (cmd, args) =>
