@@ -1443,6 +1443,13 @@
       "when": 1794201807678,
       "tag": "0843_federation_file_scan",
       "breakpoints": true
+    },
+    {
+      "idx": 206,
+      "version": "7",
+      "when": 1794201807679,
+      "tag": "0844_service_identity_security",
+      "breakpoints": true
     }
   ]
 }
