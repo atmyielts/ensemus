@@ -2,6 +2,8 @@
 # Run from AWS CloudShell, or any Bash session with the AWS CLI signed in.
 # Prints its plan and changes nothing until it is run again with --apply.
 set -euo pipefail
+# Git Bash on Windows rewrites arguments that look like paths, and several AWS names do.
+export MSYS_NO_PATHCONV=1
 
 if [[ $# -lt 1 || $# -gt 4 || ("$#" -ge 3 && "$3" != "--apply") || "$#" -eq 3 ]]; then
   echo "Usage: bash $0 REGION [NAME] [--apply ACCOUNT_ID]" >&2
@@ -87,10 +89,11 @@ fi
 startup=$(mktemp)
 trap 'rm -f "$startup"' EXIT
 cat "$here/../gcloud/bootstrap-host.sh" <(tail -n +2 "$here/bootstrap-host.sh") > "$startup"
+if command -v cygpath > /dev/null; then startup_file=$(cygpath -m "$startup"); else startup_file=$startup; fi
 # The metadata service answers signed requests only, and not through a container, so nothing that runs
 # here can borrow the server's own permission.
 server=$("${aws[@]}" ec2 run-instances --image-id "$image" --instance-type "$type" \
-  --iam-instance-profile "Name=$role" --security-group-ids "$group" --user-data "file://$startup" \
+  --iam-instance-profile "Name=$role" --security-group-ids "$group" --user-data "file://$startup_file" \
   --metadata-options HttpTokens=required,HttpPutResponseHopLimit=1,HttpEndpoint=enabled \
   --block-device-mappings "DeviceName=/dev/sda1,Ebs={VolumeSize=$disk_gb,VolumeType=gp3,Encrypted=true,DeleteOnTermination=false}" \
   --disable-api-termination --query 'Instances[0].InstanceId' --output text \
