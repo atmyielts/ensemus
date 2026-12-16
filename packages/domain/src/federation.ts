@@ -77,8 +77,17 @@ export const FEDERATION_REFUSE_CODES = [
   'FILE_MISSING',
   'FILE_HASH_MISMATCH',
   'FILE_TOO_LARGE',
+  /** The sender's scanner found malware, so nothing left the sender. */
+  'FILE_INFECTED',
 ] as const;
 export type FederationRefuseCode = (typeof FEDERATION_REFUSE_CODES)[number];
+
+/**
+ * What a malware scanner said about a file that crossed. There is no word for a bad file here, because one
+ * never crosses, and an older arrival with none is the same as `not_scanned`.
+ */
+export const FEDERATION_FILE_SCANS = ['clean', 'not_scanned'] as const;
+export type FederationFileScan = (typeof FEDERATION_FILE_SCANS)[number];
 
 /**
  * Hard ceilings, which an operator can only lower. A file is held to the same 25 MB as any artifact. An

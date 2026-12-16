@@ -57,6 +57,7 @@ import {
   type FederationCrossingOutcome,
   type FederationDisposition,
   type FederationItemKind,
+  type FederationFileScan,
   type FederationItemState,
   type FederationPurpose,
 } from '@ensemus/domain/federation';
@@ -93,6 +94,8 @@ export type InboundItemView = {
   hasFile: boolean;
   fileSizeBytes: number | null;
   fileMimeType: string | null;
+  /** Null when there is no file. */
+  fileScan: FederationFileScan | null;
   disposition: FederationDisposition;
   linkedWorkUnitId: string | null;
   receivedAt: Date;
@@ -153,6 +156,8 @@ function inboundView(row: InboundRow, grant: GrantSender): InboundItemView {
     hasFile: row.fileObjectKey !== null,
     fileSizeBytes: row.fileSizeBytes,
     fileMimeType: row.fileMimeType,
+    fileScan:
+      row.fileObjectKey === null ? null : row.fileScan === 'clean' ? 'clean' : 'not_scanned',
     disposition: row.disposition as FederationDisposition,
     linkedWorkUnitId: row.linkedWorkUnitId,
     receivedAt: row.receivedAt,

@@ -1,6 +1,10 @@
 // The bridge role reads just one grant at a time (ADR-035 D2). These transactions never access
 // object storage. Migration 0703 checks the exact copy, the parties and the allowed state changes.
-import { FEDERATION_REFUSE_CODES, inboundObjectKey } from '@ensemus/domain/federation';
+import {
+  FEDERATION_REFUSE_CODES,
+  inboundObjectKey,
+  type FederationFileScan,
+} from '@ensemus/domain/federation';
 import { and, asc, eq, or, sql } from 'drizzle-orm';
 import type { BridgeDatabase } from './federation';
 import {
@@ -105,7 +109,7 @@ function isGrantClosedDuringDelivery(error: unknown): boolean {
 
 export async function crossItem(
   database: BridgeDatabase,
-  input: ItemReference & { verifiedFile?: VerifiedFile },
+  input: ItemReference & { verifiedFile?: VerifiedFile; fileScan?: FederationFileScan },
 ): Promise<CrossingOutcome> {
   try {
     return await database.withGrant(input.grantId, async (tx) => {
@@ -156,6 +160,8 @@ export async function crossItem(
         fileSha256: item.fileSha256,
         fileSizeBytes: item.fileSizeBytes,
         fileMimeType: item.fileMimeType,
+        // Never better than what was said: with nothing said, the receiver reads that nothing checked it.
+        fileScan: item.fileObjectKey ? (input.fileScan ?? 'not_scanned') : null,
       });
       const [changed] = await tx
         .update(federationOutboundItems)

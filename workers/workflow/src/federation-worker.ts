@@ -29,6 +29,7 @@ import { FEDERATION_TASK_QUEUE } from '@ensemus/workflows/constants';
 import { createFederationActivities } from '@ensemus/workflows/federation-activities';
 import { createTemporalLogger } from '@ensemus/workflows/safe-logger';
 import { NativeConnection, Runtime, Worker } from '@temporalio/worker';
+import { loadMalwareScanConfig } from './clamd';
 
 const log = createLogger('federation-worker');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -44,6 +45,9 @@ async function main() {
     log.error('federation_worker.not_enabled');
     process.exit(1);
   }
+  // The same scanner, and the same choice of whether it must answer, as company knowledge uses.
+  const { scanner, policy } = loadMalwareScanConfig();
+  if (!scanner) log.warn('federation_worker.files_not_scanned');
   const app = openAppDatabase(readSecret('DATABASE_URL_APP'));
   const bridge = openBridgeDatabase(readSecret('DATABASE_URL_FEDERATION'));
   const store = new S3ObjectStore({
@@ -73,6 +77,7 @@ async function main() {
     activities: createFederationActivities({
       bridge: bridge.db,
       store,
+      malware: scanner ? { scanner, required: policy === 'required' } : null,
       followUp: {
         prepareSenderFile: (context, item) =>
           prepareFederationSenderFile(app.db, store, context, item),

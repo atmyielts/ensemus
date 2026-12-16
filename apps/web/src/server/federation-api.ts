@@ -132,6 +132,7 @@ export const inboundItemDto = (row: InboundItemView) => ({
   has_file: row.hasFile,
   file_size_bytes: row.fileSizeBytes,
   file_mime_type: row.fileMimeType,
+  file_scan: row.fileScan,
   disposition: row.disposition,
   linked_work_unit_id: row.linkedWorkUnitId,
   received_at: row.receivedAt.toISOString(),
