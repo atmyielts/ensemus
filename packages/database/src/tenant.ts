@@ -88,8 +88,12 @@ export class AppDatabase {
     return this.#db.transaction(async (tx) => {
       // Includes unbound user/catalog reads and cached-context workers; RLS also guards tenant IDs.
       await assertRestoreAdmission(tx);
-      // set_config because SET LOCAL cannot take a bind parameter (ADR-024 D4).
-      for (const [name, value] of Object.entries({
+      // set_config because SET LOCAL cannot take a bind parameter (ADR-024 D4). All in one statement, because
+      // a round trip for each was most of the time a small read took.
+      const settings = Object.entries({
+        // PostgreSQL would compile a query with this many row rules before running it, which took several times
+        // as long as the query itself. It changes how long an answer takes and never the answer.
+        jit: 'off',
         'app.agent_input_protocol': '',
         'app.agent_scope_protocol': '',
         'app.outcome_draft_id': '',
@@ -158,9 +162,8 @@ export class AppDatabase {
         'lifecycle.material_delete_run': '',
         'lifecycle.material_delete_row': '',
         ...bindings,
-      })) {
-        await tx.execute(sql`select set_config(${name}, ${value}, true)`);
-      }
+      }).map(([name, value]) => sql`set_config(${name}, ${value}, true)`);
+      await tx.execute(sql`select ${sql.join(settings, sql`, `)}`);
       return fn(tx);
     });
   }

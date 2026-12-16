@@ -1527,6 +1527,34 @@
       "when": 1794201807690,
       "tag": "0845_account_mail_limit_by_kind",
       "breakpoints": true
+    },
+    {
+      "idx": 218,
+      "version": "7",
+      "when": 1794201867690,
+      "tag": "0850_access_plan_reuse_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 219,
+      "version": "7",
+      "when": 1794201927690,
+      "tag": "0851_access_tenant_once_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 220,
+      "version": "7",
+      "when": 1794201987690,
+      "tag": "0852_access_fact_subject_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 221,
+      "version": "7",
+      "when": 1794202047690,
+      "tag": "0853_access_work_rows_security",
+      "breakpoints": true
     }
   ]
 }
