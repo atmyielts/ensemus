@@ -55,7 +55,8 @@ export function MobileWorkspaceMenu({ children }: { children: ReactNode }) {
         <XIcon aria-hidden="true" />
         <span>More</span>
       </summary>
-      <div className="mobile-navigation-panel">{children}</div>
+      {/* Always as tall as its limit, so a short menu never leaves half of a link showing behind it. */}
+      <div className="mobile-navigation-panel h-dvh">{children}</div>
     </details>
   );
 }
