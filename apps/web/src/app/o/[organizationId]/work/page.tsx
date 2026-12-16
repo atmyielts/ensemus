@@ -1,6 +1,3 @@
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { NativeSelect } from '@/components/ui/native-select';
 import {
   Table,
   TableHeader,
@@ -9,8 +6,16 @@ import {
   TableBody,
   TableCell,
 } from '@/components/ui/table';
-import { AppError, listProjects, listWorkOverview } from '@ensemus/application';
-import { WORK_STATES, type CompletionCriterion, type WorkState } from '@ensemus/domain/work-unit';
+import {
+  AppError,
+  getWorkBoard,
+  listClients,
+  listDirectory,
+  listProjects,
+  listWorkDueBetween,
+  listWorkOverview,
+} from '@ensemus/application';
+import type { CompletionCriterion, WorkState } from '@ensemus/domain/work-unit';
 import Link from 'next/link';
 import {
   ActionLink,
@@ -21,58 +26,80 @@ import {
   PageHead,
   StatusBadge,
 } from '@/components/ui';
+import { WorkBoard } from '@/components/work/board';
+import { WorkCalendar } from '@/components/work/calendar';
+import { WorkFilters, WorkViewTabs } from '@/components/work/filters';
+import {
+  calendarMonth,
+  isFiltered,
+  readWorkListAddress,
+  workListHref,
+} from '@/lib/work-list-address';
 import { evidenceSummary } from '@/lib/work-view';
 import { requireTenant } from '@/server/tenant';
 
 export const metadata = { title: 'Work | Ensemus' };
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+type Overview = Awaited<ReturnType<typeof listWorkOverview>>;
 
-const LABELS: Record<string, string> = {
-  queued: 'Waiting to start',
-  ready: 'Ready',
-  running: 'In progress',
-  blocked: 'Blocked',
-  awaiting_approval: 'Waiting for approval',
-  verifying: 'Checking',
-  completed: 'Done',
-  failed: 'Failed',
-  cancelled: 'Stopped',
-};
-
+/** The list, board and calendar are one filtered read of what this person can see, shown three ways. */
 export default async function WorkPage({
   params,
   searchParams,
 }: {
   params: Promise<{ organizationId: string }>;
-  searchParams: Promise<{ status?: string; cursor?: string; error?: string; project?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { organizationId } = await params;
-  const { status, cursor, error, project } = await searchParams;
+  const raw = await searchParams;
+  const address = readWorkListAddress(raw);
   const { context, database } = await requireTenant(organizationId);
   const base = `/o/${organizationId}`;
-  const filter = WORK_STATES.includes(status as WorkState) ? (status as WorkState) : undefined;
-  const projectId =
-    typeof project === 'string' && UUID.test(project) ? project.toLowerCase() : undefined;
-  const scope = {
-    ...(filter ? { status: filter } : {}),
-    ...(projectId ? { projectId } : {}),
+  const now = new Date();
+  const filter = {
+    ...(address.status ? { status: address.status } : {}),
+    ...(address.owner
+      ? { ownerMembershipId: address.owner === 'me' ? context.membershipId : address.owner }
+      : {}),
+    ...(address.client ? { clientId: address.client } : {}),
+    ...(address.project ? { projectId: address.project } : {}),
+    ...(address.due ? { due: address.due } : {}),
+    ...(address.q ? { text: address.q } : {}),
   };
-  const projectName = projectId
-    ? (await listProjects(database, context)).find((p) => p.id === projectId)?.name
-    : undefined;
 
   // A page reached through a broken link starts again from the top, and says so.
-  let notice = error;
-  const page = await listWorkOverview(database, context, {
-    ...scope,
-    ...(cursor ? { cursor } : {}),
-  }).catch((failure: unknown) => {
-    if (!(failure instanceof AppError) || failure.code !== 'INVALID_INPUT') throw failure;
-    notice = 'INVALID_INPUT';
-    return listWorkOverview(database, context, scope);
-  });
-  const { items, nextCursor } = page;
+  let notice = typeof raw.error === 'string' ? raw.error : undefined;
+  const listed = async (): Promise<Overview> => {
+    const query = { ...filter, sort: address.sort };
+    return listWorkOverview(database, context, {
+      ...query,
+      ...(address.cursor ? { cursor: address.cursor } : {}),
+    }).catch((failure: unknown) => {
+      if (!(failure instanceof AppError) || failure.code !== 'INVALID_INPUT') throw failure;
+      notice = 'INVALID_INPUT';
+      return listWorkOverview(database, context, query);
+    });
+  };
+  const month = calendarMonth(address.month, now);
+  const [people, clients, projects, page, columns, due] = await Promise.all([
+    listDirectory(database, context),
+    listClients(database, context),
+    listProjects(database, context),
+    address.view === 'list' ? listed() : null,
+    address.view === 'board' ? getWorkBoard(database, context, filter, now) : null,
+    address.view === 'calendar'
+      ? listWorkDueBetween(database, context, { from: month.from, to: month.to, filter }, now)
+      : null,
+  ]);
+  const projectName = projects.find((item) => item.id === address.project)?.name;
+  const nothing = page
+    ? page.items.length === 0
+    : columns
+      ? columns.every((column) => column.total === 0)
+      : false;
+  // With no work here at all, views and filters only get in the way of the first step. The calendar can
+  // be empty for one month only, so it always keeps them.
+  const bare = nothing && !isFiltered(address) && !address.cursor;
 
   return (
     <>
@@ -81,157 +108,160 @@ export default async function WorkPage({
         actions={<ActionLink href={`${base}/work/new`}>New work</ActionLink>}
       />
       <ErrorNotice code={notice} />
-      {projectId && (
+      {address.project && (
         <p className="notice">
           Showing work in {projectName ?? 'this project'}.{' '}
           <Link href={`${base}/work`}>Show all work</Link>
         </p>
       )}
-      {/* With nothing here at all, a filter only gets in the way of the first step. */}
-      {(items.length > 0 || filter || projectId) && (
-        <form
-          className="flex min-w-0 items-center gap-2 border-b py-2"
-          method="get"
-          aria-label="Filter work"
+      {!bare && (
+        <>
+          <WorkViewTabs base={base} address={address} />
+          <WorkFilters
+            base={base}
+            address={address}
+            // Someone who has left can still own work, and that is when finding it matters most.
+            people={people
+              .filter((person) => person.membershipId !== context.membershipId)
+              .map((person) => ({
+                id: person.membershipId,
+                name:
+                  person.status === 'active' ? person.name : `${person.name} (no longer active)`,
+              }))}
+            clients={clients.map((client) => ({ id: client.id, name: client.displayName }))}
+            projects={projects.map((project) => ({
+              id: project.id,
+              name: project.clientName ? `${project.name} (${project.clientName})` : project.name,
+            }))}
+          />
+        </>
+      )}
+      {bare ? (
+        <Empty
+          title="Work starts with an outcome"
+          action={
+            <ActionLink href={`${base}/compose`} variant="secondary">
+              Describe an outcome
+            </ActionLink>
+          }
         >
-          {projectId && <input type="hidden" name="project" value={projectId} />}
-          <Label htmlFor="work-status" className="text-muted-foreground">
-            Status
-          </Label>
-          <NativeSelect
-            id="work-status"
-            name="status"
-            controlSize="sm"
-            className="w-40 min-w-0 max-md:[&_select]:min-h-11 pointer-coarse:[&_select]:min-h-11"
-            defaultValue={filter ?? ''}
-          >
-            <option value="">All statuses</option>
-            {WORK_STATES.map((state) => (
-              <option key={state} value={state}>
-                {LABELS[state]}
-              </option>
-            ))}
-          </NativeSelect>
-          <Button
-            className="shrink-0 max-md:min-h-11 pointer-coarse:min-h-11"
-            variant="outline"
-            size="sm"
-            type="submit"
-          >
-            Filter
-          </Button>
-        </form>
-      )}
-      {items.length === 0 ? (
-        filter || projectId ? (
-          <Empty
-            title="Nothing matches"
-            action={
-              <ActionLink href={`${base}/work`} variant="secondary">
-                Show all work
-              </ActionLink>
-            }
-          >
-            No work matches this filter. Try another status, or show everything.
-          </Empty>
-        ) : (
-          <Empty
-            title="Work starts with an outcome"
-            action={
-              <ActionLink href={`${base}/compose`} variant="secondary">
-                Describe an outcome
-              </ActionLink>
-            }
-          >
-            No work yet. Describe the outcome you want, and you can hand it out and follow it here.
-          </Empty>
-        )
-      ) : (
-        // The explicit roles preserve table semantics when small screens stack the rows.
-        <Table className="work-table [&_td]:p-[var(--work-cell-padding)]" role="table">
-          <TableHeader role="rowgroup">
-            <TableRow role="row">
-              <TableHead role="columnheader" scope="col">
-                Work
-              </TableHead>
-              <TableHead role="columnheader" scope="col">
-                Status
-              </TableHead>
-              <TableHead role="columnheader" scope="col">
-                Done when
-              </TableHead>
-              <TableHead role="columnheader" scope="col">
-                Due
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody role="rowgroup">
-            {items.map((work) => {
-              const evidence = evidenceSummary(
-                work.status as WorkState,
-                work.completionCriteria as CompletionCriterion[],
-                work.evidence,
-              );
-              return (
-                <TableRow key={work.id} role="row">
-                  <TableCell role="cell" className="whitespace-normal wrap-anywhere">
-                    <Link className="work-title-link" href={`${base}/work/${work.id}`}>
-                      {work.title}
-                    </Link>
-                    <div className="work-row-meta">
-                      <small>
-                        <span className="visually-hidden">Owner: </span>
-                        {work.ownerName ?? 'Owner unknown'}
-                      </small>
-                      {work.classification !== 'internal' && (
-                        <span>
-                          <span className="visually-hidden">Who can see this: </span>
-                          <ClassificationBadge value={work.classification} />
-                        </span>
-                      )}
-                    </div>
-                  </TableCell>
-                  <TableCell role="cell">
-                    <StatusBadge status={work.status} />
-                  </TableCell>
-                  <TableCell role="cell" className="whitespace-normal">
-                    <span className="due-word">Done when: </span>
-                    {evidence.tone ? (
-                      <span className={`badge ${evidence.tone}`}>{evidence.text}</span>
-                    ) : (
-                      <small>{evidence.text}</small>
-                    )}
-                  </TableCell>
-                  {work.dueAt ? (
-                    <TableCell role="cell" className="whitespace-normal">
-                      <span className="due-word">Due </span>
-                      {formatDate(work.dueAt)}
-                    </TableCell>
-                  ) : (
-                    <TableCell role="cell" className="no-date">
-                      <small>None</small>
-                    </TableCell>
-                  )}
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      )}
-      {nextCursor && (
+          No work yet. Describe the outcome you want, and you can hand it out and follow it here.
+        </Empty>
+      ) : nothing ? (
+        <Empty
+          title="Nothing matches"
+          action={
+            <ActionLink href={`${base}/work`} variant="secondary">
+              Show all work
+            </ActionLink>
+          }
+        >
+          No work matches this filter. Change it, or show everything.
+        </Empty>
+      ) : columns ? (
+        <WorkBoard
+          organizationId={organizationId}
+          columns={columns}
+          address={address}
+          me={context.membershipId}
+          now={now}
+        />
+      ) : due ? (
+        <WorkCalendar
+          organizationId={organizationId}
+          month={month}
+          due={due}
+          address={address}
+          now={now}
+        />
+      ) : page ? (
+        <WorkTable base={base} items={page.items} />
+      ) : null}
+      {page?.nextCursor && (
         <p className="gap-above-large">
           <ActionLink
             variant="secondary"
-            href={`${base}/work?${new URLSearchParams({
-              ...(filter ? { status: filter } : {}),
-              ...(projectId ? { project: projectId } : {}),
-              cursor: nextCursor,
-            })}`}
+            href={workListHref(base, address, { cursor: page.nextCursor })}
           >
             Next page
           </ActionLink>
         </p>
       )}
     </>
+  );
+}
+
+function WorkTable({ base, items }: { base: string; items: Overview['items'] }) {
+  return (
+    // The explicit roles preserve table semantics when small screens stack the rows.
+    <Table className="work-table [&_td]:p-[var(--work-cell-padding)]" role="table">
+      <TableHeader role="rowgroup">
+        <TableRow role="row">
+          <TableHead role="columnheader" scope="col">
+            Work
+          </TableHead>
+          <TableHead role="columnheader" scope="col">
+            Status
+          </TableHead>
+          <TableHead role="columnheader" scope="col">
+            Done when
+          </TableHead>
+          <TableHead role="columnheader" scope="col">
+            Due
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody role="rowgroup">
+        {items.map((work) => {
+          const evidence = evidenceSummary(
+            work.status as WorkState,
+            work.completionCriteria as CompletionCriterion[],
+            work.evidence,
+          );
+          return (
+            <TableRow key={work.id} role="row">
+              <TableCell role="cell" className="whitespace-normal wrap-anywhere">
+                <Link className="work-title-link" href={`${base}/work/${work.id}`}>
+                  {work.title}
+                </Link>
+                <div className="work-row-meta">
+                  <small>
+                    <span className="visually-hidden">Owner: </span>
+                    {work.ownerName ?? 'Owner unknown'}
+                  </small>
+                  {work.classification !== 'internal' && (
+                    <span>
+                      <span className="visually-hidden">Who can see this: </span>
+                      <ClassificationBadge value={work.classification} />
+                    </span>
+                  )}
+                </div>
+              </TableCell>
+              <TableCell role="cell">
+                <StatusBadge status={work.status} />
+              </TableCell>
+              <TableCell role="cell" className="whitespace-normal">
+                <span className="due-word">Done when: </span>
+                {evidence.tone ? (
+                  <span className={`badge ${evidence.tone}`}>{evidence.text}</span>
+                ) : (
+                  <small>{evidence.text}</small>
+                )}
+              </TableCell>
+              {work.dueAt ? (
+                <TableCell role="cell" className="whitespace-normal">
+                  <span className="due-word">Due </span>
+                  {formatDate(work.dueAt)}
+                </TableCell>
+              ) : (
+                <TableCell role="cell" className="no-date">
+                  <small>None</small>
+                </TableCell>
+              )}
+            </TableRow>
+          );
+        })}
+      </TableBody>
+    </Table>
   );
 }

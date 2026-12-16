@@ -1,5 +1,7 @@
 // Which sentence the work pages say, kept apart from the pages so each choice can be tested.
 import {
+  allowedTransitions,
+  isApprovalOnlyTransition,
   MAX_FILE_BYTES,
   unmetCriteria,
   type CompletionCriterion,
@@ -7,6 +9,61 @@ import {
   type WorkState,
 } from '@ensemus/domain/work-unit';
 import { FILE_TOO_LARGE } from './messages';
+
+/** What each status is called in a list or a filter. The same words as its badge. */
+export const WORK_STATUS_LABEL: Record<WorkState, string> = {
+  queued: 'Waiting to start',
+  ready: 'Ready',
+  running: 'In progress',
+  blocked: 'Blocked',
+  awaiting_approval: 'Waiting for approval',
+  verifying: 'Checking',
+  completed: 'Done',
+  failed: 'Failed',
+  cancelled: 'Stopped',
+};
+
+const MOVE_LABEL: Partial<Record<WorkState, string>> = {
+  ready: 'Mark ready',
+  running: 'Start',
+  blocked: 'Mark blocked',
+  verifying: 'Send for checking',
+  completed: 'Mark done',
+  failed: 'Mark failed',
+};
+
+/** What pressing the button for a move is called, from where the work stands now. */
+export function moveLabel(from: WorkState, to: WorkState, noEvidenceAsked: boolean) {
+  if (to === 'running' && from === 'verifying') return 'Back to in progress';
+  if (to === 'completed' && noEvidenceAsked) return 'Confirm this is done';
+  return MOVE_LABEL[to];
+}
+
+/**
+ * The status changes worth offering, wherever they are offered. The service decides again when one is
+ * pressed. Stopping is left out, because it is for good and asks why first.
+ */
+export function offeredMoves(
+  status: WorkState,
+  facts: {
+    criteria: readonly CompletionCriterion[];
+    evidence: CompletionEvidence;
+    isOwner: boolean;
+    isHeldUp: boolean;
+  },
+): WorkState[] {
+  const unmet = unmetCriteria(facts.criteria, facts.evidence).length;
+  return allowedTransitions(status).filter(
+    (to) =>
+      // Only a decision on the approval releases work that is waiting for one.
+      !isApprovalOnlyTransition(status, to) &&
+      to !== 'cancelled' &&
+      !(to === 'completed' && unmet > 0) &&
+      // With nothing to check, only the person who answers for the work can say it is done.
+      !(to === 'completed' && facts.criteria.length === 0 && !facts.isOwner) &&
+      !(to === 'ready' && facts.isHeldUp),
+  );
+}
 
 /** Who actually does the work, in words true of where it stands now. Null when a notice covers it. */
 export function planNote(

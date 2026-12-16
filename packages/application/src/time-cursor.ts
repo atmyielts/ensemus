@@ -20,3 +20,23 @@ export function decodeTimeCursor(cursor: string): { at: string; id: string } {
     throw new AppError('INVALID_INPUT');
   }
 }
+
+/** A place in a list ordered by something else first. It names its order, so it cannot be used in another. */
+export const encodeSortCursor = (sort: string, key: string | null, at: string, id: string) =>
+  Buffer.from(JSON.stringify([sort, key, at, id])).toString('base64url');
+
+export function decodeSortCursor(cursor: string, sort: string) {
+  try {
+    const parsed = z
+      .tuple([
+        z.literal(sort),
+        z.union([z.string().regex(CURSOR_TIME), z.string().regex(/^\d{1,2}$/), z.null()]),
+        z.string().regex(CURSOR_TIME),
+        idSchema,
+      ])
+      .parse(JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')));
+    return { key: parsed[1], at: parsed[2], id: parsed[3] };
+  } catch {
+    throw new AppError('INVALID_INPUT');
+  }
+}

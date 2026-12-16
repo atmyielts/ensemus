@@ -18,7 +18,6 @@ import {
   allowedTransitions,
   canChangeContent,
   canDeleteFile,
-  isApprovalOnlyTransition,
   isOverdue,
   isTerminal,
   unmetCriteria,
@@ -52,7 +51,14 @@ import {
   StatusBadge,
   toDateInput,
 } from '@/components/ui';
-import { doneWhenSentence, evidenceSummary, planNote, reopenDraftName } from '@/lib/work-view';
+import {
+  doneWhenSentence,
+  evidenceSummary,
+  moveLabel,
+  offeredMoves,
+  planNote,
+  reopenDraftName,
+} from '@/lib/work-view';
 import { getRuntime } from '@/server/runtime';
 import { orNotFound, requireTenant } from '@/server/tenant';
 import {
@@ -100,15 +106,6 @@ const EVIDENCE: Record<CompletionCriterion['kind'], string> = {
   artifact_exists: 'Someone attaches a file',
   reviewer_approved: 'A reviewer approves this version',
   external_receipt: 'The outside system confirms it happened',
-};
-
-const TRANSITION_LABEL: Partial<Record<WorkState, string>> = {
-  ready: 'Mark ready',
-  running: 'Start',
-  blocked: 'Mark blocked',
-  verifying: 'Send for checking',
-  completed: 'Mark done',
-  failed: 'Mark failed',
 };
 
 const PRIMARY_ORDER: readonly WorkState[] = ['completed', 'verifying', 'running', 'ready'];
@@ -233,25 +230,17 @@ export default async function WorkDetailPage({
   const canAskForReview = canChange && !finished && !planHolds && !openReview;
 
   const transitions = allowedTransitions(status);
-  const buttons = transitions.filter(
-    (to) =>
-      // Only a decision on the approval releases work that is waiting for one.
-      !isApprovalOnlyTransition(status, to) &&
-      to !== 'cancelled' &&
-      !(to === 'completed' && unmet.length > 0) &&
-      // With nothing to check, only the person who answers for the work can say it is done.
-      !(to === 'completed' && noEvidenceAsked && !isOwner) &&
-      !(to === 'ready' && isHeldUp),
-  );
+  const buttons = offeredMoves(status, {
+    criteria,
+    evidence: detail.evidence,
+    isOwner,
+    isHeldUp,
+  });
   const canStop = canManage && transitions.includes('cancelled');
   const needsReason = status === 'completed' || status === 'failed';
   const primary = canRunPlan ? undefined : PRIMARY_ORDER.find((to) => buttons.includes(to));
-  const labelFor = (to: WorkState) => {
-    if (to === 'running' && status === 'verifying') return 'Back to in progress';
-    if (to === 'running' && canRunPlan) return 'Start by hand';
-    if (to === 'completed' && noEvidenceAsked) return 'Confirm this is done';
-    return TRANSITION_LABEL[to];
-  };
+  const labelFor = (to: WorkState) =>
+    to === 'running' && canRunPlan ? 'Start by hand' : moveLabel(status, to, noEvidenceAsked);
 
   const ids = (
     <>
