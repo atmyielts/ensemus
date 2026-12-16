@@ -1,4 +1,8 @@
-import { getWorkDetail, idSchema, listMyPendingApprovals, listMyWork } from '@ensemus/application';
+import { getWorkDetail, idSchema, listMyWork } from '@ensemus/application';
+import { listWaitingOnMe } from '@ensemus/application/decisions';
+import { getHomeNews } from '@ensemus/application/home';
+import { getCompanyPulse } from '@ensemus/application/pulse';
+import { createPulseMetadataReaders } from '@ensemus/application/pulse-metadata';
 import { isOverdue } from '@ensemus/domain/work-unit';
 import {
   CircleIcon,
@@ -10,6 +14,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { HomeNews } from '@/components/home/news';
 import { Button } from '@/components/ui/button';
 import {
   ActionLink,
@@ -20,8 +25,10 @@ import {
   PageHead,
   StatusBadge,
 } from '@/components/ui';
+import { decisionAsk, decisionHref, decisionTitle } from '@/lib/decision-view';
 import { orNotFound, requireTenant } from '@/server/tenant';
 export const metadata = { title: 'My work | Ensemus' };
+const TOP_SIGNALS = 3;
 const GROUP: Record<string, string> = {
   queued: 'Waiting to start',
   ready: 'Ready to start',
@@ -51,11 +58,19 @@ export default async function HomePage({
   const { actor, context, database } = await requireTenant(organizationId),
     base = `/o/${organizationId}`,
     now = new Date();
-  const [pending, mine] = await Promise.all([
-    listMyPendingApprovals(database, context),
-    listMyWork(database, context, now),
-  ]);
   const view = query.view === 'attention' || query.view === 'reviews' ? query.view : 'assigned';
+  // What is new belongs to the first view only, so the other two stay a plain list of what needs doing.
+  const showsNews = view === 'assigned' && query.selected === undefined;
+  const [{ items: pending }, mine, news, pulse] = await Promise.all([
+    listWaitingOnMe(database, context),
+    listMyWork(database, context, now),
+    showsNews ? getHomeNews(database, context, now) : null,
+    showsNews ? getCompanyPulse(database, context, createPulseMetadataReaders()) : null,
+  ]);
+  const signals = (pulse?.signals ?? [])
+    .filter((signal) => signal.personalState === 'open')
+    .sort((a, b) => Number(b.severity === 'attention') - Number(a.severity === 'attention'))
+    .slice(0, TOP_SIGNALS);
   const selected = query.selected === undefined ? null : idSchema.safeParse(query.selected);
   if (selected && !selected.success) notFound();
   const visible = view === 'assigned' ? mine.work : view === 'attention' ? mine.attention : [];
@@ -139,15 +154,19 @@ export default async function HomePage({
                 Your decisions <span className="workbench-count">{pending.length}</span>
               </h2>
               <ul className="queue-list">
-                {pending.map((approval) => (
-                  <li className="queue-item" key={approval.id}>
-                    <Link className="queue-row" href={`${base}/approvals/${approval.id}`}>
+                {pending.map((item) => (
+                  <li className="queue-item" key={`${item.kind}-${item.id}`}>
+                    <Link className="queue-row" href={decisionHref(base, item)}>
                       <CheckCheckIcon className="queue-icon" aria-hidden="true" />
-                      <span className="queue-title">{approval.workTitle}</span>
+                      <span className="queue-title">{decisionTitle(item)}</span>
                       <span className="queue-meta">
-                        <time className="queue-date" dateTime={approval.expiresAt.toISOString()}>
-                          Decide by {formatDate(approval.expiresAt)}
-                        </time>
+                        {item.decideBy ? (
+                          <time className="queue-date" dateTime={item.decideBy.toISOString()}>
+                            Decide by {formatDate(item.decideBy)}
+                          </time>
+                        ) : (
+                          <span className="queue-date">{decisionAsk(item)}</span>
+                        )}
                         <ArrowUpRightIcon className="queue-icon" aria-hidden="true" />
                       </span>
                     </Link>
@@ -255,6 +274,7 @@ export default async function HomePage({
           </aside>
         )}
       </div>
+      {news && <HomeNews base={base} news={news} signals={signals} />}
     </>
   );
 }
