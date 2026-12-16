@@ -180,7 +180,7 @@ export default async function ClientPage({
               <h2 id="linked-heading">Documents and people linked to it</h2>
               {!linked ? (
                 <Empty title="Nothing linked yet">
-                  Documents, people and teams show here when a checked fact connects them to this
+                  Documents, people and teams show here once company knowledge connects them to this
                   client.
                 </Empty>
               ) : (
@@ -296,20 +296,15 @@ export default async function ClientPage({
               <section className="card" aria-labelledby="change-heading">
                 <h2 id="change-heading">Change this client</h2>
                 {canManage && (
-                  <details className="gap-above-small">
-                    <summary>Rename</summary>
-                    <div className="gap-above">
-                      <RenameForm
-                        key={client.version}
-                        action={renameClientAction}
-                        organizationId={organizationId}
-                        id={client.id}
-                        version={client.version}
-                        name={client.displayName}
-                        label="Client name"
-                      />
-                    </div>
-                  </details>
+                  <RenameForm
+                    key={client.version}
+                    action={renameClientAction}
+                    organizationId={organizationId}
+                    id={client.id}
+                    version={client.version}
+                    name={client.displayName}
+                    label="Client name"
+                  />
                 )}
                 {canManage && (
                   <details className="divided" open={Boolean(see)}>

@@ -8,7 +8,10 @@ import { ErrorNotice } from './ui';
 
 const INITIAL: RenameFormState = {};
 
-/** One name and a button. A refused save comes back with what was typed, and without JavaScript too. */
+/**
+ * One name and a button, folded away until it is wanted. A refused save comes back open, with the reason
+ * and what was typed, and without JavaScript too.
+ */
 export function RenameForm({
   action,
   organizationId,
@@ -16,7 +19,6 @@ export function RenameForm({
   version,
   name,
   label,
-  help,
 }: {
   action: (previous: RenameFormState, form: FormData) => Promise<RenameFormState>;
   organizationId: string;
@@ -25,30 +27,31 @@ export function RenameForm({
   version: string | number;
   name: string;
   label: string;
-  help?: string;
 }) {
   const [state, submit] = useActionState(action, INITIAL);
   return (
-    <form className="fields" action={submit}>
-      <ErrorNotice code={state.code} />
-      <input type="hidden" name="organizationId" value={organizationId} />
-      <input type="hidden" name="id" value={id} />
-      <input type="hidden" name="version" value={version} />
-      <Label>
-        {label}
-        {help && <small>{help}</small>}
-        <Input
-          name="name"
-          required
-          maxLength={200}
-          autoComplete="off"
-          defaultValue={state.value ?? name}
-          aria-invalid={state.code === 'INVALID_INPUT'}
-        />
-      </Label>
-      <div>
-        <SubmitButton className="secondary">Save name</SubmitButton>
-      </div>
-    </form>
+    <details className="gap-above-small" open={Boolean(state.code)}>
+      <summary>Rename</summary>
+      <form className="fields gap-above" action={submit}>
+        <ErrorNotice code={state.code} />
+        <input type="hidden" name="organizationId" value={organizationId} />
+        <input type="hidden" name="id" value={id} />
+        <input type="hidden" name="version" value={version} />
+        <Label>
+          {label}
+          <Input
+            name="name"
+            required
+            maxLength={200}
+            autoComplete="off"
+            defaultValue={state.value ?? name}
+            aria-invalid={state.code === 'INVALID_INPUT'}
+          />
+        </Label>
+        <div>
+          <SubmitButton className="secondary">Save name</SubmitButton>
+        </div>
+      </form>
+    </details>
   );
 }

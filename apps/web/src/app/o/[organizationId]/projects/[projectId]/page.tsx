@@ -201,20 +201,15 @@ export default async function ProjectPage({
             <Card asChild>
               <section className="card" aria-labelledby="change-heading">
                 <h2 id="change-heading">Change this project</h2>
-                <details className="gap-above-small">
-                  <summary>Rename</summary>
-                  <div className="gap-above">
-                    <RenameForm
-                      key={project.version}
-                      action={renameProjectAction}
-                      organizationId={organizationId}
-                      id={project.id}
-                      version={project.version}
-                      name={project.name}
-                      label="Project name"
-                    />
-                  </div>
-                </details>
+                <RenameForm
+                  key={project.version}
+                  action={renameProjectAction}
+                  organizationId={organizationId}
+                  id={project.id}
+                  version={project.version}
+                  name={project.name}
+                  label="Project name"
+                />
                 {canMove && (client || clients.length > 0) && (
                   <details className="divided" open={Boolean(target)}>
                     <summary>Move to another client</summary>

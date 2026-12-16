@@ -147,20 +147,15 @@ export default async function TeamPage({
             <Card asChild>
               <section className="card" aria-labelledby="change-heading">
                 <h2 id="change-heading">Change this team</h2>
-                <details className="gap-above-small">
-                  <summary>Rename</summary>
-                  <div className="gap-above">
-                    <RenameForm
-                      key={team.name}
-                      action={renameTeamAction}
-                      organizationId={organizationId}
-                      id={team.id}
-                      version={team.name}
-                      name={team.name}
-                      label="Team name"
-                    />
-                  </div>
-                </details>
+                <RenameForm
+                  key={team.name}
+                  action={renameTeamAction}
+                  organizationId={organizationId}
+                  id={team.id}
+                  version={team.name}
+                  name={team.name}
+                  label="Team name"
+                />
                 <div className="divided">
                   <h3>Delete this team</h3>
                   <ul>

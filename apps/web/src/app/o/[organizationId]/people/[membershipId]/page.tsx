@@ -229,8 +229,8 @@ export default async function PersonPage({
                 <h2 id="manager-heading">Manager</h2>
                 <p className="muted">
                   When {person.isMe ? 'you start' : `${person.name} starts`} a workflow that asks
-                  for their manager’s approval, it goes to this person. It gives nobody access to
-                  anything.
+                  for {person.isMe ? 'your' : 'their'} manager’s approval, it goes to this person.
+                  It gives nobody access to anything.
                 </p>
                 <form
                   key={person.manager?.membershipId ?? 'none'}
