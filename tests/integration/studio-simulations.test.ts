@@ -12,12 +12,13 @@ import { createRuntimeProductPorts } from '@ensemus/application/product-runtime'
 import { makeTwoTenants, testAnswers } from '../helpers/product';
 import { urls } from '../helpers/stack';
 import { pgCode } from '../../packages/application/src/errors';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('Studio synthetic simulation snapshots', () => {
   let worker: ReturnType<typeof openAppDatabase>;
   let app: ReturnType<typeof openAppDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
   });
   afterAll(async () => {

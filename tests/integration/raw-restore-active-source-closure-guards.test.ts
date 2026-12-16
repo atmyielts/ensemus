@@ -35,6 +35,7 @@ import { parseDocument } from '@ensemus/knowledge/parsing';
 import { seedAiTenant } from '../helpers/ai/fixtures';
 import { nativeKnowledgeStore } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /** A memory bucket with the single-attempt and physical-absence capabilities the runtime store has. */
 class Bucket implements ObjectStore {
@@ -96,7 +97,7 @@ const ingestDeps: IngestDeps = {
 describe("0551's closure guards refuse each condition (check findings 2-5)", () => {
   let app: ReturnType<typeof openAppDatabase>, migrator: pg.Client, control: pg.Client;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     migrator = new pg.Client({ connectionString: urls.migrator() });
     control = new pg.Client({ connectionString: urls.superuser() });
     await migrator.connect();
@@ -151,7 +152,7 @@ describe("0551's closure guards refuse each condition (check findings 2-5)", () 
       await control.query("set local session_replication_role='origin'");
       if (as === 'service') {
         // The real runtime login, with no person behind it, as withTenantTx binds a service context.
-        await control.query('set local session authorization ensemus_app');
+        await control.query('set local session authorization ensemus_worker');
         await control.query(
           `select set_config('app.organization_id',$1,true),set_config('app.user_id','',true),
             set_config('app.membership_id','',true),set_config('app.actor_type','service',true),

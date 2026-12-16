@@ -25,6 +25,7 @@ import { seedPackage, testPolicy } from '../helpers/skills';
 import { urls } from '../helpers/stack';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
 import { readyToErase } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const enabled = { isEnabled: async () => true };
 const tables = ['skills.test_runs', 'skills.package_versions', 'skills.bundle_uploads'] as const;
@@ -61,7 +62,7 @@ describe('skill bundle offboarding', () => {
   let database: ReturnType<typeof openAppDatabase>;
   let worker: ReturnType<typeof openAppDatabase>;
   beforeAll(() => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
   });
   afterAll(async () => {

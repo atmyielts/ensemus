@@ -29,6 +29,7 @@ import { fakeJson, fakeProvider } from '../helpers/fake-provider';
 import { knowledgeCanary } from '../helpers/knowledge';
 import { memoryTransport, nativeKnowledgeStore } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const credential = () =>
   Buffer.from(
@@ -88,7 +89,7 @@ describe('Google provider permissions join the live source ACL', () => {
   let revoked = false,
     deleted = false;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     const userId = randomUUID();

@@ -23,7 +23,6 @@ import {
   agentRuns,
   executionSteps,
   knowledgePurgeJobs,
-  openAppDatabase,
   recordPurgeJobs,
   sourceRunClosures,
   withTenantTx,
@@ -45,10 +44,10 @@ import {
 import { delegatedChildHarness } from '../helpers/delegated-child';
 import { qualifyDelegationForSuite } from '../helpers/delegation-capability';
 import { seedSearchableSource } from '../helpers/knowledge';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('the delegated purges wrap their page cursor in the first pass after a refused one', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   let a: AiTenant, profileId: string, rateCardId: string;
   let capability: Awaited<ReturnType<typeof qualifyDelegationForSuite>> | undefined;

@@ -38,6 +38,7 @@ import { eq } from 'drizzle-orm';
 import { makeTwoTenants, nativePersonContext } from '../helpers/product';
 import { nativeSovereignContext, testRecipient } from '../helpers/sovereign';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 class Store implements ObjectStore {
   objects = new Map<string, Buffer>();
   gets: string[] = [];
@@ -65,7 +66,7 @@ const collect = async (chunks: AsyncIterable<Buffer>) => {
   return Buffer.concat(output);
 };
 describe('account-only M6 exports while suspended', () => {
-  const database = openAppDatabase(urls.app()),
+  const database = openTieredAppDatabase(),
     serviceDatabase = openAppDatabase(urls.worker()),
     recipient = testRecipient(),
     store = new Store(),

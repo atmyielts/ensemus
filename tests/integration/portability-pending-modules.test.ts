@@ -27,6 +27,7 @@ import {
   setDeploymentProfile,
   clearDeploymentProfile,
 } from '../helpers/federation';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('frozen archives beside unfinished modules', () => {
   let app: ReturnType<typeof openAppDatabase>, worker: ReturnType<typeof openAppDatabase>;
@@ -65,7 +66,7 @@ describe('frozen archives beside unfinished modules', () => {
     return BigInt(rows[0].epoch);
   };
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
     auth = new pg.Client({ connectionString: urls.auth() });
     su = new pg.Client({ connectionString: urls.superuser() });

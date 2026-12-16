@@ -33,6 +33,7 @@ import { testRecipient, nativeSovereignContext } from '../helpers/sovereign';
 import { urls } from '../helpers/stack';
 import { buildArchive } from './fixtures/archive-builder';
 import { PORTABILITY_INVENTORY, PORTABILITY_INVENTORY_VERSION } from '@ensemus/domain/portability';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('joined portable definitions and restore audits', () => {
   let app: ReturnType<typeof openAppDatabase>, auth: pg.Client;
@@ -52,7 +53,7 @@ describe('joined portable definitions and restore audits', () => {
     return nativeSovereignContext(app.db, user, created.organizationId);
   };
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     serviceDatabase = openAppDatabase(urls.worker());
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();

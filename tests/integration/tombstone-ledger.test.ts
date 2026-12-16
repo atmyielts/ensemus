@@ -50,6 +50,7 @@ import {
 import { createActivities } from '@ensemus/workflows/activities';
 import { sql } from 'drizzle-orm';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class MemoryStore implements ObjectStore, LedgerReader {
   readonly objects = new Map<string, Buffer>();
@@ -186,7 +187,7 @@ describe('the tombstone ledger', () => {
   });
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
     dispatcher = openDispatcherDatabase(urls.dispatcher());
     su = new pg.Client({ connectionString: urls.superuser() });

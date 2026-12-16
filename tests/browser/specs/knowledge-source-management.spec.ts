@@ -11,10 +11,10 @@ import { createTeam, addTeamMember } from '@ensemus/application';
 import { getSource, setSourceGrants } from '@ensemus/application/knowledge/sources';
 import { eq } from 'drizzle-orm';
 import { seedSearchableSource } from '../../helpers/knowledge';
-import { urls } from '../../helpers/stack';
 import { axeFindings, sidewaysOverflow } from '../support/look';
 import { expect, test } from '../support/fixtures';
 import type { World } from '../support/world';
+import { openTieredAppDatabase } from '../../helpers/tiered-database';
 
 async function contextFor(
   database: ReturnType<typeof openAppDatabase>,
@@ -33,7 +33,7 @@ for (const javaScriptEnabled of [true, false])
     open,
     world,
   }) => {
-    const database = openAppDatabase(urls.app(), { max: 1 });
+    const database = openTieredAppDatabase({ max: 1 });
     try {
       const context = await contextFor(database, world, world.alice),
         source = await seedSearchableSource(database.db, context, {
@@ -80,7 +80,7 @@ test('hides replacement controls from a named reader and refuses stale access on
   open,
   world,
 }) => {
-  const database = openAppDatabase(urls.app(), { max: 1 });
+  const database = openTieredAppDatabase({ max: 1 });
   try {
     const context = await contextFor(database, world, world.alice),
       source = await seedSearchableSource(database.db, context, {
@@ -139,7 +139,7 @@ for (const javaScriptEnabled of [true, false])
     open,
     world,
   }) => {
-    const database = openAppDatabase(urls.app(), { max: 1 }),
+    const database = openTieredAppDatabase({ max: 1 }),
       title = `Generated team source ${randomUUID()}`;
     try {
       const context = await contextFor(database, world, world.alice),

@@ -24,6 +24,7 @@ import { createServiceContext } from '@ensemus/database/service';
 import { eq } from 'drizzle-orm';
 import { knowledgeCanary, seedMember, seedSearchableSource, sha256 } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('knowledge isolation stays live after authority changes', () => {
   let database: ReturnType<typeof openAppDatabase>;
@@ -32,7 +33,7 @@ describe('knowledge isolation stays live after authority changes', () => {
   let reader: TenantContext;
   let foreign: TenantContext;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     const createOwner = async () => {

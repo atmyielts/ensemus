@@ -35,9 +35,10 @@ import {
   lifecycleTenant,
   LifecycleMemoryStore,
 } from './saas-lifecycle-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('bounded retention with real roles and durable per-record progress', () => {
-  const database = openAppDatabase(urls.app()),
+  const database = openTieredAppDatabase(),
     worker = openAppDatabase(urls.worker()),
     auth = new pg.Client({ connectionString: urls.auth() });
   beforeAll(async () => {

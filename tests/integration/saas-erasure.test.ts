@@ -8,7 +8,6 @@ import {
   artifacts,
   invoices,
   offboardings,
-  openAppDatabase,
   sealedSecrets,
   ticketMessages,
   tickets,
@@ -56,9 +55,10 @@ import { urls } from '../helpers/stack';
 import { lifecycleArtifact, lifecycleTenant, LifecycleMemoryStore } from './saas-lifecycle-fixture';
 import { paymentFixture } from './saas-payment-fixture';
 import { publishErasureLedger, readyToErase } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('restricted erasure independently verifies every tenant-content table', () => {
-  const database = openAppDatabase(urls.app()),
+  const database = openTieredAppDatabase(),
     auth = new pg.Client({ connectionString: urls.auth() }),
     eraserClient = new pg.Client({ connectionString: urls.superuser() });
   let eraser: Parameters<typeof eraseTenantRows>[0];

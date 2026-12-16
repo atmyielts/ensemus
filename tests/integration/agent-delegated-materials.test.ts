@@ -31,7 +31,6 @@ import {
   knowledgePurgeJobs,
   sourceRunClosures,
   runInputCheckpoints,
-  openAppDatabase,
   withTenantTx,
   workUnits,
 } from '@ensemus/database';
@@ -51,6 +50,7 @@ import { urls } from '../helpers/stack';
 import { seedSearchableSource } from '../helpers/knowledge';
 import { delegatedChildHarness } from '../helpers/delegated-child';
 import { qualifyDelegationForSuite } from '../helpers/delegation-capability';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
 /**
@@ -66,7 +66,7 @@ const refusalOf = (error: unknown) => {
   return `${String(cause?.code)}:${String(cause?.constraint ?? cause?.message ?? found?.message)}`;
 };
 describe('delegated material birth evidence (0419)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   let a: AiTenant, b: AiTenant, profileId: string, rateCardId: string;
   let capability: Awaited<ReturnType<typeof qualifyDelegationForSuite>> | undefined;

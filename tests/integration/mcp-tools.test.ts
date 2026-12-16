@@ -30,6 +30,7 @@ import { eq } from 'drizzle-orm';
 import { seedMember } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
 import { fakeMcpServer } from '../helpers/fake-mcp-server';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const definition = {
   name: 'generated_tool',
@@ -45,7 +46,7 @@ describe('MCP tools require a person’s explicit review of their exact definiti
     foreign: TenantContext,
     fake: Awaited<ReturnType<typeof fakeMcpServer>>;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     const createOwner = async () => {

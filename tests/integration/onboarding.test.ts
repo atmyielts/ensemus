@@ -14,11 +14,12 @@ import { BUNDLED_WORKFLOWS } from '@ensemus/packs/bundled';
 import { eq, sql } from 'drizzle-orm';
 import { makeTwoTenants, proveSecondFactor } from '../helpers/product';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 describe('company setup from actual records and explicit confirmation', () => {
   let worker: ReturnType<typeof openAppDatabase>;
   let app: ReturnType<typeof openAppDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app(), { max: 3 });
+    app = openTieredAppDatabase({ max: 3 });
     worker = openAppDatabase(urls.worker());
   });
   afterAll(async () => {

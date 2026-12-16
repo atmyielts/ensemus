@@ -89,6 +89,7 @@ import { urls } from '../helpers/stack';
 import { createClientOnboardingActivities } from '@ensemus/workflows/client-onboarding-activities';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
 import { draftRunOutput, startRunning } from '../helpers/ai/run-output';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('deal won to one verified onboarding', () => {
   let database: ReturnType<typeof openAppDatabase>, auth: pg.Client;
@@ -105,7 +106,7 @@ describe('deal won to one verified onboarding', () => {
   const briefText = 'Generated cited client brief.';
   const service = () => createServiceContext(owner.organizationId);
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
     agent = openAgentTestDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });

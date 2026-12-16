@@ -26,6 +26,7 @@ import {
 } from '../helpers/ai/fixtures';
 import { memoryTransport, nativeKnowledgeStore } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const RUNTIME = [
   'm4-runs-and-budgets',
@@ -35,7 +36,7 @@ const RUNTIME = [
 
 describe('runtime restore contributors (ADR-030 D11)', () => {
   // restore-reconcile runs in the platform worker's image, under its login (ADR-039).
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     worker = openAppDatabase(urls.worker(), { max: 4 }),
     agent = openAgentTestDatabase(4),
     su = new pg.Client({ connectionString: urls.superuser() });

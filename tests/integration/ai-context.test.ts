@@ -44,6 +44,7 @@ import {
   type AiTenant,
 } from '../helpers/ai/fixtures';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class MemoryStore implements ObjectStore {
   readonly objects = new Map<string, Buffer>();
@@ -82,7 +83,7 @@ describe('context and prompt assembly, as the real roles', () => {
   };
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app(), { max: 2 });
+    app = openTieredAppDatabase({ max: 2 });
     agent = openAgentTestDatabase();
     a = await seedAiTenant(app.db);
     b = await seedAiTenant(app.db);

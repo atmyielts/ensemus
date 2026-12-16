@@ -68,6 +68,7 @@ import { createActivities } from '@ensemus/workflows/activities';
 import { sql } from 'drizzle-orm';
 import { inFixtureTenant } from '../helpers/fixture-tenant';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class MemoryStore implements ObjectStore {
   readonly objects = new Map<string, Buffer>();
@@ -218,7 +219,7 @@ describe('work', () => {
       .toBeGreaterThan(0);
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     platform = openAppDatabase(urls.worker());
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();

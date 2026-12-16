@@ -34,6 +34,7 @@ import {
 } from '../helpers/sovereign';
 import { urls } from '../helpers/stack';
 import { buildArchive } from './fixtures/archive-builder';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const client = async (url: string) => {
   const c = new pg.Client({ connectionString: url });
@@ -67,7 +68,7 @@ describe('sovereign rules in the database', () => {
   };
 
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     serviceDatabase = openAppDatabase(urls.worker());
     auth = await client(urls.auth());
     su = await client(urls.superuser());

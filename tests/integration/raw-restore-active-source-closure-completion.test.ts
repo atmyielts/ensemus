@@ -36,6 +36,7 @@ import { pgCode } from '../../packages/application/src/errors';
 import { seedAiTenant } from '../helpers/ai/fixtures';
 import { nativeKnowledgeStore, runNativeKnowledgePurge } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /** A memory bucket with the single-attempt and physical-absence capabilities the runtime store has. */
 class Bucket implements ObjectStore {
@@ -132,7 +133,7 @@ describe('completing the closure of an active source a restore left in raw debt 
     migrator: pg.Client,
     control: pg.Client;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     agent = openAgentDatabase(urls.agent());
     migrator = new pg.Client({ connectionString: urls.migrator() });
     control = new pg.Client({ connectionString: urls.superuser() });
@@ -325,7 +326,7 @@ describe('completing the closure of an active source a restore left in raw debt 
     await control.query('begin');
     try {
       await setup(control);
-      await control.query('set local session authorization ensemus_app');
+      await control.query('set local session authorization ensemus_worker');
       await control.query(
         `select set_config('app.organization_id',$1,true),set_config('app.user_id','',true),
           set_config('app.membership_id','',true),set_config('app.actor_type','service',true),
@@ -604,7 +605,7 @@ describe('completing the closure of an active source a restore left in raw debt 
           await control.query(
             'alter table knowledge.object_writers disable trigger object_writers_check',
           );
-        await control.query('set local session authorization ensemus_app');
+        await control.query('set local session authorization ensemus_worker');
         await control.query(
           `select set_config('app.organization_id',$1,true),set_config('app.user_id','',true),
             set_config('app.membership_id','',true),set_config('app.actor_type','service',true),

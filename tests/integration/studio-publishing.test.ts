@@ -33,12 +33,13 @@ import { BUNDLED_WORKFLOWS } from '@ensemus/packs/bundled';
 import { eq, sql } from 'drizzle-orm';
 import { createHash, randomUUID } from 'node:crypto';
 import { pgCode } from '../../packages/application/src/errors';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('Studio publishes only the actually rehearsed and reviewed revision', () => {
   let worker: ReturnType<typeof openAppDatabase>;
   let app: ReturnType<typeof openAppDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
   });
   afterAll(async () => {

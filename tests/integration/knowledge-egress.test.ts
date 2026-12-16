@@ -29,6 +29,7 @@ import { createServiceContext } from '@ensemus/database/service';
 import { eq, sql } from 'drizzle-orm';
 import { knowledgeCanary, seedMember, seedSearchableSource, sha256 } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('egress ledger and no-transmission simulator', () => {
   let database: ReturnType<typeof openAppDatabase>,
@@ -38,7 +39,7 @@ describe('egress ledger and no-transmission simulator', () => {
     foreign: TenantContext;
   const noRuns: RunEgressDecisions = { list: async () => [] };
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     const createOwner = async () => {

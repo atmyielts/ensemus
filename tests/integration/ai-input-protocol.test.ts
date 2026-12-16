@@ -61,9 +61,9 @@ import {
   type AiTenant,
 } from '../helpers/ai/fixtures';
 import { seedSearchableSource } from '../helpers/knowledge';
-import { urls } from '../helpers/stack';
 import { pgCode } from '../../packages/application/src/errors';
 import { createDerivedArtifactPurge } from '../../packages/application/src/knowledge/artifact-provenance';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class Store implements ObjectStore {
   bodies = new Map<string, Buffer>();
@@ -96,7 +96,7 @@ class Store implements ObjectStore {
 describe('durable agent input protocol and content fence as actual roles', () => {
   let app: ReturnType<typeof openAppDatabase>, agent: ReturnType<typeof openAgentTestDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app(), { max: 6 });
+    app = openTieredAppDatabase({ max: 6 });
     agent = openAgentTestDatabase(6);
   });
   afterAll(async () => {

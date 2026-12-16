@@ -37,6 +37,7 @@ import {
 import { seedAiTenant } from '../helpers/ai/fixtures';
 import { nativeKnowledgeStore, runNativeKnowledgePurge } from '../helpers/knowledge-native';
 import { repoRoot, urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /** A memory bucket with the single-attempt and physical-absence capabilities the runtime store has. */
 class Bucket implements ObjectStore {
@@ -97,7 +98,7 @@ describe('an active source a restore left in raw debt (0550)', () => {
     migrator: pg.Client,
     control: pg.Client;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     agent = openAgentDatabase(urls.agent());
     migrator = new pg.Client({ connectionString: urls.migrator() });
     control = new pg.Client({ connectionString: urls.superuser() });

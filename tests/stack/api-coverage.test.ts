@@ -5,12 +5,7 @@
 // own in-subnet fake, so nothing here has a way out of the air gap.
 import { createHash, randomUUID } from 'node:crypto';
 import { addArtifact } from '@ensemus/application';
-import {
-  openAppDatabase,
-  resolveTenantContext,
-  type AppDatabase,
-  type TenantContext,
-} from '@ensemus/database';
+import { resolveTenantContext, type AppDatabase, type TenantContext } from '@ensemus/database';
 import { S3ObjectStore } from '@ensemus/storage';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BASE, createOrganization, join, signUp, type Person } from '../helpers/forms';
@@ -18,7 +13,8 @@ import { knowledgeCanary, seedSearchableSource } from '../helpers/knowledge';
 import { GENERATED_MODEL_BOUNDS, seedQualifiedKnowledgeRoute } from '../helpers/knowledge-models';
 import { contractProblems } from '../helpers/openapi';
 import { proveSecondFactor } from '../helpers/product';
-import { secret, urls } from '../helpers/stack';
+import { secret } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 type Answer = {
   status: number;
@@ -159,7 +155,7 @@ describe('operations a running test had not reached (API-12)', () => {
   }
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     owner = await signUp('API coverage owner');
     organization = await createOrganization(owner, 'Generated API coverage company');
     member = await join(owner, organization, 'API coverage member');

@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
-import { openAppDatabase, resolveTenantContext } from '@ensemus/database';
+import { resolveTenantContext } from '@ensemus/database';
 import { seedSearchableSource } from '../../helpers/knowledge';
-import { urls } from '../../helpers/stack';
 import { axeFindings, sidewaysOverflow } from '../support/look';
 import { expect, test } from '../support/fixtures';
+import { openTieredAppDatabase } from '../../helpers/tiered-database';
 
 for (const javaScriptEnabled of [true, false])
   test(`shared navigation reaches knowledge, company search and onboarding (${javaScriptEnabled ? 'JavaScript' : 'no JavaScript'})`, async ({
@@ -67,7 +67,7 @@ test('passage search filters before rendering and supports keyboard fact proposa
   open,
   world,
 }) => {
-  const database = openAppDatabase(urls.app(), { max: 1 }),
+  const database = openTieredAppDatabase({ max: 1 }),
     word = `GeneratedSearch${randomUUID().replaceAll('-', '')}`,
     hidden = `HIDDEN${randomUUID().replaceAll('-', '')}`;
   try {

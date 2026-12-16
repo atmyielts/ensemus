@@ -96,7 +96,7 @@ import {
   testAgentSpec,
   type AiTenant,
 } from '../helpers/ai/fixtures';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const bounds = {
   maxCalls: 6,
@@ -134,7 +134,7 @@ describe('bounded Knowledge model jobs and principal-bound result receipts (0216
   let app: ReturnType<typeof openAppDatabase>, agent: ReturnType<typeof openAgentTestDatabase>;
   let a: AiTenant, b: AiTenant, qualificationId: string, profileId: string;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app(), { max: 6 });
+    app = openTieredAppDatabase({ max: 6 });
     agent = openAgentTestDatabase(6);
     a = await seedAiTenant(app.db, { commercialMode: 'sovereign' });
     a.owner = await nativeModelContext(app.db, a.owner);

@@ -45,6 +45,7 @@ import {
 import { seedConnection } from '../helpers/integrations';
 import { makePerson, nativePersonContext } from '../helpers/product';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const client = async (url: string) => {
   const c = new pg.Client({ connectionString: url });
@@ -94,7 +95,7 @@ describe('expansion rules in the database', () => {
   };
 
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     connector = openAppDatabase(urls.connector());
     auth = await client(urls.auth());
     su = await client(urls.superuser());

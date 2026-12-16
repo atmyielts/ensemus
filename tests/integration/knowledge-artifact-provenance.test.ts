@@ -87,6 +87,7 @@ import { lockReadAuthorityBeforeBody } from '../../packages/application/src/ai/r
 import { createObjectDeletionLifecycle } from '../../packages/application/src/saas/object-deletion';
 import { seedMember, seedSearchableSource, sha256 } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('generated artifact all-input privacy and erasure protocol (0208)', () => {
   let database: ReturnType<typeof openAppDatabase>,
@@ -94,7 +95,7 @@ describe('generated artifact all-input privacy and erasure protocol (0208)', () 
     agent: ReturnType<typeof openAgentTestDatabase>,
     auth: pg.Client;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app(), { max: 6 });
+    database = openTieredAppDatabase({ max: 6 });
     worker = openAppDatabase(urls.worker());
     agent = openAgentTestDatabase(6);
     auth = new pg.Client({ connectionString: urls.auth() });

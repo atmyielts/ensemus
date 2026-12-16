@@ -18,8 +18,8 @@ import { createAgentContext, withRunLookupTx } from '@ensemus/database/agent';
 import { createDelegatedContext, createServiceContext } from '@ensemus/database/service';
 import { and, eq, sql } from 'drizzle-orm';
 import { makeTwoTenants, proveSecondFactor } from '../helpers/product';
-import { urls } from '../helpers/stack';
 import { openAgentTestDatabase, seedAgentVersion, seedQueuedRun } from '../helpers/ai/fixtures';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const readers = createPulseMetadataReaders();
 const refused = (code: string, action: Promise<unknown>) =>
@@ -31,7 +31,7 @@ describe('Pulse fresh viewer access and own personal state', () => {
   let app: ReturnType<typeof openAppDatabase>;
   let agent: ReturnType<typeof openAgentTestDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app(), { max: 4 });
+    app = openTieredAppDatabase({ max: 4 });
     agent = openAgentTestDatabase();
   });
   afterAll(async () => {

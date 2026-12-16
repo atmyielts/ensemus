@@ -27,16 +27,7 @@ import {
   receiveMainInputSnapshotInTx,
   type MainModelAdmission,
 } from '@ensemus/application/ai-model-admission';
-import {
-  agentRuns,
-  evidencePackageFacts,
-  knowledgeEvidencePackages,
-  mainInputSnapshots,
-  modelProposalInputs,
-  openAppDatabase,
-  withTenantTx,
-  workUnits,
-} from '@ensemus/database';
+import { agentRuns, evidencePackageFacts, knowledgeEvidencePackages, mainInputSnapshots, modelProposalInputs, withTenantTx, workUnits } from '@ensemus/database';
 import { createScriptedModelPort } from '@ensemus/knowledge/testing';
 import { pgCode } from '../../packages/application/src/errors';
 import {
@@ -50,13 +41,13 @@ import {
   type AiTenant,
 } from '../helpers/ai/fixtures';
 import { seedSearchableSource } from '../helpers/knowledge';
-import { urls } from '../helpers/stack';
 import { getArtifactVerification } from '@ensemus/application/knowledge/verification';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const hash = (body: string) => createHash('sha256').update(body).digest('hex');
 describe('exact main attempt inputs and accepted proposal origin (0416)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   let a: AiTenant, b: AiTenant, profileId: string;
   beforeAll(async () => {

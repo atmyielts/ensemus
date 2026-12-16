@@ -43,6 +43,7 @@ import {
 } from '../helpers/knowledge-native';
 import { revokeSource } from '@ensemus/application/knowledge/purge';
 import { openAgentDatabase } from '@ensemus/database/agent';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('knowledge ingestion, retries and closure', () => {
   let database: ReturnType<typeof openAppDatabase>;
@@ -83,7 +84,7 @@ describe('knowledge ingestion, retries and closure', () => {
       tx.select().from(knowledgeChunks).where(eq(knowledgeChunks.documentId, id)),
     );
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     store = nativeKnowledgeStore(database.db, transport);
     agent = openAgentDatabase(urls.agent());
     auth = new pg.Client({ connectionString: urls.auth() });

@@ -42,6 +42,7 @@ import { provisionMarketplaceRole } from '../helpers/skills';
 import { urls } from '../helpers/stack';
 import { LifecycleMemoryStore, lifecycleTenant } from './saas-lifecycle-fixture';
 import { readyToErase } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const gate = { isEnabled: async () => true };
 const operatorRef = 'marketplace-erasure@example.invalid';
@@ -57,7 +58,7 @@ class MarketplaceLifecycleStore extends LifecycleMemoryStore {
 }
 
 describe('buyer-only Marketplace offboarding', () => {
-  const web = openAppDatabase(urls.app());
+  const web = openTieredAppDatabase();
   const worker = openAppDatabase(urls.worker());
   const eraserClient = new pg.Client({ connectionString: urls.superuser() });
   const auth = new pg.Client({ connectionString: urls.auth() });
