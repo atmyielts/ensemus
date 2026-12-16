@@ -3,6 +3,7 @@ import {
   listTickets,
   supportContentWritable,
 } from '@ensemus/application/saas/support';
+import { loadSaasConfig } from '@ensemus/config';
 import { withinCoverage } from '@ensemus/saas/support';
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
@@ -101,7 +102,7 @@ export default async function SupportPage({
           Erasure has started. Existing tickets are read-only.
         </p>
       )}
-      {can(context.role, 'break_glass.authorize') && (
+      {can(context.role, 'break_glass.authorize') && loadSaasConfig().breakGlass.enabled && (
         <Link href={`/o/${organizationId}/account/break-glass`}>
           Review support access requests
         </Link>
