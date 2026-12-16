@@ -43,7 +43,7 @@ Each of these opens a path that is closed until you ask for it.
 |---|---|---|---|
 | Single sign-on | You set `ENSEMUS_OIDC_DISCOVERY_URL`, with `ENSEMUS_OIDC_CLIENT_ID` and `ENSEMUS_OIDC_CLIENT_SECRET` | `web` | The identity provider you named. See [Identity providers](identity-providers.md) |
 | Sending email | You start the `connectors` profile and set `ENSEMUS_EGRESS_TARGET` and `ENSEMUS_CONNECTORS_ENABLED=true` | `egress-gateway`, for `connector-worker` | One relay, as one `host:port` |
-| A model provider on the internet | You add `compose.models.yaml`, start that provider's `model-*` profile and set its target, such as `ENSEMUS_EGRESS_OPENAI_TARGET` | That provider's own gateway, such as `egress-openai`, for `agent-worker` | One provider, as one `host:port`. See the [deployment runbook](../../05-operations/05-container-deployment-runbook.md#hosted-model-providers). A model on your own network needs no gateway: see [Running local models](local-models.md) |
+| A model provider on the internet | You add `compose.models.yaml`, start that provider's `model-*` profile and set its target, such as `ENSEMUS_EGRESS_OPENAI_TARGET` | That provider's own gateway, such as `egress-openai`, for `agent-worker` | One provider, as one `host:port`. See "Hosted model providers" in the [deployment runbook](../../05-operations/05-container-deployment-runbook.md). A model on your own network needs no gateway: see [Running local models](local-models.md) |
 
 Email is on the `m3-verified-actions` branch, not yet merged, and no real provider has been used with it.
 
