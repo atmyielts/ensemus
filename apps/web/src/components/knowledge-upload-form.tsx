@@ -5,6 +5,7 @@ import { NativeSelect } from '@/components/ui/native-select';
 
 import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import type { Classification } from '@ensemus/domain/policy';
+import { KNOWLEDGE_FILE_ACCEPT, KNOWLEDGE_FILE_HELP } from '@/lib/knowledge-files';
 import type { KnowledgeFormState } from '@/lib/knowledge-form-state';
 import {
   sourceSharingChoices,
@@ -56,7 +57,7 @@ export function KnowledgeUploadForm({
         <Label htmlFor={prefix + '-file'}>
           <span id={prefix + '-file-label'}>Document</span>
           <small id={prefix + '-file-help'}>
-            Text, Markdown, CSV, HTML or JSON, up to 25 MB. If saving fails, choose the file again.
+            {KNOWLEDGE_FILE_HELP} If saving fails, choose the file again.
           </small>
           <input
             id={prefix + '-file'}
@@ -64,7 +65,7 @@ export function KnowledgeUploadForm({
             type="file"
             aria-labelledby={prefix + '-file-label'}
             aria-describedby={prefix + '-file-help'}
-            accept=".txt,.md,.csv,.html,.htm,.json"
+            accept={KNOWLEDGE_FILE_ACCEPT}
             required
           />
         </Label>

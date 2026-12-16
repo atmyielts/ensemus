@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
+  getDomainGrantAudience,
   getDomainGrantSetting,
   setDomainGrantSetting,
 } from '@ensemus/application/knowledge/domain-grants';
@@ -227,6 +228,25 @@ describe('verified domain grants', () => {
     await turn(tenants.a.owner, false);
     expect(await reads(atDomain, word)).toEqual([]);
     await turn(tenants.a.owner, true);
+  });
+
+  it('names exactly the people it reaches, before and after it is on, and only to an owner', async () => {
+    const reached = [{ membershipId: atDomain.context.membershipId }];
+    for (const enabled of [false, true]) {
+      await turn(tenants.a.owner, enabled);
+      const audience = await getDomainGrantAudience(database.db, tenants.a.owner.context);
+      expect(audience.domains).toEqual([domain]);
+      expect(audience.people).toMatchObject(reached);
+      expect(audience.people).toHaveLength(1);
+    }
+    // Tenant B has someone at the same domain, but never verified it, so the setting would reach nobody.
+    expect(await getDomainGrantAudience(database.db, tenants.b.owner.context)).toEqual({
+      domains: [],
+      people: [],
+    });
+    await expect(getDomainGrantAudience(database.db, atDomain.context)).rejects.toMatchObject({
+      code: 'NOT_FOUND',
+    });
   });
 
   it('never maps anyone-with-the-link, a subdomain, or a confidential source', async () => {

@@ -12,10 +12,15 @@ import {
 } from '@/components/ui/table';
 import { headers } from 'next/headers';
 import { getSecurityPolicy, listMemberSecondFactors } from '@ensemus/application/security-policy';
+import {
+  getDomainGrantAudience,
+  getDomainGrantSetting,
+} from '@ensemus/application/knowledge/domain-grants';
 import { canProduct } from '@ensemus/domain/product-policy';
 import { can } from '@ensemus/domain/policy';
 import { ActionLink, ErrorNotice, PageHead } from '@/components/ui';
 import { SubmitButton } from '@/components/submit-button';
+import { DomainSharing } from '@/components/security/domain-sharing';
 import { updateSecurityPolicyAction } from '@/server/security-actions';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant, orNotFound } from '@/server/tenant';
@@ -38,6 +43,12 @@ export default async function SecurityPage({
   const people = can(context.role, 'member.manage')
     ? await orNotFound(listMemberSecondFactors(database, context))
     : null;
+  const sharing = canProduct(context.role, 'security_policy.manage')
+    ? await Promise.all([
+        orNotFound(getDomainGrantSetting(database, context)),
+        orNotFound(getDomainGrantAudience(database, context)),
+      ])
+    : null;
   const notice =
     query.notice === 'saved'
       ? 'Security settings saved.'
@@ -45,7 +56,11 @@ export default async function SecurityPage({
         ? 'Two-step sign-in is on.'
         : query.notice === 'disabled'
           ? 'Two-step sign-in is off.'
-          : null;
+          : query.notice === 'sharing_on'
+            ? 'Files shared with your whole company now reach the people listed below.'
+            : query.notice === 'sharing_off'
+              ? 'Files shared with your whole company no longer reach anyone here by themselves.'
+              : null;
   return (
     <>
       <PageHead
@@ -151,6 +166,13 @@ export default async function SecurityPage({
             )}
           </section>
         </Card>
+        {sharing && (
+          <DomainSharing
+            organizationId={organizationId}
+            setting={sharing[0]}
+            audience={sharing[1]}
+          />
+        )}
         {people && (
           <Card asChild>
             <section className="card" aria-labelledby="people-setup">

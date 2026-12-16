@@ -5,6 +5,7 @@ import { canRaiseClass, grantAllowedFor } from '@ensemus/domain/knowledge';
 import Link from 'next/link';
 import { KnowledgeForm } from '@/components/knowledge-form';
 import { SourceLink, sourceLevelChoices } from '@/components/knowledge-view';
+import { KNOWLEDGE_FILE_HELP } from '@/lib/knowledge-files';
 import { sourceSharingChoices } from '@/lib/knowledge-source-view';
 import {
   PageHead,
@@ -211,7 +212,7 @@ export default async function SourcePage({
                             kind: 'file',
                             label: 'Replacement document',
                             required: true,
-                            help: 'Text, Markdown, CSV, HTML or JSON, up to 25 MB. If the upload fails, choose the file again.',
+                            help: `${KNOWLEDGE_FILE_HELP} If the upload fails, choose the file again.`,
                           },
                           {
                             name: 'title',

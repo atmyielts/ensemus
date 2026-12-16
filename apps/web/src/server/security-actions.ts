@@ -2,6 +2,7 @@
 
 import { redirectForSsoRefusal } from './interactive-refusal';
 import { AppError } from '@ensemus/application';
+import { setDomainGrantSetting } from '@ensemus/application/knowledge/domain-grants';
 import { getSecurityPolicy, updateSecurityPolicy } from '@ensemus/application/security-policy';
 import { stepUpSchema, updateSecurityPolicySchema } from '@ensemus/contracts/identity-admin';
 import type { MfaResponse } from '@ensemus/auth/mfa';
@@ -198,4 +199,30 @@ export async function updateSecurityPolicyAction(organizationId: string, form: F
       } else error = 'UNEXPECTED';
     }
   redirect(`/o/${organizationId}/security?error=${encodeURIComponent(error)}`);
+}
+
+/** Turns whole-company file shares from a connected tool on or off. Only a deliberate tick counts. */
+export async function updateDomainSharingAction(organizationId: string, form: FormData) {
+  const { actor, context, database } = await requireTenant(organizationId);
+  const here = `/o/${organizationId}/security`;
+  const wanted = field(form, 'enabled');
+  let error = 'INVALID_INPUT';
+  if (field(form, 'confirm') === 'yes' && (wanted === 'on' || wanted === 'off'))
+    try {
+      await setDomainGrantSetting(
+        database,
+        context,
+        { sessionId: actor.sessionId },
+        { enabled: wanted === 'on', expectedVersion: Number(field(form, 'version')) },
+      );
+      redirect(`${here}?notice=${wanted === 'on' ? 'sharing_on' : 'sharing_off'}`);
+    } catch (failure) {
+      if (failure instanceof Error && 'digest' in failure) throw failure;
+      redirectForSsoRefusal(failure);
+      if (failure instanceof AppError) {
+        if (failure.code === 'MFA_REQUIRED') redirect(stepUpPath(organizationId, here));
+        error = failure.code;
+      } else error = 'UNEXPECTED';
+    }
+  redirect(`${here}?error=${encodeURIComponent(error)}`);
 }

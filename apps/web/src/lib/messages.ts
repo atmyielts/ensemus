@@ -1,5 +1,7 @@
 // Human wording for known error codes. Kept apart from server packages so components stay light.
 // Each message says what happened and what to do next, in plain words: no codes, ids or operator terms.
+import { KNOWLEDGE_FILE_KINDS } from './knowledge-files';
+
 /** The same words whether the browser or the server notices first. */
 export const FILE_TOO_LARGE =
   'That file is larger than 25 MB, so it was not added. Attach a smaller one.';
@@ -168,7 +170,10 @@ const MESSAGE_FOR = new Map<string, string>([
     'Restricted work cannot be sent to outside services, so nothing was sent.',
   ],
   ['KNOWLEDGE_SOURCE_CLOSED', 'This source has been removed, so it cannot be used again.'],
-  ['KNOWLEDGE_FORMAT_UNSUPPORTED', 'That kind of file cannot be added to company knowledge yet.'],
+  [
+    'KNOWLEDGE_FORMAT_UNSUPPORTED',
+    `That kind of file cannot be added to company knowledge. Choose a ${KNOWLEDGE_FILE_KINDS} file.`,
+  ],
   [
     'KNOWLEDGE_GRANT_TOO_WIDE',
     'This source is too sensitive to share that widely. Choose fewer people.',

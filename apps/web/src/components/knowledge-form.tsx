@@ -16,6 +16,7 @@ import {
 
 import Link from 'next/link';
 import { useActionState, useEffect, useId, useRef } from 'react';
+import { KNOWLEDGE_FILE_ACCEPT } from '@/lib/knowledge-files';
 import type { KnowledgeField, KnowledgeFormState } from '@/lib/knowledge-form-state';
 import { DescribedChoices, type DescribedChoice } from './knowledge-view';
 import { SubmitButton } from './submit-button';
@@ -140,7 +141,7 @@ export function KnowledgeForm({
                   required={field.required}
                   maxLength={field.maxLength}
                   defaultValue={field.kind === 'file' ? undefined : value}
-                  accept={field.kind === 'file' ? '.txt,.md,.csv,.html,.htm,.json' : undefined}
+                  accept={field.kind === 'file' ? KNOWLEDGE_FILE_ACCEPT : undefined}
                   placeholder={field.placeholder}
                   aria-describedby={help}
                 />
