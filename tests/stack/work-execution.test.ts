@@ -322,8 +322,14 @@ describe('durable work execution', () => {
           `select pg_terminate_backend(pid) from pg_stat_activity where usename = 'ensemus_worker'`,
         );
       } finally {
-        compose('start', 'dispatcher');
+        // Alone. `start` also runs what the dispatcher waits for, and one of those provisions the logins,
+        // which gave this one back and ended the outage before it began.
+        compose('up', '-d', '--no-deps', '--no-recreate', 'dispatcher');
       }
+      const { rows } = await su.query(
+        `select rolcanlogin from pg_roles where rolname = 'ensemus_worker'`,
+      );
+      expect(rows, 'the outage is still on').toEqual([{ rolcanlogin: false }]);
       await withTemporal(async (client) => {
         // What Temporal last said about the run. Codes and counts only, for when this does not pass.
         let seen = 'no answer';
