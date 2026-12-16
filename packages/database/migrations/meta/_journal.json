@@ -1408,6 +1408,13 @@
       "when": 1794201807673,
       "tag": "0793_marketplace_history_portability",
       "breakpoints": true
+    },
+    {
+      "idx": 201,
+      "version": "7",
+      "when": 1794201807674,
+      "tag": "0794_federation_withdrawal_authority",
+      "breakpoints": true
     }
   ]
 }

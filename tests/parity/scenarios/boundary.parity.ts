@@ -673,8 +673,11 @@ describeParity('boundary', {
     expect(rivalPeople.html).toContain(person.email);
     expect(formsIn(rivalPeople.html).some(confirming(person))).toBe(false);
 
-    // It works once.
-    const again = await submit(here, person.jar, /Accept invitation/);
+    // It works once. Opening it again only leads back to the workspace it already gave, and sending the
+    // saved form again is refused.
+    const reopened = await visit(here, person.jar);
+    expect(reopened.headers.get('location')).toBe(`/o/${a.organization}`);
+    const again = await post(here, person.jar, form);
     expect(locationOf(again)).toBe(`${here}?error=INVITATION_INVALID`);
 
     // The second invitation was never used up by the first, and still needs its own confirmation.

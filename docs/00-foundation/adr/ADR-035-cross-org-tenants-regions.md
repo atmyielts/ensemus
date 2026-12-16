@@ -126,6 +126,8 @@ Either party ends a grant, and that cannot be undone.
 
 **If the operator turns it all off,** every grant closes on commit, and the copies stay stored and unreadable until the worker has run the purges, so the worker is the last thing to stop.
 
+**Withdrawing one item has the same immediate effect.** From migration 0794, `inbound_receiver_read` also asks `federation.item_is_shared`, so a withdrawn item leaves the receiver's pages and API on commit, and its file can no longer be downloaded. Before that, the receiver could open the copy until the worker had deleted it.
+
 **A deleted source leaves nothing behind.** Deleting a Work Unit or artifact withdraws what was sent from it in the same transaction, through `withdrawItemsForSourceInTx`. An item can be deleted only once it is withdrawn, and the foreign key from the inbound copy holds it until that copy has gone.
 
 **What revocation cannot do, and the page must say so.** It cannot make someone forget. Anyone who read a copy, or downloaded a file, still has what they saw. Backups keep what they hold until they age out, under the [data lifecycle](../../04-security/05-data-lifecycle.md) rules and ADR-026.

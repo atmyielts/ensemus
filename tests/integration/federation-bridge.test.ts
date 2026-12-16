@@ -568,6 +568,20 @@ describe('collaboration bridge transactions', () => {
     await expect(
       withdrawItem(app.db, sharing(), { itemId: first.id, expectedVersion: 2 }),
     ).resolves.toMatchObject({ state: 'withdrawn', version: 3 });
+    // Gone for the receiver on commit, before any worker has removed the copy (ADR-035 D4).
+    await expect(getInboundItem(app.db, receiving(), first.id)).rejects.toMatchObject({
+      code: 'NOT_FOUND',
+    });
+    await expect(
+      disposeInboundItem(app.db, receiving(), {
+        itemId: first.id,
+        expectedVersion: 2,
+        disposition: 'rejected',
+        linkedWorkUnitId: null,
+      }),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    const afterWithdrawal = await listInboundItems(app.db, receiving(), {});
+    expect(afterWithdrawal.map((item) => item.id)).not.toContain(first.id);
     await expect(activities.purgeFederationItem(reference)).resolves.toEqual({
       purged: 1,
       more: false,
@@ -727,6 +741,11 @@ describe('collaboration bridge transactions', () => {
       withdrawItem(app.db, sharing(), { itemId: f.item.id, expectedVersion: 2 }),
     ).resolves.toMatchObject({
       state: 'withdrawn',
+    });
+    // The bytes are still stored here, and the receiver can no longer have them.
+    expect(f.objects.has(f.destination)).toBe(true);
+    await expect(readInboundFile(app.db, f.store, receiving(), f.item.id)).rejects.toMatchObject({
+      code: 'NOT_FOUND',
     });
     await expect(flow.purgeFederationItem(f.job)).resolves.toEqual({ purged: 1, more: false });
     expect(f.objects.has(f.snapshot)).toBe(false);

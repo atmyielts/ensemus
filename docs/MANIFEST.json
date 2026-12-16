@@ -87,8 +87,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-035-cross-org-tenants-regions.md",
-      "size_bytes": 27190,
-      "sha256": "c28dc84bb49ee0dcaaff5b2256d8d2e0a0a313edd831051b4fd7b6bcd5df32ca"
+      "size_bytes": 27519,
+      "sha256": "ad74030859002c4c6bb9f7da83e0528532e4e172529271c27b684f63688c520f"
     },
     {
       "path": "00-foundation/adr/ADR-036-release-readiness.md",

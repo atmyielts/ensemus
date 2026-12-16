@@ -775,6 +775,9 @@ services:
   # Operator-run report for an already pinned installation.
   isolation-report:
     profiles: ['isolation']
+    build:
+      context: ../..
+      dockerfile: infrastructure/containers/Dockerfile.worker
     image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
     command: ['node', 'dist/isolation-report.js']
     read_only: true
