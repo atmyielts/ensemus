@@ -52,7 +52,7 @@ To check it from a container with no network at all, as the build does:
 
 ```sh
 docker run --rm --network=none -v "$PWD/release:/release:ro" \
-  node:24-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9 \
+  node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 \
   node /release/verify-release.mjs /release
 ```
 

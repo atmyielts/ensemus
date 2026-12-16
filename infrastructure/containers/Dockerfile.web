@@ -1,5 +1,5 @@
 # Next.js standalone image (PLAT-11). Built with no secrets; everything sensitive arrives at runtime.
-FROM node:24-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9 AS build
+FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS build
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /repo
 RUN corepack enable
@@ -11,7 +11,11 @@ RUN pnpm --filter @ensemus/web build
 # Images are unoptimized, so the LGPL image library Next.js traces in is unused. Keep it out.
 RUN find apps/web/.next/standalone -type d \( -path '*@img*' -o -name 'sharp' -o -name 'sharp@*' -o -name '@img+*' \) -prune -exec rm -rf {} +
 
-FROM node:24-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9
+FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
+# The finished image only runs node. The package tools are never used here, and their own dependencies were
+# a third of what the vulnerability scan found.
+RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* /usr/local/bin/npm /usr/local/bin/npx \
+  /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 WORKDIR /app
 COPY --from=build /repo/apps/web/.next/standalone ./

@@ -1282,8 +1282,8 @@
     },
     {
       "path": "guides/operator/verify-a-release.md",
-      "size_bytes": 6468,
-      "sha256": "a2370ffd06722fa1912fd8b5432bc194e32205049e7150a2d4bf605ae9521d7b"
+      "size_bytes": 6475,
+      "sha256": "ad72c1943c734b076efefdc3d17108981b0e21cdcac849b7bfc84e42f888107a"
     },
     {
       "path": "guides/operator/workers-and-workflows.md",
