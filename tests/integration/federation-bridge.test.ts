@@ -37,7 +37,7 @@ import { createServiceContext } from '@ensemus/database/service';
 import { federationItemTargetRef } from '@ensemus/domain/federation-events';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createHash, randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
+import { eq, sql as statement } from 'drizzle-orm';
 import {
   crossItem,
   federationBridgeReady,
@@ -476,10 +476,12 @@ describe('collaboration bridge transactions', () => {
     return { grant, itemId, bytes, source, destination };
   }
 
-  function transport(store: ObjectStore) {
+  type Malware = Parameters<typeof createFederationActivities>[0]['malware'];
+  function transport(store: ObjectStore, malware: Malware = null) {
     return createFederationActivities({
       bridge: bridge.db,
       store,
+      malware,
       followUp: {
         prepareSenderFile: (context, item) =>
           prepareFederationSenderFile(worker.db, store, context, item),
@@ -497,6 +499,45 @@ describe('collaboration bridge transactions', () => {
       },
     });
   }
+
+  it('tells the receiver whether a file was checked, and never carries an infected one (RC2 finding 6)', async () => {
+    const answering = (answer: 'clean' | 'infected'): Malware => ({
+      required: true,
+      scanner: { scan: async () => answer },
+    });
+    for (const [malware, fileScan] of [
+      [null, 'not_scanned'],
+      [answering('clean'), 'clean'],
+    ] as const) {
+      const file = await queuedFile();
+      const { store, objects } = transferStore();
+      objects.set(file.source, file.bytes);
+      const reference = { organizationId: sharing().organizationId, itemId: file.itemId };
+      expect(await transport(store, malware).deliverFederationItem(reference)).toBe('delivered');
+      expect(await getInboundItem(app.db, receiving(), file.itemId)).toMatchObject({ fileScan });
+      // Nobody in the receiving company can turn "not checked" into "checked".
+      await expect(
+        withTenantTx(app.db, receiving(), (tx) =>
+          tx.execute(
+            statement`update federation.inbound_items set file_scan = 'clean' where id = ${file.itemId}`,
+          ),
+        ),
+      ).rejects.toMatchObject({ cause: { code: '42501' } });
+    }
+    const infected = await queuedFile();
+    const { store, objects } = transferStore();
+    objects.set(infected.source, infected.bytes);
+    const reference = { organizationId: sharing().organizationId, itemId: infected.itemId };
+    expect(await transport(store, answering('infected')).deliverFederationItem(reference)).toBe(
+      'refused',
+    );
+    expect(objects.has(infected.destination)).toBe(false);
+    await expect(getInboundItem(app.db, receiving(), infected.itemId)).rejects.toMatchObject({
+      code: 'NOT_FOUND',
+    });
+    const sent = await listOutboundItems(app.db, sharing(), { grantId: infected.grant.id });
+    expect(sent).toMatchObject([{ state: 'refused', refuseCode: 'FILE_INFECTED' }]);
+  });
 
   it('publishes a Work Summary once, records a decision and withdraws through the real worker', async () => {
     const grant = await seedGrant(app.db, sharing(), receiving());

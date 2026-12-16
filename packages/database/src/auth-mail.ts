@@ -10,11 +10,12 @@ export type AccountMailKind =
   | 'email_verification'
   | 'email_change_confirm'
   | 'email_change_verify'
-  | 'password_changed';
+  | 'password_changed'
+  | 'email_changed';
 
 /**
  * Queues one account message. Queuing the same key twice queues it once. Over the limit for an address,
- * 0571 keeps it as suppressed, and this still returns as if it were queued, so a caller cannot tell.
+ * 0840 keeps it as suppressed, and this still returns as if it were queued, so a caller cannot tell.
  */
 export async function queueAccountMail(
   db: EnsemusDrizzle,

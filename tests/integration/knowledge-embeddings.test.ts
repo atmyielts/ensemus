@@ -28,6 +28,7 @@ import { seedQualifiedKnowledgeRoute } from '../helpers/knowledge-models';
 import { eq } from 'drizzle-orm';
 import { knowledgeCanary, seedSearchableSource } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('policy-first embedding and isolated spaces', () => {
   let database: ReturnType<typeof openAppDatabase>, auth: pg.Client, owner: TenantContext;
@@ -38,7 +39,7 @@ describe('policy-first embedding and isolated spaces', () => {
       route: script.route ?? (() => ({ decision: 'allow', route: qualifiedRoute })),
     });
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     const userId = randomUUID();

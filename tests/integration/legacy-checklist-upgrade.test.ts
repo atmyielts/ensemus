@@ -31,6 +31,7 @@ import { workReviewAction } from '@ensemus/domain/approval';
 import type { WorkState } from '@ensemus/domain/work-unit';
 import { createActivities } from '@ensemus/workflows/activities';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class MemoryStore implements ObjectStore {
   readonly objects = new Map<string, Buffer>();
@@ -234,7 +235,7 @@ describe('a checklist written before 0208, on work paused for review', () => {
     (await getWorkDetail(db(), context, workUnitId)).files.map((file) => file.id);
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();

@@ -37,7 +37,6 @@ import {
   delegatedInputReceipts,
   executionSteps,
   knowledgePurgeJobs,
-  openAppDatabase,
   runInputCheckpoints,
   runOutputWrites,
   withTenantTx,
@@ -61,6 +60,7 @@ import { seedSearchableSource } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
 import { delegatedChildHarness } from '../helpers/delegated-child';
 import { qualifyDelegationForSuite } from '../helpers/delegation-capability';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class Store implements ObjectStore {
   bodies = new Map<string, Buffer>();
@@ -103,7 +103,7 @@ async function refusalOf(operation: Promise<unknown>) {
 }
 
 describe('ADR-028 delegated child lifecycle qualification', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   // Two tenants. `a` carries every case but L1, under a profile with the default public and internal
   // classes, so no case here is admitted at confidential unless it asks for it. `c` exists only for

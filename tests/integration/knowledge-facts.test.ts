@@ -35,6 +35,7 @@ import {
 import { createDelegatedContext, createServiceContext } from '@ensemus/database/service';
 import { seedMember, seedSearchableSource, sha256, type SeededSource } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('fact provenance and independent review on real database roles', () => {
   let database: ReturnType<typeof openAppDatabase>;
@@ -71,7 +72,7 @@ describe('fact provenance and independent review on real database roles', () => 
     expect(pgCode(refusal)).toBe(expectedCode);
   }
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     const makeOwner = async () => {

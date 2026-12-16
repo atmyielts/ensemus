@@ -41,6 +41,7 @@ import {
 import { nativePaymentFixture } from '../helpers/native-payment';
 import { urls } from '../helpers/stack';
 import { nativeSovereignContext } from '../helpers/sovereign';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const sqlState = (code: string) =>
   expect.objectContaining({ cause: expect.objectContaining({ code }) });
@@ -68,7 +69,7 @@ describe('M8 rules in the database', () => {
   };
 
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     su = new pg.Client({ connectionString: urls.superuser() });
     await su.connect();
     auth = new pg.Client({ connectionString: urls.auth() });

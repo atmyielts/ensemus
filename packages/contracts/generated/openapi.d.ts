@@ -16321,6 +16321,8 @@ export interface components {
             basis: "self" | "attested" | null;
             /** Format: date-time */
             decided_at: string | null;
+            /** @description Whether they answered the notice the organization uses now. A `granted` answer to an earlier notice no longer counts, and they are asked again. */
+            notice_current: boolean;
         };
         AddMeetingParticipant: {
             /** @constant */
@@ -16803,6 +16805,11 @@ export interface components {
             has_file: boolean;
             file_size_bytes: number | null;
             file_mime_type: string | null;
+            /**
+             * @description Whether a malware scanner checked the file before it was shared. Null with no file. An infected file is refused and never arrives.
+             * @enum {string|null}
+             */
+            file_scan: "clean" | "not_scanned" | null;
             disposition: components["schemas"]["FederationDisposition"];
             /** Format: uuid */
             linked_work_unit_id: string | null;

@@ -1471,6 +1471,41 @@
       "when": 1794201807682,
       "tag": "0831_tenant_provisioning",
       "breakpoints": true
+    },
+    {
+      "idx": 210,
+      "version": "7",
+      "when": 1794201807683,
+      "tag": "0840_account_mail_notices_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 211,
+      "version": "7",
+      "when": 1794201807684,
+      "tag": "0841_meeting_notice_consent_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 212,
+      "version": "7",
+      "when": 1794201807685,
+      "tag": "0842_checkout_billing_organization_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 213,
+      "version": "7",
+      "when": 1794201807686,
+      "tag": "0843_federation_file_scan",
+      "breakpoints": true
+    },
+    {
+      "idx": 214,
+      "version": "7",
+      "when": 1794201807687,
+      "tag": "0844_service_identity_security",
+      "breakpoints": true
     }
   ]
 }

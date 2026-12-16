@@ -185,8 +185,36 @@ export function updateMeetingSettings(
       'meeting.settings_changed',
       `organization:${context.organizationId}`,
     );
+    if (value.noticeRef !== null && value.noticeRef !== prior.noticeRef)
+      await askAgain(tx, context, value.noticeRef);
     return settings(tx);
   });
+}
+/**
+ * A yes was to the earlier notice, so everyone who gave one is asked again. Each person is told once, about
+ * the latest meeting it affects, however many there are: the others say so when they open them.
+ */
+async function askAgain(tx: Tx, context: TenantContext, noticeRef: string) {
+  const { rows } = await tx.execute<{ membership_id: string; meeting_id: string }>(sql`
+    select distinct on (p.membership_id) p.membership_id, m.id as meeting_id
+      from meetings.participants p
+      join meetings.meetings m on m.organization_id = p.organization_id and m.id = p.meeting_id
+      join org.memberships person on person.organization_id = p.organization_id and person.id = p.membership_id
+      cross join lateral (
+        select c.decision, c.notice_ref from meetings.consent_records c
+         where c.organization_id = p.organization_id and c.participant_id = p.id
+         order by c.seq desc limit 1) answer
+     where p.organization_id = ${context.organizationId}::uuid and m.status = 'open'
+       and person.status = 'active' and answer.decision = 'granted' and answer.notice_ref <> ${noticeRef}
+     order by p.membership_id, m.occurred_at desc, m.id desc`);
+  for (const row of rows)
+    await notify(
+      tx,
+      context,
+      [row.membership_id],
+      NOTIFY_MEETING_CONSENT_REQUESTED,
+      meetingTargetRef(row.meeting_id),
+    );
 }
 async function load(tx: Tx, meetingId: string, lock = false) {
   parsed(id, meetingId);
@@ -248,8 +276,19 @@ async function people(tx: Tx, meetingId: string): Promise<MeetingParticipantView
     .where(eq(meetingParticipants.meetingId, meetingId))
     .orderBy(asc(meetingParticipants.createdAt), asc(meetingParticipants.id));
   const answers = await tx
-    .select()
+    .select({
+      participantId: meetingConsentRecords.participantId,
+      decision: meetingConsentRecords.decision,
+      basis: meetingConsentRecords.basis,
+      recordedAt: meetingConsentRecords.recordedAt,
+      noticeRef: meetingConsentRecords.noticeRef,
+      currentNotice: meetingSettings.noticeRef,
+    })
     .from(meetingConsentRecords)
+    .leftJoin(
+      meetingSettings,
+      eq(meetingSettings.organizationId, meetingConsentRecords.organizationId),
+    )
     .where(eq(meetingConsentRecords.meetingId, meetingId))
     .orderBy(desc(meetingConsentRecords.seq));
   return listed.map((row) => {
@@ -262,9 +301,18 @@ async function people(tx: Tx, meetingId: string): Promise<MeetingParticipantView
       decision: (answer?.decision ?? null) as ConsentDecision | null,
       basis: (answer?.basis ?? null) as ConsentBasis | null,
       decidedAt: answer?.recordedAt ?? null,
+      noticeCurrent: answer !== undefined && answer.noticeRef === answer.currentNotice,
     };
   });
 }
+const consentOf = (listed: readonly MeetingParticipantView[]) =>
+  consentStateOf(
+    listed.map((p) => ({
+      participantId: p.id,
+      decision: p.decision,
+      noticeCurrent: p.noticeCurrent,
+    })),
+  );
 async function access(tx: Tx, row: MeetingRow, viewer: { membershipId: string; role: string }) {
   const listed = await people(tx, row.id);
   const facts = {
@@ -298,7 +346,7 @@ async function detail(
     classification: row.classification as Classification,
     status: row.status as 'open' | 'purged',
     sourceKind: row.sourceKind as 'manual' | 'connector',
-    consent: consentStateOf(a.listed.map((p) => ({ participantId: p.id, decision: p.decision }))),
+    consent: consentOf(a.listed),
     version: row.version,
     participants: a.readable ? a.listed : [],
     currentNotes: note
@@ -657,9 +705,7 @@ export function recordMeetingConsent(
       meetingTargetRef(row.id),
     );
     return {
-      consent: consentStateOf(
-        (await people(tx, row.id)).map((p) => ({ participantId: p.id, decision: p.decision })),
-      ),
+      consent: consentOf(await people(tx, row.id)),
       status: (value.decision === 'withdrawn' ? 'purged' : 'open') as 'purged' | 'open',
     };
   });
@@ -679,11 +725,7 @@ export function importMeetingNotes(
     const { row, listed } = await changeable(tx, context, viewer, input.meetingId);
     await enabled(tx);
     if (row.sourceKind !== 'manual') throw new AppError('INVALID_STATE');
-    if (
-      consentStateOf(listed.map((p) => ({ participantId: p.id, decision: p.decision }))) !==
-      'complete'
-    )
-      throw new AppError('CONSENT_INCOMPLETE');
+    if (consentOf(listed) !== 'complete') throw new AppError('CONSENT_INCOMPLETE');
     const [last] = await tx
       .select({ version: meetingNotes.version })
       .from(meetingNotes)
@@ -736,11 +778,7 @@ export async function purgeMeetingContentInTx(
     const viewer = await activePerson(tx, context),
       a = await access(tx, row, viewer);
     if (!a.readable) throw new AppError('FORBIDDEN');
-    if (
-      consentStateOf(a.listed.map((p) => ({ participantId: p.id, decision: p.decision }))) !==
-      'withdrawn'
-    )
-      throw new AppError('INVALID_STATE');
+    if (consentOf(a.listed) !== 'withdrawn') throw new AppError('INVALID_STATE');
   }
   const now = new Date();
   await tx

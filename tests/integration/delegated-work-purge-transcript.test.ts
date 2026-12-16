@@ -35,12 +35,12 @@ import {
   withAdmittedRunTx,
 } from '../helpers/ai/fixtures';
 import { seedSearchableSource } from '../helpers/knowledge';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('delegated Work purge erases the transcripts of the runs it closes (FD-5, 0419, 0515)', () => {
   let app: ReturnType<typeof openAppDatabase>, agent: ReturnType<typeof openAgentTestDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app(), { max: 4 });
+    app = openTieredAppDatabase({ max: 4 });
     agent = openAgentTestDatabase(4);
   });
   afterAll(async () => {

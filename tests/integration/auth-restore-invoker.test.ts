@@ -3,16 +3,17 @@
 import pg from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { openAppDatabase, withTenantTx } from '@ensemus/database';
+import { withTenantTx } from '@ensemus/database';
 import { eraseTenantRows } from '@ensemus/database/eraser';
 import { beginErasure } from '@ensemus/application/saas/offboarding';
 import { sealDelegatedErasureInTx } from '@ensemus/application/knowledge/delegated-erasure';
 import { urls } from '../helpers/stack';
 import { lifecycleTenant } from './saas-lifecycle-fixture';
 import { readyToErase } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('restore authority invoker target validation preserves least privilege', () => {
-  const application = openAppDatabase(urls.app()),
+  const application = openTieredAppDatabase(),
     auth = new pg.Client({ connectionString: urls.auth() });
   beforeAll(async () => {
     await auth.connect();

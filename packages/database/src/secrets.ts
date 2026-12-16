@@ -256,6 +256,14 @@ export function attestNativePaymentLookup(
   });
 }
 
+/**
+ * Tells the database which organization holds this installation's checkout addresses (0842). A provider's
+ * callback counts only when it came through that one, whatever the application decided.
+ */
+export async function bindCheckoutBillingOrganization(db: EnsemusDrizzle, organizationId: string) {
+  await db.execute(sql`select billing.bind_checkout_billing_organization(${organizationId}::uuid)`);
+}
+
 /** ADR-032 D4a. A hosted checkout provider's call this worker verified, for one stored delivery. */
 export function attestCheckoutCallback(
   db: EnsemusDrizzle,

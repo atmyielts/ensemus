@@ -77,6 +77,16 @@ function Status({ body }: { body: unknown }) {
   );
 }
 
+const refusals: Record<string, string> = {
+  FILE_INFECTED:
+    'This file was not sent. The malware check found something harmful in it. Remove the file from where you keep it, and share a clean copy.',
+  FILE_TOO_LARGE: 'This file was not sent, because it is larger than 25 MB. Share a smaller one.',
+  FILE_MISSING:
+    'This file was not sent, because the original could not be read. Add it again, then share it.',
+  FILE_HASH_MISMATCH:
+    'This file was not sent, because the original changed after you shared it. Share it again.',
+};
+
 export default async function SharedItemsPage({
   params,
   searchParams,
@@ -250,6 +260,17 @@ export default async function SharedItemsPage({
               </p>
               {item.kind === 'work_summary' && <Summary body={item.body} />}
               {item.kind === 'status_update' && <Status body={item.body} />}
+              {item.fileScan === 'not_scanned' && (
+                <p className="notice m-0">
+                  Nobody checked this file for malware before it reached you. Open it only if you
+                  expected it from {item.senderName}.
+                </p>
+              )}
+              {item.fileScan === 'clean' && (
+                <p className="m-0 text-xs text-muted-foreground">
+                  Checked before it was sent: no malware detected.
+                </p>
+              )}
               <div className="flex min-w-0 flex-wrap items-start gap-2">
                 {item.hasFile && (
                   <Button asChild variant="outline" size="sm">
@@ -314,6 +335,11 @@ export default async function SharedItemsPage({
               <p className="m-0 text-xs text-muted-foreground">
                 {kinds[item.kind]} · {formatDateTime(item.createdAt)}
               </p>
+              {item.state === 'refused' && (
+                <p className="notice error m-0">
+                  {refusals[item.refuseCode ?? ''] ?? 'This was not sent. Share it again.'}
+                </p>
+              )}
               {canSend && (item.state === 'queued' || item.state === 'delivered') && (
                 <ConfirmForm
                   action={action}

@@ -171,7 +171,7 @@ Nothing is offered unless you name it. Everything below is off by default, and a
 | Setting | Read by | What it does |
 |---|---|---|
 | `ENSEMUS_BILLING_ENABLED=true` | `web`, `worker`, `connector-worker` | Required for any checkout. Naming a provider with billing off stops the process at start |
-| `ENSEMUS_BILLING_ORGANIZATION_ID` | `web`, `connector-worker` | The deployment's own organization, which holds the three checkout addresses. Set with an overlay; an empty value is refused |
+| `ENSEMUS_BILLING_ORGANIZATION_ID` | `web`, `connector-worker` | The deployment's own organization, which holds the three checkout addresses. Set with an overlay; an empty value is refused. The connector worker tells the database at each start, and the database then takes a provider's callback from no other organization, so restart `connector-worker` after changing it |
 | `ENSEMUS_CHECKOUT_PROVIDERS` | `web`, `connector-worker` | Comma list of `paddle`, `payme`, `click`. Empty offers none. Both services must agree |
 | `ENSEMUS_PAYME_ENVIRONMENT`, `ENSEMUS_PAYME_MERCHANT_ID` | `web`, `connector-worker` | `sandbox` or `live`, and the merchant ID from the Payme Business cabinet. The checkout link goes to `test.paycom.uz` or `checkout.paycom.uz` |
 | `ENSEMUS_CLICK_ENVIRONMENT`, `ENSEMUS_CLICK_SERVICE_ID`, `ENSEMUS_CLICK_MERCHANT_ID` | `web`, `connector-worker` | The service and merchant IDs from Click's merchant cabinet. Every Click call must name this service ID, or it is refused |

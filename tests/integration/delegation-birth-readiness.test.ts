@@ -14,7 +14,6 @@ import {
   auditEvents,
   delegatedInputReceipts,
   delegatedWorkBirths,
-  openAppDatabase,
   runInputCheckpoints,
   withTenantTx,
   workUnits,
@@ -39,6 +38,7 @@ import {
   DELEGATION_QUALIFICATION_TAGS,
   qualifyDelegationForSuite,
 } from '../helpers/delegation-capability';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const readyIn = async (tx: Tx, parent: string | null, child: string | null) =>
   (
@@ -69,7 +69,7 @@ async function outcome(connection: pg.Client, text: string, values: unknown[] = 
 }
 
 describe('ADR-028 delegated child birth readiness (0548_deleg)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   let a: AiTenant, b: AiTenant;
   let profileA: string, rateCardA: string, profileB: string, rateCardB: string;

@@ -32,6 +32,7 @@ import { nativeModelContext, seedQualifiedKnowledgeRoute } from '../helpers/know
 import { nativeMfaOwner } from '../helpers/knowledge-native';
 import { revokeConnection } from '@ensemus/application';
 import { ensureEmbeddingSpace } from '@ensemus/application/knowledge/embeddings';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const sqlState = (code: string) =>
   expect.objectContaining({ cause: expect.objectContaining({ code }) });
@@ -59,7 +60,7 @@ describe('knowledge rules in the database', () => {
     withTenantTx(database.db, context, (tx) => tx.select().from(knowledgeChunks));
 
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     superuser = new pg.Client({ connectionString: urls.migrator() });
@@ -588,7 +589,9 @@ describe('knowledge rules in the database', () => {
       });
       const factId = randomUUID(),
         previous = randomUUID();
-      await withTenantTx(database.db, ownerA, async (tx) => {
+      // The whole transaction is the platform worker's, since only a worker login can be a service (0844).
+      const platform = openAppDatabase(urls.worker(), { max: 1 });
+      await withTenantTx(platform.db, ownerA, async (tx) => {
         await tx.execute(sql`select set_config('knowledge.evidence_check_org',${ownerB.organizationId},true),
           set_config('knowledge.evidence_check_fact',${previous},true)`);
         await tx.insert(knowledgeFacts).values({
@@ -615,7 +618,7 @@ describe('knowledge rules in the database', () => {
         expect(scope.rows).toEqual([
           { org: ownerB.organizationId, fact: previous, actor: 'service' },
         ]);
-      });
+      }).finally(() => platform.close());
       await superuser.query('begin');
       try {
         await superuser.query(

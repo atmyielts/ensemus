@@ -55,6 +55,7 @@ export const meetingParticipantDto = (row: MeetingParticipantView) => ({
   decision: row.decision,
   basis: row.basis,
   decided_at: row.decidedAt?.toISOString() ?? null,
+  notice_current: row.noticeCurrent,
 });
 export const meetingDto = (row: MeetingDetailView) => ({
   ...meetingSummaryDto(row),

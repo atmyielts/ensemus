@@ -57,6 +57,7 @@ import { inFixtureTenant } from '../helpers/fixture-tenant';
 import { makePerson, nativePersonContext, proveSecondFactor } from '../helpers/product';
 import { seedConnection, testEmailPayload } from '../helpers/integrations';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const code = (expected: string) => expect.objectContaining({ code: expected });
 
@@ -255,7 +256,7 @@ describe('binding an agent action to a person, as the real roles', () => {
   };
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app(), { max: 4 });
+    app = openTieredAppDatabase({ max: 4 });
     agent = openAgentTestDatabase(4);
     a = await seedAiTenant(app.db);
     b = await seedAiTenant(app.db);

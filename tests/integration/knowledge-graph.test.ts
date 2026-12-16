@@ -19,12 +19,13 @@ import { createServiceContext } from '@ensemus/database/service';
 import { eq, sql } from 'drizzle-orm';
 import { seedMember, seedSearchableSource } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('tenant-safe bounded graph traversal', () => {
   let database: ReturnType<typeof openAppDatabase>, auth: pg.Client;
   let owner: TenantContext, reader: TenantContext, reviewer: TenantContext, foreign: TenantContext;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     const makeOwner = async () => {

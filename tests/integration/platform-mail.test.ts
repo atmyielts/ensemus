@@ -239,6 +239,47 @@ describe('platform mail', () => {
       expect(last.link_ciphertext).toBeNull();
     });
 
+    it('never lets reset requests use up the notice that a password changed (RC2 finding 5)', async () => {
+      const user = await makeUser('acct-notice');
+      const status = async (kind: 'password_reset' | 'password_changed' | 'email_verification') => {
+        const id = await queue({
+          userId: user.id,
+          address: user.email,
+          kind,
+          ...(kind === 'password_changed' ? { link: null } : {}),
+        });
+        return (await row(id)).status;
+      };
+      const resets: string[] = [];
+      for (let i = 0; i < 6; i++) resets.push(await status('password_reset'));
+      expect(resets.filter((value) => value === 'queued')).toHaveLength(5);
+      expect(await status('password_changed')).toBe('queued');
+      expect(await status('email_verification')).toBe('queued');
+      // A notice has a limit too, its own and wider.
+      const notices: string[] = [];
+      for (let i = 0; i < 20; i++) notices.push(await status('password_changed'));
+      expect(notices.filter((value) => value === 'queued')).toHaveLength(19);
+      expect(notices.at(-1)).toBe('suppressed');
+    });
+
+    it('tells an address the account has left, and never the one it has', async () => {
+      const user = await makeUser('acct-left');
+      await refusedWith(
+        queue({ userId: user.id, address: user.email, kind: 'email_changed', link: null }),
+        'EN571',
+      );
+      const left = `left-${randomUUID()}@example.invalid`;
+      const id = await queue({
+        userId: user.id,
+        address: left,
+        kind: 'email_changed',
+        link: null,
+      });
+      expect(await row(id)).toMatchObject({ status: 'queued', recipient_address: left });
+      // It carries no link, so nobody at the old address is handed a way in.
+      await refusedWith(queue({ userId: user.id, address: left, kind: 'email_changed' }), 'EN571');
+    });
+
     it('sends no reset to someone with no password, and says nothing about it', async () => {
       const user = await makeUser('acct-sso', { password: false });
       const id = await queue({ userId: user.id, address: user.email, kind: 'password_reset' });

@@ -43,6 +43,7 @@ import { DIRECTORY_STREAM, DIRECTORY_SYNC_SETTING } from '@ensemus/domain/worksp
 import { and, eq, sql } from 'drizzle-orm';
 import { seedMember } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const SCOPES = [
   'https://www.googleapis.com/auth/drive.readonly',
@@ -113,7 +114,7 @@ describe('directory sync', () => {
   const db = () => app.db;
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
   });

@@ -32,8 +32,9 @@ import { lifecycleArtifact, lifecycleTenant, LifecycleMemoryStore } from './saas
 import { offboardingPorts, readyToErase } from './saas-offboarding-fixture';
 import { proveSecondFactor } from '../helpers/product';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 describe('owner-authorized offboarding preserves independent restrictions and uncertain effects', () => {
-  const database = openAppDatabase(urls.app()),
+  const database = openTieredAppDatabase(),
     worker = openAppDatabase(urls.worker()),
     auth = new pg.Client({ connectionString: urls.auth() });
   beforeAll(async () => {

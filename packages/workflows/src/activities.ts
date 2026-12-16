@@ -3,6 +3,7 @@
 import {
   applyTransition,
   closeOutdatedReviews,
+  closeReviewsOfDepartedMembers,
   createApprovalInTx,
   currentReviewAction,
   expireApprovalStatus,
@@ -281,6 +282,7 @@ export function createActivities(deps: {
         }
       };
       await attempt(() => expireOverdueApprovals(database, ctx, now), 0);
+      await attempt(() => closeReviewsOfDepartedMembers(database, ctx), 0);
       await attempt(() => reconcileStrandedRuns(input, now), 0);
       await attempt(
         () =>

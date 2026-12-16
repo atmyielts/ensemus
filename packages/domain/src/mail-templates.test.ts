@@ -5,7 +5,13 @@ const LINK = 'https://ensemus.example/reset-password/abc';
 
 const ALL: MailContent[] = [
   { kind: 'password_reset', recipientName: 'Ada', link: LINK, validMinutes: 30 },
-  { kind: 'email_verification', recipientName: 'Ada', link: LINK, validHours: 24 },
+  {
+    kind: 'email_verification',
+    recipientName: 'Ada',
+    link: LINK,
+    account: 'ada@example.com',
+    validHours: 24,
+  },
   {
     kind: 'email_change_confirm',
     recipientName: 'Ada',
@@ -13,7 +19,13 @@ const ALL: MailContent[] = [
     newAddress: 'new@example.com',
     validHours: 24,
   },
-  { kind: 'email_change_verify', recipientName: 'Ada', link: LINK, validHours: 24 },
+  {
+    kind: 'email_change_verify',
+    recipientName: 'Ada',
+    link: LINK,
+    account: 'ada@example.com',
+    validHours: 24,
+  },
   { kind: 'password_changed', recipientName: 'Ada', resetLink: 'https://ensemus.example/forgot' },
   {
     kind: 'invitation',
@@ -46,6 +58,7 @@ const ALL: MailContent[] = [
     preferencesLink: 'https://ensemus.example/o/x/notifications',
     unsubscribeLink: null,
   },
+  { kind: 'email_changed', recipientName: 'Ada', account: 'ada@example.com' },
 ];
 
 describe('platform email words', () => {
@@ -60,7 +73,9 @@ describe('platform email words', () => {
           ? content.link
           : 'resetLink' in content
             ? content.resetLink
-            : content.inboxLink;
+            : 'inboxLink' in content
+              ? content.inboxLink
+              : '';
       expect(mail.text).toContain(link);
       expect(mail.html).toContain(link);
     }
@@ -122,6 +137,21 @@ describe('platform email words', () => {
       reminder: true,
     });
     expect(mail.subject).toBe('Reminder: An approval needs your decision');
+  });
+
+  it('says which account a link is for, and what to do when it is not yours', () => {
+    for (const kind of ['email_verification', 'email_change_verify'] as const) {
+      const content = ALL.find((mail) => mail.kind === kind) as Extract<
+        MailContent,
+        { kind: typeof kind }
+      >;
+      const mail = renderMail({ ...content, recipientName: 'Claim your prize at evil.example' });
+      expect(mail.text).toContain('ada@example.com');
+      expect(mail.text).toMatch(/don't follow the link/);
+      // Whoever made the account typed the name, so a stranger's words never reach this mailbox.
+      expect(mail.text).not.toContain('evil.example');
+      expect(renderMail({ ...content, account: null }).text).not.toContain('null');
+    }
   });
 
   it('counts a digest, and names the new address in an email change', () => {

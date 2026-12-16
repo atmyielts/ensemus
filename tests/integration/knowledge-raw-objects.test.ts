@@ -6,7 +6,6 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import {
-  openAppDatabase,
   knowledgeDocuments,
   knowledgeObjectWriters,
   interactiveSessionOf,
@@ -42,6 +41,7 @@ import { exportEpochMatches } from '../../packages/application/src/portability-e
 import { proveSecondFactor } from '../helpers/product';
 import { purgeAgentMaterialsForSource } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class NativeRawMap extends LifecycleMemoryStore {
   // A test-only single-attempt memory protocol, never a real provider/fence certificate.
@@ -56,7 +56,7 @@ class NativeRawMap extends LifecycleMemoryStore {
   }
 }
 describe('native raw source material authority', () => {
-  const app = openAppDatabase(urls.app()),
+  const app = openTieredAppDatabase(),
     agent = openAgentDatabase(urls.agent());
   const auth = new pg.Client({ connectionString: urls.auth() }),
     observer = new pg.Client({ connectionString: urls.superuser() });
@@ -381,7 +381,7 @@ describe('native raw source material authority', () => {
   it('observes the real hold waiter before committing a raw deletion claim', async () => {
     const f = await prepared();
     await capture(f);
-    const claim = new pg.Client({ connectionString: urls.app() });
+    const claim = new pg.Client({ connectionString: urls.worker() });
     await claim.connect();
     let waiting: Promise<unknown> | undefined;
     try {

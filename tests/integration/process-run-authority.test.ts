@@ -46,12 +46,13 @@ import { urls } from '../helpers/stack';
 import { testAgentSpec } from '../helpers/ai/fixtures';
 import { agentSpecV1Schema } from '@ensemus/contracts/ai';
 import { publishAgentVersion } from '@ensemus/application/ai-agents';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('workflow execution has actual native intent, birth and completion authority', () => {
   let worker: ReturnType<typeof openAppDatabase>;
   let app: ReturnType<typeof openAppDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
   });
   afterAll(async () => {

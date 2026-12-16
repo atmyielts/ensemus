@@ -41,6 +41,7 @@ import {
 } from '../../packages/application/src/knowledge/verification-proof';
 import { seedMember, seedSearchableSource, sha256 } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 function memoryObjects() {
   const bodies = new Map<string, Buffer>();
@@ -90,7 +91,7 @@ describe('artifact grounding and fresh human acceptance on real roles (0206)', (
   const objective = 'Review this generated claim against its source.';
   const service = () => createServiceContext(owner.organizationId);
   beforeAll(async () => {
-    database = openAppDatabase(urls.app(), { max: 5 });
+    database = openTieredAppDatabase({ max: 5 });
     worker = openAppDatabase(urls.worker(), { max: 5 });
     auth = new pg.Client({ connectionString: urls.auth() });
     su = new pg.Client({ connectionString: urls.superuser() });
@@ -206,8 +207,11 @@ describe('artifact grounding and fresh human acceptance on real roles (0206)', (
 
   it('refuses a web connection claiming service authority before reading artifact bytes', async () => {
     const value = await draft();
+    const web = openAppDatabase(urls.app(), { max: 1 });
     await expect(
-      checkArtifactGrounding(database.db, value.store, service(), value.input),
+      checkArtifactGrounding(web.db, value.store, service(), value.input).finally(() =>
+        web.close(),
+      ),
     ).rejects.toEqual(new AppError('NOT_FOUND'));
     expect(value.control.reads).toBe(0);
     const proofs = await withTenantTx(worker.db, service(), (tx) =>

@@ -30,6 +30,7 @@ import { eq } from 'drizzle-orm';
 import { runNativeKnowledgePurge } from '../helpers/knowledge-native';
 import { compose, secret, urls } from '../helpers/stack';
 import { withRawKnowledgeObjects } from '@ensemus/application/knowledge/raw-objects';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /** Only codes this product or PostgreSQL gave, joined, for an assertion message. */
 function failureCodes(error: unknown): string {
@@ -51,7 +52,7 @@ describe('knowledge survives a real database restore as a closed source', () => 
     if (!/^m5-knowledge-[0-9a-f-]{36}\.dump$/.test(basename))
       throw new Error('Unsafe generated dump name');
     const path = `/tmp/${basename}`;
-    let database = openAppDatabase(urls.app());
+    let database = openTieredAppDatabase();
     // 0515: transcript payload purge retains its hold barrier through
     // lifecycle.source_payload_hold_free, which only the agent role may execute (the app role's
     // call was refused, so the purge reported TRANSCRIPT_PURGE_UNCONFIRMED). Production runs it in
@@ -196,7 +197,7 @@ describe('knowledge survives a real database restore as a closed source', () => 
         path,
       );
       compose('run', '--rm', '--no-deps', 'migrate');
-      database = openAppDatabase(urls.app());
+      database = openTieredAppDatabase();
       store = withRawKnowledgeObjects({ database: database.db, store: transport });
       owner = await resolveTenantContext(database.db, userId, org.organizationId);
       const [restored] = await withTenantTx(database.db, service, (tx) =>

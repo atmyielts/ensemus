@@ -162,7 +162,7 @@ export function tenantMailContent(
 }
 
 /** The sealed part of an account or invitation message. */
-export type SealedPayload = { link: string; newAddress?: string };
+export type SealedPayload = { link: string; newAddress?: string; account?: string };
 
 /** The words of an account message, or null when its link is missing and it cannot be sent. */
 export function accountMailContent(
@@ -170,6 +170,8 @@ export function accountMailContent(
   recipientName: string,
   payload: SealedPayload | null,
   publicUrl: string,
+  /** Where this message goes. For `email_changed`, that is the address the account has left. */
+  address: string,
 ): MailContent | null {
   const hours = (seconds: number) => Math.round(seconds / 3600);
   switch (kind) {
@@ -188,6 +190,7 @@ export function accountMailContent(
             kind,
             recipientName,
             link: payload.link,
+            account: payload.account ?? null,
             validHours: hours(MAIL_VALIDITY_SECONDS.email_verification),
           }
         : null;
@@ -207,11 +210,14 @@ export function accountMailContent(
             kind,
             recipientName,
             link: payload.link,
+            account: payload.account ?? null,
             validHours: hours(MAIL_VALIDITY_SECONDS.email_change_verify),
           }
         : null;
     case 'password_changed':
       return { kind, recipientName, resetLink: `${publicUrl}/forgot-password` };
+    case 'email_changed':
+      return { kind, recipientName, account: address };
     default:
       return null;
   }
@@ -225,12 +231,17 @@ export function parseSealedPayload(plaintext: Buffer, publicUrl: string): Sealed
   try {
     const value = JSON.parse(plaintext.toString('utf8')) as unknown;
     if (!value || typeof value !== 'object') return null;
-    const { link, newAddress } = value as Record<string, unknown>;
+    const { link, newAddress, account } = value as Record<string, unknown>;
     if (typeof link !== 'string' || !link.startsWith(`${publicUrl}/`) || link.length > 2000)
       return null;
-    if (newAddress !== undefined && (typeof newAddress !== 'string' || newAddress.length > 254))
-      return null;
-    return newAddress === undefined ? { link } : { link, newAddress };
+    const address = (candidate: unknown): candidate is string | undefined =>
+      candidate === undefined || (typeof candidate === 'string' && candidate.length <= 254);
+    if (!address(newAddress) || !address(account)) return null;
+    return {
+      link,
+      ...(newAddress === undefined ? {} : { newAddress }),
+      ...(account === undefined ? {} : { account }),
+    };
   } catch {
     return null;
   }

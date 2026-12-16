@@ -20,8 +20,9 @@ const ERRORS: Record<string, string> = {
 const NOTICES: Record<string, string> = {
   sent: 'We’ve sent you a new link. Open it to confirm your address.',
   approve:
-    'Check your current inbox. Approve the change there, and we’ll send a last link to the new address.',
-  verify: 'Check the new address’s inbox, and open the link there to finish the change.',
+    'Check your current inbox. Approve the change there, and we’ll send a last link to the new address. Open that one where you’re signed in.',
+  verify:
+    'Check the new address’s inbox, and open the link where you’re signed in to finish the change.',
 };
 
 export default async function EmailAddressPage({
@@ -89,7 +90,8 @@ export default async function EmailAddressPage({
               >
                 <p className="muted">
                   Nothing changes until you follow the links we email you
-                  {actor.emailVerified ? ', first at this address, then at the new one' : ''}.
+                  {actor.emailVerified ? ', first at this address, then at the new one' : ''}. Then
+                  you’re signed out everywhere else, and we tell this address that it changed.
                 </p>
                 <Label>
                   New email address

@@ -28,6 +28,7 @@ import { rawKnowledgeObjects } from '../../packages/application/src/knowledge/ra
 import { seedMember, sha256 } from '../helpers/knowledge';
 import { memoryTransport, nativeKnowledgeStore } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('human source mutation authority at the SQL boundary (0212)', () => {
   let database: ReturnType<typeof openAppDatabase>,
@@ -45,7 +46,7 @@ describe('human source mutation authority at the SQL boundary (0212)', () => {
     await withTenantTx(database.db, context, (tx) => settleObjectWrite(tx, write));
   }
   beforeAll(async () => {
-    database = openAppDatabase(urls.app(), { max: 2 });
+    database = openTieredAppDatabase({ max: 2 });
     store = nativeKnowledgeStore(database.db, memoryTransport(objects));
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();

@@ -32,9 +32,10 @@ import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { urls } from '../helpers/stack';
 import { lifecycleArtifact, lifecycleTenant, LifecycleMemoryStore } from './saas-lifecycle-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('legal holds survive every deletion path under actual roles', () => {
-  const database = openAppDatabase(urls.app()),
+  const database = openTieredAppDatabase(),
     worker = openAppDatabase(urls.worker()),
     auth = new pg.Client({ connectionString: urls.auth() });
   beforeAll(async () => {

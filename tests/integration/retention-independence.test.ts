@@ -40,6 +40,7 @@ import { storeSecret } from '@ensemus/secrets/seal';
 import { and, eq, sql } from 'drizzle-orm';
 import { seedConnection, seedExternalAction } from '../helpers/integrations';
 import { secret, urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const SCHEME = 'ensemus_hmac_sha256_v1' as const;
 const SECOND_RUN = 'a-second-run-after-retention';
@@ -67,7 +68,7 @@ describe('with no Temporal record of the first run', () => {
   };
 
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     connector = openAppDatabase(urls.connector());
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();

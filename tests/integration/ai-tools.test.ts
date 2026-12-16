@@ -51,6 +51,7 @@ import {
 import { inFixtureTenant } from '../helpers/fixture-tenant';
 import { seedConnection, seedExternalAction, testEmailPayload } from '../helpers/integrations';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class MemoryStore implements ObjectStore {
   readonly objects = new Map<string, Buffer>();
@@ -90,7 +91,7 @@ describe('tool gateway, as the real roles', () => {
   const objects = new MemoryStore();
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app(), { max: 3 });
+    app = openTieredAppDatabase({ max: 3 });
     agent = openAgentTestDatabase(4);
     su = new pg.Client({ connectionString: urls.superuser() });
     await su.connect();

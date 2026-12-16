@@ -2,6 +2,7 @@
 import type { ObjectStore, SenderFilePreparation } from '@ensemus/application';
 import type { TenantContext } from '@ensemus/database';
 import type { BridgeDatabase } from '@ensemus/database/federation';
+import type { MalwareScanPort } from '@ensemus/knowledge/ports';
 
 /**
  * What each side does for itself, under its own tenant binding and the ordinary role. A port, so the bridge's
@@ -58,4 +59,9 @@ export type FederationActivityDeps = {
   followUp: FederationFollowUp;
   /** The application's own credential, used for the authorized sender artifact and derived federation copies. */
   store: ObjectStore;
+  /**
+   * Checks a file before it crosses, or null where this installation has no scanner. When `required`, a
+   * scanner that cannot answer holds the file back, and the delivery is tried again.
+   */
+  malware: { scanner: MalwareScanPort; required: boolean } | null;
 };

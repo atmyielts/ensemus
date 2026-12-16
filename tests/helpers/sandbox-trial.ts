@@ -11,11 +11,12 @@ import { nativeStackContext } from './native-mfa';
 import { seedPackage, seedSigner } from './skills';
 import { urls } from './stack';
 import { LifecycleMemoryStore } from '../integration/saas-lifecycle-fixture';
+import { openTieredAppDatabase } from './tiered-database';
 
 const ceilings = SANDBOX_DEFAULT_CEILINGS;
 
 export async function signedTrialVersion(owner: Person, organizationId: string) {
-  const app = openAppDatabase(urls.app());
+  const app = openTieredAppDatabase();
   const worker = openAppDatabase(urls.worker());
   try {
     const context = await nativeStackContext(app.db, owner, organizationId);

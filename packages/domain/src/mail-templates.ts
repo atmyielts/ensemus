@@ -13,15 +13,27 @@ type Common = {
 
 export type MailContent =
   | (Common & { kind: 'password_reset'; link: string; validMinutes: number })
-  | (Common & { kind: 'email_verification'; link: string; validHours: number })
+  /** `account` is the address the account signs in with now. Null only in mail queued before it was kept. */
+  | (Common & {
+      kind: 'email_verification';
+      link: string;
+      account: string | null;
+      validHours: number;
+    })
   | (Common & {
       kind: 'email_change_confirm';
       link: string;
       newAddress: string;
       validHours: number;
     })
-  | (Common & { kind: 'email_change_verify'; link: string; validHours: number })
+  | (Common & {
+      kind: 'email_change_verify';
+      link: string;
+      account: string | null;
+      validHours: number;
+    })
   | (Common & { kind: 'password_changed'; resetLink: string })
+  | (Common & { kind: 'email_changed'; account: string })
   | (Common & {
       kind: 'invitation';
       link: string;
@@ -173,15 +185,22 @@ export function renderMail(content: MailContent): RenderedMail {
       ]);
     case 'email_verification':
       return render('Confirm your email address for Ensemus', [
-        hello,
+        // No name: whoever created the account typed it, and that may not be the person reading this.
+        { type: 'p', text: greeting('') },
         {
           type: 'p',
-          text: 'Please confirm that this is your email address. It lets us tell you when something needs you, and helps you back in if you ever forget your password.',
+          text: content.account
+            ? `Someone created an Ensemus account that signs in as ${clean(content.account, 254)}. If that was you, confirm that this is your email address. It lets us tell you when something needs you, and helps you back in if you ever forget your password.`
+            : 'Someone created an Ensemus account with this email address. If that was you, confirm that the address is yours.',
         },
         { type: 'link', label: 'Confirm my email address', href: content.link },
         {
           type: 'p',
-          text: `The link works for the next ${content.validHours} hours. If you didn't create an Ensemus account, you can ignore this email.`,
+          text: `The link works for the next ${content.validHours} hours. Open it where you're signed in to Ensemus, or be ready to choose a password.`,
+        },
+        {
+          type: 'p',
+          text: "If you didn't create this account, don't follow the link. The address stays unconfirmed, and you don't need to do anything else.",
         },
         signOff,
       ]);
@@ -201,15 +220,17 @@ export function renderMail(content: MailContent): RenderedMail {
       ]);
     case 'email_change_verify':
       return render('Confirm your new email address for Ensemus', [
-        hello,
+        { type: 'p', text: greeting('') },
         {
           type: 'p',
-          text: 'Follow this link to finish moving your Ensemus account to this email address.',
+          text: content.account
+            ? `Someone asked to move the Ensemus account that signs in as ${clean(content.account, 254)} to this email address. If that was you, finish the move here.`
+            : 'Someone asked to move an Ensemus account to this email address. If that was you, finish the move here.',
         },
         { type: 'link', label: 'Use this email address', href: content.link },
         {
           type: 'p',
-          text: `The link works for the next ${content.validHours} hours. If you didn't ask for this, you can ignore this email.`,
+          text: `The link works for the next ${content.validHours} hours, where you're signed in to that account. If it isn't yours, don't follow the link: nothing changes, and you don't need to do anything else.`,
         },
         signOff,
       ]);
@@ -225,6 +246,19 @@ export function renderMail(content: MailContent): RenderedMail {
           text: "If it wasn't you, reset your password straight away, and tell whoever looks after Ensemus at your company.",
         },
         { type: 'link', label: 'Reset my password', href: content.resetLink },
+        signOff,
+      ]);
+    case 'email_changed':
+      return render('Your Ensemus email address was changed', [
+        hello,
+        {
+          type: 'p',
+          text: `Your Ensemus account was just moved away from ${clean(content.account, 254)}. It signs in with a different email address now, and was signed out everywhere else. If that was you, there is nothing more to do.`,
+        },
+        {
+          type: 'p',
+          text: "If it wasn't you, tell whoever looks after Ensemus at your company straight away. They can stop the account from being used while you get it back.",
+        },
         signOff,
       ]);
     case 'invitation': {

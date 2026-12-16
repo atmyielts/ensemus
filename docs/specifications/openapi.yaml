@@ -18990,6 +18990,7 @@ components:
         - decision
         - basis
         - decided_at
+        - notice_current
       properties:
         id:
           type: string
@@ -19030,6 +19031,10 @@ components:
             - string
             - "null"
           format: date-time
+        notice_current:
+          type: boolean
+          description: Whether they answered the notice the organization uses now. A `granted`
+            answer to an earlier notice no longer counts, and they are asked again.
     AddMeetingParticipant:
       oneOf:
         - type: object
@@ -20420,6 +20425,7 @@ components:
         - has_file
         - file_size_bytes
         - file_mime_type
+        - file_scan
         - disposition
         - linked_work_unit_id
         - received_at
@@ -20455,6 +20461,16 @@ components:
           type:
             - string
             - "null"
+        file_scan:
+          type:
+            - string
+            - "null"
+          enum:
+            - clean
+            - not_scanned
+            - null
+          description: Whether a malware scanner checked the file before it was shared. Null with no
+            file. An infected file is refused and never arrives.
         disposition:
           $ref: "#/components/schemas/FederationDisposition"
         linked_work_unit_id:

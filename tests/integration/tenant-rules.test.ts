@@ -51,6 +51,7 @@ import { ledgerKeyFor, serializeLedgerEntry } from '@ensemus/domain/tombstone-le
 import type { WorkState } from '@ensemus/domain/work-unit';
 import { inFixtureTenant } from '../helpers/fixture-tenant';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class MemoryStore implements ObjectStore, LedgerReader {
   readonly objects = new Map<string, Buffer>();
@@ -129,7 +130,7 @@ describe('tenant rules', () => {
   }
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     su = new pg.Client({ connectionString: urls.superuser() });

@@ -27,10 +27,11 @@ import { lifecycleTenant } from './saas-lifecycle-fixture';
 import { offboardingPorts, readyToErase } from './saas-offboarding-fixture';
 import { inFixtureTenant } from '../helpers/fixture-tenant';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('offboarding revokes every connection (LIFE-04)', () => {
   // The owner starts offboarding through the web login; the platform worker revokes connections.
-  const app = openAppDatabase(urls.app()),
+  const app = openTieredAppDatabase(),
     worker = openAppDatabase(urls.worker()),
     auth = new pg.Client({ connectionString: urls.auth() }),
     // Writes connections the way consent and setup leave them, which a service may not.

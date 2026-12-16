@@ -27,6 +27,7 @@ import { makePerson, nativePersonContext } from '../helpers/product';
 import { testRecipient } from '../helpers/sovereign';
 import { urls } from '../helpers/stack';
 import { buildArchive } from './fixtures/archive-builder';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const sha = (body: Buffer) => createHash('sha256').update(body).digest('hex');
 const at = '2026-11-07T00:00:00.000Z';
@@ -57,7 +58,7 @@ describe('native admitted portability authority', () => {
     };
   };
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     serviceDatabase = openAppDatabase(urls.worker());
     control = new pg.Client({ connectionString: urls.superuser() });
     await control.connect();

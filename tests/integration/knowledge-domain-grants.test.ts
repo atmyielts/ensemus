@@ -32,6 +32,7 @@ import { inFixtureTenant } from '../helpers/fixture-tenant';
 import { knowledgeCanary, sha256 } from '../helpers/knowledge';
 import { makeTwoTenants, proveSecondFactor, type TestPerson } from '../helpers/product';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('verified domain grants', () => {
   let database: ReturnType<typeof openAppDatabase>;
@@ -173,7 +174,7 @@ describe('verified domain grants', () => {
     (await searchLexical(database.db, person.context, { query: word })).map((hit) => hit.sourceId);
 
   beforeAll(async () => {
-    database = openAppDatabase(urls.app(), { max: 2 });
+    database = openTieredAppDatabase({ max: 2 });
     su = new pg.Client({ connectionString: urls.superuser() });
     await su.connect();
     tenants = await makeTwoTenants(database.db);

@@ -265,6 +265,8 @@ export const federationInboundItems = federationSchema.table(
     fileSha256: text(),
     fileSizeBytes: bigint({ mode: 'number' }),
     fileMimeType: text(),
+    /** Whether a malware scanner checked the file before it crossed (0843). Null on older arrivals. */
+    fileScan: text(),
     disposition: text().notNull().default('pending'),
     disposedByMembershipId: uuid(),
     disposedAt: when(),
@@ -307,6 +309,10 @@ export const federationInboundItems = federationSchema.table(
     check(
       'inbound_items_file_key_derived',
       sql`${t.fileObjectKey} is null or ${t.fileObjectKey} = 'federation/inbound/' || ${t.organizationId}::text || '/' || ${t.id}::text`,
+    ),
+    check(
+      'inbound_items_file_scan_check',
+      sql`${t.fileScan} is null or (${t.fileObjectKey} is not null and ${t.fileScan} in ('clean','not_scanned'))`,
     ),
     check('inbound_items_version_check', sql`${t.version} > 0`),
   ],

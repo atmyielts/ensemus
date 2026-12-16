@@ -94,6 +94,10 @@ export default async function MeetingPage({
         )
         .map((p) => ({ membershipId: p.membershipId, name: p.name }))
     : [];
+  // A yes given on an earlier notice no longer counts (RC2 review), so say why someone is asked twice.
+  const askedAgain = (p: (typeof meeting.participants)[number]) =>
+    p.decision === 'granted' && !p.noticeCurrent;
+  const noticeChanged = open && settings.enabled && meeting.participants.some(askedAgain);
   const shared = (participantId: string) => (
     <>
       <input type="hidden" name="organizationId" value={organizationId} />
@@ -174,12 +178,23 @@ export default async function MeetingPage({
               notice. Agreement covers storing notes and processing by any separately approved
               providers, not general administrator access.
             </p>
+            {noticeChanged && (
+              <p className="notice" role="status">
+                Your organization changed its notice after people agreed, so everyone who agreed
+                before is asked again. Nothing new is stored or processed until they do. If you
+                don’t agree to the new notice, withdraw, and what was stored is removed.
+              </p>
+            )}
             <ul className="list">
               {meeting.participants.map((p) => (
                 <li key={p.id}>
                   <div className="row spread">
                     <strong>{p.displayName}</strong>
-                    <Badge variant="outline">{p.decision ?? 'Not answered'}</Badge>
+                    <Badge variant="outline">
+                      {askedAgain(p)
+                        ? 'Agreed to an earlier notice'
+                        : (p.decision ?? 'Not answered')}
+                    </Badge>
                   </div>
                   {p.basis === 'attested' && (
                     <p className="muted">Attested by the organizer for an outside participant.</p>
@@ -193,7 +208,13 @@ export default async function MeetingPage({
                             {shared(p.id)}
                             <input type="hidden" name="decision" value="granted" />
                             <SubmitButton working="Recording">
-                              {p.kind === 'external' ? 'Attest agreement' : 'I agree'}
+                              {p.kind === 'external'
+                                ? askedAgain(p)
+                                  ? 'Attest agreement to the new notice'
+                                  : 'Attest agreement'
+                                : askedAgain(p)
+                                  ? 'I agree to the new notice'
+                                  : 'I agree'}
                             </SubmitButton>
                           </form>
                         )}
@@ -277,7 +298,11 @@ export default async function MeetingPage({
                   />
                 )
               ) : (
-                <p className="muted">Everyone listed must agree before notes can be stored.</p>
+                <p className="muted">
+                  {noticeChanged
+                    ? 'Everyone listed must agree to the new notice before more notes can be stored.'
+                    : 'Everyone listed must agree before notes can be stored.'}
+                </p>
               ))}
             {connectedImport && (
               <ConnectedNotes

@@ -35,19 +35,13 @@ import {
 } from '@ensemus/application/knowledge/delegated-record-purge';
 import { listRecordPurgeCandidates } from '@ensemus/application/knowledge/record-closure';
 import { createKnowledgePurgeActivities } from '@ensemus/workflows/knowledge-purge-activities';
-import {
-  clients,
-  openAppDatabase,
-  projects,
-  tombstones,
-  withTenantTx,
-  type TenantContext,
-} from '@ensemus/database';
+import { clients, projects, tombstones, withTenantTx, type TenantContext } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
 import { recordImportedTombstone } from '../../packages/application/src/portability-sections-import';
 import { openAgentTestDatabase, seedAiTenant, type AiTenant } from '../helpers/ai/fixtures';
 import { noObjects } from '../helpers/delegated-child';
 import { repoRoot, urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 type Kind = 'work_unit' | 'project';
 
@@ -59,14 +53,20 @@ const postconditionOf = (file: string) =>
       .at(-1)!,
   );
 const POSTCONDITION_0554 = postconditionOf('0554_record_purge_completion_r12purge.sql');
-const POSTCONDITION_0555 = postconditionOf('0555_record_purge_completion_attest_r13purge.sql');
+const POSTCONDITION_0555 = postconditionOf(
+  '0555_record_purge_completion_attest_r13purge.sql',
+).replace(
+  // 0844: the attestation asks for a worker's login too. 0419's agent policy, which follows, is as it was.
+  /(attest_expr text:=\$e\$.*?)\(app\.current_actor_type\(\) = 'service'::text\)\)\$e\$/,
+  '$1knowledge.is_service_actor())$$e$$',
+);
 
-/** 0554:85-86 and 0419:2028-2029, as PostgreSQL 17 deparses them with search_path=pg_catalog. */
+/** 0554:85-86 with 0844, and 0419:2028-2029, as PostgreSQL 17 deparses them with search_path=pg_catalog. */
 const deparsed = (role: 'ensemus_app' | 'ensemus_agent') =>
-  `((organization_id = app.current_organization_id()) AND (${role === 'ensemus_app' ? 'app.tier_current_user()' : 'CURRENT_USER'} = '${role}'::name) AND (${role === 'ensemus_app' ? 'app.tier_session_user()' : 'SESSION_USER'} = '${role}'::name) AND (app.current_actor_type() = 'service'::text))`;
+  `((organization_id = app.current_organization_id()) AND (${role === 'ensemus_app' ? 'app.tier_current_user()' : 'CURRENT_USER'} = '${role}'::name) AND (${role === 'ensemus_app' ? 'app.tier_session_user()' : 'SESSION_USER'} = '${role}'::name) AND ${role === 'ensemus_app' ? 'knowledge.is_service_actor()' : "(app.current_actor_type() = 'service'::text)"})`;
 
 describe('a typed-record purge completion is written only by PostgreSQL proof (0554, 0555)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4),
     su = new pg.Client({ connectionString: urls.superuser() }),
     migrator = new pg.Client({ connectionString: urls.migrator() });

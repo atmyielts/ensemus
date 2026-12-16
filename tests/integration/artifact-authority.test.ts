@@ -42,6 +42,7 @@ import { pgCode } from '../../packages/application/src/errors';
 import { seedAiTenant, type AiTenant } from '../helpers/ai/fixtures';
 import { urls } from '../helpers/stack';
 import { makePerson, nativePersonContext, proveSecondFactor } from '../helpers/product';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class ActualMemoryStore implements ObjectStore {
   readonly objects = new Map<string, Buffer>();
@@ -70,7 +71,7 @@ class ActualMemoryStore implements ObjectStore {
 }
 
 describe('actual pre-put artifact authority (0419)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 });
+  const app = openTieredAppDatabase({ max: 4 });
   const worker = openAppDatabase(urls.worker(), { max: 4 });
   let a: AiTenant, b: AiTenant;
   beforeAll(async () => {
@@ -465,9 +466,10 @@ describe('actual pre-put artifact authority (0419)', () => {
       (error: unknown) => pgCode(error) === '42501',
     );
     // A web login cannot acquire a worker projection merely by claiming actor_type=service.
-    await expect(withTenantTx(app.db, f.service, (tx) => call(tx))).rejects.toSatisfy(
-      (error: unknown) => pgCode(error) === '42501',
-    );
+    const web = openAppDatabase(urls.app(), { max: 1 });
+    await expect(
+      withTenantTx(web.db, f.service, (tx) => call(tx)).finally(() => web.close()),
+    ).rejects.toSatisfy((error: unknown) => pgCode(error) === '42501');
     await expect(
       withTenantTx(worker.db, createServiceContext(b.organizationId), (tx) => call(tx)),
     ).rejects.toSatisfy((error: unknown) => pgCode(error) === '42501');

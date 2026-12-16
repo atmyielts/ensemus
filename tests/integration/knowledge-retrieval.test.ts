@@ -25,6 +25,7 @@ import { eq } from 'drizzle-orm';
 import { EXACT_VECTOR_SEARCH_MAX_ROWS } from '@ensemus/domain/knowledge';
 import { knowledgeCanary, seedMember, seedSearchableSource, sha256 } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('authorized lexical and hybrid retrieval', () => {
   let database: ReturnType<typeof openAppDatabase>;
@@ -33,7 +34,7 @@ describe('authorized lexical and hybrid retrieval', () => {
   let reader: TenantContext;
   let foreign: TenantContext;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     const createOwner = async () => {
@@ -273,7 +274,7 @@ describe('authorized lexical and hybrid retrieval', () => {
       if (!definition) throw new Error('A qualification database and its HNSW index are required');
       await fixture.query('drop index knowledge.knowledge_embeddings_hnsw_384');
 
-      await fixture.query('set local session authorization ensemus_app');
+      await fixture.query('set local session authorization ensemus_worker');
       await fixture.query(
         "select set_config('app.organization_id',$1,true),set_config('app.actor_type','service',true)",
         [owner.organizationId],

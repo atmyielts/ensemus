@@ -54,6 +54,7 @@ import { eq, sql } from 'drizzle-orm';
 import { seedImportRow, testRecipient, nativeSovereignContext } from '../helpers/sovereign';
 import { urls } from '../helpers/stack';
 import { archiveReader, buildArchive, sourceTenant } from './fixtures/archive-builder';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class MemoryStore {
   readonly objects = new Map<string, Buffer>();
@@ -148,7 +149,7 @@ describe('importing an organization archive', () => {
     withTenantTx(db(), context, fn);
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     serviceDatabase = openAppDatabase(urls.worker());
     su = new pg.Client({ connectionString: urls.superuser() });
     auth = new pg.Client({ connectionString: urls.auth() });

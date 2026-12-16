@@ -21,6 +21,7 @@ import { createLogger, errorCode } from '@ensemus/telemetry';
 import { betterAuth, type BetterAuthPlugin } from 'better-auth';
 import { APIError } from 'better-auth/api';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { hashPassword } from 'better-auth/crypto';
 import { genericOAuth } from 'better-auth/plugins';
 import { createMfaOperations, mfaPlugins, MFA_PRIVATE_PATHS, MFA_ACCOUNT_LOCKOUT } from './mfa';
 import { createMfaAdmission } from './mfa-admission';
@@ -37,14 +38,16 @@ import { SAML_BROWSER_COOKIE, samlBrowserCookieValue } from './saml-browser-bind
 import {
   accountMailSettings,
   createAccountRecovery,
+  PASSWORD_LENGTH,
   type AccountMailOptions,
 } from './account-mail';
+import { closedAuthEndpoint, isPublicAuthRequest } from './endpoints';
 
 export {
-  verificationPurposeOf,
   type AccountMailOptions,
   type AccountRecovery,
   type RecoveryOutcome,
+  type VerificationView,
 } from './account-mail';
 
 export type OidcProvider = {
@@ -175,8 +178,8 @@ export function createAuth(options: AuthOptions) {
       database: drizzleAdapter(db, { provider: 'pg', schema: authSchema, transaction: true }),
       emailAndPassword: {
         enabled: true,
-        minPasswordLength: 12,
-        maxPasswordLength: 128,
+        minPasswordLength: PASSWORD_LENGTH.min,
+        maxPasswordLength: PASSWORD_LENGTH.max,
         disableSignUp: !allowSignup,
         ...(mail ? mail.emailAndPassword : {}),
       },
@@ -281,54 +284,56 @@ export function createAuth(options: AuthOptions) {
         (provider) => provider.id === options.oidc?.providerId,
       ),
     );
+  /** The whole router, for this package's own forms. Never mounted: see `auth.handler` below. */
+  const route = async (request: Request): Promise<Response> => {
+    const checked = await guardSamlRequest(request);
+    if (checked instanceof Response) return checked;
+    try {
+      return await samlBrowser.run(checked.request, checked.envelope, async () =>
+        samlBrowser.bindStart(
+          checked.request,
+          await samlFlow.run(
+            () => oidcFlow.run(() => idpChallenges.run(() => core.handler(checked.request))),
+            checked.envelope,
+          ),
+        ),
+      );
+    } catch (error) {
+      if (isRestoreAdmissionDenied(error))
+        return Response.json(
+          {
+            code: 'RESTORE_PENDING',
+            message: 'This installation is waiting for restore review.',
+          },
+          { status: 503, headers: { 'cache-control': 'no-store' } },
+        );
+      if (/\/api\/auth\/(?:callback\/|sso\/saml2\/sp\/acs\/)/.test(new URL(request.url).pathname)) {
+        log.error('auth.callback_failed', { errorCode: errorCode(error) });
+        return Response.json(
+          { code: 'SIGN_IN_UNAVAILABLE', message: 'Sign-in could not be completed.' },
+          { status: 500, headers: { 'cache-control': 'no-store' } },
+        );
+      }
+      if (new URL(request.url).pathname === '/api/auth/sign-in/sso') {
+        if (error instanceof APIError && error.body?.code === 'SSO_REFUSED')
+          return Response.json(
+            { code: 'SSO_REFUSED', message: 'Company sign-in could not be completed.' },
+            { status: 400, headers: { 'cache-control': 'no-store' } },
+          );
+        log.error('auth.saml_start_failed', { errorCode: errorCode(error) });
+        return Response.json(
+          { code: 'SIGN_IN_UNAVAILABLE', message: 'Sign-in could not be completed.' },
+          { status: 500, headers: { 'cache-control': 'no-store' } },
+        );
+      }
+      throw error;
+    }
+  };
   const auth = {
     ...core,
-    handler: async (request: Request) => {
-      const checked = await guardSamlRequest(request);
-      if (checked instanceof Response) return checked;
-      try {
-        return await samlBrowser.run(checked.request, checked.envelope, async () =>
-          samlBrowser.bindStart(
-            checked.request,
-            await samlFlow.run(
-              () => oidcFlow.run(() => idpChallenges.run(() => core.handler(checked.request))),
-              checked.envelope,
-            ),
-          ),
-        );
-      } catch (error) {
-        if (isRestoreAdmissionDenied(error))
-          return Response.json(
-            {
-              code: 'RESTORE_PENDING',
-              message: 'This installation is waiting for restore review.',
-            },
-            { status: 503, headers: { 'cache-control': 'no-store' } },
-          );
-        if (
-          /\/api\/auth\/(?:callback\/|sso\/saml2\/sp\/acs\/)/.test(new URL(request.url).pathname)
-        ) {
-          log.error('auth.callback_failed', { errorCode: errorCode(error) });
-          return Response.json(
-            { code: 'SIGN_IN_UNAVAILABLE', message: 'Sign-in could not be completed.' },
-            { status: 500, headers: { 'cache-control': 'no-store' } },
-          );
-        }
-        if (new URL(request.url).pathname === '/api/auth/sign-in/sso') {
-          if (error instanceof APIError && error.body?.code === 'SSO_REFUSED')
-            return Response.json(
-              { code: 'SSO_REFUSED', message: 'Company sign-in could not be completed.' },
-              { status: 400, headers: { 'cache-control': 'no-store' } },
-            );
-          log.error('auth.saml_start_failed', { errorCode: errorCode(error) });
-          return Response.json(
-            { code: 'SIGN_IN_UNAVAILABLE', message: 'Sign-in could not be completed.' },
-            { status: 500, headers: { 'cache-control': 'no-store' } },
-          );
-        }
-        throw error;
-      }
-    },
+    /** What /api/auth answers: the endpoints in endpoints.ts marked public, and nothing else. */
+    handler: async (request: Request): Promise<Response> =>
+      isPublicAuthRequest(request) ? route(request) : closedAuthEndpoint(),
   };
 
   /**
@@ -503,10 +508,16 @@ export function createAuth(options: AuthOptions) {
   const account = createAccountRecovery({
     db,
     baseURL: options.baseURL,
-    handler: (request) => auth.handler(request),
+    secret: options.secret,
+    handler: route,
+    currentSession: async (headers) => {
+      const current = await readInteractiveSession(headers);
+      return current && { userId: current.user.id, sessionId: current.session.id };
+    },
     verifyPassword: async (password, headers) =>
       (await auth.api.verifyPassword({ body: { password }, headers })).status === true,
-    queuePasswordChanged: mail ? mail.queuePasswordChanged : null,
+    hashPassword,
+    mail,
   });
   return {
     auth,

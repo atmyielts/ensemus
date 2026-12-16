@@ -36,6 +36,7 @@ import {
 import { and, eq } from 'drizzle-orm';
 import { nativeSovereignContext, testRecipient } from '../helpers/sovereign';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const deps: ExportDeps = {
   sections: SOURCE_PORTABILITY_SECTIONS,
@@ -121,7 +122,7 @@ describe('two attempts at the same export step', () => {
   let exportId: string;
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     serviceDatabase = openAppDatabase(urls.worker());
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();

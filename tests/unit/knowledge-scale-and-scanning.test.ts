@@ -157,11 +157,21 @@ describe('the malware scanning overlay', () => {
     expect(overlay.networks.scanning?.internal).toBe(true);
     expect(clamav.environment?.CLAMAV_NO_FRESHCLAMD).toBe('true');
   });
-  it('points the knowledge worker at the pinned address, and leaves compose.yaml without a scanner', () => {
-    const worker = overlay.services['knowledge-worker']!;
+  it('points both workers that read outside files at the pinned address, and leaves compose.yaml without a scanner', () => {
     const address = clamavAddress(overlay.services.clamav!);
-    expect(worker.environment?.ENSEMUS_CLAMD_ADDRESS).toContain(address.replace(/^.*\}/, ''));
-    expect(Object.keys(worker.networks ?? {})).toEqual(['scanning']);
+    // The federation worker checks shared files with it too (RC2 finding 6), and nothing else joins.
+    expect(Object.keys(overlay.services).sort()).toEqual([
+      'clamav',
+      'federation-worker',
+      'knowledge-worker',
+    ]);
+    for (const name of ['knowledge-worker', 'federation-worker']) {
+      const worker = overlay.services[name]!;
+      expect(worker.environment?.ENSEMUS_CLAMD_ADDRESS, name).toContain(
+        address.replace(/^.*\}/, ''),
+      );
+      expect(Object.keys(worker.networks ?? {}), name).toEqual(['scanning']);
+    }
     expect(base).not.toMatch(/clamav/i);
   });
 });

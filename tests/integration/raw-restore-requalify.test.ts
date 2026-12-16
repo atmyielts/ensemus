@@ -62,6 +62,7 @@ import { urls } from '../helpers/stack';
 import { buildArchive } from './fixtures/archive-builder';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
 import { publishErasureLedger, readyToErase } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /** A memory bucket with the single-attempt and physical-absence capabilities the runtime store has. */
 class Bucket implements ObjectStore, LedgerReader {
@@ -121,7 +122,7 @@ describe('restore debt requalification (0543, 0545)', () => {
     migrator: pg.Client,
     control: pg.Client;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
     agent = openAgentDatabase(urls.agent());
     migrator = new pg.Client({ connectionString: urls.migrator() });

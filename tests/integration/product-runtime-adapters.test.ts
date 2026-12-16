@@ -41,6 +41,7 @@ import {
   testAgentSpec,
 } from '../helpers/ai/fixtures';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
 const refused = (code: string) => expect.objectContaining({ code });
@@ -50,7 +51,7 @@ describe('real product runtime adapters', () => {
     worker: ReturnType<typeof openAppDatabase>,
     agent: ReturnType<typeof openAgentTestDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app(), { max: 4 });
+    app = openTieredAppDatabase({ max: 4 });
     worker = openAppDatabase(urls.worker(), { max: 2 });
     agent = openAgentTestDatabase();
   });

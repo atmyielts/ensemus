@@ -48,6 +48,7 @@ import {
 } from '../../packages/application/src/knowledge/artifact-provenance';
 import { createObjectDeletionLifecycle } from '../../packages/application/src/saas/object-deletion';
 import { createActivities } from '@ensemus/workflows/activities';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /**
  * The memory transport under the runtime's native raw Knowledge port (0516), as apps/web and the
@@ -88,7 +89,7 @@ describe('knowledge source ledger reapply', () => {
   const transport = ledgerTransport(objects);
   let store: ObjectStore & LedgerReader;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     // Restore and Work activities use the native platform-worker login in production.
     worker = openAppDatabase(urls.worker());
     agent = openAgentDatabase(urls.agent());

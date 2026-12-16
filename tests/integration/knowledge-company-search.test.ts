@@ -18,6 +18,7 @@ import {
 import { createServiceContext } from '@ensemus/database/service';
 import { knowledgeCanary, seedMember, seedSearchableSource } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('one company search, with each kind authorized before ranking', () => {
   let database: ReturnType<typeof openAppDatabase>;
@@ -26,7 +27,7 @@ describe('one company search, with each kind authorized before ranking', () => {
   let reader: TenantContext;
   let foreign: TenantContext;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     const createOwner = async () => {

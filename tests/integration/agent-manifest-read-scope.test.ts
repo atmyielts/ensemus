@@ -10,15 +10,7 @@ import { createTurnStore, finishRun } from '@ensemus/application/ai-runs';
 import { compileEvidence } from '@ensemus/application/knowledge/compiler';
 import { verifiedFactsFor, proposeFact, reviewFact } from '@ensemus/application/knowledge/facts';
 import { createMinimalContextCompiler } from '@ensemus/agent-runtime/context';
-import {
-  agentRuns,
-  clients,
-  executionSteps,
-  openAppDatabase,
-  runInputObservations,
-  withTenantTx,
-  workUnits,
-} from '@ensemus/database';
+import { agentRuns, clients, executionSteps, runInputObservations, withTenantTx, workUnits } from '@ensemus/database';
 import { createAgentContext } from '@ensemus/database/agent';
 import { createScriptedModelPort } from '@ensemus/knowledge/testing';
 import { createKnowledgeContextCompiler } from '../../workers/workflow/src/knowledge-context';
@@ -33,11 +25,11 @@ import {
 } from '../helpers/ai/fixtures';
 import { seedSearchableSource, knowledgeCanary } from '../helpers/knowledge';
 import { makeTwoTenants, proveSecondFactor } from '../helpers/product';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const limits = { maxInputChars: 100000, maxArtifactBytes: 10000 };
 describe('immutable agent source/company-data scope and rolling protocol', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   let a: Awaited<ReturnType<typeof seedAiTenant>>, b: Awaited<ReturnType<typeof seedAiTenant>>;
   beforeAll(async () => {

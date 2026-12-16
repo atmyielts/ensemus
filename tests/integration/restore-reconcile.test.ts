@@ -45,6 +45,7 @@ import { restoreReconcileCommand } from '../../workers/workflow/src/restore-reco
 import { seedConnection, seedExternalAction } from '../helpers/integrations';
 import { seedExportRow, testRecipient, nativeSovereignContext } from '../helpers/sovereign';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class MemoryStore implements ObjectStore, LedgerReader {
   readonly objects = new Map<string, Buffer>();
@@ -84,7 +85,7 @@ describe('reconciling after a restore', () => {
   const db = () => app.db;
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
     dispatcher = openDispatcherDatabase(urls.dispatcher());
     su = new pg.Client({ connectionString: urls.superuser() });

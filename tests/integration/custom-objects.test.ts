@@ -23,6 +23,7 @@ import {
 } from '@ensemus/application/custom-objects';
 import { makeTwoTenants, proveSecondFactor } from '../helpers/product';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('custom objects through real tenant roles', () => {
   let database: ReturnType<typeof openAppDatabase>;
@@ -32,7 +33,7 @@ describe('custom objects through real tenant roles', () => {
     { key: 'name', label: 'Name', kind: 'text', required: true, indexed: true },
   ] as const;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app(), { max: 2 });
+    database = openTieredAppDatabase({ max: 2 });
     worker = openAppDatabase(urls.worker(), { max: 2 });
     tenants = await makeTwoTenants(database.db);
   });

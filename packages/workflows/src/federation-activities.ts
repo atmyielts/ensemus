@@ -12,6 +12,7 @@ import {
   FEDERATION_MAX_FILE_BYTES,
   inboundObjectKey,
   outboundObjectKey,
+  type FederationFileScan,
   type FederationRefuseCode,
 } from '@ensemus/domain/federation';
 import type { FederationActivityDeps } from './federation-deps';
@@ -33,7 +34,22 @@ function sourceRefusal(error: unknown): FederationRefuseCode | undefined {
   return undefined;
 }
 
-export function createFederationActivities({ bridge, followUp, store }: FederationActivityDeps) {
+export function createFederationActivities({
+  bridge,
+  followUp,
+  store,
+  malware,
+}: FederationActivityDeps) {
+  /** What the receiver will be told, or `infected`, which crosses nothing. Silence is never `clean`. */
+  async function scanned(bytes: Buffer): Promise<FederationFileScan | 'infected'> {
+    if (!malware) return 'not_scanned';
+    try {
+      return (await malware.scanner.scan(bytes)) === 'clean' ? 'clean' : 'infected';
+    } catch {
+      if (!malware.required) return 'not_scanned';
+      throw new Error('FEDERATION_SCAN_UNAVAILABLE');
+    }
+  }
   return {
     async deliverFederationItem(input: FederationItemInput): Promise<FederationDeliveryOutcome> {
       const sender = createServiceContext(input.organizationId);
@@ -72,6 +88,7 @@ export function createFederationActivities({ bridge, followUp, store }: Federati
       const staged = await followUp.prepareSenderFile(sender, target);
       if (staged === 'closed') return 'closed';
       if (staged !== 'ready') return refuse(staged.refusal);
+      let scan: FederationFileScan | 'infected' | null = null;
       let marker = await followUp.loadFileCopy(sender, target);
       if (marker === 'closed') return 'closed';
       if (marker === 'unclaimed') {
@@ -88,6 +105,9 @@ export function createFederationActivities({ bridge, followUp, store }: Federati
         const before = proofOf(bytes);
         if (before.sha256 !== item.fileSha256 || before.sizeBytes !== item.fileSizeBytes)
           return refuse('FILE_HASH_MISMATCH');
+        // Before a byte is copied to the other company's side.
+        scan = await scanned(bytes);
+        if (scan === 'infected') return refuse('FILE_INFECTED');
         if (
           !store.putSingleAttempt ||
           !store.isPhysicallyAbsent ||
@@ -122,8 +142,11 @@ export function createFederationActivities({ bridge, followUp, store }: Federati
       const proof = proofOf(copied);
       if (proof.sha256 !== item.fileSha256 || proof.sizeBytes !== item.fileSizeBytes)
         throw new Error('FEDERATION_COPY_UNCONFIRMED');
+      // An earlier attempt made this copy and stopped before saying what its scan found.
+      scan ??= await scanned(copied);
+      if (scan === 'infected') return refuse('FILE_INFECTED');
       await followUp.observeFileCopy(sender, target, proof);
-      return crossItem(bridge, { ...reference, verifiedFile: proof });
+      return crossItem(bridge, { ...reference, verifiedFile: proof, fileScan: scan });
     },
 
     async recordFederationItemReceived(input: FederationItemInput): Promise<void> {

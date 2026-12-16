@@ -32,7 +32,6 @@ import {
   domainEvents,
   executionSteps,
   notifications,
-  openAppDatabase,
   outboxEvents,
   projects,
   runAuthorityCheckpoints,
@@ -56,10 +55,10 @@ import {
   seedQueuedRun,
   testAgentSpec,
 } from '../helpers/ai/fixtures';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('actual read-time authority and rolling admission (0417)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   let people: Awaited<ReturnType<typeof makeTwoTenants>>,
     owner: TenantContext,

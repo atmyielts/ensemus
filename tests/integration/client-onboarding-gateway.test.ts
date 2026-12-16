@@ -77,6 +77,7 @@ import { createScriptedModelPort } from '@ensemus/knowledge/testing';
 import { createAgentContextAuthorizer } from '../../workers/workflow/src/agent-context-authorizer';
 import { urls } from '../helpers/stack';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const port = createOnboardingAgentRuns();
 const noBriefStore = new LifecycleMemoryStore();
@@ -91,7 +92,7 @@ describe('onboarding uses one authorized actual M4 run', () => {
   let agent: ReturnType<typeof openAgentTestDatabase>;
   let su: pg.Client;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app(), { max: 4 });
+    app = openTieredAppDatabase({ max: 4 });
     worker = openAppDatabase(urls.worker(), { max: 4 });
     agent = openAgentTestDatabase();
     su = new pg.Client({ connectionString: urls.superuser() });

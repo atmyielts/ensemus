@@ -165,6 +165,7 @@ import { seedPackage, seedSigner } from '../helpers/skills';
 import { secret, urls } from '../helpers/stack';
 import { archiveReader, buildTar, sealManifest, sealPart } from './fixtures/archive-builder';
 import { openArchive } from '../../workers/workflow/src/tools/open-archive';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /** A store in memory, which remembers what was asked of it and can be told to fail. */
 class MemoryStore implements ObjectStore {
@@ -1582,7 +1583,7 @@ describe('organization export', () => {
     }) as Promise<{ id: string; version: number }>;
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     serviceDatabase = openAppDatabase(urls.worker());
     auth = new pg.Client({ connectionString: urls.auth() });
     su = new pg.Client({ connectionString: urls.superuser() });
@@ -1733,12 +1734,16 @@ describe('organization export', () => {
     it('refuses a web login carrying a service context before it can create an archive', async () => {
       const exportId = await request(owner);
       const service = worker(owner);
-      await expect(beginExport(db(), service, { exportId }, deps)).rejects.toMatchObject({
-        code: 'WORKER_LOGIN_ROLE_MISMATCH',
-      });
-      await expect(exportNextBatch(db(), store, service, { exportId }, deps)).rejects.toMatchObject(
-        { code: 'WORKER_LOGIN_ROLE_MISMATCH' },
-      );
+      const web = openAppDatabase(urls.app(), { max: 1 });
+      try {
+        for (const attempt of [
+          () => beginExport(web.db, service, { exportId }, deps),
+          () => exportNextBatch(web.db, store, service, { exportId }, deps),
+        ])
+          await expect(attempt()).rejects.toMatchObject({ code: 'WORKER_LOGIN_ROLE_MISMATCH' });
+      } finally {
+        await web.close();
+      }
       expect(await listOrganizationExports(db(), owner)).toContainEqual(
         expect.objectContaining({ id: exportId, status: 'requested', partCount: 0 }),
       );

@@ -13,6 +13,7 @@ import {
   MEETING_HISTORY_PORTABILITY_VERSION,
   MARKETPLACE_PUBLISHER_PORTABILITY_VERSION,
   SKILL_METADATA_PORTABILITY_VERSION,
+  DEPLOYMENT_ONLY_TABLES,
   MARKETPLACE_HISTORY_PORTABILITY_INVENTORY,
   MARKETPLACE_HISTORY_PORTABILITY_VERSION,
   SANDBOX_HISTORY_PORTABILITY_VERSION,
@@ -606,6 +607,7 @@ export async function assertJoinedPortabilitySchema(
   const known = new Set<string>([
     ...MARKETPLACE_HISTORY_PORTABILITY_INVENTORY.map((entry) => entry.table),
     ...PENDING_PORTABILITY_TABLES,
+    ...DEPLOYMENT_ONLY_TABLES,
   ]);
   if (present.some((row) => !known.has(row.table_name))) throw new RecordRefused();
   const [pending] = await queryRows<{ empty: boolean }>(

@@ -19,7 +19,6 @@ import {
   invitations,
   memberships,
   offboardings,
-  openAppDatabase,
   organizations,
   resolveTenantContext,
   withTenantTx,
@@ -50,11 +49,12 @@ import { nativeSovereignContext } from '../helpers/sovereign';
 import { urls } from '../helpers/stack';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
 import { offboardingPorts } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const code = (name: string) => expect.objectContaining({ code: name });
 
 describe('invitation acceptance in restricted standing', () => {
-  const database = openAppDatabase(urls.app());
+  const database = openTieredAppDatabase();
   const auth = new pg.Client({ connectionString: urls.auth() });
   // ops-erase connects as ensemus_eraser. The stack gives that role no login, so take it as saas-erasure does.
   const eraserClient = new pg.Client({ connectionString: urls.superuser() });

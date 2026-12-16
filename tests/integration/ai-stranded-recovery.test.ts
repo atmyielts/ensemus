@@ -33,6 +33,7 @@ import {
 } from '../helpers/ai/fixtures';
 import { inFixtureTenant } from '../helpers/fixture-tenant';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const objects: ObjectStore = {
   put: async () => undefined,
@@ -51,7 +52,7 @@ describe('stranded agent recovery, under the real roles', () => {
   let version: SeededAgentVersion;
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app(), { max: 3 });
+    app = openTieredAppDatabase({ max: 3 });
     worker = openAppDatabase(urls.worker(), { max: 3 });
     agent = openAgentTestDatabase(3);
     su = new pg.Client({ connectionString: urls.superuser() });
