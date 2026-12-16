@@ -47,7 +47,7 @@ pnpm stack:down
 
 ## Hosting
 
-For a hosted pilot, see [Run Ensemus on Google Compute Engine](infrastructure/gcloud/README.md).
+For a hosted pilot, see [Run Ensemus on AWS](infrastructure/aws/README.md) or [on Google Compute Engine](infrastructure/gcloud/README.md).
 
 ## Check it
 
