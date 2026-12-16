@@ -327,8 +327,9 @@ async function gatherFacts(
   if (row.kind === 'invitation' && row.invitation_id) {
     const found = await tx.execute<{ open: boolean; inviter: string | null }>(sql`
       select (i.accepted_at is null and i.revoked_at is null and i.expires_at > now()) as open,
+             case when i.role = 'owner' then 'The Ensemus team' else
              (select u.name from org.memberships m join identity.users u on u.id = m.user_id
-               where m.organization_id = i.organization_id and m.id = i.invited_by_membership_id) as inviter
+               where m.organization_id = i.organization_id and m.id = i.invited_by_membership_id) end as inviter
         from org.invitations i
        where i.organization_id = ${row.organization_id}::uuid and i.id = ${row.invitation_id}::uuid`);
     const i = found.rows[0];
