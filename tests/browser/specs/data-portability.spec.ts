@@ -215,7 +215,8 @@ test.describe('importing', () => {
     await page.getByLabel(/it cannot take a second/).check();
     await page.getByRole('button', { name: 'Get this organization ready' }).click();
     await expect(page.getByText('Waiting to be brought in')).toBeVisible();
-    await expect(page.getByText('organization-import command')).toBeVisible();
+    await expect(page.getByText('brings the archive in from their own machine')).toBeVisible();
+    await expect(page.getByText('Reference for this import')).toBeVisible();
     await expect(page.getByText(organization)).toBeVisible();
     // Asked once. A second one has nothing to press.
     await expect(page.getByRole('button', { name: 'Get this organization ready' })).toHaveCount(0);

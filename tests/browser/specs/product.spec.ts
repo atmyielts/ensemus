@@ -95,9 +95,17 @@ test.describe('Home', () => {
   }) => {
     const page = await open(world.carol);
     await page.goto(`/o/${world.organization}`);
-    await expect(
-      page.getByRole('link', { name: /Renew the design software licences/ }),
-    ).toHaveCount(0);
+    const name = /Renew the design software licences/;
+    for (const view of ['', '?view=attention', '?view=reviews']) {
+      await page.goto(`/o/${world.organization}${view}`);
+      await expect(page.locator('.workbench-queue').getByRole('link', { name })).toHaveCount(0);
+    }
+    // What anyone may see in Company Pulse is under its own heading, and never among what is theirs to do.
+    await page.goto(`/o/${world.organization}`);
+    const company = page.getByRole('region', { name: 'Across the company' });
+    await expect(page.getByRole('link', { name })).toHaveCount(
+      await company.getByRole('link', { name }).count(),
+    );
     await expect(page.getByRole('link', { name: /Redesign the pricing page/ })).toBeVisible();
   });
 });

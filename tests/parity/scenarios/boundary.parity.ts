@@ -272,8 +272,9 @@ describeParity('boundary', {
       expect(status).toBe(200);
       const client = await clientIdOf(su, who.organization, name);
       const directory = sectionOf(html, 'clients-heading');
-      const listed = occurrences(directory, `>${name}</span>`);
-      expect(directory).toContain(`href="/o/${who.organization}/clients/${client}/access"`);
+      // The name is the way to the client's own page, so it names the one row and whose it is.
+      const listed = occurrences(directory, `>${name}</a>`);
+      expect(directory).toContain(`href="/o/${who.organization}/clients/${client}"`);
       const choices = [
         ...sectionOf(html, 'projects-heading').matchAll(
           new RegExp(`<option value="([0-9a-f-]{36})"[^>]*>${name}</option>`, 'g'),

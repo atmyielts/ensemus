@@ -5,6 +5,7 @@ import {
   createEvaluationContext,
   createEvaluationEgressLog,
   createEvaluationLedger,
+  createEvaluationHaltCheck,
   evaluationTurnStore,
   type ClaimedEvaluation,
 } from '@ensemus/application/ai-agent-evaluation-store';
@@ -227,7 +228,7 @@ export function createAgentServices(deps: {
         credentials,
         adapter,
         turns: evaluationTurnStore,
-        halt,
+        halt: createEvaluationHaltCheck(service),
         privateEndpoints: settings.privateEndpoints,
         canaries: async () => canaries,
         bundle,

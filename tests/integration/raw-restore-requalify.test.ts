@@ -582,8 +582,12 @@ describe('restore debt requalification (0543, 0545)', () => {
         workUnitId: work.id,
         runId: randomUUID(),
       };
-      const webActivities = createActivities({ database: app.db, store: dStore() });
-      await expect(webActivities.prepareWork(run)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+      const web = openAppDatabase(urls.app(), { max: 1 });
+      await expect(
+        createActivities({ database: web.db, store: dStore() })
+          .prepareWork(run)
+          .finally(() => web.close()),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' });
       const activities = createActivities({ database: worker.db, store: dStore() });
       expect(await activities.prepareWork(run)).toMatchObject({ status: 'running' });
       d.artifactId = (await activities.produceChecklistArtifact(run)).artifactId;

@@ -174,10 +174,13 @@ test('the tablet sidebar opens up the work table and keeps the preference after 
   await expect(show).toBeFocused();
   await expect(show).toHaveAttribute('aria-expanded', 'false');
   await expect(tableHead).toHaveCSS('position', 'static');
-  const main = page.getByRole('main');
-  expect(
-    await main.evaluate((element) => element.scrollWidth - element.clientWidth),
-  ).toBeLessThanOrEqual(1);
+  // The tabs above the table run to the edges on purpose. What matters is that nothing can be scrolled
+  // sideways, and that the table itself fits beside the sidebar.
+  expect(await sidewaysOverflow(page)).toBe(0);
+  const main = (await page.getByRole('main').boundingBox())!;
+  const table = (await page.getByRole('table').boundingBox())!;
+  expect(table.x).toBeGreaterThanOrEqual(main.x - 1);
+  expect(table.x + table.width).toBeLessThanOrEqual(main.x + main.width + 1);
   await page.reload();
   await expect(show).toBeVisible();
   await expect(sidebar).toHaveCSS('width', '48px');

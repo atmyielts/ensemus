@@ -659,18 +659,20 @@ describe('artifact grounding and fresh human acceptance on real roles (0206)', (
       owner.organizationId,
       owner.membershipId,
     );
+    const web = openAppDatabase(urls.app(), { max: 2 });
     for (const context of [delegated, service()]) {
       await expect(
-        decideArtifact(database.db, context, value.accept, { store: value.store }),
+        decideArtifact(web.db, context, value.accept, { store: value.store }),
       ).rejects.toEqual(new AppError('FORBIDDEN'));
       await refused(
-        withTenantTx(database.db, context, async (tx) =>
+        withTenantTx(web.db, context, async (tx) =>
           tx.insert(knowledgeArtifactVerifications).values(await proofRow(value)),
         ),
         // The web/delegated connection cannot even load the Work body for the proof guard.
         'EN114',
       );
     }
+    await web.close();
     // A genuine worker can load control metadata, but still cannot publish a human decision.
     await refused(
       withTenantTx(worker.db, service(), async (tx) =>

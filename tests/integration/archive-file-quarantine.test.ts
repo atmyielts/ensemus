@@ -830,7 +830,7 @@ describe('inert archive file custody', () => {
           async () =>
             (
               await control.query<{ blocked: boolean }>(
-                "select exists(select 1 from pg_stat_activity where usename='ensemus_app' and $1=any(pg_blocking_pids(pid))) as blocked",
+                "select exists(select 1 from pg_stat_activity where usename='ensemus_worker' and $1=any(pg_blocking_pids(pid))) as blocked",
                 [pid],
               )
             ).rows[0]?.blocked,
@@ -963,7 +963,7 @@ describe('inert archive file custody', () => {
           async () =>
             (
               await control.query<{ waiting: boolean }>(
-                "select exists(select 1 from pg_stat_activity where usename='ensemus_app' and wait_event_type='Lock' and $1=any(pg_blocking_pids(pid))) as waiting",
+                "select exists(select 1 from pg_stat_activity where usename='ensemus_worker' and wait_event_type='Lock' and $1=any(pg_blocking_pids(pid))) as waiting",
                 [pid],
               )
             ).rows[0]?.waiting,

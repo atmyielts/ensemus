@@ -211,7 +211,7 @@ test.describe('what publishing refuses', () => {
     const report = reportFor(testSpec({ version: 2 }));
     await fillAndPublish(page, testSpec(), report);
 
-    await expect(alertIn(page)).toContainText('needs a passing evaluation');
+    await expect(alertIn(page)).toContainText('has to pass its checks before it can be published');
     await expect(page.getByLabel('Evaluation report')).toHaveValue(pretty(report));
     await expect(page.getByText('No assistant has been published yet')).toBeVisible();
   });

@@ -2233,10 +2233,13 @@ describe('work', () => {
       await unassign(db(), a, { id: work.id, membershipId: member.membershipId });
 
       expect(await listMyPendingApprovals(db(), member)).toEqual([]);
-      const asked = (await listMyNotifications(db(), member)).find(
-        (n) => n.targetRef === `approval:${review.id}`,
-      );
-      expect(asked?.readAt).toBeTruthy();
+      // Not even a line with no title, which would still say that something is there.
+      expect(
+        (await listMyNotifications(db(), member)).filter(
+          (n) => n.targetRef === `approval:${review.id}`,
+        ),
+      ).toEqual([]);
+      expect(await countUnread(db(), member)).toBe(0);
       expect((await getApproval(db(), a, review.id)).approval.status).toBe('cancelled');
       await expect(getApproval(db(), member, review.id)).rejects.toEqual(code('NOT_FOUND'));
     });

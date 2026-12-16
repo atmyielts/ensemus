@@ -246,6 +246,7 @@ function WorkTable({ base, items }: { base: string; items: Overview['items'] }) 
                       membershipId={work.ownerMembershipId}
                       name={work.ownerName}
                       fallback="Owner unknown"
+                      className="-my-1 inline-block py-1"
                     />
                   </small>
                   {work.classification !== 'internal' && (

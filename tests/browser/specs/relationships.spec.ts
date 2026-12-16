@@ -1,6 +1,6 @@
 // A client, project, person and team each have a page, and every form on them works without JavaScript.
 import { randomUUID } from 'node:crypto';
-import { createOrganization, join, submit } from '../../helpers/forms';
+import { createOrganization, join, signUp, submit } from '../../helpers/forms';
 import { expect, test } from '../support/fixtures';
 import { axeFindings, sidewaysOverflow } from '../support/look';
 
@@ -8,15 +8,15 @@ const off = { javaScriptEnabled: false } as const;
 
 test('a client is renamed, kept to fewer people only after they are named, and archived', async ({
   open,
-  world,
 }) => {
   // Its own organization, because archiving and renaming would change what other tests look at.
-  const organization = await createOrganization(world.alice, 'Generated relationship company');
-  await join(world.alice, organization, 'Generated colleague');
+  const owner = await signUp('Generated owner');
+  const organization = await createOrganization(owner, 'Generated relationship company');
+  await join(owner, organization, 'Generated colleague');
   const list = `/o/${organization}/clients`;
   const name = `Generated client ${randomUUID()}`;
-  await submit(list, world.alice.jar, /name="displayName"/, { displayName: name });
-  const page = await open(world.alice, { ...off, width: 320, colorScheme: 'dark' });
+  await submit(list, owner.jar, /name="displayName"/, { displayName: name });
+  const page = await open(owner, { ...off, width: 320, colorScheme: 'dark' });
   await page.goto(list);
   await page.getByRole('link', { name, exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();

@@ -125,7 +125,10 @@ export default async function HomePage({
           Reviews <span className="workbench-count">{pending.length}</span>
         </Link>
       </nav>
-      <div className={`workbench-layout${detail ? ' has-selection' : ''}`}>
+      {/* With news below it, a short list leaves no empty space above the news. */}
+      <div
+        className={`workbench-layout${detail ? ' has-selection' : ''}${showsNews ? ' min-h-0' : ''}`}
+      >
         <div className="workbench-queue">
           {empty && (
             <Empty

@@ -20,7 +20,8 @@ type Person = { id: string; email: string };
 const refusal = async (work: Promise<unknown>) =>
   work.then(
     () => null,
-    (error: unknown) => pgCode(error),
+    // Asked of the driver itself, so the error is PostgreSQL's own and not one that wraps it.
+    (error: unknown) => pgCode({ cause: error }),
   );
 
 describe('opening a customer workspace from the command line', () => {

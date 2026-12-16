@@ -1520,6 +1520,13 @@
       "when": 1794201807689,
       "tag": "0844_service_identity_security",
       "breakpoints": true
+    },
+    {
+      "idx": 217,
+      "version": "7",
+      "when": 1794201807690,
+      "tag": "0845_account_mail_limit_by_kind",
+      "breakpoints": true
     }
   ]
 }

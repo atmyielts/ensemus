@@ -37,7 +37,8 @@ import { emit } from '../events';
 import { idSchema } from '../ids';
 import { CHECK_GIVEN_UP_AFTER_MS } from './agent-evaluations';
 import { createEgressLog } from './egress-log';
-import type { EgressLog, TurnStore, UsageLedger } from './ports';
+import { createHaltCheck } from './halt';
+import type { EgressLog, HaltCheck, TurnStore, UsageLedger } from './ports';
 import { billingPeriodOf } from './usage';
 
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
@@ -285,6 +286,17 @@ export function createEvaluationEgressLog(
     record: (_context, entry) =>
       log.record(service as AgentContext, { ...entry, runId: null, stepId: null }),
   };
+}
+
+/**
+ * The kill switch for a check. `createHaltCheck` asks an agent's own run what it is, and stops an agent that
+ * has none. A check never has one, so it asks as the service it runs under. What it is about to use still
+ * comes from the gateway, so every stop on everything, the organization or the provider still holds. There is
+ * no published version yet for a stop on one version to name.
+ */
+export function createEvaluationHaltCheck(service: TenantContext): HaltCheck {
+  const halt = createHaltCheck();
+  return { assertRunning: (tx, _context, target) => halt.assertRunning(tx, service, target) };
 }
 
 /** A check has no durable run, so there is nothing to find or to pin. The caller pins the profile itself. */

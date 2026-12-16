@@ -141,7 +141,11 @@ describe('a connected server’s reviewed tool', () => {
     const draft = (t: Awaited<ReturnType<typeof fixture>>, toolIds: string[], context = t.owner) =>
       createAgentDraft(app.db, context, ports(), {
         name: `Generated connected ${randomUUID()}`,
-        answers: testAnswers(context.membershipId, { toolIds }),
+        answers: testAnswers(context.membershipId, {
+          toolIds,
+          // An assistant that only prepares drafts may not name a tool that changes something.
+          ...(toolIds.includes(t.changes) ? { autonomy: 'act_with_approval' } : {}),
+        }),
       });
 
     it('is offered by name to its own organization alone', async () => {

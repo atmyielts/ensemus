@@ -222,7 +222,8 @@ export function DestinationList({
 export function BackLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <p className="back">
-      <Link href={href}>
+      {/* Tall enough to tap, and no taller on the page: the margin gives the padding back. */}
+      <Link href={href} className="-my-1 inline-block py-1">
         <span aria-hidden="true">← </span>
         {children}
       </Link>

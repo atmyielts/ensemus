@@ -10,9 +10,10 @@ import {
   createEvaluationContext,
   createEvaluationEgressLog,
   createEvaluationLedger,
+  createEvaluationHaltCheck,
   evaluationTurnStore,
 } from '@ensemus/application/ai-agent-evaluation-store';
-import { createHaltCheck, engageKillSwitch } from '@ensemus/application/ai-halt';
+import { engageKillSwitch } from '@ensemus/application/ai-halt';
 import { createProfileStore } from '@ensemus/application/ai-model-profiles';
 import { createRuntimeProductPorts } from '@ensemus/application/product-runtime';
 import {
@@ -88,6 +89,8 @@ describe('an assistant’s checks before it is published', () => {
   async function fixture(options: { budget?: boolean } = {}) {
     const { a, b } = await makeTwoTenants(app.db);
     const context = a.owner.context;
+    // Turning a model on asks for a second factor, and so does approving a version.
+    await proveSecondFactor(a.owner);
     const ports = createRuntimeProductPorts(app.db, { evaluationTrust: TEST_TRUST });
     const profileId = await seedActiveProfile(app.db, agent.db, context, {
       modelId: 'integration-model',
@@ -110,7 +113,6 @@ describe('an assistant’s checks before it is published', () => {
       subjectId: draft.id,
       simulationRunId: simulation.id,
     });
-    await proveSecondFactor(a.owner);
     const proof = { sessionId: a.owner.sessionId };
     const approved = await decidePublishReview(app.db, context, proof, {
       reviewId: review.id,
@@ -163,7 +165,7 @@ describe('an assistant’s checks before it is published', () => {
             credentials: new RecordingLender(Buffer.from('generated')),
             adapter,
             turns: evaluationTurnStore,
-            halt: createHaltCheck(),
+            halt: createEvaluationHaltCheck(service),
             privateEndpoints: [ORIGIN],
             canaries: async () => [],
           }),

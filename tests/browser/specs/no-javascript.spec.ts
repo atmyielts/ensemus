@@ -168,7 +168,9 @@ test('every section of an organization shows its content, not a loading message'
 test('the status filter works', async ({ open, world }) => {
   const page = await open(world.alice, off);
   await page.goto(`/o/${world.organization}/work`);
-  await page.getByLabel('Status').selectOption({ label: 'Failed' });
+  await page
+    .getByRole('combobox', { name: 'Status', exact: true })
+    .selectOption({ label: 'Failed' });
   await page.getByRole('button', { name: 'Filter' }).click();
   await expect(page).toHaveURL(/status=failed/);
   await expect(page.getByRole('link', { name: 'Import last year’s time sheets' })).toBeVisible();

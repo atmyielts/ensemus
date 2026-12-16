@@ -13,15 +13,21 @@ export function PersonLink({
   membershipId,
   name,
   fallback = 'Unknown',
+  className,
 }: {
   /** The organization's path, `/o/{organizationId}`. */
   base: string;
   membershipId: string | null | undefined;
   name: string | null | undefined;
   fallback?: string;
+  className?: string;
 }) {
   if (!membershipId || !name) return <>{name ?? fallback}</>;
-  return <Link href={`${base}/people/${membershipId}`}>{name}</Link>;
+  return (
+    <Link className={className} href={`${base}/people/${membershipId}`}>
+      {name}
+    </Link>
+  );
 }
 
 /** Work, most urgent first, with who answers for it and when it is due. */

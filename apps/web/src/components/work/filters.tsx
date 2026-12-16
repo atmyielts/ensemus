@@ -69,7 +69,13 @@ export function WorkFilters({
       {address.month && <input type="hidden" name="month" value={address.month} />}
       <Label className="min-w-40 grow">
         Title contains
-        <Input name="q" type="search" maxLength={200} defaultValue={address.q ?? ''} />
+        <Input
+          className="h-10"
+          name="q"
+          type="search"
+          maxLength={200}
+          defaultValue={address.q ?? ''}
+        />
       </Label>
       <Label className="w-40">
         Owner

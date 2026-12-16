@@ -368,9 +368,11 @@ describe('real product runtime adapters', () => {
   });
   it('rolls nested writes and bindings back while leaving the outer service transaction usable', async () => {
     const f = await seedAiTenant(app.db),
-      service = createServiceContext(f.organizationId);
+      service = createServiceContext(f.organizationId),
+      // One login for both parts, since a transaction has one. A person writes only through this one.
+      web = openAppDatabase(urls.app(), { max: 1 });
     let rolledBackId = '';
-    await withTenantTx(app.db, service, async (tx) => {
+    await withTenantTx(web.db, service, async (tx) => {
       const before = await bindings(tx),
         joined = databaseInTransaction(tx);
       await expect(
@@ -385,7 +387,8 @@ describe('real product runtime adapters', () => {
       ).rejects.toThrow();
       expect(await bindings(tx)).toEqual(before);
       expect((await tx.execute(sql`select 1 as alive`)).rows).toEqual([{ alive: 1 }]);
-    });
+    }).finally(() => web.close());
+    expect(rolledBackId).not.toBe('');
     await expect(getWorkUnit(app.db, f.owner, rolledBackId)).rejects.toEqual(
       new AppError('NOT_FOUND'),
     );

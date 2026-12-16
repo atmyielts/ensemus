@@ -67,6 +67,7 @@ import { knowledgeCanary, seedSearchableSource } from '../helpers/knowledge';
 import { makeTwoTenants, proveSecondFactor } from '../helpers/product';
 import { publishReviewedProcess } from '../helpers/studio';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 type Tenants = Awaited<ReturnType<typeof makeTwoTenants>>;
 const NOT_FOUND = new AppError('NOT_FOUND');
@@ -74,14 +75,14 @@ const code = (value: ConstructorParameters<typeof AppError>[0]) => new AppError(
 const refusal = (operation: Promise<unknown>) => operation.then(() => null, pgCode);
 
 describe('clients, projects, people and teams have pages that hold their rules', () => {
-  let database: ReturnType<typeof openAppDatabase>;
+  let database: ReturnType<typeof openTieredAppDatabase>;
   let worker: ReturnType<typeof openAppDatabase>;
   let auth: pg.Client;
   let t: Tenants;
   let owner: TenantContext, admin: TenantContext, member: TenantContext, foreign: TenantContext;
 
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     worker = openAppDatabase(urls.worker());
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();

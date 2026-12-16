@@ -21,5 +21,5 @@ for (const javaScriptEnabled of [true, false])
     await page.getByRole('button', { name: 'Save name', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Your name is saved.' })).toBeVisible();
     await page.goto(`/o/${organization}/people`);
-    await expect(page.getByText('Generated second name').first()).toBeVisible();
+    await expect(page.getByRole('main').getByText('Generated second name').first()).toBeVisible();
   });
