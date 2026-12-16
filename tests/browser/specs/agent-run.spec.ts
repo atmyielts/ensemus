@@ -256,9 +256,7 @@ test.describe('an agent run, as a person sees it', () => {
     await expect(page.getByRole('button', { name: 'Start a run' })).toBeFocused();
     await page.keyboard.press('Enter');
 
-    await expect(page.locator('#main dt:text-is("Status") + dd .badge')).toHaveText(
-      'Waiting to start',
-    );
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Waiting to start');
     await expect(page.getByRole('button', { name: 'Stop this run' })).toBeVisible();
     // The worker has not picked it up, so it cannot be paused yet, and is not offered.
     await expect(page.getByRole('button', { name: 'Pause' })).toHaveCount(0);
@@ -322,9 +320,7 @@ test.describe('an agent run, as a person sees it', () => {
     });
     const page = await open(world.alice);
     await page.goto(runPath(world.organization, workUnitId));
-    await expect(page.locator('#main dt:text-is("Status") + dd .badge')).toHaveText(
-      'Outcome unknown',
-    );
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Outcome unknown');
     await expect(page.getByText(/could not confirm what happened/)).toBeVisible();
     await expect(page.getByText(/We do not know whether something outside/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Stop this run' })).toHaveCount(0);
@@ -341,12 +337,12 @@ test.describe('an agent run, as a person sees it', () => {
     await page.getByRole('button', { name: 'Stop this run' }).click();
 
     await expect(page.getByText(/A stop is recorded/)).toBeVisible();
-    await expect(page.locator('#main dt:text-is("Status") + dd .badge')).toHaveText('Running');
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Running');
     await expect(page.getByRole('button', { name: 'Pause' })).toHaveCount(0);
 
     // The worker reaches it. The page finds out by itself, and says so.
     await moveRun(world.organization, runId, 'cancelled');
-    await expect(page.locator('#main dt:text-is("Status") + dd .badge')).toHaveText('Stopped');
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Stopped');
     await expect(page.getByText(/A stop is recorded/)).toHaveCount(0);
     expect(await axeFindings(page)).toEqual([]);
   });
@@ -363,7 +359,7 @@ test.describe('an agent run, as a person sees it', () => {
     await expect(page.getByText(/A pause is recorded/)).toBeVisible();
 
     await moveRun(world.organization, runId, 'paused');
-    await expect(page.locator('#main dt:text-is("Status") + dd .badge')).toHaveText('Paused');
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Paused');
     await page.getByRole('button', { name: 'Resume' }).focus();
     await page.keyboard.press('Enter');
     await expect(page.getByText(/A resume is recorded/)).toBeVisible();
@@ -377,7 +373,7 @@ test.describe('an agent run, as a person sees it', () => {
     const path = runPath(world.organization, workUnitId);
     const page = await open(world.bob);
     await page.goto(path);
-    await expect(page.locator('#main dt:text-is("Status") + dd .badge')).toHaveText('Running');
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Running');
     await expect(page.getByRole('button', { name: /Stop|Pause|Resume/ })).toHaveCount(0);
 
     // Alice's own form, sent by Bob, is what a forgery looks like.
@@ -484,7 +480,7 @@ test.describe('an agent run, as a person sees it', () => {
     const { workUnitId, runId } = await running(world);
     const page = await open(world.alice);
     await page.goto(runPath(world.organization, workUnitId));
-    await expect(page.locator('#main dt:text-is("Status") + dd .badge')).toHaveText('Running');
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Running');
 
     await page.route('**/api/v1/**/agent-runs/**', (route) => route.abort());
     await expect(page.getByText(/lost contact/)).toBeVisible({ timeout: 20_000 });
@@ -497,14 +493,17 @@ test.describe('an agent run, as a person sees it', () => {
     expect(((await onOther.json()) as { status: string }).status).toBe('paused');
 
     await page.unroute('**/api/v1/**/agent-runs/**');
-    await expect(page.locator('#main dt:text-is("Status") + dd .badge')).toHaveText('Paused', {
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Paused', {
       timeout: 40_000,
     });
     await expect(page.getByText(/lost contact/)).toHaveCount(0);
     await moveRun(world.organization, runId, 'cancelled');
   });
 
-  test('shows a loading line while the page is on its way', async ({ open, world }) => {
+  test('arrives whole and without script errors when the server is slow', async ({
+    open,
+    world,
+  }) => {
     const { workUnitId } = await running(world, {
       path: ['preparing', 'running', 'failed'],
       stopCode: 'INTERNAL_ERROR',
@@ -524,7 +523,7 @@ test.describe('an agent run, as a person sees it', () => {
       runPath(world.organization, workUnitId),
     );
     await page.goto(runPath(world.organization, workUnitId));
-    await expect(page.locator('#main dt:text-is("Status") + dd .badge')).toHaveText('Failed');
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Failed');
     await expect(page.getByText('Something went wrong on our side.')).toBeVisible();
   });
 

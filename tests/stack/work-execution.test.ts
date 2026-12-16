@@ -325,17 +325,31 @@ describe('durable work execution', () => {
         compose('start', 'dispatcher');
       }
       await withTemporal(async (client) => {
+        // What Temporal last said about the run. Codes and counts only, for when this does not pass.
+        let seen = 'no answer';
         // Past the 5 attempts that would otherwise have ended this run within about 15 seconds.
         await expect
           .poll(
             async () => {
-              const { raw } = await workflowOf(client, id).describe();
-              const [activity] = raw.pendingActivities ?? [];
+              const { raw, status, historyLength } = await workflowOf(client, id).describe();
+              const pending = raw.pendingActivities ?? [];
+              seen = JSON.stringify({
+                status: status.name,
+                historyLength,
+                pending: pending.map((one) => [one.activityType?.name, one.attempt]),
+                workflowTaskAttempt: raw.pendingWorkflowTask?.attempt ?? null,
+              });
+              const [activity] = pending;
               return activity?.activityType?.name === 'prepareWork' ? (activity.attempt ?? 0) : 0;
             },
             { timeout: 90_000, interval: 1_000 },
           )
-          .toBeGreaterThan(5);
+          .toBeGreaterThan(5)
+          .catch((error: unknown) => {
+            throw new Error(`The run never retried its first step. Temporal last said ${seen}`, {
+              cause: error,
+            });
+          });
       });
     } finally {
       if (loginDisabled) await su.query('alter role ensemus_worker login');
