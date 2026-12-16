@@ -2,6 +2,7 @@
 // one. These exercise the real Activity's ordering. Real role/SQL checks are in ai-stranded-recovery.
 import { randomUUID } from 'node:crypto';
 import {
+  closeReviewsOfDepartedMembers,
   expireDueGrants,
   expireOverdueApprovals,
   failRun,
@@ -23,6 +24,7 @@ import { createActivities, type WorkflowProbe } from './activities';
 
 vi.mock('@ensemus/application', async (original) => ({
   ...(await original<typeof import('@ensemus/application')>()),
+  closeReviewsOfDepartedMembers: vi.fn(),
   expireDueGrants: vi.fn(),
   expireOverdueApprovals: vi.fn(),
   failRun: vi.fn(),
@@ -85,6 +87,7 @@ beforeEach(() => {
   vi.mocked(purgeDueBlobs).mockResolvedValue({ purged: 0, failed: 0 });
   vi.mocked(purgeExpiredWebhookDeliveries).mockResolvedValue(0);
   vi.mocked(purgeExpiredExports).mockResolvedValue(0);
+  vi.mocked(closeReviewsOfDepartedMembers).mockResolvedValue(0);
   vi.mocked(purgeRevokedBusinessRecords).mockResolvedValue(0);
   vi.mocked(purgeAbandonedSkillUpload).mockResolvedValue({ state: 'idle' });
   vi.mocked(listHeldRuns).mockResolvedValue({

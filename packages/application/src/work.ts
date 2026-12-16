@@ -948,6 +948,31 @@ export async function closeReviewsForLostAccess(
   }
 }
 
+/**
+ * Closes what waits on people who have left, for a removal that could not do it itself. An administrator's
+ * removal closes these as it happens. One a company's identity provider sent over SCIM arrives at the web
+ * tier as a service, which reads no work (0741), so the platform worker does it here, on the tenant's next
+ * upkeep pass. Nobody can approve meanwhile: an approval is decided only by its own active approver.
+ */
+export async function closeReviewsOfDepartedMembers(
+  database: AppDatabase,
+  context: TenantContext,
+): Promise<number> {
+  const departed = await withTenantTx(database, context, (tx) =>
+    tx
+      .selectDistinct({ membershipId: approvals.approverMembershipId })
+      .from(approvals)
+      .innerJoin(memberships, eq(memberships.id, approvals.approverMembershipId))
+      .where(and(eq(approvals.status, 'pending'), ne(memberships.status, 'active')))
+      .limit(50),
+  );
+  for (const { membershipId } of departed)
+    await withTenantTx(database, context, (tx) =>
+      closeReviewsForLostAccess(tx, context, { approverMembershipId: membershipId }),
+    );
+  return departed.length;
+}
+
 const MAX_REASON_LENGTH = 2000;
 
 /** The one path by which a status changes, in one transaction with its event. */
