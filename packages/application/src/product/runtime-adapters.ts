@@ -167,7 +167,9 @@ export function createRuntimeProductPorts(
         const joined = inTx(tx);
         const version = await publishAgentVersion(joined, context, {
           spec: input.spec,
-          evaluationReport: input.evaluationReport,
+          ...(input.storedEvaluation
+            ? { storedEvaluation: input.storedEvaluation }
+            : { evaluationReport: input.evaluationReport }),
           ...(input.ownerMembershipId ? { ownerMembershipId: input.ownerMembershipId } : {}),
           policyVersion: await getAgentPolicyVersion(joined, context),
           ...(options.evaluationTrust ? { evaluationTrust: options.evaluationTrust } : {}),

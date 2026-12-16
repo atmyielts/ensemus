@@ -322,6 +322,8 @@ const agentCodeFromWeb = {
     '@ensemus/application/ai-model-admission',
     '@ensemus/application/ai-external-action-port',
     '@ensemus/application/ai-model-probe-store',
+    '@ensemus/application/ai-agent-evaluation-store',
+    '@ensemus/application/ai-evaluation-attestation',
     '@ensemus/application/ai-knowledge-call-store',
     '@ensemus/application/ai-knowledge-result-consumer',
     '@ensemus/application/ai-knowledge-model-jobs',

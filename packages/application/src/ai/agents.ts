@@ -4,7 +4,13 @@
 // membership plus the SHA-256. The report itself must carry an evaluator's signature, which web can check
 // and never make (evaluation-attestation.ts). See docs/06-delivery/m4-slices.md.
 import { createHash, randomUUID } from 'node:crypto';
-import { agentSpecV1Schema, type AgentSpecV1, type AgentVersionView } from '@ensemus/contracts/ai';
+import {
+  agentSpecV1Schema,
+  type AgentSpecV1,
+  type AgentVersionView,
+  type EvaluationReportV2,
+  type EvaluationReportV3,
+} from '@ensemus/contracts/ai';
 import {
   actorOf,
   agentDefinitions,
@@ -34,12 +40,15 @@ import { AppError, pgCode } from '../errors';
 import { emit } from '../events';
 import { idSchema } from '../ids';
 import {
+  agentSpecSha256,
   NO_EVALUATION_TRUST,
   verifyEvaluationAttestation,
   type EvaluationTrust,
 } from './evaluation-attestation';
+import { loadStoredEvaluationInTx } from './agent-evaluations';
 
 export {
+  agentSpecSha256,
   evaluationTrust,
   NO_EVALUATION_TRUST,
   type EvaluationTrust,
@@ -75,6 +84,7 @@ const GATE_CODES: ReadonlySet<string> = new Set([
   'AGENT_EVALUATION_UNVERIFIED',
   'AGENT_EVALUATION_STALE',
   'AGENT_EVALUATION_SCRIPTED',
+  'AGENT_EVALUATION_MODEL_CHANGED',
   'POLICY_DENIED',
 ]);
 
@@ -99,9 +109,6 @@ function requireRegistryReader(context: TenantContext) {
 }
 
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
-
-/** What a report binds to. An evaluation harness computes the same over the same parsed spec. */
-export const agentSpecSha256 = (spec: unknown) => sha256(canonicalJson(spec));
 
 export type PreparedPublication = {
   spec: AgentSpecV1;
@@ -133,13 +140,11 @@ export type EvaluationCheck = { trust: EvaluationTrust; now: Date };
  * its report can publish only a sandbox agent, whose grants lint has held to reading and drafting.
  */
 function checkEvaluation(
-  raw: unknown,
+  report: EvaluationReportV2 | EvaluationReportV3,
   spec: AgentSpecV1,
   specSha256: string,
   policyVersions: readonly string[],
-  check: EvaluationCheck,
 ): string {
-  const report = verifyEvaluationAttestation(raw, check.trust, check.now);
   const holds =
     report.passed &&
     report.spec_sha256 === specSha256 &&
@@ -158,7 +163,14 @@ function checkEvaluation(
  * along with the old report that matches it.
  */
 export function preparePublication(
-  input: { spec: unknown; evaluationReport: unknown; policyVersion: string },
+  input: {
+    spec: unknown;
+    policyVersion: string;
+    /** As a person pasted it, still to be verified. */
+    evaluationReport?: unknown;
+    /** From `loadStoredEvaluationInTx`, which verified it. It takes the place of a pasted one. */
+    storedReport?: EvaluationReportV3;
+  },
   limits: OrgAgentLimits,
   currentPolicyVersion: string,
   check: EvaluationCheck,
@@ -168,11 +180,11 @@ export function preparePublication(
   if (!lint.ok) throw new AgentSpecRefused(lint.codes);
   const specSha256 = agentSpecSha256(spec);
   const reportSha256 = checkEvaluation(
-    input.evaluationReport,
+    input.storedReport ??
+      verifyEvaluationAttestation(input.evaluationReport, check.trust, check.now),
     spec,
     specSha256,
     [input.policyVersion, currentPolicyVersion],
-    check,
   );
   return {
     spec,
@@ -329,7 +341,12 @@ export async function publishAgentVersion(
   context: TenantContext,
   input: {
     spec: unknown;
-    evaluationReport: unknown;
+    evaluationReport?: unknown;
+    /**
+     * Use the checks this installation's own worker ran for this review, instead of a pasted report. The row
+     * is read, and its signature and every binding checked, in the transaction that publishes.
+     */
+    storedEvaluation?: { publishReviewId: string; agentDraftId: string };
     policyVersion: string;
     ownerMembershipId?: string;
     /**
@@ -347,10 +364,24 @@ export async function publishAgentVersion(
       await assertInteractivePrivilege(tx, context, 'agent.publish');
       const bundle = await readActiveBundle(tx, organizationId);
       const policyVersion = policyVersionOf(bundle);
-      const prepared = preparePublication(input, limitsOf(bundle), policyVersion, {
-        trust: input.evaluationTrust ?? NO_EVALUATION_TRUST,
-        now: new Date(),
-      });
+      const check = { trust: input.evaluationTrust ?? NO_EVALUATION_TRUST, now: new Date() };
+      const storedReport = input.storedEvaluation
+        ? await loadStoredEvaluationInTx(tx, {
+            organizationId,
+            ...input.storedEvaluation,
+            ...check,
+          })
+        : undefined;
+      const prepared = preparePublication(
+        {
+          spec: input.spec,
+          policyVersion: input.policyVersion,
+          ...(storedReport ? { storedReport } : { evaluationReport: input.evaluationReport }),
+        },
+        limitsOf(bundle),
+        policyVersion,
+        check,
+      );
       const { spec } = prepared;
 
       const ownerInput =

@@ -41,9 +41,12 @@ export interface AgentRegistryPort {
     context: TenantContext,
     input: {
       spec: Record<string, unknown>;
-      evaluationReport: EvaluationReportInput;
       ownerMembershipId?: string;
-    },
+    } & (
+      | { evaluationReport: EvaluationReportInput; storedEvaluation?: undefined }
+      /** The checks this installation ran for this review. The publication reads and verifies them itself. */
+      | { storedEvaluation: { publishReviewId: string; agentDraftId: string } }
+    ),
   ): Promise<PublishedAgentVersion>;
   list(context: TenantContext): Promise<readonly AgentVersionSummary[]>;
   /** Points an agent back at an older version. Work already running keeps its own version. */

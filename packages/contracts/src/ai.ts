@@ -239,6 +239,32 @@ export const signedEvaluationReportSchema = z.strictObject({
 });
 export type SignedEvaluationReport = z.infer<typeof signedEvaluationReportSchema>;
 
+/**
+ * What this installation's own agent worker reports after running an assistant's checks (AGENT-16). Version 3
+ * binds everything a stored report could otherwise be moved between: the organization, the draft, the exact
+ * model profile and version, and the moment it stops counting. Only the store holds one. The API and the
+ * pasted form take version 2, from an evaluator of the operator's own.
+ */
+export const evaluationReportV3Schema = evaluationReportV2Schema.extend({
+  report_version: z.literal(3),
+  evaluation_id: uuid,
+  organization_id: uuid,
+  agent_draft_id: uuid,
+  model: evaluationModelSchema.extend({ profile_id: uuid }),
+  expires_at: z.iso.datetime({ offset: true }),
+});
+export type EvaluationReportV3 = z.infer<typeof evaluationReportV3Schema>;
+
+export const signedWorkerReportSchema = z.strictObject({
+  report: evaluationReportV3Schema,
+  signature: signedEvaluationReportSchema.shape.signature,
+});
+export type SignedWorkerReport = z.infer<typeof signedWorkerReportSchema>;
+
+/** The suite column of a stored check, and the version of the made-up work it uses. */
+export const ASSISTANT_CHECKS_SUITE = 'assistant-checks';
+export const ASSISTANT_CHECKS_DATASET = 'assistant-checks-1';
+
 export const publishAgentVersionSchema = z.strictObject({
   spec: agentSpecV1Schema,
   evaluation_report: signedEvaluationReportSchema,

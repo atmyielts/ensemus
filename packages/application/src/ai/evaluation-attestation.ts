@@ -2,18 +2,27 @@
 // report on trust: anyone with `agent.publish` could type `passed: true` and get a version. A report now
 // counts only when an Ed25519 key that the web tier never holds has signed it.
 //
-// Why a signature and not a report the server computes itself: a server-side evaluation needs an
-// evaluation workflow on the agent worker, a table only `ensemus_agent` writes (FD-4) and a suite the
-// worker can run against a tenant's own model. None of those exist yet, and building them would put new
-// Temporal history into the replay corpus. A signature gives the same property the table would, that web
-// can check a report and never forge one, using what exists today: the harness in CI, and later the
-// worker, sign with a private key; web holds only public keys, each with an id so a key can be rotated.
-import { createPrivateKey, createPublicKey, sign, verify, type KeyObject } from 'node:crypto';
+// Two evaluators sign. CI's harness signs version 2, which a person pastes. This installation's agent worker
+// runs an assistant's checks and signs version 3, which it stores in a table only `ensemus_agent` writes
+// (FD-4, 0800). The signature is checked either way: a row says who wrote it, and a signature says that
+// nothing in it has changed since. Web holds only public keys, each with an id so a key can be rotated.
+import {
+  createHash,
+  createPrivateKey,
+  createPublicKey,
+  sign,
+  verify,
+  type KeyObject,
+} from 'node:crypto';
 import {
   evaluationReportV2Schema,
+  evaluationReportV3Schema,
   signedEvaluationReportSchema,
+  signedWorkerReportSchema,
   type EvaluationReportV2,
+  type EvaluationReportV3,
   type SignedEvaluationReport,
+  type SignedWorkerReport,
 } from '@ensemus/contracts/ai';
 import { canonicalJson } from '@ensemus/domain/approval';
 import { AppError } from '../errors';
@@ -23,6 +32,9 @@ import { AppError } from '../errors';
  * anything else the same key might one day sign, and a v3 report needs a new prefix and so a new decision.
  */
 export const EVALUATION_SIGNATURE_CONTEXT = 'ensemus.evaluation-report.v2\n';
+
+/** Version 3's own prefix, so neither signature can ever stand for the other. */
+export const WORKER_REPORT_SIGNATURE_CONTEXT = 'ensemus.evaluation-report.v3\n';
 
 /** How far ahead of this server's clock a report may say it was made. Clocks drift; minutes, not hours. */
 export const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
@@ -38,11 +50,18 @@ export const NO_EVALUATION_TRUST: EvaluationTrust = { keys: new Map(), maxAgeMs:
 
 export type EvaluationSigner = { readonly keyId: string; readonly privateKey: KeyObject };
 
+/** What a report binds to. An evaluation harness computes the same over the same parsed spec. */
+export const agentSpecSha256 = (spec: unknown) =>
+  createHash('sha256').update(canonicalJson(spec)).digest('hex');
+
 const KEY_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const RAW_PUBLIC_KEY = /^[A-Za-z0-9_-]{43}$/;
 
-const signedBytes = (report: EvaluationReportV2) =>
-  Buffer.from(`${EVALUATION_SIGNATURE_CONTEXT}${canonicalJson(report)}`, 'utf8');
+const signedBytes = (report: EvaluationReportV2 | EvaluationReportV3) =>
+  Buffer.from(
+    `${report.report_version === 3 ? WORKER_REPORT_SIGNATURE_CONTEXT : EVALUATION_SIGNATURE_CONTEXT}${canonicalJson(report)}`,
+    'utf8',
+  );
 
 /**
  * Builds the trust a publish checks against, from the operator's settings. A key that is not an Ed25519
@@ -91,7 +110,9 @@ export const publicKeyOf = (signer: EvaluationSigner): string => {
  * Whether a report agrees with itself. A valid signature over a report whose totals do not add up means a
  * broken harness or a key used by hand, and neither is evidence. Codes only, never the report's content.
  */
-export function evaluationReportProblems(report: EvaluationReportV2): string[] {
+export function evaluationReportProblems(
+  report: EvaluationReportV2 | EvaluationReportV3,
+): string[] {
   const problems: string[] = [];
   const results = report.case_results;
   if (results.length !== report.cases) problems.push('CASE_COUNT_MISMATCH');
@@ -110,6 +131,15 @@ export function evaluationReportProblems(report: EvaluationReportV2): string[] {
   if (report.passed && results.some((item) => item.critical && !item.passed)) {
     problems.push('PASSED_WITH_CRITICAL_FAILURE');
   }
+  if (report.report_version === 3) {
+    // One model answered, and it is the one the report is about.
+    const { model } = report;
+    if (results.some((item) => item.model && canonicalJson(item.model) !== canonicalJson(model)))
+      problems.push('MODEL_MISMATCH');
+    if (!results.some((item) => item.model)) problems.push('MODEL_NOT_USED');
+    if (Date.parse(report.expires_at) <= Date.parse(report.issued_at))
+      problems.push('EXPIRES_BEFORE_ISSUED');
+  }
   return problems;
 }
 
@@ -122,15 +152,28 @@ export function signEvaluationReport(
   signer: EvaluationSigner,
 ): SignedEvaluationReport {
   const parsed = evaluationReportV2Schema.parse(report);
-  const problems = evaluationReportProblems(parsed);
+  return { report: parsed, signature: signatureOver(parsed, signer) };
+}
+
+/** The same, for a check the agent worker ran itself. Only that process holds the key. */
+export function signWorkerReport(
+  report: EvaluationReportV3,
+  signer: EvaluationSigner,
+): SignedWorkerReport {
+  const parsed = evaluationReportV3Schema.parse(report);
+  return { report: parsed, signature: signatureOver(parsed, signer) };
+}
+
+function signatureOver(
+  report: EvaluationReportV2 | EvaluationReportV3,
+  signer: EvaluationSigner,
+): SignedEvaluationReport['signature'] {
+  const problems = evaluationReportProblems(report);
   if (problems.length > 0) throw new Error(`EVALUATION_REPORT_INCONSISTENT:${problems.join(',')}`);
   return {
-    report: parsed,
-    signature: {
-      algorithm: 'ed25519',
-      key_id: signer.keyId,
-      value: sign(null, signedBytes(parsed), signer.privateKey).toString('base64url'),
-    },
+    algorithm: 'ed25519',
+    key_id: signer.keyId,
+    value: sign(null, signedBytes(report), signer.privateKey).toString('base64url'),
   };
 }
 
@@ -146,7 +189,46 @@ export function verifyEvaluationAttestation(
 ): EvaluationReportV2 {
   const parsed = signedEvaluationReportSchema.safeParse(raw);
   if (!parsed.success) throw new AppError('AGENT_EVALUATION_UNVERIFIED');
-  const { report, signature } = parsed.data;
+  checkAttestation(parsed.data, trust, now);
+  return parsed.data.report;
+}
+
+/** What a stored report has to be about. Everything here comes from the database, in the publish's own Tx. */
+export type WorkerReportBinding = {
+  organizationId: string;
+  evaluationId: string;
+  agentDraftId: string;
+};
+
+/**
+ * The same checks for a stored report, and then every binding it was signed with. A report moved from another
+ * company, draft or check is genuine and still not evidence, so it is refused as unverified too.
+ */
+export function verifyWorkerReport(
+  raw: unknown,
+  trust: EvaluationTrust,
+  now: Date,
+  binding: WorkerReportBinding,
+): EvaluationReportV3 {
+  const parsed = signedWorkerReportSchema.safeParse(raw);
+  if (!parsed.success) throw new AppError('AGENT_EVALUATION_UNVERIFIED');
+  checkAttestation(parsed.data, trust, now);
+  const { report } = parsed.data;
+  if (
+    report.organization_id !== binding.organizationId.toLowerCase() ||
+    report.evaluation_id !== binding.evaluationId.toLowerCase() ||
+    report.agent_draft_id !== binding.agentDraftId.toLowerCase()
+  )
+    throw new AppError('AGENT_EVALUATION_UNVERIFIED');
+  if (Date.parse(report.expires_at) <= now.getTime()) throw new AppError('AGENT_EVALUATION_STALE');
+  return report;
+}
+
+function checkAttestation(
+  { report, signature }: SignedEvaluationReport | SignedWorkerReport,
+  trust: EvaluationTrust,
+  now: Date,
+): void {
   const key = trust.keys.get(signature.key_id);
   if (!key) throw new AppError('AGENT_EVALUATION_UNVERIFIED');
   const genuine = verify(null, signedBytes(report), key, Buffer.from(signature.value, 'base64url'));
@@ -159,5 +241,4 @@ export function verifyEvaluationAttestation(
   if (!Number.isFinite(issued) || age > trust.maxAgeMs || age < -MAX_CLOCK_SKEW_MS) {
     throw new AppError('AGENT_EVALUATION_STALE');
   }
-  return report;
 }
