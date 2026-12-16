@@ -60,7 +60,7 @@ export default async function WorkflowPage({
         !choices.agents?.some((a) => a.id === node.agentDefinitionId)) ||
       (node.kind === 'external_action' && !choices.tools?.some((t) => t.id === node.toolId)),
   );
-  const missingManager = draft.graph.nodes.some(
+  const asksManager = draft.graph.nodes.some(
     (node) => node.kind === 'human_approval' && node.approverRole === 'starter_manager',
   );
   const ready = Boolean(
@@ -68,7 +68,6 @@ export default async function WorkflowPage({
     draft.specSha256 &&
     !draft.issues.length &&
     !unavailableReference &&
-    !missingManager &&
     owner?.status === 'active',
   );
   const elevated = workflowNeedsIndependentReview(draft.graph, draft.classification);
@@ -119,10 +118,11 @@ export default async function WorkflowPage({
                   selected so you can see it; choose one that is available before moving on.
                 </p>
               )}
-              {missingManager && (
+              {asksManager && (
                 <p className="notice gap-above">
-                  One approval asks for the manager of the person who starts the work. Ensemus does
-                  not know who manages whom, so choose a different way to find the approver.
+                  One approval goes to the manager of whoever starts the run. Managers are set on
+                  each person’s page. If the person starting it has none, that step waits until one
+                  is set.
                 </p>
               )}
               {catalog.agents === null && (

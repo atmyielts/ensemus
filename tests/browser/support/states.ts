@@ -436,6 +436,79 @@ export const STATES: PageState[] = [
     path: (w) => `${org(w)}/clients`,
     shows: headed('Clients and projects', 'Harbour Foods'),
   },
+  {
+    name: 'clients-archived-empty',
+    who: alice,
+    path: (w) => `${org(w)}/clients?show=archived`,
+    shows: headed('Archived clients and projects', 'No archived clients'),
+  },
+  {
+    name: 'client-owner',
+    who: alice,
+    path: (w) => `${org(w)}/clients/${w.related.client}`,
+    shows: (page) => [
+      ...heading('Harbour Foods')(page),
+      ...heading('Change this client')(page),
+      page.getByRole('link', { name: 'Website refresh' }),
+    ],
+  },
+  {
+    name: 'client-member',
+    who: bob,
+    path: (w) => `${org(w)}/clients/${w.related.client}`,
+    shows: headed('Harbour Foods', 'Only Alice Morgan can change this client.'),
+  },
+  {
+    name: 'client-who-loses-sight',
+    who: alice,
+    path: (w) => `${org(w)}/clients/${w.related.client}?see=restricted`,
+    shows: headed('Harbour Foods', 'Will no longer see this client and its projects:'),
+  },
+  {
+    name: 'client-missing',
+    who: bob,
+    path: (w) => `${org(w)}/clients/00000000-0000-4000-8000-000000000000`,
+    status: 404,
+    shows: (page) => [page.getByRole('heading', { level: 1 })],
+  },
+  {
+    name: 'project-owner',
+    who: alice,
+    path: (w) => `${org(w)}/projects/${w.related.project}`,
+    shows: (page) => [
+      ...heading('Website refresh')(page),
+      ...heading('Due next')(page),
+      ...heading('Change this project')(page),
+    ],
+  },
+  {
+    name: 'person-owner',
+    who: alice,
+    path: (w) => `${org(w)}/people/${w.membership.bob}`,
+    shows: (page) => [
+      ...heading('Waiting on Bob Okafor')(page),
+      ...heading('Responsible for')(page),
+      page.getByRole('button', { name: 'Save manager' }),
+    ],
+  },
+  {
+    name: 'person-member',
+    who: bob,
+    path: (w) => `${org(w)}/people/${w.membership.alice}`,
+    shows: (page) => [...heading('Alice Morgan')(page), ...heading('Responsible for')(page)],
+  },
+  {
+    name: 'team-owner',
+    who: alice,
+    path: (w) => `${org(w)}/people/teams/${w.related.team}`,
+    shows: headed('Design', 'Client services will move to the top, with no parent team.'),
+  },
+  {
+    name: 'team-not-on-it',
+    who: (w) => w.carol,
+    path: (w) => `${org(w)}/people/teams/${w.related.team}`,
+    shows: headed('Design', 'Who is on a team is shown to the people on it'),
+  },
 
   {
     name: 'inbox-empty',

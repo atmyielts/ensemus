@@ -78,6 +78,8 @@ export type World = {
   inviteToken: string;
   askingToken: string;
   membership: { alice: string; bob: string; carol: string };
+  /** Harbour Foods, its project Website refresh, and the team Design with Client services inside it. */
+  related: { client: string; project: string; team: string };
   work: {
     queued: string;
     prerequisite: string;
@@ -465,6 +467,7 @@ export async function buildWorld(): Promise<World> {
     inviteToken,
     askingToken,
     membership,
+    related: { client: clientRows[0].id as string, project, team: design },
     work: {
       queued,
       prerequisite,

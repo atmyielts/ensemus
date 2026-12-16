@@ -252,12 +252,6 @@ export async function reviewWorkflowAction(form: FormData) {
           )
         )
           throw new AppError('INVALID_STATE');
-        if (
-          current.graph.nodes.some(
-            (node) => node.kind === 'human_approval' && node.approverRole === 'starter_manager',
-          )
-        )
-          throw new AppError('CAPABILITY_UNAVAILABLE');
         const catalog = await loadProcessCatalog(context, webProductPorts()),
           choices = workflowChoiceData(
             catalog,

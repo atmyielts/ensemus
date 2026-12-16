@@ -25,6 +25,7 @@ import { z } from 'zod';
 import { AppError, foreignReference, pgCode } from './errors';
 import { emit } from './events';
 import { idSchema } from './ids';
+import { clientsFilter, projectsFilter, type ArchivedFilter } from './project-pages';
 import { idFromRequest } from './request-id';
 import { assertActiveMember, closeReviewsForLostAccess } from './work';
 import { assertInteractivePrivilege, withPrivilegeTx as withTenantTx } from './product/privileged';
@@ -85,6 +86,7 @@ function teamWriteError(error: unknown) {
   const code = pgCode(error);
   if (code === 'EN002' || code === '23514') return new AppError('TEAM_CYCLE');
   if (code === FOREIGN_KEY_VIOLATION) return foreignReference();
+  if (code === 'EN123') return new AppError('DIRECTORY_TEAM_READ_ONLY');
   return error;
 }
 
@@ -818,9 +820,18 @@ export async function createClient(
   });
 }
 
-export async function listClients(database: AppDatabase, context: TenantContext) {
+/** Ones put away are left out unless asked for, so no picker or list offers one by accident. */
+export async function listClients(
+  database: AppDatabase,
+  context: TenantContext,
+  options: { archived?: ArchivedFilter } = {},
+) {
   return withTenantTx(database, context, (tx) =>
-    tx.select().from(clients).orderBy(asc(clients.displayName)),
+    tx
+      .select()
+      .from(clients)
+      .where(clientsFilter(options.archived ?? 'exclude'))
+      .orderBy(asc(clients.displayName)),
   );
 }
 
@@ -836,6 +847,15 @@ export async function createProject(
     ? idFromRequest('project', context.membershipId, input.requestKey, [input.name, clientId])
     : randomUUID();
   return withTenantTx(database, context, async (tx) => {
+    if (clientId) {
+      // Shared with nobody who cannot see it: no row is the same answer as a client that never was.
+      const [client] = await tx
+        .select({ archivedAt: clients.archivedAt })
+        .from(clients)
+        .where(eq(clients.id, clientId))
+        .for('share');
+      if (client?.archivedAt) throw new AppError('CLIENT_ARCHIVED');
+    }
     try {
       const [row] = await tx
         .insert(projects)
@@ -853,7 +873,12 @@ export async function createProject(
   });
 }
 
-export async function listProjects(database: AppDatabase, context: TenantContext) {
+/** A project is put away when it is, or when its client is. Left out unless asked for, as above. */
+export async function listProjects(
+  database: AppDatabase,
+  context: TenantContext,
+  options: { archived?: ArchivedFilter } = {},
+) {
   return withTenantTx(database, context, (tx) =>
     tx
       .select({
@@ -864,6 +889,7 @@ export async function listProjects(database: AppDatabase, context: TenantContext
       })
       .from(projects)
       .leftJoin(clients, eq(clients.id, projects.clientId))
+      .where(projectsFilter(options.archived ?? 'exclude'))
       .orderBy(asc(projects.name)),
   );
 }

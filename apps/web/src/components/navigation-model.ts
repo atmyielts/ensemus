@@ -207,11 +207,17 @@ export function workspaceNavigation(input: {
           href: `${base}/clients`,
           label: 'Clients and projects',
           icon: 'clients',
+          matches: [`${base}/projects`],
           ...(can(role, 'client_onboarding.start')
             ? {
-                matches: [`${base}/onboarding`],
+                matches: [`${base}/projects`, `${base}/onboarding`],
                 children: [
-                  { href: `${base}/clients`, label: 'Clients and projects', icon: 'clients' },
+                  {
+                    href: `${base}/clients`,
+                    label: 'Clients and projects',
+                    icon: 'clients',
+                    matches: [`${base}/projects`],
+                  },
                   { href: `${base}/onboarding`, label: 'Client onboarding', icon: 'arrow' },
                 ],
               }

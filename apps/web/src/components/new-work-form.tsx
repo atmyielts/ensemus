@@ -39,6 +39,7 @@ export function NewWorkForm({
   projects,
   requestKey,
   canAskForReceipt = false,
+  chosenProjectId = '',
 }: {
   organizationId: string;
   /** One rendered form makes one piece of work, however many times it is sent. */
@@ -46,6 +47,8 @@ export function NewWorkForm({
   projects: Array<{ id: string; name: string; clientName: string | null }>;
   /** Whether this organization has a connection that could give an outside system's receipt. */
   canAskForReceipt?: boolean;
+  /** The project someone came from, as a starting choice they can change. */
+  chosenProjectId?: string;
 }) {
   const [state, action] = useActionState(createWorkFormAction, INITIAL);
   const form = useRef<HTMLFormElement>(null);
@@ -113,9 +116,9 @@ export function NewWorkForm({
             <small>Optional.</small>
             {/* The key brings a refused choice back: React only reads defaultValue on a new select. */}
             <NativeSelect
-              key={values?.projectId ?? ''}
+              key={values?.projectId ?? chosenProjectId}
               name="projectId"
-              defaultValue={values?.projectId ?? ''}
+              defaultValue={values?.projectId ?? chosenProjectId}
             >
               <option value="">No project</option>
               {projects.map((project) => (

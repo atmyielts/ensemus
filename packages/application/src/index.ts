@@ -3,6 +3,17 @@ export * from './artifacts';
 export * from './business-records';
 export * from './connections';
 export * from './client-access';
+export {
+  getClientPage,
+  OPEN_WORK_STATES,
+  previewClientChange,
+  setClientArchived,
+  updateClient,
+  type AccessChange,
+  type ClientPage,
+  type NamedPerson,
+  type WorkLine,
+} from './client-pages';
 export * from './directory';
 export * from './errors';
 export * from './events';
@@ -32,6 +43,8 @@ export * from './marketplace';
 export * from './marketplace-install';
 export * from './marketplace-review';
 export * from './people';
+export * from './person-pages';
+export * from './project-pages';
 export * from './portability-export';
 export * from './portability-epoch';
 export * from './portability-import';
@@ -49,6 +62,7 @@ export * from './skill-verification';
 export * from './skill-upload-cleanup';
 export * from './skills';
 export * from './residency';
+export * from './team-pages';
 export * from './tenancy';
 export * from './tenancy-ports';
 export * from './tombstone-ledger';

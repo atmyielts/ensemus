@@ -168,7 +168,13 @@ export type ErrorCode =
   | 'FEDERATION_ITEM_NOT_WITHDRAWABLE'
   | 'RESIDENCY_REGION_NOT_OFFERED'
   | 'RESIDENCY_DENIED'
-  | 'TENANCY_SINGLE_ORGANIZATION';
+  | 'TENANCY_SINGLE_ORGANIZATION'
+  | 'CLIENT_HAS_OPEN_WORK'
+  | 'PROJECT_HAS_OPEN_WORK'
+  | 'CLIENT_ARCHIVED'
+  | 'PROJECT_ARCHIVED'
+  | 'ACCESS_CHANGE_UNCONFIRMED'
+  | 'MANAGER_CYCLE';
 
 const MESSAGES: Record<ErrorCode, string> = {
   IDEMPOTENCY_KEY_REUSED: 'This request key was already used with different details.',
@@ -372,6 +378,15 @@ const MESSAGES: Record<ErrorCode, string> = {
   RESIDENCY_REGION_NOT_OFFERED: 'This deployment does not run in that region.',
   RESIDENCY_DENIED: 'Your organization requires its data to stay in a region this would leave.',
   TENANCY_SINGLE_ORGANIZATION: 'This deployment is dedicated to one organization.',
+  CLIENT_HAS_OPEN_WORK:
+    'Some of its work is still open. Finish or stop that work first, then archive the client.',
+  PROJECT_HAS_OPEN_WORK:
+    'Some of its work is still open. Finish or stop that work first, then archive the project.',
+  CLIENT_ARCHIVED: 'That client is archived. Bring the client back first.',
+  PROJECT_ARCHIVED: 'That project is archived. Bring the project back first.',
+  ACCESS_CHANGE_UNCONFIRMED:
+    'That would change who can see this. Check who gains or loses sight of it, then confirm.',
+  MANAGER_CYCLE: 'Someone cannot report to themselves, or to anyone who reports to them.',
 };
 
 export class AppError extends Error {
@@ -560,6 +575,12 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   RESIDENCY_REGION_NOT_OFFERED: 409,
   RESIDENCY_DENIED: 403,
   TENANCY_SINGLE_ORGANIZATION: 403,
+  CLIENT_HAS_OPEN_WORK: 409,
+  PROJECT_HAS_OPEN_WORK: 409,
+  CLIENT_ARCHIVED: 409,
+  PROJECT_ARCHIVED: 409,
+  ACCESS_CHANGE_UNCONFIRMED: 409,
+  MANAGER_CYCLE: 409,
 };
 
 /**

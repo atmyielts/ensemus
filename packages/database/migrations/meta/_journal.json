@@ -1415,6 +1415,27 @@
       "when": 1794201807674,
       "tag": "0794_federation_withdrawal_authority",
       "breakpoints": true
+    },
+    {
+      "idx": 202,
+      "version": "7",
+      "when": 1794201808810,
+      "tag": "0810_client_project_lifecycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 203,
+      "version": "7",
+      "when": 1794201808811,
+      "tag": "0811_member_managers",
+      "breakpoints": true
+    },
+    {
+      "idx": 204,
+      "version": "7",
+      "when": 1794201808812,
+      "tag": "0812_manager_approvals",
+      "breakpoints": true
     }
   ]
 }

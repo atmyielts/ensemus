@@ -34,6 +34,7 @@ import { LiveStatus } from '@/components/live-status';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
 import { NewEmailForm } from '@/components/new-email-form';
 import { ReceiptStatusBadge } from '@/components/receipt-status';
+import { PersonLink } from '@/components/relationship-parts';
 import { SubmitButton } from '@/components/submit-button';
 import {
   ActionLink,
@@ -150,7 +151,7 @@ export default async function WorkDetailPage({
   const canAddDependency = canChange && (status === 'queued' || status === 'blocked');
   const [members, projects, candidates, externalActions, actionConnections] = await Promise.all([
     listDirectory(database, context),
-    work.projectId ? listProjects(database, context) : [],
+    work.projectId ? listProjects(database, context, { archived: 'include' }) : [],
     canAddDependency ? listWorkUnits(database, context) : null,
     listExternalActions(database, context, { workUnitId: work.id }),
     listActionConnections(database, context),
@@ -297,7 +298,9 @@ export default async function WorkDetailPage({
             </div>
             <div>
               <dt>Owner</dt>
-              <dd>{ownerName ?? 'Unknown'}</dd>
+              <dd>
+                <PersonLink base={base} membershipId={work.ownerMembershipId} name={ownerName} />
+              </dd>
             </div>
             <div>
               <dt>Due</dt>
@@ -486,7 +489,8 @@ export default async function WorkDetailPage({
               <div>
                 <dt>Project</dt>
                 <dd>
-                  {project.clientName ? `${project.name} (${project.clientName})` : project.name}
+                  <Link href={`${base}/projects/${project.id}`}>{project.name}</Link>
+                  {project.clientName && ` (${project.clientName})`}
                 </dd>
               </div>
             )}
@@ -527,9 +531,14 @@ export default async function WorkDetailPage({
             {status === 'awaiting_approval' &&
               (openReview ? (
                 <p>
-                  {nameOf.get(openReview.approverMembershipId) ?? 'The reviewer'} has until{' '}
-                  {formatDateTime(openReview.expiresAt)} to decide. Approving lets it carry on. If
-                  they deny it, or nobody decides in time, it stops for good.
+                  <PersonLink
+                    base={base}
+                    membershipId={openReview.approverMembershipId}
+                    name={nameOf.get(openReview.approverMembershipId)}
+                    fallback="The reviewer"
+                  />{' '}
+                  has until {formatDateTime(openReview.expiresAt)} to decide. Approving lets it
+                  carry on. If they deny it, or nobody decides in time, it stops for good.
                 </p>
               ) : (
                 <p>
@@ -818,7 +827,9 @@ export default async function WorkDetailPage({
             <h2 id="owner-heading">People</h2>
             <dl>
               <dt>Accountable owner</dt>
-              <dd>{ownerName ?? 'Unknown'}</dd>
+              <dd>
+                <PersonLink base={base} membershipId={work.ownerMembershipId} name={ownerName} />
+              </dd>
             </dl>
             {canManage && newOwners.length > 0 && (
               <details className="divided">
@@ -853,7 +864,11 @@ export default async function WorkDetailPage({
                 {people.map((person) => (
                   <li key={person.membershipId}>
                     <span>
-                      {person.name}{' '}
+                      <PersonLink
+                        base={base}
+                        membershipId={person.membershipId}
+                        name={person.name}
+                      />{' '}
                       <small>{ROLE_ON_WORK[person.responsibility] ?? person.responsibility}</small>
                     </span>
                     {(canManage || person.membershipId === context.membershipId) && (

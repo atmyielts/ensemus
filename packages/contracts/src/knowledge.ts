@@ -56,10 +56,12 @@ export const companySearchKindSchema = z.enum([
   'person',
   'team',
   'document',
+  'record',
+  'fact',
 ]);
 export const companySearchQuerySchema = z.strictObject({
   q: z.string().trim().min(1).max(200),
-  kinds: z.array(companySearchKindSchema).max(6).optional(),
+  kinds: z.array(companySearchKindSchema).max(companySearchKindSchema.options.length).optional(),
   limit: z.coerce.number().int().min(1).max(50).optional(),
 });
 

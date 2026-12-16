@@ -4,13 +4,36 @@ audience: user
 area: knowledge
 tickets: [UX-22, KNOW-02, SEC-03]
 modes: [cloud, byom, sovereign]
-status: not_in_product
-sources: []
+status: written_untested
+sources: [apps/web/src/app/o/[organizationId]/search/page.tsx, apps/web/src/components/workspace-search.tsx, packages/application/src/knowledge/company-search.ts, tests/integration/client-project-person-team-pages.test.ts, tests/integration/knowledge-company-search.test.ts]
 tests: []
 ---
 
 # Searching your company
 
-This is not in the product yet.
+> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-There is no search box and no search page. The function behind one has not been built, so nothing can be searched across your organization.
+**Search** finds things by name across your organization, and words inside its documents.
+
+## Search
+
+Press **Search** at the top of any page, type a name, a word or a phrase, and press **Search**. Each result says what it is and leads to its own page.
+
+It finds work, clients, projects, people, teams, custom records, facts and passages in documents. An archived client or project is still found, and is marked **Archived**.
+
+## What you see
+
+Only what you could already open. A client, a piece of work, a record or a document that is not shared with you does not appear, and nothing says that something was left out. A fact appears only when you can see what it is about and every source behind it.
+
+## What it will not do
+
+- It does not search email addresses, notes or the messages in an approval.
+- It shows a limited number of the best matches. Use a more exact word if what you want is missing.
+
+## When it finds nothing
+
+**Nothing matches that search** means there is no match among the things you can see. Try a shorter word, or part of a name that is a whole word.
+
+## What another organization can see
+
+Nothing. Two organizations can use the same names, and each finds only its own.

@@ -24,7 +24,7 @@ export default async function ClientAccessPage({
   const selected = new Set(sharing.readers.map((person) => person.membershipId));
   return (
     <>
-      <BackLink href={`/o/${organizationId}/clients`}>Clients and projects</BackLink>
+      <BackLink href={`/o/${organizationId}/clients/${clientId}`}>{sharing.name}</BackLink>
       <PageHead title="Client access" description={sharing.name} />
       <ErrorNotice code={error} />
       <Card asChild>

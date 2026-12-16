@@ -4,6 +4,7 @@ import {
   actorOf,
   appendAudit,
   artifacts,
+  clients,
   domainEvents,
   externalActions,
   memberships,
@@ -237,12 +238,26 @@ export async function assertActiveMember(tx: Tx, membershipId: string) {
   if (member.status !== 'active') throw new AppError('INVALID_INPUT');
 }
 
-async function assertProjectInTenant(tx: Tx, projectId: string) {
+/**
+ * Refuses work for a project that is put away, itself or with its client. The row is locked first, so neither
+ * can be put away as empty while work is being added (project-pages.ts). Answers whether this person can see
+ * the project at all, and never says more than that.
+ */
+async function assertProjectTakesWork(tx: Tx, projectId: string): Promise<boolean> {
   const [project] = await tx
-    .select({ id: projects.id })
+    .select({ archivedAt: projects.archivedAt, clientId: projects.clientId })
     .from(projects)
-    .where(eq(projects.id, projectId));
-  if (!project) throw foreignReference();
+    .where(eq(projects.id, projectId))
+    .for('share');
+  if (!project) return false;
+  const [client] = project.clientId
+    ? await tx
+        .select({ archivedAt: clients.archivedAt })
+        .from(clients)
+        .where(eq(clients.id, project.clientId))
+    : [];
+  if (project.archivedAt || client?.archivedAt) throw new AppError('PROJECT_ARCHIVED');
+  return true;
 }
 
 /**
@@ -286,7 +301,8 @@ export async function createWorkUnitInTx(
     : randomUUID();
   const owner = input.ownerMembershipId ?? context.membershipId;
   await assertActiveMember(tx, owner);
-  if (input.projectId) await assertProjectInTenant(tx, input.projectId);
+  if (input.projectId && !(await assertProjectTakesWork(tx, input.projectId)))
+    throw foreignReference();
   const asksForReceipt = input.completionCriteria.some(
     (criterion) => criterion.kind === 'external_receipt',
   );
@@ -970,6 +986,9 @@ export async function applyTransition(
     ...(reason !== undefined ? { reason } : {}),
   });
   if (!decision.ok) throw new AppError(decision.reason);
+  // Going round again is new work, and nothing new goes into something put away.
+  if (current.projectId && (current.status === 'completed' || current.status === 'failed'))
+    await assertProjectTakesWork(tx, current.projectId);
 
   return persistWorkTransition<WorkRow>(
     tx,

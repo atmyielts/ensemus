@@ -68,7 +68,7 @@ export function workflowNeedsIndependentReview(graph: ProcessGraph, classificati
 export const WORKFLOW_APPROVER_NAMES = {
   process_owner: 'The workflow publisher or an eligible organization administrator',
   named_reviewer: 'An eligible person assigned as reviewer on the run’s main Work',
-  starter_manager: 'Manager approval is unavailable here; no manager relationship is recorded',
+  starter_manager: 'The manager of the person who starts the run',
 };
 export const WORKFLOW_EVIDENCE_NAMES = {
   artifact_attached: 'A file is attached to the work',

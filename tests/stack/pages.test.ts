@@ -171,7 +171,9 @@ describe('what the pages say', () => {
     it('names its accountable owner, and the new one after a handover', async () => {
       const id = await createWork(owner, org, { title: `Owned ${randomUUID()}` });
       const owned = (html: string) =>
-        /<dt>Accountable owner<\/dt><dd>([^<]*)<\/dd>/.exec(sectionOf(html, 'owner-heading'))?.[1];
+        /<dt>Accountable owner<\/dt><dd>(?:<a [^>]*>)?([^<]*)(?:<\/a>)?<\/dd>/.exec(
+          sectionOf(html, 'owner-heading'),
+        )?.[1];
       expect(owned((await read(page(id), member.jar)).html)).toBe(owner.name);
       await submit(page(id), owner.jar, /Change owner/, {
         membershipId: await membershipOf(su, member, org),

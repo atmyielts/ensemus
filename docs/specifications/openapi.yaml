@@ -3380,7 +3380,7 @@ paths:
           in: query
           schema:
             type: array
-            maxItems: 6
+            maxItems: 8
             items:
               type: string
               enum:
@@ -3390,6 +3390,8 @@ paths:
                 - person
                 - team
                 - document
+                - record
+                - fact
         - name: limit
           in: query
           schema:
@@ -3428,6 +3430,8 @@ paths:
                             - person
                             - team
                             - document
+                            - record
+                            - fact
                         id:
                           type: string
                           format: uuid
@@ -11199,6 +11203,665 @@ paths:
           $ref: "#/components/responses/InternalError"
         "503":
           $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/clients:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+    get:
+      tags:
+        - "work"
+      summary: "List the clients the caller can see"
+      parameters:
+        - name: "archived"
+          in: "query"
+          description: "Whether ones put away are in the list."
+          schema:
+            type: "string"
+            enum:
+              - "exclude"
+              - "only"
+              - "include"
+            default: "exclude"
+      responses:
+        "200":
+          description: "Clients"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "items"
+                properties:
+                  items:
+                    type: "array"
+                    items:
+                      type: "object"
+                      additionalProperties: false
+                      required:
+                        - "id"
+                        - "display_name"
+                        - "classification"
+                        - "owner_membership_id"
+                        - "archived_at"
+                      properties:
+                        id:
+                          type: "string"
+                          format: "uuid"
+                        display_name:
+                          type: "string"
+                        classification:
+                          type: "string"
+                          enum:
+                            - "public"
+                            - "internal"
+                            - "confidential"
+                            - "restricted"
+                        owner_membership_id:
+                          type:
+                            - "string"
+                            - "null"
+                          format: "uuid"
+                        archived_at:
+                          type:
+                            - "string"
+                            - "null"
+                          format: "date-time"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/clients/{client_id}:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: "client_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          format: "uuid"
+    get:
+      tags:
+        - "work"
+      summary: "Read a client with its projects, open work and links"
+      responses:
+        "200":
+          description: "Client"
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+    patch:
+      tags:
+        - "work"
+      summary: "Rename a client, change who can see it, hand it over, or archive it. `archived` is sent alone. A change to who can see it needs the `impact` of its preview"
+      parameters:
+        - $ref: "#/components/parameters/IfMatch"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: "object"
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                display_name:
+                  type: "string"
+                  minLength: 1
+                  maxLength: 200
+                classification:
+                  type: "string"
+                  enum:
+                    - "public"
+                    - "internal"
+                    - "confidential"
+                    - "restricted"
+                owner_membership_id:
+                  type: "string"
+                  format: "uuid"
+                archived:
+                  type: "boolean"
+                impact:
+                  type: "string"
+                  pattern: "^[0-9a-f]{64}$"
+      responses:
+        "200":
+          description: "Saved"
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "id"
+                  - "version"
+                properties:
+                  id:
+                    type: "string"
+                    format: "uuid"
+                  version:
+                    type: "integer"
+                    minimum: 1
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "428":
+          $ref: "#/components/responses/PreconditionRequired"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/clients/{client_id}/access-change:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: "client_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          format: "uuid"
+    get:
+      tags:
+        - "work"
+      summary: "Who would gain or lose sight of a client. Changes nothing"
+      parameters:
+        - name: "classification"
+          in: "query"
+          schema:
+            type: "string"
+            enum:
+              - "public"
+              - "internal"
+              - "confidential"
+              - "restricted"
+        - name: "owner_membership_id"
+          in: "query"
+          schema:
+            type: "string"
+            format: "uuid"
+      responses:
+        "200":
+          description: "People affected"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccessChange"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/projects:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+    get:
+      tags:
+        - "work"
+      summary: "List the projects the caller can see"
+      parameters:
+        - name: "archived"
+          in: "query"
+          description: "Whether ones put away are in the list."
+          schema:
+            type: "string"
+            enum:
+              - "exclude"
+              - "only"
+              - "include"
+            default: "exclude"
+      responses:
+        "200":
+          description: "Projects"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "items"
+                properties:
+                  items:
+                    type: "array"
+                    items:
+                      type: "object"
+                      additionalProperties: false
+                      required:
+                        - "id"
+                        - "name"
+                        - "client_id"
+                      properties:
+                        id:
+                          type: "string"
+                          format: "uuid"
+                        name:
+                          type: "string"
+                        client_id:
+                          type:
+                            - "string"
+                            - "null"
+                          format: "uuid"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/projects/{project_id}:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: "project_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          format: "uuid"
+    get:
+      tags:
+        - "work"
+      summary: "Read a project with its work by status and what is due next"
+      responses:
+        "200":
+          description: "Project"
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+    patch:
+      tags:
+        - "work"
+      summary: "Rename a project, move it to another client, or archive it. `archived` is sent alone. A move that changes who can see it needs the `impact` of its preview"
+      parameters:
+        - $ref: "#/components/parameters/IfMatch"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: "object"
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                name:
+                  type: "string"
+                  minLength: 1
+                  maxLength: 200
+                client_id:
+                  type:
+                    - "string"
+                    - "null"
+                  format: "uuid"
+                archived:
+                  type: "boolean"
+                impact:
+                  type: "string"
+                  pattern: "^[0-9a-f]{64}$"
+      responses:
+        "200":
+          description: "Saved"
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "id"
+                  - "version"
+                properties:
+                  id:
+                    type: "string"
+                    format: "uuid"
+                  version:
+                    type: "integer"
+                    minimum: 1
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "428":
+          $ref: "#/components/responses/PreconditionRequired"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/projects/{project_id}/access-change:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: "project_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          format: "uuid"
+    get:
+      tags:
+        - "work"
+      summary: "Who would gain or lose sight of a project by moving it. Changes nothing"
+      parameters:
+        - name: "client_id"
+          in: "query"
+          description: "Leave it out for no client."
+          schema:
+            type: "string"
+            format: "uuid"
+      responses:
+        "200":
+          description: "People affected"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccessChange"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/members/{membership_id}:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: "membership_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          format: "uuid"
+    get:
+      tags:
+        - "identity"
+      summary: "Read what someone answers for and what is waiting on them, as far as the caller may see"
+      responses:
+        "200":
+          description: "Person"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/members/{membership_id}/manager:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: "membership_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          format: "uuid"
+    put:
+      tags:
+        - "identity"
+      summary: "Set or clear who someone reports to. A loop is refused"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: "object"
+              additionalProperties: false
+              required:
+                - "manager_membership_id"
+                - "expected_manager_membership_id"
+              properties:
+                manager_membership_id:
+                  type:
+                    - "string"
+                    - "null"
+                  format: "uuid"
+                expected_manager_membership_id:
+                  type:
+                    - "string"
+                    - "null"
+                  format: "uuid"
+      responses:
+        "200":
+          description: "Saved"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "membership_id"
+                  - "manager_membership_id"
+                properties:
+                  membership_id:
+                    type: "string"
+                    format: "uuid"
+                  manager_membership_id:
+                    type:
+                      - "string"
+                      - "null"
+                    format: "uuid"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/teams/{team_id}:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: "team_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          format: "uuid"
+    get:
+      tags:
+        - "identity"
+      summary: "Read a team, and what deleting it would do for someone who could"
+      responses:
+        "200":
+          description: "Team"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamDetail"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+    patch:
+      tags:
+        - "identity"
+      summary: "Rename a team. One that mirrors a directory group is refused"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: "object"
+              additionalProperties: false
+              required:
+                - "name"
+                - "expected_name"
+              properties:
+                name:
+                  type: "string"
+                  minLength: 1
+                  maxLength: 200
+                expected_name:
+                  type: "string"
+                  maxLength: 500
+      responses:
+        "200":
+          description: "Saved"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "id"
+                  - "name"
+                properties:
+                  id:
+                    type: "string"
+                    format: "uuid"
+                  name:
+                    type: "string"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+    delete:
+      tags:
+        - "identity"
+      summary: "Delete a team. The people on it stay, and teams inside it move up"
+      parameters:
+        - name: "impact"
+          in: "query"
+          description: "The `impact` its own read gave, so nothing more than that is deleted."
+          required: true
+          schema:
+            type: "string"
+            pattern: "^[0-9a-f]{64}$"
+      responses:
+        "204":
+          description: "Deleted"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
 components:
   securitySchemes:
     sessionCookie:
@@ -11404,6 +12067,464 @@ components:
         type: string
         format: uuid
   schemas:
+    RelationshipPerson:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "membership_id"
+        - "name"
+      properties:
+        membership_id:
+          type: "string"
+          format: "uuid"
+        name:
+          type: "string"
+    RelationshipWork:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "id"
+        - "title"
+        - "status"
+        - "due_at"
+        - "owner_membership_id"
+        - "project_id"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        title:
+          type: "string"
+        status:
+          $ref: "#/components/schemas/WorkStatus"
+        due_at:
+          type:
+            - "string"
+            - "null"
+          format: "date-time"
+        owner_membership_id:
+          type: "string"
+          format: "uuid"
+        project_id:
+          type:
+            - "string"
+            - "null"
+          format: "uuid"
+    AccessChange:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "version"
+        - "gains"
+        - "loses"
+        - "audience_after"
+        - "impact"
+      properties:
+        version:
+          type: "integer"
+          minimum: 1
+        gains:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RelationshipPerson"
+        loses:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RelationshipPerson"
+        audience_after:
+          type: "integer"
+          minimum: 0
+        impact:
+          type: "string"
+          pattern: "^[0-9a-f]{64}$"
+      description: "Who would gain or lose sight of something. Send `impact` back to make exactly this change. It is refused if the people affected have changed since."
+    ClientDetail:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "id"
+        - "display_name"
+        - "classification"
+        - "version"
+        - "archived_at"
+        - "owner"
+        - "audience_size"
+        - "can_manage"
+        - "can_assign_owner"
+        - "projects"
+        - "open_work"
+        - "work"
+        - "linked_sources"
+        - "linked_people"
+        - "linked_teams"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        display_name:
+          type: "string"
+        classification:
+          type: "string"
+          enum:
+            - "public"
+            - "internal"
+            - "confidential"
+            - "restricted"
+        version:
+          type: "integer"
+          minimum: 1
+        archived_at:
+          type:
+            - "string"
+            - "null"
+          format: "date-time"
+        owner:
+          oneOf:
+            - $ref: "#/components/schemas/RelationshipPerson"
+            - type: "null"
+        audience_size:
+          type: "integer"
+          minimum: 0
+        can_manage:
+          type: "boolean"
+        can_assign_owner:
+          type: "boolean"
+        projects:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required:
+              - "id"
+              - "name"
+              - "archived_at"
+              - "open_work"
+            properties:
+              id:
+                type: "string"
+                format: "uuid"
+              name:
+                type: "string"
+              archived_at:
+                type:
+                  - "string"
+                  - "null"
+                format: "date-time"
+              open_work:
+                type: "integer"
+                minimum: 0
+        open_work:
+          type: "integer"
+          minimum: 0
+        work:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RelationshipWork"
+        linked_sources:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required:
+              - "id"
+              - "label"
+            properties:
+              id:
+                type: "string"
+                format: "uuid"
+              label:
+                type: "string"
+        linked_people:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required:
+              - "id"
+              - "label"
+            properties:
+              id:
+                type: "string"
+                format: "uuid"
+              label:
+                type: "string"
+        linked_teams:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required:
+              - "id"
+              - "label"
+            properties:
+              id:
+                type: "string"
+                format: "uuid"
+              label:
+                type: "string"
+    ProjectDetail:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "id"
+        - "name"
+        - "version"
+        - "archived_at"
+        - "client"
+        - "audience_size"
+        - "can_manage"
+        - "can_move"
+        - "work_by_status"
+        - "open_work"
+        - "due_next"
+        - "work"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        name:
+          type: "string"
+        version:
+          type: "integer"
+          minimum: 1
+        archived_at:
+          type:
+            - "string"
+            - "null"
+          format: "date-time"
+        client:
+          oneOf:
+            - type: "object"
+              additionalProperties: false
+              required:
+                - "id"
+                - "display_name"
+                - "archived_at"
+              properties:
+                id:
+                  type: "string"
+                  format: "uuid"
+                display_name:
+                  type: "string"
+                archived_at:
+                  type:
+                    - "string"
+                    - "null"
+                  format: "date-time"
+            - type: "null"
+        audience_size:
+          type: "integer"
+          minimum: 0
+        can_manage:
+          type: "boolean"
+        can_move:
+          type: "boolean"
+        work_by_status:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required:
+              - "status"
+              - "count"
+            properties:
+              status:
+                $ref: "#/components/schemas/WorkStatus"
+              count:
+                type: "integer"
+                minimum: 0
+        open_work:
+          type: "integer"
+          minimum: 0
+        due_next:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RelationshipWork"
+        work:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RelationshipWork"
+    MemberDetail:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "membership_id"
+        - "name"
+        - "email"
+        - "role"
+        - "status"
+        - "manager"
+        - "reports"
+        - "teams"
+        - "clients"
+        - "open_work"
+        - "work"
+        - "waiting_decisions"
+      properties:
+        membership_id:
+          type: "string"
+          format: "uuid"
+        name:
+          type: "string"
+        email:
+          type:
+            - "string"
+            - "null"
+        role:
+          type: "string"
+          enum:
+            - "owner"
+            - "admin"
+            - "member"
+        status:
+          type: "string"
+          enum:
+            - "invited"
+            - "active"
+            - "disabled"
+        manager:
+          oneOf:
+            - $ref: "#/components/schemas/RelationshipPerson"
+            - type: "null"
+        reports:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RelationshipPerson"
+        teams:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required:
+              - "id"
+              - "name"
+            properties:
+              id:
+                type: "string"
+                format: "uuid"
+              name:
+                type: "string"
+        clients:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required:
+              - "id"
+              - "display_name"
+            properties:
+              id:
+                type: "string"
+                format: "uuid"
+              display_name:
+                type: "string"
+        open_work:
+          type: "integer"
+          minimum: 0
+        work:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RelationshipWork"
+        waiting_decisions:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required:
+              - "approval_id"
+              - "work_unit_id"
+              - "expires_at"
+            properties:
+              approval_id:
+                type: "string"
+                format: "uuid"
+              work_unit_id:
+                type: "string"
+                format: "uuid"
+              expires_at:
+                type: "string"
+                format: "date-time"
+    TeamDetail:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "id"
+        - "name"
+        - "parent"
+        - "teams_inside"
+        - "member_count"
+        - "members_hidden"
+        - "members"
+        - "mirrored"
+        - "deletion"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        name:
+          type: "string"
+        parent:
+          oneOf:
+            - type: "object"
+              additionalProperties: false
+              required:
+                - "id"
+                - "name"
+              properties:
+                id:
+                  type: "string"
+                  format: "uuid"
+                name:
+                  type: "string"
+            - type: "null"
+        teams_inside:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required:
+              - "id"
+              - "name"
+            properties:
+              id:
+                type: "string"
+                format: "uuid"
+              name:
+                type: "string"
+        member_count:
+          type: "integer"
+          minimum: 0
+        members_hidden:
+          type: "boolean"
+        members:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RelationshipPerson"
+        mirrored:
+          type: "boolean"
+        deletion:
+          oneOf:
+            - type: "object"
+              additionalProperties: false
+              required:
+                - "members"
+                - "shared_documents"
+                - "facts"
+                - "impact"
+              properties:
+                members:
+                  type: "integer"
+                  minimum: 0
+                shared_documents:
+                  type: "integer"
+                  minimum: 0
+                facts:
+                  type: "integer"
+                  minimum: 0
+                impact:
+                  type: "string"
+                  pattern: "^[0-9a-f]{64}$"
+            - type: "null"
     CreateWorkUnit:
       type: object
       additionalProperties: false

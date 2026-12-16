@@ -16,6 +16,7 @@ import { ConfirmForm } from '@/components/confirm-form';
 import { InviteForm } from '@/components/invite-form';
 import { SubmitButton } from '@/components/submit-button';
 import { ActionLink, Empty, ErrorNotice, formatDate, PageHead, StatusBadge } from '@/components/ui';
+import { ROLE_LABEL } from '@/lib/relationship-view';
 import { requireTenant } from '@/server/tenant';
 import {
   addTeamMemberAction,
@@ -30,8 +31,6 @@ import {
 } from '@/server/work-actions';
 
 export const metadata = { title: 'People and teams | Ensemus' };
-
-const ROLE_LABEL: Record<string, string> = { owner: 'Owner', admin: 'Admin', member: 'Member' };
 
 /** The first letter of a name, for the circle beside it. The same rule as the account circle. */
 const initialOf = (name: string) => Array.from(name.trim())[0]?.toUpperCase() ?? '?';
@@ -87,7 +86,9 @@ function TeamTree({
         return (
           <li key={team.id} className="block">
             <div className="team-head">
-              <strong>{team.name}</strong>
+              <strong>
+                <Link href={`/o/${organizationId}/people/teams/${team.id}`}>{team.name}</Link>
+              </strong>
               {team.membersHidden ? (
                 <small>
                   {team.memberCount === 1 ? '1 person.' : `${team.memberCount} people.`} Who is on a
@@ -110,7 +111,9 @@ function TeamTree({
                     <span className="person-avatar small" aria-hidden="true">
                       {initialOf(member.name)}
                     </span>
-                    <span>{member.name}</span>
+                    <Link href={`/o/${organizationId}/people/${member.membershipId}`}>
+                      {member.name}
+                    </Link>
                     {canManage && (
                       <form action={removeTeamMemberAction}>
                         {fields}
@@ -334,7 +337,9 @@ export default async function PeoplePage({
                     </span>
                     <span className="person-who">
                       <span className="person-name">
-                        {member.name}
+                        <Link href={`/o/${organizationId}/people/${member.membershipId}`}>
+                          {member.name}
+                        </Link>
                         {member.membershipId === context.membershipId && (
                           <>
                             {' '}

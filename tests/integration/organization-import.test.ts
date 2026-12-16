@@ -182,8 +182,11 @@ describe('importing an organization archive', () => {
       await rows(owner, async (tx) => {
         const [client] = await tx.select().from(clients).where(eq(clients.id, ids.client));
         expect(client?.displayName).toBe('Moved client');
+        expect(client?.archivedAt).toBeNull();
         const [project] = await tx.select().from(projects).where(eq(projects.id, ids.project));
         expect(project).toMatchObject({ name: 'Moved project', clientId: ids.client });
+        // It was put away at the source, so it comes back put away, with its work still in it.
+        expect(project?.archivedAt).toBeInstanceOf(Date);
 
         const teamRows = await tx.select().from(teams);
         expect(teamRows.find((team) => team.id === ids.childTeam)?.parentId).toBe(ids.team);

@@ -7,43 +7,52 @@ import { listClients, listProjects } from '@ensemus/application';
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
 import { SubmitButton } from '@/components/submit-button';
-import { ClassificationBadge, Empty, ErrorNotice, PageHead } from '@/components/ui';
+import { ActionLink, ClassificationBadge, Empty, ErrorNotice, PageHead } from '@/components/ui';
+import { CLIENT_SEEN_BY } from '@/lib/relationship-view';
 import { requireTenant } from '@/server/tenant';
 import { createClientAction, createProjectAction } from '@/server/work-actions';
 
 export const metadata = { title: 'Clients and projects | Ensemus' };
-
-/** Who can see a client, in words that hold whoever is reading, not only its owner. */
-const SEEN_BY: Record<string, string> = {
-  public: 'Anyone can see it',
-  internal: 'Everyone in this workspace can see it',
-  confidential: 'Its owner, the people they name, and owners and admins can see it',
-  restricted: 'Only its owner and the people they name can see it',
-};
 
 export default async function ClientsPage({
   params,
   searchParams,
 }: {
   params: Promise<{ organizationId: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; show?: string }>;
 }) {
   const { organizationId } = await params;
-  const { error } = await searchParams;
+  const { error, show } = await searchParams;
+  const archived = show === 'archived';
   const { context, database } = await requireTenant(organizationId);
   const [clients, projects] = await Promise.all([
-    listClients(database, context),
-    listProjects(database, context),
+    listClients(database, context, { archived: archived ? 'only' : 'exclude' }),
+    listProjects(database, context, { archived: archived ? 'only' : 'exclude' }),
   ]);
-  const canAddClient = can(context.role, 'client.manage');
-  const canAddProject = can(context.role, 'project.manage');
+  const canAddClient = !archived && can(context.role, 'client.manage');
+  const canAddProject = !archived && can(context.role, 'project.manage');
   const org = <input type="hidden" name="organizationId" value={organizationId} />;
 
   return (
     <>
       <PageHead
-        title="Clients and projects"
-        description="The companies you do work for, and the projects that group that work, so everyone can see what belongs together and who may see it."
+        title={archived ? 'Archived clients and projects' : 'Clients and projects'}
+        description={
+          archived
+            ? 'Put away, and left out of lists and choices. Open one to read what it holds, or to bring it back.'
+            : 'The companies you do work for, and the projects that group that work, so everyone can see what belongs together and who may see it.'
+        }
+        actions={
+          archived ? (
+            <ActionLink href={`/o/${organizationId}/clients`} variant="secondary">
+              Back to current ones
+            </ActionLink>
+          ) : (
+            <ActionLink href={`/o/${organizationId}/clients?show=archived`} variant="quiet">
+              See archived
+            </ActionLink>
+          )
+        }
       />
       <ErrorNotice code={error} />
       <div className="stack">
@@ -59,10 +68,12 @@ export default async function ClientsPage({
               </div>
             </header>
             {clients.length === 0 ? (
-              <Empty title="No clients yet">
-                {canAddClient
-                  ? 'Add the first company you do work for below. You can then group its work into projects and choose who can see it.'
-                  : 'An owner or admin adds clients. Once they do, the ones you can see appear here.'}
+              <Empty title={archived ? 'No archived clients' : 'No clients yet'}>
+                {archived
+                  ? 'A client’s owner can archive it from its own page. It then appears here.'
+                  : canAddClient
+                    ? 'Add the first company you do work for below. You can then group its work into projects and choose who can see it.'
+                    : 'An owner or admin adds clients. Once they do, the ones you can see appear here.'}
               </Empty>
             ) : (
               <ul className="list client-list">
@@ -70,11 +81,13 @@ export default async function ClientsPage({
                   <li key={client.id}>
                     <div className="client-who">
                       <span className="client-name">
-                        <span>{client.displayName}</span>{' '}
+                        <Link href={`/o/${organizationId}/clients/${client.id}`}>
+                          {client.displayName}
+                        </Link>{' '}
                         <ClassificationBadge value={client.classification} />
                       </span>
                       <small>
-                        {SEEN_BY[client.classification] ?? 'Who can see it is not known'}
+                        {CLIENT_SEEN_BY[client.classification] ?? 'Who can see it is not known'}
                       </small>
                     </div>
                     {client.ownerMembershipId === context.membershipId && (
@@ -123,18 +136,18 @@ export default async function ClientsPage({
               </div>
             </header>
             {projects.length === 0 ? (
-              <Empty title="No projects yet">
-                {canAddProject
-                  ? 'Add one below, with its client if it has one, and its work will appear together.'
-                  : 'An owner or admin adds projects. Once they do, they appear here.'}
+              <Empty title={archived ? 'No archived projects' : 'No projects yet'}>
+                {archived
+                  ? 'A project can be archived from its own page. It then appears here.'
+                  : canAddProject
+                    ? 'Add one below, with its client if it has one, and its work will appear together.'
+                    : 'An owner or admin adds projects. Once they do, they appear here.'}
               </Empty>
             ) : (
               <ul className="list">
                 {projects.map((project) => (
                   <li key={project.id}>
-                    <Link href={`/o/${organizationId}/work?project=${project.id}`}>
-                      {project.name}
-                    </Link>
+                    <Link href={`/o/${organizationId}/projects/${project.id}`}>{project.name}</Link>
                     <small>{project.clientName ? `For ${project.clientName}` : 'No client'}</small>
                   </li>
                 ))}

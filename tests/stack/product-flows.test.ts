@@ -23,7 +23,6 @@ import { statusOn } from '../helpers/rendered-status';
 import { compose, urls } from '../helpers/stack';
 
 const PLAN_TIMEOUT = 45_000;
-const BASE_URL = 'https://x.invalid';
 
 const locationOf = (response: Response) => response.headers.get('location') ?? '';
 
@@ -1419,14 +1418,18 @@ describe('the product through its forms', () => {
       const name = `Project ${randomUUID()}`;
       const clients = `/o/${org}/clients`;
       await submit(clients, owner.jar, /Project name/, { name });
-      const link = new RegExp(`href="(/o/[^"]+/work\\?project=[0-9a-f-]{36})">${name}<`).exec(
+      const projectId = new RegExp(`href="/o/[^"]+/projects/([0-9a-f-]{36})">${name}<`).exec(
         (await read(clients, owner.jar)).html,
       )?.[1];
-      if (!link) throw new Error('No link to the project');
-      const projectId = new URL(link, BASE_URL).searchParams.get('project');
+      if (!projectId) throw new Error('No link to the project');
+      const projectPage = (await read(`/o/${org}/projects/${projectId}`, owner.jar)).html;
+      const link = new RegExp(`href="(/o/[^"]+/work\\?project=${projectId})"`).exec(
+        projectPage,
+      )?.[1];
+      if (!link) throw new Error('No link to the work in the project');
       const inside = `Inside ${randomUUID()}`;
       const outside = `Outside ${randomUUID()}`;
-      await createWork(owner, { title: inside, projectId: projectId as string });
+      await createWork(owner, { title: inside, projectId });
       await createWork(owner, { title: outside });
       const { html } = await read(link, owner.jar);
       expect(html).toContain(inside);

@@ -66,7 +66,7 @@ describe('one company search, with each kind authorized before ranking', () => {
         id: visible!.id,
         title: word,
         excerpt: null,
-        path: `/o/${owner.organizationId}/clients`,
+        path: `/o/${owner.organizationId}/clients/${visible!.id}`,
       },
     ]);
   });

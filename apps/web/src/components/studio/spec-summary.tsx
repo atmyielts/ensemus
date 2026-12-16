@@ -23,7 +23,7 @@ export function SpecSummary({
     };
     const approverName = {
       process_owner: 'The workflow publisher or an eligible organization administrator',
-      starter_manager: 'The starter’s manager, which Ensemus cannot look up',
+      starter_manager: 'The manager of the person who starts the run',
       named_reviewer: 'The named reviewer for the run',
     };
     const evidenceName = {

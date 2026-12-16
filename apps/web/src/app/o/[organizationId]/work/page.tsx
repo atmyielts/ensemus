@@ -21,6 +21,7 @@ import {
   PageHead,
   StatusBadge,
 } from '@/components/ui';
+import { PersonLink } from '@/components/relationship-parts';
 import { evidenceSummary } from '@/lib/work-view';
 import { requireTenant } from '@/server/tenant';
 
@@ -59,7 +60,9 @@ export default async function WorkPage({
     ...(projectId ? { projectId } : {}),
   };
   const projectName = projectId
-    ? (await listProjects(database, context)).find((p) => p.id === projectId)?.name
+    ? (await listProjects(database, context, { archived: 'include' })).find(
+        (p) => p.id === projectId,
+      )?.name
     : undefined;
 
   // A page reached through a broken link starts again from the top, and says so.
@@ -84,7 +87,12 @@ export default async function WorkPage({
       {projectId && (
         <p className="notice">
           Showing work in {projectName ?? 'this project'}.{' '}
-          <Link href={`${base}/work`}>Show all work</Link>
+          {projectName && (
+            <>
+              <Link href={`${base}/projects/${projectId}`}>Open the project</Link> or{' '}
+            </>
+          )}
+          <Link href={`${base}/work`}>{projectName ? 'show all work' : 'Show all work'}</Link>
         </p>
       )}
       {/* With nothing here at all, a filter only gets in the way of the first step. */}
@@ -181,7 +189,12 @@ export default async function WorkPage({
                     <div className="work-row-meta">
                       <small>
                         <span className="visually-hidden">Owner: </span>
-                        {work.ownerName ?? 'Owner unknown'}
+                        <PersonLink
+                          base={base}
+                          membershipId={work.ownerMembershipId}
+                          name={work.ownerName}
+                          fallback="Owner unknown"
+                        />
                       </small>
                       {work.classification !== 'internal' && (
                         <span>
