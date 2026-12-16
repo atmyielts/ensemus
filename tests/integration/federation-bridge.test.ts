@@ -37,7 +37,7 @@ import { createServiceContext } from '@ensemus/database/service';
 import { federationItemTargetRef } from '@ensemus/domain/federation-events';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createHash, randomUUID } from 'node:crypto';
-import { eq, sql } from 'drizzle-orm';
+import { eq, sql as statement } from 'drizzle-orm';
 import {
   crossItem,
   federationBridgeReady,
@@ -519,7 +519,7 @@ describe('collaboration bridge transactions', () => {
       await expect(
         withTenantTx(app.db, receiving(), (tx) =>
           tx.execute(
-            sql`update federation.inbound_items set file_scan = 'clean' where id = ${file.itemId}`,
+            statement`update federation.inbound_items set file_scan = 'clean' where id = ${file.itemId}`,
           ),
         ),
       ).rejects.toMatchObject({ cause: { code: '42501' } });

@@ -47,7 +47,6 @@ export function createFederationActivities({
       return (await malware.scanner.scan(bytes)) === 'clean' ? 'clean' : 'infected';
     } catch {
       if (!malware.required) return 'not_scanned';
-      // eslint-disable-next-line preserve-caught-error -- A scanner's error can quote what it was sent.
       throw new Error('FEDERATION_SCAN_UNAVAILABLE');
     }
   }
