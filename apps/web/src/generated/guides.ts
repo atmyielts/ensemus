@@ -2478,6 +2478,32 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
+                "v": "Choose who someone reports to"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "No"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Not for owners"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Yes"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
                 "v": "Choose a new owner for restricted work nobody can reach"
               }
             ],
@@ -2550,6 +2576,69 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "t": "text",
             "v": ", and that owner cannot be changed or disabled until there is another."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 3,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open someone's page"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Select a person's name, here or wherever it appears as an owner. Their page shows their access, the teams you share with them, what they are responsible for, and what is waiting on them. It holds only work and clients you can see yourself."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 3,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Choose someone's manager"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins choose under "
+          },
+          {
+            "t": "strong",
+            "v": "Reports to"
+          },
+          {
+            "t": "text",
+            "v": " on that person's page, and press "
+          },
+          {
+            "t": "strong",
+            "v": "Save manager"
+          },
+          {
+            "t": "text",
+            "v": ". Each person has one manager or none. Two people cannot report to each other, directly or through others."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A workflow can ask for the approval of the manager of whoever started it. If that person has no manager, or the manager has left, the step waits and says so until one is chosen. Being a manager gives no access to anything."
           }
         ]
       },
@@ -2893,6 +2982,63 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         ]
       },
       {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "To rename a team, select its name, open "
+            },
+            {
+              "t": "strong",
+              "v": "Rename"
+            },
+            {
+              "t": "text",
+              "v": ", and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save name"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "To delete one, select its name. "
+            },
+            {
+              "t": "strong",
+              "v": "Delete this team"
+            },
+            {
+              "t": "text",
+              "v": " lists what happens: the people on it stay, teams inside it move up, and documents shared with it stop being shared with it. Press "
+            },
+            {
+              "t": "strong",
+              "v": "Delete"
+            },
+            {
+              "t": "text",
+              "v": ", tick the box, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Delete team"
+            },
+            {
+              "t": "text",
+              "v": ". This cannot be undone."
+            }
+          ]
+        ]
+      },
+      {
         "b": "p",
         "inline": [
           {
@@ -2931,12 +3077,6 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             {
               "t": "text",
               "v": "."
-            }
-          ],
-          [
-            {
-              "t": "text",
-              "v": "It has no way to rename or delete a team. Members can be removed from it."
             }
           ],
           [
@@ -3051,6 +3191,46 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Choose a different parent"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Someone cannot report to themselves, or to anyone who reports to them."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "This would make a loop"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Choose a different manager"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "This team comes from your directory, so it changes only there."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "It mirrors a Google or Microsoft group"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Change the group at the provider"
               }
             ]
           ],
@@ -7711,7 +7891,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " shows who the work is for, and how it is grouped. Everyone in the organization can see this page, and anyone can add to it."
+            "v": " shows who the work is for, and how it is grouped. Everyone in the organization can open this page and add to it. Each person sees only the clients they may see."
           }
         ]
       },
@@ -7746,7 +7926,138 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". A client is a name. It holds no contact details."
+            "v": ". A client is a name. It holds no contact details. Choose "
+          },
+          {
+            "t": "strong",
+            "v": "Who can see this client"
+          },
+          {
+            "t": "text",
+            "v": " as you add it. You become its owner."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open a client"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Select its name. Its page shows its owner, who can see it, its projects, its open work, and the documents and people linked to it. You see only the work and documents you can already see."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Only its owner can change a client. Under "
+          },
+          {
+            "t": "strong",
+            "v": "Change this client"
+          },
+          {
+            "t": "text",
+            "v": " they can:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Rename"
+            },
+            {
+              "t": "text",
+              "v": " it."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Change who can see it."
+            },
+            {
+              "t": "text",
+              "v": " Choose, then press "
+            },
+            {
+              "t": "strong",
+              "v": "See who this affects"
+            },
+            {
+              "t": "text",
+              "v": ". The page names everyone who gains or loses sight of it. Nothing changes until you tick the box and confirm."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Hand over to someone else."
+            },
+            {
+              "t": "text",
+              "v": " They decide who sees it from then on. You go on seeing it as a named person, until they remove you."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Archive"
+            },
+            {
+              "t": "text",
+              "v": " it, or bring it back."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "To let in particular people, press "
+          },
+          {
+            "t": "strong",
+            "v": "Choose named people"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If a client's owner was disabled, an owner or admin who can see the client is offered "
+          },
+          {
+            "t": "strong",
+            "v": "Choose an owner"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       },
@@ -7869,7 +8180,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Select a project's name. "
+            "v": "Select a project's name. Its page shows what is due next, its open work, and how much work has each status. Anyone who can see a project can rename it, move it to another client, or archive it. Moving it can change who sees it, so the page names them first. Only the owner of a confidential or restricted client can move a project away from it."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "See all its work"
+          },
+          {
+            "t": "text",
+            "v": " for the rest. "
           },
           {
             "t": "strong",
@@ -7911,6 +8239,58 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
+            "v": "Archive a client or a project"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Archiving takes it out of lists and choices. Nothing is deleted, and the same people can still read it. Work has to be finished or stopped first, and the page lists what is open. Archiving a client puts its projects away with it."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "See archived"
+          },
+          {
+            "t": "text",
+            "v": " on "
+          },
+          {
+            "t": "strong",
+            "v": "Clients and projects"
+          },
+          {
+            "t": "text",
+            "v": " to find it again, open it, and choose "
+          },
+          {
+            "t": "strong",
+            "v": "Bring it back"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
             "v": "What it will not do"
           }
         ]
@@ -7921,7 +8301,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It has no way to rename or delete a client or a project."
+              "v": "It has no way to delete a client or a project. Archive it instead."
             }
           ],
           [
@@ -7933,13 +8313,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "A project gives nobody access to its work. Who can see work depends on its sensitivity, and on who is on it. Everyone can see that a client or project exists, and restricted work in a project stays hidden from those not on it."
-            }
-          ],
-          [
-            {
-              "t": "text",
-              "v": "It does not total or report on a project's work."
+              "v": "A project gives nobody access to its work. Who can see work depends on its sensitivity, and on who is on it. Restricted work in a project stays hidden from those not on it. If open work you cannot see is in a project, archiving goes ahead and does not tell you about it."
             }
           ]
         ]
@@ -7994,6 +8368,86 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Check the name, and reload the page"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Some of this client’s work is still open, so it was not archived."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Someone added or reopened work since you opened the page"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Finish or stop the work listed there"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "That project is archived, so nothing was changed."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The project, or its client, was put away"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Bring it back, or choose another"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Someone else changed this first."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "It changed after you opened the page, or the people affected did"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Read the page again, then decide"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "We could not find that."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "It was removed, or it is not shared with you. The answer is the same for both"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Ask whoever gave you the link"
               }
             ]
           ],
@@ -8388,12 +8842,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It has no way to delete a piece of work, a client, a project, a team or a person. Work can be stopped, and people can be disabled. See "
+              "v": "It has no way to delete a piece of work, a client, a project or a person. Work can be stopped, clients and projects can be archived, and people can be disabled. A team can be deleted. See "
             },
             {
               "t": "link",
               "v": "Work Units",
               "href": "work-units"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "link",
+              "v": "Clients and projects",
+              "href": "clients-and-projects"
             },
             {
               "t": "text",
@@ -8992,7 +9455,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The API reads and changes work and approvals with the same rules as the pages. Every path below starts with "
+            "v": "The API reads and changes work, approvals, clients, projects, people and teams with the same rules as the pages. Every path below starts with "
           },
           {
             "t": "code",
@@ -9152,6 +9615,152 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "code",
                 "v": "POST /organizations/{organization_id}/approvals/{approval_id}/decisions"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "List clients or projects"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "GET /organizations/{organization_id}/clients"
+              },
+              {
+                "t": "text",
+                "v": " or "
+              },
+              {
+                "t": "code",
+                "v": ".../projects"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Read a client or a project"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "GET /organizations/{organization_id}/clients/{client_id}"
+              },
+              {
+                "t": "text",
+                "v": " or "
+              },
+              {
+                "t": "code",
+                "v": ".../projects/{project_id}"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Rename, hand over, move or archive one"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "PATCH /organizations/{organization_id}/clients/{client_id}"
+              },
+              {
+                "t": "text",
+                "v": " or "
+              },
+              {
+                "t": "code",
+                "v": ".../projects/{project_id}"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "See who a change would let in or shut out"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "GET /organizations/{organization_id}/clients/{client_id}/access-change"
+              },
+              {
+                "t": "text",
+                "v": " or "
+              },
+              {
+                "t": "code",
+                "v": ".../projects/{project_id}/access-change"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Read someone's responsibilities"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "GET /organizations/{organization_id}/members/{membership_id}"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Set who someone reports to"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "PUT /organizations/{organization_id}/members/{membership_id}/manager"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Read, rename or delete a team"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "GET /organizations/{organization_id}/teams/{team_id}"
+              },
+              {
+                "t": "text",
+                "v": ", also "
+              },
+              {
+                "t": "code",
+                "v": "PATCH"
+              },
+              {
+                "t": "text",
+                "v": " and "
+              },
+              {
+                "t": "code",
+                "v": "DELETE"
               }
             ]
           ]
@@ -9875,7 +10484,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It has no way to set a work's sensitivity or a plan, or to manage people, teams, clients, projects or the inbox."
+              "v": "It has no way to set a work's sensitivity or a plan, to create clients, projects or teams, to invite people or change their access, or to manage the inbox."
             }
           ],
           [
@@ -16318,6 +16927,185 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "t": "text",
             "v": ". A revoked connection cannot be resumed; its owner must connect again."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "search",
+    "title": "Searching your company",
+    "section": "knowledge",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Search"
+          },
+          {
+            "t": "text",
+            "v": " finds things by name across your organization, and words inside its documents."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Search"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Search"
+          },
+          {
+            "t": "text",
+            "v": " at the top of any page, type a name, a word or a phrase, and press "
+          },
+          {
+            "t": "strong",
+            "v": "Search"
+          },
+          {
+            "t": "text",
+            "v": ". Each result says what it is and leads to its own page."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "It finds work, clients, projects, people, teams, custom records, facts and passages in documents. An archived client or project is still found, and is marked "
+          },
+          {
+            "t": "strong",
+            "v": "Archived"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What you see"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Only what you could already open. A client, a piece of work, a record or a document that is not shared with you does not appear, and nothing says that something was left out. A fact appears only when you can see what it is about and every source behind it."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it will not do"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It does not search email addresses, notes or the messages in an approval."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "It shows a limited number of the best matches. Use a more exact word if what you want is missing."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When it finds nothing"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Nothing matches that search"
+          },
+          {
+            "t": "text",
+            "v": " means there is no match among the things you can see. Try a shorter word, or part of a name that is a whole word."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What another organization can see"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Nothing. Two organizations can use the same names, and each finds only its own."
           }
         ]
       }

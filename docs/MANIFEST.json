@@ -1327,8 +1327,8 @@
     },
     {
       "path": "guides/user/clients-and-projects.md",
-      "size_bytes": 2664,
-      "sha256": "7b1424771d14bf2822227a14474da35b9778af023a258a410843fe6074fe8e11"
+      "size_bytes": 5203,
+      "sha256": "f246b6b5733bc390200ae7955f774db4b1736cfd2e75f11a76eadd35e689a8db"
     },
     {
       "path": "guides/user/closing-your-account.md",
@@ -1367,8 +1367,8 @@
     },
     {
       "path": "guides/user/deleted-content.md",
-      "size_bytes": 4378,
-      "sha256": "797aadc1c78318e0a65695d03e9a78399ca5bd09927d8c18ede948e345a4c19a"
+      "size_bytes": 4480,
+      "sha256": "19bf9e45b5b766f6f90060647810599b202acb04e4341463d0e7797bda910697"
     },
     {
       "path": "guides/user/dependencies.md",
@@ -1472,8 +1472,8 @@
     },
     {
       "path": "guides/user/people-and-teams.md",
-      "size_bytes": 5224,
-      "sha256": "35407442ba0eb65f31cc9745c82b4ca7fab838e66114ec20297fcd94ac80365d"
+      "size_bytes": 6764,
+      "sha256": "2580ce2783bd9cbb809778d5b95f33b522adb4bb3b40f3b4b638ac21f985915e"
     },
     {
       "path": "guides/user/plans-and-credits.md",
@@ -1482,8 +1482,8 @@
     },
     {
       "path": "guides/user/public-api.md",
-      "size_bytes": 9029,
-      "sha256": "18abecdbc2c74367b365b909129dcc0e4699f0a0d9ec21ba2d592d4dc83c9f54"
+      "size_bytes": 9992,
+      "sha256": "284d51e1e8df607eba968db32d481266d354580e2583c9323622a182f29c419f"
     },
     {
       "path": "guides/user/removing-access.md",
@@ -1502,8 +1502,8 @@
     },
     {
       "path": "guides/user/search.md",
-      "size_bytes": 380,
-      "sha256": "d62fa15f171a755d611d4b502b9130b646fec3faa1319ee29878ce39fd23301f"
+      "size_bytes": 1789,
+      "sha256": "963462631e5ed65c883f1850de578a46e41691a63428d9cfd96aba49aeaeacac"
     },
     {
       "path": "guides/user/sending-email.md",
@@ -1687,8 +1687,8 @@
     },
     {
       "path": "specifications/openapi.yaml",
-      "size_bytes": 564330,
-      "sha256": "9d63a56a99ae72d16d01063aea3108e9effc2b9f8ebfecd3d58d7f71a7dab564"
+      "size_bytes": 596557,
+      "sha256": "92f54bbe0ad95f3ee715e0b89b135883fb1898864edbf19b35964508fb68eed0"
     },
     {
       "path": "specifications/qa-scenarios.csv",
