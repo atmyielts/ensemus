@@ -1,4 +1,5 @@
 import { Card } from '@/components/ui/card';
+import { knowledgeRefusalWords } from '@/lib/knowledge-refusal';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import { Input } from '@/components/ui/input';
@@ -50,7 +51,7 @@ export function QualificationPanel({
                         profile version {q.profileVersion}
                       </strong>
                       <span className={`badge ${state.tone}`}>{state.label}</span>
-                      <p>{state.detail}</p>
+                      <p>{knowledgeRefusalWords(q.job?.code) ?? state.detail}</p>
                       <dl className="facts">
                         <div>
                           <dt>Evidence reference</dt>
