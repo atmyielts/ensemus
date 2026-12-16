@@ -1,6 +1,6 @@
 // Hosted checkout under the actual roles (ADR-032 D4a, migration 0580). Generated values only; no provider
 // is contacted. What matters here is what PostgreSQL refuses, whatever the application layer decided.
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import {
   closeCheckout,
   getCheckoutStatus,
@@ -15,6 +15,7 @@ import {
   listInvoices,
 } from '@ensemus/application/saas/invoices';
 import { checkoutSessions, openAppDatabase, payments, withTenantTx } from '@ensemus/database';
+import { bindCheckoutBillingOrganization, openSecretsDatabase } from '@ensemus/database/secrets';
 import { createServiceContext } from '@ensemus/database/service';
 import { eq, sql } from 'drizzle-orm';
 import pg from 'pg';
@@ -143,6 +144,79 @@ describe('hosted checkout is moved only by an attested provider word', () => {
     await expect(closeCheckout(database.db, owner, { invoiceId, sessionId })).rejects.toMatchObject(
       { code: 'INVOICE_NOT_PAYABLE' },
     );
+  });
+
+  it('takes a callback’s word only from the billing organization (RC2 finding 7)', async () => {
+    const { owner, service, invoiceId } = await openInvoice();
+    const { sessionId } = await startCheckout(
+      database.db,
+      owner,
+      { invoiceId, provider: 'paddle', language: 'en' },
+      settings,
+    );
+    const transactionId = `txn_${randomUUID().replaceAll('-', '')}`;
+    await recordCheckoutOpened(database.db, service, {
+      sessionId,
+      transactionId,
+      checkoutUrl: `https://pay.example.invalid/checkout?_ptxn=${transactionId}`,
+      customerRef: `ctm_${randomUUID().replaceAll('-', '')}`,
+    });
+    const operator = await paymentTenant(database.db, auth);
+    const stranger = await paymentTenant(database.db, auth);
+    const su = new pg.Client({ connectionString: urls.superuser() });
+    const secrets = openSecretsDatabase(urls.secrets());
+    await su.connect();
+    const before = (
+      await su.query<{ id: string }>(
+        'select billing_organization_id as id from billing.checkout_billing_organization',
+      )
+    ).rows[0]?.id;
+    /** A witness as the connector worker's would be, had a company signed its own callback. */
+    const attested = async (organizationId: string) => {
+      const token = randomBytes(32).toString('hex');
+      await su.query(
+        `insert into billing.checkout_attestations (organization_id, token_sha256, source, delivery_id, processor,
+           action, route_sha256, txn_ref, amount_minor, currency, restore_generation, expires_at)
+         select $1, encode(sha256(convert_to($2,'UTF8')),'hex'), 'callback', gen_random_uuid(), 'paddle',
+           'paddle.paid', s.txn_route_sha256, s.provider_txn_ref, s.amount_minor, s.currency,
+           app.current_auth_restore_generation(), clock_timestamp() + interval '50 seconds'
+           from billing.checkout_sessions s where s.id = $3`,
+        [organizationId, token, sessionId],
+      );
+      return token;
+    };
+    const apply = (token: string) =>
+      withTenantTx(database.db, service, async (tx) => {
+        const { rows } = await tx.execute<{ state: string }>(sql`
+          select billing.apply_checkout_change(${token}, ${sessionId}::uuid, 'paddle.paid', 'paid',
+            ${transactionId}, null, ${Date.now().toString()}::bigint, null, 0) as state`);
+        return rows[0]?.state;
+      });
+    try {
+      await bindCheckoutBillingOrganization(secrets.db, operator.organizationId);
+      await expect(apply(await attested(stranger.organizationId))).rejects.toMatchObject({
+        cause: { code: 'EN861' },
+      });
+      // Not even the paying company's own word counts.
+      await expect(apply(await attested(owner.organizationId))).rejects.toMatchObject({
+        cause: { code: 'EN861' },
+      });
+      expect(await apply(await attested(operator.organizationId))).toBe('paid');
+      // The web tier and the workers' ordinary login can neither read nor choose it.
+      for (const statement of [
+        sql`select * from billing.checkout_billing_organization`,
+        sql`select billing.bind_checkout_billing_organization(${stranger.organizationId}::uuid)`,
+        sql`select billing.is_billing_organization(${stranger.organizationId}::uuid)`,
+      ])
+        await expect(
+          withTenantTx(database.db, service, (tx) => tx.execute(statement)),
+        ).rejects.toMatchObject({ cause: { code: '42501' } });
+    } finally {
+      if (before) await bindCheckoutBillingOrganization(secrets.db, before);
+      else await su.query('delete from billing.checkout_billing_organization');
+      await secrets.close();
+      await su.end();
+    }
   });
 
   it('closes a checkout no provider transaction exists for, and ends its payment unpaid', async () => {

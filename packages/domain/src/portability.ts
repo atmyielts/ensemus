@@ -479,6 +479,16 @@ export const MARKETPLACE_HISTORY_PORTABILITY_INVENTORY = [
   inventory('marketplace.submissions', 'skills', 'quarantined'),
 ] as const;
 
+/**
+ * Tables that hold one fact about the installation and nothing of any organization's: no tenant column, no
+ * tenant's access. An archive has nothing to say about them, so no profile above names them, and archives
+ * already made still match theirs. A table with anything of an organization's belongs in a new profile.
+ */
+export const DEPLOYMENT_ONLY_TABLES = [
+  // 0842: the organization this installation's own invoices are paid through.
+  'billing.checkout_billing_organization',
+] as const;
+
 export const PORTABILITY_INVENTORY_PROFILES = {
   [LEGACY_PORTABILITY_INVENTORY_VERSION]: PORTABILITY_INVENTORY_V1,
   [PORTABILITY_INVENTORY_V2_VERSION]: PORTABILITY_INVENTORY_V2,

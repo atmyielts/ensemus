@@ -14,7 +14,7 @@ import { createProviderHttpClient } from '@ensemus/connectors/provider-http';
 import { createConnectorRegistry } from '@ensemus/connectors/runtime';
 import { openAppDatabase } from '@ensemus/database';
 import { assertLoginRole } from '@ensemus/database/service';
-import { openSecretsDatabase } from '@ensemus/database/secrets';
+import { bindCheckoutBillingOrganization, openSecretsDatabase } from '@ensemus/database/secrets';
 import { OAUTH_CALLBACK_PATH } from '@ensemus/domain/workspace-suites';
 import { FileKeyProvider, SecretBroker } from '@ensemus/secrets/broker';
 import { sealSecret } from '@ensemus/secrets/seal';
@@ -115,6 +115,9 @@ async function main() {
   // `not_sent` and no contact. Unconfigured, `get` answers null and every charge is refused as before.
   // Paddle's tax applies only to Paddle's currencies; any other invoice keeps its approved treatment.
   const saas = loadSaasConfig();
+  // Before any callback can be handled: the database takes one from this organization and no other.
+  if (saas.billingOrganizationId)
+    await bindCheckoutBillingOrganization(secretsDb.db, saas.billingOrganizationId);
   const paymentDeps = {
     ...deps,
     billingEnabled: saas.billingEnabled,
