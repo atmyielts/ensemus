@@ -16,9 +16,21 @@ Left running all day, the server, its address and its disk use roughly 90 USD of
 
 A running platform with nobody on it used under 2 GB of memory when measured. Building its images needs more, so `bootstrap-host.sh` adds 8 GB of swap. How many people at once this size serves has not been measured.
 
+## Sharing an AWS account with something else
+
+A separate account is cleanest. If Ensemus has to share one, give it a user of its own that cannot reach the rest:
+
+1. In **IAM, Policies, Create policy, JSON**, paste [`deployer-policy.json`](deployer-policy.json) and name it `ensemus-deployer`.
+2. In **IAM, Users, Create user**, name it `ensemus-deployer`, give it console access, and attach that policy and the AWS managed policy `SignInLocalDevelopmentAccess`. Attach nothing else.
+3. Sign in as that user, turn on two-step sign-in, and use it for everything below.
+
+It can create one kind of server in `eu-central-1` and manage only what is tagged `project: ensemus`. Every storage, database and content delivery action is refused outright, whatever else the account allows. The server itself gets Session Manager access and nothing more. The policy names the region, so change it there too if you choose another.
+
+Both share one bill. Set a monthly budget with an email alert in **Billing, Budgets** before you start.
+
 ## Create the server
 
-Sign in to the AWS console as a person with administrator access, not as the root user. Choose a region near your testers, such as `eu-central-1` (Frankfurt). Open CloudShell, get this repository, check out the release you chose, and read the plan:
+Sign in to the AWS console as an administrator, or as `ensemus-deployer` in a shared account, and never as the root user. Choose a region near your testers, such as `eu-central-1` (Frankfurt). Open CloudShell, get this repository, check out the release you chose, and read the plan:
 
 ```bash
 bash infrastructure/aws/provision.sh eu-central-1 ensemus

@@ -79,7 +79,8 @@ group=$("${aws[@]}" ec2 describe-security-groups --query 'SecurityGroups[0].Grou
   --filters "Name=group-name,Values=$name-web" "Name=vpc-id,Values=$vpc")
 if [[ $group == None || -z $group ]]; then
   group=$("${aws[@]}" ec2 create-security-group --group-name "$name-web" --vpc-id "$vpc" \
-    --description "Ensemus: web only" --query GroupId --output text)
+    --description "Ensemus: web only" --query GroupId --output text \
+    --tag-specifications "ResourceType=security-group,Tags=$tags")
   for port in 80 443; do
     "${aws[@]}" ec2 authorize-security-group-ingress --group-id "$group" --protocol tcp \
       --port "$port" --cidr 0.0.0.0/0 > /dev/null
