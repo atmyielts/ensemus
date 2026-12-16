@@ -79,7 +79,7 @@ node_tool() {
 )
 ```
 
-Generate secrets only on a fresh installation. If a later step fails, preserve the settings and secrets and resume at the failed step. Keep both across upgrades and protect them in backups. The secret checker uses the same absolute paths as Compose.
+When you upgrade, run the secret check above before `compose up`. If it names a missing key, run the command it prints through `node_tool`. Otherwise generate secrets only on a fresh installation. If a later step fails, preserve the settings and secrets and resume at the failed step. Keep both across upgrades and protect them in backups. The secret checker uses the same absolute paths as Compose.
 
 ## Verify and hand over
 

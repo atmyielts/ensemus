@@ -153,6 +153,8 @@ export const KNOWLEDGE_CODES = [
   'NO_APPROVED_MODEL',
   'MODEL_UNAVAILABLE',
   'BUDGET_EXHAUSTED',
+  /** Ensemus would pay for this model, and no plan sells it yet. No budget would change that. */
+  'MODEL_NOT_ON_PLAN',
   'SPACE_MISMATCH',
   // Answers.
   'NO_AUTHORIZED_EVIDENCE',

@@ -125,6 +125,46 @@ export function loadModelEgressSettings(env: NodeJS.ProcessEnv = process.env) {
   return { privateEndpoints, credentialsReviewed: reviewed ? reviewed : null };
 }
 
+/**
+ * Addresses an operator says answer with a script and not a model. The test stack names its stand-in here. It
+ * can only make this stricter: checks answered from one say so, and can never publish an assistant for real use.
+ */
+export function loadScriptedModelEndpoints(
+  env: NodeJS.ProcessEnv = process.env,
+): (model: { endpointUrl: string; modelId: string }) => boolean {
+  const origins = new Set(
+    (env.ENSEMUS_SCRIPTED_MODEL_ENDPOINTS ?? '')
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  );
+  return ({ endpointUrl, modelId }) => {
+    // The names this repository's own stand-in answers to, wherever somebody happens to run it.
+    if (/^(?:fake:|scripted-)/i.test(modelId)) return true;
+    try {
+      return origins.has(new URL(endpointUrl).origin);
+    } catch {
+      return true;
+    }
+  };
+}
+
+/** The one command that fixes either half of the agent worker's pair being missing. */
+const MISSING_EVALUATION_KEY =
+  'The key for checking assistants is missing or cannot be read. Run: node infrastructure/scripts/generate-install-secrets.mjs --add-evaluation-key';
+
+/** One line, a key id and a public key. A file that is absent, a folder or empty is never "trust nobody". */
+function workerPublicKey(path: string): string {
+  let text = '';
+  try {
+    text = readFileSync(path, 'utf8').trim();
+  } catch {
+    // Said below, with what to do about it. The path is the operator's, and is not repeated.
+  }
+  if (!text) throw new ConfigError(MISSING_EVALUATION_KEY);
+  return text;
+}
+
 const EVALUATION_KEY_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const EVALUATION_PUBLIC_KEY = /^[A-Za-z0-9_-]{43}$/;
 /**
@@ -144,7 +184,10 @@ const MAX_EVALUATION_MAX_AGE_HOURS = 24 * 366;
 export function loadEvaluationTrustSettings(env: NodeJS.ProcessEnv = process.env) {
   const file = env.ENSEMUS_EVALUATION_PUBLIC_KEYS_FILE;
   const listed = file ? readFileSync(file, 'utf8') : (env.ENSEMUS_EVALUATION_PUBLIC_KEYS ?? '');
-  const entries = listed
+  // This installation's own agent worker (ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE), trusted beside any
+  // evaluator the operator lists. A setting of its own, so listing another evaluator cannot drop it.
+  const workerFile = env.ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE;
+  const entries = `${listed}\n${workerFile ? workerPublicKey(workerFile) : ''}`
     .split(/[,\n]/)
     .map((entry) => entry.trim())
     .filter(Boolean);
@@ -187,7 +230,14 @@ export function loadEvaluationSigningSettings(env: NodeJS.ProcessEnv = process.e
   if (!EVALUATION_KEY_ID.test(keyId)) {
     throw new ConfigError('Invalid ENSEMUS_EVALUATION_SIGNING_KEY_ID');
   }
-  return { keyId, privateKeyPem: readSecret('ENSEMUS_EVALUATION_SIGNING_KEY', env) };
+  let privateKeyPem = '';
+  try {
+    privateKeyPem = readSecret('ENSEMUS_EVALUATION_SIGNING_KEY', env).trim();
+  } catch {
+    // Said below. Why a secret could not be read is not worth the risk of repeating any of it.
+  }
+  if (!privateKeyPem) throw new ConfigError(MISSING_EVALUATION_KEY);
+  return { keyId, privateKeyPem };
 }
 
 export type TelemetryConfig =

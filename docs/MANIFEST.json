@@ -307,8 +307,8 @@
     },
     {
       "path": "05-operations/05-container-deployment-runbook.md",
-      "size_bytes": 50529,
-      "sha256": "4d14f660df106449857ed7f58b0ee2ed11680e0a8e3e4fd58f48255921243d8f"
+      "size_bytes": 56401,
+      "sha256": "bee25c54669996b12470127b6f2bf4fbf62d7a0d66d886d542c8ac9a27bb25d7"
     },
     {
       "path": "05-operations/06-performance-and-load-plan.md",
@@ -1172,8 +1172,8 @@
     },
     {
       "path": "guides/operator/connector-worker.md",
-      "size_bytes": 14136,
-      "sha256": "15a58295c5d59ea2f104830f6c024a305e4e32f3977b536c8dc23abb866fb6e7"
+      "size_bytes": 14785,
+      "sha256": "9376c3960967fb294f5ba626260c0f47932553f342b7cd20254ee11bf572806b"
     },
     {
       "path": "guides/operator/diagnostics-export.md",
@@ -1237,8 +1237,8 @@
     },
     {
       "path": "guides/operator/outbound-traffic.md",
-      "size_bytes": 10709,
-      "sha256": "b265bc73837add77a37c4e2ee9642c9760961f3d393250a9f345f704e59b7c3e"
+      "size_bytes": 10947,
+      "sha256": "c5993661e9796742dcfdd8972c89d2deede93b615ae1407ce036a727d8729cf1"
     },
     {
       "path": "guides/operator/overview.md",
@@ -1262,8 +1262,8 @@
     },
     {
       "path": "guides/operator/secrets.md",
-      "size_bytes": 15072,
-      "sha256": "c7770813fa2ec14170483f326aac5c748f1651064c75bc6e682d81db05ebe08e"
+      "size_bytes": 15580,
+      "sha256": "9a5322f425eeedfb365a3a45140776cb8cf199d87390b6a2aaae8b5a0e83e148"
     },
     {
       "path": "guides/operator/support-access.md",
@@ -1302,8 +1302,8 @@
     },
     {
       "path": "guides/user/agent-studio.md",
-      "size_bytes": 3122,
-      "sha256": "2e5f0ffd9c8117c342ae9e9be82b1687561674a8de378d73d5f72c11846aaa98"
+      "size_bytes": 3169,
+      "sha256": "540ea43b3c9968af6ca3151c855767b75f9d6cd8e5bca39649286a5f7b63c60f"
     },
     {
       "path": "guides/user/agent-tools-and-approvals.md",
@@ -1427,8 +1427,8 @@
     },
     {
       "path": "guides/user/mcp-tools.md",
-      "size_bytes": 367,
-      "sha256": "998f46ee5da5a0a3b62d79196eeb6c9f3a4703c5d284fe47d2bc7394f27b9ada"
+      "size_bytes": 2577,
+      "sha256": "b4d9e2e525a1ba7743807e0d73e7b0dbeb445367589858bed70a56b7108040c9"
     },
     {
       "path": "guides/user/meetings.md",
@@ -1692,8 +1692,8 @@
     },
     {
       "path": "specifications/openapi.yaml",
-      "size_bytes": 598644,
-      "sha256": "d8be12244475ede8fdc2555d6b1c23b917bd308c7af1f1cad314f7e94e7cced5"
+      "size_bytes": 604134,
+      "sha256": "f6fb77ba9857e18e70e741fa4ca15ae08b98ac927e595aeaf1c8b394297b5d43"
     },
     {
       "path": "specifications/qa-scenarios.csv",

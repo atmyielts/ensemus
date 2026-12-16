@@ -340,6 +340,12 @@ export async function startKnowledgeOnboardingAction(_state: KnowledgeFormState,
     return `/o/${org}/onboarding/${row.onboardingId}`;
   });
 }
+const classesUpTo = (most: string) => {
+  const classes = ['public', 'internal', 'confidential'];
+  const at = classes.indexOf(most);
+  return at < 0 ? [most] : classes.slice(0, at + 1);
+};
+
 export async function reviewKnowledgeMcpAction(_state: KnowledgeFormState, form: FormData) {
   return run(form, async (tenant, org) => {
     const connectionId = identifier(form, 'connectionId'),
@@ -358,7 +364,8 @@ export async function reviewKnowledgeMcpAction(_state: KnowledgeFormState, form:
         : {
             decision: 'approve',
             side_effect_level: text(form, 'sideEffectLevel'),
-            allowed_classes: form.getAll('allowedClasses'),
+            // The page asks for the most sensitive class, and each one below it is included.
+            allowed_classes: classesUpTo(text(form, 'allowedClasses')),
           },
     );
     await reviewMcpTool(tenant.database, tenant.context, {

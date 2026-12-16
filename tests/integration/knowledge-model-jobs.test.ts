@@ -1498,7 +1498,7 @@ describe('bounded Knowledge model jobs and principal-bound result receipts (0216
         ceiling: { inputTokens: 31, outputTokens: 0 },
         policyVersion: 'generated-test-policy',
       }),
-    ).rejects.toThrow('BUDGET_EXHAUSTED');
+    ).rejects.toThrow('MODEL_NOT_ON_PLAN');
     const rows = await withTenantTx(app.db, tenant.owner, (tx) =>
       tx.select().from(modelCallAttempts).where(eq(modelCallAttempts.jobId, request.jobId)),
     );

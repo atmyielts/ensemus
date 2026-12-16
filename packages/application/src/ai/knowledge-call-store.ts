@@ -71,6 +71,7 @@ const fail = (
     | 'NO_APPROVED_MODEL'
     | 'EGRESS_DENIED'
     | 'BUDGET_EXHAUSTED'
+    | 'MODEL_NOT_ON_PLAN'
     | 'MODEL_UNAVAILABLE' = 'EGRESS_DENIED',
 ) => new ModelCallFailed(code);
 const rank = (value: string) => ['public', 'internal', 'confidential', 'restricted'].indexOf(value);
@@ -546,7 +547,7 @@ export function createKnowledgeCallStore(
         })
         .where(eq(agentRuns.id, facts.run.id));
     if (c.commercialMode === 'cloud' && c.billingOwner === 'ensemus') {
-      if (!options.cloudSpend) throw fail('BUDGET_EXHAUSTED');
+      if (!options.cloudSpend) throw fail('MODEL_NOT_ON_PLAN');
       await options.cloudSpend.settleInTx(tx, principal.context, {
         callId: c.id,
         costMicros: cost,
@@ -713,6 +714,16 @@ export function createKnowledgeCallStore(
             operationHash(qualificationOperation(input.purpose, current.qualification.dimension))
         )
           throw fail();
+        const [org] = await tx.select({ mode: organizations.commercialMode }).from(organizations);
+        if (!org) throw fail();
+        // Said before any budget is looked at. Nobody has set a price for a model Ensemus pays for, so a
+        // larger budget would not help, and saying one ran out would send somebody to raise it.
+        if (
+          org.mode === 'cloud' &&
+          current.profile.billingOwner === 'ensemus' &&
+          !options.cloudSpend
+        )
+          throw fail('MODEL_NOT_ON_PLAN');
         const amount = costMicros(input.ceiling, current.rateCard),
           tokens = input.ceiling.inputTokens + input.ceiling.outputTokens;
         if (facts.kind === 'job') {
@@ -775,8 +786,6 @@ export function createKnowledgeCallStore(
           )
             throw fail('BUDGET_EXHAUSTED');
         }
-        const [org] = await tx.select({ mode: organizations.commercialMode }).from(organizations);
-        if (!org) throw fail();
         const card = current.rateCard,
           callId = randomUUID();
         await halt.assertRunning(tx, principal.context, {
@@ -955,7 +964,7 @@ export function createKnowledgeCallStore(
             })
             .where(eq(agentRuns.id, facts.run.id));
         if (org.mode === 'cloud' && current.profile.billingOwner === 'ensemus') {
-          if (!options.cloudSpend) throw fail('BUDGET_EXHAUSTED');
+          if (!options.cloudSpend) throw fail('MODEL_NOT_ON_PLAN');
           await options.cloudSpend.reserveInTx(tx, principal.context, {
             callId,
             ceilingMicros: amount,

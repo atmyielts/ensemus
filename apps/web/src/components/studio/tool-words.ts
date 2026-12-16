@@ -1,5 +1,6 @@
 import type { ToolFacts } from '@ensemus/domain/agent-draft';
-import { studioToolName } from '@/lib/studio-present';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
+import { studioToolName } from '../../lib/studio-present';
 
 /** What a tool lets an assistant do, in a builder's words. The exact name stays in Technical details. */
 const TOOL_WORDS: Record<string, readonly [string, string]> = {
@@ -52,13 +53,36 @@ const SUITE_NAMES: Record<string, string> = {
 export function toolWords(tool: ToolFacts): readonly [string, string] {
   const known = TOOL_WORDS[tool.id];
   if (known) return known;
+  if (parseConnectedToolId(tool.id))
+    return tool.class === 'read_only'
+      ? [
+          `Can read with “${tool.label ?? 'a reviewed tool'}”`,
+          `It asks ${tool.serverName ?? 'the connected system'} for information, and what it asks is sent there.`,
+        ]
+      : [
+          `Can propose “${tool.label ?? 'a reviewed tool'}”`,
+          `It lines up a change in ${tool.serverName ?? 'the connected system'}.`,
+        ];
   const byClass = CLASS_WORDS[tool.class];
   return [SUITE_NAMES[tool.id] ?? byClass[0], byClass[1]];
 }
 
 /** The name of a saved tool, when only its identifier is known. Unknown ones keep the shared name. */
-export const toolName = (id: string) =>
-  TOOL_WORDS[id]?.[0] ?? SUITE_NAMES[id] ?? studioToolName(id);
+export const toolName = (id: string, names: Readonly<Record<string, string>> = {}) =>
+  TOOL_WORDS[id]?.[0] ??
+  SUITE_NAMES[id] ??
+  names[id] ??
+  (parseConnectedToolId(id)
+    ? 'A tool of a connected system that is not approved now'
+    : studioToolName(id));
+
+/** Names for the reviewed tools of connected systems, which only the current catalog knows. */
+export const connectedToolNames = (tools: readonly ToolFacts[]): Record<string, string> =>
+  Object.fromEntries(
+    tools
+      .filter((tool) => parseConnectedToolId(tool.id))
+      .map((tool) => [tool.id, `${toolWords(tool)[0]} in ${tool.serverName ?? 'another system'}`]),
+  );
 
 const GOOGLE = /^(gmail|drive|docs|sheets|calendar)\./,
   MICROSOFT = /^(outlook|onedrive|word|excel|teams)\./;
@@ -69,7 +93,10 @@ export function toolGroups(tools: readonly ToolFacts[]) {
     {
       key: 'everyday',
       title: null,
-      tools: tools.filter((tool) => !GOOGLE.test(tool.id) && !MICROSOFT.test(tool.id)),
+      tools: tools.filter(
+        (tool) =>
+          !GOOGLE.test(tool.id) && !MICROSOFT.test(tool.id) && !parseConnectedToolId(tool.id),
+      ),
     },
     {
       key: 'google',
@@ -80,6 +107,11 @@ export function toolGroups(tools: readonly ToolFacts[]) {
       key: 'microsoft',
       title: 'In Microsoft 365',
       tools: tools.filter((tool) => MICROSOFT.test(tool.id)),
+    },
+    {
+      key: 'connected',
+      title: 'In other connected systems',
+      tools: tools.filter((tool) => parseConnectedToolId(tool.id)),
     },
   ].filter((group) => group.tools.length > 0);
 }

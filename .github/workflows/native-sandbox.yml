@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          image=$(awk '$1 == "FROM" && $2 ~ /^node:24-slim@sha256:[a-f0-9]+$/ { print $2; exit }' infrastructure/containers/Dockerfile.worker)
+          image=$(awk '$1 == "FROM" && $2 ~ /^node:24-[a-z]*-?slim@sha256:[a-f0-9]+$/ { print $2; exit }' infrastructure/containers/Dockerfile.worker)
           test -n "$image"
           # runc enters a mapped user namespace before traversing this path.
           rootfs=$(sudo --non-interactive mktemp -d /tmp/ensemus-native-rootfs.XXXXXX)

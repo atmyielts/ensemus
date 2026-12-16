@@ -11,6 +11,7 @@ import {
   BackLink,
   formatDateTime,
 } from '@/components/ui';
+import { knowledgeRefusalWords } from '@/lib/knowledge-refusal';
 import { requireTenant } from '@/server/tenant';
 import { knowledgeOrNotFound as orNotFound } from '@/server/knowledge-page';
 export const metadata = { title: 'Knowledge answer | Ensemus' };
@@ -68,11 +69,12 @@ export default async function AnswerPage({
             </>
           ) : (
             <p className="notice">
-              {answer.state === 'no_evidence'
-                ? 'No passage in your documents answers this. Try asking more specifically, or add a document that covers it.'
-                : answer.state === 'refused'
-                  ? 'This question could not be answered with your current access and the AI models your company allows at its level of privacy.'
-                  : 'The answer could not be finished. Check that the documents are still available, then ask again.'}
+              {knowledgeRefusalWords(answer.refusalCode) ??
+                (answer.state === 'no_evidence'
+                  ? 'No passage in your documents answers this. Try asking more specifically, or add a document that covers it.'
+                  : answer.state === 'refused'
+                    ? 'This question could not be answered with your current access and the AI models your company allows at its level of privacy.'
+                    : 'The answer could not be finished. Check that the documents are still available, then ask again.')}
             </p>
           )}
         </div>

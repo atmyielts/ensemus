@@ -8,6 +8,7 @@ import {
   needsReviewInterlock,
 } from '@ensemus/application/ai-model-profiles';
 import { loadModelEgressSettings } from '@ensemus/config';
+import { hasModelRoute, loadModelRoutes } from '@ensemus/config/model-routes';
 import { listModelQualifications } from '@ensemus/application/knowledge/model-jobs';
 import type { ProviderKind } from '@ensemus/domain/ai';
 import { can } from '@ensemus/domain/policy';
@@ -26,6 +27,7 @@ import {
 import { microsToUsd, PROVIDER_LABEL, RETENTION_LABEL, STATUS_LOOK } from '../model-form';
 import { ProfileFields } from '../profile-fields';
 import { QualificationPanel } from '../qualification-panel';
+import { whatIsMissing } from '../readiness';
 
 export const metadata = { title: 'Model | Ensemus' };
 
@@ -65,9 +67,17 @@ export default async function ModelProfilePage({
 
   const kind = profile.provider_kind as ProviderKind;
   // Only whether it is set reaches the page. The operator's reference stays on the server.
-  const keysAllowed =
-    !needsReviewInterlock(kind) || Boolean(loadModelEgressSettings().credentialsReviewed);
+  const { credentialsReviewed, privateEndpoints } = loadModelEgressSettings();
+  const keysAllowed = !needsReviewInterlock(kind) || Boolean(credentialsReviewed);
   const needsKey = kind !== 'local_openai_compatible';
+  const missing = whatIsMissing(profile, {
+    keysAllowed,
+    // A model at an address this site listed as its own is reached directly, and needs no route.
+    hasRoute:
+      privateEndpoints.includes(new URL(profile.endpoint_url).origin) ||
+      hasModelRoute(loadModelRoutes(), profile.endpoint_url),
+    hasPrice: rateCard !== null,
+  });
   const look = STATUS_LOOK[profile.status] ?? { label: profile.status, tone: '' };
   const identity = (
     <>
@@ -116,6 +126,16 @@ export default async function ModelProfilePage({
               )}
             </dl>
             <p className="muted gap-above">{NEXT_STEP[profile.status]}</p>
+            {missing.length > 0 && (
+              <div className="notice gap-above">
+                <p>An assistant cannot use this model until these are sorted out:</p>
+                <ul>
+                  {missing.map((part) => (
+                    <li key={part.text}>{part.text}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {canActivate && (
               <form className="inline-form gap-above" action={requestProbeAction}>
                 {identity}
@@ -153,6 +173,7 @@ export default async function ModelProfilePage({
               (keysAllowed ? (
                 <form className="fields gap-above" action={attachKeyAction}>
                   {identity}
+                  <input type="hidden" name="providerKind" value={kind} />
                   <Label>
                     {profile.has_credential ? 'New key' : 'Key'}
                     <Input
@@ -174,8 +195,9 @@ export default async function ModelProfilePage({
                 </form>
               ) : (
                 <p className="notice warn gap-above" role="status">
-                  Keys for this kind of model are not turned on for your company yet. Whoever set up
-                  Ensemus for your company turns them on after their security review.
+                  You cannot save a key for this model yet. The person who set up Ensemus for your
+                  company decides when keys for models outside it may be kept here, and turns that
+                  on. Nothing on this page can. Once they have, come back and add the key.
                 </p>
               ))}
           </section>

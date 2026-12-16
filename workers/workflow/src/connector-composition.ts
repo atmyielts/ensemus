@@ -2,6 +2,7 @@
 // suite connectors' dependencies. Shared by connector-worker.ts and the operator's live suite check, so the
 // check runs over exactly what the worker runs over. It reads configuration and mounted secrets only.
 import { readSecret } from '@ensemus/config';
+import { loadMcpServerRoute } from '@ensemus/config/business';
 import type { ProviderHttpClient, ProviderRoute } from '@ensemus/connectors/knowledge';
 import { createGatewayNetwork } from '@ensemus/connectors/runtime';
 import {
@@ -37,6 +38,8 @@ export function providerRoutes() {
     const address = process.env[variable];
     if (address) routes[route as ProviderRoute] = createGatewayNetwork(address);
   }
+  const server = loadMcpServerRoute();
+  if (server) routes.mcp_server = createGatewayNetwork(server.address);
   return routes;
 }
 

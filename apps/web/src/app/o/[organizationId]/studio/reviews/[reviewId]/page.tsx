@@ -3,7 +3,11 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { randomUUID } from 'node:crypto';
 import { AppError, listDirectory } from '@ensemus/application';
-import { getPublishReview, getPublishReviewSnapshot } from '@ensemus/application/publish-reviews';
+import {
+  getAgentEvaluation,
+  getPublishReview,
+  getPublishReviewSnapshot,
+} from '@ensemus/application/publish-reviews';
 import { getAgentDraft, getAgentDraftChoices } from '@ensemus/application/agent-drafts';
 import { getProcessDraft } from '@ensemus/application/process-specs';
 import { canProduct } from '@ensemus/domain/product-policy';
@@ -11,7 +15,11 @@ import Link from 'next/link';
 import { BackLink, ErrorNotice, PageHead, StatusBadge, formatDateTime } from '@/components/ui';
 import { SubmitButton } from '@/components/submit-button';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
+import { AssistantChecks } from '@/components/studio/assistant-checks';
 import { SpecSummary } from '@/components/studio/spec-summary';
+import { connectedToolNames } from '@/components/studio/tool-words';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
+import { summariseChecks } from '@/lib/assistant-checks';
 import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
 import {
@@ -84,7 +92,17 @@ export default async function PublishReviewPage({
   const canCancel =
     (review.status === 'pending' || review.status === 'approved') &&
     canProduct(context.role, 'studio.author');
+  const isAssistant = review.subjectKind === 'agent_draft';
+  const checks = isAssistant
+    ? await studioRead(getAgentEvaluation(database, context, review.id))
+    : null;
+  const checked = summariseChecks(checks).usable;
   const sourceNames: Record<string, string> = {};
+  const toolNames =
+    snapshot.kind === 'agent_draft' &&
+    snapshot.spec.tools.allow.some((id) => parseConnectedToolId(id))
+      ? connectedToolNames(await studioRead(webProductPorts().toolCatalog.list(context)))
+      : {};
   if (snapshot.kind === 'agent_draft') {
     const ids = snapshot.spec.context.allowed_scopes.flatMap((scope) => {
       const match = /^knowledge\.([0-9a-f-]{36})\.read$/i.exec(scope);
@@ -151,7 +169,7 @@ export default async function PublishReviewPage({
                 draft do not change it.
               </p>
               <div className="gap-above">
-                <SpecSummary snapshot={snapshot} sourceNames={sourceNames} />
+                <SpecSummary snapshot={snapshot} sourceNames={sourceNames} toolNames={toolNames} />
               </div>
               {review.riskSummary.length > 0 && (
                 <>
@@ -171,6 +189,19 @@ export default async function PublishReviewPage({
               </p>
             </section>
           </Card>
+
+          {isAssistant &&
+            (review.status === 'pending' || review.status === 'approved' || checks) && (
+              <AssistantChecks
+                organizationId={organizationId}
+                reviewId={review.id}
+                checks={checks}
+                mayRun={canProduct(context.role, 'studio.publish')}
+                open={
+                  (review.status === 'pending' || review.status === 'approved') && currentMatches
+                }
+              />
+            )}
 
           {review.decisionReason && (
             <Card asChild>
@@ -268,29 +299,36 @@ export default async function PublishReviewPage({
                   Publishing makes this approved version available to your team. It does not start
                   anything or act outside Ensemus.
                 </p>
+                {canPublish && isAssistant && !checked && (
+                  <p className="notice gap-above">
+                    It needs to pass its checks first. Run them <a href="#checks">above</a>, then
+                    come back here.
+                  </p>
+                )}
                 {canPublish ? (
                   <form action={publishStudioReviewAction} className="fields gap-above">
                     <input type="hidden" name="organizationId" value={organizationId} />
                     <input type="hidden" name="reviewId" value={review.id} />
                     <input type="hidden" name="version" value={review.version} />
                     <input type="hidden" name="requestKey" value={randomUUID()} />
-                    {review.subjectKind === 'agent_draft' && (
-                      <Label>
-                        Signed evaluation report
-                        <small>
-                          Paste the signed report from your configured evaluator for this exact
-                          revision and current policy. The rehearsal above does not replace a model
-                          evaluation. Maximum 256 KiB.
-                        </small>
-                        <Textarea
-                          name="evaluationReport"
-                          required
-                          rows={8}
-                          maxLength={256 * 1024}
-                          spellCheck={false}
-                          autoComplete="off"
-                        />
-                      </Label>
+                    {isAssistant && (
+                      <details>
+                        <summary>Use a report from your own evaluator instead</summary>
+                        <Label className="gap-above-small">
+                          Signed evaluation report
+                          <small>
+                            Only for a company that runs its own evaluator. Paste its signed report
+                            for this exact version. Leave this empty to use the checks above.
+                          </small>
+                          <Textarea
+                            name="evaluationReport"
+                            rows={8}
+                            maxLength={256 * 1024}
+                            spellCheck={false}
+                            autoComplete="off"
+                          />
+                        </Label>
+                      </details>
                     )}
                     <Label className="check">
                       <input type="checkbox" required />

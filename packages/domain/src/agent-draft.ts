@@ -37,6 +37,9 @@ export type ToolFacts = {
   version: string;
   class: 'read_only' | 'draft_only' | 'external_write' | 'delegation';
   requiresApproval: boolean;
+  /** For a reviewed tool on a connected server: its name there, and the connection's. Words for a person. */
+  label?: string;
+  serverName?: string;
 };
 
 export type DraftIssue = {

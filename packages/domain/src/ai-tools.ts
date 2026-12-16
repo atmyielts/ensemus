@@ -5,6 +5,7 @@
 // which scopes on each, whose connection, what the source's own ACL must grant, and how a change is
 // reconciled. The gateway decides from that rule alone, so a new suite tool is a new entry here and in
 // the contracts, and never a new branch in the gateway.
+import { CONNECTED_TOOL_RULE, parseConnectedToolId } from './connected-tools';
 import { EMAIL_SEND_CONNECTION, SUITE_CONNECTION_RULES, type ConnectionRule } from './suite-tools';
 
 export type {
@@ -95,9 +96,29 @@ export type ToolId = (typeof TOOL_MANIFESTS)[number]['id'];
 
 export const TOOL_IDS: readonly ToolId[] = TOOL_MANIFESTS.map((tool) => tool.id);
 
+/**
+ * What a tool is, by its exact name. A reviewed tool on a connected server is not in the list above: its name
+ * says only what kind it is, so this answers for its rules and never for whether it exists. The gateway reads
+ * the review itself, in the transaction that acts on it.
+ */
 export function toolManifest(id: string): ToolManifest | undefined {
-  return (TOOL_MANIFESTS as readonly ToolManifest[]).find((tool) => tool.id === id);
+  const listed = (TOOL_MANIFESTS as readonly ToolManifest[]).find((tool) => tool.id === id);
+  if (listed) return listed;
+  const connected = parseConnectedToolId(id);
+  if (!connected) return undefined;
+  const changes = connected.kind === 'change';
+  return {
+    id,
+    version: '1',
+    class: changes ? 'external_write' : 'read_only',
+    requiresApproval: changes,
+    connection: CONNECTED_TOOL_RULE,
+  };
 }
+
+/** The rules of the tools a definition names. One that has none is left out, and counts as unknown. */
+export const manifestsOf = (ids: readonly string[]): readonly ToolManifest[] =>
+  ids.flatMap((id) => toolManifest(id) ?? []);
 
 /** A tool that changes something through a connection, and so becomes an ADR-027 intent. */
 export const isActionTool = (manifest: ToolManifest | undefined): manifest is ToolManifest =>

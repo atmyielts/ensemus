@@ -11,6 +11,7 @@ import { type AppDatabase, type TenantContext, type Tx } from '@ensemus/database
 import { processDrafts, processSpecs, publishReviews } from '@ensemus/database/product';
 import type { ToolFacts } from '@ensemus/domain/agent-draft';
 import { canonicalJson } from '@ensemus/domain/approval';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import {
   compileProcessGraph,
   verifyProcessSpec,
@@ -160,8 +161,14 @@ export async function loadProcessCatalog(
   }
   return {
     tools:
-      tools?.filter((tool) => tool.class === 'external_write' && !tool.id.startsWith('secrets.')) ??
-      null,
+      // A connected server's tool takes arguments only its server can explain, so a workflow step, which a
+      // person fills in from a form, does not offer one. An assistant does.
+      tools?.filter(
+        (tool) =>
+          tool.class === 'external_write' &&
+          !tool.id.startsWith('secrets.') &&
+          !parseConnectedToolId(tool.id),
+      ) ?? null,
     agents: versions ? [...newest.values()] : null,
   };
 }

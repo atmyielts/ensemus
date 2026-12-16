@@ -25,6 +25,8 @@ function fixture(
     freshDenied?: boolean;
     profileChanged?: boolean;
     keyDenied?: boolean;
+    planDenied?: boolean;
+    billingOwner?: 'customer' | 'ensemus';
     checkResidency?: ResidencyGate['check'];
     canary?: string;
     denyRestricted?: boolean;
@@ -52,7 +54,7 @@ function fixture(
       version: options.profileChanged ? 2 : 1,
       providerKind: 'local_openai_compatible',
       endpointUrl: endpoint,
-      billingOwner: 'customer',
+      billingOwner: options.billingOwner ?? 'customer',
       secretRef: options.keyDenied ? 'generated-key' : null,
       destination: 'customer_private_inference',
       retentionBasis: 'self_hosted',
@@ -140,7 +142,10 @@ function fixture(
     },
     store,
     entitlements: {
-      check: async () => ({ ok: true, billable: false, commercialMode: 'sovereign' }),
+      check: async () =>
+        options.planDenied
+          ? { ok: false, code: 'ENTITLEMENT_DENIED' }
+          : { ok: true, billable: false, commercialMode: 'sovereign' },
     },
     credentials: {
       withKey: async (_ref, use) => {
@@ -224,6 +229,31 @@ function fixture(
   };
 }
 describe('genuine Knowledge model gateway controls', () => {
+  it.each([
+    ['ensemus', 'MODEL_NOT_ON_PLAN'],
+    ['customer', 'EGRESS_DENIED'],
+  ] as const)(
+    'says plainly when the plan does not sell a model %s pays for, and sends nothing',
+    async (billingOwner, code) => {
+      const f = fixture({ planDenied: true, billingOwner });
+      const route = await f.model.route({
+        organizationId: f.context.organizationId,
+        purpose: 'embed',
+        classification: 'internal',
+      });
+      if (route.decision !== 'allow') throw new Error('TEST_ROUTE_REFUSED');
+      await expect(
+        f.model.embed(
+          f.context.organizationId,
+          route.route,
+          ['generated passage'],
+          new AbortController().signal,
+          f.metadata,
+        ),
+      ).rejects.toMatchObject({ code });
+      expect(f.counts()).toMatchObject({ prepared: 0, dispatched: 0, embeds: 0, lent: 0 });
+    },
+  );
   it.each([false, true])(
     'fences an unknown embedding location before provider dispatch (after preparation: %s)',
     async (afterPreparation) => {

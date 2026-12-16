@@ -5,6 +5,7 @@ import { createPrivateKey, createPublicKey, generateKeyPairSync, randomBytes } f
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { evaluationKeyFiles } from './evaluation-key.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const dir = join(root, '.local', 'secrets');
@@ -108,6 +109,13 @@ if (!existsSync(join(dir, 'sealing_private_key.pem'))) {
   });
   writeFileSync(join(dir, 'sealing_private_key.pem'), privateKey, { mode: 0o644 });
   writeFileSync(join(dir, 'sealing_public_key.pem'), publicKey, { mode: 0o644 });
+}
+
+// The pair the agent worker signs an assistant's checks with. Written together, so neither half is ever
+// without the other.
+if (!existsSync(join(dir, 'evaluation_signing_key.pem'))) {
+  for (const [name, value] of Object.entries(evaluationKeyFiles()))
+    writeFileSync(join(dir, name), value, { mode: 0o644 });
 }
 
 // A license trust root for the test stack (ADR-030 D3), and the generated key it trusts. compose.test.yaml

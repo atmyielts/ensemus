@@ -16933,6 +16933,224 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "mcp-tools",
+    "title": "External tools through MCP",
+    "section": "connections",
+    "modes": [
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Another system can offer its own tools through the Model Context Protocol, or MCP. An assistant can use one of them, but only after an administrator has reviewed that exact tool."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Connect the system"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Whoever runs Ensemus for your company chooses which system this is. If "
+          },
+          {
+            "t": "strong",
+            "v": "Tools from another system (MCP)"
+          },
+          {
+            "t": "text",
+            "v": " is not among the kinds under "
+          },
+          {
+            "t": "strong",
+            "v": "Connections"
+          },
+          {
+            "t": "text",
+            "v": ", ask them to set it up. Then an administrator adds a connection of that kind. Ensemus sends the system no password or key, so one that needs either cannot be used yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Ensemus asks the system for its tools every 15 minutes."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Review each tool"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On "
+          },
+          {
+            "t": "strong",
+            "v": "Connections"
+          },
+          {
+            "t": "text",
+            "v": ", open "
+          },
+          {
+            "t": "strong",
+            "v": "Review its tools"
+          },
+          {
+            "t": "text",
+            "v": ". Every tool waits there until you decide. Its name and description come from the other system and are not trusted, so choose for yourself:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "what it may do: read information only, or change something"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "the most sensitive information an assistant may have seen when it uses the tool. Restricted information never goes."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If the other system changes a tool in any way, its approval ends at once and it waits for a new review."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Give it to an assistant"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "In "
+          },
+          {
+            "t": "strong",
+            "v": "Automation Studio"
+          },
+          {
+            "t": "text",
+            "v": ", the approved tools are under "
+          },
+          {
+            "t": "strong",
+            "v": "In other connected systems"
+          },
+          {
+            "t": "text",
+            "v": ". Tick the ones the assistant needs. A tool that changes something always makes the assistant's review need a second person."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When the assistant runs:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "A tool that reads is used straight away. The answer is treated as information, never as an instruction, and a very large one is refused."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A tool that changes something waits for a person, who sees the system, the tool and everything that would be sent. Approving covers exactly that. If the tool changes before it is used, nothing is sent."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If the other system does not clearly say that a change worked, Ensemus records it as unknown, never tries it again by itself, and asks a person to look. See "
+          },
+          {
+            "t": "link",
+            "v": "sent, failed and unknown",
+            "href": "sent-failed-unknown"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "search",
     "title": "Searching your company",
     "section": "knowledge",
@@ -18760,15 +18978,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "For an assistant, "
+            "v": "For an assistant, press "
           },
           {
             "t": "strong",
-            "v": "Signed evaluation report"
+            "v": "Run the checks"
           },
           {
             "t": "text",
-            "v": " is also required. Paste the independently signed report from the evaluator your installation trusts, for this exact specification and current policy. The report must be recent and pass the required evaluation suite. A report changed after signing, from an untrusted evaluator or for another revision is refused. A scripted-model report can publish only a sandbox agent; a rehearsal is not a substitute."
+            "v": " first. It does a few small pieces of made-up work on the model it would really use. Its tools do nothing, and none of your company's information is used, but you pay your model provider for the calls. The page follows the checks and then says what passed, what did not, what it cost and how long the model took. If something did not pass, it says what usually helps. A rehearsal is not a substitute, because no model takes part in one."
           }
         ]
       },
@@ -18777,7 +18995,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The report must fit within the size shown beside the field. Studio does not hold an evaluator's private signing key and cannot create a report for you. If no evaluator is configured, ask the person operating your installation to arrange an evaluation before publishing."
+            "v": "The result counts for this exact version for a week. Run the checks again if the draft, your company's policy or the model changes. Checks that a practice model answered never count. A company with its own evaluator can open "
+          },
+          {
+            "t": "strong",
+            "v": "Use a report from your own evaluator instead"
+          },
+          {
+            "t": "text",
+            "v": " and paste its signed report."
           }
         ]
       },
@@ -18803,7 +19029,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "A workflow review needs its own rehearsal, review and security check, but no assistant evaluation report."
+            "v": "A workflow review needs its own rehearsal, review and security check, but no model checks."
           }
         ]
       }

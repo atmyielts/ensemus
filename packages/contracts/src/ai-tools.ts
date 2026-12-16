@@ -44,6 +44,36 @@ export const agentDelegateArgsSchema = z.strictObject({
   max_cost_micros: z.int().min(0).max(Number.MAX_SAFE_INTEGER),
 });
 
+/**
+ * The shape of a reviewed tool's ID, and the most its arguments may hold. The same as @ensemus/domain's
+ * connected-tools, which this package cannot import. A test holds the two equal.
+ */
+export const isConnectedToolId = (toolId: string) =>
+  /^mcp\.(?:read|change)\.t_[0-9a-f]{32}$/.test(toolId);
+export const CONNECTED_ARGUMENT_BYTES = 65_536;
+
+const utf8Length = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).length;
+
+/**
+ * A reviewed tool on a connected server. The server says what its arguments mean, so this holds only their
+ * shape and size, and the server's own schema was part of what the administrator reviewed.
+ */
+export const connectedToolArgsSchema = z.strictObject({
+  arguments: z
+    .record(z.string(), z.json())
+    .refine((value) => utf8Length(value) <= CONNECTED_ARGUMENT_BYTES),
+});
+
+/**
+ * What an intent freezes for one that changes something: exactly the arguments, and which definition of which
+ * tool they were for. The approval binds all of it, so a tool redefined after a person agreed is not called.
+ */
+export const connectedToolPayloadSchema = connectedToolArgsSchema.extend({
+  tool_name: z.string().min(1).max(128),
+  definition_sha256: z.string().regex(/^[0-9a-f]{64}$/),
+});
+export type ConnectedToolPayload = z.infer<typeof connectedToolPayloadSchema>;
+
 export const TOOL_ARGS_SCHEMAS = {
   'work.read': workReadArgsSchema,
   'artifact.read_text': artifactReadTextArgsSchema,
@@ -53,6 +83,14 @@ export const TOOL_ARGS_SCHEMAS = {
   ...SUITE_TOOL_ARGS_SCHEMAS,
 } as const;
 
+/** The schema a tool's arguments have to meet, or nothing for a name that is no tool. */
+export function toolArgsSchema(toolId: string): z.ZodType | undefined {
+  if (isConnectedToolId(toolId)) return connectedToolArgsSchema;
+  return Object.hasOwn(TOOL_ARGS_SCHEMAS, toolId)
+    ? TOOL_ARGS_SCHEMAS[toolId as keyof typeof TOOL_ARGS_SCHEMAS]
+    : undefined;
+}
+
 /**
  * What an intent freezes from a change's arguments: `email.send`'s `email`, as M3 always has, and for a
  * suite tool everything but `connection_id`, which becomes the intent's own connection. Null for a tool
@@ -61,6 +99,7 @@ export const TOOL_ARGS_SCHEMAS = {
 export function actionPayloadOf(toolId: string, args: unknown): unknown {
   if (typeof args !== 'object' || args === null) return null;
   if (toolId === 'email.send') return (args as { email?: unknown }).email ?? null;
+  if (isConnectedToolId(toolId)) return { arguments: (args as { arguments?: unknown }).arguments };
   if (!(toolId in SUITE_TOOL_ARGS_SCHEMAS)) return null;
   const { connection_id: _connection, ...payload } = args as Record<string, unknown>;
   return payload;

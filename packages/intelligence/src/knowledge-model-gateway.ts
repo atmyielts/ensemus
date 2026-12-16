@@ -163,10 +163,15 @@ export function createKnowledgeModelGateway(deps: KnowledgeModelGatewayDeps) {
         throw denied();
       if (signal.aborted) throw unavailable();
       const entitlement = await deps.entitlements.check(context, 'model.call');
-      if (!entitlement.ok) throw denied();
       const candidate = (await deps.store.candidates(principal, operation.purpose)).find((value) =>
         matches(value, route, operation.purpose),
       );
+      // The plan says no either way. Where Ensemus would pay for the model, say that, and not that
+      // something was wrong with the information.
+      if (!entitlement.ok)
+        throw candidate?.profile.billingOwner === 'ensemus'
+          ? new ModelCallFailed('MODEL_NOT_ON_PLAN')
+          : denied();
       if (!candidate) throw new ModelCallFailed('NO_APPROVED_MODEL');
       const profile = candidate.profile;
       // A kind with no protocol for this purpose is refused before anything is reserved or opened.

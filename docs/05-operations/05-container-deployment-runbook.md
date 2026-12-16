@@ -106,21 +106,73 @@ When you set it:
 
 `node infrastructure/scripts/check-proxy.mjs` runs the deployed `Caddyfile` in containers with no network and proves what this proxy does with both settings and with a forged address, whether or not the connection is listed. It cannot prove what your own proxy does. It runs in CI.
 
+## Hosted model providers
+
+**Off by default, and no install needs it.** `agent-worker` holds model keys and sits on the `agents` network alone, which is internal, so it has no route out. A model on your own network needs only `ENSEMUS_PRIVATE_MODEL_ENDPOINTS`. For a provider on the internet, add `infrastructure/compose/compose.models.yaml` and start that provider's own gateway. Each gateway forwards bytes to one target and nothing else. It holds no secret and reaches no database, and TLS runs through it with the certificate checked against the provider's own name, so it sees only ciphertext.
+
+```bash
+ENSEMUS_EGRESS_OPENAI_TARGET=api.openai.com:443 \
+docker compose -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.models.yaml \
+  --profile model-openai up -d
+```
+
+| Provider | Profile | Target setting | Target |
+|---|---|---|---|
+| OpenAI | `model-openai` | `ENSEMUS_EGRESS_OPENAI_TARGET` | `api.openai.com:443`, or a site relay to it |
+| Anthropic | `model-anthropic` | `ENSEMUS_EGRESS_ANTHROPIC_TARGET` | `api.anthropic.com:443`, or a site relay to it |
+| Google Gemini | `model-gemini` | `ENSEMUS_EGRESS_GEMINI_TARGET` | `generativelanguage.googleapis.com:443`, or a site relay to it |
+| Azure OpenAI | `model-azure-openai` | `ENSEMUS_EGRESS_AZURE_OPENAI_TARGET` | Your own resource's host and 443. The route carries that host alone |
+| Amazon Bedrock | `model-bedrock` | `ENSEMUS_EGRESS_BEDROCK_TARGET` | One region's runtime host and 443. The same rule |
+| Cohere, Voyage | `model-cohere`, `model-voyage` | `ENSEMUS_EGRESS_COHERE_TARGET`, `ENSEMUS_EGRESS_VOYAGE_TARGET` | `api.cohere.com:443` and `api.voyageai.com:443`, or a site relay to each. These rank search results only |
+| One OpenAI-compatible service | `model-openai-compatible` | `ENSEMUS_EGRESS_OPENAI_COMPATIBLE_TARGET` | Its public host and 443. The same rule as Azure |
+
+Keep both files and the profile on every Compose command. `web` and `agent-worker` read the same target settings, the same `ENSEMUS_PRIVATE_MODEL_ENDPOINTS` and the same `ENSEMUS_MODEL_CREDENTIALS_REVIEWED`, all from `compose.yaml`, so the Models page says what the worker will do. Set them in the one environment file both read and recreate both services after a change. `tests/unit/model-settings-agree.test.ts` fails if a Compose file lets them differ.
+
+**A model server of your own, including one on a laptop.** Start the `model-local` profile. `agent-worker` then reaches the one target you name as `http://model.internal:2525`, and no key or review reference is needed. With Ollama running on the machine that runs Docker:
+
+```bash
+ENSEMUS_LOCAL_MODEL_TARGET=host.docker.internal:11434 \
+ENSEMUS_PRIVATE_MODEL_ENDPOINTS=http://model.internal:2525 \
+docker compose -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.models.yaml \
+  --profile model-local up -d
+```
+
+On the Models page, choose **A model on your own network** and give the address `http://model.internal:2525/v1`. On Linux the model server also has to listen on Docker's bridge address, and not on the loopback address alone. Use a model that runs on that machine: a server that forwards to a hosted model sends your company's work out of it, and Ensemus cannot see that. **This route has not been run against a real model server yet.**
+
+**The test stack's fake model is not a model.** Its checks say a practice model answered, and publishing refuses them in every configuration. To publish while testing, use a provider with your own key, or a model server of your own as above.
+
+`ENSEMUS_MODEL_CREDENTIALS_REVIEWED` is a separate decision and is empty by default. Until it holds a review reference, no key for a model outside your network can be stored or opened, whatever route exists. Set it only after the outside review in ADR-028 FD-21.
+
 ## Publishing agents: signed evaluation reports
 
-An agent version publishes only with an evaluation report that an evaluator signed (AGENT-16). The evaluator, which is CI's harness today and the agent worker later, holds an Ed25519 private key. `web` holds only public keys, so it can check a report and never make one. With no public key set, no report is accepted and nothing can be published.
+An agent version publishes only with an evaluation report that an evaluator signed (AGENT-16). The evaluator is `agent-worker`, which runs the checks a person asks for on the review page, or CI's harness. Each holds an Ed25519 private key of its own. `web` holds only public keys, so it can check a report and never make one.
+
+`generate-install-secrets.mjs` makes the worker's pair: `evaluation_signing_key.pem`, mounted into `agent-worker` alone, and `evaluation_public_key`, mounted into `web`.
+
+**Upgrading an installation made before this release.** It has neither file. Run the secret check first, as at installation, and it names the command that fixes it:
+
+```bash
+docker compose -f infrastructure/compose/compose.yaml config --format json \
+  | node infrastructure/scripts/check-compose-secrets.mjs
+node infrastructure/scripts/generate-install-secrets.mjs --add-evaluation-key
+```
+
+The command adds this pair and changes nothing else. A site that keeps its secrets elsewhere sets `ENSEMUS_SECRETS_DIR` for it. Without the check, `docker compose up` stops on a message of Docker's own that names the missing file and not the command. To replace the pair, delete both files, run the command again and recreate `web` and `agent-worker`. Reports signed with the old key are refused from then on, so run the checks again for anything not yet published.
 
 | Setting | Read by | What it does |
 |---|---|---|
 | `ENSEMUS_EVALUATION_PUBLIC_KEYS`, or `ENSEMUS_EVALUATION_PUBLIC_KEYS_FILE` | `web` | The evaluators this deployment trusts, as `key-id:<public key>` separated by commas or lines. The public key is the 32-byte Ed25519 key in base64url (a JWK's `x`). A file wins over the variable. A value that cannot be read stops publishing with an error, and never means "trust anything" |
 | `ENSEMUS_EVALUATION_REPORT_MAX_AGE_HOURS` | `web` | How old a report may be. 168 (a week) when unset, at most 8784. A change of policy already voids a report. This also bounds how long a retired key's reports still count |
-| `ENSEMUS_EVALUATION_SIGNING_KEY_ID`, `ENSEMUS_EVALUATION_SIGNING_KEY_FILE` | CI, and later `agent-worker` | The signer's key id and its PKCS#8 PEM private key, as a mounted file. Never give either to `web` |
+| `ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE` | `web` | The public half of this installation's own pair. Trusted beside any evaluator listed above, and set by `compose.yaml` |
+| `ENSEMUS_EVALUATION_SIGNING_KEY_ID`, `ENSEMUS_EVALUATION_SIGNING_KEY_FILE` | `agent-worker`, and CI for its own key | The signer's key id and its PKCS#8 PEM private key, as a mounted file. Never give either to `web` |
+
+**What a check does.** A person who may publish presses **Run the checks** on a review. `agent-worker` runs the exact reviewed definition on the model it would use, on made-up work with tools that do nothing, through the same gateway, data rules, residency rules and kill switch as a run. It spends at most the assistant's own limit for one run, out of the organization's budget for the month, for at most 10 minutes of model time. The worker signs the result, stores it where only its own database role can write, and it counts for 7 days or until the definition, policy or model changes. A worker that restarts half-way closes the check and never repeats a paid call. The cost is on the report and comes off the budget. It is not in the usage ledger, which is a record of runs.
 
 **Rotating a key.** Add the new key to `ENSEMUS_EVALUATION_PUBLIC_KEYS` beside the old one, switch the signer to it, and remove the old key once its last reports are older than the maximum age. Removing a key refuses every report it signed, at once.
 
 **Scripted reports.** A report from a scripted model proves the gates and not a model. It can publish only an agent whose spec says `sandbox: true`, and publish lint holds a sandbox agent to tools that read or draft inside Ensemus, with no delegation. Refusals are `AGENT_EVALUATION_UNVERIFIED` (unsigned, unknown key, changed or inconsistent), `AGENT_EVALUATION_STALE`, `AGENT_EVALUATION_SCRIPTED` and `AGENT_EVALUATION_REQUIRED` (not passing, or bound to another spec, suite or policy).
 
-The test stack generates its own evaluator key with `pnpm stack:secrets` and mounts only the public half into `web`.
+The test stack generates both pairs with `pnpm stack:secrets`. It names its fake model in `ENSEMUS_SCRIPTED_MODEL_ENDPOINTS`, which only `agent-worker` reads and which can only make publishing stricter.
 
 ## Outbox and stuck work
 

@@ -57,6 +57,8 @@ services:
     extra_hosts: ['fake-model:${ENSEMUS_NETWORK_PREFIX:-172.30}.7.20']
     environment:
       ENSEMUS_PRIVATE_MODEL_ENDPOINTS: http://fake-model:8000
+      # The fake model is a script. Checks it answers say so, and publishing refuses them for real use.
+      ENSEMUS_SCRIPTED_MODEL_ENDPOINTS: http://fake-model:8000
     depends_on:
       fake-model: { condition: service_healthy }
   fake-model:

@@ -8,7 +8,13 @@ const TOOLS: Record<string, string> = {
   'email.send': 'Propose an email',
   'agent.delegate': 'Ask another assistant',
 };
-export const studioToolName = (id: string) => TOOLS[id] ?? id;
+export const studioToolName = (id: string) =>
+  TOOLS[id] ??
+  (id.startsWith('mcp.read.')
+    ? 'Read from a connected system'
+    : id.startsWith('mcp.change.')
+      ? 'Propose a change in a connected system'
+      : id);
 export const studioRiskText = (risk: RiskFinding) =>
   ({
     WRITES_OUTSIDE: 'Can propose changes outside Ensemus.',

@@ -6,9 +6,12 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSaasConfig, readSecret } from '@ensemus/config';
+import { loadMcpServerRoute } from '@ensemus/config/business';
+import type { Connector } from '@ensemus/connectors';
 import { createEmailConnector } from '@ensemus/connectors/email';
 import { createGoogleWorkspaceConnector } from '@ensemus/connectors/google';
 import { createInboundConnector } from '@ensemus/connectors/inbound';
+import { createMcpConnector } from '@ensemus/connectors/mcp';
 import { createMicrosoft365Connector } from '@ensemus/connectors/microsoft';
 import { createProviderHttpClient } from '@ensemus/connectors/provider-http';
 import { createConnectorRegistry } from '@ensemus/connectors/runtime';
@@ -24,6 +27,7 @@ import { createConnectorSyncActivities } from '@ensemus/workflows/connector-sync
 import { CONNECTOR_TASK_QUEUE } from '@ensemus/workflows/constants';
 import { createExternalActionConnectorActivities } from '@ensemus/workflows/external-action-activities';
 import { createKnowledgeConnectorActivities } from '@ensemus/workflows/knowledge-connector-activities';
+import { createMcpActivities } from '@ensemus/workflows/mcp-activities';
 import { createOAuthExchangeActivities } from '@ensemus/workflows/oauth-exchange-activities';
 import { createPaymentConnectorActivities } from '@ensemus/workflows/payment-activities';
 import { createSuiteReadActivities } from '@ensemus/workflows/suite-read-activities';
@@ -78,7 +82,12 @@ async function main() {
   const sealingPublicKeyPem = createPublicKey(sealingKey)
     .export({ type: 'spki', format: 'pem' })
     .toString();
-  const http = createProviderHttpClient({ routes: providerRoutes() });
+  // The one tool server an operator gave a gateway (ADR-029 D11). None unless it is set, and refused in Cloud.
+  const toolServer = loadMcpServerRoute();
+  const http = createProviderHttpClient({
+    routes: providerRoutes(),
+    ...(toolServer ? { mcpTlsName: toolServer.tlsName } : {}),
+  });
   const platformClients = platformOAuthClients();
   // A bad explicit Message-ID domain stops the worker here. With none, suite mail is refused unsent,
   // and nothing else is affected.
@@ -106,6 +115,7 @@ async function main() {
       createMicrosoft365Connector(suiteDeps),
       ...checkout.connectors,
       ...businessConnectorsFrom(process.env, app.db),
+      ...(toolServer ? [createMcpConnector({ http }) as Connector] : []),
     ]),
     secrets,
     network: connectorNetwork(),
@@ -148,6 +158,8 @@ async function main() {
       }),
       ...createConnectorSyncActivities(deps),
       ...createKnowledgeConnectorActivities(deps),
+      // Asks each connected tool server what it offers. It is kept for an administrator to review.
+      ...createMcpActivities(deps),
       ...createOAuthExchangeActivities({
         database: app.db,
         secrets,

@@ -322,6 +322,8 @@ const agentCodeFromWeb = {
     '@ensemus/application/ai-model-admission',
     '@ensemus/application/ai-external-action-port',
     '@ensemus/application/ai-model-probe-store',
+    '@ensemus/application/ai-agent-evaluation-store',
+    '@ensemus/application/ai-evaluation-attestation',
     '@ensemus/application/ai-knowledge-call-store',
     '@ensemus/application/ai-knowledge-result-consumer',
     '@ensemus/application/ai-knowledge-model-jobs',
@@ -400,6 +402,8 @@ const agentWorkerFiles = [
   'packages/application/src/ai/delegation.ts',
   'packages/application/src/ai/context-source.ts',
   'packages/application/src/ai/model-probe-store.ts',
+  // The results of an assistant's checks, which only the agent role may write (0800).
+  'packages/application/src/ai/agent-evaluation-store.ts',
 ];
 
 const saasBoundarySelectors = [

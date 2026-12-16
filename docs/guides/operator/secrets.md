@@ -62,6 +62,8 @@ Anyone who can run Docker on this host can read every one of these files, from t
 | `temporal_codec_key` | Temporal workers and `dispatcher` | Encrypts what Temporal stores | 32 bytes, base64. Anything else stops the process |
 | `sealing_public_key.pem` | `web` | Seals credentials people submit | RSA 3072, SPKI PEM |
 | `sealing_private_key.pem` | `worker`, `agent-worker`, `connector-worker`, `mail-worker` | Unseals credentials | RSA 3072, PKCS8 PEM |
+| `evaluation_signing_key.pem` | `agent-worker` | Signs the checks an assistant has to pass before it is published | Ed25519, PKCS8 PEM |
+| `evaluation_public_key` | `web` | Checks that signature. It cannot make one | One line, a key id and a public key |
 
 ## Creating secrets for a new installation
 
@@ -72,6 +74,12 @@ node infrastructure/scripts/generate-install-secrets.mjs
 ```
 
 The command requires a new `.local/secrets` directory. It generates the database passwords and matching connection URLs, three runtime keys, the RSA sealing pair, and credentials for the main object store, tombstone ledger and optional backup bucket. It creates the directory with mode `700` and sets each file to `644` so the containers can read their own mounts. An existing directory is preserved. Keep its keys to retain access to existing encrypted data.
+
+An installation made before assistants were checked by the agent worker has no `evaluation_signing_key.pem`. Add that pair, and nothing else, before you upgrade:
+
+```sh
+node infrastructure/scripts/generate-install-secrets.mjs --add-evaluation-key
+```
 
 If you enable the optional mail profile, set `ENSEMUS_MAIL_PASSWORD_FILE` in the Compose settings to the absolute path of the relay password file. The generator supplies the mailer database credentials. The relay password comes from your relay operator.
 

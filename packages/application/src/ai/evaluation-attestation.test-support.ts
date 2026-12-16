@@ -1,7 +1,11 @@
 // Test-only. A signing key made fresh in this process, so no test key is ever written down, and reports
 // signed with it for whatever a test needs to publish. Never imported by shipped code.
 import { generateKeyPairSync } from 'node:crypto';
-import type { EvaluationReportV2, SignedEvaluationReport } from '@ensemus/contracts/ai';
+import type {
+  EvaluationReportV2,
+  EvaluationReportV3,
+  SignedEvaluationReport,
+} from '@ensemus/contracts/ai';
 import {
   evaluationSigner,
   evaluationTrust,
@@ -64,6 +68,32 @@ export function reportV2(
       { id: 'a', critical: true, passed: true, cost_micros: 10, latency_ms: 5, model },
       { id: 'b', critical: false, passed: true, cost_micros: 20, latency_ms: 7, model },
     ],
+    ...overrides,
+  };
+}
+
+/** What the agent worker would report for one check. Every ID is the test's own. */
+export function reportV3(
+  specSha256: string,
+  policyVersion: string,
+  overrides: Partial<EvaluationReportV3> = {},
+): EvaluationReportV3 {
+  const model = overrides.model ?? {
+    profile_id: '33333333-3333-4333-8333-333333333333',
+    profile_version: 1,
+    provider_kind: 'local_openai_compatible',
+    model_id: 'test-model',
+  };
+  const base = reportV2(specSha256, policyVersion);
+  return {
+    ...base,
+    report_version: 3,
+    evaluation_id: '55555555-5555-4555-8555-555555555555',
+    organization_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    agent_draft_id: '44444444-4444-4444-8444-444444444444',
+    model,
+    expires_at: new Date(Date.parse(base.issued_at) + 60 * 60 * 1000).toISOString(),
+    case_results: base.case_results.map((item) => ({ ...item, model })),
     ...overrides,
   };
 }

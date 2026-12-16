@@ -49,6 +49,7 @@ export type ErrorCode =
   | 'AGENT_EVALUATION_UNVERIFIED'
   | 'AGENT_EVALUATION_STALE'
   | 'AGENT_EVALUATION_SCRIPTED'
+  | 'AGENT_EVALUATION_MODEL_CHANGED'
   | 'AGENT_RUN_ACTIVE'
   | 'AGENT_RUN_NOT_CONTROLLABLE'
   | 'AI_HALTED'
@@ -236,6 +237,8 @@ const MESSAGES: Record<ErrorCode, string> = {
   AGENT_EVALUATION_STALE: 'This evaluation report is too old. Run the evaluation again.',
   AGENT_EVALUATION_SCRIPTED:
     'A scripted evaluation can only publish a sandbox agent. This agent needs an evaluation against a model.',
+  AGENT_EVALUATION_MODEL_CHANGED:
+    'The model has changed since this agent was checked. Run the checks again.',
   AGENT_RUN_ACTIVE: 'An agent is already running on this work.',
   AGENT_RUN_NOT_CONTROLLABLE: 'This run has finished, so it cannot be changed.',
   AI_HALTED: 'Agents are stopped on this deployment right now.',
@@ -460,6 +463,7 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   AGENT_EVALUATION_UNVERIFIED: 409,
   AGENT_EVALUATION_STALE: 409,
   AGENT_EVALUATION_SCRIPTED: 409,
+  AGENT_EVALUATION_MODEL_CHANGED: 409,
   AGENT_RUN_ACTIVE: 409,
   AGENT_RUN_NOT_CONTROLLABLE: 409,
   AI_HALTED: 503,

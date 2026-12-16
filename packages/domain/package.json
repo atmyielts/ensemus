@@ -20,6 +20,7 @@
     "./ai-providers": "./src/ai-providers.ts",
     "./ai-events": "./src/ai-events.ts",
     "./ai-tools": "./src/ai-tools.ts",
+    "./connected-tools": "./src/connected-tools.ts",
     "./suite-tools": "./src/suite-tools.ts",
     "./knowledge": "./src/knowledge.ts",
     "./knowledge-models": "./src/knowledge-models.ts",

@@ -22,7 +22,7 @@ import type {
 } from '@ensemus/application/ai-tool-steps';
 import {
   actionPayloadOf,
-  TOOL_ARGS_SCHEMAS,
+  toolArgsSchema,
   type agentDelegateArgsSchema,
   type artifactDraftCreateArgsSchema,
   type artifactReadTextArgsSchema,
@@ -36,6 +36,7 @@ import {
 } from '@ensemus/domain/ai';
 import { suiteFormulaRefusal, suitePayloadFits } from '@ensemus/contracts/suite-tools';
 import { toolManifest, type ConnectionRule, type ToolManifest } from '@ensemus/domain/ai-tools';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import {
   changeNeedsApproval,
   decideAction,
@@ -113,6 +114,7 @@ const APP_ERROR_REASONS: Partial<Record<string, AiReasonCode>> = {
   CONNECTION_NOT_ACTIVE: 'RESOURCE_NOT_PERMITTED',
   CONNECTOR_NOT_AVAILABLE: 'RESOURCE_NOT_PERMITTED',
   TOOL_DENIED: 'RESOURCE_NOT_PERMITTED',
+  MCP_TOOL_NOT_APPROVED: 'RESOURCE_NOT_PERMITTED',
   POLICY_DENIED: 'RESOURCE_NOT_PERMITTED',
   DELEGATION_DENIED: 'DELEGATION_WIDENED',
   INVALID_INPUT: 'TOOL_ARGS_INVALID',
@@ -418,6 +420,24 @@ async function artifactDraftCreate(
 type ConnectionArgs = { connection_id: string };
 
 /**
+ * The connection a tool works through. A suite tool's arguments name it. A connected server's tool has just the
+ * one it was reviewed on, so a model names nothing, and the review itself is read here: approved, unchanged
+ * since, of the kind that was granted, and cleared for what this run has seen (CONNECT-03).
+ */
+async function connectionOf(
+  turn: Turn,
+  tx: Tx,
+  manifest: ToolManifest,
+  args: ConnectionArgs,
+  dataClass: AiClassification,
+): Promise<string> {
+  if (!parseConnectedToolId(manifest.id)) return args.connection_id.toLowerCase();
+  const tool = await turn.deps.store.readReviewedTool(tx, { toolId: manifest.id, dataClass });
+  if (!tool.ok) throw new Refusal(tool.code, tool.auditAs);
+  return tool.connectionId;
+}
+
+/**
  * ADR-038 D5 and D6's rule, in the gate's transaction: the connection the arguments name is active, of a
  * type the tool lists, the organization's or the initiator's own and never another member's, granted the
  * tool's scopes, and for the organization's content the source's synced ACL grants the initiator what the
@@ -431,7 +451,13 @@ async function checkConnection(
   args: ConnectionArgs,
   workClass: AiClassification,
 ) {
-  const connectionId = args.connection_id.toLowerCase();
+  const connectionId = await connectionOf(
+    turn,
+    tx,
+    manifest,
+    args,
+    strongest(facts.classification, workClass),
+  );
   const resourceExternalId = resourceIdOf(manifest.connection, args);
   const { connection, resource } = await turn.deps.store.readConnectionUse(tx, turn.context, {
     connectionId,
@@ -750,8 +776,7 @@ async function runPipeline(turn: Turn, facts: ToolRunFacts): Promise<ToolHandleR
   if (manifest.version !== proposal.toolVersion) throw new Refusal('POLICY_UNREADABLE');
 
   // Parse, strictly: an extra argument is a refusal, not something ignored.
-  const schema: z.ZodType | undefined =
-    TOOL_ARGS_SCHEMAS[manifest.id as keyof typeof TOOL_ARGS_SCHEMAS];
+  const schema = toolArgsSchema(manifest.id);
   if (!schema) throw new Refusal('TOOL_UNKNOWN');
   const parsed = schema.safeParse(proposal.args);
   if (!parsed.success) throw new Refusal('TOOL_ARGS_INVALID');
@@ -768,7 +793,7 @@ async function runPipeline(turn: Turn, facts: ToolRunFacts): Promise<ToolHandleR
   if (mustAsk && !asksPerson) throw new Refusal('APPROVAL_REQUIRED');
 
   // A tool that works through a connection is decided by its manifest's rule, never by its name
-  // (ADR-038 D6). Every such tool's arguments carry `connection_id`, which its schema requires.
+  // (ADR-038 D6). A suite tool's arguments carry `connection_id`, which its schema requires.
   if (manifest.connection) {
     const withConnection = manifest as ToolManifest & { connection: ConnectionRule };
     const args = parsed.data as ConnectionArgs;

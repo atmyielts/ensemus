@@ -17,7 +17,7 @@ export default async function ToolsPage({
     tools = await orNotFound(listMcpTools(database, context, p));
   return (
     <OneActionAtATime>
-      <BackLink href={`/o/${p.organizationId}/settings/connections`}>Back to connections</BackLink>
+      <BackLink href={`/o/${p.organizationId}/connections`}>Back to connections</BackLink>
       <PageHead
         title="Review connection tools"
         description="Each tool this connection offers waits for your review before an assistant can use it. Its own description comes from the other system and is not trusted, so you decide what it may do and which information it may see."
@@ -25,8 +25,8 @@ export default async function ToolsPage({
       <div className="stack">
         {!tools.length ? (
           <Empty title="No tools found yet">
-            Sync this connection to ask it for its current list of tools, and they appear here for
-            review.
+            Ensemus asks this system for its tools every 15 minutes, and they appear here for
+            review. Come back in a little while.
           </Empty>
         ) : (
           tools.map((tool) => (
@@ -72,11 +72,11 @@ export default async function ToolsPage({
                         label: 'Allowed data sensitivity',
                         options: [
                           { value: '', label: 'Choose when approving' },
-                          { value: 'public', label: 'Public only' },
-                          { value: 'internal', label: 'Internal only' },
-                          { value: 'confidential', label: 'Confidential only' },
+                          { value: 'public', label: 'Public only (no assistant can use it)' },
+                          { value: 'internal', label: 'Up to internal' },
+                          { value: 'confidential', label: 'Up to confidential' },
                         ],
-                        help: 'Restricted information never goes through this connection.',
+                        help: 'The most sensitive information an assistant may have seen when it uses this tool. What an assistant writes counts as internal at least. Restricted information never goes through this connection.',
                       },
                     ]}
                   />

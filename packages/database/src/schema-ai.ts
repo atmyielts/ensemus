@@ -221,8 +221,9 @@ export const modelEvaluations = aiSchema.table(
   {
     organizationId: tenantId(),
     id: uuid().notNull().defaultRandom(),
-    profileId: uuid().notNull(),
-    profileVersion: integer().notNull(),
+    /** Null only for an assistant's checks that stopped before a model was chosen (0800). */
+    profileId: uuid(),
+    profileVersion: integer(),
     /** `probe`, or an evaluation suite's reference. */
     suite: text().notNull(),
     passed: boolean().notNull(),
@@ -230,6 +231,15 @@ export const modelEvaluations = aiSchema.table(
     metrics: jsonb().notNull().default({}),
     datasetVersion: text(),
     reportSha256: text(),
+    /**
+     * An assistant's checks (0800): which review, draft and definition they were for, how they ended, and the
+     * worker's signed report. The database refuses a row whose columns and report disagree. Historical IDs.
+     */
+    publishReviewId: uuid(),
+    agentDraftId: uuid(),
+    specSha256: text(),
+    outcomeCode: text(),
+    attestation: jsonb(),
     createdAt: createdAt(),
   },
   (t) => [

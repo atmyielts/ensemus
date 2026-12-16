@@ -26,11 +26,13 @@ import {
   type AiClassification,
 } from '@ensemus/domain/ai';
 import { toolManifest, type ConnectionRule } from '@ensemus/domain/ai-tools';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import { decideConnectionUse } from '@ensemus/policy';
 import { and, asc, eq, inArray, isNull, lt, or } from 'drizzle-orm';
 import { createHaltCheck } from './ai/halt';
 import { AppError } from './errors';
 import { canonicalId } from './ids';
+import { readReviewedToolInTx } from './connected-tools';
 import { lockConnectionFacts, permittedResources, resourceFacts } from './suite-connections';
 
 /** The most any suite read may keep, whatever its manifest says: the table's own limit. */
@@ -50,6 +52,8 @@ export type PreparedSuiteRead = {
   checkEachResult: boolean;
   resourceAccess: 'read' | 'write' | null;
   maxOutputBytes: number;
+  /** Set for a reviewed tool of a connected server: its name there, and the definition that was reviewed. */
+  reviewed: { toolName: string; definitionSha256: string } | null;
   connection: {
     id: string;
     connectorType: string;
@@ -174,6 +178,15 @@ async function recheck(tx: Tx, context: TenantContext, row: RequestRow): Promise
     (work?.classification ?? 'restricted') as AiClassification,
   );
 
+  // A connected server's tool is called only while its review stands, on the connection it was reviewed on.
+  let reviewed: PreparedSuiteRead['reviewed'] = null;
+  if (parseConnectedToolId(row.toolId)) {
+    const tool = await readReviewedToolInTx(tx, { toolId: row.toolId, dataClass });
+    if (!tool.ok) return { ok: false, code: tool.auditAs };
+    if (tool.connectionId !== row.connectionId)
+      return { ok: false, code: 'CONNECTED_TOOL_CHANGED' };
+    reviewed = { toolName: tool.toolName, definitionSha256: tool.definitionSha256 };
+  }
   const facts = await lockConnectionFacts(tx, row.connectionId);
   const resource =
     facts && facts.ownerMembershipId === null
@@ -215,6 +228,7 @@ async function recheck(tx: Tx, context: TenantContext, row: RequestRow): Promise
       checkEachResult: decision.checkEachResult,
       resourceAccess: rule.resourceAccess,
       maxOutputBytes: Math.min(rule.maxOutputBytes, MAX_SUITE_READ_BYTES),
+      reviewed,
       connection: {
         id: facts.id,
         connectorType: facts.connectorType,

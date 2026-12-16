@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { generateKeyPairSync, randomBytes } from 'node:crypto';
-import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
+import { evaluationKeyFiles } from './evaluation-key.mjs';
 
 const bucket = process.env.OBJECT_STORAGE_BUCKET ?? 'ensemus';
 if (!/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
@@ -10,6 +11,39 @@ if (!/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket)) {
   process.exit(1);
 }
 const dir = fileURLToPath(new URL('../../.local/secrets', import.meta.url));
+
+// Protect the host directory. Compose bind mounts keep the file mode, so nonroot
+// services need to read the files mounted in their own containers.
+function writeSecrets(files, folder = dir) {
+  for (const [name, value] of Object.entries(files)) {
+    const path = join(folder, name);
+    writeFileSync(path, value, { mode: 0o600, flag: 'wx' });
+    chmodSync(path, 0o644);
+  }
+}
+
+// For an installation made before the agent worker signed its own checks. It adds that one key pair and
+// touches nothing else.
+if (process.argv.includes('--add-evaluation-key')) {
+  // A site that keeps its secrets elsewhere, as a bundle install does, names that folder as it does for Compose.
+  const folder = process.env.ENSEMUS_SECRETS_DIR ? resolve(process.env.ENSEMUS_SECRETS_DIR) : dir;
+  if (!existsSync(folder)) {
+    console.error('There is no secrets directory here, so nothing was changed.');
+    process.exit(1);
+  }
+  const files = evaluationKeyFiles();
+  const present = Object.keys(files).filter((name) => existsSync(join(folder, name)));
+  if (present.length === Object.keys(files).length) {
+    console.log('The key for checking assistants is already there. Nothing was changed.');
+    process.exit(0);
+  }
+  // One half is no use without the other, so a half-made pair is made again.
+  for (const name of present) rmSync(join(folder, name));
+  writeSecrets(files, folder);
+  console.log('The key for checking assistants was added. Nothing else was changed.');
+  process.exit(0);
+}
+
 mkdirSync(dirname(dir), { recursive: true, mode: 0o700 });
 try {
   mkdirSync(dir, { mode: 0o700 });
@@ -75,12 +109,7 @@ const { publicKey, privateKey } = generateKeyPairSync('rsa', {
 });
 files['sealing_public_key.pem'] = publicKey;
 files['sealing_private_key.pem'] = privateKey;
+Object.assign(files, evaluationKeyFiles());
 
-// Protect the host directory. Compose bind mounts keep the file mode, so nonroot
-// services need to read the files mounted in their own containers.
-for (const [name, value] of Object.entries(files)) {
-  const path = join(dir, name);
-  writeFileSync(path, value, { mode: 0o600, flag: 'wx' });
-  chmodSync(path, 0o644);
-}
+writeSecrets(files);
 console.log('Install secrets created in .local/secrets.');

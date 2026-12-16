@@ -197,6 +197,12 @@ export const SHIPPED_CONNECTOR_RULES: readonly ConnectorTypeRule[] = [
     credential: { required: true },
     configFields: { tlsServerName: { required: false, kind: 'name' } },
   },
+  // Only where on the operator's one server its tools are. Never which server.
+  {
+    type: 'mcp_server',
+    credential: { required: false },
+    configFields: { path: { required: true, kind: 'name' } },
+  },
 ];
 
 // Settings are shown to administrators and can never name where to connect, so a key reading like a

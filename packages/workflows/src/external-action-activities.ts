@@ -16,6 +16,7 @@ import { NotSent, type ActionRequest, type Connector } from '@ensemus/connectors
 import { runReconcile, runSend } from '@ensemus/connectors/runtime';
 import type { AppDatabase } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import { toolManifest, type ToolConnectorType } from '@ensemus/domain/ai-tools';
 import type { AttemptResult, ReconcileResult } from '@ensemus/domain/external-action';
 import { createLogger, errorCode } from '@ensemus/telemetry';
@@ -227,7 +228,12 @@ export function createConnectorGateway(
     const connector = deps.registry.get(attempt.connection.connectorType);
     if (!connector?.actions) return null;
     // A connector performs only what its manifest says it can (ADR-038 D6). Anything else contacts nobody.
-    if (!connector.manifest.capabilities.actions.includes(attempt.toolName)) return null;
+    // A connected server's tools are reviewed rows and no manifest's, so there the tool's own kind says it.
+    const declared =
+      attempt.connection.connectorType === 'mcp_server'
+        ? parseConnectedToolId(attempt.toolName)?.kind === 'change'
+        : connector.manifest.capabilities.actions.includes(attempt.toolName);
+    if (!declared) return null;
     let config: unknown;
     try {
       config = connector.parseConfig(attempt.connection.config);

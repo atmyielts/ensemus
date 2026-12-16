@@ -15,11 +15,13 @@ import {
   type Tx,
 } from '@ensemus/database';
 import { AGENT_RUN_STATUSES, STOP_CODES } from '@ensemus/domain/ai';
-import { TOOL_MANIFESTS } from '@ensemus/domain/ai-tools';
+import { TOOL_MANIFESTS, toolManifest } from '@ensemus/domain/ai-tools';
 import { and, desc, eq, sql, type SQL } from 'drizzle-orm';
 import { AppError } from '../errors';
 import { idSchema } from '../ids';
 import { loadReadable } from '../work';
+import { showInvisible } from '../ai/tool-approvals';
+import { listReviewedToolsInTx } from '../connected-tools';
 import { databaseInTransaction } from '../transaction-database';
 import {
   getAgentPublicationPolicy,
@@ -167,7 +169,9 @@ export function createRuntimeProductPorts(
         const joined = inTx(tx);
         const version = await publishAgentVersion(joined, context, {
           spec: input.spec,
-          evaluationReport: input.evaluationReport,
+          ...(input.storedEvaluation
+            ? { storedEvaluation: input.storedEvaluation }
+            : { evaluationReport: input.evaluationReport }),
           ...(input.ownerMembershipId ? { ownerMembershipId: input.ownerMembershipId } : {}),
           policyVersion: await getAgentPolicyVersion(joined, context),
           ...(options.evaluationTrust ? { evaluationTrust: options.evaluationTrust } : {}),
@@ -220,7 +224,27 @@ export function createRuntimeProductPorts(
       list: (context) =>
         withTenantTx(database, context, async (tx) => {
           await viewer(tx, context);
-          return TOOL_MANIFESTS.map((tool) => ({ ...tool }));
+          const reviewed = await listReviewedToolsInTx(tx);
+          return [
+            ...TOOL_MANIFESTS.map((tool) => ({ ...tool })),
+            // Each under the exact ID a definition would grant. The names are for the person choosing.
+            ...reviewed.flatMap((tool) => {
+              const manifest = toolManifest(tool.id);
+              return manifest
+                ? [
+                    {
+                      id: manifest.id,
+                      version: manifest.version,
+                      class: manifest.class,
+                      requiresApproval: manifest.requiresApproval,
+                      // The server chose its tool's name, so nothing hidden in it reaches a page.
+                      label: showInvisible(tool.toolName),
+                      serverName: showInvisible(tool.serverName),
+                    },
+                  ]
+                : [];
+            }),
+          ];
         }),
     },
     agentRuns: {

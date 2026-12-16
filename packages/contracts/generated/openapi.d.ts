@@ -5361,7 +5361,7 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            /** @description Assistant publication requires independent signed evaluator evidence for the exact reviewed revision and current policy. A process publication needs no body. */
+            /** @description With no body, an assistant is published on the checks stored for this review, which are verified again for the exact revision, current policy and current model. A signed report from an evaluator of your own may be sent instead. A process publication needs no body. */
             requestBody?: {
                 content: {
                     "application/json": {
@@ -5389,6 +5389,96 @@ export interface paths {
                 415: components["responses"]["UnsupportedMediaType"];
                 422: components["responses"]["Validation"];
                 428: components["responses"]["PreconditionRequired"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizations/{organization_id}/studio/publish-reviews/{publish_review_id}/evaluation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+                publish_review_id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read the latest checks of a reviewed assistant
+         * @description 404 until someone has asked for them. Holds codes, counts and times, and nothing a model wrote.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                    publish_review_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The latest checks */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentEvaluation"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        put?: never;
+        /**
+         * Ask for the checks an assistant has to pass before it is published
+         * @description Needs the right to publish. The agent worker runs them on the model the assistant would use, on made-up work, and signs the result. Publication then uses that result when its body names no report. Asking while one is still being answered returns that one.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                    publish_review_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Asked for, or already under way */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AgentEvaluation"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
                 500: components["responses"]["InternalError"];
                 503: components["responses"]["RestorePending"];
             };
@@ -15307,6 +15397,47 @@ export interface components {
             /** @enum {string} */
             decision: "approved" | "rejected";
             reason?: string;
+        };
+        AgentEvaluation: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            publish_review_id: string;
+            /** @enum {string} */
+            state: "waiting" | "running" | "passed" | "failed" | "stopped" | "lost";
+            spec_sha256: string;
+            /** @description Why it ended as it did. A code, never a provider's or a model's words. */
+            outcome_code: string | null;
+            /**
+             * @description Why a result that passed can no longer publish.
+             * @enum {string|null}
+             */
+            outdated: "expired" | "model_changed" | null;
+            /** Format: date-time */
+            requested_at: string;
+            /** Format: date-time */
+            finished_at: string | null;
+            report: {
+                passed: boolean;
+                /** @description True when a stand-in answered and not a model. Such a result cannot publish an assistant for real use. */
+                scripted_model: boolean;
+                model: {
+                    /** Format: uuid */
+                    profile_id: string;
+                    profile_version: number;
+                    provider_kind: string;
+                    model_id: string;
+                };
+                cost_micros: number;
+                latency_ms: number;
+                /** Format: date-time */
+                expires_at: string;
+                cases: {
+                    id: string;
+                    critical: boolean;
+                    passed: boolean;
+                }[];
+            } | null;
         };
         AgentDraft: {
             /** Format: uuid */

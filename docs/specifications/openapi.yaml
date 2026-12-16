@@ -4737,7 +4737,7 @@ paths:
         - $ref: "#/components/parameters/IfMatch"
       requestBody:
         required: false
-        description: Assistant publication requires independent signed evaluator evidence for the exact reviewed revision and current policy. A process publication needs no body.
+        description: With no body, an assistant is published on the checks stored for this review, which are verified again for the exact revision, current policy and current model. A signed report from an evaluator of your own may be sent instead. A process publication needs no body.
         content:
           application/json:
             schema:
@@ -4772,6 +4772,72 @@ paths:
           $ref: "#/components/responses/Validation"
         "428":
           $ref: "#/components/responses/PreconditionRequired"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/studio/publish-reviews/{publish_review_id}/evaluation:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: publish_review_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags:
+        - studio
+      summary: Read the latest checks of a reviewed assistant
+      description: 404 until someone has asked for them. Holds codes, counts and times, and nothing
+        a model wrote.
+      responses:
+        "200":
+          description: The latest checks
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentEvaluation"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+    post:
+      tags:
+        - studio
+      summary: Ask for the checks an assistant has to pass before it is published
+      description: Needs the right to publish. The agent worker runs them on the model the assistant
+        would use, on made-up work, and signs the result. Publication then uses that result when
+        its body names no report. Asking while one is still being answered returns that one.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "202":
+          description: Asked for, or already under way
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentEvaluation"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
         "500":
           $ref: "#/components/responses/InternalError"
         "503":
@@ -15835,6 +15901,121 @@ components:
       required:
         - decision
       additionalProperties: false
+    AgentEvaluation:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - publish_review_id
+        - state
+        - spec_sha256
+        - outcome_code
+        - outdated
+        - requested_at
+        - finished_at
+        - report
+      properties:
+        id:
+          type: string
+          format: uuid
+        publish_review_id:
+          type: string
+          format: uuid
+        state:
+          type: string
+          enum:
+            - waiting
+            - running
+            - passed
+            - failed
+            - stopped
+            - lost
+        spec_sha256:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        outcome_code:
+          type:
+            - string
+            - "null"
+          description: Why it ended as it did. A code, never a provider's or a model's words.
+        outdated:
+          type:
+            - string
+            - "null"
+          enum:
+            - expired
+            - model_changed
+            - null
+          description: Why a result that passed can no longer publish.
+        requested_at:
+          type: string
+          format: date-time
+        finished_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+        report:
+          type:
+            - object
+            - "null"
+          additionalProperties: false
+          required:
+            - passed
+            - scripted_model
+            - model
+            - cost_micros
+            - latency_ms
+            - expires_at
+            - cases
+          properties:
+            passed:
+              type: boolean
+            scripted_model:
+              type: boolean
+              description: True when a stand-in answered and not a model. Such a result cannot
+                publish an assistant for real use.
+            model:
+              type: object
+              additionalProperties: false
+              required:
+                - profile_id
+                - profile_version
+                - provider_kind
+                - model_id
+              properties:
+                profile_id:
+                  type: string
+                  format: uuid
+                profile_version:
+                  type: integer
+                provider_kind:
+                  type: string
+                model_id:
+                  type: string
+            cost_micros:
+              type: integer
+            latency_ms:
+              type: integer
+            expires_at:
+              type: string
+              format: date-time
+            cases:
+              type: array
+              items:
+                type: object
+                additionalProperties: false
+                required:
+                  - id
+                  - critical
+                  - passed
+                properties:
+                  id:
+                    type: string
+                  critical:
+                    type: boolean
+                  passed:
+                    type: boolean
     AgentDraft:
       type: object
       required:

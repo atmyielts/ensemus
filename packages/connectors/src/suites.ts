@@ -61,7 +61,12 @@ export const hasDirectory = (connector: Connector): connector is DirectoryCapabl
 // handler, so a provider's connector only fills in handlers.
 
 /** Which tool a read is for, as its manifest names it. A version the connector does not know is refused. */
-export type SuiteReadTool = { id: string; version: string };
+export type SuiteReadTool = {
+  id: string;
+  version: string;
+  /** For a connected server's reviewed tool only: its name there, and the definition that was reviewed. */
+  reviewed?: { toolName: string; definitionSha256: string } | null;
+};
 
 /** Whose connection a read goes through (ADR-038 D5): the organization's, or the initiator's own. */
 export type SuiteConnectionOwner = 'organization' | 'member';

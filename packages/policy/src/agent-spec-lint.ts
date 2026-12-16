@@ -2,6 +2,7 @@
 // immutable version (ADR-028 FD-19, G10). It is here rather than in agent-runtime because the web tier
 // runs this, and it may not import agent-runtime.
 import { usdToMicros } from '@ensemus/domain/ai';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import { FORBIDDEN_TOOL_PREFIXES, isActionTool, toolManifest } from '@ensemus/domain/ai-tools';
 
 export type OrgAgentLimits = {
@@ -113,7 +114,9 @@ function lintSandbox(spec: Record<string, unknown>, codes: Set<SpecLintCode>) {
     // An unknown tool is refused by lintTools already. Here it only must not count as narrow.
     if (!manifest) return true;
     const inside = manifest.class === 'read_only' || manifest.class === 'draft_only';
-    return !inside || manifest.requiresApproval || isActionTool(manifest);
+    // Another company's server is outside, even to read from: what is asked of it leaves.
+    const elsewhere = parseConnectedToolId(tool) !== null;
+    return !inside || manifest.requiresApproval || isActionTool(manifest) || elsewhere;
   });
   if (tooWide || execution.max_delegation_depth !== 0) codes.add('SANDBOX_GRANT_TOO_WIDE');
 }

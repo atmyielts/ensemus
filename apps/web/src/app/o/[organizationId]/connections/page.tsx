@@ -300,6 +300,14 @@ export default async function ConnectionsPage({
                           />
                         </div>
                       )}
+                      {row.connectorType === 'mcp_server' && row.state === 'active' && (
+                        <p className="gap-above-small">
+                          <a href={`/o/${organizationId}/settings/connections/${row.id}/mcp-tools`}>
+                            Review its tools
+                            <span className="visually-hidden">: {row.displayName}</span>
+                          </a>
+                        </p>
+                      )}
                       {row.state === 'active' && (
                         <div className="gap-above">
                           <ConfirmForm

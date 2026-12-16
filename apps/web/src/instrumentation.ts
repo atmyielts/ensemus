@@ -14,12 +14,28 @@ export async function register() {
   // A branch rather than an early return, as the Next.js docs show it. The bundler can drop a branch
   // for another runtime, along with what it imports, and the SDK module only works on Node.js.
   if (process.env.NEXT_RUNTIME === 'nodejs') {
-    const [{ loadTelemetryConfig }, { createLogger }, { installConsoleGuard }] = await Promise.all([
+    const [
+      { ConfigError, loadEvaluationTrustSettings, loadTelemetryConfig },
+      { createLogger },
+      { installConsoleGuard },
+    ] = await Promise.all([
       import('@ensemus/config'),
       import('@ensemus/telemetry'),
       import('@ensemus/telemetry/console-guard'),
     ]);
     installConsoleGuard(createLogger('web'));
+
+    // The agent worker stops on a route setting it cannot read. This stops on the same one, so the Models
+    // page can never describe a route the worker does not have.
+    const { loadModelRoutes } = await import('@ensemus/config/model-routes');
+    loadModelRoutes();
+    // The same for the key that publishing trusts. Its message names the command that makes a missing one.
+    try {
+      loadEvaluationTrustSettings();
+    } catch (error) {
+      if (error instanceof ConfigError) process.stderr.write(`${error.message}\n`);
+      throw error;
+    }
 
     const tracing = loadTelemetryConfig();
     if (tracing.enabled) {

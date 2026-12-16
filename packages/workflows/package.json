@@ -22,6 +22,7 @@
     "./agent-schemas": "./src/agent-schemas.ts",
     "./agent-activities": "./src/agent-activities.ts",
     "./model-probe-activities": "./src/model-probe-activities.ts",
+    "./agent-evaluation-activities": "./src/agent-evaluation-activities.ts",
     "./knowledge-schemas": "./src/knowledge-schemas.ts",
     "./knowledge-deps": "./src/knowledge-deps.ts",
     "./knowledge-model-job-schemas": "./src/knowledge-model-job-schemas.ts",

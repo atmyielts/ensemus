@@ -8,6 +8,7 @@ import {
   loadTracingConfig,
   loadEvaluationSigningSettings,
   loadEvaluationTrustSettings,
+  loadScriptedModelEndpoints,
   loadWebConfig,
   readSecret,
 } from './index';
@@ -135,6 +136,28 @@ describe('loadEvaluationTrustSettings', () => {
     ).toEqual(['ci-2026', 'ci-2027']);
   });
 
+  it("trusts this installation's own agent worker beside any other evaluator", () => {
+    const file = join(mkdtempSync(join(tmpdir(), 'cfg-')), 'worker-key');
+    writeFileSync(file, `ensemus-worker:${'E'.repeat(43)}\n`);
+    const own = { ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE: file };
+    expect(loadEvaluationTrustSettings(own).publicKeys.map((entry) => entry.keyId)).toEqual([
+      'ensemus-worker',
+    ]);
+    expect(
+      loadEvaluationTrustSettings({
+        ...own,
+        ENSEMUS_EVALUATION_PUBLIC_KEYS: `ci-2026:${key}`,
+      }).publicKeys.map((entry) => entry.keyId),
+    ).toEqual(['ci-2026', 'ensemus-worker']);
+    // No one else can be listed under the worker's name.
+    expect(() =>
+      loadEvaluationTrustSettings({
+        ...own,
+        ENSEMUS_EVALUATION_PUBLIC_KEYS: `ensemus-worker:${key}`,
+      }),
+    ).toThrow(ConfigError);
+  });
+
   it.each([
     ['no key id', `:${key}`],
     ['a key of the wrong length', 'ci:abc'],
@@ -154,6 +177,28 @@ describe('loadEvaluationTrustSettings', () => {
   });
 });
 
+describe('loadScriptedModelEndpoints', () => {
+  const model = (endpointUrl: string, modelId = 'some-model') => ({ endpointUrl, modelId });
+
+  it('knows the addresses an operator named, and only by their exact origin', () => {
+    const isScripted = loadScriptedModelEndpoints({
+      ENSEMUS_SCRIPTED_MODEL_ENDPOINTS: 'http://fake-model:8000, http://other:9000',
+    });
+    expect(isScripted(model('http://fake-model:8000/v1'))).toBe(true);
+    expect(isScripted(model('http://fake-model:8001/v1'))).toBe(false);
+    expect(isScripted(model('https://api.openai.com/v1'))).toBe(false);
+  });
+
+  it('knows this repository’s stand-in by name with no setting at all', () => {
+    const isScripted = loadScriptedModelEndpoints({});
+    expect(isScripted(model('http://laptop:8000/v1', 'fake:text'))).toBe(true);
+    expect(isScripted(model('http://laptop:8000/v1', 'scripted-test-model'))).toBe(true);
+    expect(isScripted(model('http://laptop:11434/v1', 'llama3.1'))).toBe(false);
+    // An address nobody can read is not given the benefit of the doubt.
+    expect(isScripted(model('not an address'))).toBe(true);
+  });
+});
+
 describe('loadEvaluationSigningSettings', () => {
   it('is off when no key id is set', () => {
     expect(loadEvaluationSigningSettings({})).toBeNull();
@@ -166,6 +211,25 @@ describe('loadEvaluationSigningSettings', () => {
         ENSEMUS_EVALUATION_SIGNING_KEY: 'pem',
       }),
     ).toEqual({ keyId: 'ci-2026', privateKeyPem: 'pem' });
+  });
+
+  it('names the one command that makes a missing pair, from either side', () => {
+    const command =
+      /Run: node infrastructure\/scripts\/generate-install-secrets\.mjs --add-evaluation-key$/;
+    const folder = mkdtempSync(join(tmpdir(), 'cfg-'));
+    const empty = join(folder, 'empty');
+    writeFileSync(empty, '');
+    for (const path of [join(folder, 'absent'), folder, empty]) {
+      expect(() =>
+        loadEvaluationSigningSettings({
+          ENSEMUS_EVALUATION_SIGNING_KEY_ID: 'ensemus-worker',
+          ENSEMUS_EVALUATION_SIGNING_KEY_FILE: path,
+        }),
+      ).toThrow(command);
+      expect(() =>
+        loadEvaluationTrustSettings({ ENSEMUS_EVALUATION_WORKER_PUBLIC_KEY_FILE: path }),
+      ).toThrow(command);
+    }
   });
 
   it('refuses a key id without its key, and a malformed id', () => {

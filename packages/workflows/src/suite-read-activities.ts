@@ -104,7 +104,7 @@ export function createSuiteReadActivities(deps: ConnectorActivityDeps) {
       try {
         output = await connector.suiteReads.read(
           connectorContext,
-          { id: read.toolId, version: read.toolVersion },
+          { id: read.toolId, version: read.toolVersion, reviewed: read.reviewed },
           read.args,
           access,
         );

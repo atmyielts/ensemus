@@ -20,6 +20,7 @@ import {
   INBOUND_CONNECTOR_MANIFEST,
   manifestFor,
 } from '../manifest';
+import { MCP_SERVER_MANIFEST } from '../knowledge-manifests';
 import { createConnectorRegistry } from './registry';
 import { createFakeConnector } from '../testing';
 
@@ -33,7 +34,8 @@ describe('shipped manifests', () => {
 
   it('match the rules the service accepts a connection by', () => {
     expect(
-      CONNECTOR_MANIFESTS.map((manifest) => ({
+      // The tool server's manifest lives beside the knowledge ones, and is added by the same form.
+      [...CONNECTOR_MANIFESTS, MCP_SERVER_MANIFEST].map((manifest) => ({
         type: manifest.type,
         required: manifest.credential.required,
       })),

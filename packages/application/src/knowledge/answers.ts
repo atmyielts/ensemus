@@ -471,7 +471,8 @@ export async function runAnswer(
       (KNOWLEDGE_CODES as readonly string[]).includes(error.code)
         ? error.code
         : 'MODEL_UNAVAILABLE';
-    return finish('failed', code);
+    // Asking again would not help, so this is a refusal and not a failure to finish.
+    return finish(code === 'MODEL_NOT_ON_PLAN' ? 'refused' : 'failed', code);
   }
 }
 

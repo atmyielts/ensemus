@@ -35,6 +35,7 @@ import {
   type AiClassification,
   type ProviderKind,
 } from '@ensemus/domain/ai';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import {
   isActionTool,
   isSuiteRule,
@@ -1087,7 +1088,8 @@ export function getAgentActionForApproval(
   return withTenantTx(database, context, async (tx) => {
     const view = await readAgentAction(postgresStore, tx, context, approvalId);
     const rule = view ? toolManifest(view.toolId)?.connection : undefined;
-    if (!view || !rule || !isSuiteRule(rule)) return view;
+    const connected = view !== null && parseConnectedToolId(view.toolId) !== null;
+    if (!view || !rule || !(isSuiteRule(rule) || connected)) return view;
     return { ...view, suite: await readSuiteFacts(tx, view) };
   });
 }
