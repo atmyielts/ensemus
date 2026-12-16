@@ -13,6 +13,7 @@ import {
   StatusBadge,
   formatDateTime,
 } from '@/components/ui';
+import { ResourceRefresh } from '@/components/resource-refresh';
 import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
 import { rehearsalReason } from '@/lib/reason-words';
@@ -114,9 +115,10 @@ export default async function SimulationPage({
                   {run.status === 'queued' ? 'Waiting to start' : 'The rehearsal is running'}
                 </h2>
                 <p className="muted">
-                  There is no result yet. Refresh in a moment; a rehearsal that has not finished
-                  never counts as passed.
+                  There is no result yet, and a rehearsal that has not finished never counts as
+                  passed.
                 </p>
+                <ResourceRefresh active />
                 <p className="link-line gap-above">
                   <Link href={`${base}/simulations/${run.id}`}>Refresh this report</Link>
                 </p>

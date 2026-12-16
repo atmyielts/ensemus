@@ -38,7 +38,7 @@ export function RetentionRuleForm({ organizationId }: { organizationId: string }
         <NativeSelect name="dataCategory" defaultValue={values.dataCategory}>
           {DATA_CATEGORIES.map((value) => (
             <option key={value} value={value}>
-              {value.replaceAll('_', ' ')}
+              {value === 'raw_files' ? 'files and comments on work' : value.replaceAll('_', ' ')}
             </option>
           ))}
         </NativeSelect>

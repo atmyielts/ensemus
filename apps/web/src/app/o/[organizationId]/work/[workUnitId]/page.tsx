@@ -3,12 +3,14 @@ import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import { randomUUID } from 'node:crypto';
 import {
+  AppError,
   getWorkDetail,
   getWorkTitle,
   listActionConnections,
   listDirectory,
   listExternalActions,
   listProjects,
+  listWorkComments,
   listWorkUnits,
 } from '@ensemus/application';
 import { can, canReadWork, type Classification } from '@ensemus/domain/policy';
@@ -16,7 +18,6 @@ import {
   allowedTransitions,
   canChangeContent,
   canDeleteFile,
-  isApprovalOnlyTransition,
   isOverdue,
   isTerminal,
   unmetCriteria,
@@ -36,6 +37,7 @@ import { NewEmailForm } from '@/components/new-email-form';
 import { ReceiptStatusBadge } from '@/components/receipt-status';
 import { PersonLink } from '@/components/relationship-parts';
 import { SubmitButton } from '@/components/submit-button';
+import { WorkComments } from '@/components/work-comments';
 import {
   ActionLink,
   BackLink,
@@ -50,7 +52,14 @@ import {
   StatusBadge,
   toDateInput,
 } from '@/components/ui';
-import { doneWhenSentence, evidenceSummary, planNote, reopenDraftName } from '@/lib/work-view';
+import {
+  doneWhenSentence,
+  evidenceSummary,
+  moveLabel,
+  offeredMoves,
+  planNote,
+  reopenDraftName,
+} from '@/lib/work-view';
 import { getRuntime } from '@/server/runtime';
 import { orNotFound, requireTenant } from '@/server/tenant';
 import {
@@ -100,15 +109,6 @@ const EVIDENCE: Record<CompletionCriterion['kind'], string> = {
   external_receipt: 'The outside system confirms it happened',
 };
 
-const TRANSITION_LABEL: Partial<Record<WorkState, string>> = {
-  ready: 'Mark ready',
-  running: 'Start',
-  blocked: 'Mark blocked',
-  verifying: 'Send for checking',
-  completed: 'Mark done',
-  failed: 'Mark failed',
-};
-
 const PRIMARY_ORDER: readonly WorkState[] = ['completed', 'verifying', 'running', 'ready'];
 
 const ROLE_ON_WORK: Record<string, string> = { contributor: 'Contributor', reviewer: 'Reviewer' };
@@ -126,10 +126,10 @@ export default async function WorkDetailPage({
   searchParams,
 }: {
   params: Promise<{ organizationId: string; workUnitId: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; comments?: string | string[] }>;
 }) {
   const { organizationId, workUnitId } = await params;
-  const { error } = await searchParams;
+  const { error, comments } = await searchParams;
   const { actor, context, database } = await requireTenant(organizationId);
   if (!UUID.test(workUnitId)) notFound();
   const detail = await orNotFound(getWorkDetail(database, context, workUnitId));
@@ -156,6 +156,17 @@ export default async function WorkDetailPage({
     listExternalActions(database, context, { workUnitId: work.id }),
     listActionConnections(database, context),
   ]);
+  // A broken link to earlier comments shows the newest ones, which is where the conversation is.
+  const before = typeof comments === 'string' ? comments : undefined;
+  const thread = await orNotFound(
+    listWorkComments(database, context, {
+      workUnitId: work.id,
+      ...(before ? { before } : {}),
+    }).catch((failure: unknown) => {
+      if (!(failure instanceof AppError) || failure.code !== 'INVALID_INPUT') throw failure;
+      return listWorkComments(database, context, { workUnitId: work.id });
+    }),
+  );
   const connectorsEnabled = getRuntime().config.connectorsEnabled;
   const senders = actionConnections.filter((connection) => connection.fromAddress);
 
@@ -220,25 +231,17 @@ export default async function WorkDetailPage({
   const canAskForReview = canChange && !finished && !planHolds && !openReview;
 
   const transitions = allowedTransitions(status);
-  const buttons = transitions.filter(
-    (to) =>
-      // Only a decision on the approval releases work that is waiting for one.
-      !isApprovalOnlyTransition(status, to) &&
-      to !== 'cancelled' &&
-      !(to === 'completed' && unmet.length > 0) &&
-      // With nothing to check, only the person who answers for the work can say it is done.
-      !(to === 'completed' && noEvidenceAsked && !isOwner) &&
-      !(to === 'ready' && isHeldUp),
-  );
+  const buttons = offeredMoves(status, {
+    criteria,
+    evidence: detail.evidence,
+    isOwner,
+    isHeldUp,
+  });
   const canStop = canManage && transitions.includes('cancelled');
   const needsReason = status === 'completed' || status === 'failed';
   const primary = canRunPlan ? undefined : PRIMARY_ORDER.find((to) => buttons.includes(to));
-  const labelFor = (to: WorkState) => {
-    if (to === 'running' && status === 'verifying') return 'Back to in progress';
-    if (to === 'running' && canRunPlan) return 'Start by hand';
-    if (to === 'completed' && noEvidenceAsked) return 'Confirm this is done';
-    return TRANSITION_LABEL[to];
-  };
+  const labelFor = (to: WorkState) =>
+    to === 'running' && canRunPlan ? 'Start by hand' : moveLabel(status, to, noEvidenceAsked);
 
   const ids = (
     <>
@@ -312,6 +315,19 @@ export default async function WorkDetailPage({
                     <span className="badge attention">Overdue</span>
                   </>
                 )}
+              </dd>
+            </div>
+            <div>
+              <dt>Comments</dt>
+              <dd>
+                <a href="#comments">
+                  {thread.total === 0
+                    ? 'None yet. Add one'
+                    : thread.total === 1
+                      ? '1 comment'
+                      : `${thread.total} comments`}
+                </a>
+                {thread.newestAt && <small> Newest {formatDateTime(thread.newestAt)}</small>}
               </dd>
             </div>
           </dl>
@@ -690,6 +706,18 @@ export default async function WorkDetailPage({
           </section>
         </div>
       </Card>
+
+      <WorkComments
+        organizationId={organizationId}
+        workId={work.id}
+        thread={thread}
+        // The same people who could be asked to review: active, not the writer, and able to see this.
+        people={approvers.map((member) => ({
+          id: member.membershipId,
+          label: personLabel(member),
+        }))}
+        showingEarlier={Boolean(before)}
+      />
 
       <Card asChild>
         <section className="card" aria-labelledby="files-heading">

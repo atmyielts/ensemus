@@ -1,6 +1,7 @@
 import { BrandIdentity, BrandMark } from '@/components/brand-identity';
 import { OrganizationSwitcher } from '@/components/organization-switcher';
-import { countUnread, listMyPendingApprovals } from '@ensemus/application';
+import { LiveWorkspace } from '@/components/live-workspace';
+import { getWorkspaceFollowState } from '@ensemus/application/live';
 import { getOrganization, hasOtherAccessibleOrganization } from '@ensemus/database';
 import { LogOutIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -37,10 +38,9 @@ export default async function OrganizationLayout({
   const { organizationId } = await params;
   // Around the account pages too, which a suspended tenant keeps, so the pages inside make the core check.
   const { actor, context, database } = await requireAccountTenant(organizationId);
-  const [organization, unread, pending, hasOtherWorkspace, cookieStore] = await Promise.all([
+  const [organization, live, hasOtherWorkspace, cookieStore] = await Promise.all([
     getOrganization(database, context),
-    countUnread(database, context),
-    listMyPendingApprovals(database, context),
+    getWorkspaceFollowState(database, context),
     hasOtherAccessibleOrganization(database, actor.userId, organizationId),
     cookies(),
   ]);
@@ -49,8 +49,8 @@ export default async function OrganizationLayout({
   const navigation = workspaceNavigation({
     base,
     role: context.role,
-    unread,
-    pending: pending.length,
+    unread: live.unread,
+    pending: live.waiting,
     hidden: hiddenAreas(),
   });
   const workspaceSwitcher = hasOtherWorkspace && <OrganizationSwitcher current={organizationId} />;
@@ -88,54 +88,56 @@ export default async function OrganizationLayout({
       defaultOpen={cookieStore.get(SIDEBAR_COOKIE_NAME)?.value !== 'false'}
       keyboardShortcut={false}
     >
-      <NavigationPendingRegion>
-        <div className="shell">
-          <a className="skip" href="#main">
-            Skip to content
-          </a>
-          <aside className="sidebar" id="workspace-sidebar" aria-label="Workspace sidebar">
-            <div className="sidebar-inner">
-              <div className="workspace-brand">
-                <Link className="workspace-identity" href={base}>
-                  <BrandMark />
-                  <span className="workspace-name" title={organization.name}>
-                    {organization.name}
-                  </span>
-                </Link>
-                {workspaceSwitcher}
-              </div>
-              <div className="desktop-navigation">
-                <MainNav groups={navigation} />
-              </div>
-              {account}
-            </div>
-          </aside>
-          <div className="content">
-            <WorkspaceContext
-              groups={navigation}
-              organizationName={organization.name}
-              base={base}
-            />
-            <main id="main" tabIndex={0}>
-              <DraftScope account={actor.userId}>{children}</DraftScope>
-            </main>
-            <MobileWorkspaceNavigation groups={navigation}>
-              <MobileWorkspaceMenu>
-                <div className="mobile-navigation-brand">
-                  <Link className="brand" href={base}>
-                    <BrandIdentity />
+      <LiveWorkspace url={`/api/v1/organizations/${organizationId}/events`} initial={live}>
+        <NavigationPendingRegion>
+          <div className="shell">
+            <a className="skip" href="#main">
+              Skip to content
+            </a>
+            <aside className="sidebar" id="workspace-sidebar" aria-label="Workspace sidebar">
+              <div className="sidebar-inner">
+                <div className="workspace-brand">
+                  <Link className="workspace-identity" href={base}>
+                    <BrandMark />
+                    <span className="workspace-name" title={organization.name}>
+                      {organization.name}
+                    </span>
                   </Link>
                   {workspaceSwitcher}
                 </div>
-                <div className="mobile-navigation-scroll">
-                  <MainNav groups={navigation} label="Mobile main" />
+                <div className="desktop-navigation">
+                  <MainNav groups={navigation} />
                 </div>
                 {account}
-              </MobileWorkspaceMenu>
-            </MobileWorkspaceNavigation>
+              </div>
+            </aside>
+            <div className="content">
+              <WorkspaceContext
+                groups={navigation}
+                organizationName={organization.name}
+                base={base}
+              />
+              <main id="main" tabIndex={0}>
+                <DraftScope account={actor.userId}>{children}</DraftScope>
+              </main>
+              <MobileWorkspaceNavigation groups={navigation}>
+                <MobileWorkspaceMenu>
+                  <div className="mobile-navigation-brand">
+                    <Link className="brand" href={base}>
+                      <BrandIdentity />
+                    </Link>
+                    {workspaceSwitcher}
+                  </div>
+                  <div className="mobile-navigation-scroll">
+                    <MainNav groups={navigation} label="Mobile main" />
+                  </div>
+                  {account}
+                </MobileWorkspaceMenu>
+              </MobileWorkspaceNavigation>
+            </div>
           </div>
-        </div>
-      </NavigationPendingRegion>
+        </NavigationPendingRegion>
+      </LiveWorkspace>
     </SidebarProvider>
   );
 }

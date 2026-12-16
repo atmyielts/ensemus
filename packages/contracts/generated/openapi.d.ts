@@ -194,6 +194,56 @@ export interface paths {
         };
         trace?: never;
     };
+    "/organizations/{organization_id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Follow what is waiting for the signed-in person as server-sent events
+         * @description Sends an event named workspace at once, and again whenever something of this person's moves. Its data is a JSON object with unread, the notices they have not opened, waiting, the decisions waiting on them, and stamp, an opaque value to compare that says nothing about what moved. Only work they can read is counted. State comes from PostgreSQL about every five seconds, so a reconnect to any replica starts from the present. Membership is checked again on every poll, and the stream ends when it is lost. Connections close after about 15 minutes, and EventSource reconnects by itself.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Event stream */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/event-stream": string;
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/organizations/{organization_id}/work-units/{work_unit_id}/events": {
         parameters: {
             query?: never;
@@ -207,7 +257,7 @@ export interface paths {
         };
         /**
          * Follow a Work Unit's version as server-sent events
-         * @description Sends an event named status whose data and id are both the current version, whenever the version differs from the last one sent, and comment heartbeats in between. Status comes from PostgreSQL, so a reconnect to any replica resumes from Last-Event-ID. Access is checked again on every poll, and the stream ends when access is lost. Connections close after about 15 minutes, and EventSource reconnects by itself. With include=evidence it also sends an event named evidence, with no id, at once and whenever the Work Unit's files or reviews change, since those can change without the version moving. Its data is an opaque value to compare, and says nothing about them.
+         * @description Sends an event named status whose data and id are both the current version, whenever the version differs from the last one sent, and comment heartbeats in between. Status comes from PostgreSQL, so a reconnect to any replica resumes from Last-Event-ID. Access is checked again on every poll, and the stream ends when access is lost. Connections close after about 15 minutes, and EventSource reconnects by itself. With include=evidence it also sends an event named evidence, with no id, at once and whenever the Work Unit's files, reviews or comments change, since those can change without the version moving. Its data is an opaque value to compare, and says nothing about them.
          */
         get: {
             parameters: {

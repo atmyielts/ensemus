@@ -7,7 +7,8 @@ import { processRunsQuerySchema } from '@ensemus/contracts/studio';
 import { canProduct } from '@ensemus/domain/product-policy';
 import Link from 'next/link';
 import { ActionLink, BackLink, Empty, PageHead, formatDateTime } from '@/components/ui';
-import { runStatusNames, runCodeText } from '@/lib/process-run-present';
+import { ResourceRefresh } from '@/components/resource-refresh';
+import { liveRun, runStatusNames, runCodeText } from '@/lib/process-run-present';
 import { requireTenant } from '@/server/tenant';
 export const metadata = { title: 'Workflow runs | Ensemus' };
 const tone = (status: keyof typeof runStatusNames) =>
@@ -97,6 +98,7 @@ export default async function ProcessRunsPage({
       ) : page.items.length ? (
         <Card asChild>
           <div className="card">
+            <ResourceRefresh active={page.items.some((run) => liveRun(run.status))} />
             <ul className="list" aria-label="Readable workflow runs">
               {page.items.map((run) => (
                 <li key={run.id}>

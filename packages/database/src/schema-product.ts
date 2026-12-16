@@ -926,6 +926,27 @@ export const pulseSignalStates = experienceSchema.table(
   ],
 );
 
+/** When someone was last on Home, for "since you were last here" (0821). Their own row, and only theirs. */
+export const homeVisits = experienceSchema.table(
+  'home_visits',
+  {
+    organizationId: tenantId(),
+    membershipId: uuid().notNull(),
+    /** Where "since" starts: the end of the visit before this one. */
+    sinceAt: timestamp({ withTimezone: true }).notNull(),
+    seenAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.organizationId, t.membershipId] }),
+    foreignKey({
+      name: 'home_visits_member_fk',
+      columns: [t.organizationId, t.membershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    check('home_visits_order_check', sql`${t.sinceAt} <= ${t.seenAt}`),
+  ],
+);
+
 /** An objective, what it was read as, and whether anyone has said yes. Nothing runs from here alone. */
 export const outcomeDrafts = experienceSchema.table(
   'outcome_drafts',

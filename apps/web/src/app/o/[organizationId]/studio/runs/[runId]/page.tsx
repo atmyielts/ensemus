@@ -11,6 +11,7 @@ import {
   PageHead,
   formatDateTime,
 } from '@/components/ui';
+import { ResourceRefresh } from '@/components/resource-refresh';
 import { SubmitButton } from '@/components/submit-button';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
 import { ProcessStepList } from '@/components/studio/process-step-list';
@@ -112,6 +113,7 @@ export default async function ProcessRunPage({
               <dd>{runCostText(run.cost)}</dd>
             </div>
           </dl>
+          <ResourceRefresh active={liveRun(run.status)} />
           <p className="link-line divided">
             <Link href={`${base}/studio/runs/${run.id}`}>Refresh workflow status</Link>
           </p>

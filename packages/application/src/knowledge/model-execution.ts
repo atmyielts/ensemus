@@ -23,6 +23,10 @@ import { compileEvidence, type CompileDeps } from './compiler';
 import { embedDocument } from './embeddings';
 import { failKnowledgeAnswer, runAnswer } from './answers';
 import { modelRequestHash, pickBounds } from './model-jobs';
+import { modelUseTargetRef, NOTIFY_MODEL_USE_READY } from '@ensemus/domain/knowledge-events';
+import { can } from '@ensemus/domain/policy';
+import { peopleWhoCan } from '../decision-notices';
+import { notify } from '../work';
 import { withModelPrincipalTx, type KnowledgeCallAccounting } from '../ai/knowledge-call-store';
 import { purgeModelJobPayloads, purgeModelJobPayloadsInTx } from '../ai/knowledge-job-content';
 import type { KnowledgeCallStore, KnowledgeModelPrincipal } from '../ai/knowledge-ports';
@@ -244,6 +248,14 @@ async function qualify(
       suite: q.protocol,
       passed: true,
     });
+    // As the system, so whoever asked for the test hears as well: they have been waiting for it.
+    await notify(
+      tx,
+      createServiceContext(principal.context.organizationId),
+      await peopleWhoCan(tx, (role) => can(role, 'model.activate') && can(role, 'budget.manage')),
+      NOTIFY_MODEL_USE_READY,
+      modelUseTargetRef(q.id),
+    );
   });
   return true;
 }

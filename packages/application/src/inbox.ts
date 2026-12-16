@@ -6,12 +6,29 @@ import {
   withTenantTx,
   type AppDatabase,
   type TenantContext,
+  type Tx,
 } from '@ensemus/database';
 import { and, eq, isNull, lte, sql } from 'drizzle-orm';
 import { AppError } from './errors';
 import { idSchema } from './ids';
+import { closeNoticesForLostAccess, noticeIsHidden } from './work';
 
 export const INBOX_SIZE = 50;
+
+/**
+ * What this person may be told about. A notice outlives the access it was sent under, and even a line with
+ * no title says that something is there, so one about work they can no longer read is left out.
+ */
+const isForMe = (context: TenantContext) =>
+  and(
+    eq(notifications.recipientMembershipId, context.membershipId),
+    sql`not ${noticeIsHidden(sql`${context.membershipId}::uuid`)}`,
+    // An approval follows its work, and the database answers only for approvals this person may read.
+    sql`(${notifications.targetRef} !~ '^approval:[0-9a-f-]{36}$' or exists (
+      select 1 from ${approvals} where ${approvals.organizationId} = ${notifications.organizationId}
+        and ${approvals.id} = case when ${notifications.targetRef} ~ '^approval:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+          then substring(${notifications.targetRef} from 10)::uuid end))`,
+  );
 
 /**
  * Someone's inbox, ordered in SQL so the cap only ever drops what they have already read. A reminder
@@ -32,7 +49,7 @@ export function listMyNotifications(database: AppDatabase, context: TenantContex
         createdAt: notifications.createdAt,
       })
       .from(notifications)
-      .where(eq(notifications.recipientMembershipId, context.membershipId))
+      .where(isForMe(context))
       .orderBy(
         sql`case when ${notifications.readAt} is not null then 2
                  when ${notifications.remindersSent} > 0 then 0
@@ -44,20 +61,16 @@ export function listMyNotifications(database: AppDatabase, context: TenantContex
   );
 }
 
-export async function countUnread(database: AppDatabase, context: TenantContext) {
-  const [row] = await withTenantTx(database, context, (tx) =>
-    tx
-      .select({ n: sql<number>`count(*)::int` })
-      .from(notifications)
-      .where(
-        and(
-          eq(notifications.recipientMembershipId, context.membershipId),
-          isNull(notifications.readAt),
-        ),
-      ),
-  );
+export async function countUnreadInTx(tx: Tx, context: TenantContext) {
+  const [row] = await tx
+    .select({ n: sql<number>`count(*)::int` })
+    .from(notifications)
+    .where(and(isForMe(context), isNull(notifications.readAt)));
   return row?.n ?? 0;
 }
+
+export const countUnread = (database: AppDatabase, context: TenantContext) =>
+  withTenantTx(database, context, (tx) => countUnreadInTx(tx, context));
 
 export async function markRead(database: AppDatabase, context: TenantContext, id: string) {
   // Checked here, because a value the database cannot read as an ID would otherwise fail in SQL.
@@ -88,6 +101,8 @@ const MAX_REMINDERS = 3;
  */
 export function sendDueReminders(database: AppDatabase, context: TenantContext, now: Date) {
   return withTenantTx(database, context, async (tx) => {
+    // First, so nobody is reminded about work that has since been taken away from them.
+    await closeNoticesForLostAccess(tx, null);
     const updated = await tx
       .update(notifications)
       .set({

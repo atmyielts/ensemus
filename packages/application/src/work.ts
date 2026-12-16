@@ -16,6 +16,7 @@ import {
   withTenantTx,
   workArtifacts,
   workAssignments,
+  workComments,
   workDependencies,
   workTransitions,
   workUnits,
@@ -57,6 +58,8 @@ import {
   eq,
   exists,
   getTableColumns,
+  gte,
+  ilike,
   inArray,
   isNotNull,
   lt,
@@ -78,6 +81,12 @@ import {
   onApprovalClosedInTx,
 } from './external-actions';
 import { idFromRequest } from './request-id';
+import {
+  decodeSortCursor,
+  decodeTimeCursor,
+  encodeSortCursor,
+  encodeTimeCursor,
+} from './time-cursor';
 import { heldReviewArtifactIdsInTx } from './work-review-control';
 import {
   consumeDelegatedWorkDisposition,
@@ -383,45 +392,143 @@ export function visibleTo(context: TenantContext) {
   );
 }
 
+export type WorkSort = 'newest' | 'due' | 'status';
+
+/** What a work list is narrowed to. Each part only ever narrows what the reader can already see. */
+export type WorkFilter = {
+  status?: WorkState;
+  ownerMembershipId?: string;
+  clientId?: string;
+  projectId?: string;
+  due?: 'overdue' | 'week';
+  /** Words in the title, in any case. */
+  text?: string;
+};
+
+/** Work still moving comes before work that has ended, and what needs a person comes first of all. */
+const STATUS_ORDER: readonly WorkState[] = [
+  'blocked',
+  'failed',
+  'awaiting_approval',
+  'verifying',
+  'running',
+  'ready',
+  'queued',
+  'completed',
+  'cancelled',
+];
+const statusRank = sql<number>`array_position(array[${sql.join(
+  STATUS_ORDER.map((status) => sql`${status}`),
+  sql`, `,
+)}]::text[], ${workUnits.status})`;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Monday to Sunday around this day. Due dates are whole UTC days, so a week is too. */
+export function weekAround(now: Date): { from: Date; to: Date } {
+  const today = startOfUtcDay(now);
+  const from = new Date(today.getTime() - ((today.getUTCDay() + 6) % 7) * DAY_MS);
+  return { from, to: new Date(from.getTime() + 7 * DAY_MS) };
+}
+
+const likePattern = (text: string) =>
+  `%${text
+    .trim()
+    .slice(0, 200)
+    .replace(/[\\%_]/g, '\\$&')}%`;
+
+/** Always starts from what this person may read, so no list, board, calendar or count can leave that out. */
+function matching(context: TenantContext, filter: WorkFilter, now: Date) {
+  const unfinished = notInArray(workUnits.status, ['completed', 'cancelled']);
+  const week = weekAround(now);
+  return and(
+    visibleTo(context),
+    filter.status ? eq(workUnits.status, filter.status) : undefined,
+    filter.ownerMembershipId
+      ? eq(workUnits.ownerMembershipId, filter.ownerMembershipId)
+      : undefined,
+    filter.projectId ? eq(workUnits.projectId, filter.projectId) : undefined,
+    filter.clientId
+      ? exists(
+          sql`(select 1 from ${projects} where ${projects.id} = ${workUnits.projectId}
+               and ${projects.clientId} = ${filter.clientId}::uuid)`,
+        )
+      : undefined,
+    filter.due === 'overdue'
+      ? and(unfinished, lt(workUnits.dueAt, startOfUtcDay(now)))
+      : filter.due === 'week'
+        ? and(unfinished, gte(workUnits.dueAt, week.from), lt(workUnits.dueAt, week.to))
+        : undefined,
+    filter.text?.trim() ? ilike(workUnits.title, likePattern(filter.text)) : undefined,
+  );
+}
+
+/** Rows after a cursor, in each order a list offers. Newest keeps the cursor the API has always given. */
+function afterCursor(sort: WorkSort, cursor: string | undefined): SQL | undefined {
+  if (!cursor) return undefined;
+  if (sort === 'newest') {
+    const { at, id } = decodeTimeCursor(cursor);
+    return sql`(${workUnits.createdAt}, ${workUnits.id}) < (${at}::timestamptz, ${id}::uuid)`;
+  }
+  const { key, at, id } = decodeSortCursor(cursor, sort);
+  const older = sql`(${workUnits.createdAt}, ${workUnits.id}) < (${at}::timestamptz, ${id}::uuid)`;
+  if (sort === 'status') {
+    if (key === null || !/^\d+$/.test(key)) throw new AppError('INVALID_INPUT');
+    return sql`(${statusRank} > ${Number(key)} or (${statusRank} = ${Number(key)} and ${older}))`;
+  }
+  if (key === null) return sql`(${workUnits.dueAt} is null and ${older})`;
+  if (/^\d+$/.test(key)) throw new AppError('INVALID_INPUT');
+  return sql`(${workUnits.dueAt} > ${key}::timestamptz or ${workUnits.dueAt} is null
+    or (${workUnits.dueAt} = ${key}::timestamptz and ${older}))`;
+}
+
+const newestFirst = [desc(workUnits.createdAt), desc(workUnits.id)];
+const dueFirst = sql`${workUnits.dueAt} asc nulls last`;
+const ORDERS: Record<WorkSort, SQL[]> = {
+  newest: newestFirst,
+  due: [dueFirst, ...newestFirst],
+  status: [sql`${statusRank} asc`, ...newestFirst],
+};
+
 export async function listWorkUnits(
   database: AppDatabase,
   context: TenantContext,
-  options: { status?: WorkState; cursor?: string; limit?: number; projectId?: string } = {},
+  options: WorkFilter & { sort?: WorkSort; cursor?: string; limit?: number } = {},
+  now = new Date(),
 ) {
-  const limit = Math.min(options.limit ?? PAGE_SIZE, PAGE_SIZE);
-  const cursor = options.cursor ? decodeCursor(options.cursor) : null;
+  const { sort = 'newest', cursor, limit: asked, ...filter } = options;
+  const limit = Math.min(asked ?? PAGE_SIZE, PAGE_SIZE);
+  const after = afterCursor(sort, cursor);
   const rows = await withTenantTx(database, context, (tx) =>
     tx
       .select({
         ...getTableColumns(workUnits),
         // As text, because a JavaScript date would round microseconds away and skip rows.
         cursorAt: sql<string>`${workUnits.createdAt}::text`,
+        cursorDue: sql<string | null>`${workUnits.dueAt}::text`,
+        cursorRank: sql<string>`${statusRank}::text`,
       })
       .from(workUnits)
-      .where(
-        and(
-          visibleTo(context),
-          options.status ? eq(workUnits.status, options.status) : undefined,
-          options.projectId ? eq(workUnits.projectId, options.projectId) : undefined,
-          cursor
-            ? or(
-                sql`${workUnits.createdAt} < ${cursor.at}::timestamptz`,
-                and(
-                  sql`${workUnits.createdAt} = ${cursor.at}::timestamptz`,
-                  lt(workUnits.id, cursor.id),
-                ),
-              )
-            : undefined,
-        ),
-      )
-      .orderBy(desc(workUnits.createdAt), desc(workUnits.id))
+      .where(and(matching(context, filter, now), after))
+      .orderBy(...ORDERS[sort])
       .limit(limit + 1),
   );
-  const items = rows.slice(0, limit).map(({ cursorAt: _unused, ...row }) => row);
-  const last = rows[limit - 1];
+  const items = rows
+    .slice(0, limit)
+    .map(({ cursorAt: _at, cursorDue: _due, cursorRank: _rank, ...row }) => row);
+  const last = rows.length > limit ? rows[limit - 1] : undefined;
   return {
     items,
-    nextCursor: rows.length > limit && last ? encodeCursor(last.cursorAt, last.id) : null,
+    nextCursor: !last
+      ? null
+      : sort === 'newest'
+        ? encodeTimeCursor(last.cursorAt, last.id)
+        : encodeSortCursor(
+            sort,
+            sort === 'due' ? last.cursorDue : last.cursorRank,
+            last.cursorAt,
+            last.id,
+          ),
   };
 }
 
@@ -433,12 +540,22 @@ export async function listWorkOverview(
   database: AppDatabase,
   context: TenantContext,
   options: Parameters<typeof listWorkUnits>[2] = {},
+  now = new Date(),
 ) {
-  const page = await listWorkUnits(database, context, options);
-  const ids = page.items.map((work) => work.id);
-  if (ids.length === 0) return { ...page, items: [] };
-  const now = new Date();
-  const { owners, files, approved, receipts } = await withTenantTx(
+  const page = await listWorkUnits(database, context, options, now);
+  return { ...page, items: await withOverview(database, context, page.items, now) };
+}
+
+/** Adds what a list says about each piece of work, and the facts that decide what its reader may do. */
+async function withOverview(
+  database: AppDatabase,
+  context: TenantContext,
+  rows: readonly WorkRow[],
+  now: Date,
+) {
+  const ids = rows.map((work) => work.id);
+  if (ids.length === 0) return [];
+  const { owners, files, approved, receipts, mine, waiting } = await withTenantTx(
     database,
     context,
     async (tx) => ({
@@ -449,7 +566,7 @@ export async function listWorkOverview(
         .where(
           inArray(
             memberships.id,
-            page.items.map((work) => work.ownerMembershipId),
+            rows.map((work) => work.ownerMembershipId),
           ),
         ),
       files: await tx
@@ -466,40 +583,140 @@ export async function listWorkOverview(
         .from(approvals)
         .where(and(inArray(approvals.workUnitId, ids), eq(approvals.status, 'approved'))),
       receipts: await countVerifiedReceiptsByWork(tx, ids),
+      mine: await tx
+        .select({ workUnitId: workAssignments.workUnitId })
+        .from(workAssignments)
+        .where(
+          and(
+            inArray(workAssignments.workUnitId, ids),
+            eq(workAssignments.membershipId, context.membershipId),
+          ),
+        ),
+      waiting: await tx
+        .selectDistinct({ workUnitId: workDependencies.dependentId })
+        .from(workDependencies)
+        .leftJoin(workUnits, eq(workUnits.id, workDependencies.prerequisiteId))
+        .where(
+          and(
+            inArray(workDependencies.dependentId, ids),
+            sql`${prerequisiteStatus()} is distinct from 'completed'`,
+          ),
+        ),
     }),
   );
   const ownerName = new Map(owners.map((owner) => [owner.membershipId, owner.name]));
-  return {
-    ...page,
-    items: page.items.map((work) => ({
-      ...work,
-      ownerName: ownerName.get(work.ownerMembershipId) ?? null,
-      evidence: countEvidence(
-        work,
-        files.filter((file) => file.workUnitId === work.id),
-        approved.filter((review) => review.workUnitId === work.id),
-        receipts.get(work.id) ?? 0,
-        now,
-      ),
-    })),
-  };
+  const assigned = new Set(mine.map((row) => row.workUnitId));
+  const heldUp = new Set(waiting.map((row) => row.workUnitId));
+  return rows.map((work) => ({
+    ...work,
+    ownerName: ownerName.get(work.ownerMembershipId) ?? null,
+    evidence: countEvidence(
+      work,
+      files.filter((file) => file.workUnitId === work.id),
+      approved.filter((review) => review.workUnitId === work.id),
+      receipts.get(work.id) ?? 0,
+      now,
+    ),
+    canChange: canChangeWork(accessFacts(work, assigned.has(work.id)), viewer(context)),
+    isHeldUp: heldUp.has(work.id),
+  }));
 }
 
-const encodeCursor = (at: string, id: string) =>
-  Buffer.from(JSON.stringify([at, id])).toString('base64url');
+/** Enough of each status to work from. The rest is one link away in the list. */
+const BOARD_COLUMN_SIZE = 20;
 
-// A timestamp exactly as PostgreSQL wrote it, or the ISO form of an older cursor, and nothing else.
-const CURSOR_TIME = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}(:\d{2})?)$/;
+/**
+ * The same list, gathered by status. Each column has its true count, worked out from what this person can
+ * read, and only its first cards, most urgent first.
+ */
+export async function getWorkBoard(
+  database: AppDatabase,
+  context: TenantContext,
+  filter: WorkFilter = {},
+  now = new Date(),
+) {
+  const rows = await withTenantTx(database, context, async (tx) => {
+    const ranked = tx
+      .select({
+        id: workUnits.id,
+        place:
+          sql<number>`(row_number() over (partition by ${workUnits.status} order by ${dueFirst}, ${workUnits.createdAt} desc, ${workUnits.id} desc))::int`.as(
+            'place',
+          ),
+        total: sql<number>`(count(*) over (partition by ${workUnits.status}))::int`.as('total'),
+      })
+      .from(workUnits)
+      .where(matching(context, filter, now))
+      .as('ranked');
+    return tx
+      .select({ work: getTableColumns(workUnits), place: ranked.place, total: ranked.total })
+      .from(ranked)
+      .innerJoin(workUnits, eq(workUnits.id, ranked.id))
+      .where(sql`${ranked.place} <= ${BOARD_COLUMN_SIZE}`)
+      .orderBy(asc(ranked.place));
+  });
+  const items = await withOverview(
+    database,
+    context,
+    rows.map((row) => row.work),
+    now,
+  );
+  const totals = new Map(rows.map((row) => [row.work.status, row.total]));
+  return STATUS_BOARD.map((status) => ({
+    status,
+    total: totals.get(status) ?? 0,
+    items: items.filter((item) => item.status === status),
+  }));
+}
 
-function decodeCursor(cursor: string): { at: string; id: string } {
-  try {
-    const parsed = z
-      .tuple([z.string().regex(CURSOR_TIME), idSchema])
-      .parse(JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')));
-    return { at: parsed[0], id: parsed[1] };
-  } catch {
-    throw new AppError('INVALID_INPUT');
-  }
+/** The order work moves in, which is the order its columns are read in. */
+const STATUS_BOARD: readonly WorkState[] = [
+  'queued',
+  'ready',
+  'running',
+  'blocked',
+  'awaiting_approval',
+  'verifying',
+  'failed',
+  'completed',
+  'cancelled',
+];
+
+/** A busy month is cut here, and the page says so rather than quietly showing part of it. */
+export const CALENDAR_LIMIT = 400;
+
+/** Work due between two days, for a calendar. Only a title and a status, and only what this person can read. */
+export async function listWorkDueBetween(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { from: Date; to: Date; filter?: WorkFilter },
+  now = new Date(),
+) {
+  const rows = await withTenantTx(database, context, (tx) =>
+    tx
+      .select({
+        id: workUnits.id,
+        title: workUnits.title,
+        status: workUnits.status,
+        dueAt: workUnits.dueAt,
+      })
+      .from(workUnits)
+      .where(
+        and(
+          matching(context, input.filter ?? {}, now),
+          gte(workUnits.dueAt, input.from),
+          lt(workUnits.dueAt, input.to),
+        ),
+      )
+      .orderBy(asc(workUnits.dueAt), desc(workUnits.createdAt), desc(workUnits.id))
+      .limit(CALENDAR_LIMIT + 1),
+  );
+  return {
+    items: rows
+      .slice(0, CALENDAR_LIMIT)
+      .flatMap(({ dueAt, ...row }) => (dueAt ? [{ ...row, dueAt }] : [])),
+    isCut: rows.length > CALENDAR_LIMIT,
+  };
 }
 
 const HOME_LIST_SIZE = 12;
@@ -513,7 +730,6 @@ export function listMyWork(database: AppDatabase, context: TenantContext, now = 
     onTheWork(context.membershipId),
     notInArray(workUnits.status, ['completed', 'cancelled']),
   );
-  const dueFirst = sql`${workUnits.dueAt} asc nulls last`;
   return withTenantTx(database, context, async (tx) => {
     const attention = await tx
       .select()
@@ -962,6 +1178,51 @@ export async function closeReviewsForLostAccess(
       tell: [work.ownerMembershipId, review.requestedBy],
     });
   }
+  // Last, so a notice written just above to someone who has lost the work is closed as well.
+  await closeNoticesForLostAccess(tx, scope);
+}
+
+/** The Work Unit a notice is about, or null. The shape is checked first, so a cast can never fail. */
+export const noticeWorkId = sql`case when ${notifications.targetRef} ~ '^work_unit:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+  then substring(${notifications.targetRef} from 11)::uuid end`;
+
+/**
+ * Closes unread notices about work their reader can no longer see. Opening one would show nothing, and the
+ * mail worker sends nothing about a notice already read, so this is what stops the email as well. With no
+ * scope it covers everyone in the company, for the periodic check: a client's readers can change too.
+ */
+export async function closeNoticesForLostAccess(
+  tx: Tx,
+  scope: { workUnitId: string } | { approverMembershipId: string } | null,
+) {
+  const closed = await tx
+    .update(notifications)
+    .set({ readAt: sql`now()`, remindAt: null })
+    .where(
+      and(
+        sql`${notifications.readAt} is null`,
+        scope === null
+          ? undefined
+          : 'workUnitId' in scope
+            ? eq(notifications.targetRef, `work_unit:${canonicalId(scope.workUnitId)}`)
+            : eq(notifications.recipientMembershipId, scope.approverMembershipId),
+        noticeIsHidden(notifications.recipientMembershipId),
+      ),
+    )
+    .returning({ id: notifications.id });
+  return closed.length;
+}
+
+/**
+ * Whether a notice is about work this person may not see. Only work that exists can be hidden from
+ * someone, so a reference to nothing is left for its own page to answer.
+ */
+export function noticeIsHidden(reader: SQL | typeof notifications.recipientMembershipId) {
+  return sql`exists (
+    select 1 from knowledge.structured_record_catalog about
+    where about.organization_id = ${notifications.organizationId} and about.record_kind = 'work_unit'
+      and about.record_id = ${noticeWorkId}
+      and not knowledge.can_read_work(about.record_id, ${reader}))`;
 }
 
 const MAX_REASON_LENGTH = 2000;
@@ -1795,8 +2056,8 @@ export function getWorkDetail(database: AppDatabase, context: TenantContext, id:
 }
 
 /**
- * Stands for what a Work Unit's page shows about its files and reviews. A file, or a decision on a
- * review that does not hold the work, leaves the version alone, so a page following the version alone
+ * Stands for what a Work Unit's page shows about its files, reviews and comments. A file, or a decision on
+ * a review that does not hold the work, leaves the version alone, so a page following the version alone
  * would never hear of it. Only ever compared: it says nothing about the work.
  */
 async function evidenceStampFor(tx: Tx, workUnitId: string, now: Date) {
@@ -1820,6 +2081,15 @@ async function evidenceStampFor(tx: Tx, workUnitId: string, now: Date) {
         })
         .from(externalActions)
         .where(eq(externalActions.workUnitId, workUnitId)),
+    )
+    // A comment leaves the version alone as well, and someone reading the thread has to see it arrive.
+    .unionAll(
+      tx
+        .select({
+          fact: sql<string>`${workComments.id}::text || ':' || ${workComments.version}::text`,
+        })
+        .from(workComments)
+        .where(eq(workComments.workUnitId, workUnitId)),
     );
   const facts = rows.map((row) => row.fact).sort();
   return createHash('sha256').update(facts.join(',')).digest('hex').slice(0, 32);

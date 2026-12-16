@@ -14,12 +14,15 @@ import { requireStudio, studioRead } from '@/server/studio-pages';
 export const metadata = { title: 'Workflow drafts | Ensemus' };
 export default async function WorkflowsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ organizationId: string }>;
+  searchParams: Promise<{ archived?: string | string[] }>;
 }) {
+  const showsArchived = (await searchParams).archived === 'yes';
   const { organizationId } = await params,
     { database, context } = await requireStudio(organizationId),
-    drafts = await studioRead(listProcessDrafts(database, context)),
+    drafts = await studioRead(listProcessDrafts(database, context, { archived: showsArchived })),
     base = `/o/${organizationId}/studio/workflows`;
   return (
     <>
@@ -29,7 +32,23 @@ export default async function WorkflowsPage({
         description="A workflow is the steps a process goes through: work for people, help from assistants, approvals and the checks that say it is done."
         actions={<ActionLink href={`${base}/new`}>Create workflow</ActionLink>}
       />
-      {drafts.length ? (
+      <p className="link-line">
+        <Link href={showsArchived ? `${base}` : `${base}?archived=yes`}>
+          {showsArchived ? 'Back to current drafts' : 'Show archived'}
+        </Link>
+      </p>
+      {showsArchived && !drafts.length ? (
+        <Empty
+          title="Nothing archived"
+          action={
+            <ActionLink href={`${base}`} variant="secondary">
+              See current drafts
+            </ActionLink>
+          }
+        >
+          A draft you archive is kept here, and you can bring it back at any time.
+        </Empty>
+      ) : drafts.length ? (
         <Card asChild>
           <div className="card">
             <ul className="list" aria-label="Readable workflow drafts">

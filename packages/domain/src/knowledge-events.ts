@@ -37,6 +37,10 @@ export const CLIENT_ONBOARDING_REQUESTED = 'client_onboarding.requested';
 /** Notification kinds. The target is `knowledge_answer:{id}`, or `knowledge_fact:{id}`. */
 export const NOTIFY_KNOWLEDGE_ANSWER_READY = 'knowledge.answer_ready';
 export const NOTIFY_KNOWLEDGE_FACT_DISPUTED = 'knowledge.fact_disputed';
+export const NOTIFY_KNOWLEDGE_FACT_PROPOSED = 'knowledge.fact_proposed';
+/** A model passed its test for one use, and somebody has to say whether the company may use it there. */
+export const NOTIFY_MODEL_USE_READY = 'model_use.ready';
+export const modelUseTargetRef = (id: string) => `model_use:${id}`;
 export const knowledgeAnswerTargetRef = (id: string) => `knowledge_answer:${id}`;
 export const knowledgeFactTargetRef = (id: string) => `knowledge_fact:${id}`;
 export const knowledgeSourceTargetRef = (id: string) => `knowledge_source:${id}`;

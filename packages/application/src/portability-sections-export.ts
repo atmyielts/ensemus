@@ -25,6 +25,7 @@ import {
   workArtifacts,
   workAssignments,
   workDependencies,
+  workComments,
   workTransitions,
   workUnits,
   type TenantContext,
@@ -828,6 +829,38 @@ const workTransitionsReader: KindReader = {
   },
 };
 
+/** What people said on work that is not restricted. Who was mentioned travels as IDs, like every person. */
+const workCommentsReader: KindReader = {
+  recordKind: 'work_comments',
+  async read(tx, context, { key, limit, snapshot }) {
+    const rows = await tx
+      .select({ comment: workComments, at: timeText(workComments.createdAt) })
+      .from(workComments)
+      .innerJoin(workUnits, workOf(workComments.workUnitId, workComments.organizationId))
+      .where(
+        and(
+          eq(workComments.organizationId, context.organizationId),
+          ne(workUnits.classification, 'restricted'),
+          upTo(workComments.createdAt, snapshot),
+          afterTime(workComments.createdAt, workComments.id, key),
+        ),
+      )
+      .orderBy(asc(workComments.createdAt), asc(workComments.id))
+      .limit(limit);
+    return {
+      nextKey: keyAfter(rows, limit, (row) => [row.at, row.comment.id]),
+      records: rows.map(({ comment }) =>
+        historyRecord('work_comment', comment.id, comment.workUnitId, comment.createdAt, {
+          author_membership_id: comment.authorMembershipId,
+          body: comment.body,
+          mentioned_membership_ids: comment.mentionedMembershipIds,
+          edited_at: comment.editedAt ? isoDate(comment.editedAt) : null,
+        }),
+      ),
+    };
+  },
+};
+
 /** What was sent or tried, as history for work that is not restricted. Never its idempotency key. */
 const externalActionsReader: KindReader = {
   recordKind: 'external_actions',
@@ -1194,6 +1227,7 @@ export const CORE_SECTION_EXPORTERS: Record<CoreExportSection, PortabilitySectio
     approvalsReader,
     approvalDecisionsReader,
     workTransitionsReader,
+    workCommentsReader,
     externalActionsReader,
     externalActionReceiptsReader,
   ]),

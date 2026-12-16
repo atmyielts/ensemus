@@ -22,12 +22,14 @@ import {
   StatusBadge,
   formatDateTime,
 } from '@/components/ui';
+import { ResourceRefresh } from '@/components/resource-refresh';
 import { SubmitButton } from '@/components/submit-button';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
 import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
 import { simulateAgentAction, requestStudioReviewAction } from '@/server/studio-actions';
 import { studioRiskText, studioScenarioName } from '@/lib/studio-present';
+import { DraftArchive } from '@/components/studio/draft-archive';
 import { toolName } from '@/components/studio/tool-words';
 
 export const metadata = { title: 'Assistant draft | Ensemus' };
@@ -292,6 +294,9 @@ export default async function AgentDraftPage({
               ) : (
                 <p className="muted">Once the checks above pass, you can rehearse it here.</p>
               )}
+              <ResourceRefresh
+                active={runs.some((run) => run.status === 'queued' || run.status === 'running')}
+              />
               {runs.length ? (
                 <ul className="list gap-above" aria-label="Recent rehearsals">
                   {runs.slice(0, 10).map((run) => (
@@ -440,6 +445,7 @@ export default async function AgentDraftPage({
               </p>
             </div>
           )}
+          <DraftArchive organizationId={organizationId} kind="agent" draft={draft} />
           <p className="muted divided">
             <small>
               The spending limit is a ceiling, not a charge. Your organization’s model and budget

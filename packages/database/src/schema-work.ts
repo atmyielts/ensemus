@@ -410,6 +410,47 @@ export const workTransitions = workSchema.table(
   ],
 );
 
+/**
+ * What people say to each other about a piece of work (0820). Free text under the work's own access rules,
+ * and never a model's input. Deleting one leaves a tombstone, as deleting a file does.
+ */
+export const workComments = workSchema.table(
+  'work_comments',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    workUnitId: uuid().notNull(),
+    authorMembershipId: uuid().notNull(),
+    body: text().notNull(),
+    /** Who it names. Each could read the work when it was written, and reads it again to see this. */
+    mentionedMembershipIds: uuid()
+      .array()
+      .notNull()
+      .default(sql`'{}'`),
+    version: bigint({ mode: 'number' }).notNull().default(1),
+    createdAt: createdAt(),
+    editedAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'work_comments_work_unit_fk',
+      columns: [t.organizationId, t.workUnitId],
+      foreignColumns: [workUnits.organizationId, workUnits.id],
+    }),
+    foreignKey({
+      name: 'work_comments_author_fk',
+      columns: [t.organizationId, t.authorMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    index('work_comments_work_idx').on(t.organizationId, t.workUnitId, t.createdAt, t.id),
+    index('work_comments_age_idx').on(t.organizationId, t.createdAt, t.id),
+    check('work_comments_body_check', sql`char_length(${t.body}) between 1 and 4000`),
+    check('work_comments_mentions_check', sql`cardinality(${t.mentionedMembershipIds}) <= 20`),
+    check('work_comments_version_check', sql`${t.version} > 0`),
+  ],
+);
+
 // --- Platform
 export const notifications = platformSchema.table(
   'notifications',

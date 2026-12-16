@@ -69,3 +69,4 @@ export * from './tombstone-ledger';
 export * from './webhooks';
 export * from './work';
 export * from './profile';
+export * from './work-comments';

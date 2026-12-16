@@ -24,6 +24,7 @@ import {
   type NavGroup,
   type NavItem,
 } from './navigation-model';
+import { useLiveCount } from './live-workspace';
 import { NavigationIcon } from './navigation-icon';
 import { BrandMark } from './brand-identity';
 
@@ -79,6 +80,9 @@ function NavigationLink({
 }) {
   const current = navigationCurrentState(item, pathname);
   const { hydrated, open, isMobile } = useSidebar();
+  const live = useLiveCount(item.icon, item.count);
+  // A child link repeats its parent's place, and has never carried the number twice.
+  const count = child ? item.count : live;
   return (
     <SidebarMenuButton
       asChild
@@ -110,9 +114,9 @@ function NavigationLink({
       >
         {!child && <NavigationIcon name={item.icon} />}
         <span className="nav-label">{item.label}</span>
-        {item.count ? (
-          <span className="count" aria-label={`${item.count} waiting`}>
-            {item.count}
+        {count ? (
+          <span className="count" aria-label={`${count} waiting`}>
+            {count}
           </span>
         ) : null}
         <Pending label={item.label} />
@@ -152,6 +156,32 @@ export function MainNav({ groups, label = 'Main' }: { groups: NavGroup[]; label?
   );
 }
 
+/** One shortcut, with the same live count as the full navigation. */
+function MobileShortcut({ item, pathname }: { item: NavItem; pathname: string }) {
+  const count = useLiveCount(item.icon, item.count);
+  return (
+    <Button
+      asChild
+      variant="ghost"
+      className="mobile-destination text-[11px] text-muted-foreground"
+    >
+      <Link href={item.href} aria-current={navigationCurrentState(item, pathname)}>
+        <span className="mobile-destination-icon">
+          <NavigationIcon name={item.icon} />
+          {count ? (
+            <span className="mobile-destination-count" aria-hidden="true">
+              {count > 99 ? '99+' : count}
+            </span>
+          ) : null}
+        </span>
+        <span>{item.label}</span>
+        {count ? <span className="visually-hidden">{count} waiting</span> : null}
+        <Pending label={item.label} showLabel={false} />
+      </Link>
+    </Button>
+  );
+}
+
 /** Shortcuts use the same destinations and active state as the full navigation. */
 export function MobileWorkspaceNavigation({
   groups,
@@ -169,30 +199,7 @@ export function MobileWorkspaceNavigation({
       <nav className="mobile-shortcuts" aria-label="Workspace shortcuts">
         {shortcuts.map((icon) => {
           const item = items.find((entry) => entry.icon === icon);
-          if (!item) return null;
-          const current = navigationCurrentState(item, pathname);
-          return (
-            <Button
-              asChild
-              variant="ghost"
-              className="mobile-destination text-[11px] text-muted-foreground"
-              key={item.href}
-            >
-              <Link href={item.href} aria-current={current}>
-                <span className="mobile-destination-icon">
-                  <NavigationIcon name={item.icon} />
-                  {item.count ? (
-                    <span className="mobile-destination-count" aria-hidden="true">
-                      {item.count > 99 ? '99+' : item.count}
-                    </span>
-                  ) : null}
-                </span>
-                <span>{item.label}</span>
-                {item.count ? <span className="visually-hidden">{item.count} waiting</span> : null}
-                <Pending label={item.label} showLabel={false} />
-              </Link>
-            </Button>
-          );
+          return item ? <MobileShortcut key={item.href} item={item} pathname={pathname} /> : null;
         })}
       </nav>
       {children}

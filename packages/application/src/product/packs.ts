@@ -40,13 +40,18 @@ import {
   OBJECT_TYPE_CHANGED,
   PACK_ACTIVATED,
   PACK_ROLLED_BACK,
+  NOTIFY_PACK_REVIEW_REQUESTED,
+  NOTIFY_PUBLISH_REVIEW_REQUESTED,
+  packInstallationTargetRef,
+  publishReviewTargetRef,
 } from '@ensemus/domain/product-events';
 import { canProduct } from '@ensemus/domain/product-policy';
 import { PACK_CATALOG } from '@ensemus/packs';
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { AppError, pgCode } from '../errors';
 import { emit } from '../events';
-import { auditAction } from '../work';
+import { peopleWhoCan, settleDecisionNotices } from '../decision-notices';
+import { auditAction, notify } from '../work';
 import { createAgentDraftInTx } from './agent-drafts';
 import { createObjectTypeInTx } from './custom-objects';
 import { unavailablePorts, type ToolCatalogPort } from './ports';
@@ -560,8 +565,8 @@ async function makeItems(
 /** Archives each draft the plan names, and cancels any review open on it. A published one is never touched. */
 async function archiveDrafts(tx: Tx, context: TenantContext, items: readonly PackItemRow[]) {
   const now = new Date();
-  const cancelReviews = (subjectKind: string, ids: readonly string[]) =>
-    tx
+  const cancelReviews = async (subjectKind: string, ids: readonly string[]) => {
+    const closed = await tx
       .update(publishReviews)
       .set({ status: 'cancelled', version: sql`${publishReviews.version} + 1`, updatedAt: now })
       .where(
@@ -571,7 +576,13 @@ async function archiveDrafts(tx: Tx, context: TenantContext, items: readonly Pac
           inArray(publishReviews.subjectId, [...ids]),
           inArray(publishReviews.status, ['pending', 'approved']),
         ),
-      );
+      )
+      .returning({ id: publishReviews.id });
+    for (const review of closed)
+      await settleDecisionNotices(tx, publishReviewTargetRef(review.id), [
+        NOTIFY_PUBLISH_REVIEW_REQUESTED,
+      ]);
+  };
   const agentIds = items.filter((item) => item.kind === 'agent_draft').map((item) => item.id);
   if (agentIds.length > 0) {
     await tx
@@ -792,6 +803,14 @@ export function createPackService(overrides: Partial<PackDependencies> = {}) {
             );
           }
           await auditAction(tx, context, 'pack.install_requested', `pack_installation:${row.id}`);
+          if (manifest.capabilities.length > 0)
+            await notify(
+              tx,
+              context,
+              await peopleWhoCan(tx, (role) => canProduct(role, 'pack.manage')),
+              NOTIFY_PACK_REVIEW_REQUESTED,
+              packInstallationTargetRef(row.id),
+            );
           return viewOf(tx, deps, context, row);
         });
       } catch (error) {
@@ -971,6 +990,21 @@ export function createPackService(overrides: Partial<PackDependencies> = {}) {
           )
           .returning({ key: packCapabilityReviews.capabilityKey });
         if (!review) throw new AppError('NOT_FOUND');
+        const [open] = await tx
+          .select({ key: packCapabilityReviews.capabilityKey })
+          .from(packCapabilityReviews)
+          .where(
+            and(
+              eq(packCapabilityReviews.organizationId, context.organizationId),
+              eq(packCapabilityReviews.installationId, row.id),
+              eq(packCapabilityReviews.decision, 'pending'),
+            ),
+          )
+          .limit(1);
+        if (!open)
+          await settleDecisionNotices(tx, packInstallationTargetRef(row.id), [
+            NOTIFY_PACK_REVIEW_REQUESTED,
+          ]);
         // A page read before this decision can no longer activate on what it showed.
         const [next] = await tx
           .update(packInstallations)

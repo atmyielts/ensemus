@@ -15,8 +15,8 @@ const TOPICS: Record<NotificationTopic, { title: string; help: string }> = {
     help: 'A decision waiting for you, reminders about one, and what was decided about your work.',
   },
   answers: {
-    title: 'Answers',
-    help: 'When the answer to a question you asked is ready.',
+    title: 'Answers and mentions',
+    help: 'When the answer to a question you asked is ready, or someone mentions you in a comment.',
   },
   billing: {
     title: 'Billing',

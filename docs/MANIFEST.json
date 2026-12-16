@@ -1687,8 +1687,8 @@
     },
     {
       "path": "specifications/openapi.yaml",
-      "size_bytes": 596624,
-      "sha256": "83efd30e78e5cbc4102acbfb2e6245c262a4f4bd2236f0ab08fa9bb25902975c"
+      "size_bytes": 598048,
+      "sha256": "b81fa44199eb068ad7ef76bb23cbe7a5b43ba7954253b8cdcac79f3c404b15d9"
     },
     {
       "path": "specifications/qa-scenarios.csv",

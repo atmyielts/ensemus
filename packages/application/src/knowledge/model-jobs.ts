@@ -41,6 +41,8 @@ import { kindServesPurpose } from '@ensemus/domain/ai-providers';
 import { can, type Classification } from '@ensemus/domain/policy';
 import { strongestClass } from '@ensemus/domain/knowledge';
 import { and, asc, eq, gt, isNull, sql } from 'drizzle-orm';
+import { modelUseTargetRef, NOTIFY_MODEL_USE_READY } from '@ensemus/domain/knowledge-events';
+import { settleDecisionNotices } from '../decision-notices';
 import { AppError, busyFromDatabase } from '../errors';
 import { emit } from '../events';
 import { idFromRequest } from '../request-id';
@@ -316,6 +318,8 @@ export async function approveModelWorkload(
         qualificationId,
       })),
     );
+    for (const qualificationId of qualificationIds)
+      await settleDecisionNotices(tx, modelUseTargetRef(qualificationId), [NOTIFY_MODEL_USE_READY]);
     await appendAudit(tx, {
       organizationId: context.organizationId,
       ...actorOf(context),
