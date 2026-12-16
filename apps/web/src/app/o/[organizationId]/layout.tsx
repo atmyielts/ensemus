@@ -117,7 +117,12 @@ export default async function OrganizationLayout({
                 organizationName={organization.name}
                 base={base}
               />
-              <main id="main" tabIndex={0}>
+              {/* On a phone the open menu covers the page, so nothing under it stays reachable. */}
+              <main
+                id="main"
+                tabIndex={0}
+                className="max-[28rem]:[.content:has(.mobile-navigation[open])_&]:invisible"
+              >
                 <DraftScope account={actor.userId}>{children}</DraftScope>
               </main>
               <MobileWorkspaceNavigation groups={navigation}>

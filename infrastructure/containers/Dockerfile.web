@@ -12,6 +12,11 @@ RUN pnpm --filter @ensemus/web build
 RUN find apps/web/.next/standalone -type d \( -path '*@img*' -o -name 'sharp' -o -name 'sharp@*' -o -name '@img+*' \) -prune -exec rm -rf {} +
 
 FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
+# Debian fixed CVE-2026-84243, CVE-2026-136270 and CVE-2026-150246 after this base image was built. Drop this
+# step once a newer base has the fixes. The image scan fails if the step stops working.
+RUN apt-get update \
+  && apt-get install -y --only-upgrade --no-install-recommends libc6 libc-bin passwd login.defs \
+  && rm -rf /var/lib/apt/lists/* /var/cache/apt/* /var/log/apt /var/log/dpkg.log
 # The finished image only runs node. The package tools are never used here, and their own dependencies were
 # a third of what the vulnerability scan found.
 RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* /usr/local/bin/npm /usr/local/bin/npx \
