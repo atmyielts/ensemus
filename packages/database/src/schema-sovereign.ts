@@ -367,7 +367,7 @@ export const importedRecords = sovereignSchema.table(
     index('imported_records_work_idx').on(t.organizationId, t.workUnitId, t.occurredAt),
     check(
       'imported_records_type_check',
-      sql`${t.recordType} in ('approval','approval_decision','work_transition','external_action','external_action_receipt','audit_event')`,
+      sql`${t.recordType} in ('approval','approval_decision','work_transition','work_comment','external_action','external_action_receipt','audit_event')`,
     ),
   ],
 );

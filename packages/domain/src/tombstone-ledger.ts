@@ -8,8 +8,8 @@ export const LEDGER_PREFIX = 'tombstone-ledger/v1/';
 /** The outbox event that carries a tombstone to the ledger. Its metadata is the whole entry. */
 export const TOMBSTONE_RECORDED = 'tombstone.recorded';
 
-/** Files, closed knowledge sources and withdrawn meeting consent. */
-const TARGET_TYPES = new Set(['artifact', 'knowledge_source', 'meeting']);
+/** Files, closed knowledge sources, withdrawn meeting consent and deleted comments. */
+const TARGET_TYPES = new Set(['artifact', 'knowledge_source', 'meeting', 'work_comment']);
 
 export type LedgerEntry = {
   organizationId: string;

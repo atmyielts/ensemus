@@ -6,6 +6,7 @@ const RECORD_LABEL: Record<ImportedRecordType, string> = {
   approval: 'Approval',
   approval_decision: 'Approval decision',
   work_transition: 'Status change',
+  work_comment: 'Comment',
   external_action: 'Outside action',
   external_action_receipt: 'Outside action receipt',
   audit_event: 'Audit record',

@@ -10,6 +10,7 @@ import {
   organizations,
   meetings,
   tombstones,
+  workComments,
   withNewTenantTx,
   withTenantTx,
   type AppDatabase,
@@ -25,6 +26,7 @@ import {
   quarantineKeyFor,
   type LedgerEntry,
 } from '@ensemus/domain/tombstone-ledger';
+import { TOMBSTONE_WORK_COMMENT } from '@ensemus/domain/work-comment';
 import type { DerivedArtifactLifecycle } from './knowledge/artifact-provenance';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { objectKey, type ObjectStore } from './artifacts';
@@ -580,6 +582,51 @@ async function reapplyEntry(
 }
 
 /**
+ * A comment someone deleted, or retention removed, after the backup was taken. There are no bytes to look
+ * for, so the entry is taken at its word as a meeting's is, and the record says it was put back.
+ */
+async function reapplyCommentEntry(
+  database: AppDatabase,
+  context: TenantContext,
+  entry: LedgerEntry,
+): Promise<number | null> {
+  if (context.actorType !== 'service') throw new AppError('FORBIDDEN');
+  return withTenantTx(database, context, async (tx) => {
+    const [organization] = await tx
+      .select({ id: organizations.id })
+      .from(organizations)
+      .where(eq(organizations.id, entry.organizationId));
+    if (!organization) return null;
+    const added = await tx
+      .insert(tombstones)
+      .values({
+        organizationId: entry.organizationId,
+        targetType: entry.targetType,
+        targetId: entry.targetId,
+        reasonCode: 'USER_DELETED',
+        // When it was really deleted, so a hold placed later does not bring the words back.
+        createdAt: entry.deletedAt,
+      })
+      .onConflictDoNothing()
+      .returning({ id: tombstones.targetId });
+    const removed = await tx
+      .delete(workComments)
+      .where(eq(workComments.id, entry.targetId))
+      .returning({ id: workComments.id });
+    if (added.length > 0 || removed.length > 0)
+      await appendAudit(tx, {
+        organizationId: entry.organizationId,
+        actorType: 'system',
+        action: 'work.comment_deletion_reapplied',
+        targetRef: `${entry.targetType}:${entry.targetId}`,
+        decision: 'allow',
+        safeReason: 'RESTORE_REAPPLY',
+      });
+    return added.length;
+  });
+}
+
+/**
  * Puts back every deletion the ledger knows about (the restore procedure in the runbook). Safe to run
  * as often as needed: an entry already applied changes nothing. One entry failing leaves its row
  * saying the bytes still have to go, so the upkeep sweep or the next run can finish it.
@@ -647,6 +694,16 @@ export async function reapplyTombstoneLedger(
               });
             return added.length;
           });
+          if (applied === null) result.organizationsMissing++;
+          else result.tombstonesAdded += applied;
+          continue;
+        }
+        if (entry.targetType === TOMBSTONE_WORK_COMMENT) {
+          const applied = await reapplyCommentEntry(
+            database,
+            contextFor(entry.organizationId),
+            entry,
+          );
           if (applied === null) result.organizationsMissing++;
           else result.tombstonesAdded += applied;
           continue;

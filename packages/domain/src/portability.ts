@@ -388,7 +388,20 @@ export const PORTABILITY_INVENTORY = [
   inventory('platform.mail_suppressions', 'people', 'operational_excluded'),
   inventory('platform.mail_unsubscribe_tokens', 'people', 'credentials_excluded'),
   inventory('org.notification_preferences', 'people', 'operational_excluded'),
+  // 0820. Comments leave with the work they are about, as history that an import keeps read-only.
+  inventory('work.work_comments', 'history', 'quarantined'),
+  // 0821. When one person last opened Home. It means nothing anywhere else, and is never exported.
+  inventory('experience.home_visits', 'policy', 'private_excluded'),
 ] as const;
+
+/**
+ * Tables that joined the profiles above after archives in them already existed. An archive made before
+ * says nothing about these, and there was nothing to say, so it is still exactly what it claims to be.
+ */
+export const INVENTORY_LATER_TABLES: ReadonlySet<string> = new Set([
+  'work.work_comments',
+  'experience.home_visits',
+]);
 
 // Federation trust, copies and transfer receipts belong to their source deployment. The original
 // Work and artifacts still use the ordinary owner-scoped archive readers.
@@ -507,7 +520,7 @@ export function matchesPortabilityInventory(
     return false;
   const expectedInventory =
     PORTABILITY_INVENTORY_PROFILES[profile as keyof typeof PORTABILITY_INVENTORY_PROFILES];
-  if (!Array.isArray(value) || value.length !== expectedInventory.length) return false;
+  if (!Array.isArray(value)) return false;
   const seen = new Set<string>();
   for (const raw of value) {
     if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return false;
@@ -528,7 +541,10 @@ export function matchesPortabilityInventory(
     )
       return false;
   }
-  return true;
+  // Every reviewed table is named, or is one that did not exist when an older archive was made.
+  return expectedInventory.every(
+    (item) => seen.has(item.table) || INVENTORY_LATER_TABLES.has(item.table),
+  );
 }
 
 export function assertPortabilitySections(
@@ -726,6 +742,7 @@ export const IMPORTED_RECORD_TYPES = [
   'approval',
   'approval_decision',
   'work_transition',
+  'work_comment',
   'external_action',
   'external_action_receipt',
   'audit_event',

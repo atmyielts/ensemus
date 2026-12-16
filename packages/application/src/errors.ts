@@ -16,6 +16,7 @@ export type ErrorCode =
   | 'INVALID_STATE'
   | 'INVALID_INPUT'
   | 'FILE_TOO_LARGE'
+  | 'MENTION_NO_ACCESS'
   | 'APPROVAL_NOT_PENDING'
   | 'APPROVAL_EXPIRED'
   | 'APPROVAL_WRONG_APPROVER'
@@ -187,6 +188,8 @@ const MESSAGES: Record<ErrorCode, string> = {
   INVALID_STATE: 'That cannot be done in the current state.',
   INVALID_INPUT: 'Please check the details and try again.',
   FILE_TOO_LARGE: 'That file is larger than 25 MB, so it was not added. Attach a smaller one.',
+  MENTION_NO_ACCESS:
+    'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.',
   APPROVAL_NOT_PENDING: 'This approval has already been decided.',
   APPROVAL_EXPIRED: 'This approval has expired.',
   APPROVAL_WRONG_APPROVER: 'This approval is assigned to someone else.',
@@ -409,6 +412,7 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   INVALID_STATE: 409,
   INVALID_INPUT: 400,
   FILE_TOO_LARGE: 413,
+  MENTION_NO_ACCESS: 400,
   APPROVAL_NOT_PENDING: 409,
   APPROVAL_EXPIRED: 409,
   APPROVAL_WRONG_APPROVER: 403,

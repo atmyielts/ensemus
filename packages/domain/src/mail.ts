@@ -171,6 +171,8 @@ const TOPIC_BY_KIND: Readonly<Record<string, NotificationTopic>> = {
   'member.join_requested': 'approvals',
   'knowledge.answer_ready': 'answers',
   'knowledge.fact_disputed': 'answers',
+  // Someone is waiting to hear back, so it comes as promptly as an answer does.
+  'work.mentioned': 'answers',
   'invoice.issued': 'billing',
   'payment.failed': 'billing',
   'payment.unknown': 'billing',
@@ -222,7 +224,7 @@ export function decideNotificationMail(input: {
 /** How a digest names its topic, in a subject line and an opening sentence. */
 export const NOTIFICATION_TOPIC_LABELS: Readonly<Record<NotificationTopic, string>> = {
   approvals: 'approvals and reviews',
-  answers: 'answers',
+  answers: 'answers and mentions',
   billing: 'billing',
   support: 'support',
   activity: 'activity',

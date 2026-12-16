@@ -15,6 +15,7 @@ import {
   withTenantTx,
   workArtifacts,
   workAssignments,
+  workComments,
   workDependencies,
   workTransitions,
   workUnits,
@@ -77,6 +78,7 @@ import {
   onApprovalClosedInTx,
 } from './external-actions';
 import { idFromRequest } from './request-id';
+import { decodeTimeCursor, encodeTimeCursor } from './time-cursor';
 import { heldReviewArtifactIdsInTx } from './work-review-control';
 import {
   consumeDelegatedWorkDisposition,
@@ -373,7 +375,7 @@ export async function listWorkUnits(
   options: { status?: WorkState; cursor?: string; limit?: number; projectId?: string } = {},
 ) {
   const limit = Math.min(options.limit ?? PAGE_SIZE, PAGE_SIZE);
-  const cursor = options.cursor ? decodeCursor(options.cursor) : null;
+  const cursor = options.cursor ? decodeTimeCursor(options.cursor) : null;
   const rows = await withTenantTx(database, context, (tx) =>
     tx
       .select({
@@ -405,7 +407,7 @@ export async function listWorkUnits(
   const last = rows[limit - 1];
   return {
     items,
-    nextCursor: rows.length > limit && last ? encodeCursor(last.cursorAt, last.id) : null,
+    nextCursor: rows.length > limit && last ? encodeTimeCursor(last.cursorAt, last.id) : null,
   };
 }
 
@@ -467,23 +469,6 @@ export async function listWorkOverview(
       ),
     })),
   };
-}
-
-const encodeCursor = (at: string, id: string) =>
-  Buffer.from(JSON.stringify([at, id])).toString('base64url');
-
-// A timestamp exactly as PostgreSQL wrote it, or the ISO form of an older cursor, and nothing else.
-const CURSOR_TIME = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}(:\d{2})?)$/;
-
-function decodeCursor(cursor: string): { at: string; id: string } {
-  try {
-    const parsed = z
-      .tuple([z.string().regex(CURSOR_TIME), idSchema])
-      .parse(JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')));
-    return { at: parsed[0], id: parsed[1] };
-  } catch {
-    throw new AppError('INVALID_INPUT');
-  }
 }
 
 const HOME_LIST_SIZE = 12;
@@ -946,6 +931,51 @@ export async function closeReviewsForLostAccess(
       tell: [work.ownerMembershipId, review.requestedBy],
     });
   }
+  // Last, so a notice written just above to someone who has lost the work is closed as well.
+  await closeNoticesForLostAccess(tx, scope);
+}
+
+/** The Work Unit a notice is about, or null. The shape is checked first, so a cast can never fail. */
+export const noticeWorkId = sql`case when ${notifications.targetRef} ~ '^work_unit:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+  then substring(${notifications.targetRef} from 11)::uuid end`;
+
+/**
+ * Closes unread notices about work their reader can no longer see. Opening one would show nothing, and the
+ * mail worker sends nothing about a notice already read, so this is what stops the email as well. With no
+ * scope it covers everyone in the company, for the periodic check: a client's readers can change too.
+ */
+export async function closeNoticesForLostAccess(
+  tx: Tx,
+  scope: { workUnitId: string } | { approverMembershipId: string } | null,
+) {
+  const closed = await tx
+    .update(notifications)
+    .set({ readAt: sql`now()`, remindAt: null })
+    .where(
+      and(
+        sql`${notifications.readAt} is null`,
+        scope === null
+          ? undefined
+          : 'workUnitId' in scope
+            ? eq(notifications.targetRef, `work_unit:${canonicalId(scope.workUnitId)}`)
+            : eq(notifications.recipientMembershipId, scope.approverMembershipId),
+        noticeIsHidden(notifications.recipientMembershipId),
+      ),
+    )
+    .returning({ id: notifications.id });
+  return closed.length;
+}
+
+/**
+ * Whether a notice is about work this person may not see. Only work that exists can be hidden from
+ * someone, so a reference to nothing is left for its own page to answer.
+ */
+export function noticeIsHidden(reader: SQL | typeof notifications.recipientMembershipId) {
+  return sql`exists (
+    select 1 from knowledge.structured_record_catalog about
+    where about.organization_id = ${notifications.organizationId} and about.record_kind = 'work_unit'
+      and about.record_id = ${noticeWorkId}
+      and not knowledge.can_read_work(about.record_id, ${reader}))`;
 }
 
 const MAX_REASON_LENGTH = 2000;
@@ -1776,8 +1806,8 @@ export function getWorkDetail(database: AppDatabase, context: TenantContext, id:
 }
 
 /**
- * Stands for what a Work Unit's page shows about its files and reviews. A file, or a decision on a
- * review that does not hold the work, leaves the version alone, so a page following the version alone
+ * Stands for what a Work Unit's page shows about its files, reviews and comments. A file, or a decision on
+ * a review that does not hold the work, leaves the version alone, so a page following the version alone
  * would never hear of it. Only ever compared: it says nothing about the work.
  */
 async function evidenceStampFor(tx: Tx, workUnitId: string, now: Date) {
@@ -1801,6 +1831,15 @@ async function evidenceStampFor(tx: Tx, workUnitId: string, now: Date) {
         })
         .from(externalActions)
         .where(eq(externalActions.workUnitId, workUnitId)),
+    )
+    // A comment leaves the version alone as well, and someone reading the thread has to see it arrive.
+    .unionAll(
+      tx
+        .select({
+          fact: sql<string>`${workComments.id}::text || ':' || ${workComments.version}::text`,
+        })
+        .from(workComments)
+        .where(eq(workComments.workUnitId, workUnitId)),
     );
   const facts = rows.map((row) => row.fact).sort();
   return createHash('sha256').update(facts.join(',')).digest('hex').slice(0, 32);

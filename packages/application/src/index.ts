@@ -54,3 +54,4 @@ export * from './tenancy-ports';
 export * from './tombstone-ledger';
 export * from './webhooks';
 export * from './work';
+export * from './work-comments';

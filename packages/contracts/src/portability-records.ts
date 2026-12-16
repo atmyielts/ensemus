@@ -210,6 +210,7 @@ export const historyRecordSchema = z.strictObject({
     'approval',
     'approval_decision',
     'work_transition',
+    'work_comment',
     'external_action',
     'external_action_receipt',
     'audit_event',
