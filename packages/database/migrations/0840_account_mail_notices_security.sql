@@ -55,7 +55,7 @@ BEGIN
     SELECT count(*) INTO recent FROM platform.account_mail_outbox m
      WHERE m.recipient_sha256=NEW.recipient_sha256 AND m.kind=NEW.kind
        AND m.created_at>now()-interval '1 hour' AND m.status<>'suppressed';
-    IF recent >= CASE WHEN notice THEN 20 ELSE 5 END THEN code := 'RATE_LIMITED';END IF;
+    IF recent >= (CASE WHEN notice THEN 20 ELSE 5 END) THEN code := 'RATE_LIMITED';END IF;
   END IF;
   IF code IS NOT NULL THEN
     NEW.status := 'suppressed';
