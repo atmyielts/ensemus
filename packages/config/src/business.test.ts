@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { loadBusinessConnectorRoutes } from './business';
+import { loadBusinessConnectorRoutes, loadMcpServerRoute } from './business';
 describe('operator business routes', () => {
   it('offers none by default, including an offline or Cloud deployment', () => {
     expect(loadBusinessConnectorRoutes({})).toEqual({});
@@ -25,6 +25,24 @@ describe('operator business routes', () => {
     expect(() =>
       loadBusinessConnectorRoutes({ ENSEMUS_EGRESS_GATEWAY_MEETING_NOTES: 'relay:2525/path' }),
     ).toThrow('Invalid ENSEMUS_EGRESS_GATEWAY_MEETING_NOTES');
+  });
+  it('takes one tool server, only with the name its certificate must carry, and never in Cloud', () => {
+    const env = {
+      ENSEMUS_EGRESS_GATEWAY_MCP: 'egress-mcp:2525',
+      ENSEMUS_MCP_TLS_NAME: 'Tools.example.invalid',
+    };
+    expect(loadMcpServerRoute({})).toBeNull();
+    expect(loadMcpServerRoute(env)).toEqual({
+      address: 'egress-mcp:2525',
+      tlsName: 'tools.example.invalid',
+    });
+    for (const name of ['', 'https://tools.example.invalid', 'tools.example.invalid:443', 'a b'])
+      expect(() => loadMcpServerRoute({ ...env, ENSEMUS_MCP_TLS_NAME: name })).toThrow(
+        /ENSEMUS_MCP_TLS_NAME/,
+      );
+    expect(() => loadMcpServerRoute({ ...env, ENSEMUS_MODE: 'cloud' })).toThrow(
+      /require BYOM or Sovereign/,
+    );
   });
   it('refuses Cloud adapter routing until the multi-tenant route contract exists', () => {
     expect(() =>

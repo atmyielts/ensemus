@@ -209,6 +209,8 @@ describe('lintAgentSpec', () => {
       ],
       ['a suite write', 'sheets.write_range'],
       ['delegation', 'agent.delegate'],
+      ['a tool of a connected server, even to read', `mcp.read.t_${'a'.repeat(32)}`],
+      ['a connected tool that changes something', `mcp.change.t_${'a'.repeat(32)}`],
     ])('may not have %s', (_label, tool) => {
       expect(codesOf(sandbox(['work.read', tool]))).toEqual(['SANDBOX_GRANT_TOO_WIDE']);
     });

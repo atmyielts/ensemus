@@ -29,7 +29,13 @@ import {
 } from '@ensemus/domain/business-connector';
 import { admitBusinessChangeInTx, recheckBusinessChangeInTx } from './business-action-admission';
 import { emailSendPayloadSchema } from '@ensemus/contracts/external-actions';
-import { parseSuiteActionPayload } from '@ensemus/contracts/ai-tools';
+import {
+  connectedToolArgsSchema,
+  connectedToolPayloadSchema,
+  parseSuiteActionPayload,
+  type ConnectedToolPayload,
+} from '@ensemus/contracts/ai-tools';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import { suiteFormulaRefusal, suitePayloadFits } from '@ensemus/contracts/suite-tools';
 import type { AiClassification } from '@ensemus/domain/ai';
 import { isActionTool, isSuiteRule, toolManifest } from '@ensemus/domain/ai-tools';
@@ -80,6 +86,7 @@ import {
   assertStableArtifactSources,
   lockArtifactInputSources,
 } from './knowledge/artifact-provenance';
+import { readReviewedToolInTx } from './connected-tools';
 import { resourceFacts } from './suite-connections';
 import {
   auditAction,
@@ -335,6 +342,32 @@ function freezePayload(
   return frozen;
 }
 
+/**
+ * A change through a connected server's tool (CONNECT-03). The review is read here, under this transaction's
+ * lock, and what it was a review of goes into the payload beside the arguments. So the approval binds the
+ * tool's definition too, and one that changes after somebody agreed is never called on that agreement.
+ */
+async function freezeConnectedPayload(
+  tx: Tx,
+  toolName: string,
+  connectionId: string,
+  payload: unknown,
+  dataClass: AiClassification,
+): Promise<ConnectedToolPayload> {
+  const parsed = connectedToolArgsSchema.safeParse(payload);
+  if (!parsed.success) throw new AppError('INVALID_INPUT');
+  const tool = await readReviewedToolInTx(tx, {
+    toolId: toolName,
+    dataClass,
+  });
+  if (!tool.ok || tool.connectionId !== connectionId) throw new AppError('MCP_TOOL_NOT_APPROVED');
+  return {
+    tool_name: tool.toolName,
+    definition_sha256: tool.definitionSha256,
+    arguments: parsed.data.arguments,
+  };
+}
+
 /** What the connection rule's refusal means to a caller of M3's own service. */
 const USE_REFUSALS: Partial<Record<string, 'INVALID_INPUT' | 'RESTRICTED_NOT_ALLOWED'>> = {
   CONNECTION_TYPE_MISMATCH: 'INVALID_INPUT',
@@ -392,7 +425,15 @@ async function proposeIntentInTx(
       resource: { synced: true, access: ['owner'] },
     });
     if (!use.ok) throw new AppError(USE_REFUSALS[use.code] ?? 'FORBIDDEN');
-    payload = freezePayload(input.toolName, connection, input.payload);
+    payload = parseConnectedToolId(input.toolName)
+      ? await freezeConnectedPayload(
+          tx,
+          input.toolName,
+          connection.id,
+          input.payload,
+          work.classification as AiClassification,
+        )
+      : freezePayload(input.toolName, connection, input.payload);
   }
   const proposal = {
     toolName: input.toolName,
@@ -717,7 +758,8 @@ async function recheckSuiteChange(
 ): Promise<ExternalActionCode | null> {
   const manifest = toolManifest(action.toolName);
   const rule = manifest?.connection;
-  if (!manifest || !rule || !isSuiteRule(rule)) return null;
+  const connected = parseConnectedToolId(action.toolName) !== null;
+  if (!manifest || !rule || !(isSuiteRule(rule) || connected)) return null;
   const initiatorId = await suiteInitiatorOf(tx, action);
   if (initiatorId === undefined) return null;
   const [member] =
@@ -751,7 +793,24 @@ async function recheckSuiteChange(
     connection,
     resource,
   });
-  return checked.ok ? null : checked.code;
+  if (!checked.ok) return checked.code;
+  if (connected) {
+    // The review a person's approval rested on: still there, still of this definition, still for this class.
+    const tool = await readReviewedToolInTx(tx, {
+      toolId: action.toolName,
+      dataClass: action.classification as AiClassification,
+    });
+    const frozen = connectedToolPayloadSchema.safeParse(action.payload);
+    if (
+      !tool.ok ||
+      !frozen.success ||
+      tool.connectionId !== action.connectionId ||
+      tool.toolName !== frozen.data.tool_name ||
+      tool.definitionSha256 !== frozen.data.definition_sha256
+    )
+      return 'CONNECTION_CHANGED';
+  }
+  return null;
 }
 
 export type BeginAttemptResult =

@@ -7,7 +7,8 @@
 
 /** Connector types a tool can be bound to. `email_smtp` is M3's, and the other two are ADR-038's. */
 export const TOOL_CONNECTOR_TYPES = ['email_smtp', 'google_workspace', 'microsoft_365'] as const;
-export type ToolConnectorType = (typeof TOOL_CONNECTOR_TYPES)[number];
+/** And the one whose tools are reviewed rows and not entries here (./connected-tools). */
+export type ToolConnectorType = (typeof TOOL_CONNECTOR_TYPES)[number] | 'mcp_server';
 
 /** The two that a person connects by consent, and so the two whose tools depend on a person's grant. */
 export const SUITE_TOOL_CONNECTOR_TYPES: readonly ToolConnectorType[] = [

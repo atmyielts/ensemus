@@ -198,10 +198,11 @@ export const driveConnectorConfigSchema = z.strictObject({
 export type DriveConnectorConfig = z.infer<typeof driveConnectorConfigSchema>;
 
 /** An MCP connection. The server is the operator's one target, and this is only a path on it. */
-export const mcpConnectorConfigSchema = z.strictObject({
-  // Not `//`, which a URL parser reads as a host, and no `..`, which climbs out of the path.
-  endpoint_path: z.string().regex(/^\/(?!\/)(?!.*\.\.)[A-Za-z0-9/_.-]{0,255}$/),
-});
+// Not `//`, which a URL parser reads as a host, and no `..`, which climbs out of the path.
+const mcpPath = z.string().regex(/^\/(?!\/)(?!.*\.\.)[A-Za-z0-9/_.-]{0,255}$/);
+export const mcpConnectorConfigSchema = z.strictObject({ endpoint_path: mcpPath });
+/** The same, as a person adds it: a connection's settings may hold no key that reads like an address. */
+export const mcpConnectionSettingsSchema = z.strictObject({ path: mcpPath });
 export type McpConnectorConfig = z.infer<typeof mcpConnectorConfigSchema>;
 
 /** Microsoft's directory, or absent for Google. Goes in a path, so it is held to this shape. */

@@ -32,6 +32,7 @@
     "./ai-model-admission": "./src/ai/model-admission.ts",
     "./ai-egress-log": "./src/ai/egress-log.ts",
     "./suite-connections": "./src/suite-connections.ts",
+    "./connected-tools": "./src/connected-tools.ts",
     "./suite-reads": "./src/suite-reads.ts",
     "./suite-settings": "./src/suite-settings.ts",
     "./suite-live-check": "./src/suite-live-check.ts",

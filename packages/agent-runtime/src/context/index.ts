@@ -18,6 +18,7 @@ import {
 import { canonicalJson } from '@ensemus/domain/approval';
 import type { CompiledTurn, ContextMessage } from '@ensemus/intelligence';
 import {
+  connectedToolsText,
   connectionsText,
   coverageText,
   evidenceText,
@@ -153,7 +154,15 @@ export function createMinimalContextCompiler(deps: {
 
       // Which connections a suite tool may name (ADR-038 D5). Only for runs that have one, so a run with
       // none compiles to the same bytes it always did.
-      const connections = connectionsText(brief.usableConnections ?? []);
+      const offered = offeredTools(brief);
+      const connections = [
+        connectionsText(brief.usableConnections ?? []),
+        connectedToolsText(
+          (brief.connectedTools ?? []).filter((tool) => offered.some(({ id }) => id === tool.id)),
+        ),
+      ]
+        .filter(Boolean)
+        .join('\n\n');
       const task = (coverage: string) =>
         taskText({
           agentObjective: brief.objective,
@@ -261,7 +270,7 @@ export function createMinimalContextCompiler(deps: {
 
       return {
         messages,
-        tools: offeredTools(brief),
+        tools: offered,
         // `output.schema_ref` names a file that nothing can load in M4, so answers are plain text and
         // verification happens after the model, not by asking it for a shape.
         responseSchema: null,

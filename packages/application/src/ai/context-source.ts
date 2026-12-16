@@ -45,9 +45,11 @@ import {
 } from './read-scope';
 import { currentRunInputClassInTx } from './model-admission';
 import { lockReadAuthorityBeforeBody } from './read-authority';
+import { listOfferedConnectedTools, type OfferedConnectedTool } from '../connected-tools';
 import { listUsableConnections, type UsableConnection } from '../suite-connections';
 export { loadAgentReadScope } from './read-scope';
 export type { UsableConnection } from '../suite-connections';
+export type { OfferedConnectedTool } from '../connected-tools';
 
 export type LoadedWork = {
   id: string;
@@ -105,6 +107,8 @@ export type LoadedRunBrief = {
    * with the suite tools each could serve. Never scopes, settings or a credential. Absent means none.
    */
   usableConnections?: readonly UsableConnection[];
+  /** Reviewed tools of connected servers that this version names and this run could call now. */
+  connectedTools?: readonly OfferedConnectedTool[];
 };
 
 export interface ContextSource {
@@ -253,23 +257,38 @@ export function createContextSource(deps: {
       const workUnitId = idSchema.safeParse(run.workUnitId);
       const agentVersionId = idSchema.safeParse(run.agentVersionId);
       if (!workUnitId.success || !agentVersionId.success) throw new AppError('NOT_FOUND');
-      const [[row], usableConnections] = await withTenantTx(database, context, async (tx) => {
-        await assertRunInputsOpen(tx, context);
-        const rows = await tx
-          .select({ run: agentRuns, spec: agentVersions.spec })
-          .from(agentRuns)
-          .innerJoin(agentVersions, eq(agentVersions.id, agentRuns.agentVersionId))
-          .where(
-            and(
-              eq(agentRuns.id, context.agentRunId),
-              eq(agentRuns.workUnitId, workUnitId.data),
-              eq(agentRuns.agentVersionId, agentVersionId.data),
-              // A context is built from the run's initiator. One that is not has been put together wrong.
-              eq(agentRuns.initiatorMembershipId, context.membershipId),
-            ),
-          );
-        return [rows, await listUsableConnections(tx, context.membershipId)] as const;
-      });
+      const [[row], usableConnections, connectedTools] = await withTenantTx(
+        database,
+        context,
+        async (tx) => {
+          await assertRunInputsOpen(tx, context);
+          const rows = await tx
+            .select({ run: agentRuns, spec: agentVersions.spec })
+            .from(agentRuns)
+            .innerJoin(agentVersions, eq(agentVersions.id, agentRuns.agentVersionId))
+            .where(
+              and(
+                eq(agentRuns.id, context.agentRunId),
+                eq(agentRuns.workUnitId, workUnitId.data),
+                eq(agentRuns.agentVersionId, agentVersionId.data),
+                // A context is built from the run's initiator. One that is not has been put together wrong.
+                eq(agentRuns.initiatorMembershipId, context.membershipId),
+              ),
+            );
+          const granted = agentSpecV1Schema.safeParse(rows[0]?.spec);
+          return [
+            rows,
+            await listUsableConnections(tx, context.membershipId),
+            granted.success
+              ? await listOfferedConnectedTools(
+                  tx,
+                  granted.data.tools.allow,
+                  classOf(rows[0]!.run.effectiveClassification),
+                )
+              : [],
+          ] as const;
+        },
+      );
       if (!row) throw new AppError('NOT_FOUND');
       // Both were checked when written. A row that no longer parses stops the run rather than guessing.
       const spec = agentSpecV1Schema.safeParse(row.spec);
@@ -299,6 +318,7 @@ export function createContextSource(deps: {
           activeMs: stored.timeoutSeconds * 1000 - stored.activeMs,
         },
         usableConnections,
+        ...(connectedTools.length > 0 ? { connectedTools } : {}),
       };
     },
 

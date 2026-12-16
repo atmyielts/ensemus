@@ -70,6 +70,7 @@ import { claimGeneratedPut, settleGeneratedPut } from '../knowledge/generated-wr
 import { bindModelResultWriteInTx } from './model-admission';
 import { delegatedBodyProofFromProposal } from './delegated-title';
 import { loadAgentReadScopeInTx } from './read-scope';
+import { readReviewedToolInTx, type ReviewedToolResult } from '../connected-tools';
 import { lockConnectionFacts, resourceFacts } from '../suite-connections';
 
 type DraftCitation = Pick<
@@ -612,6 +613,11 @@ export interface ToolStepStore {
       resourceExternalId: string | null;
     },
   ): Promise<{ connection: ConnectionFacts | null; resource: ResourceFacts | null }>;
+  /** A connected server's tool, as its review stands now (CONNECT-03). Locked until the gate commits. */
+  readReviewedTool(
+    tx: Tx,
+    input: { toolId: string; dataClass: AiClassification },
+  ): Promise<ReviewedToolResult>;
   /**
    * Moves the proposal to `running` and writes the request the connector worker answers (migration
    * 0563), in the gate's transaction. The arguments go with it; nothing else of the run does.
@@ -904,6 +910,8 @@ export function createToolStepStore(deps: {
           : null;
       return { connection, resource };
     },
+
+    readReviewedTool: (tx, input) => readReviewedToolInTx(tx, input),
 
     async requestSuiteRead(tx, context, input) {
       await moveProposal(tx, {

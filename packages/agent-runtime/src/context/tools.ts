@@ -72,13 +72,45 @@ function hasConnectionFor(
 }
 
 /** The manifest's order, so the list does not vary with how a spec happens to list its tools. */
+const CONNECTED_PARAMETERS = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['arguments'],
+  properties: { arguments: { type: 'object' } },
+} as const;
+
+/** Our own words only. What the server says about its tool is in the task, marked as data. */
+const CONNECTED_DESCRIPTIONS = {
+  read: 'Read with a tool of a connected server. The list of connected tools in the task says which tool this is and what `arguments` it takes.',
+  change: `Propose a call that changes something through a connected server. The list of connected tools in the task says which tool this is and what \`arguments\` it takes. ${APPROVED}`,
+} as const;
+
+/** Granted by its exact ID like any other tool, and offered only while its review still lets it be called. */
+function connectedTools(
+  brief: Pick<LoadedRunBrief, 'allowedTools' | 'deniedTools' | 'delegatedTools' | 'connectedTools'>,
+): readonly AdapterTool[] {
+  return (brief.connectedTools ?? [])
+    .filter(
+      ({ id }) =>
+        brief.allowedTools.includes(id) &&
+        brief.delegatedTools.includes(id) &&
+        !brief.deniedTools.includes(id),
+    )
+    .map(({ id, kind }) => ({
+      id,
+      version: '1',
+      description: CONNECTED_DESCRIPTIONS[kind],
+      parameters: CONNECTED_PARAMETERS,
+    }));
+}
+
 export function offeredTools(
   brief: Pick<
     LoadedRunBrief,
-    'allowedTools' | 'deniedTools' | 'delegatedTools' | 'usableConnections'
+    'allowedTools' | 'deniedTools' | 'delegatedTools' | 'usableConnections' | 'connectedTools'
   >,
 ): readonly AdapterTool[] {
-  return (TOOL_MANIFESTS as readonly (ToolManifest & { id: ToolId })[])
+  const listed = (TOOL_MANIFESTS as readonly (ToolManifest & { id: ToolId })[])
     .filter(
       (tool) =>
         brief.allowedTools.includes(tool.id) &&
@@ -92,4 +124,5 @@ export function offeredTools(
       description: DESCRIPTIONS[tool.id],
       parameters: parametersOf(tool.id),
     }));
+  return [...listed, ...connectedTools(brief)];
 }

@@ -15,11 +15,12 @@ import {
   type Tx,
 } from '@ensemus/database';
 import { AGENT_RUN_STATUSES, STOP_CODES } from '@ensemus/domain/ai';
-import { TOOL_MANIFESTS } from '@ensemus/domain/ai-tools';
+import { TOOL_MANIFESTS, toolManifest } from '@ensemus/domain/ai-tools';
 import { and, desc, eq, sql, type SQL } from 'drizzle-orm';
 import { AppError } from '../errors';
 import { idSchema } from '../ids';
 import { loadReadable } from '../work';
+import { listReviewedToolsInTx } from '../connected-tools';
 import { databaseInTransaction } from '../transaction-database';
 import {
   getAgentPublicationPolicy,
@@ -222,7 +223,26 @@ export function createRuntimeProductPorts(
       list: (context) =>
         withTenantTx(database, context, async (tx) => {
           await viewer(tx, context);
-          return TOOL_MANIFESTS.map((tool) => ({ ...tool }));
+          const reviewed = await listReviewedToolsInTx(tx);
+          return [
+            ...TOOL_MANIFESTS.map((tool) => ({ ...tool })),
+            // Each under the exact ID a definition would grant. The names are for the person choosing.
+            ...reviewed.flatMap((tool) => {
+              const manifest = toolManifest(tool.id);
+              return manifest
+                ? [
+                    {
+                      id: manifest.id,
+                      version: manifest.version,
+                      class: manifest.class,
+                      requiresApproval: manifest.requiresApproval,
+                      label: tool.toolName,
+                      serverName: tool.serverName,
+                    },
+                  ]
+                : [];
+            }),
+          ];
         }),
     },
     agentRuns: {

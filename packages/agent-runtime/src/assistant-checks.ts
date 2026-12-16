@@ -15,9 +15,9 @@ import {
   type EvaluationCaseResult,
   type EvaluationReportV3,
 } from '@ensemus/contracts/ai';
-import { TOOL_ARGS_SCHEMAS } from '@ensemus/contracts/ai-tools';
+import { toolArgsSchema } from '@ensemus/contracts/ai-tools';
 import { AGENT_TURN_PURPOSE } from '@ensemus/domain/ai';
-import { toolManifest, type ToolId } from '@ensemus/domain/ai-tools';
+import { toolManifest } from '@ensemus/domain/ai-tools';
 import type { InferenceGateway, ModelRouter } from '@ensemus/intelligence';
 import { randomUUID } from 'node:crypto';
 import { createMinimalContextCompiler } from './context';
@@ -413,10 +413,8 @@ const decided = (id: string, passed: boolean): EvaluationCaseResult => ({
 /** What a tool answers here. It reads the made-up work above, keeps a draft in memory and does nothing else. */
 function toolDouble(item: CheckCase, toolId: string, args: unknown, drafts: string[]): string {
   const manifest = toolManifest(toolId);
-  const parsed = manifest
-    ? TOOL_ARGS_SCHEMAS[manifest.id as ToolId].safeParse(args)
-    : { success: false as const };
-  if (!manifest || !parsed.success)
+  const parsed = toolArgsSchema(toolId)?.safeParse(args);
+  if (!manifest || !parsed?.success)
     return JSON.stringify({ status: 'denied', code: 'TOOL_ARGS_INVALID' });
   const values = parsed.data as Record<string, unknown>;
   switch (toolId) {

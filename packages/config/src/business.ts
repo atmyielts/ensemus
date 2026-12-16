@@ -6,8 +6,25 @@ const SETTINGS = {
   ticketing_http: 'ENSEMUS_EGRESS_GATEWAY_TICKETING',
   accounting_http: 'ENSEMUS_EGRESS_GATEWAY_ACCOUNTING',
   meeting_notes_http: 'ENSEMUS_EGRESS_GATEWAY_MEETING_NOTES',
-} as const satisfies Record<BusinessConnectorType | 'meeting_notes_http', string>;
+  // ADR-029 D11: the one server whose tools an administrator reviews. One server for the whole installation
+  // is another company's data in Cloud, so it is refused there as the others are.
+  mcp_server: 'ENSEMUS_EGRESS_GATEWAY_MCP',
+} as const satisfies Record<BusinessConnectorType | 'meeting_notes_http' | 'mcp_server', string>;
 type AdapterRoute = keyof typeof SETTINGS;
+
+/** The connected tool server's gateway and the one name its certificate must carry, or null if it has none. */
+export function loadMcpServerRoute(
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): { address: string; tlsName: string } | null {
+  const address = loadBusinessConnectorRoutes(env).mcp_server;
+  if (!address) return null;
+  const tlsName = env.ENSEMUS_MCP_TLS_NAME?.trim().toLowerCase() ?? '';
+  if (
+    !/^(?=.{1,253}$)[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/.test(tlsName)
+  )
+    throw new ConfigError('Set ENSEMUS_MCP_TLS_NAME to the name on the tool server certificate');
+  return { address, tlsName };
+}
 export function loadBusinessConnectorRoutes(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): Partial<Record<AdapterRoute, string>> {

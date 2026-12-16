@@ -25,7 +25,7 @@ import {
   type AgentDraftAnswers,
   type RiskFinding,
 } from '@ensemus/domain/agent-draft';
-import { TOOL_MANIFESTS } from '@ensemus/domain/ai-tools';
+import { manifestsOf } from '@ensemus/domain/ai-tools';
 import { canonicalJson } from '@ensemus/domain/approval';
 import { canProduct, canReadRecord } from '@ensemus/domain/product-policy';
 import type { ProcessGraph, ProcessSpec } from '@ensemus/domain/process-spec';
@@ -111,7 +111,8 @@ async function subject(tx: Tx, context: TenantContext, kind: Kind, id: string) {
       throw new AppError('DRAFT_INVALID');
     const risk = assessDraft(
       row.answers as AgentDraftAnswers,
-      TOOL_MANIFESTS,
+      // By name, so a reviewed tool that changes something counts as the risk it is.
+      manifestsOf((row.answers as AgentDraftAnswers).toolIds),
       { maxTurns: 100, maxToolCalls: 500, timeoutSeconds: 86400 },
       sha256,
     );

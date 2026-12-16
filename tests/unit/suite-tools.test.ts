@@ -13,6 +13,7 @@ import { NotSent, type Connector, type ConnectorRegistry } from '@ensemus/connec
 import { EMAIL_CONNECTOR_MANIFEST } from '@ensemus/connectors/manifest';
 import {
   GOOGLE_WORKSPACE_MANIFEST,
+  MCP_SERVER_MANIFEST,
   MICROSOFT_365_MANIFEST,
 } from '@ensemus/connectors/knowledge-manifests';
 import { GOOGLE_ACTION_HANDLERS, GOOGLE_READ_HANDLERS } from '@ensemus/connectors/google/tools';
@@ -41,6 +42,7 @@ import {
   type ToolConnectorType,
   type ToolManifest,
 } from '@ensemus/domain/ai-tools';
+import { connectedToolId } from '@ensemus/domain/connected-tools';
 import { ACTION_CONNECTOR_TYPES } from '@ensemus/domain/external-action';
 import {
   CAPABILITY_OWNER,
@@ -494,6 +496,55 @@ describe('the connector side', () => {
     expect(gateway.lookupOf('google_workspace', 'calendar.create_event')).toBe('authoritative');
     expect(gateway.lookupOf('google_workspace', 'gmail.send')).toBe('best_effort');
     expect(gateway.lookupOf('google_workspace', 'email.send')).toBe('best_effort');
+  });
+
+  it('sends through a connected server only the kind of tool that was reviewed as a change', async () => {
+    const send = vi.fn().mockResolvedValue({ outcome: 'accepted', code: 'ACCEPTED_BY_PROVIDER' });
+    const connector = {
+      manifest: MCP_SERVER_MANIFEST,
+      parseConfig: (raw: unknown) => raw,
+      actions: { send, reconcile: vi.fn() },
+    } as unknown as Connector;
+    const gateway = createConnectorGateway({
+      database: {} as never,
+      registry: {
+        get: (type) => (type === 'mcp_server' ? connector : undefined),
+        manifests: () => [MCP_SERVER_MANIFEST],
+      },
+      secrets: { withSecret: vi.fn() } as never,
+      network: { openRelay: vi.fn() },
+    });
+    const attempt = (toolName: string) =>
+      ({
+        externalActionId: 'x',
+        attemptId: 'y',
+        attemptNo: 1,
+        toolName,
+        toolVersion: '1',
+        idempotencyKey: 'k',
+        requestHash: 'h',
+        payload: {},
+        connection: {
+          id: CONNECTION,
+          connectorType: 'mcp_server',
+          config: {},
+          credentialSecretId: null,
+          grantedScopes: [],
+          ownerKind: 'organization',
+        },
+      }) as PreparedAttempt;
+    for (const name of [connectedToolId('read', CONNECTION), 'email.send', 'delete_everything'])
+      await expect(gateway.send('org', attempt(name))).resolves.toMatchObject({
+        outcome: 'not_sent',
+        code: 'CONNECTOR_UNAVAILABLE',
+      });
+    expect(send).not.toHaveBeenCalled();
+    const change = connectedToolId('change', CONNECTION);
+    await expect(gateway.send('org', attempt(change))).resolves.toMatchObject({
+      outcome: 'accepted',
+    });
+    // It cannot be asked what happened, so a lost answer is never read as a failure to send.
+    expect(gateway.lookupOf('mcp_server', change)).toBe('none');
   });
 });
 
