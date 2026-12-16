@@ -11,38 +11,38 @@ import { readDeploymentPosture } from '@/server/deployment-posture';
 import { requireTenant } from '@/server/tenant';
 import { ResidencyRequirements } from './residency-requirements';
 
-export const metadata = { title: 'Deployment posture | Ensemus' };
+export const metadata = { title: 'Where your data is kept | Ensemus' };
 
 const ASPECT_LABELS: Record<IsolationAspect, string> = {
   database: 'Database',
   network: 'Network',
-  worker_pool: 'Worker pool',
-  temporal_namespace: 'Workflow namespace',
+  worker_pool: 'Background processing',
+  temporal_namespace: 'Workflow records',
   object_store: 'File storage',
   backups: 'Backups',
-  embeddings: 'Embeddings',
-  telemetry: 'Telemetry',
-  key_encryption_key: 'Key encryption key',
+  embeddings: 'Search index',
+  telemetry: 'Monitoring records',
+  key_encryption_key: 'Encryption keys',
 };
 const ISOLATION_LABELS: Record<IsolationAspectPosture['state'], string> = {
-  passed: 'Passed on this release',
-  failed: 'Failed on this release',
-  declared: 'Declared by the operator',
-  unchecked: 'Unchecked',
-  stale: 'Release evidence unavailable',
+  passed: 'Checked for this version',
+  failed: 'Did not pass its check',
+  declared: 'Stated, not checked',
+  unchecked: 'Not checked yet',
+  stale: 'Checked for another version',
 };
 const SURFACE_LABELS: Record<ResidencySurface, string> = {
   storage: 'Storage',
   backups: 'Backups',
   support: 'Support access',
-  embeddings: 'Embeddings',
-  inference: 'Model inference',
-  telemetry: 'Telemetry',
+  embeddings: 'Search index',
+  inference: 'AI models',
+  telemetry: 'Monitoring records',
 };
 const RESIDENCY_LABELS: Record<SurfacePosture['state'], string> = {
-  declared_in_region: 'Declared in the home region',
-  declared_elsewhere: 'Includes other regions',
-  undeclared: 'Region unconfirmed',
+  declared_in_region: 'Stays in your home region',
+  declared_elsewhere: 'Uses other regions',
+  undeclared: 'Region not confirmed',
 };
 
 export default async function DeploymentPage({
@@ -72,21 +72,25 @@ export default async function DeploymentPage({
   return (
     <>
       <PageHead
-        title="Deployment posture"
-        description="Review isolation checks and where the operator declares data is handled."
+        title="Where your data is kept"
+        description="Which regions handle your company’s data, and how it is kept apart from other companies’. The regions are as stated by whoever runs Ensemus for you."
       />
       <div className="stack">
         <Card asChild>
           <section className="card" aria-labelledby="isolation-heading">
-            <h2 id="isolation-heading">Isolation checks</h2>
-            <p>{profile.tier === 'dedicated' ? 'Dedicated deployment' : 'Shared deployment'}</p>
+            <h2 id="isolation-heading">Kept apart from others</h2>
+            <p>
+              {profile.tier === 'dedicated'
+                ? 'This Ensemus is set aside for your company alone.'
+                : 'This Ensemus is shared with other companies, and each one can see only its own data.'}
+            </p>
             {isolation.isolated && (
               <p>
-                Isolation checks passed for this release, with declarations for the remaining
-                aspects.
+                Every part that can be checked passed for this version, and the rest are stated by
+                whoever runs Ensemus for you.
               </p>
             )}
-            <ul className="list" aria-label="Isolation check results">
+            <ul className="list" aria-label="What is kept apart">
               {isolation.aspects.map((check) => (
                 <li key={check.aspect}>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -97,9 +101,6 @@ export default async function DeploymentPage({
                   </div>
                   {check.checkedAt && (
                     <div className="muted">Last recorded {formatDateTime(check.checkedAt)}</div>
-                  )}
-                  {check.code && (
-                    <div className="muted break-all font-mono text-xs">{check.code}</div>
                   )}
                 </li>
               ))}
@@ -115,10 +116,10 @@ export default async function DeploymentPage({
                   Home region <strong>{residency.homeRegion}</strong>
                 </>
               ) : (
-                'This deployment has no confirmed home region.'
+                'No home region has been confirmed yet. Ask whoever runs Ensemus for you where your data is kept.'
               )}
             </p>
-            {residency.allInRegion && <p>All six surfaces are declared within the home region.</p>}
+            {residency.allInRegion && <p>Everything listed here stays in your home region.</p>}
             <ul className="list" aria-label="Data handling regions">
               {residency.surfaces.map((surface) => (
                 <li key={surface.surface}>
@@ -127,16 +128,16 @@ export default async function DeploymentPage({
                     <Badge variant="secondary">{RESIDENCY_LABELS[surface.state]}</Badge>
                   </div>
                   {!!surface.regions.length && (
-                    <div className="muted">Declared regions {surface.regions.join(', ')}</div>
+                    <div className="muted">Regions: {surface.regions.join(', ')}</div>
                   )}
                   {surface.evidenceRef && (
                     <div className="muted [overflow-wrap:anywhere]">
-                      Operator reference {surface.evidenceRef}
+                      Where this is written down: {surface.evidenceRef}
                     </div>
                   )}
                   {!!surface.observedElsewhere.length && (
                     <div className="muted">
-                      Additional or unknown locations {surface.observedElsewhere.join(', ')}
+                      Also found in use: {surface.observedElsewhere.join(', ')}
                     </div>
                   )}
                 </li>

@@ -11157,7 +11157,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ", enter its title and when it occurred in UTC, choose a classification, and create it. Confidential is the default. The organizer is listed automatically."
+            "v": ", enter its title and when it took place, choose a classification, and create it. The time is in your own time zone, which the form names, and you can choose another. If the clocks changed that day and the time happened twice, the form asks which one you mean. Confidential is the default. The organizer is listed automatically."
           }
         ]
       },

@@ -92,7 +92,8 @@ export const invitations = orgSchema.table(
       columns: [t.organizationId, t.invitedByMembershipId],
       foreignColumns: [memberships.organizationId, memberships.id],
     }),
-    check('invitations_role_check', sql`${t.role} in ('admin','member')`),
+    // 0831: only the operator's provisioning function writes an owner's, and the database holds that.
+    check('invitations_role_check', sql`${t.role} in ('owner','admin','member')`),
   ],
 );
 

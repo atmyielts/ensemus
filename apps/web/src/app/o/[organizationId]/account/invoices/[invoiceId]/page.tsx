@@ -8,9 +8,14 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { getInvoice } from '@ensemus/application/saas/invoices';
+import { getCheckoutOptions } from '@ensemus/application/saas/checkout';
+import { listInvoicePayments } from '@ensemus/application/saas/payments';
+import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
 import { BillingMoney } from '@/components/billing-money';
-import { BackLink, PageHead, formatDateTime } from '@/components/ui';
+import { InvoicePayment } from '@/components/invoice-payment';
+import { BackLink, ErrorNotice, PageHead, formatDateTime } from '@/components/ui';
+import { checkoutSettings } from '@/server/checkout-settings';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
 export const metadata = { title: 'Invoice | Ensemus' };
 const kinds: Record<string, string> = {
@@ -22,12 +27,18 @@ const kinds: Record<string, string> = {
 };
 export default async function InvoicePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ organizationId: string; invoiceId: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   const { organizationId, invoiceId } = await params;
   const { database, context } = await requireAccountTenant(organizationId);
-  const invoice = await orNotFound(getInvoice(database, context, invoiceId));
+  const [invoice, options, payments] = await Promise.all([
+    orNotFound(getInvoice(database, context, invoiceId)),
+    orNotFound(getCheckoutOptions(database, context, { invoiceId }, checkoutSettings())),
+    orNotFound(listInvoicePayments(database, context, { invoiceId })),
+  ]);
   const base = `/o/${organizationId}/account/invoices`;
   return (
     <div className="stack">
@@ -42,6 +53,7 @@ export default async function InvoicePage({
             : 'Your plan’s terms and what was used in this period.'
         }
       />
+      <ErrorNotice code={(await searchParams).error} />
       {invoice.status === 'draft' ? (
         <p className="notice">
           This invoice is a draft. Tax and its final payable total are still being checked. Nothing
@@ -88,7 +100,7 @@ export default async function InvoicePage({
             {invoice.lines.map((line) => (
               <TableRow key={line.lineNo}>
                 <TableHead scope="row">
-                  {kinds[line.kind] ?? line.kind}
+                  {kinds[line.kind] ?? 'Other charge'}
                   {line.meter && <p className="muted">{line.meter}</p>}
                 </TableHead>
                 <TableCell>
@@ -129,12 +141,15 @@ export default async function InvoicePage({
           <Link href={`/o/${organizationId}/account/credits`}>credit activity</Link>.
         </p>
       )}
-      {(invoice.status === 'open' || invoice.status === 'uncollectible') && (
-        <div>
-          <Link className="button" href={`${base}/${invoice.id}/pay`}>
-            Review payment
-          </Link>
-        </div>
+      {invoice.status !== 'draft' && (
+        <InvoicePayment
+          base={`${base}/${invoice.id}`}
+          supportHref={`/o/${organizationId}/account/support`}
+          organizationId={organizationId}
+          options={options}
+          payments={payments}
+          manageable={can(context.role, 'billing.manage')}
+        />
       )}
       <details>
         <summary>Pricing record</summary>

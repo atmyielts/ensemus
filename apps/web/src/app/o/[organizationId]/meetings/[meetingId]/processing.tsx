@@ -29,7 +29,8 @@ const statusLabels: Record<DerivationRunView['status'], string> = {
 };
 
 const reasonLabels: Partial<Record<MeetingStopCode, string>> = {
-  MEETINGS_NOT_ENABLED: 'Meeting processing is turned off for this workspace.',
+  MEETINGS_NOT_ENABLED:
+    'Meetings are turned off for your company. An administrator can turn them on under Meeting settings.',
   CONSENT_INCOMPLETE: 'Everyone listed must agree before notes can be processed.',
   CONSENT_WITHDRAWN: 'Someone withdrew consent.',
   PROVIDER_NOT_APPROVED: 'This provider is no longer approved for the request.',

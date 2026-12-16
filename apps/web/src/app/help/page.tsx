@@ -12,6 +12,10 @@ export default function HelpPage() {
   return (
     <main className="centered help">
       <Wordmark />
+      {/* The same link for everyone: it opens the reader's workspace, or asks them to sign in first. */}
+      <p className="back">
+        <Link href="/">Back to your workspace</Link>
+      </p>
       <div className="sheet">
         <h1>Help</h1>
         {sections.length === 0 ? (

@@ -14,7 +14,11 @@ test('the Marketplace is hidden from the catalog when disabled', async ({ open }
   await page.goto(`${root}/skills`);
   await expect(page.getByRole('link', { name: 'Marketplace', exact: true })).toHaveCount(0);
   await page.goto(`${root}/marketplace`);
-  await expect(page.getByText('Marketplace unavailable')).toBeVisible();
+  await expect(page.getByText('The marketplace is off')).toBeVisible();
+  await expect(page.getByText('Whoever runs Ensemus for you can turn it on.')).toBeVisible();
+  // A page inside it goes to the same explanation, and the menu leaves the area out.
+  await page.goto(`${root}/marketplace/installations`);
+  await expect(page).toHaveURL(new RegExp(`${root}/marketplace$`));
   await expect(page.getByRole('navigation', { name: 'Marketplace', exact: true })).toHaveCount(0);
 });
 

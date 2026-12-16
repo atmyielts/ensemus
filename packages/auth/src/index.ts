@@ -214,6 +214,7 @@ export function createAuth(options: AuthOptions) {
           '/reset-password': { window: 60, max: 5 },
           '/change-password': { window: 60, max: 5 },
           '/change-email': { window: 60, max: 3 },
+          '/update-user': { window: 60, max: 10 },
           '/send-verification-email': { window: 5 * 60, max: 3 },
           '/verify-email': { window: 60, max: 10 },
         },

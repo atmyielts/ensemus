@@ -618,6 +618,13 @@ export async function acceptInvitation(
     invitation.email === input.email.trim().toLowerCase();
   if (!usable) throw new AppError('INVITATION_INVALID');
   await input.assertServing?.(invitation.organizationId, input.userId);
+  if (invitation.role === 'owner')
+    return acceptOwnerInvitation(database, {
+      organizationId: invitation.organizationId,
+      invitationId: invitation.id,
+      tokenHash,
+      userId: input.userId,
+    });
 
   return withNewTenantTx(database, invitation.organizationId, input.userId, async (tx) => {
     // Re-read under a lock, so two simultaneous accepts cannot both succeed.
@@ -699,6 +706,35 @@ export async function acceptInvitation(
       existingMembershipId: existing?.id,
     });
     return { status: 'joined', organizationId: current.organizationId };
+  });
+}
+
+/**
+ * A first owner's invitation, from the operator's command (ADR-032 D3). Nobody in the new workspace can
+ * have invited or could confirm them, so the database checks the link and the very account the operator
+ * named together, and activates that one membership. An address nobody has proven is not enough without
+ * the link, and the link is nothing without the account.
+ */
+function acceptOwnerInvitation(
+  database: AppDatabase,
+  input: { organizationId: string; invitationId: string; tokenHash: string; userId: string },
+): Promise<InvitationOutcome> {
+  return withNewTenantTx(database, input.organizationId, input.userId, async (tx) => {
+    const { rows } = await tx.execute<{ id: string | null }>(
+      sql`select operations.accept_owner_invitation(${input.tokenHash}) as id`,
+    );
+    const membershipId = rows[0]?.id;
+    if (!membershipId) throw new AppError('INVITATION_INVALID');
+    await appendAudit(tx, {
+      organizationId: input.organizationId,
+      actorType: 'user',
+      actorId: membershipId,
+      action: 'member.joined',
+      targetRef: `invitation:${input.invitationId}`,
+      decision: 'allow',
+      safeReason: 'FIRST_OWNER',
+    });
+    return { status: 'joined', organizationId: input.organizationId };
   });
 }
 

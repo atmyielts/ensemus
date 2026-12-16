@@ -66,6 +66,8 @@ Everything an operator does is `node dist/ops.js <area> <command>` on the deploy
 | `ensemus_support` | `support.*` | Everything else, which a test proves from the catalog (`SEC-011`) |
 | `ensemus_eraser` | `SELECT (organization_id), DELETE` on content tables, only while that tenant's offboarding is `erasing` with no active hold | Read any content, ever. It deletes and counts |
 
+**Opening a customer's workspace takes two roles (migration 0831).** `ops.js tenant provision` asks as `ensemus_operator`, through one function that answers for a person who already has an account. `ensemus_app` then creates the workspace and spends that grant in the same transaction, which works once, within ten minutes, for exactly that organization, membership and person. The owner is only invited, so the workspace is closed to them until they sign in as themselves and bring the link. Neither role can do the other's half, and no tenant administrator can write an owner's invitation. Nobody has reviewed this SQL yet.
+
 **They are `NOLOGIN` in `provision.sql`.** No credential for them exists in a default install, and an operator gives one deliberately with `ALTER ROLE`. Enabling the eraser is a deliberate act. This also means this milestone adds no compose secret and changes no container until the owner decides to operate a hosted service, so a Sovereign install never gets these credentials at all.
 
 **Upgrade trap.** `ensemus_migrator` has no `CREATEROLE`, and `provision.sql` only runs on an empty data directory. Existing installs run `infrastructure/compose/postgres/upgrade-roles-m8.sql` as a superuser first, and migration 0501 stops with a message naming that file if they did not. M4's plan has the same shape for `ensemus_agent`.

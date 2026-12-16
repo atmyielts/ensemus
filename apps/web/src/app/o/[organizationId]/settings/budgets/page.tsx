@@ -15,6 +15,8 @@ import { can } from '@ensemus/domain/policy';
 import { notFound } from 'next/navigation';
 import { SubmitButton } from '@/components/submit-button';
 import { Empty, ErrorNotice, PageHead } from '@/components/ui';
+import { creditText } from '@/lib/credits';
+import { sharingReason } from '@/lib/reason-words';
 import { requireTenant } from '@/server/tenant';
 import { setBudgetAction } from './actions';
 
@@ -31,10 +33,9 @@ const FEATURE_WORDS: Record<string, string> = {
   'model.call': 'Calling a model',
 };
 
-/** Words the web tier owns. The code goes alongside, so an admin can match it to a run's stop reason. */
 const DENIAL_WORDS: Record<DenialKind, string> = {
   entitlement: 'Not included for this organization. This is about the account, not your rules.',
-  budget: 'Stopped by a spending limit, or by a model with no rate card.',
+  budget: 'Stopped by a spending limit, or by an AI model with no prices set.',
   policy: 'Stopped by your organization’s own policy. The account would have allowed it.',
 };
 
@@ -191,7 +192,7 @@ export default async function BudgetsPage({
                   <li key={stop.code}>
                     {DENIAL_WORDS[stop.kind]}
                     <small className="muted">
-                      {stop.count} {stop.count === 1 ? 'run' : 'runs'}, code {stop.code}
+                      {sharingReason(stop.code)} {stop.count} {stop.count === 1 ? 'run' : 'runs'}.
                     </small>
                   </li>
                 ))}
@@ -205,15 +206,17 @@ export default async function BudgetsPage({
             <h2 id="entitlements-heading">What your plan includes</h2>
             <p>{MODE_WORDS[entitlements.mode]}</p>
             <dl className="gap-above">
-              <dt>Credit balance, in microcredits</dt>
+              <dt>Credits left</dt>
               <dd>
-                {entitlements.capacity.balanceMicrocredits?.toLocaleString('en-US') ??
-                  'Unavailable'}
+                {entitlements.capacity.balanceMicrocredits === undefined
+                  ? 'Unavailable'
+                  : creditText(BigInt(entitlements.capacity.balanceMicrocredits))}
               </dd>
-              <dt>Included microcredits</dt>
+              <dt>Credits included each period</dt>
               <dd>
-                {entitlements.capacity.includedMicrocredits?.toLocaleString('en-US') ??
-                  'Unavailable'}
+                {entitlements.capacity.includedMicrocredits === undefined
+                  ? 'Unavailable'
+                  : creditText(BigInt(entitlements.capacity.includedMicrocredits))}
               </dd>
               <dt>Active member limit</dt>
               <dd>
@@ -221,8 +224,7 @@ export default async function BudgetsPage({
               </dd>
             </dl>
             <p className="muted gap-above">
-              A microcredit is a millionth of a credit. An amount that is unavailable is never shown
-              as zero, and Billing shows exact balances.
+              An amount that cannot be read is shown as unavailable, never as zero.
             </p>
             {entitlements.features.length === 0 ? (
               <Empty title="Nothing included yet">Until something is, assistants cannot run.</Empty>

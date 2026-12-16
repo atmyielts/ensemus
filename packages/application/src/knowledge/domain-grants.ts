@@ -4,10 +4,16 @@
 // (migration 0712), so nothing here decides who reads what. "Anyone with the link" never reaches anyone.
 // Changing it widens or narrows access, so it is a security policy change: security_policy.manage, recent
 // MFA, audited, and 0404's guard refuses it in SQL without that.
-import { memberships, type AppDatabase, type TenantContext, type Tx } from '@ensemus/database';
-import { securityPolicies } from '@ensemus/database/product';
+import {
+  memberships,
+  users,
+  type AppDatabase,
+  type TenantContext,
+  type Tx,
+} from '@ensemus/database';
+import { securityPolicies, ssoConnections } from '@ensemus/database/product';
 import { canProduct, DEFAULT_MFA_MAX_AGE_SECONDS } from '@ensemus/domain/product-policy';
-import { and, eq } from 'drizzle-orm';
+import { and, asc, eq, sql } from 'drizzle-orm';
 import { AppError } from '../errors';
 import { assertRecentMfa, withPrivilegeTx, type SessionProof } from '../product/privileged';
 import { auditAction } from '../work';
@@ -46,6 +52,59 @@ export function getDomainGrantSetting(
       .from(securityPolicies)
       .where(eq(securityPolicies.organizationId, context.organizationId));
     return row ?? { enabled: false, version: 1 };
+  });
+}
+
+export type DomainGrantAudience = {
+  /** The email domains this organization has verified. Empty means the setting could reach nobody. */
+  domains: string[];
+  /** Everyone a whole-domain share reaches, or would reach, as of now. */
+  people: { membershipId: string; name: string }[];
+};
+
+/**
+ * Who the setting reaches, whether it is on or still off, so an owner reads the names before choosing.
+ * The rule is knowledge.verified_domain_member's, without its test that the setting is already on.
+ */
+export function getDomainGrantAudience(
+  database: AppDatabase,
+  context: TenantContext,
+): Promise<DomainGrantAudience> {
+  return withPrivilegeTx(database, context, async (tx) => {
+    const fresh = await activePerson(tx, context);
+    if (!canProduct(fresh.role, 'security_policy.manage')) throw new AppError('NOT_FOUND');
+    const domains = await tx
+      .selectDistinct({ domain: ssoConnections.domain })
+      .from(ssoConnections)
+      .where(
+        and(
+          eq(ssoConnections.organizationId, fresh.organizationId),
+          eq(ssoConnections.domainState, 'verified'),
+        ),
+      )
+      .orderBy(asc(ssoConnections.domain));
+    const people = await tx
+      .selectDistinct({ membershipId: memberships.id, name: users.name })
+      .from(memberships)
+      .innerJoin(users, eq(users.id, memberships.userId))
+      .innerJoin(
+        ssoConnections,
+        and(
+          eq(ssoConnections.organizationId, memberships.organizationId),
+          eq(ssoConnections.domainState, 'verified'),
+          sql`lower(split_part(${users.email}, '@', 2)) = ${ssoConnections.domain}`,
+        ),
+      )
+      .where(
+        and(
+          eq(memberships.organizationId, fresh.organizationId),
+          eq(memberships.status, 'active'),
+          eq(users.emailVerified, true),
+          sql`split_part(${users.email}, '@', 3) = ''`,
+        ),
+      )
+      .orderBy(asc(users.name), asc(memberships.id));
+    return { domains: domains.map((row) => row.domain), people };
   });
 }
 

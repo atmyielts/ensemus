@@ -12,7 +12,7 @@ const SEVERITY: Record<AdvisorySeverity, { label: string; tone: string }> = {
 
 function affected(advisory: AdvisoryView) {
   if (advisory.affectsThisRelease === null) {
-    return 'This deployment does not know which release it runs, so compare the versions below yourself.';
+    return 'The version running here is not known, so compare the versions below yourself.';
   }
   return advisory.affectsThisRelease
     ? 'This advisory names the release running here.'

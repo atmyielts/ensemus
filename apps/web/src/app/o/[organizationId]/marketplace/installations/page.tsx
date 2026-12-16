@@ -2,7 +2,7 @@ import { listInstallations } from '@ensemus/application';
 import type { InstallationFailureCode } from '@ensemus/domain/marketplace';
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { BackLink, Empty, formatDateTime, PageHead, StatusBadge } from '@/components/ui';
 import { getSkillFeatureGate } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
@@ -29,7 +29,8 @@ export default async function MarketplaceInstallationsPage({
 }) {
   const { organizationId } = await params;
   const { database, context } = await requireTenant(organizationId);
-  if (!(await getSkillFeatureGate().isEnabled(context, 'marketplace'))) notFound();
+  if (!(await getSkillFeatureGate().isEnabled(context, 'marketplace')))
+    redirect(`/o/${organizationId}/marketplace`);
   const root = `/o/${organizationId}`;
   const base = `${root}/marketplace`;
   const href = `${base}/installations`;

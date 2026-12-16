@@ -1419,22 +1419,36 @@
     {
       "idx": 202,
       "version": "7",
-      "when": 1794201808810,
+      "when": 1794201807675,
       "tag": "0810_client_project_lifecycle",
       "breakpoints": true
     },
     {
       "idx": 203,
       "version": "7",
-      "when": 1794201808811,
+      "when": 1794201807676,
       "tag": "0811_member_managers",
       "breakpoints": true
     },
     {
       "idx": 204,
       "version": "7",
-      "when": 1794201808812,
+      "when": 1794201807677,
       "tag": "0812_manager_approvals",
+      "breakpoints": true
+    },
+    {
+      "idx": 205,
+      "version": "7",
+      "when": 1794201807678,
+      "tag": "0830_onboarding_data_choices",
+      "breakpoints": true
+    },
+    {
+      "idx": 206,
+      "version": "7",
+      "when": 1794201807679,
+      "tag": "0831_tenant_provisioning",
       "breakpoints": true
     }
   ]

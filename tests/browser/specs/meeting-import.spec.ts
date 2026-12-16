@@ -84,6 +84,10 @@ for (const javaScriptEnabled of [true, false]) {
         .getByRole('textbox', { name: 'Meeting title' })
         .fill('Generated connected meeting');
       await page.locator('input[name="occurredAt"]').fill('2026-11-20T10:00');
+      const zone = page.getByLabel('Time zone', { exact: true });
+      // The browser fills in the reader's zone. Without JavaScript the person has to choose one.
+      if (javaScriptEnabled) await expect(zone).not.toHaveValue('');
+      await zone.selectOption('Asia/Tashkent');
       await page
         .locator('form:has(select[name="resourceId"])')
         .getByRole('button', { name: /Create|Start/ })

@@ -15,6 +15,7 @@ import {
 } from '@/components/ui';
 import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
+import { rehearsalReason } from '@/lib/reason-words';
 import { studioScenarioName, studioToolName } from '@/lib/studio-present';
 
 export const metadata = { title: 'Rehearsal report | Ensemus' };
@@ -169,14 +170,23 @@ export default async function SimulationPage({
                         </strong>
                         <br />
                         <small>
-                          {step.subject === 'model'
-                            ? 'Played by a script; no real model was called'
-                            : decisionLabel[step.decision]}
+                          {step.subject !== 'model' && `${decisionLabel[step.decision]}. `}
+                          {rehearsalReason(step.reasonCode)}
                         </small>
                       </span>
                     </li>
                   ))}
                 </ol>
+                {report.failureCodes.length > 0 && (
+                  <>
+                    <h3 className="gap-above-large">What went wrong</h3>
+                    <ul>
+                      {report.failureCodes.map((code, index) => (
+                        <li key={`${index}-${code}`}>{rehearsalReason(code)}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 <h3 className="gap-above-large">Changes outside Ensemus</h3>
                 {report.wouldWriteOutside.length ? (
                   <>
@@ -247,44 +257,7 @@ export default async function SimulationPage({
                   <code>{run.scenarioKey}</code>
                 </dd>
               </div>
-              <div>
-                <dt>Stored status</dt>
-                <dd>
-                  <code>{run.status}</code>
-                </dd>
-              </div>
-              {run.outcomeCode && (
-                <div>
-                  <dt>Outcome code</dt>
-                  <dd>
-                    <code>{run.outcomeCode}</code>
-                  </dd>
-                </div>
-              )}
             </dl>
-            {report && (
-              <>
-                <h3 className="gap-above">Rule codes</h3>
-                <ul>
-                  {report.steps.map((step) => (
-                    <li key={step.index}>
-                      <code>
-                        {step.subject}: {step.reasonCode}
-                      </code>
-                    </li>
-                  ))}
-                </ul>
-                {report.failureCodes.length > 0 && (
-                  <ul>
-                    {report.failureCodes.map((code, index) => (
-                      <li key={`${index}-${code}`}>
-                        <code>{code}</code>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </>
-            )}
           </details>
         </aside>
       </div>

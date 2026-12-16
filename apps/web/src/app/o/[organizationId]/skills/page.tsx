@@ -4,7 +4,8 @@ import { ChevronRightIcon } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ActionLink, ClassificationBadge, Empty, PageHead, StatusBadge } from '@/components/ui';
-import { getSkillFeatureGate } from '@/server/skill-runtime';
+import { featureOffWords } from '@/lib/feature-off';
+import { getSkillFeatureGate, skillFeatureOff } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
 
 export const metadata = { title: 'Skill catalog | Ensemus' };
@@ -21,16 +22,17 @@ export default async function SkillsPage({
   const base = `/o/${organizationId}`;
   const manage = can(context.role, 'skill.manage');
   const gate = getSkillFeatureGate();
-  const [page, canCreate, marketplaceEnabled] = await Promise.all([
+  const [page, creationOff, marketplaceEnabled] = await Promise.all([
     listSkillPackages(database, context, cursor === undefined ? {} : { after: cursor }).catch(
       (error) => {
         if (error instanceof AppError && error.code === 'INVALID_INPUT') notFound();
         throw error;
       },
     ),
-    manage && gate.isEnabled(context, 'skill_catalog'),
+    manage ? skillFeatureOff(context, 'skill_catalog') : null,
     gate.isEnabled(context, 'marketplace'),
   ]);
+  const canCreate = manage && creationOff === null;
   return (
     <>
       <PageHead
@@ -51,14 +53,17 @@ export default async function SkillsPage({
           </>
         }
       />
+      {creationOff && page.items.length > 0 && (
+        <p className="notice">{featureOffWords('Adding skill packages', creationOff)}</p>
+      )}
       {page.items.length === 0 ? (
         <Empty title={cursor ? 'No more packages' : 'No skill packages yet'}>
           {cursor ? (
             <Link href={`${base}/skills`}>Back to the catalog</Link>
           ) : canCreate ? (
             'Create a package to give a skill a name in this workspace.'
-          ) : manage ? (
-            'Package creation is disabled for this workspace.'
+          ) : creationOff ? (
+            featureOffWords('Adding skill packages', creationOff)
           ) : (
             'Packages added by your workspace administrators will appear here.'
           )}

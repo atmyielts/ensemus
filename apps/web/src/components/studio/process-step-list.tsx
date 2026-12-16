@@ -99,11 +99,6 @@ export function ProcessStepList({
                 <p className="gap-above-small">
                   Step key: <code>{step.key}</code>
                 </p>
-                {step.stopCode && /^[A-Z][A-Z0-9_]{1,63}$/.test(step.stopCode) && (
-                  <p>
-                    Recorded code: <code>{step.stopCode}</code>
-                  </p>
-                )}
               </details>
             </li>
           ))}

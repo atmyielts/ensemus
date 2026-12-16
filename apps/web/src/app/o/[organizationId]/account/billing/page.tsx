@@ -22,6 +22,7 @@ import {
   startSubscriptionAction,
   withdrawCancellationAction,
 } from '@/server/billing-actions';
+import { creditAmount } from '@/lib/credits';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
 
 export const metadata = { title: 'Billing | Ensemus' };
@@ -184,8 +185,8 @@ export default async function BillingPage({
                 </p>
                 <p>
                   {plan.includedMicrocredits === null
-                    ? 'Model usage is billed by your own provider.'
-                    : `Included capacity: ${plan.includedMicrocredits.toString()} microcredits. ${plan.overagePolicy === 'explicit_top_up' ? 'Additional capacity requires an explicit top-up.' : 'Model activity pauses when capacity is exhausted.'}`}
+                    ? 'You pay your own AI model company for model use.'
+                    : `Includes ${creditAmount(plan.includedMicrocredits)} each period. ${plan.overagePolicy === 'explicit_top_up' ? 'You can order a top-up if you need more.' : 'AI model use pauses when they run out.'}`}
                 </p>
                 {plan.features.length > 0 && <p>Included features: {plan.features.join(', ')}.</p>}
               </li>

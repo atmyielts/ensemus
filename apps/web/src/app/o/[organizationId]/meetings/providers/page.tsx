@@ -73,6 +73,7 @@ export default async function MeetingProvidersPage({
                 organizationId={organizationId}
                 options={modelOptions}
                 requestKey={randomUUID()}
+                zones={Intl.supportedValuesOf('timeZone')}
               />
             )}
             {sourceOptions.length > 0 && (
@@ -81,6 +82,7 @@ export default async function MeetingProvidersPage({
                 organizationId={organizationId}
                 options={sourceOptions}
                 requestKey={randomUUID()}
+                zones={Intl.supportedValuesOf('timeZone')}
               />
             )}
             {modelOptions.length === 0 && sourceOptions.length === 0 && (

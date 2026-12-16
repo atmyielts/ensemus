@@ -301,7 +301,7 @@ export default async function MeetingPage({
               unavailable={
                 organizer && options.length === 0
                   ? !settings.enabled
-                    ? 'Meeting processing is turned off for this workspace.'
+                    ? 'Meetings are turned off for your company. An administrator can turn them on under Meeting settings.'
                     : meeting.classification === 'restricted'
                       ? 'Restricted meeting notes cannot be sent to a model.'
                       : 'A workspace administrator must approve a model for this meeting’s classification.'

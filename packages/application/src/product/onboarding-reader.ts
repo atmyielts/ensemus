@@ -1,9 +1,12 @@
 import { createHash } from 'node:crypto';
 import {
+  deploymentProfile,
   memberships,
   invitations,
   teams,
   projects,
+  residencyRequirements,
+  retentionRules,
   users,
   workUnits,
   type TenantContext,
@@ -17,6 +20,7 @@ import {
 } from '@ensemus/database/product';
 import { canonicalJson } from '@ensemus/domain/approval';
 import {
+  isSkippableStep,
   onboardingStatus,
   type OnboardingFacts,
   type OnboardingStatus,
@@ -66,6 +70,25 @@ export async function onboardingSnapshot(tx: Tx, actor: TenantContext, optional:
     .select({ enrolled: users.twoFactorEnabled })
     .from(users)
     .where(eq(users.id, actor.userId));
+  // Their own pages change these, under their own permission. This only reads whether one exists.
+  const [profile] = await tx
+    .select({ homeRegion: deploymentProfile.homeRegion })
+    .from(deploymentProfile);
+  const residency = await tx
+    .select({ scope: residencyRequirements.scope })
+    .from(residencyRequirements)
+    .where(eq(residencyRequirements.organizationId, actor.organizationId))
+    .limit(1);
+  const retention = await tx
+    .select({ id: retentionRules.id })
+    .from(retentionRules)
+    .where(
+      and(
+        eq(retentionRules.organizationId, actor.organizationId),
+        isNull(retentionRules.supersededAt),
+      ),
+    )
+    .limit(1);
   const choices = await tx.select().from(onboardingSteps);
   const [receipt] = await tx
     .select()
@@ -121,6 +144,8 @@ export async function onboardingSnapshot(tx: Tx, actor: TenantContext, optional:
     responsibilityAcknowledged: choices.some(
       (c) => c.stepKey === 'responsibility_statement' && c.status === 'acknowledged',
     ),
+    residencyRequirements: profile?.homeRegion || residency.length ? residency.length : null,
+    retentionRules: retention.length,
     activeMembers: members.length,
     pendingInvitations: invites.length,
     teams: structure.length,
@@ -130,12 +155,9 @@ export async function onboardingSnapshot(tx: Tx, actor: TenantContext, optional:
     passedSimulations: latestSimulation?.usable ? 1 : 0,
     workUnits: work.length,
     skipped: choices
-      .filter(
-        (c) =>
-          c.status === 'skipped' &&
-          (c.stepKey === 'model_provider' || c.stepKey === 'first_knowledge_source'),
-      )
-      .map((c) => c.stepKey as 'model_provider' | 'first_knowledge_source'),
+      .filter((c) => c.status === 'skipped')
+      .map((c) => c.stepKey)
+      .filter(isSkippableStep),
   };
   const view: CompanyOnboardingView = {
     ...onboardingStatus(facts),

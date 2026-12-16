@@ -4,6 +4,7 @@ import { ErrorNotice } from '@/components/ui';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
+import { ZonedTimeField } from '@/components/zoned-time-field';
 import { SubmitButton } from '@/components/submit-button';
 import { saveProvider } from './actions';
 
@@ -12,11 +13,13 @@ export function ProviderForm({
   kind,
   requestKey,
   options,
+  zones,
 }: {
   organizationId: string;
   kind: 'model' | 'source';
   requestKey: string;
   options: readonly { id: string; name: string }[];
+  zones: readonly string[];
 }) {
   const path = '/o/' + organizationId + '/meetings/providers';
   const [state, action] = useActionState(saveProvider.bind(null, organizationId, kind), {}, path);
@@ -75,10 +78,7 @@ export function ProviderForm({
           Terms reference
           <Input name="terms" defaultValue={draft?.terms} maxLength={200} required />
         </Label>
-        <Label>
-          Expires at (UTC)
-          <Input name="expiry" defaultValue={draft?.expiry} type="datetime-local" required />
-        </Label>
+        <ZonedTimeField name="expiry" label="Approval ends" zones={zones} draft={draft?.expiry} />
         <div>
           <SubmitButton>Approve provider</SubmitButton>
         </div>

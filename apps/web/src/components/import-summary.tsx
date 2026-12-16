@@ -16,7 +16,7 @@ import type {
 import { formatDateTime } from './ui';
 
 const STATUS: Record<ImportStatus, { label: string; tone: string }> = {
-  requested: { label: 'Waiting for your operator', tone: 'attention' },
+  requested: { label: 'Waiting to be brought in', tone: 'attention' },
   running: { label: 'In progress', tone: 'active' },
   completed: { label: 'Done', tone: 'done' },
   completed_with_warnings: { label: 'Done, with warnings', tone: 'attention' },
@@ -67,12 +67,12 @@ const FAILURE_WORDS: Record<ImportFailureCode, string> = {
   FORMAT_NOT_SUPPORTED: 'This archive was made by a newer release than this one can read.',
   TARGET_NOT_EMPTY: 'This organization is no longer empty, so an archive cannot go into it.',
   STORE_UNAVAILABLE:
-    'File storage could not be confirmed. Your operator must inspect uncertain writes before retrying; they are held and never sent again automatically.',
+    'File storage could not be confirmed. Whoever runs Ensemus for you has to check what was saved before trying again. Nothing is sent again by itself.',
 };
 
 const kindLabel = (kind: string) => kind.replaceAll('_', ' ');
 
-/** How an import stands: what your operator does next, what arrived, and every warning in words. */
+/** How an import stands: what happens next, what arrived, and every warning in words. */
 export function ImportSummary({
   organizationId,
   view,
@@ -101,13 +101,13 @@ export function ImportSummary({
         <div className="gap-above">
           <p>
             {view.status === 'failed'
-              ? 'Completed steps may already be present. Your operator must review the failure before resuming the same archive. Uncertain file writes stay held and are never sent again automatically.'
-              : 'Your operator runs the import on their own machine, with the organization-import command, so the private key that opens the archive never reaches this page or this service.'}
+              ? 'Some of it may already be here. Whoever runs Ensemus for you has to look at what went wrong before carrying on with the same archive. Nothing is sent again by itself.'
+              : 'Whoever runs Ensemus for you brings the archive in from their own machine, so the private key that opens it never reaches this page. Give them the two references below.'}
           </p>
           <dl className="gap-above">
-            <dt>Organization ID</dt>
+            <dt>Reference for this organization</dt>
             <dd>{organizationId}</dd>
-            <dt>Import ID</dt>
+            <dt>Reference for this import</dt>
             <dd>{view.id}</dd>
           </dl>
         </div>

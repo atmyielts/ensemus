@@ -72,8 +72,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-032-saas-operations-and-billing.md",
-      "size_bytes": 38597,
-      "sha256": "8fc1535058bab711edf55f56ca9a6494e2446ec1baf9252cd7a6d0cce8fe43b6"
+      "size_bytes": 39224,
+      "sha256": "74834a510d3c634a5059016586449997f5aae7ffcf97abc8d69077ea9dba40a3"
     },
     {
       "path": "00-foundation/adr/ADR-033-expansion-packs-connectors-meetings.md",
@@ -177,8 +177,8 @@
     },
     {
       "path": "02-architecture/08-deployment-topologies.md",
-      "size_bytes": 11610,
-      "sha256": "0f8d19b7f16e3816b8054755c7a441fc6d8aa9c85755ee482316a8df9b9ad7a7"
+      "size_bytes": 11613,
+      "sha256": "0a19e7a2ef01076e53dce61ec5a6601921d39cdf12ed92b1770d6ff05138dfc1"
     },
     {
       "path": "02-architecture/09-performance-scaling.md",
@@ -1242,8 +1242,8 @@
     },
     {
       "path": "guides/operator/provisioning-and-suspension.md",
-      "size_bytes": 448,
-      "sha256": "673c319344d0ece0a5539746da17720ec2c5a221b441df488fd7e99fefe7df6b"
+      "size_bytes": 4557,
+      "sha256": "3c1f1d8538713cc7ae8484f15816d152f820cfc85c2d7a1628345910b83fb5aa"
     },
     {
       "path": "guides/operator/rollback.md",
@@ -1427,8 +1427,8 @@
     },
     {
       "path": "guides/user/meetings.md",
-      "size_bytes": 5967,
-      "sha256": "0f9846e0ace5669fefc71fdf75f21ddc388153629a3c420a0375571e12155ae4"
+      "size_bytes": 6141,
+      "sha256": "e5f145bff82b985be13369544ba3501bebd991029a20def594eb8f89aee23155"
     },
     {
       "path": "guides/user/members-and-invitations.md",
@@ -1687,8 +1687,8 @@
     },
     {
       "path": "specifications/openapi.yaml",
-      "size_bytes": 596557,
-      "sha256": "92f54bbe0ad95f3ee715e0b89b135883fb1898864edbf19b35964508fb68eed0"
+      "size_bytes": 596624,
+      "sha256": "83efd30e78e5cbc4102acbfb2e6245c262a4f4bd2236f0ab08fa9bb25902975c"
     },
     {
       "path": "specifications/qa-scenarios.csv",

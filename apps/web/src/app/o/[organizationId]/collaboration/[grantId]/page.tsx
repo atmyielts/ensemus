@@ -14,7 +14,7 @@ import { loadTenancyConfig } from '@ensemus/config';
 import { classificationAllowed, FEDERATION_CLASSIFICATIONS } from '@ensemus/domain/federation';
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { ConfirmForm } from '@/components/confirm-form';
 import { KeptInput, KeptTextarea } from '@/components/kept-field';
 import { SubmitButton } from '@/components/submit-button';
@@ -84,8 +84,9 @@ export default async function SharedItemsPage({
   params: Promise<{ organizationId: string; grantId: string }>;
   searchParams: Promise<{ error?: string; saved?: string }>;
 }) {
-  if (!loadTenancyConfig().crossOrgEnabled) notFound();
   const { organizationId, grantId } = await params;
+  // The collaboration page says why it is off.
+  if (!loadTenancyConfig().crossOrgEnabled) redirect(`/o/${organizationId}/collaboration`);
   if (!idSchema.safeParse(grantId).success) notFound();
   const { database, context } = await requireTenant(organizationId);
   const { grant, settings } = await Promise.all([
@@ -97,7 +98,7 @@ export default async function SharedItemsPage({
       if (error instanceof AppError && error.code === 'NOT_FOUND') notFound();
       throw error;
     });
-  if (!settings.available) notFound();
+  if (!settings.available) redirect(`/o/${organizationId}/collaboration`);
   const canSend = can(context.role, 'federation.share');
   const active = grant.status === 'active' && grant.expiresAt.getTime() > Date.now();
   const summary = grant.role === 'sharing';

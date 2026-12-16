@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { ErrorNotice } from '@/components/ui';
 import { SubmitButton } from '@/components/submit-button';
+import { ZonedTimeField } from '@/components/zoned-time-field';
 import { stepUpPath } from '@/lib/step-up';
 import { saveMeetingAction } from './actions';
 import type { MeetingFormKind, MeetingFormState } from './form-state';
@@ -20,6 +21,7 @@ export function MeetingForm({
   enabled,
   people = [],
   sources = [],
+  zones = [],
   initialText,
   summary,
   disclosureClassName,
@@ -35,6 +37,7 @@ export function MeetingForm({
   noticeRef?: string | null;
   enabled?: boolean;
   people?: readonly { membershipId: string; name: string }[];
+  zones?: readonly string[];
   sources?: readonly { resourceId: string; title: string | null; connectionName: string }[];
 }) {
   const [state, action, pending] = useActionState<MeetingFormState, FormData>(
@@ -151,22 +154,24 @@ export function MeetingForm({
                 disabled={pending}
               />
             </Label>
-            <Label>
-              Occurred at (UTC)
-              <Input
-                name="occurredAt"
-                type="datetime-local"
-                required
-                value={field('occurredAt')}
-                onChange={(e) => change('occurredAt', e.target.value)}
-                disabled={pending}
-              />
-            </Label>
+            <ZonedTimeField
+              key={state.revision ?? 0}
+              name="occurredAt"
+              label="When it took place"
+              zones={zones}
+              draft={{
+                local: values.occurredAt ?? '',
+                zone: values.occurredAtZone ?? '',
+                repeat: values.occurredAtRepeat ?? '',
+              }}
+              disabled={pending}
+            />
             <Label>
               Classification
               <select
+                key={state.revision ?? 0}
                 name="classification"
-                value={field('classification', 'confidential')}
+                defaultValue={field('classification', 'confidential')}
                 onChange={(e) => change('classification', e.target.value)}
                 disabled={pending}
               >

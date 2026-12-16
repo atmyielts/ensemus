@@ -54,7 +54,7 @@ const REASONS = new Map<string, string>([
   ['SUPERSEDED', 'Someone changed what would be sent, so this version was replaced.'],
   ['WORK_STOPPED', 'The work it belongs to was stopped.'],
   ['CONNECTION_NOT_ACTIVE', 'The connection it would go through is no longer active.'],
-  ['CONNECTOR_UNAVAILABLE', 'Nothing on this deployment was able to pick it up.'],
+  ['CONNECTOR_UNAVAILABLE', 'Nothing here was able to send it.'],
   ['CREDENTIAL_UNAVAILABLE', 'The credential for your mail server could not be opened.'],
   ['PAYLOAD_CHANGED', 'What was stored no longer matched what was approved, so it was stopped.'],
   ['ATTEMPTS_EXHAUSTED', 'Ensemus could not reach your mail server after several tries.'],

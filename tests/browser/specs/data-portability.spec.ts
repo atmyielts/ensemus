@@ -214,7 +214,7 @@ test.describe('importing', () => {
     await page.getByText('Take an archive into this organization').click();
     await page.getByLabel(/it cannot take a second/).check();
     await page.getByRole('button', { name: 'Get this organization ready' }).click();
-    await expect(page.getByText('Waiting for your operator')).toBeVisible();
+    await expect(page.getByText('Waiting to be brought in')).toBeVisible();
     await expect(page.getByText('organization-import command')).toBeVisible();
     await expect(page.getByText(organization)).toBeVisible();
     // Asked once. A second one has nothing to press.
@@ -230,7 +230,7 @@ test.describe('importing', () => {
     await page.getByText('Take an archive into this organization').click();
     await page.getByLabel(/it cannot take a second/).check();
     await page.getByRole('button', { name: 'Get this organization ready' }).click();
-    await expect(page.getByText('Waiting for your operator')).toBeVisible();
+    await expect(page.getByText('Waiting to be brought in')).toBeVisible();
   });
 
   test('sends a box left unticked back with an error, not a change', async ({ open }) => {

@@ -179,16 +179,13 @@ export default async function OnboardingPage({
               </p>
             </section>
           </Card>
-          {(row.stateCode || row.receipt) && (
+          {row.receipt && (
             <details>
               <summary>Technical details</summary>
-              {row.stateCode && <p>Technical code: {row.stateCode}</p>}
-              {row.receipt && (
-                <p>
-                  Receipt basis: {row.receipt.basis}
-                  {row.receipt.externalId ? ` · Reference ${row.receipt.externalId}` : ''}
-                </p>
-              )}
+              <p>
+                Receipt basis: {row.receipt.basis}
+                {row.receipt.externalId ? ` · Reference ${row.receipt.externalId}` : ''}
+              </p>
             </details>
           )}
         </aside>

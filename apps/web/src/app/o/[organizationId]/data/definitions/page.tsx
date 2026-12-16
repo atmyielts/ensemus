@@ -57,7 +57,7 @@ export default async function ImportedDefinitionsPage({
                 {row.record.kind === 'residency_requirement' && (
                   <p>
                     <Link href={`/o/${organizationId}/deployment`}>
-                      Review deployment residency
+                      See where your data is kept
                     </Link>
                   </p>
                 )}

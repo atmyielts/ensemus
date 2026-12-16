@@ -67,7 +67,7 @@ export function ImportedArchiveFiles({
                       : file.state === 'closing'
                         ? 'Awaiting verified cleanup'
                         : file.state !== 'quarantined'
-                          ? 'Operator attention needed'
+                          ? 'Needs whoever runs Ensemus for you'
                           : file.reviewable
                             ? 'Awaiting your review'
                             : 'Blocked by current permissions'}

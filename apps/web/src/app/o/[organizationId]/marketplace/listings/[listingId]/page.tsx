@@ -5,7 +5,7 @@ import {
   listInstallations,
 } from '@ensemus/application';
 import { can } from '@ensemus/domain/policy';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import {
   ActionLink,
   BackLink,
@@ -30,7 +30,7 @@ export default async function MarketplaceListingPage({
   if (!id.success) notFound();
   const { database, context } = await requireTenant(organizationId);
   const gate = getSkillFeatureGate();
-  if (!(await gate.isEnabled(context, 'marketplace'))) notFound();
+  if (!(await gate.isEnabled(context, 'marketplace'))) redirect(`/o/${organizationId}/marketplace`);
   const base = `/o/${organizationId}/marketplace`;
   const canInstall = can(context.role, 'marketplace.install');
   const [listing, review, installations] = await Promise.all([

@@ -28,9 +28,10 @@ export default async function GuidePage(props: Props) {
   return (
     <main className="centered help">
       <Wordmark />
-      <p className="back">
+      <nav className="back row" aria-label="Leave this page">
         <Link href="/help">All help pages</Link>
-      </p>
+        <Link href="/">Back to your workspace</Link>
+      </nav>
       <article className="sheet">
         <h1>{page.title}</h1>
         <GuideBlocks blocks={blocksFor(page, mode)} />

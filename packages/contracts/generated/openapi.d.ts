@@ -15695,7 +15695,7 @@ export interface components {
         Onboarding: {
             steps: {
                 /** @enum {string} */
-                key: "responsibility_statement" | "invite_team" | "company_structure" | "first_knowledge_source" | "model_provider" | "second_factor" | "first_simulation" | "first_work_unit";
+                key: "responsibility_statement" | "data_region" | "data_retention" | "invite_team" | "company_structure" | "first_knowledge_source" | "model_provider" | "second_factor" | "first_simulation" | "first_work_unit";
                 /** @enum {string} */
                 state: "done" | "skipped" | "to_do" | "unavailable";
                 optional: boolean;

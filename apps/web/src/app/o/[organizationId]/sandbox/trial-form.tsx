@@ -82,7 +82,7 @@ export function SandboxTrialForm({
           aria-invalid={state.invalidJson || undefined}
         />
         <small id={`${field}-hint`} className="text-muted-foreground">
-          Use JSON that matches this version’s input schema. Maximum 1 MiB.
+          Written as JSON, in the shape this version asks for. Up to 1 MiB.
         </small>
         {state.invalidJson && (
           <p id={`${field}-error`} role="alert" className="text-sm text-destructive">

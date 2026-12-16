@@ -22,6 +22,7 @@ import { MobileWorkspaceMenu } from '@/components/mobile-workspace-menu';
 import { workspaceNavigation } from '@/components/navigation-model';
 import { SubmitButton } from '@/components/submit-button';
 import { signOutAction } from '@/server/actions';
+import { hiddenAreas } from '@/server/skill-runtime';
 import { requireAccountTenant } from '@/server/tenant';
 
 export const viewport: Viewport = { viewportFit: 'cover' };
@@ -50,6 +51,7 @@ export default async function OrganizationLayout({
     role: context.role,
     unread,
     pending: pending.length,
+    hidden: hiddenAreas(),
   });
   const workspaceSwitcher = hasOtherWorkspace && <OrganizationSwitcher current={organizationId} />;
   const account = (

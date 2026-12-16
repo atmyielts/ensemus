@@ -16,10 +16,26 @@ import { quoteHash } from '@ensemus/saas/credits';
 import { ConfirmForm } from '@/components/confirm-form';
 import { BillingMoney } from '@/components/billing-money';
 import { BackLink, Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
+import { creditAmount, creditText } from '@/lib/credits';
 import { requestTopUpAction } from '@/server/credit-actions';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
 
 export const metadata = { title: 'Credits | Ensemus' };
+const orderWords: Record<string, string> = {
+  requested: 'Invoice being prepared',
+  invoiced: 'Waiting for payment',
+  paid: 'Paid, credits on their way',
+  credited: 'Credits added',
+  failed: 'Not completed',
+  cancelled: 'Cancelled',
+};
+const activityWords: Record<string, string> = {
+  allocation: 'Included with your plan',
+  top_up: 'Top-up',
+  consumption: 'AI model use',
+  expiry: 'Expired',
+  correction: 'Correction',
+};
 export default async function CreditsPage({
   params,
   searchParams,
@@ -52,10 +68,14 @@ export default async function CreditsPage({
       ) : (
         <>
           <dl className="facts">
-            <dt>Remaining microcredits (millionths of a credit)</dt>
-            <dd>{summary.balanceMicrocredits.toString()}</dd>
+            <dt>Credits left</dt>
+            <dd>{creditText(summary.balanceMicrocredits)}</dd>
             <dt>Included each period</dt>
-            <dd>{summary.includedMicrocredits?.toString() ?? 'No allowance published'}</dd>
+            <dd>
+              {summary.includedMicrocredits === null
+                ? 'No allowance published'
+                : creditText(summary.includedMicrocredits)}
+            </dd>
           </dl>
           {summary.balanceMicrocredits <= 0n && (
             <p className="notice" role="status">
@@ -81,7 +101,7 @@ export default async function CreditsPage({
             {offers.map((offer) => (
               <li key={offer.offerId}>
                 <div>
-                  <strong>{offer.microcredits.toString()} microcredits</strong>
+                  <strong>{creditAmount(offer.microcredits)}</strong>
                   <p>
                     <BillingMoney amount={offer.priceMicros} currency={offer.currency} /> before
                     applicable tax and currency rounding. Review the invoice before payment.
@@ -118,7 +138,7 @@ export default async function CreditsPage({
               <li key={order.id}>
                 <span>
                   <BillingMoney amount={order.priceMicros} currency={order.currency} /> ·{' '}
-                  {order.status}
+                  {orderWords[order.status] ?? 'Being worked out'}
                 </span>
                 <span>{formatDateTime(order.createdAt)}</span>
               </li>
@@ -135,19 +155,19 @@ export default async function CreditsPage({
         ) : (
           <div className="table-wrap">
             <Table>
-              <TableCaption>Credit ledger entries, most recent first</TableCaption>
+              <TableCaption>Credits used and added, most recent first</TableCaption>
               <TableHeader>
                 <TableRow>
                   <TableHead scope="col">Activity</TableHead>
-                  <TableHead scope="col">Microcredits</TableHead>
+                  <TableHead scope="col">Credits</TableHead>
                   <TableHead scope="col">When</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {summary.recent.map((entry, index) => (
                   <TableRow key={index}>
-                    <TableCell>{entry.kind}</TableCell>
-                    <TableCell>{entry.amountMicrocredits.toString()}</TableCell>
+                    <TableCell>{activityWords[entry.kind] ?? 'Other change'}</TableCell>
+                    <TableCell>{creditText(entry.amountMicrocredits)}</TableCell>
                     <TableCell>{formatDateTime(entry.occurredAt)}</TableCell>
                   </TableRow>
                 ))}

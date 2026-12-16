@@ -35,6 +35,7 @@ describe('the index, signed out', () => {
     expect(response.headers.getSetCookie()).toEqual([]);
     const { html } = await read('/help');
     expect(html).toContain('<h1>Help</h1>');
+    expect(html).toContain('<a href="/">Back to your workspace</a>');
     expect(html).toContain('<title>Help | Ensemus</title>');
   });
 

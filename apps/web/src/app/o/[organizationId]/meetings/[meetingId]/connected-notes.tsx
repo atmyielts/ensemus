@@ -17,7 +17,8 @@ const REASONS: Partial<Record<MeetingStopCode, string>> = {
   CONSENT_INCOMPLETE: 'Everyone must agree before the notes can be read.',
   CONSENT_WITHDRAWN: 'Someone withdrew their agreement.',
   CONNECTION_NOT_ACTIVE: 'The connection is inactive.',
-  MEETINGS_NOT_ENABLED: 'Meeting notes imports are switched off.',
+  MEETINGS_NOT_ENABLED:
+    'Meetings are turned off for your company. An administrator can turn them on under Meeting settings.',
 };
 
 export function ConnectedNotes({

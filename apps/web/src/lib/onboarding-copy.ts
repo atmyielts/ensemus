@@ -1,7 +1,16 @@
 import type { OnboardingStepKey, OnboardingStepState } from '@ensemus/domain/onboarding';
 export const SETUP_COPY: Record<
   OnboardingStepKey,
-  { title: string; description: string; path: string; link: string }
+  {
+    title: string;
+    description: string;
+    path: string;
+    link: string;
+    /** What the skip button leaves for later. */
+    skip?: string;
+    /** Why the step cannot be done on this installation, and who can change that. */
+    unavailable?: string;
+  }
 > = {
   responsibility_statement: {
     title: 'Data and model responsibilities',
@@ -9,6 +18,24 @@ export const SETUP_COPY: Record<
       'Read how your company controls access, approved destinations and model use before adding sensitive data.',
     path: '/settings',
     link: 'Company settings',
+  },
+  data_region: {
+    title: 'Where company data must stay (optional)',
+    description:
+      'An owner can require your home region for all information, or only for the more private kinds. AI models outside that region are then refused. The page also shows where files, backups and everything else are kept.',
+    path: '/deployment',
+    link: 'Where your data is kept',
+    skip: 'where data must stay',
+    unavailable:
+      'No home region has been confirmed for this Ensemus, so you cannot require one yet. Ask whoever runs Ensemus for you where your data is kept. They can confirm the region.',
+  },
+  data_retention: {
+    title: 'How long records are kept (optional)',
+    description:
+      'Until you set a rule, everything is kept. If your company has agreed how long to keep something, set that here. Nothing under a legal hold is removed.',
+    path: '/account/retention',
+    link: 'Data retention',
+    skip: 'how long records are kept',
   },
   invite_team: {
     title: 'Invite your team',
@@ -28,6 +55,7 @@ export const SETUP_COPY: Record<
       'A source has been added. Indexing, freshness and provider authorization are checked on its own page.',
     path: '/knowledge',
     link: 'Company knowledge',
+    skip: 'a knowledge source',
   },
   model_provider: {
     title: 'Add a model profile (optional)',
@@ -35,6 +63,7 @@ export const SETUP_COPY: Record<
       'An active profile is configured. That does not prove provider connectivity, model quality or live qualification.',
     path: '/settings/models',
     link: 'Model profiles',
+    skip: 'model setup',
   },
   second_factor: {
     title: 'Protect your account',

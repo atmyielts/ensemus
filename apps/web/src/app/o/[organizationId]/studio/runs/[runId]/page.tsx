@@ -150,11 +150,6 @@ export default async function ProcessRunPage({
               Workflow version identifier: <code>{run.specId}</code>
             </p>
             <p>Record version: {run.version}</p>
-            {run.stopCode && /^[A-Z][A-Z0-9_]{1,63}$/.test(run.stopCode) && (
-              <p>
-                Recorded code: <code>{run.stopCode}</code>
-              </p>
-            )}
           </details>
         </aside>
       </div>

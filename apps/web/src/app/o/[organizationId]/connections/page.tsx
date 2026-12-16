@@ -37,6 +37,7 @@ import { connectorCatalog, manifestOf } from '@/server/api';
 import { revokeConnectionAction } from '@/server/external-action-actions';
 import { oauthRedirectUri, platformClientId } from '@/server/oauth';
 import { getRuntime } from '@/server/runtime';
+import { connectionReason } from '@/lib/reason-words';
 import { requireTenant } from '@/server/tenant';
 import {
   revokeMyConnectionAction,
@@ -287,9 +288,7 @@ export default async function ConnectionsPage({
                       {row.lastErrorCode && (
                         <p className="notice warn flush gap-above-small">
                           Something went wrong the last time it was used.{' '}
-                          <small>
-                            Code <code>{row.lastErrorCode}</code>
-                          </small>
+                          {connectionReason(row.lastErrorCode)}
                         </p>
                       )}
                       {enabled && row.state === 'active' && manifest?.capabilities.webhooks && (

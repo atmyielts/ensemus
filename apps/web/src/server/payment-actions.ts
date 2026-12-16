@@ -7,11 +7,7 @@ import {
   refusalCode,
   refusalFromDatabase,
 } from '@ensemus/application';
-import {
-  requestInvoicePaymentOnce,
-  resolveUnknownPayment,
-} from '@ensemus/application/saas/payments';
-import { loadSaasConfig } from '@ensemus/config';
+import { resolveUnknownPayment } from '@ensemus/application/saas/payments';
 import { can } from '@ensemus/domain/policy';
 import { errorCode } from '@ensemus/telemetry';
 import { notFound, redirect } from 'next/navigation';
@@ -23,34 +19,24 @@ const text = (form: FormData, key: string) => {
   return typeof value === 'string' ? value : '';
 };
 const idOf = (form: FormData, key: string) => canonicalId(text(form, key));
-async function paymentAction(form: FormData, kind: 'request' | 'resolve'): Promise<never> {
+
+/** Closes a payment whose result stayed unknown, once a person has checked that no money was taken. */
+export async function resolvePaymentAction(form: FormData): Promise<never> {
   const organizationId = idOf(form, 'organizationId'),
     invoiceId = idOf(form, 'invoiceId');
   const tenant = await requireAccountTenant(organizationId);
-  let target = `/o/${organizationId}/account/invoices/${invoiceId}/pay`;
+  let target = `/o/${organizationId}/account/invoices/${invoiceId}`;
   try {
     if (!can(tenant.context.role, 'billing.manage')) throw new AppError('NOT_FOUND');
     if (text(form, 'confirm') !== 'yes') throw new AppError('INVALID_INPUT');
-    if (kind === 'request') {
-      const config = loadSaasConfig();
-      if (!config.billingEnabled) throw new AppError('BILLING_NOT_ENABLED');
-      if (!config.paymentProcessor) throw new AppError('PAYMENT_PROCESSOR_NOT_CONFIGURED');
-      const result = await requestInvoicePaymentOnce(tenant.database, tenant.context, {
-        invoiceId,
-        processor: config.paymentProcessor,
-        requestKey: text(form, 'requestKey'),
-      });
-      if (result.kind === 'conflict') throw new AppError('VERSION_CONFLICT');
-    } else {
-      const expectedVersion = Number(text(form, 'expectedVersion'));
-      if (!Number.isSafeInteger(expectedVersion) || expectedVersion < 1)
-        throw new AppError('INVALID_INPUT');
-      await resolveUnknownPayment(tenant.database, tenant.context, {
-        paymentId: idOf(form, 'paymentId'),
-        expectedVersion,
-        resolution: 'confirmed_not_charged',
-      });
-    }
+    const expectedVersion = Number(text(form, 'expectedVersion'));
+    if (!Number.isSafeInteger(expectedVersion) || expectedVersion < 1)
+      throw new AppError('INVALID_INPUT');
+    await resolveUnknownPayment(tenant.database, tenant.context, {
+      paymentId: idOf(form, 'paymentId'),
+      expectedVersion,
+      resolution: 'confirmed_not_charged',
+    });
   } catch (error) {
     if (isAuditedRefusal(error))
       await auditRefusal(tenant.database, tenant.context, {
@@ -67,10 +53,4 @@ async function paymentAction(form: FormData, kind: 'request' | 'resolve'): Promi
     target += `?error=${code}`;
   }
   redirect(target);
-}
-export async function requestPaymentAction(form: FormData): Promise<never> {
-  return paymentAction(form, 'request');
-}
-export async function resolvePaymentAction(form: FormData): Promise<never> {
-  return paymentAction(form, 'resolve');
 }

@@ -9,6 +9,7 @@ import { getBusinessRecord, idSchema, listBusinessRecordReviewers } from '@ensem
 import { PageHead, ClassificationBadge } from '@/components/ui';
 import { LocalTime } from '@/components/local-time';
 import { sourceStreamLabels, SourceRecordFields } from '@/components/source-record-fields';
+import { featureOffWords } from '@/lib/feature-off';
 import { requireTenant, orNotFound } from '@/server/tenant';
 export const metadata = { title: 'Source record | Ensemus' };
 export default async function SourceRecordPage({
@@ -70,7 +71,10 @@ export default async function SourceRecordPage({
       {row.classification === 'restricted' ? (
         <p>Restricted source records cannot be proposed as external changes.</p>
       ) : !enabled ? (
-        <p>Connected actions are turned off. You can read the stored source record here.</p>
+        <p>
+          You can read this record here, but not propose a change.{' '}
+          {featureOffWords('Connecting outside services', 'not_turned_on')}
+        </p>
       ) : reviewers.length === 0 ? (
         <p>
           No independent reviewer with source access is available. Ask an administrator to arrange

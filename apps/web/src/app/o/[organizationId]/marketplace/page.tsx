@@ -4,7 +4,8 @@ import { ChevronRightIcon } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ActionLink, BackLink, Empty, PageHead } from '@/components/ui';
-import { getSkillFeatureGate } from '@/server/skill-runtime';
+import { featureOffWords } from '@/lib/feature-off';
+import { getSkillFeatureGate, skillFeatureOff } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
 import { MarketplaceNavigation } from './navigation';
 
@@ -21,8 +22,8 @@ export default async function MarketplacePage({
   const { database, context } = await requireTenant(organizationId);
   const gate = getSkillFeatureGate();
   const base = `/o/${organizationId}/marketplace`;
-  const enabled = await gate.isEnabled(context, 'marketplace');
-  const page = enabled
+  const off = await skillFeatureOff(context, 'marketplace');
+  const page = !off
     ? await listListings(database, context, gate, {
         ...(cursor && { after: cursor }),
         limit: 30,
@@ -79,7 +80,17 @@ export default async function MarketplacePage({
           )}
         </>
       ) : (
-        <Empty title="Marketplace unavailable">Marketplace is turned off for this workspace.</Empty>
+        <Empty
+          title="The marketplace is off"
+          action={
+            <ActionLink href={`/o/${organizationId}/skills`} variant="secondary">
+              Back to the skill catalog
+            </ActionLink>
+          }
+        >
+          Here you could browse skills other organizations share.{' '}
+          {off && featureOffWords('The marketplace', off)}
+        </Empty>
       )}
     </>
   );
