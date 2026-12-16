@@ -1,7 +1,7 @@
 import { notifyFederationGrantAccepted } from '@ensemus/application';
 import { openAppDatabase } from '@ensemus/database';
 import { randomUUID } from 'node:crypto';
-import { BASE, createOrganization, signUp } from '../../helpers/forms';
+import { BASE, createOrganization, join, signUp } from '../../helpers/forms';
 import { clearDeploymentProfile, setDeploymentProfile } from '../../helpers/federation';
 import { contractProblems } from '../../helpers/openapi';
 import { urls } from '../../helpers/stack';
@@ -25,9 +25,15 @@ test('a deployment with collaboration off refuses the routes before requiring si
   await signedIn.goto('/o/' + organization + '/settings');
   await expect(signedIn.getByRole('link', { name: /^Collaboration/ })).toHaveCount(0);
   await signedIn.goto(pagePath(organization));
-  await expect(signedIn.getByRole('heading', { name: 'Collaboration', exact: true })).toHaveCount(
-    0,
-  );
+  await expect(signedIn.getByText('Working with other organizations is off')).toBeVisible();
+  await expect(
+    signedIn.getByText('Whoever runs Ensemus for you can turn it on.', { exact: false }),
+  ).toBeVisible();
+  await expect(signedIn.getByRole('button', { name: 'Enable collaboration' })).toHaveCount(0);
+  // A page for someone with no share in collaboration is missing, as before.
+  const member = await join(owner, organization, 'Generated member on a default deployment');
+  const memberPage = await open(member);
+  expect((await memberPage.goto(pagePath(organization)))?.status()).toBe(404);
 });
 
 for (const javaScriptEnabled of [true, false]) {

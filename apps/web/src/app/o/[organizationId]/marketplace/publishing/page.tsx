@@ -2,7 +2,7 @@ import { getPublisher, listSubmissions } from '@ensemus/application';
 import type { ReviewFindingCode } from '@ensemus/domain/marketplace';
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { BackLink, Empty, formatDateTime, PageHead, StatusBadge } from '@/components/ui';
 import { getSkillFeatureGate } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
@@ -31,7 +31,8 @@ export default async function MarketplacePublishingPage({
   const { organizationId } = await params;
   const { database, context } = await requireTenant(organizationId);
   if (!can(context.role, 'marketplace.publish')) notFound();
-  if (!(await getSkillFeatureGate().isEnabled(context, 'marketplace'))) notFound();
+  if (!(await getSkillFeatureGate().isEnabled(context, 'marketplace')))
+    redirect(`/o/${organizationId}/marketplace`);
   const base = `/o/${organizationId}/marketplace`;
   const href = `${base}/publishing`;
   const [publisher, submissions] = await Promise.all([

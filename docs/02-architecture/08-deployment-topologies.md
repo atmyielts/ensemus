@@ -73,7 +73,7 @@ fallbacks, Knowledge model calls, and connectivity checks. It rechecks requireme
 dispatch and records denials with a reason code and surface. These checks cover inference and
 embeddings. The posture page also reports operator declarations for the remaining surfaces.
 
-Under **Residency requirements**, an owner can set the home region for all data or one classification,
+Under **Where your data must stay**, an owner can set the home region for all data or one classification,
 or remove a saved requirement. Administrators can read the requirements. Changes use the native
 owner's current session, apply the deployment's administrative verification policy, and create an
 audit entry. The form offers the home region when the deployment profile and web configuration agree.

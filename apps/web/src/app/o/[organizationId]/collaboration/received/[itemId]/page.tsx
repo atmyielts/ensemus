@@ -8,8 +8,8 @@ export default async function ReceivedItemTarget({
 }: {
   params: Promise<{ organizationId: string; itemId: string }>;
 }) {
-  if (!loadTenancyConfig().crossOrgEnabled) notFound();
   const { organizationId, itemId } = await params;
+  if (!loadTenancyConfig().crossOrgEnabled) redirect(`/o/${organizationId}/collaboration`);
   if (!idSchema.safeParse(itemId).success) notFound();
   const { context, database } = await requireTenant(organizationId);
   const item = await getInboundItem(database, context, itemId).catch((error: unknown) => {

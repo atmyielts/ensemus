@@ -13,10 +13,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
-import { ErrorNotice, PageHead, formatDateTime } from '@/components/ui';
+import { ActionLink, Empty, ErrorNotice, PageHead, formatDateTime } from '@/components/ui';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { featureOffWords } from '@/lib/feature-off';
 import { stepUpPath } from '@/lib/step-up';
 import { requireTenant } from '@/server/tenant';
 import { updateCollaboration } from './actions';
@@ -39,6 +40,26 @@ function endingFor(grant: FederationGrantView) {
   return null;
 }
 
+/** The same explanation whichever of the server's two switches is off: one person turns on both. */
+function CollaborationOff({ base }: { base: string }) {
+  return (
+    <>
+      <PageHead title="Collaboration" />
+      <Empty
+        title="Working with other organizations is off"
+        action={
+          <ActionLink href={base} variant="secondary">
+            Back to your workspace
+          </ActionLink>
+        }
+      >
+        Here you could share chosen work and files with another organization that uses this Ensemus.{' '}
+        {featureOffWords('Collaboration', 'not_turned_on')}
+      </Empty>
+    </>
+  );
+}
+
 export default async function CollaborationPage({
   params,
   searchParams,
@@ -46,14 +67,16 @@ export default async function CollaborationPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; saved?: string }>;
 }) {
-  if (!loadTenancyConfig().crossOrgEnabled) notFound();
   const { organizationId } = await params;
   const { database, context } = await requireTenant(organizationId);
+  if (!can(context.role, 'federation.view')) notFound();
+  if (!loadTenancyConfig().crossOrgEnabled)
+    return <CollaborationOff base={`/o/${organizationId}`} />;
   const settings = await getFederationSettings(database, context).catch((error) => {
     if (error instanceof AppError && error.code === 'NOT_FOUND') notFound();
     throw error;
   });
-  if (!settings.available) notFound();
+  if (!settings.available) return <CollaborationOff base={`/o/${organizationId}`} />;
   const owner = can(context.role, 'federation.manage');
   const canEnd = can(context.role, 'federation.end');
   const path = '/o/' + organizationId + '/collaboration';

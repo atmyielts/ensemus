@@ -4,7 +4,8 @@ import { can } from '@ensemus/domain/policy';
 import { BackLink, Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
 import { ConfirmForm } from '@/components/confirm-form';
 import { requireTenant } from '@/server/tenant';
-import { getSkillFeatureGate } from '@/server/skill-runtime';
+import { featureOffWords } from '@/lib/feature-off';
+import { skillFeatureOff } from '@/server/skill-runtime';
 import { revokeSignerAction } from './actions';
 import { SignerForm } from './signer-form';
 export const metadata = { title: 'Publisher keys | Ensemus' };
@@ -19,7 +20,7 @@ export default async function SignersPage({
   const { context, database } = await requireTenant(organizationId);
   const signers = await listTrustedSigners(database, context);
   const manage = can(context.role, 'skill.manage');
-  const enabled = manage && (await getSkillFeatureGate().isEnabled(context, 'skill_catalog'));
+  const off = manage ? await skillFeatureOff(context, 'skill_catalog') : null;
   const error = (await searchParams).error;
   return (
     <>
@@ -78,7 +79,7 @@ export default async function SignersPage({
         <Card asChild>
           <section className="card" aria-labelledby="add-publisher-heading">
             <h2 id="add-publisher-heading">Trust a publisher</h2>
-            {enabled ? (
+            {!off ? (
               <SignerForm
                 organizationId={organizationId}
                 trustedKeyIds={signers
@@ -87,8 +88,8 @@ export default async function SignersPage({
               />
             ) : (
               <p className="muted">
-                Adding publisher keys is not enabled for this company. You can still revoke an
-                existing key.
+                {featureOffWords('Adding publisher keys', off)} You can still revoke an existing
+                key.
               </p>
             )}
           </section>

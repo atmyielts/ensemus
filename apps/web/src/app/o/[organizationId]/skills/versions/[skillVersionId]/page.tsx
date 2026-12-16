@@ -19,7 +19,8 @@ import {
 } from '@/components/ui';
 import { verificationError } from '@/lib/skill-version-copy';
 import { orNotFound, requireTenant } from '@/server/tenant';
-import { getSandboxCeilings, getSkillFeatureGate } from '@/server/skill-runtime';
+import { featureOffWords } from '@/lib/feature-off';
+import { getSandboxCeilings, getSkillFeatureGate, skillFeatureOff } from '@/server/skill-runtime';
 import { SandboxTrialForm } from '../../../sandbox/trial-form';
 import { MarketplaceChangeForm } from '../../../marketplace/forms';
 import { SkillReleaseForm } from './release-form';
@@ -43,9 +44,10 @@ export default async function SkillVersionPage({
   const root = `/o/${organizationId}`;
   const gate = getSkillFeatureGate();
   const canTrial = version.executionKind === 'sandbox' && can(context.role, 'sandbox.run');
+  const trialsOff = canTrial ? await skillFeatureOff(context, 'sandbox') : null;
   const sandboxStatus = canTrial
     ? await getSandboxStatus(database, context, {
-        enabled: await gate.isEnabled(context, 'sandbox'),
+        enabled: trialsOff === null,
         ceilings: getSandboxCeilings(),
       })
     : null;
@@ -60,7 +62,8 @@ export default async function SkillVersionPage({
     (version.state === 'verified' || version.state === 'published') &&
     trialClassifications.length > 0;
   const canReview = version.state === 'verified' && can(context.role, 'skill.publish');
-  const catalogEnabled = canReview && (await gate.isEnabled(context, 'skill_catalog'));
+  const publishingOff = canReview ? await skillFeatureOff(context, 'skill_catalog') : null;
+  const catalogEnabled = canReview && publishingOff === null;
   const canPublish = catalogEnabled && !uploadedByViewer && pkg.state === 'active';
   const canYank =
     (version.state === 'verified' || version.state === 'published') &&
@@ -133,8 +136,11 @@ export default async function SkillVersionPage({
       {sandboxStatus && (
         <section className="card" aria-labelledby="skill-sandbox-trial">
           <h2 id="skill-sandbox-trial">Sandbox trial</h2>
-          {!sandboxStatus.enabled ? (
-            <p>Sandbox trials are disabled for this workspace.</p>
+          {trialsOff ? (
+            <p>
+              A trial runs this skill on an example, on its own and away from your work.{' '}
+              {featureOffWords('Trying a skill out', trialsOff)}
+            </p>
           ) : !canQueueTrial ? (
             <p>Trials require an active package and a verified skill version.</p>
           ) : (
@@ -156,7 +162,7 @@ export default async function SkillVersionPage({
       {(canReview || canYank) && (
         <section className="card" aria-labelledby="skill-version-release">
           <h2 id="skill-version-release">Release</h2>
-          {canReview && !catalogEnabled && <p>Publishing is unavailable for this workspace.</p>}
+          {publishingOff && <p>{featureOffWords('Publishing a skill', publishingOff)}</p>}
           {catalogEnabled && uploadedByViewer && (
             <p>Ask another workspace admin to publish this version.</p>
           )}

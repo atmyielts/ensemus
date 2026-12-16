@@ -24,6 +24,24 @@ describe('working workspace navigation', () => {
     expect(navigationCurrentState(work!, `${base}/inbox`)).toBeUndefined();
   });
 
+  it('leaves out an area that is off, for every role, and says nothing about the rest', () => {
+    const hidden = new Set(['skills', 'connections'] as const);
+    for (const role of ['owner', 'admin', 'member']) {
+      const all = navigation(role).flatMap((group) => group.items.map((item) => item.label));
+      const left = workspaceNavigation({ base, role, unread: 3, pending: 2, hidden })
+        .flatMap((group) => group.items)
+        .map((item) => item.label);
+      expect(left).toEqual(
+        all.filter((label) => !['Skill catalog', 'My connections'].includes(label)),
+      );
+      expect(visibleSettings(role, hidden).map((item) => item.path)).toEqual(
+        visibleSettings(role)
+          .map((item) => item.path)
+          .filter((path) => !['connections', 'settings/skills/signers'].includes(path)),
+      );
+    }
+  });
+
   it('groups routine work, the builder and administration without future or dead destinations', () => {
     const groups = navigation('owner');
     expect(groups.map((group) => group.label)).toEqual([

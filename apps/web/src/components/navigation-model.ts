@@ -2,6 +2,7 @@
 // working destinations belong here. Visibility helps discovery; every destination authorizes again.
 import { can, isRole, type Capability } from '@ensemus/domain/policy';
 import { canProduct, type ProductCapability } from '@ensemus/domain/product-policy';
+import type { HiddenArea } from '../lib/feature-off';
 
 export type NavigationIcon =
   | 'home'
@@ -39,6 +40,7 @@ export type SettingsDestination = {
   icon: NavigationIcon;
   any: readonly Capability[];
   productAny?: readonly ProductCapability[];
+  area?: HiddenArea;
 };
 
 export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
@@ -85,6 +87,7 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
     description: 'Connect your tools and review their access to company work.',
     icon: 'connections',
     any: ['connection.manage'],
+    area: 'connections',
   },
   {
     path: 'deployment',
@@ -120,6 +123,7 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
     description: 'Choose which publishers may provide signed skill packages for your company.',
     icon: 'safety',
     any: ['skill.manage'],
+    area: 'skills',
   },
   {
     path: 'settings/egress',
@@ -130,11 +134,14 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
   },
 ];
 
-export const visibleSettings = (role: string) =>
+const NOTHING_HIDDEN: ReadonlySet<HiddenArea> = new Set();
+
+export const visibleSettings = (role: string, hidden = NOTHING_HIDDEN) =>
   SETTINGS_DESTINATIONS.filter(
     (item) =>
-      item.any.some((capability) => can(role, capability)) ||
-      item.productAny?.some((capability) => canProduct(role, capability)),
+      !(item.area && hidden.has(item.area)) &&
+      (item.any.some((capability) => can(role, capability)) ||
+        item.productAny?.some((capability) => canProduct(role, capability))),
   );
 
 const matchesPath = (pathname: string, href: string) =>
@@ -158,8 +165,10 @@ export function workspaceNavigation(input: {
   role: string;
   unread: number;
   pending: number;
+  /** Areas that are off on this server. Their pages still answer, and say why. */
+  hidden?: ReadonlySet<HiddenArea>;
 }): NavGroup[] {
-  const { base, role } = input;
+  const { base, role, hidden = NOTHING_HIDDEN } = input;
   const groups: NavGroup[] = [
     {
       label: 'Workspace',
@@ -234,7 +243,9 @@ export function workspaceNavigation(input: {
       { href: `${base}/objects`, label: 'Custom records', icon: 'records' },
       { href: `${base}/records`, label: 'Source records', icon: 'records' },
       { href: `${base}/assistants`, label: 'Assistants', icon: 'assistants' },
-      { href: `${base}/skills`, label: 'Skill catalog', icon: 'models' },
+      ...(hidden.has('skills')
+        ? []
+        : [{ href: `${base}/skills`, label: 'Skill catalog', icon: 'models' as const }]),
     );
   if (can(role, 'agent.publish') || can(role, 'agent.run'))
     groups.push({
@@ -285,7 +296,7 @@ export function workspaceNavigation(input: {
         },
       ],
     });
-  if (visibleSettings(role).length > 0)
+  if (visibleSettings(role, hidden).length > 0)
     groups.push({
       label: 'Organization',
       items: [
@@ -306,9 +317,10 @@ export function workspaceNavigation(input: {
       ],
     });
   // Every member may connect their own mail and calendar (ADR-038 D5), so every member sees where.
-  const account: NavItem[] = isRole(role)
-    ? [{ href: `${base}/settings/connections`, label: 'My connections', icon: 'connections' }]
-    : [];
+  const account: NavItem[] =
+    isRole(role) && !hidden.has('connections')
+      ? [{ href: `${base}/settings/connections`, label: 'My connections', icon: 'connections' }]
+      : [];
   if (can(role, 'support.use'))
     account.push({ href: `${base}/account`, label: 'Account and support', icon: 'usage' });
   if (isRole(role)) account.push({ href: '/help', label: 'Help', icon: 'arrow' });

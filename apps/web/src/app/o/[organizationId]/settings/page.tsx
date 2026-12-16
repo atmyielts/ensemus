@@ -4,6 +4,7 @@ import { can } from '@ensemus/domain/policy';
 import { notFound } from 'next/navigation';
 import { visibleSettings } from '@/components/navigation-model';
 import { DestinationList, PageHead } from '@/components/ui';
+import { hiddenAreas } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
 
 export const metadata = { title: 'Administration | Ensemus' };
@@ -15,7 +16,7 @@ export default async function AdministrationPage({
 }) {
   const { organizationId } = await params;
   const { context, database } = await requireTenant(organizationId);
-  const destinations = visibleSettings(context.role);
+  const destinations = visibleSettings(context.role, hiddenAreas());
   if (destinations.length === 0) notFound();
   const collaboration =
     loadTenancyConfig().crossOrgEnabled &&

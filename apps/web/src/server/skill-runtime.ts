@@ -1,6 +1,9 @@
 import 'server-only';
 import { entitledSkillFeatureGate } from '@ensemus/application';
 import { createEntitlementChecker } from '@ensemus/application/saas/entitlements';
+import type { TenantContext } from '@ensemus/database';
+import type { SkillFeature } from '@ensemus/application';
+import type { FeatureOff, HiddenArea } from '@/lib/feature-off';
 import { getRuntime } from './runtime';
 import { loadSandboxCeilings, loadSkillFeatures, loadSaasConfig } from '@ensemus/config';
 
@@ -21,6 +24,24 @@ export function getSkillFeatureGate() {
     );
   }
   return gate;
+}
+
+/** Why a feature is off for this company, or null while it is on. The server's setting is asked first. */
+export async function skillFeatureOff(
+  context: TenantContext,
+  feature: SkillFeature,
+): Promise<FeatureOff | null> {
+  if (!loadSkillFeatures()[feature]) return 'not_turned_on';
+  return (await getSkillFeatureGate().isEnabled(context, feature)) ? null : 'not_in_plan';
+}
+
+/** Areas with nothing to do in them on this server. The menus leave these out. */
+export function hiddenAreas(): ReadonlySet<HiddenArea> {
+  const features = loadSkillFeatures();
+  const hidden = new Set<HiddenArea>();
+  if (!features.skill_catalog && !features.marketplace) hidden.add('skills');
+  if (!getRuntime().config.connectorsEnabled) hidden.add('connections');
+  return hidden;
 }
 
 export function getSandboxCeilings() {
