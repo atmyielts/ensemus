@@ -91,7 +91,7 @@ export function MeetingDerivedContent({
                             title: item.title ?? '',
                             objective: item.detail ?? '',
                             owner,
-                            due: item.suggestedDueOn ? item.suggestedDueOn + 'T00:00' : '',
+                            due: item.suggestedDueOn ?? '',
                           }}
                         />
                       )}

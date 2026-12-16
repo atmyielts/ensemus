@@ -22,6 +22,7 @@ import { getRuntime } from '@/server/runtime';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
 import { studioOnce } from '@/server/studio-api';
 import { importNotesOnce, requestNotesImportOnce } from '@/server/meeting-api';
+import { momentDraft, momentOf, MomentRefusal } from '@/lib/local-moment';
 import type { MeetingFormState } from './form-state';
 const text = (form: FormData, key: string) =>
   typeof form.get(key) === 'string' ? (form.get(key) as string) : '';
@@ -41,7 +42,7 @@ async function fail(t: Awaited<ReturnType<typeof requireTenant>>, error: unknown
     await auditRefusal(t.database, t.context, { surface: 'web', code: refusalCode(error) }).catch(
       (e) => getRuntime().log.error('audit.refusal_failed', { errorCode: errorCode(e) }),
     );
-  if (error instanceof AppError) return error.code;
+  if (error instanceof AppError || error instanceof MomentRefusal) return error.code;
   getRuntime().log.error('meeting.action_failed', { errorCode: errorCode(error) });
   return 'UNEXPECTED';
 }
@@ -57,6 +58,8 @@ export async function saveMeetingAction(
     [
       'title',
       'occurredAt',
+      'occurredAtZone',
+      'occurredAtRepeat',
       'classification',
       'resourceId',
       'noticeRef',
@@ -83,7 +86,7 @@ export async function saveMeetingAction(
       const input = {
         ...(resourceId ? { resource_id: resourceId } : {}),
         title: text(form, 'title'),
-        occurred_at: text(form, 'occurredAt') + ':00Z',
+        occurred_at: momentOf(momentDraft(form, 'occurredAt')),
         classification: parsed.data,
       };
       const id = await studioOnce(

@@ -45,7 +45,7 @@ export async function createWorkFromProposal(
     title,
     objective,
     owner_membership_id: owner,
-    due_at: due === '' ? null : due + ':00Z',
+    due_at: due === '' ? null : due + 'T00:00:00Z',
   });
   let workId: string;
   try {
@@ -71,7 +71,7 @@ export async function createWorkFromProposal(
               title: title.slice(0, 300),
               objective: objective.slice(0, 10000),
               owner: owner.slice(0, 36),
-              due: due.slice(0, 16),
+              due: due.slice(0, 10),
             },
           }
         : {}),

@@ -29,7 +29,7 @@ The list shows expiry and revocation. An approval records the administrator’s 
 
 ## Register the meeting and its participants
 
-Open **New meeting**, enter its title and when it occurred in UTC, choose a classification, and create it. Confidential is the default. The organizer is listed automatically.
+Open **New meeting**, enter its title and when it took place, choose a classification, and create it. The time is in your own time zone, which the form names, and you can choose another. If the clocks changed that day and the time happened twice, the form asks which one you mean. Confidential is the default. The organizer is listed automatically.
 
 On the meeting page, the organizer opens **Add someone**. Choose a company member, or choose an outside participant and enter their name. That name is a label, not an invitation or address. Nothing contacts an outside participant.
 

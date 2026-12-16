@@ -52,8 +52,9 @@ export function ProposalWorkForm({
             </NativeSelect>
           </div>
           <Label>
-            Due at (UTC)
-            <Input name="due" type="datetime-local" defaultValue={draft.due} />
+            Due date
+            <small>Optional. The work is late once this day is over.</small>
+            <Input name="due" type="date" defaultValue={draft.due} />
           </Label>
           <div>
             <SubmitButton working="Creating work">Create work</SubmitButton>

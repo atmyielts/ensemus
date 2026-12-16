@@ -412,6 +412,16 @@ const MESSAGE_FOR = new Map<string, string>([
   ['RESIDENCY_REGION_NOT_OFFERED', 'This deployment does not run in that region.'],
   ['RESIDENCY_DENIED', 'Your organization requires its data to stay in a region this would leave.'],
   ['TENANCY_SINGLE_ORGANIZATION', 'This deployment is dedicated to one organization.'],
+  ['TIME_INVALID', 'That is not a date and time. Check it and try again.'],
+  ['TIME_ZONE_MISSING', 'Choose the time zone that time is in, then try again.'],
+  [
+    'TIME_SKIPPED',
+    'The clocks go forward that day, so that time never happens in the time zone you chose. Choose an earlier or later time.',
+  ],
+  [
+    'TIME_REPEATED',
+    'The clocks go back that day, so that time happens twice. Choose which one you mean below.',
+  ],
   ['UNEXPECTED', 'Something went wrong on our side. Please try again.'],
 ]);
 

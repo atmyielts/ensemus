@@ -30,14 +30,25 @@ for (const javascript of [true, false])
       .click();
     const title = 'Generated meeting ' + randomUUID();
     await page.getByLabel('Meeting title', { exact: true }).fill('   ');
-    await page.getByLabel('Occurred at (UTC)', { exact: true }).fill('2026-11-23T10:00');
+    await page.getByLabel('When it took place', { exact: true }).fill('2026-11-23T10:00');
+    await page.getByLabel('Time zone', { exact: true }).selectOption('Asia/Tashkent');
     await page.getByRole('button', { name: 'Create meeting', exact: true }).click();
     await expect(page.getByRole('alert')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Create meeting', exact: true })).toBeEnabled();
-    await expect(page.getByLabel('Occurred at (UTC)', { exact: true })).toHaveValue(
+    await expect(page.getByLabel('When it took place', { exact: true })).toHaveValue(
       '2026-11-23T10:00',
     );
+    await expect(page.getByLabel('Time zone', { exact: true })).toHaveValue('Asia/Tashkent');
+    // 01:30 in London on 25 October 2026 happens twice, so the form asks which one.
+    await page.getByLabel('Time zone', { exact: true }).selectOption('Europe/London');
+    await page.getByLabel('When it took place', { exact: true }).fill('2026-10-25T01:30');
     await page.getByLabel('Meeting title', { exact: true }).fill(title);
+    // With scripts the question appears at once; without them, the server asks it.
+    if (!javascript) {
+      await page.getByRole('button', { name: 'Create meeting', exact: true }).click();
+      await expect(page.getByRole('alert')).toContainText('happens twice');
+    }
+    await page.getByRole('radio', { name: /The second 01:30/ }).check();
     await page.getByRole('button', { name: 'Create meeting', exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/o/${org}/meetings/[0-9a-f-]{36}$`));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);

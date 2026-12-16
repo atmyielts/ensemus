@@ -49,6 +49,7 @@ export default async function MeetingsPage({
           key={actor.userId + '-create'}
           kind="create"
           sources={sources}
+          zones={Intl.supportedValuesOf('timeZone')}
           organizationId={organizationId}
           requestKey={randomUUID()}
         />

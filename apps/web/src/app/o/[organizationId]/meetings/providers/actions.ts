@@ -6,6 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { approveMeetingProviderOnce } from '@/server/meeting-api';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
+import { momentDraft, momentOf, MomentRefusal, type MomentDraft } from '@/lib/local-moment';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
 
@@ -13,7 +14,7 @@ type Draft = {
   target: string;
   maxClass: string;
   terms: string;
-  expiry: string;
+  expiry: MomentDraft;
   purposes: string[];
 };
 type State = { code?: string; draft?: Draft; revision?: number };
@@ -26,7 +27,7 @@ function text(form: FormData, name: string) {
 function refusal(error: unknown) {
   redirectForSsoRefusal(error);
   const code = errorCode(error);
-  if (error instanceof AppError) return error.code;
+  if (error instanceof AppError || error instanceof MomentRefusal) return error.code;
   getRuntime().log.error('meeting.provider_write_failed', { errorCode: code });
   return 'UNEXPECTED';
 }
@@ -42,22 +43,22 @@ export async function saveProvider(
     target: text(form, 'target').slice(0, 36),
     maxClass: text(form, 'maxClass').slice(0, 12),
     terms: text(form, 'terms').slice(0, 200),
-    expiry: text(form, 'expiry').slice(0, 16),
+    expiry: momentDraft(form, 'expiry'),
     purposes: form
       .getAll('purpose')
       .filter((value): value is string => value === 'summarize' || value === 'extract_items'),
   };
-  const common = {
-    max_classification: text(form, 'maxClass'),
-    terms_ref: text(form, 'terms'),
-    expires_at: text(form, 'expiry') + ':00Z',
-  };
-  const body = approveProviderSchema.safeParse(
-    kind === 'model'
-      ? { ...common, kind, model_profile_id: text(form, 'target'), purposes: draft.purposes }
-      : { ...common, kind, connection_id: text(form, 'target') },
-  );
   try {
+    const common = {
+      max_classification: text(form, 'maxClass'),
+      terms_ref: text(form, 'terms'),
+      expires_at: momentOf(draft.expiry),
+    };
+    const body = approveProviderSchema.safeParse(
+      kind === 'model'
+        ? { ...common, kind, model_profile_id: text(form, 'target'), purposes: draft.purposes }
+        : { ...common, kind, connection_id: text(form, 'target') },
+    );
     if (!body.success) throw new AppError('INVALID_INPUT');
     await approveMeetingProviderOnce(database, context, text(form, 'requestKey'), body.data);
   } catch (error) {
