@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { MODEL_ROUTES } from '@ensemus/config/model-routes';
+import { checkEndpoint } from '@ensemus/policy/endpoint';
 import { evaluationKeyFiles } from '../../infrastructure/scripts/evaluation-key.mjs';
 import { createPrivateKey, createPublicKey } from 'node:crypto';
 import { OPTIONAL_PINS } from '../helpers/compose-pins';
@@ -66,7 +67,7 @@ describe('the model settings web and the agent worker share', () => {
 describe('the optional routes to model providers', () => {
   it('each starts under its own profile, with no target, no secret and no published port', () => {
     expect(Object.keys(models.services).sort()).toEqual(
-      MODEL_ROUTES.map((route) => route.gateway).sort(),
+      [...MODEL_ROUTES.map((route) => route.gateway), 'local-model'].sort(),
     );
     for (const { gateway, setting } of MODEL_ROUTES) {
       const service = models.services[gateway];
@@ -76,6 +77,22 @@ describe('the optional routes to model providers', () => {
       expect(service?.ports, gateway).toBeUndefined();
       expect(Object.keys(service?.networks ?? {}).sort(), gateway).toEqual(['agents', 'outbound']);
     }
+  });
+
+  it('reaches a site’s own model server the same way, off and with no target by default', () => {
+    const service = models.services['local-model'];
+    expect(service?.profiles).toEqual(['model-local']);
+    expect(service?.environment?.ENSEMUS_EGRESS_TARGET).toBe('${ENSEMUS_LOCAL_MODEL_TARGET:-}');
+    expect([service?.secrets, service?.ports]).toEqual([undefined, undefined]);
+    const address = (service?.networks as Record<string, { ipv4_address: string }>).agents
+      ?.ipv4_address;
+    expect(base.services['agent-worker']?.extra_hosts).toContain(`model.internal:${address}`);
+    // The address the Models page takes, once an operator has listed it.
+    expect(
+      checkEndpoint('local_openai_compatible', 'http://model.internal:2525/v1', {
+        privateEndpoints: ['http://model.internal:2525'],
+      }),
+    ).toMatchObject({ ok: true, viaPrivateAllowlist: true });
   });
 
   it('leaves the worker itself with no route out, and pins every gateway it may name', () => {

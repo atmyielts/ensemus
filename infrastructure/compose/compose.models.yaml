@@ -104,3 +104,16 @@ services:
     environment:
       ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_OPENAI_COMPATIBLE_TARGET:-}
       ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle
+  # A model server on this machine or this site's own network, such as one running on a laptop. agent-worker
+  # reaches it as http://model.internal:2525, which has to be in ENSEMUS_PRIVATE_MODEL_ENDPOINTS as well. The
+  # target is host:port, such as host.docker.internal:11434 for a server on the machine running Docker.
+  local-model:
+    <<: *model-gateway
+    profiles: ['model-local']
+    extra_hosts: ['host.docker.internal:host-gateway']
+    networks:
+      agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.38' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_LOCAL_MODEL_TARGET:-}
+      ENSEMUS_EGRESS_IDLE_SECONDS: *model-idle

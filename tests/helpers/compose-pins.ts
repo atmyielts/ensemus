@@ -47,6 +47,8 @@ export const OPTIONAL_PINS: Record<string, Record<string, string>> = {
     'egress-cohere': '7.35',
     'egress-voyage': '7.36',
     'egress-openai-compatible': '7.37',
+    // The site's own model server, through the `local-model` gateway.
+    'model.internal': '7.38',
   },
 };
 

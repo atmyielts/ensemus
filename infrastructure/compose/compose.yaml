@@ -307,6 +307,7 @@ services:
       - egress-cohere:${ENSEMUS_NETWORK_PREFIX:-172.30}.7.35
       - egress-voyage:${ENSEMUS_NETWORK_PREFIX:-172.30}.7.36
       - egress-openai-compatible:${ENSEMUS_NETWORK_PREFIX:-172.30}.7.37
+      - model.internal:${ENSEMUS_NETWORK_PREFIX:-172.30}.7.38
     environment:
       TEMPORAL_ADDRESS: temporal:7233
       TEMPORAL_NAMESPACE: ${TEMPORAL_NAMESPACE:-default}
