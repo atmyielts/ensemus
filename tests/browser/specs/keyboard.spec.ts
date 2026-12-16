@@ -221,30 +221,40 @@ test('focus is never trapped: every page can be walked through and out, both way
     await page.evaluate(() => {
       for (const panel of document.querySelectorAll('details')) panel.setAttribute('open', '');
     });
-    const total = await page.evaluate(
-      () =>
-        [
-          ...document.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea, summary, [tabindex="0"]',
-          ),
-        ].filter((element) => {
-          if (element.getClientRects().length === 0) return false;
-          // A group of radio buttons is one tab stop, as browsers make it: its checked button, or the
-          // first one while none is checked. Arrow keys move inside the group.
-          if (element instanceof HTMLInputElement && element.type === 'radio') {
-            const group = [
-              ...(element.form ?? document).querySelectorAll<HTMLInputElement>(
-                `input[type="radio"][name="${CSS.escape(element.name)}"]`,
-              ),
-            ].filter((radio) => radio.getClientRects().length > 0);
-            const checked = group.find((radio) => radio.checked);
-            return checked ? element === checked : element === group[0];
-          }
-          return true;
-        }).length,
-    );
+    const walked = await walk(page, 'Tab', 300);
+    // Read after the walk, when the page has finished starting, and by name, so a failure says which stop.
+    const { total, missed, unexpected } = await page.evaluate(() => {
+      const stops = [
+        ...document.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea, summary, [tabindex="0"]',
+        ),
+      ].filter((element) => {
+        if (element.getClientRects().length === 0) return false;
+        // A group of radio buttons is one tab stop, as browsers make it: its checked button, or the
+        // first one while none is checked. Arrow keys move inside the group.
+        if (element instanceof HTMLInputElement && element.type === 'radio') {
+          const group = [
+            ...(element.form ?? document).querySelectorAll<HTMLInputElement>(
+              `input[type="radio"][name="${CSS.escape(element.name)}"]`,
+            ),
+          ].filter((radio) => radio.getClientRects().length > 0);
+          const checked = group.find((radio) => radio.checked);
+          return checked ? element === checked : element === group[0];
+        }
+        return true;
+      });
+      const name = (element: HTMLElement) => element.outerHTML.slice(0, 160);
+      return {
+        total: stops.length,
+        missed: stops.filter((element) => !element.dataset.walk).map(name),
+        unexpected: [...document.querySelectorAll<HTMLElement>('[data-walk]')]
+          .filter((element) => !stops.includes(element))
+          .map(name),
+      };
+    });
     expect(total, `${path} has something to tab to`).toBeGreaterThan(3);
-    expect(await walk(page, 'Tab', 300), `${path} forwards`).toBe(total);
+    expect({ missed, unexpected }, `${path} forwards`).toEqual({ missed: [], unexpected: [] });
+    expect(walked, `${path} forwards`).toBe(total);
     // Focus is now on the last stop. Going back has to reach every other one.
     await page.evaluate(() => {
       for (const element of document.querySelectorAll<HTMLElement>('[data-walk]')) {

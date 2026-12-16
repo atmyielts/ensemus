@@ -62,7 +62,7 @@ describe('what forms and pages do', () => {
       await post(people(), owner.jar, form, { name });
       await post(people(), owner.jar, form, { name });
       const { html } = await read(people(), owner.jar);
-      expect(occurrences(sectionOf(html, 'teams-heading'), `<strong>${name}</strong>`)).toBe(1);
+      expect(occurrences(sectionOf(html, 'teams-heading'), `>${name}</a></strong>`)).toBe(1);
     });
 
     it('attaches one file', async () => {
@@ -165,9 +165,9 @@ describe('what forms and pages do', () => {
         .replaceAll('<!-- -->', '');
     // The owner is named under each title, labelled for screen readers; Done when has its own column.
     expect(html).toMatch(/>\s*Done when\s*<\/th>/);
-    expect(row(none)).toContain('Owner: </span>Olive Owner');
+    expect(row(none)).toMatch(/Owner: <\/span><a [^>]*>Olive Owner<\/a>/);
     expect(row(none)).toContain('Owner confirms');
-    expect(row(asked)).toContain('Owner: </span>Mia Member');
+    expect(row(asked)).toMatch(/Owner: <\/span><a [^>]*>Mia Member<\/a>/);
     expect(row(asked)).toContain('1 of 1 still needed');
 
     await submit(workPage(org, asked), member.jar, /name="file"/, {
@@ -193,8 +193,8 @@ describe('what forms and pages do', () => {
     await pick(theirs, someone);
 
     const seen = sectionOf((await read(people(), member.jar)).html, 'teams-heading');
-    expect(seen).toContain(`<strong>${mine}</strong>`);
-    expect(seen).toContain(`<strong>${theirs}</strong>`);
+    expect(seen).toContain(`>${mine}</a></strong>`);
+    expect(seen).toContain(`>${theirs}</a></strong>`);
     expect(seen).toContain('Mia Member');
     expect(seen).not.toContain('Quentin Elsewhere');
     expect(seen).toContain('1 person.');

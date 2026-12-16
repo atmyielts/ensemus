@@ -1,5 +1,6 @@
 // AGENT-16: a person asks for an assistant's checks from the review page and reads what came of them, with and
-// without JavaScript and from the keyboard. The real agent worker answers. The only model any of these tests can
+// without JavaScript and from the keyboard. The stack's own agent worker answers, so these
+// run in the pass that has one (@agent-worker). The only model any of these tests can
 // turn on is the stand-in, so whatever came before, the checks end in something to put right and never in a pass.
 import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
@@ -67,36 +68,37 @@ async function openReview(page: Page, organization: string) {
 }
 
 for (const javaScriptEnabled of [true, false])
-  test(`asks for the checks and reads what to do next (${javaScriptEnabled ? 'JavaScript' : 'no JavaScript'})`, async ({
-    open,
-    world,
-  }) => {
-    const page = await open(world.alice, { javaScriptEnabled, width: 390 });
-    await page.goto(await openReview(page, world.organization));
-    const card = page.getByRole('region', { name: 'Checks on a real model', exact: true });
-    await expect(card.getByText('Not checked yet.')).toBeVisible();
-    if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
+  test(
+    `asks for the checks and reads what to do next (${javaScriptEnabled ? 'JavaScript' : 'no JavaScript'})`,
+    { tag: '@agent-worker' },
+    async ({ open, world }) => {
+      const page = await open(world.alice, { javaScriptEnabled, width: 390 });
+      await page.goto(await openReview(page, world.organization));
+      const card = page.getByRole('region', { name: 'Checks on a real model', exact: true });
+      await expect(card.getByText('Not checked yet.')).toBeVisible();
+      if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
 
-    const run = card.getByRole('button', { name: 'Run the checks', exact: true });
-    await run.focus();
-    await page.keyboard.press('Enter');
-    await expect(
-      card.getByText(/Waiting to start|The checks are running|could not finish/),
-    ).toBeVisible();
-    await expect
-      .poll(
-        async () => {
-          await page.reload();
-          return card
-            .getByText(
-              /^(?:The checks could not finish|It did not pass|Checked with a practice model)\.$/,
-            )
-            .count();
-        },
-        { timeout: 90_000 },
-      )
-      .toBe(1);
-    await expect(card.getByRole('button', { name: 'Run the checks again' })).toBeVisible();
-    await expect(card).not.toContainText(/CHECK_|ENSEMUS_/);
-    if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
-  });
+      const run = card.getByRole('button', { name: 'Run the checks', exact: true });
+      await run.focus();
+      await page.keyboard.press('Enter');
+      await expect(
+        card.getByText(/Waiting to start|The checks are running|could not finish/),
+      ).toBeVisible();
+      await expect
+        .poll(
+          async () => {
+            await page.reload();
+            return card
+              .getByText(
+                /^(?:The checks could not finish|It did not pass|Checked with a practice model)\.$/,
+              )
+              .count();
+          },
+          { timeout: 90_000 },
+        )
+        .toBe(1);
+      await expect(card.getByRole('button', { name: 'Run the checks again' })).toBeVisible();
+      await expect(card).not.toContainText(/CHECK_|ENSEMUS_/);
+      if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
+    },
+  );
