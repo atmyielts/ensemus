@@ -3380,7 +3380,7 @@ paths:
           in: query
           schema:
             type: array
-            maxItems: 6
+            maxItems: 8
             items:
               type: string
               enum:
@@ -3390,6 +3390,8 @@ paths:
                 - person
                 - team
                 - document
+                - record
+                - fact
         - name: limit
           in: query
           schema:
@@ -3428,6 +3430,8 @@ paths:
                             - person
                             - team
                             - document
+                            - record
+                            - fact
                         id:
                           type: string
                           format: uuid
