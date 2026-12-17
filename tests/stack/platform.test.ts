@@ -357,6 +357,7 @@ describe('web tier isolation (ADR-024 D3, D5)', () => {
         'egress-ticketing': `${process.env.ENSEMUS_NETWORK_PREFIX ?? '172.30'}.5.22`,
         'egress-accounting': `${process.env.ENSEMUS_NETWORK_PREFIX ?? '172.30'}.5.23`,
         'egress-meeting-notes': `${process.env.ENSEMUS_NETWORK_PREFIX ?? '172.30'}.5.24`,
+        'egress-mcp': `${process.env.ENSEMUS_NETWORK_PREFIX ?? '172.30'}.5.25`,
       });
       const secrets = (config.services['connector-worker']?.secrets ?? []) as { source: string }[];
       expect(secrets.map(({ source }) => source).sort()).toEqual([

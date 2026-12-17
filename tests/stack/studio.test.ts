@@ -214,6 +214,16 @@ describe('Studio actual HTTP contracts and synthetic rehearsal', () => {
           )
         ).status,
       ).toBe(400);
+      // An assistant's checks answer in the contract's shapes; what they find is studio-checks-api's to prove.
+      if (kind === 'agent_draft') {
+        const asked = await call(owner, 'POST', `${reviewPath}/evaluation`, undefined, {
+          'idempotency-key': randomUUID(),
+        });
+        expect(asked.status, JSON.stringify(asked.body)).toBe(202);
+        expect((await call(owner, 'GET', `${reviewPath}/evaluation`)).body?.id).toBe(
+          asked.body?.id,
+        );
+      }
       const approved = await call(
         owner,
         'POST',
@@ -266,7 +276,7 @@ describe('Studio actual HTTP contracts and synthetic rehearsal', () => {
     const implemented = operations()
       .filter((op) => op.path.includes('/studio/') && op.status === undefined)
       .map((operation) => operationName(operation.method, operation.path));
-    expect(implemented).toHaveLength(17);
+    expect(implemented).toHaveLength(19);
     expect([...validated].sort()).toEqual(implemented.sort());
   });
 });

@@ -46,7 +46,11 @@ async function guard(context: BrowserContext, outside: string[], scriptErrors: s
     },
   );
   context.on('page', (page) => {
-    page.on('pageerror', (error) => scriptErrors.push(error.message));
+    page.on('pageerror', (error) => {
+      scriptErrors.push(error.message);
+      // Where it happened, since a test may open several pages before it looks at the list.
+      console.log(`Script error on ${new URL(page.url()).pathname}: ${error.message}`);
+    });
     page.on('websocket', (socket) => {
       record(socket.url());
     });

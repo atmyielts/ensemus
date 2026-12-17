@@ -1312,7 +1312,7 @@ describe('public API', () => {
         // The form comes back with the reason, and does not go on to an onboarding.
         expect(response.headers.get('location')).toBeNull();
         expect(await response.text()).toContain(
-          'This connector is not available on this deployment.',
+          'That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on.',
         );
         expect(await written(body.deal_ref, body.client_name)).toEqual({
           onboardings: 0,

@@ -4,6 +4,7 @@ import { expect, test } from '../support/fixtures';
 import {
   axeFindings,
   openPanels,
+  openPhoneMenu,
   saveLook,
   sidewaysOverflow,
   THEMES,
@@ -48,6 +49,12 @@ for (const state of STATES) {
               panel.removeAttribute('open');
             }
           });
+        }
+        if (await openPhoneMenu(page)) {
+          await scan('-menu');
+          await page.evaluate(() =>
+            document.querySelector('details.mobile-navigation')?.removeAttribute('open'),
+          );
         }
       }
     }

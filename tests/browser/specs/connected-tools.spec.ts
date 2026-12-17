@@ -60,7 +60,9 @@ for (const javaScriptEnabled of [true, false])
     await expect(page.locator('main')).not.toContainText(server.tool);
 
     await page.goto(`/o/${world.organization}/connections`);
-    const link = page.getByRole('link', { name: `Review its tools: ${server.name}` });
+    const link = page.getByRole('link', {
+      name: new RegExp(`^Review its tools ?: ${server.name}$`),
+    });
     await link.focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { name: 'Review connection tools' })).toBeVisible();

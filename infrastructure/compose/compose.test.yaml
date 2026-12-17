@@ -11,6 +11,8 @@ services:
       - -c
       - max_locks_per_transaction=256
       - -c
+      - max_connections=200
+      - -c
       - shared_preload_libraries=pg_stat_statements
   # Publishing a port makes Docker accept traffic to that container from other networks, which would
   # undo the web tier's isolation. So tests reach Temporal through this sidecar instead.

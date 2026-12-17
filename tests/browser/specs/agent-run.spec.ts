@@ -514,14 +514,6 @@ test.describe('an agent run, as a person sees it', () => {
       await new Promise((resolve) => setTimeout(resolve, 1_000));
       await route.continue();
     });
-    await page.evaluate(
-      (path) => {
-        const link = document.createElement('a');
-        link.href = path;
-        document.querySelector('main')?.append(link);
-      },
-      runPath(world.organization, workUnitId),
-    );
     await page.goto(runPath(world.organization, workUnitId));
     await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Failed');
     await expect(page.getByText('Something went wrong on our side.')).toBeVisible();

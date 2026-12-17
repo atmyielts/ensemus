@@ -106,7 +106,9 @@ test.describe('Home', () => {
     await expect(page.getByRole('link', { name })).toHaveCount(
       await company.getByRole('link', { name }).count(),
     );
-    await expect(page.getByRole('link', { name: /Redesign the pricing page/ })).toBeVisible();
+    await expect(
+      page.locator('.workbench-queue').getByRole('link', { name: /Redesign the pricing page/ }),
+    ).toBeVisible();
   });
 });
 

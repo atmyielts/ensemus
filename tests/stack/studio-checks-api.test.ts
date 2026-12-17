@@ -132,7 +132,7 @@ describe('an assistant’s checks through the running product', () => {
   }, 120_000);
 
   it('runs on the configured model, and refuses to publish on what a practice model said', async () => {
-    const model = `generated-checks-${randomUUID()}`;
+    const model = `fake:generated-checks-${randomUUID()}`;
     const profileId = await seedActiveProfile(app.db, agent.db, context, {
       modelId: model,
       endpointUrl: 'http://fake-model:8000/v1',

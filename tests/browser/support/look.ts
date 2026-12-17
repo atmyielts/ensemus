@@ -134,11 +134,24 @@ export async function saveLook(page: Page, state: string, label: string) {
   }
 }
 
-/** Opens every closed panel, because axe and a person's eye cannot check what is not rendered. */
+/**
+ * Opens every closed panel on the page, because axe and a person's eye cannot check what is not rendered.
+ * The phone menu stays closed: it covers the page and hides it, so openPhoneMenu scans it by itself.
+ */
 export async function openPanels(page: Page) {
   return page.evaluate(() => {
-    const closed = [...document.querySelectorAll('details:not([open])')];
+    const closed = [...document.querySelectorAll('details:not([open], .mobile-navigation)')];
     for (const panel of closed) panel.setAttribute('open', '');
     return closed.length;
+  });
+}
+
+/** Opens the phone menu where this page and width have one, and says whether it did. */
+export async function openPhoneMenu(page: Page) {
+  return page.evaluate(() => {
+    const menu = document.querySelector('details.mobile-navigation');
+    if (!menu?.getClientRects().length) return false;
+    menu.setAttribute('open', '');
+    return true;
   });
 }
