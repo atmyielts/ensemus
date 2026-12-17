@@ -10,7 +10,11 @@ import { S3ObjectStore } from '@ensemus/storage';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BASE, createOrganization, join, signUp, type Person } from '../helpers/forms';
 import { knowledgeCanary, seedSearchableSource } from '../helpers/knowledge';
-import { GENERATED_MODEL_BOUNDS, seedQualifiedKnowledgeRoute } from '../helpers/knowledge-models';
+import {
+  GENERATED_MODEL_BOUNDS,
+  seedQualifiedKnowledgeRoute,
+  whileBusy,
+} from '../helpers/knowledge-models';
 import { contractProblems } from '../helpers/openapi';
 import { proveSecondFactor } from '../helpers/product';
 import { secret } from '../helpers/stack';
@@ -397,13 +401,16 @@ describe('operations a running test had not reached (API-12)', () => {
     });
     let artifactId: string;
     try {
+      // Saved below the API, so a refusal as TENANT_BUSY is sent again here, as the API asks a caller to.
       artifactId = (
-        await addArtifact(app.db, objects, ownerContext, {
-          workUnitId,
-          name: 'generated.txt',
-          mimeType: 'text/plain',
-          body: bytes,
-        })
+        await whileBusy(() =>
+          addArtifact(app.db, objects, ownerContext, {
+            workUnitId,
+            name: 'generated.txt',
+            mimeType: 'text/plain',
+            body: bytes,
+          }),
+        )
       ).id;
     } finally {
       objects.close();
