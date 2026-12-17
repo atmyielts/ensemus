@@ -315,7 +315,7 @@ describe('the overlay', () => {
     expect(base).toContain(String(overlay.services['pg-backup']?.image));
   });
 
-  it('preserves the PostgreSQL lock capacity for atomic restores with either overlay', () => {
+  it('preserves the PostgreSQL lock and connection capacity with either overlay', () => {
     for (const file of ['compose.yaml', 'compose.test.yaml', 'compose.backup.yaml']) {
       const document = parseDocument(
         readFileSync(`${repoRoot}/infrastructure/compose/${file}`, 'utf8'),
@@ -324,6 +324,7 @@ describe('the overlay', () => {
       expect(document.getIn(['services', 'postgres', 'command'])).toMatchObject({
         items: expect.arrayContaining([
           expect.objectContaining({ value: 'max_locks_per_transaction=256' }),
+          expect.objectContaining({ value: 'max_connections=200' }),
         ]),
       });
     }
@@ -332,6 +333,7 @@ describe('the overlay', () => {
       'utf8',
     );
     expect(drill).toContain('-c max_locks_per_transaction=256');
+    expect(drill).toContain('-c max_connections=200');
   });
 
   it('gives the scratch server and its report the drill profile, and only reads the live archive', () => {
