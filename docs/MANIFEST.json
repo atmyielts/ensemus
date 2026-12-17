@@ -626,6 +626,11 @@
       "sha256": "c539e0b9647babaca62233011eda6403d38cc8edfed0f71d34b15bf91537ef1c"
     },
     {
+      "path": "06-delivery/evidence/access-speed.json",
+      "size_bytes": 16010,
+      "sha256": "272f414425af85f3996071e8b910cd3743222404535057527bb894614537e86b"
+    },
+    {
       "path": "06-delivery/evidence/branch-consolidation-2026-11-09.json",
       "size_bytes": 17076,
       "sha256": "400775a8ff121aba3c05457192f6c105f42b966aca9e9caeae0455588a19860d"

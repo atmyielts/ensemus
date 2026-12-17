@@ -670,11 +670,13 @@ describe('the narrowed graph query finds what the whole one found', () => {
   });
 
   it('for every kind of start, choice of types, depth and limit, and for two people', async () => {
+    // A company this size has four confidential Work Units and none restricted. Person 4 owns none of them and is
+    // on one, so the other three are always starts they cannot see.
     const { rows: starts } = await su.query<{ type: GraphNodeType; id: string }>(
       `select * from (select 'client' type,id from work.clients where organization_id=$1 order by id limit 3) a
        union all select * from (select 'project',id from work.projects where organization_id=$1 order by id limit 2) b
        union all select * from (select 'work_unit',id from work.work_units where organization_id=$1 order by id limit 3) c
-       union all select * from (select 'work_unit',id from work.work_units where organization_id=$1 and classification='restricted' order by id desc limit 3) g
+       union all select * from (select 'work_unit',id from work.work_units where organization_id=$1 and classification in ('confidential','restricted') order by id limit 4) g
        union all select * from (select 'membership',id from org.memberships where organization_id=$1 order by created_at,id limit 2) d
        union all select * from (select 'team',id from org.teams where organization_id=$1 order by id limit 1) e
        union all select * from (select 'knowledge_source',id from knowledge.sources where organization_id=$1 order by id limit 2) f`,
