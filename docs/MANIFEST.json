@@ -1312,13 +1312,13 @@
     },
     {
       "path": "guides/operator/after-a-restore.md",
-      "size_bytes": 24097,
-      "sha256": "8b496d5f2a7758818c0493b44c360e0b1458ed4557087706fd8254dd55605127"
+      "size_bytes": 24559,
+      "sha256": "b64f719a3804f62c3122952c7fa8d086758f7b8de85cd19e56e122932cfe42ff"
     },
     {
       "path": "guides/operator/backup-and-restore.md",
-      "size_bytes": 21548,
-      "sha256": "2d9716231bfe5f00a26cf6e074496db25e01621ebc7fc3bf3d4a87c6696d89da"
+      "size_bytes": 23809,
+      "sha256": "362f13bace6ac1ae53009fc258ce3964bcec73d9bc4b1eaf36b9b0cce056c22e"
     },
     {
       "path": "guides/operator/billing-operations.md",
@@ -1357,8 +1357,8 @@
     },
     {
       "path": "guides/operator/incidents.md",
-      "size_bytes": 25174,
-      "sha256": "61e7fc962cb85c8320c0e553a9d50ccb826d8fec391f7f709482d7798f8a0429"
+      "size_bytes": 25204,
+      "sha256": "b898c820f08bba82c222cc14f23711a30929968a1540fab9c2add5c9c0d99a76"
     },
     {
       "path": "guides/operator/install-compose.md",
@@ -1377,8 +1377,8 @@
     },
     {
       "path": "guides/operator/mode-parity.md",
-      "size_bytes": 9484,
-      "sha256": "9c5f19d03cb4f0748cbed7bb1f0f23e855a32f43d1947c36f549323cde893d23"
+      "size_bytes": 10001,
+      "sha256": "713f9395f6241ea1e1ae92b2e591dfad06326510b8380c76b8b5a4937a5f9224"
     },
     {
       "path": "guides/operator/observability.md",
@@ -1417,8 +1417,8 @@
     },
     {
       "path": "guides/operator/rollback.md",
-      "size_bytes": 7469,
-      "sha256": "cfa1a052104180e141a81305cbd654b27f05433cece91d26ef130693e1fcbf62"
+      "size_bytes": 7704,
+      "sha256": "dba1bf435fa8bd3d91a2683c3f321878a1c2510d2d0d80297402f21488e0e080"
     },
     {
       "path": "guides/operator/scaling-and-load.md",
