@@ -151,6 +151,11 @@
       "sha256": "04be7268a733c5249f6e2eb7b27a4a347d19c554502e0e593be0f9c3c55a69ac"
     },
     {
+      "path": "00-foundation/adr/ADR-048-workflows-from-plain-words.md",
+      "size_bytes": 2292,
+      "sha256": "404364f2cfb6b6db0c005377c166bb115300c6d8bc6c39b2ae7ba765088d2025"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1182,8 +1187,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 4929,
-      "sha256": "bef778018080b6d50c0cbb2bc6b395baa241ee7ffa0a3e9bdb88bdf351353117"
+      "size_bytes": 4968,
+      "sha256": "224dfe746f538f105aa4f0ebeb683de29858e07de8e84dcc582202071887063c"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1634,6 +1639,11 @@
       "path": "guides/user/work-units.md",
       "size_bytes": 8547,
       "sha256": "b9d918bae8299c95cf7b3023dc359aa0c93a1a8c66d50a505ff864b5ebdb73a8"
+    },
+    {
+      "path": "guides/user/workflow-from-words.md",
+      "size_bytes": 2297,
+      "sha256": "03252f52d27444bf10c9f4d4babbeae5d45d3c4527d858b335c9d3284f494454"
     },
     {
       "path": "guides/user/workflows-and-packs.md",

@@ -21010,6 +21010,242 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "workflow-from-words",
+    "title": "Describe a workflow in your own words",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Instead of placing every step by hand, you can say how a process goes and let an assistant draft the steps."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Before you start"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "You need to be able to build workflows in the Automation Studio and to start assistants."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Someone who manages assistants has to have published one that can save draft files."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Ask for a draft"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Automation Studio"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "Workflow drafts"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under the list, choose "
+            },
+            {
+              "t": "strong",
+              "v": "Describe a workflow in your own words"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Write how the process goes: who does what, who approves, and what proves it is done."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose the assistant and select "
+            },
+            {
+              "t": "strong",
+              "v": "Ask for a draft"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "This makes a piece of work holding your description and starts the assistant on it. It works with your access, within the limits set when it was published, and the run counts toward your budget like any other."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Use the draft"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The page updates when the assistant has finished. For each file it saved, you see:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "the steps it drafted, in order"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "anything the Studio will ask you to fix before the workflow can be rehearsed"
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Give the workflow a name and select "
+          },
+          {
+            "t": "strong",
+            "v": "Use this draft"
+          },
+          {
+            "t": "text",
+            "v": ". You land on the new workflow draft, where you can change every step. It is reviewed, rehearsed and published like any workflow you build by hand."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it will not do"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It drafts steps for people, approvals and checks only. It never adds assistants or actions outside Ensemus; you add those yourself in the Studio."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Nothing becomes a workflow until you select "
+            },
+            {
+              "t": "strong",
+              "v": "Use this draft"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "If the assistant saves no file, or a file that is not a workflow, the page says so. You can tell it more from the work's messages, or ask again."
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "slug": "workflows-and-packs",
     "title": "Bundled workflows and packs",
     "section": "agents",
