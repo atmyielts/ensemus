@@ -31,7 +31,7 @@ describe('example companies', () => {
     const added = await addStarter(web.db, owner, { kind: 'shop' });
     expect((await listStarters(web.db, owner)).map((row) => row.id)).toContain(added.id);
     const work = await listWorkUnits(web.db, owner, { projectId: added.projectId });
-    expect(work).toHaveLength(STARTER_SETS.shop.work.length);
+    expect(work.items).toHaveLength(STARTER_SETS.shop.work.length);
     await refusedWith('STARTER_ALREADY_ADDED', addStarter(web.db, owner, { kind: 'shop' }));
 
     const outcome = await removeStarter(web.db, owner, added.id);

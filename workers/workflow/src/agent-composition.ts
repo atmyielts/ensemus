@@ -97,8 +97,10 @@ export function createAgentServices(deps: {
   const env = deps.env ?? process.env;
   const settings = loadModelEgressSettings(env);
   const residency = createResidencyGate({ database, policy: loadResidencyPolicy(env) });
+  const saas = loadSaasConfig(env);
   const entitlements = createEntitlements(database, {
-    billingEnabled: loadSaasConfig(env).billingEnabled,
+    billingEnabled: saas.billingEnabled,
+    prepaidHoldMicrocredits: saas.prepaidHoldMicrocredits,
   });
   const canaries = loadAgentCanaries(env);
   const halt = createHaltCheck();

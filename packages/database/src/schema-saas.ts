@@ -485,6 +485,35 @@ export const creditAccounts = billingSchema.table('credit_accounts', {
   updatedAt: updatedAt(),
 });
 
+/**
+ * Prepaid credit set aside for a hosted model call that is about to start (ADR-051, 0867). Only
+ * `billing.admit_prepaid_call` writes one, and no role reads them directly. A hold expires on its own.
+ */
+export const creditHolds = billingSchema.table(
+  'credit_holds',
+  {
+    organizationId: uuid()
+      .notNull()
+      .references(() => organizations.id),
+    id: uuid().notNull().defaultRandom(),
+    amountMicrocredits: bigint({ mode: 'bigint' }).notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'credit_holds_pk', columns: [t.organizationId, t.id] }),
+    index('credit_holds_open_idx').on(t.organizationId, t.expiresAt),
+    check(
+      'credit_holds_amount',
+      sql`${t.amountMicrocredits} > 0 AND ${t.amountMicrocredits} <= 1000000000000`,
+    ),
+    check(
+      'credit_holds_window',
+      sql`${t.expiresAt} > ${t.createdAt} AND ${t.expiresAt} <= ${t.createdAt} + interval '1 hour'`,
+    ),
+  ],
+);
+
 /** One person's decision to pay one exact price. `quoteHash` is what they saw. Nothing starts one alone. */
 export const topUps = billingSchema.table(
   'top_ups',

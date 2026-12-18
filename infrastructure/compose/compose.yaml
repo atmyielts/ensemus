@@ -1092,6 +1092,10 @@ services:
       POSTGRES_USER: temporal
       # On two networks, so bind to all of them. Otherwise it listens on only one address.
       BIND_ON_IP: 0.0.0.0
+      # The address it announces to its own services, which is the fixed one above on `temporal`. Unset,
+      # the image announces whichever of its networks is listed first, and that can change on a restart.
+      # The server then spends up to 30 seconds trying to join its own old address before work runs again.
+      TEMPORAL_BROADCAST_ADDRESS: ${ENSEMUS_NETWORK_PREFIX:-172.30}.3.10
       # Stops the server calling version-info.temporal.io. See temporal/dynamicconfig.yaml.
       TEMPORAL_VERSION_CHECK_DISABLED: '1'
       # Leave headroom for stacks, native allocations and the other all-in-one services.

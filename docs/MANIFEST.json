@@ -166,6 +166,11 @@
       "sha256": "dd39c33a736ca6c18cc43f70d61564257267903d0e63a8a46bb3880dbdae488d"
     },
     {
+      "path": "00-foundation/adr/ADR-051-prepaid-credit-admission.md",
+      "size_bytes": 2016,
+      "sha256": "fcb805c83ae63dc7ef1945f2802b563bb948fbbc573b858b22a98fd8ea80e6f5"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1222,8 +1227,8 @@
     },
     {
       "path": "guides/operator/configuration.md",
-      "size_bytes": 18705,
-      "sha256": "d94c7b30d71b67c940f3488d95a8db64ca1bb29419730c3d1511344944b63ef0"
+      "size_bytes": 19232,
+      "sha256": "7b6fbd4c1d14458565f423fec17f102b907bc8ab58c042c3cad4c2b223d5029d"
     },
     {
       "path": "guides/operator/connector-worker.md",
