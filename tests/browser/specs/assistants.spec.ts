@@ -9,7 +9,7 @@
 // page saying it has not stopped until the run does, and another person's real run answering 404.
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { axeFindings, sidewaysOverflow } from '../support/look';
+import { axeFindings, sidewaysOverflow, switchTheme, THEMES } from '../support/look';
 
 const EMPTY_WORDS = 'You have not handed anything to an assistant yet';
 const UNAVAILABLE = 'Assistants are not available here yet';
@@ -113,8 +113,8 @@ test('has no accessibility findings, at either width, in either theme', async ({
   const page = await open(world.bob);
   for (const path of ['assistants', `assistants/${randomUUID()}`]) {
     await page.goto(`/o/${world.organization}/${path}`);
-    for (const colorScheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    for (const theme of THEMES) {
+      await switchTheme(page, theme);
       for (const width of [1280, 375]) {
         await page.setViewportSize({ width, height: 800 });
         expect(await axeFindings(page)).toEqual([]);
