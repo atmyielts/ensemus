@@ -239,6 +239,11 @@ describe('the website in three languages', () => {
     ...RELEASES.map((release) => release.date),
   ]);
 
+  it('never reads the session for the not-found page, which Next.js sends inside every other page', () => {
+    const code = readFileSync(join(WEB_SRC, 'app/not-found.tsx'), 'utf8').replace(/\/\/.*$/gm, '');
+    expect(code).not.toMatch(/hasSession|readInteractiveSession|requireActor|headers\(/);
+  });
+
   it('has Uzbek and Russian for every phrase a visitor reads', () => {
     const files = [
       ...websiteSources(),

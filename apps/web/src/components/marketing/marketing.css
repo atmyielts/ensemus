@@ -253,7 +253,8 @@
   padding: 0.75rem 0.9rem;
   border-radius: 14px;
   text-decoration: none;
-  color: var(--mk-stage-ink);
+  /* The panel is dark in both themes, so its ink does not follow the page's. */
+  color: #f5f3f0;
 }
 .mk-menu-panel a:hover,
 .mk-menu-panel a[aria-current='page'] {

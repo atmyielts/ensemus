@@ -14,7 +14,11 @@ export function LanguageMenu({ current, label }: { current: Language; label: str
   }, [pathname, current]);
   return (
     <details className="mk-lang" ref={menu}>
-      <summary aria-label={`${label}: ${SITE_LANGUAGE_NAMES[current]}`} title={label}>
+      {/* Its name holds the letters it shows, so someone can ask for it by what they see. */}
+      <summary
+        aria-label={`${label}: ${current.toUpperCase()}, ${SITE_LANGUAGE_NAMES[current]}`}
+        title={label}
+      >
         <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
           <circle cx="10" cy="10" r="7.25" stroke="currentColor" strokeWidth="1.5" />
           <path
