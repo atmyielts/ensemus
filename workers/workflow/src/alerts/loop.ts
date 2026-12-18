@@ -12,7 +12,20 @@ import {
   telegramLinkCode,
 } from '@ensemus/domain/alerts';
 import { notificationTopicOf, type NotificationDelivery } from '@ensemus/domain/mail';
-import type { AlertKey, AlertOutcome, DueAlert } from '@ensemus/database/alerts';
+import {
+  COMMANDS_PER_HOUR,
+  TELEGRAM_HELP,
+  TELEGRAM_NOT_ENABLED,
+  parseTelegramCommand,
+} from '@ensemus/domain/telegram-commands';
+import type {
+  AlertKey,
+  AlertOutcome,
+  DueAlert,
+  DueReply,
+  QueueOutcome,
+  QueuedCommand,
+} from '@ensemus/database/alerts';
 import type { TelegramApi } from './telegram';
 import type { PushSender } from './web-push';
 
@@ -28,6 +41,10 @@ export type AlertStore = {
   claimAlert(due: DueAlert): Promise<boolean>;
   skipAlert(due: DueAlert, code: string): Promise<void>;
   recordAlertOutcome(key: AlertKey, outcome: AlertOutcome): Promise<void>;
+  /** Working from Telegram (ADR-052). Absent in a sender that only alerts. */
+  queueTelegramCommand?(chatId: string, command: QueuedCommand): Promise<QueueOutcome>;
+  gatherTelegramReplies?(limit: number): Promise<DueReply[]>;
+  settleTelegramReply?(reply: DueReply, outcome: 'sent' | 'failed' | 'retry'): Promise<void>;
 };
 
 export type AlertDeps = {
@@ -60,6 +77,10 @@ export async function linkTelegramChats(deps: AlertDeps): Promise<number> {
   let linked = 0;
   for (const update of updates) {
     const code = telegramLinkCode(update.privateMessage?.text);
+    if (update.privateMessage && !code) {
+      await takeCommand(deps, update.privateMessage.chatId, update.privateMessage.text);
+      continue;
+    }
     if (!update.privateMessage || !code) continue;
     const sha = createHash('sha256').update(code).digest('hex');
     const ok = await store.activateTelegramChannel(sha, update.privateMessage.chatId);
@@ -71,6 +92,56 @@ export async function linkTelegramChats(deps: AlertDeps): Promise<number> {
   if (linked > 0) deps.log.info('alerts.telegram_linked', { count: linked });
   return linked;
 }
+
+/**
+ * A message that is a command (ADR-052). Help is answered here. Anything else is queued for the platform
+ * worker, which answers it, and only if the chat is set up for commands in a company that allows them.
+ * Plain text that is not a command is ignored, as before.
+ */
+async function takeCommand(deps: AlertDeps, chatId: string, text: string) {
+  const { telegram, store } = deps;
+  if (!telegram || !store.queueTelegramCommand || !text.trimStart().startsWith('/')) return;
+  const command = parseTelegramCommand(text);
+  if (!command || command.kind === 'help') {
+    await telegram.sendMessage(chatId, TELEGRAM_HELP);
+    return;
+  }
+  const queued: QueuedCommand = { kind: command.kind };
+  if ('ref' in command) queued.refCode = command.ref;
+  if (command.kind === 'new') queued.body = command.title;
+  if (command.kind === 'reply') queued.body = command.body;
+  if (command.kind === 'reject') queued.body = command.reason;
+  const outcome = await store.queueTelegramCommand(chatId, queued);
+  if (outcome === 'not_enabled') await telegram.sendMessage(chatId, TELEGRAM_NOT_ENABLED);
+  if (outcome === 'queued') deps.log.info('alerts.telegram_command_queued', { kind: command.kind });
+}
+
+const REPLY_BATCH = 50;
+
+/** Sends the platform worker's replies. A chat that has gone fails its reply; a refusal is not retried. */
+export async function sendTelegramReplies(deps: AlertDeps): Promise<number> {
+  const { telegram, store } = deps;
+  if (!telegram || !store.gatherTelegramReplies || !store.settleTelegramReply) return 0;
+  let sent = 0;
+  for (const reply of await store.gatherTelegramReplies(REPLY_BATCH)) {
+    if (!reply.chatId) {
+      await store.settleTelegramReply(reply, 'failed');
+      continue;
+    }
+    const outcome = await telegram.sendMessage(reply.chatId, reply.body);
+    if (outcome.status === 'sent') {
+      sent += 1;
+      await store.settleTelegramReply(reply, 'sent');
+    } else if (outcome.status === 'retry' && reply.attempts + 1 < MAX_ALERT_ATTEMPTS) {
+      await store.settleTelegramReply(reply, 'retry');
+    } else {
+      await store.settleTelegramReply(reply, 'failed');
+    }
+  }
+  return sent;
+}
+
+export { COMMANDS_PER_HOUR };
 
 async function deliver(deps: AlertDeps, due: DueAlert, now: Date): Promise<AlertOutcome> {
   const sentence = alertSentence(due.notificationKind);
@@ -142,5 +213,6 @@ export async function sendDueAlerts(deps: AlertDeps): Promise<{ sent: number; sk
 export async function runAlertPass(deps: AlertDeps) {
   const linked = await linkTelegramChats(deps);
   const { sent, skipped } = await sendDueAlerts(deps);
+  await sendTelegramReplies(deps);
   return { linked, sent, skipped };
 }

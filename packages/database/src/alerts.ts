@@ -262,3 +262,119 @@ export async function pruneAlerts(db: MailerDb): Promise<number> {
     return result.rowCount ?? 0;
   });
 }
+
+// --- Working from Telegram (ADR-052, 0900). The sender queues what a chat sent and delivers the platform
+// worker's replies. It reads no work, no approval and no code: only which company a chat sends to.
+
+export type QueuedCommand = {
+  kind: 'new' | 'list' | 'reply' | 'approve' | 'reject' | 'help';
+  refCode?: string | undefined;
+  body?: string | undefined;
+};
+export type QueueOutcome = 'queued' | 'not_enabled' | 'rate_limited';
+
+/** Queues one command for the company the chat is set up for, if it is set up right now. */
+export async function queueTelegramCommand(
+  db: MailerDb,
+  chatId: string,
+  command: QueuedCommand,
+  perHour: number,
+): Promise<QueueOutcome> {
+  if (!/^[0-9]{1,20}$/.test(chatId)) return 'not_enabled';
+  const found = await inAlertTx(db, async (tx) => {
+    const result = (await tx.execute(sql`
+      select chat.organization_id, chat.channel_id, chat.membership_id,
+             (select count(*) from platform.telegram_commands q
+               where q.channel_id = chat.channel_id and q.received_at > now() - interval '1 hour')::int as recent
+        from platform.telegram_command_chats chat
+        join platform.alert_channels c on c.organization_id = chat.organization_id and c.id = chat.channel_id
+        join platform.telegram_settings s on s.organization_id = chat.organization_id
+       where chat.telegram_chat_id = ${chatId} and c.status = 'active'
+         and c.telegram_chat_id = chat.telegram_chat_id and s.work_in_telegram`)) as unknown as Rows<{
+      organization_id: string;
+      channel_id: string;
+      membership_id: string;
+      recent: number;
+    }>;
+    return result.rows[0] ?? null;
+  });
+  if (!found) return 'not_enabled';
+  if (Number(found.recent) >= perHour) return 'rate_limited';
+  await inAlertTx(
+    db,
+    (tx) =>
+      tx.execute(sql`
+        insert into platform.telegram_commands
+          (organization_id, channel_id, membership_id, kind, ref_code, body)
+        values (${found.organization_id}, ${found.channel_id}, ${found.membership_id}, ${command.kind},
+                ${command.refCode ?? null}, ${command.body ?? null})`),
+    found.organization_id,
+  );
+  return 'queued';
+}
+
+export type DueReply = {
+  organizationId: string;
+  id: string;
+  chatId: string | null;
+  body: string;
+  attempts: number;
+};
+
+/** Replies waiting to go, oldest first. One whose chat has since gone is returned with no chat. */
+export async function gatherTelegramReplies(db: MailerDb, limit: number): Promise<DueReply[]> {
+  return inAlertTx(db, async (tx) => {
+    const result = (await tx.execute(sql`
+      select o.organization_id, o.id, o.body, o.attempts,
+             case when c.status = 'active' and c.kind = 'telegram' then c.telegram_chat_id end as chat_id
+        from platform.telegram_outbox o
+        join platform.alert_channels c on c.organization_id = o.organization_id and c.id = o.channel_id
+       where o.status = 'queued'
+       order by o.created_at
+       limit ${limit}`)) as unknown as Rows<{
+      organization_id: string;
+      id: string;
+      body: string;
+      attempts: number;
+      chat_id: string | null;
+    }>;
+    return result.rows.map((row) => ({
+      organizationId: row.organization_id,
+      id: row.id,
+      chatId: row.chat_id,
+      body: row.body,
+      attempts: Number(row.attempts),
+    }));
+  });
+}
+
+/** Sent, failed for good, or one more try counted. */
+export async function settleTelegramReply(
+  db: MailerDb,
+  reply: Pick<DueReply, 'organizationId' | 'id' | 'attempts'>,
+  outcome: 'sent' | 'failed' | 'retry',
+): Promise<void> {
+  await inAlertTx(
+    db,
+    (tx) =>
+      tx.execute(
+        outcome === 'retry'
+          ? sql`update platform.telegram_outbox set attempts = least(attempts + 1, 3)
+                 where organization_id = ${reply.organizationId} and id = ${reply.id} and status = 'queued'`
+          : sql`update platform.telegram_outbox
+                   set status = ${outcome}, attempts = least(attempts + 1, 3), settled_at = now()
+                 where organization_id = ${reply.organizationId} and id = ${reply.id} and status = 'queued'`,
+      ),
+    reply.organizationId,
+  );
+}
+
+/** Settled replies are kept a week. */
+export async function pruneTelegramReplies(db: MailerDb): Promise<number> {
+  return inAlertTx(db, async (tx) => {
+    const result = await tx.execute(sql`
+      delete from platform.telegram_outbox
+       where status in ('sent','failed') and settled_at < now() - interval '7 days'`);
+    return result.rowCount ?? 0;
+  });
+}

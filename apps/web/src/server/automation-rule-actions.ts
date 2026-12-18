@@ -1,0 +1,89 @@
+'use server';
+
+// Rules (ADR-053). Each action resolves the person again from the session; the service and the database
+// both check they are an owner or admin.
+import { AppError, canonicalId } from '@ensemus/application';
+import {
+  createRule,
+  draftRule,
+  removeRule,
+  setRuleActive,
+} from '@ensemus/application/automation-rules';
+import { errorCode } from '@ensemus/telemetry';
+import { redirect } from 'next/navigation';
+import { getRuntime } from './runtime';
+import { requireTenant } from './tenant';
+
+const page = (organizationId: string) => `/o/${organizationId}/automation/rules`;
+const codeOf = (error: unknown) => (error instanceof AppError ? error.code : 'INVALID_INPUT');
+const text = (form: FormData, name: string) => {
+  const value = form.get(name);
+  return typeof value === 'string' ? value : '';
+};
+const idOf = (form: FormData, name: string) => canonicalId(text(form, name));
+
+export type RuleFormState = { code?: string; draft?: string; hookToken?: string; reason?: string };
+
+/** Reads a sentence into a draft, shown back for the person to check and save. */
+export async function draftRuleAction(
+  organizationId: string,
+  _previous: RuleFormState,
+  form: FormData,
+): Promise<RuleFormState> {
+  const { context, database } = await requireTenant(organizationId);
+  try {
+    const result = await draftRule(database, context, text(form, 'words'));
+    if (!result.ok) return { reason: result.reason };
+    return { draft: JSON.stringify({ name: result.name, ...result.definition }) };
+  } catch (error) {
+    return { code: codeOf(error) };
+  }
+}
+
+/** Saves a checked draft. A webhook rule's address is shown once. */
+export async function saveRuleAction(
+  organizationId: string,
+  _previous: RuleFormState,
+  form: FormData,
+): Promise<RuleFormState> {
+  const { context, database } = await requireTenant(organizationId);
+  try {
+    const draft = JSON.parse(text(form, 'draft')) as Record<string, unknown>;
+    const { hookToken } = await createRule(database, context, {
+      name: text(form, 'name') || draft.name,
+      definition: draft,
+      sourceText: text(form, 'words'),
+    });
+    return hookToken ? { hookToken } : { draft: '' };
+  } catch (error) {
+    getRuntime().log.info('rules.save_refused', { errorCode: errorCode(error) });
+    return { code: codeOf(error) };
+  }
+}
+
+export async function setRuleActiveAction(organizationId: string, form: FormData) {
+  const { context, database } = await requireTenant(organizationId);
+  let target = `${page(organizationId)}?notice=saved`;
+  try {
+    await setRuleActive(database, context, {
+      id: idOf(form, 'id'),
+      version: Number(text(form, 'version')),
+      active: text(form, 'active') === 'yes',
+    });
+  } catch (error) {
+    target = `${page(organizationId)}?error=${codeOf(error)}`;
+  }
+  redirect(target);
+}
+
+export async function removeRuleAction(organizationId: string, form: FormData) {
+  const { context, database } = await requireTenant(organizationId);
+  let target = `${page(organizationId)}?notice=removed`;
+  try {
+    if (form.get('confirm') !== 'yes') throw new AppError('INVALID_INPUT');
+    await removeRule(database, context, idOf(form, 'id'));
+  } catch (error) {
+    target = `${page(organizationId)}?error=${codeOf(error)}`;
+  }
+  redirect(target);
+}

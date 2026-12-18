@@ -26,6 +26,7 @@
     "./email/message": "./src/email/message.ts",
     "./manifest-business": "./src/manifest-business.ts",
     "./business": "./src/business/index.ts",
+    "./readonly": "./src/readonly/index.ts",
     "./crm": "./src/crm/index.ts",
     "./ticketing": "./src/ticketing/index.ts",
     "./accounting": "./src/accounting/index.ts",

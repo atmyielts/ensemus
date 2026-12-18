@@ -109,6 +109,8 @@ export const oauthExchangeWorkflowIdFor = (input: OAuthExchangeInput) =>
 /** The suite upkeep's schedule, one per tenant (ADR-038 D1, D4). */
 export const suiteUpkeepScheduleIdFor = (organizationId: string) =>
   `suite-upkeep-${organizationId}`;
+/** One tenant's minute-by-minute automation pass (ADR-052 on). */
+export const automationScheduleIdFor = (organizationId: string) => `automation-${organizationId}`;
 /** A run the web tier asked for by ending an attempt. One per attempt, so a repeated event finds it. */
 export const suiteUpkeepWorkflowIdFor = (organizationId: string, authorizationId: string) =>
   `suite-upkeep-${organizationId}-${authorizationId}`;

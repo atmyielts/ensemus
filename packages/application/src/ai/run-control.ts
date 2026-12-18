@@ -31,6 +31,7 @@ import {
   type AppDatabase,
   type TenantContext,
   type Tx,
+  runRetryChains,
 } from '@ensemus/database';
 import { processRuns, processRunSteps, processSpecs } from '@ensemus/database/product';
 import { canonicalJson } from '@ensemus/domain/approval';
@@ -441,6 +442,45 @@ export async function startScheduledAgentRunInTx(
   if (!made || recorded) throw new AppError('NOT_FOUND');
   const run = await startRunInTx(tx, context, workUnitId, schedule.agentVersionId);
   await tx.execute(sql`select set_config('app.work_schedule_id','',true)`);
+  return { agentRunId: run.id };
+}
+
+/**
+ * A retry of a run that stopped on a temporary problem (ADR-064), started by the platform worker as the run's
+ * own person, through the same start as any run. Only while a waiting retry chain names this person, this
+ * work and this version; nothing here makes a worker into a person.
+ */
+export async function startRetryRunInTx(
+  tx: Tx,
+  context: TenantContext,
+  input: { originalRunId: string; workUnitId: string; agentVersionId: string },
+): Promise<{ agentRunId: string }> {
+  if (context.actorType !== 'delegated') throw new AppError('FORBIDDEN');
+  const original = idSchema.safeParse(input.originalRunId),
+    workId = idSchema.safeParse(input.workUnitId),
+    versionId = idSchema.safeParse(input.agentVersionId);
+  if (!original.success || !workId.success || !versionId.success)
+    throw new AppError('INVALID_INPUT');
+  const [chain] = await tx
+    .select({ status: runRetryChains.status })
+    .from(runRetryChains)
+    .where(
+      and(
+        eq(runRetryChains.originalRunId, canonicalId(original.data)),
+        eq(runRetryChains.initiatorMembershipId, context.membershipId),
+        eq(runRetryChains.workUnitId, canonicalId(workId.data)),
+        eq(runRetryChains.agentVersionId, canonicalId(versionId.data)),
+        eq(runRetryChains.status, 'waiting'),
+      ),
+    )
+    .for('update');
+  if (!chain) throw new AppError('NOT_FOUND');
+  const run = await startRunInTx(
+    tx,
+    context,
+    canonicalId(workId.data),
+    canonicalId(versionId.data),
+  );
   return { agentRunId: run.id };
 }
 

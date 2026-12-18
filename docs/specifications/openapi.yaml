@@ -139,6 +139,39 @@ paths:
           $ref: "#/components/responses/InternalError"
         "503":
           $ref: "#/components/responses/RestorePending"
+  /key/organizations/{organization_id}/work-units/{work_unit_id}:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: work_unit_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags:
+        - work
+      summary: Read one Work Unit with an API key
+      description: "ADR-057. Takes no session: the API key in the Authorization header
+        (Bearer ens_...) is the only authority, and it reads as the member the key
+        was made for, under their access now. Only the title, status and dates come
+        back. A missing, revoked or expired key, another company, and work the
+        member cannot read all answer 404 alike."
+      security:
+        - apiKey: []
+      responses:
+        "200":
+          description: The Work Unit, as the key's member may read it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KeyWorkUnit"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
   /organizations/{organization_id}/work-units/{work_unit_id}:
     parameters:
       - $ref: "#/components/parameters/OrganizationID"
@@ -11961,8 +11994,29 @@ paths:
           $ref: "#/components/responses/InternalError"
         "503":
           $ref: "#/components/responses/RestorePending"
+webhooks:
+  workEvent:
+    post:
+      summary: Something changed in a company (ADR-057)
+      description: "Sent by Ensemus to a subscription's https address when the operator has
+        turned outgoing webhooks on. Tried up to five times, further apart, until a 2xx."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WebhookDelivery"
+      responses:
+        "200":
+          description: Received
 components:
   securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      description: "An API key an owner or admin made (ADR-057), as Bearer ens_<id>_<secret>.
+        It is shown once. It reads work as the member it was made for, and only
+        through the /key/ operations."
     sessionCookie:
       type: apiKey
       in: cookie
@@ -14113,6 +14167,69 @@ components:
           type: object
           additionalProperties:
             type: integer
+    KeyWorkUnit:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - title
+        - status
+        - due_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        status:
+          type: string
+        due_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    WebhookDelivery:
+      type: object
+      additionalProperties: false
+      description: "ADR-057. What an outgoing webhook sends: IDs only, never a title or any
+        content. Signed in the X-Ensemus-Signature header as t=<unix seconds>,v1=<hex
+        HMAC-SHA256 of t.body> with the subscription's signing secret; reject one more than
+        five minutes old. Read the details with an API key."
+      required:
+        - id
+        - type
+        - organization_id
+        - subject_id
+        - occurred_at
+        - data
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+            - work.created
+            - work.transitioned
+            - work.owner_changed
+            - approval.resolved
+        organization_id:
+          type: string
+          format: uuid
+        subject_id:
+          type: string
+          format: uuid
+        occurred_at:
+          type: string
+          format: date-time
+        data:
+          type: object
+          additionalProperties:
+            type: string
     Error:
       type: object
       additionalProperties: false

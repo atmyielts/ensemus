@@ -9,16 +9,20 @@ import {
   claimAlert,
   openAlertDatabase,
   gatherDueAlerts,
+  gatherTelegramReplies,
   moveTelegramCursor,
   pruneAlerts,
+  pruneTelegramReplies,
+  queueTelegramCommand,
   readTelegramCursor,
   recordAlertOutcome,
   settleStuckAlerts,
+  settleTelegramReply,
   skipAlert,
 } from '@ensemus/database/alerts';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { loadAlertConfig } from './alerts/config';
-import { runAlertPass, type AlertDeps } from './alerts/loop';
+import { COMMANDS_PER_HOUR, runAlertPass, type AlertDeps } from './alerts/loop';
 import { routedFetch } from './alerts/routed-fetch';
 import { createTelegramApi } from './alerts/telegram';
 import { createPushSender } from './alerts/web-push';
@@ -41,6 +45,10 @@ async function main() {
       claimAlert: (due) => claimAlert(db, due),
       skipAlert: (due, code) => skipAlert(db, due, code),
       recordAlertOutcome: (key, outcome) => recordAlertOutcome(db, key, outcome),
+      queueTelegramCommand: (chatId, command) =>
+        queueTelegramCommand(db, chatId, command, COMMANDS_PER_HOUR),
+      gatherTelegramReplies: (limit) => gatherTelegramReplies(db, limit),
+      settleTelegramReply: (reply, outcome) => settleTelegramReply(db, reply, outcome),
     },
     telegram: config.telegramToken ? createTelegramApi(config.telegramToken, outside) : undefined,
     push: config.push ? createPushSender(config.push, outside) : undefined,
@@ -67,6 +75,7 @@ async function main() {
     try {
       if (Date.now() - lastPrune > PRUNE_INTERVAL_MS) {
         await pruneAlerts(db);
+        await pruneTelegramReplies(db);
         lastPrune = Date.now();
       }
       await settleStuckAlerts(db, LEASE_MS);

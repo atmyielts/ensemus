@@ -3,5 +3,7 @@ export {
   assertLoginRole,
   createDelegatedContext,
   createServiceContext,
+  withStandingInstruction,
+  type StandingInstruction,
   type WorkerLoginRole,
 } from './tenant';
