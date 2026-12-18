@@ -3,7 +3,6 @@
 // here talks to Telegram: replies go to an outbox the alert sender delivers. The web tier's half, the
 // company's and each person's choices, is telegram-work.ts.
 import {
-  alertChannels,
   approvals,
   telegramCommandChats,
   telegramCommands,
@@ -201,25 +200,20 @@ async function carryOut(
   if (kind === 'help') return { status: 'done', code: 'HELP', reply: TELEGRAM_HELP };
   const allowed = await withTenantTx(database, service, async (tx) => {
     const [setting] = await tx.select().from(telegramSettings);
+    // The worker cannot read a linked chat, only ask whether this one is still its person's own (0916).
     const [chat] = await tx
-      .select()
+      .select({
+        live: sql<boolean>`platform.telegram_chat_live(${telegramCommandChats.channelId}, ${telegramCommandChats.membershipId})`,
+      })
       .from(telegramCommandChats)
-      .innerJoin(
-        alertChannels,
-        and(
-          eq(alertChannels.organizationId, telegramCommandChats.organizationId),
-          eq(alertChannels.id, telegramCommandChats.channelId),
-        ),
-      )
       .where(
         and(
           eq(telegramCommandChats.channelId, command.channelId),
           eq(telegramCommandChats.membershipId, command.membershipId),
-          eq(alertChannels.status, 'active'),
         ),
       );
     const ref = await findRef(tx, command, now);
-    return { on: Boolean(setting?.workInTelegram && chat), ref };
+    return { on: Boolean(setting?.workInTelegram && chat?.live), ref };
   });
   if (!allowed.on) return refused('NOT_ENABLED');
 

@@ -172,8 +172,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-052-working-from-telegram.md",
-      "size_bytes": 4047,
-      "sha256": "40eed5f0654ed961b52826c5b3f2b5253cca3ee10a539a8bae07d2aaf646d1e4"
+      "size_bytes": 4115,
+      "sha256": "04f4641678710cdc0fe80d5883cfe28d6645cf31532f1ff16db8f42d53a9aa05"
     },
     {
       "path": "00-foundation/adr/ADR-053-rules-and-triggers.md",
@@ -262,8 +262,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-070-standing-instructions.md",
-      "size_bytes": 3518,
-      "sha256": "340dba2d01f44113feb6e07fdc4b13918b5ff66a2200d182f9715eaccace04fc"
+      "size_bytes": 4146,
+      "sha256": "1bc66e0ad411a8b32963bd51958b4a85d8be1b0a41cd0f42880f0ac2e9f42752"
     },
     {
       "path": "01-product/01-product-requirements.md",

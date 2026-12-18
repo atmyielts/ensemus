@@ -9,7 +9,7 @@ import {
   listWorkComments,
   requestApproval,
 } from '@ensemus/application';
-import { startTelegramLink } from '@ensemus/application/alert-channels';
+import { removeAlertChannel, startTelegramLink } from '@ensemus/application/alert-channels';
 import { runTelegramCommands } from '@ensemus/application/telegram-commands';
 import {
   getTelegramWork,
@@ -17,6 +17,7 @@ import {
   setWorkInTelegram,
 } from '@ensemus/application/telegram-work';
 import {
+  alertChannels,
   approvals,
   openAppDatabase,
   telegramCommands,
@@ -32,8 +33,12 @@ import {
   openAlertDatabase,
   queueTelegramCommand,
 } from '@ensemus/database/alerts';
-import { createServiceContext } from '@ensemus/database/service';
-import { and, desc, eq } from 'drizzle-orm';
+import {
+  createDelegatedContext,
+  createServiceContext,
+  withStandingInstruction,
+} from '@ensemus/database/service';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { makeTwoTenants } from '../helpers/product';
 import { urls } from '../helpers/stack';
@@ -195,6 +200,82 @@ describe('working from Telegram', () => {
       tx.select().from(telegramCommands).orderBy(desc(telegramCommands.receivedAt)).limit(1),
     );
     expect(last).toMatchObject({ status: 'refused', resultCode: 'REF_UNKNOWN' });
+  });
+
+  it('refuses a command whose chat was unlinked after it was queued', async () => {
+    const chat = String(Date.now() + 7).slice(-12);
+    const channel = await link(member, chat);
+    await setTelegramCommands(web.db, member, { channelId: channel, on: true });
+    const work = await createWorkUnit(web.db, member, { title: `Generated ${randomUUID()}` });
+    await queueTelegramCommand(mailer.db, chat, { kind: 'list' }, 60);
+    await runTelegramCommands(worker.db, service, new Date());
+    const [ref] = await withTenantTx(worker.db, service, (tx) =>
+      tx
+        .select()
+        .from(telegramRefs)
+        .where(and(eq(telegramRefs.channelId, channel), eq(telegramRefs.targetId, work.id))),
+    );
+    expect(ref).toBeDefined();
+    const body = `Too late ${randomUUID()}`;
+    await queueTelegramCommand(mailer.db, chat, { kind: 'reply', refCode: ref!.code, body }, 60);
+    const title = `Too late ${randomUUID()}`;
+    await queueTelegramCommand(mailer.db, chat, { kind: 'new', body: title }, 60);
+    const queued = await withTenantTx(worker.db, service, (tx) =>
+      tx
+        .select()
+        .from(telegramCommands)
+        .where(
+          and(eq(telegramCommands.channelId, channel), eq(telegramCommands.status, 'pending')),
+        ),
+    );
+    expect(queued).toHaveLength(2);
+    const acting = withStandingInstruction(
+      await createDelegatedContext(worker.db, people.a.organizationId, member.membershipId),
+      { kind: 'telegram', ref: queued.find((command) => command.kind === 'reply')!.id },
+    );
+    const seen = () =>
+      withTenantTx(worker.db, acting, (tx) =>
+        tx.select({ id: workUnits.id }).from(workUnits).where(eq(workUnits.id, work.id)),
+      );
+    expect(await seen()).toHaveLength(1);
+
+    await removeAlertChannel(web.db, member, channel);
+    // The worker can no longer read the work as them, even before it has looked at the command.
+    expect(await seen()).toEqual([]);
+    expect(await runTelegramCommands(worker.db, service, new Date())).toBe(2);
+    const settled = await withTenantTx(worker.db, service, (tx) =>
+      tx
+        .select({ status: telegramCommands.status, code: telegramCommands.resultCode })
+        .from(telegramCommands)
+        .where(and(eq(telegramCommands.channelId, channel), eq(telegramCommands.kind, 'reply'))),
+    );
+    expect(settled).toEqual([{ status: 'refused', code: 'NOT_ENABLED' }]);
+    const comments = await listWorkComments(web.db, member, { workUnitId: work.id });
+    expect(JSON.stringify(comments)).not.toContain(body);
+    expect(
+      await withTenantTx(web.db, member, (tx) =>
+        tx.select({ id: workUnits.id }).from(workUnits).where(eq(workUnits.title, title)),
+      ),
+    ).toEqual([]);
+  });
+
+  it('tells the worker only whether a chat is live, and tells nobody else', async () => {
+    const live = (db: typeof worker.db, context: TenantContext, person: TenantContext) =>
+      withTenantTx(db, context, async (tx) => {
+        const found = await tx.execute<{ live: boolean }>(
+          sql`select platform.telegram_chat_live(${channelId}::uuid, ${person.membershipId}::uuid) as live`,
+        );
+        return found.rows[0]?.live;
+      });
+    expect(await live(worker.db, service, owner)).toBe(true);
+    // Someone else's chat, and the same chat asked about from another company.
+    expect(await live(worker.db, service, member)).toBe(false);
+    expect(await live(worker.db, createServiceContext(people.b.organizationId), owner)).toBe(false);
+    await expect(live(web.db, owner, owner)).rejects.toThrow();
+    // The chat itself stays out of the worker's sight.
+    expect(await withTenantTx(worker.db, service, (tx) => tx.select().from(alertChannels))).toEqual(
+      [],
+    );
   });
 
   it('keeps the queue, the codes and the replies from people at the web tier', async () => {

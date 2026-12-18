@@ -1695,6 +1695,13 @@
       "when": 1796188751000,
       "tag": "0915_payment_return_address",
       "breakpoints": true
+    },
+    {
+      "idx": 242,
+      "version": "7",
+      "when": 1796275151000,
+      "tag": "0916_telegram_chat_live",
+      "breakpoints": true
     }
   ]
 }

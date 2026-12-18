@@ -3,7 +3,7 @@
 // pass sends nothing.
 import { createHash, randomUUID } from 'node:crypto';
 import { AppError, createWorkUnit } from '@ensemus/application';
-import { startTelegramLink } from '@ensemus/application/alert-channels';
+import { removeAlertChannel, startTelegramLink } from '@ensemus/application/alert-channels';
 import { listMyDigests, runDigests, saveMyDigest } from '@ensemus/application/digests';
 import {
   digestSubscriptions,
@@ -12,7 +12,11 @@ import {
   withTenantTx,
   type TenantContext,
 } from '@ensemus/database';
-import { activateTelegramChannel, openAlertDatabase } from '@ensemus/database/alerts';
+import {
+  activateTelegramChannel,
+  gatherTelegramReplies,
+  openAlertDatabase,
+} from '@ensemus/database/alerts';
 import { createServiceContext } from '@ensemus/database/service';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { makeTwoTenants } from '../helpers/product';
@@ -100,6 +104,12 @@ describe('digests', () => {
       expect(sent).toHaveLength(1);
       expect(sent[0]?.channelId).toBe(channel.id);
       expect(sent[0]?.body).toContain('1 piece of your work overdue');
+      // A chat unlinked before it goes gets nothing: the sender is given no address for it.
+      await removeAlertChannel(web.db, owner, channel.id);
+      const waiting = (await gatherTelegramReplies(mailer.db, 1000)).filter(
+        (reply) => reply.id === sent[0]!.id,
+      );
+      expect(waiting).toEqual([expect.objectContaining({ chatId: null })]);
     } finally {
       await mailer.close();
     }
