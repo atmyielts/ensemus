@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import type { AppDatabase, TenantContext } from '@ensemus/database';
-import { runAutomationPass } from './automation-pass';
+import { AUTOMATION_JOBS, runAutomationPass } from './automation-pass';
 import { decidableInChat } from './approvals';
 
 const service = { actorType: 'service', organizationId: 'org' } as unknown as TenantContext;
 const database = {} as AppDatabase;
+const serving = async () => 'all' as const;
 
 describe('the automation pass', () => {
   it('runs every job, counts what they did, and keeps going after one fails', async () => {
     const ran: string[] = [];
-    const result = await runAutomationPass(database, service, new Date(), [
+    const jobs = [
       { name: 'a', run: async () => (ran.push('a'), 2) },
       {
         name: 'b',
@@ -19,10 +20,28 @@ describe('the automation pass', () => {
         },
       },
       { name: 'c', run: async () => (ran.push('c'), 1) },
-    ]);
+    ];
+    const result = await runAutomationPass(database, service, new Date(), jobs, serving);
     expect(ran).toEqual(['a', 'b', 'c']);
     expect(result.done).toBe(3);
     expect(result.failures.map((failure) => failure.job)).toEqual(['b']);
+  });
+
+  it('only erases for a company that is not in good standing (ADR-071 D3)', async () => {
+    const ran: string[] = [];
+    const jobs = [
+      { name: 'acts', run: async () => ran.push('acts') },
+      { name: 'erases', run: async () => ran.push('erases'), inAnyStanding: true as const },
+    ];
+    const pass = (allowed: 'erasing' | 'nothing') =>
+      runAutomationPass(database, service, new Date(), jobs, async () => allowed);
+    await pass('erasing');
+    expect(ran).toEqual(['erases']);
+    expect(await pass('nothing')).toEqual({ done: 0, failures: [] });
+    expect(ran).toEqual(['erases']);
+    expect(AUTOMATION_JOBS.filter((job) => job.inAnyStanding).map((job) => job.name)).toEqual([
+      'memory_forgets',
+    ]);
   });
 
   it('runs only as a service', async () => {

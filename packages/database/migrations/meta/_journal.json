@@ -1706,7 +1706,14 @@
     {
       "idx": 243,
       "version": "7",
-      "when": 1796447951000,
+      "when": 1796534351000,
+      "tag": "0919_public_doors",
+      "breakpoints": true
+    },
+    {
+      "idx": 244,
+      "version": "7",
+      "when": 1796620751000,
       "tag": "0918_restore_open_sessions",
       "breakpoints": true
     }

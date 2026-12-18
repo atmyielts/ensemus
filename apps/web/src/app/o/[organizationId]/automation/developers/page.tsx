@@ -13,6 +13,16 @@ import { orNotFound, requireTenant } from '@/server/tenant';
 
 export const metadata = { title: 'API keys and webhooks | Ensemus' };
 
+const PAUSED: Readonly<Record<string, string>> = {
+  KEEPS_FAILING: 'Paused because deliveries kept failing.',
+  RESTORED:
+    'Paused because Ensemus was restored from a backup. Turn it on again if you still want it.',
+  SECRET_UNREADABLE:
+    'Paused because its signing secret can no longer be opened. Remove it and add it again.',
+};
+const NEW_SECRET =
+  'Paused because it needs a new signing secret. Remove it and add it again, then give the new secret to the other system.';
+
 const DELIVERY: Readonly<Record<string, string>> = {
   pending: 'waiting',
   sent: 'delivered',
@@ -97,9 +107,9 @@ export default async function DevelopersPage({
                 {hook.url}.{' '}
                 {hook.status === 'active'
                   ? 'On.'
-                  : hook.stopCode === 'KEEPS_FAILING'
-                    ? 'Paused because deliveries kept failing.'
-                    : 'Paused.'}
+                  : hook.needsNewSecret
+                    ? NEW_SECRET
+                    : (PAUSED[hook.stopCode ?? ''] ?? 'Paused.')}
               </p>
               {hook.recent.length > 0 && (
                 <ul>
@@ -112,18 +122,20 @@ export default async function DevelopersPage({
                   ))}
                 </ul>
               )}
-              <form action={setWebhookActiveAction.bind(null, organizationId)}>
-                <input type="hidden" name="id" value={hook.id} />
-                <input type="hidden" name="version" value={hook.version} />
-                <input
-                  type="hidden"
-                  name="active"
-                  value={hook.status === 'active' ? 'no' : 'yes'}
-                />
-                <SubmitButton className="secondary" working="Saving">
-                  {hook.status === 'active' ? 'Pause' : 'Turn on'}
-                </SubmitButton>
-              </form>
+              {!hook.needsNewSecret && (
+                <form action={setWebhookActiveAction.bind(null, organizationId)}>
+                  <input type="hidden" name="id" value={hook.id} />
+                  <input type="hidden" name="version" value={hook.version} />
+                  <input
+                    type="hidden"
+                    name="active"
+                    value={hook.status === 'active' ? 'no' : 'yes'}
+                  />
+                  <SubmitButton className="secondary" working="Saving">
+                    {hook.status === 'active' ? 'Pause' : 'Turn on'}
+                  </SubmitButton>
+                </form>
+              )}
               <ConfirmForm
                 action={removeWebhookAction.bind(null, organizationId)}
                 fields={<input type="hidden" name="id" value={hook.id} />}

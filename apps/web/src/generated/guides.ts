@@ -10878,6 +10878,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "v": "Deliveries are sent only once your operator has turned outgoing webhooks on. A webhook whose deliveries keep failing is paused, and says so."
           }
         ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If it says it needs a new signing secret, or that its secret can no longer be opened, remove it and add it again, and give the new secret to the other system."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "After Ensemus is restored from a backup, every API key is revoked and every webhook is paused. Make new keys, and turn on the webhooks you still want."
+          }
+        ]
       }
     ]
   },
@@ -12238,7 +12256,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " to stop a link at once."
+            "v": " to stop a link at once. If Ensemus is restored from a backup, every link is revoked, so make new ones."
           }
         ]
       },

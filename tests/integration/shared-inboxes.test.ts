@@ -25,7 +25,7 @@ import { EMAIL_CONNECTOR_TYPE } from '@ensemus/domain/external-action';
 import { eq, like } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { makeTwoTenants } from '../helpers/product';
-import { urls } from '../helpers/stack';
+import { unlocked, urls } from '../helpers/stack';
 
 const refusedWith = (code: string, work: Promise<unknown>) =>
   expect(work).rejects.toSatisfy(
@@ -91,9 +91,9 @@ describe('shared inboxes', () => {
       text: 'Хочу заказать',
       message_id: '<1@x>',
     };
-    expect(await receiveSharedInboxMessage(web.db, token, mail)).toBe(true);
-    expect(await receiveSharedInboxMessage(web.db, token, mail)).toBe(true);
-    expect(await receiveSharedInboxMessage(web.db, 'y'.repeat(43), mail)).toBe(false);
+    expect(await receiveSharedInboxMessage(web.db, token, mail, unlocked)).toBe(true);
+    expect(await receiveSharedInboxMessage(web.db, token, mail, unlocked)).toBe(true);
+    expect(await receiveSharedInboxMessage(web.db, 'y'.repeat(43), mail, unlocked)).toBe(false);
     const kept = await withTenantTx(web.db, owner, (tx) =>
       tx.select().from(sharedInboxMessages).where(eq(sharedInboxMessages.inboxId, inboxId)),
     );
@@ -147,12 +147,17 @@ describe('shared inboxes', () => {
       replyConnectionId: connectionId,
     });
     expect(
-      await receiveSharedInboxMessage(web.db, inbox.intakeToken, {
-        from: 'client@example.test',
-        subject: `Order ${randomUUID().slice(0, 6)}`,
-        text: 'I want to order',
-        message_id: '<reply@x>',
-      }),
+      await receiveSharedInboxMessage(
+        web.db,
+        inbox.intakeToken,
+        {
+          from: 'client@example.test',
+          subject: `Order ${randomUUID().slice(0, 6)}`,
+          text: 'I want to order',
+          message_id: '<reply@x>',
+        },
+        unlocked,
+      ),
     ).toBe(true);
     expect(await runSharedInboxTriage(worker.db, service, new Date())).toBe(1);
     const [filed] = await withTenantTx(web.db, owner, (tx) =>
@@ -173,6 +178,8 @@ describe('shared inboxes', () => {
     await refusedWith('FORBIDDEN', removeSharedInbox(web.db, member, inboxId));
     await refusedWith('NOT_FOUND', removeSharedInbox(web.db, stranger, inboxId));
     await removeSharedInbox(web.db, owner, inboxId);
-    expect(await receiveSharedInboxMessage(web.db, token, { from: 'a@b.test' })).toBe(false);
+    expect(await receiveSharedInboxMessage(web.db, token, { from: 'a@b.test' }, unlocked)).toBe(
+      false,
+    );
   });
 });

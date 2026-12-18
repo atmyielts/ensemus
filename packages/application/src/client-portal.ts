@@ -20,6 +20,7 @@ import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from './errors';
 import { canonicalId, idSchema } from './ids';
+import { passesRestoreLock, type RestoreLock } from './public-doors';
 import { loadChangeable, loadReadable, notify } from './work';
 
 export const NOTIFY_PORTAL_COMMENT = 'portal.client_commented';
@@ -258,9 +259,16 @@ export type PortalView = {
 const hashOf = (token: string) => createHash('sha256').update(token).digest('hex');
 
 /** What a link shows: only work shared with its client, and the client conversation. Null for a dead link. */
-export async function readPortal(database: AppDatabase, token: string): Promise<PortalView | null> {
+export async function readPortal(
+  database: AppDatabase,
+  token: string,
+  lock: RestoreLock,
+): Promise<PortalView | null> {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
-  return withPortalTx(database, hashOf(token), async (tx, scope) => {
+  const find = () =>
+    withPortalTx(database, hashOf(token), 'read', async (_tx, scope) => scope.organizationId);
+  if (!(await passesRestoreLock(find, lock))) return null;
+  return withPortalTx(database, hashOf(token), 'read', async (tx, scope) => {
     const shares = await tx
       .select()
       .from(portalShares)
@@ -299,11 +307,15 @@ export async function commentAsClient(
   database: AppDatabase,
   token: string,
   input: { workUnitId: string; body: string },
+  lock: RestoreLock,
 ): Promise<boolean> {
   const text = body.safeParse(input.body);
   const work = idSchema.safeParse(input.workUnitId);
   if (!text.success || !work.success || !/^[A-Za-z0-9_-]{43}$/.test(token)) return false;
-  const done = await withPortalTx(database, hashOf(token), async (tx, scope) => {
+  const find = () =>
+    withPortalTx(database, hashOf(token), 'write', async (_tx, scope) => scope.organizationId);
+  if (!(await passesRestoreLock(find, lock))) return false;
+  const done = await withPortalTx(database, hashOf(token), 'write', async (tx, scope) => {
     const [share] = await tx
       .select({ id: portalShares.workUnitId })
       .from(portalShares)

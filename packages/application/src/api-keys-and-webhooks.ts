@@ -1,7 +1,8 @@
 // API keys and outgoing webhooks (ADR-057), the web tier's half. Only an owner or admin makes or revokes a
 // key or a subscription. A key reads work as its person and nothing else; its secret is shown once and kept
-// as its SHA-256. A subscription's signing secret is shown once and read back only by the platform worker.
-import { createHash, randomBytes } from 'node:crypto';
+// as its SHA-256. A subscription's signing secret is shown once and sealed to the workers' key (0919), so the
+// web tier can store one and never open it.
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import {
   apiKeys,
   memberships,
@@ -17,14 +18,17 @@ import {
   MAX_API_KEYS,
   MAX_SUBSCRIPTIONS,
   WEBHOOK_EVENT_TYPES,
+  WEBHOOK_SIGNING_PURPOSE,
   isAllowedWebhookUrl,
   parseApiKey,
 } from '@ensemus/domain/outgoing-webhooks';
 import { can } from '@ensemus/domain/policy';
-import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+import { and, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from './errors';
 import { canonicalId, idSchema } from './ids';
+import type { MailSealer } from './platform-mail';
+import { passesRestoreLock, type RestoreLock } from './public-doors';
 
 function assertAdmin(context: TenantContext) {
   if (context.actorType !== 'user' || !can(context.role, 'member.manage'))
@@ -139,52 +143,56 @@ export type KeyWorkView = {
 
 /**
  * One piece of work, read with a key as its person: only what they may read now, and only its title,
- * status and dates. Null for a key that is not live, or work the person cannot read, alike.
+ * status and dates. Null for a key that is not live, a company that is suspended, or work the person cannot
+ * read, alike. `lock` throws while the company is being restored, which only a live key can find out.
  */
 export async function readWorkWithKey(
   database: AppDatabase,
   rawKey: string | null,
   organizationId: string,
   workUnitId: string,
+  lock: RestoreLock,
 ): Promise<KeyWorkView | null> {
   const key = parseApiKey(rawKey);
   const work = idSchema.safeParse(workUnitId);
   if (!key || !work.success) return null;
-  const result = await withApiKeyTx(
-    database,
-    { id: keyIdOf(key.id), secretSha256: sha(key.secret) },
-    async (tx, scope) => {
-      if (
-        scope.organizationId !== organizationId.toLowerCase() ||
-        !scope.scopes.includes('work.read')
-      )
-        return null;
-      const [row] = await tx
-        .select({
-          id: workUnits.id,
-          title: workUnits.title,
-          status: workUnits.status,
-          dueAt: workUnits.dueAt,
-          updatedAt: workUnits.updatedAt,
-        })
-        .from(workUnits)
-        .where(
-          and(
-            eq(workUnits.id, work.data),
-            sql`knowledge.can_read_work(${workUnits.id}, ${scope.membershipId}::uuid)`,
-          ),
-        );
-      return row
-        ? {
-            id: row.id,
-            title: row.title,
-            status: row.status,
-            dueAt: row.dueAt?.toISOString() ?? null,
-            updatedAt: row.updatedAt.toISOString(),
-          }
-        : null;
-    },
-  );
+  const bound = { id: keyIdOf(key.id), secretSha256: sha(key.secret) };
+  const find = () =>
+    withApiKeyTx(database, bound, async (_tx, scope) =>
+      scope.organizationId === organizationId.toLowerCase() ? scope.organizationId : null,
+    );
+  if (!(await passesRestoreLock(find, lock))) return null;
+  const result = await withApiKeyTx(database, bound, async (tx, scope) => {
+    if (
+      scope.organizationId !== organizationId.toLowerCase() ||
+      !scope.scopes.includes('work.read')
+    )
+      return null;
+    const [row] = await tx
+      .select({
+        id: workUnits.id,
+        title: workUnits.title,
+        status: workUnits.status,
+        dueAt: workUnits.dueAt,
+        updatedAt: workUnits.updatedAt,
+      })
+      .from(workUnits)
+      .where(
+        and(
+          eq(workUnits.id, work.data),
+          sql`knowledge.can_read_work(${workUnits.id}, ${scope.membershipId}::uuid)`,
+        ),
+      );
+    return row
+      ? {
+          id: row.id,
+          title: row.title,
+          status: row.status,
+          dueAt: row.dueAt?.toISOString() ?? null,
+          updatedAt: row.updatedAt.toISOString(),
+        }
+      : null;
+  });
   return result ?? null;
 }
 
@@ -196,6 +204,8 @@ export type SubscriptionView = {
   status: string;
   stopCode: string | null;
   version: number;
+  /** Made before secrets were sealed (0919). It has none, so it can only be removed and added again. */
+  needsNewSecret: boolean;
   recent: Array<{
     eventType: string;
     status: string;
@@ -220,11 +230,12 @@ export async function listWebhookSubscriptions(
         status: webhookSubscriptions.status,
         stopCode: webhookSubscriptions.stopCode,
         version: webhookSubscriptions.version,
+        signingKeyId: webhookSubscriptions.signingKeyId,
       })
       .from(webhookSubscriptions)
       .orderBy(webhookSubscriptions.name);
     const views: SubscriptionView[] = [];
-    for (const row of rows) {
+    for (const { signingKeyId, ...row } of rows) {
       const recent = await tx
         .select({
           eventType: outgoingWebhookDeliveries.eventType,
@@ -237,17 +248,18 @@ export async function listWebhookSubscriptions(
         .where(eq(outgoingWebhookDeliveries.subscriptionId, row.id))
         .orderBy(desc(outgoingWebhookDeliveries.createdAt))
         .limit(5);
-      views.push({ ...row, recent });
+      views.push({ ...row, needsNewSecret: signingKeyId === null, recent });
     }
     return views;
   });
 }
 
-/** Subscribes an address to some events. The signing secret is returned once. */
+/** Subscribes an address to some events. The signing secret is returned once, and kept only as `seal` makes it. */
 export async function createWebhookSubscription(
   database: AppDatabase,
   context: TenantContext,
   raw: { name: unknown; url: unknown; eventTypes: unknown },
+  seal: MailSealer,
 ): Promise<{ id: string; signingSecret: string }> {
   assertAdmin(context);
   const parsed = z
@@ -261,6 +273,13 @@ export async function createWebhookSubscription(
   const url = new URL(parsed.data.url);
   url.hostname = url.hostname.toLowerCase();
   const signingSecret = randomBytes(32).toString('base64url');
+  const id = randomUUID();
+  const sealed = seal({
+    organizationId: context.organizationId,
+    secretId: id,
+    purpose: WEBHOOK_SIGNING_PURPOSE,
+    plaintext: signingSecret,
+  });
   return withTenantTx(database, context, async (tx) => {
     await tx.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${`webhooks:${context.organizationId}`},0))`,
@@ -269,18 +288,20 @@ export async function createWebhookSubscription(
       .select({ n: sql<number>`count(*)::int` })
       .from(webhookSubscriptions);
     if (n >= MAX_SUBSCRIPTIONS) throw new AppError('TOO_MANY_WEBHOOKS');
-    const [row] = await tx
-      .insert(webhookSubscriptions)
-      .values({
-        organizationId: context.organizationId,
-        name: parsed.data.name,
-        url: url.toString(),
-        eventTypes: [...new Set(parsed.data.eventTypes)],
-        signingSecret,
-        createdByMembershipId: context.membershipId,
-      })
-      .returning({ id: webhookSubscriptions.id });
-    return { id: row!.id, signingSecret };
+    await tx.insert(webhookSubscriptions).values({
+      organizationId: context.organizationId,
+      id,
+      name: parsed.data.name,
+      url: url.toString(),
+      eventTypes: [...new Set(parsed.data.eventTypes)],
+      signingKeyId: sealed.keyId,
+      signingWrappedKey: sealed.wrappedKey,
+      signingIv: sealed.iv,
+      signingCiphertext: sealed.ciphertext,
+      signingAuthTag: sealed.authTag,
+      createdByMembershipId: context.membershipId,
+    });
+    return { id, signingSecret };
   });
 }
 
@@ -304,6 +325,8 @@ export async function setWebhookSubscriptionActive(
         and(
           eq(webhookSubscriptions.id, canonicalId(input.id)),
           eq(webhookSubscriptions.version, input.version),
+          // The database refuses to start one with no secret; this says so before it has to.
+          ...(input.active ? [isNotNull(webhookSubscriptions.signingKeyId)] : []),
         ),
       )
       .returning({ id: webhookSubscriptions.id });

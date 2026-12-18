@@ -13,7 +13,7 @@ import {
 import { openAppDatabase, portalShares, withTenantTx, type TenantContext } from '@ensemus/database';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { makeTwoTenants } from '../helpers/product';
-import { urls } from '../helpers/stack';
+import { unlocked, urls } from '../helpers/stack';
 
 describe('client portal', () => {
   let web: ReturnType<typeof openAppDatabase>;
@@ -37,9 +37,14 @@ describe('client portal', () => {
     ).rejects.toSatisfy(
       (error: unknown) => error instanceof AppError && error.code === 'NOT_FOUND',
     );
-    expect(await readPortal(web.db, 'z'.repeat(43))).toBeNull();
+    expect(await readPortal(web.db, 'z'.repeat(43), unlocked)).toBeNull();
     expect(
-      await commentAsClient(web.db, 'z'.repeat(43), { workUnitId: randomUUID(), body: 'hi' }),
+      await commentAsClient(
+        web.db,
+        'z'.repeat(43),
+        { workUnitId: randomUUID(), body: 'hi' },
+        unlocked,
+      ),
     ).toBe(false);
   });
 

@@ -21,6 +21,7 @@ import { and, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from './errors';
 import { canonicalId, idSchema } from './ids';
+import { passesRestoreLock, type RestoreLock } from './public-doors';
 
 export const MAX_INBOXES = 10;
 
@@ -243,12 +244,14 @@ const clean = (text: string) => text.replace(/[^\P{Cc}\n\t]/gu, ' ');
 /**
  * One message forwarded to an inbox's address: {from, name?, subject, text, message_id?}. Kept as text and
  * believed as nothing else; the same message twice is kept once. Answers false when no active inbox has
- * that secret, the message cannot be read, or the inbox is full; the caller is told the same either way.
+ * that secret, the message cannot be read, the inbox is full, or the company takes nothing in; the caller
+ * is told the same either way. `lock` throws while the company is being restored, so the mail is sent again.
  */
 export async function receiveSharedInboxMessage(
   database: AppDatabase,
   token: string,
   body: unknown,
+  lock: RestoreLock,
 ): Promise<boolean> {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return false;
   const parsed = intakeBody.safeParse(body);
@@ -262,6 +265,8 @@ export async function receiveSharedInboxMessage(
     )
     .digest('hex');
   const sha = createHash('sha256').update(token).digest('hex');
+  const find = () => withInboxIntakeTx(database, sha, async (_tx, scope) => scope.organizationId);
+  if (!(await passesRestoreLock(find, lock))) return false;
   try {
     const result = await withInboxIntakeTx(database, sha, async (tx, scope) => {
       await tx

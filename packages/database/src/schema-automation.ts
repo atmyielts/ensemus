@@ -4,6 +4,7 @@
 import {
   bigint,
   boolean,
+  customType,
   foreignKey,
   index,
   integer,
@@ -17,6 +18,8 @@ import {
 import { memberships, organizations, platformSchema } from './schema';
 import { alertChannels } from './schema-mail';
 import { workSchema } from './schema-work';
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => 'bytea' });
 
 const when = () => timestamp({ withTimezone: true });
 const createdAt = () => when().notNull().defaultNow();
@@ -342,7 +345,10 @@ export const apiKeys = workSchema.table(
   (t) => [primaryKey({ name: 'api_keys_pk', columns: [t.organizationId, t.id] })],
 );
 
-/** Where to tell another system what changed. Its signing secret is read only by the platform worker. */
+/**
+ * Where to tell another system what changed. Its signing secret is sealed to the workers' key (0919), and the
+ * web tier reads back only which key sealed it. One with none was made before 0919, and stays paused.
+ */
 export const webhookSubscriptions = workSchema.table(
   'webhook_subscriptions',
   {
@@ -351,7 +357,11 @@ export const webhookSubscriptions = workSchema.table(
     name: text().notNull(),
     url: text().notNull(),
     eventTypes: text().array().notNull(),
-    signingSecret: text().notNull(),
+    signingKeyId: text(),
+    signingWrappedKey: bytea(),
+    signingIv: bytea(),
+    signingCiphertext: bytea(),
+    signingAuthTag: bytea(),
     status: text().notNull().default('active'),
     stopCode: text(),
     eventsAfter: createdAt(),

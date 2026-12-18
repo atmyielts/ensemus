@@ -40,6 +40,14 @@ function loadMailSealer(enabled: boolean) {
   }) => sealSecret({ ...input, publicKeyPem });
 }
 
+/** Seals a webhook's signing secret to the workers' key (0919). Read when one is made, as for a connection. */
+export const sealSigningSecret = (input: {
+  organizationId: string;
+  secretId: string;
+  purpose: string;
+  plaintext: string;
+}) => sealSecret({ ...input, publicKeyPem: readSecret('SECRET_SEALING_PUBLIC_KEY') });
+
 function build() {
   const config = loadWebConfig();
   const oidc = loadOidc();

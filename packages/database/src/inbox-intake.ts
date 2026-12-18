@@ -1,8 +1,10 @@
 // A shared inbox's forwarding address (ADR-054 D2). Binds only the SHA-256 of the secret in the address,
 // which reveals that one active inbox, and from its row binds the tenant, so nothing about the tenant comes
 // from the request. The policies in 0902 let this transaction read that inbox and add one new message to it,
-// and nothing else. Answers null, without calling `fn`, when no active inbox has that hash.
+// and nothing else. Answers null, without calling `fn`, when no active inbox has that hash, or the company
+// takes nothing in now (ADR-071).
 import { and, eq, sql } from 'drizzle-orm';
+import { doorServes } from './public-doors';
 import { sharedInboxes } from './schema-automation';
 import type { AppDatabase, Tx } from './tenant';
 
@@ -29,6 +31,7 @@ export function withInboxIntakeTx<T>(
           set_config('app.user_id','',true),set_config('app.membership_id','',true),
           set_config('app.agent_run_id','',true)`,
       );
+      if (!(await doorServes(tx, inbox.organizationId, 'write'))) return null;
       return fn(tx, { organizationId: inbox.organizationId, inboxId: inbox.id });
     },
   );

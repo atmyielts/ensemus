@@ -1,10 +1,11 @@
 import 'server-only';
+import { AppError } from '@ensemus/application';
 import { recordRuleHookCall } from '@ensemus/application/automation-rules';
 import { readSecret } from '@ensemus/config';
 import { openAppDatabase } from '@ensemus/database';
 import { errorCode } from '@ensemus/telemetry';
 import { createWebhookLimiter, handleWebhookRequest } from '@/lib/webhook-limiter';
-import { getRuntime } from './runtime';
+import { getRestoreGate, getRuntime } from './runtime';
 
 // A rule's own web address (ADR-053 D3). The same door as the connector callbacks: bounded body, per-caller
 // and per-replica limits, and the same answers whatever happened. It records the call and nothing else.
@@ -29,9 +30,17 @@ export function handleRuleHook(request: Request, token: string): Promise<Respons
     limiter,
     ingest: async (input) => {
       pool ??= openAppDatabase(readSecret('DATABASE_URL_APP'), { max: HOOK_CONNECTIONS });
-      return (await recordRuleHookCall(pool.db, input.token, parse(input.body)))
-        ? 'accepted'
-        : 'not_found';
+      try {
+        return (await recordRuleHookCall(pool.db, input.token, parse(input.body), (context) =>
+          getRestoreGate().assertServing(context),
+        ))
+          ? 'accepted'
+          : 'not_found';
+      } catch (error) {
+        // The sender is asked to come back, so nothing is lost while the company is being restored.
+        if (error instanceof AppError && error.code === 'RESTORE_PENDING') return 'restoring';
+        throw error;
+      }
     },
     onError: (error) => log.warn('rules.hook_failed', { errorCode: errorCode(error) }),
   });

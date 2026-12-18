@@ -27,6 +27,7 @@ import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from './errors';
 import { canonicalId } from './ids';
+import { passesRestoreLock, type RestoreLock } from './public-doors';
 
 function assertAdmin(context: TenantContext) {
   if (context.actorType !== 'user' || !can(context.role, 'member.manage'))
@@ -254,12 +255,14 @@ const hookBody = z
 /**
  * A call to a rule's web address. It is recorded, believed only as text, and acted on later by the
  * platform worker as the rule's person. Answers false when no active rule has that secret, or the rule has
- * too much waiting; the caller is told the same either way.
+ * too much waiting, or the company takes nothing in; the caller is told the same either way. `lock` throws
+ * while the company is being restored, so a caller can be asked to try again and no call is lost.
  */
 export async function recordRuleHookCall(
   database: AppDatabase,
   token: string,
   body: unknown,
+  lock: RestoreLock,
 ): Promise<boolean> {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return false;
   const parsed = hookBody.safeParse(body ?? {});
@@ -276,6 +279,8 @@ export async function recordRuleHookCall(
         .slice(0, 200);
   }
   const sha = createHash('sha256').update(token).digest('hex');
+  const find = () => withRuleHookTx(database, sha, async (_tx, scope) => scope.organizationId);
+  if (!(await passesRestoreLock(find, lock))) return false;
   try {
     const result = await withRuleHookTx(database, sha, async (tx, scope) => {
       await tx.insert(automationEvents).values({
