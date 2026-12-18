@@ -14,7 +14,14 @@ import { Landing } from '@/components/marketing/landing';
 import { MarketingShell } from '@/components/marketing/shell';
 import { hasInteractiveSession } from '@/server/optional-actor';
 
-export const metadata = { title: 'Your organizations | Ensemus' };
+// Signed out, `/` is the public landing page, so the tab says so.
+export async function generateMetadata() {
+  return {
+    title: (await hasInteractiveSession())
+      ? 'Your organizations | Ensemus'
+      : 'Ensemus — governed AI assistants beside your people',
+  };
+}
 
 // The honest version of each commercial mode (docs/01-product/05-commercial-modes.md). No claims
 // about certifications here, and none about AI features that do not run yet.

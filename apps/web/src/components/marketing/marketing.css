@@ -47,6 +47,10 @@
 .mk-footer a:hover {
   color: var(--fg);
 }
+.mk-actions a:not(.button) {
+  color: var(--fg);
+  text-decoration: none;
+}
 .mk-actions {
   display: flex;
   align-items: center;
@@ -58,6 +62,7 @@
 }
 .mk-hero {
   max-width: 44rem;
+  margin-bottom: var(--space-8);
 }
 .mk-eyebrow {
   color: var(--muted);
@@ -137,4 +142,18 @@
 .mk-footer h2 {
   font-size: var(--text-small);
   margin-bottom: var(--space-2);
+}
+@media (max-width: 40rem) {
+  .mk-header .mk-container {
+    gap: var(--space-3) var(--space-4);
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+  }
+  .mk-actions {
+    margin-left: auto;
+  }
+  .mk-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
 }

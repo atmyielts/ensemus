@@ -7,8 +7,9 @@ import { getRuntime } from './runtime';
  * requireActor it never redirects: a missing or unreadable session is just "signed out".
  */
 export async function hasInteractiveSession(): Promise<boolean> {
-  const session = await getRuntime()
-    .readInteractiveSession(await headers())
-    .catch(() => null);
-  return Boolean(session);
+  try {
+    return Boolean(await getRuntime().readInteractiveSession(await headers()));
+  } catch {
+    return false;
+  }
 }
