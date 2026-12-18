@@ -435,6 +435,113 @@ export function releaseProblems(pages) {
   return problems;
 }
 
+/** The languages a guide is translated into. English is the source (ADR-050). */
+export const TRANSLATIONS = ['uz', 'ru'];
+
+export const UNTESTED_BANNERS = {
+  uz: '> **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.',
+  ru: '> **Ещё не проверено от начала до конца.** Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе.',
+};
+
+// The claims a translation could add by accident, in its own words.
+const TRANSLATED_CLAIMS = {
+  uz: [
+    ['a certification', /sertifikatlangan|sertifikatsiya/i],
+    ['an absolute', /kafolat/i],
+    ['an absolute', /cheklanmagan|çeklanmagan|çeksiz/i],
+  ],
+  ru: [
+    ['a certification', /сертифици|сертификаци/i],
+    ['an absolute', /гарант/i],
+    ['an absolute', /неогранич|безлимит/i],
+  ],
+};
+// The alphabet before 2021: oʻ and gʻ, however the mark was typed, and sh and ch.
+const OLD_UZBEK = /\p{L}*(?:[og][ʻʼ‘`']|sh|ch)\p{L}*/giu;
+
+// One word in two alphabets looks right and cannot be searched for or read aloud.
+const MIXED_WORD = /\p{L}*(?:\p{Script=Latin}\p{Script=Cyrillic}|\p{Script=Cyrillic}\p{Script=Latin})\p{L}*/gu;
+
+const claimsIn = (language, body) =>
+  new Set(
+    [...CLAIM_PATTERNS, ...TRANSLATED_CLAIMS[language]]
+      .filter(([, pattern]) => pattern.test(stripMarkers(body)))
+      .map(([name]) => name),
+  );
+const stripMarkers = (body) => body.replaceAll(NOT_A_CLAIM, '');
+
+const partsOf = (block) => [
+  ...(block.inline ?? []),
+  ...(block.items ?? []).flat(),
+  ...(block.head ?? []).flat(),
+  ...(block.rows ?? []).flat(2),
+];
+const same = (block, kind, value) =>
+  partsOf(block)
+    .filter((part) => part.t === kind)
+    .map((part) => part[value])
+    .sort()
+    .join('\n');
+
+/**
+ * Whether a translation is the same guide as its English: block for block, with the same links, the same
+ * code and the same cells. Heading addresses are taken from the English block at the same place, so this
+ * is also what keeps a link to a heading working in every language. It cannot tell whether the words are
+ * right. A native speaker checks that.
+ */
+export function checkTranslation(language, text, english) {
+  const problems = [];
+  const { fields, body } = parseFrontMatter(text);
+  if (!fields?.title) return { problems: ['it has no front matter with a title'], title: '', blocks: [] };
+  const { blocks, problems: structure } = parseBlocks(body);
+  problems.push(...structure, ...valueProblems(text));
+  const heading = blocks[0]?.b === 'h' && blocks[0].level === 1 ? blocks[0].inline : [];
+  if (heading.map((part) => part.v).join('') !== fields.title) {
+    problems.push('the first line must be a # heading of its title');
+  }
+  if (
+    english.fields.status === 'written_untested' &&
+    !body.trim().replace(/^#[^\n]*\n*/, '').startsWith(UNTESTED_BANNERS[language])
+  ) {
+    problems.push('it starts with the exact banner for its language in guide-rules.mjs');
+  }
+  const allowed = claimsIn(language, english.body);
+  for (const claim of claimsIn(language, body)) {
+    if (!allowed.has(claim)) problems.push(`it makes ${claim} that the English does not`);
+  }
+  for (const [word] of body.matchAll(MIXED_WORD)) {
+    problems.push(`"${word}" mixes the Latin and Cyrillic alphabets`);
+  }
+  if (language === 'uz') {
+    for (const [word] of body.replace(/`[^`]*`/g, '').matchAll(OLD_UZBEK)) {
+      if (!english.body.includes(word)) {
+        problems.push(`"${word}" uses the old alphabet. Write ó, ǵ, ş and ç`);
+      }
+    }
+  }
+  if (blocks.length !== english.blocks.length) {
+    problems.push(`it has ${blocks.length} blocks and the English has ${english.blocks.length}`);
+  }
+  for (const [at, block] of blocks.entries()) {
+    const source = english.blocks[at];
+    if (!source) break;
+    const words = partsOf(block).map((part) => part.v).join('').slice(0, 60);
+    const where = `block ${at + 1} ("${words}")`;
+    if (block.b !== source.b || block.level !== source.level) {
+      problems.push(`${where} is ${block.b}${block.level ?? ''}, and the English is ${source.b}${source.level ?? ''}`);
+      break;
+    }
+    if (block.b === 'code' && block.text !== source.text) problems.push(`${where} changes code`);
+    if (block.items?.length !== source.items?.length) problems.push(`${where} has a different number of items`);
+    if (block.rows?.length !== source.rows?.length || block.head?.length !== source.head?.length) {
+      problems.push(`${where} has different rows or columns`);
+    }
+    if (same(block, 'link', 'href') !== same(source, 'link', 'href')) problems.push(`${where} has different links`);
+    if (same(block, 'code', 'v') !== same(source, 'code', 'v')) problems.push(`${where} has different \`code\``);
+  }
+  return { problems, title: fields.title, blocks };
+}
+
 export const HELP_MODULE_PATH = 'apps/web/src/generated/guides.ts';
 
 const HELP_HEADER = `// Generated by docs/specifications/tools/build-help.mjs from docs/guides/user. Do not edit: change the
@@ -444,7 +551,13 @@ export type GuideInline =
   | { readonly t: 'link'; readonly v: string; readonly href: string };
 
 export type GuideBlock =
-  | { readonly b: 'h'; readonly level: number; readonly inline: readonly GuideInline[] }
+  | {
+      readonly b: 'h';
+      readonly level: number;
+      readonly inline: readonly GuideInline[];
+      /** The address of the English heading, for a translated one. See blocksFor. */
+      readonly id?: string;
+    }
   | { readonly b: 'p' | 'quote'; readonly inline: readonly GuideInline[] }
   | { readonly b: 'ul' | 'ol'; readonly items: readonly (readonly GuideInline[])[] }
   | { readonly b: 'code'; readonly lang: string; readonly text: string }
@@ -454,6 +567,12 @@ export type GuideBlock =
       readonly rows: readonly (readonly (readonly GuideInline[])[])[];
     };
 
+/** The same guide in another language, block for block (ADR-050). */
+export interface GuideTranslation {
+  readonly title: string;
+  readonly blocks: readonly GuideBlock[];
+}
+
 export interface GuidePage {
   readonly slug: string;
   readonly title: string;
@@ -461,11 +580,13 @@ export interface GuidePage {
   readonly modes: readonly ('cloud' | 'byom' | 'sovereign')[];
   readonly status: 'written_untested' | 'tested' | 'walked_through';
   readonly blocks: readonly GuideBlock[];
+  readonly translations?: { readonly uz?: GuideTranslation; readonly ru?: GuideTranslation };
 }
 
 export interface GuideSection {
   readonly id: string;
   readonly title: string;
+  readonly titles?: { readonly uz?: string; readonly ru?: string };
 }
 `;
 
@@ -512,10 +633,16 @@ export function renderHelpModule(index, pages) {
           modes: page.fields.modes,
           status: page.fields.status,
           blocks: page.blocks.slice(1).map(relinkBlock),
+          translations: Object.fromEntries(
+            TRANSLATIONS.filter((language) => page.translations?.[language]).map((language) => {
+              const { title, blocks } = page.translations[language];
+              return [language, { title, blocks: blocks.slice(1).map(relinkBlock) }];
+            }),
+          ),
         };
       }),
   );
-  const sectionList = sections.map(({ id, title }) => ({ id, title }));
+  const sectionList = sections.map(({ id, title, titles }) => ({ id, title, titles }));
   return `${HELP_HEADER}
 export const GUIDE_SECTIONS: readonly GuideSection[] = ${JSON.stringify(sectionList, null, 2)};
 

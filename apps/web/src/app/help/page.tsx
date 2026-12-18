@@ -1,23 +1,29 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Empty, Wordmark } from '@/components/ui';
-import { hrefOf, sectionsFor } from '@/lib/guides';
+import { hrefOf, languageOf, sectionsFor, sectionTitleFor, titleFor } from '@/lib/guides';
+import { say } from '@/lib/i18n';
+import { getLanguage } from '@/server/language';
 import { getRuntime } from '@/server/runtime';
 
-export const metadata = { title: 'Help | Ensemus' };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: `${say(await getLanguage(), 'Help')} | Ensemus` };
+}
 
 // No sign-in, because "I cannot sign in" has to be answerable, and so no session and no tenant data
-// either: everyone in a deployment gets the same page (ADR-036 D5).
-export default function HelpPage() {
+// either: everyone in a deployment gets the same page, in the language they chose (ADR-036 D5, ADR-050).
+export default async function HelpPage() {
+  const language = await getLanguage();
   const sections = sectionsFor(getRuntime().config.mode);
   return (
     <main className="centered help">
       <Wordmark />
       {/* The same link for everyone: it opens the reader's workspace, or asks them to sign in first. */}
       <p className="back">
-        <Link href="/">Back to your workspace</Link>
+        <Link href="/">{say(language, 'Back to your workspace')}</Link>
       </p>
       <div className="sheet">
-        <h1>Help</h1>
+        <h1>{say(language, 'Help')}</h1>
         {sections.length === 0 ? (
           <Empty>
             This version of Ensemus has no help pages yet. If you need help now, ask an
@@ -26,11 +32,13 @@ export default function HelpPage() {
         ) : (
           sections.map(({ section, pages }) => (
             <section key={section.id} className="help-section">
-              <h2>{section.title}</h2>
+              <h2>{sectionTitleFor(section, language)}</h2>
               <ul className="list">
                 {pages.map((page) => (
                   <li key={page.slug}>
-                    <Link href={hrefOf(page.slug)}>{page.title}</Link>
+                    <Link href={hrefOf(page.slug)} lang={languageOf(page, language)}>
+                      {titleFor(page, language)}
+                    </Link>
                   </li>
                 ))}
               </ul>
