@@ -5,6 +5,7 @@ import { requireBillingActivity } from './billing-activity-admission';
 import { billingCycleInputSchema } from './saas-schemas';
 import { AppError, idSchema } from '@ensemus/application';
 import { issueInvoice, loadTaxQuestion } from '@ensemus/application/saas/invoices';
+import { recordBillingStuck } from '@ensemus/application/saas/stuck';
 import { createServiceContext } from '@ensemus/database/service';
 import { TaxRefused } from '@ensemus/saas/tax';
 import { createLogger } from '@ensemus/telemetry';
@@ -22,6 +23,15 @@ export function createTaxActivities(deps: PaymentConnectorDeps) {
         .extend({ invoiceId: idSchema })
         .parse(input);
       const context = createServiceContext(organizationId);
+      const refuse = async (reasonCode: string): Promise<'refused'> => {
+        log.warn('billing.tax_refused', { organizationId, invoiceId, reasonCode });
+        await recordBillingStuck(deps.database, context, {
+          action: 'billing.invoice_refused',
+          targetRef: `invoice:${invoiceId}`,
+          reasonCode,
+        });
+        return 'refused';
+      };
       try {
         const question = await loadTaxQuestion(deps.database, context, invoiceId);
         if (!question) return 'already_issued';
@@ -30,24 +40,14 @@ export function createTaxActivities(deps: PaymentConnectorDeps) {
             invoiceId,
             tax: { taxMicros: 0n, providerRef: null },
           });
-        if (!deps.tax) {
-          log.warn('billing.tax_refused', {
-            organizationId,
-            invoiceId,
-            reasonCode: 'TAX_PROVIDER_NOT_CONFIGURED',
-          });
-          return 'refused';
-        }
+        if (!deps.tax) return await refuse('TAX_PROVIDER_NOT_CONFIGURED');
         let tax;
         try {
           tax = await deps.tax.compute(question.input, AbortSignal.timeout(60_000));
         } catch (error) {
-          log.warn('billing.tax_refused', {
-            organizationId,
-            invoiceId,
-            reasonCode: error instanceof TaxRefused ? error.code : 'TAX_PROVIDER_UNAVAILABLE',
-          });
-          return 'refused';
+          return await refuse(
+            error instanceof TaxRefused ? error.code : 'TAX_PROVIDER_UNAVAILABLE',
+          );
         }
         if (
           !tax ||
@@ -56,7 +56,7 @@ export function createTaxActivities(deps: PaymentConnectorDeps) {
           tax.currency !== question.input.currency ||
           tax.taxMicros < 0n
         )
-          return 'refused';
+          return await refuse('TAX_PROVIDER_UNAVAILABLE');
         return await issueInvoice(deps.database, context, {
           invoiceId,
           tax: {
@@ -67,8 +67,7 @@ export function createTaxActivities(deps: PaymentConnectorDeps) {
         });
       } catch (error) {
         if (!(error instanceof AppError)) throw error;
-        log.warn('billing.tax_refused', { organizationId, invoiceId, reasonCode: error.code });
-        return 'refused';
+        return await refuse(error.code);
       }
     },
   };

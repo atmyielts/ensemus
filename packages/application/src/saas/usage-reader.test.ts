@@ -87,6 +87,21 @@ describe('M4 usage reader preserves exact ledger values and cursor position', ()
       costMicros: null,
     });
   });
+  it('a cycle pages past an entry it could not price, inside its own tenant', async () => {
+    const execute = vi.fn().mockResolvedValue({ rows: [] });
+    const pastEntryId = randomUUID();
+    const tx = { execute } as unknown as Tx;
+    await reader.listSince(tx, context, { after: null, limit: 1, pastEntryId });
+    const query = new PgDialect().sqlToQuery(execute.mock.calls[0]![0]);
+    expect(query.sql).toContain(
+      'and (u.created_at,u.id) > (select p.created_at,p.id from platform.usage_ledger p where p.organization_id=$2::uuid and p.id=$3::uuid) order by',
+    );
+    expect(query.params).toEqual([context.organizationId, context.organizationId, pastEntryId, 2]);
+    await expect(
+      reader.listSince(tx, context, { after: null, limit: 1, pastEntryId: 'not-an-entry' }),
+    ).rejects.toBeInstanceOf(UsageUnavailable);
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
   it.each([0, -1, 1001, 1.5])('bad page limit %s touches no ledger', async (limit) => {
     const execute = vi.fn();
     await expect(

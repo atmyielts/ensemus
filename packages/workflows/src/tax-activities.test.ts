@@ -5,6 +5,8 @@ import {
   loadTaxQuestion,
   type TaxQuestion,
 } from '@ensemus/application/saas/invoices';
+import { recordBillingStuck } from '@ensemus/application/saas/stuck';
+import { TaxRefused } from '@ensemus/saas/tax';
 import { beforeEach, describe, it, expect, vi } from 'vitest';
 import type { PaymentConnectorDeps } from './saas-deps';
 import { createTaxActivities } from './tax-activities';
@@ -12,6 +14,7 @@ vi.mock('@ensemus/application/saas/invoices', () => ({
   issueInvoice: vi.fn(),
   loadTaxQuestion: vi.fn(),
 }));
+vi.mock('@ensemus/application/saas/stuck', () => ({ recordBillingStuck: vi.fn() }));
 const input = { organizationId: randomUUID(), invoiceId: randomUUID() };
 const question: TaxQuestion = {
   invoiceId: input.invoiceId,
@@ -107,6 +110,33 @@ describe('tax stays inside a connector activity', () => {
       await createTaxActivities(deps({ provider: 'test', compute })).computeTaxAndIssue(input),
     ).toBe('already_issued');
     expect(compute).not.toHaveBeenCalled();
+  });
+  it('every refusal is recorded against the invoice with its own code', async () => {
+    const refusedWith = async (tax: PaymentConnectorDeps['tax']) => {
+      vi.mocked(recordBillingStuck).mockClear();
+      expect(await createTaxActivities(deps(tax)).computeTaxAndIssue(input)).toBe('refused');
+      expect(recordBillingStuck).toHaveBeenCalledExactlyOnceWith(
+        expect.anything(),
+        expect.objectContaining({ organizationId: input.organizationId, actorType: 'service' }),
+        {
+          action: 'billing.invoice_refused',
+          targetRef: `invoice:${input.invoiceId}`,
+          reasonCode: expect.any(String),
+        },
+      );
+      return vi.mocked(recordBillingStuck).mock.calls[0]![2].reasonCode;
+    };
+    const compute = vi.fn();
+    const tax = { provider: 'test', compute };
+    expect(await refusedWith(null)).toBe('TAX_PROVIDER_NOT_CONFIGURED');
+    compute.mockRejectedValue(new Error('TEST_PRIVATE_PROVIDER_CANARY'));
+    expect(await refusedWith(tax)).toBe('TAX_PROVIDER_UNAVAILABLE');
+    compute.mockRejectedValue(new TaxRefused('TAX_ADDRESS_REJECTED'));
+    expect(await refusedWith(tax)).toBe('TAX_ADDRESS_REJECTED');
+    compute.mockResolvedValue({ taxMicros: 1n, currency: 'XXX', providerRef: 'test' });
+    expect(await refusedWith(tax)).toBe('TAX_PROVIDER_UNAVAILABLE');
+    vi.mocked(loadTaxQuestion).mockRejectedValue(new AppError('TAX_TREATMENT_MISSING'));
+    expect(await refusedWith(tax)).toBe('TAX_TREATMENT_MISSING');
   });
   it('extra money or address fields are rejected from Temporal activity input', async () => {
     const bad = { ...input, amount: 'TEST_CANARY' };

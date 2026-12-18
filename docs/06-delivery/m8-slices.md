@@ -186,7 +186,7 @@ exhaustionDecision(balance, estimated, overagePolicy, warnBelow): ExhaustionDeci
 // @ensemus/application/saas/credits
 getCreditSummary(database, context): Promise<CreditSummary>
 allocatePeriodCreditsInTx(tx, context, { billingPeriodId, includedMicrocredits, rateCardId }): Promise<void>
-consumeUsage(database, context, usage: UsageLedgerPort, { limit }): Promise<{ entries; microcredits; exhausted; more }>
+consumeUsage(database, context, usage: UsageLedgerPort, { limit, pastEntryId?, settled? }): Promise<{ entries; microcredits; exhausted; more; lastEntryId; waiting; stuckCodes }>
 loadCreditBalanceInTx(tx, context): Promise<bigint>
 
 // @ensemus/application/saas/top-ups
@@ -248,7 +248,7 @@ listInvoices, getInvoice, draftDuePeriodInvoices, listDraftsNeedingTax, loadTaxQ
 issueInvoice, createTopUpInvoiceInTx, voidInvoice
 
 // @ensemus/workflows/billing-activities and tax-activities
-createBillingActivities(deps) -> { runBillingSweep, issueDraftInvoice, runCollectionsStep }
+createBillingActivities(deps) -> { runBillingSweep, listDraftInvoices, issueDraftInvoice, runCollectionsStep, recordBillingStep }
 createTaxActivities(deps) -> { computeTaxAndIssue }
 // packages/workflows/src/billing-cycle-workflow.ts
 billingCycleWorkflow(input: BillingCycleInput): Promise<BillingCycleResult>
@@ -256,7 +256,7 @@ billingCycleWorkflow(input: BillingCycleInput): Promise<BillingCycleResult>
 
 **Calls:** `advanceSubscriptionInTx` from subscriptions, `requirePublishedRateCard`, `priceUsage`, `periodEnd` from catalog, `runCollections` from payments, `consumeUsagePage` from credits, `UsageLedgerPort.sumForPeriod`.
 
-**The workflow, in order:** consume usage until no more, `runBillingSweep`, then each draft: `issueDraftInvoice`, or on `needs_tax_port` proxy `computeTaxAndIssue` to `CONNECTOR_TASK_QUEUE`, then `runCollectionsStep`. Its result is counts and one code. `tenantRemindersWorkflow` is the pattern for being run by a schedule.
+**The workflow, in order:** consume usage until no more, `runBillingSweep`, then each draft: `issueDraftInvoice`, or on `needs_tax_port` proxy `computeTaxAndIssue` to `CONNECTOR_TASK_QUEUE`, then `runCollectionsStep`. Since `billing-cycle-isolate-v1`, use from after a period ended is read again once the sweep has opened the next one, and what cannot be done (use with no price, a refused period or draft, a step that keeps failing, no connector worker within 10 minutes) is recorded in the audit log by `recordBillingStuck` and the rest goes on. A cycle started before that patch still ends at its first refusal. Its result is counts and one code. `tenantRemindersWorkflow` is the pattern for being run by a schedule.
 
 **Things to get right:**
 
