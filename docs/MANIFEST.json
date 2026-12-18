@@ -42,8 +42,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-026-tombstones-survive-restore.md",
-      "size_bytes": 23703,
-      "sha256": "0553197c3b9f8715523388941a78583fdc28bf691f326cd3cd5fccd4a930ac40"
+      "size_bytes": 23909,
+      "sha256": "c41d3dd0261b645a4302e5964cc698dd3cbdfcb134fe4f580711244a37aa5f5b"
     },
     {
       "path": "00-foundation/adr/ADR-027-verified-external-actions.md",
@@ -367,8 +367,8 @@
     },
     {
       "path": "05-operations/05-container-deployment-runbook.md",
-      "size_bytes": 56401,
-      "sha256": "bee25c54669996b12470127b6f2bf4fbf62d7a0d66d886d542c8ac9a27bb25d7"
+      "size_bytes": 56612,
+      "sha256": "8af8d7108c68d1caff59ca8e42c7639394f5872f91d0c6abf8fdfcd86d62d6f8"
     },
     {
       "path": "05-operations/06-performance-and-load-plan.md",
@@ -402,8 +402,8 @@
     },
     {
       "path": "05-operations/11-postgres-backup-and-pitr.md",
-      "size_bytes": 12588,
-      "sha256": "eed2c890c9d32ca97ffa598bf216a1da11a96edd633d35bd4e1ed0ce372692f3"
+      "size_bytes": 13401,
+      "sha256": "856c47ce172d41abacdfa109e0006e25f6e4d1b31107780ddbcf46fdd5bdcd4f"
     },
     {
       "path": "05-operations/malware-scanning.md",
@@ -427,8 +427,8 @@
     },
     {
       "path": "05-operations/sovereign/backup-and-restore.md",
-      "size_bytes": 29518,
-      "sha256": "6064338e83b93ea8169e63e5f384e65b62f72fc73971b66a803dfe9ffda8923d"
+      "size_bytes": 29743,
+      "sha256": "6801db396dcfb3901525910e997a4f4ab6b654110147ba05afc421c238ed4516"
     },
     {
       "path": "05-operations/sovereign/diagnostics.md",
@@ -462,8 +462,8 @@
     },
     {
       "path": "05-operations/sovereign/restore-drill-record.md",
-      "size_bytes": 12029,
-      "sha256": "9825049e22890b0101ba9c12e100ebf7a3054a4c0e5f1549bfc8069215b29e01"
+      "size_bytes": 12304,
+      "sha256": "4fd5d3fe0fa7f2f34e809983cce81d178714c48ab4bfa4ac542eb17b02f74e87"
     },
     {
       "path": "05-operations/sovereign/supported-branches.md",
@@ -1212,13 +1212,13 @@
     },
     {
       "path": "guides/operator/after-a-restore.md",
-      "size_bytes": 21693,
-      "sha256": "39f139aca8f23ab689f10c2b1fc6348790a350d23391db1f3541494ffb06fe43"
+      "size_bytes": 22155,
+      "sha256": "d75263ca7b0a767a8bb549a54222326605273e1afb7ec04052823d9437f93917"
     },
     {
       "path": "guides/operator/backup-and-restore.md",
-      "size_bytes": 21266,
-      "sha256": "84bdd0387c00b754d5a326702a260a28f521a4556777b5f1811fd772c6f63b71"
+      "size_bytes": 23415,
+      "sha256": "ffa90c1c53be75780bb7dee713ccef3775a8670b6111a94feca54413e2b99c97"
     },
     {
       "path": "guides/operator/billing-operations.md",
@@ -1257,8 +1257,8 @@
     },
     {
       "path": "guides/operator/incidents.md",
-      "size_bytes": 24301,
-      "sha256": "9b3193fee307b77d31c65f3f8fead1af67b2c2cbb21984ec0780fe0c68897401"
+      "size_bytes": 24331,
+      "sha256": "727ec0c27bcbfdfd7a8c231fcdab2c72c3009cb0f0daa204bf22e615eb4eb387"
     },
     {
       "path": "guides/operator/install-compose.md",
@@ -1277,8 +1277,8 @@
     },
     {
       "path": "guides/operator/mode-parity.md",
-      "size_bytes": 9484,
-      "sha256": "9c5f19d03cb4f0748cbed7bb1f0f23e855a32f43d1947c36f549323cde893d23"
+      "size_bytes": 10001,
+      "sha256": "713f9395f6241ea1e1ae92b2e591dfad06326510b8380c76b8b5a4937a5f9224"
     },
     {
       "path": "guides/operator/observability.md",
@@ -1312,8 +1312,8 @@
     },
     {
       "path": "guides/operator/rollback.md",
-      "size_bytes": 7469,
-      "sha256": "cfa1a052104180e141a81305cbd654b27f05433cece91d26ef130693e1fcbf62"
+      "size_bytes": 7704,
+      "sha256": "dba1bf435fa8bd3d91a2683c3f321878a1c2510d2d0d80297402f21488e0e080"
     },
     {
       "path": "guides/operator/scaling-and-load.md",

@@ -5,7 +5,7 @@ area: op-recover
 tickets: [OPS-02]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [infrastructure/scripts/sovereign-backup.mjs, infrastructure/scripts/sovereign-restore.mjs, infrastructure/scripts/restore-drill.mjs, infrastructure/scripts/pg-backup-prune.mjs, infrastructure/scripts/pg-pitr-drill.mjs, infrastructure/scripts/pg-backup-rules.mjs, infrastructure/compose/compose.yaml, infrastructure/compose/compose.backup.yaml, infrastructure/compose/postgres/backup/base-backup.sh, infrastructure/compose/postgres/backup/archive-wal.sh, infrastructure/compose/postgres/backup/offsite.sh, infrastructure/compose/postgres/upgrade-roles.sh, workers/workflow/scripts/build-sovereign-tools.mjs, workers/workflow/src/tools/recipient-key.ts, workers/workflow/src/tools/open-parts.ts, workers/workflow/src/tools/seal-parts.ts, workers/workflow/src/ledger-backlog.ts, workers/workflow/src/redrive.ts, workers/workflow/src/migrate.ts, packages/sovereign/src/backup.ts, packages/storage/src/index.ts, packages/database/migrations/0422_restore_auth_authority.sql, packages/application/src/restore-reconcile.ts]
+sources: [infrastructure/scripts/sovereign-backup.mjs, infrastructure/scripts/sovereign-restore.mjs, infrastructure/scripts/restore-drill.mjs, infrastructure/scripts/pg-backup-prune.mjs, infrastructure/scripts/pg-pitr-drill.mjs, infrastructure/scripts/pg-backup-rules.mjs, infrastructure/compose/compose.yaml, infrastructure/compose/compose.backup.yaml, infrastructure/compose/postgres/backup/base-backup.sh, infrastructure/compose/postgres/backup/archive-wal.sh, infrastructure/compose/postgres/backup/offsite.sh, infrastructure/compose/postgres/upgrade-roles.sh, workers/workflow/scripts/build-sovereign-tools.mjs, workers/workflow/src/tools/recipient-key.ts, workers/workflow/src/tools/open-parts.ts, workers/workflow/src/tools/seal-parts.ts, workers/workflow/src/ledger-backlog.ts, workers/workflow/src/redrive.ts, workers/workflow/src/migrate.ts, packages/sovereign/src/backup.ts, packages/storage/src/index.ts, packages/database/migrations/0422_restore_auth_authority.sql, packages/database/migrations/0918_restore_open_sessions.sql, packages/application/src/restore-reconcile.ts]
 tests: []
 needs_walkthrough: true
 ---
@@ -111,7 +111,7 @@ node infrastructure/scripts/sovereign-backup.mjs \
   --config-file .local/ensemus.env
 ```
 
-- **`--release` takes at most 32 characters.** A longer one fails at the very end, after all the work. A full commit hash is too long.
+- **`--release` takes at most 32 characters,** and `--schema-version` at most 128. A longer one is refused at once, before anything is copied. A full commit hash is too long for the first.
 - **`--project`** is the name shown by `docker compose ls`. It is `ensemus` unless you changed it.
 - **`--compose-file`** names each Compose file you run with. Give every one, starting with `infrastructure/compose/compose.yaml`, if you use an overlay.
 - **`--bucket`** is needed if `OBJECT_STORAGE_BUCKET` is not `ensemus`.
@@ -134,8 +134,9 @@ Success is exit 0 and one line of JSON. **A backup nobody has opened is not yet 
 
 | What it prints after `Refused:` | What it means | What to do |
 |---|---|---|
-| `TOOL_NOT_BUILT_seal-parts` | The tools are not built | Run `build-sovereign-tools.mjs` |
+| `TOOL_NOT_BUILT_seal-parts` | The tools are not built, or were built from an older release | Run `build-sovereign-tools.mjs` |
 | `MISSING_` and a name | That option is missing | Add it |
+| `RELEASE_NOT_1_TO_32_CHARACTERS`, `SCHEMA_VERSION_NOT_1_TO_128_CHARACTERS` | That name is too long. Nothing was taken | Give a shorter one |
 | `OUT_FOLDER_EXISTS` | It never writes into an existing folder | Name a new one |
 | `LEDGER_BACKLOG_NOT_DRAINED` | Deletions are still waiting | Do step 1. `--accept-ledger-backlog` goes on anyway, and then those deletions can come back after a restore |
 | `COMPOSE_FAILED_run` | Compose could not start the check. Often the settings or the project name are wrong | Check `COMPOSE_ENV_FILES` and `--project` |
@@ -154,7 +155,7 @@ Success is exit 0 and one line of JSON. **A backup nobody has opened is not yet 
 - **Run the same release the backup was taken on.** For an older one, read [Rolling back a release](rollback.md) first, because this restore does not empty the databases.
 - **Put back the old secrets** in `.local/secrets`, if this is a new host. Do not generate new ones.
 - **Check that the record of deletions is there.** If you restore into the store that was running, it is. If the store is new, copy `tombstone-ledger/` from the old store before Step 2, as new as you can get it. No script here does that, so use an S3 tool of your own. The new store needs its bucket first, as in Step 1. **If that folder is lost, files deleted after the backup come back,** and no command can tell you which.
-- **Close other database sessions.** The script checks for some of the product's logins and not all of them. This should list no rows once everything is stopped:
+- **Close other database sessions.** The script looks for every login the product has, except the one it uses itself, `ensemus_migrator`. If one is still connected, it stops before it replaces anything. This should list no rows once everything is stopped:
 
 ```sh
 compose exec postgres psql -U postgres -d postgres -c \
@@ -183,7 +184,7 @@ Without the first, the restore stops at `RESTORE_FAILED_ensemus`, because the ba
 
 ### Step 2: restore
 
-**This is the command that overwrites.** You have to write the project's name twice, to show you mean it. Always give `--project`, because without it the script expects a name this install does not have. Give every `--compose-file` you run with.
+**This is the command that overwrites.** You have to write the project's name twice, to show you mean it. Without `--project` the script uses `COMPOSE_PROJECT_NAME`, or else `ensemus`, so check the name with `docker compose ls`. Give every `--compose-file` you run with.
 
 ```sh
 node infrastructure/scripts/sovereign-restore.mjs \
@@ -264,6 +265,8 @@ compose -f infrastructure/compose/compose.backup.yaml up -d --wait --wait-timeou
 
 From now on, give both files to every `compose up`. Without the second, PostgreSQL stops copying its log.
 
+**If you make the database folder again, the copying goes on.** Each database has a folder of its own in the archive, named by the number PostgreSQL gave it, so the new one cannot collide with the old. The old one's copies stay until the new one has taken as many full copies as you keep. One case still stops it: a database folder put back from a disk snapshot is the same database at an earlier moment. The archive then refuses its files with `DIFFERENT_FILE_ALREADY_ARCHIVED`, and you need help before the disk fills.
+
 ### See that it works
 
 ```sh
@@ -302,10 +305,26 @@ node infrastructure/scripts/pg-backup-prune.mjs --keep-count 7 --keep-days 30 \
   --object-secret-key-file .local/secrets/objects_secret_key
 ```
 
-If you changed `ENSEMUS_BACKUP_BUCKET`, add `--bucket` with its name. If the copies go to another store, give that store's address and keys. It prints `pg_backup_prune.plan` and changes nothing. A copy stays if it is one of the newest `--keep-count`, or finished within `--keep-days`. The newest one always stays. **Adding `--apply` deletes the rest for good.** If it cannot read the details of one copy, it deletes nothing. It refuses a bucket that keeps old versions, where the store's own rules have to do this.
+If you changed `ENSEMUS_BACKUP_BUCKET`, add `--bucket` with its name. If the copies go to another store, give that store's address and keys. It prints `pg_backup_prune.plan` and changes nothing. A copy stays if it is one of the newest `--keep-count`, or finished within `--keep-days`. The newest one always stays. Log files stay while a copy of the same database that is kept still needs them. **Adding `--apply` deletes the rest for good.** If it cannot read the details of one copy, it deletes nothing. It refuses a bucket that keeps old versions, where the store's own rules have to do this.
 
 ## Rehearse a whole restore
 
 `restore-drill.mjs` restores a sealed backup into an empty project and writes a record. **It first deletes every container and volume of the project you name,** so it accepts only a name with `drill` in it. Never point it at the store of your real install, because it writes the backup's files there.
 
-It cannot finish today with a backup from this release. It does not create one of the logins the backup names, so its restore stops at `RESTORE_FAILED_ensemus`. Until that is fixed, rehearse by following this page on a separate host with a project of its own.
+**Run it on a separate host,** because it uses the same network addresses as your install. Put the secrets from the time of the backup in its `.local/secrets`. The drill needs you at a terminal, and an empty folder that only you can open. Set `COMPOSE_ENV_FILES` first, and make the small file for the store, both as above:
+
+```sh
+node infrastructure/scripts/restore-drill.mjs \
+  --project ensemus-drill --wipe-project ensemus-drill \
+  --backup /backups/2026-12-18 --key backup-private.pem \
+  --record drill-1.md --review-directory "$(mktemp -d)" \
+  --object-endpoint http://127.0.0.1:58333 \
+  --object-access-key-file .local/secrets/objects_access_key \
+  --object-secret-key-file .local/secrets/objects_secret_key \
+  --compose-file infrastructure/compose/compose.yaml --compose-file .local/store-port.yaml
+```
+
+It starts empty stores, creates the product's logins and the bucket, and restores the backup. Then it asks you for the review in [After a restore](after-a-restore.md), waits out the 15 minutes, and runs the report and Step 4 of that page. It starts no site. Nobody has run it to the end yet.
+
+- **It does not create a login you made by hand,** such as the optional `ensemus_marketplace`. With a backup that names one, the restore stops at `RESTORE_FAILED_ensemus`.
+- **An empty store has no record of deletions,** so the drill does not show that deleted files stay deleted.

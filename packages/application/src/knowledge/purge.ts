@@ -965,6 +965,67 @@ export async function getPurgeStatus(
   });
 }
 
+/**
+ * What this database holds for a ledger entry that names a source, changing nothing. `missing` is an
+ * organization this backup predates. `waiting` is a source still active with every document's bytes, which takes
+ * a person (ADR-026 D3) unless the entry has been confirmed. The re-apply and its report both ask this.
+ */
+export async function inspectKnowledgeSourceEntry(
+  database: AppDatabase,
+  store: ObjectStore,
+  context: TenantContext,
+  entry: LedgerEntry,
+  options: Pick<ReapplyOptions, 'confirmed'>,
+): Promise<{ missing: boolean; waiting: boolean; tombstoned: boolean; active: boolean }> {
+  requireService(context);
+  if (
+    entry.targetType !== AGGREGATE_KNOWLEDGE_SOURCE ||
+    entry.organizationId !== context.organizationId
+  )
+    throw new AppError('INVALID_INPUT');
+  const sourceId = checkedId(entry.targetId);
+  const found = await withTenantTx(database, context, async (tx) => {
+    const [organization] = await tx
+      .select({ id: organizations.id })
+      .from(organizations)
+      .where(eq(organizations.id, context.organizationId));
+    if (!organization) return null;
+    const [source] = await tx
+      .select({ state: knowledgeSources.state })
+      .from(knowledgeSources)
+      .where(eq(knowledgeSources.id, sourceId));
+    const [tombstone] = await tx
+      .select({ id: tombstones.targetId })
+      .from(tombstones)
+      .where(
+        and(
+          eq(tombstones.targetType, AGGREGATE_KNOWLEDGE_SOURCE),
+          eq(tombstones.targetId, sourceId),
+        ),
+      );
+    const documents = source
+      ? await tx
+          .select({ id: knowledgeDocuments.id, key: knowledgeDocuments.objectKey })
+          .from(knowledgeDocuments)
+          .where(eq(knowledgeDocuments.sourceId, sourceId))
+      : [];
+    return { active: source?.state === 'active', tombstoned: Boolean(tombstone), documents };
+  });
+  if (!found) return { missing: true, waiting: false, tombstoned: false, active: false };
+  const { active, tombstoned, documents } = found;
+  const waiting =
+    active &&
+    !options.confirmed?.has(ledgerRef(entry)) &&
+    documents.length > 0 &&
+    (await allBytesExist(
+      store,
+      documents.map(
+        (document) => document.key ?? knowledgeObjectKey(context.organizationId, document.id),
+      ),
+    ));
+  return { missing: false, waiting, tombstoned, active };
+}
+
 export async function reapplyKnowledgeSourceEntry(
   database: AppDatabase,
   store: ObjectStore,
@@ -973,45 +1034,13 @@ export async function reapplyKnowledgeSourceEntry(
   result: ReapplyResult,
   options: ReapplyOptions,
 ): Promise<void> {
-  requireService(context);
-  if (
-    entry.targetType !== AGGREGATE_KNOWLEDGE_SOURCE ||
-    entry.organizationId !== context.organizationId
-  )
-    throw new AppError('INVALID_INPUT');
-  const sourceId = checkedId(entry.targetId);
-  const snapshot = await withTenantTx(database, context, async (tx) => {
-    const [organization] = await tx
-      .select({ id: organizations.id })
-      .from(organizations)
-      .where(eq(organizations.id, context.organizationId));
-    if (!organization) return { missing: true as const };
-    const [source] = await tx
-      .select()
-      .from(knowledgeSources)
-      .where(eq(knowledgeSources.id, sourceId));
-    if (!source) return { missing: false as const, source: null, documents: [] };
-    const documents = await tx
-      .select({ id: knowledgeDocuments.id, key: knowledgeDocuments.objectKey })
-      .from(knowledgeDocuments)
-      .where(eq(knowledgeDocuments.sourceId, sourceId));
-    return { missing: false as const, source, documents };
-  });
-  if (snapshot.missing) {
+  const found = await inspectKnowledgeSourceEntry(database, store, context, entry, options);
+  const sourceId = entry.targetId;
+  if (found.missing) {
     result.organizationsMissing++;
     return;
   }
-  if (
-    snapshot.source?.state === 'active' &&
-    !options.confirmed?.has(ledgerRef(entry)) &&
-    snapshot.documents.length &&
-    (await allBytesExist(
-      store,
-      snapshot.documents.map(
-        (document) => document.key ?? knowledgeObjectKey(context.organizationId, document.id),
-      ),
-    ))
-  ) {
+  if (found.waiting) {
     result.unconfirmed++;
     options.onUnconfirmed?.(entry);
     return;

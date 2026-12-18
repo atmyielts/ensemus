@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import type { ReapplyResult } from '@ensemus/application';
 import type { AppDatabase } from '@ensemus/database';
 import { ledgerRef } from '@ensemus/domain/tombstone-ledger';
+import { isSafeField } from '@ensemus/telemetry';
 import { afterAll, describe, expect, it } from 'vitest';
 import {
   exitCodeFor,
@@ -47,6 +48,11 @@ describe('the exit status of the re-apply', () => {
 
   it.each(['failed', 'invalid', 'unconfirmed'] as const)('is not zero for %s', (count) => {
     expect(exitCodeFor({ ...clean, [count]: 1 })).toBe(1);
+  });
+
+  it('is not zero for a report that found an entry to apply, and is for one that found none', () => {
+    expect(exitCodeFor({ ...clean, toApply: 1 })).toBe(1);
+    expect(exitCodeFor({ ...clean, toApply: 0 })).toBe(0);
   });
 });
 
@@ -113,6 +119,12 @@ describe('refusing to start', () => {
     ['a file with nothing after it', ['--confirm-file']],
     ['a word that is no option', ['all']],
     ['a file that is not there', ['--confirm-file', join(folder, 'not-there')]],
+    ['a report asked to move an entry aside', ['--report', '--quarantine', entry()]],
+    ['a report asked to re-prove', ['--report', '--requalify-organization', randomUUID()]],
+    [
+      'a report asked to delete',
+      ['--report', '--delete-raw-survivor', `${randomUUID()}/${randomUUID()}/${randomUUID()}`],
+    ],
     ['a re-proof of every tenant', ['--requalify-organization', 'all']],
     ['a re-proof naming a pattern', ['--requalify-artifact', `${randomUUID()}/*`]],
     ['a re-proof missing its object', ['--requalify-source', randomUUID()]],
@@ -132,6 +144,42 @@ describe('refusing to start', () => {
     await expect(
       refusedBy('--confirm', entry(), '--confirm-file', fileWith('*\n'), '--quarantine', entry()),
     ).resolves.toBe(2);
+  });
+});
+
+describe('a report', () => {
+  /** A ledger of one object that is not an entry, in a store that only reads. */
+  const damaged = (keys: string[]) => {
+    const touched: string[] = [];
+    const store = {
+      async *listPages() {
+        yield keys;
+      },
+      get: async () => Buffer.from('not an entry'),
+      put: async () => void touched.push('put'),
+      delete: async () => void touched.push('delete'),
+    } as unknown as Parameters<typeof reapplyCommand>[1]['store'];
+    return { store, touched };
+  };
+
+  it('reads the ledger, changes nothing, and answers whether anything is left to do', async () => {
+    const empty = damaged([]);
+    await expect(
+      reapplyCommand(['--report', '--confirm', entry()], {
+        database: {} as AppDatabase,
+        store: empty.store,
+      }),
+    ).resolves.toBe(0);
+    const one = damaged(['tombstone-ledger/v1/broken.json']);
+    await expect(
+      reapplyCommand(['--report'], { database: {} as AppDatabase, store: one.store }),
+    ).resolves.toBe(1);
+    expect([...empty.touched, ...one.touched]).toEqual([]);
+  });
+
+  it('can log what it found: the count and the entry are on the allowlist', () => {
+    expect(isSafeField('toApply')).toBe(true);
+    expect(isSafeField('ledgerEntry')).toBe(true);
   });
 });
 

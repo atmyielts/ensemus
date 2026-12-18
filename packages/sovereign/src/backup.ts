@@ -53,6 +53,22 @@ export type BackupManifest = z.infer<typeof backupManifestSchema>;
 export type BackupPart = BackupManifest['components'][number]['parts'][number];
 
 /** The sealed manifest's name in a backup folder. Everything else in the folder is a part it lists. */
+/**
+ * What is wrong with the two names the operator gives a backup, as a code, or null. The manifest holds them
+ * and is written last, so a backup asks this first: a name the manifest cannot hold would otherwise be found
+ * only after every dump and object had been taken.
+ */
+export function backupNamesRefusal(
+  releaseVersion: string,
+  databaseSchemaVersion: string,
+): 'RELEASE_NOT_1_TO_32_CHARACTERS' | 'SCHEMA_VERSION_NOT_1_TO_128_CHARACTERS' | null {
+  const { release_version, database_schema_version } = backupManifestSchema.shape;
+  if (!release_version.safeParse(releaseVersion).success) return 'RELEASE_NOT_1_TO_32_CHARACTERS';
+  if (!database_schema_version.safeParse(databaseSchemaVersion).success)
+    return 'SCHEMA_VERSION_NOT_1_TO_128_CHARACTERS';
+  return null;
+}
+
 export const BACKUP_MANIFEST_FILE = 'manifest.json.sealed';
 
 export const OBJECT_PREFIXES_NEVER_RESTORED = [

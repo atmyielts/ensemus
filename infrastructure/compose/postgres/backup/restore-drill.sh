@@ -50,8 +50,16 @@ say "{\"event\":\"pg_drill.restored\",\"backupId\":\"$id\"}"
 gosu postgres pg_verifybackup -q "$data" >/dev/null 2>&1 || refuse MANIFEST_VERIFY_FAILED
 say '{"event":"pg_drill.verified"}'
 
+# archive-wal.sh keeps each database's WAL in a folder named by its identifier, and this copy has the one it was
+# taken from. A backup without a systemId is from before those folders: its WAL starts beside them.
+system=$(LC_ALL=C pg_controldata "$data" 2>/dev/null |
+  sed -n 's/^Database system identifier: *\([0-9]\{1,20\}\)$/\1/p' || true)
+[ -n "$system" ] || refuse SYSTEM_ID_UNREADABLE
+restore="cp \"$wal_dir/$system/%f\" \"%p\""
+grep -q '"systemId":"' "$meta" || restore="$restore || cp \"$wal_dir/%f\" \"%p\""
+
 {
-  echo "restore_command = 'cp \"$wal_dir/%f\" \"%p\"'"
+  echo "restore_command = '$restore'"
   echo "recovery_target_action = 'promote'"
   if [ -n "$target" ]; then echo "recovery_target_time = '$target'"; fi
 } >>"$data/postgresql.auto.conf"

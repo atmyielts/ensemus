@@ -40,6 +40,7 @@ const SAFE_FIELDS = new Set([
   'organizationsMissing',
   'invalid',
   'unconfirmed',
+  'toApply',
   'failed',
   // IDs and a type, which an operator needs in order to decide about one entry (ADR-026).
   'ledgerEntry',

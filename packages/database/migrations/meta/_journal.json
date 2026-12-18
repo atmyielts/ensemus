@@ -1583,6 +1583,13 @@
       "when": 1794806351000,
       "tag": "0867_prepaid_credit_holds",
       "breakpoints": true
+    },
+    {
+      "idx": 226,
+      "version": "7",
+      "when": 1796447951000,
+      "tag": "0918_restore_open_sessions",
+      "breakpoints": true
     }
   ]
 }

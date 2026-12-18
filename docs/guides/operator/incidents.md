@@ -138,7 +138,7 @@ compose run --rm --no-deps dispatcher node dist/ledger-backlog.js
 
 **You will see:** `restore_gate.closed` with an `organizationId`, a page saying the organization is being restored, and the API answering 503 `RESTORE_PENDING`.
 
-If nobody restored anything, this is what a forged ledger entry looks like from outside. **Do not confirm the entry, because that destroys a live file.** Look first, with `compose --profile ops run --rm --no-deps restore-reconcile`. It changes nothing, and names the entries that wait for a person. **Do not run `reapply-ledger.js` to look.** It acts even with no options, and applies an entry for a meeting or a comment without asking. Then follow "The other command" in [after a restore](after-a-restore.md) for `--quarantine`. Then treat `objects_ledger_*` as stolen, as below, and tell whoever owns security at your site.
+If nobody restored anything, this is what a forged ledger entry looks like from outside. **Do not confirm the entry, because that destroys a live file.** Look first, with `compose run --rm --no-deps worker node dist/reapply-ledger.js --report`. It changes nothing. It names the entries that wait for a person, and the ones it would apply without asking, such as a meeting's or a comment's. **Never leave out `--report` to look,** because without it the command acts. Then follow "The other command" in [after a restore](after-a-restore.md) for `--quarantine`. Then treat `objects_ledger_*` as stolen, as below, and tell whoever owns security at your site.
 
 ## Mail relay unreachable, or many `unknown` actions
 

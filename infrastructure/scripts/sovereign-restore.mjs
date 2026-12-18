@@ -11,7 +11,8 @@
 //     --object-endpoint <url> --object-access-key-file <file> --object-secret-key-file <file>
 //     [--bucket ensemus] [--compose-file <file>]... [--project <name>] [--also-stop <service>]...
 //
-// --replace-databases-of has to repeat the project's name, because this replaces three databases.
+// --replace-databases-of has to repeat the project's name, because this replaces three databases. Without
+// --project, the name is COMPOSE_PROJECT_NAME, or `ensemus`, which compose.yaml gives the stack.
 //
 // Prints one line of JSON per step: IDs, counts, hashes and times. The private key is read from its file and
 // goes nowhere else. A file deleted after this backup was taken has an entry in the ledger: its bytes are not
@@ -97,15 +98,35 @@ function stopEverything(values) {
   say({ event: 'sovereign_restore.stopped', services, finished_at: new Date().toISOString() });
 }
 
+/** The project compose.yaml names. A test fails if the two ever differ. */
+export const DEFAULT_PROJECT = 'ensemus';
+
 /**
- * The runtime roles 0422's identity.begin_auth_restore refuses to see connected to the database it is
- * about to fence (AUTH_RESTORE_READERS_STILL_CONNECTED). Stopping every service does not end a session
- * held from outside the project, so the restore asks before it replaces anything: refusing at begin
- * would leave the databases already replaced, with the backup's own authentication state in them.
+ * The one project this restores, from --project, then the environment, then compose.yaml's own name. Every
+ * compose call then names it, so the stack that is replaced is always the one that was confirmed, even when
+ * a settings file or another Compose file would have named a different one.
+ */
+export function restoreProject(values, env = process.env) {
+  return values.project || env.COMPOSE_PROJECT_NAME || DEFAULT_PROJECT;
+}
+
+/**
+ * The runtime roles identity.begin_auth_restore (0422, as 0918 replaced it) refuses to see connected to the
+ * database it is about to fence (AUTH_RESTORE_READERS_STILL_CONNECTED). Stopping every service does not end a
+ * session held from outside the project, so the restore asks before it replaces anything: refusing at begin
+ * would leave the databases already replaced, with the backup's own authentication state in them. This is every
+ * login the stack can have but the migrator, whose own session asks. A test holds this list to the roles in
+ * compose/postgres and to the function's, so a new login cannot be forgotten here again.
  */
 export const RESTORE_READER_ROLES = Object.freeze([
   'ensemus_app',
   'ensemus_agent',
+  'ensemus_worker',
+  'ensemus_connector',
+  'ensemus_knowledge',
+  'ensemus_mailer',
+  'ensemus_federation',
+  'ensemus_marketplace',
   'ensemus_auth',
   'ensemus_dispatcher',
   'ensemus_secrets',
@@ -378,7 +399,8 @@ async function main() {
   ]) {
     if (!values[required]) stop(`MISSING_${required}`);
   }
-  if (values['replace-databases-of'] !== (values.project ?? 'compose')) {
+  values.project = restoreProject(values);
+  if (values['replace-databases-of'] !== values.project) {
     stop('REPLACE_DATABASES_OF_DOES_NOT_NAME_THE_PROJECT');
   }
   values.backup = resolve(values.backup);
