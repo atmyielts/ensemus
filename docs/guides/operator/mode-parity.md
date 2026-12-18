@@ -13,13 +13,13 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-**The parity gate has not run yet.** It has never started a container, so it has shown nothing about any mode. Nobody can say today that Cloud, BYOM and Sovereign behave alike. This page explains how to run it, and how to read what it says.
+**The parity gate cannot show parity yet.** CI runs it for each pull request, and for pushes to `main` and to milestone branches. But the parts that connect many of its scenarios to the product are not plugged in, so the best answer it can give today is `NOT PROVEN`. Nobody can say today that Cloud, BYOM and Sovereign behave alike. The repository keeps no record of a result. This page explains how to run it, and how to read what it says.
 
 The gate runs one release in all three modes and compares what each one did. The mode is configuration, so the same images run every round.
 
 ## Before you run it
 
-**Run it on a machine you can wipe, never on a deployment.** The gate uses the Compose project `ensemus`, and it runs `docker compose down -v --remove-orphans` before each round and at the end. That deletes the volumes of any stack of that name on the host, with its database and files.
+**Run it on a machine you can wipe, never on a deployment.** The gate uses the Compose project `ensemus`, unless `COMPOSE_PROJECT_NAME` names another. It runs `docker compose down -v --remove-orphans` before each round and at the end. That deletes the volumes of any stack of that name on the host, with its database and files.
 
 It needs Docker, a clean commit and the time for one build and three full stacks. CI gives the job up to an hour.
 
@@ -97,7 +97,7 @@ A plain run also exits 1 if the suite broke before it could report, or if a stac
 
 ## What to expect today
 
-The scenarios come from their own slices, and the seams that connect them to the product are empty (`tests/parity/wiring.ts`) until the milestones are merged. So the first honest result is expected to be `NOT PROVEN`, with most scenarios `blocked` or `missing_result`. That is the gate working. Do not read it as a fault to quieten, and do not read a small `FAILED` list as the only work left.
+All 43 scenarios are written. Of these, 22 need a seam that connects them to a part of the product, and no seam is plugged in (`tests/parity/wiring.ts` is empty). Those 22 report `blocked`. The other 21 cover work, tenant boundaries and the statement of who is responsible for the data, and they really run. So the honest result today is `NOT PROVEN`, with many scenarios `blocked`. That is the gate working. Do not read it as a fault to quieten, and do not read a small `FAILED` list as the only work left.
 
 ## What a mode is allowed to differ on
 

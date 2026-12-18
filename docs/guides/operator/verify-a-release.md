@@ -5,7 +5,7 @@ area: op-sovereign
 tickets: [FOUND-07]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [infrastructure/scripts/verify-release.mjs, infrastructure/scripts/build-release.mjs, .github/workflows/ci.yml, docs/06-delivery/05-environment-and-ci-cd.md, docs/06-delivery/evidence/M1-report.md, .nvmrc]
+sources: [infrastructure/scripts/verify-release.mjs, infrastructure/scripts/build-release.mjs, infrastructure/scripts/release-signing.mjs, .github/workflows/ci.yml, docs/06-delivery/05-environment-and-ci-cd.md, docs/06-delivery/evidence/M1-report.md, .nvmrc]
 tests: []
 ---
 
@@ -19,18 +19,19 @@ This page is about the release folder. An offline bundle is a different thing wi
 
 ## Read this first: what the signature means today
 
-**Signing uses a throwaway key.** The manifest says so in its `signing` field, with the value `THROWAWAY-TEST-KEY-NOT-FOR-DISTRIBUTION`, and the tool prints that value on every good run.
+**Unless a real signer is named, every release is a test release, signed with a throwaway key.** No real signer exists today. The manifest says so in its `signing` field, with the value `THROWAWAY-TEST-KEY-NOT-FOR-DISTRIBUTION`. The tool refuses such a release unless you pass `--allow-test-key`, and even then it ends with `OK (test key, not a release)`.
 
-- `build-release.mjs` makes a new key each time it runs, and discards the private half when it ends.
-- It writes the public half into the same folder, as `release-signing-public.pem`, and the tool uses that file unless you name another.
-- So a good result today shows that the folder agrees with itself, and that nothing changed after it was signed. It does not show who built the folder. Anyone who can replace the folder can replace the manifest, the signature and the key together.
+- `build-release.mjs` makes a new key each time it runs, and discards the private half when it ends. The exception is when someone names a real signer, described below.
+- It writes the public half into the folder, as `release-signing-public.pem`, and a second copy to `.local/release-trust/` on the machine that built it.
+- **A key found inside the folder proves nothing.** Anyone who can replace the folder can replace the manifest, the signature and the key together. For a real release, the tool refuses a key that sits inside the folder.
+- So a good result today shows that nothing changed after the folder was signed. It does not show who built it.
 - Who holds the real signing key is the owner's decision, and has not been made. Until it is, do not read a pass as saying a release came from Ensemus.
 
 ## What is in the folder
 
 | File | What it is |
 |---|---|
-| `release-manifest.json` | The release name, Git commit, signing note, image IDs, third-party image references, database schema version, supported modes and the SBOM list |
+| `release-manifest.json` | The release name, Git commit, signing note and key ID, image IDs, third-party image references, database schema version, event, API, Node and Temporal versions, supported modes and the SBOM list |
 | `release-manifest.sig` | The Ed25519 signature of the manifest's exact bytes, in base64 |
 | `release-signing-public.pem` | The public key that goes with this signature |
 | `sbom-web.spdx.json`, `sbom-worker.spdx.json` | One SPDX SBOM for each Ensemus image |
@@ -38,22 +39,31 @@ This page is about the release folder. An offline bundle is a different thing wi
 
 `build-release.mjs` writes the folder to `.local/release`. It needs Docker, so it is a build step, and an operator who was handed a folder never runs it.
 
+**To sign with a real key,** the builder sets `ENSEMUS_RELEASE_SIGNER_COMMAND` and `ENSEMUS_RELEASE_PUBLIC_KEY_FILE`, both or neither. The first names a program that reads the bytes on standard input and prints a base64 Ed25519 signature. The private key never enters the build script. Such a manifest says `ENSEMUS-RELEASE-KEY`.
+
 ## Check a folder
 
-You need Node 24, the version in `.nvmrc`. With the folder and Node on the same machine:
+You need Node 24, the version in `.nvmrc`. You also need the public key, which you received separately from the folder. With all of them on the same machine, check a real release like this:
 
 ```sh
-node verify-release.mjs ./release ./release-signing-public.pem
+node verify-release.mjs ./release ./trust/release-signing-public.pem
 ```
 
-The first argument is the folder, and the second is the public key. Leave out the key to use the one in the folder, which is the weak case described above. When a real key exists, always pass your own copy, which you received separately from the folder.
+The first argument is the folder, and the second is the public key. Both are required. Today's releases are all test releases, so add the flag:
+
+```sh
+node verify-release.mjs ./release ./trust/release-signing-public.pem --allow-test-key
+```
+
+The copy of the tool inside the folder is only as good as the folder. Use a copy you already trust when you have one.
 
 To check it from a container with no network at all, as the build does:
 
 ```sh
-docker run --rm --network=none -v "$PWD/release:/release:ro" \
+docker run --rm --network=none \
+  -v "$PWD/release:/release:ro" -v "$PWD/trust:/trust:ro" \
   node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 \
-  node /release/verify-release.mjs /release
+  node /release/verify-release.mjs /release /trust/release-signing-public.pem --allow-test-key
 ```
 
 That image has to be on the machine already, because with no network it cannot be pulled.
@@ -67,10 +77,11 @@ Signature: valid
 SBOM web: 412 packages, digest matches
 SBOM worker: 388 packages, digest matches
 Signed with: THROWAWAY-TEST-KEY-NOT-FOR-DISTRIBUTION
-OK: this release verified with no network access.
+Key ID: 0000000000000000000000000000000000000000000000000000000000000000
+OK (test key, not a release)
 ```
 
-The package counts above are made up for the example. The last line says only that the tool used no network. Read the `Signed with` line above it before you decide what the result is worth.
+The counts and the key ID above are made up for the example. The key ID is the SHA-256 of the public key, so compare it with the one you were given. A real release ends instead with `OK: this release verified with no network access.`
 
 ## What it does not check
 
@@ -94,9 +105,15 @@ Each of these exits with a non-zero status. A refusal means this copy should not
 |---|---|---|
 | Changed even one byte of the manifest | `Signature: INVALID`, then `FAILED: signature` | The manifest is not what was signed. The tool stops there, and reads nothing else from it |
 | Passed a public key that did not make this signature | `Signature: INVALID`, then `FAILED: signature` | The same words, because the tool cannot tell a wrong key from a changed file. Try the key you were given before you suspect the file |
-| Changed an SBOM | `SBOM web: 412 packages, digest MISMATCH`, then `FAILED: sbom:web` | The signature is good, and this SBOM is not the one it covers |
-| Removed the signature, the manifest, the key or an SBOM | Node's own `ENOENT` error and a stack trace | A file is missing. There is no friendlier message. A missing SBOM prints `Signature: valid` first, so read to the end, and go by the exit status |
+| Changed or removed an SBOM | `SBOM web: 412 packages, digest MISMATCH`, then `FAILED: sbom:web` | The signature is good, and this SBOM is missing or is not the one it covers |
+| Checked a test release with no flag | `FAILED: this is a test release, signed with a throwaway key. It is not for distribution` | Do not install it as a real release. Add `--allow-test-key` only for a rehearsal |
+| Passed the flag for a release not marked as a test | `FAILED: --allow-test-key was given, but this release is not marked as a test. Run without it` | Run it again without the flag |
+| Named no public key | `FAILED: no public key named.`, then what it needs | Pass the key you received separately |
+| Named the key inside the folder, with no flag | `FAILED: the public key named is inside the release.` | Use your own copy of the key |
+| Removed the manifest, the signature or the key | `FAILED: could not read release-manifest.json.`, or the file that is missing | Copy the folder again |
+| The manifest names another key | `FAILED: signing_key_id: the manifest does not name the key given` | Do not use it. Ask whoever sent it |
+| Misspelled the flag | `FAILED: unknown option ...` | Correct it. A misspelled flag is never ignored |
 
 ## How much has run
 
-CI runs `build-release.mjs` on each push, and that run changes the manifest and an SBOM on purpose and requires both to be refused. `docs/06-delivery/evidence/M1-report.md` records a pass of those checks on a build from that date. That is a check on a build made by the same job. It is not the check of a released binary, because no release has been published. Counsel has not reviewed any of this either.
+CI runs `build-release.mjs` for each pull request, and for pushes to `main` and to milestone branches. That run requires four refusals: a changed manifest, a changed SBOM, a test release with no flag, and a manifest marked as real with the flag. `docs/06-delivery/evidence/M1-report.md` records a pass of the first two on a build from that date. That is a check on a build made by the same job. It is not the check of a released binary, because no release has been published. Counsel has not reviewed any of this either.
