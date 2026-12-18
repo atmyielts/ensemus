@@ -105081,7 +105081,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Whether you can pay online depends on what whoever runs Ensemus has set up, and on the invoice’s currency. A new installation offers no way to pay online, and nobody has yet tested a real payment from start to finish. Payme and Click are for invoices in Uzbek so'm. Card payment through Paddle is for invoices in US dollars or euros."
+            "v": "Whether you can pay online depends on what whoever runs Ensemus has set up, and on the invoice’s currency. A new installation offers no way to pay online until that is done. Payme and Click are for invoices in Uzbek so'm. Card payment through Paddle is for invoices in US dollars or euros."
           }
         ]
       },
@@ -105797,7 +105797,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Onlayn tólay olişingiz Ensemus’ni yurituvçi odam nimalarni sozlaganiga va hisob-fakturaning valyutasiga boǵliq. Yangi órnatmada onlayn tólaş yóli yóq va haqiqiy tólovni hali heç kim boşidan oxirigaça sinab kórmagan. Payme va Click ózbek sómidagi hisob-fakturalar uçun. Paddle orqali karta bilan tólaş AQŞ dollari yoki yevrodagi hisob-fakturalar uçun."
+                "v": "Onlayn tólay olişingiz Ensemus’ni yurituvçi odam nimalarni sozlaganiga va hisob-fakturaning valyutasiga boǵliq. Yangi órnatmada bu sozlanmaguniça onlayn tólaş yóli yóq. Payme va Click ózbek sómidagi hisob-fakturalar uçun. Paddle orqali karta bilan tólaş AQŞ dollari yoki yevrodagi hisob-fakturalar uçun."
               }
             ]
           },
@@ -106529,7 +106529,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Можно ли платить онлайн, зависит от того, что настроил тот, кто управляет Ensemus, и от валюты счёта. В новой установке способа оплатить онлайн нет, и настоящий платёж от начала до конца пока никто не проверял. Payme и Click — для счетов в узбекских сумах. Оплата картой через Paddle — для счетов в долларах США или евро."
+                "v": "Можно ли платить онлайн, зависит от того, что настроил тот, кто управляет Ensemus, и от валюты счёта. В новой установке способа оплатить онлайн нет, пока его не настроят. Payme и Click — для счетов в узбекских сумах. Оплата картой через Paddle — для счетов в долларах США или евро."
               }
             ]
           },
