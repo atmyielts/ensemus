@@ -1416,48 +1416,59 @@ describe('public API', () => {
     );
   });
 
-  // ADR-057. Keys are made on a page, not over the API, so this one is made as that page makes it: by the owner,
-  // as the app role, through its own policies. Everything after that is a plain request with the key alone.
-  describe('reading work with an API key', () => {
-    it('reads as its person, only in its own company, and nothing once revoked', async () => {
-      const work = await createWork(owner, org, `Keyed ${randomUUID()}`);
-      const theirs = await createWork(rival, rivalOrg);
-      const path = (organization: string, id: string) =>
-        `/api/v1/key/organizations/${organization}/work-units/${id}`;
-      const withKey = (key: string, organization = org, id = work.id) =>
-        call(undefined, 'GET', path(organization, id), {
-          headers: { authorization: `Bearer ${key}` },
-        });
+  describe('reading work with an API key (ADR-057)', () => {
+    const withKey = (key: string | null, organization: string, id: string) =>
+      call(
+        undefined,
+        'GET',
+        `/api/v1/key/organizations/${organization}/work-units/${id}`,
+        key ? { headers: { authorization: `Bearer ${key}` } } : {},
+      );
+
+    it('reads as the key’s person with no session, and refuses everything else alike', async () => {
       const app = openAppDatabase(urls.app());
       try {
         const { rows } = await su.query('select id from identity.users where email = $1', [
           owner.email,
         ]);
-        const context = await resolveTenantContext(app.db, rows[0].id as string, org);
-        const { id, key } = await createApiKey(app.db, context, {
-          name: 'Generated key',
-          membershipId: context.membershipId,
+        const admin = await resolveTenantContext(app.db, rows[0].id as string, org);
+        const made = await createApiKey(app.db, admin, {
+          name: `Reader ${randomUUID()}`,
+          membershipId: await membershipOf(member),
         });
-        const read = await withKey(key);
+        const work = await createWork(member);
+        const foreign = await createWork(rival, rivalOrg);
+
+        const read = await withKey(made.key, org, work.id);
         expect(read.status, read.text).toBe(200);
+        expect(read.json).toEqual({
+          id: work.id,
+          title: work.title,
+          status: work.status,
+          due_at: null,
+          updated_at: expect.any(String),
+        });
         expect(read.headers.get('cache-control')).toContain('no-store');
-        expect(read.json).toMatchObject({ id: work.id, title: work.title, status: work.status });
 
-        expectError(await withKey(key, rivalOrg, theirs.id), 404, 'NOT_FOUND');
-        expectError(await withKey(key, org, theirs.id), 404, 'NOT_FOUND');
-        expectError(await withKey(`${key.slice(0, -1)}x`), 404, 'NOT_FOUND');
-        // A signed-in person without the key gets nothing here, and the key opens nothing else.
-        expectError(await call(owner, 'GET', path(org, work.id)), 404, 'NOT_FOUND');
+        const altered = `${made.key.slice(0, -1)}${made.key.endsWith('A') ? 'E' : 'A'}`;
+        expectError(await withKey(null, org, work.id), 404, 'NOT_FOUND');
+        expectError(await withKey(altered, org, work.id), 404, 'NOT_FOUND');
+        expectError(await withKey(made.key, org, foreign.id), 404, 'NOT_FOUND');
+        expectError(await withKey(made.key, rivalOrg, foreign.id), 404, 'NOT_FOUND');
+        // Being signed in, even as the owner, is no substitute for the key.
         expectError(
-          await call(undefined, 'GET', workUnit(org, work.id), {
-            headers: { authorization: `Bearer ${key}` },
-          }),
-          401,
-          'UNAUTHENTICATED',
+          await call(owner, 'GET', `/api/v1/key/organizations/${org}/work-units/${work.id}`),
+          404,
+          'NOT_FOUND',
         );
+        // The key is for its own operations only: it opens nothing that asks for a session.
+        const elsewhere = await call(undefined, 'GET', workUnit(org, work.id), {
+          headers: { authorization: `Bearer ${made.key}` },
+        });
+        expectError(elsewhere, 401, 'UNAUTHENTICATED');
 
-        await revokeApiKey(app.db, context, id);
-        expectError(await withKey(key), 404, 'NOT_FOUND');
+        await revokeApiKey(app.db, admin, made.id);
+        expectError(await withKey(made.key, org, work.id), 404, 'NOT_FOUND');
       } finally {
         await app.close();
       }

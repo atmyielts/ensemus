@@ -1322,8 +1322,8 @@
     },
     {
       "path": "guides/operator/configuration.md",
-      "size_bytes": 19099,
-      "sha256": "1a1e763694b43fff876ea18395838e7f1db05307c346e0ca88f130c2789884e0"
+      "size_bytes": 19232,
+      "sha256": "7b6fbd4c1d14458565f423fec17f102b907bc8ab58c042c3cad4c2b223d5029d"
     },
     {
       "path": "guides/operator/connector-worker.md",
