@@ -5,7 +5,7 @@ area: admin
 tickets: [COMM-03, SOV-02]
 modes: [sovereign]
 status: written_untested
-sources: [packages/application/src/licensing.ts, packages/domain/src/license.ts, workers/workflow/src/sovereign-license-command.ts, docs/05-operations/sovereign/license-and-maintenance.md, tests/unit/no-license-gate.test.ts, tests/integration/licensing.test.ts, docs/00-foundation/adr/ADR-030-sovereign-license-and-bundle.md, apps/web/src/lib/messages.ts]
+sources: [packages/application/src/licensing.ts, packages/domain/src/license.ts, workers/workflow/src/sovereign-license-command.ts, docs/05-operations/sovereign/license-and-maintenance.md, tests/unit/no-license-gate.test.ts, tests/integration/licensing.test.ts, docs/00-foundation/adr/ADR-030-sovereign-license-and-bundle.md, apps/web/src/lib/messages.ts, apps/web/src/components/navigation-model.ts, apps/web/src/app/o/[organizationId]/license/page.tsx, packages/domain/src/policy.ts, apps/web/src/components/license-notice-list.tsx, apps/web/src/components/license-summary.tsx]
 tests: []
 ---
 
@@ -13,7 +13,7 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-Ensemus has no page for this yet. Whoever runs your deployment installs your license and maintenance files with a command, and that command reports the statuses on this page. Ask them what it says.
+Owners and admins can read this in Ensemus: open **Administration**, then **License and support**. That page says it in sentences, and an owner can install a license or maintenance file there. Whoever runs your deployment can also install the files with a command, and that command answers with the codes on this page. If you are a member, ask an owner or admin what it says.
 
 ## What a lapse does
 
@@ -74,7 +74,7 @@ Installing a file is the only thing here that can be refused. Refusing a file ch
 ## What it cannot do
 
 - **It cannot stop what you are running.** A license here is not copy protection. Seats and other numbers in it are shown only.
-- **It cannot tell you what you may install later.** Your license states that, and your agreement says what it means. It only ever affects a new install, and never the version you are running.
+- **It cannot explain what you may install later.** **License and support** shows what your license states about that, and your agreement says what it means. It only ever affects a new install, and never the version you are running.
 - **It cannot tell you about support itself.** See [Getting support](support.md).
 
 ## Other organizations

@@ -61,13 +61,18 @@ import { workInputHash } from '@ensemus/application/ai-input-ledger';
 import {
   approveModelWorkload,
   getKnowledgeModelJob,
+  requestDocumentModelJob,
   requestKnowledgeModelJob,
   requestModelQualification,
   revokeModelWorkload,
 } from '@ensemus/application/knowledge/model-jobs';
 import { askQuestion } from '@ensemus/application/knowledge/answers';
+import { chooseAnswerModel, listAnswerModels } from '@ensemus/application/knowledge/answer-models';
 import { raiseSourceClassification } from '@ensemus/application/knowledge/sources';
-import { ensureEmbeddingSpace } from '@ensemus/application/knowledge/embeddings';
+import {
+  ensureEmbeddingSpace,
+  listDocumentsNeedingEmbedding,
+} from '@ensemus/application/knowledge/embeddings';
 import { createKnowledgeModelGateway, createEmbeddingAdapter } from '@ensemus/intelligence';
 import { ScriptedModelAdapter } from '@ensemus/intelligence/testing';
 import { createEntitlements } from '@ensemus/commercial';
@@ -1365,6 +1370,85 @@ describe('bounded Knowledge model jobs and principal-bound result receipts (0216
     };
     await expect(askQuestion(app.db, a.member, without)).rejects.toMatchObject({
       code: 'INVALID_INPUT',
+    });
+  });
+  it('lets a member ask under the company’s answer approval until it is revoked, and nobody abroad', async () => {
+    const tested = await seedQualifiedKnowledgeRoute(app.db, a.owner, { purpose: 'answer' });
+    const { approvalId } = await approveModelWorkload(app.db, a.owner, {
+      kind: 'answer',
+      scope: 'organization',
+      sourceId: null,
+      connectionId: null,
+      purposes: ['answer'],
+      qualificationIds: [tested.qualificationId!],
+      maxClassification: 'internal',
+      bounds,
+      expiresAt: new Date(Date.now() + 240000).toISOString(),
+      requestKey: randomUUID(),
+    });
+    const offered = await listAnswerModels(app.db, a.member);
+    expect(offered).toEqual([
+      { approvalId, models: [expect.any(String)], maxClassification: 'internal', bounds },
+    ]);
+    expect(await listAnswerModels(app.db, b.member)).toEqual([]);
+    const asked = await askQuestion(app.db, a.member, {
+      question: 'Generated page question',
+      classification: 'internal',
+      model: chooseAnswerModel(offered, { classification: 'internal' }),
+    });
+    const [request] = await withTenantTx(app.db, a.owner, (tx) =>
+      tx.select().from(modelJobs).where(eq(modelJobs.answerId, asked.answerId)),
+    );
+    expect(request).toMatchObject({
+      kind: 'answer',
+      approvalId,
+      requesterMembershipId: a.member.membershipId,
+      state: 'prepared',
+      ...bounds,
+    });
+    await revokeModelWorkload(app.db, a.owner, approvalId);
+    expect(await listAnswerModels(app.db, a.member)).toEqual([]);
+  });
+  it('says a document has no indexing approval instead of leaving it pending, and comes back for a new one', async () => {
+    const source = await seedSearchableSource(app.db, a.owner, {
+        passages: ['Generated passage nobody approved for indexing.'],
+        grants: [{ kind: 'organization' }],
+      }),
+      service = createServiceContext(a.organizationId);
+    const state = async () =>
+      (
+        await withTenantTx(app.db, service, (tx) =>
+          tx
+            .select({
+              state: knowledgeDocuments.embeddingState,
+              reason: knowledgeDocuments.embeddingReason,
+            })
+            .from(knowledgeDocuments)
+            .where(eq(knowledgeDocuments.id, source.documentId)),
+        )
+      )[0];
+    const due = async () =>
+      (await listDocumentsNeedingEmbedding(app.db, service, { limit: 50 })).some(
+        (row) => row.documentId === source.documentId,
+      );
+    expect(await requestDocumentModelJob(app.db, service, source.documentId)).toBeNull();
+    expect(await state()).toEqual({ state: 'denied', reason: 'NO_APPROVED_MODEL' });
+    expect(await due()).toBe(false);
+    await approveModelWorkload(app.db, a.owner, {
+      kind: 'document_embed',
+      scope: 'source',
+      sourceId: source.sourceId,
+      connectionId: null,
+      purposes: ['embed'],
+      qualificationIds: [qualificationId],
+      maxClassification: 'restricted',
+      bounds,
+      expiresAt: new Date(Date.now() + 240000).toISOString(),
+      requestKey: randomUUID(),
+    });
+    expect(await due()).toBe(true);
+    expect(await requestDocumentModelJob(app.db, service, source.documentId)).toEqual({
+      jobId: expect.any(String),
     });
   });
   it('refuses a revoked approval at the actual dispatch boundary with no provider send', async () => {

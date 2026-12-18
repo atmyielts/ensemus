@@ -56,8 +56,15 @@ describe('web tier behind the proxy', () => {
     expect(headers.get('strict-transport-security')).toContain('max-age');
   });
 
-  it('sends anonymous visitors to sign-in', async () => {
+  it('shows anonymous visitors the public front page, and starts no session', async () => {
     const response = await fetch(`${BASE}/`, { redirect: 'manual' });
+    expect(response.status).toBe(200);
+    expect(response.headers.getSetCookie()).toEqual([]);
+    expect(await response.text()).toContain('beside your people');
+  });
+
+  it('sends anonymous visitors to sign-in from any page of an organization', async () => {
+    const response = await fetch(`${BASE}/o/${randomUUID()}`, { redirect: 'manual' });
     expect([303, 307]).toContain(response.status);
     expect(response.headers.get('location')).toContain('/sign-in');
   });

@@ -4,13 +4,77 @@ audience: user
 area: knowledge
 tickets: [KNOW-07]
 modes: [cloud, byom, sovereign]
-status: not_in_product
-sources: []
-tests: []
+status: written_untested
+sources: [apps/web/src/app/o/[organizationId]/objects/page.tsx, apps/web/src/app/o/[organizationId]/objects/new/page.tsx, apps/web/src/app/o/[organizationId]/objects/types/[typeId]/page.tsx, apps/web/src/app/o/[organizationId]/objects/types/[typeId]/edit/page.tsx, apps/web/src/app/o/[organizationId]/objects/types/[typeId]/new/page.tsx, apps/web/src/app/o/[organizationId]/objects/records/[recordId]/page.tsx, apps/web/src/components/objects/type-form.tsx, apps/web/src/components/objects/record-form.tsx, apps/web/src/components/objects/record-levels.ts, apps/web/src/components/navigation-model.ts, apps/web/src/server/object-actions.ts, apps/web/src/lib/object-input.ts, apps/web/src/lib/messages.ts, packages/application/src/product/custom-objects.ts, packages/application/src/knowledge/company-search.ts, packages/domain/src/custom-object.ts, packages/domain/src/product-policy.ts, packages/workflows/src/object-migration-activities.ts, workers/workflow/src/dispatcher.ts, packages/database/migrations/0407_object_record_authority.sql, packages/domain/src/custom-object.test.ts, tests/integration/custom-objects.test.ts, tests/unit/web-object-input.test.ts, tests/browser/specs/objects.spec.ts]
+tests: [packages/domain/src/custom-object.test.ts, tests/integration/custom-objects.test.ts, tests/unit/web-object-input.test.ts, tests/browser/specs/objects.spec.ts]
 ---
 
 # Custom objects
 
-This is not in the product yet.
+> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-You cannot define a type of record or add one, and there is no page for them.
+You can keep your own lists in Ensemus, such as suppliers or equipment, with the fields you choose. On screen they are called **Custom records**. A record type says which fields there are. A record is one entry, such as one supplier.
+
+Owners and admins create and change record types. Everyone can add records.
+
+## Who can see a record
+
+| Level | Who can see it |
+|---|---|
+| **Public** | Everyone in the company, and fine to share outside it |
+| **Internal** | Everyone in the company |
+| **Confidential** | The person who owns the record, and owners and admins |
+| **Restricted** | Only the person who owns the record. Owners and admins cannot see it |
+
+The person who creates a record owns it. They can change it, and so can an owner or admin of the organization who can see it.
+
+The level protects records, not the type. Everyone in the organization can see a type's name and its field names.
+
+## Create a record type
+
+1. Open **Custom records** and press **Create record type**.
+2. Enter a **Type name**. You cannot change it later.
+3. Choose **Who can see its records**. Every record is at least this private, and you can only make the type stricter later. **Restricted** is already chosen. Choose another level for a list the team shares.
+4. For each field, enter a **Label** and choose a **Field type**, such as **Short text**, **Number**, **Date** or **Choice**. Tick **Required** or **Allow filtering by this field** if you need them. Press **Add another field** for more.
+5. To link records to records of another type, press **Add a connection** and choose the **Related type**.
+6. Press **Create record type**.
+
+A type can have 64 fields and 16 connections. Up to 8 fields can be used for filtering. A pack can also add types. See [Bundled workflows and packs](workflows-and-packs.md).
+
+## Add and find records
+
+Open a type and press **Create record**. Fill in **Record name** and the fields, choose **Who can see this**, and press **Create record**. **Restricted** is chosen here too, so change it if others should see the record.
+
+To narrow the list, choose a field under **Filter by**, type the whole value under **Equals** and press **Filter records**. For a yes or no field, type `true` or `false`. For a date, type it like `2026-03-31`. [Search](search.md) also finds records, by their name.
+
+## Change, link or remove a record
+
+- Open **Edit record**, make your changes and press **Save record**. Only an owner or admin who can see a record can make it less private, and must first confirm it is them with an authenticator app.
+- If the type has connections, open **Add** followed by the connection's name under **Related records**, choose a record and press **Link record**. The link shows on this record, not on the other one. **Unlink** takes it away.
+- Open **Remove this record** and press **Remove record**. It leaves the lists and search at once, and you cannot bring it back. Ensemus keeps a marker that it was removed.
+
+## Change the fields of a type
+
+Owners and admins press **Edit type fields**, then **Save a new version**. You can add optional fields and connections, add choices, change a field's label, and make a required field optional.
+
+Existing records are updated in the background. **Updates to existing records** shows how many were updated. A record that could not be updated keeps its earlier version. Once its owner has corrected it, press **Retry remaining records**.
+
+**Make records of this type more private** raises every record below the new level. People who no longer qualify lose access, and you cannot undo it.
+
+## What it cannot do
+
+- You cannot remove a field, change its type, make it required after the type exists, take away a choice or shorten a text limit. You cannot change or remove a connection.
+- You cannot rename, archive or delete a record type.
+- You cannot give a record to another owner. If the owner of a **Restricted** record leaves, nobody else can open it.
+- You cannot import a list from a file, or sort the records.
+
+## When it refuses
+
+The messages say "what is marked", but the form does not mark the field.
+
+| You see | What it means | What to do |
+|---|---|---|
+| That set of fields is not allowed. Fix what is marked and try again. | A field breaks a rule above, or a **Choice** field has no choices | Check each field |
+| That does not fit this kind of record. Fix what is marked and try again. | A value has the wrong form, is too long or is missing | Check each value. A web address starts with `http://` or `https://` |
+| Someone else changed this first. Check the latest version and try again. | Another change was saved first, earlier field changes are still being applied, or a connection set to **One record** already has one | Reload, wait for the update, or unlink the first record |
+| Confirm it is you with your authenticator app, then try again. | You are making a record less private | Choose **Verify identity in another tab**, then come back and save |

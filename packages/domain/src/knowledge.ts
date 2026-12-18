@@ -54,6 +54,14 @@ export const scanTransitionAllowed = (from: ScanState, to: ScanState) =>
   SCAN_TRANSITIONS[from].includes(to);
 
 /**
+ * Whether a person who may read a document may download its original. Only `infected` is refused, because
+ * only `infected` is a finding. `scan_failed` says as little about the file as `not_scanned` does, so it
+ * is treated the same: refusing it would lock a company out of its own files whenever the scanner is
+ * down, and the page says the check did not finish. A later scan that finds something then refuses it.
+ */
+export const originalDownloadable = (scanState: ScanState) => scanState !== 'infected';
+
+/**
  * Whether a document must be scanned clean before it is indexed. `required` is the default whenever a
  * scanner is configured; `optional` indexes what the scanner could not check, and says so.
  */

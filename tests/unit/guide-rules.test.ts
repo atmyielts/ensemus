@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   checkPage,
+  checkTranslation,
   claimProblems,
   coverageProblems,
   indexProblems,
@@ -18,6 +19,7 @@ import {
   renderHelpModule,
   STUB_LINE,
   UNTESTED_BANNER,
+  UNTESTED_BANNERS,
   valueProblems,
 } from '../../docs/specifications/tools/guide-rules.mjs';
 
@@ -353,6 +355,45 @@ describe('a release', () => {
   it('needs an install guide to have been followed by someone else (DOC-02)', () => {
     expect(releaseProblems(at('tested', { needs_walkthrough: 'true' }))[0]).toContain('DOC-02');
     expect(releaseProblems(at('walked_through', { needs_walkthrough: 'true' }))).toEqual([]);
+  });
+});
+
+describe('a translation', () => {
+  const sourceBody = `\n# Approvals\n\n${UNTESTED_BANNER}\n\n## Decide\n\n- Press **Approve**.\n- See [Work](work.md#x) and \`id\`.\n`;
+  const english = {
+    fields: { status: 'written_untested' },
+    body: sourceBody,
+    blocks: parseBlocks(sourceBody).blocks,
+  };
+  const items = '- Нажмите **Approve**.\n- См. [Работы](work.md#x) и `id`.';
+  const problems = (body: string, language: 'uz' | 'ru' = 'ru') =>
+    checkTranslation(
+      language,
+      `---\ntitle: T\n---\n\n# T\n\n${UNTESTED_BANNERS[language]}\n\n${body}\n`,
+      english,
+    ).problems.join('\n');
+
+  it('passes when it is the same guide, block for block', () => {
+    expect(problems(`## Решение\n\n${items}`)).toBe('');
+  });
+
+  it.each([
+    ['a missing block', items, 'the English has'],
+    ['a heading of another level', `### Решение\n\n${items}`, 'is h3, and the English is h2'],
+    ['a missing item', '## Р\n\n- [Р](work.md#x) `id`', 'a different number of items'],
+    ['another link', `## Р\n\n${items.replace('#x', '#y')}`, 'different links'],
+    ['other code', `## Р\n\n${items.replace('`id`', '`ид`')}`, 'different `code`'],
+    ['a word in two alphabets', `## Рeшение\n\n${items}`, 'mixes the Latin and Cyrillic'],
+    ['a claim', `## Р\n\n${items.replace('См.', 'Гарантируем')}`, 'makes an absolute'],
+  ])('is refused for %s', (_, body, message) => {
+    expect(problems(body)).toContain(message);
+  });
+
+  it('is refused without the banner, or with the old Uzbek alphabet', () => {
+    const bare = checkTranslation('ru', '---\ntitle: T\n---\n\n# T\n', english).problems;
+    expect(bare.join('\n')).toContain('the exact banner for its language');
+    expect(problems(`## Koʻrish\n\n${items}`, 'uz')).toContain('uses the old alphabet');
+    expect(problems(`## Kóriş\n\n${items}`, 'uz')).toBe('');
   });
 });
 

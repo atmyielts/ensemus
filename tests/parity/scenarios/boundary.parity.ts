@@ -235,10 +235,11 @@ describeParity('boundary', {
     expect(foundIn(someone.html, named(estate.texts))).toEqual([]);
     const statement = mainOf(someone.html).includes('Showing work in this project.');
     expect(statement).toBe(true);
-    const sameAsNoSuchProject =
-      mainOf(someone.html).replaceAll(estate.project, 'x') ===
-      mainOf(nothing.html).replaceAll(nobody, 'x');
-    expect(sameAsNoSuchProject).toBe(true);
+    const shown = mainOf(someone.html).replaceAll(estate.project, 'x');
+    const shownForNone = mainOf(nothing.html).replaceAll(nobody, 'x');
+    // Compared as text, so that a difference is in the report and not only the fact of one.
+    expect(shown).toBe(shownForNone);
+    const sameAsNoSuchProject = shown === shownForNone;
 
     return {
       pages,

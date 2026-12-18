@@ -21,7 +21,7 @@ import {
 } from '../../helpers/forms';
 import { previousTotpFromUri } from '../../helpers/totp';
 import { expect, test } from '../support/fixtures';
-import { axeFindings, sidewaysOverflow, THEMES, WIDTHS } from '../support/look';
+import { axeFindings, sidewaysOverflow, switchTheme, THEMES, WIDTHS } from '../support/look';
 import { alertIn } from '../support/notices';
 
 /** What a fresh organization's report has to carry. It has no policy document of its own yet. */
@@ -304,7 +304,7 @@ test.describe('how it reads', () => {
     const problems: Record<string, unknown> = {};
     const scan = async (state: string) => {
       for (const theme of THEMES) {
-        await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+        await switchTheme(page, theme);
         for (const width of WIDTHS) {
           await page.setViewportSize({ width, height: width === 375 ? 812 : 800 });
           const findings = await axeFindings(page);

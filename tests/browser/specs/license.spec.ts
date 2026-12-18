@@ -4,7 +4,7 @@
 import type { Page } from '@playwright/test';
 import { createOrganization, join, signUp } from '../../helpers/forms';
 import { expect, test } from '../support/fixtures';
-import { axeFindings, sidewaysOverflow, THEMES, WIDTHS } from '../support/look';
+import { axeFindings, sidewaysOverflow, switchTheme, THEMES, WIDTHS } from '../support/look';
 import { alertIn } from '../support/notices';
 import { makeAdmin } from '../support/people';
 
@@ -13,7 +13,7 @@ const licensePage = (organization: string) => `/o/${organization}/license`;
 async function expectNoProblems(page: Page) {
   const problems: Record<string, unknown> = {};
   for (const theme of THEMES) {
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+    await switchTheme(page, theme);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: width === 375 ? 812 : 800 });
       const findings = await axeFindings(page);

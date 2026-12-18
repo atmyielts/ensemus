@@ -4,10 +4,12 @@ import { getSource } from '@ensemus/application/knowledge/sources';
 import { canRaiseClass, grantAllowedFor } from '@ensemus/domain/knowledge';
 import Link from 'next/link';
 import { KnowledgeForm } from '@/components/knowledge-form';
+import { DownloadSourceFile, MalwareNotice } from '@/components/knowledge-source-file';
 import { SourceLink, sourceLevelChoices } from '@/components/knowledge-view';
 import { KNOWLEDGE_FILE_HELP } from '@/lib/knowledge-files';
 import { documentReason } from '@/lib/reason-words';
-import { sourceSharingChoices } from '@/lib/knowledge-source-view';
+import { MALWARE_CHECK, sourceSharingChoices } from '@/lib/knowledge-source-view';
+import { meaningSearchWords } from '@/lib/knowledge-refusal';
 import {
   PageHead,
   ClassificationBadge,
@@ -66,28 +68,20 @@ export default async function SourcePage({
               {source.documentState === 'searchable' ? (
                 <p className="notice good">
                   This document is ready: you can find passages in it and ask questions about it.{' '}
-                  {source.embeddingState === 'denied'
-                    ? 'Search by meaning is turned off for documents at this level of privacy; word search still works.'
-                    : source.embeddingState === 'failed'
-                      ? 'Search by meaning could not be set up; word search still works.'
-                      : source.embeddingState === 'pending' || source.embeddingState === 'embedding'
-                        ? 'Search by meaning is still being set up.'
-                        : ''}
+                  {meaningSearchWords(source.embeddingState, source.embeddingReason)}
                 </p>
               ) : (
                 <p className="notice">
                   {source.documentState === 'rejected'
-                    ? 'This version could not be read, so it is not available in search.'
+                    ? source.scanState === 'infected'
+                      ? 'The virus check stopped this version, so it was never read and is not available in search.'
+                      : 'This version could not be read, so it is not available in search.'
                     : source.documentState === 'failed'
                       ? 'Reading this document did not finish. Ensemus tries again on its own while the document stays open.'
                       : 'The document is saved. You can search it as soon as Ensemus has finished reading it.'}
                 </p>
               )}
-              {source.scanState === 'not_scanned' && (
-                <p className="notice">
-                  This file was not checked for malware. That is separate from who can see it.
-                </p>
-              )}
+              <MalwareNotice scanState={source.scanState} />
               <Card asChild>
                 <section className="card" aria-labelledby="about-heading">
                   <h2 id="about-heading">About this document</h2>
@@ -106,13 +100,7 @@ export default async function SourcePage({
                     </div>
                     <div>
                       <dt>Malware check</dt>
-                      <dd>
-                        {source.scanState === 'clean'
-                          ? 'Checked: no malware detected'
-                          : source.scanState === 'flagged'
-                            ? 'Flagged by the configured scanner'
-                            : 'Not scanned'}
-                      </dd>
+                      <dd>{source.scanState ? MALWARE_CHECK[source.scanState] : 'Not known'}</dd>
                     </div>
                     {source.sizeBytes !== null && (
                       <div>
@@ -135,12 +123,11 @@ export default async function SourcePage({
                   </dl>
                   <div className="row gap-above-large">
                     {source.documentId && source.state === 'active' && (
-                      <a
-                        className="button secondary"
-                        href={`/api/v1/organizations/${organizationId}/knowledge/documents/${source.documentId}/content`}
-                      >
-                        Download source file
-                      </a>
+                      <DownloadSourceFile
+                        organizationId={organizationId}
+                        documentId={source.documentId}
+                        scanState={source.scanState}
+                      />
                     )}
                     <SourceLink url={source.sourceUrl} />
                   </div>
