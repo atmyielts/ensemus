@@ -5,7 +5,7 @@ area: connections
 tickets: [CONNECT-02]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/api/webhooks/[token]/route.ts, apps/web/src/lib/webhook-limiter.ts, apps/web/src/app/o/[organizationId]/connections/page.tsx, apps/web/src/app/o/[organizationId]/connections/webhook-form.tsx, apps/web/src/server/external-action-actions.ts, apps/web/src/server/api.ts, packages/application/src/webhooks.ts, packages/application/src/receipts.ts, packages/connectors/src/inbound/index.ts, packages/connectors/src/runtime/webhook-signature.ts, packages/contracts/src/external-actions.ts, packages/domain/src/webhook.ts, packages/database/src/schema-integrations.ts, packages/workflows/src/webhook-activities.ts, docs/00-foundation/adr/ADR-027-verified-external-actions.md]
+sources: [apps/web/src/app/api/webhooks/[token]/route.ts, apps/web/src/lib/webhook-limiter.ts, apps/web/src/app/o/[organizationId]/connections/page.tsx, apps/web/src/app/o/[organizationId]/connections/webhook-form.tsx, apps/web/src/server/external-action-actions.ts, apps/web/src/server/api.ts, packages/application/src/webhooks.ts, packages/application/src/receipts.ts, packages/connectors/src/inbound/index.ts, packages/connectors/src/runtime/webhook-signature.ts, packages/contracts/src/external-actions.ts, packages/domain/src/webhook.ts, packages/database/src/schema-integrations.ts, packages/workflows/src/webhook-activities.ts, docs/00-foundation/adr/ADR-027-verified-external-actions.md, packages/connectors/src/manifest-business.ts, packages/domain/src/external-action.ts, apps/web/src/app/o/[organizationId]/approvals/[approvalId]/page.tsx, packages/connectors/src/manifest.ts, packages/connectors/src/knowledge-manifests.ts, apps/web/src/lib/messages.ts]
 tests: []
 ---
 
@@ -13,7 +13,7 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-A webhook here is a signed request from one of your own systems to Ensemus, which Ensemus calls a callback. It goes one way: Ensemus does not call your systems.
+A webhook here is a signed request from one of your own systems to Ensemus, which Ensemus calls a callback. It goes one way: your system calls Ensemus, and Ensemus does not call your system back through it.
 
 **A callback can only ask.** An email it proposes still waits for a person to approve it, and nothing is sent because a callback arrived.
 
@@ -67,7 +67,7 @@ To propose an email:
 }
 ```
 
-`email` can also hold `cc`, `bcc` and `reply_to`. Its limits are the ones on [Sending email from Ensemus](sending-email.md). The work and the connection both have to be in your organization, and the connection has to be an active email connection. A piece of work's ID is in its page's address. A connection's ID comes from the list of connections in the [public API](public-api.md), because no page shows it.
+`email` can also hold `cc`, `bcc` and `reply_to`. Its limits are the ones on [Sending email from Ensemus](sending-email.md). The work and the connection both have to be in your organization, and the connection has to be an active email connection. A piece of work's ID is in its page's address. A connection's ID comes from the list of connections in the [public API](public-api.md), because the **Connections** page does not show it.
 
 The email appears on **External actions** as **Waiting for approval**, and the person asked to approve it is the work's accountable owner. The sending address comes from the connection, and nothing in the body can set it.
 
@@ -77,7 +77,7 @@ To ask for a sync:
 { "type": "connector.sync_requested" }
 ```
 
-Today's connections do not read from anywhere, so this has no effect you will see.
+A connection of this kind has nothing to read, so this has no effect you will see.
 
 ## What you hear back
 
@@ -138,10 +138,10 @@ Nothing on the page closes one address, or replaces a secret. **Making a new add
 
 | What you see | What it means | What to do |
 |---|---|---|
-| No **Make a callback address** button | Connectors are off, the connection is not active, or it is an email connection | Check the connection's kind and state |
+| No **Make a callback address** button | Connectors are off, the connection is not active, or it is a kind that takes no callbacks, such as an email connection | Check the connection's kind and state |
 | "You do not have permission to do that." | Only owners and admins can make an address | Ask one of them |
-| "This connection is not active." | It was revoked | Add a new one |
-| "This connector is not available on this deployment." | Connectors are off | Ask your operator |
+| "This connection is not working right now. Reconnect it, then try again." | It was revoked | Add a new one |
+| "That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on." | Connectors are off | Ask your operator |
 
 ## What others can see
 

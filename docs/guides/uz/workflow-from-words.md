@@ -10,7 +10,7 @@ Har bir qadamni qólda joylaştiriş órniga, jarayon qanday borişini aytib ber
 
 ## Boşlaşdan oldin
 
-- Siz Avtomatlaştiriş studiyasida iş jarayonlarini tuza olişingiz va yordamçilarni işga tuşira olişingiz kerak.
+- Siz taşkilot egasi yoki administratori bólişingiz kerak.
 - Yordamçilarni boşqaradigan odam qoralama fayllarni saqlay oladigan yordamçini naşr qilgan bólişi kerak.
 
 ## Qoralama sóraş
@@ -29,10 +29,10 @@ Yordamçi tugatgaç, sahifa yangilanadi. U saqlagan har bir fayl uçun quyidagil
 - u tuzgan qadamlar, tartibi bilan
 - iş jarayonini maşq qilib kórişdan oldin Studiya sizdan tuzatişni sóraydigan narsalar
 
-Iş jarayoniga nom bering va **Use this draft** (bu qoralamadan foydalaniş) tugmasini bosing. Yangi iş jarayoni qoralamasi oçiladi, unda har bir qadamni ózgartirişingiz mumkin. U siz qólda tuzgan har qanday iş jarayoni kabi kórib çiqiladi, maşq qilinadi va naşr qilinadi.
+Iş jarayoniga nom bering va **Use this draft** (bu qoralamadan foydalaniş) tugmasini bosing. Yangi iş jarayoni qoralamasi oçiladi, unda har bir qadamni ózgartirişingiz mumkin. U siz qólda tuzgan har qanday iş jarayoni kabi maşq qilinadi, kórib çiqiladi va naşr qilinadi.
 
 ## Nima qilmaydi
 
-- U faqat odamlar, tasdiqlaşlar va tekşiruvlar uçun qadamlar tuzadi. Yordamçilarni yoki Ensemus’dan taşqaridagi amallarni heç qaçon qóşmaydi; ularni Studiyada ózingiz qóşasiz.
+- Undan faqat odamlar, tasdiqlaşlar va tekşiruvlar uçun qadamlar tuziş sóraladi. Qoralamadan foydalanişdan oldin qadamlarni óqib çiqing. Iş jarayonida yordamçilar yoki Ensemus’dan taşqaridagi amallar kerak bólsa, ularni Studiyada ózingiz qóşing.
 - Siz **Use this draft** tugmasini bosmaguningizça heç narsa iş jarayoniga aylanmaydi.
-- Yordamçi fayl saqlamasa yoki iş jarayoni bólmagan faylni saqlasa, sahifa buni aytadi. Unga işning xabarlari orqali kóproq ma’lumot berişingiz yoki qaytadan sóraşingiz mumkin.
+- Yordamçi fayl saqlamasa yoki iş jarayoni bólmagan faylni saqlasa, sahifa buni aytadi. Qaytadan sóraşingiz mumkin. Unga işning xabarlari orqali kóproq ma’lumot beriş uçun avval işni oçing va **Back to in progress** (bajarişga qaytariş) tugmasini, iş **Failed** (bajarilmadi) holatida bólsa, **Try again** (qayta uriniş) tugmasini bosing.

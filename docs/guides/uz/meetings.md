@@ -6,13 +6,13 @@ title: Uçraşuvlar va şaxsiy qaydlar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Uçraşuvni róyxatga oliş va oddiy matnli qaydlarni saqlaş uçun iş maydonida **Uçraşuvlar** sahifasini oçing. Qólda yuritiş tartibi faqat siz kiritgan qaydlarni saqlaydi. Konnektorlar orqali import hali işlab çiqilmoqda.
+Uçraşuvni róyxatga oliş va oddiy matnli qaydlarni saqlaş uçun iş maydonida **Uçraşuvlar** sahifasini oçing. Qólda yuritiş tartibi faqat siz kiritgan qaydlarni saqlaydi. Kompaniyangiz uçraşuv qaydlari xizmatini ulagan bólsa, uçraşuv yaratayotganda **Notes source** (qaydlar manbasi) ostida u yerda sizga oçiq bólgan qaydlardan birini tanlaşingiz mumkin. Hamma rozi bólgaç va taşkilot egasi yoki administratori óşa ulanişni tasdiqlagaç, uçraşuv sahifasida **Import notes** (qaydlarni import qiliş) tugmasini bosing.
 
 ## Uçraşuvlarni yoqiş
 
-Taşkilot egasi yoki administratori **Meeting settings** (uçraşuv sozlamalari) bólimini oçadi, **Allow new meetings** (yangi uçraşuvlarga ruxsat beriş) bandini tanlaydi va xabarnoma rekvizitini kiritadi. Xabarnomaning ózi taşkilotingizda saqlanadi; rekvizit uning hujjatini yoki versiyasini kórsatadi. Ensemus heç qanday huquqiy matn taqdim etmaydi. Bu ózgarişga kompaniyaning tizimga kiriş qoidalari va administratorlar şaxsini tasdiqlaş qoidalari ham qóllanadi.
+Taşkilot egasi yoki administratori **Meeting settings** (uçraşuv sozlamalari) bólimini oçadi, **Allow new meetings** (yangi uçraşuvlarga ruxsat beriş) bandini tanlaydi va xabarnoma rekvizitini kiritadi. Xabarnomaning ózi taşkilotingizda saqlanadi; rekvizit uning hujjatini yoki versiyasini kórsatadi. Ensemus heç qanday huquqiy matn taqdim etmaydi. Taşkilotingizning xavfsizlik sozlamalari talab qilsa, avval **Confirm your identity** (şaxsingizni tasdiqlang) havolasi yoki kompaniyangiz orqali tizimga kiriş yordamida şaxsingizni tasdiqlaysiz.
 
-Uçraşuvlarni óçirib qóyiş yangi uçraşuv va qaydlarni tóxtatadi. Odamlar roziligini baribir qaytarib ola oladi. Oçiq uçraşuv bor ekan, xabarnoma rekvizitini saqlab turing. Uni óçiriş rad etiladi, çunki iştirokçilar rozilikni qaytarib olişi uçun joriy rekvizit turişi kerak.
+Uçraşuvlarni óçirib qóyiş yangi uçraşuv va qaydlarni tóxtatadi. Odamlar roziligini baribir qaytarib ola oladi. Oçiq uçraşuv bor ekan, xabarnoma rekvizitini óçirib bólmaydi, çunki odamlar rozilikni qaytarib olişi uçun u kerak. Rekvizitni ózgartirsangiz, ilgari rozilik bergan har bir kişidan rozilik qayta sóraladi. Róyxatdagi hamma yangi xabarnomaga rozilik bermaguniça, oçiq uçraşuv bóyiça yangi heç narsa saqlanmaydi va qayta işlanmaydi.
 
 ## Provayder tasdiqlarini boşqariş
 
@@ -58,6 +58,6 @@ Taşkilotçining a’zoligi óçirib qóyilgan bólsa, taşkilot egasi yoki admi
 
 Iştirokçi **Withdraw consent** (rozilikni qaytarib oliş) bandini oçadi, oqibatini óqiydi, tasdiqlaş katagini belgilaydi va **Withdraw and remove notes** (qaytarib oliş va qaydlarni óçiriş) tugmasini bosadi. Taşqi iştirokçi uçun rozilik qaytarib olinganiga taşkilotçi guvohlik beradi.
 
-Rozilikni qaytarib oliş uçraşuvni yopadi va qaydlarning barça versiyalarini hamda ulardan hosil qilingan matnni bitta tranzaksiyada óçiradi. Rozilik tarixi saqlanadi va óçiriş óçirişlar jurnaliga yoziladi, şuning uçun eskiroq ma’lumotlar bazasini tiklaş qaydlarni yana óqiladigan qilmaydi. Kimdir alohida yaratgan işlar qoladi. Odamlar va provayderlar avvalgi nusxani allaqaçon óqigan bólişi mumkin; rozilikni qaytarib oliş uni qaytarib ola olmaydi.
+Rozilikni qaytarib oliş uçraşuvni yopadi va qaydlarning barça versiyalarini, ularning xulosalari va takliflari bilan birga, bir yóla óçiradi. Ensemus rozilik tarixini va óçirilgani haqidagi óz yozuvini saqlab qoladi, şuning uçun eskiroq zaxira nusxani tiklaş qaydlarni yana óqiladigan qilmaydi. Kimdir alohida yaratgan işlar qoladi. Odamlar va provayderlar avvalgi nusxani allaqaçon óqigan bólişi mumkin; rozilikni qaytarib oliş uni qaytarib ola olmaydi.
 
 Saqlaş rad etilsa, yuborilgan maydonlar şaklda qoladi. Agar kimdir uçraşuvni sizdan oldin ózgartirgan bólsa, qayta urinişdan avval uning joriy versiyasini yuklang.

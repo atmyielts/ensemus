@@ -6,7 +6,7 @@ title: Litsenziyangiz va texnik xizmat
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Ensemus’da buning uçun hozirça sahifa yóq. Órnatmangizni yurituvçi odam litsenziya va texnik xizmat fayllaringizni buyruq yordamida órnatadi va óşa buyruq şu sahifadagi holatlarni kórsatadi. Buyruq nima kórsatganini óşa odamdan sórang.
+Taşkilot egalari va administratorlari buni Ensemus’da óqiy oladi: **Boşqaruv** bólimini, keyin **License and support** (litsenziya va qóllab-quvvatlaş) sahifasini oçing. U yerda bu oddiy gaplar bilan yozilgan, taşkilot egasi esa óşa yerda litsenziya yoki texnik xizmat faylini órnata oladi. Órnatmangizni yurituvçi odam ham fayllarni buyruq yordamida órnatişi mumkin, óşa buyruq şu sahifadagi kodlar bilan javob beradi. A’zo bólsangiz, u yerda nima yozilganini taşkilot egasi yoki administratoridan sórang.
 
 ## Muddat ótsa, nima bóladi
 
@@ -67,7 +67,7 @@ Bu yerda rad etilişi mumkin bólgan yagona narsa — faylni órnatiş. Faylni r
 ## Nima qila olmaydi
 
 - **U siz işlatayotgan narsani tóxtata olmaydi.** Bu yerdagi litsenziya nusxalaşdan himoya emas. Undagi foydalanuvçi órinlari va boşqa raqamlar faqat kórsatiladi.
-- **U keyinçalik nimani órnata olişingizni ayta olmaydi.** Buni litsenziyangiz bildiradi, uning ma’nosini esa şartnomangiz aytadi. Bu faqat yangi órnatişga ta’sir qiladi va siz işlatayotgan versiyaga heç qaçon ta’sir qilmaydi.
+- **U keyinçalik nimani órnata olişingizni tuşuntirib bera olmaydi.** Litsenziyangizda bu haqda nima deyilganini **License and support** sahifasi kórsatadi, uning ma’nosini esa şartnomangiz aytadi. Bu faqat yangi órnatişga ta’sir qiladi va siz işlatayotgan versiyaga heç qaçon ta’sir qilmaydi.
 - **U qóllab-quvvatlaşning ózi haqida ayta olmaydi.** [Yordam oliş](support.md) sahifasiga qarang.
 
 ## Boşqa taşkilotlar

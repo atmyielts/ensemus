@@ -686,35 +686,27 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
+            "v": "Your workspaces"
+          },
+          {
+            "t": "text",
+            "v": ". Choose one, or choose "
+          },
+          {
+            "t": "strong",
+            "v": "Open workspace list"
+          },
+          {
+            "t": "text",
+            "v": " to see "
+          },
+          {
+            "t": "strong",
             "v": "Your organizations"
           },
           {
             "t": "text",
-            "v": ", with your role in each: "
-          },
-          {
-            "t": "strong",
-            "v": "Owner"
-          },
-          {
-            "t": "text",
-            "v": ", "
-          },
-          {
-            "t": "strong",
-            "v": "Admin"
-          },
-          {
-            "t": "text",
-            "v": " or "
-          },
-          {
-            "t": "strong",
-            "v": "Member"
-          },
-          {
-            "t": "text",
-            "v": ". If you belong to only one, it opens straight away after you sign in."
+            "v": ", with your role in each. If you belong to only one, it opens straight away after you sign in."
           }
         ]
       },
@@ -757,7 +749,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "The sign-in page has no forgotten-password link. See "
+              "v": "The sign-in page has no forgotten-password link, but you can reset a password where email is set up. See "
             },
             {
               "t": "link",
@@ -868,7 +860,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one."
+                "v": "That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one."
               }
             ],
             [
@@ -1028,7 +1020,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Nothing you saved has been lost. If it keeps happening, give your administrator the reference shown on the page."
+            "v": ". Nothing you saved has been lost. If it keeps happening, open "
+          },
+          {
+            "t": "strong",
+            "v": "If this keeps happening"
+          },
+          {
+            "t": "text",
+            "v": ", when it is there, and give your administrator the reference it shows."
           }
         ]
       }
@@ -1601,35 +1601,27 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
+                "v": "Your workspaces"
+              },
+              {
+                "t": "text",
+                "v": " (iş maydonlaringiz) róyxatini kórsatadi. Birini tanlang yoki "
+              },
+              {
+                "t": "strong",
+                "v": "Open workspace list"
+              },
+              {
+                "t": "text",
+                "v": " (iş maydonlari róyxatini oçiş) bandini tanlang: "
+              },
+              {
+                "t": "strong",
                 "v": "Your organizations"
               },
               {
                 "t": "text",
-                "v": " (taşkilotlaringiz) róyxatini va har biridagi rolingizni kórsatadi: "
-              },
-              {
-                "t": "strong",
-                "v": "Owner"
-              },
-              {
-                "t": "text",
-                "v": " (ega), "
-              },
-              {
-                "t": "strong",
-                "v": "Admin"
-              },
-              {
-                "t": "text",
-                "v": " (administrator) yoki "
-              },
-              {
-                "t": "strong",
-                "v": "Member"
-              },
-              {
-                "t": "text",
-                "v": " (a’zo). Faqat bitta taşkilotga a’zo bólsangiz, tizimga kirganingizdan keyin u darhol oçiladi."
+                "v": " (taşkilotlaringiz) róyxati va har biridagi rolingiz kórinadi. Faqat bitta taşkilotga a’zo bólsangiz, tizimga kirganingizdan keyin u darhol oçiladi."
               }
             ]
           },
@@ -1668,7 +1660,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Kiriş sahifasida unutilgan parol uçun havola yóq. "
+                  "v": "Kiriş sahifasida unutilgan parol uçun havola yóq, lekin elektron poçta sozlangan joyda parolni tiklay olasiz. "
                 },
                 {
                   "t": "link",
@@ -1779,7 +1771,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Órnatmani yurituvçi odamdan yangisini sórang.)"
+                    "v": "That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Uni sizga bergan odamdan yangisini sórang.)"
                   }
                 ],
                 [
@@ -1943,7 +1935,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (qayta uriniş) tugmasini kórasiz. Saqlagan narsalaringizning heç biri yóqolmagan. Bu takrorlanaversa, sahifada kórsatilgan xato kodini (reference) administratoringizga bering."
+                "v": " (qayta uriniş) tugmasini kórasiz. Saqlagan narsalaringizning heç biri yóqolmagan. Bu takrorlanaversa va sahifada "
+              },
+              {
+                "t": "strong",
+                "v": "If this keeps happening"
+              },
+              {
+                "t": "text",
+                "v": " (bu takrorlanaversa) bólimi bólsa, uni oçing va unda kórsatilgan xato kodini (reference) administratoringizga bering."
               }
             ]
           }
@@ -2536,35 +2536,27 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
+                "v": "Your workspaces"
+              },
+              {
+                "t": "text",
+                "v": " (ваши рабочие пространства). Выберите нужное или нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Open workspace list"
+              },
+              {
+                "t": "text",
+                "v": " (открыть список рабочих пространств), чтобы увидеть "
+              },
+              {
+                "t": "strong",
                 "v": "Your organizations"
               },
               {
                 "t": "text",
-                "v": " (ваши организации) и ваша роль в каждой: "
-              },
-              {
-                "t": "strong",
-                "v": "Owner"
-              },
-              {
-                "t": "text",
-                "v": " (владелец), "
-              },
-              {
-                "t": "strong",
-                "v": "Admin"
-              },
-              {
-                "t": "text",
-                "v": " (администратор) или "
-              },
-              {
-                "t": "strong",
-                "v": "Member"
-              },
-              {
-                "t": "text",
-                "v": " (участник). Если организация у вас одна, она открывается сразу после входа."
+                "v": " (ваши организации) и свою роль в каждой. Если организация у вас одна, она открывается сразу после входа."
               }
             ]
           },
@@ -2607,7 +2599,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "На странице входа нет ссылки для восстановления забытого пароля. См. "
+                  "v": "На странице входа нет ссылки для восстановления забытого пароля, но там, где настроена почта, пароль можно сбросить. См. "
                 },
                 {
                   "t": "link",
@@ -2718,7 +2710,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one. (Этот код настройки не работает. Возможно, он уже использован или срок его действия истёк. Попросите новый у того, кто управляет этим развёртыванием.)"
+                    "v": "That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Этот код настройки не работает. Возможно, он уже использован или срок его действия истёк. Попросите новый у того, кто вам его дал.)"
                   }
                 ],
                 [
@@ -2874,7 +2866,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (попробовать снова). Ничего из сохранённого вами не потеряно. Если это повторяется, сообщите администратору код ошибки, указанный на странице."
+                "v": " (попробовать снова). Ничего из сохранённого вами не потеряно. Если это повторяется, откройте "
+              },
+              {
+                "t": "strong",
+                "v": "If this keeps happening"
+              },
+              {
+                "t": "text",
+                "v": " (если это повторяется), когда такой пункт есть, и сообщите администратору указанный там код ошибки."
               }
             ]
           }
@@ -2915,23 +2915,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " shows what needs you first, and then what you are on. It says "
+            "v": " opens on a page headed "
           },
           {
             "t": "strong",
-            "v": "Hello"
+            "v": "My work"
           },
           {
             "t": "text",
-            "v": " and your first name, and "
+            "v": ". It has three tabs, "
           },
           {
             "t": "strong",
-            "v": "What needs you, and what is moving."
+            "v": "Assigned to you"
           },
           {
             "t": "text",
-            "v": " Press "
+            "v": ", "
+          },
+          {
+            "t": "strong",
+            "v": "Needs attention"
+          },
+          {
+            "t": "text",
+            "v": " and "
+          },
+          {
+            "t": "strong",
+            "v": "Reviews"
+          },
+          {
+            "t": "text",
+            "v": ", each with a number. Below the first, "
+          },
+          {
+            "t": "strong",
+            "v": "Since you were last here"
+          },
+          {
+            "t": "text",
+            "v": " says what is new. Press "
           },
           {
             "t": "strong",
@@ -2968,7 +2992,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Waiting for your approval"
+            "v": "Reviews"
           }
         ]
       },
@@ -2976,16 +3000,28 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "b": "p",
         "inline": [
           {
+            "t": "strong",
+            "v": "Your decisions"
+          },
+          {
             "t": "text",
-            "v": "Each approval waiting for your decision, with the work's title and "
+            "v": " lists each approval, and any other decision, that is waiting for you. An approval shows "
           },
           {
             "t": "strong",
-            "v": "Expires"
+            "v": "Decide by"
           },
           {
             "t": "text",
-            "v": " and a date. Select one to decide it. This section appears only when something is waiting. See "
+            "v": " and a date. Select one to decide it. When nothing is waiting, the tab says "
+          },
+          {
+            "t": "strong",
+            "v": "No reviews waiting"
+          },
+          {
+            "t": "text",
+            "v": ". See "
           },
           {
             "t": "link",
@@ -3013,47 +3049,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Work you own or are on that is "
+            "v": "The decisions waiting for you, then work you own or are on that is blocked or failed, or whose due date has passed. Work is grouped by status, and failed work is under "
           },
           {
             "t": "strong",
-            "v": "Blocked"
+            "v": "Needs another look"
           },
           {
             "t": "text",
-            "v": " or "
-          },
-          {
-            "t": "strong",
-            "v": "Failed"
-          },
-          {
-            "t": "text",
-            "v": ", or whose due date has passed. Each line says "
-          },
-          {
-            "t": "strong",
-            "v": "You own this"
-          },
-          {
-            "t": "text",
-            "v": " or "
-          },
-          {
-            "t": "strong",
-            "v": "You are on this"
-          },
-          {
-            "t": "text",
-            "v": ", and "
-          },
-          {
-            "t": "strong",
-            "v": "Was due"
-          },
-          {
-            "t": "text",
-            "v": " with the date if it is late. Work due today is not late until that day is over, in UTC."
+            "v": ". Each line shows the due date if there is one. Work due today is not late until that day is over, in UTC."
           }
         ]
       },
@@ -3062,11 +3066,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "This section appears only when it has something in it. If it says "
+            "v": "The tab is always there. When it is empty, it says "
           },
           {
             "t": "strong",
-            "v": "There is more than this"
+            "v": "Nothing needs your attention"
+          },
+          {
+            "t": "text",
+            "v": ". If it says "
+          },
+          {
+            "t": "strong",
+            "v": "More work is available."
           },
           {
             "t": "text",
@@ -3074,7 +3086,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "See all your work"
+            "v": "Open all work"
           },
           {
             "t": "text",
@@ -3088,7 +3100,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Your work"
+            "v": "Assigned to you"
           }
         ]
       },
@@ -3097,23 +3109,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The rest of your open work, soonest due first, with work that has no due date last. Each line shows "
+            "v": "Your open work, including anything that also needs attention, grouped by status. In each group, what is due soonest comes first, and work with no due date comes last. Select a line to see a preview, then "
           },
           {
             "t": "strong",
-            "v": "You own this"
+            "v": "Open work details"
           },
           {
             "t": "text",
-            "v": " or "
-          },
-          {
-            "t": "strong",
-            "v": "You are on this"
-          },
-          {
-            "t": "text",
-            "v": ", the due date if there is one, and the status."
+            "v": " to open the work."
           }
         ]
       },
@@ -3160,17 +3164,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Everything you are on is listed above."
+                "v": "Nothing needs your attention"
               }
             ],
             [
               {
                 "t": "text",
-                "v": "All of it is under "
-              },
-              {
-                "t": "strong",
-                "v": "Needs attention"
+                "v": "No decision is waiting for you, and none of your work is late, blocked or failed"
               }
             ]
           ],
@@ -3178,21 +3178,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "These are the most urgent."
+                "v": "More work is available."
               }
             ],
             [
               {
                 "t": "text",
-                "v": "There is more. "
+                "v": "The list is not complete. "
               },
               {
                 "t": "strong",
-                "v": "See all work"
+                "v": "Open all work"
               },
               {
                 "t": "text",
-                "v": " shows it"
+                "v": " shows the rest"
               }
             ]
           ],
@@ -3200,17 +3200,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "The most urgent are listed above, and there is more."
+                "v": "Nothing new since, with a date and time"
               }
             ],
             [
               {
                 "t": "text",
-                "v": "The same, when everything shown is under "
+                "v": "Since your last visit, nothing has been handed to you and no assistant you started has finished. None is waiting for you, and there is nothing to show under "
               },
               {
                 "t": "strong",
-                "v": "Needs attention"
+                "v": "Across the company"
               }
             ]
           ]
@@ -3232,7 +3232,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It shows only work you own or are on. Other work you are allowed to see is under "
+              "v": "The work in its tabs is only work you own or are on. Other work you are allowed to see is under "
             },
             {
               "t": "strong",
@@ -3240,7 +3240,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": "."
+              "v": ", and "
+            },
+            {
+              "t": "strong",
+              "v": "Across the company"
+            },
+            {
+              "t": "text",
+              "v": " can name some of it."
             }
           ],
           [
@@ -3284,13 +3292,29 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It does not show anyone else's trouble, even if you are an owner or admin of the organization."
+              "v": "It does not show everything that is going wrong. "
+            },
+            {
+              "t": "strong",
+              "v": "Across the company"
+            },
+            {
+              "t": "text",
+              "v": " names at most three things, and "
+            },
+            {
+              "t": "strong",
+              "v": "Open Company Pulse"
+            },
+            {
+              "t": "text",
+              "v": " shows the rest."
             }
           ],
           [
             {
               "t": "text",
-              "v": "It does not change by itself. Reload it to see what is new. Only the page of a piece of work follows changes live. See "
+              "v": "It does not follow everything. It updates by itself when something of yours changes. Reload it to see changes to work you are not on. See "
             },
             {
               "t": "link",
@@ -3430,23 +3454,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " avval e’tiboringizni kutayotgan narsalarni, keyin ózingiz qatnaşayotgan işlarni kórsatadi. Unda "
+                "v": " "
               },
               {
                 "t": "strong",
-                "v": "Hello"
+                "v": "My work"
               },
               {
                 "t": "text",
-                "v": " (salom) sózi va ismingiz, şuningdek "
+                "v": " (mening işlarim) sarlavhasi bilan oçiladi. Unda uçta varaq bor: "
               },
               {
                 "t": "strong",
-                "v": "What needs you, and what is moving."
+                "v": "Assigned to you"
               },
               {
                 "t": "text",
-                "v": " (Sizni nima kutmoqda va nima harakatda.) degan yozuv turadi. Biror işni boşlaş uçun "
+                "v": " (sizga biriktirilgan), "
+              },
+              {
+                "t": "strong",
+                "v": "Needs attention"
+              },
+              {
+                "t": "text",
+                "v": " (e’tibor talab qiladi) va "
+              },
+              {
+                "t": "strong",
+                "v": "Reviews"
+              },
+              {
+                "t": "text",
+                "v": " (kórib çiqişlar), har birida soni ham kórsatiladi. Birinçi varaqda işlar ostidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Since you were last here"
+              },
+              {
+                "t": "text",
+                "v": " (oxirgi kirganingizdan beri) bólimi nima yangilik borligini aytadi. Biror işni boşlaş uçun "
               },
               {
                 "t": "strong",
@@ -3483,7 +3531,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tasdiǵingizni kutmoqda (Waiting for your approval)"
+                "v": "Kórib çiqişlar (Reviews)"
               }
             ]
           },
@@ -3491,16 +3539,28 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "strong",
+                "v": "Your decisions"
+              },
+              {
                 "t": "text",
-                "v": "Qaroringizni kutayotgan har bir tasdiq işning nomi, "
+                "v": " (sizning qarorlaringiz) róyxatida sizni kutayotgan har bir tasdiq va boşqa har qanday qaror kórsatiladi. Tasdiqda "
               },
               {
                 "t": "strong",
-                "v": "Expires"
+                "v": "Decide by"
               },
               {
                 "t": "text",
-                "v": " (muddati tugaydi) yozuvi va sana bilan kórsatiladi. Qaror qabul qiliş uçun birini tanlang. Bu bólim faqat kutayotgan narsa bólganda paydo bóladi. "
+                "v": " (qaror qiliş muddati) yozuvi va sana turadi. Qaror qabul qiliş uçun birini tanlang. Heç narsa kutmayotgan bólsa, varaqda "
+              },
+              {
+                "t": "strong",
+                "v": "No reviews waiting"
+              },
+              {
+                "t": "text",
+                "v": " (kutayotgan kórib çiqişlar yóq) deb yoziladi. "
               },
               {
                 "t": "link",
@@ -3528,47 +3588,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Siz egasi bólgan yoki qatnaşayotgan, "
+                "v": "Avval sizni kutayotgan qarorlar, keyin siz egasi bólgan yoki qatnaşayotgan işlardan tósilganlari, bajarilmaganlari yoki muddati ótib ketganlari turadi. Işlar holati bóyiça guruhlangan, bajarilmagan işlar "
               },
               {
                 "t": "strong",
-                "v": "Blocked"
+                "v": "Needs another look"
               },
               {
                 "t": "text",
-                "v": " (tósilgan) yoki "
-              },
-              {
-                "t": "strong",
-                "v": "Failed"
-              },
-              {
-                "t": "text",
-                "v": " (bajarilmadi) holatidagi yoki muddati ótib ketgan işlar. Har bir satrda "
-              },
-              {
-                "t": "strong",
-                "v": "You own this"
-              },
-              {
-                "t": "text",
-                "v": " (bu işning egasi sizsiz) yoki "
-              },
-              {
-                "t": "strong",
-                "v": "You are on this"
-              },
-              {
-                "t": "text",
-                "v": " (siz bu işda qatnaşasiz) deb yozilgan, iş keçikkan bólsa, "
-              },
-              {
-                "t": "strong",
-                "v": "Was due"
-              },
-              {
-                "t": "text",
-                "v": " (muddati edi) yozuvi va sana ham turadi. Muddati bugun bólgan iş şu kun UTC bóyiça tugamaguniça keçikkan hisoblanmaydi."
+                "v": " (yana bir kórib çiqiş kerak) ostida turadi. Muddati bor işning satrida óşa sana kórsatiladi. Muddati bugun bólgan iş şu kun UTC bóyiça tugamaguniça keçikkan hisoblanmaydi."
               }
             ]
           },
@@ -3577,23 +3605,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu bólim faqat içida biror narsa bólganda paydo bóladi. Agar unda "
+                "v": "Bu varaq doim turadi. U bóş bólsa, "
               },
               {
                 "t": "strong",
-                "v": "There is more than this"
+                "v": "Nothing needs your attention"
               },
               {
                 "t": "text",
-                "v": " (bundan ham kópi bor) deb yozilgan bólsa, "
+                "v": " (heç narsa e’tiboringizni talab qilmaydi) deb yoziladi. Agar unda "
               },
               {
                 "t": "strong",
-                "v": "See all your work"
+                "v": "More work is available."
               },
               {
                 "t": "text",
-                "v": " (barça işlaringizni kóriş) havolasini tanlang."
+                "v": " (Yana işlar bor.) deb yozilgan bólsa, "
+              },
+              {
+                "t": "strong",
+                "v": "Open all work"
+              },
+              {
+                "t": "text",
+                "v": " (barça işlarni oçiş) havolasini tanlang."
               }
             ]
           },
@@ -3603,7 +3639,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Işlaringiz (Your work)"
+                "v": "Sizga biriktirilgan (Assigned to you)"
               }
             ]
           },
@@ -3612,23 +3648,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qolgan oçiq işlaringiz: muddati eng yaqini birinçi, muddati yóq işlar oxirida. Har bir satrda "
+                "v": "Oçiq işlaringiz, jumladan e’tibor talab qiladiganlari ham, holati bóyiça guruhlangan. Har bir guruhda muddati eng yaqin işlar birinçi, muddati yóq işlar oxirida turadi. Qisqaça kórinişini oçiş uçun satrni tanlang, keyin işning ózini oçiş uçun "
               },
               {
                 "t": "strong",
-                "v": "You own this"
+                "v": "Open work details"
               },
               {
                 "t": "text",
-                "v": " yoki "
-              },
-              {
-                "t": "strong",
-                "v": "You are on this"
-              },
-              {
-                "t": "text",
-                "v": " yozuvi, bólsa muddati va holati kórsatiladi."
+                "v": " (iş tafsilotlarini oçiş) havolasini tanlang."
               }
             ]
           },
@@ -3675,21 +3703,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Everything you are on is listed above. (Siz qatnaşayotgan hamma narsa yuqorida kórsatilgan.)"
+                    "v": "Nothing needs your attention (Heç narsa e’tiboringizni talab qilmaydi)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Ularning hammasi "
-                  },
-                  {
-                    "t": "strong",
-                    "v": "Needs attention"
-                  },
-                  {
-                    "t": "text",
-                    "v": " bólimida"
+                    "v": "Sizni kutayotgan qaror yóq va işlaringiz orasida keçikkani, tósilgani yoki bajarilmagani yóq"
                   }
                 ]
               ],
@@ -3697,21 +3717,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "These are the most urgent. (Bular eng şoşilinçlari.)"
+                    "v": "More work is available. (Yana işlar bor.)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Yana işlar bor. "
+                    "v": "Róyxat tóliq emas. Qolganlarini "
                   },
                   {
                     "t": "strong",
-                    "v": "See all work"
+                    "v": "Open all work"
                   },
                   {
                     "t": "text",
-                    "v": " (barça işlarni kóriş) ularni kórsatadi"
+                    "v": " kórsatadi"
                   }
                 ]
               ],
@@ -3719,21 +3739,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "The most urgent are listed above, and there is more. (Eng şoşilinçlari yuqorida kórsatilgan va yana bor.)"
+                    "v": "Nothing new since (Şundan beri yangilik yóq), sana va vaqt bilan"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Xuddi şunday, faqat kórsatilganlarning hammasi "
+                    "v": "Oxirgi kirganingizdan beri sizga heç narsa topşirilmagan va siz işga tuşirgan heç bir yordamçi işini tugatmagan. Heç bir yordamçi sizni kutib turgani yóq va "
                   },
                   {
                     "t": "strong",
-                    "v": "Needs attention"
+                    "v": "Across the company"
                   },
                   {
                     "t": "text",
-                    "v": " bólimida bólganda"
+                    "v": " (kompaniya bóylab) ostida kórsatadigan narsa yóq"
                   }
                 ]
               ]
@@ -3755,7 +3775,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Faqat siz egasi bólgan yoki qatnaşayotgan işlarni kórsatadi. Kórişga ruxsatingiz bor boşqa işlar "
+                  "v": "Varaqlarida faqat siz egasi bólgan yoki qatnaşayotgan işlar turadi. Kórişga ruxsatingiz bor boşqa işlar "
                 },
                 {
                   "t": "strong",
@@ -3763,7 +3783,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida."
+                  "v": " sahifasida, ulardan ba’zilarining nomi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Across the company"
+                },
+                {
+                  "t": "text",
+                  "v": " ostida ham çiqişi mumkin."
                 }
               ],
               [
@@ -3803,13 +3831,29 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Taşkilotning egasi yoki administratori bólsangiz ham, boşqa birovning muammolarini kórsatmaydi."
+                  "v": "Muammolarning hammasini kórsatmaydi. "
+                },
+                {
+                  "t": "strong",
+                  "v": "Across the company"
+                },
+                {
+                  "t": "text",
+                  "v": " ostida kópi bilan uçta narsa nomi bilan kórsatiladi, qolganini "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open Company Pulse"
+                },
+                {
+                  "t": "text",
+                  "v": " (Kompaniya holati sahifasini oçiş) havolasi kórsatadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Óz-ózidan yangilanmaydi. Yangiliklarni kóriş uçun sahifani qayta yuklang. Ózgarişlarni faqat işning óz sahifasi jonli kórsatib boradi. "
+                  "v": "Hamma narsani kuzatib bormaydi. Ózingizga tegişli biror narsa ózgarsa, sahifa óz-ózidan yangilanadi. Siz qatnaşmayotgan işlardagi ózgarişlarni kóriş uçun uni qayta yuklang. "
                 },
                 {
                   "t": "link",
@@ -3945,23 +3989,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " показывает сначала то, что требует вашего участия, а затем то, чем вы заняты. Вверху написано "
+                "v": " открывается страницей с заголовком "
               },
               {
                 "t": "strong",
-                "v": "Hello"
+                "v": "My work"
               },
               {
                 "t": "text",
-                "v": " (здравствуйте) и ваше имя, а также "
+                "v": " (моя работа). На ней три вкладки: "
               },
               {
                 "t": "strong",
-                "v": "What needs you, and what is moving."
+                "v": "Assigned to you"
               },
               {
                 "t": "text",
-                "v": " (Что требует вашего участия и что движется.) Чтобы начать что-то новое, нажмите "
+                "v": " (назначено вам), "
+              },
+              {
+                "t": "strong",
+                "v": "Needs attention"
+              },
+              {
+                "t": "text",
+                "v": " (требует внимания) и "
+              },
+              {
+                "t": "strong",
+                "v": "Reviews"
+              },
+              {
+                "t": "text",
+                "v": " (проверки), и у каждой указано число. Внизу первой вкладки в разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Since you were last here"
+              },
+              {
+                "t": "text",
+                "v": " (с вашего последнего визита) показано, что нового. Чтобы начать что-то новое, нажмите "
               },
               {
                 "t": "strong",
@@ -3998,7 +4066,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ждут вашего согласования (Waiting for your approval)"
+                "v": "Проверки (Reviews)"
               }
             ]
           },
@@ -4007,15 +4075,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Все согласования, которые ждут вашего решения: название работы, слово "
+                "v": "В разделе "
               },
               {
                 "t": "strong",
-                "v": "Expires"
+                "v": "Your decisions"
               },
               {
                 "t": "text",
-                "v": " (истекает) и дата. Выберите нужное, чтобы принять решение. Этот раздел появляется, только когда что-то ждёт. См. "
+                "v": " (ваши решения) перечислены все согласования и любые другие решения, которых ждут от вас. У согласования показаны слова "
+              },
+              {
+                "t": "strong",
+                "v": "Decide by"
+              },
+              {
+                "t": "text",
+                "v": " (решить до) и дата. Выберите нужное, чтобы принять решение. Когда ничего не ждёт, на вкладке написано "
+              },
+              {
+                "t": "strong",
+                "v": "No reviews waiting"
+              },
+              {
+                "t": "text",
+                "v": " (нет ожидающих проверок). См. "
               },
               {
                 "t": "link",
@@ -4043,47 +4127,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Работы, за которые вы отвечаете или в которых участвуете, если они в статусе "
+                "v": "Сначала решения, которых ждут от вас, затем работы, за которые вы отвечаете или в которых участвуете, если они заблокированы, не удались или их срок прошёл. Работы сгруппированы по статусу, неудавшиеся находятся в группе "
               },
               {
                 "t": "strong",
-                "v": "Blocked"
+                "v": "Needs another look"
               },
               {
                 "t": "text",
-                "v": " (заблокирована) или "
-              },
-              {
-                "t": "strong",
-                "v": "Failed"
-              },
-              {
-                "t": "text",
-                "v": " (не удалась) либо их срок прошёл. В каждой строке указано "
-              },
-              {
-                "t": "strong",
-                "v": "You own this"
-              },
-              {
-                "t": "text",
-                "v": " (вы владелец) или "
-              },
-              {
-                "t": "strong",
-                "v": "You are on this"
-              },
-              {
-                "t": "text",
-                "v": " (вы участвуете), а если работа просрочена — "
-              },
-              {
-                "t": "strong",
-                "v": "Was due"
-              },
-              {
-                "t": "text",
-                "v": " (срок был) и дата. Работа со сроком на сегодня не считается просроченной, пока этот день не закончится по UTC."
+                "v": " (нужно посмотреть ещё раз). В каждой строке указан срок, если он есть. Работа со сроком на сегодня не считается просроченной, пока этот день не закончится по UTC."
               }
             ]
           },
@@ -4092,23 +4144,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Этот раздел появляется, только когда в нём что-то есть. Если в нём написано "
+                "v": "Эта вкладка есть всегда. Когда она пуста, на ней написано "
               },
               {
                 "t": "strong",
-                "v": "There is more than this"
+                "v": "Nothing needs your attention"
               },
               {
                 "t": "text",
-                "v": " (это ещё не всё), выберите "
+                "v": " (ничто не требует вашего внимания). Если написано "
               },
               {
                 "t": "strong",
-                "v": "See all your work"
+                "v": "More work is available."
               },
               {
                 "t": "text",
-                "v": " (показать всю вашу работу)."
+                "v": " (Есть и другие работы.), выберите "
+              },
+              {
+                "t": "strong",
+                "v": "Open all work"
+              },
+              {
+                "t": "text",
+                "v": " (открыть все работы)."
               }
             ]
           },
@@ -4118,7 +4178,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ваша работа (Your work)"
+                "v": "Назначено вам (Assigned to you)"
               }
             ]
           },
@@ -4127,23 +4187,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Остальные ваши открытые работы: сначала те, у которых срок ближе, в конце — работы без срока. В каждой строке указано "
+                "v": "Ваши открытые работы, в том числе те, что требуют внимания, сгруппированы по статусу. В каждой группе сначала идут работы, у которых срок ближе, а в конце — работы без срока. Выберите строку, чтобы увидеть краткий просмотр, а затем нажмите "
               },
               {
                 "t": "strong",
-                "v": "You own this"
+                "v": "Open work details"
               },
               {
                 "t": "text",
-                "v": " или "
-              },
-              {
-                "t": "strong",
-                "v": "You are on this"
-              },
-              {
-                "t": "text",
-                "v": ", срок, если он есть, и статус."
+                "v": " (открыть сведения о работе), чтобы открыть саму работу."
               }
             ]
           },
@@ -4190,17 +4242,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Everything you are on is listed above. (Всё, в чём вы участвуете, перечислено выше.)"
+                    "v": "Nothing needs your attention (Ничто не требует вашего внимания)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Всё находится в разделе "
-                  },
-                  {
-                    "t": "strong",
-                    "v": "Needs attention"
+                    "v": "От вас не ждут решений, и среди ваших работ нет просроченных, заблокированных или неудавшихся"
                   }
                 ]
               ],
@@ -4208,21 +4256,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "These are the most urgent. (Это самые срочные.)"
+                    "v": "More work is available. (Есть и другие работы.)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Есть и другие. Их покажет "
+                    "v": "Список неполный. Остальное покажет "
                   },
                   {
                     "t": "strong",
-                    "v": "See all work"
-                  },
-                  {
-                    "t": "text",
-                    "v": " (показать всю работу)"
+                    "v": "Open all work"
                   }
                 ]
               ],
@@ -4230,17 +4274,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "The most urgent are listed above, and there is more. (Самые срочные перечислены выше, и есть ещё.)"
+                    "v": "Nothing new since (Ничего нового с), затем дата и время"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "То же самое, когда всё показанное находится в разделе "
+                    "v": "С вашего последнего визита вам ничего не передали и ни один запущенный вами ассистент не закончил работу. Ни один из них не ждёт вас, и в разделе "
                   },
                   {
                     "t": "strong",
-                    "v": "Needs attention"
+                    "v": "Across the company"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (по всей компании) показать нечего"
                   }
                 ]
               ]
@@ -4262,11 +4310,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Здесь показаны только работы, за которые вы отвечаете или в которых участвуете. Другие работы, которые вам разрешено видеть, находятся в разделе "
+                  "v": "На вкладках показаны только работы, за которые вы отвечаете или в которых участвуете. Другие работы, которые вам разрешено видеть, находятся в разделе "
                 },
                 {
                   "t": "strong",
                   "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": ", а некоторые из них могут быть названы в разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Across the company"
                 },
                 {
                   "t": "text",
@@ -4314,13 +4370,29 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Здесь не показаны чужие проблемы, даже если вы владелец или администратор организации."
+                  "v": "Здесь показано не всё, что идёт не так. В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Across the company"
+                },
+                {
+                  "t": "text",
+                  "v": " названо не больше трёх таких случаев, а остальные покажет "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open Company Pulse"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть «Пульс компании»)."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Страница не обновляется сама. Чтобы увидеть новое, перезагрузите её. Изменения в реальном времени отслеживает только страница отдельной работы. См. "
+                  "v": "Страница отслеживает не всё. Она обновляется сама, когда меняется что-то ваше. Чтобы увидеть изменения в работах, в которых вы не участвуете, перезагрузите её. См. "
                 },
                 {
                   "t": "link",
@@ -4470,7 +4542,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Invitations"
+            "v": "Invite someone"
           },
           {
             "t": "text",
@@ -4502,15 +4574,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ", and go to "
+              "v": ", and press "
             },
             {
               "t": "strong",
-              "v": "Invitations"
+              "v": "Invite someone"
             },
             {
               "t": "text",
-              "v": "."
+              "v": " at the top."
             }
           ],
           [
@@ -4683,7 +4755,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ", and someone in the organization has to confirm you."
+            "v": ", and someone in the organization has to confirm you. Where email is set up, you can instead confirm your address from the email Ensemus sends you, then open the invitation again and press "
+          },
+          {
+            "t": "strong",
+            "v": "Accept invitation"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       },
@@ -5040,7 +5120,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "This invitation is not valid. Ask for a new one."
+                "v": "This invitation is not valid. It may have been used already, run out, or been sent to a different email address. Ask the person who invited you for a new one."
               }
             ],
             [
@@ -5164,11 +5244,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Invitations"
+                "v": "Invite someone"
               },
               {
                 "t": "text",
-                "v": " (takliflar) bólimini kórmaydi."
+                "v": " (kimnidir taklif qiliş) bólimini kórmaydi."
               }
             ]
           },
@@ -5192,15 +5272,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasini oçing va "
+                  "v": " sahifasini oçing va yuqoridagi "
                 },
                 {
                   "t": "strong",
-                  "v": "Invitations"
+                  "v": "Invite someone"
                 },
                 {
                   "t": "text",
-                  "v": " bólimiga óting."
+                  "v": " tugmasini bosing."
                 }
               ],
               [
@@ -5210,7 +5290,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (kimnidir taklif qiliş) ostida "
+                  "v": " ostida "
                 },
                 {
                   "t": "strong",
@@ -5353,7 +5433,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (tasdiq kutilmoqda) yozuvini kórasiz va taşkilotdagi kimdir sizni tasdiqlaşi kerak bóladi."
+                "v": " (tasdiq kutilmoqda) yozuvini kórasiz va taşkilotdagi kimdir sizni tasdiqlaşi kerak bóladi. Elektron poçta sozlangan bólsa, buning órniga Ensemus yuborgan xat orqali manzilingizni ózingiz tasdiqlaşingiz, keyin taklifni qayta oçib, "
+              },
+              {
+                "t": "strong",
+                "v": "Accept invitation"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosişingiz mumkin."
               }
             ]
           },
@@ -5722,7 +5810,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This invitation is not valid. Ask for a new one. (Bu taklif yaroqsiz. Yangisini sórang.)"
+                    "v": "This invitation is not valid. It may have been used already, run out, or been sent to a different email address. Ask the person who invited you for a new one. (Bu taklif yaroqsiz. U allaqaçon işlatilgan, muddati tugagan yoki boşqa elektron poçta manziliga yuborilgan bólişi mumkin. Sizni taklif qilgan odamdan yangisini sórang.)"
                   }
                 ],
                 [
@@ -5846,11 +5934,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Invitations"
+                "v": "Invite someone"
               },
               {
                 "t": "text",
-                "v": " (приглашения)."
+                "v": " (пригласить человека)."
               }
             ]
           },
@@ -5878,15 +5966,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " и перейдите к разделу "
+                  "v": " и нажмите "
                 },
                 {
                   "t": "strong",
-                  "v": "Invitations"
+                  "v": "Invite someone"
                 },
                 {
                   "t": "text",
-                  "v": "."
+                  "v": " вверху страницы."
                 }
               ],
               [
@@ -5900,7 +5988,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (пригласить человека) заполните поле "
+                  "v": " заполните поле "
                 },
                 {
                   "t": "strong",
@@ -6059,7 +6147,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (ожидает подтверждения), и кто-нибудь в организации должен вас подтвердить."
+                "v": " (ожидает подтверждения), и кто-нибудь в организации должен вас подтвердить. Если почта настроена, вместо этого можно подтвердить свой адрес по письму, которое пришлёт Ensemus, затем снова открыть приглашение и нажать "
+              },
+              {
+                "t": "strong",
+                "v": "Accept invitation"
+              },
+              {
+                "t": "text",
+                "v": "."
               }
             ]
           },
@@ -6428,7 +6524,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This invitation is not valid. Ask for a new one. (Это приглашение недействительно. Попросите новое.)"
+                    "v": "This invitation is not valid. It may have been used already, run out, or been sent to a different email address. Ask the person who invited you for a new one. (Это приглашение недействительно. Возможно, оно уже использовано, истекло или было отправлено на другой адрес электронной почты. Попросите новое у того, кто вас пригласил.)"
                   }
                 ],
                 [
@@ -6812,7 +6908,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Choose a new owner for restricted work nobody can reach"
+                "v": "Choose a new owner for restricted work they cannot see, when its owner was disabled"
               }
             ],
             [
@@ -6851,15 +6947,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Each member shows their name, "
-          },
-          {
-            "t": "strong",
-            "v": "Active"
-          },
-          {
-            "t": "text",
-            "v": " or "
+            "v": "Each member shows their name and their access, and "
           },
           {
             "t": "strong",
@@ -6867,23 +6955,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ", and their access. If you cannot manage them, you see their access as text. An admin looking at an owner sees "
+            "v": " if they have been disabled. If you cannot manage them, you see their access as text. An admin looking at an owner sees "
           },
           {
             "t": "strong",
-            "v": "and only an owner can change this"
+            "v": "Only an owner can change this"
           },
           {
             "t": "text",
-            "v": ". An organization with one owner shows "
+            "v": ". If there is only one owner, admins and the owner see "
           },
           {
             "t": "strong",
-            "v": "the only owner"
+            "v": "The only owner, so this stays as it is"
           },
           {
             "t": "text",
-            "v": ", and that owner cannot be changed or disabled until there is another."
+            "v": " instead, and that owner cannot be changed or disabled until there is another."
           }
         ]
       },
@@ -6902,7 +6990,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Select a person's name, here or wherever it appears as an owner. Their page shows their access, the teams you share with them, what they are responsible for, and what is waiting on them. It holds only work and clients you can see yourself."
+            "v": "Select a person's name, here or wherever it appears as an owner. Their page shows their access, their teams, what they are responsible for, and what is waiting on them. Members see only the teams they share with that person. It holds only work and clients you can see yourself."
           }
         ]
       },
@@ -7103,7 +7191,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "This work needs someone new to answer for it."
+            "v": "Each of these needs someone new to answer for it."
           }
         ]
       },
@@ -7202,15 +7290,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ", choose "
+              "v": ", choose a team under "
             },
             {
               "t": "strong",
-              "v": "Part of (optional)"
+              "v": "Inside another team (optional)"
             },
             {
               "t": "text",
-              "v": " if it sits inside another team, and press "
+              "v": " if it sits inside one, and press "
             },
             {
               "t": "strong",
@@ -7566,7 +7654,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Not found, or you do not have access."
+                "v": "We could not find that. It may have been removed, or it is not shared with you."
               }
             ],
             [
@@ -7618,7 +7706,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "A connected Google Workspace or Microsoft 365 directory can mirror groups as teams. Sync controls their membership; change the source group rather than editing its mirrored team. Nested membership is bounded and cycles are cut. Access changes take effect after a successful sync, and revoking the connection removes its mirrored teams. A provider test-tenant acceptance run is still required for the release candidate."
+            "v": "A connected Google Workspace or Microsoft 365 directory can mirror groups as teams. Sync controls their membership; change the source group rather than editing its mirrored team. People in groups inside a group are included, up to five levels down. Access changes take effect after a successful sync, and revoking the connection removes its mirrored teams."
           }
         ]
       }
@@ -7899,7 +7987,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Heç kim kira olmaydigan çeklangan işga yangi ega tanlaş"
+                    "v": "Ózi kóra olmaydigan çeklangan işga, uning egasi óçirib qóyilgan bólsa, yangi ega tanlaş"
                   }
                 ],
                 [
@@ -7938,15 +8026,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir a’zoning ismi, "
-              },
-              {
-                "t": "strong",
-                "v": "Active"
-              },
-              {
-                "t": "text",
-                "v": " (faol) yoki "
+                "v": "Har bir a’zoning ismi va kiriş huquqi kórsatiladi, óçirib qóyilgan bólsa, "
               },
               {
                 "t": "strong",
@@ -7954,23 +8034,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (óçirib qóyilgan) holati va kiriş huquqi kórsatiladi. Agar ularni boşqara olmasangiz, kiriş huquqini oddiy matn kórinişida kórasiz. Egaga qarayotgan administrator "
+                "v": " (óçirib qóyilgan) deb ham yoziladi. Agar ularni boşqara olmasangiz, kiriş huquqini oddiy matn kórinişida kórasiz. Egaga qarayotgan administrator "
               },
               {
                 "t": "strong",
-                "v": "and only an owner can change this"
+                "v": "Only an owner can change this"
               },
               {
                 "t": "text",
-                "v": " (va buni faqat ega ózgartira oladi) yozuvini kóradi. Bitta egasi bor taşkilotda "
+                "v": " (buni faqat ega ózgartira oladi) yozuvini kóradi. Ega bitta bólsa, administratorlar va eganing ózi buning órniga "
               },
               {
                 "t": "strong",
-                "v": "the only owner"
+                "v": "The only owner, so this stays as it is"
               },
               {
                 "t": "text",
-                "v": " (yagona ega) deb kórsatiladi va yana bir ega paydo bólmaguniça bu eganing huquqini ózgartirib ham, uni óçirib qóyib ham bólmaydi."
+                "v": " (yagona ega, şuning uçun bu óz holiça qoladi) yozuvini kóradi va yana bir ega paydo bólmaguniça bu eganing huquqini ózgartirib ham, uni óçirib qóyib ham bólmaydi."
               }
             ]
           },
@@ -7989,7 +8069,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kişining ismini şu yerda yoki u ega sifatida kóringan istalgan joyda tanlang. Uning sahifasida kiriş huquqi, siz bilan umumiy jamoalari, nimalar uçun mas’ul ekani va nimalar uni kutib turgani kórsatiladi. Unda faqat ózingiz kóra oladigan işlar va mijozlar bóladi."
+                "v": "Kişining ismini şu yerda yoki u ega sifatida kóringan istalgan joyda tanlang. Uning sahifasida kiriş huquqi, jamoalari, nimalar uçun mas’ul ekani va nimalar uni kutib turgani kórsatiladi. A’zolar faqat óşa kişi bilan umumiy jamoalarini kóradi. Unda faqat ózingiz kóra oladigan işlar va mijozlar bóladi."
               }
             ]
           },
@@ -8190,11 +8270,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "This work needs someone new to answer for it."
+                "v": "Each of these needs someone new to answer for it."
               },
               {
                 "t": "text",
-                "v": " (Bu iş uçun javob beradigan yangi odam kerak.) deb yozilgan."
+                "v": " (Bularning har biri uçun javob beradigan yangi odam kerak.) deb yozilgan."
               }
             ]
           },
@@ -8301,11 +8381,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Part of (optional)"
+                  "v": "Inside another team (optional)"
                 },
                 {
                   "t": "text",
-                  "v": " (nimaning qismi, ixtiyoriy) maydonida óşa jamoani tanlang va "
+                  "v": " (boşqa jamoa içida, ixtiyoriy) ostida óşa jamoani tanlang va "
                 },
                 {
                   "t": "strong",
@@ -8661,7 +8741,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Topilmadi yoki sizda kiriş huquqi yóq.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.)"
                   }
                 ],
                 [
@@ -8713,7 +8793,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ulangan Google Workspace yoki Microsoft 365 katalogi guruhlarni jamoalar kórinişida aks ettirişi mumkin. Ularning tarkibini sinxronlaş belgilaydi; aks ettirilgan jamoani tahrirlaş órniga manbadagi guruhni ózgartiring. Içma-iç a’zolik çegaralangan va halqalar uzib qóyiladi. Kiriş huquqidagi ózgarişlar sinxronlaş muvaffaqiyatli ótgandan keyin kuçga kiradi, ulanişni bekor qiliş esa u orqali aks ettirilgan jamoalarni olib taşlaydi. Reliz-nomzod uçun provayderning sinov muhitida qabul sinovini ótkaziş hali ham talab qilinadi."
+                "v": "Ulangan Google Workspace yoki Microsoft 365 katalogi guruhlarni jamoalar kórinişida aks ettirişi mumkin. Ularning tarkibini sinxronlaş belgilaydi; aks ettirilgan jamoani tahrirlaş órniga manbadagi guruhni ózgartiring. Guruh içidagi guruhlarda bólgan odamlar ham qóşiladi, kópi bilan beş poǵona pastgaça. Kiriş huquqidagi ózgarişlar sinxronlaş muvaffaqiyatli ótgandan keyin kuçga kiradi, ulanişni bekor qiliş esa u orqali aks ettirilgan jamoalarni olib taşlaydi."
               }
             ]
           }
@@ -8994,7 +9074,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Выбирать нового владельца для работы с ограниченным доступом, которую никто не может открыть"
+                    "v": "Выбирать нового владельца для работы с ограниченным доступом, которую сам выбирающий не видит, если её прежний владелец отключён"
                   }
                 ],
                 [
@@ -9033,15 +9113,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "У каждого участника показаны имя, состояние "
-              },
-              {
-                "t": "strong",
-                "v": "Active"
-              },
-              {
-                "t": "text",
-                "v": " (активен) или "
+                "v": "У каждого участника показаны имя и доступ, а если он отключён — ещё и "
               },
               {
                 "t": "strong",
@@ -9049,23 +9121,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (отключён) и доступ. Если вы не можете управлять участником, его доступ показан просто текстом. Администратор видит рядом с именем владельца "
+                "v": " (отключён). Если вы не можете управлять участником, его доступ показан просто текстом. Администратор видит рядом с именем владельца "
               },
               {
                 "t": "strong",
-                "v": "and only an owner can change this"
+                "v": "Only an owner can change this"
               },
               {
                 "t": "text",
-                "v": " (и изменить это может только владелец). Если владелец в организации один, показано "
+                "v": " (изменить это может только владелец). Если владелец всего один, администраторы и сам владелец видят вместо этого "
               },
               {
                 "t": "strong",
-                "v": "the only owner"
+                "v": "The only owner, so this stays as it is"
               },
               {
                 "t": "text",
-                "v": " (единственный владелец), и его нельзя изменить или отключить, пока не появится другой."
+                "v": " (единственный владелец, поэтому это остаётся как есть), и его нельзя изменить или отключить, пока не появится другой."
               }
             ]
           },
@@ -9084,7 +9156,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Выберите имя человека здесь или в любом месте, где он указан как владелец. На его странице показаны его доступ, общие с вами команды, за что он отвечает и что ждёт его действий. Там есть только те работы и клиенты, которые вы можете видеть сами."
+                "v": "Выберите имя человека здесь или в любом месте, где он указан как владелец. На его странице показаны его доступ, его команды, за что он отвечает и что ждёт его действий. Участники видят только те команды, в которых состоят вместе с этим человеком. Там есть только те работы и клиенты, которые вы можете видеть сами."
               }
             ]
           },
@@ -9285,11 +9357,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "This work needs someone new to answer for it."
+                "v": "Each of these needs someone new to answer for it."
               },
               {
                 "t": "text",
-                "v": " (Этой работе нужен новый ответственный.)"
+                "v": " (Каждой из этих работ нужен новый ответственный.)"
               }
             ]
           },
@@ -9388,15 +9460,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (название команды), выберите "
+                  "v": " (название команды), выберите команду в поле "
                 },
                 {
                   "t": "strong",
-                  "v": "Part of (optional)"
+                  "v": "Inside another team (optional)"
                 },
                 {
                   "t": "text",
-                  "v": " (в составе какой команды, необязательно), если она находится внутри другой команды, и нажмите "
+                  "v": " (внутри другой команды, необязательно), если новая команда находится внутри неё, и нажмите "
                 },
                 {
                   "t": "strong",
@@ -9752,7 +9824,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Не найдено, или у вас нет доступа.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Не удалось это найти. Возможно, это удалено или вам не открыт доступ.)"
                   }
                 ],
                 [
@@ -9804,7 +9876,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Подключённый каталог Google Workspace или Microsoft 365 может отображать свои группы как команды. Их составом управляет синхронизация: меняйте исходную группу, а не повторяющую её команду. Глубина вложенного членства ограничена, а циклы разрываются. Изменения доступа вступают в силу после успешной синхронизации, а при отзыве подключения созданные по нему команды удаляются. Для релиз-кандидата ещё требуется приёмочный прогон на тестовой организации у поставщика."
+                "v": "Подключённый каталог Google Workspace или Microsoft 365 может отображать свои группы как команды. Их составом управляет синхронизация: меняйте исходную группу, а не повторяющую её команду. Люди из групп внутри группы тоже учитываются, до пяти уровней вложенности. Изменения доступа вступают в силу после успешной синхронизации, а при отзыве подключения созданные по нему команды удаляются."
               }
             ]
           }
@@ -9907,7 +9979,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Objective"
+                "v": "Details"
               }
             ],
             [
@@ -9949,13 +10021,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Sensitivity"
+                "v": "Who can see this"
               }
             ],
             [
               {
                 "t": "text",
-                "v": "Who can see this work and its files. "
+                "v": "The sensitivity of this work and its files, explained below. "
               },
               {
                 "t": "strong",
@@ -9967,7 +10039,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "How will we know it is done?"
+                "v": "Done when"
               }
             ],
             [
@@ -9998,7 +10070,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Plan"
+                "v": "How it gets done"
               }
             ],
             [
@@ -10125,7 +10197,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " does not mean public outside your organization. Files have the same sensitivity as their work."
+            "v": " does not mean public outside your organization. Files have the same sensitivity as their work. Work in a project for a client is also hidden from anyone who cannot see that client."
           }
         ]
       },
@@ -10195,11 +10267,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " can only read it, and sees no "
+              "v": " can only read it and comment on it, and sees no "
             },
             {
               "t": "strong",
-              "v": "Actions"
+              "v": "Next step"
             },
             {
               "t": "text",
@@ -10330,7 +10402,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ", "
+                "v": ", or "
               },
               {
                 "t": "strong",
@@ -10338,7 +10410,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " if it has one, "
+                "v": " and "
+              },
+              {
+                "t": "strong",
+                "v": "Start by hand"
+              },
+              {
+                "t": "text",
+                "v": " if it has a plan, "
               },
               {
                 "t": "strong",
@@ -10549,7 +10629,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Every change appears under "
+            "v": "Every status change appears under "
           },
           {
             "t": "strong",
@@ -10596,7 +10676,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Objective"
+            "v": "Details"
           },
           {
             "t": "text",
@@ -10632,7 +10712,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Changing the title or objective means any review of it has to be asked for again. See "
+            "v": ". Changing the title or details means any review of it has to be asked for again. See "
           },
           {
             "t": "link",
@@ -10685,7 +10765,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Choose a person under "
+            "v": "Open "
+          },
+          {
+            "t": "strong",
+            "v": "Hand over to someone else"
+          },
+          {
+            "t": "text",
+            "v": ", choose a person under "
           },
           {
             "t": "strong",
@@ -10901,23 +10989,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Owner"
-          },
-          {
-            "t": "text",
-            "v": ", "
-          },
-          {
-            "t": "strong",
-            "v": "Evidence"
-          },
-          {
-            "t": "text",
-            "v": ", "
-          },
-          {
-            "t": "strong",
-            "v": "Due"
+            "v": "Done when"
           },
           {
             "t": "text",
@@ -10925,7 +10997,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Sensitivity"
+            "v": "Due"
+          },
+          {
+            "t": "text",
+            "v": ". The owner is under the title, with the sensitivity unless it is "
+          },
+          {
+            "t": "strong",
+            "v": "Internal"
           },
           {
             "t": "text",
@@ -10973,7 +11053,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It does not do the work, or decide it is done. People do."
+              "v": "It does not decide the work is done. A person does."
             }
           ],
           [
@@ -11006,7 +11086,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It will not send anything outside Ensemus from this page."
+              "v": "It will not send an email you propose on this page until someone else approves it."
             }
           ]
         ]
@@ -11068,7 +11148,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "That status change is not allowed from the current status."
+                "v": "That status change is not allowed from where this work is now. Reload to see its current status."
               }
             ],
             [
@@ -11088,7 +11168,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "That cannot be done while the work is in this status."
+                "v": "That cannot be done while the work has this status. Reload to see where it stands."
               }
             ],
             [
@@ -11128,7 +11208,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Not found, or you do not have access."
+                "v": "We could not find that. It may have been removed, or it is not shared with you."
               }
             ],
             [
@@ -11168,7 +11248,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Please give a reason."
+                "v": "Please give a reason, so others know why."
               }
             ],
             [
@@ -11216,7 +11296,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Someone already asked this plan to run. That request still stands."
+                "v": "Someone already asked for this plan to run. That request still stands, so there is nothing more to do."
               }
             ],
             [
@@ -11236,7 +11316,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You cannot approve your own request."
+                "v": "You cannot approve your own request. Someone else needs to decide it."
               }
             ],
             [
@@ -11410,11 +11490,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Objective"
+                    "v": "Details"
                   },
                   {
                     "t": "text",
-                    "v": " (maqsad)"
+                    "v": " (tafsilotlar)"
                   }
                 ],
                 [
@@ -11464,17 +11544,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Sensitivity"
+                    "v": "Who can see this"
                   },
                   {
                     "t": "text",
-                    "v": " (maxfiylik darajasi)"
+                    "v": " (buni kim kóra oladi)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Bu işni va uning fayllarini kim kóra oladi. "
+                    "v": "Bu iş va uning fayllarining maxfiylik darajasi, u quyida tuşuntirilgan. "
                   },
                   {
                     "t": "strong",
@@ -11486,11 +11566,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "How will we know it is done?"
+                    "v": "Done when"
                   },
                   {
                     "t": "text",
-                    "v": " (Iş bajarilganini qanday bilamiz?)"
+                    "v": " (qaçon bajarilgan hisoblanadi)"
                   }
                 ],
                 [
@@ -11525,11 +11605,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Plan"
+                    "v": "How it gets done"
                   },
                   {
                     "t": "text",
-                    "v": " (reja)"
+                    "v": " (qanday bajariladi)"
                   }
                 ],
                 [
@@ -11672,7 +11752,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " taşkilotingizdan taşqarida ham oçiq degani emas. Fayllarning maxfiylik darajasi óz işiniki bilan bir xil."
+                "v": " taşkilotingizdan taşqarida ham oçiq degani emas. Fayllarning maxfiylik darajasi óz işiniki bilan bir xil. Mijoz uçun yuritiladigan loyihadagi iş óşa mijozni kóra olmaydigan odamlardan ham yaşiriladi."
               }
             ]
           },
@@ -11742,15 +11822,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " faqat óqiy oladi va "
+                  "v": " uni faqat óqiy oladi va unga izoh yoza oladi, "
                 },
                 {
                   "t": "strong",
-                  "v": "Actions"
+                  "v": "Next step"
                 },
                 {
                   "t": "text",
-                  "v": " (amallar) bólimini kórmaydi."
+                  "v": " (keyingi qadam) bólimini esa kórmaydi."
                 }
               ]
             ]
@@ -11881,7 +11961,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " (boşlaş), rejasi bólsa "
+                    "v": " (boşlaş) yoki, rejasi bólsa, uning órniga "
                   },
                   {
                     "t": "strong",
@@ -11889,7 +11969,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " (rejani bajariş), "
+                    "v": " (rejani bajariş) va "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Start by hand"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (qólda boşlaş); "
                   },
                   {
                     "t": "strong",
@@ -12132,7 +12220,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir ózgariş "
+                "v": "Holatdagi har bir ózgariş "
               },
               {
                 "t": "strong",
@@ -12175,7 +12263,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Objective"
+                "v": "Details"
               },
               {
                 "t": "text",
@@ -12211,7 +12299,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida bólsa, uni tahrirlab bólmaydi. Nomi yoki maqsadi ózgartirilsa, işning har qanday kórib çiqilişini qaytadan sóraş kerak bóladi. "
+                "v": " holatida bólsa, uni tahrirlab bólmaydi. Nomi yoki tafsilotlari ózgartirilsa, işning har qanday kórib çiqilişini qaytadan sóraş kerak bóladi. "
               },
               {
                 "t": "link",
@@ -12262,6 +12350,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "b": "p",
             "inline": [
+              {
+                "t": "strong",
+                "v": "Hand over to someone else"
+              },
+              {
+                "t": "text",
+                "v": " (boşqa odamga topşiriş) bólimini oçing, "
+              },
               {
                 "t": "strong",
                 "v": "Hand over to"
@@ -12468,19 +12564,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Owner"
+                "v": "Done when"
               },
               {
                 "t": "text",
-                "v": " (ega), "
-              },
-              {
-                "t": "strong",
-                "v": "Evidence"
-              },
-              {
-                "t": "text",
-                "v": " (dalillar), "
+                "v": " va "
               },
               {
                 "t": "strong",
@@ -12488,15 +12576,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (muddat) va "
+                "v": " (muddat) ustunlari bilan. Ega işning nomi ostida turadi, maxfiylik darajasi ham şu yerda yoziladi, faqat "
               },
               {
                 "t": "strong",
-                "v": "Sensitivity"
+                "v": "Internal"
               },
               {
                 "t": "text",
-                "v": " ustunlari bilan. Róyxatni qisqartiriş uçun "
+                "v": " bólsa yozilmaydi. Róyxatni qisqartiriş uçun "
               },
               {
                 "t": "strong",
@@ -12540,7 +12628,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "U işni bajarmaydi va bajarilganini hal qilmaydi. Buni odamlar qiladi."
+                  "v": "Iş bajarilganini u hal qilmaydi. Buni odam hal qiladi."
                 }
               ],
               [
@@ -12573,7 +12661,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu sahifadan Ensemus’dan taşqariga heç narsa yubormaydi."
+                  "v": "Siz bu sahifada taklif qilgan elektron xatni boşqa kişi tasdiqlamaguniça yubormaydi."
                 }
               ]
             ]
@@ -12635,7 +12723,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That status change is not allowed from the current status. (Hozirgi holatdan bunday holatga ótişga ruxsat yóq.)"
+                    "v": "That status change is not allowed from where this work is now. Reload to see its current status. (Işning hozirgi holatidan bunday holatga ótişga ruxsat yóq. Joriy holatini kóriş uçun sahifani qayta yuklang.)"
                   }
                 ],
                 [
@@ -12655,7 +12743,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That cannot be done while the work is in this status. (Iş bu holatda ekan, buni qilib bólmaydi.)"
+                    "v": "That cannot be done while the work has this status. Reload to see where it stands. (Iş şu holatda turganda buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani qayta yuklang.)"
                   }
                 ],
                 [
@@ -12695,7 +12783,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Topilmadi yoki sizda kiriş huquqi yóq.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.)"
                   }
                 ],
                 [
@@ -12735,7 +12823,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Please give a reason. (Sababini kórsating.)"
+                    "v": "Please give a reason, so others know why. (Boşqalar sababini bilişi uçun sabab yozing.)"
                   }
                 ],
                 [
@@ -12783,7 +12871,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Someone already asked this plan to run. That request still stands. (Kimdir bu rejani bajarişni allaqaçon sóragan. Bu sórov hali ham kuçda.)"
+                    "v": "Someone already asked for this plan to run. That request still stands, so there is nothing more to do. (Kimdir bu rejani bajarişni allaqaçon sóragan. Bu sórov hali ham kuçda, şuning uçun boşqa heç narsa qiliş kerak emas.)"
                   }
                 ],
                 [
@@ -12803,7 +12891,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "You cannot approve your own request. (Óz sórovingizni tasdiqlay olmaysiz.)"
+                    "v": "You cannot approve your own request. Someone else needs to decide it. (Óz sórovingizni tasdiqlay olmaysiz. U bóyiça boşqa odam qaror qilişi kerak.)"
                   }
                 ],
                 [
@@ -12981,11 +13069,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Objective"
+                    "v": "Details"
                   },
                   {
                     "t": "text",
-                    "v": " (цель)"
+                    "v": " (подробности)"
                   }
                 ],
                 [
@@ -13035,17 +13123,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Sensitivity"
+                    "v": "Who can see this"
                   },
                   {
                     "t": "text",
-                    "v": " (уровень конфиденциальности)"
+                    "v": " (кому это видно)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Кто может видеть эту работу и её файлы. "
+                    "v": "Уровень конфиденциальности этой работы и её файлов, он объясняется ниже. "
                   },
                   {
                     "t": "strong",
@@ -13057,11 +13145,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "How will we know it is done?"
+                    "v": "Done when"
                   },
                   {
                     "t": "text",
-                    "v": " (Как мы узнаем, что всё готово?)"
+                    "v": " (готово, когда)"
                   }
                 ],
                 [
@@ -13092,11 +13180,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Plan"
+                    "v": "How it gets done"
                   },
                   {
                     "t": "text",
-                    "v": " (план)"
+                    "v": " (как это делается)"
                   }
                 ],
                 [
@@ -13239,7 +13327,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " не означает, что работа открыта за пределами вашей организации. У файлов тот же уровень конфиденциальности, что и у работы, к которой они относятся."
+                "v": " не означает, что работа открыта за пределами вашей организации. У файлов тот же уровень конфиденциальности, что и у работы, к которой они относятся. Если работа входит в проект для клиента, её не видят и те, кому не виден этот клиент."
               }
             ]
           },
@@ -13309,15 +13397,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ", могут только читать и не видят раздел "
+                  "v": ", могут только читать её и оставлять комментарии. Раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Actions"
+                  "v": "Next step"
                 },
                 {
                   "t": "text",
-                  "v": " (действия)."
+                  "v": " (следующий шаг) они не видят."
                 }
               ]
             ]
@@ -13452,7 +13540,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " (начать), "
+                    "v": " (начать), а если у работы есть план — "
                   },
                   {
                     "t": "strong",
@@ -13460,7 +13548,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " (запустить план), если он есть, "
+                    "v": " (запустить план) и "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Start by hand"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (начать вручную), "
                   },
                   {
                     "t": "strong",
@@ -13703,7 +13799,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Каждое изменение появляется в разделе "
+                "v": "Каждая смена статуса появляется в разделе "
               },
               {
                 "t": "strong",
@@ -13711,7 +13807,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (история): кто его сделал, когда и по какой причине, если она указана."
+                "v": " (история): кто его изменил, когда и по какой причине, если она указана."
               }
             ]
           },
@@ -13750,7 +13846,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Objective"
+                "v": "Details"
               },
               {
                 "t": "text",
@@ -13786,7 +13882,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Если изменить название или цель, проверку работы придётся запрашивать заново. См. "
+                "v": ". Если изменить название или подробности, проверку работы придётся запрашивать заново. См. "
               },
               {
                 "t": "link",
@@ -13839,7 +13935,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Выберите человека в поле "
+                "v": "Откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Hand over to someone else"
+              },
+              {
+                "t": "text",
+                "v": " (передать другому человеку), выберите человека в поле "
               },
               {
                 "t": "strong",
@@ -14059,19 +14163,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Owner"
+                "v": "Done when"
               },
               {
                 "t": "text",
-                "v": " (владелец), "
-              },
-              {
-                "t": "strong",
-                "v": "Evidence"
-              },
-              {
-                "t": "text",
-                "v": " (подтверждения), "
+                "v": " и "
               },
               {
                 "t": "strong",
@@ -14079,11 +14175,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (срок) и "
+                "v": " (срок). Под названием указан владелец, а также уровень конфиденциальности, если это не "
               },
               {
                 "t": "strong",
-                "v": "Sensitivity"
+                "v": "Internal"
               },
               {
                 "t": "text",
@@ -14131,7 +14227,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Система не выполняет работу и не решает, что работа завершена. Это делают люди."
+                  "v": "Система не решает, что работа завершена. Это делает человек."
                 }
               ],
               [
@@ -14164,7 +14260,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "С этой страницы ничего не отправляется за пределы Ensemus."
+                  "v": "Письмо, которое вы предлагаете отправить на этой странице, не отправляется, пока его не согласует кто-то другой."
                 }
               ]
             ]
@@ -14226,7 +14322,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That status change is not allowed from the current status. (Из текущего статуса такой переход не разрешён.)"
+                    "v": "That status change is not allowed from where this work is now. Reload to see its current status. (Из нынешнего состояния работы такой переход не разрешён. Обновите страницу, чтобы увидеть её текущий статус.)"
                   }
                 ],
                 [
@@ -14246,7 +14342,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That cannot be done while the work is in this status. (Это нельзя сделать, пока работа в этом статусе.)"
+                    "v": "That cannot be done while the work has this status. Reload to see where it stands. (Это нельзя сделать, пока работа в этом статусе. Обновите страницу, чтобы увидеть текущий статус.)"
                   }
                 ],
                 [
@@ -14286,7 +14382,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Не найдено, или у вас нет доступа.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Не удалось это найти. Возможно, это удалено или вам не открыт доступ.)"
                   }
                 ],
                 [
@@ -14326,7 +14422,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Please give a reason. (Укажите причину.)"
+                    "v": "Please give a reason, so others know why. (Укажите причину, чтобы другие её знали.)"
                   }
                 ],
                 [
@@ -14374,7 +14470,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Someone already asked this plan to run. That request still stands. (Кто-то уже запросил запуск этого плана. Этот запрос ещё в силе.)"
+                    "v": "Someone already asked for this plan to run. That request still stands, so there is nothing more to do. (Кто-то уже запросил запуск этого плана. Этот запрос ещё в силе, поэтому больше ничего делать не нужно.)"
                   }
                 ],
                 [
@@ -14394,7 +14490,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "You cannot approve your own request. (Нельзя согласовать собственный запрос.)"
+                    "v": "You cannot approve your own request. Someone else needs to decide it. (Нельзя согласовать собственный запрос. Решение должен принять кто-то другой.)"
                   }
                 ],
                 [
@@ -14608,7 +14704,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "By day, week or month, and whether it is every one or every second one"
+                "v": "By day, week or month, and a number: 1 is every one, 2 is every second one, and so on"
               }
             ]
           ],
@@ -14761,7 +14857,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Each one has its own page. It shows the next three dates, and what the latest dates came to, with a link to each piece of work."
+            "v": "To find it later, open "
+          },
+          {
+            "t": "strong",
+            "v": "Work"
+          },
+          {
+            "t": "text",
+            "v": ", press "
+          },
+          {
+            "t": "strong",
+            "v": "New work"
+          },
+          {
+            "t": "text",
+            "v": ", follow "
+          },
+          {
+            "t": "strong",
+            "v": "Set up repeating work"
+          },
+          {
+            "t": "text",
+            "v": ", then press "
+          },
+          {
+            "t": "strong",
+            "v": "Repeating work"
+          },
+          {
+            "t": "text",
+            "v": " at the top to see the list. Choose one there to open its own page. It shows the next three dates, and what the latest dates came to, with a link to each piece of work."
           }
         ]
       },
@@ -14870,7 +14998,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "It creates work for people. It cannot start a workflow or an assistant."
+            "v": "It creates work, and can start an assistant on it. It cannot start a workflow."
           }
         ]
       }
@@ -14997,7 +15125,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kun, hafta yoki oy bóyiça; har birida yoki bittasini oralatib, ya’ni har ikkinçisida"
+                    "v": "Kun, hafta yoki oy bóyiça, va son: 1 — har birida, 2 — har ikkinçisida va hokazo"
                   }
                 ]
               ],
@@ -15170,7 +15298,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har birining óz sahifasi bor. Unda keyingi uçta sana va oxirgi sanalar nima bilan tugagani kórsatiladi, har bir işga havola bilan."
+                "v": "Uni keyinroq topiş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Işlar"
+              },
+              {
+                "t": "text",
+                "v": " sahifasini oçing, "
+              },
+              {
+                "t": "strong",
+                "v": "New work"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing, "
+              },
+              {
+                "t": "strong",
+                "v": "Set up repeating work"
+              },
+              {
+                "t": "text",
+                "v": " havolasiga óting, keyin róyxatni kóriş uçun sahifa yuqorisidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Repeating work"
+              },
+              {
+                "t": "text",
+                "v": " (takrorlanuvçi işlar) havolasini bosing. Róyxatdan birini tanlasangiz, uning óz sahifasi oçiladi. Unda keyingi uçta sana, oxirgi sanalar nima bilan tugagani va har bir işga havola kórsatiladi."
               }
             ]
           },
@@ -15279,7 +15439,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "U odamlar uçun iş yaratadi. U iş jarayonini yoki yordamçini işga tuşira olmaydi."
+                "v": "U iş yaratadi va uni boşlaş uçun yordamçini işga tuşira oladi. U iş jarayonini işga tuşira olmaydi."
               }
             ]
           }
@@ -15410,7 +15570,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "По дням, неделям или месяцам, и каждый раз или через раз"
+                    "v": "По дням, неделям или месяцам, и число: 1 — каждый раз, 2 — через раз и так далее"
                   }
                 ]
               ],
@@ -15583,7 +15743,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "У каждой повторяющейся работы есть своя страница. На ней показаны три следующие даты и то, чем закончились последние, со ссылкой на каждую созданную работу."
+                "v": "Чтобы найти повторяющуюся работу позже, откройте раздел "
+              },
+              {
+                "t": "strong",
+                "v": "Работа"
+              },
+              {
+                "t": "text",
+                "v": ", нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "New work"
+              },
+              {
+                "t": "text",
+                "v": ", перейдите по ссылке "
+              },
+              {
+                "t": "strong",
+                "v": "Set up repeating work"
+              },
+              {
+                "t": "text",
+                "v": ", затем нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Repeating work"
+              },
+              {
+                "t": "text",
+                "v": " (повторяющаяся работа) вверху страницы, чтобы увидеть список. Выберите в нём нужную повторяющуюся работу, и откроется её страница. На ней показаны три следующие даты и то, чем закончились последние, со ссылкой на каждую созданную работу."
               }
             ]
           },
@@ -15692,7 +15884,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Она создаёт работу для людей. Запустить процесс или ассистента она не может."
+                "v": "Она создаёт работу и может поручить ассистенту начать её. Запустить процесс она не может."
               }
             ]
           }
@@ -15925,7 +16117,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "You can change up to 50 at a time. A status is still changed one piece at a time, on the work's own page, because finishing work needs its evidence."
+            "v": "You can change up to 50 at a time. A status is still changed one piece at a time, on the work's own page or in the "
+          },
+          {
+            "t": "strong",
+            "v": "Board"
+          },
+          {
+            "t": "text",
+            "v": " view, because finishing work needs its evidence."
           }
         ]
       }
@@ -16132,7 +16332,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bir safarda kópi bilan 50 ta işni ózgartira olasiz. Holat avvalgidek bittalab, işning óz sahifasida ózgartiriladi, çunki işni tugatiş uçun uning dalillari kerak."
+                "v": "Bir safarda kópi bilan 50 ta işni ózgartira olasiz. Holat avvalgidek bittalab, işning óz sahifasida yoki "
+              },
+              {
+                "t": "strong",
+                "v": "Board"
+              },
+              {
+                "t": "text",
+                "v": " (doska) kórinişida ózgartiriladi, çunki işni tugatiş uçun uning dalillari kerak."
               }
             ]
           }
@@ -16355,7 +16563,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "За один раз можно изменить до 50 работ. Статус по-прежнему меняется по одной работе, на её собственной странице, потому что для завершения работы нужны подтверждения."
+                "v": "За один раз можно изменить до 50 работ. Статус по-прежнему меняется по одной работе, на её собственной странице или в виде "
+              },
+              {
+                "t": "strong",
+                "v": "Board"
+              },
+              {
+                "t": "text",
+                "v": " (доска), потому что для завершения работы нужны подтверждения."
               }
             ]
           }
@@ -16416,7 +16632,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Get started"
+              "v": "Administration"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "Company setup"
             },
             {
               "t": "text",
@@ -16521,7 +16745,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "If the usual rules refuse a change (for example, someone else now owns a piece of work and only they may cancel it), that item is left as it was and the page says how many. Sort those out, then remove the example again."
+            "v": "If the usual rules refuse a change (for example, work that is "
+          },
+          {
+            "t": "strong",
+            "v": "Checking"
+          },
+          {
+            "t": "text",
+            "v": " or "
+          },
+          {
+            "t": "strong",
+            "v": "Failed"
+          },
+          {
+            "t": "text",
+            "v": " cannot be stopped directly), that item is left as it was and the page says how many. Sort those out, then remove the example again."
           }
         ]
       }
@@ -16568,11 +16808,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Get started"
+                  "v": "Boşqaruv"
                 },
                 {
                   "t": "text",
-                  "v": " (boşlaş) sahifasini oçing. Pastda "
+                  "v": " bólimini, keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Company setup"
+                },
+                {
+                  "t": "text",
+                  "v": " (kompaniyani sozlaş) sahifasini oçing. Pastda "
                 },
                 {
                   "t": "strong",
@@ -16669,7 +16917,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Odatdagi qoidalar biror ózgarişni rad etsa (masalan, işning egasi endi boşqa kişi bólsa va uni faqat óşa kişi bekor qila olsa), bu narsa qanday bólsa, şundayligiça qoldiriladi va sahifa bundaylar neçta ekanini aytadi. Ularni hal qiling, keyin namunani yana olib taşlang."
+                "v": "Odatdagi qoidalar biror ózgarişni rad etsa (masalan, "
+              },
+              {
+                "t": "strong",
+                "v": "Checking"
+              },
+              {
+                "t": "text",
+                "v": " (tekşirilmoqda) yoki "
+              },
+              {
+                "t": "strong",
+                "v": "Failed"
+              },
+              {
+                "t": "text",
+                "v": " (bajarilmadi) holatidagi işni tóǵridan-tóǵri tóxtatib bólmaydi), bu narsa qanday bólsa, şundayligiça qoldiriladi va sahifa bundaylar neçta ekanini aytadi. Ularni hal qiling, keyin namunani yana olib taşlang."
               }
             ]
           }
@@ -16720,11 +16984,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Get started"
+                  "v": "Администрирование"
                 },
                 {
                   "t": "text",
-                  "v": " (начало работы). Внизу выберите "
+                  "v": ", затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Company setup"
+                },
+                {
+                  "t": "text",
+                  "v": " (настройка компании). Внизу выберите "
                 },
                 {
                   "t": "strong",
@@ -16825,7 +17097,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Если обычные правила не разрешают изменение (например, работа теперь принадлежит другому человеку и отменить её может только он), этот элемент остаётся как был, а страница сообщает, сколько таких осталось. Разберитесь с ними, затем уберите пример ещё раз."
+                "v": "Если обычные правила не разрешают изменение (например, работу в статусе "
+              },
+              {
+                "t": "strong",
+                "v": "Checking"
+              },
+              {
+                "t": "text",
+                "v": " (проверяется) или "
+              },
+              {
+                "t": "strong",
+                "v": "Failed"
+              },
+              {
+                "t": "text",
+                "v": " (не удалась) нельзя остановить напрямую), этот элемент остаётся как был, а страница сообщает, сколько таких осталось. Разберитесь с ними, затем уберите пример ещё раз."
               }
             ]
           }
@@ -16866,7 +17154,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Dependencies"
+            "v": "Waits for"
           },
           {
             "t": "text",
@@ -16880,7 +17168,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Has to finish first"
+              "v": "Waits for"
             },
             {
               "t": "text",
@@ -16925,7 +17213,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Dependencies"
+              "v": "Waits for"
             },
             {
               "t": "text",
@@ -16933,7 +17221,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Add"
+              "v": "Add work it waits for"
             },
             {
               "t": "text",
@@ -17172,7 +17460,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Has to finish first"
+              "v": "Waits for"
             },
             {
               "t": "text",
@@ -17264,7 +17552,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Dependencies can only be added before work is ready, or while it is blocked."
+              "v": "What it waits for can only change before it is ready, or while it is blocked."
             }
           ],
           [
@@ -17312,7 +17600,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "That dependency would create a loop."
+                "v": "That would make these pieces of work wait for each other forever, so it was not added."
               }
             ],
             [
@@ -17332,7 +17620,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "This work is waiting on prerequisites that are not done."
+                "v": "This work waits for other work that is not done yet. Finish that first, then try again."
               }
             ],
             [
@@ -17360,7 +17648,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "That cannot be done while the work is in this status."
+                "v": "That cannot be done while the work has this status. Reload to see where it stands."
               }
             ],
             [
@@ -17408,7 +17696,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Not found, or you do not have access."
+                "v": "We could not find that. It may have been removed, or it is not shared with you."
               }
             ],
             [
@@ -17472,11 +17760,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Dependencies"
+                "v": "Waits for"
               },
               {
                 "t": "text",
-                "v": " (boǵliqliklar) bólimida turadi."
+                "v": " (nimani kutmoqda) bólimida turadi."
               }
             ]
           },
@@ -17486,11 +17774,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Has to finish first"
+                  "v": "Waits for"
                 },
                 {
                   "t": "text",
-                  "v": " (avval tugaşi kerak) bu iş nimani kutayotganini kórsatadi."
+                  "v": " bu iş nimani kutayotganini kórsatadi."
                 }
               ],
               [
@@ -17527,7 +17815,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Dependencies"
+                  "v": "Waits for"
                 },
                 {
                   "t": "text",
@@ -17535,11 +17823,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Add"
+                  "v": "Add work it waits for"
                 },
                 {
                   "t": "text",
-                  "v": " (qóşiş) ostidan işni tanlang."
+                  "v": " (bu iş kutadigan işni qóşiş) ostidan işni tanlang."
                 }
               ],
               [
@@ -17770,7 +18058,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Has to finish first"
+                  "v": "Waits for"
                 },
                 {
                   "t": "text",
@@ -17870,11 +18158,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Dependencies can only be added before work is ready, or while it is blocked."
+                  "v": "What it waits for can only change before it is ready, or while it is blocked."
                 },
                 {
                   "t": "text",
-                  "v": " (Boǵliqliklarni faqat iş tayyor bólişidan oldin yoki u tósilgan paytda qóşiş mumkin.) degan xabarni kórasiz."
+                  "v": " (Iş nimani kutişini faqat u tayyor bólişidan oldin yoki tósilgan paytda ózgartiriş mumkin.) degan xabarni kórasiz."
                 }
               ],
               [
@@ -17922,7 +18210,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That dependency would create a loop. (Bu boǵliqlik yopiq halqa hosil qiladi.)"
+                    "v": "That would make these pieces of work wait for each other forever, so it was not added. (Bunda bu işlar bir-birini abadiy kutib qolardi, şuning uçun u qóşilmadi.)"
                   }
                 ],
                 [
@@ -17942,7 +18230,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This work is waiting on prerequisites that are not done. (Bu iş hali bajarilmagan işlarni kutmoqda.)"
+                    "v": "This work waits for other work that is not done yet. Finish that first, then try again. (Bu iş hali bajarilmagan boşqa işni kutmoqda. Avval óşani tugating, keyin yana urinib kóring.)"
                   }
                 ],
                 [
@@ -17970,7 +18258,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That cannot be done while the work is in this status. (Iş bu holatda ekan, buni qilib bólmaydi.)"
+                    "v": "That cannot be done while the work has this status. Reload to see where it stands. (Iş şu holatda turganda buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani qayta yuklang.)"
                   }
                 ],
                 [
@@ -18018,7 +18306,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Topilmadi yoki sizda kiriş huquqi yóq.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.)"
                   }
                 ],
                 [
@@ -18082,11 +18370,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Dependencies"
+                "v": "Waits for"
               },
               {
                 "t": "text",
-                "v": " (зависимости)."
+                "v": " (ждёт)."
               }
             ]
           },
@@ -18096,11 +18384,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Has to finish first"
+                  "v": "Waits for"
                 },
                 {
                   "t": "text",
-                  "v": " (должно завершиться раньше) — список того, чего ждёт эта работа."
+                  "v": " — список того, чего ждёт эта работа."
                 }
               ],
               [
@@ -18141,7 +18429,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Dependencies"
+                  "v": "Waits for"
                 },
                 {
                   "t": "text",
@@ -18149,11 +18437,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Add"
+                  "v": "Add work it waits for"
                 },
                 {
                   "t": "text",
-                  "v": " (добавить)."
+                  "v": " (добавить работу, которую она ждёт)."
                 }
               ],
               [
@@ -18384,7 +18672,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Has to finish first"
+                  "v": "Waits for"
                 },
                 {
                   "t": "text",
@@ -18476,11 +18764,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Dependencies can only be added before work is ready, or while it is blocked."
+                  "v": "What it waits for can only change before it is ready, or while it is blocked."
                 },
                 {
                   "t": "text",
-                  "v": " (Зависимости можно добавлять, только пока работа не готова к началу или пока она заблокирована.)"
+                  "v": " (То, чего ждёт работа, можно менять, только пока она не готова к началу или пока она заблокирована.)"
                 }
               ],
               [
@@ -18528,7 +18816,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That dependency would create a loop. (Такая зависимость создаст замкнутый круг.)"
+                    "v": "That would make these pieces of work wait for each other forever, so it was not added. (Тогда эти работы вечно ждали бы друг друга, поэтому зависимость не добавлена.)"
                   }
                 ],
                 [
@@ -18548,7 +18836,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This work is waiting on prerequisites that are not done. (Эта работа ждёт предшествующие работы, которые ещё не завершены.)"
+                    "v": "This work waits for other work that is not done yet. Finish that first, then try again. (Эта работа ждёт другую работу, которая ещё не завершена. Сначала завершите её, затем попробуйте ещё раз.)"
                   }
                 ],
                 [
@@ -18576,7 +18864,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That cannot be done while the work is in this status. (Это нельзя сделать, пока работа в этом статусе.)"
+                    "v": "That cannot be done while the work has this status. Reload to see where it stands. (Это нельзя сделать, пока работа в этом статусе. Обновите страницу, чтобы увидеть текущий статус.)"
                   }
                 ],
                 [
@@ -18624,7 +18912,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Не найдено, или у вас нет доступа.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Не удалось это найти. Возможно, это удалено или вам не открыт доступ.)"
                   }
                 ],
                 [
@@ -18698,7 +18986,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "How will we know it is done?"
+            "v": "Done when"
           },
           {
             "t": "text",
@@ -18743,7 +19031,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "A file a person attached. The checklist a plan adds does not count"
+                "v": "A file a person attached, or a client onboarding brief an assistant wrote once a person has accepted it. The checklist a plan adds does not count"
               }
             ]
           ],
@@ -18810,7 +19098,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Verification"
+            "v": "Checks and reviews"
           },
           {
             "t": "text",
@@ -18859,7 +19147,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Evidence"
+            "v": "Done when"
           },
           {
             "t": "text",
@@ -18867,7 +19155,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "None asked for"
+            "v": "Owner confirms"
           },
           {
             "t": "text",
@@ -19039,7 +19327,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Your confirmation as accountable owner is the only check on this work, and its history will say so."
+            "v": "Your word as owner is the only check on this work, and its history will say so."
           },
           {
             "t": "text",
@@ -19055,7 +19343,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "as accountable owner. No evidence was requested."
+            "v": "as owner. No file or review was asked for."
           }
         ]
       },
@@ -19079,7 +19367,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " work: say why under "
+              "v": " work: open "
+            },
+            {
+              "t": "strong",
+              "v": "Reopen this work"
+            },
+            {
+              "t": "text",
+              "v": ", say why under "
             },
             {
               "t": "strong",
@@ -19177,7 +19473,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It does not offer an outside system's confirmation as evidence when you create work."
+              "v": "It does not offer "
+            },
+            {
+              "t": "strong",
+              "v": "The outside system confirms it happened"
+            },
+            {
+              "t": "text",
+              "v": " when you create work, unless your organization has an active "
+            },
+            {
+              "t": "strong",
+              "v": "Email through your mail server"
+            },
+            {
+              "t": "text",
+              "v": " connection."
             }
           ]
         ]
@@ -19219,7 +19531,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "The evidence this work requires has not been provided yet."
+                "v": "This work cannot be marked done yet. Add what “Done when” asks for, then try again."
               }
             ],
             [
@@ -19229,7 +19541,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Verification"
+                "v": "Checks and reviews"
               },
               {
                 "t": "text",
@@ -19255,7 +19567,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "This work asks for no evidence, so only its accountable owner can confirm it is done."
+                "v": "This work is set to “Owner confirms”, so only its owner can say it is done."
               }
             ],
             [
@@ -19275,7 +19587,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "That status change is not allowed from the current status."
+                "v": "That status change is not allowed from where this work is now. Reload to see its current status."
               }
             ],
             [
@@ -19315,7 +19627,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Please give a reason."
+                "v": "Please give a reason, so others know why."
               }
             ],
             [
@@ -19375,7 +19687,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "That cannot be done while the work is in this status."
+                "v": "That cannot be done while the work has this status. Reload to see where it stands."
               }
             ],
             [
@@ -19467,11 +19779,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "How will we know it is done?"
+                "v": "Done when"
               },
               {
                 "t": "text",
-                "v": " (Iş bajarilganini qanday bilamiz?) ostida ózingiz belgilaysiz va keyin uni ózgartirib bólmaydi."
+                "v": " (qaçon bajarilgan hisoblanadi) ostida ózingiz belgilaysiz va keyin uni ózgartirib bólmaydi."
               }
             ]
           },
@@ -19516,7 +19828,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Odam biriktirgan fayl. Reja qóşadigan tekşiruv róyxati hisobga olinmaydi"
+                    "v": "Odam biriktirgan fayl yoki yordamçi yangi mijozni ulaş uçun yozgan va odam qabul qilgan qisqaça hujjat. Reja qóşadigan tekşiruv róyxati hisobga olinmaydi"
                   }
                 ]
               ],
@@ -19591,11 +19903,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Verification"
+                "v": "Checks and reviews"
               },
               {
                 "t": "text",
-                "v": " (tekşiruv) bólimida sóralgan narsalar kórsatiladi, har biri "
+                "v": " (tekşiruvlar va kórib çiqişlar) bólimida sóralgan narsalar kórsatiladi, har biri "
               },
               {
                 "t": "strong",
@@ -19636,19 +19948,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Evidence"
+                "v": "Done when"
               },
               {
                 "t": "text",
-                "v": " (dalillar) ustunida "
+                "v": " ustunida "
               },
               {
                 "t": "strong",
-                "v": "None asked for"
+                "v": "Owner confirms"
               },
               {
                 "t": "text",
-                "v": " (sóralmagan), "
+                "v": " (ega tasdiqlaydi), "
               },
               {
                 "t": "strong",
@@ -19664,7 +19976,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (bajarilgan paytda talab qondirilgan) yoki yana neçta dalil kerakligi yoziladi, masalan "
+                "v": " (bajarilgan paytda talab qondirilgan) yoki yana neçtasi kerakligi yoziladi, masalan "
               },
               {
                 "t": "strong",
@@ -19812,11 +20124,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Your confirmation as accountable owner is the only check on this work, and its history will say so."
+                "v": "Your word as owner is the only check on this work, and its history will say so."
               },
               {
                 "t": "text",
-                "v": " (Mas’ul ega sifatidagi tasdiǵingiz bu iş uçun yagona tekşiruvdir va iş tarixida şunday deb yoziladi.) degan matnni kóradi. Keyin tarixda "
+                "v": " (Bu iş uçun yagona tekşiruv ega sifatida aytgan sózingizdir va iş tarixida şunday deb yoziladi.) degan matnni kóradi. Keyin tarixda "
               },
               {
                 "t": "strong",
@@ -19828,11 +20140,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "as accountable owner. No evidence was requested."
+                "v": "as owner. No file or review was asked for."
               },
               {
                 "t": "text",
-                "v": " (mas’ul ega sifatida. Dalil sóralmagan.) deb yoziladi."
+                "v": " (ega sifatida. Fayl ham, kórib çiqiş ham sóralmagan.) deb yoziladi."
               }
             ]
           },
@@ -19857,6 +20169,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 {
                   "t": "text",
                   "v": " holatidagi iş: "
+                },
+                {
+                  "t": "strong",
+                  "v": "Reopen this work"
+                },
+                {
+                  "t": "text",
+                  "v": " (bu işni qayta oçiş) bólimini oçing, "
                 },
                 {
                   "t": "strong",
@@ -19954,7 +20274,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Iş yaratayotganingizda taşqi tizimning tasdiǵini dalil sifatida taklif qilmaydi."
+                  "v": "Taşkilotingizda faol "
+                },
+                {
+                  "t": "strong",
+                  "v": "Email through your mail server"
+                },
+                {
+                  "t": "text",
+                  "v": " (poçta serveringiz orqali elektron xat) ulanişi bólmasa, iş yaratayotganingizda "
+                },
+                {
+                  "t": "strong",
+                  "v": "The outside system confirms it happened"
+                },
+                {
+                  "t": "text",
+                  "v": " (taşqi tizim bu bólganini tasdiqlaydi) bandini taklif qilmaydi."
                 }
               ]
             ]
@@ -19996,13 +20332,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "The evidence this work requires has not been provided yet. (Bu iş talab qiladigan dalil hali taqdim etilmagan.)"
+                    "v": "This work cannot be marked done yet. Add what “Done when” asks for, then try again. (Bu işni hali bajarilgan deb belgilab bólmaydi. “Done when” bólimida sóralgan narsani qóşing, keyin yana urinib kóring.)"
                   }
                 ],
                 [
                   {
                     "t": "strong",
-                    "v": "Verification"
+                    "v": "Checks and reviews"
                   },
                   {
                     "t": "text",
@@ -20028,7 +20364,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This work asks for no evidence, so only its accountable owner can confirm it is done. (Bu iş dalil talab qilmaydi, şuning uçun bajarilganini faqat mas’ul egasi tasdiqlay oladi.)"
+                    "v": "This work is set to “Owner confirms”, so only its owner can say it is done. (Bu işda “Owner confirms” tanlangan, şuning uçun uning bajarilganini faqat egasi ayta oladi.)"
                   }
                 ],
                 [
@@ -20048,7 +20384,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That status change is not allowed from the current status. (Hozirgi holatdan bunday holatga ótişga ruxsat yóq.)"
+                    "v": "That status change is not allowed from where this work is now. Reload to see its current status. (Işning hozirgi holatidan bunday holatga ótişga ruxsat yóq. Joriy holatini kóriş uçun sahifani qayta yuklang.)"
                   }
                 ],
                 [
@@ -20092,7 +20428,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Please give a reason. (Sababini kórsating.)"
+                    "v": "Please give a reason, so others know why. (Boşqalar sababini bilişi uçun sabab yozing.)"
                   }
                 ],
                 [
@@ -20152,7 +20488,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That cannot be done while the work is in this status. (Iş bu holatda ekan, buni qilib bólmaydi.)"
+                    "v": "That cannot be done while the work has this status. Reload to see where it stands. (Iş şu holatda turganda buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani qayta yuklang.)"
                   }
                 ],
                 [
@@ -20244,11 +20580,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "How will we know it is done?"
+                "v": "Done when"
               },
               {
                 "t": "text",
-                "v": " (Как мы узнаем, что всё готово?), и потом изменить это нельзя."
+                "v": " (готово, когда), и потом изменить это нельзя."
               }
             ]
           },
@@ -20293,7 +20629,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Файл, который приложил человек. Контрольный список, который добавляет план, не засчитывается"
+                    "v": "Файл, который приложил человек, или составленное ассистентом краткое описание для подключения клиента, но только после того, как его примет человек. Контрольный список, который добавляет план, не засчитывается"
                   }
                 ]
               ],
@@ -20364,11 +20700,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Verification"
+                "v": "Checks and reviews"
               },
               {
                 "t": "text",
-                "v": " (проверка выполнения) перечислено всё, что было запрошено, с пометкой "
+                "v": " (подтверждения и проверки) перечислено всё, что было запрошено, с пометкой "
               },
               {
                 "t": "strong",
@@ -20413,19 +20749,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Evidence"
+                "v": "Done when"
               },
               {
                 "t": "text",
-                "v": " (подтверждения) написано "
+                "v": " написано "
               },
               {
                 "t": "strong",
-                "v": "None asked for"
+                "v": "Owner confirms"
               },
               {
                 "t": "text",
-                "v": " (не запрошены), "
+                "v": " (подтверждает владелец), "
               },
               {
                 "t": "strong",
@@ -20597,11 +20933,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Your confirmation as accountable owner is the only check on this work, and its history will say so."
+                "v": "Your word as owner is the only check on this work, and its history will say so."
               },
               {
                 "t": "text",
-                "v": " (Ваше подтверждение как ответственного владельца — единственная проверка этой работы, и в её истории это будет указано.) После этого в истории написано "
+                "v": " (Ваше слово как владельца — единственная проверка этой работы, и в её истории это будет указано.) После этого в истории написано "
               },
               {
                 "t": "strong",
@@ -20613,11 +20949,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "as accountable owner. No evidence was requested."
+                "v": "as owner. No file or review was asked for."
               },
               {
                 "t": "text",
-                "v": " (как ответственный владелец. Подтверждения не запрашивались.)"
+                "v": " (как владелец. Ни файл, ни проверка не запрашивались.)"
               }
             ]
           },
@@ -20645,7 +20981,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": укажите причину в поле "
+                  "v": ": откройте "
+                },
+                {
+                  "t": "strong",
+                  "v": "Reopen this work"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть эту работу заново), укажите причину в поле "
                 },
                 {
                   "t": "strong",
@@ -20747,7 +21091,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "При создании работы система не предлагает в качестве подтверждения ответ внешней системы."
+                  "v": "При создании работы система не предлагает вариант "
+                },
+                {
+                  "t": "strong",
+                  "v": "The outside system confirms it happened"
+                },
+                {
+                  "t": "text",
+                  "v": " (внешняя система подтверждает, что это произошло), если у вашей организации нет активного подключения "
+                },
+                {
+                  "t": "strong",
+                  "v": "Email through your mail server"
+                },
+                {
+                  "t": "text",
+                  "v": " (почта через ваш почтовый сервер)."
                 }
               ]
             ]
@@ -20789,7 +21149,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "The evidence this work requires has not been provided yet. (Подтверждения, которые требуются для этой работы, ещё не предоставлены.)"
+                    "v": "This work cannot be marked done yet. Add what “Done when” asks for, then try again. (Эту работу пока нельзя отметить выполненной. Добавьте то, что указано в “Done when”, и попробуйте ещё раз.)"
                   }
                 ],
                 [
@@ -20799,7 +21159,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Verification"
+                    "v": "Checks and reviews"
                   },
                   {
                     "t": "text",
@@ -20825,7 +21185,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This work asks for no evidence, so only its accountable owner can confirm it is done. (Для этой работы подтверждения не запрошены, поэтому подтвердить её готовность может только ответственный владелец.)"
+                    "v": "This work is set to “Owner confirms”, so only its owner can say it is done. (Для этой работы выбрано “Owner confirms”, поэтому сказать, что она готова, может только её владелец.)"
                   }
                 ],
                 [
@@ -20845,7 +21205,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That status change is not allowed from the current status. (Из текущего статуса такой переход не разрешён.)"
+                    "v": "That status change is not allowed from where this work is now. Reload to see its current status. (Из нынешнего состояния работы такой переход не разрешён. Обновите страницу, чтобы увидеть её текущий статус.)"
                   }
                 ],
                 [
@@ -20881,7 +21241,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Please give a reason. (Укажите причину.)"
+                    "v": "Please give a reason, so others know why. (Укажите причину, чтобы другие её знали.)"
                   }
                 ],
                 [
@@ -20941,7 +21301,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That cannot be done while the work is in this status. (Это нельзя сделать, пока работа в этом статусе.)"
+                    "v": "That cannot be done while the work has this status. Reload to see where it stands. (Это нельзя сделать, пока работа в этом статусе. Обновите страницу, чтобы увидеть текущий статус.)"
                   }
                 ],
                 [
@@ -21063,7 +21423,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Verification"
+              "v": "Checks and reviews"
             },
             {
               "t": "text",
@@ -21308,23 +21668,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". It lists "
+            "v": ". "
           },
           {
             "t": "strong",
-            "v": "Decisions waiting for you, soonest first"
+            "v": "Waiting for you"
           },
           {
             "t": "text",
-            "v": ", each with the time it is good "
+            "v": " lists the decisions you need to make. Those with a deadline come first, and say when to "
           },
           {
             "t": "strong",
-            "v": "Until"
+            "v": "Decide by"
           },
           {
             "t": "text",
-            "v": ". Select one, and you see "
+            "v": ". Select a review, and you see "
           },
           {
             "t": "strong",
@@ -21351,7 +21711,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Action"
+              "v": "Asked for"
             },
             {
               "t": "text",
@@ -21369,7 +21729,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Destination"
+              "v": "Applies to"
             },
             {
               "t": "text",
@@ -21379,7 +21739,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Risk"
+              "v": "What could happen"
             },
             {
               "t": "text",
@@ -21431,7 +21791,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Valid until"
+              "v": "Decide by"
             },
             {
               "t": "text",
@@ -21459,7 +21819,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Decide"
+            "v": "Your decision is needed"
           },
           {
             "t": "text",
@@ -21487,7 +21847,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "To deny a plain review, add a reason if you want one, and press "
+              "v": "To deny a plain review, open "
+            },
+            {
+              "t": "strong",
+              "v": "Deny instead"
+            },
+            {
+              "t": "text",
+              "v": ", add a reason if you want one, and press "
             },
             {
               "t": "strong",
@@ -21505,7 +21873,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Deny"
+              "v": "Deny instead"
             },
             {
               "t": "text",
@@ -21818,7 +22186,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "This approval has already been decided or closed."
+                "v": "This approval has already been decided or closed, so there is nothing left to do."
               }
             ],
             [
@@ -21838,7 +22206,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "This approval has expired."
+                "v": "The time to decide this approval has passed. Ask for a new one if it is still needed."
               }
             ],
             [
@@ -21858,7 +22226,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "This approval is assigned to someone else."
+                "v": "This approval is waiting for someone else to decide."
               }
             ],
             [
@@ -21878,7 +22246,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You cannot approve your own request."
+                "v": "You cannot approve your own request. Someone else needs to decide it."
               }
             ],
             [
@@ -21898,7 +22266,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "The action changed after you reviewed it. Please review it again."
+                "v": "The action changed after you reviewed it. Please review it again before you decide."
               }
             ],
             [
@@ -21938,7 +22306,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "A review of this work is already open. It has to be decided first."
+                "v": "A review of this work is already waiting. It needs a decision before you ask for another."
               }
             ],
             [
@@ -21958,7 +22326,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Please give a reason."
+                "v": "Please give a reason, so others know why."
               }
             ],
             [
@@ -21998,7 +22366,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Not found, or you do not have access."
+                "v": "We could not find that. It may have been removed, or it is not shared with you."
               }
             ],
             [
@@ -22090,11 +22458,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Verification"
+                  "v": "Checks and reviews"
                 },
                 {
                   "t": "text",
-                  "v": " (tekşiruv) bólimida "
+                  "v": " (tekşiruvlar va kórib çiqişlar) bólimida "
                 },
                 {
                   "t": "strong",
@@ -22327,23 +22695,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Unda "
+                "v": " sahifasini oçing. "
               },
               {
                 "t": "strong",
-                "v": "Decisions waiting for you, soonest first"
+                "v": "Waiting for you"
               },
               {
                 "t": "text",
-                "v": " (sizni kutayotgan qarorlar, eng yaqin muddatlisi birinçi) róyxati va har birining "
+                "v": " (sizni kutmoqda) bólimida siz qabul qilişingiz kerak bólgan qarorlar turadi. Muddati borlari birinçi keladi va ularda "
               },
               {
                 "t": "strong",
-                "v": "Until"
+                "v": "Decide by"
               },
               {
                 "t": "text",
-                "v": " (qaçongaça) amal qiliş vaqti kórsatiladi. Birini tanlasangiz, "
+                "v": " (qaror qiliş muddati) kórsatiladi. Kórib çiqişni tanlasangiz, "
               },
               {
                 "t": "strong",
@@ -22370,11 +22738,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Action"
+                  "v": "Asked for"
                 },
                 {
                   "t": "text",
-                  "v": " (amal): sizdan nima sóralayotgani, masalan "
+                  "v": " (nima sóralgan): sizdan nima sóralayotgani, masalan "
                 },
                 {
                   "t": "strong",
@@ -22388,21 +22756,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Destination"
+                  "v": "Applies to"
                 },
                 {
                   "t": "text",
-                  "v": " (manzil): iş, uning holati va maxfiylik darajasi."
+                  "v": " (nimaga tegişli): iş, uning holati va maxfiylik darajasi."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Risk"
+                  "v": "What could happen"
                 },
                 {
                   "t": "text",
-                  "v": " (xavf): qaroringiz nimaga olib keladi. Kórib çiqiş uçun "
+                  "v": " (nima bólişi mumkin): qaroringiz nimaga olib keladi. Kórib çiqiş uçun "
                 },
                 {
                   "t": "strong",
@@ -22450,11 +22818,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Valid until"
+                  "v": "Decide by"
                 },
                 {
                   "t": "text",
-                  "v": " (amal qiliş muddati)."
+                  "v": "."
                 }
               ],
               [
@@ -22478,11 +22846,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Decide"
+                "v": "Your decision is needed"
               },
               {
                 "t": "text",
-                "v": " (qaror qiliş) ostida:"
+                "v": " ostida:"
               }
             ]
           },
@@ -22506,7 +22874,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Oddiy kórib çiqişni rad etiş uçun, istasangiz, sababini yozing va "
+                  "v": "Oddiy kórib çiqişni rad etiş uçun "
+                },
+                {
+                  "t": "strong",
+                  "v": "Deny instead"
+                },
+                {
+                  "t": "text",
+                  "v": " (buning órniga rad etiş) bólimini oçing, istasangiz, sababini yozing va "
                 },
                 {
                   "t": "strong",
@@ -22524,7 +22900,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Deny"
+                  "v": "Deny instead"
                 },
                 {
                   "t": "text",
@@ -22841,7 +23217,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This approval has already been decided or closed. (Bu tasdiq bóyiça allaqaçon qaror qilingan yoki u yopilgan.)"
+                    "v": "This approval has already been decided or closed, so there is nothing left to do. (Bu tasdiq bóyiça allaqaçon qaror qilingan yoki u yopilgan, şuning uçun boşqa qiladigan iş qolmagan.)"
                   }
                 ],
                 [
@@ -22861,7 +23237,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This approval has expired. (Bu tasdiqning muddati tugagan.)"
+                    "v": "The time to decide this approval has passed. Ask for a new one if it is still needed. (Bu tasdiq bóyiça qaror qiliş vaqti ótib ketgan. Hali kerak bólsa, yangisini sórang.)"
                   }
                 ],
                 [
@@ -22881,7 +23257,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This approval is assigned to someone else. (Bu tasdiq boşqa odamga biriktirilgan.)"
+                    "v": "This approval is waiting for someone else to decide. (Bu tasdiq boşqa odamning qarorini kutmoqda.)"
                   }
                 ],
                 [
@@ -22901,7 +23277,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "You cannot approve your own request. (Óz sórovingizni tasdiqlay olmaysiz.)"
+                    "v": "You cannot approve your own request. Someone else needs to decide it. (Óz sórovingizni tasdiqlay olmaysiz. U bóyiça boşqa odam qaror qilişi kerak.)"
                   }
                 ],
                 [
@@ -22921,7 +23297,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "The action changed after you reviewed it. Please review it again. (Siz kórib çiqqaningizdan keyin amal ózgardi. Uni qayta kórib çiqing.)"
+                    "v": "The action changed after you reviewed it. Please review it again before you decide. (Siz kórib çiqqaningizdan keyin amal ózgardi. Qaror qilişdan oldin uni qayta kórib çiqing.)"
                   }
                 ],
                 [
@@ -22961,7 +23337,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "A review of this work is already open. It has to be decided first. (Bu iş bóyiça kórib çiqiş allaqaçon oçiq. Avval uni hal qiliş kerak.)"
+                    "v": "A review of this work is already waiting. It needs a decision before you ask for another. (Bu iş bóyiça kórib çiqiş allaqaçon kutib turibdi. Yangisini sóraşdan oldin u bóyiça qaror qilinişi kerak.)"
                   }
                 ],
                 [
@@ -22981,7 +23357,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Please give a reason. (Sababini kórsating.)"
+                    "v": "Please give a reason, so others know why. (Boşqalar sababini bilişi uçun sabab yozing.)"
                   }
                 ],
                 [
@@ -23021,7 +23397,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Topilmadi yoki sizda kiriş huquqi yóq.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.)"
                   }
                 ],
                 [
@@ -23113,11 +23489,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Verification"
+                  "v": "Checks and reviews"
                 },
                 {
                   "t": "text",
-                  "v": " (проверка выполнения) перейдите к "
+                  "v": " (подтверждения и проверки) перейдите к "
                 },
                 {
                   "t": "strong",
@@ -23345,7 +23721,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Принять решение (Decide)"
+                "v": "Принять решение"
               }
             ]
           },
@@ -23362,23 +23738,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Там показан список "
+                "v": ". В списке "
               },
               {
                 "t": "strong",
-                "v": "Decisions waiting for you, soonest first"
+                "v": "Waiting for you"
               },
               {
                 "t": "text",
-                "v": " (решения, которых ждут от вас, сначала самые срочные), и у каждого запроса указано время "
+                "v": " (ждут вас) показаны решения, которые нужно принять вам. Сначала идут те, у которых есть срок: у них указано "
               },
               {
                 "t": "strong",
-                "v": "Until"
+                "v": "Decide by"
               },
               {
                 "t": "text",
-                "v": " (до), до которого он действует. Выберите запрос, и вы увидите "
+                "v": " (решить до). Выберите проверку, и вы увидите "
               },
               {
                 "t": "strong",
@@ -23405,11 +23781,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Action"
+                  "v": "Asked for"
                 },
                 {
                   "t": "text",
-                  "v": " (действие): что вас просят сделать, например "
+                  "v": " (что просят): что вас просят сделать, например "
                 },
                 {
                   "t": "strong",
@@ -23423,7 +23799,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Destination"
+                  "v": "Applies to"
                 },
                 {
                   "t": "text",
@@ -23433,11 +23809,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Risk"
+                  "v": "What could happen"
                 },
                 {
                   "t": "text",
-                  "v": " (риск): к чему приведёт ваше решение. Для проверки здесь написано "
+                  "v": " (что может произойти): к чему приведёт ваше решение. Для проверки здесь написано "
                 },
                 {
                   "t": "strong",
@@ -23485,11 +23861,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Valid until"
+                  "v": "Decide by"
                 },
                 {
                   "t": "text",
-                  "v": " (действует до)."
+                  "v": "."
                 }
               ],
               [
@@ -23513,11 +23889,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Decide"
+                "v": "Your decision is needed"
               },
               {
                 "t": "text",
-                "v": " (решение):"
+                "v": ":"
               }
             ]
           },
@@ -23541,7 +23917,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Чтобы отклонить обычную проверку, при желании укажите причину и нажмите "
+                  "v": "Чтобы отклонить обычную проверку, раскройте "
+                },
+                {
+                  "t": "strong",
+                  "v": "Deny instead"
+                },
+                {
+                  "t": "text",
+                  "v": " (отклонить вместо этого), при желании укажите причину и нажмите "
                 },
                 {
                   "t": "strong",
@@ -23559,7 +23943,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Deny"
+                  "v": "Deny instead"
                 },
                 {
                   "t": "text",
@@ -23880,7 +24264,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This approval has already been decided or closed. (Решение по этому согласованию уже принято, или оно закрыто.)"
+                    "v": "This approval has already been decided or closed, so there is nothing left to do. (Решение по этому согласованию уже принято, или оно закрыто, поэтому делать больше ничего не нужно.)"
                   }
                 ],
                 [
@@ -23900,7 +24284,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This approval has expired. (Срок этого согласования истёк.)"
+                    "v": "The time to decide this approval has passed. Ask for a new one if it is still needed. (Время на решение по этому согласованию вышло. Если оно ещё нужно, запросите новое.)"
                   }
                 ],
                 [
@@ -23920,7 +24304,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "This approval is assigned to someone else. (Это согласование назначено другому человеку.)"
+                    "v": "This approval is waiting for someone else to decide. (Решение по этому согласованию должен принять другой человек.)"
                   }
                 ],
                 [
@@ -23940,7 +24324,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "You cannot approve your own request. (Нельзя согласовать собственный запрос.)"
+                    "v": "You cannot approve your own request. Someone else needs to decide it. (Нельзя согласовать собственный запрос. Решение должен принять кто-то другой.)"
                   }
                 ],
                 [
@@ -23960,7 +24344,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "The action changed after you reviewed it. Please review it again. (Действие изменилось после того, как вы его проверили. Проверьте ещё раз.)"
+                    "v": "The action changed after you reviewed it. Please review it again before you decide. (Действие изменилось после того, как вы его проверили. Проверьте его ещё раз, прежде чем принять решение.)"
                   }
                 ],
                 [
@@ -24000,7 +24384,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "A review of this work is already open. It has to be decided first. (Проверка этой работы уже открыта. Сначала нужно принять по ней решение.)"
+                    "v": "A review of this work is already waiting. It needs a decision before you ask for another. (Проверка этой работы уже ждёт решения. По ней нужно принять решение, прежде чем запрашивать другую.)"
                   }
                 ],
                 [
@@ -24020,7 +24404,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Please give a reason. (Укажите причину.)"
+                    "v": "Please give a reason, so others know why. (Укажите причину, чтобы другие её знали.)"
                   }
                 ],
                 [
@@ -24060,7 +24444,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Не найдено, или у вас нет доступа.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Не удалось это найти. Возможно, это удалено или вам не открыт доступ.)"
                   }
                 ],
                 [
@@ -24578,7 +24962,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "A line holds no content of its own. It points to the work or approval, and that page decides whether you may still see it."
+              "v": "A line holds no content of its own. It points to a page, such as the work, approval or client it is about, and that page decides whether you may still see it."
             }
           ],
           [
@@ -25000,7 +25384,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Another owner chose a new owner for restricted work whose owner was disabled (Egasi óçirib qóyilgan çeklangan iş uçun boşqa taşkilot egasi yangi ega tanladi)"
+                    "v": "Another owner chose a new owner for restricted work whose owner was disabled (Egasi óçirib qóyilgan çeklangan iş uçun taşkilotning boşqa egasi yangi ega tanladi)"
                   }
                 ],
                 [
@@ -25195,7 +25579,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Qatorning óz mazmuni bólmaydi. U işga yoki tasdiqqa yónaltiradi va uni hali ham kóra olişingizni óşa sahifa hal qiladi."
+                  "v": "Qatorning óz mazmuni bólmaydi. U tegişli sahifaga, masalan, ózi haqida bólgan iş, tasdiq yoki mijoz sahifasiga olib boradi va uni hali ham kóra olişingizni óşa sahifa hal qiladi."
                 }
               ],
               [
@@ -25804,7 +26188,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "В самой строке нет содержимого. Она ведёт к работе или согласованию, и уже та страница решает, можно ли вам по-прежнему это видеть."
+                  "v": "В самой строке нет содержимого. Она ведёт на страницу, например работы, согласования или клиента, о которых идёт речь, и уже та страница решает, можно ли вам по-прежнему это видеть."
                 }
               ],
               [
@@ -25975,11 +26359,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Email notifications"
+            "v": "Inbox"
           },
           {
             "t": "text",
-            "v": " and press "
+            "v": ", press "
+          },
+          {
+            "t": "strong",
+            "v": "Email settings"
+          },
+          {
+            "t": "text",
+            "v": ", then press "
           },
           {
             "t": "strong",
@@ -26062,7 +26454,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "The bot answers \"Connected\". Your alerts page now lists the chat."
+              "v": "The bot answers \"Connected\". Reload your alerts page, and it lists the chat."
             }
           ]
         ]
@@ -26072,7 +26464,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The link works once, for 15 minutes. If it runs out, press "
+            "v": "The link works once, for 15 minutes. If it runs out, reload the page and press "
           },
           {
             "t": "strong",
@@ -26187,7 +26579,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " under the chat or device. Nothing more is sent there."
+            "v": " under the chat or device, tick the box, and press "
+          },
+          {
+            "t": "strong",
+            "v": "Remove it"
+          },
+          {
+            "t": "text",
+            "v": ". Nothing more is sent there."
           }
         ]
       },
@@ -26236,11 +26636,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Email notifications"
+                "v": "Xabarlar"
               },
               {
                 "t": "text",
-                "v": " (elektron poçta bildirişnomalari) sahifasini oçing va pastdagi "
+                "v": " sahifasini oçing, "
+              },
+              {
+                "t": "strong",
+                "v": "Email settings"
+              },
+              {
+                "t": "text",
+                "v": " (elektron poçta sozlamalari) tugmasini, keyin pastdagi "
               },
               {
                 "t": "strong",
@@ -26323,7 +26731,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bot \"Connected\" (ulandi) deb javob beradi. Endi ogohlantirişlar sahifangizda bu suhbat kórinadi."
+                  "v": "Bot \"Connected\" (ulandi) deb javob beradi. Ogohlantirişlar sahifangizni qayta yuklang, şunda bu suhbat róyxatda kórinadi."
                 }
               ]
             ]
@@ -26333,7 +26741,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Havola bir marta, 15 daqiqa davomida işlaydi. Muddati tugasa, "
+                "v": "Havola bir marta, 15 daqiqa davomida işlaydi. Muddati tugasa, sahifani qayta yuklang va "
               },
               {
                 "t": "strong",
@@ -26341,7 +26749,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini qayta bosing."
+                "v": " tugmasini yana bosing."
               }
             ]
           },
@@ -26452,7 +26860,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (olib taşlaş) tugmasini bosing. U yerga boşqa heç narsa yuborilmaydi."
+                "v": " (olib taşlaş) tugmasini bosing, katakçani belgilang va "
+              },
+              {
+                "t": "strong",
+                "v": "Remove it"
+              },
+              {
+                "t": "text",
+                "v": " (uni olib taşlaş) tugmasini bosing. U yerga boşqa heç narsa yuborilmaydi."
               }
             ]
           },
@@ -26501,11 +26917,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Email notifications"
+                "v": "Входящие"
               },
               {
                 "t": "text",
-                "v": " (уведомления по электронной почте) и внизу нажмите "
+                "v": ", нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Email settings"
+              },
+              {
+                "t": "text",
+                "v": " (настройки почты), затем внизу нажмите "
               },
               {
                 "t": "strong",
@@ -26588,7 +27012,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Бот ответит \"Connected\" (подключено). Теперь этот чат есть в списке на вашей странице оповещений."
+                  "v": "Бот ответит \"Connected\" (подключено). Перезагрузите свою страницу оповещений, и этот чат появится в списке."
                 }
               ]
             ]
@@ -26598,7 +27022,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ссылка срабатывает один раз и действует 15 минут. Если время вышло, снова нажмите "
+                "v": "Ссылка срабатывает один раз и действует 15 минут. Если время вышло, перезагрузите страницу и снова нажмите "
               },
               {
                 "t": "strong",
@@ -26713,7 +27137,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (убрать) под чатом или устройством. После этого туда ничего не отправляется."
+                "v": " (убрать) под чатом или устройством, поставьте галочку и нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Remove it"
+              },
+              {
+                "t": "text",
+                "v": " (убрать его). После этого туда ничего не отправляется."
               }
             ]
           },
@@ -27194,7 +27626,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "A project gives nobody access to its work. Who can see work depends on its sensitivity, and on who is on it. Restricted work in a project stays hidden from those not on it. If open work you cannot see is in a project, archiving goes ahead and does not tell you about it."
+              "v": "A project gives nobody access to its work. Who can see work depends on its sensitivity, and on who is on it. If the project is for a client, anyone who cannot see that client cannot see the work either. Restricted work in a project stays hidden from those not on it. If open work you cannot see is in a project, archiving goes ahead and does not tell you about it."
             }
           ]
         ]
@@ -27242,7 +27674,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "The name is empty or too long, or the form named a client or project this organization does not have"
+                "v": "The name is empty or too long, or the form for new work named a project this organization does not have"
               }
             ],
             [
@@ -27373,7 +27805,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Nothing. Each organization has its own clients and projects, and two organizations can each have a client of the same name without seeing the other. A form that names a client or project from another organization gets the same answer as a typing mistake."
+            "v": "Nothing. Each organization has its own clients and projects, and two organizations can each have a client of the same name without seeing the other. A form that names a client or project from another organization gets the same answer as for one that does not exist."
           }
         ]
       }
@@ -27818,7 +28250,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Loyiha heç kimga óz işlariga kiriş huquqini bermaydi. Işni kim kóra olişi uning maxfiylik darajasiga va unga kim qóşilganiga boǵliq. Loyihadagi çeklangan iş óşa işga qóşilmagan odamlardan yaşirin qoladi. Agar loyihada siz kóra olmaydigan oçiq iş bólsa, arxivlaş davom etadi va bu haqda sizga aytilmaydi."
+                  "v": "Loyiha heç kimga óz işlariga kiriş huquqini bermaydi. Işni kim kóra olişi uning maxfiylik darajasiga va unga kim qóşilganiga boǵliq. Loyiha mijoz uçun bólsa, óşa mijozni kóra olmaydigan odam işni ham kóra olmaydi. Loyihadagi çeklangan iş óşa işga qóşilmagan odamlardan yaşirin qoladi. Agar loyihada siz kóra olmaydigan oçiq iş bólsa, arxivlaş davom etadi va bu haqda sizga aytilmaydi."
                 }
               ]
             ]
@@ -27866,7 +28298,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Nom bóş yoki juda uzun, yoxud şaklda bu taşkilotda yóq mijoz yoki loyiha kórsatilgan"
+                    "v": "Nom bóş yoki juda uzun, yoxud yangi iş şaklida bu taşkilotda yóq loyiha kórsatilgan"
                   }
                 ],
                 [
@@ -27997,7 +28429,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Har bir taşkilotning óz mijozlari va loyihalari bor va ikki taşkilotda bir xil nomli mijoz bólişi mumkin, lekin ular bir-birinikini kórmaydi. Boşqa taşkilotning mijozi yoki loyihasini kórsatgan şaklga yozişda xato qilingandagi javobning ózi qaytadi."
+                "v": "Heç narsani. Har bir taşkilotning óz mijozlari va loyihalari bor va ikki taşkilotda bir xil nomli mijoz bólişi mumkin, lekin ular bir-birinikini kórmaydi. Boşqa taşkilotning mijozi yoki loyihasini kórsatgan şaklga mavjud bólmagan mijoz yoki loyiha uçun beriladigan javobning ózi qaytadi."
               }
             ]
           }
@@ -28454,7 +28886,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Проект никому не даёт доступа к своим работам. Кому видна работа, зависит от её уровня конфиденциальности и от того, кто в ней участвует. Работа с ограниченным доступом и в проекте остаётся скрытой от тех, кто в ней не участвует. Если в проекте есть незавершённая работа, которая вам не видна, архивирование всё равно выполнится, и система вам об этой работе не сообщит."
+                  "v": "Проект никому не даёт доступа к своим работам. Кому видна работа, зависит от её уровня конфиденциальности и от того, кто в ней участвует. Если проект ведётся для клиента, тот, кому этот клиент не виден, не увидит и работу. Работа с ограниченным доступом и в проекте остаётся скрытой от тех, кто в ней не участвует. Если в проекте есть незавершённая работа, которая вам не видна, архивирование всё равно выполнится, и система вам об этой работе не сообщит."
                 }
               ]
             ]
@@ -28502,7 +28934,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Название пустое или слишком длинное, либо в форме указан клиент или проект, которого в этой организации нет"
+                    "v": "Название пустое или слишком длинное, либо в форме новой работы указан проект, которого в этой организации нет"
                   }
                 ],
                 [
@@ -28633,7 +29065,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ничего. У каждой организации свои клиенты и проекты, и у двух организаций могут быть клиенты с одинаковым названием, при этом ни одна не видит другую. Если в форме указан клиент или проект другой организации, ответ будет таким же, как при опечатке."
+                "v": "Ничего. У каждой организации свои клиенты и проекты, и у двух организаций могут быть клиенты с одинаковым названием, при этом ни одна не видит другую. Если в форме указан клиент или проект другой организации, ответ будет таким же, как для несуществующего."
               }
             ]
           }
@@ -28670,7 +29102,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "In Ensemus today, you can delete a file attached to work. Deleting one is permanent."
+            "v": "This page is about deleting a file attached to work. Deleting one is permanent."
           }
         ]
       },
@@ -28754,7 +29186,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " work. You cannot while it is paused for a review, or "
+            "v": " work. You cannot while a legal hold covers the file, its work, project or client, or your whole organization. Only an owner can place or release a hold, under "
+          },
+          {
+            "t": "strong",
+            "v": "Account and support"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Legal holds"
+          },
+          {
+            "t": "text",
+            "v": ". You also cannot while the work is paused for a review, or "
           },
           {
             "t": "strong",
@@ -28856,11 +29304,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Verification"
+              "v": "Checks and reviews"
             },
             {
               "t": "text",
-              "v": " goes back to "
+              "v": " shows it as "
             },
             {
               "t": "strong",
@@ -28868,7 +29316,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": "."
+              "v": " again."
             }
           ]
         ]
@@ -29068,7 +29516,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "That cannot be done while the work is in this status."
+                "v": "That cannot be done while the work has this status. Reload to see where it stands."
               }
             ],
             [
@@ -29136,7 +29584,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Not found, or you do not have access."
+                "v": "We could not find that. It may have been removed, or it is not shared with you."
               }
             ],
             [
@@ -29216,7 +29664,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bugungi kunda Ensemus’da işga biriktirilgan faylni óçirişingiz mumkin. Fayl butunlay óçiriladi."
+                "v": "Bu sahifa işga biriktirilgan faylni óçiriş haqida. Fayl butunlay óçiriladi."
               }
             ]
           },
@@ -29300,7 +29748,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (tóxtatildi) holatidagi işda óçira olasiz. Iş kórib çiqiş uçun tóxtatib turilganda yoki "
+                "v": " (tóxtatildi) holatidagi işda óçira olasiz. Faylga, uning işi, loyihasi yoki mijoziga yoxud butun taşkilotingizga huquqiy saqlaş talabi qóyilgan bólsa, faylni óçira olmaysiz. Bunday talabni faqat taşkilot egasi qóya oladi va bekor qila oladi: buning uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Hisob va yordam"
+              },
+              {
+                "t": "text",
+                "v": " sahifasi, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Legal holds"
+              },
+              {
+                "t": "text",
+                "v": " (huquqiy saqlaş talablari) oçiladi. Iş kórib çiqiş uçun tóxtatib turilganda yoki "
               },
               {
                 "t": "strong",
@@ -29308,7 +29772,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (bajarildi) holatida óçira olmaysiz. "
+                "v": " (bajarildi) holatida ham faylni óçira olmaysiz. "
               },
               {
                 "t": "strong",
@@ -29410,11 +29874,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Verification"
+                  "v": "Checks and reviews"
                 },
                 {
                   "t": "text",
-                  "v": " (tekşiruv) yana "
+                  "v": " (tekşiruvlar va kórib çiqişlar) bólimida bu talab yana "
                 },
                 {
                   "t": "strong",
@@ -29422,7 +29886,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (hali kerak) holatiga qaytadi."
+                  "v": " (hali kerak) deb kórinadi."
                 }
               ]
             ]
@@ -29622,7 +30086,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That cannot be done while the work is in this status. (Iş bu holatda ekan, buni qilib bólmaydi.)"
+                    "v": "That cannot be done while the work has this status. Reload to see where it stands. (Iş şu holatda turganda buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani qayta yuklang.)"
                   }
                 ],
                 [
@@ -29690,7 +30154,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Topilmadi yoki sizda kiriş huquqi yóq.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.)"
                   }
                 ],
                 [
@@ -29770,7 +30234,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Сейчас в Ensemus можно удалить файл, приложенный к работе. Файл удаляется навсегда."
+                "v": "Эта страница — об удалении файла, приложенного к работе. Файл удаляется навсегда."
               }
             ]
           },
@@ -29858,7 +30322,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (остановлена). Нельзя — пока работа приостановлена на время проверки или когда она в статусе "
+                "v": " (остановлена). Нельзя удалить файл, пока на него, на его работу, проект или клиента либо на всю вашу организацию распространяется юридический запрет на удаление. Установить или снять такой запрет может только владелец организации: для этого нужно открыть "
+              },
+              {
+                "t": "strong",
+                "v": "Аккаунт и поддержка"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Legal holds"
+              },
+              {
+                "t": "text",
+                "v": " (юридические запреты на удаление). Нельзя и пока работа приостановлена на время проверки или когда она в статусе "
               },
               {
                 "t": "strong",
@@ -29968,11 +30448,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Verification"
+                  "v": "Checks and reviews"
                 },
                 {
                   "t": "text",
-                  "v": " (проверка выполнения) снова появляется "
+                  "v": " (подтверждения и проверки) этот пункт снова отмечен как "
                 },
                 {
                   "t": "strong",
@@ -30180,7 +30660,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That cannot be done while the work is in this status. (Это нельзя сделать, пока работа в этом статусе.)"
+                    "v": "That cannot be done while the work has this status. Reload to see where it stands. (Это нельзя сделать, пока работа в этом статусе. Обновите страницу, чтобы увидеть текущий статус.)"
                   }
                 ],
                 [
@@ -30248,7 +30728,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Не найдено, или у вас нет доступа.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Не удалось это найти. Возможно, это удалено или вам не открыт доступ.)"
                   }
                 ],
                 [
@@ -30467,7 +30947,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Only the page of a piece of work is live."
+              "v": "Not every page is live."
             },
             {
               "t": "text",
@@ -30483,7 +30963,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Approvals"
             },
             {
               "t": "text",
@@ -30491,7 +30971,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Approvals"
+              "v": "Inbox"
             },
             {
               "t": "text",
@@ -30499,17 +30979,33 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Inbox"
+              "v": "Assistants"
             },
             {
               "t": "text",
-              "v": " show what was true when you opened them. Reload them to see what is new."
+              "v": " also bring in what is new for you, and so do the counts in the menu. If you are typing or have a form open, the page waits and offers "
+            },
+            {
+              "t": "strong",
+              "v": "Show it now"
+            },
+            {
+              "t": "text",
+              "v": ". "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": " and most other pages show what was true when you opened them. Reload them to see what is new."
             }
           ],
           [
             {
               "t": "text",
-              "v": "Not every change moves the page. Someone added to the work, or a dependency added, shows when you reload."
+              "v": "Not every change moves the page at once. Someone added to the work, or a dependency added, can take about a minute to show, and waits while you are typing or have a form open."
             }
           ],
           [
@@ -30558,7 +31054,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The page stops updating in these cases. A restore is the only one it tries again after."
+            "v": "The page stops updating in these cases."
           }
         ]
       },
@@ -30588,12 +31084,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             ],
             [
               {
-                "t": "text",
-                "v": "The page does not change, and the next thing you do shows "
-              },
-              {
                 "t": "strong",
                 "v": "Page not found"
+              },
+              {
+                "t": "text",
+                "v": ", within about a minute or with the next thing you do"
               }
             ]
           ],
@@ -30606,12 +31102,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             ],
             [
               {
-                "t": "text",
-                "v": "The next thing you do takes you to "
-              },
-              {
                 "t": "strong",
                 "v": "Sign in to Ensemus"
+              },
+              {
+                "t": "text",
+                "v": ", within about a minute or with the next thing you do"
               }
             ]
           ],
@@ -30624,12 +31120,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             ],
             [
               {
-                "t": "text",
-                "v": "The next thing you do shows "
-              },
-              {
                 "t": "strong",
                 "v": "This organization is being restored"
+              },
+              {
+                "t": "text",
+                "v": ", within about a minute or with the next thing you do"
               }
             ]
           ]
@@ -30833,7 +31329,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Faqat iş sahifasi jonli yangilanadi."
+                  "v": "Hamma sahifa ham jonli yangilanmaydi."
                 },
                 {
                   "t": "text",
@@ -30849,7 +31345,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Işlar"
+                  "v": "Tasdiqlaşlar"
                 },
                 {
                   "t": "text",
@@ -30857,7 +31353,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Tasdiqlaşlar"
+                  "v": "Xabarlar"
                 },
                 {
                   "t": "text",
@@ -30865,17 +31361,33 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Xabarlar"
+                  "v": "Yordamçilar"
                 },
                 {
                   "t": "text",
-                  "v": " ularni oçgan paytingizdagi holatni kórsatadi. Yangiliklarni kóriş uçun ularni qayta yuklang."
+                  "v": " ham siz uçun yangi narsalarni ózi kórsatadi, menyudagi sonlar ham yangilanadi. Agar biror narsa yozayotgan bólsangiz yoki şakl oçiq bólsa, sahifa kutadi va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Show it now"
+                },
+                {
+                  "t": "text",
+                  "v": " (hozir kórsatiş) tugmasini taklif qiladi. "
+                },
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " va boşqa sahifalarning kópi ularni oçgan paytingizdagi holatni kórsatadi. Yangiliklarni kóriş uçun ularni qayta yuklang."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Har qanday ózgariş ham sahifani yangilayvermaydi. Işga qóşilgan odam yoki qóşilgan boǵliqlik sahifani qayta yuklaganingizda kórinadi."
+                  "v": "Har qanday ózgariş ham sahifani darhol yangilamaydi. Işga qóşilgan odam yoki qóşilgan boǵliqlik kórinişi uçun taxminan bir daqiqa ketişi mumkin, siz yozayotgan bólsangiz yoki şakl oçiq bólsa, u kutib turadi."
                 }
               ],
               [
@@ -30924,7 +31436,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Quyidagi hollarda sahifa yangilanişdan tóxtaydi. Ulardan faqat tiklaşdan keyin u qayta urinadi."
+                "v": "Quyidagi hollarda sahifa yangilanişdan tóxtaydi."
               }
             ]
           },
@@ -30954,16 +31466,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "text",
-                    "v": "Sahifa ózgarmaydi, keyingi amalingizda esa "
-                  },
-                  {
                     "t": "strong",
                     "v": "Page not found"
                   },
                   {
                     "t": "text",
-                    "v": " (sahifa topilmadi) çiqadi"
+                    "v": " (sahifa topilmadi), taxminan bir daqiqa içida yoki keyingi amalingizda"
                   }
                 ]
               ],
@@ -30976,16 +31484,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "text",
-                    "v": "Keyingi amalingiz sizni "
-                  },
-                  {
                     "t": "strong",
                     "v": "Sign in to Ensemus"
                   },
                   {
                     "t": "text",
-                    "v": " (Ensemus’ga kiriş) sahifasiga olib boradi"
+                    "v": " (Ensemus’ga kiriş), taxminan bir daqiqa içida yoki keyingi amalingizda"
                   }
                 ]
               ],
@@ -30998,16 +31502,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "text",
-                    "v": "Keyingi amalingizda "
-                  },
-                  {
                     "t": "strong",
                     "v": "This organization is being restored"
                   },
                   {
                     "t": "text",
-                    "v": " (bu taşkilot tiklanmoqda) çiqadi"
+                    "v": " (bu taşkilot tiklanmoqda), taxminan bir daqiqa içida yoki keyingi amalingizda"
                   }
                 ]
               ]
@@ -31211,11 +31711,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "В реальном времени обновляется только страница работы."
+                  "v": "В реальном времени обновляются не все страницы."
                 },
                 {
                   "t": "text",
-                  "v": " Страницы "
+                  "v": " На страницах "
                 },
                 {
                   "t": "strong",
@@ -31227,7 +31727,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Работа"
+                  "v": "Согласования"
                 },
                 {
                   "t": "text",
@@ -31235,7 +31735,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Согласования"
+                  "v": "Входящие"
                 },
                 {
                   "t": "text",
@@ -31243,17 +31743,33 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Входящие"
+                  "v": "Ассистенты"
                 },
                 {
                   "t": "text",
-                  "v": " показывают то, что было на момент, когда вы их открыли. Чтобы увидеть новое, перезагрузите их."
+                  "v": " новое для вас тоже появляется само, как и числа в меню. Если вы вводите текст или у вас открыта форма, страница ждёт и предлагает "
+                },
+                {
+                  "t": "strong",
+                  "v": "Show it now"
+                },
+                {
+                  "t": "text",
+                  "v": " (показать сейчас). "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " и большинство других страниц показывают то, что было на момент, когда вы их открыли. Чтобы увидеть новое, перезагрузите их."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Не каждое изменение обновляет страницу. Если к работе добавили человека или зависимость, это станет видно, когда вы перезагрузите страницу."
+                  "v": "Не каждое изменение обновляет страницу сразу. Если к работе добавили человека или зависимость, это может появиться примерно через минуту, а пока вы вводите текст или у вас открыта форма, страница ждёт."
                 }
               ],
               [
@@ -31302,7 +31818,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "В этих случаях страница перестаёт обновляться. Только после восстановления она пробует подключиться снова."
+                "v": "В этих случаях страница перестаёт обновляться."
               }
             ]
           },
@@ -31332,16 +31848,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "text",
-                    "v": "Страница не меняется, а при следующем действии появится "
-                  },
-                  {
                     "t": "strong",
                     "v": "Page not found"
                   },
                   {
                     "t": "text",
-                    "v": " (страница не найдена)"
+                    "v": " (страница не найдена) — примерно в течение минуты или при следующем вашем действии"
                   }
                 ]
               ],
@@ -31354,16 +31866,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "text",
-                    "v": "При следующем действии откроется страница "
-                  },
-                  {
                     "t": "strong",
                     "v": "Sign in to Ensemus"
                   },
                   {
                     "t": "text",
-                    "v": " (вход в Ensemus)"
+                    "v": " (вход в Ensemus) — примерно в течение минуты или при следующем вашем действии"
                   }
                 ]
               ],
@@ -31376,16 +31884,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "text",
-                    "v": "При следующем действии появится "
-                  },
-                  {
                     "t": "strong",
                     "v": "This organization is being restored"
                   },
                   {
                     "t": "text",
-                    "v": " (эта организация восстанавливается)"
+                    "v": " (эта организация восстанавливается) — примерно в течение минуты или при следующем вашем действии"
                   }
                 ]
               ]
@@ -31927,7 +32431,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " and "
+            "v": ", "
           },
           {
             "t": "code",
@@ -31935,7 +32439,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Work created this way is "
+            "v": " and "
+          },
+          {
+            "t": "code",
+            "v": "external_receipt"
+          },
+          {
+            "t": "text",
+            "v": ". The last is refused unless your organization has an active connection that can send or change something outside Ensemus. Work created this way is "
           },
           {
             "t": "strong",
@@ -32499,13 +33011,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It has no way to set a work's sensitivity or a plan, to create clients, projects or teams, to invite people or change their access, or to manage the inbox."
+              "v": "The calls in the table have no way to set a work's sensitivity or a plan, to create clients, projects or teams, to invite people or change their roles, or to manage the inbox."
             }
           ],
           [
             {
               "t": "text",
-              "v": "Anything not in the table at the top of this page is not available through this API."
+              "v": "This page describes only the calls in the table at the top. The API has others, such as those for connections, external actions and meetings."
             }
           ]
         ]
@@ -32960,12 +33472,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "code",
                 "v": "RESTORE_PENDING"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "code",
+                "v": "TENANT_BUSY"
               }
             ],
             [
               {
                 "t": "text",
-                "v": "The organization is being restored. Nothing was done, and this is the only code with "
+                "v": "The organization is being restored, or is busy with another change. Nothing was done, and these are the only codes with "
               },
               {
                 "t": "code",
@@ -33498,7 +34018,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " hamda "
+                "v": ", "
               },
               {
                 "t": "code",
@@ -33506,7 +34026,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " qiymatlarini qabul qiladi. Şu tarzda yaratilgan iş "
+                "v": " hamda "
+              },
+              {
+                "t": "code",
+                "v": "external_receipt"
+              },
+              {
+                "t": "text",
+                "v": " qiymatlarini qabul qiladi. Taşkilotingizda Ensemus’dan taşqariga biror narsa yubora oladigan yoki u yerda biror narsani ózgartira oladigan faol ulaniş bólmasa, oxirgisi rad etiladi. Şu tarzda yaratilgan iş "
               },
               {
                 "t": "strong",
@@ -34062,13 +34590,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Unda işning maxfiylik darajasini yoki rejasini belgilaş, mijoz, loyiha yoki jamoa yaratiş, odamlarni taklif qiliş yoki ularning kiriş huquqini ózgartiriş, Xabarlar sahifasini boşqariş yóli ham yóq."
+                  "v": "Jadvaldagi sórovlarda işning maxfiylik darajasini yoki rejasini belgilaş, mijoz, loyiha yoki jamoa yaratiş, odamlarni taklif qiliş yoki ularning rolini ózgartiriş, Xabarlar sahifasini boşqariş yóli ham yóq."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Sahifa boşidagi jadvalda yóq narsalar bu API orqali mavjud emas."
+                  "v": "Bu sahifada faqat yuqoridagi jadvalda keltirilgan sórovlar tasvirlangan. API’da boşqalari ham bor, masalan ulanişlar, taşqi amallar va uçraşuvlar uçun."
                 }
               ]
             ]
@@ -34531,12 +35059,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "code",
                     "v": "RESTORE_PENDING"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "code",
+                    "v": "TENANT_BUSY"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot ma’lumotlari tiklanmoqda. Heç narsa bajarilmadi. "
+                    "v": "Taşkilot ma’lumotlari tiklanmoqda yoki taşkilot boşqa ózgariş bilan band. Heç narsa bajarilmadi. "
                   },
                   {
                     "t": "code",
@@ -34544,7 +35080,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " qiymati "
+                    "v": " qiymati faqat şu kodlarda "
                   },
                   {
                     "t": "code",
@@ -34552,7 +35088,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " bóladigan yagona kod şu"
+                    "v": " bóladi"
                   }
                 ]
               ]
@@ -35077,7 +35613,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " и "
+                "v": ", "
               },
               {
                 "t": "code",
@@ -35085,7 +35621,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Созданная так работа получает уровень "
+                "v": " и "
+              },
+              {
+                "t": "code",
+                "v": "external_receipt"
+              },
+              {
+                "t": "text",
+                "v": ". Последнее значение отклоняется, если у вашей организации нет активного подключения, которое может что-то отправить или изменить за пределами Ensemus. Созданная так работа получает уровень "
               },
               {
                 "t": "strong",
@@ -35653,13 +36197,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Через API нельзя задать уровень конфиденциальности работы или план, создать клиентов, проекты или команды, пригласить людей или изменить их доступ, управлять входящими."
+                  "v": "Вызовами из таблицы нельзя задать уровень конфиденциальности работы или план, создать клиентов, проекты или команды, пригласить людей или изменить их роли, управлять входящими."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Всё, чего нет в таблице в начале этой страницы, через этот API недоступно."
+                  "v": "Эта страница описывает только вызовы из таблицы в начале. В API есть и другие, например для подключений, внешних действий и встреч."
                 }
               ]
             ]
@@ -36122,12 +36666,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "code",
                     "v": "RESTORE_PENDING"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "code",
+                    "v": "TENANT_BUSY"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Организация восстанавливается. Ничего не выполнено, и это единственный код, у которого "
+                    "v": "Организация восстанавливается или занята другим изменением. Ничего не выполнено, и это единственные коды, у которых "
                   },
                   {
                     "t": "code",
@@ -36221,7 +36773,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " in the workspace to register a meeting and store plain-text notes. The manual workflow stores only the notes you enter. Connector imports are still being implemented."
+            "v": " in the workspace to register a meeting and store plain-text notes. The manual workflow stores only the notes you enter. If your company has connected a meeting notes service, you can choose one of the notes you have access to there under "
+          },
+          {
+            "t": "strong",
+            "v": "Notes source"
+          },
+          {
+            "t": "text",
+            "v": " when you create the meeting. Once everyone has agreed, and an owner or administrator has approved that connection, press "
+          },
+          {
+            "t": "strong",
+            "v": "Import notes"
+          },
+          {
+            "t": "text",
+            "v": " on the meeting page."
           }
         ]
       },
@@ -36256,7 +36824,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ", and enters a notice reference. Your organization holds the notice itself; the reference identifies its document or version. Ensemus supplies no legal terms. Company sign-in and administrative identity policy also apply to this change."
+            "v": ", and enters a notice reference. Your organization holds the notice itself; the reference identifies its document or version. Ensemus supplies no legal terms. If your organization's security settings ask for it, you first use "
+          },
+          {
+            "t": "strong",
+            "v": "Confirm your identity"
+          },
+          {
+            "t": "text",
+            "v": " or your company sign-in."
           }
         ]
       },
@@ -36265,7 +36841,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Switching meetings off stops new meetings and notes. People can still withdraw consent. Keep the notice reference while an open meeting exists; clearing it is refused so participants retain a current reference for withdrawal."
+            "v": "Switching meetings off stops new meetings and notes. People can still withdraw consent. You cannot clear the notice reference while a meeting is open, because people need it to withdraw. If you change it, everyone who agreed before is asked again, and nothing new is stored or processed for an open meeting until everyone listed has agreed to the new notice."
           }
         ]
       },
@@ -36615,7 +37191,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Withdrawal closes the meeting and removes every version of its notes and derived text in one transaction. It keeps the consent history and records the removal in the deletion ledger, so restoring an older database does not make notes readable again. Work someone separately created stays. People and providers may already have read an earlier copy; withdrawal cannot recall it."
+            "v": "Withdrawal closes the meeting and removes every version of its notes, with its summaries and suggestions, at once. Ensemus keeps the consent history and its own record of the removal, so restoring an older backup does not make the notes readable again. Work someone separately created stays. People and providers may already have read an earlier copy; withdrawal cannot recall it."
           }
         ]
       },
@@ -36659,7 +37235,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Qólda yuritiş tartibi faqat siz kiritgan qaydlarni saqlaydi. Konnektorlar orqali import hali işlab çiqilmoqda."
+                "v": " sahifasini oçing. Qólda yuritiş tartibi faqat siz kiritgan qaydlarni saqlaydi. Kompaniyangiz uçraşuv qaydlari xizmatini ulagan bólsa, uçraşuv yaratayotganda "
+              },
+              {
+                "t": "strong",
+                "v": "Notes source"
+              },
+              {
+                "t": "text",
+                "v": " (qaydlar manbasi) ostida u yerda sizga oçiq bólgan qaydlardan birini tanlaşingiz mumkin. Hamma rozi bólgaç va taşkilot egasi yoki administratori óşa ulanişni tasdiqlagaç, uçraşuv sahifasida "
+              },
+              {
+                "t": "strong",
+                "v": "Import notes"
+              },
+              {
+                "t": "text",
+                "v": " (qaydlarni import qiliş) tugmasini bosing."
               }
             ]
           },
@@ -36694,7 +37286,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (yangi uçraşuvlarga ruxsat beriş) bandini tanlaydi va xabarnoma rekvizitini kiritadi. Xabarnomaning ózi taşkilotingizda saqlanadi; rekvizit uning hujjatini yoki versiyasini kórsatadi. Ensemus heç qanday huquqiy matn taqdim etmaydi. Bu ózgarişga kompaniyaning tizimga kiriş qoidalari va administratorlar şaxsini tasdiqlaş qoidalari ham qóllanadi."
+                "v": " (yangi uçraşuvlarga ruxsat beriş) bandini tanlaydi va xabarnoma rekvizitini kiritadi. Xabarnomaning ózi taşkilotingizda saqlanadi; rekvizit uning hujjatini yoki versiyasini kórsatadi. Ensemus heç qanday huquqiy matn taqdim etmaydi. Taşkilotingizning xavfsizlik sozlamalari talab qilsa, avval "
+              },
+              {
+                "t": "strong",
+                "v": "Confirm your identity"
+              },
+              {
+                "t": "text",
+                "v": " (şaxsingizni tasdiqlang) havolasi yoki kompaniyangiz orqali tizimga kiriş yordamida şaxsingizni tasdiqlaysiz."
               }
             ]
           },
@@ -36703,7 +37303,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uçraşuvlarni óçirib qóyiş yangi uçraşuv va qaydlarni tóxtatadi. Odamlar roziligini baribir qaytarib ola oladi. Oçiq uçraşuv bor ekan, xabarnoma rekvizitini saqlab turing. Uni óçiriş rad etiladi, çunki iştirokçilar rozilikni qaytarib olişi uçun joriy rekvizit turişi kerak."
+                "v": "Uçraşuvlarni óçirib qóyiş yangi uçraşuv va qaydlarni tóxtatadi. Odamlar roziligini baribir qaytarib ola oladi. Oçiq uçraşuv bor ekan, xabarnoma rekvizitini óçirib bólmaydi, çunki odamlar rozilikni qaytarib olişi uçun u kerak. Rekvizitni ózgartirsangiz, ilgari rozilik bergan har bir kişidan rozilik qayta sóraladi. Róyxatdagi hamma yangi xabarnomaga rozilik bermaguniça, oçiq uçraşuv bóyiça yangi heç narsa saqlanmaydi va qayta işlanmaydi."
               }
             ]
           },
@@ -37049,7 +37649,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rozilikni qaytarib oliş uçraşuvni yopadi va qaydlarning barça versiyalarini hamda ulardan hosil qilingan matnni bitta tranzaksiyada óçiradi. Rozilik tarixi saqlanadi va óçiriş óçirişlar jurnaliga yoziladi, şuning uçun eskiroq ma’lumotlar bazasini tiklaş qaydlarni yana óqiladigan qilmaydi. Kimdir alohida yaratgan işlar qoladi. Odamlar va provayderlar avvalgi nusxani allaqaçon óqigan bólişi mumkin; rozilikni qaytarib oliş uni qaytarib ola olmaydi."
+                "v": "Rozilikni qaytarib oliş uçraşuvni yopadi va qaydlarning barça versiyalarini, ularning xulosalari va takliflari bilan birga, bir yóla óçiradi. Ensemus rozilik tarixini va óçirilgani haqidagi óz yozuvini saqlab qoladi, şuning uçun eskiroq zaxira nusxani tiklaş qaydlarni yana óqiladigan qilmaydi. Kimdir alohida yaratgan işlar qoladi. Odamlar va provayderlar avvalgi nusxani allaqaçon óqigan bólişi mumkin; rozilikni qaytarib oliş uni qaytarib ola olmaydi."
               }
             ]
           },
@@ -37093,7 +37693,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " в рабочем пространстве, чтобы зарегистрировать встречу и сохранить заметки в виде простого текста. При ручном вводе сохраняются только те заметки, которые вы ввели. Импорт через коннекторы ещё разрабатывается."
+                "v": " в рабочем пространстве, чтобы зарегистрировать встречу и сохранить заметки в виде простого текста. При ручном вводе сохраняются только те заметки, которые вы ввели. Если ваша компания подключила сервис заметок встреч, то при создании встречи в поле "
+              },
+              {
+                "t": "strong",
+                "v": "Notes source"
+              },
+              {
+                "t": "text",
+                "v": " (источник заметок) можно выбрать одну из заметок, к которым у вас там есть доступ. Когда все дадут согласие, а владелец или администратор одобрит это подключение, нажмите на странице встречи "
+              },
+              {
+                "t": "strong",
+                "v": "Import notes"
+              },
+              {
+                "t": "text",
+                "v": " (импортировать заметки)."
               }
             ]
           },
@@ -37128,7 +37744,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (разрешить новые встречи) и вводит ссылку на уведомление. Само уведомление хранится в вашей организации; ссылка указывает на его документ или версию. Ensemus не предоставляет юридических условий. К этому изменению также применяются корпоративный вход и политика подтверждения личности администраторов."
+                "v": " (разрешить новые встречи) и вводит ссылку на уведомление. Само уведомление хранится в вашей организации; ссылка указывает на его документ или версию. Ensemus не предоставляет юридических условий. Если этого требуют настройки безопасности вашей организации, сначала воспользуйтесь "
+              },
+              {
+                "t": "strong",
+                "v": "Confirm your identity"
+              },
+              {
+                "t": "text",
+                "v": " (подтвердить личность) или корпоративным входом."
               }
             ]
           },
@@ -37137,7 +37761,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Если выключить встречи, новые встречи и заметки создавать нельзя. Отозвать согласие люди по-прежнему могут. Сохраняйте ссылку на уведомление, пока есть открытая встреча: очистить её система не даст, чтобы у участников оставалась действующая ссылка для отзыва согласия."
+                "v": "Если выключить встречи, новые встречи и заметки создавать нельзя. Отозвать согласие люди по-прежнему могут. Пока есть открытая встреча, очистить ссылку на уведомление нельзя: она нужна людям, чтобы отозвать согласие. Если её изменить, всех, кто уже дал согласие, спросят заново, и для открытой встречи ничего нового не будет сохраняться и обрабатываться, пока все, кто есть в списке, не согласятся с новым уведомлением."
               }
             ]
           },
@@ -37487,7 +38111,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Отзыв закрывает встречу и одной транзакцией удаляет все версии её заметок и созданный на их основе текст. История согласий сохраняется, а удаление записывается в реестр удалений, поэтому восстановление более старой базы данных не сделает заметки снова доступными для чтения. Работы, которые кто-то создал отдельно, остаются. Люди и поставщики могли уже прочитать более раннюю копию; отзыв не может её вернуть."
+                "v": "Отзыв закрывает встречу и сразу удаляет все версии её заметок вместе со сводками и предложениями. Ensemus сохраняет историю согласий и собственную запись об удалении, поэтому восстановление более старой резервной копии не сделает заметки снова доступными для чтения. Работы, которые кто-то создал отдельно, остаются. Люди и поставщики могли уже прочитать более раннюю копию; отзыв не может её вернуть."
               }
             ]
           },
@@ -37622,7 +38246,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Google Workspace and Microsoft 365 also have their own consent forms. On a BYOM or Sovereign installation, an operator can offer CRM, ticketing and accounting adapters. Only configured business adapters appear; a Cloud deployment does not offer them until tenant routing is qualified."
+            "v": "Google Workspace and Microsoft 365 also have their own consent forms. On a BYOM or Sovereign installation, an operator can offer CRM, ticketing and accounting adapters, a meeting notes service, and "
+          },
+          {
+            "t": "link",
+            "v": "tools from another system",
+            "href": "mcp-tools"
+          },
+          {
+            "t": "text",
+            "v": ". Only the adapters your operator has set up appear. A Cloud deployment does not offer them."
           }
         ]
       },
@@ -37661,7 +38294,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Connections"
+            "v": "Connected tools"
           },
           {
             "t": "text",
@@ -37701,7 +38334,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "If your operator has not turned connectors on, the page says: \"Connectors are not turned on for this deployment, so nothing here can send or receive anything. An operator turns them on. Nothing is being simulated in the meantime.\" You will not see "
+            "v": "If your operator has not turned connectors on, "
+          },
+          {
+            "t": "strong",
+            "v": "Connected tools"
+          },
+          {
+            "t": "text",
+            "v": " is not listed under "
+          },
+          {
+            "t": "strong",
+            "v": "Administration"
+          },
+          {
+            "t": "text",
+            "v": ". You can still open the page with "
+          },
+          {
+            "t": "strong",
+            "v": "Connections"
+          },
+          {
+            "t": "text",
+            "v": " on "
+          },
+          {
+            "t": "strong",
+            "v": "External actions"
+          },
+          {
+            "t": "text",
+            "v": ", and it says: \"Connecting outside services isn’t turned on for your company yet, so nothing here can send or receive anything. Ask whoever set up Ensemus for your company to turn it on. Nothing is sent or pretended in the meantime.\" You will not see "
           },
           {
             "t": "strong",
@@ -37777,7 +38442,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ", using the table below. For a signed callback, leave that group empty."
+              "v": " and "
+            },
+            {
+              "t": "strong",
+              "v": "For email and meeting notes"
+            },
+            {
+              "t": "text",
+              "v": ", using the table below. For a signed callback, leave both groups empty."
             }
           ],
           [
@@ -37880,7 +38553,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Name on your mail server's certificate"
+                "v": "Name on the server certificate"
               }
             ],
             [
@@ -37935,7 +38608,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " The page calls it optional, but a deployment that requires encryption, which is what it does unless your operator has said otherwise, cannot send through a connection without it. Every email through that connection ends as "
+            "v": " The form accepts a connection without it, but a deployment that requires encryption, which is what it does unless your operator has said otherwise, cannot send through one. Every email through that connection ends as "
           },
           {
             "t": "strong",
@@ -37943,7 +38616,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ", with \"Nothing on this deployment was able to pick it up.\""
+            "v": ", with \"Nothing here was able to send it.\""
           }
         ]
       },
@@ -38055,7 +38728,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " clear for a read-only connection. Selecting it raises the local permission ceiling; the source must independently allow each request, and every proposed change still needs approval. Accounting can create drafts and edit notes, without paying or transferring money."
+              "v": " clear for a read-only connection. Selecting it lets people propose changes through this connection. The source system must also allow each request, and every proposed change still needs approval. Accounting can create drafts and edit notes, without paying or transferring money."
             }
           ],
           [
@@ -38095,7 +38768,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The credential is sealed and never returned. If validation refuses the form, the safe choices stay selected, the disclosure stays open and you must enter the credential again. With JavaScript enabled, safe choices can also survive a step-up round trip in the same account and tab; credentials never enter that draft store. Reloading or signing out clears those memory-only drafts."
+            "v": "The credential is sealed and never returned. If the form is refused, your other choices stay and you must enter the credential again. With JavaScript enabled, those choices can also stay for a short while when you leave to verify your identity and come back in the same tab. The credential is never kept. Reloading the page or signing out clears them."
           }
         ]
       },
@@ -38104,7 +38777,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Creation records the configuration and queues the existing background sync. It does not prove source connectivity or import permissions. Selected records appear under "
+            "v": "Adding a connection saves your choices, and Ensemus then reads the selected records in the background. A connection in the list does not show that the source can be reached or that it allows the import. Selected records appear under "
           },
           {
             "t": "strong",
@@ -38112,7 +38785,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " only after a successful sync and source-ACL mapping. Company administration alone grants no access to their contents. "
+            "v": " only after a successful sync, and only to people the source gives access to. Company administration alone grants no access to their contents. "
           },
           {
             "t": "strong",
@@ -38248,13 +38921,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"The last problem, with code\" and a code"
+                "v": "\"Something went wrong the last time it was used.\" and a reason"
               }
             ],
             [
               {
                 "t": "text",
-                "v": "Something went wrong the last time it was used. Only people who can open this page see it"
+                "v": "The last use of it had a problem. Only people who can open this page see it"
               }
             ]
           ]
@@ -38466,7 +39139,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"This connector is not available on this deployment.\""
+                "v": "\"That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on.\""
               }
             ],
             [
@@ -38522,7 +39195,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"This connection is not active.\""
+                "v": "\"This connection is not working right now. Reconnect it, then try again.\""
               }
             ],
             [
@@ -38743,7 +39416,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Google Workspace va Microsoft 365 uçun alohida rozilik şakllari ham bor. BYOM yoki Sovereign órnatmasida operator CRM, murojaatlar (ticketing) va buxgalteriya adapterlarini taklif qila oladi. Faqat sozlangan biznes adapterlari kórinadi; Cloud órnatmasi ularni taşkilotlar bóyiça yónaltiriş tekşiruvdan ótmaguniça taklif qilmaydi."
+                "v": "Google Workspace va Microsoft 365 uçun alohida rozilik şakllari ham bor. BYOM yoki Sovereign órnatmasida operator CRM, murojaatlar (ticketing) va buxgalteriya adapterlarini, uçraşuv qaydlari xizmatini hamda "
+              },
+              {
+                "t": "link",
+                "v": "boşqa tizim vositalarini",
+                "href": "mcp-tools"
+              },
+              {
+                "t": "text",
+                "v": " taklif qila oladi. Faqat operatoringiz sozlagan adapterlar kórinadi. Cloud órnatmasi ularni taklif qilmaydi."
               }
             ]
           },
@@ -38782,11 +39464,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Connected tools"
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing."
+                "v": " (ulangan vositalar) bandini oçing."
               }
             ]
           },
@@ -38822,7 +39504,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Operatoringiz konnektorlarni yoqmagan bólsa, sahifada şunday yozuv turadi: \"Connectors are not turned on for this deployment, so nothing here can send or receive anything. An operator turns them on. Nothing is being simulated in the meantime.\" (Bu órnatmada konnektorlar yoqilmagan, şuning uçun bu yerda heç narsa yuborilmaydi va qabul qilinmaydi. Ularni operator yoqadi. Hozirça heç narsa taqlid ham qilinmayapti.) Operator ularni yoqmaguniça "
+                "v": "Operatoringiz konnektorlarni yoqmagan bólsa, "
+              },
+              {
+                "t": "strong",
+                "v": "Connected tools"
+              },
+              {
+                "t": "text",
+                "v": " bandi "
+              },
+              {
+                "t": "strong",
+                "v": "Boşqaruv"
+              },
+              {
+                "t": "text",
+                "v": " bólimida kórinmaydi. Sahifani baribir "
+              },
+              {
+                "t": "strong",
+                "v": "Taşqi amallar"
+              },
+              {
+                "t": "text",
+                "v": " sahifasidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Connections"
+              },
+              {
+                "t": "text",
+                "v": " havolasi orqali oçişingiz mumkin, unda şunday yozuv turadi: \"Connecting outside services isn’t turned on for your company yet, so nothing here can send or receive anything. Ask whoever set up Ensemus for your company to turn it on. Nothing is sent or pretended in the meantime.\" (Kompaniyangiz uçun taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun bu yerda heç narsa yuborilmaydi va qabul qilinmaydi. Uni yoqişni kompaniyangiz uçun Ensemus’ni sozlagan odamdan sórang. Ungaça heç narsa yuborilmaydi va yuborilgandek qilib kórsatilmaydi.) Operator ularni yoqmaguniça "
               },
               {
                 "t": "strong",
@@ -38886,7 +39600,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (elektron poçta uçun) qismini tóldiring. Imzolangan qayta çaqiruv uçun bu qismni bóş qoldiring."
+                  "v": " (elektron poçta uçun) va "
+                },
+                {
+                  "t": "strong",
+                  "v": "For email and meeting notes"
+                },
+                {
+                  "t": "text",
+                  "v": " (elektron poçta va uçraşuv qaydlari uçun) qismlarini tóldiring. Imzolangan qayta çaqiruv uçun ikkala qismni ham bóş qoldiring."
                 }
               ],
               [
@@ -38993,11 +39715,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Name on your mail server's certificate"
+                    "v": "Name on the server certificate"
                   },
                   {
                     "t": "text",
-                    "v": " (poçta serveringiz sertifikatidagi nom)"
+                    "v": " (server sertifikatidagi nom)"
                   }
                 ],
                 [
@@ -39056,7 +39778,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Sahifada u ixtiyoriy deyilgan, lekin şifrlaşni talab qiladigan órnatma (operatoringiz boşqaça aytmagan bólsa, órnatma aynan şunday işlaydi) sertifikat nomi kórsatilmagan ulaniş orqali xat yubora olmaydi. Bunday ulaniş orqali yuborilmoqçi bólgan har bir xat "
+                "v": " Şakl ulanişni usiz ham qabul qiladi, lekin şifrlaşni talab qiladigan órnatma (operatoringiz boşqaça aytmagan bólsa, órnatma aynan şunday işlaydi) bunday ulaniş orqali xat yubora olmaydi. U orqali yuborilmoqçi bólgan har bir xat "
               },
               {
                 "t": "strong",
@@ -39064,7 +39786,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (yuborilmagan) holatida va şu izoh bilan tugaydi: \"Nothing on this deployment was able to pick it up.\" (Bu órnatmada uni qabul qilib oladigan heç narsa topilmadi.)"
+                "v": " (yuborilmagan) holatida va şu izoh bilan tugaydi: \"Nothing here was able to send it.\" (Bu yerda uni yubora oladigan heç narsa topilmadi.)"
               }
             ]
           },
@@ -39168,7 +39890,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (kórib çiqiladigan ózgarişlarni taklif qilişga ruxsat) bandini belgilamang. Uni belgilaş mahalliy ruxsatlarning yuqori çegarasini kótaradi; manbaning ózi ham har bir sórovga mustaqil ravişda ruxsat berişi şart va har bir taklif qilingan ózgariş baribir tasdiqni talab qiladi. Buxgalteriya ulanişi qoralama yaratişi va izohlarni tahrirlaşi mumkin, lekin tólov qilmaydi va pul ótkazmaydi."
+                  "v": " (kórib çiqiladigan ózgarişlarni taklif qilişga ruxsat) bandini belgilamang. Uni belgilasangiz, odamlar şu ulaniş orqali ózgariş taklif qila oladi. Manba tizimning ózi ham har bir sórovga ruxsat berişi kerak va har bir taklif qilingan ózgariş baribir tasdiqni talab qiladi. Buxgalteriya ulanişi qoralama yaratişi va izohlarni tahrirlaşi mumkin, lekin tólov qilmaydi va pul ótkazmaydi."
                 }
               ],
               [
@@ -39208,7 +39930,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kiriş ma’lumotlari şifrlanadi va heç qaçon qaytarib kórsatilmaydi. Tekşiruv şaklni rad etsa, xavfsiz tanlovlar saqlanib qoladi, oçilgan qism oçiq turadi va kiriş ma’lumotlarini qayta kiritişingiz kerak bóladi. JavaScript yoqilgan bólsa, xavfsiz tanlovlar óşa hisob va óşa varaqda şaxsni qayta tasdiqlaşga ótib qaytganda ham saqlanişi mumkin; kiriş ma’lumotlari bu qoralamalar xotirasiga heç qaçon tuşmaydi. Sahifani qayta yuklaş yoki tizimdan çiqiş faqat xotirada turadigan bu qoralamalarni óçiradi."
+                "v": "Kiriş ma’lumotlari şifrlanadi va heç qaçon qaytarib kórsatilmaydi. Şakl rad etilsa, boşqa tanlovlaringiz saqlanib qoladi, kiriş ma’lumotlarini esa qayta kiritişingiz kerak bóladi. JavaScript yoqilgan bólsa, şaxsingizni tasdiqlaşga ótib, óşa varaqning ózida qaytib kelganingizda ham bu tanlovlar qisqa vaqt saqlanib turişi mumkin. Kiriş ma’lumotlari heç qaçon saqlab qolinmaydi. Sahifani qayta yuklaş yoki tizimdan çiqiş bu tanlovlarni óçiradi."
               }
             ]
           },
@@ -39217,7 +39939,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ulanişni yaratiş sozlamani qayd etadi va mavjud fon sinxronlaşini navbatga qóyadi. Bu manba bilan aloqa borligini ham, importga ruxsat borligini ham isbotlamaydi. Tanlangan yozuvlar "
+                "v": "Ulaniş qóşilganda tanlovlaringiz saqlanadi, keyin Ensemus tanlangan yozuvlarni fonda óqiydi. Ulanişning róyxatda turişi manba bilan aloqa borligini ham, manba importga ruxsat berişini ham kórsatmaydi. Tanlangan yozuvlar "
               },
               {
                 "t": "strong",
@@ -39225,7 +39947,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida faqat sinxronlaş muvaffaqiyatli ótib, manbadagi kiriş huquqlari (ACL) moslaştirilgandan keyin paydo bóladi. Kompaniya administratori bólişning ózi ularning mazmuniga kiriş huquqini bermaydi. "
+                "v": " sahifasida faqat sinxronlaş muvaffaqiyatli ótgandan keyin va faqat manbaning ózi kiriş huquqi bergan odamlarga kórinadi. Kompaniya administratori bólişning ózi ularning mazmuniga kiriş huquqini bermaydi. "
               },
               {
                 "t": "strong",
@@ -39369,13 +40091,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"The last problem, with code\" (oxirgi muammo, kodi bilan) va kod"
+                    "v": "\"Something went wrong the last time it was used.\" (Oxirgi marta işlatilganda nimadir notóǵri ketdi.) va sababi"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Oxirgi marta işlatilganda nimadir notóǵri ketgan. Buni faqat şu sahifani oça oladigan odamlar kóradi"
+                    "v": "Undan oxirgi foydalanişda muammo çiqqan. Buni faqat şu sahifani oça oladigan odamlar kóradi"
                   }
                 ]
               ]
@@ -39583,7 +40305,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connector is not available on this deployment.\" (Bu konnektor bu órnatmada mavjud emas.)"
+                    "v": "\"That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on.\" (Bu xizmatni bu yerda ulab bólmaydi. Uni yoqişni siz uçun Ensemus’ni yurituvçi odamdan sórang.)"
                   }
                 ],
                 [
@@ -39639,7 +40361,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connection is not active.\" (Bu ulaniş faol emas.)"
+                    "v": "\"This connection is not working right now. Reconnect it, then try again.\" (Bu ulaniş hozir işlamayapti. Uni qayta ulang, keyin yana urinib kóring.)"
                   }
                 ],
                 [
@@ -39852,7 +40574,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "У Google Workspace и Microsoft 365 есть и собственные формы согласия. В установке BYOM или Sovereign оператор может предложить адаптеры для CRM, службы заявок и бухгалтерского учёта. Показываются только настроенные бизнес-адаптеры; развёртывание Cloud не предлагает их, пока не проверена маршрутизация по организациям."
+                "v": "У Google Workspace и Microsoft 365 есть и собственные формы согласия. В установке BYOM или Sovereign оператор может предложить адаптеры для CRM, службы заявок и бухгалтерского учёта, сервис заметок встреч и "
+              },
+              {
+                "t": "link",
+                "v": "инструменты из другой системы",
+                "href": "mcp-tools"
+              },
+              {
+                "t": "text",
+                "v": ". Показываются только те адаптеры, которые настроил ваш оператор. Развёртывание Cloud их не предлагает."
               }
             ]
           },
@@ -39891,11 +40622,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Connected tools"
               },
               {
                 "t": "text",
-                "v": "."
+                "v": " (подключённые инструменты)."
               }
             ]
           },
@@ -39931,7 +40662,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Если ваш оператор не включил коннекторы, на странице написано: \"Connectors are not turned on for this deployment, so nothing here can send or receive anything. An operator turns them on. Nothing is being simulated in the meantime.\" (Для этого развёртывания коннекторы не включены, поэтому здесь ничего нельзя отправить или получить. Их включает оператор. Тем временем ничего не имитируется.) Пока он этого не сделает, вы не увидите "
+                "v": "Если ваш оператор не включил коннекторы, пункта "
+              },
+              {
+                "t": "strong",
+                "v": "Connected tools"
+              },
+              {
+                "t": "text",
+                "v": " в разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Администрирование"
+              },
+              {
+                "t": "text",
+                "v": " нет. Страницу всё равно можно открыть по ссылке "
+              },
+              {
+                "t": "strong",
+                "v": "Connections"
+              },
+              {
+                "t": "text",
+                "v": " на странице "
+              },
+              {
+                "t": "strong",
+                "v": "Внешние действия"
+              },
+              {
+                "t": "text",
+                "v": ", и на ней написано: \"Connecting outside services isn’t turned on for your company yet, so nothing here can send or receive anything. Ask whoever set up Ensemus for your company to turn it on. Nothing is sent or pretended in the meantime.\" (Подключение внешних сервисов для вашей компании ещё не включено, поэтому здесь ничего нельзя отправить или получить. Попросите того, кто настраивал Ensemus для вашей компании, включить его. Тем временем ничего не отправляется и не имитируется.) Пока оператор этого не сделает, вы не увидите "
               },
               {
                 "t": "strong",
@@ -39999,7 +40762,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Для почты заполните группу "
+                  "v": "Для почты заполните группы "
                 },
                 {
                   "t": "strong",
@@ -40007,7 +40770,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (для почты) по таблице ниже. Для подписанного обратного вызова оставьте эту группу пустой."
+                  "v": " (для почты) и "
+                },
+                {
+                  "t": "strong",
+                  "v": "For email and meeting notes"
+                },
+                {
+                  "t": "text",
+                  "v": " (для почты и заметок встреч) по таблице ниже. Для подписанного обратного вызова оставьте обе группы пустыми."
                 }
               ],
               [
@@ -40118,11 +40889,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Name on your mail server's certificate"
+                    "v": "Name on the server certificate"
                   },
                   {
                     "t": "text",
-                    "v": " (имя в сертификате вашего почтового сервера)"
+                    "v": " (имя в сертификате сервера)"
                   }
                 ],
                 [
@@ -40181,7 +40952,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " На странице это поле названо необязательным, но развёртывание, которое требует шифрования (а оно требует его, если ваш оператор не указал иное), не может отправлять через подключение без этого имени. Каждое письмо через такое подключение заканчивается статусом "
+                "v": " Форма принимает подключение и без него, но развёртывание, которое требует шифрования (а оно требует его, если ваш оператор не указал иное), не может отправлять через такое подключение. Каждое письмо через него заканчивается статусом "
               },
               {
                 "t": "strong",
@@ -40189,7 +40960,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (не отправлено) с сообщением \"Nothing on this deployment was able to pick it up.\" (Ничто в этом развёртывании не смогло взять это в обработку.)"
+                "v": " (не отправлено) с сообщением \"Nothing here was able to send it.\" (Здесь ничто не смогло это отправить.)"
               }
             ]
           },
@@ -40301,7 +41072,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (разрешить предложения проверенных изменений). Если отметить этот пункт, локальный предел разрешений повысится; источник должен сам разрешить каждый запрос, а каждое предложенное изменение всё равно требует согласования. В бухгалтерском учёте можно создавать черновики и редактировать заметки, но нельзя платить или переводить деньги."
+                  "v": " (разрешить предложения проверенных изменений). Если отметить этот пункт, люди смогут предлагать изменения через это подключение. Система-источник тоже должна разрешить каждый запрос, а каждое предложенное изменение всё равно требует согласования. В бухгалтерском учёте можно создавать черновики и редактировать заметки, но нельзя платить или переводить деньги."
                 }
               ],
               [
@@ -40341,7 +41112,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Учётные данные запечатываются и никогда не возвращаются. Если проверка не приняла форму, безопасные значения остаются выбранными, раздел остаётся раскрытым, а учётные данные нужно ввести снова. Если включён JavaScript, безопасные значения могут сохраниться и после перехода к повторному подтверждению личности и обратно в том же аккаунте и той же вкладке; учётные данные в это хранилище черновиков не попадают никогда. Такие черновики хранятся только в памяти, и перезагрузка страницы или выход их стирает."
+                "v": "Учётные данные запечатываются и никогда не возвращаются. Если форма не принята, остальные выбранные вами значения сохраняются, а учётные данные нужно ввести снова. Если включён JavaScript, эти значения могут ненадолго сохраниться и тогда, когда вы уходите подтвердить личность и возвращаетесь в той же вкладке. Учётные данные не сохраняются никогда. Перезагрузка страницы или выход стирает эти значения."
               }
             ]
           },
@@ -40350,7 +41121,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "При создании записываются настройки и ставится в очередь существующая фоновая синхронизация. Это не доказывает ни того, что связь с источником есть, ни того, что есть разрешения на импорт. Выбранные записи появляются в разделе "
+                "v": "Когда вы добавляете подключение, ваш выбор сохраняется, а затем Ensemus в фоновом режиме читает выбранные записи. Само наличие подключения в списке не показывает, что источник доступен или что он разрешает импорт. Выбранные записи появляются в разделе "
               },
               {
                 "t": "strong",
@@ -40358,7 +41129,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " только после успешной синхронизации и сопоставления прав доступа источника. Сама по себе роль администратора компании не даёт доступа к их содержимому. "
+                "v": " только после успешной синхронизации и только у тех, кому источник даёт к ним доступ. Сама по себе роль администратора компании не даёт доступа к их содержимому. "
               },
               {
                 "t": "strong",
@@ -40502,13 +41273,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"The last problem, with code\" (Последняя проблема, с кодом) и код"
+                    "v": "\"Something went wrong the last time it was used.\" (При последнем использовании что-то пошло не так.) и причина"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "При последнем использовании что-то пошло не так. Это видят только те, кто может открыть эту страницу"
+                    "v": "Последнее использование подключения прошло с проблемой. Это видят только те, кто может открыть эту страницу"
                   }
                 ]
               ]
@@ -40724,7 +41495,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connector is not available on this deployment.\" (Этот коннектор недоступен в этом развёртывании.)"
+                    "v": "\"That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on.\" (Этот сервис здесь подключить нельзя. Попросите того, кто управляет вашим Ensemus, включить его.)"
                   }
                 ],
                 [
@@ -40780,7 +41551,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connection is not active.\" (Это подключение не активно.)"
+                    "v": "\"This connection is not working right now. Reconnect it, then try again.\" (Это подключение сейчас не работает. Подключите его заново и попробуйте ещё раз.)"
                   }
                 ],
                 [
@@ -40906,7 +41677,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Generated local API and browser checks are recorded in the release candidate report. This guide still awaits the required CI-backed checks and independent user walkthrough. Business connection setup is available on explicitly operator-routed BYOM/Sovereign installations; see "
+            "v": "Business connections are available on BYOM and Sovereign installations where your operator has set up an adapter; see "
           },
           {
             "t": "link",
@@ -40915,7 +41686,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Durable execution and real provider acceptance remain separate gates."
+            "v": "."
           }
         ]
       },
@@ -40982,7 +41753,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Open a record to see its source name, reference, version, classification and last-read time. These are stored values, so check the connected system for its latest state. A changed snapshot stays hidden until its corresponding source permissions commit. Removing a grant or revoking the connection removes access on the next request."
+            "v": "Open a record to see its source name, reference, version, classification and last-read time. These are stored values, so check the connected system for its latest state. A changed record stays hidden until Ensemus has also saved its permissions from the source. Removing a grant or revoking the connection removes access on the next request."
           }
         ]
       },
@@ -41009,7 +41780,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " lists the fields this source allows you to change. Choose a field, enter its new value, or select "
+            "v": " lists the fields Ensemus can change on this kind of record. It can appear for a read-only connection too, and the request is then refused with \"This connection was not given permission to change records.\" Choose a field, enter its new value, or select "
           },
           {
             "t": "strong",
@@ -41172,7 +41943,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Removing a source grant hides record-backed proposals and their reviews on the next request. Invoice drafts name no existing target record: their manually entered content remains protected by their Work and connection access. Installing a department pack grants no source access or connector. Customer setup does not prove connectivity. Built-worker execution and real provider acceptance remain separate release gates."
+            "v": "Removing a source grant hides record-backed proposals and their reviews on the next request. Invoice drafts name no existing target record: their manually entered content remains protected by their Work and connection access. Installing a department pack grants no source access or connector."
           }
         ]
       }
@@ -41199,7 +41970,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yaratilgan mahalliy API va brauzer tekşiruvlari reliz-nomzod hisobotida qayd etilgan. Bu qóllanma hali CI’da bajariladigan majburiy tekşiruvlarni va mustaqil foydalanuvçi uni boşdan-oyoq bajarib kórişini kutmoqda. Biznes ulanişini sozlaş operator aniq yónaltirgan BYOM/Sovereign órnatmalarida mavjud; "
+                "v": "Biznes ulanişlari operatoringiz adapterni sozlab qóygan BYOM va Sovereign órnatmalarida mavjud; "
               },
               {
                 "t": "link",
@@ -41208,7 +41979,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasiga qarang. Uzilişlarga bardoşli ijro va haqiqiy provayder bilan qabul sinovi alohida şartlar bólib qoladi."
+                "v": " sahifasiga qarang."
               }
             ]
           },
@@ -41275,7 +42046,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yozuvning manba nomini, identifikatorini, versiyasini, maxfiylik darajasini va oxirgi marta óqilgan vaqtini kóriş uçun uni oçing. Bular saqlangan qiymatlar, şuning uçun eng sónggi holatni ulangan tizimdan tekşiring. Ózgargan nusxa unga tegişli manba ruxsatlari yozib bólinguniça yaşirin turadi. Ruxsatni olib taşlaş yoki ulanişni bekor qiliş keyingi sórovdayoq kiriş huquqini tóxtatadi."
+                "v": "Yozuvning manba nomini, identifikatorini, versiyasini, maxfiylik darajasini va oxirgi marta óqilgan vaqtini kóriş uçun uni oçing. Bular saqlangan qiymatlar, şuning uçun eng sónggi holatni ulangan tizimdan tekşiring. Ózgargan yozuv Ensemus uning manbadagi ruxsatlarini ham saqlab bólmaguniça yaşirin turadi. Ruxsatni olib taşlaş yoki ulanişni bekor qiliş keyingi sórovdayoq kiriş huquqini tóxtatadi."
               }
             ]
           },
@@ -41302,7 +42073,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (maydonni ózgartirişni taklif qiliş) bólimi bu manba sizga ózgartiriş huquqini bergan maydonlarni kórsatadi. Maydonni tanlang, yangi qiymatini kiriting yoki "
+                "v": " (maydonni ózgartirişni taklif qiliş) bólimi Ensemus şu turdagi yozuvda ózgartira oladigan maydonlarni kórsatadi. Bu bólim faqat óqiş uçun qóşilgan ulanişda ham çiqişi mumkin. Bunday ulanişda sórov şu xabar bilan rad etiladi: \"This connection was not given permission to change records.\" (Bu ulanişga yozuvlarni ózgartirişga ruxsat berilmagan.) Maydonni tanlang, yangi qiymatini kiriting yoki "
               },
               {
                 "t": "strong",
@@ -41461,7 +42232,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Manba ruxsatini olib taşlaş yozuvga asoslangan takliflarni va ularning kórib çiqişlarini keyingi sórovdayoq yaşiradi. Hisob-faktura qoralamalari mavjud yozuvlardan birini ózgartiriladigan yozuv sifatida kórsatmaydi: qólda kiritilgan mazmun óz işi va ulanişining kiriş huquqlari bilan himoyalangan bólib qoladi. Bólim tóplamini órnatiş manbaga kiriş huquqini ham, konnektorni ham bermaydi. Mijoz tomonidagi sozlaş aloqa borligini isbotlamaydi. Yiǵilgan fon xizmatidagi (worker) ijro va haqiqiy provayder bilan qabul sinovi relizning alohida şartlari bólib qoladi."
+                "v": "Manba ruxsatini olib taşlaş yozuvga asoslangan takliflarni va ularning kórib çiqişlarini keyingi sórovdayoq yaşiradi. Hisob-faktura qoralamalari mavjud yozuvlardan birini ózgartiriladigan yozuv sifatida kórsatmaydi: qólda kiritilgan mazmun óz işi va ulanişining kiriş huquqlari bilan himoyalangan bólib qoladi. Bólim tóplamini órnatiş manbaga kiriş huquqini ham, konnektorni ham bermaydi."
               }
             ]
           }
@@ -41488,7 +42259,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Результаты сгенерированных локальных проверок API и браузера записаны в отчёте о релиз-кандидате. Для этого руководства ещё не выполнены обязательные проверки в CI и независимое прохождение шагов пользователем. Настройка бизнес-подключений доступна в установках BYOM и Sovereign, где оператор явно задал маршрутизацию; см. "
+                "v": "Бизнес-подключения доступны в установках BYOM и Sovereign, где ваш оператор настроил адаптер; см. "
               },
               {
                 "t": "link",
@@ -41497,7 +42268,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Надёжное выполнение и приёмка с настоящим поставщиком остаются отдельными условиями выпуска."
+                "v": "."
               }
             ]
           },
@@ -41564,7 +42335,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Откройте запись, чтобы увидеть название источника, обозначение записи в нём, версию, класс данных и время последнего чтения. Это сохранённые значения, поэтому актуальное состояние проверяйте в подключённой системе. Изменённый снимок остаётся скрытым, пока не сохранены соответствующие ему разрешения источника. Если право доступа удалено или подключение отозвано, доступ пропадает при следующем запросе."
+                "v": "Откройте запись, чтобы увидеть название источника, обозначение записи в нём, версию, класс данных и время последнего чтения. Это сохранённые значения, поэтому актуальное состояние проверяйте в подключённой системе. Изменённая запись остаётся скрытой, пока Ensemus не сохранит и её разрешения из источника. Если право доступа удалено или подключение отозвано, доступ пропадает при следующем запросе."
               }
             ]
           },
@@ -41591,7 +42362,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (предложить изменение поля) перечислены поля, которые источник разрешает вам изменять. Выберите поле и введите новое значение или отметьте "
+                "v": " (предложить изменение поля) перечислены поля, которые Ensemus может изменять в записях этого вида. Раздел может появиться и для подключения только на чтение; тогда запрос отклоняется с сообщением \"This connection was not given permission to change records.\" (Этому подключению не дано разрешение изменять записи.) Выберите поле и введите новое значение или отметьте "
               },
               {
                 "t": "strong",
@@ -41754,7 +42525,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Если удалить право доступа в источнике, при следующем запросе предложения, основанные на записях, и их проверки скрываются. Черновики счетов не указывают на существующую целевую запись: их содержимое, введённое вручную, по-прежнему защищено доступом к работе и подключению. Установка пакета отдела не даёт ни доступа к источнику, ни коннектора. Настройка, выполненная на стороне заказчика, не доказывает, что связь есть. Выполнение в собранном фоновом обработчике и приёмка с настоящим поставщиком остаются отдельными условиями выпуска."
+                "v": "Если удалить право доступа в источнике, при следующем запросе предложения, основанные на записях, и их проверки скрываются. Черновики счетов не указывают на существующую целевую запись: их содержимое, введённое вручную, по-прежнему защищено доступом к работе и подключению. Установка пакета отдела не даёт ни доступа к источнику, ни коннектора."
               }
             ]
           }
@@ -41791,7 +42562,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "An email from Ensemus always belongs to a piece of work, and it always needs someone else to approve exactly what it says. Nothing goes until they do. Once it goes, it cannot be taken back."
+            "v": "An email you propose in Ensemus always belongs to a piece of work, and it always needs someone else to approve exactly what it says. Nothing goes until they do. Once it goes, it cannot be taken back."
           }
         ]
       },
@@ -41833,7 +42604,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Emails from this work"
+              "v": "Changes outside Ensemus"
             },
             {
               "t": "text",
@@ -41907,11 +42678,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
+            "v": "Approvals"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
             "v": "External actions"
           },
           {
             "t": "text",
-            "v": " in the main navigation."
+            "v": ", in the main navigation."
           }
         ]
       },
@@ -42064,7 +42843,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " and in their inbox. No approval request or reminder goes by email. They see "
+            "v": " and in their inbox. If email is set up for your deployment and they have confirmed their email address, the request and its reminders can also reach them by email, depending on their "
+          },
+          {
+            "t": "strong",
+            "v": "Email settings"
+          },
+          {
+            "t": "text",
+            "v": ". They see "
           },
           {
             "t": "strong",
@@ -42086,7 +42873,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " \"Ensemus then sends exactly this, once, through your mail server.\""
+              "v": " \"If you approve, Ensemus sends exactly this, once, through your mail server.\""
             }
           ],
           [
@@ -42096,7 +42883,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " \"It is not sent, and it will not be without a new approval.\""
+              "v": " \"If you deny it, it is not sent, and it will not be without a new approval.\""
             }
           ]
         ]
@@ -42485,7 +43272,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"Sending email is not turned on for this deployment.\""
+                "v": "\"Sending email is not turned on here.\""
               }
             ],
             [
@@ -42505,7 +43292,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"Restricted work cannot be sent outside this deployment.\""
+                "v": "\"Restricted work cannot be emailed outside Ensemus.\""
               }
             ],
             [
@@ -42569,7 +43356,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"You cannot approve your own request.\""
+                "v": "\"You cannot approve your own request. Someone else needs to decide it.\""
               }
             ],
             [
@@ -42589,7 +43376,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"A review of this work is already open. It has to be decided first.\""
+                "v": "\"A review of this work is already waiting. It needs a decision before you ask for another.\""
               }
             ],
             [
@@ -42649,7 +43436,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"This connection is not active.\""
+                "v": "\"This connection is not working right now. Reconnect it, then try again.\""
               }
             ],
             [
@@ -42694,7 +43481,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"That cannot be done while the work is in this status.\""
+                "v": "\"That cannot be done while the work has this status. Reload to see where it stands.\""
               }
             ],
             [
@@ -42714,7 +43501,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"This approval is assigned to someone else.\""
+                "v": "A person's name, then \"decides this one.\""
               }
             ],
             [
@@ -42733,8 +43520,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             [
               {
+                "t": "strong",
+                "v": "Page not found"
+              },
+              {
                 "t": "text",
-                "v": "\"Not found, or you do not have access.\""
+                "v": ", or \"We could not find that. It may have been removed, or it is not shared with you.\""
               }
             ],
             [
@@ -42854,7 +43645,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Ensemus hands every email to the one mail server your operator has set for this deployment, and nobody in an organization can name another. On a Sovereign deployment, your operator makes that a mail server on your site. What your mail server does next is up to it."
+            "v": "Ensemus hands every email you propose this way to the one mail server your operator has set for this deployment, and nobody in an organization can name another. On a Sovereign deployment, your operator makes that a mail server on your site. What your mail server does next is up to it."
           }
         ]
       }
@@ -42881,7 +43672,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’dan yuboriladigan xat har doim biror işga tegişli bóladi va uning aynan qanday yozilganini har doim boşqa odam tasdiqlaşi kerak. U tasdiqlamaguniça heç narsa ketmaydi. Xat ketgandan keyin esa uni qaytarib bólmaydi."
+                "v": "Ensemus’da siz taklif qiladigan xat har doim biror işga tegişli bóladi va uning aynan qanday yozilganini har doim boşqa odam tasdiqlaşi kerak. U tasdiqlamaguniça heç narsa ketmaydi. Xat ketgandan keyin esa uni qaytarib bólmaydi."
               }
             ]
           },
@@ -42923,11 +43714,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Emails from this work"
+                  "v": "Changes outside Ensemus"
                 },
                 {
                   "t": "text",
-                  "v": " (şu iş bóyiça xatlar) bólimiga óting."
+                  "v": " (Ensemus’dan taşqaridagi ózgarişlar) bólimiga óting."
                 }
               ],
               [
@@ -42981,7 +43772,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (tasdiq kutilmoqda) holati kórinadi. Keyinçalik unga asosiy menyudagi "
+                "v": " (tasdiq kutilmoqda) holati kórinadi. Keyinçalik unga asosiy menyuda "
+              },
+              {
+                "t": "strong",
+                "v": "Tasdiqlaşlar"
+              },
+              {
+                "t": "text",
+                "v": ", keyin "
               },
               {
                 "t": "strong",
@@ -42989,7 +43788,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasidan qaytişingiz mumkin."
+                "v": " orqali qaytişingiz mumkin."
               }
             ]
           },
@@ -43178,7 +43977,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifalarida topadi. Tasdiq sórovi ham, eslatma ham elektron poçta orqali yuborilmaydi. Tasdiqlovçi "
+                "v": " sahifalarida topadi. Órnatmangizda elektron poçta sozlangan va bu odam elektron poçta manzilini tasdiqlagan bólsa, uning "
+              },
+              {
+                "t": "strong",
+                "v": "Email settings"
+              },
+              {
+                "t": "text",
+                "v": " (elektron poçta sozlamalari) tanloviga qarab, sórov va eslatmalar unga elektron poçta orqali ham kelişi mumkin. Tasdiqlovçi "
               },
               {
                 "t": "strong",
@@ -43200,7 +44007,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (tasdiqlaş): \"Ensemus then sends exactly this, once, through your mail server.\" (Şundan keyin Ensemus aynan şuni poçta serveringiz orqali bir marta yuboradi.)"
+                  "v": " (tasdiqlaş): \"If you approve, Ensemus sends exactly this, once, through your mail server.\" (Tasdiqlasangiz, Ensemus aynan şuni poçta serveringiz orqali bir marta yuboradi.)"
                 }
               ],
               [
@@ -43210,7 +44017,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (rad etiş): \"It is not sent, and it will not be without a new approval.\" (U yuborilmaydi va yangi tasdiqsiz yuborilmaydi ham.)"
+                  "v": " (rad etiş): \"If you deny it, it is not sent, and it will not be without a new approval.\" (Rad etsangiz, u yuborilmaydi va yangi tasdiqsiz yuborilmaydi ham.)"
                 }
               ]
             ]
@@ -43627,7 +44434,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Sending email is not turned on for this deployment.\" (Bu órnatmada elektron xat yuboriş yoqilmagan.)"
+                    "v": "\"Sending email is not turned on here.\" (Bu yerda elektron xat yuboriş yoqilmagan.)"
                   }
                 ],
                 [
@@ -43647,7 +44454,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Restricted work cannot be sent outside this deployment.\" (Çeklangan işni bu órnatmadan taşqariga yuborib bólmaydi.)"
+                    "v": "\"Restricted work cannot be emailed outside Ensemus.\" (Çeklangan işni elektron poçta orqali Ensemus’dan taşqariga yuborib bólmaydi.)"
                   }
                 ],
                 [
@@ -43715,7 +44522,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"You cannot approve your own request.\" (Óz sórovingizni tasdiqlay olmaysiz.)"
+                    "v": "\"You cannot approve your own request. Someone else needs to decide it.\" (Óz sórovingizni tasdiqlay olmaysiz. U bóyiça boşqa odam qaror qilişi kerak.)"
                   }
                 ],
                 [
@@ -43735,7 +44542,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"A review of this work is already open. It has to be decided first.\" (Bu iş bóyiça kórib çiqiş allaqaçon oçiq. Avval uni hal qiliş kerak.)"
+                    "v": "\"A review of this work is already waiting. It needs a decision before you ask for another.\" (Bu iş bóyiça kórib çiqiş allaqaçon kutib turibdi. Yangisini sóraşdan oldin u bóyiça qaror qilinişi kerak.)"
                   }
                 ],
                 [
@@ -43795,7 +44602,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connection is not active.\" (Bu ulaniş faol emas.)"
+                    "v": "\"This connection is not working right now. Reconnect it, then try again.\" (Bu ulaniş hozir işlamayapti. Uni qayta ulang, keyin yana urinib kóring.)"
                   }
                 ],
                 [
@@ -43844,7 +44651,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"That cannot be done while the work is in this status.\" (Iş bu holatda ekan, buni qilib bólmaydi.)"
+                    "v": "\"That cannot be done while the work has this status. Reload to see where it stands.\" (Iş şu holatda turganda buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani qayta yuklang.)"
                   }
                 ],
                 [
@@ -43864,7 +44671,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This approval is assigned to someone else.\" (Bu tasdiq boşqa odamga biriktirilgan.)"
+                    "v": "Odamning ismi, keyin \"decides this one.\" (bu haqda qaror qiladi.)"
                   }
                 ],
                 [
@@ -43883,8 +44690,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 [
                   {
+                    "t": "strong",
+                    "v": "Page not found"
+                  },
+                  {
                     "t": "text",
-                    "v": "\"Not found, or you do not have access.\" (Topilmadi yoki sizda kiriş huquqi yóq.)"
+                    "v": " (sahifa topilmadi) yoki \"We could not find that. It may have been removed, or it is not shared with you.\" (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.)"
                   }
                 ],
                 [
@@ -44004,7 +44815,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus har bir xatni operatoringiz şu órnatma uçun belgilagan yagona poçta serveriga topşiradi va taşkilotdagi heç kim boşqa serverni kórsata olmaydi. Sovereign órnatmasida operatoringiz buni óz hududingizdagi poçta serveri qilib belgilaydi. Poçta serveringiz keyin nima qilişi unga boǵliq."
+                "v": "Ensemus siz şu tarzda taklif qilgan har bir xatni operatoringiz şu órnatma uçun belgilagan yagona poçta serveriga topşiradi va taşkilotdagi heç kim boşqa serverni kórsata olmaydi. Sovereign órnatmasida operatoringiz buni óz hududingizdagi poçta serveri qilib belgilaydi. Poçta serveringiz keyin nima qilişi unga boǵliq."
               }
             ]
           }
@@ -44031,7 +44842,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Письмо из Ensemus всегда относится к какой-то работе, и кто-то другой всегда должен согласовать его точный текст. Пока этого не произошло, ничего не отправляется. Отправленное письмо вернуть нельзя."
+                "v": "Письмо, которое вы предлагаете в Ensemus, всегда относится к какой-то работе, и кто-то другой всегда должен согласовать его точный текст. Пока этого не произошло, ничего не отправляется. Отправленное письмо вернуть нельзя."
               }
             ]
           },
@@ -44073,11 +44884,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Emails from this work"
+                  "v": "Changes outside Ensemus"
                 },
                 {
                   "t": "text",
-                  "v": " (письма из этой работы)."
+                  "v": " (изменения за пределами Ensemus)."
                 }
               ],
               [
@@ -44143,7 +44954,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (ожидает согласования). Вернуться к ней можно через пункт "
+                "v": " (ожидает согласования). Вернуться к ней можно через главное меню: откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Согласования"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
               },
               {
                 "t": "strong",
@@ -44151,7 +44970,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " в главном меню."
+                "v": "."
               }
             ]
           },
@@ -44332,7 +45151,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " и у себя во входящих. Запросы на согласование и напоминания о них по электронной почте не отправляются. Он видит "
+                "v": " и у себя во входящих. Если в вашем развёртывании настроена почта и этот человек подтвердил свой адрес, запрос и напоминания о нём могут приходить ему и по электронной почте — это зависит от его настроек в "
+              },
+              {
+                "t": "strong",
+                "v": "Email settings"
+              },
+              {
+                "t": "text",
+                "v": " (настройки почты). Он видит "
               },
               {
                 "t": "strong",
@@ -44354,7 +45181,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (согласовать): \"Ensemus then sends exactly this, once, through your mail server.\" (После этого Ensemus отправит именно это, один раз, через ваш почтовый сервер.)"
+                  "v": " (согласовать): \"If you approve, Ensemus sends exactly this, once, through your mail server.\" (Если вы согласуете, Ensemus отправит именно это, один раз, через ваш почтовый сервер.)"
                 }
               ],
               [
@@ -44364,7 +45191,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (отклонить): \"It is not sent, and it will not be without a new approval.\" (Письмо не отправлено и не будет отправлено без нового согласования.)"
+                  "v": " (отклонить): \"If you deny it, it is not sent, and it will not be without a new approval.\" (Если вы отклоните письмо, оно не будет отправлено, и без нового согласования отправить его нельзя.)"
                 }
               ]
             ]
@@ -44789,7 +45616,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Sending email is not turned on for this deployment.\" (Отправка почты в этом развёртывании не включена.)"
+                    "v": "\"Sending email is not turned on here.\" (Отправка почты здесь не включена.)"
                   }
                 ],
                 [
@@ -44809,7 +45636,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Restricted work cannot be sent outside this deployment.\" (Работу с ограниченным доступом нельзя отправить за пределы этого развёртывания.)"
+                    "v": "\"Restricted work cannot be emailed outside Ensemus.\" (Работу с ограниченным доступом нельзя отправлять по почте за пределы Ensemus.)"
                   }
                 ],
                 [
@@ -44877,7 +45704,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"You cannot approve your own request.\" (Нельзя согласовать собственный запрос.)"
+                    "v": "\"You cannot approve your own request. Someone else needs to decide it.\" (Нельзя согласовать собственный запрос. Решение должен принять кто-то другой.)"
                   }
                 ],
                 [
@@ -44897,7 +45724,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"A review of this work is already open. It has to be decided first.\" (Проверка этой работы уже открыта. Сначала нужно принять по ней решение.)"
+                    "v": "\"A review of this work is already waiting. It needs a decision before you ask for another.\" (Проверка этой работы уже ждёт решения. По ней нужно принять решение, прежде чем запрашивать другую.)"
                   }
                 ],
                 [
@@ -44957,7 +45784,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connection is not active.\" (Это подключение не активно.)"
+                    "v": "\"This connection is not working right now. Reconnect it, then try again.\" (Это подключение сейчас не работает. Подключите его заново и попробуйте ещё раз.)"
                   }
                 ],
                 [
@@ -45002,7 +45829,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"That cannot be done while the work is in this status.\" (Это нельзя сделать, пока работа в этом статусе.)"
+                    "v": "\"That cannot be done while the work has this status. Reload to see where it stands.\" (Это нельзя сделать, пока работа в этом статусе. Обновите страницу, чтобы увидеть текущий статус.)"
                   }
                 ],
                 [
@@ -45022,7 +45849,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This approval is assigned to someone else.\" (Это согласование назначено другому человеку.)"
+                    "v": "Имя человека, а затем \"decides this one.\" (принимает решение по этому запросу.)"
                   }
                 ],
                 [
@@ -45041,8 +45868,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 [
                   {
+                    "t": "strong",
+                    "v": "Page not found"
+                  },
+                  {
                     "t": "text",
-                    "v": "\"Not found, or you do not have access.\" (Не найдено, или у вас нет доступа.)"
+                    "v": " (страница не найдена) или \"We could not find that. It may have been removed, or it is not shared with you.\" (Не удалось это найти. Возможно, это удалено или вам не открыт доступ.)"
                   }
                 ],
                 [
@@ -45162,7 +45993,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus передаёт все письма одному почтовому серверу, который ваш оператор задал для этого развёртывания, и никто в организации не может указать другой. В развёртывании Sovereign ваш оператор указывает почтовый сервер на вашей площадке. Что почтовый сервер делает дальше, зависит от него."
+                "v": "Все письма, которые вы предлагаете таким способом, Ensemus передаёт одному почтовому серверу, который ваш оператор задал для этого развёртывания, и никто в организации не может указать другой. В развёртывании Sovereign ваш оператор указывает почтовый сервер на вашей площадке. Что почтовый сервер делает дальше, зависит от него."
               }
             ]
           }
@@ -45757,7 +46588,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The accountable owner of the work, and organization owners and admins who can see it. Someone only assigned to the work can read all of this, and sees: \"The accountable owner of this work or an organization admin says what they found.\" Nobody else is asked."
+            "v": "The accountable owner of the work, and organization owners and admins who can see it. Someone only assigned to the work can read all of this, and sees: \"The accountable owner of this work or an organization admin says what they found.\" Nobody else can answer, even if they proposed the email and were told about it."
           }
         ]
       },
@@ -45907,7 +46738,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"Nothing on this deployment was able to pick it up.\""
+                "v": "\"Nothing here was able to send it.\""
               }
             ],
             [
@@ -46353,7 +47184,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"Only an action that was not sent can be asked for again.\""
+                "v": "\"Only something that was not sent can be tried again.\""
               }
             ],
             [
@@ -46401,7 +47232,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"Please give a reason.\""
+                "v": "\"Please give a reason, so others know why.\""
               }
             ],
             [
@@ -46445,7 +47276,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"This connection is not active.\""
+                "v": "\"This connection is not working right now. Reconnect it, then try again.\""
               }
             ],
             [
@@ -46477,7 +47308,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ", or \"Not found, or you do not have access.\""
+                "v": ", or \"We could not find that. It may have been removed, or it is not shared with you.\""
               }
             ],
             [
@@ -47157,7 +47988,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Işning mas’ul egasi hamda işni kóra oladigan taşkilot egalari va administratorlari. Işga faqat biriktirilgan odam bularning hammasini óqiy oladi va şu yozuvni kóradi: \"The accountable owner of this work or an organization admin says what they found.\" (Nima topilganini bu işning mas’ul egasi yoki taşkilot administratori aytadi.) Boşqa heç kimdan sóralmaydi."
+                "v": "Işning mas’ul egasi hamda işni kóra oladigan taşkilot egalari va administratorlari. Işga faqat biriktirilgan odam bularning hammasini óqiy oladi va şu yozuvni kóradi: \"The accountable owner of this work or an organization admin says what they found.\" (Nima topilganini bu işning mas’ul egasi yoki taşkilot administratori aytadi.) Boşqa heç kim, hatto xatni ózi taklif qilgan va bu haqda xabar olgan bólsa ham, javob bera olmaydi."
               }
             ]
           },
@@ -47307,7 +48138,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Nothing on this deployment was able to pick it up.\" (Bu órnatmada uni qabul qilib oladigan heç narsa topilmadi.)"
+                    "v": "\"Nothing here was able to send it.\" (Bu yerda uni yubora oladigan heç narsa topilmadi.)"
                   }
                 ],
                 [
@@ -47749,7 +48580,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Only an action that was not sent can be asked for again.\" (Faqat yuborilmagan amalni qayta sóraş mumkin.)"
+                    "v": "\"Only something that was not sent can be tried again.\" (Faqat yuborilmagan narsa uçun qayta urinib kóriş mumkin.)"
                   }
                 ],
                 [
@@ -47797,7 +48628,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Please give a reason.\" (Sababini kórsating.)"
+                    "v": "\"Please give a reason, so others know why.\" (Boşqalar sababini bilişi uçun sabab yozing.)"
                   }
                 ],
                 [
@@ -47841,7 +48672,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connection is not active.\" (Bu ulaniş faol emas.)"
+                    "v": "\"This connection is not working right now. Reconnect it, then try again.\" (Bu ulaniş hozir işlamayapti. Uni qayta ulang, keyin yana urinib kóring.)"
                   }
                 ],
                 [
@@ -47873,7 +48704,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " (sahifa topilmadi) yoki \"Not found, or you do not have access.\" (Topilmadi yoki sizda kiriş huquqi yóq.)"
+                    "v": " (sahifa topilmadi) yoki \"We could not find that. It may have been removed, or it is not shared with you.\" (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.)"
                   }
                 ],
                 [
@@ -48549,7 +49380,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ответственный владелец работы, а также владельцы организации и администраторы, которым она видна. Тот, кто только назначен на работу, может всё это прочитать и видит: \"The accountable owner of this work or an organization admin says what they found.\" (Что выяснилось, сообщает ответственный владелец этой работы или администратор организации.) Больше никого не спрашивают."
+                "v": "Ответственный владелец работы, а также владельцы организации и администраторы, которым она видна. Тот, кто только назначен на работу, может всё это прочитать и видит: \"The accountable owner of this work or an organization admin says what they found.\" (Что выяснилось, сообщает ответственный владелец этой работы или администратор организации.) Никто другой ответить не может, даже если он предложил это письмо и получил о нём уведомление."
               }
             ]
           },
@@ -48699,7 +49530,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Nothing on this deployment was able to pick it up.\" (Ничто в этом развёртывании не смогло взять это в обработку.)"
+                    "v": "\"Nothing here was able to send it.\" (Здесь ничто не смогло это отправить.)"
                   }
                 ],
                 [
@@ -49145,7 +49976,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Only an action that was not sent can be asked for again.\" (Запросить снова можно только действие, которое не было отправлено.)"
+                    "v": "\"Only something that was not sent can be tried again.\" (Повторить можно только то, что не было отправлено.)"
                   }
                 ],
                 [
@@ -49193,7 +50024,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"Please give a reason.\" (Укажите причину.)"
+                    "v": "\"Please give a reason, so others know why.\" (Укажите причину, чтобы другие её знали.)"
                   }
                 ],
                 [
@@ -49241,7 +50072,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connection is not active.\" (Это подключение не активно.)"
+                    "v": "\"This connection is not working right now. Reconnect it, then try again.\" (Это подключение сейчас не работает. Подключите его заново и попробуйте ещё раз.)"
                   }
                 ],
                 [
@@ -49273,7 +50104,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " (страница не найдена) или \"Not found, or you do not have access.\" (Не найдено, или у вас нет доступа.)"
+                    "v": " (страница не найдена) или \"We could not find that. It may have been removed, or it is not shared with you.\" (Не удалось это найти. Возможно, это удалено или вам не открыт доступ.)"
                   }
                 ],
                 [
@@ -49385,7 +50216,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "A webhook here is a signed request from one of your own systems to Ensemus, which Ensemus calls a callback. It goes one way: Ensemus does not call your systems."
+            "v": "A webhook here is a signed request from one of your own systems to Ensemus, which Ensemus calls a callback. It goes one way: your system calls Ensemus, and Ensemus does not call your system back through it."
           }
         ]
       },
@@ -49752,7 +50583,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ", because no page shows it."
+            "v": ", because the "
+          },
+          {
+            "t": "strong",
+            "v": "Connections"
+          },
+          {
+            "t": "text",
+            "v": " page does not show it."
           }
         ]
       },
@@ -49800,7 +50639,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Today's connections do not read from anywhere, so this has no effect you will see."
+            "v": "A connection of this kind has nothing to read, so this has no effect you will see."
           }
         ]
       },
@@ -50432,7 +51271,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Connectors are off, the connection is not active, or it is an email connection"
+                "v": "Connectors are off, the connection is not active, or it is a kind that takes no callbacks, such as an email connection"
               }
             ],
             [
@@ -50466,7 +51305,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"This connection is not active.\""
+                "v": "\"This connection is not working right now. Reconnect it, then try again.\""
               }
             ],
             [
@@ -50486,7 +51325,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"This connector is not available on this deployment.\""
+                "v": "\"That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on.\""
               }
             ],
             [
@@ -50580,7 +51419,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu yerda webhook deganda óz tizimlaringizdan biri Ensemus’ga yuboradigan imzolangan sórov tuşuniladi. Ensemus uni qayta çaqiruv (callback) deb ataydi. U bir tomonlama işlaydi: Ensemus sizning tizimlaringizga murojaat qilmaydi."
+                "v": "Bu yerda webhook deganda óz tizimlaringizdan biri Ensemus’ga yuboradigan imzolangan sórov tuşuniladi. Ensemus uni qayta çaqiruv (callback) deb ataydi. U bir tomonlama işlaydi: tizimingiz Ensemus’ga murojaat qiladi, Ensemus esa u orqali tizimingizga qaytib murojaat qilmaydi."
               }
             ]
           },
@@ -50939,7 +51778,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " orqali olinadigan ulanişlar róyxatidan topiladi, çunki uni heç bir sahifa kórsatmaydi."
+                "v": " orqali olinadigan ulanişlar róyxatidan topiladi, çunki "
+              },
+              {
+                "t": "strong",
+                "v": "Connections"
+              },
+              {
+                "t": "text",
+                "v": " sahifasi uni kórsatmaydi."
               }
             ]
           },
@@ -50987,7 +51834,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hozirgi ulanişlar heç qayerdan ma’lumot óqimaydi, şuning uçun bu siz kóradigan natija bermaydi."
+                "v": "Bu turdagi ulanişda óqiladigan narsa yóq, şuning uçun bu siz kóradigan natija bermaydi."
               }
             ]
           },
@@ -51627,7 +52474,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Konnektorlar óçirilgan, ulaniş faol emas yoki bu elektron poçta ulanişi"
+                    "v": "Konnektorlar óçirilgan, ulaniş faol emas yoki uning turi qayta çaqiruvlarni qabul qilmaydi, masalan elektron poçta ulanişi"
                   }
                 ],
                 [
@@ -51661,7 +52508,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connection is not active.\" (Bu ulaniş faol emas.)"
+                    "v": "\"This connection is not working right now. Reconnect it, then try again.\" (Bu ulaniş hozir işlamayapti. Uni qayta ulang, keyin yana urinib kóring.)"
                   }
                 ],
                 [
@@ -51681,7 +52528,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connector is not available on this deployment.\" (Bu konnektor bu órnatmada mavjud emas.)"
+                    "v": "\"That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on.\" (Bu xizmatni bu yerda ulab bólmaydi. Uni yoqişni siz uçun Ensemus’ni yurituvçi odamdan sórang.)"
                   }
                 ],
                 [
@@ -51775,7 +52622,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Вебхук здесь — это подписанный запрос от одной из ваших собственных систем к Ensemus. В Ensemus он называется обратным вызовом (callback). Запросы идут только в одну сторону: сам Ensemus к вашим системам не обращается."
+                "v": "Вебхук здесь — это подписанный запрос от одной из ваших собственных систем к Ensemus. В Ensemus он называется обратным вызовом (callback). Запросы идут только в одну сторону: ваша система обращается к Ensemus, а Ensemus через вебхук к ней в ответ не обращается."
               }
             ]
           },
@@ -52146,7 +52993,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ", потому что ни на одной странице он не показан."
+                "v": ", потому что на странице "
+              },
+              {
+                "t": "strong",
+                "v": "Connections"
+              },
+              {
+                "t": "text",
+                "v": " он не показан."
               }
             ]
           },
@@ -52194,7 +53049,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Нынешние подключения ниоткуда не читают данные, поэтому заметного результата у этого запроса не будет."
+                "v": "Подключению этого вида нечего читать, поэтому заметного результата у этого запроса не будет."
               }
             ]
           },
@@ -52846,7 +53701,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Коннекторы выключены, подключение не активно или это почтовое подключение"
+                    "v": "Коннекторы выключены, подключение не активно или подключение такого вида не принимает обратные вызовы, например почтовое"
                   }
                 ],
                 [
@@ -52880,7 +53735,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connection is not active.\" (Это подключение не активно.)"
+                    "v": "\"This connection is not working right now. Reconnect it, then try again.\" (Это подключение сейчас не работает. Подключите его заново и попробуйте ещё раз.)"
                   }
                 ],
                 [
@@ -52900,7 +53755,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "\"This connector is not available on this deployment.\" (Этот коннектор недоступен в этом развёртывании.)"
+                    "v": "\"That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on.\" (Этот сервис здесь подключить нельзя. Попросите того, кто управляет вашим Ensemus, включить его.)"
                   }
                 ],
                 [
@@ -53004,7 +53859,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "This guide describes the current implementation. Consent and provider wire formats still need acceptance with a provider test tenant; local checks do not establish that your account is connected."
+            "v": "You can connect your company's Google files and groups. If your organization allows it, people can also connect their own Google account for assistants they start. A connection that succeeded is listed as "
+          },
+          {
+            "t": "strong",
+            "v": "Active"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       },
@@ -53027,7 +53890,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Connections"
+            "v": "Administration"
           },
           {
             "t": "text",
@@ -53035,11 +53898,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
+            "v": "Connected tools"
+          },
+          {
+            "t": "text",
+            "v": ", and under "
+          },
+          {
+            "t": "strong",
             "v": "Connect Google Workspace or Microsoft 365"
           },
           {
             "t": "text",
-            "v": ", and chooses "
+            "v": " uses the "
           },
           {
             "t": "strong",
@@ -53047,7 +53918,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Name the connection and select "
+            "v": " form. Name the connection and select "
           },
           {
             "t": "strong",
@@ -53080,7 +53951,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Choose Ensemus's configured app or your own app. Your own app requires its client details and the callback address shown in the form. Continue to the provider's consent page. Ensemus does not ask for your provider password. Finish within ten minutes; an expired or denied attempt does not create a connection. The page shows "
+            "v": "Choose Ensemus's configured app or your own app. To use your own app, enter its client details and register the redirect address shown in the form in that app. Continue to the provider's consent page. Ensemus does not ask for your provider password. Finish within ten minutes; an expired or denied attempt does not create a connection. The page shows "
           },
           {
             "t": "strong",
@@ -53088,7 +53959,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " until the worker completes the exchange, and "
+            "v": " while Ensemus finishes the connection, and "
           },
           {
             "t": "strong",
@@ -53124,15 +53995,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Open your personal "
+            "v": "Open "
           },
           {
             "t": "strong",
-            "v": "Connections"
+            "v": "My connections"
           },
           {
             "t": "text",
-            "v": " settings. The organization decides which capabilities people may connect. Select only the mail, calendar, document or chat capabilities you need and finish the provider's consent. Available capabilities vary by provider and configuration; an unavailable capability cannot be granted by changing a form value."
+            "v": " in the menu. The page is titled "
+          },
+          {
+            "t": "strong",
+            "v": "Your connections"
+          },
+          {
+            "t": "text",
+            "v": ". The organization decides which capabilities people may connect. Select only the mail, calendar or document capabilities you need and finish the provider's consent. Available capabilities vary by provider and configuration; an unavailable capability cannot be granted by changing a form value."
           }
         ]
       },
@@ -53141,7 +54020,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Assistant reads use the initiating person's access. An external change requires review of its exact payload and records a receipt or an explicit uncertain result. If the result is uncertain, check the provider before trying again; an uncertain send is not safe to repeat automatically."
+            "v": "Assistant reads use the initiating person's access. An external change requires review of its exact content and records a receipt or an explicit uncertain result. A draft an assistant saves in your own mailbox needs no review, and is not sent. If the result is uncertain, check the provider before trying again; an uncertain send is not safe to repeat automatically."
           }
         ]
       },
@@ -53150,7 +54029,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "An owner or admin can revoke company or member connections from "
+            "v": "You can disconnect your own account on "
+          },
+          {
+            "t": "strong",
+            "v": "Your connections"
+          },
+          {
+            "t": "text",
+            "v": ". An owner or admin can revoke company or member connections from "
           },
           {
             "t": "strong",
@@ -53158,7 +54045,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". A revoked connection cannot be resumed; its owner must connect again."
+            "v": ". A revoked or disconnected connection cannot be resumed; its owner must connect again."
           }
         ]
       }
@@ -53185,7 +54072,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu qóllanma hozirgi amalga oşirilgan holatni tasvirlaydi. Rozilik oliş va provayder bilan ma’lumot almaşiş formatlari hali provayderning sinov taşkilotida qabul sinovidan ótişi kerak; mahalliy tekşiruvlar hisobingiz ulanganini isbotlamaydi."
+                "v": "Kompaniyangizning Google’dagi fayllari va guruhlarini ulaşingiz mumkin. Taşkilotingiz ruxsat bersa, odamlar ózlari işga tuşiradigan yordamçilar uçun óz Google hisobini ham ulay oladi. Muvaffaqiyatli ulangan ulaniş róyxatda "
+              },
+              {
+                "t": "strong",
+                "v": "Active"
+              },
+              {
+                "t": "text",
+                "v": " (faol) deb kórsatiladi."
               }
             ]
           },
@@ -53208,11 +54103,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Boşqaruv"
               },
               {
                 "t": "text",
-                "v": " (ulanişlar) sahifasini, keyin "
+                "v": " bólimini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Connected tools"
+              },
+              {
+                "t": "text",
+                "v": " (ulangan vositalar) sahifasini oçadi va "
               },
               {
                 "t": "strong",
@@ -53220,7 +54123,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (Google Workspace yoki Microsoft 365 ulaş) bólimini oçadi va "
+                "v": " (Google Workspace yoki Microsoft 365 ulaş) ostidagi "
               },
               {
                 "t": "strong",
@@ -53228,7 +54131,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini tanlaydi. Ulanişga nom bering va "
+                "v": " şaklidan foydalanadi. Ulanişga nom bering va "
               },
               {
                 "t": "strong",
@@ -53261,7 +54164,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’ning sozlangan ilovasini yoki óz ilovangizni tanlang. Óz ilovangiz uçun uning kiriş ma’lumotlari va şaklda kórsatilgan qayta çaqiruv manzili kerak. Provayderning rozilik sahifasiga óting. Ensemus provayderdagi parolingizni sóramaydi. Ón daqiqa içida tugating; muddati ótgan yoki rad etilgan uriniş ulaniş yaratmaydi. Fon xizmati (worker) almaşuvni tugatguniça sahifada "
+                "v": "Ensemus’ning sozlangan ilovasini yoki óz ilovangizni tanlang. Óz ilovangizdan foydalaniş uçun uning ma’lumotlarini (client details) kiriting va şaklda kórsatilgan qaytariş manzilini (redirect address) óşa ilovada róyxatdan ótkazing. Provayderning rozilik sahifasiga óting. Ensemus provayderdagi parolingizni sóramaydi. Ón daqiqa içida tugating; muddati ótgan yoki rad etilgan uriniş ulaniş yaratmaydi. Ensemus ulanişni yakunlayotganda sahifada "
               },
               {
                 "t": "strong",
@@ -53305,15 +54208,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Şaxsiy "
+                "v": "Menyuda "
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Mening ulanişlarim"
               },
               {
                 "t": "text",
-                "v": " sozlamalaringizni oçing. Odamlar qaysi imkoniyatlarni ulaşi mumkinligini taşkilot hal qiladi. Faqat ózingizga kerakli poçta, taqvim, hujjat yoki çat imkoniyatlarini tanlang va provayderda rozilik berişni yakunlang. Mavjud imkoniyatlar provayder va sozlamaga qarab farq qiladi; mavjud bólmagan imkoniyatni şakldagi qiymatni ózgartirib olib bólmaydi."
+                "v": " sahifasini oçing. Sahifaning sarlavhasi — "
+              },
+              {
+                "t": "strong",
+                "v": "Your connections"
+              },
+              {
+                "t": "text",
+                "v": " (sizning ulanişlaringiz). Odamlar qaysi imkoniyatlarni ulaşi mumkinligini taşkilot hal qiladi. Faqat ózingizga kerakli poçta, taqvim yoki hujjat imkoniyatlarini tanlang va provayderda rozilik berişni yakunlang. Mavjud imkoniyatlar provayder va sozlamaga qarab farq qiladi; mavjud bólmagan imkoniyatni şakldagi qiymatni ózgartirib olib bólmaydi."
               }
             ]
           },
@@ -53322,7 +54233,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi ma’lumotni işni boşlagan odamning kiriş huquqi bilan óqiydi. Taşqi ózgariş uçun uning aynan yuboriladigan mazmuni kórib çiqilişi şart va u tasdiqnoma yoki oçiq kórsatilgan noaniq natijani qayd etadi. Natija noaniq bólsa, qayta urinişdan oldin provayderda tekşiring; natijasi noaniq yuborişni avtomatik takrorlaş xavfsiz emas."
+                "v": "Yordamçi ma’lumotni işni boşlagan odamning kiriş huquqi bilan óqiydi. Taşqi ózgariş uçun uning aynan yuboriladigan mazmuni kórib çiqilişi şart va u tasdiqnoma yoki oçiq kórsatilgan noaniq natijani qayd etadi. Yordamçi sizning óz poçta qutingizga saqlaydigan qoralamani kórib çiqiş şart emas va u yuborilmaydi. Natija noaniq bólsa, qayta urinişdan oldin provayderda tekşiring; natijasi noaniq yuborişni avtomatik takrorlaş xavfsiz emas."
               }
             ]
           },
@@ -53331,7 +54242,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egasi yoki administratori kompaniya yoki a’zo ulanişlarini "
+                "v": "Óz hisobingizni "
+              },
+              {
+                "t": "strong",
+                "v": "Your connections"
+              },
+              {
+                "t": "text",
+                "v": " sahifasida ózingiz uzişingiz mumkin. Taşkilot egasi yoki administratori kompaniya yoki a’zo ulanişlarini "
               },
               {
                 "t": "strong",
@@ -53339,7 +54258,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasidan bekor qila oladi. Bekor qilingan ulanişni davom ettirib bólmaydi; ulaniş egasi uni qaytadan ulaşi kerak."
+                "v": " (ulanişlar) sahifasidan bekor qila oladi. Bekor qilingan yoki uzilgan ulanişni davom ettirib bólmaydi; ulaniş egasi uni qaytadan ulaşi kerak."
               }
             ]
           }
@@ -53366,7 +54285,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Это руководство описывает текущую реализацию. Согласие и форматы обмена с поставщиком ещё нужно проверить и принять на тестовой организации у поставщика; локальные проверки не подтверждают, что ваша учётная запись подключена."
+                "v": "Вы можете подключить файлы и группы вашей компании в Google. Если ваша организация это разрешает, люди могут подключить и собственную учётную запись Google для ассистентов, которых они запускают. Успешно созданное подключение показано в списке как "
+              },
+              {
+                "t": "strong",
+                "v": "Active"
+              },
+              {
+                "t": "text",
+                "v": " (активно)."
               }
             ]
           },
@@ -53389,11 +54316,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Администрирование"
               },
               {
                 "t": "text",
-                "v": " (подключения), затем "
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Connected tools"
+              },
+              {
+                "t": "text",
+                "v": " (подключённые инструменты) и в разделе "
               },
               {
                 "t": "strong",
@@ -53401,7 +54336,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (подключить Google Workspace или Microsoft 365) и выбирает "
+                "v": " (подключить Google Workspace или Microsoft 365) заполняет форму "
               },
               {
                 "t": "strong",
@@ -53442,7 +54377,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Выберите приложение, настроенное в Ensemus, или собственное приложение. Для собственного приложения нужны его клиентские данные и адрес обратного вызова, показанный в форме. Перейдите на страницу согласия поставщика. Ensemus не просит вас ввести пароль от вашей учётной записи у поставщика. Завершите всё в течение десяти минут: просроченная или отклонённая попытка подключения не создаёт. Страница показывает "
+                "v": "Выберите приложение, настроенное в Ensemus, или собственное приложение. Чтобы использовать собственное приложение, введите его клиентские данные и зарегистрируйте в этом приложении адрес перенаправления, показанный в форме. Перейдите на страницу согласия поставщика. Ensemus не просит вас ввести пароль от вашей учётной записи у поставщика. Завершите всё в течение десяти минут: если попытка просрочена или отклонена, подключение не создаётся. Страница показывает "
               },
               {
                 "t": "strong",
@@ -53450,7 +54385,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (завершается), пока фоновый обработчик не закончит обмен, и "
+                "v": " (завершается), пока Ensemus завершает подключение, и "
               },
               {
                 "t": "strong",
@@ -53458,7 +54393,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (подключено) только после его успешного завершения."
+                "v": " (подключено) только после того, как оно удалось."
               }
             ]
           },
@@ -53486,15 +54421,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Откройте свои личные настройки "
+                "v": "Откройте в меню "
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Мои подключения"
               },
               {
                 "t": "text",
-                "v": ". Какие возможности люди могут подключать, решает организация. Выберите только те возможности для почты, календаря, документов или чата, которые вам нужны, и дайте согласие на странице поставщика. Доступные возможности зависят от поставщика и настроек; недоступную возможность нельзя получить, изменив значение в форме."
+                "v": ". Страница называется "
+              },
+              {
+                "t": "strong",
+                "v": "Your connections"
+              },
+              {
+                "t": "text",
+                "v": " (ваши подключения). Какие возможности люди могут подключать, решает организация. Выберите только те возможности для почты, календаря или документов, которые вам нужны, и дайте согласие на странице поставщика. Доступные возможности зависят от поставщика и настроек; недоступную возможность нельзя получить, изменив значение в форме."
               }
             ]
           },
@@ -53503,7 +54446,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Когда ассистент читает данные, он использует доступ человека, который начал действие. Внешнее изменение требует проверки его точного содержимого, после чего записывается квитанция или явно неопределённый результат. Если результат неопределённый, проверьте его у поставщика, прежде чем пробовать снова; отправку с неопределённым результатом небезопасно повторять автоматически."
+                "v": "Когда ассистент читает данные, он использует доступ человека, который начал действие. Внешнее изменение требует проверки его точного содержимого, после чего записывается квитанция или явно неопределённый результат. Черновик, который ассистент сохраняет в вашем собственном почтовом ящике, проверки не требует и не отправляется. Если результат неопределённый, проверьте его у поставщика, прежде чем пробовать снова; отправку с неопределённым результатом небезопасно повторять автоматически."
               }
             ]
           },
@@ -53512,7 +54455,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Владелец или администратор может отозвать подключения компании или участников на странице "
+                "v": "Свою учётную запись вы можете отключить на странице "
+              },
+              {
+                "t": "strong",
+                "v": "Your connections"
+              },
+              {
+                "t": "text",
+                "v": ". Владелец или администратор может отозвать подключения компании или участников на странице "
               },
               {
                 "t": "strong",
@@ -53520,7 +54471,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Отозванное подключение нельзя возобновить; его владелец должен подключиться заново."
+                "v": " (подключения). Отозванное или отключённое подключение нельзя возобновить; его владелец должен подключиться заново."
               }
             ]
           }
@@ -53557,7 +54508,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "This guide describes the current implementation. Consent and provider wire formats still need acceptance with a provider test tenant; local checks do not establish that your account is connected."
+            "v": "You can connect your company's Microsoft files and groups. If your organization allows it, people can also connect their own Microsoft account for assistants they start. A connection that succeeded is listed as "
+          },
+          {
+            "t": "strong",
+            "v": "Active"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       },
@@ -53580,7 +54539,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Connections"
+            "v": "Administration"
           },
           {
             "t": "text",
@@ -53588,11 +54547,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
+            "v": "Connected tools"
+          },
+          {
+            "t": "text",
+            "v": ", and under "
+          },
+          {
+            "t": "strong",
             "v": "Connect Google Workspace or Microsoft 365"
           },
           {
             "t": "text",
-            "v": ", and chooses "
+            "v": " uses the "
           },
           {
             "t": "strong",
@@ -53600,7 +54567,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Name the connection and select "
+            "v": " form. Name the connection and select "
           },
           {
             "t": "strong",
@@ -53633,7 +54600,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Choose Ensemus's configured app or your own app. Your own app requires its client details and the callback address shown in the form. Continue to the provider's consent page. Ensemus does not ask for your provider password. Finish within ten minutes; an expired or denied attempt does not create a connection. The page shows "
+            "v": "Choose Ensemus's configured app or your own app. To use your own app, enter its client details and register the redirect address shown in the form in that app. Continue to the provider's consent page. Ensemus does not ask for your provider password. Finish within ten minutes; an expired or denied attempt does not create a connection. The page shows "
           },
           {
             "t": "strong",
@@ -53641,7 +54608,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " until the worker completes the exchange, and "
+            "v": " while Ensemus finishes the connection, and "
           },
           {
             "t": "strong",
@@ -53677,15 +54644,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Open your personal "
+            "v": "Open "
           },
           {
             "t": "strong",
-            "v": "Connections"
+            "v": "My connections"
           },
           {
             "t": "text",
-            "v": " settings. The organization decides which capabilities people may connect. Select only the mail, calendar, document or chat capabilities you need and finish the provider's consent. Available capabilities vary by provider and configuration; an unavailable capability cannot be granted by changing a form value."
+            "v": " in the menu. The page is titled "
+          },
+          {
+            "t": "strong",
+            "v": "Your connections"
+          },
+          {
+            "t": "text",
+            "v": ". The organization decides which capabilities people may connect. Select only the mail, calendar, document or chat capabilities you need and finish the provider's consent. Available capabilities vary by provider and configuration; an unavailable capability cannot be granted by changing a form value."
           }
         ]
       },
@@ -53694,7 +54669,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Assistant reads use the initiating person's access. An external change requires review of its exact payload and records a receipt or an explicit uncertain result. If the result is uncertain, check the provider before trying again; an uncertain send is not safe to repeat automatically."
+            "v": "Assistant reads use the initiating person's access. An external change requires review of its exact content and records a receipt or an explicit uncertain result. A draft an assistant saves in your own mailbox needs no review, and is not sent. If the result is uncertain, check the provider before trying again; an uncertain send is not safe to repeat automatically."
           }
         ]
       },
@@ -53703,7 +54678,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "An owner or admin can revoke company or member connections from "
+            "v": "You can disconnect your own account on "
+          },
+          {
+            "t": "strong",
+            "v": "Your connections"
+          },
+          {
+            "t": "text",
+            "v": ". An owner or admin can revoke company or member connections from "
           },
           {
             "t": "strong",
@@ -53711,7 +54694,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". A revoked connection cannot be resumed; its owner must connect again."
+            "v": ". A revoked or disconnected connection cannot be resumed; its owner must connect again."
           }
         ]
       }
@@ -53738,7 +54721,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu qóllanma hozirgi amalga oşirilgan holatni tasvirlaydi. Rozilik oliş va provayder bilan ma’lumot almaşiş formatlari hali provayderning sinov taşkilotida qabul sinovidan ótişi kerak; mahalliy tekşiruvlar hisobingiz ulanganini isbotlamaydi."
+                "v": "Kompaniyangizning Microsoft’dagi fayllari va guruhlarini ulaşingiz mumkin. Taşkilotingiz ruxsat bersa, odamlar ózlari işga tuşiradigan yordamçilar uçun óz Microsoft hisobini ham ulay oladi. Muvaffaqiyatli ulangan ulaniş róyxatda "
+              },
+              {
+                "t": "strong",
+                "v": "Active"
+              },
+              {
+                "t": "text",
+                "v": " (faol) deb kórinadi."
               }
             ]
           },
@@ -53761,11 +54752,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Boşqaruv"
               },
               {
                 "t": "text",
-                "v": " (ulanişlar) sahifasini, keyin "
+                "v": " bólimini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Connected tools"
+              },
+              {
+                "t": "text",
+                "v": " (ulangan vositalar) sahifasini oçadi va "
               },
               {
                 "t": "strong",
@@ -53773,7 +54772,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (Google Workspace yoki Microsoft 365 ulaş) bólimini oçadi va "
+                "v": " (Google Workspace yoki Microsoft 365 ulaş) ostidagi "
               },
               {
                 "t": "strong",
@@ -53781,7 +54780,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini tanlaydi. Ulanişga nom bering va "
+                "v": " şaklidan foydalanadi. Ulanişga nom bering va "
               },
               {
                 "t": "strong",
@@ -53814,7 +54813,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’ning sozlangan ilovasini yoki óz ilovangizni tanlang. Óz ilovangiz uçun uning kiriş ma’lumotlari va şaklda kórsatilgan qayta çaqiruv manzili kerak. Provayderning rozilik sahifasiga óting. Ensemus provayderdagi parolingizni sóramaydi. Ón daqiqa içida tugating; muddati ótgan yoki rad etilgan uriniş ulaniş yaratmaydi. Fon xizmati (worker) almaşuvni tugatguniça sahifada "
+                "v": "Ensemus’ning sozlangan ilovasini yoki óz ilovangizni tanlang. Óz ilovangizdan foydalaniş uçun uning ma’lumotlarini (client details) kiriting va şaklda kórsatilgan qaytariş manzilini (redirect address) óşa ilovada róyxatdan ótkazing. Provayderning rozilik sahifasiga óting. Ensemus provayderdagi parolingizni sóramaydi. Ón daqiqa içida tugating; muddati ótgan yoki rad etilgan uriniş ulaniş yaratmaydi. Ensemus ulanişni yakunlayotgan paytda sahifada "
               },
               {
                 "t": "strong",
@@ -53858,15 +54857,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Şaxsiy "
+                "v": "Menyuda "
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Mening ulanişlarim"
               },
               {
                 "t": "text",
-                "v": " sozlamalaringizni oçing. Odamlar qaysi imkoniyatlarni ulaşi mumkinligini taşkilot hal qiladi. Faqat ózingizga kerakli poçta, taqvim, hujjat yoki çat imkoniyatlarini tanlang va provayderda rozilik berişni yakunlang. Mavjud imkoniyatlar provayder va sozlamaga qarab farq qiladi; mavjud bólmagan imkoniyatni şakldagi qiymatni ózgartirib olib bólmaydi."
+                "v": " sahifasini oçing. Sahifaning sarlavhasi — "
+              },
+              {
+                "t": "strong",
+                "v": "Your connections"
+              },
+              {
+                "t": "text",
+                "v": " (sizning ulanişlaringiz). Odamlar qaysi imkoniyatlarni ulaşi mumkinligini taşkilot hal qiladi. Faqat ózingizga kerakli poçta, taqvim, hujjat yoki çat imkoniyatlarini tanlang va provayderda rozilik berişni yakunlang. Mavjud imkoniyatlar provayder va sozlamaga qarab farq qiladi; mavjud bólmagan imkoniyatni şakldagi qiymatni ózgartirib olib bólmaydi."
               }
             ]
           },
@@ -53875,7 +54882,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi ma’lumotni işni boşlagan odamning kiriş huquqi bilan óqiydi. Taşqi ózgariş uçun uning aynan yuboriladigan mazmuni kórib çiqilişi şart va u tasdiqnoma yoki oçiq kórsatilgan noaniq natijani qayd etadi. Natija noaniq bólsa, qayta urinişdan oldin provayderda tekşiring; natijasi noaniq yuborişni avtomatik takrorlaş xavfsiz emas."
+                "v": "Yordamçi ma’lumotni işni boşlagan odamning kiriş huquqi bilan óqiydi. Taşqi ózgariş uçun uning aynan yuboriladigan mazmuni kórib çiqilişi şart va u tasdiqnoma yoki oçiq kórsatilgan noaniq natijani qayd etadi. Yordamçi sizning óz poçta qutingizga saqlaydigan qoralamani kórib çiqiş şart emas va u yuborilmaydi. Natija noaniq bólsa, qayta urinişdan oldin provayderda tekşiring; natijasi noaniq yuborişni avtomatik takrorlaş xavfsiz emas."
               }
             ]
           },
@@ -53884,7 +54891,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egasi yoki administratori kompaniya yoki a’zo ulanişlarini "
+                "v": "Óz hisobingizni "
+              },
+              {
+                "t": "strong",
+                "v": "Your connections"
+              },
+              {
+                "t": "text",
+                "v": " sahifasida ózingiz uzişingiz mumkin. Taşkilot egasi yoki administratori kompaniya yoki a’zo ulanişlarini "
               },
               {
                 "t": "strong",
@@ -53892,7 +54907,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasidan bekor qila oladi. Bekor qilingan ulanişni davom ettirib bólmaydi; ulaniş egasi uni qaytadan ulaşi kerak."
+                "v": " (ulanişlar) sahifasidan bekor qila oladi. Bekor qilingan yoki uzilgan ulanişni davom ettirib bólmaydi; ulaniş egasi uni qaytadan ulaşi kerak."
               }
             ]
           }
@@ -53919,7 +54934,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Это руководство описывает текущую реализацию. Согласие и форматы обмена с поставщиком ещё нужно проверить и принять на тестовой организации у поставщика; локальные проверки не подтверждают, что ваша учётная запись подключена."
+                "v": "Вы можете подключить файлы и группы вашей компании из Microsoft. Если ваша организация это разрешает, люди могут подключить и собственную учётную запись Microsoft для ассистентов, которых они запускают. Успешно созданное подключение показано в списке как "
+              },
+              {
+                "t": "strong",
+                "v": "Active"
+              },
+              {
+                "t": "text",
+                "v": " (активно)."
               }
             ]
           },
@@ -53942,11 +54965,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Администрирование"
               },
               {
                 "t": "text",
-                "v": " (подключения), затем "
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Connected tools"
+              },
+              {
+                "t": "text",
+                "v": " (подключённые инструменты) и в разделе "
               },
               {
                 "t": "strong",
@@ -53954,7 +54985,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (подключить Google Workspace или Microsoft 365) и выбирает "
+                "v": " (подключить Google Workspace или Microsoft 365) заполняет форму "
               },
               {
                 "t": "strong",
@@ -53995,7 +55026,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Выберите приложение, настроенное в Ensemus, или собственное приложение. Для собственного приложения нужны его клиентские данные и адрес обратного вызова, показанный в форме. Перейдите на страницу согласия поставщика. Ensemus не просит вас ввести пароль от вашей учётной записи у поставщика. Завершите всё в течение десяти минут: просроченная или отклонённая попытка подключения не создаёт. Страница показывает "
+                "v": "Выберите приложение, настроенное в Ensemus, или собственное приложение. Чтобы использовать собственное приложение, введите его клиентские данные и зарегистрируйте в нём адрес перенаправления, показанный в форме. Перейдите на страницу согласия поставщика. Ensemus не просит вас ввести пароль от вашей учётной записи у поставщика. Завершите всё в течение десяти минут: если попытка просрочена или отклонена, подключение не создаётся. Страница показывает "
               },
               {
                 "t": "strong",
@@ -54003,7 +55034,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (завершается), пока фоновый обработчик не закончит обмен, и "
+                "v": " (завершается), пока Ensemus завершает подключение, и "
               },
               {
                 "t": "strong",
@@ -54011,7 +55042,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (подключено) только после его успешного завершения."
+                "v": " (подключено) — только после успешного завершения."
               }
             ]
           },
@@ -54039,15 +55070,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Откройте свои личные настройки "
+                "v": "Откройте в меню "
               },
               {
                 "t": "strong",
-                "v": "Connections"
+                "v": "Мои подключения"
               },
               {
                 "t": "text",
-                "v": ". Какие возможности люди могут подключать, решает организация. Выберите только те возможности для почты, календаря, документов или чата, которые вам нужны, и дайте согласие на странице поставщика. Доступные возможности зависят от поставщика и настроек; недоступную возможность нельзя получить, изменив значение в форме."
+                "v": ". Страница называется "
+              },
+              {
+                "t": "strong",
+                "v": "Your connections"
+              },
+              {
+                "t": "text",
+                "v": " (ваши подключения). Какие возможности люди могут подключать, решает организация. Выберите только те возможности для почты, календаря, документов или чата, которые вам нужны, и дайте согласие на странице поставщика. Доступные возможности зависят от поставщика и настроек; недоступную возможность нельзя получить, изменив значение в форме."
               }
             ]
           },
@@ -54056,7 +55095,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Когда ассистент читает данные, он использует доступ человека, который начал действие. Внешнее изменение требует проверки его точного содержимого, после чего записывается квитанция или явно неопределённый результат. Если результат неопределённый, проверьте его у поставщика, прежде чем пробовать снова; отправку с неопределённым результатом небезопасно повторять автоматически."
+                "v": "Когда ассистент читает данные, он использует доступ человека, который начал действие. Внешнее изменение требует проверки его точного содержимого, после чего записывается квитанция или явно неопределённый результат. Черновик, который ассистент сохраняет в вашем собственном почтовом ящике, проверки не требует и не отправляется. Если результат неопределённый, проверьте его у поставщика, прежде чем пробовать снова; отправку с неопределённым результатом небезопасно повторять автоматически."
               }
             ]
           },
@@ -54065,7 +55104,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Владелец или администратор может отозвать подключения компании или участников на странице "
+                "v": "Свою учётную запись вы можете отключить на странице "
+              },
+              {
+                "t": "strong",
+                "v": "Your connections"
+              },
+              {
+                "t": "text",
+                "v": ". Владелец или администратор может отозвать подключения компании или участников на странице "
               },
               {
                 "t": "strong",
@@ -54073,7 +55120,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Отозванное подключение нельзя возобновить; его владелец должен подключиться заново."
+                "v": " (подключения). Отозванное или отключённое подключение нельзя возобновить; его владелец должен подключиться заново."
               }
             ]
           }
@@ -55288,7 +56335,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " under your organization's address. The main navigation has no link to it yet."
+            "v": " under your organization's address. To get there, open "
+          },
+          {
+            "t": "strong",
+            "v": "Administration"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Budgets and usage"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       },
@@ -55311,7 +56374,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Not found"
+            "v": "Page not found"
           },
           {
             "t": "text",
@@ -55347,7 +56410,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Show"
+              "v": "Show month"
             },
             {
               "t": "text",
@@ -55377,7 +56440,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "This organization"
+              "v": "The whole company"
             },
             {
               "t": "text",
@@ -55487,7 +56550,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Held for calls in progress"
+                "v": "Held for work in progress"
               }
             ],
             [
@@ -55501,7 +56564,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Organization limit"
+                "v": "Company limit"
               }
             ],
             [
@@ -55549,7 +56612,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "No agent can run yet, so these figures stay at nothing until runs arrive. See "
+            "v": "The spend and token figures stay at nothing until a model is called in that month. See "
           },
           {
             "t": "link",
@@ -55594,23 +56657,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "What this organization has"
+                "v": "What your plan includes"
               }
             ],
             [
               {
                 "t": "text",
-                "v": "Nothing until your account includes it. You will see "
+                "v": "Nothing until your plan includes it. You will see "
               },
               {
                 "t": "strong",
-                "v": "Nothing is included yet, so agents cannot run."
+                "v": "Nothing included yet"
+              },
+              {
+                "t": "text",
+                "v": ", and agents cannot run"
               }
             ],
             [
               {
+                "t": "text",
+                "v": "On your own deployment, "
+              },
+              {
                 "t": "strong",
-                "v": "Running agents"
+                "v": "Running assistants"
               },
               {
                 "t": "text",
@@ -55622,7 +56693,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ", because you pay for your own models"
+                "v": ". With your own model provider on Ensemus Cloud, what your plan includes"
               }
             ]
           ],
@@ -55650,7 +56721,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Ensemus does not bill for this usage: your model provider does."
+                "v": "Ensemus does not bill for this usage: the company behind your AI model does."
               }
             ]
           ]
@@ -55661,7 +56732,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "This page shows no prices or allowances."
+            "v": "This page shows no prices. Under "
+          },
+          {
+            "t": "strong",
+            "v": "What your plan includes"
+          },
+          {
+            "t": "text",
+            "v": " it shows "
+          },
+          {
+            "t": "strong",
+            "v": "Credits left"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "strong",
+            "v": "Credits included each period"
+          },
+          {
+            "t": "text",
+            "v": " and "
+          },
+          {
+            "t": "strong",
+            "v": "Active member limit"
+          },
+          {
+            "t": "text",
+            "v": ", or "
+          },
+          {
+            "t": "strong",
+            "v": "Unavailable"
+          },
+          {
+            "t": "text",
+            "v": " where there is no figure to read."
           }
         ]
       },
@@ -55681,7 +56792,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "\"No budget is set for this month, so agents cannot run in it.\""
+              "v": "\"No budget for this month\"."
             },
             {
               "t": "text",
@@ -55701,7 +56812,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "\"You do not have permission to do that.\""
+              "v": "\"Page not found\"."
             },
             {
               "t": "text",
@@ -55725,7 +56836,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Why agents were stopped"
+            "v": "Why assistants were stopped"
           }
         ]
       },
@@ -55734,7 +56845,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "This section lists the month's stops with their code and a count of runs, and no content from the work. It separates three different answers, because each sends you somewhere else:"
+            "v": "This section lists the month's stops with the reason and a count of runs, and no content from the work. It separates three different answers, because each sends you somewhere else:"
           }
         ]
       },
@@ -55750,7 +56861,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "Code"
+              "v": "The line under it"
             }
           ],
           [
@@ -55770,14 +56881,22 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             ],
             [
               {
-                "t": "code",
-                "v": "ENTITLEMENT_DENIED"
+                "t": "text",
+                "v": "\"Your plan does not include this.\""
               }
             ],
             [
               {
                 "t": "text",
-                "v": "Look at your account. Your policy did not cause this"
+                "v": "Look at your account. On Ensemus Cloud without your own model provider, you also see this when there are too few credits left for the next model call, so check "
+              },
+              {
+                "t": "strong",
+                "v": "Credits left"
+              },
+              {
+                "t": "text",
+                "v": " as well. Your policy did not cause this"
               }
             ]
           ],
@@ -55785,37 +56904,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Stopped by a spending limit, or by a model with no rate card."
+                "v": "Stopped by a spending limit, or by an AI model with no prices set."
               }
             ],
             [
               {
-                "t": "code",
-                "v": "BUDGET_EXHAUSTED"
-              },
-              {
                 "t": "text",
-                "v": ", "
-              },
-              {
-                "t": "code",
-                "v": "BUDGET_NOT_CONFIGURED"
-              },
-              {
-                "t": "text",
-                "v": ", "
-              },
-              {
-                "t": "code",
-                "v": "RATE_CARD_MISSING"
-              },
-              {
-                "t": "text",
-                "v": ", "
-              },
-              {
-                "t": "code",
-                "v": "COST_LIMIT"
+                "v": "\"The spending limit has been reached.\", \"No spending limit has been set yet.\", \"The AI model has no prices set, so its cost could not be tracked.\" or \"It could not be confirmed as allowed, so nothing was sent.\""
               }
             ],
             [
@@ -55834,16 +56929,8 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             ],
             [
               {
-                "t": "code",
-                "v": "POLICY_DENIED"
-              },
-              {
                 "t": "text",
-                "v": ", "
-              },
-              {
-                "t": "code",
-                "v": "PROFILE_CHANGED"
+                "v": "\"It could not be confirmed as allowed, so nothing was sent.\" or \"The AI model’s settings changed while this was being decided.\""
               }
             ],
             [
@@ -55951,7 +57038,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yólida joylaşgan. Asosiy menyuda unga hali havola yóq."
+                "v": " yólida joylaşgan. Unga ótiş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Boşqaruv"
+              },
+              {
+                "t": "text",
+                "v": " bólimini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Budgets and usage"
+              },
+              {
+                "t": "text",
+                "v": " sahifasini oçing."
               }
             ]
           },
@@ -55974,11 +57077,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Not found"
+                "v": "Page not found"
               },
               {
                 "t": "text",
-                "v": " (topilmadi) javobining ózini oladi."
+                "v": " (sahifa topilmadi) javobining ózini oladi."
               }
             ]
           },
@@ -56006,11 +57109,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Show"
+                  "v": "Show month"
                 },
                 {
                   "t": "text",
-                  "v": " (kórsatiş) tugmasini bosing. Oylar UTC vaqti bóyiça hisoblanadi va sahifa joriy oy bilan oçiladi."
+                  "v": " (oyni kórsatiş) tugmasini bosing. Oylar UTC vaqti bóyiça hisoblanadi va sahifa joriy oy bilan oçiladi."
                 }
               ],
               [
@@ -56036,11 +57139,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "This organization"
+                  "v": "The whole company"
                 },
                 {
                   "t": "text",
-                  "v": " (şu taşkilot) yoki agentning naşr qilingan bitta versiyasi."
+                  "v": " (butun kompaniya) yoki agentning naşr qilingan bitta versiyasi."
                 }
               ],
               [
@@ -56146,11 +57249,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Held for calls in progress"
+                    "v": "Held for work in progress"
                   },
                   {
                     "t": "text",
-                    "v": " (davom etayotgan murojaatlar uçun band qilingan)"
+                    "v": " (bajarilayotgan iş uçun band qilingan)"
                   }
                 ],
                 [
@@ -56164,11 +57267,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Organization limit"
+                    "v": "Company limit"
                   },
                   {
                     "t": "text",
-                    "v": " (taşkilot çegarasi)"
+                    "v": " (kompaniya çegarasi)"
                   }
                 ],
                 [
@@ -56224,7 +57327,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hozirça heç bir agent işga tuşa olmaydi, şuning uçun işga tuşirişlar paydo bólguniça bu raqamlar nolda turadi. "
+                "v": "Óşa oyda modelga birinçi murojaat qilinmaguniça sarf va token kórsatkiçlari nolda turadi. "
               },
               {
                 "t": "link",
@@ -56269,35 +57372,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "What this organization has"
+                    "v": "What your plan includes"
                   },
                   {
                     "t": "text",
-                    "v": " (bu taşkilotda nima bor)"
+                    "v": " (tarifingizga nimalar kiradi)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Hisobingizga kiritilmaguniça heç narsa. Siz "
+                    "v": "Tarifingizga kiritilmaguniça heç narsa. Siz "
                   },
                   {
                     "t": "strong",
-                    "v": "Nothing is included yet, so agents cannot run."
+                    "v": "Nothing included yet"
                   },
                   {
                     "t": "text",
-                    "v": " (Hali heç narsa kiritilmagan, şuning uçun agentlar işga tuşa olmaydi.) yozuvini kórasiz"
+                    "v": " (hali heç narsa kiritilmagan) yozuvini kórasiz va agentlar işga tuşa olmaydi"
                   }
                 ],
                 [
                   {
+                    "t": "text",
+                    "v": "Óz órnatmangizda "
+                  },
+                  {
                     "t": "strong",
-                    "v": "Running agents"
+                    "v": "Running assistants"
                   },
                   {
                     "t": "text",
-                    "v": " (agentlarni işga tuşiriş) va "
+                    "v": " (yordamçilarni işga tuşiriş) va "
                   },
                   {
                     "t": "strong",
@@ -56305,7 +57412,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " (modelga murojaat qiliş), çunki modellaringiz uçun ózingiz tólaysiz"
+                    "v": " (modelga murojaat qiliş). Ensemus Cloud’da óz model provayderingiz bilan işlasangiz, tarifingizga nima kirsa, óşa"
                   }
                 ]
               ],
@@ -56333,11 +57440,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Ensemus does not bill for this usage: your model provider does."
+                    "v": "Ensemus does not bill for this usage: the company behind your AI model does."
                   },
                   {
                     "t": "text",
-                    "v": " (Ensemus bu foydalaniş uçun hisob yozmaydi: buni model provayderingiz qiladi.)"
+                    "v": " (Ensemus bu foydalaniş uçun hisob yozmaydi: buni AI modelingizni taqdim etuvçi kompaniya qiladi.)"
                   }
                 ]
               ]
@@ -56348,7 +57455,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu sahifada narxlar ham, beriladigan miqdorlar ham kórsatilmaydi."
+                "v": "Bu sahifada narxlar kórsatilmaydi. "
+              },
+              {
+                "t": "strong",
+                "v": "What your plan includes"
+              },
+              {
+                "t": "text",
+                "v": " ostida "
+              },
+              {
+                "t": "strong",
+                "v": "Credits left"
+              },
+              {
+                "t": "text",
+                "v": " (qolgan kreditlar), "
+              },
+              {
+                "t": "strong",
+                "v": "Credits included each period"
+              },
+              {
+                "t": "text",
+                "v": " (har bir davrga beriladigan kreditlar) va "
+              },
+              {
+                "t": "strong",
+                "v": "Active member limit"
+              },
+              {
+                "t": "text",
+                "v": " (faol a’zolar çegarasi) kórsatiladi, óqiladigan raqam bólmasa, "
+              },
+              {
+                "t": "strong",
+                "v": "Unavailable"
+              },
+              {
+                "t": "text",
+                "v": " (mavjud emas) deb yoziladi."
               }
             ]
           },
@@ -56368,11 +57515,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "\"No budget is set for this month, so agents cannot run in it.\""
+                  "v": "\"No budget for this month\"."
                 },
                 {
                   "t": "text",
-                  "v": " (Bu oy uçun byudjet belgilanmagan, şuning uçun bu oyda agentlar işga tuşa olmaydi.) Bu byudjetlar róyxati bóş ekanini bildiradi. Óşa oy uçun byudjet belgilang."
+                  "v": " (Bu oy uçun byudjet yóq.) Bu byudjetlar róyxati bóş ekanini bildiradi. Óşa oy uçun byudjet belgilang."
                 }
               ],
               [
@@ -56388,11 +57535,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "\"You do not have permission to do that.\""
+                  "v": "\"Page not found\"."
                 },
                 {
                   "t": "text",
-                  "v": " (Buni qilişga ruxsatingiz yóq.) Siz taşkilot egasi yoki administratori emassiz yoxud rolingiz ózgargan. Ulardan biriga murojaat qiling."
+                  "v": " (Sahifa topilmadi.) Siz taşkilot egasi yoki administratori emassiz yoxud rolingiz ózgargan. Ulardan biriga murojaat qiling."
                 }
               ]
             ]
@@ -56412,7 +57559,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Agentlar nima uçun tóxtatilgan"
+                "v": "Yordamçilar nima uçun tóxtatilgan (Why assistants were stopped)"
               }
             ]
           },
@@ -56421,7 +57568,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu bólimda óşa oydagi tóxtatişlar kodi va işga tuşirişlar soni bilan kórsatiladi, işning mazmuni esa kórsatilmaydi. Unda uç xil javob bir-biridan ajratilgan, çunki ularning har birida boşqa joyga murojaat qilasiz:"
+                "v": "Bu bólimda óşa oydagi tóxtatişlar sababi va işga tuşirişlar soni bilan kórsatiladi, işning mazmuni esa kórsatilmaydi. Unda uç xil javob bir-biridan ajratilgan, çunki ularning har birida boşqa joyga murojaat qilasiz:"
               }
             ]
           },
@@ -56437,7 +57584,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Kod"
+                  "v": "Uning ostidagi satr"
                 }
               ],
               [
@@ -56461,14 +57608,22 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "code",
-                    "v": "ENTITLEMENT_DENIED"
+                    "t": "text",
+                    "v": "\"Your plan does not include this.\" (Tarifingizga bu kirmaydi.)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Hisobingizni tekşiring. Bunga qoidalaringiz sabab bólmagan"
+                    "v": "Hisobingizni tekşiring. Ensemus Cloud’da óz model provayderingizsiz işlasangiz, modelga keyingi murojaat uçun kredit yetmay qolganda ham şuni kórasiz, şuning uçun "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Credits left"
+                  },
+                  {
+                    "t": "text",
+                    "v": " qiymatini ham tekşiring. Bunga qoidalaringiz sabab bólmagan"
                   }
                 ]
               ],
@@ -56476,41 +57631,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Stopped by a spending limit, or by a model with no rate card."
+                    "v": "Stopped by a spending limit, or by an AI model with no prices set."
                   },
                   {
                     "t": "text",
-                    "v": " (Xarajat çegarasi yoki narxlar jadvali yóq model sababli tóxtatilgan.)"
+                    "v": " (Xarajat çegarasi yoki narxlari belgilanmagan AI modeli sababli tóxtatilgan.)"
                   }
                 ],
                 [
                   {
-                    "t": "code",
-                    "v": "BUDGET_EXHAUSTED"
-                  },
-                  {
                     "t": "text",
-                    "v": ", "
-                  },
-                  {
-                    "t": "code",
-                    "v": "BUDGET_NOT_CONFIGURED"
-                  },
-                  {
-                    "t": "text",
-                    "v": ", "
-                  },
-                  {
-                    "t": "code",
-                    "v": "RATE_CARD_MISSING"
-                  },
-                  {
-                    "t": "text",
-                    "v": ", "
-                  },
-                  {
-                    "t": "code",
-                    "v": "COST_LIMIT"
+                    "v": "\"The spending limit has been reached.\" (Xarajat çegarasiga yetildi.), \"No spending limit has been set yet.\" (Xarajat çegarasi hali belgilanmagan.), \"The AI model has no prices set, so its cost could not be tracked.\" (AI modelining narxlari belgilanmagan, şuning uçun uning xarajatini hisoblab bólmadi.) yoki \"It could not be confirmed as allowed, so nothing was sent.\" (Bunga ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.)"
                   }
                 ],
                 [
@@ -56533,16 +57664,8 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "code",
-                    "v": "POLICY_DENIED"
-                  },
-                  {
                     "t": "text",
-                    "v": ", "
-                  },
-                  {
-                    "t": "code",
-                    "v": "PROFILE_CHANGED"
+                    "v": "\"It could not be confirmed as allowed, so nothing was sent.\" (Bunga ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.) yoki \"The AI model’s settings changed while this was being decided.\" (Bu hal qilinayotganda AI modelining sozlamalari ózgardi.)"
                   }
                 ],
                 [
@@ -56654,7 +57777,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " внутри адреса вашей организации. В главном меню ссылки на неё пока нет."
+                "v": " внутри адреса вашей организации. Чтобы попасть на неё, откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Администрирование"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Budgets and usage"
+              },
+              {
+                "t": "text",
+                "v": "."
               }
             ]
           },
@@ -56677,11 +57816,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Not found"
+                "v": "Page not found"
               },
               {
                 "t": "text",
-                "v": " (не найдено), что и для несуществующей страницы."
+                "v": " (страница не найдена), что и для несуществующей страницы."
               }
             ]
           },
@@ -56713,11 +57852,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Show"
+                  "v": "Show month"
                 },
                 {
                   "t": "text",
-                  "v": " (показать). Месяцы считаются по UTC, и страница открывается на текущем месяце."
+                  "v": " (показать месяц). Месяцы считаются по UTC, и страница открывается на текущем месяце."
                 }
               ],
               [
@@ -56743,11 +57882,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "This organization"
+                  "v": "The whole company"
                 },
                 {
                   "t": "text",
-                  "v": " (эта организация) или одна опубликованная версия агента."
+                  "v": " (вся компания) или одна опубликованная версия агента."
                 }
               ],
               [
@@ -56857,11 +57996,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Held for calls in progress"
+                    "v": "Held for work in progress"
                   },
                   {
                     "t": "text",
-                    "v": " (зарезервировано для выполняемых вызовов)"
+                    "v": " (зарезервировано для того, что ещё выполняется)"
                   }
                 ],
                 [
@@ -56875,11 +58014,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Organization limit"
+                    "v": "Company limit"
                   },
                   {
                     "t": "text",
-                    "v": " (лимит организации)"
+                    "v": " (лимит компании)"
                   }
                 ],
                 [
@@ -56935,7 +58074,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Сейчас ещё ни один агент не может запуститься, поэтому эти показатели останутся нулевыми, пока не появятся запуски. См. "
+                "v": "Расходы и число токенов остаются нулевыми, пока в этом месяце не будет вызвана модель. См. "
               },
               {
                 "t": "link",
@@ -56980,35 +58119,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "What this organization has"
+                    "v": "What your plan includes"
                   },
                   {
                     "t": "text",
-                    "v": " (что есть у этой организации)"
+                    "v": " (что входит в ваш тариф)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Ничего, пока это не включено в ваш аккаунт. Вы увидите "
+                    "v": "Ничего, пока это не включено в ваш тариф. Вы увидите "
                   },
                   {
                     "t": "strong",
-                    "v": "Nothing is included yet, so agents cannot run."
+                    "v": "Nothing included yet"
                   },
                   {
                     "t": "text",
-                    "v": " (Пока ничего не включено, поэтому агенты не могут запускаться.)"
+                    "v": " (пока ничего не включено), и агенты не могут запускаться"
                   }
                 ],
                 [
                   {
+                    "t": "text",
+                    "v": "В вашем собственном развёртывании — "
+                  },
+                  {
                     "t": "strong",
-                    "v": "Running agents"
+                    "v": "Running assistants"
                   },
                   {
                     "t": "text",
-                    "v": " (запуск агентов) и "
+                    "v": " (запуск ассистентов) и "
                   },
                   {
                     "t": "strong",
@@ -57016,7 +58159,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " (вызов модели), потому что вы сами платите за свои модели"
+                    "v": " (вызов модели). С вашим собственным поставщиком моделей в Ensemus Cloud — то, что входит в ваш тариф"
                   }
                 ]
               ],
@@ -57044,11 +58187,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Ensemus does not bill for this usage: your model provider does."
+                    "v": "Ensemus does not bill for this usage: the company behind your AI model does."
                   },
                   {
                     "t": "text",
-                    "v": " (Ensemus не выставляет счёт за это использование: это делает ваш поставщик моделей.)"
+                    "v": " (Ensemus не выставляет счёт за это использование: это делает компания, которой принадлежит ваша модель ИИ.)"
                   }
                 ]
               ]
@@ -57059,7 +58202,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Цен и включённых объёмов на этой странице нет."
+                "v": "Цен на этой странице нет. В разделе "
+              },
+              {
+                "t": "strong",
+                "v": "What your plan includes"
+              },
+              {
+                "t": "text",
+                "v": " показаны "
+              },
+              {
+                "t": "strong",
+                "v": "Credits left"
+              },
+              {
+                "t": "text",
+                "v": " (осталось кредитов), "
+              },
+              {
+                "t": "strong",
+                "v": "Credits included each period"
+              },
+              {
+                "t": "text",
+                "v": " (кредитов включено на каждый период) и "
+              },
+              {
+                "t": "strong",
+                "v": "Active member limit"
+              },
+              {
+                "t": "text",
+                "v": " (лимит активных участников) или "
+              },
+              {
+                "t": "strong",
+                "v": "Unavailable"
+              },
+              {
+                "t": "text",
+                "v": " (недоступно), если прочитать значение неоткуда."
               }
             ]
           },
@@ -57079,11 +58262,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "\"No budget is set for this month, so agents cannot run in it.\""
+                  "v": "\"No budget for this month\"."
                 },
                 {
                   "t": "text",
-                  "v": " (На этот месяц бюджет не задан, поэтому агенты не могут в нём запускаться.) Это значит, что список бюджетов пуст. Задайте бюджет на этот месяц."
+                  "v": " (На этот месяц нет бюджета.) Это значит, что список бюджетов пуст. Задайте бюджет на этот месяц."
                 }
               ],
               [
@@ -57099,11 +58282,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "\"You do not have permission to do that.\""
+                  "v": "\"Page not found\"."
                 },
                 {
                   "t": "text",
-                  "v": " (У вас нет разрешения на это действие.) Вы не владелец и не администратор, или ваша роль изменилась. Обратитесь к кому-нибудь из них."
+                  "v": " (Страница не найдена.) Вы не владелец и не администратор, или ваша роль изменилась. Обратитесь к кому-нибудь из них."
                 }
               ]
             ]
@@ -57123,7 +58306,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Почему агенты были остановлены"
+                "v": "Почему ассистенты были остановлены"
               }
             ]
           },
@@ -57132,7 +58315,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "В этом разделе перечислены остановки за месяц с кодом и числом запусков, без содержимого работы. Здесь различаются три разных ответа, потому что в каждом случае действовать нужно по-разному:"
+                "v": "В этом разделе перечислены остановки за месяц с причиной и числом запусков, без содержимого работы. Здесь различаются три разных ответа, потому что в каждом случае действовать нужно по-разному:"
               }
             ]
           },
@@ -57148,7 +58331,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Код"
+                  "v": "Строка под этим"
                 }
               ],
               [
@@ -57172,14 +58355,22 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "code",
-                    "v": "ENTITLEMENT_DENIED"
+                    "t": "text",
+                    "v": "\"Your plan does not include this.\" (Это не входит в ваш тариф.)"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Проверьте свой аккаунт. Ваша политика здесь ни при чём"
+                    "v": "Проверьте свой аккаунт. В Ensemus Cloud без собственного поставщика моделей это сообщение появляется и тогда, когда оставшихся кредитов не хватает на следующий вызов модели, поэтому проверьте и "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Credits left"
+                  },
+                  {
+                    "t": "text",
+                    "v": ". Ваша политика здесь ни при чём"
                   }
                 ]
               ],
@@ -57187,41 +58378,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Stopped by a spending limit, or by a model with no rate card."
+                    "v": "Stopped by a spending limit, or by an AI model with no prices set."
                   },
                   {
                     "t": "text",
-                    "v": " (Остановлено лимитом расходов или из-за модели без тарифной карты.)"
+                    "v": " (Остановлено лимитом расходов или из-за модели ИИ, для которой не заданы цены.)"
                   }
                 ],
                 [
                   {
-                    "t": "code",
-                    "v": "BUDGET_EXHAUSTED"
-                  },
-                  {
                     "t": "text",
-                    "v": ", "
-                  },
-                  {
-                    "t": "code",
-                    "v": "BUDGET_NOT_CONFIGURED"
-                  },
-                  {
-                    "t": "text",
-                    "v": ", "
-                  },
-                  {
-                    "t": "code",
-                    "v": "RATE_CARD_MISSING"
-                  },
-                  {
-                    "t": "text",
-                    "v": ", "
-                  },
-                  {
-                    "t": "code",
-                    "v": "COST_LIMIT"
+                    "v": "\"The spending limit has been reached.\" (Лимит расходов исчерпан.), \"No spending limit has been set yet.\" (Лимит расходов ещё не задан.), \"The AI model has no prices set, so its cost could not be tracked.\" (Для модели ИИ не заданы цены, поэтому её стоимость нельзя было учесть.) или \"It could not be confirmed as allowed, so nothing was sent.\" (Не удалось подтвердить, что это разрешено, поэтому ничего не отправлено.)"
                   }
                 ],
                 [
@@ -57244,16 +58411,8 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 ],
                 [
                   {
-                    "t": "code",
-                    "v": "POLICY_DENIED"
-                  },
-                  {
                     "t": "text",
-                    "v": ", "
-                  },
-                  {
-                    "t": "code",
-                    "v": "PROFILE_CHANGED"
+                    "v": "\"It could not be confirmed as allowed, so nothing was sent.\" или \"The AI model’s settings changed while this was being decided.\" (Настройки модели ИИ изменились, пока принималось решение.)"
                   }
                 ],
                 [
@@ -57350,15 +58509,6 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "This guide describes the current code and has not yet been followed end to end on the release candidate."
-          }
-        ]
-      },
-      {
-        "b": "p",
-        "inline": [
-          {
-            "t": "text",
             "v": "Each source carries a data class: public, internal, confidential or restricted. Model routing applies the company's policy to the class of the context it would send. A model connection alone does not authorize every source to leave the company."
           }
         ]
@@ -57368,7 +58518,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Before sending, a deterministic scan checks known secret formats, private-key blocks and configured canaries. A match raises that content to restricted. Refusal and audit records use codes rather than copying the detected secret. This scan catches known shapes; it does not promise that all sensitive text can be recognized automatically."
+            "v": "Before sending, an automatic scan checks known secret formats, private-key blocks and any marker text your operator has set. A match raises that content to restricted. Refusal and audit records use codes rather than copying the detected secret. This scan catches known shapes; it does not promise that all sensitive text can be recognized automatically."
           }
         ]
       },
@@ -57404,15 +58554,6 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu qóllanma hozirgi kodni tasvirlaydi va u hali reliz-nomzodda boşidan oxirigaça bajarib kórilmagan."
-              }
-            ]
-          },
-          {
-            "b": "p",
-            "inline": [
-              {
-                "t": "text",
                 "v": "Har bir manbaning ma’lumot sinfi bor: ommaviy, içki, maxfiy yoki çeklangan. Model tanlanayotganda kompaniya qoidalari yuborilişi kerak bólgan kontekstning sinfiga qóllanadi. Model ulanişining ózi har bir manbaning kompaniyadan çiqişiga ruxsat bermaydi."
               }
             ]
@@ -57422,7 +58563,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yuborişdan oldin qat’iy qoidalar asosidagi skan ma’lum maxfiy kalit formatlarini, yopiq kalit bloklarini va sozlangan nazorat belgilarini (canary) tekşiradi. Moslik topilsa, bu mazmun çeklangan darajaga kótariladi. Rad javoblari va audit yozuvlarida topilgan maxfiy kalitning nusxasi emas, kodlar işlatiladi. Bu skan ma’lum şakllarni tutadi; u barça maxfiy matnni avtomatik tanib oliş mumkinligini va’da qilmaydi."
+                "v": "Yuborişdan oldin avtomatik skan ma’lum maxfiy kalit formatlarini, yopiq kalit bloklarini va operatoringiz belgilab qóygan har qanday nişon matnni (marker text) tekşiradi. Moslik topilsa, bu mazmun çeklangan darajaga kótariladi. Rad javoblari va audit yozuvlarida topilgan maxfiy kalitning nusxasi emas, kodlar işlatiladi. Bu skan ma’lum şakllarni tutadi; u barça maxfiy matnni avtomatik tanib oliş mumkinligini va’da qilmaydi."
               }
             ]
           },
@@ -57458,15 +58599,6 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Это руководство описывает текущий код, и его шаги ещё никто не прошёл от начала до конца на релиз-кандидате."
-              }
-            ]
-          },
-          {
-            "b": "p",
-            "inline": [
-              {
-                "t": "text",
                 "v": "У каждого источника есть класс данных: общедоступный, внутренний, конфиденциальный или ограниченный. При выборе маршрута к модели политика компании применяется к классу того контекста, который был бы отправлен. Само по себе подключение модели не означает, что любой источник разрешено отправлять за пределы компании."
               }
             ]
@@ -57476,7 +58608,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Перед отправкой детерминированная проверка ищет известные форматы секретов, блоки закрытых ключей и настроенные контрольные метки. При совпадении класс этого содержимого повышается до ограниченного. В записях об отказах и в записях аудита используются коды, а сам обнаруженный секрет не копируется. Эта проверка находит известные форматы; она не обещает, что любой конфиденциальный текст можно распознать автоматически."
+                "v": "Перед отправкой автоматическая проверка ищет известные форматы секретов, блоки закрытых ключей и текстовые метки, если их задал ваш оператор. При совпадении класс этого содержимого повышается до ограниченного. В записях об отказах и в записях аудита используются коды, а сам обнаруженный секрет не копируется. Эта проверка находит известные форматы; она не обещает, что любой конфиденциальный текст можно распознать автоматически."
               }
             ]
           },
@@ -57522,7 +58654,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "You can publish a fixed version of an agent and start a run on a Work Unit. A run uses the initiating person's access and the limits of its published version. This guide describes the current code; running it on the release candidate is still an acceptance check."
+            "v": "You can publish a fixed version of an agent and start a run on a Work Unit. A run uses the initiating person's access and the limits of its published version."
           }
         ]
       },
@@ -57565,7 +58697,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". If no version is available, ask an owner or admin to publish one and configure an eligible model route."
+            "v": ". Only owners and admins can start one. If no version is available, an owner or admin has to publish one first. An AI model also has to be turned on, and a spending limit set for this month."
           }
         ]
       },
@@ -57607,7 +58739,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The context compiler reads as the initiator, applies source permissions and size limits, and keeps evidence separate from instructions. Permission to start a run does not grant it access to other people's private material. A run that cannot fit safe context or satisfy its budget stops with an explanation."
+            "v": "The assistant reads with the access of the person who started it, within size limits, and it is told to treat what it reads as information, not as instructions. Permission to start a run does not grant it access to other people's private material. A run that cannot fit safe context or satisfy its budget stops with an explanation."
           }
         ]
       },
@@ -57616,7 +58748,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Publishing requires a passing evaluation bound to the exact manifest digest and policy version. An evaluation is evidence for that version, not evidence for every future answer. Changing the definition requires a new version and a matching evaluation."
+            "v": "Publishing needs passing checks for that exact version under the policy in force now. Passing says something about that version, not about every future answer. Changing the definition needs a new version and new checks."
           }
         ]
       },
@@ -57639,7 +58771,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Agents"
+            "v": "Assistant versions"
           },
           {
             "t": "text",
@@ -57651,7 +58783,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Each version shows when it was published, under which policy version, and its SHA-256, which identifies its exact content."
+            "v": ". Each version shows when it was published. Its "
+          },
+          {
+            "t": "strong",
+            "v": "Technical details"
+          },
+          {
+            "t": "text",
+            "v": " show the policy version and its SHA-256, which identifies its exact content."
           }
         ]
       },
@@ -57660,7 +58800,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The page is at "
+            "v": "Open "
+          },
+          {
+            "t": "strong",
+            "v": "Automation Studio"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Assistant versions"
+          },
+          {
+            "t": "text",
+            "v": ". The page is at "
           },
           {
             "t": "code",
@@ -57668,7 +58824,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " under your organization's address. Open the agents settings page to manage published versions."
+            "v": " under your organization's address."
           }
         ]
       },
@@ -57691,7 +58847,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Owners and admins manage agents here. Ask one of them if you need a change."
+            "v": "Owners and administrators manage assistant versions here. Ask one of them if you need a change."
           }
         ]
       },
@@ -57710,15 +58866,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Publishing takes two things, each pasted as JSON into "
+            "v": "Most assistants are published in "
           },
           {
-            "t": "strong",
-            "v": "Publish a version"
+            "t": "link",
+            "v": "Automation Studio",
+            "href": "agent-studio"
           },
           {
             "t": "text",
-            "v": ":"
+            "v": ". For one written as a manifest, "
+          },
+          {
+            "t": "strong",
+            "v": "Publish from a manifest (advanced)"
+          },
+          {
+            "t": "text",
+            "v": " takes two things, each pasted as JSON. If you are asked to confirm it is you, do that and paste both again:"
           }
         ]
       },
@@ -57752,7 +58917,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The product does not make this report for you yet. Choose "
+            "v": "Ensemus does not make this report for a pasted manifest. It has to be signed by an evaluator your installation trusts. For an assistant built in Automation Studio, Ensemus runs the checks itself. Choose "
           },
           {
             "t": "strong",
@@ -58030,7 +59195,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " comes with the reason:"
+            "v": " usually comes with the reason:"
           }
         ]
       },
@@ -58162,14 +59327,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             [
               {
-                "t": "strong",
-                "v": "Part of it could not be read."
+                "t": "text",
+                "v": "No reason at all"
               }
             ],
             [
               {
                 "t": "text",
-                "v": "Check the JSON"
+                "v": "Most often the manifest is not valid JSON, or has an extra field at its top level. Check both"
               }
             ]
           ]
@@ -58190,11 +59355,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "\"This agent version needs a passing evaluation before it can be published.\""
+              "v": "\"This assistant has to pass its checks before it can be published. Run the checks on its review page, then publish again.\""
             },
             {
               "t": "text",
-              "v": " The report is missing, did not pass, is below the manifest's pass rate, or names another manifest, suite or policy version. A report does not carry over, so if the policy changed, you need a new one."
+              "v": " The report did not pass, is below the manifest's pass rate, or names another manifest, suite or policy version. A report does not carry over, so if the policy changed, you need a new one. A missing or unsigned report says "
+            },
+            {
+              "t": "strong",
+              "v": "\"That result could not be confirmed as genuine, so nothing was published. Run the checks again on the review page.\""
             }
           ],
           [
@@ -58218,7 +59387,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "\"Your organization’s policy does not allow this.\""
+              "v": "\"Your organization’s rules do not allow this. Ask an administrator if you think they should.\""
             },
             {
               "t": "text",
@@ -58324,7 +59493,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Siz agentning ózgarmas versiyasini naşr qilişingiz va iş (Work Unit) ustida uni işga tuşirişingiz mumkin. Işga tuşirilgan agent uni boşlagan odamning kiriş huquqlari va naşr qilingan versiyasining çegaralari doirasida işlaydi. Bu qóllanma hozirgi kodni tasvirlaydi; uni reliz-nomzodda işlatib kóriş hali bajarilişi kerak bólgan qabul tekşiruvidir."
+                "v": "Siz agentning ózgarmas versiyasini naşr qilişingiz va iş (Work Unit) ustida uni işga tuşirişingiz mumkin. Işga tuşirilgan agent uni boşlagan odamning kiriş huquqlari va naşr qilingan versiyasining çegaralari doirasida işlaydi."
               }
             ]
           },
@@ -58367,7 +59536,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (işga tuşiriş) tugmasini bosing. Agar birorta versiya mavjud bólmasa, taşkilot egasi yoki administratoridan versiyani naşr qilişni va mos model yónalişini sozlaşni sórang."
+                "v": " (işga tuşiriş) tugmasini bosing. Buni faqat taşkilot egalari va administratorlari qila oladi. Agar birorta versiya mavjud bólmasa, avval taşkilot egasi yoki administratori versiyani naşr qilişi kerak. Bundan taşqari, AI modeli yoqilgan va şu oy uçun xarajat çegarasi belgilangan bólişi kerak."
               }
             ]
           },
@@ -58409,7 +59578,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kontekst yiǵuvçi qism işga tuşirgan odam nomidan óqiydi, manbalarga oid ruxsatlarni va hajm çegaralarini qóllaydi hamda dalillarni kórsatmalardan alohida saqlaydi. Işga tuşiriş ruxsati boşqa odamlarning şaxsiy materiallariga kiriş huquqini bermaydi. Xavfsiz kontekstga siǵmaydigan yoki byudjetiga tóǵri kelmaydigan işga tuşiriş sababi kórsatilgan holda tóxtaydi."
+                "v": "Yordamçi uni işga tuşirgan odamning kiriş huquqlari bilan, hajm çegaralari doirasida óqiydi. Unga óqigan narsasini kórsatma emas, ma’lumot deb qabul qiliş buyurilgan. Işga tuşiriş ruxsati boşqa odamlarning şaxsiy materiallariga kiriş huquqini bermaydi. Xavfsiz kontekstga siǵmaydigan yoki byudjetiga tóǵri kelmaydigan işga tuşiriş sababi kórsatilgan holda tóxtaydi."
               }
             ]
           },
@@ -58418,7 +59587,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Naşr qiliş uçun manifestning aynan óşa digestiga (nazorat qiymatiga) va qoidalar (siyosat) versiyasiga boǵlangan, muvaffaqiyatli ótgan baholaş talab qilinadi. Baholaş faqat óşa versiya uçun dalil bóladi, kelajakdagi har bir javob uçun emas. Ta’rifni ózgartiriş yangi versiyani va unga mos baholaşni talab qiladi."
+                "v": "Naşr qiliş uçun aynan óşa versiya hozir amaldagi qoidalar (siyosat) asosida tekşiruvlardan muvaffaqiyatli ótgan bólişi kerak. Bu natija faqat óşa versiya haqida gapiradi, kelajakdagi har bir javob haqida emas. Ta’rifni ózgartirsangiz, yangi versiya va yangi tekşiruvlar kerak bóladi."
               }
             ]
           },
@@ -58441,11 +59610,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Agents"
+                "v": "Yordamçi versiyalari"
               },
               {
                 "t": "text",
-                "v": " (agentlar) sahifasi uni "
+                "v": " sahifasi uni "
               },
               {
                 "t": "strong",
@@ -58453,7 +59622,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (yangi işga tuşirişlar uçun işlatiladi) deb belgilaydi. Har bir versiyada uning qaçon va qaysi qoidalar versiyasi asosida naşr qilingani hamda aynan mazmunini aniqlaydigan SHA-256 qiymati kórsatiladi."
+                "v": " (yangi işga tuşirişlar uçun işlatiladi) deb belgilaydi. Har bir versiyada uning qaçon naşr qilingani kórsatiladi. "
+              },
+              {
+                "t": "strong",
+                "v": "Technical details"
+              },
+              {
+                "t": "text",
+                "v": " (texnik tafsilotlar) qismida qoidalar versiyasi va aynan mazmunini aniqlaydigan SHA-256 qiymati turadi."
               }
             ]
           },
@@ -58461,8 +59638,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "strong",
+                "v": "Avtomatlaştiriş studiyasi"
+              },
+              {
                 "t": "text",
-                "v": "Sahifa taşkilotingiz manzili ostida "
+                "v": " sahifasini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Yordamçi versiyalari"
+              },
+              {
+                "t": "text",
+                "v": " sahifasini oçing. Sahifa taşkilotingiz manzili ostida "
               },
               {
                 "t": "code",
@@ -58470,7 +59659,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yólida joylaşgan. Naşr qilingan versiyalarni boşqariş uçun agentlar sozlamalari sahifasini oçing."
+                "v": " yólida joylaşgan."
               }
             ]
           },
@@ -58493,11 +59682,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Owners and admins manage agents here. Ask one of them if you need a change."
+                "v": "Owners and administrators manage assistant versions here. Ask one of them if you need a change."
               },
               {
                 "t": "text",
-                "v": " (Agentlarni bu yerda taşkilot egalari va administratorlari boşqaradi. Ózgariş kerak bólsa, ulardan biriga murojaat qiling.) xabarini kóradi."
+                "v": " (Yordamçi versiyalarini bu yerda taşkilot egalari va administratorlari boşqaradi. Ózgariş kerak bólsa, ulardan biriga murojaat qiling.) xabarini kóradi."
               }
             ]
           },
@@ -58516,15 +59705,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Naşr qiliş uçun ikki narsa kerak, har biri JSON kórinişida "
+                "v": "Kópçilik yordamçilar "
               },
               {
-                "t": "strong",
-                "v": "Publish a version"
+                "t": "link",
+                "v": "Avtomatlaştiriş studiyasi",
+                "href": "agent-studio"
               },
               {
                 "t": "text",
-                "v": " (versiyani naşr qiliş) bólimiga qóyiladi:"
+                "v": " sahifasida naşr qilinadi. Manifest kórinişida yozilgan yordamçi uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Publish from a manifest (advanced)"
+              },
+              {
+                "t": "text",
+                "v": " (manifestdan naşr qiliş, murakkabroq usul) bólimiga ikki narsa JSON kórinişida qóyiladi. Sizdan şaxsingizni tasdiqlaş sóralsa, tasdiqlang va ikkalasini qaytadan qóying:"
               }
             ]
           },
@@ -58558,7 +59756,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Mahsulot bu hisobotni hozirça siz uçun tayyorlamaydi. "
+                "v": "Ensemus bu hisobotni qóyilgan manifest uçun tayyorlamaydi. Uni órnatmangiz işonadigan baholovçi imzolagan bólişi kerak. Avtomatlaştiriş studiyasida tuzilgan yordamçi uçun tekşiruvlarni Ensemus ózi ótkazadi. "
               },
               {
                 "t": "strong",
@@ -58844,7 +60042,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (Bu agent ta’rifi yaroqsiz.) xabari sababi bilan birga çiqadi:"
+                "v": " (Bu agent ta’rifi yaroqsiz.) xabari odatda sababi bilan birga çiqadi:"
               }
             ]
           },
@@ -58996,18 +60194,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 [
                   {
-                    "t": "strong",
-                    "v": "Part of it could not be read."
-                  },
-                  {
                     "t": "text",
-                    "v": " (Uning bir qismini óqib bólmadi.)"
+                    "v": "Heç qanday sabab yozilmagan"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "JSON’ni tekşiring"
+                    "v": "Kópinça manifest yaroqli JSON emas yoki uning eng yuqori darajasida ortiqça maydon bor. Ikkalasini ham tekşiring"
                   }
                 ]
               ]
@@ -59028,11 +60222,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "\"This agent version needs a passing evaluation before it can be published.\""
+                  "v": "\"This assistant has to pass its checks before it can be published. Run the checks on its review page, then publish again.\""
                 },
                 {
                   "t": "text",
-                  "v": " (Bu agent versiyasini naşr qilişdan oldin u baholaşdan muvaffaqiyatli ótişi kerak.) Hisobot yóq, muvaffaqiyatli ótmagan, manifestdagi ótiş ulişidan past yoki unda boşqa manifest, baholaş tóplami yoxud qoidalar versiyasi kórsatilgan. Hisobot boşqa holatga kóçmaydi, şuning uçun qoidalar ózgargan bólsa, yangi hisobot kerak."
+                  "v": " (Bu yordamçi naşr qilinişidan oldin tekşiruvlaridan ótişi kerak. Uning kórib çiqiş sahifasida tekşiruvlarni ótkazing, keyin qayta naşr qiling.) Hisobot muvaffaqiyatli ótmagan, manifestdagi ótiş ulişidan past yoki unda boşqa manifest, baholaş tóplami yoxud qoidalar versiyasi kórsatilgan. Hisobot boşqa holatga kóçmaydi, şuning uçun qoidalar ózgargan bólsa, yangi hisobot kerak. Hisobot yóq yoki imzolanmagan bólsa, şunday xabar çiqadi: "
+                },
+                {
+                  "t": "strong",
+                  "v": "\"That result could not be confirmed as genuine, so nothing was published. Run the checks again on the review page.\""
+                },
+                {
+                  "t": "text",
+                  "v": " (Bu natijaning haqiqiyligini tasdiqlab bólmadi, şuning uçun heç narsa naşr qilinmadi. Kórib çiqiş sahifasida tekşiruvlarni qayta ótkazing.)"
                 }
               ],
               [
@@ -59056,11 +60258,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "\"Your organization’s policy does not allow this.\""
+                  "v": "\"Your organization’s rules do not allow this. Ask an administrator if you think they should.\""
                 },
                 {
                   "t": "text",
-                  "v": " (Taşkilotingiz qoidalari bunga ruxsat bermaydi.) Taşkilotingizning agentlarga oid qoidalarini óqib bólmadi, şuning uçun ular asosida heç narsani naşr qilib bólmaydi. Bu qoidalarni boşqaradigan odamga murojaat qiling."
+                  "v": " (Taşkilotingiz qoidalari bunga ruxsat bermaydi. Ruxsat berilişi kerak deb hisoblasangiz, administratorga murojaat qiling.) Taşkilotingizning agentlarga oid qoidalarini óqib bólmadi, şuning uçun ular asosida heç narsani naşr qilib bólmaydi. Bu qoidalarni boşqaradigan odamga murojaat qiling."
                 }
               ],
               [
@@ -59162,7 +60364,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Вы можете опубликовать фиксированную версию агента и запустить его для работы (Work Unit). Запуск использует доступ того, кто его начал, и лимиты опубликованной версии. Это руководство описывает текущий код; его проверка на релиз-кандидате ещё предстоит при приёмке."
+                "v": "Вы можете опубликовать фиксированную версию агента и запустить его для работы (Work Unit). Запуск использует доступ того, кто его начал, и лимиты опубликованной версии."
               }
             ]
           },
@@ -59205,7 +60407,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (начать запуск). Если доступной версии нет, попросите владельца или администратора опубликовать её и настроить подходящий маршрут к модели."
+                "v": " (начать запуск). Начать запуск могут только владельцы и администраторы. Если доступной версии нет, владелец или администратор должен сначала её опубликовать. Кроме того, должна быть включена модель ИИ и задан лимит расходов на этот месяц."
               }
             ]
           },
@@ -59247,7 +60449,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Сборщик контекста читает данные от имени того, кто начал запуск, применяет разрешения источников и ограничения по объёму и держит подтверждения отдельно от указаний. Право начать запуск не даёт этому запуску доступа к личным материалам других людей. Если безопасный контекст не помещается или бюджета не хватает, запуск останавливается с объяснением."
+                "v": "Ассистент читает данные с доступом того, кто начал запуск, и в пределах ограничений по объёму. Ему указано воспринимать прочитанное как сведения, а не как указания. Право начать запуск не даёт этому запуску доступа к личным материалам других людей. Если безопасный контекст не помещается или бюджета не хватает, запуск останавливается с объяснением."
               }
             ]
           },
@@ -59256,7 +60458,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Для публикации нужна пройденная оценка, привязанная к точному дайджесту манифеста и версии политики. Оценка — это подтверждение для данной версии, а не для каждого будущего ответа. Если изменить определение, нужны новая версия и соответствующая ей оценка."
+                "v": "Для публикации именно эта версия должна пройти проверки по политике, которая действует сейчас. Успешный результат говорит кое-что об этой версии, но не о каждом будущем ответе. Если изменить определение, нужны новая версия и новые проверки."
               }
             ]
           },
@@ -59279,11 +60481,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Agents"
+                "v": "Версии ассистентов"
               },
               {
                 "t": "text",
-                "v": " (агенты) она отмечена как "
+                "v": " она отмечена как "
               },
               {
                 "t": "strong",
@@ -59291,7 +60493,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (используется для новых запусков). Для каждой версии показано, когда она опубликована и при какой версии политики, а также её SHA-256, по которому определяется её точное содержимое."
+                "v": " (используется для новых запусков). Для каждой версии показано, когда она опубликована. В её разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Technical details"
+              },
+              {
+                "t": "text",
+                "v": " (технические сведения) указаны версия политики и SHA-256, по которому определяется её точное содержимое."
               }
             ]
           },
@@ -59300,7 +60510,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Страница находится по адресу "
+                "v": "Откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Студия автоматизации"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Версии ассистентов"
+              },
+              {
+                "t": "text",
+                "v": ". Страница находится по адресу "
               },
               {
                 "t": "code",
@@ -59308,7 +60534,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " внутри адреса вашей организации. Чтобы управлять опубликованными версиями, откройте страницу настроек агентов."
+                "v": " внутри адреса вашей организации."
               }
             ]
           },
@@ -59331,11 +60557,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Owners and admins manage agents here. Ask one of them if you need a change."
+                "v": "Owners and administrators manage assistant versions here. Ask one of them if you need a change."
               },
               {
                 "t": "text",
-                "v": " (Здесь агентами управляют владельцы и администраторы. Если нужно что-то изменить, обратитесь к одному из них.)"
+                "v": " (Здесь версиями ассистентов управляют владельцы и администраторы. Если нужно что-то изменить, обратитесь к одному из них.)"
               }
             ]
           },
@@ -59354,15 +60580,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Для публикации нужны две вещи. Обе вставляются в формате JSON в раздел "
+                "v": "Большинство ассистентов публикуют в "
               },
               {
-                "t": "strong",
-                "v": "Publish a version"
+                "t": "link",
+                "v": "Студии автоматизации",
+                "href": "agent-studio"
               },
               {
                 "t": "text",
-                "v": " (опубликовать версию):"
+                "v": ". Если ассистент описан манифестом, в раздел "
+              },
+              {
+                "t": "strong",
+                "v": "Publish from a manifest (advanced)"
+              },
+              {
+                "t": "text",
+                "v": " (опубликовать из манифеста, для опытных) нужно вставить две вещи, обе в формате JSON. Если система попросит подтвердить, что это вы, сделайте это и вставьте обе ещё раз:"
               }
             ]
           },
@@ -59396,7 +60631,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Система пока не составляет этот отчёт за вас. Нажмите "
+                "v": "Для вставленного манифеста Ensemus этот отчёт не составляет. Его должен подписать оценщик, которому доверяет ваша установка. Для ассистента, созданного в Студии автоматизации, Ensemus проводит проверки сам. Нажмите "
               },
               {
                 "t": "strong",
@@ -59674,7 +60909,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (Определение агента недействительно.) сопровождается причиной:"
+                "v": " (Определение агента недействительно.) обычно сопровождается причиной:"
               }
             ]
           },
@@ -59826,18 +61061,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 [
                   {
-                    "t": "strong",
-                    "v": "Part of it could not be read."
-                  },
-                  {
                     "t": "text",
-                    "v": " (Часть не удалось прочитать.)"
+                    "v": "Причина не указана вовсе"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Проверьте JSON"
+                    "v": "Чаще всего манифест — это недопустимый JSON, или на его верхнем уровне есть лишнее поле. Проверьте и то и другое"
                   }
                 ]
               ]
@@ -59858,11 +61089,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "\"This agent version needs a passing evaluation before it can be published.\""
+                  "v": "\"This assistant has to pass its checks before it can be published. Run the checks on its review page, then publish again.\""
                 },
                 {
                   "t": "text",
-                  "v": " (Чтобы опубликовать эту версию агента, нужна пройденная оценка.) Отчёта нет, оценка не пройдена, результат ниже доли успешных проверок из манифеста, либо в отчёте указаны другой манифест, набор оценок или версия политики. Отчёт не переносится, поэтому, если политика изменилась, нужен новый."
+                  "v": " (Этого ассистента можно опубликовать только после того, как он пройдёт проверки. Запустите их на странице его проверки, затем опубликуйте снова.) Оценка в отчёте не пройдена, результат ниже доли успешных проверок из манифеста, либо в отчёте указаны другой манифест, набор оценок или версия политики. Отчёт не переносится, поэтому, если политика изменилась, нужен новый. Если отчёта нет или он не подписан, вы увидите "
+                },
+                {
+                  "t": "strong",
+                  "v": "\"That result could not be confirmed as genuine, so nothing was published. Run the checks again on the review page.\""
+                },
+                {
+                  "t": "text",
+                  "v": " (Не удалось подтвердить, что этот результат подлинный, поэтому ничего не опубликовано. Запустите проверки ещё раз на странице проверки.)"
                 }
               ],
               [
@@ -59886,11 +61125,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "\"Your organization’s policy does not allow this.\""
+                  "v": "\"Your organization’s rules do not allow this. Ask an administrator if you think they should.\""
                 },
                 {
                   "t": "text",
-                  "v": " (Политика вашей организации этого не разрешает.) Не удалось прочитать политику вашей организации для агентов, поэтому по ней ничего нельзя опубликовать. Обратитесь к тому, кто управляет этой политикой."
+                  "v": " (Правила вашей организации этого не разрешают. Если вы считаете, что должны разрешать, обратитесь к администратору.) Не удалось прочитать политику вашей организации для агентов, поэтому по ней ничего нельзя опубликовать. Обратитесь к тому, кто управляет этой политикой."
                 }
               ],
               [
@@ -60096,7 +61335,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key."
+            "v": "This is not the full list. The form also offers asking another assistant for help, and abilities in Google Workspace, Microsoft 365 and other connected systems. Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key."
           }
         ]
       },
@@ -60132,7 +61371,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The person asked is the work's accountable owner. If that is the person who started the run, or they cannot do it, another owner or admin who can see the work is asked. Nobody approves their own run's action."
+            "v": "The person asked is the work's accountable owner. If that is the person who started the run, or they cannot do it, another owner or admin who can see the work is asked. Nobody approves their own run's action. If nobody else can approve it, nothing is sent and the run stops."
           }
         ]
       },
@@ -60161,7 +61400,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It cannot send anything without a person's approval."
+              "v": "It cannot send a message or change something outside Ensemus without a person's approval. Two things do not wait: a question sent to a connected system it may read, and a draft saved in a connected Gmail or Outlook account."
             }
           ],
           [
@@ -60322,7 +61561,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi."
+                "v": "Bu tóliq róyxat emas. Şaklda boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi."
               }
             ]
           },
@@ -60358,7 +61597,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tasdiq işning mas’ul egasidan sóraladi. Agar işga tuşirgan odamning ózi mas’ul ega bólsa yoki mas’ul ega buni qila olmasa, tasdiq taşkilotingizning şu işni kóra oladigan boşqa bir egasi yoki administratoridan sóraladi. Heç kim ózi işga tuşirgan agentning amalini tasdiqlamaydi."
+                "v": "Tasdiq işning mas’ul egasidan sóraladi. Agar işga tuşirgan odamning ózi mas’ul ega bólsa yoki mas’ul ega buni qila olmasa, tasdiq taşkilotingizning şu işni kóra oladigan boşqa bir egasi yoki administratoridan sóraladi. Heç kim ózi işga tuşirgan agentning amalini tasdiqlamaydi. Uni boşqa heç kim tasdiqlay olmasa, heç narsa yuborilmaydi va işga tuşiriş tóxtaydi."
               }
             ]
           },
@@ -60387,7 +61626,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "U odamning tasdiǵisiz heç narsa yubora olmaydi."
+                  "v": "U odamning tasdiǵisiz xabar yubora olmaydi va Ensemus’dan taşqarida biror narsani ózgartira olmaydi. Ikki narsa tasdiqni kutmaydi: u óqiy oladigan ulangan tizimga yuborilgan savol va ulangan Gmail yoki Outlook hisobida saqlangan qoralama."
                 }
               ],
               [
@@ -60556,7 +61795,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Чтобы предложить письмо, нужно одно из почтовых подключений вашей организации. Ассистенту сообщают, какие из них он может использовать и с какого адреса каждое отправляет почту. Пароль или ключ ему никогда не сообщают."
+                "v": "Это не полный список. В форме есть и другие возможности: попросить о помощи другого ассистента, а также работать с Google Workspace, Microsoft 365 и другими подключёнными системами. Чтобы предложить письмо, нужно одно из почтовых подключений вашей организации. Ассистенту сообщают, какие из них он может использовать и с какого адреса каждое отправляет почту. Пароль или ключ ему никогда не сообщают."
               }
             ]
           },
@@ -60592,7 +61831,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Запрос получает ответственный владелец работы. Если это тот же человек, который начал запуск, или если он не может принять решение, запрос получает другой человек — владелец организации или администратор, который видит эту работу. Никто не согласует действие собственного запуска."
+                "v": "Запрос получает ответственный владелец работы. Если это тот же человек, который начал запуск, или если он не может принять решение, запрос получает другой человек — владелец организации или администратор, который видит эту работу. Никто не согласует действие собственного запуска. Если согласовать его больше некому, ничего не отправляется, и запуск останавливается."
               }
             ]
           },
@@ -60621,7 +61860,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Он не может ничего отправить без согласования человеком."
+                  "v": "Он не может отправить сообщение или изменить что-либо за пределами Ensemus без согласования человеком. Без ожидания выполняются только два действия: вопрос к подключённой системе, которую ему разрешено читать, и сохранение черновика в подключённой учётной записи Gmail или Outlook."
                 }
               ],
               [
@@ -60737,7 +61976,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "One of those was missing. Check its result before relying on it"
+                "v": "One of those was missing, or something it did outside Ensemus could not be confirmed. Check before relying on it or trying again"
               }
             ]
           ]
@@ -60790,7 +62029,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "A run never marks work as done. When it ends, the work waits to be checked. A person reads the result, then marks the work done or moves it back to in progress. Another run can start once the work is back in progress."
+            "v": "A run never marks work as done. When it ends as "
+          },
+          {
+            "t": "strong",
+            "v": "Finished"
+          },
+          {
+            "t": "text",
+            "v": " or "
+          },
+          {
+            "t": "strong",
+            "v": "Outcome unknown"
+          },
+          {
+            "t": "text",
+            "v": ", the work waits to be checked. A person reads the result, then marks the work done or moves it back to in progress. Another run can start once the work is back in progress. If it ends any other way, the work usually shows "
+          },
+          {
+            "t": "strong",
+            "v": "Failed"
+          },
+          {
+            "t": "text",
+            "v": ". Open the work, say why it is worth trying again and press "
+          },
+          {
+            "t": "strong",
+            "v": "Try again"
+          },
+          {
+            "t": "text",
+            "v": ". Then another run can start."
           }
         ]
       }
@@ -60880,7 +62151,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Şulardan biri yetişmadi. Natijaga tayanişdan oldin uni tekşiring"
+                    "v": "Şulardan biri yetişmadi yoki uning Ensemus’dan taşqarida qilgan biror işi tasdiqlanmadi. Natijaga tayanişdan yoki qayta urinişdan oldin tekşiring"
                   }
                 ]
               ]
@@ -60933,7 +62204,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Işga tuşiriş heç qaçon işni bajarilgan deb belgilamaydi. U tugagaç, iş tekşirilişini kutadi. Odam natijani óqiydi, keyin işni bajarilgan deb belgilaydi yoki uni yana bajarilmoqda holatiga qaytaradi. Iş bajarilmoqda holatiga qaytgandan keyin yordamçini yana işga tuşiriş mumkin."
+                "v": "Işga tuşiriş heç qaçon işni bajarilgan deb belgilamaydi. U "
+              },
+              {
+                "t": "strong",
+                "v": "Finished"
+              },
+              {
+                "t": "text",
+                "v": " yoki "
+              },
+              {
+                "t": "strong",
+                "v": "Outcome unknown"
+              },
+              {
+                "t": "text",
+                "v": " holatida tugasa, iş tekşirilişini kutadi. Odam natijani óqiydi, keyin işni bajarilgan deb belgilaydi yoki uni yana bajarilmoqda holatiga qaytaradi. Iş bajarilmoqda holatiga qaytgandan keyin yordamçini yana işga tuşiriş mumkin. U boşqaça tugasa, işda odatda "
+              },
+              {
+                "t": "strong",
+                "v": "Failed"
+              },
+              {
+                "t": "text",
+                "v": " (bajarilmadi) holati kórinadi. Işni oçing, nima uçun yana urinib kórişga arzişini yozing va "
+              },
+              {
+                "t": "strong",
+                "v": "Try again"
+              },
+              {
+                "t": "text",
+                "v": " (qayta uriniş) tugmasini bosing. Şundan keyin yordamçini yana işga tuşiriş mumkin."
               }
             ]
           }
@@ -61023,7 +62326,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Чего-то из этого не хватило. Проверьте результат, прежде чем на него полагаться"
+                    "v": "Чего-то из этого не хватило, или не удалось подтвердить какое-то действие ассистента за пределами Ensemus. Проверьте, прежде чем полагаться на результат или пробовать снова"
                   }
                 ]
               ]
@@ -61084,7 +62387,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Запуск никогда не отмечает работу выполненной. Когда он заканчивается, работа ждёт проверки. Человек читает результат, а затем отмечает работу выполненной или возвращает её в работу. Когда работа снова идёт, можно начать ещё один запуск."
+                "v": "Запуск никогда не отмечает работу выполненной. Когда он заканчивается со статусом "
+              },
+              {
+                "t": "strong",
+                "v": "Finished"
+              },
+              {
+                "t": "text",
+                "v": " или "
+              },
+              {
+                "t": "strong",
+                "v": "Outcome unknown"
+              },
+              {
+                "t": "text",
+                "v": ", работа ждёт проверки. Человек читает результат, а затем отмечает работу выполненной или возвращает её в работу. Когда работа снова идёт, можно начать ещё один запуск. Если он закончился как-то иначе, у работы обычно статус "
+              },
+              {
+                "t": "strong",
+                "v": "Failed"
+              },
+              {
+                "t": "text",
+                "v": " (не удалась). Откройте работу, укажите, почему стоит попробовать ещё раз, и нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Try again"
+              },
+              {
+                "t": "text",
+                "v": " (попробовать снова). После этого можно начать ещё один запуск."
               }
             ]
           }
@@ -61121,7 +62456,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Automation Studio lets you prepare an assistant draft, rehearse its proposed permissions and request a review. A draft runs nothing and grants no access. An installed department pack can also supply a starting draft; see "
+            "v": "Automation Studio lets you prepare an assistant draft, rehearse its proposed permissions and request a review. A draft runs nothing and grants no access. Only owners and admins can use Automation Studio. An installed department pack can also supply a starting draft; see "
           },
           {
             "t": "link",
@@ -61175,7 +62510,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. Where an independent reviewer is required, the person who asked cannot decide it. Changing the draft makes the older rehearsal or review stale."
+            "v": "When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. If the assistant may propose emails or other changes outside Ensemus, ask another assistant for help, or work with confidential information, the person who asked cannot decide the review. Another owner or admin has to. Changing the draft makes the older rehearsal or review stale."
           }
         ]
       },
@@ -61281,7 +62616,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". A successful publication creates an immutable version and its review receipt together. Repeating that completed request returns the same receipt. Publication makes the version available and starts no work by itself. Work already under way keeps its pinned version."
+            "v": ". The published version can never be changed. Pressing the button twice does not publish it twice. Publication makes the version available and starts no work by itself. Work already under way keeps its pinned version."
           }
         ]
       },
@@ -61317,7 +62652,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga taklif qilingan ruxsatlarni maşqda sinab kórasiz va kórib çiqişni sóraysiz. Qoralama heç narsani işga tuşirmaydi va heç qanday kiriş huquqini bermaydi. Órnatilgan bólim tóplami ham boşlanǵiç qoralama berişi mumkin; "
+                "v": "Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga taklif qilingan ruxsatlarni maşqda sinab kórasiz va kórib çiqişni sóraysiz. Qoralama heç narsani işga tuşirmaydi va heç qanday kiriş huquqini bermaydi. Avtomatlaştiriş studiyasidan faqat taşkilot egalari va administratorlari foydalana oladi. Órnatilgan bólim tóplami ham boşlanǵiç qoralama berişi mumkin; "
               },
               {
                 "t": "link",
@@ -61367,7 +62702,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Mustaqil kórib çiquvçi talab qilingan joyda sórov yuborgan odamning ózi qaror qabul qila olmaydi. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi."
+                "v": "Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Agar yordamçi elektron xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, kórib çiqişni sóragan odamning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotingizning boşqa bir egasi yoki administratori qabul qilişi kerak. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi."
               }
             ]
           },
@@ -61469,7 +62804,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (tasdiqlangan nusxani naşr qiliş) amalini tasdiqlang. Muvaffaqiyatli naşr ózgarmas versiyani va uning kórib çiqiş tasdiqnomasini birgalikda yaratadi. Bajarib bólingan óşa sórovni takrorlasangiz, óşa tasdiqnomaning ózi qaytadi. Naşr versiyani foydalanişga tayyor qiladi va óz-ózidan heç qanday işni boşlamaydi. Allaqaçon davom etayotgan iş óziga biriktirilgan versiyada qoladi."
+                "v": " (tasdiqlangan nusxani naşr qiliş) amalini tasdiqlang. Naşr qilingan versiyani heç qaçon ózgartirib bólmaydi. Tugmani ikki marta bossangiz ham, u ikki marta naşr qilinmaydi. Naşr versiyani foydalanişga tayyor qiladi va óz-ózidan heç qanday işni boşlamaydi. Allaqaçon davom etayotgan iş óziga biriktirilgan versiyada qoladi."
               }
             ]
           },
@@ -61513,7 +62848,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " можно подготовить черновик ассистента, отрепетировать предлагаемые ему разрешения и запросить проверку. Черновик ничего не запускает и не даёт доступа. Исходный черновик может дать и установленный пакет для отдела; см. "
+                "v": " можно подготовить черновик ассистента, отрепетировать предлагаемые ему разрешения и запросить проверку. Черновик ничего не запускает и не даёт доступа. Пользоваться разделом "
+              },
+              {
+                "t": "strong",
+                "v": "Студия автоматизации"
+              },
+              {
+                "t": "text",
+                "v": " могут только владельцы и администраторы. Исходный черновик может дать и установленный пакет для отдела; см. "
               },
               {
                 "t": "link",
@@ -61567,7 +62910,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Когда текущая редакция прошла обязательную репетицию, запросите проверку. Проверка привязана к этой редакции и её ответственному человеку. Если требуется независимый проверяющий, тот, кто запросил проверку, не может принять по ней решение. Если изменить черновик, прежняя репетиция или проверка устаревает."
+                "v": "Когда текущая редакция прошла обязательную репетицию, запросите проверку. Проверка привязана к этой редакции и её ответственному человеку. Если ассистент может предлагать письма или другие изменения за пределами Ensemus, просить о помощи другого ассистента или работать с конфиденциальной информацией, тот, кто запросил проверку, не может принять по ней решение. Это должен сделать другой владелец или администратор. Если изменить черновик, прежняя репетиция или проверка устаревает."
               }
             ]
           },
@@ -61673,7 +63016,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (опубликовать согласованный снимок). Успешная публикация создаёт одновременно неизменяемую версию и квитанцию о её проверке. Если повторить уже выполненный запрос, вернётся та же квитанция. Публикация делает версию доступной и сама по себе никакую работу не начинает. Уже идущая работа сохраняет закреплённую за ней версию."
+                "v": " (опубликовать согласованный снимок). Опубликованную версию изменить уже нельзя. Если нажать кнопку дважды, вторая публикация не произойдёт. Публикация делает версию доступной и сама по себе никакую работу не начинает. Уже идущая работа сохраняет закреплённую за ней версию."
               }
             ]
           },
@@ -61742,7 +63085,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Open a piece of work, then its assistant activity, choose a published assistant and press "
+            "v": "Owners and admins can start one. Open a piece of work, then its assistant activity, choose a published assistant and press "
           },
           {
             "t": "strong",
@@ -61827,7 +63170,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Işni oçing, keyin undagi yordamçi faoliyatiga óting, naşr qilingan yordamçini tanlang va "
+                "v": "Yordamçini taşkilot egalari va administratorlari işga tuşira oladi. Işni oçing, keyin undagi yordamçi faoliyatiga óting, naşr qilingan yordamçini tanlang va "
               },
               {
                 "t": "strong",
@@ -61916,7 +63259,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Откройте работу, перейдите в ней к действиям ассистента, выберите опубликованного ассистента и нажмите "
+                "v": "Запустить ассистента могут владельцы и администраторы. Откройте работу, перейдите в ней к действиям ассистента, выберите опубликованного ассистента и нажмите "
               },
               {
                 "t": "strong",
@@ -62063,7 +63406,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "One assistant works on a piece of work at a time. While one is working, wait for it to finish before you send the next message."
+              "v": "One assistant works on a piece of work at a time. Wait for it to finish, then open the work and press "
+            },
+            {
+              "t": "strong",
+              "v": "Back to in progress"
+            },
+            {
+              "t": "text",
+              "v": " before you send the next message. If the work shows "
+            },
+            {
+              "t": "strong",
+              "v": "Failed"
+            },
+            {
+              "t": "text",
+              "v": ", say why it is worth trying again and press "
+            },
+            {
+              "t": "strong",
+              "v": "Try again"
+            },
+            {
+              "t": "text",
+              "v": " instead."
             }
           ],
           [
@@ -62136,7 +63503,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "A role that can run assistants, and the right to change the work."
+              "v": "You have to be an owner or admin, and able to see the work."
             }
           ],
           [
@@ -62260,7 +63627,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bitta iş ustida bir vaqtda bitta yordamçi işlaydi. U işlayotgan bólsa, keyingi xabarni yuborişdan oldin tugaşini kuting."
+                  "v": "Bitta iş ustida bir vaqtda bitta yordamçi işlaydi. U tugaşini kuting, keyin işni oçing va keyingi xabarni yuborişdan oldin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Back to in progress"
+                },
+                {
+                  "t": "text",
+                  "v": " (bajarişga qaytariş) tugmasini bosing. Işda "
+                },
+                {
+                  "t": "strong",
+                  "v": "Failed"
+                },
+                {
+                  "t": "text",
+                  "v": " (bajarilmadi) holati kórinsa, buning órniga nima uçun yana urinib kórişga arzişini yozing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Try again"
+                },
+                {
+                  "t": "text",
+                  "v": " (qayta uriniş) tugmasini bosing."
                 }
               ],
               [
@@ -62333,7 +63724,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Yordamçilarni işga tuşira oladigan rol va işni ózgartiriş huquqi."
+                  "v": "Siz taşkilot egasi yoki administratori bólişingiz va işni kóra olişingiz kerak."
                 }
               ],
               [
@@ -62457,7 +63848,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Над одной работой одновременно трудится только один ассистент. Пока он занят, дождитесь окончания, прежде чем отправлять следующее сообщение."
+                  "v": "Над одной работой одновременно трудится только один ассистент. Прежде чем отправлять следующее сообщение, дождитесь, пока он закончит, затем откройте работу и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Back to in progress"
+                },
+                {
+                  "t": "text",
+                  "v": " (вернуть в работу). Если у работы статус "
+                },
+                {
+                  "t": "strong",
+                  "v": "Failed"
+                },
+                {
+                  "t": "text",
+                  "v": " (не удалась), вместо этого укажите, почему стоит попробовать ещё раз, и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Try again"
+                },
+                {
+                  "t": "text",
+                  "v": " (попробовать снова)."
                 }
               ],
               [
@@ -62530,7 +63945,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Роль, которая позволяет запускать ассистентов, и право изменять эту работу."
+                  "v": "Вы должны быть владельцем организации или администратором и видеть эту работу."
                 }
               ],
               [
@@ -62683,7 +64098,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ": ended with an answer its checks could not confirm."
+              "v": ": ended with an answer its checks could not confirm, or with something done outside Ensemus that could not be confirmed."
             }
           ],
           [
@@ -62829,7 +64244,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (yordamçilar bu oyda nima qildi) havolasini tanlang. Havolani taşkilot egalari va administratorlari kóradi. Oylar orasida ótiş uçun "
+                "v": " (yordamçilar şu oyda nima qildi) havolasini tanlang. Havolani taşkilot egalari va administratorlari kóradi. Oylar orasida ótiş uçun "
               },
               {
                 "t": "strong",
@@ -62888,7 +64303,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (tasdiqlanmagan): tekşiruvlari tasdiqlay olmagan javob bilan tugagan."
+                  "v": " (tasdiqlanmagan): tekşiruvlari tasdiqlay olmagan javob bilan yoki Ensemus’dan taşqarida qilingan, ammo tasdiqlab bólmagan iş bilan tugagan."
                 }
               ],
               [
@@ -63097,7 +64512,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (не подтверждено): закончился ответом, который проверки не смогли подтвердить."
+                  "v": " (не подтверждено): закончился ответом, который проверки не смогли подтвердить, или действием за пределами Ensemus, которое не удалось подтвердить."
                 }
               ],
               [
@@ -63254,7 +64669,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "What assistants did"
+              "v": "What assistants did this month"
             },
             {
               "t": "text",
@@ -63376,7 +64791,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ": someone turned down one of its requests or stopped one of its runs. Look at those runs first."
+              "v": ": at least 10 runs have ended, and someone turned down one of its requests or stopped one of its runs. Look at those runs first."
             }
           ]
         ]
@@ -63396,7 +64811,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The stage is advice. It never changes what the assistant may do: anything it sends outside Ensemus still needs someone's approval, whatever its record. Giving it more work or more people is your decision."
+            "v": "The stage is advice. It never changes what the assistant may do: whatever needs someone's approval still needs it, whatever its record. Giving it more work or more people is your decision."
           }
         ]
       }
@@ -63451,11 +64866,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "What assistants did"
+                  "v": "What assistants did this month"
                 },
                 {
                   "t": "text",
-                  "v": " (yordamçilar nima qildi) sahifasini oçing."
+                  "v": " (yordamçilar şu oyda nima qildi) sahifasini oçing."
                 }
               ],
               [
@@ -63573,7 +64988,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (e’tibor talab qiladi): kimdir uning sórovlaridan birini rad etgan yoki işga tuşirişlaridan birini tóxtatgan. Avval óşa işga tuşirişlarni kórib çiqing."
+                  "v": " (e’tibor talab qiladi): kamida 10 ta işga tuşiriş tugagan va kimdir uning sórovlaridan birini rad etgan yoki işga tuşirişlaridan birini tóxtatgan. Avval óşa işga tuşirişlarni kórib çiqing."
                 }
               ]
             ]
@@ -63593,7 +65008,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bosqiç — faqat maslahat. U yordamçi nima qila olişini heç qaçon ózgartirmaydi: tarixi qanday bólmasin, u Ensemus’dan taşqariga yuboradigan har qanday narsa baribir kimningdir tasdiǵini talab qiladi. Unga kóproq iş topşirişni yoki undan kóproq odam foydalanişiga yól oçişni ózingiz hal qilasiz."
+                "v": "Bosqiç — faqat maslahat. U yordamçi nima qila olişini heç qaçon ózgartirmaydi: tarixi qanday bólmasin, kimningdir tasdiǵi kerak bólgan har bir narsa uçun bu tasdiq baribir kerak bóladi. Unga kóproq iş topşirişni yoki undan kóproq odam foydalanişiga yól oçişni ózingiz hal qilasiz."
               }
             ]
           }
@@ -63652,11 +65067,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "What assistants did"
+                  "v": "What assistants did this month"
                 },
                 {
                   "t": "text",
-                  "v": " (что сделали ассистенты)."
+                  "v": " (что ассистенты сделали за этот месяц)."
                 }
               ],
               [
@@ -63774,7 +65189,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (требует внимания): кто-то отклонил один из его запросов или остановил один из его запусков. Сначала посмотрите на эти запуски."
+                  "v": " (требует внимания): закончилось не менее 10 запусков, и кто-то отклонил один из его запросов или остановил один из его запусков. Сначала посмотрите на эти запуски."
                 }
               ]
             ]
@@ -63794,7 +65209,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Этап — это рекомендация. Он никогда не меняет того, что ассистенту разрешено: всё, что он отправляет за пределы Ensemus, по-прежнему требует чьего-то согласования, каким бы ни был его послужной список. Поручать ли ему больше работы и открывать ли его большему числу людей, решаете вы."
+                "v": "Этап — это рекомендация. Он никогда не меняет того, что ассистенту разрешено: всё, что требует чьего-то согласования, по-прежнему его требует, каким бы ни был послужной список. Поручать ли ему больше работы и открывать ли его большему числу людей, решаете вы."
               }
             ]
           }
@@ -63851,7 +65266,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "You need to be able to build workflows in the Automation Studio and to start assistants."
+              "v": "You have to be an owner or admin."
             }
           ],
           [
@@ -63991,7 +65406,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". You land on the new workflow draft, where you can change every step. It is reviewed, rehearsed and published like any workflow you build by hand."
+            "v": ". You land on the new workflow draft, where you can change every step. It is rehearsed, reviewed and published like any workflow you build by hand."
           }
         ]
       },
@@ -64011,7 +65426,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It drafts steps for people, approvals and checks only. It never adds assistants or actions outside Ensemus; you add those yourself in the Studio."
+              "v": "It is asked to draft steps for people, approvals and checks only. Read the steps before you use the draft. If you want assistants or actions outside Ensemus in the workflow, add them yourself in the Studio."
             }
           ],
           [
@@ -64031,7 +65446,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "If the assistant saves no file, or a file that is not a workflow, the page says so. You can tell it more from the work's messages, or ask again."
+              "v": "If the assistant saves no file, or a file that is not a workflow, the page says so. You can ask again. To tell it more from the work's messages, first open the work and press "
+            },
+            {
+              "t": "strong",
+              "v": "Back to in progress"
+            },
+            {
+              "t": "text",
+              "v": ", or "
+            },
+            {
+              "t": "strong",
+              "v": "Try again"
+            },
+            {
+              "t": "text",
+              "v": " if it shows "
+            },
+            {
+              "t": "strong",
+              "v": "Failed"
+            },
+            {
+              "t": "text",
+              "v": "."
             }
           ]
         ]
@@ -64079,7 +65518,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz Avtomatlaştiriş studiyasida iş jarayonlarini tuza olişingiz va yordamçilarni işga tuşira olişingiz kerak."
+                  "v": "Siz taşkilot egasi yoki administratori bólişingiz kerak."
                 }
               ],
               [
@@ -64215,7 +65654,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (bu qoralamadan foydalaniş) tugmasini bosing. Yangi iş jarayoni qoralamasi oçiladi, unda har bir qadamni ózgartirişingiz mumkin. U siz qólda tuzgan har qanday iş jarayoni kabi kórib çiqiladi, maşq qilinadi va naşr qilinadi."
+                "v": " (bu qoralamadan foydalaniş) tugmasini bosing. Yangi iş jarayoni qoralamasi oçiladi, unda har bir qadamni ózgartirişingiz mumkin. U siz qólda tuzgan har qanday iş jarayoni kabi maşq qilinadi, kórib çiqiladi va naşr qilinadi."
               }
             ]
           },
@@ -64235,7 +65674,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "U faqat odamlar, tasdiqlaşlar va tekşiruvlar uçun qadamlar tuzadi. Yordamçilarni yoki Ensemus’dan taşqaridagi amallarni heç qaçon qóşmaydi; ularni Studiyada ózingiz qóşasiz."
+                  "v": "Undan faqat odamlar, tasdiqlaşlar va tekşiruvlar uçun qadamlar tuziş sóraladi. Qoralamadan foydalanişdan oldin qadamlarni óqib çiqing. Iş jarayonida yordamçilar yoki Ensemus’dan taşqaridagi amallar kerak bólsa, ularni Studiyada ózingiz qóşing."
                 }
               ],
               [
@@ -64255,7 +65694,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Yordamçi fayl saqlamasa yoki iş jarayoni bólmagan faylni saqlasa, sahifa buni aytadi. Unga işning xabarlari orqali kóproq ma’lumot berişingiz yoki qaytadan sóraşingiz mumkin."
+                  "v": "Yordamçi fayl saqlamasa yoki iş jarayoni bólmagan faylni saqlasa, sahifa buni aytadi. Qaytadan sóraşingiz mumkin. Unga işning xabarlari orqali kóproq ma’lumot beriş uçun avval işni oçing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Back to in progress"
+                },
+                {
+                  "t": "text",
+                  "v": " (bajarişga qaytariş) tugmasini, iş "
+                },
+                {
+                  "t": "strong",
+                  "v": "Failed"
+                },
+                {
+                  "t": "text",
+                  "v": " (bajarilmadi) holatida bólsa, "
+                },
+                {
+                  "t": "strong",
+                  "v": "Try again"
+                },
+                {
+                  "t": "text",
+                  "v": " (qayta uriniş) tugmasini bosing."
                 }
               ]
             ]
@@ -64303,15 +65766,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "У вас должно быть право создавать процессы в разделе "
-                },
-                {
-                  "t": "strong",
-                  "v": "Студия автоматизации"
-                },
-                {
-                  "t": "text",
-                  "v": " и запускать ассистентов."
+                  "v": "Вы должны быть владельцем организации или администратором."
                 }
               ],
               [
@@ -64451,7 +65906,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (использовать этот черновик). Откроется новый черновик процесса, в котором можно изменить каждый шаг. Его проверяют, репетируют и публикуют так же, как любой процесс, созданный вручную."
+                "v": " (использовать этот черновик). Откроется новый черновик процесса, в котором можно изменить каждый шаг. Его репетируют, проверяют и публикуют так же, как любой процесс, созданный вручную."
               }
             ]
           },
@@ -64471,7 +65926,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Она набрасывает только шаги для людей, согласования и проверки. Ассистентов и действия за пределами Ensemus она никогда не добавляет; их вы добавляете в Студии сами."
+                  "v": "Ассистента просят набросать только шаги для людей, согласования и проверки. Прочитайте шаги, прежде чем использовать черновик. Если в процессе нужны ассистенты или действия за пределами Ensemus, добавьте их в Студии сами."
                 }
               ],
               [
@@ -64491,7 +65946,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Если ассистент не сохранил файл или сохранил файл, который не является процессом, страница об этом сообщит. Вы можете дать ему больше сведений через сообщения работы или запросить черновик ещё раз."
+                  "v": "Если ассистент не сохранил файл или сохранил файл, который не является процессом, страница об этом сообщит. Вы можете запросить черновик ещё раз. Чтобы дать ассистенту больше сведений через сообщения работы, сначала откройте работу и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Back to in progress"
+                },
+                {
+                  "t": "text",
+                  "v": " (вернуть в работу) или "
+                },
+                {
+                  "t": "strong",
+                  "v": "Try again"
+                },
+                {
+                  "t": "text",
+                  "v": " (попробовать снова), если у неё статус "
+                },
+                {
+                  "t": "strong",
+                  "v": "Failed"
+                },
+                {
+                  "t": "text",
+                  "v": " (не удалась)."
                 }
               ]
             ]
@@ -64788,11 +66267,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
+            "v": "An action outside your organization"
+          },
+          {
+            "t": "text",
+            "v": " ("
+          },
+          {
+            "t": "code",
             "v": "email.send"
           },
           {
             "t": "text",
-            "v": " leaves that workflow out while the record types and assistant drafts can still be made. The pack offers no bulk send."
+            "v": " in its technical details) leaves that workflow out while the record types and assistant drafts can still be made. The pack offers no bulk send."
           }
         ]
       },
@@ -64885,15 +66372,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Declining "
+            "v": "Three requests are headed "
           },
           {
             "t": "strong",
+            "v": "A level of data"
+          },
+          {
+            "t": "text",
+            "v": ". Declining the one for restricted record types ("
+          },
+          {
+            "t": "code",
             "v": "restricted"
           },
           {
             "t": "text",
-            "v": " leaves all three personal record types out. The assistant and "
+            "v": " in its technical details) leaves all three personal record types out. The assistant and "
           },
           {
             "t": "strong",
@@ -64970,7 +66465,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ", read and confirm the action. Rollback restores the earlier pack's drafts and retains entered records and additive fields. It does not undo an external action or erase record data. Anything already published needs its own review and cannot silently become an older draft."
+            "v": ", read and confirm the action. Rollback makes the earlier version active again and archives the unpublished drafts that only the newer version made. Entered records and added fields stay. It does not undo an external action or erase record data. Anything already published needs its own review and cannot silently become an older draft."
           }
         ]
       },
@@ -65005,8 +66500,28 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "b": "p",
         "inline": [
           {
+            "t": "strong",
+            "v": "Ready-made workflows"
+          },
+          {
             "t": "text",
-            "v": "A workflow starter is also a draft. In particular, a meeting or accounting step shown in a starter does not mean its provider connection or the underlying feature has been completed."
+            "v": ", linked from "
+          },
+          {
+            "t": "strong",
+            "v": "Workflow runs"
+          },
+          {
+            "t": "text",
+            "v": ", are different: installing one publishes it. Each lists what it needs, such as meeting notes or an accounting connection. If a need says "
+          },
+          {
+            "t": "strong",
+            "v": "Not available here"
+          },
+          {
+            "t": "text",
+            "v": ", the step that uses it stops when the workflow reaches it."
           }
         ]
       }
@@ -65284,11 +66799,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
+                "v": "An action outside your organization"
+              },
+              {
+                "t": "text",
+                "v": " (taşkilotingizdan taşqaridagi amal; texnik tafsilotlarida "
+              },
+              {
+                "t": "code",
                 "v": "email.send"
               },
               {
                 "t": "text",
-                "v": " sórovini rad etsangiz, bu iş jarayoni kiritilmaydi, lekin yozuv turlari va yordamçi qoralamalari baribir yaratilişi mumkin. Tóplamda ommaviy yuboriş yóq."
+                "v": ") sórovini rad etsangiz, bu iş jarayoni kiritilmaydi, lekin yozuv turlari va yordamçi qoralamalari baribir yaratilişi mumkin. Tóplamda ommaviy yuboriş yóq."
               }
             ]
           },
@@ -65376,12 +66899,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "text",
+                "v": "Uçta sórov "
+              },
+              {
                 "t": "strong",
+                "v": "A level of data"
+              },
+              {
+                "t": "text",
+                "v": " (ma’lumot darajasi) sarlavhasi bilan turadi. Ulardan çeklangan yozuv turlariga tegişlisini (texnik tafsilotlarida "
+              },
+              {
+                "t": "code",
                 "v": "restricted"
               },
               {
                 "t": "text",
-                "v": " sórovini rad etsangiz, uçala şaxsiy yozuv turi ham kiritilmaydi. Yordamçi va "
+                "v": ") rad etsangiz, uçala şaxsiy yozuv turi ham kiritilmaydi. Yordamçi va "
               },
               {
                 "t": "strong",
@@ -65450,7 +66985,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (bu versiyani orqaga qaytariş) taklif qilinsa, amalni óqib tasdiqlang. Orqaga qaytariş tóplamning oldingi versiyasidagi qoralamalarni tiklaydi, kiritilgan yozuvlar va qóşilgan maydonlarni saqlab qoladi. U taşqi amalni bekor qilmaydi va yozuvlardagi ma’lumotlarni óçirmaydi. Allaqaçon naşr qilingan har qanday narsa alohida kórib çiqilişi kerak va bildirmasdan eskiroq qoralamaga aylanib qola olmaydi."
+                "v": " (bu versiyani orqaga qaytariş) taklif qilinsa, amalni óqib tasdiqlang. Orqaga qaytariş oldingi versiyani yana faol qiladi va faqat yangiroq versiya yaratgan, naşr qilinmagan qoralamalarni arxivga oladi. Kiritilgan yozuvlar va qóşilgan maydonlar qoladi. U taşqi amalni bekor qilmaydi va yozuvlardagi ma’lumotlarni óçirmaydi. Allaqaçon naşr qilingan har qanday narsa alohida kórib çiqilişi kerak va bildirmasdan eskiroq qoralamaga aylanib qola olmaydi."
               }
             ]
           },
@@ -65485,8 +67020,28 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "strong",
+                "v": "Jarayonlar ijrosi"
+              },
+              {
                 "t": "text",
-                "v": "Iş jarayonining boşlanǵiç andozasi ham qoralamadir. Xususan, andozada uçraşuv yoki buxgalteriya qadami kórsatilgani uning provayderga ulanişi yoki asosidagi funksiya tayyor bólganini anglatmaydi."
+                "v": " sahifasidagi havola orqali oçiladigan "
+              },
+              {
+                "t": "strong",
+                "v": "Ready-made workflows"
+              },
+              {
+                "t": "text",
+                "v": " (tayyor iş jarayonlari) boşqaça işlaydi: ulardan birini órnatsangiz, u darhol naşr qilinadi. Har birida unga nima kerakligi yozilgan, masalan, uçraşuv qaydlari yoki buxgalteriya ulanişi. Kerakli narsa yonida "
+              },
+              {
+                "t": "strong",
+                "v": "Not available here"
+              },
+              {
+                "t": "text",
+                "v": " (bu yerda mavjud emas) deb yozilgan bólsa, iş jarayoni undan foydalanadigan qadamga yetganda óşa qadam tóxtaydi."
               }
             ]
           }
@@ -65776,11 +67331,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
+                "v": "An action outside your organization"
+              },
+              {
+                "t": "text",
+                "v": " (действие за пределами вашей организации; в технических сведениях запроса это "
+              },
+              {
+                "t": "code",
                 "v": "email.send"
               },
               {
                 "t": "text",
-                "v": " (отправка почты), этот процесс не войдёт, но типы записей и черновики ассистентов всё равно можно создать. Массовой рассылки пакет не предлагает."
+                "v": "), этот процесс не войдёт, но типы записей и черновики ассистентов всё равно можно создать. Массовой рассылки пакет не предлагает."
               }
             ]
           },
@@ -65873,15 +67436,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Если отклонить "
+                "v": "Три запроса озаглавлены "
               },
               {
                 "t": "strong",
+                "v": "A level of data"
+              },
+              {
+                "t": "text",
+                "v": " (уровень данных). Если отклонить тот из них, который относится к типам записей с уровнем «ограниченный» ("
+              },
+              {
+                "t": "code",
                 "v": "restricted"
               },
               {
                 "t": "text",
-                "v": " (ограниченный), не войдут все три типа личных записей. Черновики ассистента и процесса "
+                "v": " в его технических сведениях), не войдут все три типа личных записей. Черновики ассистента и процесса "
               },
               {
                 "t": "strong",
@@ -65958,7 +67529,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (откатить эту версию), прочитайте, что произойдёт, и подтвердите действие. Откат восстанавливает черновики прежнего пакета и сохраняет введённые записи и добавленные поля. Он не отменяет внешнее действие и не стирает данные записей. Всему, что уже опубликовано, нужна собственная проверка, и оно не может незаметно превратиться в старый черновик."
+                "v": " (откатить эту версию), прочитайте, что произойдёт, и подтвердите действие. Откат снова делает активной прежнюю версию и отправляет в архив неопубликованные черновики, которые создала только новая версия. Введённые записи и добавленные поля остаются. Откат не отменяет внешнее действие и не стирает данные записей. Всему, что уже опубликовано, нужна собственная проверка, и оно не может незаметно превратиться в старый черновик."
               }
             ]
           },
@@ -65993,8 +67564,28 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "strong",
+                "v": "Ready-made workflows"
+              },
+              {
                 "t": "text",
-                "v": "Заготовка процесса — тоже черновик. В частности, если в заготовке показан шаг со встречей или бухгалтерией, это не значит, что подключение к внешнему сервису или сама эта функция уже готовы."
+                "v": " (готовые процессы), ссылка на которые есть на странице "
+              },
+              {
+                "t": "strong",
+                "v": "Запуски процессов"
+              },
+              {
+                "t": "text",
+                "v": ", устроены иначе: при установке такой процесс сразу публикуется. Для каждого указано, что ему нужно, например заметки встреч или подключение к бухгалтерии. Если рядом с требованием написано "
+              },
+              {
+                "t": "strong",
+                "v": "Not available here"
+              },
+              {
+                "t": "text",
+                "v": " (здесь недоступно), шаг, которому это нужно, остановится, когда процесс до него дойдёт."
               }
             ]
           }
@@ -66031,7 +67622,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "You sign in with an email and a password, on the page headed "
+            "v": "You sign in on the page headed "
           },
           {
             "t": "strong",
@@ -66039,7 +67630,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". If you open a page that needs an account while signed out, you are taken there."
+            "v": ", with an email and a password or through your company's own sign-in. If you open a page that needs an account while signed out, you are taken there."
           }
         ]
       },
@@ -66331,7 +67922,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " to end your session in this browser. You go back to the sign-in page. A session in another browser stays until it ends by itself."
+            "v": " to end your session in this browser. You go back to the sign-in page. A session in another browser stays until it ends by itself, or until you change or reset your password."
           }
         ]
       },
@@ -66351,47 +67942,87 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "It cannot recover a lost password."
+              "v": "It has no link for a lost password."
             },
             {
               "t": "text",
-              "v": " There is no reset link, and no page for changing a password. Ask whoever runs your deployment. A setup code makes a new account, and does not recover an old one."
+              "v": " Where email is set up, add "
+            },
+            {
+              "t": "code",
+              "v": "/forgot-password"
+            },
+            {
+              "t": "text",
+              "v": " to your deployment's address, enter your email, and select "
+            },
+            {
+              "t": "strong",
+              "v": "Send me a link"
+            },
+            {
+              "t": "text",
+              "v": ". The link works once, for 30 minutes. Where it is not, ask whoever runs your deployment. To change a password you know, select your name in the menu, then "
+            },
+            {
+              "t": "strong",
+              "v": "Change"
+            },
+            {
+              "t": "text",
+              "v": " next to "
+            },
+            {
+              "t": "strong",
+              "v": "Password"
+            },
+            {
+              "t": "text",
+              "v": ". A setup code makes a new account, and does not recover an old one."
             }
           ],
           [
             {
               "t": "strong",
-              "v": "It offers only email and password."
+              "v": "It cannot tell whether your company has its own sign-in."
             },
             {
               "t": "text",
-              "v": " The page has no button for a company identity provider, even where your deployment has one connected. See "
+              "v": " "
+            },
+            {
+              "t": "strong",
+              "v": "Sign in through your company"
             },
             {
               "t": "text",
-              "v": "Single sign-on"
-            },
-            {
-              "t": "text",
-              "v": "."
+              "v": " is always on the page, and it works only if your company has connected its sign-in service. If it has not, use your email and password."
             }
           ],
           [
             {
               "t": "strong",
-              "v": "It asks for no second factor."
+              "v": "It cannot skip the second step once you turn it on."
             },
             {
               "t": "text",
-              "v": " See "
+              "v": " If you set up an authenticator app under "
+            },
+            {
+              "t": "strong",
+              "v": "Security"
             },
             {
               "t": "text",
-              "v": "Multi-factor sign-in for privileged actions"
+              "v": ", then after your password you also enter its code, or a recovery code, on "
+            },
+            {
+              "t": "strong",
+              "v": "Confirm your sign-in"
             },
             {
               "t": "text",
-              "v": "."
+              "v": ". Without one, you are not asked."
             }
           ],
           [
@@ -66455,7 +68086,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Check both, and try again. If you have lost the password, ask whoever runs your deployment."
+                "v": "Check both, and try again. If you have lost the password, see "
+              },
+              {
+                "t": "strong",
+                "v": "What it cannot do"
+              },
+              {
+                "t": "text",
+                "v": " above."
               }
             ]
           ],
@@ -66483,7 +68122,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one."
+                "v": "That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one."
               }
             ],
             [
@@ -66702,7 +68341,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (Ensemus’ga kiriş) sarlavhali sahifada elektron poçta va parol bilan kirasiz. Tizimga kirmagan holda hisob talab qiladigan sahifani oçsangiz, şu sahifaga ótkazilasiz."
+                "v": " (Ensemus’ga kiriş) sarlavhali sahifada elektron poçta va parol bilan yoki kompaniyangizning óz kiriş tizimi orqali kirasiz. Tizimga kirmagan holda hisob talab qiladigan sahifani oçsangiz, şu sahifaga ótkazilasiz."
               }
             ]
           },
@@ -66990,7 +68629,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Siz kiriş sahifasiga qaytasiz. Boşqa brauzerdagi seans ózi tugaguniça davom etadi."
+                "v": " tugmasini bosing. Siz kiriş sahifasiga qaytasiz. Boşqa brauzerdagi seans ózi tugaguniça yoki siz parolingizni ózgartirguningizça yoxud tiklaguningizça davom etadi."
               }
             ]
           },
@@ -67010,47 +68649,87 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Yóqolgan parolni tiklay olmaydi."
+                  "v": "Unda yóqolgan parol uçun havola yóq."
                 },
                 {
                   "t": "text",
-                  "v": " Parolni tiklaş havolasi ham, uni ózgartiriş sahifasi ham yóq. Órnatmangizni yurituvçi odamga murojaat qiling. Sozlaş kodi yangi hisob yaratadi, eskisini tiklamaydi."
+                  "v": " Elektron poçta sozlangan bólsa, órnatmangiz manziliga "
+                },
+                {
+                  "t": "code",
+                  "v": "/forgot-password"
+                },
+                {
+                  "t": "text",
+                  "v": " qóşib oçing, elektron poçtangizni kiriting va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Send me a link"
+                },
+                {
+                  "t": "text",
+                  "v": " (menga havola yuboring) tugmasini bosing. Havola bir marta, 30 daqiqa davomida işlaydi. Elektron poçta sozlanmagan bólsa, órnatmangizni yurituvçi odamga murojaat qiling. Ózingiz biladigan parolni ózgartiriş uçun menyuda ismingizni, keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Password"
+                },
+                {
+                  "t": "text",
+                  "v": " yonidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Change"
+                },
+                {
+                  "t": "text",
+                  "v": " (ózgartiriş) havolasini tanlang. Sozlaş kodi yangi hisob yaratadi, eskisini tiklamaydi."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Faqat elektron poçta va parol bilan kiriş mumkin."
-                },
-                {
-                  "t": "text",
-                  "v": " Órnatmangizga kompaniyaning şaxsni tasdiqlaş provayderi ulangan bólsa ham, sahifada uning tugmasi yóq. "
-                },
-                {
-                  "t": "text",
-                  "v": "Yagona kiriş (SSO)"
-                },
-                {
-                  "t": "text",
-                  "v": " sahifasiga qarang."
-                }
-              ],
-              [
-                {
-                  "t": "strong",
-                  "v": "Ikkinçi omil sóralmaydi."
+                  "v": "Kompaniyangizning óz kiriş tizimi bor-yóqligini ayta olmaydi."
                 },
                 {
                   "t": "text",
                   "v": " "
                 },
                 {
-                  "t": "text",
-                  "v": "Muhim amallar uçun kóp omilli kiriş"
+                  "t": "strong",
+                  "v": "Sign in through your company"
                 },
                 {
                   "t": "text",
-                  "v": " sahifasiga qarang."
+                  "v": " (kompaniyangiz orqali kiriş) sahifada doim turadi, lekin u faqat kompaniyangiz óz kiriş xizmatini ulagan bólsa işlaydi. Ulamagan bólsa, elektron poçta va parolingizdan foydalaning."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Siz yoqqaningizdan keyin ikkinçi bosqiçni ótkazib yubora olmaydi."
+                },
+                {
+                  "t": "text",
+                  "v": " "
+                },
+                {
+                  "t": "strong",
+                  "v": "Security"
+                },
+                {
+                  "t": "text",
+                  "v": " (xavfsizlik) bólimida autentifikator ilovasini sozlagan bólsangiz, paroldan keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Confirm your sign-in"
+                },
+                {
+                  "t": "text",
+                  "v": " (kirişingizni tasdiqlang) sahifasida uning kodini yoki tiklaş kodini ham kiritasiz. Sozlamagan bólsangiz, bu sizdan sóralmaydi."
                 }
               ],
               [
@@ -67114,7 +68793,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ikkalasini tekşirib, qayta urinib kóring. Parolni yóqotgan bólsangiz, órnatmangizni yurituvçi odamga murojaat qiling."
+                    "v": "Ikkalasini tekşirib, qayta urinib kóring. Parolni yóqotgan bólsangiz, yuqoridagi "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Nima qila olmaydi"
+                  },
+                  {
+                    "t": "text",
+                    "v": " bólimiga qarang."
                   }
                 ]
               ],
@@ -67142,7 +68829,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Órnatmani yurituvçi odamdan yangisini sórang.)"
+                    "v": "That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Uni sizga bergan odamdan yangisini sórang.)"
                   }
                 ],
                 [
@@ -67361,7 +69048,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Вход выполняется по адресу электронной почты и паролю на странице с заголовком "
+                "v": "Вход выполняется на странице с заголовком "
               },
               {
                 "t": "strong",
@@ -67369,7 +69056,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (вход в Ensemus). Если вы, не выполнив вход, откроете страницу, для которой нужен аккаунт, вы попадёте на страницу входа."
+                "v": " (вход в Ensemus): по адресу электронной почты и паролю или через собственную систему входа вашей компании. Если вы, не выполнив вход, откроете страницу, для которой нужен аккаунт, вы попадёте на страницу входа."
               }
             ]
           },
@@ -67665,7 +69352,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ", чтобы завершить сеанс в этом браузере. Вы вернётесь на страницу входа. Сеанс в другом браузере продолжается, пока не закончится сам."
+                "v": ", чтобы завершить сеанс в этом браузере. Вы вернётесь на страницу входа. Сеанс в другом браузере продолжается, пока не закончится сам или пока вы не смените или не сбросите пароль."
               }
             ]
           },
@@ -67685,47 +69372,87 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Восстановить забытый пароль нельзя."
+                  "v": "Ссылки для забытого пароля на странице нет."
                 },
                 {
                   "t": "text",
-                  "v": " Ссылки для сброса нет, страницы для смены пароля тоже. Обратитесь к тому, кто управляет вашим развёртыванием. Код настройки создаёт новый аккаунт и не восстанавливает старый."
+                  "v": " Если почта настроена, добавьте "
+                },
+                {
+                  "t": "code",
+                  "v": "/forgot-password"
+                },
+                {
+                  "t": "text",
+                  "v": " к адресу вашего развёртывания, введите свою электронную почту и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Send me a link"
+                },
+                {
+                  "t": "text",
+                  "v": " (отправить мне ссылку). Ссылка срабатывает один раз и действует 30 минут. Если почта не настроена, обратитесь к тому, кто управляет вашим развёртыванием. Чтобы сменить пароль, который вы помните, выберите своё имя в меню, затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Change"
+                },
+                {
+                  "t": "text",
+                  "v": " (изменить) рядом с "
+                },
+                {
+                  "t": "strong",
+                  "v": "Password"
+                },
+                {
+                  "t": "text",
+                  "v": ". Код настройки создаёт новый аккаунт и не восстанавливает старый."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Войти можно только по электронной почте и паролю."
+                  "v": "Система не может определить, есть ли у вашей компании собственный вход."
                 },
                 {
                   "t": "text",
-                  "v": " На странице нет кнопки для корпоративного поставщика удостоверений, даже если в вашем развёртывании он подключён. См. "
+                  "v": " Кнопка "
+                },
+                {
+                  "t": "strong",
+                  "v": "Sign in through your company"
                 },
                 {
                   "t": "text",
-                  "v": "Единый вход"
-                },
-                {
-                  "t": "text",
-                  "v": "."
+                  "v": " (войти через свою компанию) есть на странице всегда, но работает, только если компания подключила свою службу входа. Если нет, используйте электронную почту и пароль."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Второй фактор не запрашивается."
+                  "v": "Пропустить второй шаг нельзя, если вы его включили."
                 },
                 {
                   "t": "text",
-                  "v": " См. "
+                  "v": " Если вы настроили приложение-аутентификатор в разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Security"
                 },
                 {
                   "t": "text",
-                  "v": "Многофакторный вход для привилегированных действий"
+                  "v": " (безопасность), то после пароля нужно ввести ещё и его код или код восстановления на странице "
+                },
+                {
+                  "t": "strong",
+                  "v": "Confirm your sign-in"
                 },
                 {
                   "t": "text",
-                  "v": "."
+                  "v": " (подтвердите вход). Если приложение не настроено, код не запрашивается."
                 }
               ],
               [
@@ -67789,7 +69516,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Проверьте и то и другое и попробуйте снова. Если вы забыли пароль, обратитесь к тому, кто управляет вашим развёртыванием."
+                    "v": "Проверьте и то и другое и попробуйте снова. Если вы забыли пароль, см. раздел "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Чего система не может"
+                  },
+                  {
+                    "t": "text",
+                    "v": " выше."
                   }
                 ]
               ],
@@ -67817,7 +69552,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one. (Этот код настройки не работает. Возможно, он уже использован или срок его действия истёк. Попросите новый у того, кто управляет этим развёртыванием.)"
+                    "v": "That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Этот код настройки не работает. Возможно, он уже использован или срок его действия истёк. Попросите новый у того, кто вам его дал.)"
                   }
                 ],
                 [
@@ -68040,7 +69775,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Ensemus has no page for this yet. Whoever runs your deployment installs your license and maintenance files with a command, and that command reports the statuses on this page. Ask them what it says."
+            "v": "Owners and admins can read this in Ensemus: open "
+          },
+          {
+            "t": "strong",
+            "v": "Administration"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "License and support"
+          },
+          {
+            "t": "text",
+            "v": ". That page says it in sentences, and an owner can install a license or maintenance file there. Whoever runs your deployment can also install the files with a command, and that command answers with the codes on this page. If you are a member, ask an owner or admin what it says."
           }
         ]
       },
@@ -68687,11 +70438,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "It cannot tell you what you may install later."
+              "v": "It cannot explain what you may install later."
             },
             {
               "t": "text",
-              "v": " Your license states that, and your agreement says what it means. It only ever affects a new install, and never the version you are running."
+              "v": " "
+            },
+            {
+              "t": "strong",
+              "v": "License and support"
+            },
+            {
+              "t": "text",
+              "v": " shows what your license states about that, and your agreement says what it means. It only ever affects a new install, and never the version you are running."
             }
           ],
           [
@@ -68757,7 +70516,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’da buning uçun hozirça sahifa yóq. Órnatmangizni yurituvçi odam litsenziya va texnik xizmat fayllaringizni buyruq yordamida órnatadi va óşa buyruq şu sahifadagi holatlarni kórsatadi. Buyruq nima kórsatganini óşa odamdan sórang."
+                "v": "Taşkilot egalari va administratorlari buni Ensemus’da óqiy oladi: "
+              },
+              {
+                "t": "strong",
+                "v": "Boşqaruv"
+              },
+              {
+                "t": "text",
+                "v": " bólimini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "License and support"
+              },
+              {
+                "t": "text",
+                "v": " (litsenziya va qóllab-quvvatlaş) sahifasini oçing. U yerda bu oddiy gaplar bilan yozilgan, taşkilot egasi esa óşa yerda litsenziya yoki texnik xizmat faylini órnata oladi. Órnatmangizni yurituvçi odam ham fayllarni buyruq yordamida órnatişi mumkin, óşa buyruq şu sahifadagi kodlar bilan javob beradi. A’zo bólsangiz, u yerda nima yozilganini taşkilot egasi yoki administratoridan sórang."
               }
             ]
           },
@@ -69404,11 +71179,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "U keyinçalik nimani órnata olişingizni ayta olmaydi."
+                  "v": "U keyinçalik nimani órnata olişingizni tuşuntirib bera olmaydi."
                 },
                 {
                   "t": "text",
-                  "v": " Buni litsenziyangiz bildiradi, uning ma’nosini esa şartnomangiz aytadi. Bu faqat yangi órnatişga ta’sir qiladi va siz işlatayotgan versiyaga heç qaçon ta’sir qilmaydi."
+                  "v": " Litsenziyangizda bu haqda nima deyilganini "
+                },
+                {
+                  "t": "strong",
+                  "v": "License and support"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasi kórsatadi, uning ma’nosini esa şartnomangiz aytadi. Bu faqat yangi órnatişga ta’sir qiladi va siz işlatayotgan versiyaga heç qaçon ta’sir qilmaydi."
                 }
               ],
               [
@@ -69474,7 +71257,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "В Ensemus пока нет страницы для этого. Тот, кто управляет вашим развёртыванием, устанавливает файлы лицензии и обслуживания командой, и эта команда сообщает статусы, описанные здесь. Спросите у него, что она показывает."
+                "v": "Владельцы и администраторы могут прочитать об этом в Ensemus: откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Администрирование"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "License and support"
+              },
+              {
+                "t": "text",
+                "v": " (лицензия и поддержка). Там всё сказано обычными предложениями, и владелец может установить там файл лицензии или обслуживания. Тот, кто управляет вашим развёртыванием, может установить эти файлы и командой, и она отвечает кодами, описанными здесь. Если вы участник, спросите у владельца или администратора, что там сказано."
               }
             ]
           },
@@ -70121,11 +71920,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Он не может сказать, что вам можно будет установить позже."
+                  "v": "Он не может объяснить, что вам можно будет установить позже."
                 },
                 {
                   "t": "text",
-                  "v": " Это указано в вашей лицензии, а что это значит, сказано в вашем договоре. Это влияет только на новую установку и никогда — на версию, на которой вы работаете."
+                  "v": " На странице "
+                },
+                {
+                  "t": "strong",
+                  "v": "License and support"
+                },
+                {
+                  "t": "text",
+                  "v": " показано, что об этом говорится в вашей лицензии, а что это значит, сказано в вашем договоре. Это влияет только на новую установку и никогда — на версию, на которой вы работаете."
                 }
               ],
               [
@@ -70479,7 +72286,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "This guide names no address and no hours. Your agreement or whoever runs your deployment gives you those. Ensemus has no support page, no ticket form and no published coverage hours yet, so you cannot ask for help from inside the product."
+            "v": "This guide names no address and no hours. Your agreement or whoever runs your deployment gives you those. To ask for help from inside the product, open "
+          },
+          {
+            "t": "strong",
+            "v": "Account and support"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Support"
+          },
+          {
+            "t": "text",
+            "v": ", and fill in "
+          },
+          {
+            "t": "strong",
+            "v": "Open a ticket"
+          },
+          {
+            "t": "text",
+            "v": ". Your tickets are listed on the same page. Owners and admins see every ticket in the organization. Select one to read the replies. The page also shows the hours support is available, once they are published."
           }
         ]
       },
@@ -70582,7 +72413,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "The reference, if you see one. The "
+              "v": "The reference, if you see one. On a page that says "
             },
             {
               "t": "strong",
@@ -70590,7 +72421,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " page may say \"give your administrator this reference\", followed by a short code. That code lets someone find the error in the server's logs."
+              "v": " or "
+            },
+            {
+              "t": "strong",
+              "v": "This page could not be shown"
+            },
+            {
+              "t": "text",
+              "v": ", open "
+            },
+            {
+              "t": "strong",
+              "v": "If this keeps happening"
+            },
+            {
+              "t": "text",
+              "v": ", when it is there, to see a short code. That code lets someone find the error in the server's logs."
             }
           ],
           [
@@ -70667,7 +72514,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Not found, or you do not have access."
+                "v": "We could not find that. It may have been removed, or it is not shared with you."
               }
             ],
             [
@@ -70805,7 +72652,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " There is no diagnostics export yet."
+              "v": " On Ensemus Sovereign, whoever runs your deployment can write a diagnostic report to a file, and decides whether to hand it over."
             }
           ]
         ]
@@ -70870,7 +72717,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu qóllanmada heç qanday manzil va iş vaqti kórsatilmagan. Ularni sizga şartnomangiz yoki órnatmangizni yurituvçi odam beradi. Ensemus’da hozirça yordam sahifasi, murojaat şakli va e’lon qilingan xizmat kórsatiş soatlari yóq, şuning uçun mahsulotning içidan yordam sóray olmaysiz."
+                "v": "Bu qóllanmada heç qanday manzil va iş vaqti kórsatilmagan. Ularni sizga şartnomangiz yoki órnatmangizni yurituvçi odam beradi. Mahsulotning içidan yordam sóraş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Hisob va yordam"
+              },
+              {
+                "t": "text",
+                "v": " sahifasini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Support"
+              },
+              {
+                "t": "text",
+                "v": " (yordam) sahifasini oçing va "
+              },
+              {
+                "t": "strong",
+                "v": "Open a ticket"
+              },
+              {
+                "t": "text",
+                "v": " (murojaat oçiş) şaklini tóldiring. Murojaatlaringiz şu sahifaning ózida róyxat bólib turadi. Taşkilot egalari va administratorlari taşkilotdagi barça murojaatlarni kóradi. Javoblarni óqiş uçun kerakli murojaatni tanlang. Yordam xizmatining iş soatlari e’lon qilingaç, ular ham şu sahifada kórsatiladi."
               }
             ]
           },
@@ -70981,7 +72852,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (nimadir xato ketdi) sahifasida \"give your administrator this reference\" (administratoringizga şu kodni bering) degan yozuv va undan keyin qisqa kod çiqişi mumkin. Bu kod yordamida server jurnallaridan xatoni topiş mumkin."
+                  "v": " (nimadir xato ketdi) yoki "
+                },
+                {
+                  "t": "strong",
+                  "v": "This page could not be shown"
+                },
+                {
+                  "t": "text",
+                  "v": " (bu sahifani kórsatib bólmadi) deb yozilgan sahifada "
+                },
+                {
+                  "t": "strong",
+                  "v": "If this keeps happening"
+                },
+                {
+                  "t": "text",
+                  "v": " (bu takrorlanaversa) bólimi bólsa, uni oçing: unda qisqa kod kórinadi. Bu kod yordamida server jurnallaridan xatoni topiş mumkin."
                 }
               ],
               [
@@ -71058,7 +72945,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Topilmadi yoki sizda kiriş huquqi yóq.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.)"
                   }
                 ],
                 [
@@ -71204,7 +73091,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Diagnostika eksporti hozirça yóq."
+                  "v": " Ensemus Sovereign’da órnatmangizni yurituvçi odam diagnostika hisobotini faylga yozib oladi va uni topşiriş-topşirmaslikni ózi hal qiladi."
                 }
               ]
             ]
@@ -71269,7 +73156,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "В этом руководстве нет ни адреса, ни часов работы. Их даёт ваш договор или тот, кто управляет вашим развёртыванием. В Ensemus пока нет ни страницы поддержки, ни формы обращения, ни опубликованных часов работы поддержки, поэтому попросить о помощи в самом продукте нельзя."
+                "v": "В этом руководстве нет ни адреса, ни часов работы. Их даёт ваш договор или тот, кто управляет вашим развёртыванием. Чтобы попросить о помощи в самом продукте, откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Аккаунт и поддержка"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Support"
+              },
+              {
+                "t": "text",
+                "v": " (поддержка) и заполните форму "
+              },
+              {
+                "t": "strong",
+                "v": "Open a ticket"
+              },
+              {
+                "t": "text",
+                "v": " (создать обращение). Ваши обращения перечислены на той же странице. Владельцы и администраторы видят все обращения организации. Выберите обращение, чтобы прочитать ответы. Там же показаны часы работы поддержки, когда они опубликованы."
               }
             ]
           },
@@ -71372,7 +73283,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Код ошибки, если вы его видите. На странице "
+                  "v": "Код ошибки, если вы его видите. На странице с надписью "
                 },
                 {
                   "t": "strong",
@@ -71380,7 +73291,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (что-то пошло не так) может быть написано \"give your administrator this reference\" (сообщите администратору этот код), а дальше идёт короткий код. По нему можно найти ошибку в журналах сервера."
+                  "v": " (что-то пошло не так) или "
+                },
+                {
+                  "t": "strong",
+                  "v": "This page could not be shown"
+                },
+                {
+                  "t": "text",
+                  "v": " (эту страницу не удалось показать) откройте "
+                },
+                {
+                  "t": "strong",
+                  "v": "If this keeps happening"
+                },
+                {
+                  "t": "text",
+                  "v": " (если это повторяется), когда такой пункт есть, — там показан короткий код. По нему можно найти ошибку в журналах сервера."
                 }
               ],
               [
@@ -71457,7 +73384,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Not found, or you do not have access. (Не найдено, или у вас нет доступа.)"
+                    "v": "We could not find that. It may have been removed, or it is not shared with you. (Не удалось это найти. Возможно, это удалено или вам не открыт доступ.)"
                   }
                 ],
                 [
@@ -71603,7 +73530,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Выгрузки диагностики пока нет."
+                  "v": " В Ensemus Sovereign тот, кто управляет вашим развёртыванием, может сохранить диагностический отчёт в файл и сам решает, передавать ли его."
                 }
               ]
             ]
@@ -71678,7 +73605,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "If you think you have found a security problem in Ensemus, tell someone privately. This guide names no address, because your agreement or whoever runs your deployment gives it. Ensemus has no report form yet, and no disclosure process has been published or tried from start to finish."
+            "v": "If you think you have found a security problem in Ensemus, tell someone privately. This guide names no address, because your agreement or whoever runs your deployment gives it. You can also report it inside Ensemus: open "
+          },
+          {
+            "t": "strong",
+            "v": "Account and support"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Support"
+          },
+          {
+            "t": "text",
+            "v": ", and choose "
+          },
+          {
+            "t": "strong",
+            "v": "security"
+          },
+          {
+            "t": "text",
+            "v": " under "
+          },
+          {
+            "t": "strong",
+            "v": "Category"
+          },
+          {
+            "t": "text",
+            "v": ". Owners and admins of your organization can read that ticket too."
           }
         ]
       },
@@ -71870,11 +73829,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "No answer from the product."
+              "v": "No automatic answer."
             },
             {
               "t": "text",
-              "v": " Nothing in Ensemus receives a report. Use the contact above."
+              "v": " A ticket under "
+            },
+            {
+              "t": "strong",
+              "v": "Support"
+            },
+            {
+              "t": "text",
+              "v": " waits for a person, who replies there. Nothing else in Ensemus receives a report."
             }
           ]
         ]
@@ -71921,7 +73888,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’da xavfsizlik muammosini topdim deb óylasangiz, bu haqda tegişli odamga yopiq tarzda ayting. Bu qóllanmada manzil kórsatilmagan, çunki uni şartnomangiz yoki órnatmangizni yurituvçi odam beradi. Ensemus’da hozirça xabar beriş şakli yóq, zaifliklarni oşkor qiliş tartibi ham hali e’lon qilinmagan va boşidan oxirigaça sinab kórilmagan."
+                "v": "Ensemus’da xavfsizlik muammosini topdim deb óylasangiz, bu haqda tegişli odamga yopiq tarzda ayting. Bu qóllanmada manzil kórsatilmagan, çunki uni şartnomangiz yoki órnatmangizni yurituvçi odam beradi. Bu haqda Ensemus içida ham xabar berişingiz mumkin: "
+              },
+              {
+                "t": "strong",
+                "v": "Hisob va yordam"
+              },
+              {
+                "t": "text",
+                "v": " sahifasini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Support"
+              },
+              {
+                "t": "text",
+                "v": " (yordam) sahifasini oçing va "
+              },
+              {
+                "t": "strong",
+                "v": "Category"
+              },
+              {
+                "t": "text",
+                "v": " (turkum) maydonida "
+              },
+              {
+                "t": "strong",
+                "v": "security"
+              },
+              {
+                "t": "text",
+                "v": " (xavfsizlik) bandini tanlang. Bu murojaatni taşkilotingiz egalari va administratorlari ham óqiy oladi."
               }
             ]
           },
@@ -72113,11 +74112,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Mahsulotning ózidan javob bólmaydi."
+                  "v": "Avtomatik javob yóq."
                 },
                 {
                   "t": "text",
-                  "v": " Ensemus’da bunday xabarlarni qabul qiladigan heç narsa yóq. Yuqoridagi aloqa şaxsiga murojaat qiling."
+                  "v": " "
+                },
+                {
+                  "t": "strong",
+                  "v": "Support"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasidagi murojaatni odam kórib çiqadi va óşa yerda javob beradi. Ensemus’da bunday xabarlarni qabul qiladigan boşqa joy yóq."
                 }
               ]
             ]
@@ -72164,7 +74171,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Если вам кажется, что вы нашли проблему безопасности в Ensemus, сообщите о ней в частном порядке. В этом руководстве нет адреса, потому что его даёт ваш договор или тот, кто управляет вашим развёртыванием. В Ensemus пока нет формы для таких сообщений, а порядок раскрытия уязвимостей ещё не опубликован и не опробован от начала до конца."
+                "v": "Если вам кажется, что вы нашли проблему безопасности в Ensemus, сообщите о ней в частном порядке. В этом руководстве нет адреса, потому что его даёт ваш договор или тот, кто управляет вашим развёртыванием. Сообщить о проблеме можно и в самом Ensemus: откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Аккаунт и поддержка"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Support"
+              },
+              {
+                "t": "text",
+                "v": " (поддержка) и выберите "
+              },
+              {
+                "t": "strong",
+                "v": "security"
+              },
+              {
+                "t": "text",
+                "v": " (безопасность) в поле "
+              },
+              {
+                "t": "strong",
+                "v": "Category"
+              },
+              {
+                "t": "text",
+                "v": " (категория). Владельцы и администраторы вашей организации тоже могут прочитать это обращение."
               }
             ]
           },
@@ -72356,11 +74395,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Ответа от продукта нет."
+                  "v": "Автоматического ответа нет."
                 },
                 {
                   "t": "text",
-                  "v": " Ничто в Ensemus не принимает такие сообщения. Используйте контакт, указанный выше."
+                  "v": " Обращение в разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Support"
+                },
+                {
+                  "t": "text",
+                  "v": " ждёт, пока его прочитает человек; он ответит там же. Больше нигде в Ensemus такие сообщения не принимаются."
                 }
               ]
             ]
@@ -72450,7 +74497,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " A tool called axe checks each page state against the rules it has for WCAG 2.2 levels A and AA, and each state is also checked for sideways scrolling. Each one runs in the light and dark themes, at a wide and a phone-sized width, with panels closed and then open."
+              "v": " A tool called axe checks each page state against the rules it has for WCAG 2.2 levels A and AA, and each state is also checked for sideways scrolling. Each one runs at a wide and a phone-sized width, with panels closed and then open. Ten of the main workspace pages are also checked in the dark theme."
             }
           ],
           [
@@ -72488,7 +74535,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The page checks cover these pages and their main states: sign-in, sign-up, setup code, Home, work lists and work detail, approvals, people, clients, inbox, invitations, and page not found."
+            "v": "The page checks cover these pages and their main states: sign-in, sign-up, setup code, Home, work lists and work detail, approvals, people and teams, clients and projects, client onboarding, inbox, invitations, knowledge, company search, model data sharing, and page not found."
           }
         ]
       },
@@ -72538,11 +74585,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Everything not listed above."
+              "v": "Every page and state."
             },
             {
               "t": "text",
-              "v": " A page added after those tests, or left off that list, has not been through them."
+              "v": " Some pages that are not listed above have had only a shorter automated check, and others may have had none."
             }
           ]
         ]
@@ -72586,7 +74633,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "Ensemus follows your device's light or dark setting, and its reduced motion setting."
+              "v": "Ensemus opens in a light theme. "
+            },
+            {
+              "t": "strong",
+              "v": "Switch to dark theme"
+            },
+            {
+              "t": "text",
+              "v": ", at the top of any organization page, changes it in this browser. It follows your device's reduced motion setting."
             }
           ],
           [
@@ -72648,7 +74703,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Say which page you were on, what you were using, such as a screen reader or the keyboard alone, and what stopped you. Ensemus has no form for this yet."
+            "v": ". Say which page you were on, what you were using, such as a screen reader or the keyboard alone, and what stopped you. You can also open a ticket under "
+          },
+          {
+            "t": "strong",
+            "v": "Account and support"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Support"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       },
@@ -72727,7 +74798,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " axe deb ataladigan vosita sahifaning har bir holatini WCAG 2.2 ning A va AA darajalari bóyiça ózida bor qoidalar asosida tekşiradi, har bir holatda yon tomonga aylantiriş paydo bólmasligi ham tekşiriladi. Har bir tekşiruv yoruǵ va qoronǵi mavzularda, keng va telefon kengligidagi ekranda, panellar yopiq va keyin oçiq holatda bajariladi."
+                  "v": " axe deb ataladigan vosita sahifaning har bir holatini WCAG 2.2 ning A va AA darajalari bóyiça ózida bor qoidalar asosida tekşiradi, har bir holatda yon tomonga aylantiriş paydo bólmasligi ham tekşiriladi. Har bir tekşiruv keng va telefon kengligidagi ekranda, panellar yopiq va keyin oçiq holatda bajariladi. Iş maydonining asosiy sahifalaridan óntasi qoronǵi mavzuda ham tekşiriladi."
                 }
               ],
               [
@@ -72765,7 +74836,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifa tekşiruvlari quyidagi sahifalarni va ularning asosiy holatlarini qamrab oladi: tizimga kiriş, róyxatdan ótiş, sozlaş kodi, Boş sahifa, işlar róyxatlari va iş tafsilotlari, tasdiqlaşlar, odamlar, mijozlar, xabarlar, takliflar va sahifa topilmadi."
+                "v": "Sahifa tekşiruvlari quyidagi sahifalarni va ularning asosiy holatlarini qamrab oladi: tizimga kiriş, róyxatdan ótiş, sozlaş kodi, Boş sahifa, işlar róyxatlari va iş tafsilotlari, tasdiqlaşlar, odamlar va jamoalar, mijozlar va loyihalar, yangi mijozlarni ulaş, xabarlar, takliflar, bilimlar, kompaniya bóylab qidiruv, modelga ma’lumot beriş va sahifa topilmadi."
               }
             ]
           },
@@ -72815,11 +74886,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Yuqorida sanab ótilmagan hamma narsa."
+                  "v": "Barça sahifalar va holatlar."
                 },
                 {
                   "t": "text",
-                  "v": " Óşa sinovlardan keyin qóşilgan yoki óşa róyxatga kirmagan sahifa ulardan ótmagan."
+                  "v": " Yuqorida sanab ótilmagan ayrim sahifalar faqat qisqaroq avtomatik tekşiruvdan ótgan, boşqalari esa umuman tekşirilmagan bólişi mumkin."
                 }
               ]
             ]
@@ -72863,7 +74934,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ensemus qurilmangizning yoruǵ yoki qoronǵi mavzu sozlamasiga va harakatni kamaytiriş sozlamasiga amal qiladi."
+                  "v": "Ensemus yoruǵ mavzuda oçiladi. Taşkilotning istalgan sahifasi yuqorisidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Switch to dark theme"
+                },
+                {
+                  "t": "text",
+                  "v": " (qoronǵi mavzuga ótiş) tugmasi mavzuni şu brauzerda ózgartiradi. Ensemus qurilmangizning harakatni kamaytiriş sozlamasiga amal qiladi."
                 }
               ],
               [
@@ -72921,7 +75000,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida kórsatilgan aloqa şaxsiga murojaat qiling. Qaysi sahifada bólganingizni, nimadan foydalanganingizni, masalan, ekran óquvçi dastur yoki faqat klaviatura, va sizga nima xalaqit berganini ayting. Ensemus’da buning uçun hozirça şakl yóq."
+                "v": " sahifasida kórsatilgan aloqa şaxsiga murojaat qiling. Qaysi sahifada bólganingizni, nimadan foydalanganingizni, masalan, ekran óquvçi dastur yoki faqat klaviatura, va sizga nima xalaqit berganini ayting. "
+              },
+              {
+                "t": "strong",
+                "v": "Hisob va yordam"
+              },
+              {
+                "t": "text",
+                "v": " sahifasini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Support"
+              },
+              {
+                "t": "text",
+                "v": " (yordam) sahifasini oçib, murojaat yuborişingiz ham mumkin."
               }
             ]
           },
@@ -73000,7 +75095,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Инструмент под названием axe проверяет каждое состояние страницы по имеющимся у него правилам для WCAG 2.2 уровней A и AA; кроме того, каждое состояние проверяется на горизонтальную прокрутку. Каждая проверка выполняется в светлой и тёмной темах, на широком экране и на экране шириной с телефон, сначала с закрытыми панелями, затем с открытыми."
+                  "v": " Инструмент под названием axe проверяет каждое состояние страницы по имеющимся у него правилам для WCAG 2.2 уровней A и AA; кроме того, каждое состояние проверяется на горизонтальную прокрутку. Каждая проверка выполняется на широком экране и на экране шириной с телефон, сначала с закрытыми панелями, затем с открытыми. Десять основных страниц рабочего пространства проверяются ещё и в тёмной теме."
                 }
               ],
               [
@@ -73046,7 +75141,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ", списки работ и страница работы, согласования, люди, клиенты, входящие, приглашения и страница «не найдено»."
+                "v": ", списки работ и страница работы, согласования, люди и команды, клиенты и проекты, подключение клиентов, входящие, приглашения, знания, поиск по компании, передача данных моделям и страница «не найдено»."
               }
             ]
           },
@@ -73096,11 +75191,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Всё, что не перечислено выше."
+                  "v": "Все страницы и состояния."
                 },
                 {
                   "t": "text",
-                  "v": " Страница, добавленная после этих тестов или не вошедшая в этот список, их не проходила."
+                  "v": " Некоторые страницы, не перечисленные выше, прошли только сокращённую автоматическую проверку, а другие могли не пройти никакой."
                 }
               ]
             ]
@@ -73144,7 +75239,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ensemus следует настройке светлой или тёмной темы на вашем устройстве и его настройке уменьшения движения."
+                  "v": "Ensemus открывается в светлой теме. Кнопка "
+                },
+                {
+                  "t": "strong",
+                  "v": "Switch to dark theme"
+                },
+                {
+                  "t": "text",
+                  "v": " (включить тёмную тему) вверху любой страницы организации меняет тему в этом браузере. Настройку уменьшения движения Ensemus берёт с вашего устройства."
                 }
               ],
               [
@@ -73206,7 +75309,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Скажите, на какой странице вы были, чем пользовались, например программой чтения с экрана или только клавиатурой, и что вам помешало. Формы для этого в Ensemus пока нет."
+                "v": ". Скажите, на какой странице вы были, чем пользовались, например программой чтения с экрана или только клавиатурой, и что вам помешало. Можно также создать обращение: откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Аккаунт и поддержка"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Support"
+              },
+              {
+                "t": "text",
+                "v": " (поддержка)."
               }
             ]
           },

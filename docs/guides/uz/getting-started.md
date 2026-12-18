@@ -63,14 +63,14 @@ Keyingi qadamlar:
 
 ## Agar bir neçta taşkilotga a’zo bólsangiz
 
-Bir neçta taşkilotingiz bólsa, menyuda **Switch organization** (taşkilotni almaştiriş) paydo bóladi. U **Your organizations** (taşkilotlaringiz) róyxatini va har biridagi rolingizni kórsatadi: **Owner** (ega), **Admin** (administrator) yoki **Member** (a’zo). Faqat bitta taşkilotga a’zo bólsangiz, tizimga kirganingizdan keyin u darhol oçiladi.
+Bir neçta taşkilotingiz bólsa, menyuda **Switch organization** (taşkilotni almaştiriş) paydo bóladi. U **Your workspaces** (iş maydonlaringiz) róyxatini kórsatadi. Birini tanlang yoki **Open workspace list** (iş maydonlari róyxatini oçiş) bandini tanlang: **Your organizations** (taşkilotlaringiz) róyxati va har biridagi rolingiz kórinadi. Faqat bitta taşkilotga a’zo bólsangiz, tizimga kirganingizdan keyin u darhol oçiladi.
 
 Har bir taşkilot alohida. Birida kórganlaringiz boşqasi haqida heç narsa bildirmaydi, biridagi rolingiz esa boşqasida heç qanday huquq bermaydi.
 
 ## Nima qilmaydi
 
 - **Create organization** tugmasi faqat heç qaysi taşkilotga a’zo bólmaganingizda taklif qilinadi. Biror taşkilotga a’zo bólganingizdan keyin bu şakl kórsatilmaydi.
-- Kiriş sahifasida unutilgan parol uçun havola yóq. [Tizimga kiriş](sign-in.md) sahifasiga qarang.
+- Kiriş sahifasida unutilgan parol uçun havola yóq, lekin elektron poçta sozlangan joyda parolni tiklay olasiz. [Tizimga kiriş](sign-in.md) sahifasiga qarang.
 
 ## Rad etganda
 
@@ -79,11 +79,11 @@ Har bir taşkilot alohida. Birida kórganlaringiz boşqasi haqida heç narsa bil
 | That email and password did not match. (Bu elektron poçta va parol mos kelmadi.) | Ulardan biri notóǵri yoki bunday hisob yóq. Qaysi biri ekani aytilmaydi | Ikkalasini tekşirib, qayta urinib kóring |
 | Too many attempts from here. Wait a minute, then try again. (Bu yerdan juda kóp urinildi. Bir daqiqa kutib, qayta urinib kóring.) | Qisqa vaqt içida juda kóp uriniş bólgan | Bir daqiqa kuting |
 | We could not create that account. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Hisob yaratilmadi. Sababi aytilmaydi, şuning uçun bu orqali kimning hisobi borligini bilib bólmaydi | Ma’lumotlaringizni va parolingiz uzunligini tekşiring |
-| That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Órnatmani yurituvçi odamdan yangisini sórang.) | Koddan foydalanib bólmaydi | Yangi kod sórang |
+| That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Uni sizga bergan odamdan yangisini sórang.) | Koddan foydalanib bólmaydi | Yangi kod sórang |
 | We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik, sozlaş kodingiz esa hali ham işlaydi. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Kod tóǵri edi, ma’lumotlar esa yaroqsiz edi | Ma’lumotlaringizni tekşiring va óşa kodning ózini işlating |
 | Enter a name of up to 120 characters. (Kópi bilan 120 ta belgidan iborat nom kiriting.) | Taşkilot nomi bóş yoki juda uzun | Nomni ózgartiring |
 | Page not found. This page does not exist, or you do not have access to it. (Sahifa topilmadi. Bu sahifa mavjud emas yoki sizda unga kiriş huquqi yóq.) | Ikkala holat uçun ham javob bir xil, şuning uçun heç kim boşqa joyda nima borligini bilib ololmaydi. Róyxatdan ótiş óçirilgan joyda **Create an account** ham şu javobni beradi | Havolani tekşiring yoki taşkilotdagi biror kişidan kiriş huquqini sórang |
 | You do not have permission to do that. (Buni qilişga ruxsatingiz yóq.) | Rolingiz bunga yól qóymaydi | Taşkilot egasiga yoki administratoriga murojaat qiling |
 | This organization is being restored (Bu taşkilot tiklanmoqda) | Administratoringiz uni zaxira nusxadan tiklamoqda. [Óçirilgan kontent bilan nima bóladi](deleted-content.md) sahifasiga qarang | Keyinroq qayta urinib kóring yoki administratoringizdan iş qanday ketayotganini sórang |
 
-Agar sahifani kórsatib bólmasa, **Something went wrong** (nimadir xato ketdi) yoki **This page could not be shown** (bu sahifani kórsatib bólmadi) degan xabarni va **Try again** (qayta uriniş) tugmasini kórasiz. Saqlagan narsalaringizning heç biri yóqolmagan. Bu takrorlanaversa, sahifada kórsatilgan xato kodini (reference) administratoringizga bering.
+Agar sahifani kórsatib bólmasa, **Something went wrong** (nimadir xato ketdi) yoki **This page could not be shown** (bu sahifani kórsatib bólmadi) degan xabarni va **Try again** (qayta uriniş) tugmasini kórasiz. Saqlagan narsalaringizning heç biri yóqolmagan. Bu takrorlanaversa va sahifada **If this keeps happening** (bu takrorlanaversa) bólimi bólsa, uni oçing va unda kórsatilgan xato kodini (reference) administratoringizga bering.

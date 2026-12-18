@@ -17,22 +17,22 @@ Ulaniş — Ensemus’ning taşqaridagi tizimga çiqiş yóli. U bitta taşkilot
 | **Email through your mail server** (poçta serveringiz orqali elektron xat) | Kimdir tasdiqlagan elektron xatni yuboriş. [Ensemus’dan elektron xat yuboriş](sending-email.md) sahifasiga qarang |
 | **A signed callback from your own systems** (óz tizimlaringizdan imzolangan qayta çaqiruv) | Tizimlaringizdan biri Ensemus’dan biror narsa sóraşi. [Webhooklar](webhooks.md) sahifasiga qarang |
 
-Google Workspace va Microsoft 365 uçun alohida rozilik şakllari ham bor. BYOM yoki Sovereign órnatmasida operator CRM, murojaatlar (ticketing) va buxgalteriya adapterlarini taklif qila oladi. Faqat sozlangan biznes adapterlari kórinadi; Cloud órnatmasi ularni taşkilotlar bóyiça yónaltiriş tekşiruvdan ótmaguniça taklif qilmaydi.
+Google Workspace va Microsoft 365 uçun alohida rozilik şakllari ham bor. BYOM yoki Sovereign órnatmasida operator CRM, murojaatlar (ticketing) va buxgalteriya adapterlarini, uçraşuv qaydlari xizmatini hamda [boşqa tizim vositalarini](mcp-tools.md) taklif qila oladi. Faqat operatoringiz sozlagan adapterlar kórinadi. Cloud órnatmasi ularni taklif qilmaydi.
 
 ## Buni kim qila oladi
 
-Taşkilot egalari va administratorlari **Connections** (ulanişlar) sahifasini oçiş, ulaniş qóşiş va ulanişni bekor qiliş huquqiga ega. Unga ótiş uçun **Boşqaruv** bólimini, sóng **Connections** sahifasini oçing.
+Taşkilot egalari va administratorlari **Connections** (ulanişlar) sahifasini oçiş, ulaniş qóşiş va ulanişni bekor qiliş huquqiga ega. Unga ótiş uçun **Boşqaruv** bólimini, sóng **Connected tools** (ulangan vositalar) bandini oçing.
 
 A’zolar ózining qóllab-quvvatlanadigan Google yoki Microsoft hisobi uçun **Mening ulanişlarim** sahifasidan foydalanadi. Kompaniya ulanişlarini boşqariş faqat taşkilot egalari va administratorlariga oçiq bólib qoladi. A’zolar elektron xat taklif qilganda baribir elektron poçta ulanişini tanlay oladi hamda uning nomini va xat qaysi manzildan yuborilişini kóradi.
 
 ## Ulaniş qóşiş
 
-Operatoringiz konnektorlarni yoqmagan bólsa, sahifada şunday yozuv turadi: "Connectors are not turned on for this deployment, so nothing here can send or receive anything. An operator turns them on. Nothing is being simulated in the meantime." (Bu órnatmada konnektorlar yoqilmagan, şuning uçun bu yerda heç narsa yuborilmaydi va qabul qilinmaydi. Ularni operator yoqadi. Hozirça heç narsa taqlid ham qilinmayapti.) Operator ularni yoqmaguniça **Add a connection** (ulaniş qóşiş) bólimini kórmaysiz.
+Operatoringiz konnektorlarni yoqmagan bólsa, **Connected tools** bandi **Boşqaruv** bólimida kórinmaydi. Sahifani baribir **Taşqi amallar** sahifasidagi **Connections** havolasi orqali oçişingiz mumkin, unda şunday yozuv turadi: "Connecting outside services isn’t turned on for your company yet, so nothing here can send or receive anything. Ask whoever set up Ensemus for your company to turn it on. Nothing is sent or pretended in the meantime." (Kompaniyangiz uçun taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun bu yerda heç narsa yuborilmaydi va qabul qilinmaydi. Uni yoqişni kompaniyangiz uçun Ensemus’ni sozlagan odamdan sórang. Ungaça heç narsa yuborilmaydi va yuborilgandek qilib kórsatilmaydi.) Operator ularni yoqmaguniça **Add a connection** (ulaniş qóşiş) bólimini kórmaysiz.
 
 1. **Connections** sahifasida **Add a connection** bólimiga óting.
 2. **Kind** (tur) maydonida nimani ulayotganingizni tanlang.
 3. **Name** (nom) maydonida odamlar taniydigan nom bering, masalan, jamoa yoki maqsad nomini.
-4. Elektron poçta uçun quyidagi jadvalga qarab **For email** (elektron poçta uçun) qismini tóldiring. Imzolangan qayta çaqiruv uçun bu qismni bóş qoldiring.
+4. Elektron poçta uçun quyidagi jadvalga qarab **For email** (elektron poçta uçun) va **For email and meeting notes** (elektron poçta va uçraşuv qaydlari uçun) qismlarini tóldiring. Imzolangan qayta çaqiruv uçun ikkala qismni ham bóş qoldiring.
 5. **Add connection** (ulanişni qóşiş) tugmasini bosing.
 
 Siz şuni kórasiz: "Connection added. Any credential you gave is sealed, and cannot be read back." (Ulaniş qóşildi. Siz bergan kiriş ma’lumotlari şifrlangan va ularni qayta óqib bólmaydi.)
@@ -41,10 +41,10 @@ Siz şuni kórasiz: "Connection added. Any credential you gave is sealed, and ca
 |---|---|---|
 | **Sends as** (yuboruvçi manzili) | Bu ulaniş xat yubora oladigan yagona manzil, masalan, `billing@example.invalid`. Elektron xat taklif qilayotgan heç kim uni ózgartira olmaydi | Ha, elektron poçta uçun |
 | **Sender name** (yuboruvçi nomi) | Oluvçilar şu manzil yonida kóradigan nom | Yóq |
-| **Name on your mail server's certificate** (poçta serveringiz sertifikatidagi nom) | Poçta serveringiz sertifikatida yozilgan nom. Ensemus sertifikatni şu nom bilan soliştirib tekşiradi | Quyida óqing |
+| **Name on the server certificate** (server sertifikatidagi nom) | Poçta serveringiz sertifikatida yozilgan nom. Ensemus sertifikatni şu nom bilan soliştirib tekşiradi | Quyida óqing |
 | **Credential** (kiriş ma’lumotlari) | Poçta serveringiz paroli. Ensemus foydalanuvçi nomi sifatida **Sends as** manzili bilan kiradi | Ha, elektron poçta uçun. Imzolangan qayta çaqiruvda u bólmasligi şart |
 
-**Sertifikat nomini tóldiring.** Sahifada u ixtiyoriy deyilgan, lekin şifrlaşni talab qiladigan órnatma (operatoringiz boşqaça aytmagan bólsa, órnatma aynan şunday işlaydi) sertifikat nomi kórsatilmagan ulaniş orqali xat yubora olmaydi. Bunday ulaniş orqali yuborilmoqçi bólgan har bir xat **Not sent** (yuborilmagan) holatida va şu izoh bilan tugaydi: "Nothing on this deployment was able to pick it up." (Bu órnatmada uni qabul qilib oladigan heç narsa topilmadi.)
+**Sertifikat nomini tóldiring.** Şakl ulanişni usiz ham qabul qiladi, lekin şifrlaşni talab qiladigan órnatma (operatoringiz boşqaça aytmagan bólsa, órnatma aynan şunday işlaydi) bunday ulaniş orqali xat yubora olmaydi. U orqali yuborilmoqçi bólgan har bir xat **Not sent** (yuborilmagan) holatida va şu izoh bilan tugaydi: "Nothing here was able to send it." (Bu yerda uni yubora oladigan heç narsa topilmadi.)
 
 Poçta serveringiz manzili uçun maydon yóq. Bu órnatma ulana oladigan yagona serverni operatoringiz belgilaydi va taşkilotdagi heç kim boşqasini kórsata olmaydi.
 
@@ -55,12 +55,12 @@ Operatoringiz adapterni sozlagan bólsa, uning **Connect CRM (adapter)** (CRM ul
 1. Sóralsa, **Verify your identity to set up this connection** (bu ulanişni sozlaş uçun şaxsingizni tasdiqlang) tugmasini bosing. Administratorlar uçun MFA va SSO kompaniyangizning amaldagi xavfsizlik qoidalariga boǵliq.
 2. **Set up connection** (ulanişni sozlaş) bandini oçing va nom kiriting.
 3. **Records to import** (import qilinadigan yozuvlar) qismida saqlanadigan yozuv guruhlarini tanlang. Heç biri tanlanmasa, konnektor heç narsani import qilmaydi va manbadan heç narsani óqimaydi.
-4. Faqat óqiş uçun ulaniş kerak bólsa, **Allow proposals for reviewed changes** (kórib çiqiladigan ózgarişlarni taklif qilişga ruxsat) bandini belgilamang. Uni belgilaş mahalliy ruxsatlarning yuqori çegarasini kótaradi; manbaning ózi ham har bir sórovga mustaqil ravişda ruxsat berişi şart va har bir taklif qilingan ózgariş baribir tasdiqni talab qiladi. Buxgalteriya ulanişi qoralama yaratişi va izohlarni tahrirlaşi mumkin, lekin tólov qilmaydi va pul ótkazmaydi.
+4. Faqat óqiş uçun ulaniş kerak bólsa, **Allow proposals for reviewed changes** (kórib çiqiladigan ózgarişlarni taklif qilişga ruxsat) bandini belgilamang. Uni belgilasangiz, odamlar şu ulaniş orqali ózgariş taklif qila oladi. Manba tizimning ózi ham har bir sórovga ruxsat berişi kerak va har bir taklif qilingan ózgariş baribir tasdiqni talab qiladi. Buxgalteriya ulanişi qoralama yaratişi va izohlarni tahrirlaşi mumkin, lekin tólov qilmaydi va pul ótkazmaydi.
 5. Operatoringiz bergan **Adapter certificate name** (adapter sertifikatidagi nom) va **Credential** maydonlarini tóldiring, sóng **Add connection** tugmasini bosing.
 
-Kiriş ma’lumotlari şifrlanadi va heç qaçon qaytarib kórsatilmaydi. Tekşiruv şaklni rad etsa, xavfsiz tanlovlar saqlanib qoladi, oçilgan qism oçiq turadi va kiriş ma’lumotlarini qayta kiritişingiz kerak bóladi. JavaScript yoqilgan bólsa, xavfsiz tanlovlar óşa hisob va óşa varaqda şaxsni qayta tasdiqlaşga ótib qaytganda ham saqlanişi mumkin; kiriş ma’lumotlari bu qoralamalar xotirasiga heç qaçon tuşmaydi. Sahifani qayta yuklaş yoki tizimdan çiqiş faqat xotirada turadigan bu qoralamalarni óçiradi.
+Kiriş ma’lumotlari şifrlanadi va heç qaçon qaytarib kórsatilmaydi. Şakl rad etilsa, boşqa tanlovlaringiz saqlanib qoladi, kiriş ma’lumotlarini esa qayta kiritişingiz kerak bóladi. JavaScript yoqilgan bólsa, şaxsingizni tasdiqlaşga ótib, óşa varaqning ózida qaytib kelganingizda ham bu tanlovlar qisqa vaqt saqlanib turişi mumkin. Kiriş ma’lumotlari heç qaçon saqlab qolinmaydi. Sahifani qayta yuklaş yoki tizimdan çiqiş bu tanlovlarni óçiradi.
 
-Ulanişni yaratiş sozlamani qayd etadi va mavjud fon sinxronlaşini navbatga qóyadi. Bu manba bilan aloqa borligini ham, importga ruxsat borligini ham isbotlamaydi. Tanlangan yozuvlar **Manba yozuvlari** sahifasida faqat sinxronlaş muvaffaqiyatli ótib, manbadagi kiriş huquqlari (ACL) moslaştirilgandan keyin paydo bóladi. Kompaniya administratori bólişning ózi ularning mazmuniga kiriş huquqini bermaydi. **Active** (faol) holati ulaniş yoqilganini bildiradi, provayder sinovi muvaffaqiyatli ótganini emas.
+Ulaniş qóşilganda tanlovlaringiz saqlanadi, keyin Ensemus tanlangan yozuvlarni fonda óqiydi. Ulanişning róyxatda turişi manba bilan aloqa borligini ham, manba importga ruxsat berişini ham kórsatmaydi. Tanlangan yozuvlar **Manba yozuvlari** sahifasida faqat sinxronlaş muvaffaqiyatli ótgandan keyin va faqat manbaning ózi kiriş huquqi bergan odamlarga kórinadi. Kompaniya administratori bólişning ózi ularning mazmuniga kiriş huquqini bermaydi. **Active** (faol) holati ulaniş yoqilganini bildiradi, provayder sinovi muvaffaqiyatli ótganini emas.
 
 ## Róyxatda nima kórinadi
 
@@ -74,7 +74,7 @@ Har bir ulanişning nomi, turi va holati kórsatiladi.
 | "A credential is on file." (Kiriş ma’lumotlari saqlangan.) | Ensemus’da u uçun şifrlangan kiriş ma’lumotlari bor. Ularni heç kim, jumladan siz ham, qayta óqiy olmaydi |
 | "No credential is on file." (Kiriş ma’lumotlari yóq.) | Bu turga kiriş ma’lumotlari kerak, lekin ular yóq, şuning uçun u xat yubora olmaydi |
 | "It needs no credential." (Kiriş ma’lumotlari kerak emas.) | Bu turga kiriş ma’lumotlarining keragi yóq |
-| "The last problem, with code" (oxirgi muammo, kodi bilan) va kod | Oxirgi marta işlatilganda nimadir notóǵri ketgan. Buni faqat şu sahifani oça oladigan odamlar kóradi |
+| "Something went wrong the last time it was used." (Oxirgi marta işlatilganda nimadir notóǵri ketdi.) va sababi | Undan oxirgi foydalanişda muammo çiqqan. Buni faqat şu sahifani oça oladigan odamlar kóradi |
 
 Ulanişni tahrirlab bólmaydi. Uning manzilini yoki kiriş ma’lumotlarini almaştiriş uçun yangi ulaniş qóşing va eskisini bekor qiling.
 
@@ -99,9 +99,9 @@ Buni ortga qaytarib bólmaydi. Ulaniş róyxatda **Revoked** holatida qoladi, ş
 |---|---|---|
 | **Page not found** (sahifa topilmadi) | Siz bu taşkilotning egasi yoki administratori emassiz yoki manzil uning sahifalaridan biri emas | Taşkilot egasiga yoki administratoriga murojaat qiling |
 | "You do not have permission to do that." (Buni qilişga ruxsatingiz yóq.) | Rolingiz ulanişlarni boşqarişga imkon bermaydi | Taşkilot egasiga yoki administratoriga murojaat qiling |
-| "This connector is not available on this deployment." (Bu konnektor bu órnatmada mavjud emas.) | Konnektorlar óçirilgan, şuning uçun ulaniş qóşib bólmaydi | Operatoringizga murojaat qiling |
+| "That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on." (Bu xizmatni bu yerda ulab bólmaydi. Uni yoqişni siz uçun Ensemus’ni yurituvçi odamdan sórang.) | Konnektorlar óçirilgan, şuning uçun ulaniş qóşib bólmaydi | Operatoringizga murojaat qiling |
 | "Please check the details and try again." (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Şakldagi nimadir mos kelmadi. Elektron poçta uçun **Sends as** va **Credential** maydonlarining ikkalasi ham kerak. Imzolangan qayta çaqiruvda kiriş ma’lumotlari rad etiladi. Sertifikat nomi oddiy host nomi bólişi kerak | Maydonni tuzating va kiriş ma’lumotlarini qayta yozing, çunki ular şaklga heç qaçon qaytarib qóyilmaydi |
-| "This connection is not active." (Bu ulaniş faol emas.) | U bekor qilingan | Yangisini qóşing |
+| "This connection is not working right now. Reconnect it, then try again." (Bu ulaniş hozir işlamayapti. Uni qayta ulang, keyin yana urinib kóring.) | U bekor qilingan | Yangisini qóşing |
 | "Someone else changed this first. Check the latest version and try again." (Buni sizdan oldin boşqa odam ózgartirdi. Eng sónggi versiyani tekşirib, qayta urinib kóring.) | Sahifa sizda oçiq turganda kimdir uni bekor qilgan | Sahifani qayta yuklang |
 
 ## Boşqalar nimani kóradi

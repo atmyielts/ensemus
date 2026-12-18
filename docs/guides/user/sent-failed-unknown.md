@@ -5,7 +5,7 @@ area: connections
 tickets: [CONNECT-06]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/components/receipt-words.tsx, apps/web/src/components/receipt-list.tsx, apps/web/src/components/resolve-form.tsx, apps/web/src/app/o/[organizationId]/external-actions/page.tsx, apps/web/src/app/o/[organizationId]/external-actions/[externalActionId]/page.tsx, apps/web/src/app/o/[organizationId]/inbox/page.tsx, apps/web/src/server/external-action-actions.ts, apps/web/src/lib/messages.ts, packages/application/src/receipts.ts, packages/application/src/external-actions.ts, packages/domain/src/external-action.ts, packages/connectors/src/email/index.ts, tests/browser/specs/external-actions.spec.ts, docs/00-foundation/adr/ADR-027-verified-external-actions.md]
+sources: [apps/web/src/components/receipt-words.tsx, apps/web/src/components/receipt-list.tsx, apps/web/src/components/resolve-form.tsx, apps/web/src/app/o/[organizationId]/external-actions/page.tsx, apps/web/src/app/o/[organizationId]/external-actions/[externalActionId]/page.tsx, apps/web/src/app/o/[organizationId]/inbox/page.tsx, apps/web/src/server/external-action-actions.ts, apps/web/src/lib/messages.ts, packages/application/src/receipts.ts, packages/application/src/external-actions.ts, packages/domain/src/external-action.ts, packages/connectors/src/email/index.ts, tests/browser/specs/external-actions.spec.ts, docs/00-foundation/adr/ADR-027-verified-external-actions.md, apps/web/src/app/o/[organizationId]/not-found.tsx]
 tests: []
 ---
 
@@ -67,7 +67,7 @@ An answer that arrives after the wait is believed, because it is your mail serve
 
 ### Who can answer
 
-The accountable owner of the work, and organization owners and admins who can see it. Someone only assigned to the work can read all of this, and sees: "The accountable owner of this work or an organization admin says what they found." Nobody else is asked.
+The accountable owner of the work, and organization owners and admins who can see it. Someone only assigned to the work can read all of this, and sees: "The accountable owner of this work or an organization admin says what they found." Nobody else can answer, even if they proposed the email and were told about it.
 
 ## Not sent
 
@@ -82,7 +82,7 @@ The page says why. When Ensemus or your mail server is the one saying so, nothin
 | "Your mail server did not offer an encrypted connection, so nothing was sent." | Tell your operator. Ensemus will not send in the clear unless they set it to |
 | "Your mail server did not accept the credential." | An owner or admin adds a new connection with the right credential, and revokes the old one |
 | "The credential for your mail server could not be opened." | Tell your operator |
-| "Nothing on this deployment was able to pick it up." | Tell your operator. Also check that the connection has its certificate name, as [Connecting other systems](connections.md) says |
+| "Nothing here was able to send it." | Tell your operator. Also check that the connection has its certificate name, as [Connecting other systems](connections.md) says |
 | "Your mail server refused it." | Your mail server said no. Ask whoever runs it why |
 | "Your mail server refused a recipient." | Check the addresses. Propose a new email if one was wrong, because asking again uses the same words |
 | "What was stored no longer matched what was approved, so it was stopped." | Tell your operator. Propose a new email if it is still needed |
@@ -129,12 +129,12 @@ It also says how many times Ensemus tried. "Ensemus has tried 3 times, and every
 | What you see | What it means | What to do |
 |---|---|---|
 | "Only an action in an unknown state can be resolved." | It is no longer waiting, because someone else answered or your mail server did | Reload the page and read what it says now |
-| "Only an action that was not sent can be asked for again." | It is not **Not sent**, or an earlier ask for it again is still open or went through | Look at the newer action it links to |
+| "Only something that was not sent can be tried again." | It is not **Not sent**, or an earlier ask for it again is still open or went through | Look at the newer action it links to |
 | "You do not have permission to do that." | You can read this work, and you cannot answer for it | Ask its accountable owner or an organization admin |
-| "Please give a reason." | **How do you know?** was empty | Say what you checked |
+| "Please give a reason, so others know why." | **How do you know?** was empty | Say what you checked |
 | "Someone else changed this first. Check the latest version and try again." | It changed while you had the page open | Reload the page |
-| "This connection is not active." | The connection was revoked, so **Ask for it again** is no longer offered | Propose a new email through another connection |
-| **Page not found**, or "Not found, or you do not have access." | You cannot read the work this belongs to, or it does not exist | Ask the work's owner |
+| "This connection is not working right now. Reconnect it, then try again." | The connection was revoked, so **Ask for it again** is no longer offered | Propose a new email through another connection |
+| **Page not found**, or "We could not find that. It may have been removed, or it is not shared with you." | You cannot read the work this belongs to, or it does not exist | Ask the work's owner |
 
 ## What others can see
 

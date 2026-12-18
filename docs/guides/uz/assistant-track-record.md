@@ -10,7 +10,7 @@ Agar siz yordamçilarni naşr qilsangiz, har biri işonçingizni qay darajada qo
 
 ## Uni oçiş
 
-1. **Yordamçilar** sahifasini, keyin **What assistants did** (yordamçilar nima qildi) sahifasini oçing.
+1. **Yordamçilar** sahifasini, keyin **What assistants did this month** (yordamçilar şu oyda nima qildi) sahifasini oçing.
 2. Yordamçining nomini tanlang.
 
 ## Nimani kórsatadi
@@ -29,8 +29,8 @@ Yangi versiya óz tarixini boşidan boşlaydi, çunki u oldingisidan boşqaça i
 - **New** (yangi): 10 tadan kam işga tuşiriş tugagan. Xulosa qiliş uçun hali ma’lumot yetarli emas.
 - **Building a record** (tarix tóplamoqda): asosan yaxşi işlayapti, lekin barqaror deyiş uçun hali yetarliça uzoq yoki yetarliça yaxşi emas.
 - **Steady** (barqaror): kamida 25 ta işga tuşiriş tugagan, ularning kamida 80%i óz tekşiruvlaridan ótgan javob bilan yakunlangan va heç kim “yóq” demagan.
-- **Needs attention** (e’tibor talab qiladi): kimdir uning sórovlaridan birini rad etgan yoki işga tuşirişlaridan birini tóxtatgan. Avval óşa işga tuşirişlarni kórib çiqing.
+- **Needs attention** (e’tibor talab qiladi): kamida 10 ta işga tuşiriş tugagan va kimdir uning sórovlaridan birini rad etgan yoki işga tuşirişlaridan birini tóxtatgan. Avval óşa işga tuşirişlarni kórib çiqing.
 
 ## Nima qilmaydi
 
-Bosqiç — faqat maslahat. U yordamçi nima qila olişini heç qaçon ózgartirmaydi: tarixi qanday bólmasin, u Ensemus’dan taşqariga yuboradigan har qanday narsa baribir kimningdir tasdiǵini talab qiladi. Unga kóproq iş topşirişni yoki undan kóproq odam foydalanişiga yól oçişni ózingiz hal qilasiz.
+Bosqiç — faqat maslahat. U yordamçi nima qila olişini heç qaçon ózgartirmaydi: tarixi qanday bólmasin, kimningdir tasdiǵi kerak bólgan har bir narsa uçun bu tasdiq baribir kerak bóladi. Unga kóproq iş topşirişni yoki undan kóproq odam foydalanişiga yól oçişni ózingiz hal qilasiz.

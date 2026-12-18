@@ -6,7 +6,7 @@ title: Óçirilgan kontent bilan nima bóladi
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Bugungi kunda Ensemus’da işga biriktirilgan faylni óçirişingiz mumkin. Fayl butunlay óçiriladi.
+Bu sahifa işga biriktirilgan faylni óçiriş haqida. Fayl butunlay óçiriladi.
 
 ## Faylni óçiriş
 
@@ -15,7 +15,7 @@ Bugungi kunda Ensemus’da işga biriktirilgan faylni óçirişingiz mumkin. Fay
 3. Katakçani belgilang. Unda **for good. It cannot be recovered.** (butunlay. Uni tiklab bólmaydi.) deb yozilgan.
 4. **Delete permanently** (butunlay óçiriş) tugmasini bosing.
 
-Buning uçun işni ózgartira olişingiz kerak. Faylni iş oçiq paytda va **Stopped** (tóxtatildi) holatidagi işda óçira olasiz. Iş kórib çiqiş uçun tóxtatib turilganda yoki **Done** (bajarildi) holatida óçira olmaysiz. **Files on finished work are its record. Reopen it to change them.** (Tugagan işdagi fayllar uning qaydidir. Ularni ózgartiriş uçun işni qayta oçing.)
+Buning uçun işni ózgartira olişingiz kerak. Faylni iş oçiq paytda va **Stopped** (tóxtatildi) holatidagi işda óçira olasiz. Faylga, uning işi, loyihasi yoki mijoziga yoxud butun taşkilotingizga huquqiy saqlaş talabi qóyilgan bólsa, faylni óçira olmaysiz. Bunday talabni faqat taşkilot egasi qóya oladi va bekor qila oladi: buning uçun **Hisob va yordam** sahifasi, keyin **Legal holds** (huquqiy saqlaş talablari) oçiladi. Iş kórib çiqiş uçun tóxtatib turilganda yoki **Done** (bajarildi) holatida ham faylni óçira olmaysiz. **Files on finished work are its record. Reopen it to change them.** (Tugagan işdagi fayllar uning qaydidir. Ularni ózgartiriş uçun işni qayta oçing.)
 
 ## Keyin nimani kórasiz
 
@@ -24,7 +24,7 @@ Buning uçun işni ózgartira olişingiz kerak. Faylni iş oçiq paytda va **Sto
 - Óşa iş bóyiça oçiq kórib çiqiş yopiladi, çunki u qamrab olgan narsa ózgardi. Uni sóragan odamga bu haqda xabar beriladi.
 - Óşa işning tasdiqlangan kórib çiqilişi **Out of date** (eskirgan) deb kórinadi va endi dalil hisoblanmaydi.
 - Eski kórib çiqiş sahifasida u qamrab olgan fayllardan neçtasi şundan beri óçirilgani aytiladi, masalan **One file this covered has since been deleted.** (Bu kórib çiqiş qamrab olgan bitta fayl şundan beri óçirilgan.)
-- Agar işda **Someone attaches a file** (kimdir fayl biriktiradi) sóralgan va bu yagona fayl bólgan bólsa, **Verification** (tekşiruv) yana **Still needed** (hali kerak) holatiga qaytadi.
+- Agar işda **Someone attaches a file** (kimdir fayl biriktiradi) sóralgan va bu yagona fayl bólgan bólsa, **Checks and reviews** (tekşiruvlar va kórib çiqişlar) bólimida bu talab yana **Still needed** (hali kerak) deb kórinadi.
 
 ## Agar fayl içidagi ma’lumotlarni darhol olib taşlab bólmasa
 
@@ -51,10 +51,10 @@ Ensemus tiklangan taşkilot óşa qayddan orqada ekanini aniqlasa, siz **This or
 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| That cannot be done while the work is in this status. (Iş bu holatda ekan, buni qilib bólmaydi.) | Iş tóxtatib turilgan yoki **Done** holatida, şuning uçun uning fayllarini ózgartirib bólmaydi | Qarorni kuting yoki işni qayta oçing |
+| That cannot be done while the work has this status. Reload to see where it stands. (Iş şu holatda turganda buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani qayta yuklang.) | Iş tóxtatib turilgan yoki **Done** holatida, şuning uçun uning fayllarini ózgartirib bólmaydi | Qarorni kuting yoki işni qayta oçing |
 | You do not have permission to do that. (Buni qilişga ruxsatingiz yóq.) | Siz bu işni kóra olasiz, lekin ózgartira olmaysiz | Işning mas’ul egasiga, taşkilot egasiga yoki administratoriga murojaat qiling |
 | Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Katakça belgilanmagan. Heç narsa óçirilmadi | Uni belgilang va tugmani qayta bosing |
-| Not found, or you do not have access. (Topilmadi yoki sizda kiriş huquqi yóq.) | Fayl allaqaçon yóq yoki u bu işda emas | Sahifani qayta yuklang |
+| We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.) | Fayl allaqaçon yóq yoki u bu işda emas | Sahifani qayta yuklang |
 | This organization is being restored (Bu taşkilot tiklanmoqda) | Tiklaş tugamaguniça taşkilotingizga kirib bólmaydi | Keyinroq qayta urinib kóring |
 
 ## Boşqa taşkilot nimani kóradi

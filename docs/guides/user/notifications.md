@@ -5,7 +5,7 @@ area: work
 tickets: [UX-17]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/inbox/page.tsx, apps/web/src/app/o/[organizationId]/notifications/page.tsx, apps/web/src/app/o/[organizationId]/layout.tsx, apps/web/src/server/work-actions.ts, packages/application/src/inbox.ts, packages/application/src/approvals.ts, packages/application/src/work.ts, workers/workflow/src/dispatcher.ts, workers/workflow/src/mail/plan.ts, tests/stack/pages.test.ts]
+sources: [apps/web/src/app/o/[organizationId]/inbox/page.tsx, apps/web/src/app/o/[organizationId]/notifications/page.tsx, apps/web/src/app/o/[organizationId]/layout.tsx, apps/web/src/server/work-actions.ts, packages/application/src/inbox.ts, packages/application/src/approvals.ts, packages/application/src/work.ts, workers/workflow/src/dispatcher.ts, workers/workflow/src/mail/plan.ts, tests/stack/pages.test.ts, packages/domain/src/notification-copy.ts]
 tests: []
 ---
 
@@ -56,7 +56,7 @@ The inbox shows 50 lines at most. If you have more unopened than that, it says *
 
 - You open Inbox items one at a time.
 - It has no way to delete a line.
-- A line holds no content of its own. It points to the work or approval, and that page decides whether you may still see it.
+- A line holds no content of its own. It points to a page, such as the work, approval or client it is about, and that page decides whether you may still see it.
 - An inbox belongs to one organization. Switch organization to see the other one.
 
 ## When it refuses

@@ -6,7 +6,7 @@ title: Telegram va telefon ogohlantirişlari
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Biror narsa sizning e’tiboringizni kutsa, Telegram’da yoki telefoningizda qisqa ogohlantiriş oling. **Email notifications** (elektron poçta bildirişnomalari) sahifasini oçing va pastdagi **Telegram and phone alerts** (Telegram va telefon ogohlantirişlari) tugmasini bosing. Bu tugma faqat kompaniyangizning Ensemus tizimida ogohlantirişlar sozlangan bólsa kórinadi.
+Biror narsa sizning e’tiboringizni kutsa, Telegram’da yoki telefoningizda qisqa ogohlantiriş oling. **Xabarlar** sahifasini oçing, **Email settings** (elektron poçta sozlamalari) tugmasini, keyin pastdagi **Telegram and phone alerts** (Telegram va telefon ogohlantirişlari) tugmasini bosing. Bu tugma faqat kompaniyangizning Ensemus tizimida ogohlantirişlar sozlangan bólsa kórinadi.
 
 ## Ogohlantirişda nima yoziladi
 
@@ -16,9 +16,9 @@ Qanday turdagi narsa kutayotgani haqida bitta gap, masalan "Something is waiting
 
 1. **Connect Telegram** (Telegram’ni ulaş) tugmasini bosing.
 2. **Open Telegram** (Telegram’ni oçiş) tugmasini, keyin bot bilan suhbatda **Start** (boşlaş) tugmasini bosing.
-3. Bot "Connected" (ulandi) deb javob beradi. Endi ogohlantirişlar sahifangizda bu suhbat kórinadi.
+3. Bot "Connected" (ulandi) deb javob beradi. Ogohlantirişlar sahifangizni qayta yuklang, şunda bu suhbat róyxatda kórinadi.
 
-Havola bir marta, 15 daqiqa davomida işlaydi. Muddati tugasa, **Connect Telegram** tugmasini qayta bosing.
+Havola bir marta, 15 daqiqa davomida işlaydi. Muddati tugasa, sahifani qayta yuklang va **Connect Telegram** tugmasini yana bosing.
 
 ## Telefon yoki kompyuterda ogohlantirişlarni yoqiş
 
@@ -34,7 +34,7 @@ Kompaniyangizning Ensemus’ga kiriş huquqi haqidagi bir neçta ogohlantiriş d
 
 ## Ogohlantirişlarni tóxtatiş
 
-Suhbat yoki qurilma ostidagi **Remove** (olib taşlaş) tugmasini bosing. U yerga boşqa heç narsa yuborilmaydi.
+Suhbat yoki qurilma ostidagi **Remove** (olib taşlaş) tugmasini bosing, katakçani belgilang va **Remove it** (uni olib taşlaş) tugmasini bosing. U yerga boşqa heç narsa yuborilmaydi.
 
 Agar Telegram’da botni bloklasangiz yoki qurilmangiz ogohlantirişlarni qabul qilmay qóysa, Ensemus yuborişni ózi tóxtatadi va ogohlantirişlar sahifangizda sababi yoziladi.
 

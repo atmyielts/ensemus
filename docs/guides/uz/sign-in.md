@@ -6,7 +6,7 @@ title: Tizimga kiriş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Tizimga **Sign in to Ensemus** (Ensemus’ga kiriş) sarlavhali sahifada elektron poçta va parol bilan kirasiz. Tizimga kirmagan holda hisob talab qiladigan sahifani oçsangiz, şu sahifaga ótkazilasiz.
+Tizimga **Sign in to Ensemus** (Ensemus’ga kiriş) sarlavhali sahifada elektron poçta va parol bilan yoki kompaniyangizning óz kiriş tizimi orqali kirasiz. Tizimga kirmagan holda hisob talab qiladigan sahifani oçsangiz, şu sahifaga ótkazilasiz.
 
 ## Kiriş
 
@@ -35,22 +35,22 @@ Parol kamida 12 ta va kópi bilan 128 ta belgidan iborat bóladi. Hisob yaratili
 
 Seansingiz oxirgi marta yangilangan paytdan boşlab yetti kun davomida tizimda qolasiz, Ensemus’dan foydalaniş esa uni yangilab turadi. Seans tugagaç, keyingi oçgan sahifangiz sizni kiriş sahifasiga olib boradi.
 
-Şu brauzerdagi seansni tugatiş uçun **Çiqiş** tugmasini bosing. Siz kiriş sahifasiga qaytasiz. Boşqa brauzerdagi seans ózi tugaguniça davom etadi.
+Şu brauzerdagi seansni tugatiş uçun **Çiqiş** tugmasini bosing. Siz kiriş sahifasiga qaytasiz. Boşqa brauzerdagi seans ózi tugaguniça yoki siz parolingizni ózgartirguningizça yoxud tiklaguningizça davom etadi.
 
 ## Nima qila olmaydi
 
-- **Yóqolgan parolni tiklay olmaydi.** Parolni tiklaş havolasi ham, uni ózgartiriş sahifasi ham yóq. Órnatmangizni yurituvçi odamga murojaat qiling. Sozlaş kodi yangi hisob yaratadi, eskisini tiklamaydi.
-- **Faqat elektron poçta va parol bilan kiriş mumkin.** Órnatmangizga kompaniyaning şaxsni tasdiqlaş provayderi ulangan bólsa ham, sahifada uning tugmasi yóq. [Yagona kiriş (SSO)](sso.md) sahifasiga qarang.
-- **Ikkinçi omil sóralmaydi.** [Muhim amallar uçun kóp omilli kiriş](mfa.md) sahifasiga qarang.
+- **Unda yóqolgan parol uçun havola yóq.** Elektron poçta sozlangan bólsa, órnatmangiz manziliga `/forgot-password` qóşib oçing, elektron poçtangizni kiriting va **Send me a link** (menga havola yuboring) tugmasini bosing. Havola bir marta, 30 daqiqa davomida işlaydi. Elektron poçta sozlanmagan bólsa, órnatmangizni yurituvçi odamga murojaat qiling. Ózingiz biladigan parolni ózgartiriş uçun menyuda ismingizni, keyin **Password** yonidagi **Change** (ózgartiriş) havolasini tanlang. Sozlaş kodi yangi hisob yaratadi, eskisini tiklamaydi.
+- **Kompaniyangizning óz kiriş tizimi bor-yóqligini ayta olmaydi.** **Sign in through your company** (kompaniyangiz orqali kiriş) sahifada doim turadi, lekin u faqat kompaniyangiz óz kiriş xizmatini ulagan bólsa işlaydi. Ulamagan bólsa, elektron poçta va parolingizdan foydalaning.
+- **Siz yoqqaningizdan keyin ikkinçi bosqiçni ótkazib yubora olmaydi.** **Security** (xavfsizlik) bólimida autentifikator ilovasini sozlagan bólsangiz, paroldan keyin **Confirm your sign-in** (kirişingizni tasdiqlang) sahifasida uning kodini yoki tiklaş kodini ham kiritasiz. Sozlamagan bólsangiz, bu sizdan sóralmaydi.
 - **Manzilga tegişli hisob bor-yóqligini aytmaydi.** Notóǵri parol ham, noma’lum manzil ham bir xil javob oladi, şuning uçun heç kim bu sahifa orqali kimda hisob borligini bilib ololmaydi.
 
 ## Rad etganda
 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| That email and password did not match. (Bu elektron poçta va parol mos kelmadi.) | Elektron poçta yoki parol notóǵri yoxud bu manzilda heç qanday hisob yóq. Qaysi biri ekani aytilmaydi. | Ikkalasini tekşirib, qayta urinib kóring. Parolni yóqotgan bólsangiz, órnatmangizni yurituvçi odamga murojaat qiling. |
+| That email and password did not match. (Bu elektron poçta va parol mos kelmadi.) | Elektron poçta yoki parol notóǵri yoxud bu manzilda heç qanday hisob yóq. Qaysi biri ekani aytilmaydi. | Ikkalasini tekşirib, qayta urinib kóring. Parolni yóqotgan bólsangiz, yuqoridagi **Nima qila olmaydi** bólimiga qarang. |
 | Too many attempts from here. Wait a minute, then try again. (Bu yerdan juda kóp urinildi. Bir daqiqa kutib, qayta urinib kóring.) | Tarmoq manzilingizdan qisqa vaqt içida juda kóp uriniş bólgan. Parolingiz tóǵri bólişi mumkin. | Bir daqiqa kuting, keyin diqqat bilan bir marta urinib kóring. |
-| That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Órnatmani yurituvçi odamdan yangisini sórang.) | Kod işlatilgan, muddati tugagan yoki xato terilgan. | Terişda xato yóqligini tekşiring, keyin yangi kod sórang. |
+| That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Uni sizga bergan odamdan yangisini sórang.) | Kod işlatilgan, muddati tugagan yoki xato terilgan. | Terişda xato yóqligini tekşiring, keyin yangi kod sórang. |
 | We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik, sozlaş kodingiz esa hali ham işlaydi. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Ma’lumotlar qabul qilinmadi. Kod sarflanmadi. | Ma’lumotlarni tuzatib, şaklni qayta yuboring. Agar bu manzilda allaqaçon hisob bólsa, órniga tizimga kiring. |
 | We could not create that account. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Ma’lumotlar qabul qilinmadi yoki bu manzilda allaqaçon hisob bor. | Ma’lumotlarni tuzating yoki órniga tizimga kiring. |
 | Róyxatdan ótiş sahifasini oçganda **Page not found** (sahifa topilmadi) | Bu órnatmada róyxatdan ótiş óçirilgan. | Órnatmangizni yurituvçi odamdan sozlaş kodini sórang. |

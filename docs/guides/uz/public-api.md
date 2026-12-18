@@ -48,7 +48,7 @@ curl -X POST "https://localhost:8443/api/v1/organizations/$ORG/work-units" \
   -d '{"title":"The report is sent","objective":"Written for the quarter","completion_criteria":{"artifact_exists":true}}'
 ```
 
-300 tagaça belgili `title` va 10 000 tagaça belgili `objective` majburiy. `project_id` va `due_at` ixtiyoriy. `completion_criteria` ham ixtiyoriy va `artifact_exists` hamda `reviewer_approved` qiymatlarini qabul qiladi. Şu tarzda yaratilgan iş **Internal** (içki) darajasida bóladi va uning mas’ul egasi siz bólasiz.
+300 tagaça belgili `title` va 10 000 tagaça belgili `objective` majburiy. `project_id` va `due_at` ixtiyoriy. `completion_criteria` ham ixtiyoriy va `artifact_exists`, `reviewer_approved` hamda `external_receipt` qiymatlarini qabul qiladi. Taşkilotingizda Ensemus’dan taşqariga biror narsa yubora oladigan yoki u yerda biror narsani ózgartira oladigan faol ulaniş bólmasa, oxirgisi rad etiladi. Şu tarzda yaratilgan iş **Internal** (içki) darajasida bóladi va uning mas’ul egasi siz bólasiz.
 
 Javob 201 bóladi: unda iş va uning versiyasi yozilgan `ETag` sarlavhasi keladi.
 
@@ -108,8 +108,8 @@ Ulanişlar taxminan 15 daqiqadan keyin yopiladi. Brauzerdagi `EventSource` ózi 
 ## Nima qilmaydi
 
 - Unda holatni ózgartiriş, işni tóxtatiş yoki qayta oçiş, fayl biriktiriş yoki óçiriş, boǵliqlikni olib taşlaş yóli yóq. Buning uçun işning sahifasidan foydalaning.
-- Unda işning maxfiylik darajasini yoki rejasini belgilaş, mijoz, loyiha yoki jamoa yaratiş, odamlarni taklif qiliş yoki ularning kiriş huquqini ózgartiriş, Xabarlar sahifasini boşqariş yóli ham yóq.
-- Sahifa boşidagi jadvalda yóq narsalar bu API orqali mavjud emas.
+- Jadvaldagi sórovlarda işning maxfiylik darajasini yoki rejasini belgilaş, mijoz, loyiha yoki jamoa yaratiş, odamlarni taklif qiliş yoki ularning rolini ózgartiriş, Xabarlar sahifasini boşqariş yóli ham yóq.
+- Bu sahifada faqat yuqoridagi jadvalda keltirilgan sórovlar tasvirlangan. API’da boşqalari ham bor, masalan ulanişlar, taşqi amallar va uçraşuvlar uçun.
 
 ## Rad etganda
 
@@ -142,7 +142,7 @@ Har bir rad javobi bir xil kórinişga ega. Xabarlar ózgarmas matn bólib, siz 
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | `application/json` yuboring |
 | 428 | `PRECONDITION_REQUIRED` | `If-Match` yóq |
 | 500 | `INTERNAL_ERROR` | Bizning tomonimizda xato yuz berdi. Takrorlaş xavfsiz deb hisoblamang |
-| 503 | `RESTORE_PENDING` | Taşkilot ma’lumotlari tiklanmoqda. Heç narsa bajarilmadi. `retryable` qiymati `true` bóladigan yagona kod şu |
+| 503 | `RESTORE_PENDING`, `TENANT_BUSY` | Taşkilot ma’lumotlari tiklanmoqda yoki taşkilot boşqa ózgariş bilan band. Heç narsa bajarilmadi. `retryable` qiymati faqat şu kodlarda `true` bóladi |
 
 ## Boşqa taşkilot nimani kóradi
 

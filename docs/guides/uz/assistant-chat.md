@@ -16,7 +16,7 @@ Işni oçing, keyin **Assistant activity** (yordamçi faoliyati) bólimiga ótin
 
 - Siz yuborgan har bir xabar óşa iş ustida siz tanlagan yordamçini işga tuşiradi. Bu **Start a run** (işga tuşiriş) bilan bir xil işlaydi: kiriş huquqlari, çegaralar, byudjet va tasdiqlaşlar bir xil.
 - Yordamçi xabaringizni va óşa işdagi oldingi xabarlaringizni, kópi bilan oxirgi óntasini óqiydi. Eng yangisiga javob beradi.
-- Bitta iş ustida bir vaqtda bitta yordamçi işlaydi. U işlayotgan bólsa, keyingi xabarni yuborişdan oldin tugaşini kuting.
+- Bitta iş ustida bir vaqtda bitta yordamçi işlaydi. U tugaşini kuting, keyin işni oçing va keyingi xabarni yuborişdan oldin **Back to in progress** (bajarişga qaytariş) tugmasini bosing. Işda **Failed** (bajarilmadi) holati kórinsa, buning órniga nima uçun yana urinib kórişga arzişini yozing va **Try again** (qayta uriniş) tugmasini bosing.
 - Yordamçi yarim yólda tóxtab, sizga savol bera olmaydi. Unga sizdan yana biror narsa kerak bólsa, yana bir xabar yuboring.
 
 ## Javob qayerda
@@ -29,7 +29,7 @@ Faqat siz. Yordamçi ularni faqat óşa iş ustida sizning ózingiz boşlagan i�
 
 ## Nima kerak
 
-- Yordamçilarni işga tuşira oladigan rol va işni ózgartiriş huquqi.
+- Siz taşkilot egasi yoki administratori bólişingiz va işni kóra olişingiz kerak.
 - Har qanday işga tuşirişdagi kabi, iş bajarilayotgan yoki hali boşlanmagan bólişi kerak.
 - Kamida bitta naşr qilingan yordamçi.
 

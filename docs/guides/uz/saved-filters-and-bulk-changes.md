@@ -27,4 +27,4 @@ Saqlangan filtrlaringiz faqat sizniki. Kompaniyangizdagi boşqa heç kim ularni 
 
 Har bir iş alohida ózgartiriladi va óz sahifasidagi tekşiruvlarning ózidan ótadi. Keyin sahifa neçta iş ózgargani va neçtasi avvalgi holiça qolganini, şuningdek ózgarmay qolgan birinçi işning sababini aytadi. Masalan, siz tanlayotganingizda işni kimdir ózgartirgan bólsa, u ózgartirilmay qoldiriladi.
 
-Bir safarda kópi bilan 50 ta işni ózgartira olasiz. Holat avvalgidek bittalab, işning óz sahifasida ózgartiriladi, çunki işni tugatiş uçun uning dalillari kerak.
+Bir safarda kópi bilan 50 ta işni ózgartira olasiz. Holat avvalgidek bittalab, işning óz sahifasida yoki **Board** (doska) kórinişida ózgartiriladi, çunki işni tugatiş uçun uning dalillari kerak.

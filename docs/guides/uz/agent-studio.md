@@ -6,7 +6,7 @@ title: Agent studiyasi
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga taklif qilingan ruxsatlarni maşqda sinab kórasiz va kórib çiqişni sóraysiz. Qoralama heç narsani işga tuşirmaydi va heç qanday kiriş huquqini bermaydi. Órnatilgan bólim tóplami ham boşlanǵiç qoralama berişi mumkin; [Tayyor iş jarayonlari va tóplamlar](workflows-and-packs.md) sahifasiga qarang.
+Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga taklif qilingan ruxsatlarni maşqda sinab kórasiz va kórib çiqişni sóraysiz. Qoralama heç narsani işga tuşirmaydi va heç qanday kiriş huquqini bermaydi. Avtomatlaştiriş studiyasidan faqat taşkilot egalari va administratorlari foydalana oladi. Órnatilgan bólim tóplami ham boşlanǵiç qoralama berişi mumkin; [Tayyor iş jarayonlari va tóplamlar](workflows-and-packs.md) sahifasiga qarang.
 
 ## Tayyorlaş va maşq
 
@@ -14,7 +14,7 @@ Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga taklif q
 
 Maşqlar (sinov ijrolari) taklif qilingan xatti-harakatni va ruxsat tekşiruvlarini sinaş uçun óylab topilgan ma’lumotlardan foydalanadi. Ulardagi muvaffaqiyatsiz holatlarni va nimalar tasdiq talab qilişini óqing. Maşqdan ótgani haqiqiy model yaxşi natija berişini kórsatmaydi.
 
-Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Mustaqil kórib çiquvçi talab qilingan joyda sórov yuborgan odamning ózi qaror qabul qila olmaydi. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi.
+Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Agar yordamçi elektron xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, kórib çiqişni sóragan odamning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotingizning boşqa bir egasi yoki administratori qabul qilişi kerak. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi.
 
 ## U amal qiladigan kónikmalar
 
@@ -30,6 +30,6 @@ Yordamçi uçun avval **Run the checks** (tekşiruvlarni boşlaş) tugmasini bos
 
 Natija aynan şu versiya uçun bir hafta amal qiladi. Qoralama, kompaniyangiz qoidalari yoki model ózgarsa, tekşiruvlarni qaytadan ótkazing. Maşq modeli javob bergan tekşiruvlar heç qaçon hisobga olinmaydi. Óz baholovçisi bor kompaniya **Use a report from your own evaluator instead** (buning órniga óz baholovçingizning hisobotidan foydalaniş) bólimini oçib, uning imzolangan hisobotini qóyişi mumkin.
 
-**Publish approved snapshot** (tasdiqlangan nusxani naşr qiliş) amalini tasdiqlang. Muvaffaqiyatli naşr ózgarmas versiyani va uning kórib çiqiş tasdiqnomasini birgalikda yaratadi. Bajarib bólingan óşa sórovni takrorlasangiz, óşa tasdiqnomaning ózi qaytadi. Naşr versiyani foydalanişga tayyor qiladi va óz-ózidan heç qanday işni boşlamaydi. Allaqaçon davom etayotgan iş óziga biriktirilgan versiyada qoladi.
+**Publish approved snapshot** (tasdiqlangan nusxani naşr qiliş) amalini tasdiqlang. Naşr qilingan versiyani heç qaçon ózgartirib bólmaydi. Tugmani ikki marta bossangiz ham, u ikki marta naşr qilinmaydi. Naşr versiyani foydalanişga tayyor qiladi va óz-ózidan heç qanday işni boşlamaydi. Allaqaçon davom etayotgan iş óziga biriktirilgan versiyada qoladi.
 
 Iş jarayonini kórib çiqiş uçun uning óz maşqi, kórib çiqilişi va xavfsizlik tekşiruvi kerak, lekin model tekşiruvlari kerak emas.

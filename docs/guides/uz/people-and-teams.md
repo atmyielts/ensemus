@@ -20,15 +20,15 @@ title: Odamlar va jamoalar
 | Kimnidir ega qiliş | Yóq | Yóq | Ha |
 | Jamoalarni boşqariş | Yóq | Ha | Ha |
 | Kim kimga hisobot berişini tanlaş | Yóq | Egalar uçun emas | Ha |
-| Heç kim kira olmaydigan çeklangan işga yangi ega tanlaş | Yóq | Yóq | Ha |
+| Ózi kóra olmaydigan çeklangan işga, uning egasi óçirib qóyilgan bólsa, yangi ega tanlaş | Yóq | Yóq | Ha |
 
 ## A’zolar
 
-Har bir a’zoning ismi, **Active** (faol) yoki **Disabled** (óçirib qóyilgan) holati va kiriş huquqi kórsatiladi. Agar ularni boşqara olmasangiz, kiriş huquqini oddiy matn kórinişida kórasiz. Egaga qarayotgan administrator **and only an owner can change this** (va buni faqat ega ózgartira oladi) yozuvini kóradi. Bitta egasi bor taşkilotda **the only owner** (yagona ega) deb kórsatiladi va yana bir ega paydo bólmaguniça bu eganing huquqini ózgartirib ham, uni óçirib qóyib ham bólmaydi.
+Har bir a’zoning ismi va kiriş huquqi kórsatiladi, óçirib qóyilgan bólsa, **Disabled** (óçirib qóyilgan) deb ham yoziladi. Agar ularni boşqara olmasangiz, kiriş huquqini oddiy matn kórinişida kórasiz. Egaga qarayotgan administrator **Only an owner can change this** (buni faqat ega ózgartira oladi) yozuvini kóradi. Ega bitta bólsa, administratorlar va eganing ózi buning órniga **The only owner, so this stays as it is** (yagona ega, şuning uçun bu óz holiça qoladi) yozuvini kóradi va yana bir ega paydo bólmaguniça bu eganing huquqini ózgartirib ham, uni óçirib qóyib ham bólmaydi.
 
 ### Biror kişining sahifasini oçiş
 
-Kişining ismini şu yerda yoki u ega sifatida kóringan istalgan joyda tanlang. Uning sahifasida kiriş huquqi, siz bilan umumiy jamoalari, nimalar uçun mas’ul ekani va nimalar uni kutib turgani kórsatiladi. Unda faqat ózingiz kóra oladigan işlar va mijozlar bóladi.
+Kişining ismini şu yerda yoki u ega sifatida kóringan istalgan joyda tanlang. Uning sahifasida kiriş huquqi, jamoalari, nimalar uçun mas’ul ekani va nimalar uni kutib turgani kórsatiladi. A’zolar faqat óşa kişi bilan umumiy jamoalarini kóradi. Unda faqat ózingiz kóra oladigan işlar va mijozlar bóladi.
 
 ### Biror kişining rahbarini tanlaş
 
@@ -52,7 +52,7 @@ Bu uning keyingi bosişida kuçga kiradi. Uni qaytaradigan tugma yóq va yangi t
 
 ## Egasi óçirib qóyilgan işlar
 
-Bunday işlar bólganda, bu bólim egalar va administratorlarga kórinadi. Unda **This work needs someone new to answer for it.** (Bu iş uçun javob beradigan yangi odam kerak.) deb yozilgan.
+Bunday işlar bólganda, bu bólim egalar va administratorlarga kórinadi. Unda **Each of these needs someone new to answer for it.** (Bularning har biri uçun javob beradigan yangi odam kerak.) deb yozilgan.
 
 - Siz kóra oladigan işlar nomi bilan kórsatiladi. Işni oçing va **Hand over to** (kimga topşiriş) maydonidan foydalaning.
 - Siz kóra olmaydigan **Restricted work** (çeklangan iş) faqat taşkilot egalariga, nomisiz kórinadi. **Choose a new owner** (yangi ega tanlaş) tugmasini bosing, **New owner** (yangi ega) ostida tanlang, katakçani belgilang va **Make them the owner** (uni ega qiliş) tugmasini bosing.
@@ -63,7 +63,7 @@ Yangi egani bu yól bilan tanlaş sizga iş haqida heç narsa kórsatmaydi va ó
 
 Egalar va administratorlar jamoalarni yaratişi va tartibga solişi mumkin.
 
-- Jamoa yaratiş uçun **Team name** (jamoa nomi) maydonini tóldiring, u boşqa jamoa içida turadigan bólsa, **Part of (optional)** (nimaning qismi, ixtiyoriy) maydonida óşa jamoani tanlang va **Create team** (jamoa yaratiş) tugmasini bosing.
+- Jamoa yaratiş uçun **Team name** (jamoa nomi) maydonini tóldiring, u boşqa jamoa içida turadigan bólsa, **Inside another team (optional)** (boşqa jamoa içida, ixtiyoriy) ostida óşa jamoani tanlang va **Create team** (jamoa yaratiş) tugmasini bosing.
 - Kimnidir qóşiş uçun **Add to** (qayerga qóşiş) yozuvi va jamoa nomi kórsatilgan maydondan foydalaning, keyin **Add** (qóşiş) tugmasini bosing.
 - Kimnidir jamoadan çiqariş uçun ismi yonidagi **Remove** (olib taşlaş) tugmasini bosing.
 - Jamoani kóçiriş uçun **Move** (kóçiriş) yozuvi va jamoa nomi kórsatilgan maydondan foydalaning, jamoani yoki **No parent team** (yuqori jamoasiz) bandini tanlang va **Move** tugmasini bosing.
@@ -89,7 +89,7 @@ Qanday jamoalar borligini, ular bir-birining içida qanday joylaşganini va har 
 | Someone cannot report to themselves, or to anyone who reports to them. (Kişi óziga yoki óziga hisobot beradigan odamga hisobot bera olmaydi.) | Bu yopiq halqa hosil qilardi | Boşqa rahbarni tanlang |
 | This team comes from your directory, so it changes only there. (Bu jamoa katalogingizdan keladi, şuning uçun u faqat óşa yerda ózgaradi.) | U Google yoki Microsoft guruhining aksi | Guruhni provayder tomonida ózgartiring |
 | Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Katakça belgilanmagan, nom bóş yoki juda uzun, yoxud kişi óçirib qóyilgan yoki bu taşkilotda emas | Şaklni tekşirib, qayta urinib kóring |
-| Not found, or you do not have access. (Topilmadi yoki sizda kiriş huquqi yóq.) | Bu kişi yoki jamoa endi bu yerda mavjud emas yoki bu taşkilotda emas | Sahifani qayta yuklang |
+| We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.) | Bu kişi yoki jamoa endi bu yerda mavjud emas yoki bu taşkilotda emas | Sahifani qayta yuklang |
 
 ## Boşqa taşkilot nimani kóradi
 
@@ -97,4 +97,4 @@ Bu yerdagi heç narsani. A’zolar, jamoalar va takliflar faqat óz taşkiloti i
 
 ## Provayderdan kóçirilgan jamoalar
 
-Ulangan Google Workspace yoki Microsoft 365 katalogi guruhlarni jamoalar kórinişida aks ettirişi mumkin. Ularning tarkibini sinxronlaş belgilaydi; aks ettirilgan jamoani tahrirlaş órniga manbadagi guruhni ózgartiring. Içma-iç a’zolik çegaralangan va halqalar uzib qóyiladi. Kiriş huquqidagi ózgarişlar sinxronlaş muvaffaqiyatli ótgandan keyin kuçga kiradi, ulanişni bekor qiliş esa u orqali aks ettirilgan jamoalarni olib taşlaydi. Reliz-nomzod uçun provayderning sinov muhitida qabul sinovini ótkaziş hali ham talab qilinadi.
+Ulangan Google Workspace yoki Microsoft 365 katalogi guruhlarni jamoalar kórinişida aks ettirişi mumkin. Ularning tarkibini sinxronlaş belgilaydi; aks ettirilgan jamoani tahrirlaş órniga manbadagi guruhni ózgartiring. Guruh içidagi guruhlarda bólgan odamlar ham qóşiladi, kópi bilan beş poǵona pastgaça. Kiriş huquqidagi ózgarişlar sinxronlaş muvaffaqiyatli ótgandan keyin kuçga kiradi, ulanişni bekor qiliş esa u orqali aks ettirilgan jamoalarni olib taşlaydi.

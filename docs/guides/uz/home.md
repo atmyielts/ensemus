@@ -6,37 +6,37 @@ title: Boş sahifangiz
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-**Boş sahifa** avval e’tiboringizni kutayotgan narsalarni, keyin ózingiz qatnaşayotgan işlarni kórsatadi. Unda **Hello** (salom) sózi va ismingiz, şuningdek **What needs you, and what is moving.** (Sizni nima kutmoqda va nima harakatda.) degan yozuv turadi. Biror işni boşlaş uçun **New work** (yangi iş) tugmasini bosing. [Işlar (Work Units)](work-units.md) sahifasiga qarang.
+**Boş sahifa** **My work** (mening işlarim) sarlavhasi bilan oçiladi. Unda uçta varaq bor: **Assigned to you** (sizga biriktirilgan), **Needs attention** (e’tibor talab qiladi) va **Reviews** (kórib çiqişlar), har birida soni ham kórsatiladi. Birinçi varaqda işlar ostidagi **Since you were last here** (oxirgi kirganingizdan beri) bólimi nima yangilik borligini aytadi. Biror işni boşlaş uçun **New work** (yangi iş) tugmasini bosing. [Işlar (Work Units)](work-units.md) sahifasiga qarang.
 
 ## Siz nimani kórasiz
 
-### Tasdiǵingizni kutmoqda (Waiting for your approval)
+### Kórib çiqişlar (Reviews)
 
-Qaroringizni kutayotgan har bir tasdiq işning nomi, **Expires** (muddati tugaydi) yozuvi va sana bilan kórsatiladi. Qaror qabul qiliş uçun birini tanlang. Bu bólim faqat kutayotgan narsa bólganda paydo bóladi. [Tasdiqlaşlar](approvals.md) sahifasiga qarang.
+**Your decisions** (sizning qarorlaringiz) róyxatida sizni kutayotgan har bir tasdiq va boşqa har qanday qaror kórsatiladi. Tasdiqda **Decide by** (qaror qiliş muddati) yozuvi va sana turadi. Qaror qabul qiliş uçun birini tanlang. Heç narsa kutmayotgan bólsa, varaqda **No reviews waiting** (kutayotgan kórib çiqişlar yóq) deb yoziladi. [Tasdiqlaşlar](approvals.md) sahifasiga qarang.
 
 ### E’tibor talab qiladi (Needs attention)
 
-Siz egasi bólgan yoki qatnaşayotgan, **Blocked** (tósilgan) yoki **Failed** (bajarilmadi) holatidagi yoki muddati ótib ketgan işlar. Har bir satrda **You own this** (bu işning egasi sizsiz) yoki **You are on this** (siz bu işda qatnaşasiz) deb yozilgan, iş keçikkan bólsa, **Was due** (muddati edi) yozuvi va sana ham turadi. Muddati bugun bólgan iş şu kun UTC bóyiça tugamaguniça keçikkan hisoblanmaydi.
+Avval sizni kutayotgan qarorlar, keyin siz egasi bólgan yoki qatnaşayotgan işlardan tósilganlari, bajarilmaganlari yoki muddati ótib ketganlari turadi. Işlar holati bóyiça guruhlangan, bajarilmagan işlar **Needs another look** (yana bir kórib çiqiş kerak) ostida turadi. Muddati bor işning satrida óşa sana kórsatiladi. Muddati bugun bólgan iş şu kun UTC bóyiça tugamaguniça keçikkan hisoblanmaydi.
 
-Bu bólim faqat içida biror narsa bólganda paydo bóladi. Agar unda **There is more than this** (bundan ham kópi bor) deb yozilgan bólsa, **See all your work** (barça işlaringizni kóriş) havolasini tanlang.
+Bu varaq doim turadi. U bóş bólsa, **Nothing needs your attention** (heç narsa e’tiboringizni talab qilmaydi) deb yoziladi. Agar unda **More work is available.** (Yana işlar bor.) deb yozilgan bólsa, **Open all work** (barça işlarni oçiş) havolasini tanlang.
 
-### Işlaringiz (Your work)
+### Sizga biriktirilgan (Assigned to you)
 
-Qolgan oçiq işlaringiz: muddati eng yaqini birinçi, muddati yóq işlar oxirida. Har bir satrda **You own this** yoki **You are on this** yozuvi, bólsa muddati va holati kórsatiladi.
+Oçiq işlaringiz, jumladan e’tibor talab qiladiganlari ham, holati bóyiça guruhlangan. Har bir guruhda muddati eng yaqin işlar birinçi, muddati yóq işlar oxirida turadi. Qisqaça kórinişini oçiş uçun satrni tanlang, keyin işning ózini oçiş uçun **Open work details** (iş tafsilotlarini oçiş) havolasini tanlang.
 
 | Siz kórasiz | Bu nimani anglatadi |
 |---|---|
 | You are not on any open work. Start by describing the outcome you want. (Siz heç qaysi oçiq işda qatnaşmayapsiz. Xohlagan natijangizni tasvirlaşdan boşlang.) | Siz egasi bólgan yoki qatnaşayotgan oçiq iş yóq. **Describe an outcome** (natijani tasvirlaş) tugmasi yangisini boşlaydi |
-| Everything you are on is listed above. (Siz qatnaşayotgan hamma narsa yuqorida kórsatilgan.) | Ularning hammasi **Needs attention** bólimida |
-| These are the most urgent. (Bular eng şoşilinçlari.) | Yana işlar bor. **See all work** (barça işlarni kóriş) ularni kórsatadi |
-| The most urgent are listed above, and there is more. (Eng şoşilinçlari yuqorida kórsatilgan va yana bor.) | Xuddi şunday, faqat kórsatilganlarning hammasi **Needs attention** bólimida bólganda |
+| Nothing needs your attention (Heç narsa e’tiboringizni talab qilmaydi) | Sizni kutayotgan qaror yóq va işlaringiz orasida keçikkani, tósilgani yoki bajarilmagani yóq |
+| More work is available. (Yana işlar bor.) | Róyxat tóliq emas. Qolganlarini **Open all work** kórsatadi |
+| Nothing new since (Şundan beri yangilik yóq), sana va vaqt bilan | Oxirgi kirganingizdan beri sizga heç narsa topşirilmagan va siz işga tuşirgan heç bir yordamçi işini tugatmagan. Heç bir yordamçi sizni kutib turgani yóq va **Across the company** (kompaniya bóylab) ostida kórsatadigan narsa yóq |
 
 ## Nima qilmaydi
 
-- Faqat siz egasi bólgan yoki qatnaşayotgan işlarni kórsatadi. Kórişga ruxsatingiz bor boşqa işlar **Işlar** sahifasida.
+- Varaqlarida faqat siz egasi bólgan yoki qatnaşayotgan işlar turadi. Kórişga ruxsatingiz bor boşqa işlar **Işlar** sahifasida, ulardan ba’zilarining nomi **Across the company** ostida ham çiqişi mumkin.
 - **Done** (bajarildi) yoki **Stopped** (tóxtatildi) holatidagi işlarni kórsatmaydi. Ularni **Işlar** sahifasida **Status** (holat) filtri bilan toping.
-- Taşkilotning egasi yoki administratori bólsangiz ham, boşqa birovning muammolarini kórsatmaydi.
-- Óz-ózidan yangilanmaydi. Yangiliklarni kóriş uçun sahifani qayta yuklang. Ózgarişlarni faqat işning óz sahifasi jonli kórsatib boradi. [Jonli holat va qayta ulaniş](live-status.md) sahifasiga qarang.
+- Muammolarning hammasini kórsatmaydi. **Across the company** ostida kópi bilan uçta narsa nomi bilan kórsatiladi, qolganini **Open Company Pulse** (Kompaniya holati sahifasini oçiş) havolasi kórsatadi.
+- Hamma narsani kuzatib bormaydi. Ózingizga tegişli biror narsa ózgarsa, sahifa óz-ózidan yangilanadi. Siz qatnaşmayotgan işlardagi ózgarişlarni kóriş uçun uni qayta yuklang. [Jonli holat va qayta ulaniş](live-status.md) sahifasiga qarang.
 
 ## Rad etganda
 

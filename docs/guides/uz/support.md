@@ -6,7 +6,7 @@ title: Yordam oliş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Bu qóllanmada heç qanday manzil va iş vaqti kórsatilmagan. Ularni sizga şartnomangiz yoki órnatmangizni yurituvçi odam beradi. Ensemus’da hozirça yordam sahifasi, murojaat şakli va e’lon qilingan xizmat kórsatiş soatlari yóq, şuning uçun mahsulotning içidan yordam sóray olmaysiz.
+Bu qóllanmada heç qanday manzil va iş vaqti kórsatilmagan. Ularni sizga şartnomangiz yoki órnatmangizni yurituvçi odam beradi. Mahsulotning içidan yordam sóraş uçun **Hisob va yordam** sahifasini, keyin **Support** (yordam) sahifasini oçing va **Open a ticket** (murojaat oçiş) şaklini tóldiring. Murojaatlaringiz şu sahifaning ózida róyxat bólib turadi. Taşkilot egalari va administratorlari taşkilotdagi barça murojaatlarni kóradi. Javoblarni óqiş uçun kerakli murojaatni tanlang. Yordam xizmatining iş soatlari e’lon qilingaç, ular ham şu sahifada kórsatiladi.
 
 ## Kimdan sóraş kerak
 
@@ -20,7 +20,7 @@ Bu qóllanmada heç qanday manzil va iş vaqti kórsatilmagan. Ularni sizga şar
 
 - Nima qilayotganingiz va qaysi sahifada bólganingiz.
 - Ekrandagi sózlarning aynan ózi.
-- Xato kodi (reference), agar uni kórsangiz. **Something went wrong** (nimadir xato ketdi) sahifasida "give your administrator this reference" (administratoringizga şu kodni bering) degan yozuv va undan keyin qisqa kod çiqişi mumkin. Bu kod yordamida server jurnallaridan xatoni topiş mumkin.
+- Xato kodi (reference), agar uni kórsangiz. **Something went wrong** (nimadir xato ketdi) yoki **This page could not be shown** (bu sahifani kórsatib bólmadi) deb yozilgan sahifada **If this keeps happening** (bu takrorlanaversa) bólimi bólsa, uni oçing: unda qisqa kod kórinadi. Bu kod yordamida server jurnallaridan xatoni topiş mumkin.
 - Bu taxminan qaçon sodir bólgani.
 
 Parol, API kaliti, sozlaş kodi yoki taklif havolasini yubormang. Sizga yordam berayotgan heç kim ularni sóramasligi kerak. Taşkilotingiz kontentini faqat şartnomangiz va óz qoidalaringiz yól qóygan darajada kórsating.
@@ -30,7 +30,7 @@ Parol, API kaliti, sozlaş kodi yoki taklif havolasini yubormang. Sizga yordam b
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
 | You do not have permission to do that. (Buni qilişga ruxsatingiz yóq.) | Rolingiz bunga yól qóymaydi. | Taşkilotingiz egasi yoki administratoridan sórang. |
-| Not found, or you do not have access. (Topilmadi yoki sizda kiriş huquqi yóq.) | U mavjud emas yoki siz uni kóra olmaysiz. Ikkala holatda ham javob bir xil. | Uni kóra oladigan odamdan tekşirişni sórang. |
+| We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.) | U mavjud emas yoki siz uni kóra olmaysiz. Ikkala holatda ham javob bir xil. | Uni kóra oladigan odamdan tekşirişni sórang. |
 | **Page not found** (sahifa topilmadi) | Xuddi şuning ózi, lekin butun sahifa uçun. | Manzilni tekşiring, keyin taşkilot egasi yoki administratoridan sórang. |
 | Someone else changed this first. Check the latest version and try again. (Buni sizdan oldin boşqa odam ózgartirdi. Eng sónggi versiyani tekşirib, qayta urinib kóring.) | Boşqa odam ózgarişni sizdan oldin saqlagan. | Sahifani qayta yuklang, uni yana óqing, keyin ózgarişingizni qaytadan kiriting. |
 | Something went wrong on our side. Please try again. (Bizning tomonimizda xato yuz berdi. Qayta urinib kóring.) | Sórov siz tuzata olmaydigan sababga kóra bajarilmadi. | Qayta urinib kóring. Takrorlanaversa, yuqorida sanab ótilganlarni yuboring. |
@@ -40,7 +40,7 @@ Parol, API kaliti, sozlaş kodi yoki taklif havolasini yubormang. Sizga yordam b
 
 - **U javob vaqtini aytmaydi.** Bu haqda va’da qilingan har qanday narsa şartnomangizda bóladi.
 - **U siz uçun taşkilotingiz içini kóra olmaydi.** Mahsulotda yordam xodimlariga taşkilotingiz kontentini oçiş imkonini beradigan funksiya yóq. Bu sahifa órnatma joylaştirilgan serverni yuritadigan tomon mahsulotdan taşqarida nimalarga yeta olişini tasvirlamaydi. Bu şartnomangizda kórsatilgan.
-- **U diagnostika ma’lumotlarini yubora olmaydi.** Diagnostika eksporti hozirça yóq.
+- **U diagnostika ma’lumotlarini yubora olmaydi.** Ensemus Sovereign’da órnatmangizni yurituvçi odam diagnostika hisobotini faylga yozib oladi va uni topşiriş-topşirmaslikni ózi hal qiladi.
 
 ## Rejimlar órtasidagi farqlar
 

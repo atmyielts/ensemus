@@ -53,13 +53,13 @@ Uni qayta topiş uçun **Mijozlar va loyihalar** sahifasida **See archived** (ar
 
 - Unda mijoz yoki loyihani óçiriş imkoni yóq. Óçiriş órniga uni arxivlang.
 - Işni yaratgandan keyin uni loyihaga qóşib yoki loyihadan çiqarib bólmaydi.
-- Loyiha heç kimga óz işlariga kiriş huquqini bermaydi. Işni kim kóra olişi uning maxfiylik darajasiga va unga kim qóşilganiga boǵliq. Loyihadagi çeklangan iş óşa işga qóşilmagan odamlardan yaşirin qoladi. Agar loyihada siz kóra olmaydigan oçiq iş bólsa, arxivlaş davom etadi va bu haqda sizga aytilmaydi.
+- Loyiha heç kimga óz işlariga kiriş huquqini bermaydi. Işni kim kóra olişi uning maxfiylik darajasiga va unga kim qóşilganiga boǵliq. Loyiha mijoz uçun bólsa, óşa mijozni kóra olmaydigan odam işni ham kóra olmaydi. Loyihadagi çeklangan iş óşa işga qóşilmagan odamlardan yaşirin qoladi. Agar loyihada siz kóra olmaydigan oçiq iş bólsa, arxivlaş davom etadi va bu haqda sizga aytilmaydi.
 
 ## Rad etganda
 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Nom bóş yoki juda uzun, yoxud şaklda bu taşkilotda yóq mijoz yoki loyiha kórsatilgan | Nomni tekşiring va sahifani qayta yuklang |
+| Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Nom bóş yoki juda uzun, yoxud yangi iş şaklida bu taşkilotda yóq loyiha kórsatilgan | Nomni tekşiring va sahifani qayta yuklang |
 | Some of this client’s work is still open, so it was not archived. (Bu mijozning ayrim işlari hali oçiq, şuning uçun u arxivlanmadi.) | Siz sahifani oçganingizdan keyin kimdir iş qóşdi yoki qayta oçdi | U yerda kórsatilgan işlarni tugating yoki tóxtating |
 | That project is archived, so nothing was changed. (Bu loyiha arxivlangan, şuning uçun heç narsa ózgarmadi.) | Loyiha yoki uning mijozi arxivga olingan | Uni qaytaring yoki boşqasini tanlang |
 | Someone else changed this first. (Buni sizdan oldin boşqa odam ózgartirdi.) | Siz sahifani oçganingizdan keyin u yoki ta’sir qilinadigan odamlar ózgardi | Sahifani qayta óqing, keyin qaror qiling |
@@ -68,4 +68,4 @@ Uni qayta topiş uçun **Mijozlar va loyihalar** sahifasida **See archived** (ar
 
 ## Boşqa taşkilot nimani kóradi
 
-Heç narsani. Har bir taşkilotning óz mijozlari va loyihalari bor va ikki taşkilotda bir xil nomli mijoz bólişi mumkin, lekin ular bir-birinikini kórmaydi. Boşqa taşkilotning mijozi yoki loyihasini kórsatgan şaklga yozişda xato qilingandagi javobning ózi qaytadi.
+Heç narsani. Har bir taşkilotning óz mijozlari va loyihalari bor va ikki taşkilotda bir xil nomli mijoz bólişi mumkin, lekin ular bir-birinikini kórmaydi. Boşqa taşkilotning mijozi yoki loyihasini kórsatgan şaklga mavjud bólmagan mijoz yoki loyiha uçun beriladigan javobning ózi qaytadi.

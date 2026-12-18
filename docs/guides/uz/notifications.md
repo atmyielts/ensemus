@@ -26,7 +26,7 @@ Qator nima haqida bólsa, óşani oçiş uçun qatorni tanlang. Şunda u oçilga
 | Work you own was stopped (Siz egasi bólgan iş tóxtatildi) | Sababini uning **History** (tarix) bólimida óqing |
 | Work you own did not finish (Siz egasi bólgan iş tugamadi) | U **Failed** (bajarilmadi) holatida. [Dalillar va işni yakunlaş](evidence-and-completion.md) sahifasiga qarang |
 | You were put on some work (Siz biror işga biriktirildingiz) | Siz işga qóşildingiz yoki u sizga topşirildi |
-| Another owner chose a new owner for restricted work whose owner was disabled (Egasi óçirib qóyilgan çeklangan iş uçun boşqa taşkilot egasi yangi ega tanladi) | Taşkilot egalari uçun. U heç qanday işni oçmaydi. [Odamlar va jamoalar](people-and-teams.md) sahifasiga qarang |
+| Another owner chose a new owner for restricted work whose owner was disabled (Egasi óçirib qóyilgan çeklangan iş uçun taşkilotning boşqa egasi yangi ega tanladi) | Taşkilot egalari uçun. U heç qanday işni oçmaydi. [Odamlar va jamoalar](people-and-teams.md) sahifasiga qarang |
 | Someone is asking to join, and needs confirming (Kimdir qóşilişni sórayapti va uni tasdiqlaş kerak) | [Odamlarni taklif qiliş](members-and-invitations.md) sahifasiga qarang |
 
 Ózingiz qilgan işlar haqida sizga xabar berilmaydi.
@@ -49,7 +49,7 @@ Sahifa eng kópi bilan 50 qatorni kórsatadi. Agar oçilmaganlari bundan kóp b�
 
 - **Xabarlar** sahifasidagi qatorlarni bittalab oçasiz.
 - Unda qatorni óçiriş imkoni yóq.
-- Qatorning óz mazmuni bólmaydi. U işga yoki tasdiqqa yónaltiradi va uni hali ham kóra olişingizni óşa sahifa hal qiladi.
+- Qatorning óz mazmuni bólmaydi. U tegişli sahifaga, masalan, ózi haqida bólgan iş, tasdiq yoki mijoz sahifasiga olib boradi va uni hali ham kóra olişingizni óşa sahifa hal qiladi.
 - Xabarlar bitta taşkilotga tegişli. Boşqasining xabarlarini kóriş uçun taşkilotni almaştiring.
 
 ## Rad etganda

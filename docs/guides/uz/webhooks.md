@@ -6,7 +6,7 @@ title: Webhooklar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Bu yerda webhook deganda óz tizimlaringizdan biri Ensemus’ga yuboradigan imzolangan sórov tuşuniladi. Ensemus uni qayta çaqiruv (callback) deb ataydi. U bir tomonlama işlaydi: Ensemus sizning tizimlaringizga murojaat qilmaydi.
+Bu yerda webhook deganda óz tizimlaringizdan biri Ensemus’ga yuboradigan imzolangan sórov tuşuniladi. Ensemus uni qayta çaqiruv (callback) deb ataydi. U bir tomonlama işlaydi: tizimingiz Ensemus’ga murojaat qiladi, Ensemus esa u orqali tizimingizga qaytib murojaat qilmaydi.
 
 **Qayta çaqiruv faqat sóray oladi.** U taklif qilgan xat baribir odam tasdiqlaşini kutadi va qayta çaqiruv kelgani uçungina heç narsa yuborilmaydi.
 
@@ -60,7 +60,7 @@ Xat taklif qiliş uçun:
 }
 ```
 
-`email` içida `cc`, `bcc` va `reply_to` ham bólişi mumkin. Uning çegaralari [Ensemus’dan elektron xat yuboriş](sending-email.md) sahifasidagilar bilan bir xil. Iş ham, ulaniş ham sizning taşkilotingizga tegişli bólişi, ulaniş esa faol elektron poçta ulanişi bólişi kerak. Işning identifikatori uning sahifasi manzilida turadi. Ulanişning identifikatori [Oçiq API](public-api.md) orqali olinadigan ulanişlar róyxatidan topiladi, çunki uni heç bir sahifa kórsatmaydi.
+`email` içida `cc`, `bcc` va `reply_to` ham bólişi mumkin. Uning çegaralari [Ensemus’dan elektron xat yuboriş](sending-email.md) sahifasidagilar bilan bir xil. Iş ham, ulaniş ham sizning taşkilotingizga tegişli bólişi, ulaniş esa faol elektron poçta ulanişi bólişi kerak. Işning identifikatori uning sahifasi manzilida turadi. Ulanişning identifikatori [Oçiq API](public-api.md) orqali olinadigan ulanişlar róyxatidan topiladi, çunki **Connections** sahifasi uni kórsatmaydi.
 
 Xat **Taşqi amallar** sahifasida **Waiting for approval** (tasdiq kutilmoqda) holatida paydo bóladi va uni tasdiqlaş işning mas’ul egasidan sóraladi. Yuboruvçi manzili ulanişdan olinadi va sórov tanasidagi heç narsa uni belgilay olmaydi.
 
@@ -70,7 +70,7 @@ Sinxronlaşni sóraş uçun:
 { "type": "connector.sync_requested" }
 ```
 
-Hozirgi ulanişlar heç qayerdan ma’lumot óqimaydi, şuning uçun bu siz kóradigan natija bermaydi.
+Bu turdagi ulanişda óqiladigan narsa yóq, şuning uçun bu siz kóradigan natija bermaydi.
 
 ## Qanday javob olasiz
 
@@ -131,10 +131,10 @@ Sahifada alohida bir manzilni yopadigan yoki maxfiy kalitni almaştiradigan imko
 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| **Make a callback address** tugmasi yóq | Konnektorlar óçirilgan, ulaniş faol emas yoki bu elektron poçta ulanişi | Ulanişning turi va holatini tekşiring |
+| **Make a callback address** tugmasi yóq | Konnektorlar óçirilgan, ulaniş faol emas yoki uning turi qayta çaqiruvlarni qabul qilmaydi, masalan elektron poçta ulanişi | Ulanişning turi va holatini tekşiring |
 | "You do not have permission to do that." (Buni qilişga ruxsatingiz yóq.) | Manzilni faqat taşkilot egalari va administratorlari yarata oladi | Ulardan biriga murojaat qiling |
-| "This connection is not active." (Bu ulaniş faol emas.) | U bekor qilingan | Yangisini qóşing |
-| "This connector is not available on this deployment." (Bu konnektor bu órnatmada mavjud emas.) | Konnektorlar óçirilgan | Operatoringizga murojaat qiling |
+| "This connection is not working right now. Reconnect it, then try again." (Bu ulaniş hozir işlamayapti. Uni qayta ulang, keyin yana urinib kóring.) | U bekor qilingan | Yangisini qóşing |
+| "That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on." (Bu xizmatni bu yerda ulab bólmaydi. Uni yoqişni siz uçun Ensemus’ni yurituvçi odamdan sórang.) | Konnektorlar óçirilgan | Operatoringizga murojaat qiling |
 
 ## Boşqalar nimani kóradi
 
