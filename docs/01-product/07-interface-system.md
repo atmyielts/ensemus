@@ -23,7 +23,7 @@ The shared implementation lives in `apps/web/src/app/design-system.css`, `global
 | Element | Shared rule |
 |---|---|
 | Color | Semantic CSS tokens for background, surface, foreground, muted text, borders, accent and statuses. No feature-local palettes. |
-| Typography | Three restrained, self-hosted roles: IBM Plex Sans for reading and controls, Space Grotesk for headings, IBM Plex Mono for code and technical metadata. Use the shared type scale and heading hierarchy. Bundled Latin fonts have system fallbacks for other scripts; no remote font dependency in Sovereign. |
+| Typography | Three restrained, self-hosted roles: IBM Plex Sans for reading and controls, Space Grotesk for headings, IBM Plex Mono for code and technical metadata. Use the shared type scale and heading hierarchy. Bundled fonts cover Latin, extended Latin and Cyrillic (Space Grotesk has no Cyrillic, so those headings use IBM Plex Sans), with system fallbacks for other scripts; no remote font dependency in Sovereign. |
 | Spacing | A shared scale for gaps, padding, rows, fields and page sections. Content density can vary by documented component size. |
 | Buttons and links | Shared primary, secondary, quiet and destructive variants. Links navigate; buttons act. One clearly dominant action in each decision region. |
 | Forms | Visible labels, consistent field height and spacing, associated helper/error text, required/optional wording, preserved safe input and explicit pending behavior. |
