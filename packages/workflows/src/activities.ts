@@ -26,6 +26,7 @@ import {
   type ObjectStore,
 } from '@ensemus/application';
 import { closeStrandedRunInTx } from '@ensemus/application/ai-runs';
+import { fireDueWorkSchedules } from '@ensemus/application/work-schedule-due';
 import { produceCompletionChecklist } from '@ensemus/application/knowledge/checklist-template';
 import { approvals, withTenantTx, type AppDatabase } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
@@ -289,6 +290,7 @@ export function createActivities(deps: {
           reissueStaleRunRequests(database, ctx, new Date(now.getTime() - UNCLAIMED_REQUEST_MS)),
         0,
       );
+      await attempt(() => fireDueWorkSchedules(database, ctx, now), 0);
       const reminders = await attempt(() => sendDueReminders(database, ctx, now), 0);
       // Last, because a store that hangs is the slowest way any of this can fail.
       const blobs = await attempt(() => purgeDueBlobs(database, store, ctx, now), {

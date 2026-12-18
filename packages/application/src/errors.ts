@@ -17,6 +17,7 @@ export type ErrorCode =
   | 'INVALID_INPUT'
   | 'FILE_TOO_LARGE'
   | 'MENTION_NO_ACCESS'
+  | 'TOO_MANY_SCHEDULES'
   | 'APPROVAL_NOT_PENDING'
   | 'APPROVAL_EXPIRED'
   | 'APPROVAL_WRONG_APPROVER'
@@ -195,6 +196,8 @@ const MESSAGES: Record<ErrorCode, string> = {
   INVALID_STATE: 'That cannot be done in the current state.',
   INVALID_INPUT: 'Please check the details and try again.',
   FILE_TOO_LARGE: 'That file is larger than 25 MB, so it was not added. Attach a smaller one.',
+  TOO_MANY_SCHEDULES:
+    'You have as much repeating work as one person can have. End some you no longer need.',
   MENTION_NO_ACCESS:
     'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.',
   APPROVAL_NOT_PENDING: 'This approval has already been decided.',
@@ -431,6 +434,7 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   INVALID_INPUT: 400,
   FILE_TOO_LARGE: 413,
   MENTION_NO_ACCESS: 400,
+  TOO_MANY_SCHEDULES: 409,
   APPROVAL_NOT_PENDING: 409,
   APPROVAL_EXPIRED: 409,
   APPROVAL_WRONG_APPROVER: 403,

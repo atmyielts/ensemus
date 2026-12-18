@@ -1527,6 +1527,13 @@
       "when": 1794201807690,
       "tag": "0845_account_mail_limit_by_kind",
       "breakpoints": true
+    },
+    {
+      "idx": 218,
+      "version": "7",
+      "when": 1794201807750,
+      "tag": "0860_work_schedules",
+      "breakpoints": true
     }
   ]
 }

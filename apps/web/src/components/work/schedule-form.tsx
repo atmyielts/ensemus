@@ -1,0 +1,281 @@
+'use client';
+import Link from 'next/link';
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Textarea } from '@/components/ui/textarea';
+import { zoneLabel } from '@/lib/local-moment';
+import { WEEKDAY_NAMES, type ScheduleFormState } from '@/lib/schedule-words';
+import { createScheduleFormAction } from '@/server/work-schedule-actions';
+import { WHO_CAN_SEE } from '../new-work-form';
+import { SubmitButton } from '../submit-button';
+import { ErrorNotice } from '../ui';
+
+const INITIAL: ScheduleFormState = {};
+const UNITS: Record<string, string> = { daily: 'days', weekly: 'weeks', monthly: 'months' };
+const subscribe = () => () => {};
+const readersZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+const unknownZone = () => '';
+const inBrowser = () => true;
+const onServer = () => false;
+
+/**
+ * New repeating work. Without JavaScript every box shows, each saying when it counts. With it, only the
+ * ones for the chosen pattern do. A refused save comes back with everything typed.
+ */
+export function ScheduleForm({
+  organizationId,
+  projects,
+  zones,
+  today,
+  requestKey,
+}: {
+  organizationId: string;
+  projects: Array<{ id: string; name: string; clientName: string | null }>;
+  /** From the server, so the page and the browser list the same zones. */
+  zones: readonly string[];
+  today: string;
+  /** One rendered form makes one schedule, however many times it is sent. */
+  requestKey: string;
+}) {
+  const [state, action] = useActionState(createScheduleFormAction, INITIAL);
+  const form = useRef<HTMLFormElement>(null);
+  const notice = useRef<HTMLDivElement>(null);
+  const detected = useSyncExternalStore(subscribe, readersZone, unknownZone);
+  const scripted = useSyncExternalStore(subscribe, inBrowser, onServer);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const values = state.values;
+  const frequency = chosen ?? (values?.frequency || 'weekly');
+  const shows = (pattern: string) => !scripted || frequency === pattern;
+  const zone = values?.timeZone || detected;
+  // The button is at the bottom and the problem is usually at the top, so go to where it is.
+  useEffect(() => {
+    if (!state.code) return;
+    const field = state.field === 'title' ? form.current?.elements.namedItem('title') : null;
+    if (field instanceof HTMLElement) field.focus();
+    else notice.current?.scrollIntoView();
+  }, [state]);
+
+  return (
+    <>
+      <div className="form-width" ref={notice}>
+        <ErrorNotice code={state.code} />
+      </div>
+      <form key={state.revision ?? 0} ref={form} className="card fields" action={action}>
+        <input type="hidden" name="organizationId" value={organizationId} />
+        <input type="hidden" name="requestKey" value={requestKey} />
+        <Label>
+          What should be true each time?
+          <small>Every piece of work it creates gets this title.</small>
+          {state.field === 'title' && (
+            <small className="field-error" id="title-error">
+              Write what should be true when this is done. It cannot be only spaces.
+            </small>
+          )}
+          <Input
+            name="title"
+            required
+            maxLength={300}
+            autoComplete="off"
+            defaultValue={values?.title ?? ''}
+            aria-invalid={state.field === 'title'}
+            aria-describedby={state.field === 'title' ? 'title-error' : undefined}
+          />
+        </Label>
+        <Label>
+          Details
+          <small>Optional. Anything someone needs to know to do this well.</small>
+          <Textarea name="objective" maxLength={10000} defaultValue={values?.objective ?? ''} />
+        </Label>
+        {projects.length > 0 && (
+          <Label>
+            Project
+            <small>Optional.</small>
+            <NativeSelect name="projectId" defaultValue={values?.projectId ?? ''}>
+              <option value="">No project</option>
+              {projects.map((project) => (
+                <option key={project.id} value={project.id}>
+                  {project.clientName ? `${project.name} (${project.clientName})` : project.name}
+                </option>
+              ))}
+            </NativeSelect>
+          </Label>
+        )}
+        <div className="form-section">
+          <h2 id="repeats-heading">When it repeats</h2>
+          <fieldset className="group fields" aria-labelledby="repeats-heading">
+            <Label>
+              Pattern
+              <NativeSelect
+                name="frequency"
+                defaultValue={frequency}
+                onChange={(event) => setChosen(event.target.value)}
+              >
+                <option value="daily">By day</option>
+                <option value="weekly">By week</option>
+                <option value="monthly">By month</option>
+              </NativeSelect>
+            </Label>
+            <Label>
+              How often
+              <small>
+                1 means every one, and 2 means every second one
+                {scripted ? `, counted in ${UNITS[frequency] ?? 'weeks'}` : ''}.
+              </small>
+              <Input
+                name="every"
+                type="number"
+                inputMode="numeric"
+                required
+                min={1}
+                max={!scripted || frequency === 'daily' ? 30 : 12}
+                defaultValue={values?.every || '1'}
+              />
+            </Label>
+            {shows('weekly') && (
+              <fieldset
+                className="group"
+                aria-describedby={state.field === 'weekdays' ? 'weekdays-error' : undefined}
+              >
+                <legend>On these days{scripted ? '' : ', when it repeats by week'}</legend>
+                {state.field === 'weekdays' && (
+                  <small className="field-error" id="weekdays-error">
+                    Choose at least one day.
+                  </small>
+                )}
+                {WEEKDAY_NAMES.map((name, index) => (
+                  <Label key={name} className="check">
+                    <input
+                      type="checkbox"
+                      name="weekdays"
+                      value={index + 1}
+                      defaultChecked={
+                        values ? values.weekdays.includes(`${index + 1}`) : index === 0
+                      }
+                    />
+                    {name}
+                  </Label>
+                ))}
+              </fieldset>
+            )}
+            {shows('monthly') && (
+              <Label>
+                Day of the month{scripted ? '' : ', when it repeats by month'}
+                <small>A shorter month uses its last day.</small>
+                <Input
+                  name="monthDay"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={31}
+                  required
+                  defaultValue={values?.monthDay || '1'}
+                />
+              </Label>
+            )}
+            <Label>
+              Time
+              <small>The work appears within about 15 minutes of this.</small>
+              <Input name="at" type="time" required defaultValue={values?.at || '09:00'} />
+            </Label>
+            <Label>
+              Time zone
+              <small>The place whose clock shows that time.</small>
+              {/* Once the browser knows the zone, the list starts again from it. */}
+              <NativeSelect key={zone} name="timeZone" required defaultValue={zone}>
+                <option value="" disabled>
+                  Choose a time zone
+                </option>
+                {[...(zone && !zones.includes(zone) ? [zone] : []), ...zones].map((one) => (
+                  <option key={one} value={one}>
+                    {zoneLabel(one)}
+                  </option>
+                ))}
+              </NativeSelect>
+            </Label>
+            <Label>
+              Starts on
+              <small>It never falls before this date.</small>
+              <Input
+                name="startsOn"
+                type="date"
+                required
+                defaultValue={values?.startsOn || today}
+              />
+            </Label>
+            <Label>
+              Days until it is due
+              <small>Optional. 0 is the day it appears.</small>
+              <Input
+                name="dueInDays"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={365}
+                defaultValue={values?.dueInDays ?? ''}
+              />
+            </Label>
+          </fieldset>
+        </div>
+        <div className="form-section">
+          <h2 id="who-can-see-heading">Who can see it</h2>
+          <fieldset className="group" aria-labelledby="who-can-see-heading">
+            <div className="choice-list">
+              {WHO_CAN_SEE.map((option) => (
+                <Label key={option.value} className="choice">
+                  <input
+                    type="radio"
+                    name="classification"
+                    value={option.value}
+                    required
+                    defaultChecked={(values?.classification || 'internal') === option.value}
+                  />
+                  <strong>{option.label}</strong>
+                  <small>{option.who}</small>
+                </Label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+        <div className="form-section">
+          <h2 id="done-when-heading">Done when</h2>
+          <fieldset
+            className="group"
+            aria-labelledby="done-when-heading"
+            aria-describedby="done-when-help"
+          >
+            <small id="done-when-help">
+              It cannot be marked done until what you tick is true. Tick nothing, and you confirm it
+              yourself.
+            </small>
+            <Label className="check">
+              <input
+                type="checkbox"
+                name="criteria"
+                value="artifact_exists"
+                defaultChecked={values?.criteria.includes('artifact_exists') ?? false}
+              />
+              Someone attaches a file
+            </Label>
+            <Label className="check">
+              <input
+                type="checkbox"
+                name="criteria"
+                value="reviewer_approved"
+                defaultChecked={values?.criteria.includes('reviewer_approved') ?? false}
+              />
+              A reviewer approves
+            </Label>
+          </fieldset>
+        </div>
+        <div className="row">
+          <SubmitButton>Save repeating work</SubmitButton>
+          <Link className="button secondary" href={`/o/${organizationId}/work/repeating`}>
+            Cancel
+          </Link>
+        </div>
+      </form>
+    </>
+  );
+}

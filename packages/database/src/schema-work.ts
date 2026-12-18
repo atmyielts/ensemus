@@ -526,3 +526,100 @@ export const idempotencyKeys = platformSchema.table(
   },
   (t) => [primaryKey({ columns: [t.organizationId, t.membershipId, t.key] })],
 );
+
+/**
+ * Work that repeats (0860, ADR-040). It belongs to one person and acts only as them. Everything it will make
+ * is fixed when it is saved: only its state and its next date ever change.
+ */
+export const workSchedules = workSchema.table(
+  'work_schedules',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    createdByMembershipId: uuid().notNull(),
+    title: text().notNull(),
+    objective: text(),
+    projectId: uuid(),
+    classification: text().notNull(),
+    completionCriteria: jsonb().notNull().default([]),
+    /** Whole days from the occurrence to the work's due date. Empty for work with no due date. */
+    dueInDays: integer(),
+    rule: jsonb().notNull(),
+    nextDueAt: timestamp({ withTimezone: true }).notNull(),
+    status: text().notNull().default('active'),
+    /** Why the platform paused it. Empty when a person did. */
+    stopCode: text(),
+    version: bigint({ mode: 'number' }).notNull().default(1),
+    createdAt: createdAt(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'work_schedules_person_fk',
+      columns: [t.organizationId, t.createdByMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    foreignKey({
+      name: 'work_schedules_project_fk',
+      columns: [t.organizationId, t.projectId],
+      foreignColumns: [projects.organizationId, projects.id],
+    }),
+    index('work_schedules_due_idx')
+      .on(t.organizationId, t.nextDueAt, t.id)
+      .where(sql`${t.status} = 'active'`),
+    index('work_schedules_person_idx').on(
+      t.organizationId,
+      t.createdByMembershipId,
+      t.createdAt,
+      t.id,
+    ),
+    check('work_schedules_title_check', sql`char_length(${t.title}) between 1 and 300`),
+    check('work_schedules_objective_check', sql`char_length(${t.objective}) <= 10000`),
+    classificationCheck('work_schedules_classification_check', t.classification),
+    check('work_schedules_status_check', sql`${t.status} in ('active','paused','ended')`),
+    check(
+      'work_schedules_stop_code_check',
+      sql`${t.stopCode} is null or (${t.status} = 'paused' and ${t.stopCode} ~ '^[A-Z_]{1,64}$')`,
+    ),
+    check('work_schedules_due_in_days_check', sql`${t.dueInDays} between 0 and 365`),
+    check('work_schedules_version_check', sql`${t.version} > 0`),
+  ],
+);
+
+/** What each due moment came to. The key is the moment itself, so one can never be used twice. */
+export const workScheduleOccurrences = workSchema.table(
+  'work_schedule_occurrences',
+  {
+    organizationId: tenantId(),
+    scheduleId: uuid().notNull(),
+    dueAt: timestamp({ withTimezone: true }).notNull(),
+    outcome: text().notNull(),
+    workUnitId: uuid(),
+    stopCode: text(),
+    /** Earlier moments that passed while nothing could run. They are counted and never made up. */
+    missed: integer().notNull().default(0),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'work_schedule_occurrences_pk',
+      columns: [t.organizationId, t.scheduleId, t.dueAt],
+    }),
+    foreignKey({
+      name: 'work_schedule_occurrences_schedule_fk',
+      columns: [t.organizationId, t.scheduleId],
+      foreignColumns: [workSchedules.organizationId, workSchedules.id],
+    }),
+    foreignKey({
+      name: 'work_schedule_occurrences_work_fk',
+      columns: [t.organizationId, t.workUnitId],
+      foreignColumns: [workUnits.organizationId, workUnits.id],
+    }),
+    check(
+      'work_schedule_occurrences_outcome_check',
+      sql`(${t.outcome} = 'created' and ${t.workUnitId} is not null and ${t.stopCode} is null) or (${t.outcome} = 'skipped' and ${t.workUnitId} is null and ${t.stopCode} is not null)`,
+    ),
+    check('work_schedule_occurrences_missed_check', sql`${t.missed} >= 0`),
+  ],
+);

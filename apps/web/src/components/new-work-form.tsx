@@ -12,7 +12,7 @@ import { SubmitButton } from './submit-button';
 import { ErrorNotice } from './ui';
 
 // Each sentence states what the permission rules in @ensemus/domain/policy actually do.
-const WHO_CAN_SEE = [
+export const WHO_CAN_SEE = [
   {
     value: 'public',
     label: 'Public',

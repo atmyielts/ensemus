@@ -392,6 +392,9 @@ export const PORTABILITY_INVENTORY = [
   inventory('work.work_comments', 'history', 'quarantined'),
   // 0821. When one person last opened Home. It means nothing anywhere else, and is never exported.
   inventory('experience.home_visits', 'policy', 'private_excluded'),
+  // 0860. A copy that began making work in another system would surprise people, so none leaves.
+  inventory('work.work_schedules', 'work', 'operational_excluded'),
+  inventory('work.work_schedule_occurrences', 'work', 'operational_excluded'),
 ] as const;
 
 /**
@@ -401,6 +404,8 @@ export const PORTABILITY_INVENTORY = [
 export const INVENTORY_LATER_TABLES: ReadonlySet<string> = new Set([
   'work.work_comments',
   'experience.home_visits',
+  'work.work_schedules',
+  'work.work_schedule_occurrences',
 ]);
 
 // Federation trust, copies and transfer receipts belong to their source deployment. The original

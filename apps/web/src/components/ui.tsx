@@ -77,6 +77,7 @@ const STATUS: Record<string, { label: string; tone: string }> = {
   probing: { label: 'Checking the connection', tone: 'active' },
   disabled: { label: 'Disabled', tone: '' },
   retired: { label: 'Retired', tone: '' },
+  ended: { label: 'Ended', tone: '' },
   revoked: { label: 'Revoked', tone: '' },
 };
 

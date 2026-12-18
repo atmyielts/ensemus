@@ -19,6 +19,7 @@
       "slice": "docs-user-work",
       "pages": [
         "user/work-units.md",
+        "user/repeating-work.md",
         "user/dependencies.md",
         "user/evidence-and-completion.md",
         "user/approvals.md",

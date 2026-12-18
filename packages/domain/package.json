@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./recurrence": "./src/recurrence.ts",
     "./work-comment": "./src/work-comment.ts",
     "./work-unit": "./src/work-unit.ts",
     "./approval": "./src/approval.ts",

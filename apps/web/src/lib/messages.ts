@@ -100,6 +100,10 @@ const MESSAGE_FOR = new Map<string, string>([
   ['NOT_FOUND', 'We could not find that. It may have been removed, or it is not shared with you.'],
   ['FORBIDDEN', 'You do not have permission to do that.'],
   [
+    'TOO_MANY_SCHEDULES',
+    'You have as much repeating work as one person can have. End some you no longer need.',
+  ],
+  [
     'MENTION_NO_ACCESS',
     'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.',
   ],

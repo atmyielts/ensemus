@@ -252,7 +252,7 @@ export async function assertActiveMember(tx: Tx, membershipId: string) {
  * can be put away as empty while work is being added (project-pages.ts). Answers whether this person can see
  * the project at all, and never says more than that.
  */
-async function assertProjectTakesWork(tx: Tx, projectId: string): Promise<boolean> {
+export async function assertProjectTakesWork(tx: Tx, projectId: string): Promise<boolean> {
   const [project] = await tx
     .select({ archivedAt: projects.archivedAt, clientId: projects.clientId })
     .from(projects)
@@ -289,6 +289,32 @@ export async function createWorkUnitInTx(
   raw: z.input<typeof createWorkInput>,
   hierarchy: { parentId: string } | undefined = undefined,
 ) {
+  const id = await insertWorkUnitInTx(tx, context, raw, hierarchy, 'user');
+  // The AFTER INSERT scope mirror and the contributor assignment now exist. Reading in this
+  // subsequent statement applies the actual Work ACL, including creating Work for another owner.
+  return loadReadable(tx, context, id);
+}
+
+/**
+ * Work a schedule makes for the person it belongs to (ADR-040). It answers with the ID alone: the worker has
+ * no need to read the work back, so the rule on who may read work gives it no way to.
+ */
+export function createScheduledWorkInTx(
+  tx: Tx,
+  context: TenantContext,
+  raw: z.input<typeof createWorkInput>,
+): Promise<string> {
+  if (context.actorType !== 'delegated') throw new AppError('FORBIDDEN');
+  return insertWorkUnitInTx(tx, context, raw, undefined, actorOf(context).actorType);
+}
+
+async function insertWorkUnitInTx(
+  tx: Tx,
+  context: TenantContext,
+  raw: z.input<typeof createWorkInput>,
+  hierarchy: { parentId: string } | undefined,
+  auditActor: 'user' | 'service' | 'agent',
+): Promise<string> {
   if (!can(context.role, 'work.create')) throw new AppError('FORBIDDEN');
   const parsed = createWorkInput.safeParse(raw);
   if (!parsed.success) throw new AppError('INVALID_INPUT');
@@ -333,7 +359,7 @@ export async function createWorkUnitInTx(
       executionPlan: input.executionPlan ?? null,
     })
     .onConflictDoNothing();
-  if (inserted.rowCount === 0) return loadReadable(tx, context, id);
+  if (inserted.rowCount === 0) return id;
   if (inserted.rowCount !== 1) throw new AppError('INVALID_STATE');
   await tx.insert(workAssignments).values({
     organizationId: context.organizationId,
@@ -352,15 +378,13 @@ export async function createWorkUnitInTx(
   });
   await appendAudit(tx, {
     organizationId: context.organizationId,
-    actorType: 'user',
+    actorType: auditActor,
     actorId: context.membershipId,
     action: 'work.created',
     targetRef: `work_unit:${id}`,
     decision: 'allow',
   });
-  // The AFTER INSERT scope mirror and the contributor assignment now exist. Reading in this
-  // subsequent statement applies the actual Work ACL, including creating Work for another owner.
-  return loadReadable(tx, context, id);
+  return id;
 }
 
 export function getWorkUnit(database: AppDatabase, context: TenantContext, id: string) {
