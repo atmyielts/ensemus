@@ -6,7 +6,7 @@ title: Bilimlar va manbali javoblar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Menyudagi **Bilimlar** bólimi kompaniyangizning hujjatlar kutubxonasidir. Unga hujjat qóşişingiz, uni kim óqişini tanlaşingiz va ózingiz izlayotgan sózlar uçragan aniq parçani topişingiz mumkin. **Ask a question** (savol beriş) ham şu yerda, lekin u hozirça javob bera olmaydi. Buning sababi quyida, şu haqdagi bólimda aytilgan.
+Menyudagi **Bilimlar** bólimi kompaniyangizning hujjatlar kutubxonasidir. Unga hujjat qóşişingiz, uni kim óqişini tanlaşingiz va ózingiz izlayotgan sózlar uçragan aniq parçani topişingiz mumkin. Ega yoki administrator buning uçun AI modeliga ruxsat bergan bólsa, savol berib, şu hujjatlar asosida yozilgan javobni ham olişingiz mumkin.
 
 ## Hujjat qóşiş
 
@@ -58,13 +58,24 @@ Işlar, odamlar va mijozlar orasidan ham qidiriş uçun [Kompaniyangiz bóylab q
 
 ## Savol beriş
 
-Sahifa **Your question** (savolingiz) va **How private is your question?** (Savolingiz qançalik maxfiy?) maydonlarini qabul qiladi va savolni **My answers** (mening javoblarim) ostida saqlaydi. **Bu sahifada berilgan savolga hozirça javob berilmaydi.** Sahifada AI modeliga kerak bóladigan ruxsatni tanlaş imkoni yóq, şuning uçun savol biror modelga yetib bormasdan rad etiladi. Kompaniyangiz ruxsatni qayd etgan bólsa ham şunday bóladi. Siz **Could not answer** (javob berib bólmadi) yozuvini va şu xabarni kórasiz:
+Savol beriş uçun ega yoki administrator javoblar uçun ruxsat bergan AI modeli kerak. [Model provayderlari va yónaltiriş](model-providers.md) sahifasiga qarang. Bunday model bólmasa, sahifada **No AI model is approved to answer questions right now** (Hozir savollarga javob beriş uçun heç bir AI modeliga ruxsat berilmagan) deb yoziladi. **Find a passage** (parça topiş) baribir işlaydi.
 
-**This question could not be answered with your current access and the AI models your company allows at its level of privacy.** (Hozirgi kiriş huquqingiz va kompaniyangiz şu maxfiylik darajasida ruxsat bergan AI modellari bilan bu savolga javob berib bólmadi.)
+1. **Ask a question** (savol beriş) sahifasini oçing va **Your question** (savolingiz) maydoniga savolni yozing.
+2. **How private is your question?** (Savolingiz qançalik maxfiy?) ostida undagi eng maxfiy tafsilotning darajasini tanlang. Boşida **Restricted** tanlangan bóladi. Sahifada ruxsat berilgan modeli bor eng maxfiy daraja aytilgan bólsa, undan yuqori darajadagi savol saqlanmaydi va yuborilmaydi.
+3. Kompaniyangiz bir neçta modelga ruxsat bergan bólsa, **Which AI model should answer?** (Qaysi AI modeli javob bersin?) ostida bittasini tanlang. Model bitta bólsa, heç narsa tanlanmaydi.
+4. **Ask question** (savol beriş) tugmasini bosing. Javob oçilgan sahifada paydo bóladi va **My answers** (mening javoblarim) ostida saqlanadi.
 
-Savol óz vaqtida qayta işlanmasa, buning órniga **Failed** (bajarilmadi) yozuvini kórasiz. Qayta sóraş yordam bermaydi. Uning órniga **Find a passage** sahifasidan foydalaning.
+Javob siz óqiy oladigan hujjatlar asosida yoziladi. Savolingiz va topilgan parçalar ruxsat berilgan modelga yuboriladi. **Where this answer comes from** (bu javob qayerdan olingan) ostida javobda foydalanilgan parçalarni kórasiz. Javobga tayanişdan oldin ularni óqing, çunki model xato qilişi mumkin.
 
-Savollaringizni faqat ózingiz kóra olasiz. Agar bir kun siz uçun javob tayyorlansa, uning sahifasida **Where this answer comes from** (bu javob qayerdan olingan) ostida foydalanilgan parçalar ham kórsatiladi. Javob foydalangan hujjatga kiriş huquqini yóqotsangiz, javob ham yóqoladi.
+Ensemus savolingizdagi asosiy sózlarning hammasi bitta parçada uçraydigan joylarni qidiradi. Hujjatdagi sózlar bilan yozilgan qisqa savol uzun savoldan kóproq narsa topadi.
+
+| Siz kórasiz | Bu nimani bildiradi |
+|---|---|
+| **No supporting passages** (tasdiqlovçi parçalar yóq) | Siz óqiy oladigan hujjatlarda bu sózlar bor parça yóq, şuning uçun javob yozilmadi. Kamroq yoki boşqa sózlar bilan sórang |
+| **Could not answer** (javob berib bólmadi) | Savol tóxtatildi va sahifada sababi aytiladi. Unda javoblar uçun ruxsat tilga olingan bólsa, ega yoki administratordan uni tekşirişni sórang |
+| **Failed** (bajarilmadi) | Model işni tugatmadi, çegaraga yetildi yoki biror parça ruxsat yól qóygandan kóra maxfiyroq edi. Qayta sóraşdan oldin ega yoki administratorga murojaat qiling |
+
+Savol va javoblaringizni faqat ózingiz kóra olasiz. Javobda foydalanilgan hujjatga kiriş huquqini yóqotsangiz, javob ham yóqoladi.
 
 ## Rad etganda
 
@@ -74,4 +85,6 @@ Savollaringizni faqat ózingiz kóra olasiz. Agar bir kun siz uçun javob tayyor
 | That kind of file cannot be added to company knowledge. (Bunday turdagi faylni kompaniya bilimlariga qóşib bólmaydi.) | Uni yuqorida sanalgan turlardan birida saqlang |
 | This source is too sensitive to share that widely. Choose fewer people. (Bu manba bunçalik keng ulaşiş uçun juda maxfiy. Kamroq odam tanlang.) | Nomi kórsatilgan odamlar bilan, daraja **Confidential** bólsa, jamoa bilan ham ulaşing |
 | Who can see this comes from where it is stored. Change it there. (Buni kim kóra olişi u saqlanadigan joyda belgilanadi. Uni óşa yerda ózgartiring.) | Uni ulangan xizmatda ózgartiring |
+| No AI model is approved to answer a question this private, so it was not saved or sent. If nothing in it is that private, choose a lower level. Otherwise, ask an owner or admin to approve a model for answers. (Bunçalik maxfiy savolga javob beriş uçun heç bir AI modeliga ruxsat berilmagan, şuning uçun u saqlanmadi va yuborilmadi. Unda bunçalik maxfiy narsa bólmasa, pastroq darajani tanlang. Aks holda ega yoki administratordan javoblar uçun modelga ruxsat berişni sórang.) | Aytilganini qiling. Savolingiz şaklda saqlanib turadi |
+| Choose an AI model that is approved for a question this private, then ask again. If you see no models to choose from, reload the page first. (Şunçalik maxfiy savol uçun ruxsat berilgan AI modelini tanlang va qayta sórang. Tanlaş uçun modellar kórinmasa, avval sahifani qayta yuklang.) | Boşqa modelni tanlang yoki savolingizga mos kelsa, pastroq darajani tanlang |
 | Someone else changed this first. Check the latest version and try again. (Buni sizdan oldin boşqa odam ózgartirdi. Eng sónggi versiyani tekşirib, qayta urinib kóring.) | Sahifani qayta yuklang va ózgarişingizni qaytadan kiriting |

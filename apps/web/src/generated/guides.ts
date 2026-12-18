@@ -56321,15 +56321,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " in the menu is your company's library of documents. You can add a document, choose who reads it, and find the exact passage that uses the words you are looking for. "
-          },
-          {
-            "t": "strong",
-            "v": "Ask a question"
-          },
-          {
-            "t": "text",
-            "v": " is there too, but it cannot give an answer yet. The section on it below says why."
+            "v": " in the menu is your company's library of documents. You can add a document, choose who reads it, and find the exact passage that uses the words you are looking for. You can also ask a question and get an answer written from those documents, once an owner or admin has approved an AI model for it."
           }
         ]
       },
@@ -56855,73 +56847,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The page takes "
+            "v": "Asking needs an AI model that an owner or admin has approved for answers. See "
           },
           {
-            "t": "strong",
-            "v": "Your question"
-          },
-          {
-            "t": "text",
-            "v": " and "
-          },
-          {
-            "t": "strong",
-            "v": "How private is your question?"
+            "t": "link",
+            "v": "Model providers and routing",
+            "href": "model-providers"
           },
           {
             "t": "text",
-            "v": ", and saves it under "
+            "v": ". If there is none, the page says "
           },
           {
             "t": "strong",
-            "v": "My answers"
+            "v": "No AI model is approved to answer questions right now"
           },
           {
             "t": "text",
-            "v": ". "
-          },
-          {
-            "t": "strong",
-            "v": "A question asked on this page is not answered today."
-          },
-          {
-            "t": "text",
-            "v": " The page has no way to choose the approval an AI model needs, so the question is refused before any model receives it. This happens even when your company has recorded an approval. You will see "
-          },
-          {
-            "t": "strong",
-            "v": "Could not answer"
-          },
-          {
-            "t": "text",
-            "v": ", with this message:"
-          }
-        ]
-      },
-      {
-        "b": "p",
-        "inline": [
-          {
-            "t": "strong",
-            "v": "This question could not be answered with your current access and the AI models your company allows at its level of privacy."
-          }
-        ]
-      },
-      {
-        "b": "p",
-        "inline": [
-          {
-            "t": "text",
-            "v": "If the question could not be handled in time, you see "
-          },
-          {
-            "t": "strong",
-            "v": "Failed"
-          },
-          {
-            "t": "text",
-            "v": " instead. Asking again does not help. Use "
+            "v": ". You can still use "
           },
           {
             "t": "strong",
@@ -56929,7 +56872,109 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " instead."
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Ask a question"
+            },
+            {
+              "t": "text",
+              "v": " and type "
+            },
+            {
+              "t": "strong",
+              "v": "Your question"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "How private is your question?"
+            },
+            {
+              "t": "text",
+              "v": ", choose the level of the most private detail in it. It starts on "
+            },
+            {
+              "t": "strong",
+              "v": "Restricted"
+            },
+            {
+              "t": "text",
+              "v": ". If the page names the most private level with an approved model, a question above that level is not saved or sent."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "If your company has approved more than one model, choose one under "
+            },
+            {
+              "t": "strong",
+              "v": "Which AI model should answer?"
+            },
+            {
+              "t": "text",
+              "v": ". With only one, there is nothing to choose."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Ask question"
+            },
+            {
+              "t": "text",
+              "v": ". The answer appears on the page that opens, and stays under "
+            },
+            {
+              "t": "strong",
+              "v": "My answers"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The answer is written from documents you can read. Your question and the passages it found go to the approved model. Under "
+          },
+          {
+            "t": "strong",
+            "v": "Where this answer comes from"
+          },
+          {
+            "t": "text",
+            "v": " you see the passages the answer used. Read them before you rely on it, because a model can be wrong."
           }
         ]
       },
@@ -56938,15 +56983,77 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Only you can see your questions. If an answer is ever made for you, its page also shows "
-          },
-          {
-            "t": "strong",
-            "v": "Where this answer comes from"
-          },
+            "v": "Ensemus looks for passages that hold the main words of your question, all in the same passage. A short question in the words of the document finds more than a long one."
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "What you see"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What it means"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "No supporting passages"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "No document you can read has a passage with those words, so no answer was written. Ask with fewer or different words"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Could not answer"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The question was stopped, and the page says why. If it names the approval for answers, ask an owner or admin to check it"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Failed"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The model did not finish, a limit was reached, or a passage was more private than the approval allows. Ask an owner or admin before you ask again"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
           {
             "t": "text",
-            "v": ", with the passages it used. It disappears if you lose access to a document it used."
+            "v": "Only you can see your questions and answers. An answer disappears if you lose access to a document it used."
           }
         ]
       },
@@ -57041,6 +57148,34 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
+                "v": "No AI model is approved to answer a question this private, so it was not saved or sent. If nothing in it is that private, choose a lower level. Otherwise, ask an owner or admin to approve a model for answers."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Do what it says. Your question is still in the form"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Choose an AI model that is approved for a question this private, then ask again. If you see no models to choose from, reload the page first."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Choose another model, or a lower level if that is true of your question"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
                 "v": "Someone else changed this first. Check the latest version and try again."
               }
             ],
@@ -57084,15 +57219,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimi kompaniyangizning hujjatlar kutubxonasidir. Unga hujjat qóşişingiz, uni kim óqişini tanlaşingiz va ózingiz izlayotgan sózlar uçragan aniq parçani topişingiz mumkin. "
-              },
-              {
-                "t": "strong",
-                "v": "Ask a question"
-              },
-              {
-                "t": "text",
-                "v": " (savol beriş) ham şu yerda, lekin u hozirça javob bera olmaydi. Buning sababi quyida, şu haqdagi bólimda aytilgan."
+                "v": " bólimi kompaniyangizning hujjatlar kutubxonasidir. Unga hujjat qóşişingiz, uni kim óqişini tanlaşingiz va ózingiz izlayotgan sózlar uçragan aniq parçani topişingiz mumkin. Ega yoki administrator buning uçun AI modeliga ruxsat bergan bólsa, savol berib, şu hujjatlar asosida yozilgan javobni ham olişingiz mumkin."
               }
             ]
           },
@@ -57602,77 +57729,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifa "
+                "v": "Savol beriş uçun ega yoki administrator javoblar uçun ruxsat bergan AI modeli kerak. "
+              },
+              {
+                "t": "link",
+                "v": "Model provayderlari va yónaltiriş",
+                "href": "model-providers"
+              },
+              {
+                "t": "text",
+                "v": " sahifasiga qarang. Bunday model bólmasa, sahifada "
               },
               {
                 "t": "strong",
-                "v": "Your question"
+                "v": "No AI model is approved to answer questions right now"
               },
               {
                 "t": "text",
-                "v": " (savolingiz) va "
-              },
-              {
-                "t": "strong",
-                "v": "How private is your question?"
-              },
-              {
-                "t": "text",
-                "v": " (Savolingiz qançalik maxfiy?) maydonlarini qabul qiladi va savolni "
-              },
-              {
-                "t": "strong",
-                "v": "My answers"
-              },
-              {
-                "t": "text",
-                "v": " (mening javoblarim) ostida saqlaydi. "
-              },
-              {
-                "t": "strong",
-                "v": "Bu sahifada berilgan savolga hozirça javob berilmaydi."
-              },
-              {
-                "t": "text",
-                "v": " Sahifada AI modeliga kerak bóladigan ruxsatni tanlaş imkoni yóq, şuning uçun savol biror modelga yetib bormasdan rad etiladi. Kompaniyangiz ruxsatni qayd etgan bólsa ham şunday bóladi. Siz "
-              },
-              {
-                "t": "strong",
-                "v": "Could not answer"
-              },
-              {
-                "t": "text",
-                "v": " (javob berib bólmadi) yozuvini va şu xabarni kórasiz:"
-              }
-            ]
-          },
-          {
-            "b": "p",
-            "inline": [
-              {
-                "t": "strong",
-                "v": "This question could not be answered with your current access and the AI models your company allows at its level of privacy."
-              },
-              {
-                "t": "text",
-                "v": " (Hozirgi kiriş huquqingiz va kompaniyangiz şu maxfiylik darajasida ruxsat bergan AI modellari bilan bu savolga javob berib bólmadi.)"
-              }
-            ]
-          },
-          {
-            "b": "p",
-            "inline": [
-              {
-                "t": "text",
-                "v": "Savol óz vaqtida qayta işlanmasa, buning órniga "
-              },
-              {
-                "t": "strong",
-                "v": "Failed"
-              },
-              {
-                "t": "text",
-                "v": " (bajarilmadi) yozuvini kórasiz. Qayta sóraş yordam bermaydi. Uning órniga "
+                "v": " (Hozir savollarga javob beriş uçun heç bir AI modeliga ruxsat berilmagan) deb yoziladi. "
               },
               {
                 "t": "strong",
@@ -57680,7 +57754,97 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasidan foydalaning."
+                "v": " (parça topiş) baribir işlaydi."
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Ask a question"
+                },
+                {
+                  "t": "text",
+                  "v": " (savol beriş) sahifasini oçing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Your question"
+                },
+                {
+                  "t": "text",
+                  "v": " (savolingiz) maydoniga savolni yozing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "How private is your question?"
+                },
+                {
+                  "t": "text",
+                  "v": " (Savolingiz qançalik maxfiy?) ostida undagi eng maxfiy tafsilotning darajasini tanlang. Boşida "
+                },
+                {
+                  "t": "strong",
+                  "v": "Restricted"
+                },
+                {
+                  "t": "text",
+                  "v": " tanlangan bóladi. Sahifada ruxsat berilgan modeli bor eng maxfiy daraja aytilgan bólsa, undan yuqori darajadagi savol saqlanmaydi va yuborilmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Kompaniyangiz bir neçta modelga ruxsat bergan bólsa, "
+                },
+                {
+                  "t": "strong",
+                  "v": "Which AI model should answer?"
+                },
+                {
+                  "t": "text",
+                  "v": " (Qaysi AI modeli javob bersin?) ostida bittasini tanlang. Model bitta bólsa, heç narsa tanlanmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Ask question"
+                },
+                {
+                  "t": "text",
+                  "v": " (savol beriş) tugmasini bosing. Javob oçilgan sahifada paydo bóladi va "
+                },
+                {
+                  "t": "strong",
+                  "v": "My answers"
+                },
+                {
+                  "t": "text",
+                  "v": " (mening javoblarim) ostida saqlanadi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Javob siz óqiy oladigan hujjatlar asosida yoziladi. Savolingiz va topilgan parçalar ruxsat berilgan modelga yuboriladi. "
+              },
+              {
+                "t": "strong",
+                "v": "Where this answer comes from"
+              },
+              {
+                "t": "text",
+                "v": " (bu javob qayerdan olingan) ostida javobda foydalanilgan parçalarni kórasiz. Javobga tayanişdan oldin ularni óqing, çunki model xato qilişi mumkin."
               }
             ]
           },
@@ -57689,15 +57853,89 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Savollaringizni faqat ózingiz kóra olasiz. Agar bir kun siz uçun javob tayyorlansa, uning sahifasida "
-              },
-              {
-                "t": "strong",
-                "v": "Where this answer comes from"
-              },
+                "v": "Ensemus savolingizdagi asosiy sózlarning hammasi bitta parçada uçraydigan joylarni qidiradi. Hujjatdagi sózlar bilan yozilgan qisqa savol uzun savoldan kóproq narsa topadi."
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Siz kórasiz"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Bu nimani bildiradi"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "No supporting passages"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (tasdiqlovçi parçalar yóq)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Siz óqiy oladigan hujjatlarda bu sózlar bor parça yóq, şuning uçun javob yozilmadi. Kamroq yoki boşqa sózlar bilan sórang"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Could not answer"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (javob berib bólmadi)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Savol tóxtatildi va sahifada sababi aytiladi. Unda javoblar uçun ruxsat tilga olingan bólsa, ega yoki administratordan uni tekşirişni sórang"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Failed"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (bajarilmadi)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Model işni tugatmadi, çegaraga yetildi yoki biror parça ruxsat yól qóygandan kóra maxfiyroq edi. Qayta sóraşdan oldin ega yoki administratorga murojaat qiling"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
               {
                 "t": "text",
-                "v": " (bu javob qayerdan olingan) ostida foydalanilgan parçalar ham kórsatiladi. Javob foydalangan hujjatga kiriş huquqini yóqotsangiz, javob ham yóqoladi."
+                "v": "Savol va javoblaringizni faqat ózingiz kóra olasiz. Javobda foydalanilgan hujjatga kiriş huquqini yóqotsangiz, javob ham yóqoladi."
               }
             ]
           },
@@ -57796,6 +58034,34 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
+                    "v": "No AI model is approved to answer a question this private, so it was not saved or sent. If nothing in it is that private, choose a lower level. Otherwise, ask an owner or admin to approve a model for answers. (Bunçalik maxfiy savolga javob beriş uçun heç bir AI modeliga ruxsat berilmagan, şuning uçun u saqlanmadi va yuborilmadi. Unda bunçalik maxfiy narsa bólmasa, pastroq darajani tanlang. Aks holda ega yoki administratordan javoblar uçun modelga ruxsat berişni sórang.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Aytilganini qiling. Savolingiz şaklda saqlanib turadi"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Choose an AI model that is approved for a question this private, then ask again. If you see no models to choose from, reload the page first. (Şunçalik maxfiy savol uçun ruxsat berilgan AI modelini tanlang va qayta sórang. Tanlaş uçun modellar kórinmasa, avval sahifani qayta yuklang.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Boşqa modelni tanlang yoki savolingizga mos kelsa, pastroq darajani tanlang"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
                     "v": "Someone else changed this first. Check the latest version and try again. (Buni sizdan oldin boşqa odam ózgartirdi. Eng sónggi versiyani tekşirib, qayta urinib kóring.)"
                   }
                 ],
@@ -57835,15 +58101,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " в меню — это библиотека документов вашей компании. Здесь можно добавить документ, выбрать, кто его читает, и найти точный фрагмент с нужными вам словами. Здесь же есть "
-              },
-              {
-                "t": "strong",
-                "v": "Ask a question"
-              },
-              {
-                "t": "text",
-                "v": " (задать вопрос), но ответа он пока дать не может. Почему — сказано ниже, в разделе о вопросах."
+                "v": " в меню — это библиотека документов вашей компании. Здесь можно добавить документ, выбрать, кто его читает, и найти точный фрагмент с нужными вам словами. Можно также задать вопрос и получить ответ, составленный по этим документам, если владелец или администратор разрешил для этого модель ИИ."
               }
             ]
           },
@@ -58385,77 +58643,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Страница принимает "
+                "v": "Чтобы задавать вопросы, нужна модель ИИ, которую владелец или администратор разрешил для ответов. См. "
+              },
+              {
+                "t": "link",
+                "v": "Поставщики моделей и маршрутизация",
+                "href": "model-providers"
+              },
+              {
+                "t": "text",
+                "v": ". Если такой модели нет, на странице написано "
               },
               {
                 "t": "strong",
-                "v": "Your question"
+                "v": "No AI model is approved to answer questions right now"
               },
               {
                 "t": "text",
-                "v": " (ваш вопрос) и "
-              },
-              {
-                "t": "strong",
-                "v": "How private is your question?"
-              },
-              {
-                "t": "text",
-                "v": " (Насколько закрыт ваш вопрос?) и сохраняет вопрос в разделе "
-              },
-              {
-                "t": "strong",
-                "v": "My answers"
-              },
-              {
-                "t": "text",
-                "v": " (мои ответы). "
-              },
-              {
-                "t": "strong",
-                "v": "Сейчас вопросы, заданные на этой странице, остаются без ответа."
-              },
-              {
-                "t": "text",
-                "v": " На странице нельзя выбрать разрешение, которое нужно модели ИИ, поэтому вопрос отклоняется раньше, чем его получит какая-либо модель. Так происходит, даже если ваша компания записала разрешение. Вы увидите "
-              },
-              {
-                "t": "strong",
-                "v": "Could not answer"
-              },
-              {
-                "t": "text",
-                "v": " (не удалось ответить) и такое сообщение:"
-              }
-            ]
-          },
-          {
-            "b": "p",
-            "inline": [
-              {
-                "t": "strong",
-                "v": "This question could not be answered with your current access and the AI models your company allows at its level of privacy."
-              },
-              {
-                "t": "text",
-                "v": " (На этот вопрос нельзя ответить с вашим текущим доступом и теми моделями ИИ, которые ваша компания разрешает для его уровня конфиденциальности.)"
-              }
-            ]
-          },
-          {
-            "b": "p",
-            "inline": [
-              {
-                "t": "text",
-                "v": "Если вопрос не удалось обработать вовремя, вместо этого вы увидите "
-              },
-              {
-                "t": "strong",
-                "v": "Failed"
-              },
-              {
-                "t": "text",
-                "v": " (не удалось). Спрашивать ещё раз бесполезно. Используйте вместо этого "
+                "v": " (Сейчас ни одна модель ИИ не разрешена для ответов на вопросы). "
               },
               {
                 "t": "strong",
@@ -58463,7 +58668,109 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": "."
+                "v": " (найти фрагмент) при этом работает."
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте "
+                },
+                {
+                  "t": "strong",
+                  "v": "Ask a question"
+                },
+                {
+                  "t": "text",
+                  "v": " (задать вопрос) и введите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Your question"
+                },
+                {
+                  "t": "text",
+                  "v": " (ваш вопрос)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В поле "
+                },
+                {
+                  "t": "strong",
+                  "v": "How private is your question?"
+                },
+                {
+                  "t": "text",
+                  "v": " (Насколько закрыт ваш вопрос?) выберите уровень самой закрытой подробности в нём. Сначала выбран "
+                },
+                {
+                  "t": "strong",
+                  "v": "Restricted"
+                },
+                {
+                  "t": "text",
+                  "v": ". Если на странице назван самый закрытый уровень, для которого есть разрешённая модель, вопрос выше этого уровня не сохраняется и не отправляется."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Если ваша компания разрешила несколько моделей, выберите одну в поле "
+                },
+                {
+                  "t": "strong",
+                  "v": "Which AI model should answer?"
+                },
+                {
+                  "t": "text",
+                  "v": " (Какая модель ИИ должна ответить?). Если модель одна, выбирать не нужно."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Ask question"
+                },
+                {
+                  "t": "text",
+                  "v": " (задать вопрос). Ответ появится на открывшейся странице и останется в разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "My answers"
+                },
+                {
+                  "t": "text",
+                  "v": " (мои ответы)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ответ составляется по документам, которые вы можете читать. Ваш вопрос и найденные фрагменты отправляются разрешённой модели. В разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Where this answer comes from"
+              },
+              {
+                "t": "text",
+                "v": " (откуда взят этот ответ) видны фрагменты, использованные в ответе. Прочитайте их, прежде чем полагаться на ответ: модель может ошибиться."
               }
             ]
           },
@@ -58472,15 +58779,89 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ваши вопросы видны только вам. Если когда-нибудь для вас будет составлен ответ, на его странице будет и раздел "
-              },
-              {
-                "t": "strong",
-                "v": "Where this answer comes from"
-              },
+                "v": "Ensemus ищет фрагменты, в которых есть все главные слова вашего вопроса сразу. Короткий вопрос словами документа находит больше, чем длинный."
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Вы видите"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Что это значит"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "No supporting passages"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (нет подтверждающих фрагментов)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "В документах, которые вы можете читать, нет фрагмента с этими словами, поэтому ответ не составлен. Спросите короче или другими словами"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Could not answer"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (не удалось ответить)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Вопрос остановлен, и на странице сказано почему. Если там упомянуто разрешение для ответов, попросите владельца или администратора его проверить"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Failed"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (не удалось)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Модель не закончила работу, достигнут лимит, или фрагмент был более закрытым, чем допускает разрешение. Прежде чем спрашивать снова, обратитесь к владельцу или администратору"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
               {
                 "t": "text",
-                "v": " (откуда взят этот ответ) с использованными фрагментами. Ответ исчезает, если вы теряете доступ к документу, который в нём использован."
+                "v": "Ваши вопросы и ответы видны только вам. Ответ исчезает, если вы теряете доступ к документу, который в нём использован."
               }
             ]
           },
@@ -58572,6 +58953,34 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "text",
                     "v": "Измените это в подключённом сервисе"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "No AI model is approved to answer a question this private, so it was not saved or sent. If nothing in it is that private, choose a lower level. Otherwise, ask an owner or admin to approve a model for answers. (Ни одна модель ИИ не разрешена для ответа на настолько закрытый вопрос, поэтому он не сохранён и не отправлен. Если в нём нет ничего настолько закрытого, выберите уровень ниже. Иначе попросите владельца или администратора разрешить модель для ответов.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Сделайте, как сказано. Ваш вопрос остаётся в форме"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Choose an AI model that is approved for a question this private, then ask again. If you see no models to choose from, reload the page first. (Выберите модель ИИ, разрешённую для настолько закрытого вопроса, и спросите снова. Если выбирать не из чего, сначала перезагрузите страницу.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Выберите другую модель или уровень ниже, если он подходит вашему вопросу"
                   }
                 ]
               ],
@@ -59191,11 +59600,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Without an approval, the document's page keeps saying \"Search by meaning is still being set up.\""
+              "v": "Without an approval, a document is searched by its words only."
             },
             {
               "t": "text",
-              "v": " Nothing is under way, and nothing was sent. Word search works as usual."
+              "v": " Its page says "
+            },
+            {
+              "t": "strong",
+              "v": "Search by meaning is off for this document, because no AI model is approved to prepare it."
+            },
+            {
+              "t": "text",
+              "v": " Nothing was sent."
             }
           ],
           [
@@ -59262,11 +59679,28 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "The [public API](public-api.md)."
+              "v": "Questions."
             },
             {
               "t": "text",
-              "v": " A program can ask a question with an "
+              "v": " When someone asks a question on the "
+            },
+            {
+              "t": "strong",
+              "v": "Knowledge"
+            },
+            {
+              "t": "text",
+              "v": " page, or a program asks one through the "
+            },
+            {
+              "t": "link",
+              "v": "public API",
+              "href": "public-api"
+            },
+            {
+              "t": "text",
+              "v": ", the question and passages go to a model that has an "
             },
             {
               "t": "strong",
@@ -59274,7 +59708,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " approval, and passages then go to the approved model."
+              "v": " approval. See "
+            },
+            {
+              "t": "link",
+              "v": "Knowledge and cited answers",
+              "href": "knowledge-and-citations"
+            },
+            {
+              "t": "text",
+              "v": "."
             }
           ]
         ]
@@ -59883,11 +60326,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Ruxsat bólmasa, hujjat sahifasida \"Search by meaning is still being set up.\" (Ma’no bóyiça qidiruv hali sozlanmoqda.) yozuvi turaveradi."
+                  "v": "Ruxsat bólmasa, hujjat faqat sózlari bóyiça qidiriladi."
                 },
                 {
                   "t": "text",
-                  "v": " Aslida heç narsa bajarilmayapti va heç narsa yuborilmagan. Sóz bóyiça qidiruv odatdagidek işlaydi."
+                  "v": " Uning sahifasida "
+                },
+                {
+                  "t": "strong",
+                  "v": "Search by meaning is off for this document, because no AI model is approved to prepare it."
+                },
+                {
+                  "t": "text",
+                  "v": " (Bu hujjat uçun ma’no bóyiça qidiruv óçirilgan, çunki uni tayyorlaşga heç bir AI modeliga ruxsat berilmagan.) deb yoziladi. Heç narsa yuborilmagan."
                 }
               ],
               [
@@ -59954,11 +60405,28 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "[Oçiq API](public-api.md)."
+                  "v": "Savollar."
                 },
                 {
                   "t": "text",
-                  "v": " Dastur "
+                  "v": " Kimdir "
+                },
+                {
+                  "t": "strong",
+                  "v": "Bilimlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasida savol bersa yoki dastur "
+                },
+                {
+                  "t": "link",
+                  "v": "oçiq API",
+                  "href": "public-api"
+                },
+                {
+                  "t": "text",
+                  "v": " orqali savol bersa, savol va parçalar "
                 },
                 {
                   "t": "strong",
@@ -59966,7 +60434,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (savolga javob beriş) ruxsati bilan savol berişi mumkin, şunda parçalar ruxsat berilgan modelga yuboriladi."
+                  "v": " (savolga javob beriş) ruxsati bor modelga yuboriladi. "
+                },
+                {
+                  "t": "link",
+                  "v": "Bilimlar va manbali javoblar",
+                  "href": "knowledge-and-citations"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasiga qarang."
                 }
               ]
             ]
@@ -60595,11 +61072,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Без разрешения на странице документа так и остаётся \"Search by meaning is still being set up.\" (Поиск по смыслу ещё настраивается.)"
+                  "v": "Без разрешения документ ищется только по словам."
                 },
                 {
                   "t": "text",
-                  "v": " На самом деле ничего не происходит и ничего не отправлено. Поиск по словам работает как обычно."
+                  "v": " На его странице написано "
+                },
+                {
+                  "t": "strong",
+                  "v": "Search by meaning is off for this document, because no AI model is approved to prepare it."
+                },
+                {
+                  "t": "text",
+                  "v": " (Поиск по смыслу для этого документа выключен, потому что ни одна модель ИИ не разрешена для его подготовки.) Ничего не отправлено."
                 }
               ],
               [
@@ -60666,11 +61151,28 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "[Публичный API](public-api.md)."
+                  "v": "Вопросы."
                 },
                 {
                   "t": "text",
-                  "v": " Программа может задать вопрос с разрешением "
+                  "v": " Когда кто-то задаёт вопрос на странице "
+                },
+                {
+                  "t": "strong",
+                  "v": "Знания"
+                },
+                {
+                  "t": "text",
+                  "v": " или программа задаёт его через "
+                },
+                {
+                  "t": "link",
+                  "v": "публичный API",
+                  "href": "public-api"
+                },
+                {
+                  "t": "text",
+                  "v": ", вопрос и фрагменты попадают к модели, у которой есть разрешение "
                 },
                 {
                   "t": "strong",
@@ -60678,7 +61180,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (ответить на вопрос), и тогда фрагменты попадают к разрешённой модели."
+                  "v": " (ответить на вопрос). См. "
+                },
+                {
+                  "t": "link",
+                  "v": "Знания и ответы со ссылками на источники",
+                  "href": "knowledge-and-citations"
+                },
+                {
+                  "t": "text",
+                  "v": "."
                 }
               ]
             ]
@@ -71801,33 +72312,123 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Today this is used to prepare documents for search by meaning. See "
-          },
-          {
-            "t": "link",
-            "v": "How documents are indexed",
-            "href": "embeddings"
-          },
+            "v": "Two kinds of approval are useful today:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Index documents"
+            },
+            {
+              "t": "text",
+              "v": " prepares documents for search by meaning. See "
+            },
+            {
+              "t": "link",
+              "v": "How documents are indexed",
+              "href": "embeddings"
+            },
+            {
+              "t": "text",
+              "v": ". "
+            },
+            {
+              "t": "strong",
+              "v": "Find a passage"
+            },
+            {
+              "t": "text",
+              "v": " still matches words only."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Answer a question"
+            },
+            {
+              "t": "text",
+              "v": " lets people ask questions on the "
+            },
+            {
+              "t": "strong",
+              "v": "Knowledge"
+            },
+            {
+              "t": "text",
+              "v": " page. Choose the "
+            },
+            {
+              "t": "strong",
+              "v": "Organization"
+            },
+            {
+              "t": "text",
+              "v": " scope, and tick "
+            },
+            {
+              "t": "strong",
+              "v": "Grounded answers"
+            },
+            {
+              "t": "text",
+              "v": " and a model tested for it. See "
+            },
+            {
+              "t": "link",
+              "v": "Knowledge and cited answers",
+              "href": "knowledge-and-citations"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
           {
             "t": "text",
-            "v": ". Even with an approval, "
+            "v": "For answers, set "
           },
           {
             "t": "strong",
-            "v": "Find a passage"
+            "v": "Highest permitted classification"
           },
           {
             "t": "text",
-            "v": " matches words only and questions are not answered yet. See "
+            "v": " to the most private questions and documents the model may receive. Each question can use up to the limits of the approval. If "
           },
           {
-            "t": "link",
-            "v": "Knowledge and cited answers",
-            "href": "knowledge-and-citations"
+            "t": "strong",
+            "v": "Maximum input tokens per call"
           },
           {
             "t": "text",
-            "v": "."
+            "v": " is small, long passages do not fit, and the question ends as "
+          },
+          {
+            "t": "strong",
+            "v": "Failed"
+          },
+          {
+            "t": "text",
+            "v": " with "
+          },
+          {
+            "t": "strong",
+            "v": "The budget for this has been used up."
+          },
+          {
+            "t": "text",
+            "v": " When several models are approved, the person asking chooses one."
           }
         ]
       },
@@ -72714,33 +73315,123 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bugun bu hujjatlarni ma’no bóyiça qidiruvga tayyorlaş uçun işlatiladi. "
-              },
-              {
-                "t": "link",
-                "v": "Hujjatlar qanday indekslanadi",
-                "href": "embeddings"
-              },
+                "v": "Bugun ruxsatning ikki turi foydali:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Index documents"
+                },
+                {
+                  "t": "text",
+                  "v": " (hujjatlarni indekslaş) hujjatlarni ma’no bóyiça qidiruvga tayyorlaydi. "
+                },
+                {
+                  "t": "link",
+                  "v": "Hujjatlar qanday indekslanadi",
+                  "href": "embeddings"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasiga qarang. "
+                },
+                {
+                  "t": "strong",
+                  "v": "Find a passage"
+                },
+                {
+                  "t": "text",
+                  "v": " (parça topiş) hali ham faqat sózlar mosligini qidiradi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Answer a question"
+                },
+                {
+                  "t": "text",
+                  "v": " (savolga javob beriş) odamlarga "
+                },
+                {
+                  "t": "strong",
+                  "v": "Bilimlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasida savol berişga imkon beradi. "
+                },
+                {
+                  "t": "strong",
+                  "v": "Organization"
+                },
+                {
+                  "t": "text",
+                  "v": " (taşkilot) qamrovini tanlang, "
+                },
+                {
+                  "t": "strong",
+                  "v": "Grounded answers"
+                },
+                {
+                  "t": "text",
+                  "v": " (manbaga asoslangan javoblar) bandini va şu iş uçun sinovdan ótgan modelni belgilang. "
+                },
+                {
+                  "t": "link",
+                  "v": "Bilimlar va manbali javoblar",
+                  "href": "knowledge-and-citations"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasiga qarang."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
               {
                 "t": "text",
-                "v": " sahifasiga qarang. Ruxsat bólganda ham "
+                "v": "Javoblar uçun "
               },
               {
                 "t": "strong",
-                "v": "Find a passage"
+                "v": "Highest permitted classification"
               },
               {
                 "t": "text",
-                "v": " (parça topiş) faqat sózlar mosligini qidiradi, savollarga esa hali javob berilmaydi. "
+                "v": " (ruxsat etilgan eng yuqori maxfiylik darajasi) maydonida model olişi mumkin bólgan eng maxfiy savol va hujjatlar darajasini tanlang. Har bir savol ruxsatdagi çegaralargaça sarflaşi mumkin. "
               },
               {
-                "t": "link",
-                "v": "Bilimlar va manbali javoblar",
-                "href": "knowledge-and-citations"
+                "t": "strong",
+                "v": "Maximum input tokens per call"
               },
               {
                 "t": "text",
-                "v": " sahifasiga qarang."
+                "v": " (bitta murojaatdagi eng kóp kiriş tokenlari) kiçik bólsa, uzun parçalar siǵmaydi va savol "
+              },
+              {
+                "t": "strong",
+                "v": "Failed"
+              },
+              {
+                "t": "text",
+                "v": " (bajarilmadi) holatida, "
+              },
+              {
+                "t": "strong",
+                "v": "The budget for this has been used up."
+              },
+              {
+                "t": "text",
+                "v": " (Buning uçun ajratilgan byudjet tugadi.) xabari bilan tugaydi. Bir neçta modelga ruxsat berilgan bólsa, savol beruvçi bittasini tanlaydi."
               }
             ]
           },
@@ -73663,33 +74354,123 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Сегодня это нужно, чтобы подготовить документы к поиску по смыслу. См. "
-              },
-              {
-                "t": "link",
-                "v": "Как индексируются документы",
-                "href": "embeddings"
-              },
+                "v": "Сегодня полезны два вида разрешений:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Index documents"
+                },
+                {
+                  "t": "text",
+                  "v": " (индексировать документы) готовит документы к поиску по смыслу. См. "
+                },
+                {
+                  "t": "link",
+                  "v": "Как индексируются документы",
+                  "href": "embeddings"
+                },
+                {
+                  "t": "text",
+                  "v": ". "
+                },
+                {
+                  "t": "strong",
+                  "v": "Find a passage"
+                },
+                {
+                  "t": "text",
+                  "v": " (найти фрагмент) по-прежнему ищет только по совпадению слов."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Answer a question"
+                },
+                {
+                  "t": "text",
+                  "v": " (ответить на вопрос) позволяет людям задавать вопросы на странице "
+                },
+                {
+                  "t": "strong",
+                  "v": "Знания"
+                },
+                {
+                  "t": "text",
+                  "v": ". Выберите область "
+                },
+                {
+                  "t": "strong",
+                  "v": "Organization"
+                },
+                {
+                  "t": "text",
+                  "v": " (организация), отметьте "
+                },
+                {
+                  "t": "strong",
+                  "v": "Grounded answers"
+                },
+                {
+                  "t": "text",
+                  "v": " (ответы с опорой на источники) и модель, прошедшую проверку для этого. См. "
+                },
+                {
+                  "t": "link",
+                  "v": "Знания и ответы со ссылками на источники",
+                  "href": "knowledge-and-citations"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
               {
                 "t": "text",
-                "v": ". Даже с разрешением "
+                "v": "Для ответов укажите в поле "
               },
               {
                 "t": "strong",
-                "v": "Find a passage"
+                "v": "Highest permitted classification"
               },
               {
                 "t": "text",
-                "v": " (найти фрагмент) ищет только по совпадению слов, а на вопросы ответов пока нет. См. "
+                "v": " (наивысший разрешённый уровень) уровень самых закрытых вопросов и документов, которые модель может получить. Каждый вопрос может израсходовать не больше лимитов разрешения. Если "
               },
               {
-                "t": "link",
-                "v": "Знания и ответы со ссылками на источники",
-                "href": "knowledge-and-citations"
+                "t": "strong",
+                "v": "Maximum input tokens per call"
               },
               {
                 "t": "text",
-                "v": "."
+                "v": " (наибольшее число входных токенов за вызов) мало, длинные фрагменты не помещаются, и вопрос заканчивается состоянием "
+              },
+              {
+                "t": "strong",
+                "v": "Failed"
+              },
+              {
+                "t": "text",
+                "v": " (не удалось) с сообщением "
+              },
+              {
+                "t": "strong",
+                "v": "The budget for this has been used up."
+              },
+              {
+                "t": "text",
+                "v": " (Бюджет на это израсходован.) Если разрешено несколько моделей, одну из них выбирает тот, кто спрашивает."
               }
             ]
           },

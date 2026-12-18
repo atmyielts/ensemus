@@ -1457,8 +1457,8 @@
     },
     {
       "path": "guides/ru/embeddings.md",
-      "size_bytes": 10438,
-      "sha256": "b9253fe34ba0b17d41903a4d294ea24deb7bff7cda62785d97b9a94ae2fc55b6"
+      "size_bytes": 10746,
+      "sha256": "847a6cdb44b7ae54325da35d40f39c62be7a0bea7fd9580df76781b870ba95b6"
     },
     {
       "path": "guides/ru/evidence-and-completion.md",
@@ -1492,8 +1492,8 @@
     },
     {
       "path": "guides/ru/knowledge-and-citations.md",
-      "size_bytes": 10589,
-      "sha256": "0742df1bd4f8675e6df0ebf8b1b7250b0b8199138beaac302ae21cd3220dfb29"
+      "size_bytes": 13790,
+      "sha256": "d20783ff81e804c56afc068ec631761bec88985eadd2a383ba8a1ed8b84d6726"
     },
     {
       "path": "guides/ru/language.md",
@@ -1542,8 +1542,8 @@
     },
     {
       "path": "guides/ru/model-providers.md",
-      "size_bytes": 11775,
-      "sha256": "857daa3bf8ea15f2b616bf140053da603bb265b69cfe69a2ba7da3f9c6f6fbbf"
+      "size_bytes": 13151,
+      "sha256": "d52fe8329ae7bf015024e8d93a6e8954a9cc020a2307e34b9424a423d9ffbf4e"
     },
     {
       "path": "guides/ru/notifications.md",
@@ -1787,8 +1787,8 @@
     },
     {
       "path": "guides/user/embeddings.md",
-      "size_bytes": 6904,
-      "sha256": "89736c9b8e657e4275141a88b39109ad89687743798c5ebd11abf7cf5a091206"
+      "size_bytes": 7095,
+      "sha256": "eb297c8bad3c20de96a02e60c2560e26d5a196f6aa96f8e00f57a848f631f976"
     },
     {
       "path": "guides/user/evidence-and-completion.md",
@@ -1822,8 +1822,8 @@
     },
     {
       "path": "guides/user/knowledge-and-citations.md",
-      "size_bytes": 6908,
-      "sha256": "d332ed7b11c71a15b9eed171470f0836f97ca7ca5250be4cae6e18c84dff2b20"
+      "size_bytes": 8575,
+      "sha256": "a5b4d1c1443a95a4669ac7b541974ee4f4303bb05127fbb3096dcbe7760b6044"
     },
     {
       "path": "guides/user/language.md",
@@ -1872,8 +1872,8 @@
     },
     {
       "path": "guides/user/model-providers.md",
-      "size_bytes": 7390,
-      "sha256": "3f1479d82b0a12d6280e3a451816ec0773e70ba4af076b585affc61113a6cbe2"
+      "size_bytes": 7948,
+      "sha256": "0cc5eb184488c492fe810271ab9d72e59be37249bd642333af16d84e123355f5"
     },
     {
       "path": "guides/user/notifications.md",
@@ -2112,8 +2112,8 @@
     },
     {
       "path": "guides/uz/embeddings.md",
-      "size_bytes": 6481,
-      "sha256": "aec7eec1a50b05304ead2c674b19b366c8da54327320cb0eee3422478259487c"
+      "size_bytes": 6682,
+      "sha256": "bfd05c97bed5c1f569799d796c08da3af7dae34274e923c11b4630bc08164d66"
     },
     {
       "path": "guides/uz/evidence-and-completion.md",
@@ -2147,8 +2147,8 @@
     },
     {
       "path": "guides/uz/knowledge-and-citations.md",
-      "size_bytes": 7065,
-      "sha256": "7f76ced0483e7b1bc5163c64d2195a4fa0a292cdc0c0c0cf12d52913c9114584"
+      "size_bytes": 9139,
+      "sha256": "e6640adc538839f2ffaffbb10e97607d792a02e4bac70f2a3d9a555fcf9fb9e0"
     },
     {
       "path": "guides/uz/language.md",
@@ -2197,8 +2197,8 @@
     },
     {
       "path": "guides/uz/model-providers.md",
-      "size_bytes": 7956,
-      "sha256": "88544faa337fc359f979251138df17577314a9559c6b5561a0156539fb6ff90a"
+      "size_bytes": 8829,
+      "sha256": "187a451587c64bb62cd2c0d1a33ada4e37bb93178337e8a68508c7c036cd3249"
     },
     {
       "path": "guides/uz/notifications.md",

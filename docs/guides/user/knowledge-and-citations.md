@@ -5,7 +5,7 @@ area: knowledge
 tickets: [UX-18, KNOW-01, KNOW-03]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/knowledge/layout.tsx, apps/web/src/app/o/[organizationId]/knowledge/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/new/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/search/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/ask/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/answers/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/answers/[answerId]/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/sources/[sourceId]/page.tsx, apps/web/src/components/knowledge-upload-form.tsx, apps/web/src/components/knowledge-form.tsx, apps/web/src/components/knowledge-source-file.tsx, apps/web/src/components/knowledge-view.tsx, apps/web/src/components/navigation-model.ts, apps/web/src/components/ui.tsx, apps/web/src/lib/knowledge-files.ts, apps/web/src/lib/knowledge-source-view.ts, apps/web/src/lib/messages.ts, apps/web/src/lib/reason-words.ts, apps/web/src/server/knowledge-actions.ts, packages/application/src/knowledge/sources.ts, packages/application/src/knowledge/answers.ts, packages/workflows/src/knowledge-model-job-activities.ts, packages/workflows/src/knowledge-answer-workflow.ts, workers/workflow/src/agent-composition.ts, packages/application/src/knowledge/ingest.ts, packages/database/migrations/0201_knowledge_security.sql, packages/domain/src/knowledge.ts, packages/domain/src/policy.ts, tests/integration/knowledge-sources.test.ts, tests/integration/knowledge-retrieval.test.ts, tests/integration/knowledge-answers.test.ts, tests/browser/specs/knowledge.spec.ts, tests/browser/specs/knowledge-source-management.spec.ts]
+sources: [apps/web/src/app/o/[organizationId]/knowledge/layout.tsx, apps/web/src/app/o/[organizationId]/knowledge/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/new/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/search/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/ask/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/answers/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/answers/[answerId]/page.tsx, apps/web/src/app/o/[organizationId]/knowledge/sources/[sourceId]/page.tsx, apps/web/src/components/knowledge-upload-form.tsx, apps/web/src/components/knowledge-form.tsx, apps/web/src/components/knowledge-source-file.tsx, apps/web/src/components/knowledge-view.tsx, apps/web/src/components/navigation-model.ts, apps/web/src/components/ui.tsx, apps/web/src/lib/knowledge-files.ts, apps/web/src/lib/knowledge-source-view.ts, apps/web/src/lib/messages.ts, apps/web/src/lib/reason-words.ts, apps/web/src/server/knowledge-actions.ts, packages/application/src/knowledge/sources.ts, packages/application/src/knowledge/answers.ts, packages/workflows/src/knowledge-model-job-activities.ts, packages/workflows/src/knowledge-answer-workflow.ts, workers/workflow/src/agent-composition.ts, packages/application/src/knowledge/ingest.ts, packages/database/migrations/0201_knowledge_security.sql, packages/domain/src/knowledge.ts, packages/domain/src/policy.ts, tests/integration/knowledge-sources.test.ts, tests/integration/knowledge-retrieval.test.ts, tests/integration/knowledge-answers.test.ts, tests/browser/specs/knowledge.spec.ts, tests/browser/specs/knowledge-source-management.spec.ts, packages/application/src/knowledge/answer-models.ts, packages/application/src/knowledge/compiler.ts, apps/web/src/lib/knowledge-refusal.ts, tests/unit/ask-knowledge.test.ts]
 tests: [tests/integration/knowledge-sources.test.ts, tests/integration/knowledge-retrieval.test.ts, tests/integration/knowledge-answers.test.ts, tests/browser/specs/knowledge.spec.ts, tests/browser/specs/knowledge-source-management.spec.ts]
 ---
 
@@ -13,7 +13,7 @@ tests: [tests/integration/knowledge-sources.test.ts, tests/integration/knowledge
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-**Knowledge** in the menu is your company's library of documents. You can add a document, choose who reads it, and find the exact passage that uses the words you are looking for. **Ask a question** is there too, but it cannot give an answer yet. The section on it below says why.
+**Knowledge** in the menu is your company's library of documents. You can add a document, choose who reads it, and find the exact passage that uses the words you are looking for. You can also ask a question and get an answer written from those documents, once an owner or admin has approved an AI model for it.
 
 ## Add a document
 
@@ -65,13 +65,24 @@ To look through work, people and clients as well, see [Searching your company](s
 
 ## Ask a question
 
-The page takes **Your question** and **How private is your question?**, and saves it under **My answers**. **A question asked on this page is not answered today.** The page has no way to choose the approval an AI model needs, so the question is refused before any model receives it. This happens even when your company has recorded an approval. You will see **Could not answer**, with this message:
+Asking needs an AI model that an owner or admin has approved for answers. See [Model providers and routing](model-providers.md). If there is none, the page says **No AI model is approved to answer questions right now**. You can still use **Find a passage**.
 
-**This question could not be answered with your current access and the AI models your company allows at its level of privacy.**
+1. Open **Ask a question** and type **Your question**.
+2. Under **How private is your question?**, choose the level of the most private detail in it. It starts on **Restricted**. If the page names the most private level with an approved model, a question above that level is not saved or sent.
+3. If your company has approved more than one model, choose one under **Which AI model should answer?**. With only one, there is nothing to choose.
+4. Press **Ask question**. The answer appears on the page that opens, and stays under **My answers**.
 
-If the question could not be handled in time, you see **Failed** instead. Asking again does not help. Use **Find a passage** instead.
+The answer is written from documents you can read. Your question and the passages it found go to the approved model. Under **Where this answer comes from** you see the passages the answer used. Read them before you rely on it, because a model can be wrong.
 
-Only you can see your questions. If an answer is ever made for you, its page also shows **Where this answer comes from**, with the passages it used. It disappears if you lose access to a document it used.
+Ensemus looks for passages that hold the main words of your question, all in the same passage. A short question in the words of the document finds more than a long one.
+
+| What you see | What it means |
+|---|---|
+| **No supporting passages** | No document you can read has a passage with those words, so no answer was written. Ask with fewer or different words |
+| **Could not answer** | The question was stopped, and the page says why. If it names the approval for answers, ask an owner or admin to check it |
+| **Failed** | The model did not finish, a limit was reached, or a passage was more private than the approval allows. Ask an owner or admin before you ask again |
+
+Only you can see your questions and answers. An answer disappears if you lose access to a document it used.
 
 ## When it refuses
 
@@ -81,4 +92,6 @@ Only you can see your questions. If an answer is ever made for you, its page als
 | That kind of file cannot be added to company knowledge. | Save it as one of the kinds listed above |
 | This source is too sensitive to share that widely. Choose fewer people. | Share with named people, or with a team if it is **Confidential** |
 | Who can see this comes from where it is stored. Change it there. | Change it in the connected service |
+| No AI model is approved to answer a question this private, so it was not saved or sent. If nothing in it is that private, choose a lower level. Otherwise, ask an owner or admin to approve a model for answers. | Do what it says. Your question is still in the form |
+| Choose an AI model that is approved for a question this private, then ask again. If you see no models to choose from, reload the page first. | Choose another model, or a lower level if that is true of your question |
 | Someone else changed this first. Check the latest version and try again. | Reload the page and redo your change |

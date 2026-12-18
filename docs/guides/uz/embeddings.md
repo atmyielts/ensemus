@@ -64,7 +64,7 @@ Allaqaçon qóşilgan hujjatlarni darhol emas, keyinroq davriy tekşiruv olib i�
 
 ## U hozirça nima qilmaydi
 
-- **Ruxsat bólmasa, hujjat sahifasida "Search by meaning is still being set up." (Ma’no bóyiça qidiruv hali sozlanmoqda.) yozuvi turaveradi.** Aslida heç narsa bajarilmayapti va heç narsa yuborilmagan. Sóz bóyiça qidiruv odatdagidek işlaydi.
+- **Ruxsat bólmasa, hujjat faqat sózlari bóyiça qidiriladi.** Uning sahifasida **Search by meaning is off for this document, because no AI model is approved to prepare it.** (Bu hujjat uçun ma’no bóyiça qidiruv óçirilgan, çunki uni tayyorlaşga heç bir AI modeliga ruxsat berilmagan.) deb yoziladi. Heç narsa yuborilmagan.
 - **Find a passage** (parçani topiş) va [kompaniya bóylab qidiruv](search.md) faqat sózlardan foydalanadi, hatto ma’no bóyiça indekslangan hujjat uçun ham.
 
 ## Matn modelga yana qaçon yuboriladi
@@ -72,6 +72,6 @@ Allaqaçon qóşilgan hujjatlarni darhol emas, keyinroq davriy tekşiruv olib i�
 Indekslaş yagona yól emas, qolgan yóllar uçun esa **Index documents** ruxsati kerak emas.
 
 - **Yordamçilar.** Yordamçining sozlamalarida hujjat belgilangan bólsa, işga tuşiriş paytida undagi parçalar yordamçi foydalanadigan modelga yuborilişi mumkin. U kim uçun işlayotgan bólsa, óşa odamning kiriş huquqi va kompaniyangizning ma’lumot qoidalari baribir amal qiladi.
-- **[Oçiq API](public-api.md).** Dastur **Answer a question** (savolga javob beriş) ruxsati bilan savol berişi mumkin, şunda parçalar ruxsat berilgan modelga yuboriladi.
+- **Savollar.** Kimdir **Bilimlar** sahifasida savol bersa yoki dastur [oçiq API](public-api.md) orqali savol bersa, savol va parçalar **Answer a question** (savolga javob beriş) ruxsati bor modelga yuboriladi. [Bilimlar va manbali javoblar](knowledge-and-citations.md) sahifasiga qarang.
 
 [Ma’lumot sinflari va nima taşqariga çiqadi](data-classes-and-egress.md) sahifasiga qarang.

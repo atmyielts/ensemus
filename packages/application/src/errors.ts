@@ -67,6 +67,7 @@ export type ErrorCode =
   | 'KNOWLEDGE_GRANT_TOO_WIDE'
   | 'KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE'
   | 'KNOWLEDGE_NO_MODEL'
+  | 'KNOWLEDGE_MODEL_NOT_CHOSEN'
   | 'KNOWLEDGE_FACT_NEEDS_EVIDENCE'
   | 'KNOWLEDGE_FACT_NEEDS_PERSON'
   | 'KNOWLEDGE_ARTIFACT_NOT_GROUNDED'
@@ -267,6 +268,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE:
     'Who can see this comes from where it is stored. Change it there.',
   KNOWLEDGE_NO_MODEL: 'No approved model can answer this. Your documents were not sent anywhere.',
+  KNOWLEDGE_MODEL_NOT_CHOSEN: 'Choose a model that is approved for a question this private.',
   KNOWLEDGE_FACT_NEEDS_EVIDENCE:
     'A fact has to rest on a passage from a source that is still open.',
   KNOWLEDGE_FACT_NEEDS_PERSON:
@@ -496,6 +498,7 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   KNOWLEDGE_GRANT_TOO_WIDE: 403,
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE: 409,
   KNOWLEDGE_NO_MODEL: 409,
+  KNOWLEDGE_MODEL_NOT_CHOSEN: 409,
   KNOWLEDGE_FACT_NEEDS_EVIDENCE: 409,
   KNOWLEDGE_FACT_NEEDS_PERSON: 403,
   KNOWLEDGE_ARTIFACT_NOT_GROUNDED: 409,

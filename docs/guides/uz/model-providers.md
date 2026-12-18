@@ -66,7 +66,12 @@ Kompaniyangiz hujjatlari bilan işlaş uçun yuqoridagi sinovdan kóproǵi kerak
 
 Keyin **Knowledge workload approvals** (bilimlar ustidagi işlarga ruxsatlar) sahifasini oçing va **Approve a bounded workload** (çegaralangan işga ruxsat beriş) şaklini tóldiring. Unda model nima qila olişi, qaysi ma’lumot bilan, qanday çegaralarda va qaçongaça işlaşi belgilanadi. **Revoke approval** (ruxsatni bekor qiliş) uni muddatidan oldin tugatadi.
 
-Bugun bu hujjatlarni ma’no bóyiça qidiruvga tayyorlaş uçun işlatiladi. [Hujjatlar qanday indekslanadi](embeddings.md) sahifasiga qarang. Ruxsat bólganda ham **Find a passage** (parça topiş) faqat sózlar mosligini qidiradi, savollarga esa hali javob berilmaydi. [Bilimlar va manbali javoblar](knowledge-and-citations.md) sahifasiga qarang.
+Bugun ruxsatning ikki turi foydali:
+
+- **Index documents** (hujjatlarni indekslaş) hujjatlarni ma’no bóyiça qidiruvga tayyorlaydi. [Hujjatlar qanday indekslanadi](embeddings.md) sahifasiga qarang. **Find a passage** (parça topiş) hali ham faqat sózlar mosligini qidiradi.
+- **Answer a question** (savolga javob beriş) odamlarga **Bilimlar** sahifasida savol berişga imkon beradi. **Organization** (taşkilot) qamrovini tanlang, **Grounded answers** (manbaga asoslangan javoblar) bandini va şu iş uçun sinovdan ótgan modelni belgilang. [Bilimlar va manbali javoblar](knowledge-and-citations.md) sahifasiga qarang.
+
+Javoblar uçun **Highest permitted classification** (ruxsat etilgan eng yuqori maxfiylik darajasi) maydonida model olişi mumkin bólgan eng maxfiy savol va hujjatlar darajasini tanlang. Har bir savol ruxsatdagi çegaralargaça sarflaşi mumkin. **Maximum input tokens per call** (bitta murojaatdagi eng kóp kiriş tokenlari) kiçik bólsa, uzun parçalar siǵmaydi va savol **Failed** (bajarilmadi) holatida, **The budget for this has been used up.** (Buning uçun ajratilgan byudjet tugadi.) xabari bilan tugaydi. Bir neçta modelga ruxsat berilgan bólsa, savol beruvçi bittasini tanlaydi.
 
 ## Modelni óçirib qóyiş
 

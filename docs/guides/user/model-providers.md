@@ -73,7 +73,12 @@ Work on your company's documents needs more than the test above. On the model's 
 
 Then open **Knowledge workload approvals** and fill in **Approve a bounded workload**. It sets what the model may do, for which information, within which limits and until when. **Revoke approval** ends one early.
 
-Today this is used to prepare documents for search by meaning. See [How documents are indexed](embeddings.md). Even with an approval, **Find a passage** matches words only and questions are not answered yet. See [Knowledge and cited answers](knowledge-and-citations.md).
+Two kinds of approval are useful today:
+
+- **Index documents** prepares documents for search by meaning. See [How documents are indexed](embeddings.md). **Find a passage** still matches words only.
+- **Answer a question** lets people ask questions on the **Knowledge** page. Choose the **Organization** scope, and tick **Grounded answers** and a model tested for it. See [Knowledge and cited answers](knowledge-and-citations.md).
+
+For answers, set **Highest permitted classification** to the most private questions and documents the model may receive. Each question can use up to the limits of the approval. If **Maximum input tokens per call** is small, long passages do not fit, and the question ends as **Failed** with **The budget for this has been used up.** When several models are approved, the person asking chooses one.
 
 ## Turn a model off
 

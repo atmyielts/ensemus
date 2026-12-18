@@ -9,6 +9,7 @@ import { SourceLink, sourceLevelChoices } from '@/components/knowledge-view';
 import { KNOWLEDGE_FILE_HELP } from '@/lib/knowledge-files';
 import { documentReason } from '@/lib/reason-words';
 import { MALWARE_CHECK, sourceSharingChoices } from '@/lib/knowledge-source-view';
+import { meaningSearchWords } from '@/lib/knowledge-refusal';
 import {
   PageHead,
   ClassificationBadge,
@@ -67,13 +68,7 @@ export default async function SourcePage({
               {source.documentState === 'searchable' ? (
                 <p className="notice good">
                   This document is ready: you can find passages in it and ask questions about it.{' '}
-                  {source.embeddingState === 'denied'
-                    ? 'Search by meaning is turned off for documents at this level of privacy; word search still works.'
-                    : source.embeddingState === 'failed'
-                      ? 'Search by meaning could not be set up; word search still works.'
-                      : source.embeddingState === 'pending' || source.embeddingState === 'embedding'
-                        ? 'Search by meaning is still being set up.'
-                        : ''}
+                  {meaningSearchWords(source.embeddingState, source.embeddingReason)}
                 </p>
               ) : (
                 <p className="notice">

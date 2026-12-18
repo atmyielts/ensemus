@@ -73,6 +73,8 @@ export type SourcePage = { items: readonly SourceSummary[]; next: string | null 
 
 export type SourceDetail = SourceSummary & {
   canManage: boolean;
+  /** Why search by meaning was denied or failed, as a fixed code. */
+  embeddingReason: string | null;
   documentId: string | null;
   mediaType: string | null;
   sizeBytes: number | null;
@@ -751,6 +753,7 @@ async function view(
     canRead: !!doc,
     documentState: (doc?.state as DocumentState | undefined) ?? null,
     embeddingState: (doc?.embeddingState as EmbeddingState | undefined) ?? null,
+    embeddingReason: doc?.embeddingReason ?? null,
     searchableAt: doc?.searchableAt ?? null,
     sourceModifiedAt: doc?.sourceModifiedAt ?? null,
     version: source.version,

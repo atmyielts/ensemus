@@ -5,7 +5,7 @@ area: knowledge
 tickets: [MODEL-05]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/knowledge/sources/[sourceId]/page.tsx, apps/web/src/app/o/[organizationId]/settings/models/page.tsx, apps/web/src/app/o/[organizationId]/settings/models/workloads/page.tsx, apps/web/src/app/o/[organizationId]/settings/models/workload-form.ts, apps/web/src/components/knowledge-source-file.tsx, apps/web/src/components/ui.tsx, apps/web/src/components/navigation-model.ts, apps/web/src/lib/knowledge-files.ts, apps/web/src/lib/knowledge-source-view.ts, apps/web/src/lib/reason-words.ts, packages/application/src/knowledge/ingest.ts, packages/application/src/knowledge/embeddings.ts, packages/application/src/knowledge/model-jobs.ts, packages/application/src/knowledge/model-execution.ts, packages/application/src/ai/knowledge-call-store.ts, packages/application/src/knowledge/company-search.ts, packages/application/src/knowledge/compiler.ts, packages/workflows/src/knowledge-model-job-activities.ts, workers/workflow/src/knowledge-context.ts, packages/domain/src/knowledge.ts, packages/domain/src/policy.ts, packages/knowledge/src/document-parsing.test.ts, packages/knowledge/src/parsing.test.ts, packages/workflows/src/knowledge-ingest-step.test.ts, tests/integration/knowledge-ingest.test.ts, tests/integration/knowledge-embeddings.test.ts, tests/integration/knowledge-model-jobs.test.ts, tests/browser/specs/model-workloads.spec.ts]
+sources: [apps/web/src/app/o/[organizationId]/knowledge/sources/[sourceId]/page.tsx, apps/web/src/app/o/[organizationId]/settings/models/page.tsx, apps/web/src/app/o/[organizationId]/settings/models/workloads/page.tsx, apps/web/src/app/o/[organizationId]/settings/models/workload-form.ts, apps/web/src/components/knowledge-source-file.tsx, apps/web/src/components/ui.tsx, apps/web/src/components/navigation-model.ts, apps/web/src/lib/knowledge-files.ts, apps/web/src/lib/knowledge-source-view.ts, apps/web/src/lib/reason-words.ts, packages/application/src/knowledge/ingest.ts, packages/application/src/knowledge/embeddings.ts, packages/application/src/knowledge/model-jobs.ts, packages/application/src/knowledge/model-execution.ts, packages/application/src/ai/knowledge-call-store.ts, packages/application/src/knowledge/company-search.ts, packages/application/src/knowledge/compiler.ts, packages/workflows/src/knowledge-model-job-activities.ts, workers/workflow/src/knowledge-context.ts, packages/domain/src/knowledge.ts, packages/domain/src/policy.ts, packages/knowledge/src/document-parsing.test.ts, packages/knowledge/src/parsing.test.ts, packages/workflows/src/knowledge-ingest-step.test.ts, tests/integration/knowledge-ingest.test.ts, tests/integration/knowledge-embeddings.test.ts, tests/integration/knowledge-model-jobs.test.ts, tests/browser/specs/model-workloads.spec.ts, apps/web/src/lib/knowledge-refusal.ts]
 tests: [packages/knowledge/src/document-parsing.test.ts, packages/knowledge/src/parsing.test.ts, packages/workflows/src/knowledge-ingest-step.test.ts, tests/integration/knowledge-ingest.test.ts, tests/integration/knowledge-embeddings.test.ts, tests/integration/knowledge-model-jobs.test.ts, tests/browser/specs/model-workloads.spec.ts]
 ---
 
@@ -71,7 +71,7 @@ Documents already added are picked up later by a regular check, not at once. If 
 
 ## What it does not do yet
 
-- **Without an approval, the document's page keeps saying "Search by meaning is still being set up."** Nothing is under way, and nothing was sent. Word search works as usual.
+- **Without an approval, a document is searched by its words only.** Its page says **Search by meaning is off for this document, because no AI model is approved to prepare it.** Nothing was sent.
 - **Find a passage** and [the company search](search.md) use words only, even for a document that has been indexed by meaning.
 
 ## Other times text goes to a model
@@ -79,6 +79,6 @@ Documents already added are picked up later by a regular check, not at once. If 
 Indexing is not the only way, and the others do not need an **Index documents** approval.
 
 - **Assistants.** When a document is ticked in an assistant's settings, passages from it can go to the model it uses during a run. The access of the person it works for and your company's data rules still apply.
-- **The [public API](public-api.md).** A program can ask a question with an **Answer a question** approval, and passages then go to the approved model.
+- **Questions.** When someone asks a question on the **Knowledge** page, or a program asks one through the [public API](public-api.md), the question and passages go to a model that has an **Answer a question** approval. See [Knowledge and cited answers](knowledge-and-citations.md).
 
 See [Data classes and what leaves](data-classes-and-egress.md).
