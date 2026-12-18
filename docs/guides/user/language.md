@@ -21,4 +21,4 @@ You can see the menus in English, Oʻzbekcha or Русский.
 
 Your choice is remembered in this browser. On another browser or device, choose it again.
 
-So far the menus are translated. Pages that are not translated yet stay in English.
+So far the menus and these guides are translated. Pages that are not translated yet stay in English.

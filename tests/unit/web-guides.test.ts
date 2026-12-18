@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { GuideBlocks } from '../../apps/web/src/components/guide-blocks';
 import {
   GUIDE_PAGES,
+  GUIDE_SECTIONS,
   type GuideBlock,
   type GuidePage,
   type GuideSection,
@@ -16,9 +17,12 @@ import {
   blocksFor,
   headingsOf,
   hrefOf,
+  languageOf,
   pageFor,
   pagesFor,
   sectionsFor,
+  sectionTitleFor,
+  titleFor,
 } from '../../apps/web/src/lib/guides';
 import { repoRoot } from '../helpers/stack';
 
@@ -198,7 +202,7 @@ describe('a link to a page this mode does not have', () => {
     },
   ];
   const shown = (mode: GuidePage['modes'][number]) =>
-    render(blocksFor(page('here', { blocks }), mode, pages));
+    render(blocksFor(page('here', { blocks }), mode, 'en', pages));
 
   it('becomes plain text, so nobody follows it to a dead end', () => {
     const html = shown('sovereign');
@@ -224,6 +228,7 @@ describe('a link to a page this mode does not have', () => {
       blocksFor(
         page('here', { blocks: [{ b: 'p', inline: [link('javascript:alert(1)')] }] }),
         'cloud',
+        'en',
         pages,
       ),
     );
@@ -275,7 +280,7 @@ describe('how a guide renders', () => {
       },
       { b: 'h', level: 2, inline: [text('What you can do')] },
     ];
-    const html = render(blocksFor(page('here', { blocks }), 'sovereign', pages));
+    const html = render(blocksFor(page('here', { blocks }), 'sovereign', 'en', pages));
     expect(html.indexOf('<blockquote')).toBe('<div class="guide">'.length);
     expect(html).toContain(`<strong>Not yet tested end to end.</strong> ${BANNER}`);
     expect(html.indexOf(BANNER)).toBeLessThan(html.indexOf('What you can do'));
@@ -361,6 +366,65 @@ describe('the headings of a guide', () => {
   it('gives no address to a heading with no letters it could use', () => {
     expect(headingsOf([heading(2, '“…”')])[0]).toEqual({ level: 2, id: undefined });
     expect(render([heading(2, '“…”')])).toBe('<div class="guide"><h2>“…”</h2></div>');
+  });
+});
+
+describe('a guide in the language someone chose (ADR-050)', () => {
+  const said = (v: string, level = 2): GuideBlock => ({ b: 'h', level, inline: [text(v)] });
+  const link = (v: string, href: string): GuideBlock => ({
+    b: 'p',
+    inline: [{ t: 'link', v, href }],
+  });
+  const translated = page('here', {
+    title: 'Approvals',
+    modes: ['cloud'],
+    blocks: [said('Before you start'), link('Billing', 'cloud-only'), said('Before you start')],
+    translations: {
+      ru: {
+        title: 'Согласования',
+        blocks: [said('Перед началом'), link('Оплата', 'cloud-only'), said('Перед началом')],
+      },
+    },
+  });
+
+  it('shows the translation, at the addresses the English headings have', () => {
+    const html = render(blocksFor(translated, 'cloud', 'ru', pages));
+    expect(html).toContain('<h2 id="before-you-start">Перед началом</h2>');
+    expect(html).toContain('<h2 id="before-you-start-1">Перед началом</h2>');
+    expect(titleFor(translated, 'ru')).toBe('Согласования');
+    expect(languageOf(translated, 'ru')).toBe('ru');
+  });
+
+  it('is in English when there is no translation', () => {
+    expect(blocksFor(translated, 'cloud', 'uz', pages)).toEqual(
+      blocksFor(translated, 'cloud', 'en', pages),
+    );
+    expect(titleFor(translated, 'uz')).toBe('Approvals');
+    expect(languageOf(translated, 'uz')).toBe('en');
+    expect(sectionTitleFor({ id: 'x', title: 'Work' }, 'uz')).toBe('Work');
+  });
+
+  it('still turns a link this mode cannot follow into text', () => {
+    expect(render(blocksFor(translated, 'cloud', 'ru', pages))).toContain('/help/cloud-only');
+    const html = render(blocksFor(translated, 'sovereign', 'ru', pages));
+    expect(html).toContain('<p>Оплата</p>');
+  });
+
+  it.each(['uz', 'ru'] as const)('has every guide and section in %s', (language) => {
+    const missing = GUIDE_PAGES.filter((one) => !one.translations?.[language]);
+    expect(missing.map((one) => one.slug)).toEqual([]);
+    for (const section of GUIDE_SECTIONS) expect(section.titles?.[language]).toBeTruthy();
+    expect(GUIDE_PAGES.length).toBeGreaterThan(0);
+  });
+
+  it.each(['uz', 'ru'] as const)('keeps every heading address in %s', (language) => {
+    for (const one of GUIDE_PAGES) {
+      const mode = one.modes[0] as GuidePage['modes'][number];
+      const ids = (blocks: readonly GuideBlock[]) => headingsOf(blocks).filter(Boolean);
+      const english = ids(blocksFor(one, mode, 'en'));
+      expect(ids(blocksFor(one, mode, language)), one.slug).toEqual(english);
+      for (const heading of english) expect(heading?.id, one.slug).toBeTruthy();
+    }
   });
 });
 

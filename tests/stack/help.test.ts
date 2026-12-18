@@ -63,6 +63,27 @@ describe('the index, signed out', () => {
   });
 });
 
+describe('in the language someone chose (ADR-050)', () => {
+  it.skipIf(HERE.length === 0).each(['uz', 'ru'] as const)(
+    'shows a guide in %s',
+    async (language) => {
+      const [page] = HERE as [(typeof HERE)[number]];
+      const { status, html } = await read(`/help/${page.slug}`, {
+        cookie: `ensemus_lang=${language}`,
+      });
+      expect(status).toBe(200);
+      expect(html).toContain(`<h1>${escaped(page.translations?.[language]?.title ?? '')}</h1>`);
+      expect(html).toContain(`lang="${language}"`);
+    },
+  );
+
+  it.skipIf(HERE.length === 0)('is in English for a language it does not have', async () => {
+    const [page] = HERE as [(typeof HERE)[number]];
+    const { html } = await read(`/help/${page.slug}`, { cookie: 'ensemus_lang=de' });
+    expect(html).toContain(`<h1>${escaped(page.title)}</h1>`);
+  });
+});
+
 describe('the same page for everyone', () => {
   const FIRST_NAME = `Help Tenant A ${randomUUID()}`;
   const SECOND_NAME = `Help Tenant B ${randomUUID()}`;

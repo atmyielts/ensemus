@@ -17,8 +17,11 @@ Ensemus starts in Uzbekistan, where people work in Uzbek and Russian. Every page
 
 **D4. Uzbek in Latin script,** with ʻ (U+02BB) in oʻ and gʻ.
 
+**D5. The help guides, whole.** Each guide the product shows has an Uzbek and a Russian version in `docs/guides/uz` and `docs/guides/ru`, compiled into the same module, and Help shows the chosen one. A translation is the same guide block for block, and `check:guides` refuses one that is not, so a heading keeps its English address and every link still works. Buttons and messages are quoted in English with their meaning in brackets, because the product still shows them in English. The Uzbek guides use the 2021 alphabet (ó, ǵ, ş, ç), as the owner asked. The dictionaries still follow D4, so a menu name is spelled two ways until they move too.
+
 ## Consequences
 
 - Until more pages are translated, a page can mix a translated menu with English content. The Account page says so.
-- A native speaker should review both dictionaries before launch.
+- A native speaker should review both dictionaries and the guides before launch.
+- Changing a guide means changing both translations with it.
 - Error messages, page text and emails are later steps.
