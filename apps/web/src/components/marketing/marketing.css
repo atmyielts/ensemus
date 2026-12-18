@@ -213,6 +213,7 @@
 }
 .mk-header-actions .mk-link {
   padding: 0.5rem 0.8rem;
+  white-space: nowrap;
   font-size: 0.95rem;
   text-decoration: none;
   color: var(--mk-stage-ink);
