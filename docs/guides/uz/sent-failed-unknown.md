@@ -60,7 +60,7 @@ Kutiş tugagandan keyin kelgan javobga işoniladi, çunki bu poçta serveringizn
 
 ### Kim javob bera oladi
 
-Işning mas’ul egasi hamda işni kóra oladigan taşkilot egalari va administratorlari. Işga faqat biriktirilgan odam bularning hammasini óqiy oladi va şu yozuvni kóradi: "The accountable owner of this work or an organization admin says what they found." (Nima topilganini bu işning mas’ul egasi yoki taşkilot administratori aytadi.) Boşqa heç kimdan sóralmaydi.
+Işning mas’ul egasi hamda işni kóra oladigan taşkilot egalari va administratorlari. Işga faqat biriktirilgan odam bularning hammasini óqiy oladi va şu yozuvni kóradi: "The accountable owner of this work or an organization admin says what they found." (Nima topilganini bu işning mas’ul egasi yoki taşkilot administratori aytadi.) Boşqa heç kim, hatto xatni ózi taklif qilgan va bu haqda xabar olgan bólsa ham, javob bera olmaydi.
 
 ## Yuborilmagan (Not sent)
 
@@ -75,7 +75,7 @@ Sababi sahifada aytiladi. Buni Ensemus yoki poçta serveringiz aytayotgan bólsa
 | "Your mail server did not offer an encrypted connection, so nothing was sent." (Poçta serveringiz şifrlangan ulanişni taklif qilmadi, şuning uçun heç narsa yuborilmadi.) | Operatoringizga ayting. U şunday sozlamaguniça Ensemus xatni şifrlanmagan holda yubormaydi |
 | "Your mail server did not accept the credential." (Poçta serveringiz kiriş ma’lumotlarini qabul qilmadi.) | Taşkilot egasi yoki administratori tóǵri kiriş ma’lumotlari bilan yangi ulaniş qóşadi va eskisini bekor qiladi |
 | "The credential for your mail server could not be opened." (Poçta serveringiz uçun kiriş ma’lumotlarini oçib bólmadi.) | Operatoringizga ayting |
-| "Nothing on this deployment was able to pick it up." (Bu órnatmada uni qabul qilib oladigan heç narsa topilmadi.) | Operatoringizga ayting. Şuningdek, [Boşqa tizimlarni ulaş](connections.md) sahifasida aytilganidek, ulanişda sertifikat nomi kórsatilganini tekşiring |
+| "Nothing here was able to send it." (Bu yerda uni yubora oladigan heç narsa topilmadi.) | Operatoringizga ayting. Şuningdek, [Boşqa tizimlarni ulaş](connections.md) sahifasida aytilganidek, ulanişda sertifikat nomi kórsatilganini tekşiring |
 | "Your mail server refused it." (Poçta serveringiz uni rad etdi.) | Poçta serveringiz “yóq” dedi. Sababini uni yurituvçi odamdan sórang |
 | "Your mail server refused a recipient." (Poçta serveringiz oluvçilardan birini rad etdi.) | Manzillarni tekşiring. Biri xato bólsa, yangi xat taklif qiling, çunki qayta sóraşda óşa matn va manzillarning ózi işlatiladi |
 | "What was stored no longer matched what was approved, so it was stopped." (Saqlangan narsa tasdiqlangan narsaga mos kelmay qoldi, şuning uçun u tóxtatildi.) | Operatoringizga ayting. Xat hali ham kerak bólsa, yangisini taklif qiling |
@@ -122,12 +122,12 @@ Unda Ensemus neça marta uringani ham aytiladi. "Ensemus has tried 3 times, and 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
 | "Only an action in an unknown state can be resolved." (Faqat noma’lum holatdagi amal bóyiça javob beriş mumkin.) | U endi kutmayapti, çunki boşqa odam yoki poçta serveringiz javob bergan | Sahifani qayta yuklang va hozir nima deyilganini óqing |
-| "Only an action that was not sent can be asked for again." (Faqat yuborilmagan amalni qayta sóraş mumkin.) | U **Not sent** holatida emas yoki oldingi qayta sórov hali oçiq yoxud amalga oşgan | U havola qilgan yangiroq amalga qarang |
+| "Only something that was not sent can be tried again." (Faqat yuborilmagan narsa uçun qayta urinib kóriş mumkin.) | U **Not sent** holatida emas yoki oldingi qayta sórov hali oçiq yoxud amalga oşgan | U havola qilgan yangiroq amalga qarang |
 | "You do not have permission to do that." (Buni qilişga ruxsatingiz yóq.) | Siz bu işni óqiy olasiz, lekin u uçun javob bera olmaysiz | Uning mas’ul egasiga yoki taşkilot administratoriga murojaat qiling |
-| "Please give a reason." (Sababini kórsating.) | **How do you know?** maydoni bóş qolgan | Nimani tekşirganingizni yozing |
+| "Please give a reason, so others know why." (Boşqalar sababini bilişi uçun sabab yozing.) | **How do you know?** maydoni bóş qolgan | Nimani tekşirganingizni yozing |
 | "Someone else changed this first. Check the latest version and try again." (Buni sizdan oldin boşqa odam ózgartirdi. Eng sónggi versiyani tekşirib, qayta urinib kóring.) | Sahifa sizda oçiq turganida u ózgargan | Sahifani qayta yuklang |
-| "This connection is not active." (Bu ulaniş faol emas.) | Ulaniş bekor qilingan, şuning uçun **Ask for it again** endi taklif qilinmaydi | Boşqa ulaniş orqali yangi xat taklif qiling |
-| **Page not found** (sahifa topilmadi) yoki "Not found, or you do not have access." (Topilmadi yoki sizda kiriş huquqi yóq.) | Bu tegişli bólgan işni óqiy olmaysiz yoki u mavjud emas | Iş egasiga murojaat qiling |
+| "This connection is not working right now. Reconnect it, then try again." (Bu ulaniş hozir işlamayapti. Uni qayta ulang, keyin yana urinib kóring.) | Ulaniş bekor qilingan, şuning uçun **Ask for it again** endi taklif qilinmaydi | Boşqa ulaniş orqali yangi xat taklif qiling |
+| **Page not found** (sahifa topilmadi) yoki "We could not find that. It may have been removed, or it is not shared with you." (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.) | Bu tegişli bólgan işni óqiy olmaysiz yoki u mavjud emas | Iş egasiga murojaat qiling |
 
 ## Boşqalar nimani kóradi
 

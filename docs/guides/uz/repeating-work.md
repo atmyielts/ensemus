@@ -15,7 +15,7 @@ Ba’zi işlar takrorlanib turadi, masalan, har duşanba tayyorlanadigan hisobot
 | Maydon | Nima yoziş kerak |
 |---|---|
 | **What should be true each time?** (Har safar nima amalga oşgan bólişi kerak?) | Har bir iş oladigan nom |
-| **Pattern** (takrorlaniş turi) va **How often** (qançalik tez-tez) | Kun, hafta yoki oy bóyiça; har birida yoki bittasini oralatib, ya’ni har ikkinçisida |
+| **Pattern** (takrorlaniş turi) va **How often** (qançalik tez-tez) | Kun, hafta yoki oy bóyiça, va son: 1 — har birida, 2 — har ikkinçisida va hokazo |
 | **On these days** (şu kunlarda) | Haftalik takrorlaniş uçun. Kamida bittasini tanlang |
 | **Day of the month** (oyning kuni) | Oylik takrorlaniş uçun. Qisqaroq oyda uning oxirgi kuni olinadi |
 | **Time** (vaqt) va **Time zone** (vaqt mintaqasi) | Soat kórsatadigan vaqt va qaysi joyning soati ekani |
@@ -34,7 +34,7 @@ Soat yozgi yoki qişki vaqtga ótganda, soatdagi vaqt ózgarmaydi.
 
 ## Nima qilganini kóriş
 
-Har birining óz sahifasi bor. Unda keyingi uçta sana va oxirgi sanalar nima bilan tugagani kórsatiladi, har bir işga havola bilan.
+Uni keyinroq topiş uçun **Işlar** sahifasini oçing, **New work** tugmasini bosing, **Set up repeating work** havolasiga óting, keyin róyxatni kóriş uçun sahifa yuqorisidagi **Repeating work** (takrorlanuvçi işlar) havolasini bosing. Róyxatdan birini tanlasangiz, uning óz sahifasi oçiladi. Unda keyingi uçta sana, oxirgi sanalar nima bilan tugagani va har bir işga havola kórsatiladi.
 
 Siz óz takrorlanuvçi işlaringizni kórasiz. Taşkilot egalari va administratorlari hammanikini kóradi, çeklangan işlar uçun va ular kóra olmaydigan loyihalar uçun bólganlari bundan mustasno.
 
@@ -55,4 +55,4 @@ Ensemus bir muddat işlamay turgan yoki kompaniyangiz vaqtinça tóxtatilgan bó
 
 ## Hozirça nima qila olmaydi
 
-U odamlar uçun iş yaratadi. U iş jarayonini yoki yordamçini işga tuşira olmaydi.
+U iş yaratadi va uni boşlaş uçun yordamçini işga tuşira oladi. U iş jarayonini işga tuşira olmaydi.

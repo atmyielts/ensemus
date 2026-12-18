@@ -5,7 +5,7 @@ area: start
 tickets: [UX-15, CONNECT-08]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/people/page.tsx, apps/web/src/app/o/[organizationId]/people/[membershipId]/page.tsx, apps/web/src/app/o/[organizationId]/people/teams/[teamId]/page.tsx, packages/application/src/person-pages.ts, packages/application/src/team-pages.ts, apps/web/src/components/confirm-form.tsx, apps/web/src/server/work-actions.ts, apps/web/src/lib/messages.ts, packages/application/src/people.ts, packages/application/src/work.ts, packages/domain/src/policy.ts, tests/stack/product-flows.test.ts]
+sources: [apps/web/src/app/o/[organizationId]/people/page.tsx, apps/web/src/app/o/[organizationId]/people/[membershipId]/page.tsx, apps/web/src/app/o/[organizationId]/people/teams/[teamId]/page.tsx, packages/application/src/person-pages.ts, packages/application/src/team-pages.ts, apps/web/src/components/confirm-form.tsx, apps/web/src/server/work-actions.ts, apps/web/src/lib/messages.ts, packages/application/src/people.ts, packages/application/src/work.ts, packages/domain/src/policy.ts, tests/stack/product-flows.test.ts, packages/application/src/directory-plan.ts, packages/domain/src/workspace-suites.ts]
 tests: []
 ---
 
@@ -27,15 +27,15 @@ tests: []
 | Make someone an owner | No | No | Yes |
 | Manage teams | No | Yes | Yes |
 | Choose who someone reports to | No | Not for owners | Yes |
-| Choose a new owner for restricted work nobody can reach | No | No | Yes |
+| Choose a new owner for restricted work they cannot see, when its owner was disabled | No | No | Yes |
 
 ## Members
 
-Each member shows their name, **Active** or **Disabled**, and their access. If you cannot manage them, you see their access as text. An admin looking at an owner sees **and only an owner can change this**. An organization with one owner shows **the only owner**, and that owner cannot be changed or disabled until there is another.
+Each member shows their name and their access, and **Disabled** if they have been disabled. If you cannot manage them, you see their access as text. An admin looking at an owner sees **Only an owner can change this**. If there is only one owner, admins and the owner see **The only owner, so this stays as it is** instead, and that owner cannot be changed or disabled until there is another.
 
 ### Open someone's page
 
-Select a person's name, here or wherever it appears as an owner. Their page shows their access, the teams you share with them, what they are responsible for, and what is waiting on them. It holds only work and clients you can see yourself.
+Select a person's name, here or wherever it appears as an owner. Their page shows their access, their teams, what they are responsible for, and what is waiting on them. Members see only the teams they share with that person. It holds only work and clients you can see yourself.
 
 ### Choose someone's manager
 
@@ -59,7 +59,7 @@ It takes effect on their next click. There is no button to bring them back, and 
 
 ## Work whose owner was disabled
 
-This appears for owners and admins when there is such work. It says **This work needs someone new to answer for it.**
+This appears for owners and admins when there is such work. It says **Each of these needs someone new to answer for it.**
 
 - Work you can see is listed by title. Open it and use **Hand over to**.
 - **Restricted work** you cannot see appears only to organization owners, with no title. Press **Choose a new owner**, choose under **New owner**, tick the box, and press **Make them the owner**.
@@ -70,7 +70,7 @@ Choosing a new owner this way shows you nothing about the work, and you still ca
 
 Owners and admins can create and arrange teams.
 
-- To create one, fill in **Team name**, choose **Part of (optional)** if it sits inside another team, and press **Create team**.
+- To create one, fill in **Team name**, choose a team under **Inside another team (optional)** if it sits inside one, and press **Create team**.
 - To add someone, use **Add to** and the team's name, then press **Add**.
 - To take someone off, press **Remove** next to their name.
 - To move a team, use **Move** and the team's name, choose a team or **No parent team**, and press **Move**.
@@ -96,7 +96,7 @@ Everyone sees which teams there are, how they nest, and how many people each has
 | Someone cannot report to themselves, or to anyone who reports to them. | This would make a loop | Choose a different manager |
 | This team comes from your directory, so it changes only there. | It mirrors a Google or Microsoft group | Change the group at the provider |
 | Please check the details and try again. | The box was not ticked, the name is empty or too long, or the person is disabled or is not in this organization | Check the form, and try again |
-| Not found, or you do not have access. | That person or team no longer exists here, or is not in this organization | Reload the page |
+| We could not find that. It may have been removed, or it is not shared with you. | That person or team no longer exists here, or is not in this organization | Reload the page |
 
 ## What another organization can see
 
@@ -104,4 +104,4 @@ Nothing here. Members, teams and invitations are visible only inside their own o
 
 ## Teams mirrored from a provider
 
-A connected Google Workspace or Microsoft 365 directory can mirror groups as teams. Sync controls their membership; change the source group rather than editing its mirrored team. Nested membership is bounded and cycles are cut. Access changes take effect after a successful sync, and revoking the connection removes its mirrored teams. A provider test-tenant acceptance run is still required for the release candidate.
+A connected Google Workspace or Microsoft 365 directory can mirror groups as teams. Sync controls their membership; change the source group rather than editing its mirrored team. People in groups inside a group are included, up to five levels down. Access changes take effect after a successful sync, and revoking the connection removes its mirrored teams.

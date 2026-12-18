@@ -6,19 +6,19 @@ title: Ensemus’dan elektron xat yuboriş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Ensemus’dan yuboriladigan xat har doim biror işga tegişli bóladi va uning aynan qanday yozilganini har doim boşqa odam tasdiqlaşi kerak. U tasdiqlamaguniça heç narsa ketmaydi. Xat ketgandan keyin esa uni qaytarib bólmaydi.
+Ensemus’da siz taklif qiladigan xat har doim biror işga tegişli bóladi va uning aynan qanday yozilganini har doim boşqa odam tasdiqlaşi kerak. U tasdiqlamaguniça heç narsa ketmaydi. Xat ketgandan keyin esa uni qaytarib bólmaydi.
 
 ## Xat taklif qiliş
 
 Buning uçun siz şu işda iştirok etişingiz yoki uni kóra oladigan taşkilot egasi yoxud administratori bólişingiz kerak. Taşkilotingizda elektron poçta ulanişi bólişi lozim. [Boşqa tizimlarni ulaş](connections.md) sahifasiga qarang.
 
-1. Işni oçing va **Emails from this work** (şu iş bóyiça xatlar) bólimiga óting.
+1. Işni oçing va **Changes outside Ensemus** (Ensemus’dan taşqaridagi ózgarişlar) bólimiga óting.
 2. **Propose an email** (xat taklif qiliş) tugmasini bosing.
 3. Şaklni tóldiring.
 4. **Who approves it?** (kim tasdiqlaydi?) ostida şu işni kóra oladigan, ózingizdan boşqa odamni tanlang.
 5. **Ask for approval** (tasdiq sóraş) tugmasini bosing.
 
-Amalning óz sahifasi oçiladi va unda **Waiting for approval** (tasdiq kutilmoqda) holati kórinadi. Keyinçalik unga asosiy menyudagi **Taşqi amallar** sahifasidan qaytişingiz mumkin.
+Amalning óz sahifasi oçiladi va unda **Waiting for approval** (tasdiq kutilmoqda) holati kórinadi. Keyinçalik unga asosiy menyuda **Tasdiqlaşlar**, keyin **Taşqi amallar** orqali qaytişingiz mumkin.
 
 | Maydon | Nima yoziş kerak |
 |---|---|
@@ -34,10 +34,10 @@ Kimga, nusxa va yaşirin nusxa maydonlariga jami 50 ta manzil siǵadi. Xatga fay
 
 ## Tasdiqlovçi nimani kóradi
 
-Siz tanlagan odam sórovni **Tasdiqlaşlar** va **Xabarlar** sahifalarida topadi. Tasdiq sórovi ham, eslatma ham elektron poçta orqali yuborilmaydi. Tasdiqlovçi **The exact email** (xatning aynan ózi) bólimini, jumladan yaşirin nusxa manzillarini ham kóradi.
+Siz tanlagan odam sórovni **Tasdiqlaşlar** va **Xabarlar** sahifalarida topadi. Órnatmangizda elektron poçta sozlangan va bu odam elektron poçta manzilini tasdiqlagan bólsa, uning **Email settings** (elektron poçta sozlamalari) tanloviga qarab, sórov va eslatmalar unga elektron poçta orqali ham kelişi mumkin. Tasdiqlovçi **The exact email** (xatning aynan ózi) bólimini, jumladan yaşirin nusxa manzillarini ham kóradi.
 
-- **Approve** (tasdiqlaş): "Ensemus then sends exactly this, once, through your mail server." (Şundan keyin Ensemus aynan şuni poçta serveringiz orqali bir marta yuboradi.)
-- **Deny** (rad etiş): "It is not sent, and it will not be without a new approval." (U yuborilmaydi va yangi tasdiqsiz yuborilmaydi ham.)
+- **Approve** (tasdiqlaş): "If you approve, Ensemus sends exactly this, once, through your mail server." (Tasdiqlasangiz, Ensemus aynan şuni poçta serveringiz orqali bir marta yuboradi.)
+- **Deny** (rad etiş): "If you deny it, it is not sent, and it will not be without a new approval." (Rad etsangiz, u yuborilmaydi va yangi tasdiqsiz yuborilmaydi ham.)
 
 Tasdiq sórovi 72 soat oçiq turadi. Şu vaqt içida heç kim qaror qilmasa, u yopiladi va xat ketmaydi. Tasdiqlangan, lekin hali ketmagan xat tasdiǵining ham muddati tugaydi va xat "Nobody sent it before its approval ran out, so it will not go late." (Tasdiq muddati tugaguniça uni heç kim yubormadi, şuning uçun u muddat ótgandan keyin yuborilmaydi.) degan yozuv bilan yakunlanadi.
 
@@ -82,19 +82,19 @@ Iş yaratayotganda uning bajarilganini isbotlaydigan narsa sifatida **The outsid
 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| "Sending email is not turned on for this deployment." (Bu órnatmada elektron xat yuboriş yoqilmagan.) | Operatoringiz konnektorlarni yoqmagan | Operatoringizga murojaat qiling |
-| "Restricted work cannot be sent outside this deployment." (Çeklangan işni bu órnatmadan taşqariga yuborib bólmaydi.) | Çeklangan işdan heç narsa taşqariga çiqmaydi va buni heç qanday rol ózgartirmaydi | Bu yerda uni yuboradigan yól yóq. Xat boşqa işga tegişli bólişi kerakmi, buni taşkilotingiz hal qiladi |
+| "Sending email is not turned on here." (Bu yerda elektron xat yuboriş yoqilmagan.) | Operatoringiz konnektorlarni yoqmagan | Operatoringizga murojaat qiling |
+| "Restricted work cannot be emailed outside Ensemus." (Çeklangan işni elektron poçta orqali Ensemus’dan taşqariga yuborib bólmaydi.) | Çeklangan işdan heç narsa taşqariga çiqmaydi va buni heç qanday rol ózgartirmaydi | Bu yerda uni yuboradigan yól yóq. Xat boşqa işga tegişli bólişi kerakmi, buni taşkilotingiz hal qiladi |
 | "This organization has no connection that can send email." (Bu taşkilotda xat yubora oladigan ulaniş yóq.) | Faol elektron poçta ulanişi yóq | Taşkilot egasi yoki administratori uni **Connections** (ulanişlar) sahifasida qóşadi |
 | "An email needs someone else to approve it, and nobody else who can see this work is able to." (Xatni boşqa odam tasdiqlaşi kerak, ammo bu işni kóra oladiganlar orasida buni qila oladigan boşqa odam yóq.) | Uni kóra oladigan yagona odam sizsiz, óz sórovingizni esa tasdiqlay olmaysiz | Işga yana kimnidir qóşing |
-| "You cannot approve your own request." (Óz sórovingizni tasdiqlay olmaysiz.) | Siz ózingizni tanladingiz | Boşqa odamni tanlang |
-| "A review of this work is already open. It has to be decided first." (Bu iş bóyiça kórib çiqiş allaqaçon oçiq. Avval uni hal qiliş kerak.) | Bu işda allaqaçon oçiq tasdiq sórovi bor | Qarorni kuting yoki tegişli odamdan qaror qilişini sórang |
+| "You cannot approve your own request. Someone else needs to decide it." (Óz sórovingizni tasdiqlay olmaysiz. U bóyiça boşqa odam qaror qilişi kerak.) | Siz ózingizni tanladingiz | Boşqa odamni tanlang |
+| "A review of this work is already waiting. It needs a decision before you ask for another." (Bu iş bóyiça kórib çiqiş allaqaçon kutib turibdi. Yangisini sóraşdan oldin u bóyiça qaror qilinişi kerak.) | Bu işda allaqaçon oçiq tasdiq sórovi bor | Qarorni kuting yoki tegişli odamdan qaror qilişini sórang |
 | "Check these addresses. Each one needs to be a whole email address." (Bu manzillarni tekşiring. Har biri tóliq elektron poçta manzili bólişi kerak.) | Biror manzilni óqib bólmadi yoki manzillar 50 tadan kóp | Maydonni tuzating. Yozganlaringiz saqlanib qoladi |
 | "Please check the details and try again." (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Şakldagi boşqa biror narsa tóǵri kelmadi | Har bir maydonni tekşiring |
-| "This connection is not active." (Bu ulaniş faol emas.) | Ulaniş bekor qilingan | Boşqasini tanlang yoki taşkilot egasi yoxud administratoriga murojaat qiling |
+| "This connection is not working right now. Reconnect it, then try again." (Bu ulaniş hozir işlamayapti. Uni qayta ulang, keyin yana urinib kóring.) | Ulaniş bekor qilingan | Boşqasini tanlang yoki taşkilot egasi yoxud administratoriga murojaat qiling |
 | "This can no longer be changed, because Ensemus has already tried to send it." (Buni endi ózgartirib bólmaydi, çunki Ensemus uni yuborişga allaqaçon uringan.) | Ózgariş keç kiritildi | Xat qanday yakunlanganini [Yuborilgan, yuborilmagan va noma’lum](sent-failed-unknown.md) sahifasi yordamida aniqlang |
-| "That cannot be done while the work is in this status." (Iş bu holatda ekan, buni qilib bólmaydi.) | Iş tugagan yoki tóxtatilgan | Undan endi heç narsa yuborib bólmaydi |
-| "This approval is assigned to someone else." (Bu tasdiq boşqa odamga biriktirilgan.) | Uni faqat nomi kórsatilgan odam hal qila oladi | Óşa odamga murojaat qiling |
-| "Not found, or you do not have access." (Topilmadi yoki sizda kiriş huquqi yóq.) | Siz bu işni kóra olmaysiz | Uning egasiga murojaat qiling |
+| "That cannot be done while the work has this status. Reload to see where it stands." (Iş şu holatda turganda buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani qayta yuklang.) | Iş tugagan yoki tóxtatilgan | Undan endi heç narsa yuborib bólmaydi |
+| Odamning ismi, keyin "decides this one." (bu haqda qaror qiladi.) | Uni faqat nomi kórsatilgan odam hal qila oladi | Óşa odamga murojaat qiling |
+| **Page not found** (sahifa topilmadi) yoki "We could not find that. It may have been removed, or it is not shared with you." (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.) | Siz bu işni kóra olmaysiz | Uning egasiga murojaat qiling |
 
 ## Boşqalar nimani kóradi
 
@@ -105,4 +105,4 @@ Iş yaratayotganda uning bajarilganini isbotlaydigan narsa sifatida **The outsid
 
 ## Xat qayerga boradi
 
-Ensemus har bir xatni operatoringiz şu órnatma uçun belgilagan yagona poçta serveriga topşiradi va taşkilotdagi heç kim boşqa serverni kórsata olmaydi. Sovereign órnatmasida operatoringiz buni óz hududingizdagi poçta serveri qilib belgilaydi. Poçta serveringiz keyin nima qilişi unga boǵliq.
+Ensemus siz şu tarzda taklif qilgan har bir xatni operatoringiz şu órnatma uçun belgilagan yagona poçta serveriga topşiradi va taşkilotdagi heç kim boşqa serverni kórsata olmaydi. Sovereign órnatmasida operatoringiz buni óz hududingizdagi poçta serveri qilib belgilaydi. Poçta serveringiz keyin nima qilişi unga boǵliq.

@@ -24,7 +24,7 @@ Taşkilot egasi yoki administratori **Avtomatlaştiriş studiyasi** sahifasini, 
 
 Bu tóplam **Campaign** (kampaniya) va **Claim source** (da’vo manbasi) yozuv turlarini hamda **Campaign planner** (kampaniya rejalaştiruvçi) va **Claims checker** (da’volarni tekşiruvçi) yordamçi qoralamalarini yaratadi. Yordamçilar faqat alohida ruxsat berilgan işlar va artefaktlarni óqiydi, qoralamalar tayyorlaydi va heç kim bilan boǵlanmaydi. Yetişmayotgan manbalar odam kórib çiqişi uçun tekşirilmagan holda qoladi.
 
-Taklif qilingan **Review a campaign message** (kampaniya xabarini kórib çiqiş) iş jarayonida taklif qilinadigan xatdan oldin biriktirilgan da’vo va manbalarni kórib çiqiş hamda odamning tasdiǵi turadi. Xat uçun baribir óz sozlangan ulanişi va tasdiǵi kerak. **email.send** sórovini rad etsangiz, bu iş jarayoni kiritilmaydi, lekin yozuv turlari va yordamçi qoralamalari baribir yaratilişi mumkin. Tóplamda ommaviy yuboriş yóq.
+Taklif qilingan **Review a campaign message** (kampaniya xabarini kórib çiqiş) iş jarayonida taklif qilinadigan xatdan oldin biriktirilgan da’vo va manbalarni kórib çiqiş hamda odamning tasdiǵi turadi. Xat uçun baribir óz sozlangan ulanişi va tasdiǵi kerak. **An action outside your organization** (taşkilotingizdan taşqaridagi amal; texnik tafsilotlarida `email.send`) sórovini rad etsangiz, bu iş jarayoni kiritilmaydi, lekin yozuv turlari va yordamçi qoralamalari baribir yaratilişi mumkin. Tóplamda ommaviy yuboriş yóq.
 
 **1.1.0** versiyasi Campaign yozuviga ixtiyoriy **Review note** (kórib çiqiş izohi) maydonini qóşadi. U heç qanday yangi imkoniyat kiritmaydi.
 
@@ -32,7 +32,7 @@ Taklif qilingan **Review a campaign message** (kampaniya xabarini kórib çiqiş
 
 Bu tóplam odamlar qólda yuritişi uçun **Employee onboarding** (yangi xodimni işga kiritiş), **Employment record** (mehnat yozuvi) va **Policy acknowledgement** (qoidalar bilan tanişganlik tasdiǵi) yozuv turlarini yaratadi, ularning hammasi **Restricted** (çeklangan) darajasida. Órnatiş şaxsiy yozuvlarga qóşimça odamlarga kiriş huquqini bermaydi. **Onboarding coordinator** (yangi xodimlar koordinatori) yordamçisi qoralamalarni faqat alohida ruxsat berilgan ommaviy va içki işlar asosida tayyorlaydi; unga mehnat yozuvlari bilan işlaydigan vosita berilmaydi.
 
-**restricted** sórovini rad etsangiz, uçala şaxsiy yozuv turi ham kiritilmaydi. Yordamçi va **Review an onboarding checklist** (yangi xodim uçun tekşiruv róyxatini kórib çiqiş) iş jarayoni qoralamalari ularning óz sórovlari qabul qilinsa, baribir yaratilişi mumkin. Iş jarayoni kiriş huquqi sórovlari bóyiça qarorni odamdan sóraydi; u rol bermaydi va bu qarorlarni avtomatik qóllamaydi.
+Uçta sórov **A level of data** (ma’lumot darajasi) sarlavhasi bilan turadi. Ulardan çeklangan yozuv turlariga tegişlisini (texnik tafsilotlarida `restricted`) rad etsangiz, uçala şaxsiy yozuv turi ham kiritilmaydi. Yordamçi va **Review an onboarding checklist** (yangi xodim uçun tekşiruv róyxatini kórib çiqiş) iş jarayoni qoralamalari ularning óz sórovlari qabul qilinsa, baribir yaratilişi mumkin. Iş jarayoni kiriş huquqi sórovlari bóyiça qarorni odamdan sóraydi; u rol bermaydi va bu qarorlarni avtomatik qóllamaydi.
 
 **1.1.0** versiyasi Employment record yozuviga ixtiyoriy **Private custody note** (saqlaş haqida şaxsiy qayd) maydonini qóşadi. Orqaga qaytarilganda kiritilgan qaydlar va yozuvlarning çeklangan himoyasi saqlanib qoladi.
 
@@ -40,10 +40,10 @@ Bu tóplam odamlar qólda yuritişi uçun **Employee onboarding** (yangi xodimni
 
 **Tóplamlar** sahifasini oçing va yangiroq versiyani xuddi şunday kórib çiqing. Yangi imkoniyatlar har doim yangi qarorni talab qiladi. Yangiroq versiya órnatilgaç, u avval órnatilgan versiyaning órnini egallaydi.
 
-Órnatilgan versiyada **Roll back this version** (bu versiyani orqaga qaytariş) taklif qilinsa, amalni óqib tasdiqlang. Orqaga qaytariş tóplamning oldingi versiyasidagi qoralamalarni tiklaydi, kiritilgan yozuvlar va qóşilgan maydonlarni saqlab qoladi. U taşqi amalni bekor qilmaydi va yozuvlardagi ma’lumotlarni óçirmaydi. Allaqaçon naşr qilingan har qanday narsa alohida kórib çiqilişi kerak va bildirmasdan eskiroq qoralamaga aylanib qola olmaydi.
+Órnatilgan versiyada **Roll back this version** (bu versiyani orqaga qaytariş) taklif qilinsa, amalni óqib tasdiqlang. Orqaga qaytariş oldingi versiyani yana faol qiladi va faqat yangiroq versiya yaratgan, naşr qilinmagan qoralamalarni arxivga oladi. Kiritilgan yozuvlar va qóşilgan maydonlar qoladi. U taşqi amalni bekor qilmaydi va yozuvlardagi ma’lumotlarni óçirmaydi. Allaqaçon naşr qilingan har qanday narsa alohida kórib çiqilişi kerak va bildirmasdan eskiroq qoralamaga aylanib qola olmaydi.
 
 ## Biror narsa mavjud bólmaganda
 
 Vositalar róyxatini óqib bólmasa, sahifa buni aytadi va vositalarga boǵliq narsalarni kiritmaydi. Imkoniyat rad etilgan yoki vosita yetişmayotgan bólsa, **Left out** bólimida sababi kórsatiladi. Órnatilgan tóplamni foydalanişga tayyor deb hisoblaşdan oldin bu natijalarni kórib çiqing.
 
-Iş jarayonining boşlanǵiç andozasi ham qoralamadir. Xususan, andozada uçraşuv yoki buxgalteriya qadami kórsatilgani uning provayderga ulanişi yoki asosidagi funksiya tayyor bólganini anglatmaydi.
+**Jarayonlar ijrosi** sahifasidagi havola orqali oçiladigan **Ready-made workflows** (tayyor iş jarayonlari) boşqaça işlaydi: ulardan birini órnatsangiz, u darhol naşr qilinadi. Har birida unga nima kerakligi yozilgan, masalan, uçraşuv qaydlari yoki buxgalteriya ulanişi. Kerakli narsa yonida **Not available here** (bu yerda mavjud emas) deb yozilgan bólsa, iş jarayoni undan foydalanadigan qadamga yetganda óşa qadam tóxtaydi.

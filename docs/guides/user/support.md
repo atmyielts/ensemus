@@ -5,7 +5,7 @@ area: admin
 tickets: [OPS-22]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/lib/messages.ts, apps/web/src/app/error.tsx, apps/web/src/app/not-found.tsx, apps/web/src/app/restoring/route.ts, docs/00-foundation/adr/ADR-036-release-readiness.md, packages/application/src/saas/support.ts, packages/sovereign/src/diagnostics.ts]
+sources: [apps/web/src/lib/messages.ts, apps/web/src/app/error.tsx, apps/web/src/app/not-found.tsx, apps/web/src/app/restoring/route.ts, docs/00-foundation/adr/ADR-036-release-readiness.md, packages/application/src/saas/support.ts, packages/sovereign/src/diagnostics.ts, apps/web/src/lib/account-destinations.ts, apps/web/src/components/navigation-model.ts, packages/domain/src/policy.ts, apps/web/src/app/o/[organizationId]/account/support/page.tsx, apps/web/src/app/o/[organizationId]/error.tsx, workers/workflow/src/diagnostics-export.ts]
 tests: []
 ---
 
@@ -13,7 +13,7 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-This guide names no address and no hours. Your agreement or whoever runs your deployment gives you those. Ensemus has no support page, no ticket form and no published coverage hours yet, so you cannot ask for help from inside the product.
+This guide names no address and no hours. Your agreement or whoever runs your deployment gives you those. To ask for help from inside the product, open **Account and support**, then **Support**, and fill in **Open a ticket**. Your tickets are listed on the same page. Owners and admins see every ticket in the organization. Select one to read the replies. The page also shows the hours support is available, once they are published.
 
 ## Who to ask
 
@@ -27,7 +27,7 @@ This guide names no address and no hours. Your agreement or whoever runs your de
 
 - What you were doing, and which page you were on.
 - The exact words on the screen.
-- The reference, if you see one. The **Something went wrong** page may say "give your administrator this reference", followed by a short code. That code lets someone find the error in the server's logs.
+- The reference, if you see one. On a page that says **Something went wrong** or **This page could not be shown**, open **If this keeps happening**, when it is there, to see a short code. That code lets someone find the error in the server's logs.
 - Roughly when it happened.
 
 Do not send a password, an API key, a setup code or an invitation link. Nobody helping you should ask for one. Share your organization's content only as far as your agreement and your own policy allow.
@@ -37,7 +37,7 @@ Do not send a password, an API key, a setup code or an invitation link. Nobody h
 | What you see | What it means | What to do |
 |---|---|---|
 | You do not have permission to do that. | Your role does not allow this. | Ask an owner or admin of your organization. |
-| Not found, or you do not have access. | It does not exist, or you cannot see it. Both get the same answer. | Ask someone who can see it to check. |
+| We could not find that. It may have been removed, or it is not shared with you. | It does not exist, or you cannot see it. Both get the same answer. | Ask someone who can see it to check. |
 | **Page not found** | The same, for a whole page. | Check the address, then ask an owner or admin. |
 | Someone else changed this first. Check the latest version and try again. | Another person saved a change before you. | Reload the page, read it again, then redo your change. |
 | Something went wrong on our side. Please try again. | The request failed for a reason you cannot fix. | Try again. If it keeps happening, send what is listed above. |
@@ -47,7 +47,7 @@ Do not send a password, an API key, a setup code or an invitation link. Nobody h
 
 - **It states no response time.** Anything promised about that is in your agreement.
 - **It cannot look into your organization for you.** The product has no feature that lets support staff open your organization's content. This page does not describe what the host of a deployment can reach outside the product. Your agreement covers that.
-- **It cannot send diagnostics.** There is no diagnostics export yet.
+- **It cannot send diagnostics.** On Ensemus Sovereign, whoever runs your deployment can write a diagnostic report to a file, and decides whether to hand it over.
 
 ## Where modes differ
 

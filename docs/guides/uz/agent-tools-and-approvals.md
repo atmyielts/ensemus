@@ -17,17 +17,17 @@ Yordamçi faqat uni Avtomatlaştiriş studiyasida sozlaş paytida belgilab qóyi
 | **Can prepare draft files** (qoralama fayllar tayyorlay oladi) | Işga qoralama fayl saqlaydi. Yangi yordamçilarda bu boşidan belgilangan bóladi, çunki işga tuşirişning óz javobi u tugaganda óçiriladi |
 | **Can propose emails** (elektron xat taklif qila oladi) | Odam tasdiqlaşi uçun xatning aniq matnini yozadi. Xatni heç qaçon ózi yubormaydi |
 
-Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi.
+Bu tóliq róyxat emas. Şaklda boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi.
 
 ## Tasdiqlaşlar
 
 Yordamçi xat taklif qilganda, uning işga tuşirilişi kutib turadi. Işga tuşiriş sahifasida **Waiting for approval** (tasdiq kutilmoqda) yozuvi va tasdiqqa havola çiqadi.
 
-Tasdiq işning mas’ul egasidan sóraladi. Agar işga tuşirgan odamning ózi mas’ul ega bólsa yoki mas’ul ega buni qila olmasa, tasdiq taşkilotingizning şu işni kóra oladigan boşqa bir egasi yoki administratoridan sóraladi. Heç kim ózi işga tuşirgan agentning amalini tasdiqlamaydi.
+Tasdiq işning mas’ul egasidan sóraladi. Agar işga tuşirgan odamning ózi mas’ul ega bólsa yoki mas’ul ega buni qila olmasa, tasdiq taşkilotingizning şu işni kóra oladigan boşqa bir egasi yoki administratoridan sóraladi. Heç kim ózi işga tuşirgan agentning amalini tasdiqlamaydi. Uni boşqa heç kim tasdiqlay olmasa, heç narsa yuborilmaydi va işga tuşiriş tóxtaydi.
 
 Tasdiqda aynan nima yuborilişi kórsatiladi. Óşa odam tasdiqlamaguniça heç narsa yuborilmaydi. Xat yuborilgaç, işga tuşiriş davom etadi.
 
 ## Nima qila olmaydi
 
-- U odamning tasdiǵisiz heç narsa yubora olmaydi.
+- U odamning tasdiǵisiz xabar yubora olmaydi va Ensemus’dan taşqarida biror narsani ózgartira olmaydi. Ikki narsa tasdiqni kutmaydi: u óqiy oladigan ulangan tizimga yuborilgan savol va ulangan Gmail yoki Outlook hisobida saqlangan qoralama.
 - Agar u qilmoqçi bólgan biror narsa rad etilgan bólsa, işga tuşiriş **Finished** (tugadi) holati bilan yakunlanmaydi. [Agent natijasini tekşiriş va qabul qiliş](agent-output.md) sahifasiga qarang.

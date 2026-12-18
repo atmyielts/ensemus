@@ -10,14 +10,14 @@ Yordamçilarni naşr qiladigan odamlar uçun oylik sahifa: har bir yordamçi nim
 
 ## U qayerda
 
-**Yordamçilar** sahifasini oçing. Pastda **What assistants did this month** (yordamçilar bu oyda nima qildi) havolasini tanlang. Havolani taşkilot egalari va administratorlari kóradi. Oylar orasida ótiş uçun **Month before** (oldingi oy) va **Month after** (keyingi oy) tugmalaridan foydalaning.
+**Yordamçilar** sahifasini oçing. Pastda **What assistants did this month** (yordamçilar şu oyda nima qildi) havolasini tanlang. Havolani taşkilot egalari va administratorlari kóradi. Oylar orasida ótiş uçun **Month before** (oldingi oy) va **Month after** (keyingi oy) tugmalaridan foydalaning.
 
 ## Nimani hisoblaydi
 
 Siz kóra oladigan işlarda yordamçi óşa oyda (UTC vaqti bilan) boşlagan işga tuşirişlarni. Yordamçi ózi uçun boşlagan kómakçi işga tuşiriş asosiy işga tuşirişning bir qismi sifatida hisoblanadi.
 
 - **Finished** (tugadi): óz tekşiruvlaridan ótgan javob bilan tugagan.
-- **Not confirmed** (tasdiqlanmagan): tekşiruvlari tasdiqlay olmagan javob bilan tugagan.
+- **Not confirmed** (tasdiqlanmagan): tekşiruvlari tasdiqlay olmagan javob bilan yoki Ensemus’dan taşqarida qilingan, ammo tasdiqlab bólmagan iş bilan tugagan.
 - **Stopped by a person** (odam tóxtatgan): kimdir tóxtatiş tugmasini bosgan.
 - **Ended otherwise** (boşqaça tugagan): xato bilan tugagan, byudjeti yoki vaqti tugagan yoxud qoida uni rad etgan.
 - **Still going** (davom etmoqda): hali tugamagan.

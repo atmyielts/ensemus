@@ -27,20 +27,20 @@ Agar eskirgan sahifada biror amal bajarsangiz, **Someone else changed this first
 
 ## Nima qilmaydi
 
-- **Faqat iş sahifasi jonli yangilanadi.** **Boş sahifa**, **Işlar**, **Tasdiqlaşlar** va **Xabarlar** ularni oçgan paytingizdagi holatni kórsatadi. Yangiliklarni kóriş uçun ularni qayta yuklang.
-- Har qanday ózgariş ham sahifani yangilayvermaydi. Işga qóşilgan odam yoki qóşilgan boǵliqlik sahifani qayta yuklaganingizda kórinadi.
+- **Hamma sahifa ham jonli yangilanmaydi.** **Boş sahifa**, **Tasdiqlaşlar**, **Xabarlar** va **Yordamçilar** ham siz uçun yangi narsalarni ózi kórsatadi, menyudagi sonlar ham yangilanadi. Agar biror narsa yozayotgan bólsangiz yoki şakl oçiq bólsa, sahifa kutadi va **Show it now** (hozir kórsatiş) tugmasini taklif qiladi. **Işlar** va boşqa sahifalarning kópi ularni oçgan paytingizdagi holatni kórsatadi. Yangiliklarni kóriş uçun ularni qayta yuklang.
+- Har qanday ózgariş ham sahifani darhol yangilamaydi. Işga qóşilgan odam yoki qóşilgan boǵliqlik kórinişi uçun taxminan bir daqiqa ketişi mumkin, siz yozayotgan bólsangiz yoki şakl oçiq bólsa, u kutib turadi.
 - U xabar çiqarib, işingizni bólmaydi. Sizning e’tiboringizni kutayotgan narsalar **Xabarlar** sahifasida turadi. [Bildirişnomalar va eslatmalar](notifications.md) sahifasiga qarang.
 - Işni ayni paytda kim kórib turganini aytmaydi.
 
 ## U qaçon tóxtaydi
 
-Quyidagi hollarda sahifa yangilanişdan tóxtaydi. Ulardan faqat tiklaşdan keyin u qayta urinadi.
+Quyidagi hollarda sahifa yangilanişdan tóxtaydi.
 
 | Nima bóldi | Keyin nimani kórasiz |
 |---|---|
-| Siz óçirib qóyildingiz yoki faqat unda bólganingiz uçun kóra oladigan işdan olib taşlandingiz | Sahifa ózgarmaydi, keyingi amalingizda esa **Page not found** (sahifa topilmadi) çiqadi |
-| Siz tizimdan çiqdingiz yoki seansingiz tugadi | Keyingi amalingiz sizni **Sign in to Ensemus** (Ensemus’ga kiriş) sahifasiga olib boradi |
-| Taşkilotingiz zaxira nusxadan tiklanmoqda | Keyingi amalingizda **This organization is being restored** (bu taşkilot tiklanmoqda) çiqadi |
+| Siz óçirib qóyildingiz yoki faqat unda bólganingiz uçun kóra oladigan işdan olib taşlandingiz | **Page not found** (sahifa topilmadi), taxminan bir daqiqa içida yoki keyingi amalingizda |
+| Siz tizimdan çiqdingiz yoki seansingiz tugadi | **Sign in to Ensemus** (Ensemus’ga kiriş), taxminan bir daqiqa içida yoki keyingi amalingizda |
+| Taşkilotingiz zaxira nusxadan tiklanmoqda | **This organization is being restored** (bu taşkilot tiklanmoqda), taxminan bir daqiqa içida yoki keyingi amalingizda |
 
 Qayta yuklaş doim haqiqiy javobni beradi.
 

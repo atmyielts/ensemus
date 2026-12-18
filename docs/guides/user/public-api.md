@@ -5,7 +5,7 @@ area: work
 tickets: [API-12]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [docs/specifications/openapi.yaml, apps/web/src/server/api.ts, apps/web/src/server/relationship-api.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/dependencies/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/events/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/decisions/route.ts, packages/application/src/errors.ts, packages/application/src/idempotency.ts, packages/application/src/work.ts, packages/application/src/approvals.ts, tests/stack/api.test.ts]
+sources: [docs/specifications/openapi.yaml, apps/web/src/server/api.ts, apps/web/src/server/relationship-api.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/dependencies/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/events/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/decisions/route.ts, packages/application/src/errors.ts, packages/application/src/idempotency.ts, packages/application/src/work.ts, packages/application/src/approvals.ts, tests/stack/api.test.ts, apps/web/src/app/api/v1/organizations/[organizationId]/connections/route.ts, apps/web/src/server/knowledge-api.ts, packages/application/src/knowledge/onboarding.ts, apps/web/src/app/api/v1/organizations/[organizationId]/client-onboardings/route.ts]
 tests: []
 ---
 
@@ -55,7 +55,7 @@ curl -X POST "https://localhost:8443/api/v1/organizations/$ORG/work-units" \
   -d '{"title":"The report is sent","objective":"Written for the quarter","completion_criteria":{"artifact_exists":true}}'
 ```
 
-`title`, up to 300 characters, and `objective`, up to 10,000, are required. `project_id` and `due_at` are optional. `completion_criteria` is optional, and takes `artifact_exists` and `reviewer_approved`. Work created this way is **Internal**, with you as its accountable owner.
+`title`, up to 300 characters, and `objective`, up to 10,000, are required. `project_id` and `due_at` are optional. `completion_criteria` is optional, and takes `artifact_exists`, `reviewer_approved` and `external_receipt`. The last is refused unless your organization has an active connection that can send or change something outside Ensemus. Work created this way is **Internal**, with you as its accountable owner.
 
 The answer is 201, with the work and an `ETag` header holding its version.
 
@@ -115,8 +115,8 @@ Connections close after about 15 minutes, and a browser's `EventSource` reconnec
 ## What it will not do
 
 - It has no way to change a status, stop work or reopen it, attach or delete files, or remove a dependency. Use the work's page.
-- It has no way to set a work's sensitivity or a plan, to create clients, projects or teams, to invite people or change their access, or to manage the inbox.
-- Anything not in the table at the top of this page is not available through this API.
+- The calls in the table have no way to set a work's sensitivity or a plan, to create clients, projects or teams, to invite people or change their roles, or to manage the inbox.
+- This page describes only the calls in the table at the top. The API has others, such as those for connections, external actions and meetings.
 
 ## When it refuses
 
@@ -149,7 +149,7 @@ Every refusal has the same shape. Messages are fixed text and never repeat what 
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Send `application/json` |
 | 428 | `PRECONDITION_REQUIRED` | `If-Match` is missing |
 | 500 | `INTERNAL_ERROR` | Something failed on our side. Do not assume repeating it is safe |
-| 503 | `RESTORE_PENDING` | The organization is being restored. Nothing was done, and this is the only code with `retryable` set to `true` |
+| 503 | `RESTORE_PENDING`, `TENANT_BUSY` | The organization is being restored, or is busy with another change. Nothing was done, and these are the only codes with `retryable` set to `true` |
 
 ## What another organization can see
 

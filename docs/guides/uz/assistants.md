@@ -10,7 +10,7 @@ title: Yordamçilar
 
 ## Işga tuşiriş
 
-Işni oçing, keyin undagi yordamçi faoliyatiga óting, naşr qilingan yordamçini tanlang va **Start a run** (işga tuşiriş) tugmasini bosing. Yordamçi sizning kiriş huquqingiz doirasida işlaydi, undan ortiq emas.
+Yordamçini taşkilot egalari va administratorlari işga tuşira oladi. Işni oçing, keyin undagi yordamçi faoliyatiga óting, naşr qilingan yordamçini tanlang va **Start a run** (işga tuşiriş) tugmasini bosing. Yordamçi sizning kiriş huquqingiz doirasida işlaydi, undan ortiq emas.
 
 Agar hali heç narsa işga tuşa olmasa, sahifa buni siz boşlaşingizdan oldin aytadi: birorta AI modeli yoqilmagan bólsa yoki şu oy uçun xarajat çegarasi belgilanmagan bólsa. Xarajat çegarasi har oy uçun alohida belgilanadi, şuning uçun yangi oyga ham u kerak bóladi.
 
