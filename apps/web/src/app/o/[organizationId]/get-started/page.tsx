@@ -194,6 +194,9 @@ export default async function CompanySetupPage({
           </Link>
         </p>
       )}
+      <p className="gap-above">
+        <Link href={`${base}/first-day`}>Open your first-day checklist</Link>
+      </p>
     </OneActionAtATime>
   );
 }
