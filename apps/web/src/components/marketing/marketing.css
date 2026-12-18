@@ -1532,6 +1532,11 @@
   color: var(--mk-muted);
 }
 .mk-tile ul,
+.mk-feature h2 + p {
+  margin-top: 1.1rem;
+  color: var(--mk-muted);
+  line-height: 1.6;
+}
 .mk-feature ul {
   margin: 1.1rem 0 0;
   padding: 0;
