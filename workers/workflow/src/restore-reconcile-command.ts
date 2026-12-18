@@ -1,5 +1,6 @@
 // What `node dist/restore-reconcile.js` does, run after a restore and before anyone is let back in (ADR-030
-// D11). Report mode is the default and changes nothing, the ledger included: it reads and counts.
+// D11). Report mode is the default and changes nothing, the ledger included: it reads, counts, and names each
+// ledger entry that applying would act on.
 //   node dist/restore-reconcile.js [--apply] [--confirm <entry>]... [--confirm-file <path>]... [--quarantine <entry or key>]...
 //     [--requalify-organization <org>]... [--requalify-artifact <org>/<artifact>]...
 //     [--requalify-archive <org>/<import>/<source artifact>]... [--requalify-source <org>/<source>]...
@@ -274,6 +275,9 @@ export async function restoreReconcileCommand(
         confirmed,
         onUnconfirmed: (entry) =>
           print({ event: 'restore_reconcile.entry_unconfirmed', ledgerEntry: ledgerRef(entry) }),
+        // Report mode only. Every kind, a meeting's and a comment's included, which nothing waits for.
+        onToApply: (entry) =>
+          print({ event: 'restore_reconcile.entry_to_apply', ledgerEntry: ledgerRef(entry) }),
         // A key that names no entry can hold anything, so it stays out of this. It is in the store.
         onInvalid: (named) =>
           print({

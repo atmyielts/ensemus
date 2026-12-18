@@ -291,6 +291,47 @@ describe('the command', () => {
     expect(parsed[3]).toMatchObject({ needsAttention: 2, tenants: 1 });
   });
 
+  it('names each entry applying would act on, a meeting and a comment included', async () => {
+    const entries = ['meeting', 'work_comment', 'artifact'].map((targetType) => ({
+      organizationId: randomUUID(),
+      targetType,
+      targetId: randomUUID(),
+      deletedAt: new Date(),
+    }));
+    const lines: string[] = [];
+    const reconcile = vi.fn(
+      async (
+        _database: unknown,
+        _store: unknown,
+        input: { ledgerOptions: { onToApply: (named: object) => void } },
+      ): Promise<RestoreReport> => {
+        for (const named of entries) input.ledgerOptions.onToApply(named);
+        return {
+          mode: 'report',
+          ledger: { ...emptyLedger, toApply: 3 },
+          tenants: [],
+          objectsWithoutTenant: 0,
+          contributorsNotRun: [],
+          needsAttention: 3,
+        };
+      },
+    );
+    const code = await restoreReconcileCommand([], {
+      database: noDatabase,
+      store: noStore,
+      listOrganizations: async () => [],
+      probeRun: async () => 'unknown',
+      contributors: [],
+      write: (line) => lines.push(line),
+      reconcile: reconcile as never,
+    });
+    expect(code).toBe(1);
+    const named = lines
+      .map((line) => JSON.parse(line) as Record<string, unknown>)
+      .filter((line) => line.event === 'restore_reconcile.entry_to_apply');
+    expect(named.map((line) => line.ledgerEntry)).toEqual(entries.map((each) => ledgerRef(each)));
+  });
+
   it('passes the generated-file lifecycle to the ledger only when it applies', async () => {
     const derivedArtifacts = { erase: vi.fn() };
     for (const [args, expected] of [
@@ -738,6 +779,12 @@ describe('what counts as needing a person', () => {
     const tenants = [{ ...quietTenant(organizationId), runsClosed: 2, runsOpen: 4 }];
     const ledger = { ...emptyLedger, entries: 3, tombstonesAdded: 1, bytesRemoved: 1 };
     expect(countNeedsAttention({ ...base, tenants, ledger, mode: 'report' })).toBe(4);
+  });
+
+  it('counts an entry to apply that adds to no other count, only while it is a report', () => {
+    const ledger = { ...emptyLedger, entries: 1, toApply: 1 };
+    expect(countNeedsAttention({ ...base, ledger, mode: 'report' })).toBe(1);
+    expect(countNeedsAttention({ ...base, ledger, mode: 'apply' })).toBe(0);
   });
 });
 

@@ -1,5 +1,5 @@
 // The real archive_command and base-backup scripts from compose.backup.yaml, run by sh and bash against
-// throwaway folders, with fake pg_basebackup and pg_verifybackup first on PATH. Nothing reaches PostgreSQL.
+// throwaway folders, with fake PostgreSQL programs first on PATH. Nothing reaches PostgreSQL.
 // What a real server and store do with them is tests/stack/pg-backup.test.ts.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -56,6 +56,16 @@ function cleanEnv() {
   return env;
 }
 
+/** PostgreSQL gives a data folder a new identifier each time one is made. The one a test says this is. */
+const SYSTEM = '7312345678901234567';
+const RECREATED = '7398765432109876543';
+const FAKE_CONTROLDATA = `#!/bin/sh
+printf 'pg_control version number:            1700\\n'
+printf 'Database system identifier:           %s\\n' "\${FAKE_SYSTEM_ID-${SYSTEM}}"
+printf 'Database cluster state:               in production\\n'
+exit "\${FAKE_CONTROLDATA_EXIT:-0}"
+`;
+
 let dir: string;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'ensemus-pg-backup-'));
@@ -65,14 +75,15 @@ afterEach(() => {
 });
 
 describe.skipIf(!shReady)('archive-wal.sh', () => {
-  const run = (source: string, name: string) => {
+  const run = (source: string, name: string, fake: Record<string, string> = {}) => {
     const result = spawnSync(sh, ['-s', '--', shellPath(source), name], {
       input: readFileSync(join(SCRIPTS, 'archive-wal.sh'), 'utf8'),
       encoding: 'utf8',
       env: {
         ...cleanEnv(),
-        PATH: process.env.PATH ?? process.env.Path ?? '',
+        PATH: `${join(dir, 'bin')}${delimiter}${process.env.PATH ?? process.env.Path ?? ''}`,
         ENSEMUS_WAL_ARCHIVE_DIR: shellPath(join(dir, 'archive')),
+        ...fake,
       },
     });
     return { status: result.status, output: `${result.stdout}${result.stderr}` };
@@ -81,14 +92,37 @@ describe.skipIf(!shReady)('archive-wal.sh', () => {
 
   beforeEach(() => {
     mkdirSync(join(dir, 'archive'));
+    mkdirSync(join(dir, 'bin'));
+    writeFileSync(join(dir, 'bin', 'pg_controldata'), FAKE_CONTROLDATA);
+    chmodSync(join(dir, 'bin', 'pg_controldata'), 0o755);
     writeFileSync(join(dir, 'segment'), 'wal bytes');
   });
 
-  it('archives a finished file under its name, and leaves no partial copy', () => {
+  it("archives a finished file under its name in its database's folder, and leaves no partial copy", () => {
     expect(run(join(dir, 'segment'), NAME).status).toBe(0);
-    expect(readFileSync(join(dir, 'archive', NAME), 'utf8')).toBe('wal bytes');
-    expect(readdirSync(join(dir, 'archive'))).toEqual([NAME]);
+    expect(readFileSync(join(dir, 'archive', SYSTEM, NAME), 'utf8')).toBe('wal bytes');
+    expect(readdirSync(join(dir, 'archive'))).toEqual([SYSTEM]);
+    expect(readdirSync(join(dir, 'archive', SYSTEM))).toEqual([NAME]);
   });
+
+  it('goes on archiving after the data folder is made again and its names start over', () => {
+    expect(run(join(dir, 'segment'), NAME).status).toBe(0);
+    writeFileSync(join(dir, 'again'), 'the new database');
+    expect(run(join(dir, 'again'), NAME, { FAKE_SYSTEM_ID: RECREATED }).status).toBe(0);
+    expect(readFileSync(join(dir, 'archive', RECREATED, NAME), 'utf8')).toBe('the new database');
+    // What the earlier database archived is still whole, so its backups still restore.
+    expect(readFileSync(join(dir, 'archive', SYSTEM, NAME), 'utf8')).toBe('wal bytes');
+  });
+
+  it.each([{ FAKE_SYSTEM_ID: '' }, { FAKE_SYSTEM_ID: '../x' }, { FAKE_SYSTEM_ID: '12 34' }])(
+    'archives nothing when it cannot tell which database this is: %j',
+    (fake) => {
+      const result = run(join(dir, 'segment'), NAME, fake);
+      expect(result.status).not.toBe(0);
+      expect(result.output).toContain('SYSTEM_ID_UNREADABLE');
+      expect(readdirSync(join(dir, 'archive'))).toEqual([]);
+    },
+  );
 
   it('accepts being asked again for the same bytes', () => {
     expect(run(join(dir, 'segment'), NAME).status).toBe(0);
@@ -97,11 +131,11 @@ describe.skipIf(!shReady)('archive-wal.sh', () => {
 
   it('refuses different bytes under a name already archived, and keeps the first', () => {
     expect(run(join(dir, 'segment'), NAME).status).toBe(0);
-    writeFileSync(join(dir, 'other'), 'a second server');
+    writeFileSync(join(dir, 'other'), 'a second copy of it');
     const second = run(join(dir, 'other'), NAME);
     expect(second.status).not.toBe(0);
     expect(second.output).toContain('DIFFERENT_FILE_ALREADY_ARCHIVED');
-    expect(readFileSync(join(dir, 'archive', NAME), 'utf8')).toBe('wal bytes');
+    expect(readFileSync(join(dir, 'archive', SYSTEM, NAME), 'utf8')).toBe('wal bytes');
   });
 
   it.each(['', '../escape', 'a/b', '.hidden'])('refuses the name %j', (name) => {
@@ -112,7 +146,7 @@ describe.skipIf(!shReady)('archive-wal.sh', () => {
 
   it('fails, so PostgreSQL keeps the file, when the copy cannot be made', () => {
     expect(run(join(dir, 'missing'), NAME).status).not.toBe(0);
-    expect(existsSync(join(dir, 'archive', NAME))).toBe(false);
+    expect(readdirSync(join(dir, 'archive', SYSTEM))).toEqual([]);
   });
 });
 
@@ -142,6 +176,7 @@ describe.skipIf(!bashReady)('base-backup.sh', { timeout: 60_000 }, () => {
     for (const [name, body] of [
       ['pg_basebackup', FAKE_BASEBACKUP],
       ['pg_verifybackup', FAKE_VERIFY],
+      ['pg_controldata', FAKE_CONTROLDATA],
     ] as const) {
       writeFileSync(join(dir, 'bin', name), body);
       chmodSync(join(dir, 'bin', name), 0o755);
@@ -230,6 +265,7 @@ describe.skipIf(!bashReady)('base-backup.sh', { timeout: 60_000 }, () => {
     expect(json).toBeDefined();
     const metadata = parseBackupMetadata(readFileSync(join(backups, 'base', json!), 'utf8'));
     expect(metadata.startWal).toBe('000000010000000000000005');
+    expect(metadata.systemId).toBe(SYSTEM);
     const archive = readFileSync(join(backups, 'base', `${metadata.id}.tar.gz`));
     expect(createHash('sha256').update(archive).digest('hex')).toBe(metadata.sha256);
     expect(metadata.bytes).toBe(archive.byteLength);
@@ -253,11 +289,18 @@ describe.skipIf(!bashReady)('base-backup.sh', { timeout: 60_000 }, () => {
     expect(readdirSync(join(backups, 'base'))).toEqual([]);
   });
 
-  const seed = (id: string, startWal: string) => {
+  it('names nothing when it cannot tell which database it copied', () => {
+    const { status, output } = run(GOOD, { FAKE_SYSTEM_ID: '' });
+    expect(status).not.toBe(0);
+    expect(output).toContain('SYSTEM_ID_UNREADABLE');
+    expect(readdirSync(join(backups, 'base'))).toEqual([]);
+  });
+
+  const seed = (id: string, startWal: string, systemId?: string) => {
     writeFileSync(join(backups, 'base', `${id}.tar.gz`), 'old');
     writeFileSync(
       join(backups, 'base', `${id}.json`),
-      JSON.stringify({ kind: 'ensemus-pg-base-backup-v1', id, startWal }),
+      JSON.stringify({ kind: 'ensemus-pg-base-backup-v1', id, startWal, systemId }),
     );
   };
   const WAL = [
@@ -282,6 +325,44 @@ describe.skipIf(!bashReady)('base-backup.sh', { timeout: 60_000 }, () => {
     expect(readdirSync(wal).sort()).toEqual(
       ['000000010000000000000004', '000000010000000000000005', '00000001.history'].sort(),
     );
+  });
+
+  const archive = (system: string) => {
+    mkdirSync(join(wal, system));
+    for (const name of WAL) writeFileSync(join(wal, system, name), name);
+  };
+  const FROM_4 = ['00000001.history', '000000010000000000000004', '000000010000000000000005'];
+
+  it('prunes each database against its own kept backups', () => {
+    // The fake backup is of SYSTEM and starts at 5. The kept one before it is of the database it replaced.
+    seed('20200101T000000Z', '000000010000000000000001', RECREATED);
+    seed('20200102T000000Z', '000000010000000000000004', RECREATED);
+    archive(RECREATED);
+    archive(SYSTEM);
+    expect(run(GOOD).status).toBe(0);
+    expect(readdirSync(join(wal, RECREATED)).sort()).toEqual(FROM_4);
+    expect(readdirSync(join(wal, SYSTEM)).sort()).toEqual([FROM_4[0], FROM_4[2]]);
+  });
+
+  it('lets the WAL of a replaced database go once none of its backups is kept', () => {
+    seed('20200101T000000Z', '000000010000000000000004', RECREATED);
+    archive(RECREATED);
+    for (const name of WAL) writeFileSync(join(wal, name), name);
+    mkdirSync(join(wal, 'notes'));
+    writeFileSync(join(wal, 'notes', '000000010000000000000001'), 'not ours');
+    expect(run({ ...GOOD, ENSEMUS_BACKUP_LOCAL_KEEP: '1' }).status).toBe(0);
+    expect(readdirSync(join(wal, RECREATED))).toEqual(['00000001.history']);
+    expect(readdirSync(wal).sort()).toEqual(['00000001.history', RECREATED, 'notes'].sort());
+    expect(readdirSync(join(wal, 'notes'))).toHaveLength(1);
+  });
+
+  it('keeps every folder while a backup from before there were folders is kept', () => {
+    seed('20200102T000000Z', '000000010000000000000004');
+    for (const name of WAL) writeFileSync(join(wal, name), name);
+    archive(SYSTEM);
+    expect(run(GOOD).status).toBe(0);
+    expect(readdirSync(join(wal, SYSTEM))).toHaveLength(WAL.length);
+    expect(readdirSync(wal).sort()).toEqual([...FROM_4, SYSTEM].sort());
   });
 
   it('keeps all WAL while the offsite copy has not finished once', () => {

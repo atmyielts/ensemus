@@ -50,7 +50,7 @@ printf '%s:%s:*:%s:%s\n' "${PGHOST:-127.0.0.1}" "${PGPORT:-5432}" "${PGUSER:-pos
 mkdir -p "$base_dir/base" "$base_dir/work" "$base_dir/state"
 
 take_backup() {
-  local id work archive started bytes sha start_wal
+  local id work archive started bytes sha start_wal system
   id=$(date -u +%Y%m%dT%H%M%SZ)
   work="$base_dir/work/$id"
   archive="$base_dir/base/$id.tar.gz"
@@ -75,6 +75,14 @@ take_backup() {
     say "{\"event\":\"pg_backup.failed\",\"id\":\"$id\",\"reasonCode\":\"LABEL_UNREADABLE\"}" >&2
     return 1
   fi
+  # Which database this is a copy of, the name of the folder archive-wal.sh puts its WAL in.
+  system=$(LC_ALL=C pg_controldata "$work" 2>/dev/null |
+    sed -n 's/^Database system identifier: *\([0-9]\{1,20\}\)$/\1/p' || true)
+  if [ -z "$system" ]; then
+    rm -rf "$work"
+    say "{\"event\":\"pg_backup.failed\",\"id\":\"$id\",\"reasonCode\":\"SYSTEM_ID_UNREADABLE\"}" >&2
+    return 1
+  fi
   tar -C "$work" -czf "$archive.partial" .
   sync "$archive.partial" 2>/dev/null || sync
   sha=$(sha256sum "$archive.partial" | cut -d' ' -f1)
@@ -82,15 +90,23 @@ take_backup() {
   mv "$archive.partial" "$archive"
   rm -rf "$work"
   # The metadata is written last, and a backup without it does not exist for anything that reads them.
-  printf '{"kind":"ensemus-pg-base-backup-v1","id":"%s","startWal":"%s","sha256":"%s","bytes":%s,"startedAt":"%s","finishedAt":"%s"}\n' \
-    "$id" "$start_wal" "$sha" "$bytes" "$started" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  printf '{"kind":"ensemus-pg-base-backup-v1","id":"%s","systemId":"%s","startWal":"%s","sha256":"%s","bytes":%s,"startedAt":"%s","finishedAt":"%s"}\n' \
+    "$id" "$system" "$start_wal" "$sha" "$bytes" "$started" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
     >"$base_dir/base/$id.json.partial"
   mv "$base_dir/base/$id.json.partial" "$base_dir/base/$id.json"
   say "{\"event\":\"pg_backup.completed\",\"id\":\"$id\",\"bytes\":$bytes,\"startWal\":\"$start_wal\"}"
 }
 
+# The archive has one folder for each database, and WAL of one is no use to a backup of another, so each folder
+# is pruned against the kept backups of its own database. One with no kept backup left has nothing to bring
+# forward, so all its WAL goes: that is a database whose data folder was made again since. This runs straight
+# after a backup of the live one, so the live one always has a kept backup.
+#
+# A backup without a systemId was taken before the archive had folders. Its WAL starts beside the folders and
+# goes on inside one, so while such a backup is kept, nothing in any folder goes.
 prune_local() {
-  local ids count drop oldest floor marker removed name key
+  local ids count drop marker removed path name key group system start unnamed
+  local -A floors=()
   mapfile -t ids < <(find "$base_dir/base" -maxdepth 1 -name '*.json' -printf '%f\n' | sed 's/\.json$//' |
     grep -E '^[0-9]{8}T[0-9]{6}Z$' | sort)
   count=${#ids[@]}
@@ -102,28 +118,38 @@ prune_local() {
     say "{\"event\":\"pg_backup.pruned\",\"id\":\"${ids[$i]}\"}"
   done
   [ "$drop" -gt 0 ] || drop=0
-  oldest=${ids[$drop]}
-  floor=$(sed -n 's/.*"startWal":"\([0-9A-F]\{24\}\)".*/\1/p' "$base_dir/base/$oldest.json")
-  [ ${#floor} -eq 24 ] || return 0
+  unnamed=no
+  for ((i = drop; i < count; i++)); do
+    start=$(sed -n 's/.*"startWal":"\([0-9A-F]\{24\}\)".*/\1/p' "$base_dir/base/${ids[$i]}.json")
+    system=$(sed -n 's/.*"systemId":"\([0-9]\{1,20\}\)".*/\1/p' "$base_dir/base/${ids[$i]}.json")
+    [ ${#start} -eq 24 ] || return 0
+    [ -n "$system" ] || unnamed=yes
+    group=${system:-beside}
+    key=${start:8:16}
+    if [ -z "${floors[$group]-}" ] || [[ $key < ${floors[$group]} ]]; then floors[$group]=$key; fi
+  done
   marker="$base_dir/state/offsite-shipped-through"
   if [ "$offsite" = on ] && [ ! -e "$marker" ]; then
     say '{"event":"pg_backup.wal_kept","reasonCode":"OFFSITE_NOT_YET_COPIED"}'
     return 0
   fi
   removed=0
-  while IFS= read -r name; do
-    case $name in
-      [0-9A-F]*) ;;
-      *) continue ;;
-    esac
+  while IFS= read -r path; do
+    name=${path##*/}
+    if [ "$name" = "$path" ]; then
+      group=beside
+    else
+      group=${path%/*}
+      if [[ ! $group =~ ^[0-9]{1,20}$ ]] || [ "$unnamed" = yes ]; then continue; fi
+    fi
     if [[ ! $name =~ ^[0-9A-F]{24}(\.[0-9A-F]{8}\.backup|\.partial)?$ ]]; then continue; fi
     key=${name:8:16}
-    [[ $key < ${floor:8:16} ]] || continue
+    if [ -n "${floors[$group]-}" ] && [[ ! $key < ${floors[$group]} ]]; then continue; fi
     # Only what a finished offsite copy that started after the file appeared has taken.
-    if [ "$offsite" = on ] && [ "$wal_dir/$name" -nt "$marker" ]; then continue; fi
-    rm -f "$wal_dir/$name"
+    if [ "$offsite" = on ] && [ "$wal_dir/$path" -nt "$marker" ]; then continue; fi
+    rm -f "$wal_dir/$path"
     removed=$((removed + 1))
-  done < <(find "$wal_dir" -maxdepth 1 -type f -printf '%f\n')
+  done < <(find "$wal_dir" -mindepth 1 -maxdepth 2 -type f -printf '%P\n')
   say "{\"event\":\"pg_backup.wal_pruned\",\"count\":$removed}"
 }
 

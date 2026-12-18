@@ -42,8 +42,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-026-tombstones-survive-restore.md",
-      "size_bytes": 23703,
-      "sha256": "0553197c3b9f8715523388941a78583fdc28bf691f326cd3cd5fccd4a930ac40"
+      "size_bytes": 23909,
+      "sha256": "c41d3dd0261b645a4302e5964cc698dd3cbdfcb134fe4f580711244a37aa5f5b"
     },
     {
       "path": "00-foundation/adr/ADR-027-verified-external-actions.md",
@@ -462,8 +462,8 @@
     },
     {
       "path": "05-operations/05-container-deployment-runbook.md",
-      "size_bytes": 56401,
-      "sha256": "bee25c54669996b12470127b6f2bf4fbf62d7a0d66d886d542c8ac9a27bb25d7"
+      "size_bytes": 56612,
+      "sha256": "8af8d7108c68d1caff59ca8e42c7639394f5872f91d0c6abf8fdfcd86d62d6f8"
     },
     {
       "path": "05-operations/06-performance-and-load-plan.md",
@@ -497,8 +497,8 @@
     },
     {
       "path": "05-operations/11-postgres-backup-and-pitr.md",
-      "size_bytes": 12588,
-      "sha256": "eed2c890c9d32ca97ffa598bf216a1da11a96edd633d35bd4e1ed0ce372692f3"
+      "size_bytes": 13401,
+      "sha256": "856c47ce172d41abacdfa109e0006e25f6e4d1b31107780ddbcf46fdd5bdcd4f"
     },
     {
       "path": "05-operations/malware-scanning.md",
@@ -522,8 +522,8 @@
     },
     {
       "path": "05-operations/sovereign/backup-and-restore.md",
-      "size_bytes": 29518,
-      "sha256": "6064338e83b93ea8169e63e5f384e65b62f72fc73971b66a803dfe9ffda8923d"
+      "size_bytes": 29743,
+      "sha256": "6801db396dcfb3901525910e997a4f4ab6b654110147ba05afc421c238ed4516"
     },
     {
       "path": "05-operations/sovereign/diagnostics.md",
@@ -557,8 +557,8 @@
     },
     {
       "path": "05-operations/sovereign/restore-drill-record.md",
-      "size_bytes": 12029,
-      "sha256": "9825049e22890b0101ba9c12e100ebf7a3054a4c0e5f1549bfc8069215b29e01"
+      "size_bytes": 12304,
+      "sha256": "4fd5d3fe0fa7f2f34e809983cce81d178714c48ab4bfa4ac542eb17b02f74e87"
     },
     {
       "path": "05-operations/sovereign/supported-branches.md",
