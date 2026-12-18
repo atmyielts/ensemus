@@ -23361,6 +23361,106 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "language",
+    "title": "Choose your language",
+    "section": "admin",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can see the menus in English, Oʻzbekcha or Русский."
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Account and support"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "At the bottom, under "
+            },
+            {
+              "t": "strong",
+              "v": "Language"
+            },
+            {
+              "t": "text",
+              "v": ", choose your language."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Select "
+            },
+            {
+              "t": "strong",
+              "v": "Save language"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Your choice is remembered in this browser. On another browser or device, choose it again."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "So far the menus are translated. Pages that are not translated yet stay in English."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "support",
     "title": "Getting support",
     "section": "admin",

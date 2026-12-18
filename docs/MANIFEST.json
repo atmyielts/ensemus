@@ -161,6 +161,11 @@
       "sha256": "4a5e4f3e200bcb3308c45b71d3cc1b34331163a659e75ec8f632d64ce3e9a802"
     },
     {
+      "path": "00-foundation/adr/ADR-050-languages.md",
+      "size_bytes": 1430,
+      "sha256": "256600bcaccfe0359ca052501a2d0617912ceaa054e8fa105c6e497cc87af202"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1192,8 +1197,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 5010,
-      "sha256": "ff5014993ed594526f9ea067c89795886e3efa680f3f328433639c0e7de951d7"
+      "size_bytes": 5038,
+      "sha256": "3cf883ae2dc69c2437a6908de656d398362a90c81832d0593cc503bf026bd736"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1489,6 +1494,11 @@
       "path": "guides/user/knowledge-and-citations.md",
       "size_bytes": 374,
       "sha256": "81238da25530ff2651428a7c3cdb7d24cfea3bf42c7dec5476ebf0798d832dc3"
+    },
+    {
+      "path": "guides/user/language.md",
+      "size_bytes": 814,
+      "sha256": "41f477f26e138c7837e61377e4d01637946b871e6c83f012910e5bdf6ceb07f8"
     },
     {
       "path": "guides/user/legal-hold.md",

@@ -21,6 +21,8 @@ import {
 } from '@/components/main-nav';
 import { MobileWorkspaceMenu } from '@/components/mobile-workspace-menu';
 import { workspaceNavigation } from '@/components/navigation-model';
+import { say, translateNavigation } from '@/lib/i18n';
+import { getLanguage } from '@/server/language';
 import { SubmitButton } from '@/components/submit-button';
 import { signOutAction } from '@/server/actions';
 import { hiddenAreas } from '@/server/skill-runtime';
@@ -46,17 +48,25 @@ export default async function OrganizationLayout({
   ]);
   if (!organization) notFound();
   const base = `/o/${organizationId}`;
-  const navigation = workspaceNavigation({
-    base,
-    role: context.role,
-    unread: live.unread,
-    pending: live.waiting,
-    hidden: hiddenAreas(),
-  });
+  const language = await getLanguage();
+  const navigation = translateNavigation(
+    workspaceNavigation({
+      base,
+      role: context.role,
+      unread: live.unread,
+      pending: live.waiting,
+      hidden: hiddenAreas(),
+    }),
+    language,
+  );
   const workspaceSwitcher = hasOtherWorkspace && <OrganizationSwitcher current={organizationId} />;
   const account = (
     <div className="sidebar-end">
-      <Link className="account-profile" href={`${base}/security`} title="Your account security">
+      <Link
+        className="account-profile"
+        href={`${base}/security`}
+        title={say(language, 'Your account security')}
+      >
         <Avatar className="account-avatar rounded-md" aria-hidden="true">
           <AvatarFallback className="rounded-md font-mono text-xs">
             {Array.from(actor.name)[0]?.toUpperCase() ?? 'E'}
@@ -72,9 +82,9 @@ export default async function OrganizationLayout({
       <form action={signOutAction}>
         <SubmitButton
           className="quiet account-sign-out"
-          label="Sign out"
-          title="Sign out"
-          working="Signing out"
+          label={say(language, 'Sign out')}
+          title={say(language, 'Sign out')}
+          working={say(language, 'Signing out')}
         >
           <LogOutIcon aria-hidden="true" />
         </SubmitButton>
@@ -92,7 +102,7 @@ export default async function OrganizationLayout({
         <NavigationPendingRegion>
           <div className="shell">
             <a className="skip" href="#main">
-              Skip to content
+              {say(language, 'Skip to content')}
             </a>
             <aside className="sidebar" id="workspace-sidebar" aria-label="Workspace sidebar">
               <div className="sidebar-inner">
