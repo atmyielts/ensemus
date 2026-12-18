@@ -123,7 +123,8 @@ These are set by `compose.yaml` and its scripts, for the images that read them. 
 |---|---|---|
 | `POSTGRES_USER`, `POSTGRES_PASSWORD_FILE` | `postgres` | Used only on an empty data folder |
 | `DB`, `DB_PORT`, `POSTGRES_SEEDS`, `POSTGRES_USER`, `POSTGRES_PWD` | `temporal` | `temporal-start.sh` sets `POSTGRES_PWD` from the mounted secret |
-| `BIND_ON_IP` | `temporal` | `0.0.0.0`, because it is on two networks |
+| `BIND_ON_IP` | `temporal` | `0.0.0.0`, because it is on several networks |
+| `TEMPORAL_BROADCAST_ADDRESS` | `temporal` | Its fixed address on the `temporal` network, so a restart announces the same one |
 | `TEMPORAL_VERSION_CHECK_DISABLED` | `temporal` | **Keep this.** With `dynamicconfig.yaml`, it stops the server calling out to check for new versions |
 | `SQL_PASSWORD` | `temporal-schema` | `setup-schema.sh` sets it from the mounted secret |
 | `TEMPORAL_ADDRESS` | `temporal-namespace` | `setup-namespace.sh` sets a `passthrough:///` address, which avoids a DNS lookup that hangs on an isolated network |
