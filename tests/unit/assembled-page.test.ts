@@ -4,7 +4,7 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { mainOf, withoutFormNumbers } from '../helpers/flows';
+import { mainOf, withoutFormTiming } from '../helpers/flows';
 import { assembled } from '../helpers/forms';
 import { repoRoot } from '../helpers/stack';
 
@@ -87,15 +87,31 @@ describe('the numbers React gives forms', () => {
     expect(sidebarFirst).toContain('$ACTION_REF_1');
     expect(pageFirst).toContain('$ACTION_REF_0');
 
-    expect(withoutFormNumbers(pageFirst)).toBe(withoutFormNumbers(sidebarFirst));
-    expect(withoutFormNumbers(await beside(0, 'Other'))).not.toBe(withoutFormNumbers(sidebarFirst));
+    expect(withoutFormTiming(pageFirst)).toBe(withoutFormTiming(sidebarFirst));
+    expect(withoutFormTiming(await beside(0, 'Other'))).not.toBe(withoutFormTiming(sidebarFirst));
+  });
+
+  it('do not hide a difference in what an action was given, only the order it was written in', () => {
+    const field = (part: number, value: string) =>
+      `<input type="hidden" name="$ACTION_1:${part}" value="${value}"/>`;
+    const page = (...fields: string[]) =>
+      withoutFormTiming(
+        `<form><input type="hidden" name="$ACTION_REF_1"/>${fields.join('')}</form>`,
+      );
+    expect(page(field(1, 'company'), field(0, 'save'))).toBe(
+      page(field(0, 'save'), field(1, 'company')),
+    );
+    expect(page(field(0, 'save'), field(1, 'other'))).not.toBe(
+      page(field(0, 'save'), field(1, 'company')),
+    );
+    expect(page(field(0, 'save'))).not.toBe(page(field(0, 'save'), field(1, 'company')));
   });
 
   it('are all that is left out', () => {
-    expect(withoutFormNumbers('name="$ACTION_2:0" name="$ACTION_REF_12"')).toBe(
+    expect(withoutFormTiming('name="$ACTION_2:0" name="$ACTION_REF_12"')).toBe(
       'name="$ACTION_n:0" name="$ACTION_REF_n"',
     );
     const which = 'name="$ACTION_ID_40ab" value="2"';
-    expect(withoutFormNumbers(which)).toBe(which);
+    expect(withoutFormTiming(which)).toBe(which);
   });
 });

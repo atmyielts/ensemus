@@ -10,12 +10,20 @@ export const mainOf = (html: string) =>
   (/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? '').replaceAll('<!-- -->', '');
 
 /**
- * A page to compare with another, without the numbers React gives its forms. It numbers them in the order they
- * happen to render, the sidebar's and the page's together, so one page can come out with either number. For
- * comparing only: a form is posted back with the names it came with.
+ * A page to compare with another, without two things about its forms that React leaves to timing: the number of
+ * each form, by which of the sidebar's and the page's rendered first, and the order of the hidden fields that
+ * carry a Server Action's own arguments, by whether those had loaded. What the fields say stays. For comparing
+ * only: a form is posted back as it came.
  */
-export const withoutFormNumbers = (html: string) =>
-  html.replace(/(\$ACTION_(?:REF_)?)\d+/g, (_, name: string) => `${name}n`);
+export const withoutFormTiming = (html: string) =>
+  html
+    .replace(/(?:<input type="hidden" name="\$ACTION_\d+:[^>]*>){2,}/g, (fields) =>
+      fields
+        .split(/(?<=>)/)
+        .sort()
+        .join(''),
+    )
+    .replace(/(\$ACTION_(?:REF_)?)\d+/g, (_, name: string) => `${name}n`);
 
 export { statusOn } from './rendered-status';
 

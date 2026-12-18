@@ -14,7 +14,7 @@ import {
   membershipOf,
   sectionOf,
   toStatus,
-  withoutFormNumbers,
+  withoutFormTiming,
   workPage,
 } from '../../helpers/flows';
 import {
@@ -236,8 +236,8 @@ describeParity('boundary', {
     expect(foundIn(someone.html, named(estate.texts))).toEqual([]);
     const statement = mainOf(someone.html).includes('Showing work in this project.');
     expect(statement).toBe(true);
-    const theirs = withoutFormNumbers(mainOf(someone.html)).replaceAll(estate.project, 'x');
-    const nobodys = withoutFormNumbers(mainOf(nothing.html)).replaceAll(nobody, 'x');
+    const theirs = withoutFormTiming(mainOf(someone.html)).replaceAll(estate.project, 'x');
+    const nobodys = withoutFormTiming(mainOf(nothing.html)).replaceAll(nobody, 'x');
     // The pages themselves, so a difference says what it is.
     expect(theirs).toBe(nobodys);
     const sameAsNoSuchProject = theirs === nobodys;
