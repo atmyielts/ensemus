@@ -5,11 +5,12 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createWorkUnit } from '@ensemus/application';
+import { createWorkUnit, emit } from '@ensemus/application';
 import {
   createOrganization,
   openAppDatabase,
   resolveTenantContext,
+  withTenantTx,
   type TenantContext,
 } from '@ensemus/database';
 import {
@@ -156,6 +157,32 @@ describe('outbox dispatch', () => {
     const tenants = new Set(seen.map((e) => e.organizationId));
     expect(tenants.has(context.organizationId)).toBe(true);
     expect(tenants.has(organizationId)).toBe(true);
+  });
+
+  it('asks a run to stop before it says the review it waits for was closed', async () => {
+    const work = await createWorkUnit(app.db, context, { title: 'Stopped' });
+    const about = (eventType: string) => ({
+      eventType,
+      aggregateType: 'work_unit',
+      aggregateId: work.id,
+      aggregateVersion: 1,
+      classification: 'internal',
+      payload: { work_unit_id: work.id },
+    });
+    // Whichever was written first, they share their transaction's time.
+    for (const written of [
+      ['approval.resolved', 'work.stop_requested'],
+      ['work.stop_requested', 'approval.resolved'],
+    ]) {
+      await drain();
+      await withTenantTx(app.db, context, async (tx) => {
+        for (const eventType of written) await emit(tx, context, about(eventType));
+      });
+      const { seen } = await collect();
+      expect(
+        seen.filter((event) => event.aggregateId === work.id).map((event) => event.eventType),
+      ).toEqual(['work.stop_requested', 'approval.resolved']);
+    }
   });
 
   it('retries a failed delivery later, and keeps it due', async () => {

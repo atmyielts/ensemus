@@ -76,7 +76,7 @@ const tenantBusy = (error: unknown) =>
  * VERSION_CONFLICT among them, and a write still busy after the last attempt, fails the fixture at once;
  * the fence itself is unchanged.
  */
-async function whileBusy<T>(write: () => Promise<T>): Promise<T> {
+export async function whileBusy<T>(write: () => Promise<T>): Promise<T> {
   for (let attempt = 1; ; attempt++) {
     try {
       return await write();
