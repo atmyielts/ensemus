@@ -136,14 +136,15 @@ export async function removeMyDigest(
   );
 }
 
-/** What waits for one person now, counted as them. */
+/** What waits for one person now: the worker counts only what that person can read, and returns no more. */
 async function countsFor(
   database: AppDatabase,
+  service: TenantContext,
   person: TenantContext,
   now: Date,
   windowMs: number,
 ): Promise<DigestCounts> {
-  return withTenantTx(database, person, async (tx) => {
+  return withTenantTx(database, service, async (tx) => {
     const count = sql<number>`count(*)::int`;
     const [waiting] = await tx
       .select({ n: count })
@@ -255,7 +256,7 @@ export async function runDigests(
       );
     } else if (digest.alertChannelId) {
       const windowMs = digest.frequency === 'daily' ? 86_400_000 : 7 * 86_400_000;
-      const counts = await countsFor(database, person, now, windowMs);
+      const counts = await countsFor(database, service, person, now, windowMs);
       const link = publicUrl
         ? new URL(`/o/${service.organizationId}/inbox`, publicUrl).toString()
         : `/o/${service.organizationId}/inbox`;

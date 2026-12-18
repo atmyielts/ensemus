@@ -23,3 +23,5 @@ Small companies run their sales and support from one shared address. Mail gets m
 ## Not proven
 
 Written and unit tested where it is pure: the word reader, language, titles and replies. The database rules, the forwarding address against a real database, filing and proposing a send as a delegated person, and a real mail service forwarding have not been run. The database test is written for CI's run.
+
+What the worker may read and write as the person is set by ADR-070 (migration 0914).

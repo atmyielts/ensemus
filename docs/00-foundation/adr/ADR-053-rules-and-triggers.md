@@ -25,3 +25,5 @@ Companies asked for work to look after itself: "if it is two days overdue, give 
 ## Not proven
 
 Written and unit tested where it is pure: checking a rule, reading plain words, windows, keys and titles. The database rules, the sessionless address against a real database, and the worker acting as a person (including whether each write passes the existing rules for a delegated person) have not been run. The database test is written for CI's run.
+
+What the worker may read and write as the person is set by ADR-070 (migration 0914).

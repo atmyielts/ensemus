@@ -9440,7 +9440,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " again."
+            "v": " again. Your own confidential or restricted work is not listed, so its title never goes to Telegram."
           }
         ]
       }
@@ -9979,7 +9979,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "Rules look at public and internal work only."
+              "v": "Rules look at public and internal work only, and only at work the rule's person can see."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A change made by a rule does not set off other rules."
             }
           ]
         ]

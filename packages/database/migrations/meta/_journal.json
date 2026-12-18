@@ -1681,6 +1681,13 @@
       "when": 1796015951000,
       "tag": "0913_intake_caps_as_triggers",
       "breakpoints": true
+    },
+    {
+      "idx": 240,
+      "version": "7",
+      "when": 1796102351000,
+      "tag": "0914_standing_instruction_reader",
+      "breakpoints": true
     }
   ]
 }

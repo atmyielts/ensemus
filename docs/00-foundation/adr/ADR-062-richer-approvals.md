@@ -21,3 +21,5 @@ Companies asked for three things: a second person on risky steps, a way to appro
 ## Not proven
 
 Not run against a real database: the policy and co-sign rules, the refusal inside decisions, and the worker applying allowances as a delegated approver. The database test is written for CI's run.
+
+What the worker may read and write as the person is set by ADR-070 (migration 0914).

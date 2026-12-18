@@ -11,7 +11,7 @@ import {
   type AppDatabase,
   type TenantContext,
 } from '@ensemus/database';
-import { createDelegatedContext } from '@ensemus/database/service';
+import { createDelegatedContext, withStandingInstruction } from '@ensemus/database/service';
 import { can } from '@ensemus/domain/policy';
 import { and, asc, desc, eq, gt, isNull, ne, sql } from 'drizzle-orm';
 import { decideApprovalByAllowance, needsSecondPerson } from './approvals';
@@ -281,7 +281,7 @@ export async function runApprovalAllowances(
     }
     const waiting = await withTenantTx(database, service, (tx) =>
       tx
-        .select({ id: approvals.id })
+        .select({ id: approvals.id, workUnitId: approvals.workUnitId })
         .from(approvals)
         .where(
           and(
@@ -297,9 +297,19 @@ export async function runApprovalAllowances(
         .orderBy(asc(approvals.createdAt))
         .limit(allowance.maxUses - allowance.uses),
     );
-    for (const { id } of waiting) {
+    const acting = withStandingInstruction(person, { kind: 'allowance', ref: allowance.id });
+    for (const { id, workUnitId } of waiting) {
       try {
-        await decideApprovalByAllowance(database, person, {
+        // Named first: the worker may then read this one piece of work as the approver (0914).
+        await withTenantTx(database, service, (tx) =>
+          tx
+            .update(approvalAllowances)
+            .set({ applyingWorkUnitId: workUnitId })
+            .where(
+              and(eq(approvalAllowances.id, allowance.id), isNull(approvalAllowances.endedAt)),
+            ),
+        );
+        await decideApprovalByAllowance(database, acting, {
           approvalId: id,
           allowanceId: allowance.id,
         });

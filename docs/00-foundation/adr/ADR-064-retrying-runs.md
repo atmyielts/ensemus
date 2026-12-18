@@ -21,3 +21,5 @@ An assistant run sometimes stops for a reason about the moment, not the run: the
 ## Not proven
 
 The delays and which stops count are unit tested. The worker starting a run as a delegated person against a real database, including whether the existing rules on `ai.agent_runs` accept that insert for a retry, has not been run. A work unit whose status no longer takes a run is not reopened: the chain gives up and says so. The database test is written for CI's run.
+
+What the worker may read and write as the person is set by ADR-070 (migration 0914).

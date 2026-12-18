@@ -17,7 +17,7 @@ import {
   type TenantContext,
   type Tx,
 } from '@ensemus/database';
-import { createDelegatedContext } from '@ensemus/database/service';
+import { createDelegatedContext, withStandingInstruction } from '@ensemus/database/service';
 import {
   DONE_TEXT,
   LIST_LIMIT,
@@ -31,7 +31,7 @@ import {
   type TelegramRefusal,
 } from '@ensemus/domain/telegram-commands';
 import { TERMINAL_STATES } from '@ensemus/domain/work-unit';
-import { and, asc, eq, gt, lte, notInArray, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray, lte, notInArray, sql } from 'drizzle-orm';
 import { decidableInChat, decideApprovalFromChat } from './approvals';
 import { AppError } from './errors';
 import { visibleTo, createScheduledWorkInTx } from './work';
@@ -85,7 +85,11 @@ async function findRef(tx: Tx, command: PendingCommand, now: Date) {
   return { ref };
 }
 
-/** What waits for this person, with a fresh code each. Only steps decidable in a chat get a code. */
+/**
+ * What waits for this person, with a fresh code each. Only steps decidable in a chat get a code. The worker
+ * reads it as itself, holding each row to what the person can read, and confidential work is left out:
+ * its title never goes to Telegram (ADR-052 D4).
+ */
 async function list(
   database: AppDatabase,
   service: TenantContext,
@@ -93,10 +97,11 @@ async function list(
   command: PendingCommand,
   now: Date,
 ): Promise<Outcome> {
-  const found = await withTenantTx(database, person, async (tx) => {
+  const found = await withTenantTx(database, service, async (tx) => {
     const waiting = await tx
       .select({
         id: approvals.id,
+        workUnitId: approvals.workUnitId,
         toolName: approvals.toolName,
         actionHash: approvals.actionHash,
         workTitle: workUnits.title,
@@ -121,6 +126,7 @@ async function list(
         and(
           eq(workUnits.ownerMembershipId, person.membershipId),
           notInArray(workUnits.status, [...TERMINAL_STATES]),
+          inArray(workUnits.classification, ['public', 'internal']),
           visibleTo(person),
         ),
       )
@@ -152,6 +158,7 @@ async function list(
       code: ref,
       targetKind: 'approval',
       targetId: step.id,
+      workUnitId: step.workUnitId,
       shownHash: step.actionHash,
       expiresAt,
     });
@@ -171,6 +178,7 @@ async function list(
       code: ref,
       targetKind: 'work',
       targetId: work.id,
+      workUnitId: work.id,
       expiresAt,
     });
   }
@@ -234,20 +242,12 @@ async function carryOut(
     if (!allowed.ref) return refused('REF_UNKNOWN');
     if ('missing' in allowed.ref) return refused(allowed.ref.missing);
     const { ref } = allowed.ref;
+    if (!ref.workUnitId) return refused('REF_UNKNOWN');
+    // This command, and through its code this one piece of work, is all the worker may read as them (0914).
+    const acting = withStandingInstruction(person, { kind: 'telegram', ref: command.id });
     if (kind === 'reply') {
-      let workUnitId = ref.targetId;
-      if (ref.targetKind === 'approval') {
-        const [approval] = await withTenantTx(database, person, (tx) =>
-          tx
-            .select({ workUnitId: approvals.workUnitId })
-            .from(approvals)
-            .where(eq(approvals.id, ref.targetId)),
-        );
-        if (!approval) return refused('NOT_ALLOWED');
-        workUnitId = approval.workUnitId;
-      }
-      await addDelegatedWorkComment(database, person, {
-        workUnitId,
+      await addDelegatedWorkComment(database, acting, {
+        workUnitId: ref.workUnitId,
         requestKey: command.id,
         body: command.body ?? '',
       });
@@ -255,7 +255,7 @@ async function carryOut(
     }
     // approve or reject
     if (ref.targetKind !== 'approval' || !ref.shownHash) return refused('NOT_ALLOWED');
-    await decideApprovalFromChat(database, person, {
+    await decideApprovalFromChat(database, acting, {
       approvalId: ref.targetId,
       decision: kind === 'approve' ? 'approve' : 'deny',
       shownHash: ref.shownHash,

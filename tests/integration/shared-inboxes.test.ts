@@ -12,6 +12,8 @@ import {
 import { runSharedInboxTriage } from '@ensemus/application/shared-inbox-triage';
 import {
   automationEvents,
+  connections,
+  externalActions,
   openAppDatabase,
   sharedInboxMessages,
   withTenantTx,
@@ -19,6 +21,7 @@ import {
   type TenantContext,
 } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
+import { EMAIL_CONNECTOR_TYPE } from '@ensemus/domain/external-action';
 import { eq, like } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { makeTwoTenants } from '../helpers/product';
@@ -122,6 +125,48 @@ describe('shared inboxes', () => {
       tx.select().from(automationEvents).where(eq(automationEvents.kind, 'email_received')),
     );
     expect(events.length).toBeGreaterThan(0);
+  });
+
+  it('drafts a reply on the filed work, waiting for its approver', async () => {
+    const service = createServiceContext(people.a.organizationId);
+    const connectionId = randomUUID();
+    await withTenantTx(web.db, owner, (tx) =>
+      tx.insert(connections).values({
+        organizationId: people.a.organizationId,
+        id: connectionId,
+        connectorType: EMAIL_CONNECTOR_TYPE,
+        displayName: 'Generated email',
+        config: { fromAddress: 'sender@example.invalid' },
+      }),
+    );
+    const inbox = await createSharedInbox(web.db, owner, {
+      name: 'Orders',
+      addressLabel: 'orders@example.test',
+      ownerMembershipId: member.membershipId,
+      approverMembershipId: owner.membershipId,
+      replyConnectionId: connectionId,
+    });
+    expect(
+      await receiveSharedInboxMessage(web.db, inbox.intakeToken, {
+        from: 'client@example.test',
+        subject: `Order ${randomUUID().slice(0, 6)}`,
+        text: 'I want to order',
+        message_id: '<reply@x>',
+      }),
+    ).toBe(true);
+    expect(await runSharedInboxTriage(worker.db, service, new Date())).toBe(1);
+    const [filed] = await withTenantTx(web.db, owner, (tx) =>
+      tx.select().from(sharedInboxMessages).where(eq(sharedInboxMessages.inboxId, inbox.id)),
+    );
+    expect(filed).toMatchObject({ status: 'filed', resultCode: 'FILED_WITH_REPLY' });
+    const [reply] = await withTenantTx(web.db, owner, (tx) =>
+      tx.select().from(externalActions).where(eq(externalActions.id, filed!.replyActionId!)),
+    );
+    expect(reply).toMatchObject({
+      workUnitId: filed!.workUnitId,
+      status: 'awaiting_approval',
+      createdByMembershipId: member.membershipId,
+    });
   });
 
   it('is removed only by an admin of its company', async () => {

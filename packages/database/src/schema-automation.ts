@@ -96,6 +96,8 @@ export const telegramRefs = platformSchema.table(
     code: text().notNull(),
     targetKind: text().notNull(),
     targetId: uuid().notNull(),
+    /** The work the code is about: the item itself, or the approval's work. A reply or decision reads only it. */
+    workUnitId: uuid(),
     /** For an approval: the action hash as it stood when it was listed. A later change makes it stale. */
     shownHash: text(),
     createdAt: createdAt(),
@@ -485,6 +487,8 @@ export const approvalAllowances = workSchema.table(
     fromApprovalId: uuid().notNull(),
     uses: integer().notNull().default(0),
     maxUses: integer().notNull().default(20),
+    /** The work it is being applied to now, named by the worker before it decides (0914). */
+    applyingWorkUnitId: uuid(),
     createdAt: createdAt(),
     expiresAt: when().notNull(),
     endedAt: when(),

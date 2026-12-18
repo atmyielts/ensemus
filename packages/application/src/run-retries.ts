@@ -11,7 +11,7 @@ import {
   type AppDatabase,
   type TenantContext,
 } from '@ensemus/database';
-import { createDelegatedContext } from '@ensemus/database/service';
+import { createDelegatedContext, withStandingInstruction } from '@ensemus/database/service';
 import { and, asc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm';
 import { startRetryRunInTx } from './ai/run-control';
 import { AppError } from './errors';
@@ -181,10 +181,9 @@ export async function runRunRetries(
     }
     if (started >= RETRIES_PER_DAY) break;
     try {
-      const person = await createDelegatedContext(
-        database,
-        service.organizationId,
-        chain.initiatorMembershipId,
+      const person = withStandingInstruction(
+        await createDelegatedContext(database, service.organizationId, chain.initiatorMembershipId),
+        { kind: 'retry', ref: chain.originalRunId },
       );
       const { agentRunId } = await withTenantTx(database, person, (tx) =>
         startRetryRunInTx(tx, person, {

@@ -35,7 +35,8 @@ Names must match one member exactly, or by first name when only one person has i
 - Give the work to someone, alert someone, add a comment, or move the due date later.
 - Email and webhook rules make one piece of work, and can alert.
 - A rule acts once for each time something happens. Moving a due date arms an overdue rule again.
-- Rules look at public and internal work only.
+- Rules look at public and internal work only, and only at work the rule's person can see.
+- A change made by a rule does not set off other rules.
 
 ## A rule's web address
 

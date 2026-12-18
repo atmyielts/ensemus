@@ -12,7 +12,7 @@ import {
   type AppDatabase,
   type TenantContext,
 } from '@ensemus/database';
-import { createDelegatedContext } from '@ensemus/database/service';
+import { createDelegatedContext, withStandingInstruction } from '@ensemus/database/service';
 import { EMAIL_SEND_TOOL, EMAIL_SEND_VERSION } from '@ensemus/domain/external-action';
 import {
   TRIAGE_PER_PASS,
@@ -58,7 +58,8 @@ async function file(
         category: outcome.category ?? null,
         urgent: outcome.urgent ?? false,
         language: outcome.language ?? null,
-        workUnitId: outcome.workUnitId ?? null,
+        // Work already named for it stays named, even when a later step failed.
+        ...(outcome.workUnitId ? { workUnitId: outcome.workUnitId } : {}),
         replyActionId: outcome.replyActionId ?? null,
         resultCode: outcome.code,
         filedAt: new Date(),
@@ -92,9 +93,17 @@ async function triageOne(
   let code = 'FILED';
   if (inbox.replyConnectionId && inbox.approverMembershipId && canReplyTo(message.fromAddress)) {
     const reply = draftReply(triage, message.subject, inbox.signature);
+    // Named on the message first: the inbox's person may then be read that work, and no other (0914).
+    await withTenantTx(database, service, (tx) =>
+      tx
+        .update(sharedInboxMessages)
+        .set({ workUnitId })
+        .where(and(eq(sharedInboxMessages.id, message.id), eq(sharedInboxMessages.status, 'new'))),
+    );
+    const replying = withStandingInstruction(person, { kind: 'inbox', ref: message.id });
     try {
-      const proposed = await withTenantTx(database, person, (tx) =>
-        proposeExternalActionInTx(tx, person, {
+      const proposed = await withTenantTx(database, replying, (tx) =>
+        proposeExternalActionInTx(tx, replying, {
           workUnitId,
           connectionId: inbox.replyConnectionId!,
           toolName: EMAIL_SEND_TOOL,

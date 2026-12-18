@@ -2,7 +2,13 @@
 // run; it has not been run here. The refusals matter most: a chat acts only as its own person, only in the
 // company it was turned on for, and nobody else, at the web tier or in another tenant, reaches the queue.
 import { createHash, randomUUID } from 'node:crypto';
-import { AppError, getWorkUnit, listWorkComments } from '@ensemus/application';
+import {
+  AppError,
+  createWorkUnit,
+  getWorkUnit,
+  listWorkComments,
+  requestApproval,
+} from '@ensemus/application';
 import { startTelegramLink } from '@ensemus/application/alert-channels';
 import { runTelegramCommands } from '@ensemus/application/telegram-commands';
 import {
@@ -11,6 +17,7 @@ import {
   setWorkInTelegram,
 } from '@ensemus/application/telegram-work';
 import {
+  approvals,
   openAppDatabase,
   telegramCommands,
   telegramOutbox,
@@ -136,6 +143,47 @@ describe('working from Telegram', () => {
     const work = await getWorkUnit(web.db, owner, ref!.targetId);
     const comments = await listWorkComments(web.db, owner, { workUnitId: work.id });
     expect(JSON.stringify(comments)).toContain('Done on Monday');
+  });
+
+  it('approves a simple step by its code, as its approver', async () => {
+    const work = await createWorkUnit(web.db, member, { title: `Generated ${randomUUID()}` });
+    const step = await requestApproval(web.db, member, {
+      workUnitId: work.id,
+      action: {
+        toolName: 'artifact.draft.create',
+        toolVersion: '1',
+        targetRef: null,
+        payload: { title: 'Generated' },
+      },
+      approverMembershipId: owner.membershipId,
+      expiresAt: new Date(Date.now() + 3_600_000),
+    });
+    await queueTelegramCommand(mailer.db, chatId, { kind: 'list' }, 60);
+    await runTelegramCommands(worker.db, service, new Date());
+    const [ref] = await withTenantTx(worker.db, service, (tx) =>
+      tx
+        .select()
+        .from(telegramRefs)
+        .where(and(eq(telegramRefs.channelId, channelId), eq(telegramRefs.targetId, step.id))),
+    );
+    expect(ref).toMatchObject({ targetKind: 'approval', workUnitId: work.id });
+    await queueTelegramCommand(mailer.db, chatId, { kind: 'approve', refCode: ref!.code }, 60);
+    await runTelegramCommands(worker.db, service, new Date());
+    const [decided] = await withTenantTx(web.db, owner, (tx) =>
+      tx.select({ status: approvals.status }).from(approvals).where(eq(approvals.id, step.id)),
+    );
+    expect(decided?.status).toBe('approved');
+  });
+
+  it('never sends the title of confidential work to the chat', async () => {
+    const title = `Generated secret ${randomUUID()}`;
+    await createWorkUnit(web.db, owner, { title, classification: 'confidential' });
+    await queueTelegramCommand(mailer.db, chatId, { kind: 'list' }, 60);
+    await runTelegramCommands(worker.db, service, new Date());
+    const sent = await withTenantTx(worker.db, service, (tx) =>
+      tx.select({ body: telegramOutbox.body }).from(telegramOutbox),
+    );
+    expect(sent.some((reply) => reply.body.includes(title))).toBe(false);
   });
 
   it('refuses a code nobody was given', async () => {

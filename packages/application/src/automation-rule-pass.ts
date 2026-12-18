@@ -15,7 +15,7 @@ import {
   type AppDatabase,
   type TenantContext,
 } from '@ensemus/database';
-import { createDelegatedContext } from '@ensemus/database/service';
+import { createDelegatedContext, withStandingInstruction } from '@ensemus/database/service';
 import {
   FIRINGS_PER_PASS,
   MAX_RULES,
@@ -31,7 +31,14 @@ import {
 import { TERMINAL_STATES } from '@ensemus/domain/work-unit';
 import { and, asc, eq, gt, inArray, lte, notInArray, sql } from 'drizzle-orm';
 import { AppError } from './errors';
-import { createScheduledWorkInTx, loadReadable, notify, setOwner, updateWorkUnit } from './work';
+import {
+  createScheduledWorkInTx,
+  loadReadable,
+  notify,
+  setOwner,
+  updateWorkUnit,
+  visibleTo,
+} from './work';
 import { addDelegatedWorkComment } from './work-comments';
 
 export const NOTIFY_RULE_FIRED = 'automation.rule_fired';
@@ -98,8 +105,10 @@ async function settle(
       .set({
         outcome: outcome.status,
         resultCode: outcome.code,
-        workUnitId: outcome.workUnitId,
-        settledAt: new Date(),
+        // Work named while it was being made stays named, even when a later step was refused.
+        ...(outcome.workUnitId ? { workUnitId: outcome.workUnitId } : {}),
+        // The database's clock, as fired_at and the events' own times are, so the three compare.
+        settledAt: sql`now()`,
       })
       .where(
         and(
@@ -180,6 +189,7 @@ async function actOnWork(
 /** Makes the work an arrival asks for, as the rule's person, then does the rest to that work. */
 async function actOnArrival(
   database: AppDatabase,
+  service: TenantContext,
   person: TenantContext,
   rule: RuleRow,
   definition: RuleDefinition,
@@ -196,6 +206,19 @@ async function actOnArrival(
       requestKey: keyedId(rule.id, fire.key),
     }),
   );
+  // Named on the firing first: the rule may then read and comment on this work, and no other (0914).
+  await withTenantTx(database, service, (tx) =>
+    tx
+      .update(automationFirings)
+      .set({ workUnitId: id })
+      .where(
+        and(
+          eq(automationFirings.ruleId, rule.id),
+          eq(automationFirings.fireKey, fire.key),
+          eq(automationFirings.outcome, 'claimed'),
+        ),
+      ),
+  );
   for (const action of definition.actions) {
     if (action.kind === 'alert') await alert(database, person, action, id);
     if (action.kind === 'comment')
@@ -208,17 +231,60 @@ async function actOnArrival(
   return id;
 }
 
-/** Work a time trigger picks, read as the rule's person, so a rule never sees more than they do. */
+/**
+ * What a rule may act on: public or internal work its person can read now, narrowed as the rule says. The
+ * worker reads it as itself, holding each row to the person's own access, so a rule never sees more.
+ */
+function withinRule(person: TenantContext, definition: RuleDefinition) {
+  const { projectId, classification } = definition.conditions;
+  return and(
+    visibleTo(person),
+    projectId ? eq(workUnits.projectId, projectId) : undefined,
+    classification
+      ? eq(workUnits.classification, classification)
+      : inArray(workUnits.classification, ['public', 'internal']),
+  );
+}
+
+/** Of the work some events are about, what this rule may act on. */
+async function eventCandidates(
+  database: AppDatabase,
+  service: TenantContext,
+  person: TenantContext,
+  definition: RuleDefinition,
+  events: readonly WorkEvent[],
+): Promise<Fire[]> {
+  const matched = events.filter((event) => eventMatches(definition, event));
+  if (matched.length === 0) return [];
+  const rows = await withTenantTx(database, service, (tx) =>
+    tx
+      .select({ id: workUnits.id })
+      .from(workUnits)
+      .where(
+        and(
+          inArray(workUnits.id, [...new Set(matched.map((event) => event.workUnitId))]),
+          withinRule(person, definition),
+        ),
+      ),
+  );
+  const allowed = new Set(rows.map((row) => row.id));
+  return matched
+    .filter((event) => allowed.has(event.workUnitId))
+    .map((event) => ({ key: eventFireKey(event.id), workUnitId: event.workUnitId }));
+}
+
+/** Work a time trigger picks that this rule has not already acted on for the same due date. */
 async function timeCandidates(
   database: AppDatabase,
+  service: TenantContext,
   person: TenantContext,
+  ruleId: string,
   definition: RuleDefinition,
   now: Date,
 ): Promise<Fire[]> {
   const window = timeWindow(definition.trigger, now);
   if (!window) return [];
-  const conditions = definition.conditions;
-  const rows = await withTenantTx(database, person, (tx) =>
+  const rows = await withTenantTx(database, service, (tx) =>
     tx
       .select({ id: workUnits.id, dueAt: workUnits.dueAt })
       .from(workUnits)
@@ -227,11 +293,9 @@ async function timeCandidates(
           lte(workUnits.dueAt, window.before),
           window.after ? gt(workUnits.dueAt, window.after) : sql`true`,
           notInArray(workUnits.status, [...TERMINAL_STATES]),
-          conditions.projectId ? eq(workUnits.projectId, conditions.projectId) : sql`true`,
-          conditions.classification
-            ? eq(workUnits.classification, conditions.classification)
-            : inArray(workUnits.classification, ['public', 'internal']),
+          withinRule(person, definition),
           sql`not exists (select 1 from work.automation_firings f where f.organization_id = ${workUnits.organizationId}
+            and f.rule_id = ${ruleId}::uuid
             and f.work_unit_id = ${workUnits.id} and f.fire_key = ${definition.trigger.kind} || ':' ||
             to_char(${workUnits.dueAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))`,
         ),
@@ -272,6 +336,10 @@ async function newWorkEvents(database: AppDatabase, service: TenantContext, now:
           gt(domainEvents.occurredAt, cursor.eventsAfter),
           lte(domainEvents.occurredAt, now),
           inArray(domainEvents.eventType, ['work.transitioned', 'work.owner_changed']),
+          // What a rule changed sets off no rule, so two rules can never pass work back and forth.
+          sql`not exists (select 1 from work.automation_firings f
+            where f.organization_id = ${domainEvents.organizationId} and f.work_unit_id = ${domainEvents.aggregateId}
+              and f.outcome <> 'claimed' and ${domainEvents.occurredAt} between f.fired_at and f.settled_at)`,
         ),
       )
       .orderBy(asc(domainEvents.occurredAt))
@@ -359,11 +427,9 @@ export async function runAutomationRules(
     const fires: Fire[] = [];
     const trigger = definition.trigger;
     if (trigger.kind === 'overdue' || trigger.kind === 'due_soon') {
-      fires.push(...(await timeCandidates(database, person, definition, now)));
+      fires.push(...(await timeCandidates(database, service, person, rule.id, definition, now)));
     } else if (WORK_TRIGGERS.has(trigger.kind)) {
-      for (const event of events)
-        if (eventMatches(definition, event))
-          fires.push({ key: eventFireKey(event.id), workUnitId: event.workUnitId });
+      fires.push(...(await eventCandidates(database, service, person, definition, events)));
     } else {
       for (const arrival of arrivals) {
         const mine =
@@ -381,13 +447,14 @@ export async function runAutomationRules(
           });
       }
     }
+    const acting = withStandingInstruction(person, { kind: 'rule', ref: rule.id });
     for (const fire of fires.slice(0, FIRINGS_PER_PASS)) {
       if (!(await claim(database, service, rule, fire))) continue;
       let outcome: { status: 'done' | 'refused'; code: string; workUnitId: string | null };
       try {
         const id = fire.workUnitId
-          ? await actOnWork(database, person, rule, definition, fire, now)
-          : await actOnArrival(database, person, rule, definition, fire);
+          ? await actOnWork(database, acting, rule, definition, fire, now)
+          : await actOnArrival(database, service, acting, rule, definition, fire);
         outcome = { status: 'done', code: 'DONE', workUnitId: id };
       } catch (error) {
         outcome = { status: 'refused', code: codeOf(error), workUnitId: fire.workUnitId };

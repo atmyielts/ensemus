@@ -1,15 +1,18 @@
 // ADR-063 and 0909: personal digests, as the real roles. Generated data only. Written for CI's database run;
 // it has not been run here. A person changes only their own; a chat must be their own; another company's
 // pass sends nothing.
-import { randomUUID } from 'node:crypto';
-import { AppError } from '@ensemus/application';
+import { createHash, randomUUID } from 'node:crypto';
+import { AppError, createWorkUnit } from '@ensemus/application';
+import { startTelegramLink } from '@ensemus/application/alert-channels';
 import { listMyDigests, runDigests, saveMyDigest } from '@ensemus/application/digests';
 import {
   digestSubscriptions,
   openAppDatabase,
+  telegramOutbox,
   withTenantTx,
   type TenantContext,
 } from '@ensemus/database';
+import { activateTelegramChannel, openAlertDatabase } from '@ensemus/database/alerts';
 import { createServiceContext } from '@ensemus/database/service';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { makeTwoTenants } from '../helpers/product';
@@ -71,5 +74,34 @@ describe('digests', () => {
     expect(await runDigests(worker.db, createServiceContext(people.a.organizationId), later)).toBe(
       0,
     );
+  });
+
+  it('counts what waits for its own person', async () => {
+    const mailer = openAlertDatabase(urls.mailer());
+    try {
+      const { channel, code } = await startTelegramLink(web.db, owner);
+      const sha = createHash('sha256').update(code).digest('hex');
+      expect(await activateTelegramChannel(mailer.db, sha, String(Date.now() + 1).slice(-12))).toBe(
+        true,
+      );
+      const dueAt = new Date(Date.now() - 86_400_000);
+      await createWorkUnit(web.db, owner, { title: 'Generated overdue', dueAt });
+      await createWorkUnit(web.db, member, { title: 'Generated, someone else’s', dueAt });
+      await saveMyDigest(web.db, owner, {
+        channel: 'telegram',
+        alertChannelId: channel.id,
+        frequency: 'daily',
+        hour: 8,
+        timeZone: 'Asia/Tashkent',
+      });
+      const service = createServiceContext(people.a.organizationId);
+      await runDigests(worker.db, service, new Date(Date.now() + 2 * 86_400_000));
+      const sent = await withTenantTx(worker.db, service, (tx) => tx.select().from(telegramOutbox));
+      expect(sent).toHaveLength(1);
+      expect(sent[0]?.channelId).toBe(channel.id);
+      expect(sent[0]?.body).toContain('1 piece of your work overdue');
+    } finally {
+      await mailer.close();
+    }
   });
 });

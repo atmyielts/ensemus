@@ -45,4 +45,4 @@ The bot answers within a minute or so.
 
 ## What you cannot do from a chat
 
-Steps that send something outside Ensemus, change something through a connection, ask you to review the work itself, or concern confidential or restricted work are decided in Ensemus. `/list` tells you how many of those are waiting. If a step changed after you listed it, send `/list` again.
+Steps that send something outside Ensemus, change something through a connection, ask you to review the work itself, or concern confidential or restricted work are decided in Ensemus. `/list` tells you how many of those are waiting. If a step changed after you listed it, send `/list` again. Your own confidential or restricted work is not listed, so its title never goes to Telegram.

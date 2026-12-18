@@ -25,3 +25,5 @@ People already get alerts from the company's Telegram bot (ADR-044). They asked 
 ## Not proven
 
 Written and unit tested where it is pure: reading a command, codes, the bot's sentences, which steps a chat may decide, the sender's queueing and replies, and the automation pass. The database rules, the worker acting as a person against a real database (including whether each write it makes passes the existing rules for a delegated person), and a real bot have not been run. The database test is written for CI's run.
+
+What the worker may read and write as the person is set by ADR-070 (migration 0914).

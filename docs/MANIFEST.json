@@ -172,18 +172,18 @@
     },
     {
       "path": "00-foundation/adr/ADR-052-working-from-telegram.md",
-      "size_bytes": 3961,
-      "sha256": "124d9a429854529a946633dac45449727e1f21db059d5ebc8bcef38a7ba8fa0b"
+      "size_bytes": 4047,
+      "sha256": "40eed5f0654ed961b52826c5b3f2b5253cca3ee10a539a8bae07d2aaf646d1e4"
     },
     {
       "path": "00-foundation/adr/ADR-053-rules-and-triggers.md",
-      "size_bytes": 4112,
-      "sha256": "0527912f3a890c3a1b218e67ea6e6df6fa6ccb9700909f1cb3d7e3479b735c94"
+      "size_bytes": 4198,
+      "sha256": "6b146744d349c1c42c1b678f6d2ddf35540c4a541e9ced0a833b7802ed6a91a7"
     },
     {
       "path": "00-foundation/adr/ADR-054-shared-inbox-triage.md",
-      "size_bytes": 3327,
-      "sha256": "a968e27c49bc594f76398283ec30f4db9124255461fc40f5f02ca0dcbae63547"
+      "size_bytes": 3413,
+      "sha256": "7c6cfb786b5df07aeba3cbe2c200935750d43d55d41921524538d7254f799ea5"
     },
     {
       "path": "00-foundation/adr/ADR-055-ready-made-department-assistants.md",
@@ -222,18 +222,18 @@
     },
     {
       "path": "00-foundation/adr/ADR-062-richer-approvals.md",
-      "size_bytes": 2559,
-      "sha256": "11fae5ce51b1c8fc5b292965514037742d7ff9cb63845a130f37d595b9240cf7"
+      "size_bytes": 2645,
+      "sha256": "d9fdd794ad4621c16e721ce5068a9fea5af9c31a2f48c39a6fbaa20bcf8cdab7"
     },
     {
       "path": "00-foundation/adr/ADR-063-personal-digests.md",
-      "size_bytes": 1954,
-      "sha256": "39b70590328ca2545ff6a349325bfdef104db504c0f11acca604d9be3c0b77f5"
+      "size_bytes": 1999,
+      "sha256": "4c59d88425a6749c507234971a8a2ebc08918eeea65a9c0102bd9681b6b5f8f2"
     },
     {
       "path": "00-foundation/adr/ADR-064-retrying-runs.md",
-      "size_bytes": 2283,
-      "sha256": "e7b891452379f8efca089031f4d15eb43a350b59de29f5d7d35fc8dd008a2491"
+      "size_bytes": 2369,
+      "sha256": "0a6172910333934f328ce41907601dbb537977151e9e03cc801c71dab643c137"
     },
     {
       "path": "00-foundation/adr/ADR-065-client-portal.md",
@@ -259,6 +259,11 @@
       "path": "00-foundation/adr/ADR-069-payme-and-click-links.md",
       "size_bytes": 1957,
       "sha256": "fbe1e7087bc8a14d9c3530baca88988d84317e667c29f62fd33e03ab22041812"
+    },
+    {
+      "path": "00-foundation/adr/ADR-070-standing-instructions.md",
+      "size_bytes": 3518,
+      "sha256": "340dba2d01f44113feb6e07fdc4b13918b5ff66a2200d182f9715eaccace04fc"
     },
     {
       "path": "01-product/01-product-requirements.md",
@@ -1767,8 +1772,8 @@
     },
     {
       "path": "guides/user/rules.md",
-      "size_bytes": 2067,
-      "sha256": "f866f9436dbbe7b5a64e75d779d9e2ff8ea4b4646f67380b8186bc82d427b432"
+      "size_bytes": 2167,
+      "sha256": "7cc286cde709d61be112cf962211f19fb2151a0c800d25f46d80b004e3066658"
     },
     {
       "path": "guides/user/saved-filters-and-bulk-changes.md",
@@ -1827,8 +1832,8 @@
     },
     {
       "path": "guides/user/telegram-commands.md",
-      "size_bytes": 2168,
-      "sha256": "9f2ae62108655903c706fac6ababeaf45d11ab4207d261bbb8e3da10459c8708"
+      "size_bytes": 2261,
+      "sha256": "886df82c9e99bfad4d84b99585c6bab5d77b6df248b4208f872f81023b010999"
     },
     {
       "path": "guides/user/usage-and-budgets.md",
