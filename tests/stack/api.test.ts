@@ -1455,6 +1455,12 @@ describe('public API', () => {
         expectError(await withKey(altered, org, work.id), 404, 'NOT_FOUND');
         expectError(await withKey(made.key, org, foreign.id), 404, 'NOT_FOUND');
         expectError(await withKey(made.key, rivalOrg, foreign.id), 404, 'NOT_FOUND');
+        // Being signed in, even as the owner, is no substitute for the key.
+        expectError(
+          await call(owner, 'GET', `/api/v1/key/organizations/${org}/work-units/${work.id}`),
+          404,
+          'NOT_FOUND',
+        );
         // The key is for its own operations only: it opens nothing that asks for a session.
         const elsewhere = await call(undefined, 'GET', workUnit(org, work.id), {
           headers: { authorization: `Bearer ${made.key}` },
