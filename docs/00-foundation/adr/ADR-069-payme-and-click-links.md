@@ -1,6 +1,6 @@
 # ADR-069: Payme and Click payment links inside work
 
-**Status:** Accepted for build, not yet seen on a running system. FLAGGED FOR HUMAN SECURITY REVIEW: new tables people write (migration 0912).
+**Status:** Accepted for build, not yet seen on a running system. FLAGGED FOR HUMAN SECURITY REVIEW: new tables people write (migration 0912, with the return address rule corrected in 0915).
 **Date:** 2026-12-18
 **Extends:** ADR-032 D4a (the platform's own Payme and Click checkout)
 

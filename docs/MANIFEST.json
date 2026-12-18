@@ -257,8 +257,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-069-payme-and-click-links.md",
-      "size_bytes": 1957,
-      "sha256": "fbe1e7087bc8a14d9c3530baca88988d84317e667c29f62fd33e03ab22041812"
+      "size_bytes": 2005,
+      "sha256": "e6571219966e2516ba2c566e53754e7f3ed64f9d7aa4f1df606a0d7c38db091a"
     },
     {
       "path": "00-foundation/adr/ADR-070-standing-instructions.md",

@@ -91,6 +91,8 @@ describe('working from Telegram', () => {
 
   it('takes commands only from a chat its own person turned on', async () => {
     await refusedWith('NOT_FOUND', setTelegramCommands(web.db, member, { channelId, on: true }));
+    // Even with Telegram on in their own company, another company's chat is not there to turn on.
+    await setWorkInTelegram(web.db, stranger, true);
     await refusedWith('NOT_FOUND', setTelegramCommands(web.db, stranger, { channelId, on: true }));
     await setTelegramCommands(web.db, owner, { channelId, on: true });
     expect((await getTelegramWork(web.db, owner)).chats).toEqual([
