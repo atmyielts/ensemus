@@ -2,7 +2,7 @@
 import { expect, test } from '../support/fixtures';
 import { axeFindings, sidewaysOverflow } from '../support/look';
 import { PASSWORD, createOrganization, signUp } from '../../helpers/forms';
-import { totpCode } from '../../helpers/totp';
+import { previousTotpFromUri } from '../../helpers/totp';
 
 test('enrolls and confirms an authenticator with JavaScript disabled, without exposing setup material on a fresh visit', async ({
   open,
@@ -31,7 +31,7 @@ test('enrolls and confirms an authenticator with JavaScript disabled, without ex
     .locator('form')
     .filter({ has: page.getByRole('button', { name: 'Confirm and turn on', exact: true }) })
     .getByLabel('Verification code', { exact: true })
-    .fill(totpCode(key, Date.now() - 30000));
+    .fill(await previousTotpFromUri(uri!));
   await page.getByRole('button', { name: 'Confirm and turn on' }).click();
   // The page's own notice. Each form's submit button keeps an empty status of its own beside it.
   await expect(page.getByRole('main').getByRole('status').filter({ hasText: /\S/ })).toHaveText(
