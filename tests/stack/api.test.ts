@@ -2,6 +2,7 @@
 // Every response goes through call(), which validates it against docs/specifications/openapi.yaml at
 // run time (see tests/helpers/openapi.ts). The generated types then only name what was validated.
 import { randomUUID } from 'node:crypto';
+import { createApiKey, revokeApiKey } from '@ensemus/application/api-keys-and-webhooks';
 import {
   connections,
   openAppDatabase,
@@ -1413,6 +1414,54 @@ describe('public API', () => {
         expect(rows[0].n).toBe(0);
       },
     );
+  });
+
+  // ADR-057. Keys are made on a page, not over the API, so this one is made as that page makes it: by the owner,
+  // as the app role, through its own policies. Everything after that is a plain request with the key alone.
+  describe('reading work with an API key', () => {
+    it('reads as its person, only in its own company, and nothing once revoked', async () => {
+      const work = await createWork(owner, org, `Keyed ${randomUUID()}`);
+      const theirs = await createWork(rival, rivalOrg);
+      const path = (organization: string, id: string) =>
+        `/api/v1/key/organizations/${organization}/work-units/${id}`;
+      const withKey = (key: string, organization = org, id = work.id) =>
+        call(undefined, 'GET', path(organization, id), {
+          headers: { authorization: `Bearer ${key}` },
+        });
+      const app = openAppDatabase(urls.app());
+      try {
+        const { rows } = await su.query('select id from identity.users where email = $1', [
+          owner.email,
+        ]);
+        const context = await resolveTenantContext(app.db, rows[0].id as string, org);
+        const { id, key } = await createApiKey(app.db, context, {
+          name: 'Generated key',
+          membershipId: context.membershipId,
+        });
+        const read = await withKey(key);
+        expect(read.status, read.text).toBe(200);
+        expect(read.headers.get('cache-control')).toContain('no-store');
+        expect(read.json).toMatchObject({ id: work.id, title: work.title, status: work.status });
+
+        expectError(await withKey(key, rivalOrg, theirs.id), 404, 'NOT_FOUND');
+        expectError(await withKey(key, org, theirs.id), 404, 'NOT_FOUND');
+        expectError(await withKey(`${key.slice(0, -1)}x`), 404, 'NOT_FOUND');
+        // A signed-in person without the key gets nothing here, and the key opens nothing else.
+        expectError(await call(owner, 'GET', path(org, work.id)), 404, 'NOT_FOUND');
+        expectError(
+          await call(undefined, 'GET', workUnit(org, work.id), {
+            headers: { authorization: `Bearer ${key}` },
+          }),
+          401,
+          'UNAUTHENTICATED',
+        );
+
+        await revokeApiKey(app.db, context, id);
+        expectError(await withKey(key), 404, 'NOT_FOUND');
+      } finally {
+        await app.close();
+      }
+    });
   });
 
   describe('what the contract promises (API-12)', () => {
