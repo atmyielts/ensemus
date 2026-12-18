@@ -163,6 +163,50 @@ describe('prepaid credit ledger through actual tenant roles', () => {
       ),
     ).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
+  it('use with no price is recorded once for an operator, and the use around it is charged', async () => {
+    const buyer = await tenant();
+    const card = await seedRateCard();
+    await startSubscription(db.db, buyer, await seedPlan({ mode: 'cloud', rateCard: card }));
+    const service = createServiceContext(buyer.organizationId);
+    const used = (over: Partial<UsageEntry>): UsageEntry => ({
+      id: randomUUID(),
+      meter: card.meter,
+      unit: 'unit',
+      quantity: 1n,
+      costMicros: null,
+      status: 'final',
+      billable: true,
+      occurredAt: new Date(),
+      ...over,
+    });
+    const entries = [
+      used({ meter: 'test.not_on_the_card' }),
+      used({ occurredAt: new Date(Date.now() + 400 * 24 * 60 * 60 * 1000) }),
+      used({}),
+    ];
+    const usage: UsageLedgerPort = {
+      listSince: async () => ({ entries, nextCursor: null, more: false }),
+      sumForPeriod: async () => [],
+    };
+    const consume = () =>
+      consumeUsage(db.db, service, usage, { limit: 10, pastEntryId: null, settled: true });
+    expect(await consume()).toMatchObject({
+      entries: 1,
+      microcredits: card.microcreditsPerUnit,
+      waiting: 1,
+      stuckCodes: ['METER_NOT_PRICED', 'BILLING_PERIOD_MISSING'],
+    });
+    expect((await consume()).entries).toBe(0);
+    const stuck = await withTenantTx(db.db, service, (tx) =>
+      tx.execute(
+        sql`select safe_reason, split_part(target_ref, ':', 1) as target from governance.audit_events where action='billing.usage_unpriced' order by safe_reason`,
+      ),
+    );
+    expect(stuck.rows).toEqual([
+      { safe_reason: 'BILLING_PERIOD_MISSING', target: 'organization' },
+      { safe_reason: 'METER_NOT_PRICED', target: 'billing_period' },
+    ]);
+  });
   it('unavailable usage rolls back the cursor and is never zero usage', async () => {
     const service = createServiceContext(owner.organizationId);
     const before = await withTenantTx(db.db, service, (tx) => loadCreditBalanceInTx(tx, service));
@@ -307,6 +351,6 @@ describe('prepaid credit ledger through actual tenant roles', () => {
         },
         { limit: 1 },
       ),
-    ).toEqual({ entries: 0, microcredits: 0n, exhausted: false, more: false });
+    ).toMatchObject({ entries: 0, microcredits: 0n, exhausted: false, more: false });
   });
 });

@@ -5,7 +5,7 @@ area: op-run
 tickets: [COMM-01, BILL-01, BILL-02, BILL-03, BILL-04, BILL-05]
 modes: [cloud, byom]
 status: written_untested
-sources: [workers/workflow/src/ops.ts, workers/workflow/src/ops-catalog.ts, workers/workflow/src/agent-composition.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/checkout-composition.ts, workers/workflow/src/payment-composition.ts, workers/workflow/src/dispatcher.ts, packages/application/src/saas/operator-catalog.ts, packages/application/src/saas/catalog.ts, packages/application/src/saas/subscriptions.ts, packages/application/src/saas/credits.ts, packages/application/src/saas/invoices.ts, packages/application/src/saas/collections.ts, packages/application/src/saas/payments.ts, packages/application/src/saas/checkout.ts, packages/application/src/saas/checkout-callbacks.ts, packages/application/src/saas/entitlements.ts, packages/application/src/saas/entitlement-metadata.ts, packages/application/src/connections.ts, packages/application/src/webhooks.ts, packages/application/src/ai/usage.ts, packages/commercial/src/index.ts, packages/contracts/src/saas.ts, packages/saas/src/entitlements.ts, packages/saas/src/checkout.ts, packages/domain/src/ai.ts, packages/domain/src/connector.ts, packages/domain/src/webhook.ts, packages/workflows/src/billing-cycle-step.ts, packages/workflows/src/billing-cycle-workflow.ts, packages/workflows/src/billing-activities.ts, packages/workflows/src/tax-activities.ts, packages/workflows/src/saas-schemas.ts, packages/config/src/index.ts, packages/config/src/checkout.ts, packages/database/migrations/0500_saas_tables.sql, packages/database/migrations/0501_saas_security.sql, infrastructure/compose/postgres/provision.sql, infrastructure/compose/compose.yaml, infrastructure/scripts/air-gap-gate.mjs, tests/integration/saas-catalog.test.ts, tests/integration/saas-checkout.test.ts]
+sources: [workers/workflow/src/ops.ts, workers/workflow/src/ops-catalog.ts, workers/workflow/src/agent-composition.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/checkout-composition.ts, workers/workflow/src/payment-composition.ts, workers/workflow/src/dispatcher.ts, packages/application/src/saas/operator-catalog.ts, packages/application/src/saas/catalog.ts, packages/application/src/saas/subscriptions.ts, packages/application/src/saas/credits.ts, packages/application/src/saas/stuck.ts, packages/application/src/saas/invoices.ts, packages/application/src/saas/collections.ts, packages/application/src/saas/payments.ts, packages/application/src/saas/checkout.ts, packages/application/src/saas/checkout-callbacks.ts, packages/application/src/saas/entitlements.ts, packages/application/src/saas/entitlement-metadata.ts, packages/application/src/connections.ts, packages/application/src/webhooks.ts, packages/application/src/ai/usage.ts, packages/commercial/src/index.ts, packages/contracts/src/saas.ts, packages/saas/src/entitlements.ts, packages/saas/src/checkout.ts, packages/domain/src/ai.ts, packages/domain/src/connector.ts, packages/domain/src/webhook.ts, packages/workflows/src/billing-cycle-step.ts, packages/workflows/src/billing-cycle-workflow.ts, packages/workflows/src/billing-activities.ts, packages/workflows/src/credit-activities.ts, packages/workflows/src/tax-activities.ts, packages/workflows/src/saas-schemas.ts, packages/config/src/index.ts, packages/config/src/checkout.ts, packages/database/migrations/0500_saas_tables.sql, packages/database/migrations/0501_saas_security.sql, infrastructure/compose/postgres/provision.sql, infrastructure/compose/compose.yaml, infrastructure/scripts/air-gap-gate.mjs, tests/integration/saas-catalog.test.ts, tests/integration/saas-checkout.test.ts]
 tests: []
 ---
 
@@ -123,7 +123,7 @@ Every amount is a whole number in quotes. Money is in millionths of the currency
 ```
 
 - `minorUnitExponent` is the number of digits after the decimal point in that currency, from 0 to 4.
-- Keep both lines, with these exact names. They are what the product records for billable use. If one is missing, use cannot be priced, and that customer's billing cycle fails again and again and makes no invoice. A period keeps the card it started with, so a new card does not repair it.
+- Keep both lines, with these exact names. They are what the product records for billable use. If one is missing, that use is never taken from the credits, and a period with such use gets no invoice and does not end. A period keeps the card it started with, so a new card does not repair it, and no command does. The command does not check for both lines, so check the file yourself.
 - `topUpOffers` can be an empty list, but it has to be there.
 
 To approve it, put the ID from the first command in this file:
@@ -150,7 +150,7 @@ To approve it, put the ID from the first command in this file:
 }
 ```
 
-- `treatment` is `not_collected` or `provider_computed`. The second asks Paddle for the tax, through `connector-worker`. Without Paddle, those invoices stay drafts. If `connector-worker` is not running, the whole billing cycle of each such customer waits until it is. Use `not_collected` only where your adviser says so.
+- `treatment` is `not_collected` or `provider_computed`. The second asks Paddle for the tax, through `connector-worker`. Without Paddle, those invoices stay drafts. If `connector-worker` is not running, each cycle waits 10 minutes for it, records the invoice as stuck and goes on. Use `not_collected` only where your adviser says so.
 - `regionCode` is empty for a whole country. A region's own entry wins over its country's.
 - `adviserRef` names the advice you rely on. The product makes no tax decision of its own.
 
@@ -216,12 +216,14 @@ To approve it, send `operatorRef` and `planVersionId`. The same ID opens a custo
 
 Starting a subscription starts a cycle for that organization, about once an hour. Each time, in this order, it:
 
-1. Counts new AI use and takes it from the credits, on a `cloud` plan.
+1. Counts new AI use and takes it from the credits, on a `cloud` plan. Use from after a period ended is counted once step 2 has started the next one.
 2. Closes each period that has ended, drafts its invoice, and starts the next period or ends the subscription.
 3. Works out the tax and issues the drafts. An invoice gets its number and due date, and owners are told. One with nothing to pay is marked paid at once.
 4. Follows the collection rules for plan invoices that are late. An unpaid top-up is never followed up.
 
-**A refusal stops the cycle for that organization until the next hour.** Steps after it do not run. So one invoice that cannot be issued also holds back its later invoices and its collection steps.
+**What cannot be done is recorded, and the rest of the cycle goes on.** One invoice that cannot be issued holds back no other invoice and no collection step. It is tried again each hour. A step that keeps failing is given up after a few tries, and recorded too. Only when nothing can be recorded, such as with the database down, does the cycle end early. The next one starts within the hour.
+
+One thing does hold back another: a period that is refused stays open, and the next period of that customer starts only after it. So their plan is not invoiced again until you settle the reason.
 
 Collection waits while a payment is under way or unclear. When every late plan invoice is paid, a restriction that came from these rules is lifted. One you made yourself stays.
 
@@ -239,25 +241,45 @@ compose exec postgres psql -U postgres -d ensemus -c \
 compose exec postgres psql -U postgres -d ensemus -c \
   "select status, kind, count(*) from billing.invoices group by status, kind"
 compose exec postgres psql -U postgres -d ensemus -c \
-  "select organization_id, safe_reason, occurred_at from governance.audit_events where action in ('billing.invoice_refused', 'billing.collection_blocked', 'payment.flagged') order by occurred_at desc limit 20"
+  "select organization_id, action, target_ref, safe_reason, occurred_at from governance.audit_events where action in ('billing.invoice_refused', 'billing.usage_unpriced', 'billing.cycle_blocked', 'billing.collection_blocked', 'payment.flagged') order by occurred_at desc limit 20"
+compose exec postgres psql -U postgres -d ensemus -c \
+  "select u.organization_id, u.meter, count(*), min(u.created_at) from platform.usage_ledger u where u.billable and u.created_at < now() - interval '2 hours' and not exists (select 1 from billing.credit_ledger c where c.organization_id = u.organization_id and c.idempotency_key = 'usage:' || u.id::text) group by 1, 2"
 compose exec postgres psql -U postgres -d ensemus -c \
   "select action, target_ref, operator_ref, occurred_at from billing.operator_actions order by occurred_at desc limit 20"
 ```
 
-**The second one should show no rows.** A row is a period that ended more than two hours ago and has no invoice. A draft plan invoice that stays a draft needs you too. The fourth gives the reason for a period. For a draft, look for `billing.invoice_refused` in the `worker` log and `billing.tax_refused` in the `connector-worker` log.
+**The second one should show no rows.** A row is a period that ended more than two hours ago and has no invoice. A draft plan invoice that stays a draft needs you too. **The fourth gives the reason**, and `target_ref` says what is stuck: a period, an invoice, or the whole organization. A period or an invoice gets one row for each reason, at the time it first happened, and an organization can get one a day. So an old row can be settled already: the second and third show what still is not.
+
+**The fifth should show no rows either.** It counts the use of `cloud` customers that has not been taken from their credits.
+
+Each refusal is also in the logs each hour: `billing.period_refused`, `billing.invoice_refused`, `billing.usage_unpriced` and `billing.cycle_blocked` in `worker`, and `billing.tax_refused` in `connector-worker`.
 
 | Reason | What to do |
 |---|---|
 | `PREREQUISITES_INCOMPLETE` | The customer has not filled in their billing details. Ask them to |
 | `TAX_TREATMENT_MISSING` | Publish the tax treatment for that place |
 | `TAX_PROVIDER_NOT_CONFIGURED` | The place is set to `provider_computed`, and Paddle is not connected |
+| `TAX_PROVIDER_UNAVAILABLE` | Paddle did not answer, or the billing details changed meanwhile. It is asked again each hour |
+| `CONNECTOR_WORKER_UNAVAILABLE` | The place is set to `provider_computed` and `connector-worker` is not running. Start it |
+| `METER_NOT_PRICED`, `UNIT_MISMATCH` | The rate card lacks one of its two lines, or has another unit in it. That use is not taken from the credits. No command repairs it |
+| `RATE_CARD_NOT_APPROVED` | On a period, the same fault. It gets no invoice, and no command repairs that |
+| `BILLING_PERIOD_MISSING` | Use from a time no period covers. Usually the period before it is stuck, so settle that one, and the use is counted in the next cycle |
+| `CORRECTED_USAGE_UNPRICED` | A correction of use that was never taken from the credits. Settle the reason for that use |
 | `PROCESSOR_NOT_CONFIGURED` | The collection rules hold a `retry` step. Follow this invoice up yourself |
+| A code that ends in `_STEP_FAILED` | That step failed five times, or three for tax. The `worker` or `connector-worker` log says why |
 
-The period or the draft stays and is tried again. If there is a row or a lasting draft and no reason anywhere, the cycle is failing before it gets that far, or waiting. There are three known causes:
+The period, the draft or the use stays and is tried again. If there is a row or a lasting draft and no reason anywhere, the cycle is not running: see [Workers and workflows](workers-and-workflows.md).
 
-- The rate card lacks one of its two lines. No command repairs that.
-- A `cloud` customer used a model that Ensemus supplies after the period ended and before the next cycle ran. That use belongs to no period yet, so the cycle fails before it can start one. No command repairs that.
-- The place is set to `provider_computed` and `connector-worker` is not running. Start it, and the cycle goes on.
+**After an upgrade from a version that did not record these,** a cycle that was already waiting for `connector-worker` goes on waiting, and no new one starts for that customer. Start `connector-worker`, or list the cycles still running and end that one. The next starts within the hour:
+
+```sh
+compose run --rm --no-deps --entrypoint temporal \
+  -e TEMPORAL_ADDRESS=passthrough:///temporal:7233 \
+  temporal-namespace workflow list --namespace default --query "WorkflowType='billingCycleWorkflow' and ExecutionStatus='Running'"
+compose run --rm --no-deps --entrypoint temporal \
+  -e TEMPORAL_ADDRESS=passthrough:///temporal:7233 \
+  temporal-namespace workflow terminate --namespace default --workflow-id REPLACE_WITH_THE_WORKFLOW_ID
+```
 
 ## Check a model provider's bill
 

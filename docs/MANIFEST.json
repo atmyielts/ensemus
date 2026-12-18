@@ -1107,8 +1107,8 @@
     },
     {
       "path": "06-delivery/m8-slices.md",
-      "size_bytes": 50297,
-      "sha256": "b6c7d7b81c5b5e800a84ad542c18535b51808e9af6cdbb3975c7ff6e13ae88ab"
+      "size_bytes": 50790,
+      "sha256": "523b85a61e1212ef94eb938b678e53af54da7cf64b0f317b070168d170eab7e7"
     },
     {
       "path": "06-delivery/m9p-slices.md",
@@ -1222,8 +1222,8 @@
     },
     {
       "path": "guides/operator/billing-operations.md",
-      "size_bytes": 20508,
-      "sha256": "c0bbfac7e9d7c2caa46a003f74c6a1f6e2e7b3321034da0f56cad3f312d99121"
+      "size_bytes": 23413,
+      "sha256": "0f9d8e2101ee55b14d4217f9591952904f9fc8bf75c3527be6adaaac6ed25532"
     },
     {
       "path": "guides/operator/configuration.md",
