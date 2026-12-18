@@ -1,7 +1,7 @@
 -- REVIEWED SECURITY SQL (ADR-024 D4, ADR-029). Changes here need human review, never agent approval.
 -- FLAGGED FOR HUMAN SECURITY REVIEW: written by an agent and not yet reviewed by a person.
 --
--- 0918: identity.begin_auth_restore refuses while a runtime login is connected to the database it is about to
+-- 0921: identity.begin_auth_restore refuses while a runtime login is connected to the database it is about to
 -- fence, because a session that outlives the restore can go on reading and writing it. 0422 listed the logins
 -- of its own time. Later ones were never added: ensemus_worker, ensemus_connector and ensemus_knowledge
 -- (0700), ensemus_mailer (0571), and the two an operator turns on, ensemus_federation (0703) and

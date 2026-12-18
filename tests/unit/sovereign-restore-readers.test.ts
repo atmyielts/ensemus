@@ -174,17 +174,17 @@ describe('a backup checks the names its manifest will hold before it takes anyth
   };
 
   it.each([
-    ['1.0.0', '0918_restore_open_sessions', null],
+    ['1.0.0', '0921_restore_open_sessions', null],
     ['r'.repeat(32), 's'.repeat(128), null],
-    ['r'.repeat(33), '0918', 'Refused: RELEASE_NOT_1_TO_32_CHARACTERS'],
-    ['', '0918', 'Refused: RELEASE_NOT_1_TO_32_CHARACTERS'],
+    ['r'.repeat(33), '0921', 'Refused: RELEASE_NOT_1_TO_32_CHARACTERS'],
+    ['', '0921', 'Refused: RELEASE_NOT_1_TO_32_CHARACTERS'],
     ['1.0.0', 's'.repeat(129), 'Refused: SCHEMA_VERSION_NOT_1_TO_128_CHARACTERS'],
   ])('release %s, schema %s', (release, schema, expected) => {
     expect(refusal(sealParts, release, schema)).toBe(expected);
   });
 
   it('refuses a bundled tool built before it knew the rule', () => {
-    expect(refusal({}, '1.0.0', '0918')).toBe('Refused: TOOL_NOT_BUILT_seal-parts');
+    expect(refusal({}, '1.0.0', '0921')).toBe('Refused: TOOL_NOT_BUILT_seal-parts');
   });
 
   it('asks before the ledger check, which is the first thing to start a container', () => {

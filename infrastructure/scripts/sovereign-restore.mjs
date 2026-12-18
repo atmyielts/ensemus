@@ -111,7 +111,7 @@ export function restoreProject(values, env = process.env) {
 }
 
 /**
- * The runtime roles identity.begin_auth_restore (0422, as 0918 replaced it) refuses to see connected to the
+ * The runtime roles identity.begin_auth_restore (0422, as 0921 replaced it) refuses to see connected to the
  * database it is about to fence (AUTH_RESTORE_READERS_STILL_CONNECTED). Stopping every service does not end a
  * session held from outside the project, so the restore asks before it replaces anything: refusing at begin
  * would leave the databases already replaced, with the backup's own authentication state in them. This is every

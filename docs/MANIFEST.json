@@ -1318,7 +1318,7 @@
     {
       "path": "guides/operator/backup-and-restore.md",
       "size_bytes": 23809,
-      "sha256": "362f13bace6ac1ae53009fc258ce3964bcec73d9bc4b1eaf36b9b0cce056c22e"
+      "sha256": "c96a813da8153a45089261f2a4d03a4d60bed1efb8d698a603bf1958e645973e"
     },
     {
       "path": "guides/operator/billing-operations.md",
