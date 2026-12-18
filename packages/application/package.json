@@ -95,7 +95,27 @@
     "./platform-mail": "./src/platform-mail.ts",
     "./alert-channels": "./src/alert-channels.ts",
     "./saved-views": "./src/saved-views.ts",
-    "./work-bulk": "./src/work-bulk.ts"
+    "./work-bulk": "./src/work-bulk.ts",
+    "./telegram-work": "./src/telegram-work.ts",
+    "./telegram-commands": "./src/telegram-commands.ts",
+    "./automation-pass": "./src/automation-pass.ts",
+    "./automation-rules": "./src/automation-rules.ts",
+    "./automation-rule-pass": "./src/automation-rule-pass.ts",
+    "./shared-inboxes": "./src/shared-inboxes.ts",
+    "./shared-inbox-triage": "./src/shared-inbox-triage.ts",
+    "./assistant-templates": "./src/assistant-templates.ts",
+    "./assistant-examples": "./src/assistant-examples.ts",
+    "./api-keys-and-webhooks": "./src/api-keys-and-webhooks.ts",
+    "./outgoing-webhook-pass": "./src/outgoing-webhook-pass.ts",
+    "./assistant-memory": "./src/assistant-memory.ts",
+    "./assistant-scorecards": "./src/assistant-scorecards.ts",
+    "./assistant-handoffs": "./src/assistant-handoffs.ts",
+    "./approval-policies": "./src/approval-policies.ts",
+    "./digests": "./src/digests.ts",
+    "./run-retries": "./src/run-retries.ts",
+    "./client-portal": "./src/client-portal.ts",
+    "./audit-pack": "./src/audit-pack.ts",
+    "./invoice-payment-drafts": "./src/invoice-payment-drafts.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

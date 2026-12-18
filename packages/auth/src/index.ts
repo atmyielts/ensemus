@@ -34,6 +34,7 @@ import { createIdpChallenges } from './idp-challenge';
 import { createSamlBrowserFlow } from './saml-browser-flow';
 import { createSamlSelfLinkPlugin } from './saml-self-link';
 import { createAuthRestoreAdmission } from './restore-admission';
+import { keepCookiesOnSessionRead } from './session-read';
 import { SAML_BROWSER_COOKIE, samlBrowserCookieValue } from './saml-browser-binding';
 import {
   accountMailSettings,
@@ -267,6 +268,8 @@ export function createAuth(options: AuthOptions) {
             ]
           : []),
         ...(!privateFactorManagement && options.oidc ? [oidcFlow.plugin] : []),
+        // Before the framework's cookie plugin, which would send the removal on to the browser.
+        keepCookiesOnSessionRead(),
         // Private MFA responses are forwarded only AFTER durable admission and trusted proof.
         // Framework cookie plugins would otherwise mint the browser cookie before that decision.
         ...(privateFactorManagement ? [] : (options.plugins ?? [])),

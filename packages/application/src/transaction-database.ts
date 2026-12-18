@@ -18,6 +18,8 @@ const EMPTY_BINDINGS = {
   'app.process_step_key': '',
   'app.client_onboarding_id': '',
   'app.work_schedule_id': '',
+  'app.standing_instruction_kind': '',
+  'app.standing_instruction_ref': '',
   'app.interactive_session_id': '',
   'app.invitation_token_hash': '',
   'app.webhook_token_hash': '',

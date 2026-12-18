@@ -1,7 +1,9 @@
 import { listMyAlertChannels, type AlertChannelView } from '@ensemus/application/alert-channels';
+import { getTelegramWork } from '@ensemus/application/telegram-work';
 import { NOTIFICATION_TOPICS, type NotificationTopic } from '@ensemus/domain/mail';
 import { PhoneAlerts } from '@/components/alerts/phone-alerts';
 import { TelegramConnect } from '@/components/alerts/telegram-connect';
+import { TelegramWork } from '@/components/alerts/telegram-work';
 import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
@@ -48,6 +50,7 @@ export default async function AlertsPage({
   const query = await searchParams;
   const { context, database } = await requireTenant(organizationId);
   const channels = await orNotFound(listMyAlertChannels(database, context));
+  const telegramWork = await getTelegramWork(database, context);
   const { telegramBot, pushPublicKey } = getRuntime().config.alerts;
   const live = channels.filter((channel) => channel.status !== 'revoked');
   const stopped = channels.filter((channel) => channel.status === 'revoked' && channel.revokeCode);
@@ -159,6 +162,7 @@ export default async function AlertsPage({
             </ul>
           </section>
         )}
+        {telegramBot && <TelegramWork organizationId={organizationId} view={telegramWork} />}
       </div>
     </>
   );

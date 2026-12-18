@@ -1,0 +1,152 @@
+import { listConnections } from '@ensemus/application';
+import { listRuleMembers } from '@ensemus/application/automation-rules';
+import { listSharedInboxes } from '@ensemus/application/shared-inboxes';
+import { EMAIL_CONNECTOR_TYPE } from '@ensemus/domain/external-action';
+import Link from 'next/link';
+import { InboxSetup } from '@/components/automation/inbox-setup';
+import { ConfirmForm } from '@/components/confirm-form';
+import { SubmitButton } from '@/components/submit-button';
+import { BackLink, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
+import { removeSharedInboxAction, setSharedInboxActiveAction } from '@/server/shared-inbox-actions';
+import { orNotFound, requireTenant } from '@/server/tenant';
+
+export const metadata = { title: 'Shared inboxes | Ensemus' };
+
+const CATEGORY: Readonly<Record<string, string>> = {
+  invoice: 'Invoice',
+  order: 'Order',
+  complaint: 'Complaint',
+  question: 'Question',
+  other: 'Email',
+};
+
+function outcome(message: { status: string; resultCode: string | null }) {
+  if (message.status === 'new') return 'Waiting to be filed';
+  if (message.status === 'skipped') return 'Could not be filed';
+  if (message.resultCode === 'FILED_WITH_REPLY') return 'Filed, reply waiting for approval';
+  if (message.resultCode?.startsWith('REPLY_')) return 'Filed, reply could not be drafted';
+  return 'Filed';
+}
+
+export default async function SharedInboxesPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ organizationId: string }>;
+  searchParams: Promise<{ error?: string; notice?: string }>;
+}) {
+  const { organizationId } = await params;
+  const query = await searchParams;
+  const { context, database } = await requireTenant(organizationId);
+  const admin = context.role === 'owner' || context.role === 'admin';
+  const inboxes = await orNotFound(listSharedInboxes(database, context));
+  const members = admin
+    ? (await listRuleMembers(database, context)).map((m) => ({ id: m.membershipId, name: m.name }))
+    : [];
+  const emailConnections = admin
+    ? (await listConnections(database, context))
+        .filter((c) => c.connectorType === EMAIL_CONNECTOR_TYPE && c.state === 'active')
+        .map((c) => ({ id: c.id, name: c.displayName }))
+    : [];
+  const base = `/o/${organizationId}`;
+  return (
+    <>
+      <BackLink href={`${base}/automation`}>Automation</BackLink>
+      <PageHead
+        title="Shared inboxes"
+        description="Mail to a shared address is filed as work by a triage assistant, as the person you choose. A reply is drafted for a second person to approve, and nothing is sent until they do."
+      />
+      <ErrorNotice code={query.error} />
+      {query.notice === 'saved' && (
+        <p className="notice good" role="status">
+          Saved.
+        </p>
+      )}
+      {query.notice === 'removed' && (
+        <p className="notice good" role="status">
+          Removed.
+        </p>
+      )}
+      <div className="stack">
+        {inboxes.length === 0 && (
+          <section className="card fields">
+            <p className="muted">No shared inboxes you run or approve for yet.</p>
+          </section>
+        )}
+        {inboxes.map((inbox) => (
+          <section key={inbox.id} className="card fields" aria-labelledby={`inbox-${inbox.id}`}>
+            <h2 id={`inbox-${inbox.id}`}>
+              {inbox.name} <small className="muted">{inbox.addressLabel}</small>
+            </h2>
+            <p className="muted">
+              {inbox.status === 'active'
+                ? 'Taking mail.'
+                : inbox.stopCode === 'PERSON_LEFT'
+                  ? 'Paused because the person it files work as left.'
+                  : 'Paused.'}{' '}
+              {inbox.repliesOn ? 'Replies are drafted for approval.' : 'No replies are drafted.'}
+            </p>
+            {inbox.messages.length === 0 ? (
+              <p className="muted">No mail yet.</p>
+            ) : (
+              <ul>
+                {inbox.messages.map((message) => (
+                  <li key={message.id}>
+                    {formatDateTime(message.receivedAt)}, {message.fromAddress}:{' '}
+                    {message.urgent && <strong>urgent </strong>}
+                    {message.category ? `${CATEGORY[message.category] ?? 'Email'}, ` : ''}
+                    {message.subject || '(no subject)'}. {outcome(message)}
+                    {message.workUnitId && (
+                      <>
+                        {' '}
+                        <Link href={`${base}/work/${message.workUnitId}`}>Open the work</Link>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {admin && (
+              <>
+                <form action={setSharedInboxActiveAction.bind(null, organizationId)}>
+                  <input type="hidden" name="id" value={inbox.id} />
+                  <input type="hidden" name="version" value={inbox.version} />
+                  <input
+                    type="hidden"
+                    name="active"
+                    value={inbox.status === 'active' ? 'no' : 'yes'}
+                  />
+                  <SubmitButton className="secondary" working="Saving">
+                    {inbox.status === 'active' ? 'Pause' : 'Take mail again'}
+                  </SubmitButton>
+                </form>
+                <ConfirmForm
+                  action={removeSharedInboxAction.bind(null, organizationId)}
+                  fields={<input type="hidden" name="id" value={inbox.id} />}
+                  summary="Remove"
+                  summaryLabel={`Remove ${inbox.name}`}
+                  consequence="Its forwarding address stops working and the mail kept here is deleted. Work it filed stays."
+                  confirmLabel="Remove it"
+                />
+              </>
+            )}
+          </section>
+        ))}
+        {admin && (
+          <section className="card fields" aria-labelledby="new-inbox-heading">
+            <h2 id="new-inbox-heading">New shared inbox</h2>
+            <p className="muted">
+              Replies need an email connection and a second person to approve them. Without both,
+              mail is still filed as work.
+            </p>
+            <InboxSetup
+              organizationId={organizationId}
+              members={members}
+              emailConnections={emailConnections}
+            />
+          </section>
+        )}
+      </div>
+    </>
+  );
+}

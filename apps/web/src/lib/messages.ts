@@ -107,6 +107,29 @@ const MESSAGE_FOR = new Map<string, string>([
     'TOO_MANY_ALERT_CHANNELS',
     'You already have as many alert channels as one person can. Remove one you no longer use.',
   ],
+  ['DECIDE_IN_APP', 'This step has to be decided in Ensemus itself.'],
+  ['AUDIT_RANGE_TOO_BIG', 'That range holds too many entries for one file. Choose fewer days.'],
+  [
+    'SECOND_PERSON_REQUIRED',
+    'Your company asks a second person to agree to this step first. Ask someone to co-sign it.',
+  ],
+  ['ALREADY_REQUESTED', 'This has already been asked for, and is waiting.'],
+  ['TOO_MANY_KEYS', 'Your company already has as many API keys as it can. Revoke one first.'],
+  ['TOO_MANY_WEBHOOKS', 'Your company already has as many webhooks as it can. Remove one first.'],
+  ['TOO_MANY_EXAMPLES', 'This assistant already has as many examples as it can. Remove one first.'],
+  ['ALREADY_INSTALLED', 'This is already installed. Remove it first to install it again.'],
+  [
+    'TOO_MANY_INBOXES',
+    'Your company already has as many shared inboxes as it can. Remove one it no longer uses.',
+  ],
+  [
+    'TOO_MANY_RULES',
+    'Your company already has as many rules as it can. Remove one it no longer uses.',
+  ],
+  [
+    'TELEGRAM_CHAT_IN_USE',
+    'This chat already takes commands for another company. Turn that off there first.',
+  ],
   [
     'TOO_MANY_SAVED_VIEWS',
     'You already have as many saved filters as one person can. Remove one you no longer use.',

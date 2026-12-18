@@ -24494,6 +24494,638 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     }
   },
   {
+    "slug": "approval-rules",
+    "title": "Approval rules",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Every step still needs its own approver. Your company can also ask a second person to agree to some steps, and an approver can approve steps like one they just approved, for a day."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Ask a second person (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open approval rules"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "Steps that need a second person"
+            },
+            {
+              "t": "text",
+              "v": ", tick "
+            },
+            {
+              "t": "strong",
+              "v": "Everything sent or changed outside Ensemus"
+            },
+            {
+              "t": "text",
+              "v": ", or name steps."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Save"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The approver can then approve only after someone else has agreed to that exact step."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Agree as the second person"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "In "
+          },
+          {
+            "t": "strong",
+            "v": "Steps waiting for a second person"
+          },
+          {
+            "t": "text",
+            "v": ", read the step and press "
+          },
+          {
+            "t": "strong",
+            "v": "Agree to exactly this"
+          },
+          {
+            "t": "text",
+            "v": ". If the step changes afterwards, your agreement no longer counts."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Approve similar steps for a day"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Under "
+          },
+          {
+            "t": "strong",
+            "v": "Approve similar steps for a day"
+          },
+          {
+            "t": "text",
+            "v": ", press "
+          },
+          {
+            "t": "strong",
+            "v": "Approve similar for a day"
+          },
+          {
+            "t": "text",
+            "v": " next to a step you approved. Up to 20 more steps of the same kind, through the same connection, on public or internal work, are approved for the next day. Press "
+          },
+          {
+            "t": "strong",
+            "v": "End now"
+          },
+          {
+            "t": "text",
+            "v": " to stop it."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Approving with changes"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "To change what an email says before it goes, edit it on the work. That makes a new version, which needs approving again."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Tasdiqlaş qoidalari",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Har bir qadam avvalgidek óz tasdiqlovçisini talab qiladi. Kompaniyangiz ayrim qadamlarga ikkinçi odamning ham rozi bólişini sóraşi mumkin. Tasdiqlovçi esa hozirgina tasdiqlagan qadamiga óxşaş qadamlarni bir kun davomida tasdiqlab turişi mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ikkinçi odamdan sóraş (egalar va administratorlar)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open approval rules"
+                },
+                {
+                  "t": "text",
+                  "v": " (tasdiqlaş qoidalarini oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Steps that need a second person"
+                },
+                {
+                  "t": "text",
+                  "v": " (ikkinçi odam kerak bóladigan qadamlar) ostida "
+                },
+                {
+                  "t": "strong",
+                  "v": "Everything sent or changed outside Ensemus"
+                },
+                {
+                  "t": "text",
+                  "v": " (Ensemus’dan taşqarida yuboriladigan yoki ózgartiriladigan hamma narsa) bandini belgilang yoki qadamlarning nomini yozing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Save"
+                },
+                {
+                  "t": "text",
+                  "v": " (saqlaş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Şundan keyin tasdiqlovçi faqat boşqa odam aynan şu qadamga rozi bólganidan keyin tasdiqlay oladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ikkinçi odam sifatida rozi bóliş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Steps waiting for a second person"
+              },
+              {
+                "t": "text",
+                "v": " (ikkinçi odamni kutayotgan qadamlar) ostida qadamni óqing va "
+              },
+              {
+                "t": "strong",
+                "v": "Agree to exactly this"
+              },
+              {
+                "t": "text",
+                "v": " (aynan şunga rozi bóliş) tugmasini bosing. Keyin qadam ózgarsa, roziligingiz hisobga olinmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Óxşaş qadamlarni bir kun davomida tasdiqlaş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Approve similar steps for a day"
+              },
+              {
+                "t": "text",
+                "v": " (óxşaş qadamlarni bir kun davomida tasdiqlaş) ostida ózingiz tasdiqlagan qadam yonidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Approve similar for a day"
+              },
+              {
+                "t": "text",
+                "v": " (óxşaşlarini bir kun davomida tasdiqlaş) tugmasini bosing. Keyingi bir kun davomida ommaviy yoki içki darajadagi işlarda, óşa ulaniş orqali bajariladigan şu turdagi yana kópi bilan 20 ta qadam tasdiqlanadi. Buni tóxtatiş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "End now"
+              },
+              {
+                "t": "text",
+                "v": " (hozir tugatiş) tugmasini bosing."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ózgartirib tasdiqlaş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Xat yuborilişidan oldin uning matnini ózgartiriş uçun uni işning ózida tahrirlang. Bunda yangi versiya hosil bóladi va u qaytadan tasdiqlanişi kerak."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Правила согласования",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Каждому шагу по-прежнему нужен свой согласующий. Ваша компания может также требовать, чтобы с некоторыми шагами соглашался второй человек, а согласующий может на один день одобрить шаги, похожие на только что одобренный."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Требовать второго человека (владельцы и администраторы)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open approval rules"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть правила согласования)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Steps that need a second person"
+                },
+                {
+                  "t": "text",
+                  "v": " (шаги, для которых нужен второй человек) отметьте "
+                },
+                {
+                  "t": "strong",
+                  "v": "Everything sent or changed outside Ensemus"
+                },
+                {
+                  "t": "text",
+                  "v": " (всё, что отправляется или меняется за пределами Ensemus) или укажите названия шагов."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save"
+                },
+                {
+                  "t": "text",
+                  "v": " (сохранить)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "После этого согласующий может одобрить шаг, только когда кто-то ещё согласился именно с этим шагом."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Согласиться как второй человек"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "В разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Steps waiting for a second person"
+              },
+              {
+                "t": "text",
+                "v": " (шаги, которые ждут второго человека) прочитайте шаг и нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Agree to exactly this"
+              },
+              {
+                "t": "text",
+                "v": " (согласиться именно с этим). Если потом шаг изменится, ваше согласие больше не считается."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Одобрять похожие шаги в течение дня"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "В разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Approve similar steps for a day"
+              },
+              {
+                "t": "text",
+                "v": " (одобрять похожие шаги в течение дня) нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Approve similar for a day"
+              },
+              {
+                "t": "text",
+                "v": " (одобрять похожие в течение дня) рядом с шагом, который вы одобрили. В течение следующего дня будут одобрены ещё до 20 шагов того же вида, через то же подключение, для общедоступной или внутренней работы. Чтобы прекратить это, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "End now"
+              },
+              {
+                "t": "text",
+                "v": " (закончить сейчас)."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Одобрение с изменениями"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чтобы изменить текст письма до отправки, отредактируйте его в самой работе. Получится новая версия, и её нужно согласовать заново."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "notifications",
     "title": "Notifications and reminders",
     "section": "work",
@@ -27172,6 +27804,6634 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     }
   },
   {
+    "slug": "telegram-commands",
+    "title": "Working from Telegram",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can add work, see what waits for you, comment, and approve or reject simple steps by sending commands to your company's Ensemus bot in Telegram."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Before you start"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Your company has a Telegram bot set up, and you have linked a chat on "
+            },
+            {
+              "t": "strong",
+              "v": "Notifications"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "strong",
+              "v": "Telegram and phone alerts"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "An owner or admin has allowed work in Telegram. When it is allowed, the bot sends work titles and step names to the chats that take commands, and Telegram keeps them."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Allow it for the company (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Notifications"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "Telegram and phone alerts"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "Working from Telegram"
+            },
+            {
+              "t": "text",
+              "v": ", press "
+            },
+            {
+              "t": "strong",
+              "v": "Allow work in Telegram"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Stop work in Telegram"
+          },
+          {
+            "t": "text",
+            "v": " to turn it off again. Chats stop taking commands at once."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Take commands in your chat"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "Working from Telegram"
+            },
+            {
+              "t": "text",
+              "v": ", find your chat and press "
+            },
+            {
+              "t": "strong",
+              "v": "Take commands here"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A chat takes commands for one company at a time."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Commands"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "code",
+              "v": "/new"
+            },
+            {
+              "t": "text",
+              "v": " and a title: new work for you."
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "/list"
+            },
+            {
+              "t": "text",
+              "v": ": what waits for you, each with a code that works for a day."
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "/reply"
+            },
+            {
+              "t": "text",
+              "v": ", a code and your text: a comment on that work."
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "/approve"
+            },
+            {
+              "t": "text",
+              "v": " and a code: approve that step."
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "/reject"
+            },
+            {
+              "t": "text",
+              "v": ", a code and why: reject that step."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The bot answers within a minute or so."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What you cannot do from a chat"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Steps that send something outside Ensemus, change something through a connection, ask you to review the work itself, or concern confidential or restricted work are decided in Ensemus. "
+          },
+          {
+            "t": "code",
+            "v": "/list"
+          },
+          {
+            "t": "text",
+            "v": " tells you how many of those are waiting. If a step changed after you listed it, send "
+          },
+          {
+            "t": "code",
+            "v": "/list"
+          },
+          {
+            "t": "text",
+            "v": " again. Your own confidential or restricted work is not listed, so its title never goes to Telegram."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Telegram’dan işlaş",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kompaniyangizning Telegram’dagi Ensemus botiga buyruqlar yuborib, iş qóşişingiz, sizni nima kutayotganini kórişingiz, izoh yozişingiz va oddiy qadamlarni tasdiqlaşingiz yoki rad etişingiz mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Boşlaşdan oldin"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Kompaniyangizda Telegram bot sozlangan va siz "
+                },
+                {
+                  "t": "strong",
+                  "v": "Notifications"
+                },
+                {
+                  "t": "text",
+                  "v": " (bildirişnomalar), "
+                },
+                {
+                  "t": "strong",
+                  "v": "Telegram and phone alerts"
+                },
+                {
+                  "t": "text",
+                  "v": " (Telegram va telefon ogohlantirişlari) sahifasida suhbatni ulagan bólişingiz kerak."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Ega yoki administrator Telegram’da işlaşga ruxsat bergan bólişi kerak. Ruxsat berilgaç, bot buyruq qabul qiladigan suhbatlarga işlarning va qadamlarning nomlarini yuboradi, Telegram esa ularni saqlaydi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kompaniya uçun ruxsat beriş (egalar va administratorlar)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Notifications"
+                },
+                {
+                  "t": "text",
+                  "v": ", keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Telegram and phone alerts"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasini oçing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Working from Telegram"
+                },
+                {
+                  "t": "text",
+                  "v": " (Telegram’dan işlaş) ostida "
+                },
+                {
+                  "t": "strong",
+                  "v": "Allow work in Telegram"
+                },
+                {
+                  "t": "text",
+                  "v": " (Telegram’da işlaşga ruxsat beriş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Uni qayta óçiriş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Stop work in Telegram"
+              },
+              {
+                "t": "text",
+                "v": " (Telegram’da işlaşni tóxtatiş) tugmasini bosing. Suhbatlar buyruqlarni darhol qabul qilmay qóyadi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Suhbatingizda buyruqlarni qabul qiliş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Working from Telegram"
+                },
+                {
+                  "t": "text",
+                  "v": " ostida suhbatingizni toping va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Take commands here"
+                },
+                {
+                  "t": "text",
+                  "v": " (buyruqlarni şu yerda qabul qiliş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Suhbat bir vaqtning ózida bitta kompaniya uçun buyruq qabul qiladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Buyruqlar"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "code",
+                  "v": "/new"
+                },
+                {
+                  "t": "text",
+                  "v": " va nom: siz uçun yangi iş."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/list"
+                },
+                {
+                  "t": "text",
+                  "v": ": sizni kutayotgan narsalar, har birida bir kun işlaydigan kod bóladi."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/reply"
+                },
+                {
+                  "t": "text",
+                  "v": ", kod va matningiz: óşa işga izoh."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/approve"
+                },
+                {
+                  "t": "text",
+                  "v": " va kod: óşa qadamni tasdiqlaydi."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/reject"
+                },
+                {
+                  "t": "text",
+                  "v": ", kod va sabab: óşa qadamni rad etadi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Bot taxminan bir daqiqa içida javob beradi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Suhbatdan nimalarni qilib bólmaydi"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ensemus’dan taşqariga biror narsa yuboradigan, ulaniş orqali biror narsani ózgartiradigan, sizdan işning ózini kórib çiqişni sóraydigan yoki maxfiy yoxud çeklangan işga tegişli qadamlar bóyiça qaror Ensemus’da qabul qilinadi. "
+              },
+              {
+                "t": "code",
+                "v": "/list"
+              },
+              {
+                "t": "text",
+                "v": " ulardan neçtasi kutayotganini aytadi. Róyxatni olganingizdan keyin qadam ózgargan bólsa, "
+              },
+              {
+                "t": "code",
+                "v": "/list"
+              },
+              {
+                "t": "text",
+                "v": " buyruǵini qayta yuboring. Ózingizning maxfiy yoki çeklangan işlaringiz róyxatda çiqmaydi, şuning uçun ularning nomi heç qaçon Telegram’ga bormaydi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Работа из Telegram",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Отправляя команды боту Ensemus вашей компании в Telegram, вы можете добавлять работу, видеть, что вас ждёт, комментировать и одобрять или отклонять простые шаги."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Прежде чем начать"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "В вашей компании настроен бот Telegram, и вы подключили чат на странице "
+                },
+                {
+                  "t": "strong",
+                  "v": "Notifications"
+                },
+                {
+                  "t": "text",
+                  "v": " (уведомления), "
+                },
+                {
+                  "t": "strong",
+                  "v": "Telegram and phone alerts"
+                },
+                {
+                  "t": "text",
+                  "v": " (оповещения в Telegram и на телефон)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Владелец или администратор разрешил работу в Telegram. Когда она разрешена, бот отправляет названия работ и шагов в чаты, которые принимают команды, и Telegram их хранит."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Разрешить для компании (владельцы и администраторы)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте "
+                },
+                {
+                  "t": "strong",
+                  "v": "Notifications"
+                },
+                {
+                  "t": "text",
+                  "v": ", затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Telegram and phone alerts"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Working from Telegram"
+                },
+                {
+                  "t": "text",
+                  "v": " (работа из Telegram) нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Allow work in Telegram"
+                },
+                {
+                  "t": "text",
+                  "v": " (разрешить работу в Telegram)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чтобы снова её отключить, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Stop work in Telegram"
+              },
+              {
+                "t": "text",
+                "v": " (прекратить работу в Telegram). Чаты сразу перестанут принимать команды."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Принимать команды в вашем чате"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Working from Telegram"
+                },
+                {
+                  "t": "text",
+                  "v": " найдите свой чат и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Take commands here"
+                },
+                {
+                  "t": "text",
+                  "v": " (принимать команды здесь)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чат принимает команды только для одной компании одновременно."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Команды"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "code",
+                  "v": "/new"
+                },
+                {
+                  "t": "text",
+                  "v": " и название: новая работа для вас."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/list"
+                },
+                {
+                  "t": "text",
+                  "v": ": что вас ждёт, у каждого пункта есть код, который действует один день."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/reply"
+                },
+                {
+                  "t": "text",
+                  "v": ", код и ваш текст: комментарий к этой работе."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/approve"
+                },
+                {
+                  "t": "text",
+                  "v": " и код: одобрить этот шаг."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/reject"
+                },
+                {
+                  "t": "text",
+                  "v": ", код и причина: отклонить этот шаг."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Бот отвечает примерно за минуту."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чего нельзя сделать из чата"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если шаг что-то отправляет за пределы Ensemus, что-то меняет через подключение, просит вас проверить саму работу или относится к конфиденциальной или ограниченной работе, решение принимают в Ensemus. "
+              },
+              {
+                "t": "code",
+                "v": "/list"
+              },
+              {
+                "t": "text",
+                "v": " сообщает, сколько таких шагов ждёт. Если шаг изменился после того, как вы получили список, отправьте "
+              },
+              {
+                "t": "code",
+                "v": "/list"
+              },
+              {
+                "t": "text",
+                "v": " ещё раз. Ваша собственная конфиденциальная или ограниченная работа в список не попадает, поэтому её название никогда не уходит в Telegram."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "install-on-your-phone",
+    "title": "Install Ensemus on your phone",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can add Ensemus to your phone's home screen, so it opens like an app."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "On Android, in Chrome"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open Ensemus and sign in."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Open the browser menu and choose "
+            },
+            {
+              "t": "strong",
+              "v": "Install app"
+            },
+            {
+              "t": "text",
+              "v": " or "
+            },
+            {
+              "t": "strong",
+              "v": "Add to home screen"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "On an iPhone, in Safari"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open Ensemus and sign in."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Share"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "Add to Home Screen"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it keeps on your phone"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Nothing you see in Ensemus is stored on the phone. Every page comes from your company's Ensemus each time, under your access. To get alerts on the phone, turn them on in "
+          },
+          {
+            "t": "strong",
+            "v": "Notifications"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "strong",
+            "v": "Telegram and phone alerts"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Ensemus’ni telefoningizga órnatiş",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ensemus’ni telefoningizning boş ekraniga qóşişingiz mumkin, şunda u ilova kabi oçiladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Android’da, Chrome brauzerida"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Ensemus’ni oçing va tizimga kiring."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Brauzer menyusini oçing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Install app"
+                },
+                {
+                  "t": "text",
+                  "v": " (ilovani órnatiş) yoki "
+                },
+                {
+                  "t": "strong",
+                  "v": "Add to home screen"
+                },
+                {
+                  "t": "text",
+                  "v": " (boş ekranga qóşiş) bandini tanlang."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "iPhone’da, Safari brauzerida"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Ensemus’ni oçing va tizimga kiring."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Share"
+                },
+                {
+                  "t": "text",
+                  "v": " (ulaşiş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Add to Home Screen"
+                },
+                {
+                  "t": "text",
+                  "v": " (boş ekranga qóşiş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Telefoningizda nima saqlanadi"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ensemus’da kórgan narsalaringiz telefonda saqlanmaydi. Har bir sahifa har safar kompaniyangizning Ensemus tizimidan, sizning kiriş huquqlaringiz bilan keladi. Telefonda ogohlantirişlar oliş uçun ularni "
+              },
+              {
+                "t": "strong",
+                "v": "Notifications"
+              },
+              {
+                "t": "text",
+                "v": " (bildirişnomalar), keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Telegram and phone alerts"
+              },
+              {
+                "t": "text",
+                "v": " (Telegram va telefon ogohlantirişlari) sahifasida yoqing."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Установить Ensemus на телефон",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Вы можете добавить Ensemus на главный экран телефона, чтобы он открывался как приложение."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "На Android, в Chrome"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте Ensemus и войдите."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте меню браузера и выберите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Install app"
+                },
+                {
+                  "t": "text",
+                  "v": " (установить приложение) или "
+                },
+                {
+                  "t": "strong",
+                  "v": "Add to home screen"
+                },
+                {
+                  "t": "text",
+                  "v": " (добавить на главный экран)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "На iPhone, в Safari"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте Ensemus и войдите."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Share"
+                },
+                {
+                  "t": "text",
+                  "v": " (поделиться), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Add to Home Screen"
+                },
+                {
+                  "t": "text",
+                  "v": " (на экран «Домой»)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что остаётся на телефоне"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "То, что вы видите в Ensemus, на телефоне не сохраняется. Каждая страница каждый раз приходит из Ensemus вашей компании в соответствии с вашим доступом. Чтобы получать оповещения на телефон, включите их на странице "
+              },
+              {
+                "t": "strong",
+                "v": "Notifications"
+              },
+              {
+                "t": "text",
+                "v": " (уведомления), "
+              },
+              {
+                "t": "strong",
+                "v": "Telegram and phone alerts"
+              },
+              {
+                "t": "text",
+                "v": " (оповещения в Telegram и на телефон)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "digests",
+    "title": "Your digests",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can get a summary of what waits for you, every day or once a week, at the hour you choose."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Turn on a digest"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open your digests"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose "
+            },
+            {
+              "t": "strong",
+              "v": "By email"
+            },
+            {
+              "t": "text",
+              "v": " or "
+            },
+            {
+              "t": "strong",
+              "v": "On Telegram"
+            },
+            {
+              "t": "text",
+              "v": ". Telegram appears once you have linked a chat on your alerts page."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose how often, the day for a weekly one, the hour and your time zone."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Turn on"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What a digest says"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "On Telegram:"
+            },
+            {
+              "t": "text",
+              "v": " how many decisions wait for you, how much of your work is overdue or due soon, and how many notices you have not read, with a link to your inbox. It never says what the things are."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "By email:"
+            },
+            {
+              "t": "text",
+              "v": " that your digest is ready, with a link to your inbox. Your email choices on "
+            },
+            {
+              "t": "strong",
+              "v": "Notifications"
+            },
+            {
+              "t": "text",
+              "v": " apply."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Turn off"
+          },
+          {
+            "t": "text",
+            "v": " to stop it."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Sizning dayjestlaringiz",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Sizni nimalar kutayotgani haqidagi qisqa xulosani har kuni yoki haftada bir marta, ózingiz tanlagan soatda olişingiz mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Dayjestni yoqiş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open your digests"
+                },
+                {
+                  "t": "text",
+                  "v": " (dayjestlaringizni oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "By email"
+                },
+                {
+                  "t": "text",
+                  "v": " (elektron poçta orqali) yoki "
+                },
+                {
+                  "t": "strong",
+                  "v": "On Telegram"
+                },
+                {
+                  "t": "text",
+                  "v": " (Telegram’da) bandini tanlang. Telegram bandi ogohlantirişlar sahifangizda suhbatni ulaganingizdan keyin paydo bóladi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Qançalik tez-tez kelişini, haftalik dayjest uçun kunni, soatni va vaqt mintaqangizni tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Turn on"
+                },
+                {
+                  "t": "text",
+                  "v": " (yoqiş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Dayjestda nima yoziladi"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "On Telegram:"
+                },
+                {
+                  "t": "text",
+                  "v": " neçta qaror sizni kutayotgani, işlaringizdan neçtasining muddati ótgani yoki yaqinlaşgani, neçta bildirişnomani óqimaganingiz va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Xabarlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifangizga havola. Bular aynan nima ekani heç qaçon aytilmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "By email:"
+                },
+                {
+                  "t": "text",
+                  "v": " dayjestingiz tayyorligi va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Xabarlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifangizga havola. "
+                },
+                {
+                  "t": "strong",
+                  "v": "Notifications"
+                },
+                {
+                  "t": "text",
+                  "v": " (bildirişnomalar) sahifasidagi poçta sozlamalaringiz bunga ham amal qiladi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Tóxtatiş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Turn off"
+              },
+              {
+                "t": "text",
+                "v": " (óçiriş) tugmasini bosing."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Ваши сводки",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Вы можете получать сводку о том, что вас ждёт, каждый день или раз в неделю, в выбранный вами час."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Включить сводку"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open your digests"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть ваши сводки)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Выберите "
+                },
+                {
+                  "t": "strong",
+                  "v": "By email"
+                },
+                {
+                  "t": "text",
+                  "v": " (по почте) или "
+                },
+                {
+                  "t": "strong",
+                  "v": "On Telegram"
+                },
+                {
+                  "t": "text",
+                  "v": " (в Telegram). Telegram появляется, когда вы подключили чат на своей странице оповещений."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Выберите, как часто присылать сводку, день для еженедельной, час и ваш часовой пояс."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Turn on"
+                },
+                {
+                  "t": "text",
+                  "v": " (включить)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что написано в сводке"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "On Telegram:"
+                },
+                {
+                  "t": "text",
+                  "v": " сколько решений вас ждёт, сколько ваших работ просрочено или скоро должно быть сдано, сколько уведомлений вы не прочитали, и ссылка на ваши входящие. Что именно вас ждёт, в ней никогда не указано."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "By email:"
+                },
+                {
+                  "t": "text",
+                  "v": " что ваша сводка готова, и ссылка на ваши входящие. Действуют ваши настройки почты на странице "
+                },
+                {
+                  "t": "strong",
+                  "v": "Notifications"
+                },
+                {
+                  "t": "text",
+                  "v": " (уведомления)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чтобы отключить сводку, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Turn off"
+              },
+              {
+                "t": "text",
+                "v": " (выключить)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "rules",
+    "title": "Rules",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A rule acts on work by itself. Owners and admins make rules. A rule acts as the person who saved it, with what they may do at the time."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Make a rule"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open rules"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New rule"
+            },
+            {
+              "t": "text",
+              "v": ", say what should happen, such as \"If overdue 2 days, reassign to Aziz and alert\"."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Draft the rule"
+            },
+            {
+              "t": "text",
+              "v": ", check the draft, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save rule"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Other sentences the rules page reads:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "When due in 3 days, alert the owner"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "When status changes to blocked, alert me"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "When an email arrives, create work and notify me"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "When a webhook arrives, create work"
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Names must match one member exactly, or by first name when only one person has it."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What rules can do"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Give the work to someone, alert someone, add a comment, or move the due date later."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Email and webhook rules make one piece of work, and can alert."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A rule acts once for each time something happens. Moving a due date arms an overdue rule again."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Rules look at public and internal work only, and only at work the rule's person can see."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A change made by a rule does not set off other rules."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "A rule's web address"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A webhook rule shows its address once, when you save it. Keep it secret. Send it a POST with a JSON body. A "
+          },
+          {
+            "t": "code",
+            "v": "title"
+          },
+          {
+            "t": "text",
+            "v": " and a "
+          },
+          {
+            "t": "code",
+            "v": "from"
+          },
+          {
+            "t": "text",
+            "v": " fill the new work's title."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Pause or remove a rule"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On the rules page, press "
+          },
+          {
+            "t": "strong",
+            "v": "Pause"
+          },
+          {
+            "t": "text",
+            "v": " or "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": ". A rule whose person leaves is paused, and says so."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Qoidalar",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qoida iş ustida ózi amal bajaradi. Qoidalarni egalar va administratorlar yaratadi. Qoida uni saqlagan odam nomidan va óşa paytdagi huquqlari doirasida işlaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qoida yaratiş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open rules"
+                },
+                {
+                  "t": "text",
+                  "v": " (qoidalarni oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "New rule"
+                },
+                {
+                  "t": "text",
+                  "v": " (yangi qoida) ostida nima bólişi kerakligini ingliz tilida yozing, masalan \"If overdue 2 days, reassign to Aziz and alert\" (muddati 2 kun ótsa, Azizga topşir va ogohlantir)."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Draft the rule"
+                },
+                {
+                  "t": "text",
+                  "v": " (qoida qoralamasini tuziş) tugmasini bosing, qoralamani tekşiring va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save rule"
+                },
+                {
+                  "t": "text",
+                  "v": " (qoidani saqlaş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qoidalar sahifasi tuşunadigan boşqa gaplar:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "\"When due in 3 days, alert the owner\" (muddatiga 3 kun qolganda egasini ogohlantir)"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "\"When status changes to blocked, alert me\" (holati \"bloklangan\"ga ózgarsa, meni ogohlantir)"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "\"When an email arrives, create work and notify me\" (xat kelganda iş yarat va menga xabar ber)"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "\"When a webhook arrives, create work\" (webhook kelganda iş yarat)"
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ism bitta a’zoning tóliq ismiga aynan mos kelişi kerak. Faqat bitta odamda şunday ism bólsa, ismning ózi ham yetadi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qoidalar nima qila oladi"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Işni kimgadir topşiradi, kimnidir ogohlantiradi, izoh qóşadi yoki muddatni keyinroqqa suradi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Xat va webhook qoidalari bitta iş yaratadi va ogohlantira oladi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Biror narsa har safar sodir bólganda qoida bir marta işlaydi. Muddat surilsa, muddati ótgan işlar haqidagi qoida yana işlaşga tayyor bóladi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Qoidalar faqat ommaviy va içki işlarni hamda faqat qoida egasi kóra oladigan işlarni tekşiradi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Qoida qilgan ózgariş boşqa qoidalarni işga tuşirmaydi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qoidaning veb-manzili"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Webhook qoidasi óz manzilini bir marta, uni saqlaganingizda kórsatadi. Uni sir saqlang. Unga tanasi JSON bólgan POST sórovini yuboring. "
+              },
+              {
+                "t": "code",
+                "v": "title"
+              },
+              {
+                "t": "text",
+                "v": " va "
+              },
+              {
+                "t": "code",
+                "v": "from"
+              },
+              {
+                "t": "text",
+                "v": " maydonlari yangi işning nomini tóldiradi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qoidani tóxtatib turiş yoki olib taşlaş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qoidalar sahifasida "
+              },
+              {
+                "t": "strong",
+                "v": "Pause"
+              },
+              {
+                "t": "text",
+                "v": " (tóxtatib turiş) yoki "
+              },
+              {
+                "t": "strong",
+                "v": "Remove"
+              },
+              {
+                "t": "text",
+                "v": " (olib taşlaş) tugmasini bosing. Egasi kompaniyadan ketgan qoida tóxtatib qóyiladi va bu haqda yozib qóyiladi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Правила",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Правило само выполняет действия с работой. Правила создают владельцы и администраторы. Правило действует от имени того, кто его сохранил, и с теми правами, которые есть у этого человека в этот момент."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Создать правило"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open rules"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть правила)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "New rule"
+                },
+                {
+                  "t": "text",
+                  "v": " (новое правило) напишите по-английски, что должно происходить, например \"If overdue 2 days, reassign to Aziz and alert\" (если просрочено на 2 дня, передать Азизу и оповестить)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Draft the rule"
+                },
+                {
+                  "t": "text",
+                  "v": " (составить черновик правила), проверьте черновик и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save rule"
+                },
+                {
+                  "t": "text",
+                  "v": " (сохранить правило)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Другие фразы, которые понимает страница правил:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "\"When due in 3 days, alert the owner\" (когда до срока 3 дня, оповестить владельца)"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "\"When status changes to blocked, alert me\" (когда состояние меняется на «заблокировано», оповестить меня)"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "\"When an email arrives, create work and notify me\" (когда приходит письмо, создать работу и уведомить меня)"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "\"When a webhook arrives, create work\" (когда приходит вебхук, создать работу)"
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Имя должно точно совпадать с именем одного участника. Одного личного имени достаточно, если оно есть только у одного человека."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что могут делать правила"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Передать работу, оповестить кого-то, добавить комментарий или перенести срок на более позднюю дату."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Правила для писем и вебхуков создают одну работу и могут оповещать."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Правило срабатывает один раз на каждое событие. Если перенести срок, правило о просрочке снова готово сработать."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Правила учитывают только общедоступную и внутреннюю работу, и только ту, которую видит человек, сохранивший правило."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Изменение, сделанное правилом, не запускает другие правила."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Веб-адрес правила"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Правило для вебхука показывает свой адрес один раз, когда вы его сохраняете. Держите его в секрете. Отправьте на него POST с телом в формате JSON. Из "
+              },
+              {
+                "t": "code",
+                "v": "title"
+              },
+              {
+                "t": "text",
+                "v": " и "
+              },
+              {
+                "t": "code",
+                "v": "from"
+              },
+              {
+                "t": "text",
+                "v": " составляется название новой работы."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Приостановить или убрать правило"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "На странице правил нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Pause"
+              },
+              {
+                "t": "text",
+                "v": " (приостановить) или "
+              },
+              {
+                "t": "strong",
+                "v": "Remove"
+              },
+              {
+                "t": "text",
+                "v": " (убрать). Если человек, от имени которого действует правило, уходит, правило приостанавливается, и это на нём указано."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "shared-inboxes",
+    "title": "Shared inboxes",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Mail to a shared address, such as your support address, becomes work. A reply is drafted for a second person to approve, and nothing is sent until they do."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Set up a shared inbox (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open shared inboxes"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Fill in "
+            },
+            {
+              "t": "strong",
+              "v": "New shared inbox"
+            },
+            {
+              "t": "text",
+              "v": ": its name, the address people write to, and who it files work as."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "To get drafted replies, also pick who approves replies and the email connection they go out through."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Set up inbox"
+            },
+            {
+              "t": "text",
+              "v": ", and copy the forwarding address it shows. It is shown only once."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In your mail service, forward each message to that address as JSON with "
+            },
+            {
+              "t": "code",
+              "v": "from"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "code",
+              "v": "name"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "code",
+              "v": "subject"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "code",
+              "v": "text"
+            },
+            {
+              "t": "text",
+              "v": " and "
+            },
+            {
+              "t": "code",
+              "v": "message_id"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What happens to each message"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Within a minute or so, it becomes work, titled by its kind: invoice, order, complaint, question or email. Urgent mail starts with "
+            },
+            {
+              "t": "code",
+              "v": "!"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The work holds who wrote and what they wrote."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "If replies are on, a short reply in the sender's language waits for the approver. They can change it before approving, as with any email."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Your company's email rules hear of it."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Pause or remove an inbox"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Pause"
+          },
+          {
+            "t": "text",
+            "v": " or "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": ". Removing it stops its forwarding address and deletes the mail kept there. Work it filed stays."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Umumiy poçta qutilari",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Umumiy manzilga, masalan yordam manzilingizga kelgan xat işga aylanadi. Javob qoralamasi ikkinçi odam tasdiqlaşi uçun tayyorlanadi va u tasdiqlamaguniça heç narsa yuborilmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Umumiy poçta qutisini sozlaş (egalar va administratorlar)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open shared inboxes"
+                },
+                {
+                  "t": "text",
+                  "v": " (umumiy poçta qutilarini oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "New shared inbox"
+                },
+                {
+                  "t": "text",
+                  "v": " (yangi umumiy poçta qutisi) maydonlarini tóldiring: nomi, odamlar yozadigan manzil va işlar kimning nomidan yaratilişi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Javob qoralamalarini olmoqçi bólsangiz, javoblarni kim tasdiqlaşini va ular qaysi poçta ulanişi orqali ketişini ham tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Set up inbox"
+                },
+                {
+                  "t": "text",
+                  "v": " (poçta qutisini sozlaş) tugmasini bosing va kórsatilgan yónaltiriş manzilidan nusxa oling. U faqat bir marta kórsatiladi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Poçta xizmatingizda har bir xatni şu manzilga "
+                },
+                {
+                  "t": "code",
+                  "v": "from"
+                },
+                {
+                  "t": "text",
+                  "v": ", "
+                },
+                {
+                  "t": "code",
+                  "v": "name"
+                },
+                {
+                  "t": "text",
+                  "v": ", "
+                },
+                {
+                  "t": "code",
+                  "v": "subject"
+                },
+                {
+                  "t": "text",
+                  "v": ", "
+                },
+                {
+                  "t": "code",
+                  "v": "text"
+                },
+                {
+                  "t": "text",
+                  "v": " va "
+                },
+                {
+                  "t": "code",
+                  "v": "message_id"
+                },
+                {
+                  "t": "text",
+                  "v": " maydonlari bor JSON kórinişida yónaltiring."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Har bir xat bilan nima bóladi"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Taxminan bir daqiqa içida u işga aylanadi va turiga qarab nomlanadi: hisob-faktura, buyurtma, şikoyat, savol yoki xat. Şoşilinç xatlarning nomi "
+                },
+                {
+                  "t": "code",
+                  "v": "!"
+                },
+                {
+                  "t": "text",
+                  "v": " bilan boşlanadi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Işda kim yozgani va nima yozgani saqlanadi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Javoblar yoqilgan bólsa, yuboruvçining tilidagi qisqa javob tasdiqlovçini kutadi. U istalgan xatdagi kabi, tasdiqlaşdan oldin matnni ózgartira oladi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Kompaniyangizning xat qoidalari ham bu xatdan xabar topadi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Poçta qutisini tóxtatib turiş yoki olib taşlaş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Pause"
+              },
+              {
+                "t": "text",
+                "v": " (tóxtatib turiş) yoki "
+              },
+              {
+                "t": "strong",
+                "v": "Remove"
+              },
+              {
+                "t": "text",
+                "v": " (olib taşlaş) tugmasini bosing. Olib taşlansa, yónaltiriş manzili işlamay qoladi va u yerda saqlangan xatlar óçiriladi. Undan yaratilgan işlar qoladi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Общие почтовые ящики",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Письмо на общий адрес, например адрес вашей поддержки, становится работой. Черновик ответа готовится для согласования вторым человеком, и без этого ничего не отправляется."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Настроить общий ящик (владельцы и администраторы)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open shared inboxes"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть общие почтовые ящики)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Заполните раздел "
+                },
+                {
+                  "t": "strong",
+                  "v": "New shared inbox"
+                },
+                {
+                  "t": "text",
+                  "v": " (новый общий ящик): его название, адрес, на который пишут люди, и от чьего имени создаётся работа."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Чтобы получать черновики ответов, выберите также, кто согласует ответы и через какое почтовое подключение они уходят."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Set up inbox"
+                },
+                {
+                  "t": "text",
+                  "v": " (настроить ящик) и скопируйте показанный адрес для пересылки. Он показывается только один раз."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В своей почтовой службе настройте пересылку каждого письма на этот адрес в формате JSON с полями "
+                },
+                {
+                  "t": "code",
+                  "v": "from"
+                },
+                {
+                  "t": "text",
+                  "v": ", "
+                },
+                {
+                  "t": "code",
+                  "v": "name"
+                },
+                {
+                  "t": "text",
+                  "v": ", "
+                },
+                {
+                  "t": "code",
+                  "v": "subject"
+                },
+                {
+                  "t": "text",
+                  "v": ", "
+                },
+                {
+                  "t": "code",
+                  "v": "text"
+                },
+                {
+                  "t": "text",
+                  "v": " и "
+                },
+                {
+                  "t": "code",
+                  "v": "message_id"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что происходит с каждым письмом"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Примерно за минуту оно становится работой, которая названа по его виду: счёт, заказ, жалоба, вопрос или письмо. Название срочного письма начинается с "
+                },
+                {
+                  "t": "code",
+                  "v": "!"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В работе сохранено, кто написал и что."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Если ответы включены, короткий ответ на языке отправителя ждёт согласующего. До одобрения он может его изменить, как и любое письмо."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Правила вашей компании для писем тоже узнают об этом письме."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Приостановить или убрать ящик"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Pause"
+              },
+              {
+                "t": "text",
+                "v": " (приостановить) или "
+              },
+              {
+                "t": "strong",
+                "v": "Remove"
+              },
+              {
+                "t": "text",
+                "v": " (убрать). Если убрать ящик, его адрес для пересылки перестаёт действовать, а хранящаяся там почта удаляется. Созданная из писем работа остаётся."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "ready-made-assistants",
+    "title": "Ready-made assistants",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can install a ready-made assistant for a department: an accountant, HR onboarding, sales follow-up, support triage or procurement assistant. Each comes with its skills and a starter workflow of rules."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Install one"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open ready-made assistants"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Install"
+            },
+            {
+              "t": "text",
+              "v": " on the one you want."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Follow "
+            },
+            {
+              "t": "strong",
+              "v": "Review the draft"
+            },
+            {
+              "t": "text",
+              "v": ". In the Studio, check what it says, give it a budget, and publish it as you would any assistant."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Follow "
+            },
+            {
+              "t": "strong",
+              "v": "turn its rules on"
+            },
+            {
+              "t": "text",
+              "v": " and turn on the rules you want."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Nothing runs until you publish the draft and turn the rules on."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What every ready-made assistant does"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It reads work and files, and drafts. It never sends, pays or signs anything."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "It works with public and internal information only."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Its skills are written into its instructions, so you read them when you review it."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Remove one"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": ". The draft is put away and its starter rules are deleted. A version you already published goes on working until you stop it in the Studio."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Tayyor yordamçilar",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Egalar va administratorlar bólim uçun tayyor yordamçini órnatişi mumkin: buxgalter, yangi xodimlarni kutib oliş, savdoni davom ettiriş, murojaatlarni saralaş yoki xarid yordamçisi. Har biri óz kónikmalari va qoidalardan iborat boşlanǵiç iş jarayoni bilan keladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçini órnatiş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open ready-made assistants"
+                },
+                {
+                  "t": "text",
+                  "v": " (tayyor yordamçilarni oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Kerakli yordamçi yonidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Install"
+                },
+                {
+                  "t": "text",
+                  "v": " (órnatiş) tugmasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Review the draft"
+                },
+                {
+                  "t": "text",
+                  "v": " (qoralamani kórib çiqiş) havolasini oçing. Studiyada unda nima yozilganini tekşiring, unga byudjet bering va istalgan boşqa yordamçi kabi naşr qiling."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "turn its rules on"
+                },
+                {
+                  "t": "text",
+                  "v": " (uning qoidalarini yoqiş) havolasini oçing va kerakli qoidalarni yoqing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Siz qoralamani naşr qilib, qoidalarni yoqmaguningizça heç narsa işga tuşmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Har bir tayyor yordamçi nima qiladi"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "U işlar va fayllarni óqiydi hamda qoralama tayyorlaydi. U heç qaçon heç narsani yubormaydi, tólamaydi va imzolamaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "U faqat ommaviy va içki ma’lumotlar bilan işlaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Uning kónikmalari kórsatmalarining içiga yozilgan, şuning uçun kórib çiqayotganda ularni óqiysiz."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçini olib taşlaş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Remove"
+              },
+              {
+                "t": "text",
+                "v": " (olib taşlaş) tugmasini bosing. Qoralama çetga olib qóyiladi va uning boşlanǵiç qoidalari óçiriladi. Allaqaçon naşr qilgan versiyangiz uni studiyada tóxtatmaguningizça işlayveradi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Готовые ассистенты",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Владельцы и администраторы могут установить готового ассистента для отдела: бухгалтера, ассистента по адаптации новых сотрудников, по сопровождению продаж, по разбору обращений в поддержку или по закупкам. У каждого есть свои навыки и начальный рабочий процесс из правил."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Установить ассистента"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open ready-made assistants"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть готовых ассистентов)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Install"
+                },
+                {
+                  "t": "text",
+                  "v": " (установить) у того, который вам нужен."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Перейдите по ссылке "
+                },
+                {
+                  "t": "strong",
+                  "v": "Review the draft"
+                },
+                {
+                  "t": "text",
+                  "v": " (просмотреть черновик). В студии проверьте, что в нём написано, задайте бюджет и опубликуйте его, как любого ассистента."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Перейдите по ссылке "
+                },
+                {
+                  "t": "strong",
+                  "v": "turn its rules on"
+                },
+                {
+                  "t": "text",
+                  "v": " (включить его правила) и включите нужные правила."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ничего не запускается, пока вы не опубликуете черновик и не включите правила."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что делает каждый готовый ассистент"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Он читает работу и файлы и готовит черновики. Он никогда ничего не отправляет, не оплачивает и не подписывает."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Он работает только с общедоступной и внутренней информацией."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Его навыки записаны в его инструкциях, поэтому вы читаете их, когда просматриваете черновик."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Убрать ассистента"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Remove"
+              },
+              {
+                "t": "text",
+                "v": " (убрать). Черновик убирается, а его начальные правила удаляются. Версия, которую вы уже опубликовали, продолжает работать, пока вы не остановите её в студии."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "example-tasks",
+    "title": "Example tasks for assistants",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can save example tasks for an assistant draft, and check before publishing whether a change makes each one better or worse."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Save an example"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open example tasks"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Pick the assistant draft."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New example"
+            },
+            {
+              "t": "text",
+              "v": ", give it a name and describe the task."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose the steps the task takes, and the kind of data each step touches."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Say whether it should go through or be stopped, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save example"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Check the examples"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Check every example now"
+          },
+          {
+            "t": "text",
+            "v": ". Within a minute or so, each example shows whether it went as expected, and whether that is better, worse or the same as the version published now."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What a check shows"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A check shows what the assistant is allowed to do for each task: its tools, the data it may use, its limits and the approvals it needs. No model is called, so it does not judge the quality of the assistant's words. The checks required to publish still run as before."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Yordamçilar uçun namuna vazifalar",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Egalar va administratorlar yordamçi qoralamasi uçun namuna vazifalarni saqlaşi va naşr qilişdan oldin ózgariş har birini yaxşiladimi yoki yomonlaştirdimi, tekşirişi mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Namunani saqlaş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open example tasks"
+                },
+                {
+                  "t": "text",
+                  "v": " (namuna vazifalarni oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Yordamçi qoralamasini tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "New example"
+                },
+                {
+                  "t": "text",
+                  "v": " (yangi namuna) ostida unga nom bering va vazifani tasvirlang."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Vazifaning qadamlarini va har bir qadam qanday ma’lumot bilan işlaşini tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Vazifa ótişi kerakmi yoki tóxtatilişi kerakmi, belgilang va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save example"
+                },
+                {
+                  "t": "text",
+                  "v": " (namunani saqlaş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Namunalarni tekşiriş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Check every example now"
+              },
+              {
+                "t": "text",
+                "v": " (barça namunalarni hozir tekşiriş) tugmasini bosing. Taxminan bir daqiqa içida har bir namuna kutilgandek ótgan-ótmagani va bu hozir naşr qilingan versiyaga nisbatan yaxşiroq, yomonroq yoki bir xil ekani kórinadi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Tekşiruv nimani kórsatadi"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Tekşiruv yordamçiga har bir vazifada nima qilişga ruxsat berilganini kórsatadi: uning vositalari, foydalana oladigan ma’lumotlari, çegaralari va kerakli tasdiqlaşlar. Bunda heç qanday model çaqirilmaydi, şuning uçun u yordamçi yozgan matnning sifatini baholamaydi. Naşr qiliş uçun majburiy tekşiruvlar avvalgidek ótkaziladi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Примеры задач для ассистентов",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Владельцы и администраторы могут сохранить примеры задач для черновика ассистента и до публикации проверить, стало ли после изменения по каждой из них лучше или хуже."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Сохранить пример"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open example tasks"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть примеры задач)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Выберите черновик ассистента."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "New example"
+                },
+                {
+                  "t": "text",
+                  "v": " (новый пример) дайте ему имя и опишите задачу."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Выберите шаги, из которых состоит задача, и вид данных, с которыми работает каждый шаг."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Укажите, должна ли она пройти или быть остановлена, и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save example"
+                },
+                {
+                  "t": "text",
+                  "v": " (сохранить пример)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Проверить примеры"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Check every example now"
+              },
+              {
+                "t": "text",
+                "v": " (проверить все примеры сейчас). Примерно за минуту по каждому примеру станет видно, прошёл ли он как ожидалось и лучше это, хуже или так же по сравнению с опубликованной сейчас версией."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что показывает проверка"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Проверка показывает, что ассистенту разрешено в каждой задаче: его инструменты, данные, которые он может использовать, его лимиты и нужные согласования. Модель при этом не вызывается, поэтому качество текста ассистента проверка не оценивает. Проверки, обязательные для публикации, проводятся как раньше."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "api-keys-and-webhooks",
+    "title": "API keys and webhooks",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can let another system read work with an API key, and tell it when work changes with a webhook."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Make an API key"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open API keys and webhooks"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New API key"
+            },
+            {
+              "t": "text",
+              "v": ", give it a name, choose the member it reads work as, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Make API key"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Copy the key. It is shown only once."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The other system sends it as "
+          },
+          {
+            "t": "code",
+            "v": "Authorization: Bearer ens_…"
+          },
+          {
+            "t": "text",
+            "v": " to "
+          },
+          {
+            "t": "code",
+            "v": "/api/v1/key/organizations/<company>/work-units/<work>"
+          },
+          {
+            "t": "text",
+            "v": ". It gets the title, status and dates of work that member can read, and nothing else. Press "
+          },
+          {
+            "t": "strong",
+            "v": "Revoke"
+          },
+          {
+            "t": "text",
+            "v": " to stop a key at once."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Add a webhook"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New webhook"
+            },
+            {
+              "t": "text",
+              "v": ", give it a name and an https address, and tick what to send."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Add webhook"
+            },
+            {
+              "t": "text",
+              "v": ", and copy the signing secret. It is shown only once."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each delivery says what happened and to which work, by ID. It never includes titles or other content. Check the "
+          },
+          {
+            "t": "code",
+            "v": "X-Ensemus-Signature"
+          },
+          {
+            "t": "text",
+            "v": " header with the signing secret, and read details with an API key."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When nothing arrives"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Deliveries are sent only once your operator has turned outgoing webhooks on. A webhook whose deliveries keep failing is paused, and says so."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "API kalitlari va webhooklar",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Egalar va administratorlar boşqa tizimga API kaliti orqali işni óqişga ruxsat berişi va iş ózgarganda unga webhook orqali xabar yuborişi mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "API kalitini yaratiş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open API keys and webhooks"
+                },
+                {
+                  "t": "text",
+                  "v": " (API kalitlari va webhooklarni oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "New API key"
+                },
+                {
+                  "t": "text",
+                  "v": " (yangi API kaliti) ostida unga nom bering, u işlarni qaysi a’zo nomidan óqişini tanlang va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Make API key"
+                },
+                {
+                  "t": "text",
+                  "v": " (API kalitini yaratiş) tugmasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Kalitdan nusxa oling. U faqat bir marta kórsatiladi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Boşqa tizim uni "
+              },
+              {
+                "t": "code",
+                "v": "Authorization: Bearer ens_…"
+              },
+              {
+                "t": "text",
+                "v": " kórinişida "
+              },
+              {
+                "t": "code",
+                "v": "/api/v1/key/organizations/<company>/work-units/<work>"
+              },
+              {
+                "t": "text",
+                "v": " manziliga yuboradi. U óşa a’zo óqiy oladigan işning nomi, holati va sanalarini oladi, boşqa heç narsani emas. Kalitni darhol tóxtatiş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Revoke"
+              },
+              {
+                "t": "text",
+                "v": " (bekor qiliş) tugmasini bosing."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Webhook qóşiş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "New webhook"
+                },
+                {
+                  "t": "text",
+                  "v": " (yangi webhook) ostida unga nom va https manzil bering, nimalar yuborilişini belgilang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Add webhook"
+                },
+                {
+                  "t": "text",
+                  "v": " (webhook qóşiş) tugmasini bosing va imzolaş uçun maxfiy kalitdan nusxa oling. U faqat bir marta kórsatiladi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Har bir xabarda nima sodir bólgani va bu qaysi işga tegişli ekani identifikator orqali aytiladi. Unda işning nomi yoki boşqa mazmuni heç qaçon bólmaydi. "
+              },
+              {
+                "t": "code",
+                "v": "X-Ensemus-Signature"
+              },
+              {
+                "t": "text",
+                "v": " sarlavhasini imzolaş uçun maxfiy kalit bilan tekşiring, tafsilotlarni esa API kaliti bilan óqing."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Heç narsa kelmasa"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Xabarlar faqat operatoringiz çiquvçi webhooklarni yoqqanidan keyin yuboriladi. Xabarlari qayta-qayta yetib bormagan webhook tóxtatib qóyiladi va bu haqda yozib qóyiladi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Ключи API и вебхуки",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Владельцы и администраторы могут разрешить другой системе читать работу по ключу API и сообщать ей об изменениях работы через вебхук."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Создать ключ API"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open API keys and webhooks"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть ключи API и вебхуки)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "New API key"
+                },
+                {
+                  "t": "text",
+                  "v": " (новый ключ API) дайте ключу имя, выберите участника, от имени которого он читает работу, и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Make API key"
+                },
+                {
+                  "t": "text",
+                  "v": " (создать ключ API)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Скопируйте ключ. Он показывается только один раз."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Другая система отправляет его как "
+              },
+              {
+                "t": "code",
+                "v": "Authorization: Bearer ens_…"
+              },
+              {
+                "t": "text",
+                "v": " по адресу "
+              },
+              {
+                "t": "code",
+                "v": "/api/v1/key/organizations/<company>/work-units/<work>"
+              },
+              {
+                "t": "text",
+                "v": ". Она получает название, состояние и даты работы, которую может читать этот участник, и ничего больше. Чтобы сразу остановить ключ, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Revoke"
+              },
+              {
+                "t": "text",
+                "v": " (отозвать)."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Добавить вебхук"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "New webhook"
+                },
+                {
+                  "t": "text",
+                  "v": " (новый вебхук) укажите имя и адрес https и отметьте, что отправлять."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Add webhook"
+                },
+                {
+                  "t": "text",
+                  "v": " (добавить вебхук) и скопируйте секрет для подписи. Он показывается только один раз."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Каждое сообщение говорит, что произошло и с какой работой, указывая её ID. Названий и другого содержания в нём никогда нет. Проверяйте заголовок "
+              },
+              {
+                "t": "code",
+                "v": "X-Ensemus-Signature"
+              },
+              {
+                "t": "text",
+                "v": " с помощью секрета для подписи, а подробности читайте по ключу API."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если ничего не приходит"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Сообщения отправляются только после того, как ваш оператор включил исходящие вебхуки. Вебхук, сообщения которого раз за разом не доходят, приостанавливается, и это на нём указано."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "assistant-memory",
+    "title": "Assistant memory",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Assistants remember your company's verified facts, and nothing else. People propose facts and review them in Knowledge. Owners and admins can see that memory in one place and have a fact forgotten."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "See what assistants are given"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On "
+          },
+          {
+            "t": "strong",
+            "v": "Work"
+          },
+          {
+            "t": "text",
+            "v": ", follow "
+          },
+          {
+            "t": "strong",
+            "v": "Automation"
+          },
+          {
+            "t": "text",
+            "v": " at the bottom of the page, then "
+          },
+          {
+            "t": "strong",
+            "v": "Open assistant memory"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Have a fact forgotten"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Find the fact and press "
+            },
+            {
+              "t": "strong",
+              "v": "Forget"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Say why, and confirm."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Within a minute or so the fact is deleted, and assistants are no longer given it. This cannot be undone."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When a fact is not forgotten"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The page says why. A legal hold keeps a fact until the hold ends. A fact that a newer fact replaced stays while the newer one points to it."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Yordamçi xotirasi",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçilar kompaniyangizning tasdiqlangan faktlarini eslab qoladi, boşqa heç narsani emas. Faktlarni odamlar "
+              },
+              {
+                "t": "strong",
+                "v": "Bilimlar"
+              },
+              {
+                "t": "text",
+                "v": " bólimida taklif qiladi va kórib çiqadi. Egalar va administratorlar bu xotirani bitta joyda kórişi va faktni unuttirişi mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçilarga nima berilişini kóriş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Işlar"
+              },
+              {
+                "t": "text",
+                "v": " sahifasining pastidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Automation"
+              },
+              {
+                "t": "text",
+                "v": " (avtomatlaştiriş), keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Open assistant memory"
+              },
+              {
+                "t": "text",
+                "v": " (yordamçi xotirasini oçiş) havolasini bosing."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Faktni unuttiriş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Faktni toping va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Forget"
+                },
+                {
+                  "t": "text",
+                  "v": " (unutiş) tugmasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Sababini yozing va tasdiqlang."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Taxminan bir daqiqa içida fakt óçiriladi va endi yordamçilarga berilmaydi. Buni ortga qaytarib bólmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Fakt unutilmasa"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Sahifada sababi aytiladi. Huquqiy saqlaş talabi qóyilgan fakt óşa talab bekor qilinmaguniça saqlanadi. Órniga yangiroq fakt kelgan eski fakt ham yangisi unga havola qilib turgunça qoladi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Память ассистентов",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ассистенты помнят проверенные факты вашей компании, и ничего больше. Люди предлагают факты и проверяют их в разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Знания"
+              },
+              {
+                "t": "text",
+                "v": ". Владельцы и администраторы могут увидеть эту память в одном месте и сделать так, чтобы факт был забыт."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Посмотреть, что получают ассистенты"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Внизу страницы "
+              },
+              {
+                "t": "strong",
+                "v": "Работа"
+              },
+              {
+                "t": "text",
+                "v": " нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Automation"
+              },
+              {
+                "t": "text",
+                "v": " (автоматизация), затем "
+              },
+              {
+                "t": "strong",
+                "v": "Open assistant memory"
+              },
+              {
+                "t": "text",
+                "v": " (открыть память ассистентов)."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Сделать так, чтобы факт был забыт"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Найдите факт и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Forget"
+                },
+                {
+                  "t": "text",
+                  "v": " (забыть)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Укажите причину и подтвердите."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Примерно за минуту факт удаляется, и ассистенты его больше не получают. Отменить это нельзя."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если факт не забыт"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "На странице сказано почему. Юридический запрет на удаление сохраняет факт, пока запрет не снят. Факт, который заменён более новым, остаётся, пока новый на него ссылается."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "assistant-cost-and-quality",
+    "title": "Assistant cost and quality",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can see, for each assistant, what it spent and how well it did."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open the scorecards"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On "
+          },
+          {
+            "t": "strong",
+            "v": "Work"
+          },
+          {
+            "t": "text",
+            "v": ", follow "
+          },
+          {
+            "t": "strong",
+            "v": "Automation"
+          },
+          {
+            "t": "text",
+            "v": " at the bottom of the page, then "
+          },
+          {
+            "t": "strong",
+            "v": "Open assistant cost and quality"
+          },
+          {
+            "t": "text",
+            "v": ". Choose the last 7, 30 or 90 days."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What each scorecard shows"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Runs"
+            },
+            {
+              "t": "text",
+              "v": ", and how many finished well, did not, or were stopped."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Success rate"
+            },
+            {
+              "t": "text",
+              "v": ": runs that finished well, out of those that finished."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Spent"
+            },
+            {
+              "t": "text",
+              "v": ": what the usage ledger recorded, and the cost of each run that finished well."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Steps people refused"
+            },
+            {
+              "t": "text",
+              "v": ": of the steps people were asked to approve, how many they refused."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where there is nothing to count yet, it says \"not yet\"."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Yordamçilarning xarajati va sifati",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Egalar va administratorlar har bir yordamçi qança sarflaganini va işni qanday bajarganini kóra oladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kórsatkiçlarni oçiş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Işlar"
+              },
+              {
+                "t": "text",
+                "v": " sahifasining pastidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Automation"
+              },
+              {
+                "t": "text",
+                "v": " (avtomatlaştiriş), keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Open assistant cost and quality"
+              },
+              {
+                "t": "text",
+                "v": " (yordamçilarning xarajati va sifatini oçiş) havolasini bosing. Oxirgi 7, 30 yoki 90 kunni tanlang."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Har bir yordamçi uçun nima kórsatiladi"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Runs"
+                },
+                {
+                  "t": "text",
+                  "v": " (işga tuşirişlar): ularning soni, qançasi yaxşi tugagani, qançasi yaxşi tugamagani va qançasi tóxtatilgani."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Success rate"
+                },
+                {
+                  "t": "text",
+                  "v": " (muvaffaqiyat ulişi): tugagan işga tuşirişlarning qançasi yaxşi yakunlangani."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Spent"
+                },
+                {
+                  "t": "text",
+                  "v": " (sarflangan): sarf hisobida qayd etilgan summa va yaxşi tugagan har bir işga tuşirişning narxi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Steps people refused"
+                },
+                {
+                  "t": "text",
+                  "v": " (odamlar rad etgan qadamlar): odamlardan tasdiqlaş sóralgan qadamlarning qançasi rad etilgani."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Hali hisoblaydigan narsa bólmasa, \"not yet\" (hali yóq) deb yoziladi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Стоимость и качество работы ассистентов",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Владельцы и администраторы могут видеть по каждому ассистенту, сколько он потратил и насколько хорошо справился."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Открыть показатели"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Внизу страницы "
+              },
+              {
+                "t": "strong",
+                "v": "Работа"
+              },
+              {
+                "t": "text",
+                "v": " нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Automation"
+              },
+              {
+                "t": "text",
+                "v": " (автоматизация), затем "
+              },
+              {
+                "t": "strong",
+                "v": "Open assistant cost and quality"
+              },
+              {
+                "t": "text",
+                "v": " (открыть стоимость и качество работы ассистентов). Выберите последние 7, 30 или 90 дней."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что показано по каждому ассистенту"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Runs"
+                },
+                {
+                  "t": "text",
+                  "v": " (запуски): сколько их было, сколько закончились хорошо, сколько нет и сколько было остановлено."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Success rate"
+                },
+                {
+                  "t": "text",
+                  "v": " (доля успешных): какая часть завершившихся запусков закончилась хорошо."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Spent"
+                },
+                {
+                  "t": "text",
+                  "v": " (потрачено): сколько записано в учёте использования и во что обошёлся каждый запуск, который закончился хорошо."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Steps people refused"
+                },
+                {
+                  "t": "text",
+                  "v": " (шаги, которые люди отклонили): сколько шагов из тех, что люди должны были согласовать, они отклонили."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если считать пока нечего, написано \"not yet\" (пока нет)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "assistant-handoffs",
+    "title": "Handoffs between assistants",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When one assistant finishes some work, the person who started it can hand the work to the next assistant."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Plan a handoff (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open handoffs between assistants"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New handoff"
+            },
+            {
+              "t": "text",
+              "v": ", choose the assistant that finishes first and the one that takes over."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Save handoff"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When work is offered to you"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You get a notice when an assistant you started has finished and the next one is ready. On the handoffs page, press "
+          },
+          {
+            "t": "strong",
+            "v": "Start"
+          },
+          {
+            "t": "text",
+            "v": " to hand it on, or "
+          },
+          {
+            "t": "strong",
+            "v": "Not now"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Starting it is the same as starting any assistant: it must be published, you must be allowed to run it, and every step it takes needs the usual approvals."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Işni yordamçidan yordamçiga ótkaziş",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Bir yordamçi işni tugatganda, uni işga tuşirgan odam işni keyingi yordamçiga topşirişi mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ótkazişni rejalaştiriş (egalar va administratorlar)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open handoffs between assistants"
+                },
+                {
+                  "t": "text",
+                  "v": " (yordamçilar órtasidagi ótkazişlarni oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "New handoff"
+                },
+                {
+                  "t": "text",
+                  "v": " (yangi ótkaziş) ostida avval tugatadigan yordamçini va undan keyin davom ettiradigan yordamçini tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Save handoff"
+                },
+                {
+                  "t": "text",
+                  "v": " (ótkazişni saqlaş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Iş sizga taklif qilinganda"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ózingiz işga tuşirgan yordamçi tugatib, keyingisi tayyor bólganda sizga bildirişnoma keladi. Ótkazişlar sahifasida işni topşiriş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Start"
+              },
+              {
+                "t": "text",
+                "v": " (boşlaş) yoki kutib turiş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Not now"
+              },
+              {
+                "t": "text",
+                "v": " (hozir emas) tugmasini bosing."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Buni boşlaş istalgan yordamçini işga tuşiriş bilan bir xil: yordamçi naşr qilingan bólişi, sizda uni işga tuşiriş huquqi bólişi kerak va uning har bir qadami odatdagi tasdiqlaşlardan ótadi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Передача работы между ассистентами",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Когда один ассистент заканчивает работу, тот, кто его запустил, может передать её следующему ассистенту."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Запланировать передачу (владельцы и администраторы)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open handoffs between assistants"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть передачи между ассистентами)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "New handoff"
+                },
+                {
+                  "t": "text",
+                  "v": " (новая передача) выберите ассистента, который заканчивает первым, и того, кто продолжает."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save handoff"
+                },
+                {
+                  "t": "text",
+                  "v": " (сохранить передачу)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Когда работу предлагают вам"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Вы получаете уведомление, когда запущенный вами ассистент закончил и следующий готов. На странице передач нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Start"
+              },
+              {
+                "t": "text",
+                "v": " (начать), чтобы передать работу, или "
+              },
+              {
+                "t": "strong",
+                "v": "Not now"
+              },
+              {
+                "t": "text",
+                "v": " (не сейчас)."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Это то же самое, что запустить любого ассистента: он должен быть опубликован, у вас должно быть право его запускать, и каждый его шаг требует обычных согласований."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "retried-runs",
+    "title": "Retried runs",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When an assistant run stops because the model could not be reached, no worker was free, or it was left unfinished, Ensemus tries it again for you."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "How it works"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It tries again after five minutes, and once more after twenty if it stops the same way."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "It runs as you, with your access, within your company's budget, and the same approvals apply."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "It never retries a run that was refused, stopped by a person, or ran out of budget."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "You get one notice when it finishes, or when Ensemus stops trying."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "See what was retried"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On "
+          },
+          {
+            "t": "strong",
+            "v": "Work"
+          },
+          {
+            "t": "text",
+            "v": ", follow "
+          },
+          {
+            "t": "strong",
+            "v": "Automation"
+          },
+          {
+            "t": "text",
+            "v": " at the bottom of the page, then "
+          },
+          {
+            "t": "strong",
+            "v": "Open retried runs"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Qayta urinilgan işga tuşirişlar",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Modelga ulanib bólmagani, bóş işçi jarayon topilmagani yoki iş çala qolgani uçun yordamçining işga tuşirilişi tóxtab qolsa, Ensemus siz uçun qayta urinib kóradi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Bu qanday işlaydi"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Beş daqiqadan keyin qayta urinadi, yana xuddi şunday tóxtasa, yigirma daqiqadan keyin yana bir marta urinadi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "U sizning nomingizdan, sizning kiriş huquqlaringiz bilan va kompaniyangiz byudjeti doirasida işlaydi. Óşa tasdiqlaşlar talab qilinaveradi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Rad etilgan, odam tóxtatgan yoki byudjeti tugagan işga tuşirişga heç qaçon qayta urinilmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Işga tuşiriş tugaganda yoki Ensemus urinişni tóxtatganda sizga bitta bildirişnoma keladi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Nimalarga qayta urinilganini kóriş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Işlar"
+              },
+              {
+                "t": "text",
+                "v": " sahifasining pastidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Automation"
+              },
+              {
+                "t": "text",
+                "v": " (avtomatlaştiriş), keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Open retried runs"
+              },
+              {
+                "t": "text",
+                "v": " (qayta urinilgan işga tuşirişlarni oçiş) havolasini bosing."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Повторные запуски",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если запуск ассистента останавливается, потому что модель была недоступна, не нашлось свободного исполнителя или запуск остался незаконченным, Ensemus повторяет его за вас."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Как это работает"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Ensemus пробует снова через пять минут и ещё раз через двадцать, если запуск остановился так же."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Запуск идёт от вашего имени, с вашим доступом, в пределах бюджета вашей компании, и согласования нужны те же."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Никогда не повторяется запуск, который был отклонён, остановлен человеком или исчерпал бюджет."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Вы получаете одно уведомление, когда запуск закончится или когда Ensemus перестанет пробовать."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Посмотреть, что повторялось"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Внизу страницы "
+              },
+              {
+                "t": "strong",
+                "v": "Работа"
+              },
+              {
+                "t": "text",
+                "v": " нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Automation"
+              },
+              {
+                "t": "text",
+                "v": " (автоматизация), затем "
+              },
+              {
+                "t": "strong",
+                "v": "Open retried runs"
+              },
+              {
+                "t": "text",
+                "v": " (открыть повторные запуски)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "clients-and-projects",
     "title": "Clients and projects",
     "section": "work",
@@ -29066,6 +36326,1861 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Ничего. У каждой организации свои клиенты и проекты, и у двух организаций могут быть клиенты с одинаковым названием, при этом ни одна не видит другую. Если в форме указан клиент или проект другой организации, ответ будет таким же, как для несуществующего."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "client-portal",
+    "title": "Client portal",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can let a client see the work you share with them, and talk about it, without making them a member."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Share work with a client"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open client portal"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "Shared work"
+            },
+            {
+              "t": "text",
+              "v": ", enter the work's ID and press "
+            },
+            {
+              "t": "strong",
+              "v": "Share with its client"
+            },
+            {
+              "t": "text",
+              "v": ". The work must be in one of the client's projects, and public or internal."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The client sees its title, status and due date, kept up to date. Never internal comments, files or confidential work."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Give a contact a link"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "New link"
+            },
+            {
+              "t": "text",
+              "v": ", choose the client and type the contact's name."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Make link"
+            },
+            {
+              "t": "text",
+              "v": ", and send the link to the contact. It is shown only once and works for 90 days."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Revoke"
+          },
+          {
+            "t": "text",
+            "v": " to stop a link at once."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Talk with the client"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The client comments on their page. The work's owner gets a notice. Reply under the work in "
+          },
+          {
+            "t": "strong",
+            "v": "Shared work"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Mijoz portali",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Siz mijozni a’zo qilmasdan, unga ózingiz ulaşgan işlarni kórsatişingiz va ular haqida yozişişingiz mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Işni mijoz bilan ulaşiş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open client portal"
+                },
+                {
+                  "t": "text",
+                  "v": " (mijoz portalini oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Shared work"
+                },
+                {
+                  "t": "text",
+                  "v": " (ulaşilgan işlar) ostida işning identifikatorini yozing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Share with its client"
+                },
+                {
+                  "t": "text",
+                  "v": " (mijozi bilan ulaşiş) tugmasini bosing. Iş şu mijozning loyihalaridan birida bólişi, darajasi esa ommaviy yoki içki bólişi kerak."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Mijoz işning nomi, holati va muddatini kóradi va ular yangilanib turadi. Içki izohlar, fayllar yoki maxfiy işlar unga heç qaçon kórsatilmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kontaktga havola beriş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "New link"
+                },
+                {
+                  "t": "text",
+                  "v": " (yangi havola) ostida mijozni tanlang va kontaktning ismini yozing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Make link"
+                },
+                {
+                  "t": "text",
+                  "v": " (havola yaratiş) tugmasini bosing va havolani kontaktga yuboring. U faqat bir marta kórsatiladi va 90 kun işlaydi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Havolani darhol tóxtatiş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Revoke"
+              },
+              {
+                "t": "text",
+                "v": " (bekor qiliş) tugmasini bosing."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Mijoz bilan yozişiş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Mijoz óz sahifasida izoh yozadi. Işning egasiga bildirişnoma keladi. "
+              },
+              {
+                "t": "strong",
+                "v": "Shared work"
+              },
+              {
+                "t": "text",
+                "v": " ostida óşa işning tagida javob yozing."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Портал для клиентов",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Вы можете показать клиенту работу, к которой открыли ему доступ, и обсуждать её с ним, не делая его участником."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Открыть работу клиенту"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open client portal"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть портал для клиентов)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Shared work"
+                },
+                {
+                  "t": "text",
+                  "v": " (работа с открытым доступом) введите ID работы и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Share with its client"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть доступ клиенту). Работа должна относиться к одному из проектов этого клиента и быть общедоступной или внутренней."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Клиент видит её название, состояние и срок, и они обновляются. Внутренние комментарии, файлы и конфиденциальную работу он не видит никогда."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Дать ссылку контактному лицу"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "New link"
+                },
+                {
+                  "t": "text",
+                  "v": " (новая ссылка) выберите клиента и введите имя контактного лица."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Make link"
+                },
+                {
+                  "t": "text",
+                  "v": " (создать ссылку) и отправьте ссылку этому человеку. Она показывается только один раз и действует 90 дней."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чтобы сразу остановить ссылку, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Revoke"
+              },
+              {
+                "t": "text",
+                "v": " (отозвать)."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Переписка с клиентом"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Клиент оставляет комментарии на своей странице. Владелец работы получает уведомление. Отвечайте под этой работой в разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Shared work"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "document-templates",
+    "title": "Document templates",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can fill in a service contract, an act of completed work or an invoice, in Uzbek or Russian, and save it as a file on a piece of work."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Make a document"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open document templates"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose the document and the language."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Fill in the fields you know. Empty ones become blanks to fill by hand."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Enter the ID of the work to save it on, from the work's page."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Save as a file on the work"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What to check"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each document is a starting draft. It does not calculate tax, totals or amounts in words. Check it with your lawyer or accountant before anyone signs it."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Hujjat şablonlari",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Xizmat kórsatiş şartnomasi, bajarilgan işlar dalolatnomasi yoki hisob-fakturani ózbek yoki rus tilida tóldirib, işga fayl qilib saqlaşingiz mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Hujjat tayyorlaş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open document templates"
+                },
+                {
+                  "t": "text",
+                  "v": " (hujjat şablonlarini oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Hujjatni va tilni tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Bilgan maydonlaringizni tóldiring. Bóş qolganlari órnida qólda tóldiriş uçun joy qoladi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Hujjat saqlanadigan işning identifikatorini yozing. Uni işning sahifasidan olasiz."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Save as a file on the work"
+                },
+                {
+                  "t": "text",
+                  "v": " (işga fayl qilib saqlaş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Nimani tekşiriş kerak"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Har bir hujjat — boşlanǵiç qoralama. U soliqni, jami summani yoki sóz bilan yozilgan summani hisoblamaydi. Kimdir imzolaşidan oldin uni yuristingiz yoki buxgalteringiz bilan tekşiring."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Шаблоны документов",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Вы можете заполнить договор на оказание услуг, акт выполненных работ или счёт на узбекском или русском языке и сохранить его как файл в работе."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Создать документ"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open document templates"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть шаблоны документов)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Выберите документ и язык."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Заполните поля, которые знаете. На месте пустых останутся пропуски, чтобы заполнить их от руки."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Введите ID работы, в которой нужно сохранить документ. Он есть на странице работы."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save as a file on the work"
+                },
+                {
+                  "t": "text",
+                  "v": " (сохранить как файл в работе)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что проверить"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Каждый документ — это начальный черновик. Он не рассчитывает налог, итоги и суммы прописью. Прежде чем кто-либо его подпишет, проверьте его с юристом или бухгалтером."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "audit-export",
+    "title": "Audit export",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can download a range of the company's audit log as one file, to give to an auditor."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Download it"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open audit export"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose the first and last day, up to a year."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Download"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What is in the file"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "The entries, as CSV: when, who, what they did or tried, to what, and whether it was allowed."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A manifest with the range, the number of entries, who made the file and when, and the SHA-256 of the CSV. Anyone can recompute the SHA-256 to check the CSV was not changed."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A range with more than 50,000 entries is refused; choose fewer days. Making the file is itself recorded in the audit log."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Audit jurnalini eksport qiliş",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Egalar va administratorlar auditorga beriş uçun kompaniya audit jurnalining ma’lum davrini bitta fayl qilib yuklab olişi mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yuklab oliş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open audit export"
+                },
+                {
+                  "t": "text",
+                  "v": " (audit jurnali eksportini oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Birinçi va oxirgi kunni tanlang, oraliq kópi bilan bir yil bóladi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Download"
+                },
+                {
+                  "t": "text",
+                  "v": " (yuklab oliş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Faylda nima bor"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "CSV kórinişidagi yozuvlar: qaçon, kim, nima qilgani yoki qilişga uringani, nimaga nisbatan va bunga ruxsat berilgani yoki berilmagani."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Davr, yozuvlar soni, faylni kim va qaçon tayyorlagani hamda CSV faylining SHA-256 qiymati yozilgan manifest. SHA-256 qiymatini istalgan odam qayta hisoblab, CSV ózgartirilmaganini tekşira oladi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "50 000 dan ortiq yozuvi bor davr rad etiladi; kamroq kun tanlang. Faylni tayyorlaşning ózi ham audit jurnaliga yoziladi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Экспорт журнала аудита",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Владельцы и администраторы могут скачать журнал аудита компании за выбранный период одним файлом, чтобы передать его аудитору."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Скачать"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open audit export"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть экспорт журнала аудита)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Выберите первый и последний день, период не больше года."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Download"
+                },
+                {
+                  "t": "text",
+                  "v": " (скачать)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что в файле"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Записи в формате CSV: когда, кто, что сделал или пытался сделать, с чем и было ли это разрешено."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Манифест, в котором указаны период, число записей, кто и когда создал файл, и SHA-256 файла CSV. Любой может заново вычислить SHA-256 и проверить, что CSV не изменён."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Период, в котором больше 50 000 записей, отклоняется; выберите меньше дней. Само создание файла тоже записывается в журнал аудита."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "payme-and-click-links",
+    "title": "Payme and Click links",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can draft a Payme or Click payment link for an invoice, on the piece of work it is about, and send it to your client."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Add your company's IDs (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open Payme and Click links"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Enter your Payme merchant ID, or your Click service and merchant IDs, from your own merchant accounts, and the page your client returns to after paying."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Save"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "These IDs are shown on any checkout page and are not secrets."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Draft a link"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "New payment link"
+            },
+            {
+              "t": "text",
+              "v": ", enter the work's ID, choose Payme or Click, and enter the amount in so'm and what it is for."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Draft link"
+            },
+            {
+              "t": "text",
+              "v": ", copy the link, and send it to your client."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Cancel this link"
+          },
+          {
+            "t": "text",
+            "v": " if you no longer want it used."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Checking it was paid"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Ensemus does not contact Payme or Click and does not see whether a link was paid. Check that in your Payme or Click account."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Payme va Click havolalari",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Hisob-faktura uçun Payme yoki Click tólov havolasini u tegişli bólgan işning ózida tayyorlab, mijozingizga yuborişingiz mumkin."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kompaniyangizning identifikatorlarini qóşiş (egalar va administratorlar)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Işlar"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasining pastidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (avtomatlaştiriş), keyin "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open Payme and Click links"
+                },
+                {
+                  "t": "text",
+                  "v": " (Payme va Click havolalarini oçiş) havolasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Óz savdogar hisobingizdan olingan Payme savdogar identifikatorini yoki Click xizmat va savdogar identifikatorlarini hamda mijoz tólovdan keyin qaytadigan sahifani yozing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Save"
+                },
+                {
+                  "t": "text",
+                  "v": " (saqlaş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Bu identifikatorlar istalgan tólov sahifasida kórinadi va sir emas."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Havola tayyorlaş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "New payment link"
+                },
+                {
+                  "t": "text",
+                  "v": " (yangi tólov havolasi) ostida işning identifikatorini yozing, Payme yoki Click’ni tanlang, sómdagi summani va tólov nima uçun ekanini yozing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Draft link"
+                },
+                {
+                  "t": "text",
+                  "v": " (havola tayyorlaş) tugmasini bosing, havoladan nusxa oling va uni mijozingizga yuboring."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Havola endi işlatilmasin desangiz, "
+              },
+              {
+                "t": "strong",
+                "v": "Cancel this link"
+              },
+              {
+                "t": "text",
+                "v": " (bu havolani bekor qiliş) tugmasini bosing."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Tólanganini tekşiriş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ensemus Payme yoki Click bilan boǵlanmaydi va havola bóyiça tólov qilingan-qilinmaganini kórmaydi. Buni Payme yoki Click hisobingizda tekşiring."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Ссылки Payme и Click",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Вы можете подготовить ссылку на оплату счёта через Payme или Click прямо в работе, к которой он относится, и отправить её клиенту."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Добавить ID вашей компании (владельцы и администраторы)"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Внизу страницы "
+                },
+                {
+                  "t": "strong",
+                  "v": "Работа"
+                },
+                {
+                  "t": "text",
+                  "v": " нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Automation"
+                },
+                {
+                  "t": "text",
+                  "v": " (автоматизация), затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Open Payme and Click links"
+                },
+                {
+                  "t": "text",
+                  "v": " (открыть ссылки Payme и Click)."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Введите ID мерчанта Payme либо ID сервиса и мерчанта Click из ваших собственных аккаунтов мерчанта и страницу, на которую клиент возвращается после оплаты."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save"
+                },
+                {
+                  "t": "text",
+                  "v": " (сохранить)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Эти ID видны на любой странице оплаты и не являются секретом."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Подготовить ссылку"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "New payment link"
+                },
+                {
+                  "t": "text",
+                  "v": " (новая ссылка на оплату) введите ID работы, выберите Payme или Click, укажите сумму в сумах и за что платят."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Draft link"
+                },
+                {
+                  "t": "text",
+                  "v": " (подготовить ссылку), скопируйте ссылку и отправьте её клиенту."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если ссылкой больше не нужно пользоваться, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Cancel this link"
+              },
+              {
+                "t": "text",
+                "v": " (отменить эту ссылку)."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Проверить оплату"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ensemus не обращается к Payme и Click и не видит, оплачена ли ссылка. Проверяйте это в своём аккаунте Payme или Click."
               }
             ]
           }
