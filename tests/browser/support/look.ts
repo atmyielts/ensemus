@@ -97,6 +97,25 @@ export async function axeFindings(page: Page): Promise<Finding[]> {
   return (await scriptingOff(page)) ? findingsWithScriptingOff(page) : findingsOn(page);
 }
 
+/**
+ * The theme the page is really painted in, read from the color behind it. The workspace ignores the device's
+ * setting, so emulating a dark device says nothing about what is on screen. Check this before a scan.
+ */
+export const paintedTheme = (page: Page): Promise<Theme> =>
+  page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const brush = canvas.getContext('2d');
+    if (!brush) throw new Error('This browser cannot read a color back');
+    // The browser shows white where nothing is painted, so a transparent body counts as light.
+    for (const color of ['white', getComputedStyle(document.body).backgroundColor]) {
+      brush.fillStyle = color;
+      brush.fillRect(0, 0, 1, 1);
+    }
+    const [red = 0, green = 0, blue = 0] = brush.getImageData(0, 0, 1, 1).data;
+    return red + green + blue < (255 * 3) / 2 ? 'dark' : 'light';
+  });
+
 /** How far the page scrolls sideways, which is never right at any width (WCAG 1.4.10). */
 export const sidewaysOverflow = (page: Page) =>
   page.evaluate(() => {
