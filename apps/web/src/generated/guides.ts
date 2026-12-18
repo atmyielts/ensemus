@@ -29341,6 +29341,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         ]
       },
       {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An active "
+          },
+          {
+            "t": "link",
+            "v": "legal hold",
+            "href": "legal-hold"
+          },
+          {
+            "t": "text",
+            "v": " delays this too. While your organization has any hold in place, even one that does not cover this file, the file's stored contents stay at least until no hold is left. If no hold covers the file, you can still delete it, and nobody can download it afterwards."
+          }
+        ]
+      },
+      {
         "b": "h",
         "level": 2,
         "inline": [
@@ -29908,6 +29926,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Faylga kiriş tósilgaç, sizdan boşqa heç narsa talab qilinmaydi, kiriş esa birinçi navbatda tósiladi. Agar óşa paytda fayllar ombori işlamayotgan bólsa, Ensemus davriy tekşiruvlarida qayta urinaveradi. Bu orada heç kim faylni yuklab ola olmaydi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Amaldagi "
+              },
+              {
+                "t": "link",
+                "v": "huquqiy saqlaş talabi",
+                "href": "legal-hold"
+              },
+              {
+                "t": "text",
+                "v": " ham buni keçiktiradi. Taşkilotingizda birorta bunday talab amalda ekan, u aynan şu faylga tegişli bólmasa ham, fayl içidagi ma’lumotlar kamida barça talablar bekor qilinguniça omborda qoladi. Faylni heç bir talab qamrab olmasa, uni baribir óçira olasiz va keyin uni heç kim yuklab ola olmaydi."
               }
             ]
           },
@@ -30483,6 +30519,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "От вас больше ничего не требуется, как только доступ к файлу закрыт, а это происходит в первую очередь. Если хранилище файлов в этот момент недоступно, Ensemus повторяет попытки при своей периодической проверке. Скачать файл в это время не может никто."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Действующий "
+              },
+              {
+                "t": "link",
+                "v": "юридический запрет на удаление",
+                "href": "legal-hold"
+              },
+              {
+                "t": "text",
+                "v": " тоже откладывает это. Пока в вашей организации действует хотя бы один запрет, даже если он не относится к этому файлу, содержимое файла остаётся в хранилище как минимум до снятия последнего запрета. Если ни один запрет на файл не распространяется, удалить его всё равно можно, и после этого скачать его никто не сможет."
               }
             ]
           },
@@ -80648,7 +80702,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "This is not the full list. The form also offers asking another assistant for help, and abilities in Google Workspace, Microsoft 365 and other connected systems. Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key."
+            "v": "This is not the full list. The form also offers asking another assistant for help, and abilities in Google Workspace, Microsoft 365 and other connected systems. An assistant that may ask another one for help cannot be published yet. Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key."
           }
         ]
       },
@@ -80874,7 +80928,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu tóliq róyxat emas. Şaklda boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi."
+                "v": "Bu tóliq róyxat emas. Şaklda boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Boşqa yordamçidan yordam sóray oladigan yordamçini hozirça naşr qilib bólmaydi. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi."
               }
             ]
           },
@@ -81108,7 +81162,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Это не полный список. В форме есть и другие возможности: попросить о помощи другого ассистента, а также работать с Google Workspace, Microsoft 365 и другими подключёнными системами. Чтобы предложить письмо, нужно одно из почтовых подключений вашей организации. Ассистенту сообщают, какие из них он может использовать и с какого адреса каждое отправляет почту. Пароль или ключ ему никогда не сообщают."
+                "v": "Это не полный список. В форме есть и другие возможности: попросить о помощи другого ассистента, а также работать с Google Workspace, Microsoft 365 и другими подключёнными системами. Ассистента, который может просить о помощи другого ассистента, пока нельзя опубликовать. Чтобы предложить письмо, нужно одно из почтовых подключений вашей организации. Ассистенту сообщают, какие из них он может использовать и с какого адреса каждое отправляет почту. Пароль или ключ ему никогда не сообщают."
               }
             ]
           },
@@ -84173,7 +84227,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. If the assistant may propose emails or other changes outside Ensemus, ask another assistant for help, or work with confidential information, the person who asked cannot decide the review. Another owner or admin has to. Changing the draft makes the older rehearsal or review stale."
+            "v": "When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. If the assistant may propose emails or other changes outside Ensemus, ask another assistant for help, or work with confidential information, the person who asked cannot decide the review. Another owner or admin has to. An assistant that may ask another one for help cannot be published yet, so leave "
+          },
+          {
+            "t": "strong",
+            "v": "Can ask another assistant for help"
+          },
+          {
+            "t": "text",
+            "v": " unticked. Changing the draft makes the older rehearsal or review stale."
           }
         ]
       },
@@ -84365,7 +84427,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Agar yordamçi elektron xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, kórib çiqişni sóragan odamning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotingizning boşqa bir egasi yoki administratori qabul qilişi kerak. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi."
+                "v": "Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Agar yordamçi elektron xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, kórib çiqişni sóragan odamning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotingizning boşqa bir egasi yoki administratori qabul qilişi kerak. Boşqa yordamçidan yordam sóray oladigan yordamçini hozirça naşr qilib bólmaydi, şuning uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Can ask another assistant for help"
+              },
+              {
+                "t": "text",
+                "v": " (boşqa yordamçidan yordam sóray oladi) katakçasini belgilamang. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi."
               }
             ]
           },
@@ -84573,7 +84643,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Когда текущая редакция прошла обязательную репетицию, запросите проверку. Проверка привязана к этой редакции и её ответственному человеку. Если ассистент может предлагать письма или другие изменения за пределами Ensemus, просить о помощи другого ассистента или работать с конфиденциальной информацией, тот, кто запросил проверку, не может принять по ней решение. Это должен сделать другой владелец или администратор. Если изменить черновик, прежняя репетиция или проверка устаревает."
+                "v": "Когда текущая редакция прошла обязательную репетицию, запросите проверку. Проверка привязана к этой редакции и её ответственному человеку. Если ассистент может предлагать письма или другие изменения за пределами Ensemus, просить о помощи другого ассистента или работать с конфиденциальной информацией, тот, кто запросил проверку, не может принять по ней решение. Это должен сделать другой владелец или администратор. Ассистента, который может просить о помощи другого ассистента, пока нельзя опубликовать, поэтому не отмечайте "
+              },
+              {
+                "t": "strong",
+                "v": "Can ask another assistant for help"
+              },
+              {
+                "t": "text",
+                "v": " (может попросить о помощи другого ассистента). Если изменить черновик, прежняя репетиция или проверка устаревает."
               }
             ]
           },

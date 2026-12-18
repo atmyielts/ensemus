@@ -5,7 +5,7 @@ area: work
 tickets: [LIFE-01]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/work/[workUnitId]/page.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/files/[fileId]/route.ts, apps/web/src/app/o/[organizationId]/approvals/[approvalId]/page.tsx, apps/web/src/app/restoring/route.ts, apps/web/src/server/tenant.ts, apps/web/src/server/work-actions.ts, apps/web/src/server/api.ts, packages/application/src/artifacts.ts, packages/application/src/tombstone-ledger.ts, packages/application/src/work.ts, packages/domain/src/work-unit.ts, tests/stack/product-flows.test.ts, tests/stack/pages.test.ts, apps/web/src/components/work-comments.tsx, apps/web/src/app/o/[organizationId]/knowledge/sources/[sourceId]/page.tsx, apps/web/src/lib/messages.ts, packages/application/src/errors.ts, apps/web/src/app/o/[organizationId]/account/legal-holds/page.tsx, apps/web/src/lib/account-destinations.ts, packages/domain/src/policy.ts]
+sources: [apps/web/src/app/o/[organizationId]/work/[workUnitId]/page.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/files/[fileId]/route.ts, apps/web/src/app/o/[organizationId]/approvals/[approvalId]/page.tsx, apps/web/src/app/restoring/route.ts, apps/web/src/server/tenant.ts, apps/web/src/server/work-actions.ts, apps/web/src/server/api.ts, packages/application/src/artifacts.ts, packages/application/src/tombstone-ledger.ts, packages/application/src/work.ts, packages/domain/src/work-unit.ts, tests/stack/product-flows.test.ts, tests/stack/pages.test.ts, apps/web/src/components/work-comments.tsx, apps/web/src/app/o/[organizationId]/knowledge/sources/[sourceId]/page.tsx, apps/web/src/lib/messages.ts, packages/application/src/errors.ts, apps/web/src/app/o/[organizationId]/account/legal-holds/page.tsx, apps/web/src/lib/account-destinations.ts, packages/domain/src/policy.ts, packages/database/migrations/0508_object_deletion_authority.sql]
 tests: []
 ---
 
@@ -36,6 +36,8 @@ You need to be able to change the work. You can delete a file while work is open
 ## If the file's contents cannot be removed straight away
 
 You are done once access is blocked, and that happens first. If the file store is unavailable at that moment, Ensemus keeps trying at its periodic check. Nobody can download the file meanwhile.
+
+An active [legal hold](legal-hold.md) delays this too. While your organization has any hold in place, even one that does not cover this file, the file's stored contents stay at least until no hold is left. If no hold covers the file, you can still delete it, and nobody can download it afterwards.
 
 ## After a restore from a backup
 

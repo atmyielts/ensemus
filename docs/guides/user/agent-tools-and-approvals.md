@@ -24,7 +24,7 @@ An assistant may use only the abilities ticked when it was set up in Automation 
 | **Can prepare draft files** | Saves a draft file on the work. New assistants start with this ticked, because a run's own answer is deleted when the run ends |
 | **Can propose emails** | Writes an exact email for a person to approve. It never sends one itself |
 
-This is not the full list. The form also offers asking another assistant for help, and abilities in Google Workspace, Microsoft 365 and other connected systems. Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key.
+This is not the full list. The form also offers asking another assistant for help, and abilities in Google Workspace, Microsoft 365 and other connected systems. An assistant that may ask another one for help cannot be published yet. Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key.
 
 ## Approvals
 

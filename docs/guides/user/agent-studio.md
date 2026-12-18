@@ -5,7 +5,7 @@ area: agents
 tickets: [AGENT-08, AGENT-09]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/studio/page.tsx, apps/web/src/app/o/[organizationId]/studio/reviews/[reviewId]/page.tsx, apps/web/src/server/studio-actions.ts, packages/application/src/product/agent-drafts.ts, packages/application/src/product/simulations.ts, packages/application/src/product/publish-reviews.ts, packages/application/src/ai/agents.ts, tests/integration/studio-publishing.test.ts, tests/stack/studio-evaluation-api.test.ts, packages/domain/src/agent-draft.ts, packages/domain/src/product-policy.ts, apps/web/src/server/studio-pages.ts, apps/web/src/components/navigation-model.ts]
+sources: [apps/web/src/app/o/[organizationId]/studio/page.tsx, apps/web/src/app/o/[organizationId]/studio/reviews/[reviewId]/page.tsx, apps/web/src/server/studio-actions.ts, packages/application/src/product/agent-drafts.ts, packages/application/src/product/simulations.ts, packages/application/src/product/publish-reviews.ts, packages/application/src/ai/agents.ts, tests/integration/studio-publishing.test.ts, tests/stack/studio-evaluation-api.test.ts, packages/domain/src/agent-draft.ts, packages/domain/src/product-policy.ts, apps/web/src/server/studio-pages.ts, apps/web/src/components/navigation-model.ts, packages/policy/src/agent-spec-lint.ts, apps/web/src/components/studio/tool-words.ts]
 tests: []
 ---
 
@@ -21,7 +21,7 @@ Open **Automation Studio** and choose the assistant draft you want to work on. D
 
 Rehearsals use generated facts to check the proposed behavior and permission gates. Read their failures and what would need approval. A passed rehearsal does not show that a real model produces a good result.
 
-When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. If the assistant may propose emails or other changes outside Ensemus, ask another assistant for help, or work with confidential information, the person who asked cannot decide the review. Another owner or admin has to. Changing the draft makes the older rehearsal or review stale.
+When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. If the assistant may propose emails or other changes outside Ensemus, ask another assistant for help, or work with confidential information, the person who asked cannot decide the review. Another owner or admin has to. An assistant that may ask another one for help cannot be published yet, so leave **Can ask another assistant for help** unticked. Changing the draft makes the older rehearsal or review stale.
 
 ## Skills it follows
 

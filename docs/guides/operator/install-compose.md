@@ -5,7 +5,7 @@ area: op-install
 tickets: [PLAT-15, PLAT-11, EXP-08]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [infrastructure/compose/compose.yaml, infrastructure/compose/compose.public.yaml, workers/workflow/src/isolation-report.ts, infrastructure/compose/proxy/Caddyfile, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/postgres/provision.sql, infrastructure/compose/temporal/setup-schema.sh, infrastructure/compose/temporal/setup-namespace.sh, infrastructure/containers/Dockerfile.web, infrastructure/containers/Dockerfile.worker, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/telemetry/src/console-guard.ts, apps/web/start.mjs, apps/web/src/app/api/health/ready/route.ts, apps/web/src/app/api/health/live/route.ts, apps/web/src/app/sign-in/page.tsx, workers/workflow/src/migrate.ts, docs/05-operations/05-container-deployment-runbook.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, tests/stack/platform.test.ts]
+sources: [infrastructure/compose/compose.yaml, infrastructure/compose/compose.public.yaml, workers/workflow/src/isolation-report.ts, infrastructure/compose/proxy/Caddyfile, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/postgres/provision.sql, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/temporal/setup-schema.sh, infrastructure/compose/temporal/setup-namespace.sh, infrastructure/containers/Dockerfile.web, infrastructure/containers/Dockerfile.worker, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/telemetry/src/console-guard.ts, apps/web/start.mjs, apps/web/src/app/api/health/ready/route.ts, apps/web/src/app/api/health/live/route.ts, apps/web/src/app/sign-in/page.tsx, workers/workflow/src/migrate.ts, docs/05-operations/05-container-deployment-runbook.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, tests/stack/platform.test.ts]
 tests: []
 needs_walkthrough: true
 ---
@@ -25,7 +25,7 @@ This installs Ensemus on one host, from a copy of the repository, using `infrast
 - Node.js 24, to generate and check the secrets used by Compose.
 - Network access during the build, for the base images and packages.
 
-No hardware size is given here, because none has been measured. `compose.yaml` limits `web` to 1G of memory, `worker` to 2G and `dispatcher` to 512M. Those are ceilings in a file, not a statement of what you need.
+No hardware size is given here, because none has been measured. `compose.yaml` limits `web` and `knowledge-worker` to 1G of memory each, `worker` and `agent-worker` to 2G each, and `dispatcher` to 512M. Those are ceilings in a file, not a statement of what you need.
 
 Run every command on this page from the top folder of the repository.
 
@@ -92,7 +92,7 @@ compose up -d --build --wait --wait-timeout 300
 
 Three hundred seconds is what the project's CI allows for the stack to become healthy once the images are built. It is not a measurement of how long this takes on your host.
 
-The order follows from `compose.yaml`. `postgres` starts first and, on an empty data folder only, creates the roles and databases. `objects` comes up. `migrate` applies migrations and creates the bucket. `temporal-schema`, `temporal` and `temporal-namespace` follow. Then `web`, `worker` and `dispatcher` start, and `proxy` starts last, once `web` is healthy.
+The order follows from `compose.yaml`. `postgres` starts first and, on an empty data folder only, creates the roles and databases. `objects` comes up. `provision-roles` adds the logins that first setup leaves out. `migrate` applies migrations and creates the bucket. `temporal-schema`, `temporal` and `temporal-namespace` follow. Then `web`, `worker`, `knowledge-worker`, `agent-worker` and `dispatcher` start, and `proxy` starts last, once `web` is healthy.
 
 ## Step 6: See that it worked
 
@@ -104,9 +104,9 @@ compose ps -a
 
 | Service | What success looks like |
 |---|---|
-| `postgres`, `temporal`, `valkey`, `objects`, `web`, `worker`, `dispatcher` | `running`, with `(healthy)` |
+| `postgres`, `temporal`, `valkey`, `objects`, `web`, `worker`, `knowledge-worker`, `agent-worker`, `dispatcher` | `running`, with `(healthy)` |
 | `proxy` | `running`. It has no health check of its own |
-| `migrate`, `temporal-schema`, `temporal-namespace` | `exited (0)` |
+| `provision-roles`, `migrate`, `temporal-schema`, `temporal-namespace` | `exited (0)` |
 
 **Migrations finished.** This prints a line holding `migrate.done`:
 
@@ -177,7 +177,7 @@ You will need these for [Upgrading a release](upgrade.md) and [Rolling back a re
 | An error about an overlapping address pool | `172.30.0.0/16` is already in use | Set `ENSEMUS_NETWORK_PREFIX`, then start again |
 | `compose logs web` says `Refusing to start: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY_FILE is not set.` | The Server Action key is missing or empty. This is on purpose, and it will not fall back to the key built into the image | Check `next_server_actions_key` |
 | `web` stays unhealthy, and its log has `errorCode` `ConfigError` | A required setting or secret is missing or invalid. The log leaves out which one | Check `ENSEMUS_MODE`, then `ENSEMUS_PUBLIC_URL` for a slash at the end, then every file `web` reads, using [Configuration reference](configuration.md) |
-| `migrate` shows `exited (1)`, and its log has `migrate.failed` | Look at its `errorCode`. Web, worker and dispatcher wait for this job and will not start | `28P01` means a password in `.local/secrets` does not match the database. See below |
+| `migrate` shows `exited (1)`, and its log has `migrate.failed` | Look at its `errorCode`. `web`, the workers and `dispatcher` wait for this job and will not start | `28P01` means a password in `.local/secrets` does not match the database. See below |
 | `worker` keeps restarting, and its log has `worker.crashed` | Look at its `errorCode`. A wrong-length `temporal_codec_key` stops it here | Check the file against [Secrets and key rotation](secrets.md) |
 | `compose logs proxy` shows a configuration error | The proxy cannot read `ENSEMUS_TRUSTED_PROXIES` or `ENSEMUS_HOSTNAME` | Correct the value. A bad value stops it, and does not widen who is trusted |
 | The connection fails during the TLS handshake | The name you asked for is not `ENSEMUS_HOSTNAME`. The proxy answers to one name | Use that name, or change the setting |
@@ -185,13 +185,13 @@ You will need these for [Upgrading a release](upgrade.md) and [Rolling back a re
 | The page loads, and every form fails | `ENSEMUS_PUBLIC_URL` does not match the address in the browser. Sign-in refuses requests from any other origin | Make them match |
 | Sign-in says `Too many attempts from here. Wait a minute, then try again.` for everyone | A proxy of yours is in front of this one, and everyone shares its address | See `ENSEMUS_TRUSTED_PROXIES` in [Configuration reference](configuration.md) |
 
-**The database is only set up once.** `postgres` creates its roles from your password files on an empty data folder, and never again. If you change those files afterwards, nothing updates the database, and connections fail. To change a password on a running install, see [Secrets and key rotation](secrets.md). If first boot went wrong and **there is nothing in this install you want to keep**, remove the data and start over:
+**The database is only set up once.** `postgres` creates its roles from your password files on an empty data folder, and never again. If you change those files afterwards, `provision-roles` updates only the logins for `agent`, `worker`, `connector`, `knowledge` and `mailer`. Nothing updates the others, and their connections fail. To change a password on a running install, see [Secrets and key rotation](secrets.md). If first boot went wrong and **there is nothing in this install you want to keep**, remove the data and start over:
 
 ```sh
 compose down -v
 ```
 
-**Never run `compose down -v` on an install you care about.** The `-v` deletes the database, the file storage and the proxy's certificate authority.
+**Never run `compose down -v` on an install you care about.** The `-v` deletes the database, the file storage with its record of deletions, and the proxy's certificate authority.
 
 ## Day to day
 
@@ -201,7 +201,7 @@ compose up -d --wait --wait-timeout 300
 compose logs --tail 40 web worker dispatcher
 ```
 
-`stop` keeps everything. Each `up` runs the three one-shot jobs again, which is safe, because each one finds nothing to do.
+`stop` keeps everything. Each `up` runs the four one-shot jobs again. That is safe. `provision-roles` sets five database passwords to match your files again, and the others find nothing to do.
 
 ## What this page leaves out
 

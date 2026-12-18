@@ -14,7 +14,7 @@ Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga taklif q
 
 Maşqlar (sinov ijrolari) taklif qilingan xatti-harakatni va ruxsat tekşiruvlarini sinaş uçun óylab topilgan ma’lumotlardan foydalanadi. Ulardagi muvaffaqiyatsiz holatlarni va nimalar tasdiq talab qilişini óqing. Maşqdan ótgani haqiqiy model yaxşi natija berişini kórsatmaydi.
 
-Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Agar yordamçi elektron xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, kórib çiqişni sóragan odamning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotingizning boşqa bir egasi yoki administratori qabul qilişi kerak. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi.
+Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Agar yordamçi elektron xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, kórib çiqişni sóragan odamning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotingizning boşqa bir egasi yoki administratori qabul qilişi kerak. Boşqa yordamçidan yordam sóray oladigan yordamçini hozirça naşr qilib bólmaydi, şuning uçun **Can ask another assistant for help** (boşqa yordamçidan yordam sóray oladi) katakçasini belgilamang. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi.
 
 ## U amal qiladigan kónikmalar
 
