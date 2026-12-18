@@ -623,9 +623,9 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     ru: 'Мы создаём Ensemus, чтобы им не приходилось выбирать.',
   },
   'What we believe': { uz: 'Biz nimaga işonamiz', ru: 'Во что мы верим' },
-  'Three ideas behind everything we build': {
-    uz: 'Biz yaratayotgan hamma narsa ortidagi uçta ǵoya',
-    ru: 'Три идеи, на которых строится всё, что мы делаем',
+  'Four ideas behind everything we build': {
+    uz: 'Biz yaratayotgan hamma narsa ortidagi tórtta ǵoya',
+    ru: 'Четыре идеи, на которых строится всё, что мы делаем',
   },
   'Someone is always answerable': {
     uz: 'Har doim javobgar inson bor',
@@ -652,6 +652,107 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
   'The team': { uz: 'Jamoa', ru: 'Команда' },
   'Founded by': { uz: 'Asosçilar', ru: 'Основатели' },
   'Co-founder': { uz: 'Hammuassis', ru: 'Сооснователь' },
+  'Ensemus is where a company gives work to AI assistants and always knows which person is responsible for it.':
+    {
+      uz: 'Ensemus’da kompaniya AI yordamçilarga iş topşiradi va har bir iş uçun qaysi inson javobgar ekanini doim biladi.',
+      ru: 'В Ensemus компания поручает работу ИИ-ассистентам и всегда знает, кто из людей за неё отвечает.',
+    },
+  'AI can already draft the proposal, read the contract and prepare the report. The difficulty starts when it does so inside a company. Who asked for this? What was it allowed to read? Who agreed to send it?':
+    {
+      uz: 'AI allaqaçon taklif loyihasini yoza oladi, şartnomani óqiy oladi va hisobot tayyorlay oladi. Qiyinçilik u buni kompaniya içida bajarganda boşlanadi. Buni kim sóragan? Unga nimani óqişga ruxsat berilgan edi? Yuborişga kim rozi bólgan?',
+      ru: 'ИИ уже умеет набросать предложение, прочитать договор и подготовить отчёт. Трудности начинаются, когда он делает это внутри компании. Кто об этом попросил? Что ему разрешили читать? Кто согласился это отправить?',
+    },
+  'Good companies settled those questions for people long ago. Work has an owner, access follows the job, and someone signs before anything important goes out.':
+    {
+      uz: 'Yaxşi kompaniyalar bu savollarga odamlar misolida allaqaçon javob topgan. Işning egasi bor, ruxsat vazifaga qarab beriladi, muhim narsa esa kimdir imzolagandan keyingina taşqariga çiqadi.',
+      ru: 'Хорошие компании давно решили эти вопросы для людей. У работы есть владелец, доступ зависит от обязанностей, а всё важное уходит только после чьей-то подписи.',
+    },
+  'We built Ensemus so that assistants work by the same rules.': {
+    uz: 'Biz Ensemus’ni yordamçilar ham şu qoidalar bóyiça işlaşi uçun yaratdik.',
+    ru: 'Мы создали Ensemus, чтобы ассистенты работали по тем же правилам.',
+  },
+  'An example': { uz: 'Misol', ru: 'Пример' },
+  'One piece of work, from start to finish': {
+    uz: 'Bitta iş, boşidan oxirigaça',
+    ru: 'Одна работа от начала до конца',
+  },
+  'Aziza owns the work': { uz: 'Işning egasi — Aziza', ru: 'Владелец работы — Азиза' },
+  'It carries her name, and she adds the people she needs.': {
+    uz: 'Iş uning nomida turadi va kerakli odamlarni unga Aziza qóşadi.',
+    ru: 'Работа записана на её имя, и она добавляет нужных людей.',
+  },
+  'She asks an assistant for a draft': {
+    uz: 'U yordamçidan qoralama sóraydi',
+    ru: 'Она просит ассистента сделать черновик',
+  },
+  'It can open what Aziza can open. Everything else in the company stays closed to it.': {
+    uz: 'Yordamçi Aziza oça oladigan narsalarnigina oça oladi. Kompaniyadagi qolgan hamma narsa u uçun yopiq.',
+    ru: 'Ассистент может открыть то же, что и Азиза. Всё остальное в компании для него закрыто.',
+  },
+  'A colleague approves the email': {
+    uz: 'Hamkasbi xatni tasdiqlaydi',
+    ru: 'Коллега одобряет письмо',
+  },
+  'They read the exact words and the exact addresses. Nothing is sent until they agree.': {
+    uz: 'U xatning aniq matnini va aniq manzillarini óqiydi. U rozi bólmaguniça heç narsa yuborilmaydi.',
+    ru: 'Коллега видит точный текст и точные адреса. Пока согласия нет, ничего не отправляется.',
+  },
+  'The record stays with the work': {
+    uz: 'Qaydlar iş bilan birga qoladi',
+    ru: 'Записи остаются вместе с работой',
+  },
+  'Anyone who can see the work can look back and find out what was done and who approved it.': {
+    uz: 'Işni kóra oladigan har kim keyin ham nima qilinganini va uni kim tasdiqlaganini bilib oladi.',
+    ru: 'Любой, кто видит эту работу, может вернуться к ней и узнать, что было сделано и кто это одобрил.',
+  },
+  'How assistants work': { uz: 'Yordamçilar qanday işlaydi', ru: 'Как работают ассистенты' },
+  'How approvals work': { uz: 'Tasdiqlar qanday işlaydi', ru: 'Как работают одобрения' },
+  'What a model may see': { uz: 'Model nimani kórişi mumkin', ru: 'Что может видеть модель' },
+  'Leaving should be easy': { uz: 'Ketiş oson bólişi kerak', ru: 'Уйти должно быть просто' },
+  'An owner can ask for an encrypted copy of the organization’s work, files and decisions. Only a key you hold can open it.':
+    {
+      uz: 'Ega taşkilotning işlari, fayllari va qarorlarining şifrlangan nusxasini sóraşi mumkin. Uni faqat sizdagi kalit oça oladi.',
+      ru: 'Владелец может запросить зашифрованную копию работы, файлов и решений организации. Открыть её можно только ключом, который есть у вас.',
+    },
+  'How an export works': { uz: 'Eksport qanday işlaydi', ru: 'Как работает выгрузка' },
+  'Where we draw the line': { uz: 'Bizning çegaramiz', ru: 'Где мы проводим черту' },
+  'What Ensemus will not do': { uz: 'Ensemus nima qilmaydi', ru: 'Чего Ensemus не будет делать' },
+  'Score your people': { uz: 'Odamlaringizga baho qóyiş', ru: 'Оценивать ваших людей' },
+  'Company Pulse points out work that is late or stuck. It does not rate or compare the people doing it.':
+    {
+      uz: '“Kompaniya holati” keçikkan yoki tóxtab qolgan işlarni kórsatadi. U bu işlarni bajarayotgan odamlarni baholamaydi va bir-biri bilan soliştirmaydi.',
+      ru: '«Пульс компании» показывает работу, которая опаздывает или застряла. Людей, которые её делают, он не оценивает и не сравнивает.',
+    },
+  'Hand an assistant the whole company': {
+    uz: 'Yordamçiga butun kompaniyani oçib beriş',
+    ru: 'Открывать ассистенту всю компанию',
+  },
+  'An assistant is limited to what the person it works for can open, and it never reads the comments colleagues leave each other.':
+    {
+      uz: 'Yordamçi faqat u kim uçun işlayotgan bólsa, óşa inson oça oladigan narsalar bilan çeklanadi va hamkasblar bir-biriga qoldirgan izohlarni heç qaçon óqimaydi.',
+      ru: 'Ассистент ограничен тем, что может открыть человек, для которого он работает, и никогда не читает комментарии, которые коллеги оставляют друг другу.',
+    },
+  'Send your work to a model you have not allowed': {
+    uz: 'Işingizni siz ruxsat bermagan modelga yuboriş',
+    ru: 'Отправлять вашу работу модели, которую вы не разрешили',
+  },
+  'Your rules are checked before anything leaves. If they do not allow it, it stays where it is.': {
+    uz: 'Biror narsa taşqariga çiqişidan oldin qoidalaringiz tekşiriladi. Ular ruxsat bermasa, ma’lumot joyida qoladi.',
+    ru: 'Ваши правила проверяются до того, как что-либо уйдёт наружу. Если они этого не разрешают, данные остаются на месте.',
+  },
+  'Written for everyone in the company': {
+    uz: 'Kompaniyadagi hamma uçun yozilgan',
+    ru: 'Написано для всех в компании',
+  },
+  'A person can only approve what they understand. So our menus and guides are in plain English, Uzbek and Russian.':
+    {
+      uz: 'Inson faqat tuşungan narsasini tasdiqlay oladi. Şuning uçun menyu va qóllanmalarimiz sodda ingliz, ózbek va rus tillarida yozilgan.',
+      ru: 'Одобрить можно только то, что понимаешь. Поэтому наши меню и руководства написаны простым языком: на английском, узбекском и русском.',
+    },
+  'We build Ensemus, and we answer for it.': {
+    uz: 'Ensemus’ni biz yaratamiz va u uçun biz javob beramiz.',
+    ru: 'Мы создаём Ensemus и отвечаем за него.',
+  },
   'See what we are building': {
     uz: 'Nima yaratayotganimizni kóring',
     ru: 'Посмотрите, что мы создаём',

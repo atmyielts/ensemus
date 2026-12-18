@@ -3319,6 +3319,11 @@ button.mk-button {
   color: var(--mk-ink);
 }
 .mk-tile-link .mk-arrow {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--mk-copper);
+  background: var(--mk-copper-soft);
   width: 1.9rem;
   height: 1.9rem;
 }
@@ -3762,6 +3767,220 @@ button.mk-button {
 :root:not(.dark) .mk-auth-art .mk-lang summary {
   background: color-mix(in srgb, var(--mk-ink) 5%, transparent);
   border-color: var(--mk-line);
+}
+
+/* About: why we build it, an example told in scenes, what we believe, and where we stop. */
+.mk-why {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2.5rem 4.5rem;
+}
+/* Quieter than the page's title right above it. */
+.mk .mk-why .mk-statement {
+  font-size: clamp(1.85rem, 3.3vw, 2.8rem);
+  line-height: 1.12;
+}
+.mk-why-text {
+  display: grid;
+  gap: 1.1rem;
+}
+.mk-why-text p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--mk-muted);
+}
+.mk-why-text p:last-child {
+  font-weight: 600;
+  color: var(--mk-ink);
+}
+.mk-story {
+  counter-reset: story;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-story > li {
+  counter-increment: story;
+  display: flex;
+  flex-direction: column;
+}
+.mk-story .mk-scene {
+  min-height: 19rem;
+}
+.mk-story .mk-scene .mk-v-stage {
+  padding: 1.5rem 1.1rem;
+}
+.mk-story > li > div:last-child {
+  position: relative;
+  margin-top: 1.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--mk-line);
+}
+/* A bead on the line marks each step, so the four read as one thread. */
+.mk-story > li > div:last-child::before {
+  content: '';
+  position: absolute;
+  top: -0.3rem;
+  left: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, #e9c4a8, #b47552);
+}
+:is(.mk-story, .mk-limits) h3 {
+  line-height: 1.25;
+}
+.mk-story h3::before {
+  content: counter(story) '. ';
+  color: var(--mk-copper);
+}
+.mk-story p {
+  margin: 0.6rem 0 0;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-beliefs {
+  counter-reset: belief;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--mk-line);
+}
+.mk-beliefs > li {
+  counter-increment: belief;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 0.75rem 2rem;
+  padding: clamp(1.8rem, 3.5vw, 2.6rem) 0;
+  border-top: 1px solid var(--mk-line);
+}
+.mk-beliefs > li::before {
+  content: counter(belief, decimal-leading-zero);
+  padding-top: 0.55rem;
+  font-family: var(--mk-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--mk-copper);
+}
+.mk .mk-beliefs h3 {
+  font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.mk-beliefs p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-limits {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 2.5rem 4rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--mk-radius);
+  background:
+    radial-gradient(34rem 20rem at 0% 0%, rgb(201 138 102 / 0.14), transparent 65%),
+    var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  box-shadow: var(--mk-shadow);
+}
+.mk-limits .mk-section-head {
+  margin: 0;
+}
+.mk-limits ul {
+  display: grid;
+  gap: 1.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-limits li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.1rem;
+}
+.mk-limits svg {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  fill: none;
+  stroke: var(--mk-copper);
+  stroke-width: 2;
+  stroke-linecap: round;
+  background: var(--mk-copper-soft);
+}
+.mk-limits h3 {
+  padding-top: 0.2rem;
+}
+.mk-limits li p {
+  margin: 0.45rem 0 0;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-voices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--mk-line);
+}
+.mk-voices li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  padding: clamp(1.1rem, 2.4vw, 1.7rem) 0;
+  border-top: 1px solid var(--mk-line);
+}
+.mk-voices span {
+  font-family: var(--mk-display);
+  font-size: clamp(1.9rem, 5.4vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.mk-voices li:nth-child(2) span {
+  padding-bottom: 0.08em;
+  background: linear-gradient(100deg, #b47552, #d9a184 45%, #94624c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.mk-voices small {
+  font-size: 0.95rem;
+  color: var(--mk-muted);
+}
+@media (max-width: 1080px) {
+  .mk-story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .mk-why,
+  .mk-limits {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .mk-story {
+    grid-template-columns: 1fr;
+  }
+  .mk-beliefs > li {
+    grid-template-columns: 1fr;
+  }
+  .mk-beliefs > li::before {
+    padding: 0;
+  }
 }
 
 /* While the theme switches, nothing fades: see instant-theme.tsx. */
