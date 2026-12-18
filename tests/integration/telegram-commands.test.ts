@@ -1,0 +1,165 @@
+// ADR-052 and 0900: working from Telegram, as the real roles. Generated data only. Written for CI's database
+// run; it has not been run here. The refusals matter most: a chat acts only as its own person, only in the
+// company it was turned on for, and nobody else, at the web tier or in another tenant, reaches the queue.
+import { createHash, randomUUID } from 'node:crypto';
+import { AppError, getWorkUnit, listWorkComments } from '@ensemus/application';
+import { startTelegramLink } from '@ensemus/application/alert-channels';
+import { runTelegramCommands } from '@ensemus/application/telegram-commands';
+import {
+  getTelegramWork,
+  setTelegramCommands,
+  setWorkInTelegram,
+} from '@ensemus/application/telegram-work';
+import {
+  openAppDatabase,
+  telegramCommands,
+  telegramOutbox,
+  telegramRefs,
+  withTenantTx,
+  workUnits,
+  type TenantContext,
+} from '@ensemus/database';
+import {
+  activateTelegramChannel,
+  gatherTelegramReplies,
+  openAlertDatabase,
+  queueTelegramCommand,
+} from '@ensemus/database/alerts';
+import { createServiceContext } from '@ensemus/database/service';
+import { and, desc, eq } from 'drizzle-orm';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { makeTwoTenants } from '../helpers/product';
+import { urls } from '../helpers/stack';
+
+const refusedWith = (code: string, work: Promise<unknown>) =>
+  expect(work).rejects.toSatisfy(
+    (error: unknown) => error instanceof AppError && error.code === code,
+  );
+
+describe('working from Telegram', () => {
+  let web: ReturnType<typeof openAppDatabase>;
+  let worker: ReturnType<typeof openAppDatabase>;
+  let mailer: ReturnType<typeof openAlertDatabase>;
+  let people: Awaited<ReturnType<typeof makeTwoTenants>>;
+  let owner: TenantContext;
+  let member: TenantContext;
+  let stranger: TenantContext;
+  let service: TenantContext;
+  const chatId = String(Date.now()).slice(-12);
+  let channelId = '';
+
+  /** Links a chat for a person the way the bot does: a one-time code, spent from a private chat. */
+  const link = async (person: TenantContext, chat: string) => {
+    const { channel, code } = await startTelegramLink(web.db, person);
+    const sha = createHash('sha256').update(code).digest('hex');
+    expect(await activateTelegramChannel(mailer.db, sha, chat)).toBe(true);
+    return channel.id;
+  };
+
+  beforeAll(async () => {
+    web = openAppDatabase(urls.app());
+    worker = openAppDatabase(urls.worker());
+    mailer = openAlertDatabase(urls.mailer());
+    people = await makeTwoTenants(web.db);
+    owner = people.a.owner.context;
+    member = people.a.member.context;
+    stranger = people.b.owner.context;
+    service = createServiceContext(people.a.organizationId);
+    channelId = await link(owner, chatId);
+  });
+  afterAll(async () => {
+    await mailer?.close();
+    await worker?.close();
+    await web?.close();
+  });
+
+  it('is off until an admin allows it, and only an admin can', async () => {
+    expect((await getTelegramWork(web.db, owner)).workInTelegram).toBe(false);
+    await refusedWith('FORBIDDEN', setTelegramCommands(web.db, owner, { channelId, on: true }));
+    await refusedWith('FORBIDDEN', setWorkInTelegram(web.db, member, true));
+    expect(await queueTelegramCommand(mailer.db, chatId, { kind: 'list' }, 60)).toBe('not_enabled');
+    await setWorkInTelegram(web.db, owner, true);
+    expect((await getTelegramWork(web.db, member)).workInTelegram).toBe(true);
+  });
+
+  it('takes commands only from a chat its own person turned on', async () => {
+    await refusedWith('NOT_FOUND', setTelegramCommands(web.db, member, { channelId, on: true }));
+    await refusedWith('NOT_FOUND', setTelegramCommands(web.db, stranger, { channelId, on: true }));
+    await setTelegramCommands(web.db, owner, { channelId, on: true });
+    expect((await getTelegramWork(web.db, owner)).chats).toEqual([
+      expect.objectContaining({ channelId, commandsOn: true }),
+    ]);
+  });
+
+  it('makes work as its person from /new, and answers in the chat', async () => {
+    const title = `From the chat ${randomUUID().slice(0, 8)}`;
+    expect(await queueTelegramCommand(mailer.db, chatId, { kind: 'new', body: title }, 60)).toBe(
+      'queued',
+    );
+    // Another company's pass never sees this company's queue.
+    expect(
+      await runTelegramCommands(
+        worker.db,
+        createServiceContext(people.b.organizationId),
+        new Date(),
+      ),
+    ).toBe(0);
+    expect(await runTelegramCommands(worker.db, service, new Date())).toBe(1);
+    const [made] = await withTenantTx(web.db, owner, (tx) =>
+      tx.select().from(workUnits).where(eq(workUnits.title, title)),
+    );
+    expect(made?.ownerMembershipId).toBe(owner.membershipId);
+    expect(made?.createdByMembershipId).toBe(owner.membershipId);
+    const replies = await gatherTelegramReplies(mailer.db, 50);
+    expect(replies.some((reply) => reply.chatId === chatId && reply.body.includes('Added'))).toBe(
+      true,
+    );
+  });
+
+  it('lists with codes, and a reply by code comments as its person', async () => {
+    await queueTelegramCommand(mailer.db, chatId, { kind: 'list' }, 60);
+    await runTelegramCommands(worker.db, service, new Date());
+    const [ref] = await withTenantTx(worker.db, service, (tx) =>
+      tx
+        .select()
+        .from(telegramRefs)
+        .where(and(eq(telegramRefs.channelId, channelId), eq(telegramRefs.targetKind, 'work'))),
+    );
+    expect(ref).toBeDefined();
+    await queueTelegramCommand(
+      mailer.db,
+      chatId,
+      { kind: 'reply', refCode: ref!.code, body: 'Done on Monday' },
+      60,
+    );
+    await runTelegramCommands(worker.db, service, new Date());
+    const work = await getWorkUnit(web.db, owner, ref!.targetId);
+    const comments = await listWorkComments(web.db, owner, { workUnitId: work.id });
+    expect(JSON.stringify(comments)).toContain('Done on Monday');
+  });
+
+  it('refuses a code nobody was given', async () => {
+    await queueTelegramCommand(mailer.db, chatId, { kind: 'approve', refCode: 'ZZZZZ' }, 60);
+    await runTelegramCommands(worker.db, service, new Date());
+    const [last] = await withTenantTx(worker.db, service, (tx) =>
+      tx.select().from(telegramCommands).orderBy(desc(telegramCommands.receivedAt)).limit(1),
+    );
+    expect(last).toMatchObject({ status: 'refused', resultCode: 'REF_UNKNOWN' });
+  });
+
+  it('keeps the queue, the codes and the replies from people at the web tier', async () => {
+    for (const person of [owner, stranger]) {
+      const seen = await withTenantTx(web.db, person, async (tx) => [
+        ...(await tx.select().from(telegramCommands)),
+        ...(await tx.select().from(telegramRefs)),
+        ...(await tx.select().from(telegramOutbox)),
+      ]);
+      expect(seen).toEqual([]);
+    }
+  });
+
+  it('stops taking commands when the company stops allowing them', async () => {
+    await setWorkInTelegram(web.db, owner, false);
+    expect(await queueTelegramCommand(mailer.db, chatId, { kind: 'list' }, 60)).toBe('not_enabled');
+  });
+});

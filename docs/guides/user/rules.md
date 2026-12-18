@@ -1,0 +1,46 @@
+---
+title: Rules
+audience: user
+area: work
+tickets: [WORK-01]
+modes: [cloud, byom, sovereign]
+status: written_untested
+sources: [apps/web/src/app/o/[organizationId]/automation/page.tsx, apps/web/src/app/o/[organizationId]/automation/rules/page.tsx, apps/web/src/components/automation/rule-drafter.tsx, apps/web/src/server/automation-rule-actions.ts, apps/web/src/server/rule-hook-ingress.ts, packages/application/src/automation-rules.ts, packages/application/src/automation-rule-pass.ts, packages/domain/src/automation-rules.ts, packages/database/migrations/0901_automation_rules.sql]
+tests: []
+---
+
+# Rules
+
+> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
+
+A rule acts on work by itself. Owners and admins make rules. A rule acts as the person who saved it, with what they may do at the time.
+
+## Make a rule
+
+1. On **Work**, follow **Automation** at the bottom of the page, then **Open rules**.
+2. In **New rule**, say what should happen, such as "If overdue 2 days, reassign to Aziz and alert".
+3. Press **Draft the rule**, check the draft, and press **Save rule**.
+
+Other sentences the rules page reads:
+
+- When due in 3 days, alert the owner
+- When status changes to blocked, alert me
+- When an email arrives, create work and notify me
+- When a webhook arrives, create work
+
+Names must match one member exactly, or by first name when only one person has it.
+
+## What rules can do
+
+- Give the work to someone, alert someone, add a comment, or move the due date later.
+- Email and webhook rules make one piece of work, and can alert.
+- A rule acts once for each time something happens. Moving a due date arms an overdue rule again.
+- Rules look at public and internal work only.
+
+## A rule's web address
+
+A webhook rule shows its address once, when you save it. Keep it secret. Send it a POST with a JSON body. A `title` and a `from` fill the new work's title.
+
+## Pause or remove a rule
+
+On the rules page, press **Pause** or **Remove**. A rule whose person leaves is paused, and says so.

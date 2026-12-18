@@ -155,6 +155,8 @@ export async function tenantRemindersWorkflow(input: TenantInput): Promise<void>
 export { connectorSyncWorkflow } from './connector-sync-workflow';
 export { oauthExchangeWorkflow } from './oauth-exchange-workflow';
 export { suiteUpkeepWorkflow } from './suite-upkeep-workflow';
+// ADR-052 on. Its own file, its own history.
+export { tenantAutomationWorkflow } from './automation-workflow';
 export { externalActionWorkflow } from './external-action-workflow';
 // M11C (ADR-035 D3).
 export async function federationGrantAcceptedWorkflow(

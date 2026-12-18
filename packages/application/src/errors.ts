@@ -27,6 +27,17 @@ export type ErrorCode =
   | 'APPROVAL_HASH_MISMATCH'
   | 'APPROVAL_SELF_APPROVAL'
   | 'APPROVAL_STALE'
+  | 'DECIDE_IN_APP'
+  | 'TELEGRAM_CHAT_IN_USE'
+  | 'TOO_MANY_RULES'
+  | 'TOO_MANY_INBOXES'
+  | 'ALREADY_INSTALLED'
+  | 'TOO_MANY_EXAMPLES'
+  | 'TOO_MANY_KEYS'
+  | 'ALREADY_REQUESTED'
+  | 'SECOND_PERSON_REQUIRED'
+  | 'AUDIT_RANGE_TOO_BIG'
+  | 'TOO_MANY_WEBHOOKS'
   | 'REVIEW_ALREADY_OPEN'
   | 'INVITATION_INVALID'
   | 'LAST_OWNER'
@@ -215,6 +226,20 @@ const MESSAGES: Record<ErrorCode, string> = {
   APPROVAL_HASH_MISMATCH: 'The action changed after you reviewed it. Review it again.',
   APPROVAL_SELF_APPROVAL: 'You cannot approve your own request.',
   APPROVAL_STALE: 'This work changed after the review was requested. Ask for a new review.',
+  DECIDE_IN_APP: 'This step has to be decided in Ensemus itself.',
+  TELEGRAM_CHAT_IN_USE:
+    'This chat already takes commands for another company. Turn that off there first.',
+  TOO_MANY_RULES: 'Your company already has as many rules as it can. Remove one it no longer uses.',
+  ALREADY_INSTALLED: 'This is already installed. Remove it first to install it again.',
+  TOO_MANY_EXAMPLES: 'This assistant already has as many examples as it can. Remove one first.',
+  TOO_MANY_KEYS: 'Your company already has as many API keys as it can. Revoke one first.',
+  ALREADY_REQUESTED: 'This has already been asked for, and is waiting.',
+  AUDIT_RANGE_TOO_BIG: 'That range holds too many entries for one file. Choose fewer days.',
+  SECOND_PERSON_REQUIRED:
+    'Your company asks a second person to agree to this step first. Ask someone to co-sign it.',
+  TOO_MANY_WEBHOOKS: 'Your company already has as many webhooks as it can. Remove one first.',
+  TOO_MANY_INBOXES:
+    'Your company already has as many shared inboxes as it can. Remove one it no longer uses.',
   REVIEW_ALREADY_OPEN: 'A review of this work is already open. It has to be decided first.',
   INVITATION_INVALID: 'This invitation is not valid. Ask for a new one.',
   LAST_OWNER: 'An organization must keep at least one owner.',
@@ -453,6 +478,17 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   APPROVAL_HASH_MISMATCH: 409,
   APPROVAL_SELF_APPROVAL: 403,
   APPROVAL_STALE: 409,
+  DECIDE_IN_APP: 403,
+  TELEGRAM_CHAT_IN_USE: 409,
+  TOO_MANY_RULES: 409,
+  TOO_MANY_INBOXES: 409,
+  ALREADY_INSTALLED: 409,
+  TOO_MANY_EXAMPLES: 409,
+  TOO_MANY_KEYS: 409,
+  ALREADY_REQUESTED: 409,
+  SECOND_PERSON_REQUIRED: 409,
+  AUDIT_RANGE_TOO_BIG: 422,
+  TOO_MANY_WEBHOOKS: 409,
   REVIEW_ALREADY_OPEN: 409,
   INVITATION_INVALID: 400,
   LAST_OWNER: 409,

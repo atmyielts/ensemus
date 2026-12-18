@@ -1583,6 +1583,97 @@
       "when": 1794806351000,
       "tag": "0867_prepaid_credit_holds",
       "breakpoints": true
+    },
+    {
+      "idx": 226,
+      "version": "7",
+      "when": 1794892751000,
+      "tag": "0900_telegram_commands",
+      "breakpoints": true
+    },
+    {
+      "idx": 227,
+      "version": "7",
+      "when": 1794979151000,
+      "tag": "0901_automation_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 228,
+      "version": "7",
+      "when": 1795065551000,
+      "tag": "0902_shared_inboxes",
+      "breakpoints": true
+    },
+    {
+      "idx": 229,
+      "version": "7",
+      "when": 1795151951000,
+      "tag": "0903_assistant_installs",
+      "breakpoints": true
+    },
+    {
+      "idx": 230,
+      "version": "7",
+      "when": 1795238351000,
+      "tag": "0904_assistant_examples",
+      "breakpoints": true
+    },
+    {
+      "idx": 231,
+      "version": "7",
+      "when": 1795324751000,
+      "tag": "0905_api_keys_and_webhooks",
+      "breakpoints": true
+    },
+    {
+      "idx": 232,
+      "version": "7",
+      "when": 1795411151000,
+      "tag": "0906_memory_forget_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 233,
+      "version": "7",
+      "when": 1795497551000,
+      "tag": "0907_assistant_handoffs",
+      "breakpoints": true
+    },
+    {
+      "idx": 234,
+      "version": "7",
+      "when": 1795583951000,
+      "tag": "0908_approval_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 235,
+      "version": "7",
+      "when": 1795670351000,
+      "tag": "0909_digest_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 236,
+      "version": "7",
+      "when": 1795756751000,
+      "tag": "0910_run_retries",
+      "breakpoints": true
+    },
+    {
+      "idx": 237,
+      "version": "7",
+      "when": 1795843151000,
+      "tag": "0911_client_portal",
+      "breakpoints": true
+    },
+    {
+      "idx": 238,
+      "version": "7",
+      "when": 1795929551000,
+      "tag": "0912_invoice_payment_drafts",
+      "breakpoints": true
     }
   ]
 }

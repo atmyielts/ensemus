@@ -43,12 +43,12 @@ const MARKETPLACE_HISTORY_PORTABILITY_VERSION = 'ensemus.marketplace-history/14'
 /**
  * How many tables a manifest may name, read before anything else in an archive. They are size bounds only:
  * each archive's inventory must also match its own profile's list entry for entry (matchesPortabilityInventory).
- * Raised with room as tables are added (288 and 256 before 0862-0865); a unit test fails once any profile
- * outgrows them, so this is seen before an export refuses.
+ * Raised with room as tables are added (288 and 256 before 0862-0865, 320 and 288 before 0900-0912); a unit
+ * test fails once any profile outgrows them, so this is seen before an export refuses.
  */
-export const MANIFEST_INVENTORY_MAX = 320;
+export const MANIFEST_INVENTORY_MAX = 352;
 /** The same, for the profiles that do not carry meeting history. */
-export const PROFILE_INVENTORY_MAX = 288;
+export const PROFILE_INVENTORY_MAX = 320;
 const carriesSandboxHistory = (version: unknown) =>
   version === SANDBOX_HISTORY_PORTABILITY_VERSION ||
   version === MARKETPLACE_HISTORY_PORTABILITY_VERSION;

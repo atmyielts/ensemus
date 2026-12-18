@@ -171,6 +171,7 @@ import {
   federationWithdrawalWorkflowIdFor,
   reminderScheduleIdFor,
   suiteUpkeepScheduleIdFor,
+  automationScheduleIdFor,
   suiteUpkeepWorkflowIdFor,
   tenantInputSchema,
   marketplaceInstallInputSchema,
@@ -209,6 +210,8 @@ const KNOWLEDGE_SWEEP_INTERVAL_SECONDS = 15 * 60;
  * attempt does not wait for this, and a directory goes stale over a day, so this is well inside both.
  */
 const SUITE_UPKEEP_INTERVAL_SECONDS = 15 * 60;
+/** Telegram commands, rules and digests (ADR-052 on): a person waiting on a chat reply waits this long at most. */
+const AUTOMATION_INTERVAL_SECONDS = 60;
 /** One Temporal call may never hold up the signals behind it for longer than this. */
 const CALL_DEADLINE_MS = 10_000;
 /** How often to try checking the reminder schedules again if Temporal was down at startup. */
@@ -270,6 +273,11 @@ async function main() {
         workflowType: 'suiteUpkeepWorkflow',
         everySeconds: SUITE_UPKEEP_INTERVAL_SECONDS,
       },
+      {
+        scheduleId: automationScheduleIdFor(organizationId),
+        workflowType: 'tenantAutomationWorkflow',
+        everySeconds: AUTOMATION_INTERVAL_SECONDS,
+      },
     ]) {
       await ensureTenantSchedule(client.schedule, { ...target, organizationId }, reconcile);
     }
@@ -281,6 +289,7 @@ async function main() {
       reminderScheduleIdFor(organizationId),
       knowledgeSweepScheduleIdFor(organizationId),
       suiteUpkeepScheduleIdFor(organizationId),
+      automationScheduleIdFor(organizationId),
       billingScheduleIdFor(organizationId),
       retentionScheduleIdFor(organizationId),
     ]) {

@@ -24,6 +24,8 @@ import { S3ObjectStore } from '@ensemus/storage';
 import { withRawKnowledgeObjects } from '@ensemus/application/knowledge/raw-objects';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { createActivities, type WorkflowProbe } from '@ensemus/workflows/activities';
+import { configureWebhookSender } from '@ensemus/application/outgoing-webhook-pass';
+import { createWebhookSender, outgoingWebhooksOn } from './webhook-sender';
 import { createBillingActivities } from '@ensemus/workflows/billing-activities';
 import { AesGcmPayloadCodec } from '@ensemus/workflows/codec';
 import { createClientOnboardingActivities } from '@ensemus/workflows/client-onboarding-activities';
@@ -137,6 +139,8 @@ async function main() {
     ceilings: skills.ceilings,
     reviewKeys: skills.reviewKeys,
   };
+  // Outgoing webhooks reach other systems only when the operator says so (ADR-057 D4).
+  if (outgoingWebhooksOn()) configureWebhookSender(createWebhookSender());
   const worker = await Worker.create({
     connection,
     namespace: process.env.TEMPORAL_NAMESPACE ?? 'default',
