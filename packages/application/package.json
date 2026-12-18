@@ -10,6 +10,7 @@
     "./ai-chat": "./src/ai/chat.ts",
     "./starters": "./src/starters.ts",
     "./described-process": "./src/product/described-process.ts",
+    "./ai-track-record": "./src/ai/track-record.ts",
     "./ai-value-report": "./src/ai/value-report.ts",
     "./ai-knowledge-ports": "./src/ai/knowledge-ports.ts",
     "./ai-knowledge-call-store": "./src/ai/knowledge-call-store.ts",

@@ -156,6 +156,11 @@
       "sha256": "404364f2cfb6b6db0c005377c166bb115300c6d8bc6c39b2ae7ba765088d2025"
     },
     {
+      "path": "00-foundation/adr/ADR-049-assistant-track-record.md",
+      "size_bytes": 1584,
+      "sha256": "4a5e4f3e200bcb3308c45b71d3cc1b34331163a659e75ec8f632d64ce3e9a802"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1187,8 +1192,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 4968,
-      "sha256": "224dfe746f538f105aa4f0ebeb683de29858e07de8e84dcc582202071887063c"
+      "size_bytes": 5010,
+      "sha256": "ff5014993ed594526f9ea067c89795886e3efa680f3f328433639c0e7de951d7"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1374,6 +1379,11 @@
       "path": "guides/user/assistant-chat.md",
       "size_bytes": 2212,
       "sha256": "c440ed12f09ad84ee35a64aa87e1910d8a5e55d5c8aac452bde0f76d2ccf98b9"
+    },
+    {
+      "path": "guides/user/assistant-track-record.md",
+      "size_bytes": 1783,
+      "sha256": "b93fd33778a8381476cd0e1b00f7c24bf7ae6171ca515aeb462d2b28d9757cba"
     },
     {
       "path": "guides/user/assistant-value-report.md",

@@ -21010,6 +21010,215 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "assistant-track-record",
+    "title": "An assistant's track record",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If you publish assistants, you can see how far each one has earned your trust, from what its runs actually did."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open it"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Assistants"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "What assistants did"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Select an assistant's name."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it shows"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "For each published version, over the last 90 days, on work you can see:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "how many runs it had, and how they ended"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "how many of its requests people turned down, and how many runs a person stopped"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "what it cost, as recorded"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "a stage, with the reasons for it"
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A new version starts its own record, because it can behave differently from the one before."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "The stages"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "New"
+            },
+            {
+              "t": "text",
+              "v": ": fewer than 10 runs have ended. There is not enough to go on yet."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Building a record"
+            },
+            {
+              "t": "text",
+              "v": ": it is mostly doing well, but not yet long or well enough to be steady."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Steady"
+            },
+            {
+              "t": "text",
+              "v": ": at least 25 runs have ended, at least 80% finished with an answer that passed its checks, and nobody said no."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Needs attention"
+            },
+            {
+              "t": "text",
+              "v": ": someone turned down one of its requests or stopped one of its runs. Look at those runs first."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it does not do"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The stage is advice. It never changes what the assistant may do: anything it sends outside Ensemus still needs someone's approval, whatever its record. Giving it more work or more people is your decision."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "workflow-from-words",
     "title": "Describe a workflow in your own words",
     "section": "agents",

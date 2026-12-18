@@ -133,7 +133,11 @@ export default async function AssistantValuePage({
                     <TableBody>
                       {rows.map((row) => (
                         <TableRow key={row.definitionId}>
-                          <TableCell>{row.assistantName}</TableCell>
+                          <TableCell>
+                            <Link href={`${base}/assistants/value/${row.definitionId}`}>
+                              {row.assistantName}
+                            </Link>
+                          </TableCell>
                           <TableCell>{row.runs}</TableCell>
                           <TableCell>{row.finished}</TableCell>
                           <TableCell>{row.unconfirmed}</TableCell>
@@ -153,7 +157,8 @@ export default async function AssistantValuePage({
                   “Not confirmed” means the run ended with an answer its checks could not confirm.
                   “Ended otherwise” covers failures, running out of budget or time, and refusals by
                   a rule. “Work since completed” counts runs whose piece of work a person has since
-                  marked complete; it does not mean the assistant did all of it.
+                  marked complete; it does not mean the assistant did all of it. Open an assistant
+                  to see its track record over the last 90 days.
                 </p>
               </section>
             </Card>
