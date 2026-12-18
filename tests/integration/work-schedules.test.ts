@@ -9,7 +9,10 @@ import {
   getWorkUnit,
   listMyNotifications,
   listWorkSchedules,
+  setProjectArchived,
 } from '@ensemus/application';
+import { setTenantStandingInTx } from '@ensemus/application/saas/standing';
+import { createStandingAgentHaltPort } from '@ensemus/application/saas/standing-agent-port';
 import { fireDueWorkSchedules } from '@ensemus/application/work-schedule-due';
 import {
   openAppDatabase,
@@ -25,6 +28,7 @@ import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { inFixtureTenant } from '../helpers/fixture-tenant';
 import { makeTwoTenants } from '../helpers/product';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 import { urls } from '../helpers/stack';
 
 const RULE: Recurrence = {
@@ -144,7 +148,11 @@ describe('repeating work', () => {
   it('pauses, and tells its person, when the project has been put away', async () => {
     const project = await createProject(web.db, owner, { name: `Generated ${randomUUID()}` });
     const schedule = await save(member, { projectId: project!.id });
-    await asSuperuser('update work.projects set archived_at = now() where id = $1', [project!.id]);
+    await setProjectArchived(web.db, owner, {
+      projectId: project!.id,
+      expectedVersion: 1,
+      archived: true,
+    });
     await fireDueWorkSchedules(worker.db, service, new Date(schedule.nextDueAt.getTime() + MINUTE));
 
     const after = await getWorkSchedule(web.db, member, schedule.id);
@@ -157,11 +165,27 @@ describe('repeating work', () => {
   it('waits while the company is suspended, and carries on afterwards', async () => {
     const schedule = await save(member);
     const now = new Date(schedule.nextDueAt.getTime() + MINUTE);
-    const setStanding = (value: string) =>
-      asSuperuser('update org.organizations set lifecycle = $2 where id = $1', [
-        people.a.organizationId,
-        value,
-      ]);
+    // Through the real standing service, as an operator would, so the change is recorded.
+    const setStanding = async (to: 'active' | 'suspended') => {
+      const database = openTieredAppDatabase();
+      const operator = createServiceContext(people.a.organizationId);
+      try {
+        await withTenantTx(database.db, operator, (tx) =>
+          setTenantStandingInTx(
+            tx,
+            operator,
+            {
+              to,
+              reasonCode: 'GENERATED_SCHEDULE_TEST',
+              actor: { type: 'operator', ref: 'work-schedules-test' },
+            },
+            createStandingAgentHaltPort(),
+          ),
+        );
+      } finally {
+        await database.close();
+      }
+    };
     await setStanding('suspended');
     try {
       await fireDueWorkSchedules(worker.db, service, now);

@@ -24,6 +24,8 @@ Everything Ensemus tells a person lands in their inbox, and the mail worker can 
 
 **D7. A channel that the far end refuses is revoked.** Telegram 403 (the person blocked the bot) and push 404/410 (the subscription is gone) revoke the channel with a code the person sees. Other failures retry three times, then give up on that alert.
 
+**D8. Erasing a company erases its alert channels and their log.** Every other `platform` table is retained through erasure (0501), but these hold a person's chat and device and name their membership. So 0862 marks just these two erasable, the way 0516 widened the same rule. The eraser then reaches them before the memberships, the erasure count knows them, and no new row is born while a company is being erased. The Telegram cursor has no tenant and is not touched.
+
 ## Not proven
 
 Written and unit tested where it is pure: the topic sentences, the decision, the push encryption against RFC 8291's own example, and the VAPID signature. The database rules, the sender against real Telegram and push services, and a phone receiving an alert have not been run. No SMS: it needs a paid local provider and an operator account.

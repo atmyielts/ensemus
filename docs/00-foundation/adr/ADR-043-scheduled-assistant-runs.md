@@ -20,6 +20,8 @@ Repeating work (ADR-040) makes a piece of work as its person on each date. Peopl
 
 **D5. Workflows do not repeat yet.** Starting a workflow needs an owner or admin with a live studio session (0412 `studio.author_allowed`), on purpose: a workflow can hold external actions. Letting the worker start one would loosen that gate, which needs its own decision. Proposed for the reviewer: an owner or admin saves the schedule in a studio session, the spec version is pinned, and each start rechecks their role, membership and the organization's SSO rule, with no session.
 
+**D6. The worker may read back only the work it just made (0863).** The usual rule on who reads work has no case for a worker acting for a person outside a workflow or onboarding, so the start could not find the work it had just made. 0863 adds one case to `work_material_read`: the platform worker, as the delegated person, may read a work row the person made in this same transaction, that no occurrence records yet, and that the person could read anyway, while the transaction names (`app.work_schedule_id`) an active schedule of theirs that starts an assistant. The check uses the row's own columns, so it never queries the table from inside the table's own policy. The selector picks a schedule and grants nothing alone. Flagged for human security review.
+
 ## Not proven
 
 The integration tests are written for CI's database run and have not run here. No scheduled run has been seen on a running system.

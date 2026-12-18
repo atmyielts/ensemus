@@ -371,6 +371,11 @@ export async function startScheduledAgentRunInTx(
     )
     .for('update');
   if (!schedule?.agentVersionId) throw new AppError('NOT_FOUND');
+  // Names this schedule to the database, which then lets the worker read back only work this person made in
+  // this transaction and no occurrence has recorded (0863). It grants nothing alone.
+  await tx.execute(
+    sql`select set_config('app.work_schedule_id',${canonicalId(scheduleId.data)},true)`,
+  );
   // Work this pass made, by this person, and not yet recorded against any moment.
   const workUnitId = canonicalId(workId.data);
   const [made] = await tx
@@ -386,6 +391,7 @@ export async function startScheduledAgentRunInTx(
     .limit(1);
   if (!made || recorded) throw new AppError('NOT_FOUND');
   const run = await startRunInTx(tx, context, workUnitId, schedule.agentVersionId);
+  await tx.execute(sql`select set_config('app.work_schedule_id','',true)`);
   return { agentRunId: run.id };
 }
 

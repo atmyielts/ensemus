@@ -119,7 +119,8 @@ describe('repeating work that starts an assistant', () => {
   });
 
   it('refuses at save time an assistant that is not published here, or a person who may not run one', async () => {
-    await expect(save(a.owner, other.versionId)).rejects.toMatchObject({ code: 'INVALID_STATE' });
+    // Another company's version is a reference to nothing here.
+    await expect(save(a.owner, other.versionId)).rejects.toMatchObject({ code: 'INVALID_INPUT' });
     const unpublished = await seedAgentVersion(app.db, a.owner, testAgentSpec());
     await expect(save(a.owner, unpublished.versionId)).rejects.toMatchObject({
       code: 'INVALID_STATE',

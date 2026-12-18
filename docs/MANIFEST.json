@@ -127,13 +127,13 @@
     },
     {
       "path": "00-foundation/adr/ADR-043-scheduled-assistant-runs.md",
-      "size_bytes": 2666,
-      "sha256": "2892f8dac8c40130ddfea3ecf72fd74831980c0bc37dba8e48666612348fb1a1"
+      "size_bytes": 3428,
+      "sha256": "ec7a23f64c1011924ef63d25131ef2f6d97549669ad6330abbe23357d93e61cf"
     },
     {
       "path": "00-foundation/adr/ADR-044-telegram-and-phone-alerts.md",
-      "size_bytes": 4489,
-      "sha256": "d49aac886d3bb96318a0531f27a87c3a203c4f5c86ea249fba3b8545472d33e1"
+      "size_bytes": 4959,
+      "sha256": "d878c6efa5ff15cc91c98cc63fa1820baf05ddbe63d2b926073e9d69cdc5c2c8"
     },
     {
       "path": "01-product/01-product-requirements.md",

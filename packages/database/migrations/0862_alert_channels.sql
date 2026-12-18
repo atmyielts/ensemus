@@ -252,7 +252,25 @@ CREATE TRIGGER alert_deliveries_00_guard BEFORE INSERT OR UPDATE ON platform.ale
   FOR EACH ROW EXECUTE FUNCTION platform.guard_alert_delivery();
 --> statement-breakpoint
 
--- === Tenant content: the eraser, the counts-only erasure projection and restore admission, as 0860 did.
+-- === Tenant content. Every other platform table is retained through erasure (0501). These two hold a
+-- person's chat and device, and name their membership, so the eraser must reach them, and reach them before
+-- the membership goes. They become erasable the way 0516 widened the same rule, and nothing else changes.
+DO $$ DECLARE definition text;header text:='CREATE OR REPLACE FUNCTION lifecycle.retained_table(';BEGIN
+ definition:=pg_get_functiondef('lifecycle.retained_table(text,text)'::regprocedure);
+ IF strpos(definition,header)<>1 OR strpos(definition,'alert_')<>0 THEN
+   RAISE EXCEPTION 'ALERT_RETAINED_DEFINITION_CHANGED' USING ERRCODE='EN850';END IF;
+ EXECUTE replace(definition,header,'CREATE OR REPLACE FUNCTION lifecycle.retained_table_before_alerts(');
+END $$;
+--> statement-breakpoint
+REVOKE ALL ON FUNCTION lifecycle.retained_table_before_alerts(text,text) FROM PUBLIC;
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION lifecycle.retained_table(p_schema text,p_table text) RETURNS boolean LANGUAGE sql IMMUTABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
+ SELECT CASE WHEN p_schema='platform' AND p_table IN('alert_channels','alert_deliveries') THEN false
+  ELSE lifecycle.retained_table_before_alerts(p_schema,p_table) END
+$$;
+--> statement-breakpoint
+
+-- The eraser, the counts-only erasure projection and restore admission, as 0860 did.
 DO $migration$
 DECLARE
   definition text;
@@ -279,7 +297,8 @@ BEGIN
   PERFORM identity.extend_auth_restore_admission();
 
   FOREACH added IN ARRAY ARRAY['platform.alert_channels','platform.alert_deliveries'] LOOP
-    IF NOT has_table_privilege('ensemus_eraser', added, 'DELETE')
+    IF lifecycle.retained_table('platform', split_part(added, '.', 2))
+      OR NOT has_table_privilege('ensemus_eraser', added, 'DELETE')
       OR has_table_privilege('public', added, 'SELECT,INSERT,UPDATE,DELETE')
       OR has_table_privilege('ensemus_app', added, 'DELETE')
       OR NOT EXISTS (SELECT 1 FROM pg_class WHERE oid = added::regclass

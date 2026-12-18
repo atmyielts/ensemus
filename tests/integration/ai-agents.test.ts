@@ -369,9 +369,10 @@ describe('publishing an agent, as the real roles', () => {
     });
 
     it('a skill named by anything but a version ID', async () => {
+      // The report is for a valid spec: one for this spec cannot even be written.
       const spec = { ...freshSpec(), skills: ['a-skill'] };
       await refused(
-        () => publish(a.owner, spec, reportFor(spec, DEFAULT_AGENT_POLICY_VERSION)),
+        () => publish(a.owner, spec, reportFor(freshSpec(), DEFAULT_AGENT_POLICY_VERSION)),
         'AGENT_SPEC_INVALID',
       );
     });
