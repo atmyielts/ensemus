@@ -6,6 +6,7 @@ import { RefreshOnNews } from '@/components/live-workspace';
 import { ActionLink, Empty, ErrorNotice, PageHead } from '@/components/ui';
 import { webProductPorts } from '@/server/product-ports';
 import { requireTenant } from '@/server/tenant';
+import { can } from '@ensemus/domain/policy';
 
 export const metadata = { title: 'Assistants | Ensemus' };
 
@@ -89,6 +90,11 @@ export default async function AssistantsPage({
             </p>
           )}
         </>
+      )}
+      {can(context.role, 'agent.publish') && (
+        <p className="gap-above">
+          <Link href={`${base}/assistants/value`}>What assistants did this month</Link>
+        </p>
       )}
     </>
   );

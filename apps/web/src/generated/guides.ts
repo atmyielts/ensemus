@@ -20629,6 +20629,223 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "assistant-value-report",
+    "title": "What assistants did",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A monthly page for people who publish assistants: what each assistant did, what it cost and how often people turned it down."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where it is"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open "
+          },
+          {
+            "t": "strong",
+            "v": "Assistants"
+          },
+          {
+            "t": "text",
+            "v": ". At the bottom, choose "
+          },
+          {
+            "t": "strong",
+            "v": "What assistants did this month"
+          },
+          {
+            "t": "text",
+            "v": ". Owners and admins see the link. Use "
+          },
+          {
+            "t": "strong",
+            "v": "Month before"
+          },
+          {
+            "t": "text",
+            "v": " and "
+          },
+          {
+            "t": "strong",
+            "v": "Month after"
+          },
+          {
+            "t": "text",
+            "v": " to move between months."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it counts"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Runs an assistant started in that month (in UTC), on work you can see. A helper run that an assistant started for itself counts as part of its parent run."
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Finished"
+            },
+            {
+              "t": "text",
+              "v": ": ended with an answer that passed its checks."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Not confirmed"
+            },
+            {
+              "t": "text",
+              "v": ": ended with an answer its checks could not confirm."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Stopped by a person"
+            },
+            {
+              "t": "text",
+              "v": ": someone pressed stop."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Ended otherwise"
+            },
+            {
+              "t": "text",
+              "v": ": failed, ran out of budget or time, or a rule refused it."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Still going"
+            },
+            {
+              "t": "text",
+              "v": ": not ended yet."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Approvals asked"
+            },
+            {
+              "t": "text",
+              "v": " and "
+            },
+            {
+              "t": "strong",
+              "v": "Turned down"
+            },
+            {
+              "t": "text",
+              "v": ": requests that needed someone's approval, and how many were refused."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Work since completed"
+            },
+            {
+              "t": "text",
+              "v": ": runs whose piece of work a person has since marked complete. It does not mean the assistant did all of that work."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Recorded cost"
+            },
+            {
+              "t": "text",
+              "v": ": what the run recorded. It can be an estimate, not a bill."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it does not do"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "It reports facts from the records and nothing else. It scores no person or assistant, and it does not guess why a run ended as it did. Runs on work you cannot see are not counted, so two people can see different numbers."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "workflows-and-packs",
     "title": "Bundled workflows and packs",
     "section": "agents",

@@ -1177,8 +1177,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 4850,
-      "sha256": "eb3c8d2860bc71a92bb0cc0971e23df512fa5fbeec6db19f4686a7e2c05262ad"
+      "size_bytes": 4892,
+      "sha256": "3e764da3ddb53ff3a896da7ca14ce4f12fdc866d99d6271d69b862439ffb0d60"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1364,6 +1364,11 @@
       "path": "guides/user/assistant-chat.md",
       "size_bytes": 2212,
       "sha256": "c440ed12f09ad84ee35a64aa87e1910d8a5e55d5c8aac452bde0f76d2ccf98b9"
+    },
+    {
+      "path": "guides/user/assistant-value-report.md",
+      "size_bytes": 1837,
+      "sha256": "74e8928d33baa1b710dfd6cd35682aeafb7d95f1a8c74d63cbae23917f98041e"
     },
     {
       "path": "guides/user/assistants.md",
