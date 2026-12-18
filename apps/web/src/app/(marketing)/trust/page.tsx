@@ -32,7 +32,7 @@ const PRINCIPLES = [
   {
     icon: EyeOff,
     title: 'Your content stays private',
-    body: 'No support role or tool at Ensemus can open your organization’s work, files or connections.',
+    body: 'Ensemus support has no role or tool that can open your organization’s work, files or connections.',
   },
   {
     icon: Server,

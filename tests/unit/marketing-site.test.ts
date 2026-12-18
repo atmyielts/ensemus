@@ -317,3 +317,23 @@ describe('the website in three languages', () => {
       expect(languageReturnPath(unsafe)).toBe('/');
   });
 });
+
+describe('the website fonts', () => {
+  // A browser groups a family's faces by weight range and uses one group, so a second range hides letters.
+  it('gives every face of a family the same weight range', () => {
+    const css = readFileSync(
+        fileURLToPath(
+          new URL('../../apps/web/src/components/marketing/marketing.css', import.meta.url),
+        ),
+        'utf8',
+      ),
+      weights = new Map<string, Set<string>>();
+    for (const [, face = ''] of css.matchAll(/@font-face\s*\{([^}]*)\}/g)) {
+      const family = /font-family:\s*'([^']+)'/.exec(face)?.[1] ?? '',
+        weight = /font-weight:\s*([^;]+);/.exec(face)?.[1] ?? '';
+      weights.set(family, (weights.get(family) ?? new Set()).add(weight));
+    }
+    expect(weights.size).toBeGreaterThan(0);
+    for (const [family, ranges] of weights) expect([family, ranges.size]).toEqual([family, 1]);
+  });
+});

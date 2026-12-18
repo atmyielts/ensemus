@@ -586,10 +586,11 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     uz: 'Kontentingiz maxfiy qoladi',
     ru: 'Ваш контент остаётся закрытым',
   },
-  'No support role or tool at Ensemus can open your organization’s work, files or connections.': {
-    uz: 'Ensemus’dagi heç bir qóllab-quvvatlaş roli yoki vositasi taşkilotingizning işlari, fayllari yoki ulanişlarini oça olmaydi.',
-    ru: 'Ни одна роль или инструмент поддержки Ensemus не может открыть работу, файлы или подключения вашей организации.',
-  },
+  'Ensemus support has no role or tool that can open your organization’s work, files or connections.':
+    {
+      uz: 'Ensemus’dagi heç bir qóllab-quvvatlaş roli yoki vositasi taşkilotingizning işlari, fayllari yoki ulanişlarini oça olmaydi.',
+      ru: 'Ни одна роль или инструмент поддержки Ensemus не может открыть работу, файлы или подключения вашей организации.',
+    },
   'Run it yourself': { uz: 'Ózingiz işga tuşiring', ru: 'Запускайте сами' },
   'Ensemus Sovereign runs on infrastructure you control, independently of Ensemus.': {
     uz: 'Ensemus Sovereign ózingiz boşqaradigan infratuzilmada, Ensemus’dan mustaqil ravişda işlaydi.',
@@ -670,10 +671,10 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     uz: 'Taşkilotingiz Ensemus’dan foydalanadi',
     ru: 'Ваша организация пользуется Ensemus',
   },
-  'For access, roles and invitations, ask an owner or admin of your organization. For anything else, write to the contact named in your agreement.':
+  'For access, roles and invitations, ask an owner or admin of your organization. For anything else, open a ticket under Account and support in Ensemus, or write to the contact named in your agreement.':
     {
-      uz: 'Kiriş, rollar va takliflar bóyiça taşkilotingiz egasi yoki administratoriga murojaat qiling. Boşqa masalalar bóyiça şartnomangizda kórsatilgan aloqa şaxsiga yozing.',
-      ru: 'По вопросам доступа, ролей и приглашений обращайтесь к владельцу или администратору вашей организации. По остальным вопросам пишите контакту, указанному в вашем договоре.',
+      uz: 'Kiriş, rollar va takliflar bóyiça taşkilotingiz egasi yoki administratoriga murojaat qiling. Boşqa masalalar bóyiça Ensemus’dagi hisob va yordam bólimida murojaat oçing yoki şartnomangizda kórsatilgan aloqa şaxsiga yozing.',
+      ru: 'По вопросам доступа, ролей и приглашений обращайтесь к владельцу или администратору вашей организации. По остальным вопросам создайте обращение в Ensemus, в разделе аккаунта и поддержки, или напишите контакту, указанному в вашем договоре.',
     },
   'You want to try it': { uz: 'Sinab kórmoqçisiz', ru: 'Хотите попробовать' },
   'Explore Ensemus on an example company before you add your own.': {

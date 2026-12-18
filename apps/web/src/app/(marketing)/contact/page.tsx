@@ -27,7 +27,7 @@ export default async function ContactPage() {
               <h3>{t('Your organization uses Ensemus')}</h3>
               <p>
                 {t(
-                  'For access, roles and invitations, ask an owner or admin of your organization. For anything else, write to the contact named in your agreement.',
+                  'For access, roles and invitations, ask an owner or admin of your organization. For anything else, open a ticket under Account and support in Ensemus, or write to the contact named in your agreement.',
                 )}
               </p>
             </div>

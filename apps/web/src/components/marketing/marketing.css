@@ -35,11 +35,12 @@
   src: url('./fonts/ibm-plex-sans-cyrillic-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
+/* The same weight range as the Latin face above: with two ranges, a browser uses only one of the faces. */
 @font-face {
   font-family: 'Mk Display Ext';
   font-style: normal;
   font-display: swap;
-  font-weight: 100 700;
+  font-weight: 300 700;
   src: url('./fonts/ibm-plex-sans-cyrillic-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
