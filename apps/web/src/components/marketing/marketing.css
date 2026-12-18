@@ -1,0 +1,140 @@
+/* Marketing pages only. Every rule is scoped under .mk, and every value comes from the product's own
+   tokens in globals.css, so these pages share the product's colours, type and spacing in light and dark
+   without changing any product page. */
+.mk {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.mk-container {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  box-sizing: border-box;
+}
+.mk-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.mk-header .mk-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 3.5rem;
+  flex-wrap: wrap;
+}
+.mk-logo {
+  display: inline-flex;
+  color: var(--fg);
+}
+.mk-logo .brand-wordmark {
+  height: 1.375rem;
+  width: auto;
+}
+.mk-nav {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  flex: 1;
+}
+.mk-nav a,
+.mk-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.mk-nav a:hover,
+.mk-footer a:hover {
+  color: var(--fg);
+}
+.mk-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.mk-main {
+  flex: 1;
+  padding: var(--space-12) 0;
+}
+.mk-hero {
+  max-width: 44rem;
+}
+.mk-eyebrow {
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 560;
+  margin: 0 0 var(--space-3);
+}
+.mk-hero h1,
+.mk-page-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.mk-lead {
+  font-size: 1.0625rem;
+  color: var(--muted);
+  margin: var(--space-4) 0 var(--space-6);
+  max-width: 44rem;
+}
+.mk-cta {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mk-section {
+  margin-top: var(--space-12);
+}
+.mk-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.mk-grid .card p:last-child,
+.mk-grid .card ul:last-child {
+  margin-bottom: 0;
+}
+.mk-steps {
+  padding-left: var(--space-5);
+  margin: 0;
+}
+.mk-steps li + li {
+  margin-top: var(--space-2);
+}
+.mk-price {
+  font-size: 1.0625rem;
+  font-weight: 620;
+  margin: var(--space-3) 0;
+}
+.mk-draft {
+  border-left: 3px solid var(--warn);
+}
+.mk-prose {
+  max-width: 44rem;
+}
+.mk-prose h2 {
+  margin-top: var(--space-8);
+}
+.mk-footer {
+  border-top: 1px solid var(--line);
+  padding: var(--space-8) 0;
+  font-size: var(--text-small);
+}
+.mk-footer .mk-container {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+.mk-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mk-footer li + li {
+  margin-top: var(--space-2);
+}
+.mk-footer h2 {
+  font-size: var(--text-small);
+  margin-bottom: var(--space-2);
+}

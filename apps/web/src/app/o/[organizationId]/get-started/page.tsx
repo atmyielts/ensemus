@@ -151,6 +151,7 @@ export default async function CompanySetupPage({
       <Link className="button" href={`${base}/work`}>
         Go to your work
       </Link>
+      <Link href={`${base}/first-day`}>Open your first-day checklist</Link>
     </OneActionAtATime>
   );
 }

@@ -10,6 +10,9 @@ import { createOrganizationAction, signOutAction } from '@/server/actions';
 import { requireActor } from '@/server/actor';
 import { organizationsWithAccess } from '@/server/organizations';
 import { getRuntime } from '@/server/runtime';
+import { Landing } from '@/components/marketing/landing';
+import { MarketingShell } from '@/components/marketing/shell';
+import { hasInteractiveSession } from '@/server/optional-actor';
 
 export const metadata = { title: 'Your organizations | Ensemus' };
 
@@ -79,6 +82,14 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  // Visitors who are not signed in get the public landing page; everyone else keeps the picker.
+  if (!(await hasInteractiveSession())) {
+    return (
+      <MarketingShell>
+        <Landing />
+      </MarketingShell>
+    );
+  }
   const actor = await requireActor();
   const organizations = await organizationsWithAccess(actor.userId);
   const [only] = organizations;
