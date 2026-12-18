@@ -1,6 +1,6 @@
 // For the outbox dispatcher only (lint blocks this elsewhere). Its role crosses tenants, and sees
 // event metadata and outbox state, never payloads or actors (ADR-024 D4).
-import { and, asc, eq, gt, inArray, lte, notInArray, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, inArray, lte, notInArray, sql } from 'drizzle-orm';
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core';
 import { openDatabase, type EnsemusDrizzle } from './connection';
 import { domainEvents, outboxEvents } from './schema';
@@ -147,7 +147,12 @@ async function claimDueEvents(db: EnsemusDrizzle, limit: number, leaseUntil: Dat
           due.map((d) => d.eventId),
         ),
       )
-      .orderBy(asc(domainEvents.occurredAt));
+      // Stopping work also closes its open approval, and both events carry the one transaction's time. The
+      // stop goes first: told of the approval first, the run would end by itself, and never be cancelled.
+      .orderBy(
+        asc(domainEvents.occurredAt),
+        desc(sql`${domainEvents.eventType} = 'work.stop_requested'`),
+      );
     return { due, metadata };
   });
 }
