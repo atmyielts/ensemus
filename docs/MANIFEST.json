@@ -162,8 +162,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-050-languages.md",
-      "size_bytes": 2158,
-      "sha256": "dd39c33a736ca6c18cc43f70d61564257267903d0e63a8a46bb3880dbdae488d"
+      "size_bytes": 2738,
+      "sha256": "848a1372d83aa26436c92c02869467f2f3cf94485f8240e1e4135efe0fda4241"
     },
     {
       "path": "00-foundation/adr/ADR-051-prepaid-credit-admission.md",
@@ -202,8 +202,8 @@
     },
     {
       "path": "01-product/07-interface-system.md",
-      "size_bytes": 7248,
-      "sha256": "4a4ffe702591bd547e7267e1440b9c1a2ebb08eea96fbca61b684f1f159a86f2"
+      "size_bytes": 7353,
+      "sha256": "ef25e3224d35c3b94e5efe0d4ff4ae2c9a0a12df3e714f1395317cefcc7aac65"
     },
     {
       "path": "02-architecture/01-system-architecture.md",
@@ -1457,8 +1457,8 @@
     },
     {
       "path": "guides/ru/language.md",
-      "size_bytes": 990,
-      "sha256": "9ef754327a5e18559e01676af59dd0054336514f6ff3888dbfdc618f3d763c2c"
+      "size_bytes": 989,
+      "sha256": "0ca8236a86d5d44734c86b2d5d2c82c11e1b8e4d809308435b76dec3aa4cd3c4"
     },
     {
       "path": "guides/ru/live-status.md",
@@ -1727,8 +1727,8 @@
     },
     {
       "path": "guides/user/language.md",
-      "size_bytes": 831,
-      "sha256": "e98629a3c825da9fd8ef957a41031b37d8acda1809b193b40fddc0ab60fe3e72"
+      "size_bytes": 830,
+      "sha256": "9a20733f5e32eaa123a6c926e0ffd21344986d09119bae05055137c3581c5e72"
     },
     {
       "path": "guides/user/legal-hold.md",
@@ -2012,8 +2012,8 @@
     },
     {
       "path": "guides/uz/language.md",
-      "size_bytes": 677,
-      "sha256": "68dc77be37b962be85d0d7fe96b6be7b20580a2fd4ff8d19ac48e1367ace14f6"
+      "size_bytes": 676,
+      "sha256": "4336a359b3722a57fa693f9c42a8f6f26b6f2c9f5ebffe6e0d699a288909c255"
     },
     {
       "path": "guides/uz/live-status.md",

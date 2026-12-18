@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { workspaceNavigation, type NavGroup } from '../../apps/web/src/components/navigation-model';
 import {
+  LANGUAGE_NAMES,
   LANGUAGES,
   parseLanguage,
   say,
@@ -48,6 +49,15 @@ describe('languages (ADR-050)', () => {
 
   it('keeps both languages covering the same phrases', () => {
     expect([...translatedPhrases('uz')].sort()).toEqual([...translatedPhrases('ru')].sort());
+  });
+
+  // ó, ǵ, ş and ç, the same spelling as the Uzbek guides (ADR-050 D4).
+  it('writes Uzbek in the 2021 alphabet', () => {
+    const words = [
+      LANGUAGE_NAMES.uz,
+      ...translatedPhrases('uz').map((phrase) => say('uz', phrase)),
+    ];
+    expect(words.filter((word) => /[og][ʻʼ‘’`']|sh|ch/i.test(word))).toEqual([]);
   });
 
   it('leaves English as it is', () => {

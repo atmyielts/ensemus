@@ -70201,7 +70201,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "You can see the menus in English, Oʻzbekcha or Русский."
+            "v": "You can see the menus in English, Ózbekça or Русский."
           }
         ]
       },
@@ -70293,7 +70293,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Menyularni English (ingliz), Oʻzbekcha (ózbek) yoki Русский (rus) tilida kórişingiz mumkin."
+                "v": "Menyularni English (ingliz), Ózbekça (ózbek) yoki Русский (rus) tilida kórişingiz mumkin."
               }
             ]
           },
@@ -70377,7 +70377,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Меню доступно на трёх языках: English, Oʻzbekcha и Русский."
+                "v": "Меню доступно на трёх языках: English, Ózbekça и Русский."
               }
             ]
           },
