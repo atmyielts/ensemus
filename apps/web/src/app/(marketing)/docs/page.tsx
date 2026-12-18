@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { Building2, Compass, ListChecks, Plug, Search, Sparkles, type LucideIcon } from 'lucide-react';
 import { Arrow, PageHero } from '@/components/marketing/shell';
-import { pagesFor, sectionsFor } from '@/lib/guides';
+import { pagesFor, sectionTitleFor, sectionsFor, titleFor } from '@/lib/guides';
 import { DOCS_SECTION_COPY, docsHrefOf, featuredGuides } from '@/lib/marketing/docs';
 import { siteGuideCount } from '@/lib/marketing/i18n';
 import { showcaseOf } from '@/lib/marketing/showcase';
@@ -48,7 +48,7 @@ export default async function DocsPage() {
           <nav className="mk-chips" aria-label={t('Sections')}>
             {sections.map(({ section }) => (
               <a key={section.id} href={`#docs-${section.id}`}>
-                {t(section.title)}
+                {sectionTitleFor(section, language)}
               </a>
             ))}
           </nav>
@@ -66,7 +66,7 @@ export default async function DocsPage() {
                 return (
                   <Link className="mk-featured-card" href={docsHrefOf(page.slug)} key={page.slug} style={style}>
                     <span className="mk-featured-step">{String(index + 1).padStart(2, '0')}</span>
-                    <strong>{t(page.title, 'guide')}</strong>
+                    <strong>{titleFor(page, language)}</strong>
                     <span>{t(line)}</span>
                     <Arrow />
                   </Link>
@@ -88,7 +88,7 @@ export default async function DocsPage() {
                   <span className="mk-icon" aria-hidden="true">
                     <Icon />
                   </span>
-                  <h3 id={`docs-${section.id}-title`}>{t(section.title)}</h3>
+                  <h3 id={`docs-${section.id}-title`}>{sectionTitleFor(section, language)}</h3>
                   {DOCS_SECTION_COPY[section.id]?.blurb && (
                     <p>{t(DOCS_SECTION_COPY[section.id]?.blurb ?? '')}</p>
                   )}
@@ -97,7 +97,7 @@ export default async function DocsPage() {
                 <ul className="mk-docs-links">
                   {pages.map((page) => (
                     <li key={page.slug}>
-                      <Link href={docsHrefOf(page.slug)}>{t(page.title, 'guide')}</Link>
+                      <Link href={docsHrefOf(page.slug)}>{titleFor(page, language)}</Link>
                     </li>
                   ))}
                 </ul>

@@ -39,11 +39,19 @@ export function textOf(parts: readonly GuideInline[]) {
   return parts.map((part) => part.v).join('');
 }
 
-/** A guide's blocks for the website: everything but the note that says how far the guide has been tested. */
-export function readerBlocks(blocks: readonly GuideBlock[]): readonly GuideBlock[] {
-  return blocks.filter(
-    (block) => !(block.b === 'quote' && STATUS_NOTE.test(textOf(block.inline).trim())),
-  );
+/**
+ * A guide's blocks for the website: everything but the note that says how far the guide has been tested. The
+ * note is recognized in the English, which a translation matches block for block, so it is left out in every
+ * language.
+ */
+export function readerBlocks(
+  blocks: readonly GuideBlock[],
+  english: readonly GuideBlock[] = blocks,
+): readonly GuideBlock[] {
+  return blocks.filter((_, index) => {
+    const source = english[index];
+    return !(source?.b === 'quote' && STATUS_NOTE.test(textOf(source.inline).trim()));
+  });
 }
 
 /** Where a guide's link goes on the website: another guide opens in this reader, a heading stays put. */

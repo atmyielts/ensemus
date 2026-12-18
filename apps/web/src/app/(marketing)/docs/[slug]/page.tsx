@@ -2,7 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DocBlocks } from '@/components/marketing/doc-blocks';
-import { blocksFor, pageFor, sectionsFor } from '@/lib/guides';
+import {
+  blocksFor,
+  languageOf,
+  pageFor,
+  sectionTitleFor,
+  sectionsFor,
+  titleFor,
+} from '@/lib/guides';
 import { docsHrefOf, neighboursOf, outlineOf, readerBlocks } from '@/lib/marketing/docs';
 import { siteLanguage } from '@/server/marketing';
 import { getRuntime } from '@/server/runtime';
@@ -18,17 +25,17 @@ async function requested({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { page } = await requested(props);
-  const { t } = await siteLanguage();
-  return { title: page ? `${t(page.title, 'guide')} | Ensemus Docs` : `${t('Not found')} | Ensemus` };
+  const { language, t } = await siteLanguage();
+  return { title: page ? `${titleFor(page, language)} | Ensemus Docs` : `${t('Not found')} | Ensemus` };
 }
 
 export default async function DocPage(props: Props) {
   const { mode, page } = await requested(props);
   if (!page) notFound();
-  const { t } = await siteLanguage();
+  const { language, t } = await siteLanguage();
   const sections = sectionsFor(mode);
   const section = sections.find((entry) => entry.section.id === page.section)?.section;
-  const blocks = readerBlocks(blocksFor(page, mode));
+  const blocks = readerBlocks(blocksFor(page, mode, language), page.blocks);
   const outline = outlineOf(blocks);
   const { previous, next } = neighboursOf(
     sections.flatMap((entry) => entry.pages),
@@ -44,11 +51,11 @@ export default async function DocPage(props: Props) {
               {section && (
                 <>
                   <span aria-hidden="true">/</span>
-                  <Link href={`/docs#docs-${section.id}`}>{t(section.title)}</Link>
+                  <Link href={`/docs#docs-${section.id}`}>{sectionTitleFor(section, language)}</Link>
                 </>
               )}
             </nav>
-            <h1>{t(page.title, 'guide')}</h1>
+            <h1>{titleFor(page, language)}</h1>
           </div>
         </div>
       </section>
@@ -56,7 +63,7 @@ export default async function DocPage(props: Props) {
         <nav className="mk-doc-nav" aria-label={t('All guides')}>
           {sections.map(({ section: group, pages }) => (
             <div key={group.id}>
-              <span>{t(group.title)}</span>
+              <span>{sectionTitleFor(group, language)}</span>
               <ul>
                 {pages.map((one) => (
                   <li key={one.slug}>
@@ -64,7 +71,7 @@ export default async function DocPage(props: Props) {
                       href={docsHrefOf(one.slug)}
                       aria-current={one.slug === page.slug ? 'page' : undefined}
                     >
-                      {t(one.title, 'guide')}
+                      {titleFor(one, language)}
                     </Link>
                   </li>
                 ))}
@@ -72,14 +79,14 @@ export default async function DocPage(props: Props) {
             </div>
           ))}
         </nav>
-        <article className="mk-doc-article">
+        <article className="mk-doc-article" lang={languageOf(page, language)}>
           <DocBlocks blocks={blocks} />
           {(previous || next) && (
             <nav className="mk-doc-pager" aria-label={t('More guides')}>
               {previous ? (
                 <Link href={docsHrefOf(previous.slug)}>
                   <span>{t('Previous')}</span>
-                  {t(previous.title, 'guide')}
+                  {titleFor(previous, language)}
                 </Link>
               ) : (
                 <span />
@@ -87,7 +94,7 @@ export default async function DocPage(props: Props) {
               {next && (
                 <Link href={docsHrefOf(next.slug)} className="mk-doc-next">
                   <span>{t('Next')}</span>
-                  {t(next.title, 'guide')}
+                  {titleFor(next, language)}
                 </Link>
               )}
             </nav>

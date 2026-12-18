@@ -2,7 +2,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { GUIDE_PAGES, GUIDE_SECTIONS } from '../../apps/web/src/generated/guides';
+import { GUIDE_PAGES } from '../../apps/web/src/generated/guides';
+import { blocksFor, languageOf } from '../../apps/web/src/lib/guides';
 import {
   docsHrefOf,
   featuredGuides,
@@ -275,11 +276,22 @@ describe('the website in three languages', () => {
     expect(SITE_LANGUAGE_NAMES.uz).toBe('Ózbekça');
   });
 
-  it('names every guide and every docs section in both languages', () => {
+  it('shows every guide in both languages, without the note on how far it was tested', () => {
+    const notes = (page: (typeof GUIDE_PAGES)[number]) =>
+      page.blocks.length - readerBlocks(page.blocks).length;
+    expect(GUIDE_PAGES.some((page) => notes(page) > 0)).toBe(true);
     for (const page of GUIDE_PAGES)
-      expect(SITE_PHRASES[`guide:${page.title}`], page.title).toBeDefined();
-    for (const section of GUIDE_SECTIONS)
-      expect(SITE_PHRASES[section.title], section.title).toBeDefined();
+      for (const language of ['uz', 'ru'] as const) {
+        expect(languageOf(page, language), page.slug).toBe(language);
+        const all = blocksFor(page, 'cloud', language);
+        const shown = readerBlocks(all, page.blocks);
+        expect(all.length - shown.length, page.slug).toBe(notes(page));
+        // "On this page" keeps the English addresses, so a link works in every language.
+        expect(
+          outlineOf(shown).map((heading) => heading.id),
+          page.slug,
+        ).toEqual(outlineOf(readerBlocks(page.blocks)).map((heading) => heading.id));
+      }
   });
 
   it('falls back to English, and tells apart one English word used twice', () => {

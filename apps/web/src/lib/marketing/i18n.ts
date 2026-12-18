@@ -959,14 +959,6 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
   Sections: { uz: 'Bólimlar', ru: 'Разделы' },
   'Start here': { uz: 'Şu yerdan boşlang', ru: 'Начните здесь' },
   'Browse by topic': { uz: 'Mavzular bóyiça', ru: 'По темам' },
-  'Getting started': { uz: 'Boşlaş', ru: 'Начало работы' },
-  'Work and approvals': { uz: 'Işlar va tasdiqlar', ru: 'Работа и одобрения' },
-  'Connections and external actions': {
-    uz: 'Ulanişlar va taşqi amallar',
-    ru: 'Подключения и внешние действия',
-  },
-  'Search and knowledge': { uz: 'Qidiruv va bilimlar', ru: 'Поиск и знания' },
-  'Models and agents': { uz: 'Modellar va agentlar', ru: 'Модели и агенты' },
   'Your organization': { uz: 'Taşkilotingiz', ru: 'Ваша организация' },
   'Set up your organization, invite people and find your way around.': {
     uz: 'Taşkilotingizni sozlang, odamlarni taklif qiling va tizimni ózlaştiring.',
@@ -1004,115 +996,6 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     uz: 'Hamma narsani kóz oldingizda tutib, nima davom etişini hal qiling.',
     ru: 'Решайте, что идёт дальше, видя всё перед собой.',
   },
-  // The guides' titles, for the docs. Their text is in English for now.
-  'guide:Getting started': { uz: 'Boşlaş', ru: 'Начало работы' },
-  'guide:Your Home page': { uz: 'Boş sahifangiz', ru: 'Ваша главная страница' },
-  'guide:Inviting people': { uz: 'Odamlarni taklif qiliş', ru: 'Приглашение людей' },
-  'guide:People and teams': { uz: 'Odamlar va jamoalar', ru: 'Люди и команды' },
-  'guide:Work Units': { uz: 'Iş birliklari', ru: 'Рабочие единицы' },
-  'guide:Repeating work': { uz: 'Takrorlanuvçi işlar', ru: 'Повторяющаяся работа' },
-  'guide:Saved filters and changing several at once': {
-    uz: 'Saqlangan filtrlar va bir neçtasini birdaniga ózgartiriş',
-    ru: 'Сохранённые фильтры и массовые изменения',
-  },
-  'guide:Example companies': { uz: 'Namunaviy kompaniyalar', ru: 'Демонстрационные компании' },
-  'guide:Dependencies between work': {
-    uz: 'Işlar órtasidagi boǵliqliklar',
-    ru: 'Зависимости между работами',
-  },
-  'guide:Evidence and completing work': {
-    uz: 'Dalillar va işni yakunlaş',
-    ru: 'Доказательства и завершение работы',
-  },
-  'guide:Approvals': { uz: 'Tasdiqlar', ru: 'Одобрения' },
-  'guide:Notifications and reminders': {
-    uz: 'Bildirişnomalar va eslatmalar',
-    ru: 'Уведомления и напоминания',
-  },
-  'guide:Telegram and phone alerts': {
-    uz: 'Telegram va telefon ogohlantirişlari',
-    ru: 'Оповещения в Telegram и на телефон',
-  },
-  'guide:Clients and projects': { uz: 'Mijozlar va loyihalar', ru: 'Клиенты и проекты' },
-  'guide:What happens to deleted content': {
-    uz: 'Óçirilgan kontent bilan nima bóladi',
-    ru: 'Что происходит с удалённым содержимым',
-  },
-  'guide:Live status and reconnecting': {
-    uz: 'Jonli holat va qayta ulaniş',
-    ru: 'Статус в реальном времени и переподключение',
-  },
-  'guide:The public API': { uz: 'Oçiq API', ru: 'Публичный API' },
-  'guide:Meetings and private notes': {
-    uz: 'Uçraşuvlar va şaxsiy qaydlar',
-    ru: 'Встречи и личные заметки',
-  },
-  'guide:Connecting other systems': {
-    uz: 'Boşqa tizimlarni ulaş',
-    ru: 'Подключение других систем',
-  },
-  'guide:Source records and reviewed changes': {
-    uz: 'Manba yozuvlari va kórib çiqilgan ózgarişlar',
-    ru: 'Исходные записи и проверенные изменения',
-  },
-  'guide:Sending email from Ensemus': {
-    uz: 'Ensemus’dan elektron xat yuboriş',
-    ru: 'Отправка почты из Ensemus',
-  },
-  'guide:Sent, failed and unknown': {
-    uz: 'Yuborilgan, yuborilmagan va noma’lum',
-    ru: 'Отправлено, не отправлено и неизвестно',
-  },
-  'guide:Webhooks': { uz: 'Webhooklar', ru: 'Вебхуки' },
-  'guide:Google Workspace': { uz: 'Google Workspace', ru: 'Google Workspace' },
-  'guide:Microsoft 365': { uz: 'Microsoft 365', ru: 'Microsoft 365' },
-  'guide:External tools through MCP': {
-    uz: 'MCP orqali taşqi vositalar',
-    ru: 'Внешние инструменты через MCP',
-  },
-  'guide:Searching your company': { uz: 'Kompaniyangiz bóylab qidiruv', ru: 'Поиск по компании' },
-  'guide:Usage and budgets': { uz: 'Foydalaniş va byudjetlar', ru: 'Использование и бюджеты' },
-  'guide:Data classes and what leaves': {
-    uz: 'Ma’lumot sinflari va nima taşqariga çiqadi',
-    ru: 'Классы данных и что покидает систему',
-  },
-  'guide:Agents and runs': { uz: 'Agentlar va işga tuşirişlar', ru: 'Агенты и запуски' },
-  'guide:What agents may do, and approvals': {
-    uz: 'Agentlar nima qila oladi va tasdiqlar',
-    ru: 'Что могут агенты, и одобрения',
-  },
-  'guide:Checking and accepting agent output': {
-    uz: 'Agent natijasini tekşiriş va qabul qiliş',
-    ru: 'Проверка и приём результатов агента',
-  },
-  'guide:Agent Studio': { uz: 'Agent studiyasi', ru: 'Студия агентов' },
-  'guide:Assistants': { uz: 'Yordamçilar', ru: 'Ассистенты' },
-  'guide:Ask an assistant': { uz: 'Yordamçidan sórang', ru: 'Спросите ассистента' },
-  'guide:What assistants did': { uz: 'Yordamçilar nima qildi', ru: 'Что сделали ассистенты' },
-  "guide:An assistant's track record": {
-    uz: 'Yordamçining iş tarixi',
-    ru: 'Послужной список ассистента',
-  },
-  'guide:Describe a workflow in your own words': {
-    uz: 'Iş jarayonini óz sózlaringiz bilan tasvirlang',
-    ru: 'Опишите процесс своими словами',
-  },
-  'guide:Bundled workflows and packs': {
-    uz: 'Tayyor iş jarayonlari va tóplamlar',
-    ru: 'Готовые процессы и пакеты',
-  },
-  'guide:Signing in': { uz: 'Tizimga kiriş', ru: 'Вход' },
-  'guide:Your license and maintenance': {
-    uz: 'Litsenziyangiz va texnik xizmat',
-    ru: 'Ваша лицензия и обслуживание',
-  },
-  'guide:Choose your language': { uz: 'Tilingizni tanlang', ru: 'Выберите язык' },
-  'guide:Getting support': { uz: 'Yordam oliş', ru: 'Получение поддержки' },
-  'guide:Reporting a vulnerability': {
-    uz: 'Zaiflik haqida xabar beriş',
-    ru: 'Сообщить об уязвимости',
-  },
-  'guide:Accessibility': { uz: 'Qulaylik', ru: 'Доступность' },
   Breadcrumb: { uz: 'Navigatsiya zanjiri', ru: 'Навигационная цепочка' },
   'All guides': { uz: 'Barça qóllanmalar', ru: 'Все руководства' },
   'More guides': { uz: 'Boşqa qóllanmalar', ru: 'Другие руководства' },
