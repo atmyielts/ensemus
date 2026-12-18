@@ -43,6 +43,7 @@
     "./sovereign-events": "./src/sovereign-events.ts",
     "./workspace-suites": "./src/workspace-suites.ts",
     "./mail": "./src/mail.ts",
+    "./alerts": "./src/alerts.ts",
     "./mail-templates": "./src/mail-templates.ts",
     "./notification-copy": "./src/notification-copy.ts",
     "./business-connector": "./src/business-connector.ts",

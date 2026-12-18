@@ -86,7 +86,8 @@
     "./packs": "./src/product/packs.ts",
     "./saas/*": "./src/saas/*.ts",
     "./sandbox-worker-control": "./src/sandbox-worker-control.ts",
-    "./platform-mail": "./src/platform-mail.ts"
+    "./platform-mail": "./src/platform-mail.ts",
+    "./alert-channels": "./src/alert-channels.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

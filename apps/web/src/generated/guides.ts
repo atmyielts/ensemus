@@ -8252,6 +8252,275 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "alerts",
+    "title": "Telegram and phone alerts",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Get a short alert on Telegram or your phone when something needs you. Open "
+          },
+          {
+            "t": "strong",
+            "v": "Email notifications"
+          },
+          {
+            "t": "text",
+            "v": " and press "
+          },
+          {
+            "t": "strong",
+            "v": "Telegram and phone alerts"
+          },
+          {
+            "t": "text",
+            "v": " at the bottom. The button is there only when your company's Ensemus has alerts set up."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What an alert says"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "One sentence about what kind of thing is waiting, such as \"Something is waiting for your decision in Ensemus.\", and a link to your inbox. It never says what the work is, who it is from, or which company it is in. Open the link to see it."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Connect Telegram"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Connect Telegram"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Open Telegram"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "Start"
+            },
+            {
+              "t": "text",
+              "v": " in the chat with the bot."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The bot answers \"Connected\". Your alerts page now lists the chat."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The link works once, for 15 minutes. If it runs out, press "
+          },
+          {
+            "t": "strong",
+            "v": "Connect Telegram"
+          },
+          {
+            "t": "text",
+            "v": " again."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Turn on alerts on a phone or computer"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Get alerts on this device"
+          },
+          {
+            "t": "text",
+            "v": " and allow notifications when your browser asks. Do this on each device you want alerts on."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On an iPhone, first add Ensemus to your Home Screen from the Share menu, then open it from there."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What you get alerts about"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Alerts come only for topics you get by email "
+          },
+          {
+            "t": "strong",
+            "v": "As it happens"
+          },
+          {
+            "t": "text",
+            "v": ". For each chat or device, tick the topics you want, then press "
+          },
+          {
+            "t": "strong",
+            "v": "Save topics"
+          },
+          {
+            "t": "text",
+            "v": ". Approvals and reviews, and answers and mentions, are ticked to start with."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A few alerts about your company's access to Ensemus always come. You get at most 30 alerts an hour on each chat or device; anything past that waits in your inbox. Anything you open within half a minute is not alerted."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Stop alerts"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": " under the chat or device. Nothing more is sent there."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If you block the bot in Telegram, or your device stops accepting alerts, Ensemus stops by itself, and your alerts page says why."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You get alerts only in the company where you set them up. Set them up in each company you belong to."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "clients-and-projects",
     "title": "Clients and projects",
     "section": "work",

@@ -53,7 +53,7 @@ export default async function NotificationSettingsPage({
   const query = await searchParams;
   const { actor, context, database } = await requireTenant(organizationId);
   const preferences = await orNotFound(getMyNotificationPreferences(database, context));
-  const { mailEnabled } = getRuntime().config;
+  const { mailEnabled, alerts } = getRuntime().config;
   return (
     <>
       <PageHead
@@ -123,6 +123,13 @@ export default async function NotificationSettingsPage({
           <SubmitButton working="Saving">Save email settings</SubmitButton>
         </div>
       </form>
+      {(alerts.telegramBot || alerts.pushPublicKey) && (
+        <p className="gap-above-small">
+          <ActionLink variant="secondary" href={`/o/${organizationId}/notifications/alerts`}>
+            Telegram and phone alerts
+          </ActionLink>
+        </p>
+      )}
     </>
   );
 }

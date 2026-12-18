@@ -131,6 +131,11 @@
       "sha256": "2892f8dac8c40130ddfea3ecf72fd74831980c0bc37dba8e48666612348fb1a1"
     },
     {
+      "path": "00-foundation/adr/ADR-044-telegram-and-phone-alerts.md",
+      "size_bytes": 4489,
+      "sha256": "d49aac886d3bb96318a0531f27a87c3a203c4f5c86ea249fba3b8545472d33e1"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1162,8 +1167,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 4740,
-      "sha256": "ebc0e8181ec93f3caa412928dc1f78a398a47aa1ed3a82a6ef52929282fca2be"
+      "size_bytes": 4766,
+      "sha256": "afd486136fb46527ba3b3d9f3ed9d2075e296c10a3f89283ebe0c24ebcaae429"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1334,6 +1339,11 @@
       "path": "guides/user/agents-and-runs.md",
       "size_bytes": 6758,
       "sha256": "685546d71a2bd4e29d984a996b3a9cbd571ee6cd7555cdbea1c66b9b5f374d87"
+    },
+    {
+      "path": "guides/user/alerts.md",
+      "size_bytes": 2624,
+      "sha256": "b576b57d53a01cb5b8905ca4f884373df9729eaf3a22762f60cf2c08f623c74a"
     },
     {
       "path": "guides/user/approvals.md",

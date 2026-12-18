@@ -395,6 +395,10 @@ export const PORTABILITY_INVENTORY = [
   // 0860. A copy that began making work in another system would surprise people, so none leaves.
   inventory('work.work_schedules', 'work', 'operational_excluded'),
   inventory('work.work_schedule_occurrences', 'work', 'operational_excluded'),
+  // 0862. Where a person's alerts go is theirs and this deployment's, and a copy must never send to it.
+  inventory('platform.alert_channels', 'people', 'credentials_excluded'),
+  inventory('platform.alert_deliveries', 'people', 'operational_excluded'),
+  inventory('platform.alert_telegram_cursor', 'people', 'operational_excluded'),
 ] as const;
 
 /**
@@ -406,6 +410,9 @@ export const INVENTORY_LATER_TABLES: ReadonlySet<string> = new Set([
   'experience.home_visits',
   'work.work_schedules',
   'work.work_schedule_occurrences',
+  'platform.alert_channels',
+  'platform.alert_deliveries',
+  'platform.alert_telegram_cursor',
 ]);
 
 // Federation trust, copies and transfer receipts belong to their source deployment. The original

@@ -40,6 +40,19 @@ const webSchema = z.object({
   // Off unless the mail worker is running (the `mail` profile). Off means nobody is promised an email:
   // password reset by email is not offered, and an invitation is a link to copy (0571).
   ENSEMUS_MAIL_ENABLED: z.enum(['true', 'false']).default('false'),
+  // Alerts (ADR-044). Each is offered only when its public half is named, and the alert worker holds the
+  // secret half. Neither is a secret: the bot's username and the VAPID public key are shown to people.
+  // Compose passes an unset one as empty, which means off.
+  ENSEMUS_TELEGRAM_BOT_USERNAME: z
+    .string()
+    .regex(/^[A-Za-z][A-Za-z0-9_]{3,30}[Bb][Oo][Tt]$/)
+    .or(z.literal(''))
+    .optional(),
+  ENSEMUS_WEB_PUSH_PUBLIC_KEY: z
+    .string()
+    .regex(/^B[A-Za-z0-9_-]{86}$/)
+    .or(z.literal(''))
+    .optional(),
 });
 
 const uuidValue = z.uuid();
@@ -109,6 +122,10 @@ export function loadWebConfig(env: NodeJS.ProcessEnv = process.env) {
     allowSignup: parsed.data.ENSEMUS_ALLOW_SIGNUP === 'true',
     connectorsEnabled: parsed.data.ENSEMUS_CONNECTORS_ENABLED === 'true',
     mailEnabled: parsed.data.ENSEMUS_MAIL_ENABLED === 'true',
+    alerts: {
+      telegramBot: parsed.data.ENSEMUS_TELEGRAM_BOT_USERNAME || null,
+      pushPublicKey: parsed.data.ENSEMUS_WEB_PUSH_PUBLIC_KEY || null,
+    },
   };
 }
 

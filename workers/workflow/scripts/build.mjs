@@ -28,6 +28,8 @@ await build({
     'src/egress-gateway.ts',
     // Platform email (0571): queues only in the web tier, sent from here alone.
     'src/mail-worker.ts',
+    // Telegram and phone alerts (0862, ADR-044): channels are saved in the web tier, sent from here alone.
+    'src/alert-worker.ts',
     'src/agent-main.ts',
     'src/halt-global.ts',
     'src/knowledge-worker.ts',
