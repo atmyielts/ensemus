@@ -142,8 +142,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-046-chat-with-an-assistant.md",
-      "size_bytes": 2727,
-      "sha256": "40c0938f5c2092995ddc78659225f4c85c518c91f4fd0212ee6342294aaf9f18"
+      "size_bytes": 3414,
+      "sha256": "f90e425e7fdef71c9e1768a7a18ed51c8b9acf11ec41bf5f187057decccab1ac"
     },
     {
       "path": "01-product/01-product-requirements.md",

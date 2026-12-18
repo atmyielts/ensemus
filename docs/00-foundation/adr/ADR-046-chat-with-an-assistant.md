@@ -25,3 +25,7 @@ A person can start an assistant on a piece of work, but cannot tell it anything:
 ## Not proven
 
 Written and unit tested where it is pure: the prompt section and the message rules. The database rules, a run reading its messages and a full chat against a real model have not been run here.
+
+## Consequence for exports
+
+The tables added from 0862 to 0865 took three export profiles (skill metadata, publisher, meeting settings) past the manifest's 256-table bound for profiles without meeting history, so an export of an organization with a publisher or meeting settings was refused at the end. The bounds are size limits read before anything else in an archive; each archive's inventory must still match its own profile's list entry for entry. They are now named constants, 288 and 320 (from 256 and 288), as the bound was raised once before. A unit test parses every profile's own inventory against them, so the next table that outgrows them fails there and not in an export.
