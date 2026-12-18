@@ -30,6 +30,8 @@ Buning uçun işni ózgartira olişingiz kerak. Faylni iş oçiq paytda va **Sto
 
 Faylga kiriş tósilgaç, sizdan boşqa heç narsa talab qilinmaydi, kiriş esa birinçi navbatda tósiladi. Agar óşa paytda fayllar ombori işlamayotgan bólsa, Ensemus davriy tekşiruvlarida qayta urinaveradi. Bu orada heç kim faylni yuklab ola olmaydi.
 
+Amaldagi [huquqiy saqlaş talabi](legal-hold.md) ham buni keçiktiradi. Taşkilotingizda birorta bunday talab amalda ekan, u aynan şu faylga tegişli bólmasa ham, fayl içidagi ma’lumotlar kamida barça talablar bekor qilinguniça omborda qoladi. Faylni heç bir talab qamrab olmasa, uni baribir óçira olasiz va keyin uni heç kim yuklab ola olmaydi.
+
 ## Zaxira nusxadan tiklangandan keyin
 
 Agar administratoringiz taşkilotingizni zaxira nusxadan tiklasa, óşa nusxadan keyin óçirilgan fayl u bilan birga qaytib qolişi mumkin. Buning oldini oliş uçun Ensemus óçirişlarning óz qaydini yuritadi.

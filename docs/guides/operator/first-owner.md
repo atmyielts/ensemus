@@ -78,7 +78,7 @@ compose exec -T postgres psql -U postgres -d ensemus -c "select count(*) from id
 
 | What they see | What it means | What to do |
 |---|---|---|
-| `That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one.` | The code was wrong, used or out of time. The message is the same for all three, on purpose, so that nobody can test whether a guess was close | Issue a new one |
+| `That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one.` | The code was wrong, used or out of time. The message is the same for all three, on purpose, so that nobody can test whether a guess was close | Issue a new one |
 | `We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters.` | The password was too short or too long, or that email already has an account. The code was given back | Try again with the same code |
 | `/sign-up` answers 404 | Sign-up is off. This is the default | Use a code |
 | The API answers 400 with `EMAIL_PASSWORD_SIGN_UP_DISABLED` | Someone tried to sign up directly while it is off. No account was made | Nothing |
@@ -93,7 +93,7 @@ compose exec -T postgres psql -U postgres -d ensemus -c "select count(*) from id
 
 **Share a workspace invitation.** Create the invitation on the organization's People and teams page, then share the link privately. The recipient can create an account and accept the invitation from that link while public sign-up is off. They still enter the address you invited. If their address is unverified, an owner or admin confirms them and they can then choose **Check access** from the invitation page. See [Inviting people](../user/members-and-invitations.md).
 
-**Connect an identity provider.** See [Connecting an identity provider](identity-providers.md), which also says what is not finished.
+**Connect an identity provider.** See [Connecting an identity provider](identity-providers.md), which also says what is not finished. An organization can have its own SAML sign-in too, and that page says what you do for one.
 
 ## Turning sign-up on
 
