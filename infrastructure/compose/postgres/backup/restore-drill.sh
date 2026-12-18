@@ -61,17 +61,20 @@ grep -q '"systemId":"' "$meta" || restore="$restore || cp \"$wal_dir/%f\" \"%p\"
 {
   echo "restore_command = '$restore'"
   echo "recovery_target_action = 'promote'"
-  if [ -n "$target" ]; then echo "recovery_target_time = '$target'"; fi
+  # As an offset and not `Z`: PostgreSQL reads this before it knows any time zone's name, and will not start on one.
+  if [ -n "$target" ]; then echo "recovery_target_time = '${target%Z}+00'"; fi
 } >>"$data/postgresql.auto.conf"
 touch "$data/recovery.signal"
 chown postgres:postgres "$data/postgresql.auto.conf" "$data/recovery.signal"
 
+# The server's own log can hold what was in a row, so it stays in this container and is never printed.
+server_log=/tmp/pg-drill-server.log
 # The reconcile reaches it over the data network only when the drill holds it open for that.
 listen=''
 if [ "${ENSEMUS_DRILL_HOLD:-0}" = 1 ]; then listen='*'; fi
 # Recovery requires at least the primary's lock and connection capacity while it replays WAL.
 gosu postgres postgres -D "$data" -c max_locks_per_transaction=256 -c max_connections=200 -c archive_mode=off -c "listen_addresses=$listen" \
-  -c unix_socket_directories=/var/run/postgresql >/dev/null 2>&1 &
+  -c unix_socket_directories=/var/run/postgresql >"$server_log" 2>&1 &
 server=$!
 
 umask 077
@@ -85,7 +88,13 @@ q() { gosu postgres env PGPASSFILE="$PGPASSFILE" psql -h /var/run/postgresql -U 
 
 started=$(date +%s)
 until [ "$(q 'select pg_is_in_recovery()' postgres 2>/dev/null || true)" = f ]; do
-  kill -0 "$server" 2>/dev/null || refuse SERVER_STOPPED_DURING_RECOVERY
+  if ! kill -0 "$server" 2>/dev/null; then
+    # No archived change is as late as the time asked for, so there is nothing to stop at.
+    if grep -q 'recovery ended before configured recovery target was reached' "$server_log"; then
+      refuse TARGET_TIME_NOT_REACHED
+    fi
+    refuse SERVER_STOPPED_DURING_RECOVERY
+  fi
   [ $(($(date +%s) - started)) -lt "$timeout" ] || refuse RECOVERY_TIMEOUT
   sleep 2
 done

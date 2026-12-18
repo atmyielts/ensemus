@@ -1,6 +1,6 @@
 # Scheduled PostgreSQL backups and point-in-time recovery
 
-**Status.** Written and unit tested on a machine without Docker. **Nothing here has run in a container yet.** `tests/stack/pg-backup.test.ts` is the first real run, and it is skipped unless `ENSEMUS_TEST_BACKUP_OVERLAY=1`. Until it has passed, treat this as a design with tests of its parts, not as a working backup. Backlog: `OPS-02` (backup and restore drill), `LIFE-02` (retention by configuration).
+**Status.** `tests/stack/pg-backup.test.ts` passed on 19 December 2026, on one developer machine, with a small test database: archiving, a base backup, recovery to a point in time and the whole drill. Its reconcile report ran from an older worker image. By hand, the same day, the database folder was made again: the new database archived, and both databases recovered from the local and the offsite copy. **CI does not run any of this,** because the test is skipped unless `ENSEMUS_TEST_BACKUP_OVERLAY=1`, and nobody has run it at the size of a real install. Drill it on your own before you rely on it. Backlog: `OPS-02` (backup and restore drill), `LIFE-02` (retention by configuration).
 
 This is the Cloud path, and any operator who wants continuous backups can use it. Sovereign's sealed, offline backup sets ([sovereign/backup-and-restore.md](sovereign/backup-and-restore.md)) are unchanged and remain the way to move a deployment between machines. The two answer different questions: a sealed set is a portable copy of everything at one moment; this is a way to bring the database back to any second inside a window.
 
@@ -81,7 +81,7 @@ It runs beside the live stack and only ever reads the live server's volume and a
 4. Runs `restore-reconcile`'s report against the scratch copy: in `restore-reconcile-drill`, `postgres` resolves to `pg-drill`, so the same URL secrets reach the copy and never the live server. The report reads and counts and changes nothing, the ledger included, and the drill never passes it an argument. It does read the live object store and ask the live Temporal whether runs are open, which is what tells you what a real recovery to that point would leave to decide.
 5. Removes the scratch server and its data, and writes the record: each step's time, the checks, the reconcile's exit status and the size of its report, never a row, a name or the report's content. `operator` is empty: who ran it, and that it was someone other than the author, is for that person to add.
 
-Exit 0: recovered, every check passed and the reconcile needed nobody. 1: anything else, and the record says what. 2: refused before anything ran. The record states times; it judges nothing against one.
+Exit 0: recovered, every check passed and the reconcile needed nobody. 1: anything else, and the record says what. `TARGET_TIME_NOT_REACHED` means no archived change is as late as `--target-time`, so there was nothing to stop at: give an earlier time, or none. 2: refused before anything ran. The record states times; it judges nothing against one.
 
 ## Recovering a live deployment to a point in time
 
@@ -94,7 +94,7 @@ Exit 0: recovered, every check passed and the reconcile needed nobody. 1: anythi
 
 ## What this does not cover
 
-- **No run in a container yet.** See the status above.
+- **Little evidence so far, and none from CI.** See the status above.
 - **The server's own disk.** If archiving fails, WAL stays in `pg_wal` and the server stops when the disk is full. Alert on `pg_stat_archiver` before that.
 - **Two copies of one database.** A data folder put back from a disk snapshot, or a copy of it running beside it, has the same system identifier and reuses the same WAL names. The archive refuses the second file under a name (`DIFFERENT_FILE_ALREADY_ARCHIVED`), and WAL then stays in `pg_wal`. Two different databases do not collide.
 - **An archive from before each database had a folder.** Its WAL stays beside the folders. A backup taken then (its metadata has no `systemId`) recovers from there and then from its folder, and while one is kept, no WAL in any folder is removed.

@@ -535,3 +535,20 @@ describe.skipIf(!shReady)('offsite.sh', { timeout: 60_000 }, () => {
     expect(bad.output).toContain('BACKUP_ID_INVALID');
   });
 });
+
+describe('restore-drill.sh', () => {
+  // It needs a real server to run, which tests/stack/pg-backup.test.ts gives it. That test is not in CI, so this
+  // keeps the one thing only a real server showed: PostgreSQL will not start on a target time that ends in `Z`.
+  it('writes the target time with an offset', () => {
+    const script = readFileSync(join(SCRIPTS, 'restore-drill.sh'), 'utf8');
+    const line = /^.*echo "(recovery_target_time = .*)"; fi$/m.exec(script)?.[1] ?? '';
+    const written = spawnSync(
+      bash,
+      ['-c', `target=$1; echo "${line}"`, 'sh', '2026-12-18T09:00:00Z'],
+      {
+        encoding: 'utf8',
+      },
+    );
+    expect(written.stdout.trim()).toBe("recovery_target_time = '2026-12-18T09:00:00+00'");
+  });
+});

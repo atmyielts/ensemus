@@ -105,7 +105,17 @@ describe.skipIf(!enabled)(
     });
 
     it('takes a base backup that passes its own manifest check', () => {
-      const output = compose({ ENSEMUS_BACKUP_ONCE: '1' }, 'run', '--rm', '--no-deps', 'pg-backup');
+      // Given to the container itself: the overlay passes on only the settings it names, and without this one
+      // the job sleeps until its next backup is due.
+      const output = compose(
+        {},
+        'run',
+        '--rm',
+        '--no-deps',
+        '-e',
+        'ENSEMUS_BACKUP_ONCE=1',
+        'pg-backup',
+      );
       expect(output).toContain('"event":"pg_backup.completed"');
     });
 

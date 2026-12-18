@@ -497,8 +497,8 @@
     },
     {
       "path": "05-operations/11-postgres-backup-and-pitr.md",
-      "size_bytes": 13401,
-      "sha256": "856c47ce172d41abacdfa109e0006e25f6e4d1b31107780ddbcf46fdd5bdcd4f"
+      "size_bytes": 13849,
+      "sha256": "4badc6663dc3aba48b7c27d5be6f6c93d8e0317f296ea11068f510f869c1bbe2"
     },
     {
       "path": "05-operations/malware-scanning.md",
