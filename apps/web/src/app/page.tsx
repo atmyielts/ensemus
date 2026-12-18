@@ -7,12 +7,25 @@ import type { ReactNode } from 'react';
 import { DraftScope, KeptInput } from '@/components/kept-field';
 import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice, Wordmark } from '@/components/ui';
+import { Landing } from '@/components/marketing/landing';
+import { MarketingFrame } from '@/components/marketing/shell';
 import { createOrganizationAction, signOutAction } from '@/server/actions';
 import { requireActor } from '@/server/actor';
+import { hasSession, signUpHref, siteLanguage } from '@/server/marketing';
 import { organizationsWithAccess } from '@/server/organizations';
 import { getRuntime } from '@/server/runtime';
 
-export const metadata = { title: 'Your organizations | Ensemus' };
+// Signed-out visitors get the public landing page; anyone signed in gets exactly what they always did.
+export async function generateMetadata() {
+  if (await hasSession()) return { title: 'Your organizations | Ensemus' };
+  const { t } = await siteLanguage();
+  return {
+    title: `Ensemus — ${t('AI assistants that work beside your people')}`,
+    description: t(
+      'Run governed AI assistants beside your people. Every task has an owner, consequential actions wait for a person, and your data stays yours.',
+    ),
+  };
+}
 
 // What each commercial mode controls before a workspace is created.
 const RESPONSIBILITY: Record<CommercialMode, { name: string; points: string[] }> = {
@@ -83,6 +96,14 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  if (!(await hasSession())) {
+    const href = signUpHref();
+    return (
+      <MarketingFrame signUpHref={href}>
+        <Landing signUpHref={href} />
+      </MarketingFrame>
+    );
+  }
   const actor = await requireActor();
   const organizations = await organizationsWithAccess(actor.userId);
   const [only] = organizations;
