@@ -11,6 +11,7 @@ import {
   clients,
   executionSteps,
   projects,
+  runMessages,
   stepPayloads,
   tombstones,
   withTenantTx,
@@ -25,7 +26,7 @@ import {
   type AiClassification,
   type ModelCapability,
 } from '@ensemus/domain/ai';
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { SKILL_BUNDLE_MAX_BYTES } from '@ensemus/domain/skill';
 import { AppError } from '../errors';
@@ -92,6 +93,9 @@ export type TranscriptPart = {
  * What the run's own rows say a turn may use. Read fresh each turn, from the immutable version and the
  * limits no role can raise, so nothing a model did earlier can change it.
  */
+/** The latest messages that reach a run, its own included. Older ones are on the person's chat page. */
+export const MESSAGES_IN_CONTEXT = 10;
+
 export type LoadedRunBrief = {
   objective: string;
   /** The only tenant-written text that may reach role `policy` (FD-17). */
@@ -120,6 +124,11 @@ export type LoadedRunBrief = {
    * turn (ADR-042). Absent means none, so a run without skills keeps its exact prompt.
    */
   skills?: readonly BriefSkill[];
+  /**
+   * What the person who started this run said to assistants on this work, oldest first, the last being this
+   * run's own (ADR-046). Absent unless this run carries a message, so every other run keeps its exact prompt.
+   */
+  messages?: readonly string[];
 };
 
 export type BriefSkill = {
@@ -296,7 +305,7 @@ export function createContextSource(deps: {
       const workUnitId = idSchema.safeParse(run.workUnitId);
       const agentVersionId = idSchema.safeParse(run.agentVersionId);
       if (!workUnitId.success || !agentVersionId.success) throw new AppError('NOT_FOUND');
-      const [[row], usableConnections, connectedTools, skillFacts] = await withTenantTx(
+      const [[row], usableConnections, connectedTools, skillFacts, said] = await withTenantTx(
         database,
         context,
         async (tx) => {
@@ -315,6 +324,21 @@ export function createContextSource(deps: {
               ),
             );
           const granted = agentSpecV1Schema.safeParse(rows[0]?.spec);
+          // The database shows an agent only its person's messages on this work, up to this run (0865).
+          const said =
+            rows[0] && rows[0].run.parentRunId === null
+              ? await tx
+                  .select({ runId: runMessages.agentRunId, body: runMessages.body })
+                  .from(runMessages)
+                  .where(
+                    and(
+                      eq(runMessages.workUnitId, workUnitId.data),
+                      eq(runMessages.membershipId, context.membershipId),
+                    ),
+                  )
+                  .orderBy(desc(runMessages.createdAt))
+                  .limit(MESSAGES_IN_CONTEXT)
+              : [];
           return [
             rows,
             [
@@ -337,6 +361,7 @@ export function createContextSource(deps: {
                   lockTrust: false,
                 })
               : [],
+            said,
           ] as const;
         },
       );
@@ -385,6 +410,10 @@ export function createContextSource(deps: {
         usableConnections,
         ...(connectedTools.length > 0 ? { connectedTools } : {}),
         ...(skills.length > 0 ? { skills } : {}),
+        // Only a run started by a message hears any, so a plain run's prompt keeps its exact bytes.
+        ...(said[0]?.runId === context.agentRunId
+          ? { messages: said.map((message) => message.body).reverse() }
+          : {}),
       };
     },
 

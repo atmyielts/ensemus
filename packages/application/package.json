@@ -7,6 +7,7 @@
     ".": "./src/index.ts",
     "./work-schedule-due": "./src/work-schedule-due.ts",
     "./ai-ports": "./src/ai/ports.ts",
+    "./ai-chat": "./src/ai/chat.ts",
     "./ai-knowledge-ports": "./src/ai/knowledge-ports.ts",
     "./ai-knowledge-call-store": "./src/ai/knowledge-call-store.ts",
     "./ai-knowledge-result-consumer": "./src/ai/knowledge-result-consumer.ts",

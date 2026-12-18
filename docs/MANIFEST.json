@@ -141,6 +141,11 @@
       "sha256": "c4cf669e16c616022678c10d2f75af19a206f9ca9ac894bad603a535e112eac0"
     },
     {
+      "path": "00-foundation/adr/ADR-046-chat-with-an-assistant.md",
+      "size_bytes": 2727,
+      "sha256": "40c0938f5c2092995ddc78659225f4c85c518c91f4fd0212ee6342294aaf9f18"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1172,8 +1177,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 4816,
-      "sha256": "464be3fac3196dbbd7d2474a4b16a693a1b39ff6775e843b031c26bc8df8e057"
+      "size_bytes": 4850,
+      "sha256": "eb3c8d2860bc71a92bb0cc0971e23df512fa5fbeec6db19f4686a7e2c05262ad"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1354,6 +1359,11 @@
       "path": "guides/user/approvals.md",
       "size_bytes": 6611,
       "sha256": "fba70d70bdff10bcb16dc7007fc31e6d14c0527ae3abb4d8d4ecbb909c6f1290"
+    },
+    {
+      "path": "guides/user/assistant-chat.md",
+      "size_bytes": 2212,
+      "sha256": "c440ed12f09ad84ee35a64aa87e1910d8a5e55d5c8aac452bde0f76d2ccf98b9"
     },
     {
       "path": "guides/user/assistants.md",

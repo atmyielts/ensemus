@@ -172,6 +172,7 @@ export function createMinimalContextCompiler(deps: {
           title: work.title,
           objective: work.objective,
           coverage: connections ? `${coverage}\n\n${connections}` : coverage,
+          messages: brief.messages,
         });
       const policy = policyText(brief.instructions, brief.skills);
       // Room for the counts at their largest, since they are only known once the files have been read.

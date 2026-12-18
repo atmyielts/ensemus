@@ -20424,6 +20424,211 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "assistant-chat",
+    "title": "Ask an assistant",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can tell an assistant what you need on a piece of work, in your own words, and send it more messages afterwards."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where it is"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open a piece of work, then "
+          },
+          {
+            "t": "strong",
+            "v": "Assistant activity"
+          },
+          {
+            "t": "text",
+            "v": ". At the bottom, choose "
+          },
+          {
+            "t": "strong",
+            "v": "Tell an assistant what you need, in your own words"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "How it works"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Each message you send starts a run of the assistant you choose, on that work. It works the same way as "
+            },
+            {
+              "t": "strong",
+              "v": "Start a run"
+            },
+            {
+              "t": "text",
+              "v": ": the same access, limits, budget and approvals."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The assistant reads your message, and your earlier messages on the same work, up to the last ten. The newest is the one it answers."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "One assistant works on a piece of work at a time. While one is working, wait for it to finish before you send the next message."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The assistant cannot stop and ask you a question halfway. If it needs more from you, send another message."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where the answer is"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An assistant's answer is what it saves to the work's files. Each of your messages shows the files its run saved and links to "
+          },
+          {
+            "t": "strong",
+            "v": "What it did"
+          },
+          {
+            "t": "text",
+            "v": ". What the model wrote along the way is deleted when the run ends, so an assistant that is not allowed to save a draft file leaves nothing to read."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Who sees your messages"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Only you. An assistant reads them only on runs you start on that work. Other people's comments on the work are never given to an assistant."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What you need"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "A role that can run assistants, and the right to change the work."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The work has to be in progress or not started yet, as for any run."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "At least one published assistant."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Messages are plain text, up to 4,000 characters."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "workflows-and-packs",
     "title": "Bundled workflows and packs",
     "section": "agents",

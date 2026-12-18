@@ -21,6 +21,7 @@ import {
   memberships,
   modelProfiles,
   runControls,
+  runMessages,
   serviceIdentities,
   withTenantTx,
   workAssignments,
@@ -47,6 +48,7 @@ import {
 } from '@ensemus/domain/ai-events';
 import { can } from '@ensemus/domain/policy';
 import { and, asc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm';
+import { z } from 'zod';
 import { AppError, foreignReference, pgCode, type ErrorCode } from '../errors';
 import { emit } from '../events';
 import { canonicalId, idSchema } from '../ids';
@@ -323,6 +325,53 @@ export async function startAgentRun(
     return await withTenantTx(database, context, async (tx) => {
       const run = await startRunInTx(tx, context, workUnitId, agentVersionId);
       // Nothing has been spent, and nothing backs a figure of nothing yet.
+      return toAgentRunView(run, true);
+    });
+  } catch (error) {
+    if (pgCode(error) === UNIQUE_VIOLATION) throw new AppError('AGENT_RUN_ACTIVE');
+    throw error;
+  }
+}
+
+/** What a person may say to an assistant: plain text, lines and tabs allowed, nothing else unprintable. */
+export const assistantMessage = z
+  .string()
+  .trim()
+  .min(1)
+  .max(4000)
+  .refine((text) =>
+    [...text].every((ch) => {
+      const code = ch.codePointAt(0)!;
+      return code === 9 || code === 10 || code === 13 || (code >= 32 && code !== 127);
+    }),
+  );
+
+/**
+ * Says something to an assistant on a piece of work (ADR-046). It is an ordinary run start, with every check
+ * of one, and the message is written in the same transaction, so neither exists alone.
+ */
+export async function sendAssistantMessage(
+  database: AppDatabase,
+  context: TenantContext,
+  raw: { workUnitId: string; agentVersionId: string; message: unknown },
+): Promise<AgentRunView> {
+  assertPerson(context);
+  const workUnitId = idSchema.safeParse(raw.workUnitId);
+  const agentVersionId = idSchema.safeParse(raw.agentVersionId);
+  const message = assistantMessage.safeParse(raw.message);
+  if (!workUnitId.success || !agentVersionId.success || !message.success)
+    throw new AppError('INVALID_INPUT');
+  const work = canonicalId(workUnitId.data);
+  try {
+    return await withTenantTx(database, context, async (tx) => {
+      const run = await startRunInTx(tx, context, work, canonicalId(agentVersionId.data));
+      await tx.insert(runMessages).values({
+        organizationId: context.organizationId,
+        agentRunId: run.id,
+        workUnitId: work,
+        membershipId: context.membershipId,
+        body: message.data,
+      });
       return toAgentRunView(run, true);
     });
   } catch (error) {

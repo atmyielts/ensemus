@@ -370,6 +370,17 @@ export default async function AgentRunPage({
             </section>
           </Card>
         )}
+
+        <Card asChild>
+          <section className="card" aria-labelledby="chat-link-heading">
+            <h2 id="chat-link-heading">Ask an assistant</h2>
+            <p>
+              <Link href={`/o/${organizationId}/work/${work.id}/chat`}>
+                Tell an assistant what you need, in your own words
+              </Link>
+            </p>
+          </section>
+        </Card>
       </div>
     </>
   );

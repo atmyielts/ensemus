@@ -401,6 +401,8 @@ export const PORTABILITY_INVENTORY = [
   inventory('platform.alert_telegram_cursor', 'people', 'operational_excluded'),
   // 0864. A person's own shortcuts into this deployment's list, naming its people and projects by ID.
   inventory('work.saved_work_views', 'work', 'operational_excluded'),
+  // 0865. What a person said to an assistant, kept with its run like the run's own words.
+  inventory('ai.run_messages', 'agents', 'private_excluded'),
 ] as const;
 
 /**
@@ -416,6 +418,7 @@ export const INVENTORY_LATER_TABLES: ReadonlySet<string> = new Set([
   'platform.alert_deliveries',
   'platform.alert_telegram_cursor',
   'work.saved_work_views',
+  'ai.run_messages',
 ]);
 
 // Federation trust, copies and transfer receipts belong to their source deployment. The original

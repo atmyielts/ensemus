@@ -21,6 +21,7 @@ import {
   type CompiledContext,
   type RunRef,
 } from './index';
+import { MESSAGES_CHARS, messagesText } from './template';
 
 // Pinned, so the golden case below does not depend on anything generated.
 const IDS = {
@@ -1047,5 +1048,41 @@ describe('skills (ADR-042)', () => {
   it('runs at the class a skill allows', async () => {
     const compiled = await compile(doubleSource({ brief: brief({ skills: [skill] }) }).source);
     expect(compiled.task.classification).toBe('internal');
+  });
+});
+
+describe('a person’s messages to the assistant (ADR-046)', () => {
+  it('puts what they said in the task, fenced, oldest first, and marks the one to answer', async () => {
+    const compiled = await compile(
+      doubleSource({
+        brief: brief({ messages: ['Draft the March report.', 'Make it shorter, please.'] }),
+      }).source,
+    );
+    const task = textOf(compiled, 'task');
+    expect(task).toContain('Answer the latest.');
+    expect(task.indexOf('Draft the March report.')).toBeLessThan(
+      task.indexOf('Make it shorter, please.'),
+    );
+    expect(task).toMatch(/\[BEGIN MESSAGE latest [0-9a-f]{64}\]\nMake it shorter, please\./);
+    expect(textOf(compiled, 'policy')).not.toContain('Make it shorter');
+  });
+
+  it('leaves a run with no message byte for byte as it was', async () => {
+    const without = await compile(doubleSource({ brief: brief({}) }).source);
+    const empty = await compile(doubleSource({ brief: brief({ messages: [] }) }).source);
+    expect(textOf(empty, 'task')).toBe(textOf(without, 'task'));
+    expect(empty.requestHash).toBe(without.requestHash);
+  });
+
+  it('keeps the newest whole, and drops the oldest first when there is too much', () => {
+    // The newest (12 characters) and this fill the room exactly; the oldest no longer fits.
+    const long = 'x'.repeat(MESSAGES_CHARS - 'newest words'.length);
+    const text = messagesText(['oldest words', long, 'newest words']);
+    expect(text).toContain('newest words');
+    expect(text).toContain(long);
+    expect(text).not.toContain('oldest words');
+    expect(messagesText(['y'.repeat(MESSAGES_CHARS + 5)])).toContain(
+      'y'.repeat(MESSAGES_CHARS + 5),
+    );
   });
 });
