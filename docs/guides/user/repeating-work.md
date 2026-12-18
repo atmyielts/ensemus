@@ -5,7 +5,7 @@ area: work
 tickets: [WORK-01]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/work/repeating/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/new/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/[scheduleId]/page.tsx, apps/web/src/components/work/schedule-form.tsx, apps/web/src/server/work-schedule-actions.ts, packages/application/src/work-schedules.ts, packages/application/src/work-schedule-due.ts, packages/domain/src/recurrence.ts, packages/database/migrations/0860_work_schedules.sql]
+sources: [apps/web/src/app/o/[organizationId]/work/repeating/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/new/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/[scheduleId]/page.tsx, apps/web/src/components/work/schedule-form.tsx, apps/web/src/server/work-schedule-actions.ts, packages/application/src/work-schedules.ts, packages/application/src/work-schedule-due.ts, packages/domain/src/recurrence.ts, packages/database/migrations/0860_work_schedules.sql, packages/database/migrations/0861_scheduled_assistant_runs.sql]
 tests: []
 ---
 
@@ -30,6 +30,12 @@ Open **Work**, press **New work**, then follow **Set up repeating work** below t
 | **Days until it is due** | Optional. 0 is the day the work appears |
 
 The work appears within about 15 minutes of the time you chose. You are its owner, and you can hand it to someone else once it exists.
+
+## Have an assistant start on it
+
+If you may run assistants and one is published, the form offers **Assistant to start on it**. Each time the work appears, that assistant starts on it as you, with what you may do on that day. Its run shows on the work's assistant page, and the repeating work's page links to it.
+
+If the assistant cannot start, for example because its version was withdrawn or no spending limit is set this month, the work is still created. You are told, the page says why, and it pauses until you resume it. Workflows cannot repeat yet.
 
 When the clocks change, the time on the clock stays the same.
 

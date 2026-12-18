@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { listProjects } from '@ensemus/application';
+import { listRunnableAgents } from '@ensemus/application/ai-run-control';
+import { can } from '@ensemus/domain/policy';
 import { BackLink, PageHead } from '@/components/ui';
 import { ScheduleForm } from '@/components/work/schedule-form';
 import { requireTenant } from '@/server/tenant';
@@ -13,7 +15,10 @@ export default async function NewRepeatingWorkPage({
 }) {
   const { organizationId } = await params;
   const { context, database } = await requireTenant(organizationId);
-  const projects = await listProjects(database, context);
+  const [projects, assistants] = await Promise.all([
+    listProjects(database, context),
+    can(context.role, 'agent.run') ? listRunnableAgents(database, context) : [],
+  ]);
   return (
     <>
       <BackLink href={`/o/${organizationId}/work/repeating`}>Repeating work</BackLink>
@@ -24,6 +29,7 @@ export default async function NewRepeatingWorkPage({
       <ScheduleForm
         organizationId={organizationId}
         projects={projects}
+        assistants={assistants}
         zones={Intl.supportedValuesOf('timeZone')}
         today={new Date().toISOString().slice(0, 10)}
         requestKey={randomUUID()}

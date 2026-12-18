@@ -27,12 +27,15 @@ const onServer = () => false;
 export function ScheduleForm({
   organizationId,
   projects,
+  assistants = [],
   zones,
   today,
   requestKey,
 }: {
   organizationId: string;
   projects: Array<{ id: string; name: string; clientName: string | null }>;
+  /** Published assistants this person may start (ADR-043). The choice is left out when there are none. */
+  assistants?: ReadonlyArray<{ versionId: string; name: string; versionNumber: number }>;
   /** From the server, so the page and the browser list the same zones. */
   zones: readonly string[];
   today: string;
@@ -97,6 +100,23 @@ export function ScheduleForm({
               {projects.map((project) => (
                 <option key={project.id} value={project.id}>
                   {project.clientName ? `${project.name} (${project.clientName})` : project.name}
+                </option>
+              ))}
+            </NativeSelect>
+          </Label>
+        )}
+        {assistants.length > 0 && (
+          <Label>
+            Assistant to start on it
+            <small>
+              Optional. Each time, it starts as you, with what you may do that day. If it cannot
+              start, the work is still made and this pauses until you look.
+            </small>
+            <NativeSelect name="agentVersionId" defaultValue={values?.agentVersionId ?? ''}>
+              <option value="">No assistant</option>
+              {assistants.map((agent) => (
+                <option key={agent.versionId} value={agent.versionId}>
+                  {agent.name} (version {agent.versionNumber})
                 </option>
               ))}
             </NativeSelect>

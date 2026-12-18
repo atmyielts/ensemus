@@ -42,10 +42,19 @@ export function scheduleStopText(code: string): string {
   return messageFor(code) ?? '';
 }
 
+/** Why the assistant named on repeating work did not start (ADR-043). The work itself was still made. */
+export function scheduleRunStopText(code: string): string {
+  if (code === 'FORBIDDEN') return 'The person it belongs to may no longer run assistants.';
+  if (code === 'INVALID_STATE') return 'That assistant version is no longer published.';
+  if (code === 'NOT_FOUND') return 'That assistant could not be found.';
+  return messageFor(code) ?? '';
+}
+
 export type ScheduleDraft = {
   title: string;
   objective: string;
   projectId: string;
+  agentVersionId: string;
   classification: string;
   criteria: string[];
   frequency: string;

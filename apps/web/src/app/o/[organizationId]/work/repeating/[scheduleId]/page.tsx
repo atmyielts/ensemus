@@ -12,7 +12,7 @@ import {
   PageHead,
   StatusBadge,
 } from '@/components/ui';
-import { describeRule, scheduleStopText } from '@/lib/schedule-words';
+import { describeRule, scheduleRunStopText, scheduleStopText } from '@/lib/schedule-words';
 import { changeScheduleAction } from '@/server/work-schedule-actions';
 import { requireTenant } from '@/server/tenant';
 
@@ -66,7 +66,16 @@ export default async function RepeatingWorkItemPage({
           {schedule.objective && (
             <p className="whitespace-pre-wrap wrap-anywhere">{schedule.objective}</p>
           )}
-          {schedule.stopCode && <p className="notice">{scheduleStopText(schedule.stopCode)}</p>}
+          {schedule.agentVersionId && (
+            <p>An assistant starts on each piece it creates, as its person.</p>
+          )}
+          {schedule.stopCode && (
+            <p className="notice">
+              {occurrences[0]?.runStopCode === schedule.stopCode
+                ? `The work was created, but its assistant could not start. ${scheduleRunStopText(schedule.stopCode)}`
+                : scheduleStopText(schedule.stopCode)}
+            </p>
+          )}
           {next.length > 0 && (
             <>
               <h2>Next dates</h2>
@@ -88,7 +97,21 @@ export default async function RepeatingWorkItemPage({
                 <li key={item.dueAt.toISOString()}>
                   {formatDateTime(item.dueAt)}:{' '}
                   {item.workUnitId ? (
-                    <Link href={`${base}/${item.workUnitId}`}>Open the work</Link>
+                    <>
+                      <Link href={`${base}/${item.workUnitId}`}>Open the work</Link>
+                      {item.agentRunId && (
+                        <>
+                          {' · '}
+                          <Link href={`${base}/${item.workUnitId}/run`}>Its assistant</Link>
+                        </>
+                      )}
+                      {item.runStopCode && (
+                        <small>
+                          {' '}
+                          Its assistant did not start. {scheduleRunStopText(item.runStopCode)}
+                        </small>
+                      )}
+                    </>
                   ) : (
                     <>Nothing was created. {scheduleStopText(item.stopCode ?? '')}</>
                   )}

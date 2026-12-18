@@ -24,6 +24,9 @@ import {
   serviceIdentities,
   withTenantTx,
   workAssignments,
+  workScheduleOccurrences,
+  workSchedules,
+  workUnits,
   type AppDatabase,
   type TenantContext,
   type Tx,
@@ -326,6 +329,64 @@ export async function startAgentRun(
     if (pgCode(error) === UNIQUE_VIOLATION) throw new AppError('AGENT_RUN_ACTIVE');
     throw error;
   }
+}
+
+/**
+ * When a person saves repeating work that names an assistant (ADR-043): they may run assistants now, and
+ * the version is published now. Both are checked again each time it fires.
+ */
+export async function assertSchedulableAgentInTx(
+  tx: Tx,
+  context: TenantContext,
+  agentVersionId: string,
+): Promise<void> {
+  assertPerson(context);
+  await freshRunInitiator(tx, context);
+  await loadRunnableVersion(tx, canonicalId(agentVersionId));
+}
+
+/**
+ * Trusted worker admission for repeating work (ADR-043), bound to the person's own saved schedule: it must
+ * be theirs, active, locked by this pass, and name this version. The run is theirs, with what they may do
+ * now, on work this pass made. Nothing here makes a worker into a person.
+ */
+export async function startScheduledAgentRunInTx(
+  tx: Tx,
+  context: TenantContext,
+  input: { scheduleId: string; workUnitId: string },
+): Promise<{ agentRunId: string }> {
+  if (context.actorType !== 'delegated') throw new AppError('FORBIDDEN');
+  const scheduleId = idSchema.safeParse(input.scheduleId),
+    workId = idSchema.safeParse(input.workUnitId);
+  if (!scheduleId.success || !workId.success) throw new AppError('INVALID_INPUT');
+  const [schedule] = await tx
+    .select({ agentVersionId: workSchedules.agentVersionId })
+    .from(workSchedules)
+    .where(
+      and(
+        eq(workSchedules.id, canonicalId(scheduleId.data)),
+        eq(workSchedules.createdByMembershipId, context.membershipId),
+        eq(workSchedules.status, 'active'),
+      ),
+    )
+    .for('update');
+  if (!schedule?.agentVersionId) throw new AppError('NOT_FOUND');
+  // Work this pass made, by this person, and not yet recorded against any moment.
+  const workUnitId = canonicalId(workId.data);
+  const [made] = await tx
+    .select({ id: workUnits.id })
+    .from(workUnits)
+    .where(
+      and(eq(workUnits.id, workUnitId), eq(workUnits.createdByMembershipId, context.membershipId)),
+    );
+  const [recorded] = await tx
+    .select({ dueAt: workScheduleOccurrences.dueAt })
+    .from(workScheduleOccurrences)
+    .where(eq(workScheduleOccurrences.workUnitId, workUnitId))
+    .limit(1);
+  if (!made || recorded) throw new AppError('NOT_FOUND');
+  const run = await startRunInTx(tx, context, workUnitId, schedule.agentVersionId);
+  return { agentRunId: run.id };
 }
 
 /**

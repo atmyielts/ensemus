@@ -1,6 +1,10 @@
 import type { Recurrence } from '@ensemus/domain/recurrence';
 import { describe, expect, it } from 'vitest';
-import { describeRule, scheduleStopText } from '../../apps/web/src/lib/schedule-words';
+import {
+  describeRule,
+  scheduleRunStopText,
+  scheduleStopText,
+} from '../../apps/web/src/lib/schedule-words';
 
 const shared = { startsOn: '2026-12-14', at: '09:00', timeZone: 'Asia/Tashkent' };
 const cases: Array<[Recurrence, string]> = [
@@ -25,5 +29,13 @@ describe('how a repeat rule reads', () => {
     expect(scheduleStopText('PERSON_LEFT')).toContain('no longer an active member');
     for (const code of ['PROJECT_ARCHIVED', 'NEVER_HEARD_OF_IT'])
       expect(scheduleStopText(code)).not.toContain(code);
+  });
+
+  it('says why its assistant did not start, in words about the assistant', () => {
+    expect(scheduleRunStopText('FORBIDDEN')).toBe(
+      'The person it belongs to may no longer run assistants.',
+    );
+    for (const code of ['MODEL_PROFILE_NOT_ACTIVE', 'AGENT_RUN_ACTIVE', 'NEVER_HEARD_OF_IT'])
+      expect(scheduleRunStopText(code)).not.toContain(code);
   });
 });

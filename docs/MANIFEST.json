@@ -126,6 +126,11 @@
       "sha256": "3b1a0f60e9a6f18470b0b91fbc41610dc2658e37c74683c8a42cac77f37b2ffa"
     },
     {
+      "path": "00-foundation/adr/ADR-043-scheduled-assistant-runs.md",
+      "size_bytes": 2666,
+      "sha256": "2892f8dac8c40130ddfea3ecf72fd74831980c0bc37dba8e48666612348fb1a1"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1512,8 +1517,8 @@
     },
     {
       "path": "guides/user/repeating-work.md",
-      "size_bytes": 2981,
-      "sha256": "d8d7d861590c1b3aee57566182e44f49b926be9fedda301c632d4a1001123faf"
+      "size_bytes": 3601,
+      "sha256": "6eb46ab64926347ad61f104f72423e0cf5111072b68a2ecfed94e603124a61d7"
     },
     {
       "path": "guides/user/reporting-a-vulnerability.md",

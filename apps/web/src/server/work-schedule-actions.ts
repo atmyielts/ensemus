@@ -81,6 +81,7 @@ export async function createScheduleFormAction(
     title: text(form, 'title', 301),
     objective: text(form, 'objective', 10_001),
     projectId: idOf(form, 'projectId'),
+    agentVersionId: idOf(form, 'agentVersionId'),
     classification: text(form, 'classification'),
     criteria: texts(form, 'criteria'),
     frequency: text(form, 'frequency'),
@@ -109,6 +110,7 @@ export async function createScheduleFormAction(
       rule: ruleOf(values),
       ...(values.objective.trim() ? { objective: values.objective } : {}),
       ...(values.projectId ? { projectId: values.projectId } : {}),
+      ...(values.agentVersionId ? { agentVersionId: values.agentVersionId } : {}),
       ...(values.dueInDays ? { dueInDays: whole(values.dueInDays) } : {}),
       ...(key.success ? { requestKey: key.data } : {}),
     });

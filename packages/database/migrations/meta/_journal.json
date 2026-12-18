@@ -1534,6 +1534,13 @@
       "when": 1794201807750,
       "tag": "0860_work_schedules",
       "breakpoints": true
+    },
+    {
+      "idx": 219,
+      "version": "7",
+      "when": 1794287951000,
+      "tag": "0861_scheduled_assistant_runs",
+      "breakpoints": true
     }
   ]
 }

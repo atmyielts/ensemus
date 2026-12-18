@@ -17,6 +17,7 @@ import { dueOccurrence, localDay } from '@ensemus/domain/recurrence';
 import { and, asc, eq, inArray, lte, sql } from 'drizzle-orm';
 import { AppError } from './errors';
 import { recurrenceSchema } from './recurrence-input';
+import { startScheduledAgentRunInTx } from './ai/run-control';
 import { auditAction, createScheduledWorkInTx, notify } from './work';
 import { workScheduleRef, type WorkScheduleRow } from './work-schedules';
 
@@ -57,9 +58,11 @@ async function record(
   context: TenantContext,
   schedule: WorkScheduleRow,
   due: Due,
-  result: { workUnitId: string } | { stopCode: string },
+  result: { workUnitId: string; agentRunId?: string; runStopCode?: string } | { stopCode: string },
 ) {
   const refused = 'stopCode' in result;
+  // Work made, but its assistant could not start: the schedule waits for its person, as a refusal does.
+  const runRefused = !refused && result.runStopCode !== undefined;
   await tx.insert(workScheduleOccurrences).values({
     organizationId: schedule.organizationId,
     scheduleId: schedule.id,
@@ -67,7 +70,12 @@ async function record(
     missed: due.missed,
     ...(refused
       ? { outcome: 'skipped', stopCode: result.stopCode }
-      : { outcome: 'created', workUnitId: result.workUnitId }),
+      : {
+          outcome: 'created',
+          workUnitId: result.workUnitId,
+          agentRunId: result.agentRunId ?? null,
+          runStopCode: result.runStopCode ?? null,
+        }),
   });
   await tx
     .update(workSchedules)
@@ -75,15 +83,19 @@ async function record(
       nextDueAt: due.nextDueAt,
       version: schedule.version + 1,
       updatedAt: sql`now()`,
-      ...(refused ? { status: 'paused', stopCode: result.stopCode } : {}),
+      ...(refused
+        ? { status: 'paused', stopCode: result.stopCode }
+        : runRefused
+          ? { status: 'paused', stopCode: result.runStopCode }
+          : {}),
     })
     .where(eq(workSchedules.id, schedule.id));
   await auditAction(
     tx,
     context,
-    refused ? 'work_schedule.paused' : 'work_schedule.fired',
+    refused || runRefused ? 'work_schedule.paused' : 'work_schedule.fired',
     workScheduleRef(schedule.id),
-    refused ? result.stopCode : undefined,
+    refused ? result.stopCode : runRefused ? result.runStopCode : undefined,
   );
 }
 
@@ -128,7 +140,30 @@ async function fireAsPerson(
       );
       return false;
     }
-    await record(tx, person, schedule, due, { workUnitId });
+    if (!schedule.agentVersionId) {
+      await record(tx, person, schedule, due, { workUnitId });
+      return true;
+    }
+    // Its assistant starts as the person, with what they may do now (ADR-043). A refusal undoes only the
+    // run, keeps the work, and pauses the schedule until its person looks.
+    let started: { agentRunId: string } | { runStopCode: string };
+    try {
+      started = await tx.transaction((attempt) =>
+        startScheduledAgentRunInTx(attempt, person, { scheduleId: schedule.id, workUnitId }),
+      );
+    } catch (error) {
+      if (!(error instanceof AppError)) throw error;
+      started = { runStopCode: error.code };
+    }
+    await record(tx, person, schedule, due, { workUnitId, ...started });
+    if ('runStopCode' in started)
+      await notify(
+        tx,
+        person,
+        [schedule.createdByMembershipId],
+        NOTIFY_WORK_SCHEDULE_PAUSED,
+        workScheduleRef(schedule.id),
+      );
     return true;
   });
 }

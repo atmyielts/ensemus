@@ -15,6 +15,7 @@ import { nextOccurrence, type Recurrence } from '@ensemus/domain/recurrence';
 import { and, desc, eq, getTableColumns, ne, sql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
+import { assertSchedulableAgentInTx } from './ai/run-control';
 import { AppError } from './errors';
 import { idSchema } from './ids';
 import { recurrenceSchema } from './recurrence-input';
@@ -36,6 +37,8 @@ export const createWorkScheduleInput = z.strictObject({
   /** Whole days from the occurrence to the due date. 0 is the same day. */
   dueInDays: z.number().int().min(0).max(365).optional(),
   rule: recurrenceSchema,
+  /** A published assistant to start on each piece, as this person (ADR-043). */
+  agentVersionId: idSchema.optional(),
   requestKey: idSchema.optional(),
 });
 
@@ -121,6 +124,8 @@ export async function createWorkSchedule(
     if ((live?.count ?? 0) >= MAX_LIVE_SCHEDULES) throw new AppError('TOO_MANY_SCHEDULES');
     if (content.projectId && !(await assertProjectTakesWork(tx, content.projectId)))
       throw new AppError('INVALID_INPUT');
+    if (content.agentVersionId)
+      await assertSchedulableAgentInTx(tx, context, content.agentVersionId);
     const inserted = await tx
       .insert(workSchedules)
       .values({
@@ -135,6 +140,7 @@ export async function createWorkSchedule(
         dueInDays: content.dueInDays ?? null,
         rule: content.rule,
         nextDueAt,
+        agentVersionId: content.agentVersionId?.toLowerCase() ?? null,
       })
       .onConflictDoNothing();
     if (inserted.rowCount === 1)
@@ -179,6 +185,8 @@ export function getWorkSchedule(database: AppDatabase, context: TenantContext, i
         workUnitId: workScheduleOccurrences.workUnitId,
         stopCode: workScheduleOccurrences.stopCode,
         missed: workScheduleOccurrences.missed,
+        agentRunId: workScheduleOccurrences.agentRunId,
+        runStopCode: workScheduleOccurrences.runStopCode,
       })
       .from(workScheduleOccurrences)
       .where(eq(workScheduleOccurrences.scheduleId, id))

@@ -549,6 +549,8 @@ export const workSchedules = workSchema.table(
     status: text().notNull().default('active'),
     /** Why the platform paused it. Empty when a person did. */
     stopCode: text(),
+    /** A published assistant to start on each piece it makes, as its person (ADR-043). Fixed at birth. */
+    agentVersionId: uuid(),
     version: bigint({ mode: 'number' }).notNull().default(1),
     createdAt: createdAt(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
@@ -599,6 +601,10 @@ export const workScheduleOccurrences = workSchema.table(
     stopCode: text(),
     /** Earlier moments that passed while nothing could run. They are counted and never made up. */
     missed: integer().notNull().default(0),
+    /** The assistant run started on the work, when the schedule names one (ADR-043). */
+    agentRunId: uuid(),
+    /** Why that run could not start. The work was still made. */
+    runStopCode: text(),
     createdAt: createdAt(),
   },
   (t) => [
@@ -621,5 +627,9 @@ export const workScheduleOccurrences = workSchema.table(
       sql`(${t.outcome} = 'created' and ${t.workUnitId} is not null and ${t.stopCode} is null) or (${t.outcome} = 'skipped' and ${t.workUnitId} is null and ${t.stopCode} is not null)`,
     ),
     check('work_schedule_occurrences_missed_check', sql`${t.missed} >= 0`),
+    check(
+      'work_schedule_occurrences_run_check',
+      sql`(${t.agentRunId} is null or ${t.runStopCode} is null) and ((${t.agentRunId} is null and ${t.runStopCode} is null) or ${t.outcome} = 'created') and (${t.runStopCode} is null or ${t.runStopCode} ~ '^[A-Z_]{1,64}$')`,
+    ),
   ],
 );

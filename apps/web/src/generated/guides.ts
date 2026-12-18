@@ -5046,6 +5046,42 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         ]
       },
       {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Have an assistant start on it"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If you may run assistants and one is published, the form offers "
+          },
+          {
+            "t": "strong",
+            "v": "Assistant to start on it"
+          },
+          {
+            "t": "text",
+            "v": ". Each time the work appears, that assistant starts on it as you, with what you may do on that day. Its run shows on the work's assistant page, and the repeating work's page links to it."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If the assistant cannot start, for example because its version was withdrawn or no spending limit is set this month, the work is still created. You are told, the page says why, and it pauses until you resume it. Workflows cannot repeat yet."
+          }
+        ]
+      },
+      {
         "b": "p",
         "inline": [
           {
