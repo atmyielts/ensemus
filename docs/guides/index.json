@@ -3,6 +3,7 @@
     {
       "id": "start",
       "title": "Getting started",
+      "titles": { "uz": "Boşlaş", "ru": "Начало работы" },
       "audience": "user",
       "slice": "docs-user-work",
       "pages": [
@@ -15,6 +16,7 @@
     {
       "id": "work",
       "title": "Work and approvals",
+      "titles": { "uz": "Işlar va tasdiqlaşlar", "ru": "Работа и согласования" },
       "audience": "user",
       "slice": "docs-user-work",
       "pages": [
@@ -37,6 +39,7 @@
     {
       "id": "connections",
       "title": "Connections and external actions",
+      "titles": { "uz": "Ulanişlar va taşqi amallar", "ru": "Подключения и внешние действия" },
       "audience": "user",
       "slice": "docs-user-data",
       "pages": [
@@ -53,6 +56,7 @@
     {
       "id": "knowledge",
       "title": "Search and knowledge",
+      "titles": { "uz": "Qidiruv va bilimlar", "ru": "Поиск и знания" },
       "audience": "user",
       "slice": "docs-user-data",
       "pages": [
@@ -69,6 +73,7 @@
     {
       "id": "agents",
       "title": "Models and agents",
+      "titles": { "uz": "Modellar va agentlar", "ru": "Модели и агенты" },
       "audience": "user",
       "slice": "docs-user-agents",
       "pages": [
@@ -94,6 +99,7 @@
     {
       "id": "admin",
       "title": "Your organization",
+      "titles": { "uz": "Taşkilotingiz", "ru": "Ваша организация" },
       "audience": "user",
       "slice": "docs-user-admin",
       "pages": [

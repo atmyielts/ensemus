@@ -59,6 +59,9 @@ const UZ: Dictionary = {
   'Sign out': 'Chiqish',
   'Signing out': 'Chiqilmoqda',
   'Your account security': 'Hisobingiz xavfsizligi',
+  'All help pages': 'Barcha qoʻllanmalar',
+  'Back to your workspace': 'Ish maydoniga qaytish',
+  'Leave this page': 'Bu sahifadan chiqish',
 };
 
 const RU: Dictionary = {
@@ -100,6 +103,9 @@ const RU: Dictionary = {
   'Sign out': 'Выйти',
   'Signing out': 'Выход',
   'Your account security': 'Безопасность аккаунта',
+  'All help pages': 'Все страницы справки',
+  'Back to your workspace': 'Вернуться в рабочее пространство',
+  'Leave this page': 'Уйти с этой страницы',
 };
 
 const DICTIONARIES: Record<Exclude<Language, 'en'>, Dictionary> = { uz: UZ, ru: RU };

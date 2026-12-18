@@ -42,6 +42,15 @@ The banner goes straight after the heading of a `written_untested` page, word fo
 - **No claims without evidence:** no certification, compliance claim, service level, price, recovery number, air-gap claim, absolute or legal term. To say what is *not* claimed, write a negative sentence and end its line with `<!-- not-a-claim -->`. The check refuses that marker on a line with no negative in it.
 - **Plain words, for the person reading.** A user guide says what to do and what you will see, and does not explain the architecture. Say what it cannot do, and what a refusal means.
 
+## Translations
+
+Every guide the product shows also exists in Uzbek (`uz/`) and Russian (`ru/`), under the same file name, with only `title` in its front matter. English is the source ([ADR-050](../00-foundation/adr/ADR-050-languages.md)). **They are a first pass and need a native speaker's review.**
+
+- **Block for block the same.** The same headings, items, rows, links, `code` and code blocks in the same order. The check refuses anything else, because a translated heading takes its address from the English heading in the same place.
+- **When you change a guide, change both translations in the same commit.** The check sees a block that was added or removed. It cannot see a sentence whose meaning changed.
+- **Name what is on the screen.** A menu name is the one in `apps/web/src/lib/i18n.ts`. A button, field, status or message is still English in the product, so the guide gives the English with its meaning in brackets. When one is translated in the product, change it in the guides.
+- **Uzbek uses the 2021 Latin alphabet:** ó, ǵ, ş and ç.
+
 ## Coverage
 
 Every backlog ticket up to M8 is named by a page or listed in `coverage-exempt.csv` with its reason. That is checked as well. It shows nothing was forgotten. It does not show a page is right.
