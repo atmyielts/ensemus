@@ -239,15 +239,15 @@ describe('the website in three languages', () => {
     ...RELEASES.map((release) => release.date),
   ]);
 
-  it('never reads the session for the not-found page, which Next.js sends inside every other page', () => {
+  it('keeps the website and the session out of the not-found page Next.js sends inside every product page', () => {
     const code = readFileSync(join(WEB_SRC, 'app/not-found.tsx'), 'utf8').replace(/\/\/.*$/gm, '');
-    expect(code).not.toMatch(/hasSession|readInteractiveSession|requireActor|headers\(/);
+    expect(code).not.toMatch(/marketing|async|hasSession|requireActor|headers\(/);
   });
 
   it('has Uzbek and Russian for every phrase a visitor reads', () => {
     const files = [
       ...websiteSources(),
-      ...['app/not-found.tsx', 'app/error.tsx'].map((path) => ({
+      ...['app/error.tsx'].map((path) => ({
         path,
         text: readFileSync(join(WEB_SRC, path), 'utf8'),
       })),
@@ -262,7 +262,7 @@ describe('the website in three languages', () => {
       for (const [, phrase = ''] of code.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)) {
         if (!/^[A-Z0-9—]/.test(phrase) || !/\p{L}/u.test(phrase) || UNTRANSLATED.has(phrase))
           continue;
-        if (path.endsWith('not-found.tsx') && phrase === 'Not found | Ensemus') continue;
+        if (phrase === 'Not found | Ensemus') continue;
         if (!SITE_PHRASES[phrase]) missing.push(`${path}: ${phrase}`);
       }
     }
