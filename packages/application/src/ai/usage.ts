@@ -18,6 +18,7 @@ import {
   type Tx,
 } from '@ensemus/database';
 import {
+  BILLABLE_USAGE,
   modelLedgerKey,
   type BillingOwner,
   type ProviderKind,
@@ -167,10 +168,9 @@ export interface LedgerStore {
 
 // --- The rules.
 
-const TOKEN_METERS: ReadonlySet<LedgerEntry['meter']> = new Set([
-  'model_input_tokens',
-  'model_output_tokens',
-]);
+const TOKEN_METERS: ReadonlySet<LedgerEntry['meter']> = new Set(
+  BILLABLE_USAGE.filter((use) => use.unit === 'token').map((use) => use.meter),
+);
 
 /**
  * A row billing can rely on. A refusal here is safe even after a real call: the transaction fails, the

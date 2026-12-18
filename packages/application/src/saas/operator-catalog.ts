@@ -13,6 +13,8 @@ import {
   topUpOffers,
 } from '@ensemus/database';
 import { collectionStepsSchema, minorUnitExponentSchema } from '@ensemus/contracts/saas';
+import { BILLABLE_USAGE } from '@ensemus/domain/ai';
+import { pricesEvery, type RateCardLine } from '@ensemus/saas/catalog';
 import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError, pgCode } from '../errors';
@@ -150,6 +152,16 @@ async function catalogWrite<T>(db: OperatorDb, use: (tx: CatalogTx) => Promise<T
   }
 }
 
+/**
+ * A period keeps the card it started with and a published card never changes, so one that gives some billable
+ * use no price would leave that period open for good. So neither such a card nor a plan on one is approved
+ * (ADR-032 D2). It is refused here and not by a trigger, because only these commands publish, and the list of
+ * meters is in code.
+ */
+function requireFullPricing(lines: readonly RateCardLine[]) {
+  if (!pricesEvery(lines, BILLABLE_USAGE)) throw new AppError('RATE_CARD_NOT_APPROVED');
+}
+
 export type DraftRateCardInput = OperatorRef & {
   code: string;
   currency: string;
@@ -158,7 +170,10 @@ export type DraftRateCardInput = OperatorRef & {
   topUpOffers: readonly { code: string; microcredits: bigint; priceMicros: bigint }[];
 };
 
-/** Writes the next version as a draft. Every number comes from the caller: there are no defaults. */
+/**
+ * Writes the next version as a draft. Every number comes from the caller: there are no defaults. A draft
+ * prices nothing, so it may be incomplete, and approval is what refuses one that cannot price all use.
+ */
 export async function draftRateCard(
   db: OperatorDb,
   input: DraftRateCardInput,
@@ -195,7 +210,10 @@ export async function draftRateCard(
   });
 }
 
-/** Approves a draft from a set date, and retires what it replaces only for new periods. Audited. */
+/**
+ * Approves a draft from a set date, and retires what it replaces only for new periods. Refuses a card without
+ * a price for every billable meter in its own unit. Audited.
+ */
 export async function approveRateCard(
   db: OperatorDb,
   input: OperatorRef & { rateCardId: string; effectiveFrom: Date },
@@ -214,12 +232,15 @@ export async function approveRateCard(
       .where(eq(billingRateCards.id, value.rateCardId))
       .for('update');
     if (!card || card.status !== 'draft') throw new AppError('INVALID_STATE');
-    const [line] = await tx
-      .select({ meter: rateCardLines.meter })
+    const lines = await tx
+      .select({
+        meter: rateCardLines.meter,
+        unit: rateCardLines.unit,
+        microcreditsPerUnit: rateCardLines.microcreditsPerUnit,
+      })
       .from(rateCardLines)
-      .where(eq(rateCardLines.rateCardId, card.id))
-      .limit(1);
-    if (!line) throw new AppError('RATE_CARD_NOT_APPROVED');
+      .where(eq(rateCardLines.rateCardId, card.id));
+    requireFullPricing(lines);
     const now = new Date();
     await tx
       .update(billingRateCards)
@@ -351,6 +372,8 @@ export async function approvePlanVersion(
         card.minorUnitExponent !== version.minorUnitExponent
       )
         throw new AppError('RATE_CARD_NOT_APPROVED');
+      // A card published before this check, or by hand, must not reach another customer.
+      requireFullPricing(card.lines);
     }
     const now = new Date();
     await tx

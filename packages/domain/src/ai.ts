@@ -305,6 +305,15 @@ export type LedgerStatus = (typeof LEDGER_STATUSES)[number];
 export const USAGE_METERS = ['model_input_tokens', 'model_output_tokens', 'tool_call'] as const;
 export type UsageMeter = (typeof USAGE_METERS)[number];
 
+/**
+ * What can be recorded as billable, with the one unit each is counted in. A tool call never is. No billing
+ * rate card is approved without a line for all of these (ADR-032 D2), so a new billable meter goes here.
+ */
+export const BILLABLE_USAGE = [
+  { meter: 'model_input_tokens', unit: 'token' },
+  { meter: 'model_output_tokens', unit: 'token' },
+] as const satisfies readonly { meter: UsageMeter; unit: 'token' | 'call' }[];
+
 export const RESERVATION_STATUSES = ['held', 'settled', 'released'] as const;
 export type ReservationStatus = (typeof RESERVATION_STATUSES)[number];
 

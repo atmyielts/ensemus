@@ -123,7 +123,7 @@ Every amount is a whole number in quotes. Money is in millionths of the currency
 ```
 
 - `minorUnitExponent` is the number of digits after the decimal point in that currency, from 0 to 4.
-- Keep both lines, with these exact names. They are what the product records for billable use. If one is missing, that use is never taken from the credits, and a period with such use gets no invoice and does not end. A period keeps the card it started with, so a new card does not repair it, and no command does. The command does not check for both lines, so check the file yourself.
+- Keep both lines, with these exact names and the unit `token`. They are what the product records for billable use. `draft-rate-card` accepts a card without one of them, but `approve-rate-card` refuses it with `RATE_CARD_NOT_APPROVED`. A draft cannot be edited, so correct the file, draft it again and approve the new ID.
 - `topUpOffers` can be an empty list, but it has to be there.
 
 To approve it, put the ID from the first command in this file:
@@ -204,7 +204,7 @@ The days are only an example, and they count from the due date. There can be 1 t
 - `billingInterval` is `month` or `year`.
 - `overagePolicy` is `pause` or `explicit_top_up`. Only the second lets a customer buy credits.
 - `maxActiveMembers` is a whole number, or `null` for no limit.
-- A `cloud` plan needs an approved rate card with the same currency and `minorUnitExponent`.
+- A `cloud` plan needs an approved rate card with both lines, the same currency and the same `minorUnitExponent`.
 - A `byom` plan has `null` for `includedMicrocredits`, `rateCardId` and `overagePolicy`.
 - `displayName` and `commercialMode` belong to the `planCode` for good. To change either, use a new code.
 
@@ -261,7 +261,7 @@ Each refusal is also in the logs each hour: `billing.period_refused`, `billing.i
 | `TAX_PROVIDER_NOT_CONFIGURED` | The place is set to `provider_computed`, and Paddle is not connected |
 | `TAX_PROVIDER_UNAVAILABLE` | Paddle did not answer, or the billing details changed meanwhile. It is asked again each hour |
 | `CONNECTOR_WORKER_UNAVAILABLE` | The place is set to `provider_computed` and `connector-worker` is not running. Start it |
-| `METER_NOT_PRICED`, `UNIT_MISMATCH` | The rate card lacks one of its two lines, or has another unit in it. That use is not taken from the credits. No command repairs it |
+| `METER_NOT_PRICED`, `UNIT_MISMATCH` | The rate card lacks one of its two lines, or has another unit in it. That use is not taken from the credits. `approve-rate-card` refuses such a card now, so this one was published before that. No command repairs it |
 | `RATE_CARD_NOT_APPROVED` | On a period, the same fault. It gets no invoice, and no command repairs that |
 | `BILLING_PERIOD_MISSING` | Use from a time no period covers. Usually the period before it is stuck, so settle that one, and the use is counted in the next cycle |
 | `CORRECTED_USAGE_UNPRICED` | A correction of use that was never taken from the credits. Settle the reason for that use |
@@ -340,7 +340,7 @@ Until this is finished, customers see that an invoice cannot be paid online, and
 | `catalog.refused` with `42501` | 2 | The address is for another role. Use `ensemus_operator` |
 | `catalog.refused` with `NOT_FOUND` | 2 | No row has that ID |
 | `catalog.refused` with `INVALID_STATE` | 2 | It is already approved or retired |
-| `catalog.refused` with `RATE_CARD_NOT_APPROVED` | 2 | The card has no lines, is not the approved version, or differs from the plan in currency or digits. A `cloud` plan with no card, credits or overage rule gets this too |
+| `catalog.refused` with `RATE_CARD_NOT_APPROVED` | 2 | The card lacks one of its two lines or has another unit in it, is not the approved version, or differs from the plan in currency or digits. A `cloud` plan with no card, credits or overage rule gets this too |
 | `catalog.refused` with `PLAN_NOT_AVAILABLE` | 2 | A `byom` plan has credits, a card or an overage rule |
 | `catalog.refused` with `INVALID_INPUT` | 2 | The plan code exists with another name or mode, no rate card has that `rateCardId`, or a value is out of range |
 | `catalog.refused` with `VERSION_CONFLICT` | 2 | The row exists already |
