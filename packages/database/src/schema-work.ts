@@ -633,3 +633,33 @@ export const workScheduleOccurrences = workSchema.table(
     ),
   ],
 );
+
+/**
+ * A person's own named work filter (ADR-045). It holds the work list's query, as the address carries it, and
+ * nothing it found: the list is read again, under the reader's rules, every time it is opened.
+ */
+export const savedWorkViews = workSchema.table(
+  'saved_work_views',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    membershipId: uuid().notNull(),
+    name: text().notNull(),
+    query: text().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ name: 'saved_work_views_pk', columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'saved_work_views_person_fk',
+      columns: [t.organizationId, t.membershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    uniqueIndex('saved_work_views_name_idx').on(t.organizationId, t.membershipId, t.name),
+    check('saved_work_views_name_check', sql`char_length(${t.name}) between 1 and 60`),
+    check(
+      'saved_work_views_query_check',
+      sql`char_length(${t.query}) <= 600 and ${t.query} ~ '^[A-Za-z0-9=&%._~+-]*$'`,
+    ),
+  ],
+);

@@ -5221,6 +5221,237 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "saved-filters-and-bulk-changes",
+    "title": "Saved filters and changing several at once",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Save a filter"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", filter the list the way you want it, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Filter"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under the list, in "
+            },
+            {
+              "t": "strong",
+              "v": "Saved filters"
+            },
+            {
+              "t": "text",
+              "v": ", type a name and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save filter"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Your saved filters are listed there by name. Press one to open the list filtered that way again. It shows the work as it is now, and only what you can see."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Saving under a name you already used replaces that filter. You can keep up to 20. To remove one, press "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": " beside it. Only the filter goes; the work stays as it is."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Your saved filters are yours alone. Nobody else in your company sees them."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Change several pieces of work at once"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", filter the list to the work you want to change."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under the list, press "
+            },
+            {
+              "t": "strong",
+              "v": "Change several of these at once"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Tick the work to change. Only work you may change is listed."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose "
+            },
+            {
+              "t": "strong",
+              "v": "Give it to"
+            },
+            {
+              "t": "text",
+              "v": " and a person, or "
+            },
+            {
+              "t": "strong",
+              "v": "Set the due date"
+            },
+            {
+              "t": "text",
+              "v": " and a date. To take the due date away, tick "
+            },
+            {
+              "t": "strong",
+              "v": "Clear it instead"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Change the ticked work"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each piece is changed on its own, with the same checks as on its own page. The page then says how many changed and how many were left as they were, and why the first was left. A piece is left as it was when, for example, someone changed it while you were choosing."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can change up to 50 at a time. A status is still changed one piece at a time, on the work's own page, because finishing work needs its evidence."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "dependencies",
     "title": "Dependencies between work",
     "section": "work",

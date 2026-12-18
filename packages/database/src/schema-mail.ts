@@ -161,7 +161,8 @@ export const alertChannels = platformSchema.table(
     linkExpiresAt: when(),
     telegramChatId: text(),
     pushEndpoint: text(),
-    pushP256dh: text(),
+    // Named outright: the default casing would split the digits off (push_p_256dh).
+    pushP256dh: text('push_p256dh'),
     pushAuth: text(),
     /** Why the sender removed it, such as the person blocking the bot. Empty when the person did. */
     revokeCode: text(),

@@ -108,6 +108,10 @@ const MESSAGE_FOR = new Map<string, string>([
     'You already have as many alert channels as one person can. Remove one you no longer use.',
   ],
   [
+    'TOO_MANY_SAVED_VIEWS',
+    'You already have as many saved filters as one person can. Remove one you no longer use.',
+  ],
+  [
     'MENTION_NO_ACCESS',
     'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.',
   ],

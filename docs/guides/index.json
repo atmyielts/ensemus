@@ -20,6 +20,7 @@
       "pages": [
         "user/work-units.md",
         "user/repeating-work.md",
+        "user/saved-filters-and-bulk-changes.md",
         "user/dependencies.md",
         "user/evidence-and-completion.md",
         "user/approvals.md",

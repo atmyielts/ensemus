@@ -19,6 +19,7 @@ export type ErrorCode =
   | 'MENTION_NO_ACCESS'
   | 'TOO_MANY_SCHEDULES'
   | 'TOO_MANY_ALERT_CHANNELS'
+  | 'TOO_MANY_SAVED_VIEWS'
   | 'APPROVAL_NOT_PENDING'
   | 'APPROVAL_EXPIRED'
   | 'APPROVAL_WRONG_APPROVER'
@@ -201,6 +202,8 @@ const MESSAGES: Record<ErrorCode, string> = {
     'You have as much repeating work as one person can have. End some you no longer need.',
   TOO_MANY_ALERT_CHANNELS:
     'You already have as many alert channels as one person can. Remove one you no longer use.',
+  TOO_MANY_SAVED_VIEWS:
+    'You already have as many saved filters as one person can. Remove one you no longer use.',
   MENTION_NO_ACCESS:
     'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.',
   APPROVAL_NOT_PENDING: 'This approval has already been decided.',
@@ -439,6 +442,7 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   MENTION_NO_ACCESS: 400,
   TOO_MANY_SCHEDULES: 409,
   TOO_MANY_ALERT_CHANNELS: 409,
+  TOO_MANY_SAVED_VIEWS: 409,
   APPROVAL_NOT_PENDING: 409,
   APPROVAL_EXPIRED: 409,
   APPROVAL_WRONG_APPROVER: 403,

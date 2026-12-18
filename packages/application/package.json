@@ -87,7 +87,9 @@
     "./saas/*": "./src/saas/*.ts",
     "./sandbox-worker-control": "./src/sandbox-worker-control.ts",
     "./platform-mail": "./src/platform-mail.ts",
-    "./alert-channels": "./src/alert-channels.ts"
+    "./alert-channels": "./src/alert-channels.ts",
+    "./saved-views": "./src/saved-views.ts",
+    "./work-bulk": "./src/work-bulk.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

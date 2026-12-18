@@ -136,6 +136,11 @@
       "sha256": "d878c6efa5ff15cc91c98cc63fa1820baf05ddbe63d2b926073e9d69cdc5c2c8"
     },
     {
+      "path": "00-foundation/adr/ADR-045-saved-filters-and-bulk-changes.md",
+      "size_bytes": 2378,
+      "sha256": "c4cf669e16c616022678c10d2f75af19a206f9ca9ac894bad603a535e112eac0"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1167,8 +1172,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 4766,
-      "sha256": "afd486136fb46527ba3b3d9f3ed9d2075e296c10a3f89283ebe0c24ebcaae429"
+      "size_bytes": 4816,
+      "sha256": "464be3fac3196dbbd7d2474a4b16a693a1b39ff6775e843b031c26bc8df8e057"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1539,6 +1544,11 @@
       "path": "guides/user/retention.md",
       "size_bytes": 452,
       "sha256": "4e162f1c8955be0efc09e9358a1571420f6e6288bf53742517beed19f15181bc"
+    },
+    {
+      "path": "guides/user/saved-filters-and-bulk-changes.md",
+      "size_bytes": 2156,
+      "sha256": "4adf5a32f752d760c52b1e5bc273fd5c9f416a87595197716517592686a20af7"
     },
     {
       "path": "guides/user/search.md",
