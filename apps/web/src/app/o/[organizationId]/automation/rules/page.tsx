@@ -17,6 +17,8 @@ const NOT_DONE: Readonly<Record<string, string>> = {
 const STOPPED: Readonly<Record<string, string>> = {
   NOT_STARTED: 'Paused until someone turns it on. It came with a ready-made assistant.',
   PERSON_LEFT: 'Paused because the person who saved it left.',
+  RESTORED:
+    'Paused because Ensemus was restored from a backup. Turn it on again if you still want it.',
   RULE_UNREADABLE: 'Paused because it can no longer be read. Remove it and make it again.',
 };
 

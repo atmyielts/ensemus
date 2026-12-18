@@ -32426,6 +32426,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "v": "Deliveries are sent only once your operator has turned outgoing webhooks on. A webhook whose deliveries keep failing is paused, and says so."
           }
         ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If it says it needs a new signing secret, or that its secret can no longer be opened, remove it and add it again, and give the new secret to the other system."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "After Ensemus is restored from a backup, every API key is revoked and every webhook is paused. Make new keys, and turn on the webhooks you still want."
+          }
+        ]
       }
     ],
     "translations": {
@@ -32620,6 +32638,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Xabarlar faqat operatoringiz çiquvçi webhooklarni yoqqanidan keyin yuboriladi. Xabarlari qayta-qayta yetib bormagan webhook tóxtatib qóyiladi va bu haqda yozib qóyiladi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Agar webhookda imzolaş uçun yangi maxfiy kalit kerakligi yoki uning maxfiy kalitini endi oçib bólmasligi yozilgan bólsa, uni olib taşlang, qaytadan qóşing va yangi maxfiy kalitni boşqa tizimga bering."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ensemus zaxira nusxadan tiklanganidan keyin barça API kalitlari bekor qilinadi va barça webhooklar tóxtatib qóyiladi. Yangi kalitlar yarating va hali kerak bólgan webhooklarni yoqing."
               }
             ]
           }
@@ -32832,6 +32868,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Сообщения отправляются только после того, как ваш оператор включил исходящие вебхуки. Вебхук, сообщения которого раз за разом не доходят, приостанавливается, и это на нём указано."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если у вебхука указано, что ему нужен новый секрет для подписи или что его секрет больше нельзя открыть, удалите вебхук, добавьте его снова и передайте новый секрет другой системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "После восстановления Ensemus из резервной копии все ключи API отзываются, а все вебхуки приостанавливаются. Создайте новые ключи и включите вебхуки, которые вам ещё нужны."
               }
             ]
           }
@@ -36498,7 +36552,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " to stop a link at once."
+            "v": " to stop a link at once. If Ensemus is restored from a backup, every link is revoked, so make new ones."
           }
         ]
       },
@@ -36672,7 +36726,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (bekor qiliş) tugmasini bosing."
+                "v": " (bekor qiliş) tugmasini bosing. Ensemus zaxira nusxadan tiklansa, barça havolalar bekor qilinadi, şuning uçun yangilarini yarating."
               }
             ]
           },
@@ -36862,7 +36916,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (отозвать)."
+                "v": " (отозвать). Если Ensemus восстановят из резервной копии, все ссылки будут отозваны, поэтому создайте новые."
               }
             ]
           },

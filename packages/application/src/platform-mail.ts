@@ -23,7 +23,7 @@ import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from './errors';
 
-/** Seals a link to the mail worker's public key. The web tier cannot open what it seals. */
+/** Seals a link in mail, or a webhook's signing secret, to the workers' public key. The web tier cannot open it. */
 export type MailSealer = (input: {
   organizationId: string;
   secretId: string;

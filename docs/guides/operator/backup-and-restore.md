@@ -5,7 +5,7 @@ area: op-recover
 tickets: [OPS-02]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [infrastructure/scripts/sovereign-backup.mjs, infrastructure/scripts/sovereign-restore.mjs, infrastructure/scripts/restore-drill.mjs, infrastructure/scripts/pg-backup-prune.mjs, infrastructure/scripts/pg-pitr-drill.mjs, infrastructure/scripts/pg-backup-rules.mjs, infrastructure/compose/compose.yaml, infrastructure/compose/compose.backup.yaml, infrastructure/compose/postgres/backup/base-backup.sh, infrastructure/compose/postgres/backup/archive-wal.sh, infrastructure/compose/postgres/backup/offsite.sh, infrastructure/compose/postgres/upgrade-roles.sh, workers/workflow/scripts/build-sovereign-tools.mjs, workers/workflow/src/tools/recipient-key.ts, workers/workflow/src/tools/open-parts.ts, workers/workflow/src/tools/seal-parts.ts, workers/workflow/src/ledger-backlog.ts, workers/workflow/src/redrive.ts, workers/workflow/src/migrate.ts, packages/sovereign/src/backup.ts, packages/storage/src/index.ts, packages/database/migrations/0422_restore_auth_authority.sql, packages/application/src/restore-reconcile.ts]
+sources: [infrastructure/scripts/sovereign-backup.mjs, infrastructure/scripts/sovereign-restore.mjs, infrastructure/scripts/restore-drill.mjs, infrastructure/scripts/pg-backup-prune.mjs, infrastructure/scripts/pg-pitr-drill.mjs, infrastructure/scripts/pg-backup-rules.mjs, infrastructure/compose/compose.yaml, infrastructure/compose/compose.backup.yaml, infrastructure/compose/postgres/backup/base-backup.sh, infrastructure/compose/postgres/backup/archive-wal.sh, infrastructure/compose/postgres/backup/offsite.sh, infrastructure/compose/postgres/upgrade-roles.sh, workers/workflow/scripts/build-sovereign-tools.mjs, workers/workflow/src/tools/recipient-key.ts, workers/workflow/src/tools/open-parts.ts, workers/workflow/src/tools/seal-parts.ts, workers/workflow/src/ledger-backlog.ts, workers/workflow/src/redrive.ts, workers/workflow/src/migrate.ts, packages/sovereign/src/backup.ts, packages/storage/src/index.ts, packages/database/migrations/0422_restore_auth_authority.sql, packages/application/src/restore-reconcile.ts, packages/database/migrations/0905_api_keys_and_webhooks.sql]
 tests: []
 needs_walkthrough: true
 ---
@@ -227,7 +227,7 @@ Running the command again is safe. Each run starts over and gives a new `auth_re
 
 ## Scheduled PostgreSQL backups
 
-`compose.backup.yaml` copies the whole PostgreSQL server on a timer, and each finished piece of its log in between. **It holds no files and no secrets, and it is not encrypted.** Anyone who can read the bucket can read the database.
+`compose.backup.yaml` copies the whole PostgreSQL server on a timer, and each finished piece of its log in between. **It holds no files and none of `.local/secrets`, and it is not encrypted.** Anyone who can read the bucket can read the database. Secrets people saved in the product are sealed in it, and need the private sealing key to open. A backup from before migration 0919 also holds the signing secrets of webhooks to other systems as plain text.
 
 Add your own numbers to `.local/ensemus.env`. Compose refuses to start without the first four, and these are only examples:
 

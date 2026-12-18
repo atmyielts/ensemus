@@ -2,8 +2,9 @@
 // live link, and from its row binds the tenant and the link, so nothing about either comes from the request.
 // The policies in 0911 then let this transaction read only that link, the work shared with its client and
 // that work's client conversation, and add a comment as that contact. Answers null, without calling `fn`,
-// when no live link matches.
+// when no live link matches, or the company does not serve this use now (ADR-071).
 import { and, eq, gt, isNull, sql } from 'drizzle-orm';
+import { doorServes, type DoorUse } from './public-doors';
 import { portalAccess } from './schema-automation';
 import type { AppDatabase, Tx } from './tenant';
 
@@ -17,6 +18,7 @@ export type PortalScope = {
 export function withPortalTx<T>(
   database: AppDatabase,
   tokenSha256: string,
+  use: DoorUse,
   fn: (tx: Tx, scope: PortalScope) => Promise<T>,
 ): Promise<T | null> {
   if (!/^[0-9a-f]{64}$/.test(tokenSha256)) return Promise.resolve(null);
@@ -40,6 +42,7 @@ export function withPortalTx<T>(
           set_config('app.user_id','',true),set_config('app.membership_id','',true),
           set_config('app.agent_run_id','',true)`,
       );
+      if (!(await doorServes(tx, access.organizationId, use))) return null;
       return fn(tx, {
         organizationId: access.organizationId,
         accessId: access.id,

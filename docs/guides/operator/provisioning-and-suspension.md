@@ -5,7 +5,7 @@ area: op-run
 tickets: [OPS-21]
 modes: [cloud, byom]
 status: written_untested
-sources: [workers/workflow/src/ops.ts, workers/workflow/src/ops-tenant.ts, packages/application/src/saas/standing.ts, packages/application/src/saas/tenant-provisioner.ts, packages/application/src/saas/subscriptions.ts, packages/config/src/index.ts, packages/database/migrations/0738_native_human_readers.sql, packages/database/migrations/0831_tenant_provisioning.sql, infrastructure/compose/postgres/provision.sql, infrastructure/compose/compose.yaml, tests/integration/tenant-provisioning.test.ts]
+sources: [workers/workflow/src/ops.ts, workers/workflow/src/ops-tenant.ts, packages/application/src/saas/standing.ts, packages/application/src/saas/tenant-provisioner.ts, packages/application/src/saas/subscriptions.ts, packages/config/src/index.ts, packages/database/migrations/0738_native_human_readers.sql, packages/database/migrations/0831_tenant_provisioning.sql, infrastructure/compose/postgres/provision.sql, infrastructure/compose/compose.yaml, tests/integration/tenant-provisioning.test.ts, packages/database/src/portal.ts, packages/database/src/api-keys.ts, packages/application/src/automation-pass.ts, packages/database/src/public-doors.ts]
 tests: []
 ---
 
@@ -117,5 +117,11 @@ compose run --rm --no-deps -T -v "$PWD/.local/operator/standing.json:/operator/s
 **Success looks like this:** a line holding `tenant.standing_changed`, and exit status 0. You get the same when the organization was already in that state. Owners are notified of a change.
 
 Suspending stops work and assistants and deletes nothing. Billing, support and export stay open to the customer.
+
+**Links, keys and automation stop too.** While an organization is suspended, its client portal links, API keys, and the addresses of its rules and shared inboxes answer as if they did not exist. Mail forwarded to a shared inbox in that time is refused, not kept. Its rules, digests, inbox sorting and webhooks to other systems wait, and the first pass after you resume it picks up what is due. One job goes on: erasing what a person asked an assistant to forget.
+
+While an organization is read-only, portal links and API keys still read, and nothing new comes in through any of them.
+
+Two things go on in any standing: results from a payment provider, and directory sync (SCIM), so that a payment is never lost and someone who leaves still loses access.
 
 Resuming also opens an organization that is read-only because of a late invoice or too many members for its plan. If it still has too many when its next billing period starts, it becomes read-only again. While an organization is leaving, both commands refuse and answer `tenant.failed` with `INVALID_TRANSITION`. `NOT_FOUND` means no such organization, or a deleted one.

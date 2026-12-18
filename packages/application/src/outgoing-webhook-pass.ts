@@ -1,7 +1,8 @@
 // Outgoing webhooks (ADR-057), the platform worker's half. Each active subscription reads the company's own
 // events after its place, writes one delivery per event it asked for, and moves its place on. Then due
-// deliveries are sent, signed, by a sender the worker is given. With no sender configured, deliveries wait:
-// sending to the outside is the operator's choice, like every other egress (ADR-038).
+// deliveries are sent, signed, by the outlet the worker is given, which also opens each sealed signing secret.
+// With no outlet configured, deliveries wait: sending to the outside is the operator's choice, like every other
+// egress (ADR-038).
 import {
   domainEvents,
   outgoingWebhookDeliveries,
@@ -12,6 +13,7 @@ import {
 } from '@ensemus/database';
 import {
   deliveryBody,
+  WEBHOOK_SIGNING_PURPOSE,
   nextAttemptAt,
   signDelivery,
   type WebhookEventType,
@@ -32,10 +34,28 @@ export type WebhookSender = (request: {
   deliveryId: string;
 }) => Promise<WebhookSendOutcome>;
 
-let sender: WebhookSender | null = null;
+export type SealedSigningSecret = {
+  keyId: string;
+  wrappedKey: Buffer;
+  iv: Buffer;
+  ciphertext: Buffer;
+  authTag: Buffer;
+};
+
+/** The platform worker's way out: how to open a signing secret, and how to send. */
+export type WebhookOutlet = {
+  send: WebhookSender;
+  /** Throws when the secret was sealed to another key, or is not the one this subscription was given. */
+  open: (
+    sealed: SealedSigningSecret,
+    binding: { organizationId: string; secretId: string; purpose: string },
+  ) => Buffer;
+};
+
+let configured: WebhookOutlet | null = null;
 /** Called once by the platform worker when its operator turned outgoing webhooks on. */
-export function configureWebhookSender(value: WebhookSender | null) {
-  sender = value;
+export function configureWebhookOutlet(value: WebhookOutlet | null) {
+  configured = value;
 }
 
 const EVENTS_PER_PASS = 200;
@@ -51,11 +71,58 @@ const dataOf = (type: string, payload: unknown): Record<string, string> => {
   return {};
 };
 
+type Subscription = typeof webhookSubscriptions.$inferSelect;
+
+/** The delivery's signature, or null when this worker cannot open the subscription's secret. */
+function signWith(outlet: WebhookOutlet, row: Subscription, body: string, now: Date) {
+  const { signingKeyId, signingWrappedKey, signingIv, signingCiphertext, signingAuthTag } = row;
+  if (!signingKeyId || !signingWrappedKey || !signingIv || !signingCiphertext || !signingAuthTag)
+    return null;
+  let secret: Buffer;
+  try {
+    secret = outlet.open(
+      {
+        keyId: signingKeyId,
+        wrappedKey: signingWrappedKey,
+        iv: signingIv,
+        ciphertext: signingCiphertext,
+        authTag: signingAuthTag,
+      },
+      { organizationId: row.organizationId, secretId: row.id, purpose: WEBHOOK_SIGNING_PURPOSE },
+    );
+  } catch {
+    return null;
+  }
+  try {
+    return signDelivery(secret, body, now);
+  } finally {
+    secret.fill(0);
+  }
+}
+
+const pause = (
+  database: AppDatabase,
+  service: TenantContext,
+  subscription: Subscription,
+  stopCode: string,
+) =>
+  withTenantTx(database, service, (tx) =>
+    tx
+      .update(webhookSubscriptions)
+      .set({ status: 'paused', stopCode, version: subscription.version + 1 })
+      .where(
+        and(
+          eq(webhookSubscriptions.id, subscription.id),
+          eq(webhookSubscriptions.status, 'active'),
+        ),
+      ),
+  );
+
 export async function runOutgoingWebhooks(
   database: AppDatabase,
   service: TenantContext,
   now: Date,
-  send: WebhookSender | null = sender,
+  outlet: WebhookOutlet | null = configured,
 ): Promise<number> {
   if (service.actorType !== 'service') throw new AppError('FORBIDDEN');
   const subscriptions = await withTenantTx(database, service, (tx) =>
@@ -103,14 +170,12 @@ export async function runOutgoingWebhooks(
       done += events.length;
     });
   }
-  if (!send) return done;
+  if (!outlet) return done;
   const due = await withTenantTx(database, service, (tx) =>
     tx
       .select({
         delivery: outgoingWebhookDeliveries,
-        url: webhookSubscriptions.url,
-        secret: webhookSubscriptions.signingSecret,
-        subscriptionStatus: webhookSubscriptions.status,
+        subscription: webhookSubscriptions,
       })
       .from(outgoingWebhookDeliveries)
       .innerJoin(
@@ -131,13 +196,24 @@ export async function runOutgoingWebhooks(
       .limit(SENDS_PER_PASS),
   );
   const failuresBySubscription = new Map<string, number>();
-  for (const { delivery, url, secret } of due) {
-    const outcome = await send({
-      url,
-      body: delivery.body,
-      signature: signDelivery(secret, delivery.body, now),
-      deliveryId: delivery.id,
-    }).catch((): WebhookSendOutcome => ({ status: 'retry', code: 'SEND_FAILED' }));
+  const unreadable = new Set<string>();
+  for (const { delivery, subscription } of due) {
+    if (unreadable.has(subscription.id)) continue;
+    const signature = signWith(outlet, subscription, delivery.body, now);
+    if (signature === null) {
+      // Not the delivery's fault, so it waits. Sending it unsigned, or trying each minute, would help nobody.
+      unreadable.add(subscription.id);
+      await pause(database, service, subscription, 'SECRET_UNREADABLE');
+      continue;
+    }
+    const outcome = await outlet
+      .send({
+        url: subscription.url,
+        body: delivery.body,
+        signature,
+        deliveryId: delivery.id,
+      })
+      .catch((): WebhookSendOutcome => ({ status: 'retry', code: 'SEND_FAILED' }));
     const attempts = delivery.attempts + 1;
     const retryAt = outcome.status === 'retry' ? nextAttemptAt(now, attempts) : null;
     const status = outcome.status === 'sent' ? 'sent' : retryAt ? 'pending' : 'failed';
@@ -170,12 +246,7 @@ export async function runOutgoingWebhooks(
     if (failures < FAILURES_BEFORE_PAUSE) continue;
     const subscription = subscriptions.find((s) => s.id === id);
     if (!subscription) continue;
-    await withTenantTx(database, service, (tx) =>
-      tx
-        .update(webhookSubscriptions)
-        .set({ status: 'paused', stopCode: 'KEEPS_FAILING', version: subscription.version + 1 })
-        .where(and(eq(webhookSubscriptions.id, id), eq(webhookSubscriptions.status, 'active'))),
-    );
+    await pause(database, service, subscription, 'KEEPS_FAILING');
   }
   return done;
 }

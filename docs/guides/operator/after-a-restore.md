@@ -5,7 +5,7 @@ area: op-recover
 tickets: []
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [workers/workflow/src/auth-restore.ts, workers/workflow/src/reapply-command.ts, workers/workflow/src/restore-reconcile-command.ts, workers/workflow/src/restore-reconcile.ts, workers/workflow/src/restore-contributors.ts, workers/workflow/src/dispatcher.ts, packages/application/src/tombstone-ledger.ts, packages/application/src/restore-reconcile.ts, packages/application/src/restore-contributors.ts, packages/application/src/receipts.ts, packages/domain/src/external-action.ts, packages/domain/src/tombstone-ledger.ts, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/database/src/auth-restore-operator.ts, packages/database/src/mailer.ts, packages/auth/src/restore-admission.ts, packages/database/migrations/0422_restore_auth_authority.sql, packages/database/migrations/0545_restore_debt_present_owed_r6restore.sql, packages/database/migrations/0550_raw_restore_active_source_r8restore.sql, packages/database/migrations/0551_raw_restore_active_source_closure_r9restore.sql, packages/database/migrations/0571_platform_mail_security.sql, packages/database/migrations/0700_worker_login_roles.sql, apps/web/src/server/tenant.ts, apps/web/src/server/api.ts, apps/web/src/server/runtime.ts, apps/web/src/server/account-mail-actions.ts, apps/web/src/app/restoring/route.ts, infrastructure/compose/compose.yaml, infrastructure/scripts/restore-drill.mjs]
+sources: [workers/workflow/src/auth-restore.ts, workers/workflow/src/reapply-command.ts, workers/workflow/src/restore-reconcile-command.ts, workers/workflow/src/restore-reconcile.ts, workers/workflow/src/restore-contributors.ts, workers/workflow/src/dispatcher.ts, packages/application/src/tombstone-ledger.ts, packages/application/src/restore-reconcile.ts, packages/application/src/restore-contributors.ts, packages/application/src/receipts.ts, packages/domain/src/external-action.ts, packages/domain/src/tombstone-ledger.ts, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/database/src/auth-restore-operator.ts, packages/database/src/mailer.ts, packages/auth/src/restore-admission.ts, packages/database/migrations/0422_restore_auth_authority.sql, packages/database/migrations/0545_restore_debt_present_owed_r6restore.sql, packages/database/migrations/0550_raw_restore_active_source_r8restore.sql, packages/database/migrations/0551_raw_restore_active_source_closure_r9restore.sql, packages/database/migrations/0571_platform_mail_security.sql, packages/database/migrations/0700_worker_login_roles.sql, apps/web/src/server/tenant.ts, apps/web/src/server/api.ts, apps/web/src/server/runtime.ts, apps/web/src/server/account-mail-actions.ts, apps/web/src/app/restoring/route.ts, infrastructure/compose/compose.yaml, infrastructure/scripts/restore-drill.mjs, packages/database/src/api-keys.ts, packages/database/src/portal.ts, packages/application/src/outgoing-webhook-pass.ts, packages/application/src/run-retries.ts, packages/database/migrations/0919_public_doors.sql, packages/application/src/public-doors.ts]
 tests: []
 ---
 
@@ -28,6 +28,10 @@ Start here when `sovereign_restore.finished` has been printed, as in [Backup and
 | A person opening the organization | `This organization is being restored`, with status 503 |
 | A program using the API | Status 503, and the code `RESTORE_PENDING` |
 | You, in the `web` log | `restore_gate.closed`, with the organization and how many entries are missing |
+
+The ways in that need no sign-in check this lock as well. A client portal link looks as if it does not exist. An API key, a rule's address and a shared inbox's address answer 503, so the sender can try again later.
+
+**One thing does not check this lock.** `worker` goes on running a locked organization's rules, digests and webhooks, for those that are still turned on. The first lock does stop it. So clear every locked organization soon after you open the install.
 
 Other organizations on the same install keep working while one is locked. A running `web` can take up to 30 seconds to notice. If the file store does not answer, `web` keeps its last answer, and lets people in if it has none yet. It logs `restore_gate.check_failed`. So make sure `objects` is healthy before you start `web`.
 
@@ -56,6 +60,7 @@ authority() {
 | Single sign-on connections | Kept, as they were at the backup |
 | Directory sync (SCIM) tokens | All revoked. Issue new ones |
 | Invitations not yet accepted, and setup codes not yet used | All revoked. Send new ones |
+| Client portal links, API keys, and the addresses of rules, shared inboxes and webhooks | All closed. See [below](#links-and-keys-that-work-without-sign-in) |
 | Email confirmation links sent before the restore | Refused |
 
 ### Look at what came back
@@ -103,6 +108,17 @@ Nothing here can add a person, a role or a password. The whole file applies, or 
 authority reconcile --generation "$GENERATION" --snapshot "$SECURITY" --actions /review/revocations.json
 authority inspect --generation "$GENERATION" --out /review/snapshot-2.json
 ```
+
+### Links and keys that work without sign-in
+
+The restore closes all of these too, because one that someone revoked after the backup would otherwise come back to life:
+
+| What | After the restore |
+|---|---|
+| Client portal links and API keys | All revoked. They cannot be turned back on, so people make new ones |
+| Rules with a web address, shared inboxes, and webhooks to other systems | All paused. Each says that Ensemus was restored, and an owner or admin turns on the ones still wanted. Their addresses stay the same |
+
+There is nothing for you to run. Once the install is open, tell each organization's owners and admins that their clients need new links, and that they should look through their rules, shared inboxes and webhooks. **Ask them to check each one against what they had removed or paused since the backup, before they turn it on.** The restored database cannot tell which those were.
 
 ### Open the install
 
@@ -157,7 +173,7 @@ This changes nothing. It prints one line of JSON for each thing it finds. **It e
 |---|---|---|
 | `entry_unconfirmed` | The ledger says a file or a knowledge source was deleted, and its contents are all still there | Step 3 |
 | `entry_invalid` | Something in the ledger folder is not a real entry | Step 3 |
-| `RUN_CLOSED` | Work waited on a run that is over. Step 4 marks it failed, and people can try again | Nothing |
+| `RUN_CLOSED` | Work waited on a run that is over. Step 4 marks it failed, and people can try again. An assistant's run also starts again by itself, up to twice, once `worker` is back | Nothing. To hold assistants back, use the stop switch in [Incident runbooks](incidents.md) before Step 6 |
 | `RUN_UNKNOWN` | Temporal could not answer. The work is left alone | Get Temporal healthy, then run it again |
 | `ACTION_MOVED_TO_UNKNOWN`, `ACTION_NEEDS_REVIEW`, `ACTION_READY_UNATTEMPTED` | Something that goes outside may have gone already | Step 5 |
 | `OBJECT_UNREFERENCED`, `OBJECT_WITHOUT_TENANT` | A file with nothing in the database, such as one added after the backup. **It is not deleted** | Decide yourself whether to keep it |
@@ -277,13 +293,15 @@ compose exec postgres psql -U postgres -d ensemus -c \
   "select status, count(*) from platform.mail_outbox group by 1 order by 1"
 ```
 
+**Three more things wait in the database and can go twice.** `worker` sends webhooks to other systems, if you turned those on, and carries out waiting Telegram commands. `alert-worker` sends waiting alerts and Telegram replies. To hold the webhooks back, start `worker` without `ENSEMUS_OUTGOING_WEBHOOKS`. A webhook sent twice carries the same event ID, so the receiver can tell.
+
 ## Step 6: let people back in
 
 ```sh
 compose up -d --wait --wait-timeout 300
 ```
 
-Leave out `--profile connectors` and `--profile mail` for now. This starts `web` and the usual workers, with no `connector-worker` and no `mail-worker`. Then check:
+Leave out `--profile connectors`, `--profile mail` and `--profile alerts` for now. This starts `web` and the usual workers, with no `connector-worker`, `mail-worker` or `alert-worker`. Then check:
 
 - `compose ps -a` shows what [Installing with Docker Compose](install-compose.md) describes.
 - You can sign in, and open an organization you belong to.
@@ -291,7 +309,7 @@ Leave out `--profile connectors` and `--profile mail` for now. This starts `web`
 - A file deleted after the backup is still gone, and a file from before it opens.
 - `unknown` actions have been settled, and no `ready` ones are left that you do not want sent.
 
-**Start the connector worker last,** and only after that list is true. See [The connector worker](connector-worker.md). Then start `mail-worker`, if you use it.
+**Start the connector worker last,** and only after that list is true. See [The connector worker](connector-worker.md). Then start `mail-worker` and `alert-worker`, if you use them.
 
 Tell people which moment the install went back to. Work done after it is gone, and they need to sign in again.
 

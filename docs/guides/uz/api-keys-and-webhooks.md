@@ -26,3 +26,7 @@ Har bir xabarda nima sodir bólgani va bu qaysi işga tegişli ekani identifikat
 ## Heç narsa kelmasa
 
 Xabarlar faqat operatoringiz çiquvçi webhooklarni yoqqanidan keyin yuboriladi. Xabarlari qayta-qayta yetib bormagan webhook tóxtatib qóyiladi va bu haqda yozib qóyiladi.
+
+Agar webhookda imzolaş uçun yangi maxfiy kalit kerakligi yoki uning maxfiy kalitini endi oçib bólmasligi yozilgan bólsa, uni olib taşlang, qaytadan qóşing va yangi maxfiy kalitni boşqa tizimga bering.
+
+Ensemus zaxira nusxadan tiklanganidan keyin barça API kalitlari bekor qilinadi va barça webhooklar tóxtatib qóyiladi. Yangi kalitlar yarating va hali kerak bólgan webhooklarni yoqing.

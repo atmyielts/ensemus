@@ -5,7 +5,7 @@ area: op-run
 tickets: [PLAT-17, OPS-01, SEC-12]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [infrastructure/compose/compose.yaml, infrastructure/compose/compose.test.yaml, infrastructure/compose/proxy/Caddyfile, packages/database/src/connection.ts, packages/database/src/dispatcher.ts, packages/database/src/auth.ts, packages/database/src/secrets.ts, packages/auth/src/index.ts, apps/web/src/server/tenant.ts, workers/workflow/src/main.ts, tests/stack/replicas.test.ts, docs/05-operations/04-cost-and-capacity.md, docs/05-operations/05-container-deployment-runbook.md, docs/05-operations/06-performance-and-load-plan.md, apps/web/src/lib/webhook-limiter.ts, packages/domain/src/webhook.ts, workers/workflow/src/egress-gateway.ts, docs/06-delivery/m8-slices.md, workers/workflow/src/worker-limits.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/knowledge-worker.ts, workers/workflow/src/agent-main.ts, workers/workflow/src/sandbox-worker.ts, packages/database/src/mailer.ts, packages/database/src/alerts.ts, infrastructure/autoscaling/README.md, infrastructure/autoscaling/hpa-plan.yaml, infrastructure/autoscaling/keda-plan.yaml, tests/load/README.md, tests/load/local.mjs, docs/06-delivery/evidence/M2-measurements.json, apps/web/src/app/o/[organizationId]/assistants/value/page.tsx]
+sources: [infrastructure/compose/compose.yaml, infrastructure/compose/compose.test.yaml, infrastructure/compose/proxy/Caddyfile, packages/database/src/connection.ts, packages/database/src/dispatcher.ts, packages/database/src/auth.ts, packages/database/src/secrets.ts, packages/auth/src/index.ts, apps/web/src/server/tenant.ts, workers/workflow/src/main.ts, tests/stack/replicas.test.ts, docs/05-operations/04-cost-and-capacity.md, docs/05-operations/05-container-deployment-runbook.md, docs/05-operations/06-performance-and-load-plan.md, apps/web/src/lib/webhook-limiter.ts, packages/domain/src/webhook.ts, workers/workflow/src/egress-gateway.ts, docs/06-delivery/m8-slices.md, workers/workflow/src/worker-limits.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/knowledge-worker.ts, workers/workflow/src/agent-main.ts, workers/workflow/src/sandbox-worker.ts, packages/database/src/mailer.ts, packages/database/src/alerts.ts, infrastructure/autoscaling/README.md, infrastructure/autoscaling/hpa-plan.yaml, infrastructure/autoscaling/keda-plan.yaml, tests/load/README.md, tests/load/local.mjs, docs/06-delivery/evidence/M2-measurements.json, apps/web/src/app/o/[organizationId]/assistants/value/page.tsx, apps/web/src/server/rule-hook-ingress.ts, apps/web/src/server/inbox-intake.ts, packages/workflows/src/automation-workflow.ts]
 tests: []
 ---
 
@@ -36,11 +36,14 @@ In the commands below, `compose` is the helper from [Installing with Docker Comp
 | Database connections for `worker` | `workers/workflow/src/worker-limits.ts` | 12 |
 | Database connections for `connector-worker` | The same | Its Activities at once, and 2 more. So 10 by default |
 | Database connections for `mail-worker`, `alert-worker` | Their own files | 4, 2 |
+| More database connections in `web`, for incoming webhooks, payment callbacks, rule addresses and shared inbox addresses | Their own files in `apps/web/src/server` | 2 each, opened at first use |
 | Sign-in attempts | `packages/auth/src/index.ts` | 10 a minute for each client address |
 | Sign-up attempts | `packages/auth/src/index.ts` | 5 a minute for each client address |
 | Other authentication routes | `packages/auth/src/index.ts` | 100 a minute for each client address |
 | Webhook calls with a token nobody issued | The webhook limiter | 300 a minute from one address |
 | Webhook calls on one replica | The webhook limiter | 3000 a minute, and 32 at once |
+| Calls to rule addresses, and to shared inbox addresses | The same limiter, counted apart for each kind | The same two limits |
+| Client portal pages and API key reads | Not set | No limit of their own |
 | Connections through the gateway | The gateway | Refused above 64 sockets, which is 32 connections |
 | Activities at once in `worker` | `workers/workflow/src/worker-limits.ts` | 8 |
 | Activities at once in `connector-worker` | `ENSEMUS_CONNECTOR_ACTIVITY_SLOTS` | 8, and you can set 1 to 32 |
@@ -70,6 +73,8 @@ Nothing in `compose.yaml` fixes the address of `worker`, `agent-worker`, `knowle
 - **More `worker` containers** poll the same queue, and Temporal shares tasks between them. The same goes for `agent-worker` and `knowledge-worker`, each on its own queue. Every container brings its own database connections.
 - **More `dispatcher` containers** claim events with row locks that skip what another has claimed. The stack ships with one. Check a backlog here against a Temporal or store outage first, because more dispatchers do not help with those.
 - **`connector-worker`** has one job, which is holding credentials. Each send opens one connection through the gateway. `ENSEMUS_CONNECTOR_ACTIVITY_SLOTS` raises how much one does at once.
+
+Each organization adds one short workflow run every minute, even when it has nothing to do. So the load on `worker`, and the history Temporal keeps, grow with the number of organizations.
 
 A worker's work and the web's load are in separate containers, so a busy worker takes no web process's memory. They do share PostgreSQL, and that shared pressure has not been measured.
 

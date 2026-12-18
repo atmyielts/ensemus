@@ -24,7 +24,8 @@ import { S3ObjectStore } from '@ensemus/storage';
 import { withRawKnowledgeObjects } from '@ensemus/application/knowledge/raw-objects';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { createActivities, type WorkflowProbe } from '@ensemus/workflows/activities';
-import { configureWebhookSender } from '@ensemus/application/outgoing-webhook-pass';
+import { configureWebhookOutlet } from '@ensemus/application/outgoing-webhook-pass';
+import { FileKeyProvider, openSealed } from '@ensemus/secrets/broker';
 import { createWebhookSender, outgoingWebhooksOn } from './webhook-sender';
 import { createBillingActivities } from '@ensemus/workflows/billing-activities';
 import { AesGcmPayloadCodec } from '@ensemus/workflows/codec';
@@ -140,7 +141,14 @@ async function main() {
     reviewKeys: skills.reviewKeys,
   };
   // Outgoing webhooks reach other systems only when the operator says so (ADR-057 D4).
-  if (outgoingWebhooksOn()) configureWebhookSender(createWebhookSender());
+  // Only then does this process read the private key, to open the signing secrets it sends with.
+  if (outgoingWebhooksOn()) {
+    const keys = new FileKeyProvider([readSecret('SECRET_SEALING_PRIVATE_KEY')]);
+    configureWebhookOutlet({
+      send: createWebhookSender(),
+      open: (sealed, binding) => openSealed(keys, sealed, binding),
+    });
+  }
   const worker = await Worker.create({
     connection,
     namespace: process.env.TEMPORAL_NAMESPACE ?? 'default',

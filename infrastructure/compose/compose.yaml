@@ -192,6 +192,10 @@ services:
       # The same mode and billing setting as web, so loadSaasConfig refuses billing on Sovereign here too.
       ENSEMUS_MODE: ${ENSEMUS_MODE:-sovereign}
       ENSEMUS_BILLING_ENABLED: ${ENSEMUS_BILLING_ENABLED:-false}
+      # The address in front of the link in a Telegram digest.
+      ENSEMUS_PUBLIC_URL: ${ENSEMUS_PUBLIC_URL:-https://localhost:8443}
+      # Only the exact value `on` lets this worker send webhooks to the addresses a company adds (ADR-057).
+      ENSEMUS_OUTGOING_WEBHOOKS: ${ENSEMUS_OUTGOING_WEBHOOKS:-off}
     secrets:
       - temporal_codec_key
       - db_worker_url

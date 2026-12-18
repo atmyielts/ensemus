@@ -5,7 +5,7 @@ area: op-run
 tickets: []
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [workers/workflow/src/main.ts, workers/workflow/src/redrive.ts, workers/workflow/src/ledger-backlog.ts, workers/workflow/src/healthcheck.ts, workers/workflow/src/migrate.ts, workers/workflow/src/dispatch-errors.ts, packages/database/src/dispatcher.ts, packages/workflows/src/workflows.ts, packages/workflows/src/constants.ts, packages/workflows/src/codec.ts, packages/workflows/src/activities.ts, infrastructure/containers/Dockerfile.worker, infrastructure/compose/temporal/setup-namespace.sh, tests/stack/platform.test.ts, tests/replay/replay.test.ts, docs/05-operations/05-container-deployment-runbook.md, workers/workflow/src/dispatcher.ts, workers/workflow/src/connector-worker.ts, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/workflows/src/webhook-workflow.ts, packages/workflows/src/connector-sync-workflow.ts, infrastructure/compose/compose.yaml, workers/workflow/src/agent-main.ts, workers/workflow/src/knowledge-worker.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alert-worker.ts, workers/workflow/src/federation-worker.ts, workers/workflow/src/sandbox-worker.ts, workers/workflow/src/worker-limits.ts, packages/workflows/src/agent-run.ts, packages/workflows/src/knowledge-ingest-workflow.ts, packages/workflows/src/knowledge-purge-workflow.ts, packages/workflows/src/knowledge-sweep-workflow.ts, packages/workflows/src/suite-upkeep-workflow.ts, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/compose.sandbox.yaml]
+sources: [workers/workflow/src/main.ts, workers/workflow/src/redrive.ts, workers/workflow/src/ledger-backlog.ts, workers/workflow/src/healthcheck.ts, workers/workflow/src/migrate.ts, workers/workflow/src/dispatch-errors.ts, packages/database/src/dispatcher.ts, packages/workflows/src/workflows.ts, packages/workflows/src/constants.ts, packages/workflows/src/codec.ts, packages/workflows/src/activities.ts, infrastructure/containers/Dockerfile.worker, infrastructure/compose/temporal/setup-namespace.sh, tests/stack/platform.test.ts, tests/replay/replay.test.ts, docs/05-operations/05-container-deployment-runbook.md, workers/workflow/src/dispatcher.ts, workers/workflow/src/connector-worker.ts, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/workflows/src/webhook-workflow.ts, packages/workflows/src/connector-sync-workflow.ts, infrastructure/compose/compose.yaml, workers/workflow/src/agent-main.ts, workers/workflow/src/knowledge-worker.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alert-worker.ts, workers/workflow/src/federation-worker.ts, workers/workflow/src/sandbox-worker.ts, workers/workflow/src/worker-limits.ts, packages/workflows/src/agent-run.ts, packages/workflows/src/knowledge-ingest-workflow.ts, packages/workflows/src/knowledge-purge-workflow.ts, packages/workflows/src/knowledge-sweep-workflow.ts, packages/workflows/src/suite-upkeep-workflow.ts, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/compose.sandbox.yaml, packages/workflows/src/automation-workflow.ts, packages/application/src/automation-pass.ts, workers/workflow/src/alerts/loop.ts]
 tests: []
 ---
 
@@ -21,13 +21,13 @@ In the commands below, `compose` is the helper from [Installing with Docker Comp
 
 | Service | What it runs | What it reaches | Starts with |
 |---|---|---|---|
-| `worker` | `dist/main.js`. Runs every workflow, and the Activities that only need PostgreSQL and the object store | PostgreSQL, Temporal, object store | Always |
+| `worker` | `dist/main.js`. Runs every workflow, and the Activities that only need PostgreSQL and the object store | PostgreSQL, Temporal, object store, and outside addresses if you turn on [webhooks to other systems](outbound-traffic.md) | Always |
 | `agent-worker` | `dist/agent-main.js`. Runs model calls, tool steps, and the checks an assistant has to pass | PostgreSQL, Temporal, object store, and a model gateway if you added one | Always. It has no route to a model until you add one. See [local models](local-models.md) |
 | `knowledge-worker` | `dist/knowledge-worker.js`. Reads uploaded and synced documents, makes them searchable, and removes what was made from them | PostgreSQL, Temporal, object store | Always |
 | `dispatcher` | `dist/dispatcher.js`. Reads committed events and starts or signals workflows | PostgreSQL, Temporal, and the tombstone ledger prefix of the object store | Always |
 | `connector-worker` | `dist/connector-worker.js`. Runs the Activities that hold a credential or read what strangers send | PostgreSQL, Temporal, the egress gateway | Only with the `connectors` profile. See [the connector worker](connector-worker.md) |
 | `mail-worker` | `dist/mail-worker.js`. Sends queued email. It polls PostgreSQL, not Temporal | PostgreSQL, the mail gateway | Only with the `mail` profile |
-| `alert-worker` | `dist/alert-worker.js`. Sends Telegram and browser alerts. It polls PostgreSQL, not Temporal | PostgreSQL, the four alert gateways | Only with the `alerts` profile |
+| `alert-worker` | `dist/alert-worker.js`. Sends Telegram and browser alerts, and takes in the commands people send from Telegram. It polls PostgreSQL, not Temporal | PostgreSQL, the four alert gateways | Only with the `alerts` profile |
 | `federation-worker` | `dist/federation-worker.js`. Moves what one organization shared to another | PostgreSQL, Temporal, object store | Only with the `federation` profile and `ENSEMUS_CROSS_ORG_ENABLED=true`. It stops without that setting |
 | `sandbox-worker` | `dist/sandbox-worker.js`. Hands a skill's code to a runner you provide | PostgreSQL, Temporal, object store, the runner | Only with `compose.sandbox.yaml` and its `sandbox` profile |
 | `provision-roles` | A shell script, once, and then it exits. Creates missing database roles, and sets the passwords of the worker logins from their secret files | PostgreSQL | Before `migrate`, on every `up` |
@@ -62,6 +62,7 @@ Delivery is at least once, so a crash in the dispatcher repeats an action, and e
 | `tenantRemindersWorkflow` | A Temporal schedule for each organization, every 15 minutes | The tenant's upkeep: reminders, overdue approvals, unfinished byte deletions, stranded runs |
 | `knowledgeSweepWorkflow` | The same kind of schedule | Brings in changed connector content, and finishes closures and deletions |
 | `suiteUpkeepWorkflow` | The same kind of schedule, and a sign-in attempt that ended | Clears old Google and Microsoft sign-in attempts and reads |
+| `tenantAutomationWorkflow` | A Temporal schedule for each organization, every minute | The small jobs people wait for: Telegram commands, rules, shared inbox sorting, retried runs, digests, and webhooks to other systems. They wait while the organization is read-only, suspended or leaving |
 | `externalActionWorkflow` | The event for an approved action | Takes one action to sent, failed, unknown or cancelled. It never retries a send blindly. Its workflow ID can only ever run once |
 | `webhookDeliveryWorkflow` | The event for a stored webhook | Gives one delivery a durable place to be verified, in the connector worker |
 | `connectorSyncWorkflow` | A sync request, or a revoked connection | Runs passes of a connection's sync, with the cursor kept in PostgreSQL |
@@ -78,13 +79,13 @@ Delivery is at least once, so a crash in the dispatcher repeats an action, and e
 | `federationGrantAcceptedWorkflow`, `federationDeliveryWorkflow`, `federationPurgeWorkflow` | Events between two organizations | Collaboration. The last two use the federation worker |
 | `platformProbeWorkflow` | Nothing in the product | The smoke test for a deployment. It carries no business data |
 
-The dispatcher creates three schedules for a tenant when the organization is created: reminders, the knowledge sweep and suite upkeep. Each runs every 15 minutes. It checks every tenant's schedules each time it starts. You should see `dispatcher.schedules_reconciled` with a `count` in its log, which counts organizations.
+The dispatcher creates four schedules for a tenant when the organization is created. Reminders, the knowledge sweep and suite upkeep run every 15 minutes. Automation runs every minute. It checks every tenant's schedules each time it starts. You should see `dispatcher.schedules_reconciled` with a `count` in its log, which counts organizations.
 
 ## What happens when something stops
 
 | What stops | What you see | What happens to the work |
 |---|---|---|
-| `worker` | Plan runs stop moving | Nothing is lost. Temporal holds the runs, and they carry on when it returns. A paused approval is still paused |
+| `worker` | Plan runs stop moving. Telegram commands, rules and digests wait | Nothing is lost. Temporal holds the runs, and they carry on when it returns. A paused approval is still paused |
 | `dispatcher` | New work does not start, and decisions do not wake their run | Events stay in the outbox and go out when it returns |
 | Temporal | `dispatcher.delivery_failed` with an error code | Events wait, and an outage costs them no attempts. The web tier keeps working |
 | PostgreSQL | `/api/health/ready` answers 503. Activities fail and retry | Work Activities retry through an outage shorter than a day. After that the run reports the failure honestly, and the work is marked failed |
@@ -164,6 +165,7 @@ The namespace keeps a closed run's history for 72 hours, or for `ENSEMUS_TEMPORA
 - **`worker.crashed` or `dispatcher.crashed` with `errorCode` `ConfigError`, and the process exits.** A secret or setting is missing or empty. The log holds only the code, and not which one, so go through the secrets that service has in `compose.yaml`, and check that each file is mounted and not empty.
 - **`Temporal codec key must be 32 bytes`.** `TEMPORAL_CODEC_KEY` is not a base64 value of 32 bytes. The dispatcher and every worker that polls Temporal have to hold the same one. This codec takes one key, so changing it while runs are open leaves them unable to read their own history.
 - **`worker.probe_failed`.** The worker could not ask Temporal whether a run is open. It treats the answer as open, and asks again at the next sweep, so nobody's work is failed because of it.
+- **`automation.failed`.** One of the jobs that run every minute failed for one organization. The log line has an `errorCode`, and `job` says which one. The other jobs still ran, and it is tried again.
 - **`work.run_stranded` or `work.failed`.** The upkeep found work whose run has closed, and marked it. People see it on the work's page.
 - **A second start of the same action.** The dispatcher treats "already started" as success. It does not start a second run, and that is what stops a redelivered event sending twice.
 

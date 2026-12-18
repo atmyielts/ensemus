@@ -24,7 +24,7 @@ import { createServiceContext } from '@ensemus/database/service';
 import { eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { makeTwoTenants } from '../helpers/product';
-import { urls } from '../helpers/stack';
+import { unlocked, urls } from '../helpers/stack';
 
 const refusedWith = (code: string, work: Promise<unknown>) =>
   expect(work).rejects.toSatisfy(
@@ -130,9 +130,11 @@ describe('rules', () => {
       },
     });
     expect(hookToken).toMatch(/^[A-Za-z0-9_-]{43}$/);
-    expect(await recordRuleHookCall(web.db, 'x'.repeat(43), { title: 'nope' })).toBe(false);
+    expect(await recordRuleHookCall(web.db, 'x'.repeat(43), { title: 'nope' }, unlocked)).toBe(
+      false,
+    );
     const title = randomUUID().slice(0, 8);
-    expect(await recordRuleHookCall(web.db, hookToken!, { title })).toBe(true);
+    expect(await recordRuleHookCall(web.db, hookToken!, { title }, unlocked)).toBe(true);
     await runAutomationRules(worker.db, service, new Date());
     const [made] = await withTenantTx(web.db, owner, (tx) =>
       tx
@@ -147,7 +149,7 @@ describe('rules', () => {
     // A paused rule's address takes nothing.
     const [rule] = (await listRules(web.db, owner)).filter((r) => r.id === id);
     await setRuleActive(web.db, owner, { id, version: rule!.version, active: false });
-    expect(await recordRuleHookCall(web.db, hookToken!, { title: 'later' })).toBe(false);
+    expect(await recordRuleHookCall(web.db, hookToken!, { title: 'later' }, unlocked)).toBe(false);
   });
 
   it('keeps the events from people at the web tier', async () => {

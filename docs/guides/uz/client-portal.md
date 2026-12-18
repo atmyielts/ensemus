@@ -20,7 +20,7 @@ Mijoz işning nomi, holati va muddatini kóradi va ular yangilanib turadi. Içki
 1. **New link** (yangi havola) ostida mijozni tanlang va kontaktning ismini yozing.
 2. **Make link** (havola yaratiş) tugmasini bosing va havolani kontaktga yuboring. U faqat bir marta kórsatiladi va 90 kun işlaydi.
 
-Havolani darhol tóxtatiş uçun **Revoke** (bekor qiliş) tugmasini bosing.
+Havolani darhol tóxtatiş uçun **Revoke** (bekor qiliş) tugmasini bosing. Ensemus zaxira nusxadan tiklansa, barça havolalar bekor qilinadi, şuning uçun yangilarini yarating.
 
 ## Mijoz bilan yozişiş
 

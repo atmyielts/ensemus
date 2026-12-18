@@ -110,7 +110,7 @@ export interface paths {
         };
         /**
          * Read one Work Unit with an API key
-         * @description ADR-057. Takes no session: the API key in the Authorization header (Bearer ens_...) is the only authority, and it reads as the member the key was made for, under their access now. Only the title, status and dates come back. A missing, revoked or expired key, another company, and work the member cannot read all answer 404 alike.
+         * @description ADR-057. Takes no session: the API key in the Authorization header (Bearer ens_...) is the only authority, and it reads as the member the key was made for, under their access now. Only the title, status and dates come back. A missing, revoked or expired key, another company, a suspended one, and work the member cannot read all answer 404 alike (ADR-071).
          */
         get: {
             parameters: {

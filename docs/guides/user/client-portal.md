@@ -5,7 +5,7 @@ area: clients
 tickets: [WORK-01]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/automation/portal/page.tsx, apps/web/src/app/portal/[token]/page.tsx, apps/web/src/components/automation/portal-link-form.tsx, apps/web/src/server/portal-actions.ts, packages/application/src/client-portal.ts, packages/database/migrations/0911_client_portal.sql]
+sources: [apps/web/src/app/o/[organizationId]/automation/portal/page.tsx, apps/web/src/app/portal/[token]/page.tsx, apps/web/src/components/automation/portal-link-form.tsx, apps/web/src/server/portal-actions.ts, packages/application/src/client-portal.ts, packages/database/migrations/0911_client_portal.sql, packages/database/migrations/0919_public_doors.sql]
 tests: []
 ---
 
@@ -27,7 +27,7 @@ The client sees its title, status and due date, kept up to date. Never internal 
 1. Under **New link**, choose the client and type the contact's name.
 2. Press **Make link**, and send the link to the contact. It is shown only once and works for 90 days.
 
-Press **Revoke** to stop a link at once.
+Press **Revoke** to stop a link at once. If Ensemus is restored from a backup, every link is revoked, so make new ones.
 
 ## Talk with the client
 

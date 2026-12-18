@@ -1,8 +1,9 @@
 // A request carrying an API key (ADR-057 D1). Binds only the key's ID and its secret's SHA-256, which reveal
 // that one live key, and from its row binds the tenant and the key's person, so nothing about either comes
 // from the request. The person must still be an active member. Answers null, without calling `fn`, when no
-// live key matches. Every read inside still runs under the ordinary rules for that person.
+// live key matches, or the company does not serve reads now (ADR-071). Every read inside still runs under the ordinary rules for that person.
 import { and, eq, sql } from 'drizzle-orm';
+import { doorServes } from './public-doors';
 import { memberships } from './schema';
 import { apiKeys } from './schema-automation';
 import type { AppDatabase, Tx } from './tenant';
@@ -37,6 +38,7 @@ export function withApiKeyTx<T>(
       await tx.execute(
         sql`select set_config('app.organization_id', ${found.organizationId}, true)`,
       );
+      if (!(await doorServes(tx, found.organizationId, 'read'))) return null;
       const [person] = await tx
         .select({ userId: memberships.userId })
         .from(memberships)

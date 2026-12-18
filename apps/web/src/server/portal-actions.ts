@@ -5,7 +5,6 @@
 // with that link's client.
 import { AppError, canonicalId } from '@ensemus/application';
 import {
-  commentAsClient,
   createPortalLink,
   replyToClient,
   revokePortalLink,
@@ -13,7 +12,7 @@ import {
   unsharePortalWork,
 } from '@ensemus/application/client-portal';
 import { redirect } from 'next/navigation';
-import { getRuntime } from './runtime';
+import { commentThroughPortal } from './portal-door';
 import { requireTenant } from './tenant';
 
 const page = (organizationId: string) => `/o/${organizationId}/automation/portal`;
@@ -83,7 +82,7 @@ export async function replyToClientAction(organizationId: string, form: FormData
 
 /** The client's own comment, from their link. */
 export async function clientCommentAction(token: string, form: FormData) {
-  const ok = await commentAsClient(getRuntime().app, token, {
+  const ok = await commentThroughPortal(token, {
     workUnitId: idOf(form, 'workUnitId'),
     body: text(form, 'body'),
   });

@@ -1,6 +1,6 @@
 // In PL/pgSQL, a table alias that has the name of one of the function's record variables is read as the
 // variable. Until the variable holds a row, the statement stops with "record is not assigned yet", and only
-// when it runs: creating the function says nothing (0917).
+// when it runs: creating the function says nothing (0920).
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
