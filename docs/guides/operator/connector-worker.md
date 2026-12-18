@@ -5,7 +5,7 @@ area: op-run
 tickets: []
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [docs/00-foundation/adr/ADR-027-verified-external-actions.md, workers/workflow/src/connector-worker.ts, workers/workflow/src/egress-gateway.ts, infrastructure/compose/compose.yaml, docs/05-operations/05-container-deployment-runbook.md, docs/06-delivery/evidence/M3-report.md, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/domain/src/webhook.ts, apps/web/src/lib/webhook-limiter.ts, apps/web/src/server/api.ts, packages/application/src/errors.ts, workers/workflow/src/worker-limits.ts, workers/workflow/src/connector-composition.ts, packages/application/src/webhooks.ts, packages/application/src/external-actions.ts, packages/database/migrations/0571_platform_mail_security.sql, packages/domain/src/alerts.ts, infrastructure/compose/compose.business.yaml, packages/contracts/src/business-adapter.ts]
+sources: [docs/00-foundation/adr/ADR-027-verified-external-actions.md, workers/workflow/src/connector-worker.ts, workers/workflow/src/egress-gateway.ts, infrastructure/compose/compose.yaml, docs/05-operations/05-container-deployment-runbook.md, docs/06-delivery/evidence/M3-report.md, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/domain/src/webhook.ts, apps/web/src/lib/webhook-limiter.ts, apps/web/src/server/api.ts, packages/application/src/errors.ts, workers/workflow/src/worker-limits.ts, workers/workflow/src/connector-composition.ts, packages/application/src/webhooks.ts, packages/application/src/external-actions.ts, packages/database/migrations/0571_platform_mail_security.sql, packages/domain/src/alerts.ts, infrastructure/compose/compose.business.yaml, packages/contracts/src/business-adapter.ts, apps/web/src/server/rule-hook-ingress.ts]
 tests: []
 ---
 
@@ -31,7 +31,7 @@ The gateway forwards bytes and reads nothing. TLS runs through it, from the conn
 
 ## With the profile off
 
-There is no connector worker and no gateway, and the stack makes no outbound attempt. The API answers `CONNECTOR_NOT_AVAILABLE`, with the words "This connector is not available on this deployment." The webhook address answers 404.
+There is no connector worker and no gateway, so nothing goes out this way. The API answers `CONNECTOR_NOT_AVAILABLE`, with the words "This connector is not available on this deployment." The webhook address answers 404. The addresses for rules and shared inboxes are separate, and answer with this profile off too.
 
 ## Turning it on
 

@@ -1302,108 +1302,108 @@
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
-      "size_bytes": 6785,
-      "sha256": "0eede79955c838a0c3311d6266ad0cc8925b7a382ff75aa28de9251c1560077e"
+      "size_bytes": 7823,
+      "sha256": "0382cba5823a0058001301f769a0ea876c32c7745c76de113036eb41e358110e"
     },
     {
       "path": "guides/operator/after-a-restore.md",
-      "size_bytes": 263,
-      "sha256": "95387acf3eb3d21d10543aeedf27c33615b0b5017ca38565d2832cb92170d4c8"
+      "size_bytes": 24006,
+      "sha256": "bebe7c836bed524dbab83f68bf415233e269aee648a1fb708fcfd4ce3354e2aa"
     },
     {
       "path": "guides/operator/backup-and-restore.md",
-      "size_bytes": 245,
-      "sha256": "5abe88b7d028be62f86ac0c9c9ee10dc20e3f21b9e01f75aca8ff73767aef563"
+      "size_bytes": 21433,
+      "sha256": "912597d5d87c248fbc7f1ee8bdfad17ed8cad2116b5445b1b3e42106c4c83a49"
     },
     {
       "path": "guides/operator/billing-operations.md",
-      "size_bytes": 408,
-      "sha256": "55434d65cd7eef71d13471862c3742aa46a5f0c86035593ad913e0fc13c4540e"
+      "size_bytes": 20508,
+      "sha256": "c0bbfac7e9d7c2caa46a003f74c6a1f6e2e7b3321034da0f56cad3f312d99121"
     },
     {
       "path": "guides/operator/configuration.md",
-      "size_bytes": 19232,
-      "sha256": "7b6fbd4c1d14458565f423fec17f102b907bc8ab58c042c3cad4c2b223d5029d"
+      "size_bytes": 52282,
+      "sha256": "ae84a7b19c75dd9c6e07f223a1a7e44a3a833f4e1db1777bbd02447961c22b0f"
     },
     {
       "path": "guides/operator/connector-worker.md",
-      "size_bytes": 14785,
-      "sha256": "9376c3960967fb294f5ba626260c0f47932553f342b7cd20254ee11bf572806b"
+      "size_bytes": 16627,
+      "sha256": "49e2967f6b59d4870951724dd490229c3245c82aaa52d19149d548c0de6b4158"
     },
     {
       "path": "guides/operator/diagnostics-export.md",
-      "size_bytes": 6639,
-      "sha256": "f7852e7ab98ce44d285667d88b52a87444e061890aadb9ff0517f3c3ee4bc0f2"
+      "size_bytes": 8482,
+      "sha256": "d55d60d0f9a7577dd2a4af715bcdc11d518d1c0b5df944e48e113fbdecdbac28"
     },
     {
       "path": "guides/operator/first-owner.md",
-      "size_bytes": 6901,
-      "sha256": "405a40d867e0b7bc324022e09d2b0a04c0a10b896ae2ff4bddeea48d5000071d"
+      "size_bytes": 6993,
+      "sha256": "dec7b3c80664b709c9819bd0f390d03a4df8160bccbef987d7f3ee4c0d39f435"
     },
     {
       "path": "guides/operator/hosted-environments.md",
-      "size_bytes": 414,
-      "sha256": "21d7cbcb633d9b3521d0577ea5dd86fdef47758dc21f3ab37de95c88d6356716"
+      "size_bytes": 758,
+      "sha256": "a6cabf9b62c9af9a773c28ce27029d0b0326ab1077e77ee1809c96c8e7394a44"
     },
     {
       "path": "guides/operator/identity-providers.md",
-      "size_bytes": 7605,
-      "sha256": "8c01993c6c0962afafd52a57d511ef96a10f78caf31b14929183615a7ed679c8"
+      "size_bytes": 14494,
+      "sha256": "f7643eeef7a33df277cd4eb228261d5e728e39ba332ef38dcbe030c7e70aec66"
     },
     {
       "path": "guides/operator/incidents.md",
-      "size_bytes": 12208,
-      "sha256": "9ff3c5266c5cbddd1e93080d2481b2cce7b618d5363d43d72ff6ca620613091f"
+      "size_bytes": 25069,
+      "sha256": "fb5ad8548ef541191b4b6b74769b724fbf663d28e967a7d1859d4246f13e9400"
     },
     {
       "path": "guides/operator/install-compose.md",
-      "size_bytes": 14419,
-      "sha256": "bbf4f54fe2633c112603e600edac55b3090c441b98507654ff2ba0e7c9a0ddff"
+      "size_bytes": 14892,
+      "sha256": "2d7a593d7e7d2a12396960bea9bed9d80d65965500e98c11b6700c166205b0a7"
     },
     {
       "path": "guides/operator/license-issuance.md",
-      "size_bytes": 11563,
-      "sha256": "402d9e84f6fe51d8cb06e9c78d4a0e074e8a1bb07d8b98d669da9ff068a26c78"
+      "size_bytes": 15385,
+      "sha256": "0579b2074041ba19fa52595959f3c939afa40c46daf00a2263a89c276a1b606e"
     },
     {
       "path": "guides/operator/local-models.md",
-      "size_bytes": 433,
-      "sha256": "43e63efdba47cee705829d399f8137abaf5a7670bf41dfcae4e59ed5e33e501d"
+      "size_bytes": 9970,
+      "sha256": "8713f7f9898112d6497eb0dda8cb11c930af1d69f7e6e2e75b3488e5c9ad911e"
     },
     {
       "path": "guides/operator/mode-parity.md",
-      "size_bytes": 9128,
-      "sha256": "a24778bbe69d1bdebf63b6e1bb3a83f2b211a3f286b7abf807a717e40f61341e"
+      "size_bytes": 9484,
+      "sha256": "9c5f19d03cb4f0748cbed7bb1f0f23e855a32f43d1947c36f549323cde893d23"
     },
     {
       "path": "guides/operator/observability.md",
-      "size_bytes": 8653,
-      "sha256": "eb7e7be08cb16aee53c132a7391ab69e3f76ab6c20b4108d5a9f92617d523872"
+      "size_bytes": 14083,
+      "sha256": "a21ca6c57f2b5a324b694ff9f9d065d68d5167a86fdf2624ef6cf3d5f4974996"
     },
     {
       "path": "guides/operator/offline-install.md",
-      "size_bytes": 11792,
-      "sha256": "74feb885807d3809c689dd53ba00c0aeee34e9c1908392f6abd1e35538d6e9ca"
+      "size_bytes": 16027,
+      "sha256": "105ac44e6b501751439b6c652b34bec66ed0d7ef4555454e34128cf7c6894052"
     },
     {
       "path": "guides/operator/offline-upgrades.md",
-      "size_bytes": 9916,
-      "sha256": "5f5aee93a93e945a747bf052e7af51f3ead6d5ada28b1c97572ec607f5f81dfa"
+      "size_bytes": 11959,
+      "sha256": "7117f1e23ee7b81bf56f8abc5759bdad758163fb5d9949c392a63e94cb6ee816"
     },
     {
       "path": "guides/operator/outbound-traffic.md",
-      "size_bytes": 10947,
-      "sha256": "c5993661e9796742dcfdd8972c89d2deede93b615ae1407ce036a727d8729cf1"
+      "size_bytes": 17388,
+      "sha256": "88d5f1cfc6eddbbacbe5dc5709c032072f26802aeb52347b34dc3377f4a14cba"
     },
     {
       "path": "guides/operator/overview.md",
-      "size_bytes": 10946,
-      "sha256": "aed3a1659cb902331ed54f5a349f28c39cf27e8c742f061af477e210f45a1137"
+      "size_bytes": 15974,
+      "sha256": "abb54c489f4bf6f9864fad2832ed1e18f1888086692ad20b2288c6cb9eb83c35"
     },
     {
       "path": "guides/operator/provisioning-and-suspension.md",
-      "size_bytes": 4557,
-      "sha256": "3c1f1d8538713cc7ae8484f15816d152f820cfc85c2d7a1628345910b83fb5aa"
+      "size_bytes": 8915,
+      "sha256": "0b57b2d8d371235c1f69e46fe927ae4ccd57cf7bd49dcac8e6f718eddf6dc3c0"
     },
     {
       "path": "guides/operator/read-only-connectors.md",
@@ -1412,43 +1412,43 @@
     },
     {
       "path": "guides/operator/rollback.md",
-      "size_bytes": 229,
-      "sha256": "6822b6a1f8c15f6d60cde13ba63f9da17b2b0b0a0d1edb2c7fa58dd8c9b15df6"
+      "size_bytes": 7469,
+      "sha256": "cfa1a052104180e141a81305cbd654b27f05433cece91d26ef130693e1fcbf62"
     },
     {
       "path": "guides/operator/scaling-and-load.md",
-      "size_bytes": 6600,
-      "sha256": "32379076d07d694dee84c703989410118b800c1b0d66a5a4b38551157f25f402"
+      "size_bytes": 10105,
+      "sha256": "69dd5fa553cb6fda5950404b72cdda16529782b679637c0a52abd6fd6d1097d7"
     },
     {
       "path": "guides/operator/secrets.md",
-      "size_bytes": 15580,
-      "sha256": "9a5322f425eeedfb365a3a45140776cb8cf199d87390b6a2aaae8b5a0e83e148"
+      "size_bytes": 24347,
+      "sha256": "d13aa10b1bba933d8ccfc83d1090df603eb4d56166b9b05a0f293816a3363285"
     },
     {
       "path": "guides/operator/support-access.md",
-      "size_bytes": 6201,
-      "sha256": "1c39e6f2a4c6d898e04e572078a1b386095a36b3a43b25b886bbf59dc660c9b0"
+      "size_bytes": 13018,
+      "sha256": "c6747acd40e195b64809a88f05c2ad3cbeb54872ed710ab482960f65e9233d1d"
     },
     {
       "path": "guides/operator/third-party-licenses.md",
-      "size_bytes": 384,
-      "sha256": "1b55105d4a25a8fd8e6f07f890aa78e95c6a4d631759140401a63507770162cb"
+      "size_bytes": 6740,
+      "sha256": "74a5932dcde8780850bb28e8d0fb32da39e51fb439162a59d5c7bebb42e03e7c"
     },
     {
       "path": "guides/operator/upgrade.md",
-      "size_bytes": 248,
-      "sha256": "7e4b52cfe78029223fddf1ee873ebf17eacaf9b4c091d7783896e5acf0e9d019"
+      "size_bytes": 10140,
+      "sha256": "74b7364a48444ec2ba84f118423a83af469616b7e884b47c31692dfb9a7f2948"
     },
     {
       "path": "guides/operator/verify-a-release.md",
-      "size_bytes": 6475,
-      "sha256": "ad72c1943c734b076efefdc3d17108981b0e21cdcac849b7bfc84e42f888107a"
+      "size_bytes": 8567,
+      "sha256": "0bd21d4fe1c24db1df82872598bee1afe70f0bc820609ed170a4b2330d007563"
     },
     {
       "path": "guides/operator/workers-and-workflows.md",
-      "size_bytes": 10525,
-      "sha256": "ac36ca9b2af9136edbfcdfdb78d01ee90dfdadb5e476d5bee6db673c14a0b6d5"
+      "size_bytes": 16843,
+      "sha256": "866cb9bf63e5460b0b40c61ef16b49df34decfe6b33202e768a2299b499239cb"
     },
     {
       "path": "guides/user/accessibility.md",

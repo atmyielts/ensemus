@@ -5,7 +5,7 @@ area: op-run
 tickets: [OPS-06, OPS-23]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [docs/05-operations/01-slos-and-reliability.md, docs/05-operations/02-deployment-and-recovery.md, docs/05-operations/05-container-deployment-runbook.md, workers/workflow/src/redrive.ts, workers/workflow/src/ledger-backlog.ts, workers/workflow/src/reapply-command.ts, workers/workflow/src/dispatch-errors.ts, packages/database/src/dispatcher.ts, packages/workflows/src/codec.ts, packages/workflows/src/workflows.ts, packages/secrets/src/broker.ts, packages/auth/src/index.ts, apps/web/src/server/runtime.ts, apps/web/src/server/tenant.ts, infrastructure/compose/compose.yaml, infrastructure/compose/temporal/setup-namespace.sh, workers/workflow/src/connector-worker.ts, workers/workflow/src/egress-gateway.ts, packages/workflows/src/external-action-step.ts, workers/workflow/src/ops-incident.ts, packages/application/src/saas/operator-incidents.ts, packages/application/src/saas/status.ts, apps/web/src/app/status/page.tsx, workers/workflow/src/halt-global.ts, workers/workflow/src/kill-switch.ts, packages/database/src/halt-operator.ts, packages/domain/src/ai.ts, infrastructure/compose/compose.models.yaml, infrastructure/compose/postgres/provision.sql, packages/workflows/src/agent-activities.ts, workers/workflow/src/agent-composition.ts, workers/workflow/src/restore-reconcile-command.ts]
+sources: [docs/05-operations/01-slos-and-reliability.md, docs/05-operations/02-deployment-and-recovery.md, docs/05-operations/05-container-deployment-runbook.md, workers/workflow/src/redrive.ts, workers/workflow/src/ledger-backlog.ts, workers/workflow/src/reapply-command.ts, workers/workflow/src/dispatch-errors.ts, packages/database/src/dispatcher.ts, packages/workflows/src/codec.ts, packages/workflows/src/workflows.ts, packages/secrets/src/broker.ts, packages/auth/src/index.ts, apps/web/src/server/runtime.ts, apps/web/src/server/tenant.ts, infrastructure/compose/compose.yaml, infrastructure/compose/temporal/setup-namespace.sh, workers/workflow/src/connector-worker.ts, workers/workflow/src/egress-gateway.ts, packages/workflows/src/external-action-step.ts, workers/workflow/src/ops-incident.ts, packages/application/src/saas/operator-incidents.ts, packages/application/src/saas/status.ts, apps/web/src/app/status/page.tsx, workers/workflow/src/halt-global.ts, workers/workflow/src/kill-switch.ts, packages/database/src/halt-operator.ts, packages/domain/src/ai.ts, infrastructure/compose/compose.models.yaml, infrastructure/compose/postgres/provision.sql, packages/workflows/src/agent-activities.ts, workers/workflow/src/agent-composition.ts, workers/workflow/src/restore-reconcile-command.ts, packages/application/src/run-retries.ts, workers/workflow/src/webhook-sender.ts]
 tests: []
 ---
 
@@ -30,7 +30,7 @@ A command does not see an optional service unless its profile is on. So add `--p
 1. See what is up: `compose ps`.
 2. Read what stopped: `compose logs --since 15m web worker dispatcher agent-worker knowledge-worker`. Logs hold codes and IDs, and no content. See [observability](observability.md) for what each event means.
 3. Ask whether the web tier can reach its database: `curl -k https://localhost:8443/api/health/ready`.
-4. **If you do not trust what is being sent, stop the connector worker now.** It is reversible, and it stops everything that goes through a customer's connection: `compose stop connector-worker`. A send under way when it stops may have gone, and that action ends `unknown`, for a person to resolve. An action no worker picks up within an hour ends failed, having reached nobody. Three more services reach outside: `mail-worker` sends account and notification email, `alert-worker` sends phone and browser alerts, and `agent-worker` calls AI models. To stop assistants everywhere, use the [stop switch](#stop-every-assistant).
+4. **If you do not trust what is being sent, stop the connector worker now.** It is reversible, and it stops everything that goes through a customer's connection: `compose stop connector-worker`. A send under way when it stops may have gone, and that action ends `unknown`, for a person to resolve. An action no worker picks up within an hour ends failed, having reached nobody. Four more services reach outside: `mail-worker` sends account and notification email, `alert-worker` sends phone and browser alerts and Telegram replies, `agent-worker` calls AI models, and `worker` sends webhooks to other systems if you turned those on. To stop assistants everywhere, use the [stop switch](#stop-every-assistant).
 5. Write down the time, and what you did. Keep what you take from logs out of public places, because it holds IDs.
 
 ## Stop every assistant
@@ -53,7 +53,7 @@ compose run --rm --no-deps -T migrate node dist/halt-global.js release SWITCH_ID
 `list` prints nothing when no switch of yours is in force.
 
 - **What stops:** each model call and each step an assistant takes asks first, and a call already under way is cut off. A waiting run can take about half a minute to notice. Actions an assistant proposed are not sent, even when a person approved them.
-- **What does not stop:** people's own work, and actions people asked for themselves. Stop `connector-worker` for those.
+- **What does not stop:** people's own work, and actions people asked for themselves. Stop `connector-worker` for those. Rules people set up, and webhooks to other systems, go on too. Those run in `worker`.
 - **What it costs:** a run that was under way ends as stopped. Releasing the switch does not start it again, so people start those runs again themselves.
 - **Organizations can see it and cannot lift it.** Its row in the database is the only record, with your reason and the times. No audit log has it.
 
@@ -154,6 +154,8 @@ If nobody restored anything, this is what a forged ledger entry looks like from 
 
 The delivery row says what happened, and the table in [the connector worker](connector-worker.md) says what to do. A poison event ends as `MALFORMED_PAYLOAD`, and is not retried, so it cannot loop. For a leaked endpoint address, make a new endpoint, move the sender, and disable the old one. No page disables one, and [the connector worker](connector-worker.md) says how.
 
+Other secret addresses work without sign-in too: client portal links, rule addresses and shared inbox addresses. API keys work the same way. If one leaks, people in that organization revoke, pause or remove it themselves, and make a new one.
+
 For sign-in refusals across everyone, the usual cause is your own proxy in front, with `ENSEMUS_TRUSTED_PROXIES` empty, so that everyone shares one allowance. See [configuration](configuration.md). The allowance for signing in and signing up clears within a minute. Asking for a password reset takes up to an hour, and asking for a confirmation email up to five minutes.
 
 ## Sign-in broken by identity settings
@@ -172,7 +174,7 @@ There is no rotate command, and these steps have not been exercised. Work out wh
 | Secret | Held by | What it opens |
 |---|---|---|
 | `db_app_url` | `web` | Tenant data, one tenant at a time, as the application role |
-| `db_worker_url`, `db_connector_url`, `db_knowledge_url` | `worker`, `connector-worker` and `knowledge-worker`, one each. `federation-worker` and `restore-reconcile` use the first too | The same reach as `db_app_url` |
+| `db_worker_url`, `db_connector_url`, `db_knowledge_url` | `worker`, `connector-worker` and `knowledge-worker`, one each. `federation-worker` and `restore-reconcile` use the first too | The same reach as `db_app_url`. The first also reads the signing secrets of webhooks to other systems |
 | `db_agent_url` | `agent-worker`, `restore-reconcile` | The same, and what assistants were sent and answered |
 | `db_auth_url` | `web`, `auth-restore` | Identity tables |
 | `db_mailer_url` | `mail-worker`, `alert-worker` | Mail and alerts waiting to go, and every account's name and email address |
@@ -224,12 +226,12 @@ The others follow the same pattern, such as `model-anthropic` and `egress-anthro
 | `agent.activity_failed`, and the gateway is quiet | The provider answered with a refusal, or the key is no longer good | The key is the customer's. Ask an admin to test the model on their Models page |
 | `agent-worker` is not running | No assistant can work, whatever the provider does | `compose up -d agent-worker` |
 
-- **What happens by itself:** a call that fails for a passing reason is tried up to three more times, seconds apart. Then the run fails. If `agent-worker` is down, a run waits up to five minutes for it.
+- **What happens by itself:** a call that fails for a passing reason is tried up to three more times, seconds apart. Then the run fails. If `agent-worker` is down, a run waits up to five minutes for it. A run that failed because the model or a worker was not available is started again up to twice, 5 and then 20 minutes later, with at most 20 such starts a day for one organization.
 - **A run never moves to another provider unless the organization chose one for that.** So do not expect it, and do not promise it.
 - **Reversible step:** to stop calls that fail or may still be billed, stop that one provider with [the stop switch](#stop-every-assistant).
 - **Fallback:** people can do the work themselves, or an admin can approve a model from another provider.
 - **Tell people it is the provider,** with `model_provider` as the origin. See below.
-- **Afterwards:** release the switch if you set one. Failed runs do not start again by themselves, so people start them.
+- **Afterwards:** release the switch if you set one. A run that used up its two new tries does not start again by itself, so people start it.
 
 ## Telling people
 

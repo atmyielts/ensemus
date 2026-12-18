@@ -5,7 +5,7 @@ area: op-install
 tickets: [FOUND-05]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/temporal/temporal-start.sh, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/secrets/src/broker.ts, packages/workflows/src/codec.ts, packages/auth/src/index.ts, apps/web/start.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/main.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/specifications/implementation-backlog.csv, apps/web/src/server/api.ts, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/postgres/upgrade-roles.sql, infrastructure/compose/postgres/upgrade-roles-workers.sql, infrastructure/compose/postgres/upgrade-roles-mail.sql, infrastructure/compose/postgres/upgrade-roles-m8.sql, infrastructure/compose/postgres/provision-federation.sh, infrastructure/compose/postgres/provision-marketplace.sql, infrastructure/compose/compose.backup.yaml, infrastructure/compose/compose.sandbox.yaml, infrastructure/compose/compose.residency.yaml, infrastructure/compose/sandbox.md, infrastructure/compose/sovereign/compose.sovereign.yaml, infrastructure/scripts/evaluation-key.mjs, workers/workflow/src/agent-main.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alerts/config.ts, workers/workflow/src/connector-composition.ts, workers/workflow/src/checkout-composition.ts, packages/auth/src/mfa.ts, packages/auth/src/restore.ts, workers/workflow/src/identity-operator.ts]
+sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/temporal/temporal-start.sh, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/secrets/src/broker.ts, packages/workflows/src/codec.ts, packages/auth/src/index.ts, apps/web/start.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/main.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/specifications/implementation-backlog.csv, apps/web/src/server/api.ts, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/postgres/upgrade-roles.sql, infrastructure/compose/postgres/upgrade-roles-workers.sql, infrastructure/compose/postgres/upgrade-roles-mail.sql, infrastructure/compose/postgres/upgrade-roles-m8.sql, infrastructure/compose/postgres/provision-federation.sh, infrastructure/compose/postgres/provision-marketplace.sql, infrastructure/compose/compose.backup.yaml, infrastructure/compose/compose.sandbox.yaml, infrastructure/compose/compose.residency.yaml, infrastructure/compose/sandbox.md, infrastructure/compose/sovereign/compose.sovereign.yaml, infrastructure/scripts/evaluation-key.mjs, workers/workflow/src/agent-main.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alerts/config.ts, workers/workflow/src/connector-composition.ts, workers/workflow/src/checkout-composition.ts, packages/auth/src/mfa.ts, packages/auth/src/restore.ts, workers/workflow/src/identity-operator.ts, packages/database/migrations/0905_api_keys_and_webhooks.sql, packages/application/src/client-portal.ts]
 tests: []
 ---
 
@@ -78,6 +78,13 @@ Anyone who can run Docker on this host can read every one of these files, from t
 | The Paddle API key | `connector-worker`, through `ENSEMUS_PADDLE_API_KEY_FILE` | With `paddle` as a checkout provider |
 | The OIDC client ID and secret | `web` | With `ENSEMUS_OIDC_DISCOVERY_URL` set. See [identity providers](identity-providers.md) |
 | Database URLs for `ensemus_operator`, `ensemus_support`, `ensemus_eraser` and `ensemus_marketplace` | The operator commands | Only for those commands. The first three roles cannot log in until you let them, and the last does not exist until you create it. See [configuration](configuration.md) |
+
+**Secrets that live in the database.** People make these in the product, so they have no file:
+
+| What | How it is stored |
+|---|---|
+| API keys, client portal links, and the addresses for rules and shared inboxes | Only as a SHA-256 hash. Nobody can read one back, so a lost one has to be made again |
+| Signing secrets of webhooks to other systems | **As plain text, not sealed.** `web` cannot read them back. The `ensemus_worker` login, the superuser and anyone with an unencrypted copy of the database can |
 
 ## Creating secrets for a new installation
 
@@ -206,7 +213,7 @@ compose run --rm --no-deps dispatcher node dist/ledger-backlog.js
 
 ### `auth_secret`
 
-The code reads one value, and there is no setting for an old one. Everyone is signed out when `web` is recreated, and has to sign in again.
+The code reads one value, and there is no setting for an old one. Everyone is signed out when `web` is recreated, and has to sign in again. API keys and client portal links do not depend on it, so they go on working.
 
 **This locks out everyone who uses two-step sign-in.** Their authenticator keys and recovery codes are encrypted with this value, so under a new one neither their app nor a recovery code works. That can include you and every owner. List them first, and plan how you will reach them:
 
@@ -279,5 +286,7 @@ This gap is listed for the project to close before the outside review.
   ```
 
   Row-level security limits `ensemus_app` to a bound tenant, but whoever holds the login can bind any tenant.
+
+  If it was `ensemus_worker`, the signing secrets of webhooks to other systems may have leaked too. Ask each organization that has one to remove it and add it again, which makes a new secret.
 
 A leak of customer data can carry duties of its own, which are for your organization to work out.

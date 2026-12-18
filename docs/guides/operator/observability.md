@@ -5,7 +5,7 @@ area: op-run
 tickets: [OPS-04]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [packages/telemetry/src/index.ts, packages/telemetry/src/console-guard.ts, packages/workflows/src/safe-logger.ts, packages/workflows/src/activities.ts, packages/database/src/dispatcher.ts, apps/web/src/app/api/health/live/route.ts, apps/web/src/app/api/health/ready/route.ts, apps/web/src/instrumentation.ts, apps/web/healthcheck.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/main.ts, workers/workflow/src/healthcheck.ts, workers/workflow/src/reapply-command.ts, infrastructure/containers/Dockerfile.web, infrastructure/containers/Dockerfile.worker, infrastructure/compose/compose.yaml, docs/05-operations/01-slos-and-reliability.md, workers/workflow/src/dispatcher.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/egress-gateway.ts, docs/06-delivery/m8-slices.md, packages/telemetry/src/otel.ts, packages/telemetry/src/metrics.ts, packages/telemetry/src/tracing.ts, packages/telemetry/src/span-redaction.ts, packages/telemetry/src/client-address-watch.ts, packages/config/src/index.ts, workers/workflow/src/activity-tracing.ts, workers/workflow/src/agent-main.ts, workers/workflow/src/knowledge-worker.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alert-worker.ts, workers/workflow/src/federation-worker.ts, workers/workflow/src/sandbox-worker.ts, infrastructure/observability/alerts.yaml, infrastructure/observability/service-dashboard.json, infrastructure/compose/postgres/backup/base-backup.sh, apps/web/src/server/client-address.ts, apps/web/src/app/status/page.tsx, workers/workflow/src/ops-erase.ts]
+sources: [packages/telemetry/src/index.ts, packages/telemetry/src/console-guard.ts, packages/workflows/src/safe-logger.ts, packages/workflows/src/activities.ts, packages/database/src/dispatcher.ts, apps/web/src/app/api/health/live/route.ts, apps/web/src/app/api/health/ready/route.ts, apps/web/src/instrumentation.ts, apps/web/healthcheck.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/main.ts, workers/workflow/src/healthcheck.ts, workers/workflow/src/reapply-command.ts, infrastructure/containers/Dockerfile.web, infrastructure/containers/Dockerfile.worker, infrastructure/compose/compose.yaml, docs/05-operations/01-slos-and-reliability.md, workers/workflow/src/dispatcher.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/egress-gateway.ts, docs/06-delivery/m8-slices.md, packages/telemetry/src/otel.ts, packages/telemetry/src/metrics.ts, packages/telemetry/src/tracing.ts, packages/telemetry/src/span-redaction.ts, packages/telemetry/src/client-address-watch.ts, packages/config/src/index.ts, workers/workflow/src/activity-tracing.ts, workers/workflow/src/agent-main.ts, workers/workflow/src/knowledge-worker.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alert-worker.ts, workers/workflow/src/federation-worker.ts, workers/workflow/src/sandbox-worker.ts, infrastructure/observability/alerts.yaml, infrastructure/observability/service-dashboard.json, infrastructure/compose/postgres/backup/base-backup.sh, apps/web/src/server/client-address.ts, apps/web/src/app/status/page.tsx, workers/workflow/src/ops-erase.ts, apps/web/src/server/rule-hook-ingress.ts, apps/web/src/server/inbox-intake.ts]
 tests: []
 ---
 
@@ -38,7 +38,7 @@ A line looks like this:
 
 **So you will not find content in a log,** such as a work title, a file name or a person's address. That is why a line tells you what kind of thing broke, and a person then looks at the row. `organizationId` and `userId` can appear, so treat your log store as holding identifiers.
 
-A line with a non-zero `droppedFields` means code tried to log something the allowlist does not hold. That is worth a report, and it is not itself an incident. `alert_worker.started` always has 2, which is a known fault.
+A line with a non-zero `droppedFields` means code tried to log something the allowlist does not hold. That is worth a report, and it is not itself an incident. `alert_worker.started` always has 2 and `automation.failed` always has 1, which are known faults.
 
 **Log rotation.** `compose.yaml` sets none, so the Docker daemon's own settings apply. Set rotation there, or the logs can fill the disk.
 
@@ -64,6 +64,8 @@ A line with a non-zero `droppedFields` means code tried to log something the all
 | `blobs.purge_failed` | `worker` | Byte deletions the store refused. They are tried again later |
 | `work.failed`, `work.run_stranded` | `worker` | Work failed, or its run closed under it |
 | `reminders.failed` | `worker` | One tenant's reminders could not be raised |
+| `automation.failed` | `worker` | One of the jobs that run every minute failed for one tenant. It is tried again |
+| `rules.hook_failed`, `inbox.intake_failed` | `web` | A call to a rule's address, or mail for a shared inbox, could not be stored. The sender got a 503 |
 | `audit.refusal_failed` | `web` | A refusal could not be recorded. The refusal itself still held |
 | `auth.error`, `auth.warning` | `web` | The sign-in library reported a problem, by code |
 | `egress_gateway.target_unreachable`, `egress_gateway.at_capacity` | Every gateway | See [the connector worker](connector-worker.md) |
