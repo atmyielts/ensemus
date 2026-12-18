@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
 import { axeFindings } from '../support/look';
 import { PASSWORD, createOrganization, signUp } from '../../helpers/forms';
-import { totpCode } from '../../helpers/totp';
+import { previousTotpFromUri } from '../../helpers/totp';
 
 test.describe('custom record native forms', () => {
   for (const javaScriptEnabled of [true, false])
@@ -190,14 +190,13 @@ test.describe('custom record native forms', () => {
     await verify.getByLabel('Password, if you use one', { exact: true }).fill(PASSWORD);
     await verify.getByRole('button', { name: 'Set up authenticator app', exact: true }).click();
     const uri = await verify
-        .getByRole('link', { name: 'Open in an authenticator app on this device' })
-        .getAttribute('href'),
-      secret = new URL(uri!).searchParams.get('secret')!;
+      .getByRole('link', { name: 'Open in an authenticator app on this device' })
+      .getAttribute('href');
     await verify
       .locator('form')
       .filter({ has: verify.getByRole('button', { name: 'Confirm and turn on', exact: true }) })
       .getByLabel('Verification code', { exact: true })
-      .fill(totpCode(secret, Date.now() - 30000));
+      .fill(await previousTotpFromUri(uri!));
     await verify.getByRole('button', { name: 'Confirm and turn on', exact: true }).click();
     await expect(
       verify.getByRole('main').getByRole('status').filter({ hasText: 'Two-step sign-in is on.' }),

@@ -8,6 +8,7 @@ import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   addArtifact,
+  countUnappliedTombstones,
   createWorkUnit,
   objectKey,
   type LedgerReader,
@@ -25,6 +26,7 @@ import {
   quarantineKeyFor,
   serializeLedgerEntry,
 } from '@ensemus/domain/tombstone-ledger';
+import { createServiceContext } from '@ensemus/database/service';
 import { urls } from '../helpers/stack';
 import { reapplyCommand } from '../../workers/workflow/src/reapply-command';
 
@@ -125,6 +127,26 @@ describe('the re-apply command', () => {
     await expect(run(store, '--confirm', file.ref)).resolves.toBe(0);
     expect(store.objects.has(bytesOf(a, file.id))).toBe(false);
     await expect(run(store)).resolves.toBe(0);
+  });
+
+  it('reports without acting, and agrees with what acting then does', async () => {
+    const store = new MemoryStore();
+    const a = await newOrg();
+    const whole = await wholeFile(store, a, 'whole.txt');
+    const gone = await wholeFile(store, a, 'gone.txt');
+    store.objects.delete(bytesOf(a, gone.id));
+    const keys = [...store.objects.keys()].sort();
+    const missing = () =>
+      countUnappliedTombstones(worker.db, store, createServiceContext(a.organizationId));
+
+    await expect(run(store, '--report')).resolves.toBe(1);
+    await expect(run(store, '--report', '--confirm', whole.ref)).resolves.toBe(1);
+    expect([...store.objects.keys()].sort()).toEqual(keys);
+    expect(await missing()).toBe(2);
+
+    await expect(run(store, '--confirm', whole.ref)).resolves.toBe(0);
+    expect(await missing()).toBe(0);
+    await expect(run(store, '--report')).resolves.toBe(0);
   });
 
   it('exits non-zero for an object that is not an entry, and zero once it is moved aside', async () => {

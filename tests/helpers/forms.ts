@@ -94,7 +94,9 @@ export function assembled(raw: string): string {
   for (let left = /<template id="P:(\w+)"><\/template>/; left.test(html);) {
     html = html.replace(left, (_, id: string) => segments.get(id) ?? '');
   }
-  return html;
+  // A part that was ready at once keeps the comments React puts around it, and one that arrived late lost
+  // them above. Without them, one page reads the same either way. A part that never arrived keeps its `$?`.
+  return html.replaceAll('<!--$-->', '').replaceAll('<!--/$-->', '');
 }
 
 export async function read(path: string, jar?: Jar) {

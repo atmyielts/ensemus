@@ -172,6 +172,7 @@ This changes nothing. It prints one line of JSON for each thing it finds. **It e
 | In the report | What it means | What to do |
 |---|---|---|
 | `entry_unconfirmed` | The ledger says a file or a knowledge source was deleted, and its contents are all still there | Step 3 |
+| `entry_to_apply` | A deletion this database does not know, or only partly. Step 4 applies it without asking. It can be a file, a knowledge source, a meeting or a comment | Read each one. If it looks false, Step 3 |
 | `entry_invalid` | Something in the ledger folder is not a real entry | Step 3 |
 | `RUN_CLOSED` | Work waited on a run that is over. Step 4 marks it failed, and people can try again. An assistant's run also starts again by itself, up to twice, once `worker` is back | Nothing. To hold assistants back, use the stop switch in [Incident runbooks](incidents.md) before Step 6 |
 | `RUN_UNKNOWN` | Temporal could not answer. The work is left alone | Get Temporal healthy, then run it again |
@@ -182,16 +183,16 @@ This changes nothing. It prints one line of JSON for each thing it finds. **It e
 
 `RESTORE_PENDING` in the error means Step 1 is not finished.
 
-## Step 3: decide about entries it will not act on
+## Step 3: decide about the entries
 
-Most entries are applied without asking. If the file's contents are already gone, nothing can be lost. **An entry for a meeting or a comment is also applied without asking,** because there is no file to look for. The report does not name those, and only counts all entries in `restore_reconcile.ledger`. So if you suspect a false entry, look in the store under `tombstone-ledger/` before Step 4. An entry that names a whole file, or a whole knowledge source, waits for you, and that organization stays locked, because **someone who got hold of the ledger's storage key could write a false entry to destroy a file.**
+Most entries are applied without asking. If the file's contents are already gone, nothing can be lost. **An entry for a meeting or a comment is also applied without asking,** because there is no file to look for. **The report names every one of these as `entry_to_apply`, and this is your last chance to stop it.** If you suspect a false one, use `--quarantine` as below. An entry that names a whole file, or a whole knowledge source, waits for you, and that organization stays locked, because **someone who got hold of the ledger's storage key could write a false entry to destroy a file.**
 
 You get each entry as `ledgerEntry`. Copy it exactly as printed. Something in the folder with no readable name is only counted, and then `--quarantine` takes its full name in the store, starting with `tombstone-ledger/`. There is no way to say "all of them", on purpose.
 
 | You decide | Use | What happens |
 |---|---|---|
 | The deletion is real. It happened after the backup | `--confirm` and the entry | **The file is destroyed for good** |
-| Nobody deleted that file | `--quarantine` and the entry | The entry moves to `tombstone-ledger-quarantine/`, the file stays, and the organization's lock opens |
+| Nobody deleted that file, meeting or comment | `--quarantine` and the entry | The entry moves to `tombstone-ledger-quarantine/`, the contents stay, and the organization's lock opens |
 
 **How to decide:** ask the organization, or look for the deletion in logs and records from after the backup. If nothing restored this install and it locked by itself, treat every entry as false until someone proves otherwise. See [Incident runbooks](incidents.md).
 
@@ -254,18 +255,16 @@ These options are marked in the code as still waiting for a security review by a
 
 ### The other command
 
-`reapply-ledger.js` does only the ledger part. It takes the same options, except `--apply` and `--record-active-source-closure`. **It has no report mode, so it always acts, even with no options.** It deletes again whatever the ledger names and Step 3 does not hold back.
+`reapply-ledger.js` does only the ledger part. It takes the same options, except `--apply` and `--record-active-source-closure`. **It acts at once, even with no options,** and deletes again whatever the ledger names and Step 3 does not hold back. Only `--report` makes it change nothing. With `--report` it names the same entries as Step 2, as `tombstone_ledger.entry_unconfirmed` and `tombstone_ledger.entry_to_apply`. It also takes `--confirm`, to show what that would do, and refuses every option that changes something.
 
-**If one organization is locked and nothing was restored, look first.** The first command below changes nothing, and names the entries that wait for you. Then decide as in Step 3. The second command carries out your decision, and also applies every other entry that is missing:
+**If one organization is locked and nothing was restored, look first.** The first command below changes nothing. It names the entries that wait for you, and the ones it would apply. Decide about both kinds as in Step 3. The second command carries out your decision, **and also applies every other entry the first one named,** so put every false entry in the same command:
 
 ```sh
-compose --profile ops run --rm --no-deps restore-reconcile
+compose run --rm --no-deps worker node dist/reapply-ledger.js --report
 compose run --rm --no-deps worker node dist/reapply-ledger.js --quarantine "an entry exactly as printed"
 ```
 
-**If the first command names no entry and the organization is still locked,** the missing entry is for a meeting, a comment, or something whose contents are gone. Find it in the store, under `tombstone-ledger/`, and decide before you run the second.
-
-It ends with `tombstone_ledger.reapplied` and its counts. Exit 0 means nothing is left. Exit 1 means something is still `failed`, `invalid` or `unconfirmed`. Exit 2 means it refused before it did anything, such as `NOT_A_LEDGER_ENTRY` or `CONFIRM_FILE_UNREADABLE`.
+It ends with `tombstone_ledger.reported` or `tombstone_ledger.reapplied`, and its counts. Exit 0 means nothing is left. Exit 1 means something is still `failed`, `invalid` or `unconfirmed`, or that a report found something to apply. Exit 2 means it refused before it did anything, such as `NOT_A_LEDGER_ENTRY`, `CONFIRM_FILE_UNREADABLE`, or `REPORT_CHANGES_NOTHING` for a report with an option that changes something.
 
 ## Step 5: look at what already went out
 

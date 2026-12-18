@@ -53,11 +53,11 @@ const tools = join(repoRoot, 'workers', 'workflow', 'dist', 'tools');
 
 /**
  * The stack these scripts restore over: the project it runs as, and the files it was started with, the same
- * ones tests/helpers/stack.ts uses. Compose names a project after the first file's folder unless
- * COMPOSE_PROJECT_NAME says otherwise, and the gates set it, so a fixed `compose` named a project that was not
- * running: nothing was stopped, and pg_restore found no PostgreSQL (RESTORE_FAILED_ensemus).
+ * ones tests/helpers/stack.ts uses. compose.yaml names the project `ensemus` unless COMPOSE_PROJECT_NAME says
+ * otherwise, and the gates set it. With a name that is not running nothing is stopped, and pg_restore finds no
+ * PostgreSQL (RESTORE_FAILED_ensemus).
  */
-const PROJECT = process.env.COMPOSE_PROJECT_NAME ?? 'compose';
+const PROJECT = process.env.COMPOSE_PROJECT_NAME ?? 'ensemus';
 const COMPOSE_FILES = [
   'infrastructure/compose/compose.yaml',
   'infrastructure/compose/compose.test.yaml',

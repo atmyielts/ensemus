@@ -11,6 +11,7 @@ import {
   getWorkFollowState,
   listMyNotifications,
   listWorkComments,
+  inspectTombstoneLedger,
   reapplyTombstoneLedger,
   unassign,
   type ObjectStore,
@@ -217,6 +218,15 @@ describe('comments on work', () => {
         yield [...objects.keys()];
       },
     } as unknown as Parameters<typeof reapplyTombstoneLedger>[1];
+    // A report names it, and leaves the comment where it is.
+    const named: string[] = [];
+    const inspect = () =>
+      inspectTombstoneLedger(worker.db, store, createServiceContext, undefined, {
+        onToApply: (found) => named.push(found.targetId),
+      });
+    expect(await inspect()).toMatchObject({ tombstonesAdded: 1, toApply: 1, failed: 0 });
+    expect(named).toEqual([id]);
+    expect(await raw(web, owner, unit.id)).toHaveLength(1);
     expect(await reapplyTombstoneLedger(worker.db, store, createServiceContext)).toMatchObject({
       entries: 1,
       tombstonesAdded: 1,
@@ -229,6 +239,7 @@ describe('comments on work', () => {
       tombstonesAdded: 0,
       failed: 0,
     });
+    expect(await inspect()).toMatchObject({ toApply: 0, failed: 0 });
   });
 
   it('goes by the retention rule for files', async () => {
