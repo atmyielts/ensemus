@@ -4,7 +4,7 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { mainOf } from '../helpers/flows';
+import { mainOf, withoutFormNumbers } from '../helpers/flows';
 import { assembled } from '../helpers/forms';
 import { repoRoot } from '../helpers/stack';
 
@@ -48,5 +48,54 @@ describe('a streamed page, put back together', () => {
     expect(mainOf(assembled(await page(50, 'One')))).not.toBe(
       mainOf(assembled(await page(50, 'Two'))),
     );
+  });
+});
+
+describe('the numbers React gives forms', () => {
+  /** A form whose action is a Server Action, which React names by number so it can be posted without scripts. */
+  const form = (wait: number, label: string) => {
+    const action = Object.assign(async () => {}, {
+      $$FORM_ACTION: (number: string) => ({ name: `$ACTION_REF_${number}`, data: null }),
+    });
+    const content = () => h('form', { action: action as never }, h('button', null, label));
+    const later = async () => {
+      await new Promise((done) => setTimeout(done, wait));
+      return content();
+    };
+    return h(wait > 0 ? later : content);
+  };
+  const beside = async (sidebar: number, label = 'Save') => {
+    const stream = await renderToReadableStream(
+      h(
+        'html',
+        null,
+        h(
+          'body',
+          null,
+          h('aside', null, form(sidebar, 'Sign out')),
+          h('main', null, form(0, label)),
+        ),
+      ),
+    );
+    return mainOf(assembled(await new Response(stream).text()));
+  };
+
+  it('depend on what rendered first, and are left out when pages are compared', async () => {
+    const sidebarFirst = await beside(0);
+    const pageFirst = await beside(50);
+    // The control: one page, two numbers.
+    expect(sidebarFirst).toContain('$ACTION_REF_1');
+    expect(pageFirst).toContain('$ACTION_REF_0');
+
+    expect(withoutFormNumbers(pageFirst)).toBe(withoutFormNumbers(sidebarFirst));
+    expect(withoutFormNumbers(await beside(0, 'Other'))).not.toBe(withoutFormNumbers(sidebarFirst));
+  });
+
+  it('are all that is left out', () => {
+    expect(withoutFormNumbers('name="$ACTION_2:0" name="$ACTION_REF_12"')).toBe(
+      'name="$ACTION_n:0" name="$ACTION_REF_n"',
+    );
+    const which = 'name="$ACTION_ID_40ab" value="2"';
+    expect(withoutFormNumbers(which)).toBe(which);
   });
 });

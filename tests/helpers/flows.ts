@@ -9,6 +9,14 @@ export const locationOf = (response: Response) => response.headers.get('location
 export const mainOf = (html: string) =>
   (/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? '').replaceAll('<!-- -->', '');
 
+/**
+ * A page to compare with another, without the numbers React gives its forms. It numbers them in the order they
+ * happen to render, the sidebar's and the page's together, so one page can come out with either number. For
+ * comparing only: a form is posted back with the names it came with.
+ */
+export const withoutFormNumbers = (html: string) =>
+  html.replace(/(\$ACTION_(?:REF_)?)\d+/g, (_, name: string) => `${name}n`);
+
 export { statusOn } from './rendered-status';
 
 /** One card of a page, by the ID of its heading. Empty when the page does not have it. */
