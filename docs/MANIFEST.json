@@ -1322,8 +1322,8 @@
     },
     {
       "path": "guides/operator/billing-operations.md",
-      "size_bytes": 23413,
-      "sha256": "0f9d8e2101ee55b14d4217f9591952904f9fc8bf75c3527be6adaaac6ed25532"
+      "size_bytes": 23496,
+      "sha256": "09b3735d60f265e64806c382e7d9089be6b347aaf10ae4394b954bdbbe9c400b"
     },
     {
       "path": "guides/operator/configuration.md",
