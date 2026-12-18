@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { siteLanguage } from '@/server/marketing';
 import { Brand } from './brand';
+import { InstantTheme } from './instant-theme';
 import { LanguageMenu } from './language-menu';
 import { Vignette } from './vignettes';
 import './marketing.css';
@@ -14,6 +15,7 @@ export async function AuthFrame({ children }: { children: ReactNode }) {
   const { language, t } = await siteLanguage();
   return (
     <div className="mk-auth">
+      <InstantTheme />
       <aside className="mk-auth-art" aria-label={t('About Ensemus')}>
         <div className="mk-auth-top">
           <Brand />

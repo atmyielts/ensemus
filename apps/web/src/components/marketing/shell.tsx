@@ -6,6 +6,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { FOOTER_NAV, PRIMARY_NAV } from '@/lib/marketing/site';
 import { siteLanguage } from '@/server/marketing';
 import { Brand } from './brand';
+import { InstantTheme } from './instant-theme';
 import { LanguageMenu } from './language-menu';
 import { HeaderNav, MenuNav } from './nav';
 import './marketing.css';
@@ -95,6 +96,7 @@ export async function MarketingFrame({
   const { t } = await siteLanguage();
   return (
     <div className="mk">
+      <InstantTheme />
       <a className="mk-skip" href="#mk-main">
         {t('Skip to content')}
       </a>
