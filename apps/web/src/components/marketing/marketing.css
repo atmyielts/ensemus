@@ -2715,7 +2715,13 @@
   min-height: calc(100dvh - 1.5rem);
 }
 .mk-error-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding-top: 2rem;
+}
+.mk-error-top .theme-control {
+  color: var(--mk-stage-ink);
 }
 .mk-error .mk-lost {
   flex: 1;

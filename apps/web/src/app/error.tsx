@@ -4,7 +4,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSyncExternalStore, useTransition } from 'react';
 import { Arrow, Brand } from '@/components/marketing/brand';
+import { InstantTheme } from '@/components/marketing/instant-theme';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { parseLanguage, siteTranslator } from '@/lib/marketing/i18n';
+// This page can be the first to use the website's look, so it brings the styles itself.
+import '@/components/marketing/marketing.css';
 
 // Shown when a page outside an organization fails for a reason nobody can act on here, in the public website's
 // look (pages inside an organization have their own). The cause stays in the server's logs,
@@ -37,9 +41,11 @@ export default function ErrorPage({
     });
   return (
     <div className="mk mk-error">
+      <InstantTheme />
       <section className="mk-stage-panel mk-error-panel">
         <div className="mk-wrap mk-error-top">
           <Brand />
+          <ThemeToggle />
         </div>
         <main className="mk-wrap mk-lost">
           <span className="mk-eyebrow">
