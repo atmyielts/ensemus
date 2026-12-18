@@ -46,7 +46,11 @@ import {
 import { currentRunInputClassInTx } from './model-admission';
 import { lockReadAuthorityBeforeBody } from './read-authority';
 import { listOfferedConnectedTools, type OfferedConnectedTool } from '../connected-tools';
-import { listUsableConnections, type UsableConnection } from '../suite-connections';
+import {
+  listEmailSendConnections,
+  listUsableConnections,
+  type UsableConnection,
+} from '../suite-connections';
 export { loadAgentReadScope } from './read-scope';
 export type { UsableConnection } from '../suite-connections';
 export type { OfferedConnectedTool } from '../connected-tools';
@@ -278,7 +282,13 @@ export function createContextSource(deps: {
           const granted = agentSpecV1Schema.safeParse(rows[0]?.spec);
           return [
             rows,
-            await listUsableConnections(tx, context.membershipId),
+            [
+              ...(await listUsableConnections(tx, context.membershipId)),
+              // Only for a run that may propose one, so every other run's prompt keeps its exact bytes.
+              ...(granted.success && granted.data.tools.allow.includes('email.send')
+                ? await listEmailSendConnections(tx)
+                : []),
+            ],
             granted.success
               ? await listOfferedConnectedTools(
                   tx,

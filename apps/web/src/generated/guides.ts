@@ -4828,6 +4828,363 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "repeating-work",
+    "title": "Repeating work",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Some work comes round again, such as a report every Monday. Set it up once, and Ensemus creates the work for you each time."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Set it up"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open "
+          },
+          {
+            "t": "strong",
+            "v": "Work"
+          },
+          {
+            "t": "text",
+            "v": ", press "
+          },
+          {
+            "t": "strong",
+            "v": "New work"
+          },
+          {
+            "t": "text",
+            "v": ", then follow "
+          },
+          {
+            "t": "strong",
+            "v": "Set up repeating work"
+          },
+          {
+            "t": "text",
+            "v": " below the form."
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "Field"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What to put"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "What should be true each time?"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The title every piece of work gets"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Pattern"
+              },
+              {
+                "t": "text",
+                "v": " and "
+              },
+              {
+                "t": "strong",
+                "v": "How often"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "By day, week or month, and whether it is every one or every second one"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "On these days"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "For a weekly pattern. Choose at least one"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Day of the month"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "For a monthly pattern. A shorter month uses its last day"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Time"
+              },
+              {
+                "t": "text",
+                "v": " and "
+              },
+              {
+                "t": "strong",
+                "v": "Time zone"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A clock time, and the place whose clock shows it"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Starts on"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "It never falls before this date"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Days until it is due"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Optional. 0 is the day the work appears"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The work appears within about 15 minutes of the time you chose. You are its owner, and you can hand it to someone else once it exists."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When the clocks change, the time on the clock stays the same."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "See what it has done"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each one has its own page. It shows the next three dates, and what the latest dates came to, with a link to each piece of work."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You see your own. Owners and admins see everyone's, except those for restricted work and those for projects they cannot see."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Change, pause or end it"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "What you saved cannot be edited. To change it, end it and save another."
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Pause"
+            },
+            {
+              "t": "text",
+              "v": " stops it for now. Owners and admins can pause someone else's. Only the person it belongs to can start it again."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "End it for good"
+            },
+            {
+              "t": "text",
+              "v": " cannot be undone. Work it already created stays."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When it stops by itself"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "It acts as you, with what you may do on the day. If that no longer works, it creates nothing, pauses, and sends you a notification. The page says why. This happens when its project has been archived, or when you can no longer open that project."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If the person it belongs to has left, the company's owners are notified. They are not told about one for restricted work."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If Ensemus was not running for a while, or your company was suspended, only the latest missed date is made up. The page counts the others."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it cannot do yet"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "It creates work for people. It cannot start a workflow or an assistant."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "dependencies",
     "title": "Dependencies between work",
     "section": "work",
@@ -18521,8 +18878,9 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 "v": "). See "
               },
               {
-                "t": "text",
-                "v": "What agents may do, and approvals"
+                "t": "link",
+                "v": "What agents may do, and approvals",
+                "href": "agent-tools-and-approvals"
               }
             ]
           ],
@@ -18868,6 +19226,367 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "agent-tools-and-approvals",
+    "title": "What agents may do, and approvals",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An assistant may use only the abilities ticked when it was set up in Automation Studio, and only with the access of the person who started it. It cannot give itself more."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Abilities"
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "Ability"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What it does"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Can read the work it is given"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Reads that work's title, details and progress"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Can read attached files"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Reads the text of files attached to that work"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Can prepare draft files"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Saves a draft file on the work. New assistants start with this ticked, because a run's own answer is deleted when the run ends"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Can propose emails"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Writes an exact email for a person to approve. It never sends one itself"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Approvals"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When an assistant proposes an email, its run waits. The run page says "
+          },
+          {
+            "t": "strong",
+            "v": "Waiting for approval"
+          },
+          {
+            "t": "text",
+            "v": " and links to the approval."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The person asked is the work's accountable owner. If that is the person who started the run, or they cannot do it, another owner or admin who can see the work is asked. Nobody approves their own run's action."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The approval shows exactly what would be sent. Nothing goes out unless that person approves it. Once it is sent, the run carries on."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it cannot do"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It cannot send anything without a person's approval."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "If anything it tried was refused, its run does not end as "
+            },
+            {
+              "t": "strong",
+              "v": "Finished"
+            },
+            {
+              "t": "text",
+              "v": ". See "
+            },
+            {
+              "t": "link",
+              "v": "Checking and accepting agent output",
+              "href": "agent-output"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "agent-output",
+    "title": "Checking and accepting agent output",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open a piece of work, then its assistant activity, to see how a run ended."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "How a run ends"
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "Status"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Means"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Finished"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "It gave an answer, the answer named at least one work item or file it really read, or a draft file it saved lists its sources, and nothing it tried was refused"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Outcome unknown"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "One of those was missing. Check its result before relying on it"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Finished"
+          },
+          {
+            "t": "text",
+            "v": " does not mean the result is right. It means the checks above passed."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where the result is"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "What a run read and wrote is deleted when it ends. A draft file it saved stays with the work's files, and the run page links there. An assistant that may not save draft files leaves nothing to read, and Automation Studio warns about that."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Accepting it"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A run never marks work as done. When it ends, the work waits to be checked. A person reads the result, then marks the work done or moves it back to in progress. Another run can start once the work is back in progress."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "agent-studio",
     "title": "Agent Studio",
     "section": "agents",
@@ -19030,6 +19749,99 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "t": "text",
             "v": "A workflow review needs its own rehearsal, review and security check, but no model checks."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "assistants",
+    "title": "Assistants",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Assistants"
+          },
+          {
+            "t": "text",
+            "v": " lists the runs started on your behalf, those still going and those that have ended. Each opens a page with its steps, and a way to stop it while it runs."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Starting one"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open a piece of work, then its assistant activity, choose a published assistant and press "
+          },
+          {
+            "t": "strong",
+            "v": "Start a run"
+          },
+          {
+            "t": "text",
+            "v": ". It works with your access and no more."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Before you start, the page says if nothing can run yet: when no AI model is turned on, or no spending limit is set for this month. A spending limit is set per month, so a new month needs one too."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "While a run is going, the work cannot take another. After it ends, see "
+          },
+          {
+            "t": "link",
+            "v": "Checking and accepting agent output",
+            "href": "agent-output"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       }

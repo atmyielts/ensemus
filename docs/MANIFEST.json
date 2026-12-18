@@ -111,6 +111,16 @@
       "sha256": "19d3d9ada18d7284b8f7db193a47e11297603019ee6e6bef7f4f23213fe2a6e8"
     },
     {
+      "path": "00-foundation/adr/ADR-040-scheduled-starts.md",
+      "size_bytes": 4810,
+      "sha256": "2e6c38cdfbdc7ddf80be5a7ebbd048458c64fd57fb6ee3f6d2b4281d56ddec91"
+    },
+    {
+      "path": "00-foundation/adr/ADR-041-guided-assistant-results.md",
+      "size_bytes": 2608,
+      "sha256": "bba4fdf6596df7b083e69de6b22d22bbc7c11b87c8ed2c59119e22b32ed07f8d"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1142,8 +1152,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 4706,
-      "sha256": "0544e8d3f459f278485e790d48fb5667b79c22258e73dd1e39d337c80157591c"
+      "size_bytes": 4740,
+      "sha256": "ebc0e8181ec93f3caa412928dc1f78a398a47aa1ed3a82a6ef52929282fca2be"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1297,8 +1307,8 @@
     },
     {
       "path": "guides/user/agent-output.md",
-      "size_bytes": 298,
-      "sha256": "9d2864454f784bdb57113029e3f189fdc3bc0042feabdde8b017ca8714bfca12"
+      "size_bytes": 1587,
+      "sha256": "111a70b6e3769c3eb8f00247a1eff92693be5ed09c6fa953a14cdecb246c52f9"
     },
     {
       "path": "guides/user/agent-studio.md",
@@ -1307,8 +1317,8 @@
     },
     {
       "path": "guides/user/agent-tools-and-approvals.md",
-      "size_bytes": 398,
-      "sha256": "f8f1e6098e7bb6c008534ddc1ea138a8f0574d06b9c7906a5b3b57180b4d5f01"
+      "size_bytes": 2345,
+      "sha256": "65e3773e340b3abeb5d00bd654dd87913b2759bcee917420058cb0f76c80f06c"
     },
     {
       "path": "guides/user/agents-and-runs.md",
@@ -1322,8 +1332,8 @@
     },
     {
       "path": "guides/user/assistants.md",
-      "size_bytes": 224,
-      "sha256": "6ed583b1e6ed564e4fee0881e5f14a886aa398d29d9cdc4b76936200de0fbefe"
+      "size_bytes": 1226,
+      "sha256": "5dfa1ce7f2d811345ddb01a09f73c9915d6db4d0d9e7f7a6d99acd9049f67797"
     },
     {
       "path": "guides/user/billing-and-invoices.md",
@@ -1494,6 +1504,11 @@
       "path": "guides/user/removing-access.md",
       "size_bytes": 403,
       "sha256": "873e303a795484a48c02f7e99031d74a770b2a6b737cb1f876e74ab56e070a22"
+    },
+    {
+      "path": "guides/user/repeating-work.md",
+      "size_bytes": 2981,
+      "sha256": "d8d7d861590c1b3aee57566182e44f49b926be9fedda301c632d4a1001123faf"
     },
     {
       "path": "guides/user/reporting-a-vulnerability.md",

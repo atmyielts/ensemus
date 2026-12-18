@@ -7,6 +7,7 @@ import {
   actorOf,
   agentAssignments,
   agentRuns,
+  runInputObservations,
   agentVersions,
   appendAudit,
   approvals,
@@ -205,6 +206,12 @@ export function resumePointFrom(
   return { kind: 'tool', outcome: 'done' };
 }
 
+/** How many of the given sources an answer names by ID, however the ID's letters are written. */
+export function sourcesNamedIn(answer: string, sources: readonly { id: string }[]): number {
+  const text = answer.toLowerCase();
+  return sources.filter(({ id }) => text.includes(id.toLowerCase())).length;
+}
+
 /**
  * Whether a finished answer has shown what its manifest asked. Each check says what it really looked at,
  * and a check nobody can perform makes the answer unverified, never quietly passed. `outcome_unverified` is
@@ -215,6 +222,8 @@ export function verdictFrom(input: {
   /** The last turn's answer, as stored, if its hash still matches. */
   answer: string | null;
   evidenceRows: number;
+  /** Sources this run really read whose IDs its answer names (ADR-041 D2). */
+  namedSources?: number;
   onboardingReviewReady?: boolean;
   denials: number;
 }): 'completed' | 'outcome_unverified' {
@@ -233,7 +242,8 @@ export function verdictFrom(input: {
         }
         break;
       case 'source_citation_check':
-        if (input.evidenceRows === 0) return 'outcome_unverified';
+        if (input.evidenceRows === 0 && (input.namedSources ?? 0) === 0)
+          return 'outcome_unverified';
         break;
       case 'human_artifact_acceptance':
         // The onboarding worker will ground the exact brief and wait for its named reviewer.
@@ -1371,6 +1381,21 @@ export async function verifyOutput(
       .from(toolProposals)
       .where(and(eq(toolProposals.runId, run.id), eq(toolProposals.status, 'denied')));
 
+    // What the run read is our own record, so an answer cannot pass by naming something it never saw.
+    const read =
+      intact && parsed.success
+        ? await tx
+            .selectDistinct({ id: runInputObservations.inputId })
+            .from(runInputObservations)
+            .where(
+              and(
+                eq(runInputObservations.runId, run.id),
+                inArray(runInputObservations.inputKind, ['work_unit', 'artifact']),
+              ),
+            )
+        : [];
+    const namedSources = answer ? sourcesNamedIn(answer.content, read) : 0;
+
     const isClientBrief =
       parsed.success &&
       parsed.data.id === 'client-brief' &&
@@ -1381,6 +1406,8 @@ export async function verifyOutput(
       checks: parsed.success ? parsed.data.output.verification : null,
       answer: intact && (!isClientBrief || onboardingReviewReady) ? answer.content : null,
       evidenceRows: isClientBrief ? Number(onboardingReviewReady) : (evidence?.count ?? 0),
+      // The client brief has its own, stricter proof of sources.
+      namedSources: isClientBrief ? 0 : namedSources,
       onboardingReviewReady,
       denials: (refusedEgress?.count ?? 0) + (refusedTools?.count ?? 0),
     });

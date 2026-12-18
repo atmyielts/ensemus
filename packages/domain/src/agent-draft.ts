@@ -215,7 +215,9 @@ function compileAgentSpec(
     },
     output: {
       schema_ref: OUTPUT_SCHEMA[answers.outputFormat],
-      verification: ['schema_check', 'source_citation_check', 'organization_policy_check'],
+      // ADR-041 D1. Both formats are text, so the run is held to what it can show: sources, and no refusals.
+      // `schema_check` is for an answer a model was asked to give as JSON, which no guided assistant is.
+      verification: ['source_citation_check', 'organization_policy_check'],
     },
     evaluation: { suite_ref: STUDIO_SUITE_REF, min_pass_rate: 1 },
   };

@@ -127,6 +127,37 @@ export function earlyRefusal(facts: {
 
 const thisPeriod = (now: Date) => now.toISOString().slice(0, 7);
 
+/**
+ * What would stop any run from starting now, for a page to say before someone presses Start. Advice only: the
+ * start checks it again, and the gateway checks it at every call.
+ */
+export async function getRunReadiness(
+  database: AppDatabase,
+  context: TenantContext,
+): Promise<'MODEL_PROFILE_NOT_ACTIVE' | 'BUDGET_NOT_CONFIGURED' | null> {
+  assertPerson(context);
+  if (!can(context.role, 'agent.run')) throw new AppError('FORBIDDEN');
+  return withTenantTx(database, context, async (tx) => {
+    const [profile] = await tx
+      .select({ id: modelProfiles.id })
+      .from(modelProfiles)
+      .where(eq(modelProfiles.status, 'active'))
+      .limit(1);
+    // Any budget for this month counts, because which assistant will be started is not known yet.
+    const [budget] = await tx
+      .select({ id: budgets.id })
+      .from(budgets)
+      .where(
+        and(
+          eq(budgets.period, thisPeriod(new Date())),
+          inArray(budgets.scope, ['organization', 'agent_version']),
+        ),
+      )
+      .limit(1);
+    return earlyRefusal({ hasActiveProfile: Boolean(profile), hasBudget: Boolean(budget) });
+  });
+}
+
 async function runEarlyChecks(tx: Tx, agentVersionId: string) {
   const [profile] = await tx
     .select({ id: modelProfiles.id })

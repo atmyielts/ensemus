@@ -14,6 +14,9 @@ import { ErrorNotice } from '../ui';
 import { SubmitButton } from '../submit-button';
 import { toolGroups, toolWords } from './tool-words';
 
+/** A new assistant starts able to leave its result somewhere (ADR-041 D4). Anyone can untick it. */
+const KEEPS_RESULT = ['artifact.draft.create'];
+
 export function AgentForm({
   organizationId,
   draft,
@@ -262,7 +265,10 @@ export function AgentForm({
         <h2>What it may do</h2>
         <fieldset className="group">
           <legend>Extra abilities</legend>
-          <small>Leave these unticked for an assistant that only reads and answers.</small>
+          <small>
+            A run’s answer is deleted when the run ends. “Can prepare draft files” keeps the result
+            with the work.
+          </small>
           {missingTools.length > 0 && (
             <div className="choice-list">
               {missingTools.map((id) => (
@@ -285,7 +291,7 @@ export function AgentForm({
                         type="checkbox"
                         name="toolIds"
                         value={tool.id}
-                        defaultChecked={chosen('toolIds', tool.id, a?.toolIds ?? [])}
+                        defaultChecked={chosen('toolIds', tool.id, a?.toolIds ?? KEEPS_RESULT)}
                       />
                       <strong>{name}</strong>
                       <small>

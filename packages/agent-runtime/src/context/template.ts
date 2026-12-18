@@ -67,7 +67,8 @@ export function coverageText(included: number, leftOut: LeftOut): string {
 
 /**
  * The connections a suite tool may name, by ID, type and whose they are (ADR-038 D5). The name is an
- * admin's words, so it is fenced as data. No scope, setting or credential is ever here. Empty when the
+ * admin's words, so it is fenced as data. No scope or credential is ever here, and the only setting is the
+ * address an email connection sends as, which a proposal has to give exactly (ADR-041 D3). Empty when the
  * run has none, so nothing changes for a run without them.
  */
 export function connectionsText(
@@ -77,13 +78,16 @@ export function connectionsText(
     owner: 'organization' | 'yours';
     displayName: string;
     toolIds: readonly string[];
+    sendsAs?: string;
   }[],
 ): string {
   if (connections.length === 0) return '';
   const lines = connections.map(
     (connection) =>
       `connection_id=${connection.id} type=${connection.connectorType} owner=${connection.owner} ` +
-      `tools=${[...connection.toolIds].sort().join(',')} name=${fenced('CONNECTION_NAME', connection.displayName)}`,
+      `tools=${[...connection.toolIds].sort().join(',')} ` +
+      (connection.sendsAs ? `from_address=${JSON.stringify(connection.sendsAs)} ` : '') +
+      `name=${fenced('CONNECTION_NAME', connection.displayName)}`,
   );
   return [
     'Connected accounts you may name as connection_id. Use only these, and only for the tools listed:',

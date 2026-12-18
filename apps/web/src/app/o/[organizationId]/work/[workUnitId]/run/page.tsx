@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { listDirectory } from '@ensemus/application';
 import {
   decideControl,
+  getRunReadiness,
   listRunnableAgents,
   mayControlRun,
   workStartRefusal,
@@ -24,6 +25,7 @@ import {
   formatDateTime,
   PageHead,
 } from '@/components/ui';
+import { messageFor } from '@/lib/messages';
 import { orNotFound, requireTenant } from '@/server/tenant';
 import { controlRunAction, startRunAction } from './actions';
 import {
@@ -184,16 +186,14 @@ export default async function AgentRunPage({
   );
   // The page arrives whole, like every other. Streaming the second half let the browser hold two copies
   // of it for a moment, and hydrate one against the other.
-  const { work, runs, selected, steps, latestControl } = timeline;
+  const { work, runs, selected, steps, latestControl, pendingApprovalId } = timeline;
 
   const page = `/o/${organizationId}/work/${work.id}/run`;
   const anyLive = runs.some((run) => isLiveStatus(run.view.status));
-  const mayStart =
-    can(context.role, 'agent.run') &&
-    timeline.canChangeWork &&
-    !anyLive &&
-    workStartRefusal(work) === null;
-  const [agents, members] = await Promise.all([
+  const couldStart = can(context.role, 'agent.run') && timeline.canChangeWork && !anyLive;
+  const mayStart = couldStart && workStartRefusal(work) === null;
+  const [readiness, agents, members] = await Promise.all([
+    mayStart ? getRunReadiness(database, context) : null,
     mayStart ? listRunnableAgents(database, context) : [],
     selected ? listDirectory(database, context) : [],
   ]);
@@ -217,12 +217,15 @@ export default async function AgentRunPage({
   const earlier = runs.filter((run) => run.view.id !== selected?.view.id);
   const start = mayStart ? (
     agents.length > 0 ? (
-      <StartForm
-        organizationId={organizationId}
-        workUnitId={work.id}
-        agents={agents}
-        again={runs.length > 0}
-      />
+      <>
+        {readiness && <p className="notice warn">{messageFor(readiness)}</p>}
+        <StartForm
+          organizationId={organizationId}
+          workUnitId={work.id}
+          agents={agents}
+          again={runs.length > 0}
+        />
+      </>
     ) : (
       <p className="muted">
         No assistant has been published yet, so there is nothing to start. Someone who manages
@@ -255,6 +258,22 @@ export default async function AgentRunPage({
               )}
               <p>{words.note}</p>
               {selected.view.stop_code && <p>{stopReason(selected.view.stop_code)}</p>}
+              {pendingApprovalId && (
+                <p>
+                  <Link href={`/o/${organizationId}/approvals/${pendingApprovalId}`}>
+                    Open the approval it is waiting for
+                  </Link>
+                </p>
+              )}
+              {!live && (
+                <p>
+                  Anything it saved is with{' '}
+                  <Link href={`/o/${organizationId}/work/${work.id}`}>the work’s files</Link>.
+                  {couldStart && !mayStart
+                    ? ' Another run can start once someone has checked the result and moved the work back to in progress.'
+                    : ''}
+                </p>
+              )}
               {pending && (
                 <p className="notice warn" role="status">
                   {pending}

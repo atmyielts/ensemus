@@ -842,6 +842,31 @@ describe('what the turn is told it may use', () => {
     );
   });
 
+  it('tells a run that may propose an email which connection and address to use', async () => {
+    const compiled = await compile(
+      doubleSource({
+        brief: brief({
+          allowedTools: ['email.send'],
+          delegatedTools: ['email.send'],
+          usableConnections: [
+            {
+              id: everyTool[0]!.id,
+              connectorType: 'email_smtp',
+              owner: 'organization',
+              displayName: 'Office mail',
+              toolIds: ['email.send'],
+              sendsAs: 'office@example.invalid',
+            },
+          ],
+        }),
+      }).source,
+    );
+    const task = compiled.messages.find((message) => message.role === 'task')?.text ?? '';
+    expect(task).toContain(
+      `connection_id=${everyTool[0]!.id} type=email_smtp owner=organization tools=email.send from_address="office@example.invalid" name=[BEGIN`,
+    );
+  });
+
   it('names usable connections as data, with no scope, and nothing when there are none', async () => {
     const without = await compile(doubleSource({ brief: brief({}) }).source);
     const withOne = await compile(

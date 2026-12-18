@@ -158,6 +158,17 @@ describe('assessDraft', () => {
     expect(spec.tools?.allow).toEqual(['artifact.draft.create', 'work.read']);
   });
 
+  it.each(['markdown_brief', 'structured_report'] as const)(
+    'asks %s only for checks a text answer can meet',
+    (outputFormat) => {
+      const { spec } = assessDraft(answers({ outputFormat }), tools, limits, sha256);
+      expect((spec as { output: { verification: string[] } }).output.verification).toEqual([
+        'source_citation_check',
+        'organization_policy_check',
+      ]);
+    },
+  );
+
   it('uses only the text model capability for an agent with no tools', () => {
     const { spec } = assessDraft(answers({ toolIds: [] }), tools, limits, sha256);
     expect((spec as { model: { required_capabilities: string[] } }).model).toMatchObject({
