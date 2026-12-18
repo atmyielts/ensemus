@@ -169,7 +169,7 @@ while :; do
   fi
   if [ "${ENSEMUS_BACKUP_ONCE:-}" = 1 ]; then
     # One backup was asked for, so a failed one is a failed run.
-    find "$base_dir/base" -maxdepth 1 -name '*.json' -newer "$PGPASSFILE" | grep -q . || exit 1
+    [ "$taken" -eq 0 ] || exit 1
     exit 0
   fi
   sleep "$interval"
