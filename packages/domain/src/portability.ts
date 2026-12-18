@@ -403,6 +403,8 @@ export const PORTABILITY_INVENTORY = [
   inventory('work.saved_work_views', 'work', 'operational_excluded'),
   // 0865. What a person said to an assistant, kept with its run like the run's own words.
   inventory('ai.run_messages', 'agents', 'private_excluded'),
+  // 0866. Which example companies were added; their clients, project and work are exported as themselves.
+  inventory('experience.starter_sets', 'work', 'operational_excluded'),
 ] as const;
 
 /**
@@ -419,6 +421,7 @@ export const INVENTORY_LATER_TABLES: ReadonlySet<string> = new Set([
   'platform.alert_telegram_cursor',
   'work.saved_work_views',
   'ai.run_messages',
+  'experience.starter_sets',
 ]);
 
 // Federation trust, copies and transfer receipts belong to their source deployment. The original

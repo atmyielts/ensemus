@@ -146,6 +146,11 @@
       "sha256": "f90e425e7fdef71c9e1768a7a18ed51c8b9acf11ec41bf5f187057decccab1ac"
     },
     {
+      "path": "00-foundation/adr/ADR-047-example-companies.md",
+      "size_bytes": 1733,
+      "sha256": "04be7268a733c5249f6e2eb7b27a4a347d19c554502e0e593be0f9c3c55a69ac"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1177,8 +1182,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 4892,
-      "sha256": "3e764da3ddb53ff3a896da7ca14ce4f12fdc866d99d6271d69b862439ffb0d60"
+      "size_bytes": 4929,
+      "sha256": "bef778018080b6d50c0cbb2bc6b395baa241ee7ffa0a3e9bdb88bdf351353117"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1439,6 +1444,11 @@
       "path": "guides/user/evidence-and-completion.md",
       "size_bytes": 5052,
       "sha256": "85004d8c92055ddb59ea0afbd9a3c470f7af8cfa0334888e51ba20bf2ad60319"
+    },
+    {
+      "path": "guides/user/example-companies.md",
+      "size_bytes": 1733,
+      "sha256": "45fbcbb657f60f48188a24eee53049aab7c29a6794b64233b768b394568d7c81"
     },
     {
       "path": "guides/user/exporting-your-organization.md",

@@ -112,6 +112,10 @@ const MESSAGE_FOR = new Map<string, string>([
     'You already have as many saved filters as one person can. Remove one you no longer use.',
   ],
   [
+    'STARTER_ALREADY_ADDED',
+    'This example company is already in your organization. Remove it first to add it again.',
+  ],
+  [
     'MENTION_NO_ACCESS',
     'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.',
   ],

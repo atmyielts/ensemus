@@ -5452,6 +5452,170 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "example-companies",
+    "title": "Example companies",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An empty organization is hard to picture. An example company fills it with made-up clients, a project and work, so you can see how lists, due dates and reviews look before you add your own."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Add one"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Get started"
+            },
+            {
+              "t": "text",
+              "v": ". At the bottom, choose "
+            },
+            {
+              "t": "strong",
+              "v": "Add an example company to see how it looks"
+            },
+            {
+              "t": "text",
+              "v": ". Owners and admins see the link."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Pick "
+            },
+            {
+              "t": "strong",
+              "v": "Marketing agency"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "strong",
+              "v": "Clinic"
+            },
+            {
+              "t": "text",
+              "v": " or "
+            },
+            {
+              "t": "strong",
+              "v": "Online shop"
+            },
+            {
+              "t": "text",
+              "v": ", and press "
+            },
+            {
+              "t": "strong",
+              "v": "Add this example"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each adds one or two clients, one project and four pieces of work, due over the next two weeks. Every name starts with \"Example\". The clinic example holds no patient data. Nothing is sent to anyone, no assistant runs, and nobody gets new access."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can add each kind once at a time."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Remove one"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": " beside an example you added, tick the box and confirm. Its open work is cancelled and its project and clients are archived, following the same rules as doing that yourself. Nothing is deleted, and work someone has completed stays completed."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If the usual rules refuse a change (for example, someone else now owns a piece of work and only they may cancel it), that item is left as it was and the page says how many. Sort those out, then remove the example again."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "dependencies",
     "title": "Dependencies between work",
     "section": "work",

@@ -57,7 +57,8 @@
     "./federation": "./src/federation.ts",
     "./federation-events": "./src/federation-events.ts",
     "./tenancy": "./src/tenancy.ts",
-    "./residency": "./src/residency.ts"
+    "./residency": "./src/residency.ts",
+    "./starters": "./src/starters.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
