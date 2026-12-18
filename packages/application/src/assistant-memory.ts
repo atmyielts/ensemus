@@ -13,7 +13,7 @@ import {
 import { can } from '@ensemus/domain/policy';
 import { and, asc, desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { AppError } from './errors';
+import { AppError, pgCode } from './errors';
 import { idSchema } from './ids';
 import { listFacts, type FactView } from './knowledge/facts';
 
@@ -109,9 +109,7 @@ export async function requestForgetFact(
 }
 
 function refusalOf(error: unknown): string {
-  const code =
-    (error as { code?: string; cause?: { code?: string } })?.code ??
-    (error as { cause?: { code?: string } })?.cause?.code;
+  const code = pgCode(error);
   if (code === '23503') return 'STILL_REFERENCED';
   if (code === '42501' || code === 'EN850') return 'HELD';
   return 'FAILED';

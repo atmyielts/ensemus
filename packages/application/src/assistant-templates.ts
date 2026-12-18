@@ -17,7 +17,7 @@ import {
 import { can } from '@ensemus/domain/policy';
 import { and, eq } from 'drizzle-orm';
 import { createRule, removeRule } from './automation-rules';
-import { AppError } from './errors';
+import { AppError, pgCode } from './errors';
 import { archiveAgentDraft, createAgentDraft, getAgentDraft } from './product/agent-drafts';
 import type { ProductPorts } from './product/ports';
 
@@ -92,7 +92,7 @@ export async function installAssistantTemplate(
     );
     installId = row!.id;
   } catch (error) {
-    if ((error as { code?: string })?.code === '23505') throw new AppError('ALREADY_INSTALLED');
+    if (pgCode(error) === '23505') throw new AppError('ALREADY_INSTALLED');
     throw error;
   }
   const made: { draftId: string | null; ruleIds: string[] } = { draftId: null, ruleIds: [] };

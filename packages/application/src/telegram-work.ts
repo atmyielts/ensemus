@@ -11,7 +11,7 @@ import {
 } from '@ensemus/database';
 import { can } from '@ensemus/domain/policy';
 import { and, asc, eq, sql } from 'drizzle-orm';
-import { AppError } from './errors';
+import { AppError, pgCode } from './errors';
 import { canonicalId } from './ids';
 
 function assertPerson(context: TenantContext) {
@@ -25,7 +25,7 @@ export type TelegramWorkView = {
 };
 
 /** The company's choice and the reader's own linked chats, for the alerts page. */
-export function getTelegramWork(
+export async function getTelegramWork(
   database: AppDatabase,
   context: TenantContext,
 ): Promise<TelegramWorkView> {
@@ -67,7 +67,7 @@ export function getTelegramWork(
 }
 
 /** An owner or admin lets work titles and step names reach Telegram, or stops it. */
-export function setWorkInTelegram(
+export async function setWorkInTelegram(
   database: AppDatabase,
   context: TenantContext,
   on: boolean,
@@ -94,7 +94,7 @@ export function setWorkInTelegram(
 }
 
 /** A person takes commands from one of their own linked chats, or stops. One company per chat. */
-export function setTelegramCommands(
+export async function setTelegramCommands(
   database: AppDatabase,
   context: TenantContext,
   input: { channelId: string; on: boolean },
@@ -141,8 +141,7 @@ export function setTelegramCommands(
         });
     } catch (error) {
       // The chat already takes commands for another company. Which one is not said.
-      if ((error as { code?: string })?.code === '23505')
-        throw new AppError('TELEGRAM_CHAT_IN_USE');
+      if (pgCode(error) === '23505') throw new AppError('TELEGRAM_CHAT_IN_USE');
       throw error;
     }
   });

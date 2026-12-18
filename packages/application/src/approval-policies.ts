@@ -34,7 +34,11 @@ export async function getTwoPersonTools(database: AppDatabase, context: TenantCo
 }
 
 /** An owner or admin chooses which steps need a second person: tool names, or `outside` for every send. */
-export function setTwoPersonTools(database: AppDatabase, context: TenantContext, tools: string[]) {
+export async function setTwoPersonTools(
+  database: AppDatabase,
+  context: TenantContext,
+  tools: string[],
+) {
   assertPerson(context);
   if (!can(context.role, 'member.manage')) throw new AppError('FORBIDDEN');
   const clean = [...new Set(tools.map((t) => t.trim()).filter(Boolean))];
@@ -123,7 +127,7 @@ export async function listStepsToCosign(
  * The reader agrees, as the second person, to the exact action they were shown (its hash). Only on work they
  * can read, never on an approval that is theirs to decide, and only while it is pending.
  */
-export function cosignApproval(
+export async function cosignApproval(
   database: AppDatabase,
   context: TenantContext,
   input: { approvalId: string; shownHash: string },
@@ -163,7 +167,7 @@ export type AllowanceView = {
   endedAt: Date | null;
 };
 
-export function listMyAllowances(
+export async function listMyAllowances(
   database: AppDatabase,
   context: TenantContext,
 ): Promise<AllowanceView[]> {
@@ -190,7 +194,7 @@ export function listMyAllowances(
  * After approving a step, its approver may approve steps like it for a day: the same tool, the same target
  * (the same connection), at most 20 more, never on a step that needs a second person.
  */
-export function allowSimilarForADay(
+export async function allowSimilarForADay(
   database: AppDatabase,
   context: TenantContext,
   approvalId: string,
@@ -225,7 +229,7 @@ export function allowSimilarForADay(
   });
 }
 
-export function endAllowance(database: AppDatabase, context: TenantContext, id: string) {
+export async function endAllowance(database: AppDatabase, context: TenantContext, id: string) {
   assertPerson(context);
   return withTenantTx(database, context, async (tx) => {
     const done = await tx
@@ -309,7 +313,7 @@ export async function runApprovalAllowances(
 }
 
 /** Steps the reader approved in the last day, so they can approve ones like them for a day. */
-export function listMyRecentApprovals(database: AppDatabase, context: TenantContext) {
+export async function listMyRecentApprovals(database: AppDatabase, context: TenantContext) {
   assertPerson(context);
   return withTenantTx(database, context, (tx) =>
     tx

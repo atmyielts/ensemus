@@ -124,7 +124,7 @@ export async function createHandoff(
   });
 }
 
-export function removeHandoff(database: AppDatabase, context: TenantContext, id: string) {
+export async function removeHandoff(database: AppDatabase, context: TenantContext, id: string) {
   assertAdmin(context);
   return withTenantTx(database, context, async (tx) => {
     const done = await tx
@@ -199,7 +199,7 @@ export async function acceptHandoffOffer(
   return { agentRunId: run.id };
 }
 
-export function declineHandoffOffer(
+export async function declineHandoffOffer(
   database: AppDatabase,
   context: TenantContext,
   offerId: string,

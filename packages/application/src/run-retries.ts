@@ -230,7 +230,7 @@ export type RetryView = {
 };
 
 /** Retry chains the reader may see: their own runs, or all for an admin. */
-export function listRunRetries(
+export async function listRunRetries(
   database: AppDatabase,
   context: TenantContext,
 ): Promise<RetryView[]> {

@@ -54,7 +54,10 @@ export type RuleView = {
 };
 
 /** Active members, by name, for drafting and describing rules. */
-export function listRuleMembers(database: AppDatabase, context: TenantContext): Promise<Member[]> {
+export async function listRuleMembers(
+  database: AppDatabase,
+  context: TenantContext,
+): Promise<Member[]> {
   assertAdmin(context);
   return withTenantTx(database, context, (tx) =>
     tx
@@ -196,7 +199,7 @@ async function assertNamedMembers(
 }
 
 /** Pauses a rule, or starts it again. The version stops two people's changes crossing. */
-export function setRuleActive(
+export async function setRuleActive(
   database: AppDatabase,
   context: TenantContext,
   input: { id: string; version: number; active: boolean },
@@ -224,7 +227,7 @@ export function setRuleActive(
 }
 
 /** Removes a rule, with what it did and anything still waiting for it. */
-export function removeRule(
+export async function removeRule(
   database: AppDatabase,
   context: TenantContext,
   id: string,

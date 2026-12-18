@@ -137,7 +137,7 @@ export async function saveAssistantExample(
   });
 }
 
-export function removeAssistantExample(
+export async function removeAssistantExample(
   database: AppDatabase,
   context: TenantContext,
   exampleId: string,

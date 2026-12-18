@@ -35,7 +35,7 @@ export function somToTiyin(raw: string): bigint | null {
 export const formatSom = (tiyin: bigint) =>
   `${(tiyin / 100n).toLocaleString('en').replace(/,/g, ' ')}${tiyin % 100n ? `.${String(tiyin % 100n).padStart(2, '0')}` : ''} so'm`;
 
-export function getPaymentLinkSettings(database: AppDatabase, context: TenantContext) {
+export async function getPaymentLinkSettings(database: AppDatabase, context: TenantContext) {
   assertPerson(context);
   return withTenantTx(database, context, async (tx) => {
     const [row] = await tx.select().from(paymentLinkSettings);
@@ -59,7 +59,7 @@ const settingsInput = z.strictObject({
   returnUrl: z.string().regex(/^https:\/\/[^\s;]{1,500}$/),
 });
 
-export function setPaymentLinkSettings(
+export async function setPaymentLinkSettings(
   database: AppDatabase,
   context: TenantContext,
   raw: z.input<typeof settingsInput>,
@@ -139,7 +139,7 @@ export async function draftPaymentLink(
   });
 }
 
-export function cancelPaymentLink(database: AppDatabase, context: TenantContext, id: string) {
+export async function cancelPaymentLink(database: AppDatabase, context: TenantContext, id: string) {
   assertPerson(context);
   return withTenantTx(database, context, async (tx) => {
     const [draft] = await tx
@@ -158,7 +158,7 @@ export function cancelPaymentLink(database: AppDatabase, context: TenantContext,
 }
 
 /** Payment links the reader can see: on one piece of work, or their company's latest. */
-export function listPaymentLinks(
+export async function listPaymentLinks(
   database: AppDatabase,
   context: TenantContext,
   workUnitId?: string,

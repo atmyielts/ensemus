@@ -84,7 +84,7 @@ export async function createPortalLink(
   });
 }
 
-export function revokePortalLink(database: AppDatabase, context: TenantContext, id: string) {
+export async function revokePortalLink(database: AppDatabase, context: TenantContext, id: string) {
   assertPerson(context);
   return withTenantTx(database, context, async (tx) => {
     const [link] = await tx
@@ -103,7 +103,11 @@ export function revokePortalLink(database: AppDatabase, context: TenantContext, 
 }
 
 /** Shares one piece of work with its client. Only someone who may change it; never confidential work. */
-export function sharePortalWork(database: AppDatabase, context: TenantContext, workUnitId: string) {
+export async function sharePortalWork(
+  database: AppDatabase,
+  context: TenantContext,
+  workUnitId: string,
+) {
   assertPerson(context);
   return withTenantTx(database, context, async (tx) => {
     const work = await loadChangeable(tx, context, canonicalId(workUnitId));
@@ -125,7 +129,7 @@ export function sharePortalWork(database: AppDatabase, context: TenantContext, w
   });
 }
 
-export function unsharePortalWork(
+export async function unsharePortalWork(
   database: AppDatabase,
   context: TenantContext,
   workUnitId: string,
@@ -155,7 +159,7 @@ export type StaffPortalView = {
 };
 
 /** For staff: links they may see, shared work they can read, and its client conversation. */
-export function getStaffPortal(
+export async function getStaffPortal(
   database: AppDatabase,
   context: TenantContext,
 ): Promise<StaffPortalView> {
@@ -216,7 +220,7 @@ export function getStaffPortal(
 }
 
 /** A member's reply in the client conversation, on shared work they can read. */
-export function replyToClient(
+export async function replyToClient(
   database: AppDatabase,
   context: TenantContext,
   input: { workUnitId: string; body: string },

@@ -36,7 +36,7 @@ function assertPerson(context: TenantContext) {
   if (context.actorType !== 'user') throw new AppError('FORBIDDEN');
 }
 
-export function listMyDigests(database: AppDatabase, context: TenantContext) {
+export async function listMyDigests(database: AppDatabase, context: TenantContext) {
   assertPerson(context);
   return withTenantTx(database, context, (tx) =>
     tx
@@ -116,7 +116,11 @@ export async function saveMyDigest(
   });
 }
 
-export function removeMyDigest(database: AppDatabase, context: TenantContext, channel: string) {
+export async function removeMyDigest(
+  database: AppDatabase,
+  context: TenantContext,
+  channel: string,
+) {
   assertPerson(context);
   if (!(DIGEST_CHANNELS as readonly string[]).includes(channel))
     throw new AppError('INVALID_INPUT');

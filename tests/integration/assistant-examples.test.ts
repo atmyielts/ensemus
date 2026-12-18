@@ -60,6 +60,8 @@ describe('example tasks', () => {
         name: 'Examples draft',
         answers: {
           ...template.answers,
+          // A budget, so the draft compiles to a spec the check can read.
+          maxCostMicros: 1_000_000,
           role: templateRole(template),
           boundaries: [...template.answers.boundaries],
           toolIds: [...template.answers.toolIds],

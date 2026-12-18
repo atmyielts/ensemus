@@ -49,7 +49,10 @@ export type ApiKeyView = {
   revokedAt: Date | null;
 };
 
-export function listApiKeys(database: AppDatabase, context: TenantContext): Promise<ApiKeyView[]> {
+export async function listApiKeys(
+  database: AppDatabase,
+  context: TenantContext,
+): Promise<ApiKeyView[]> {
   assertAdmin(context);
   return withTenantTx(database, context, (tx) =>
     tx
@@ -114,7 +117,7 @@ export async function createApiKey(
   });
 }
 
-export function revokeApiKey(database: AppDatabase, context: TenantContext, id: string) {
+export async function revokeApiKey(database: AppDatabase, context: TenantContext, id: string) {
   assertAdmin(context);
   return withTenantTx(database, context, async (tx) => {
     const done = await tx
@@ -202,7 +205,7 @@ export type SubscriptionView = {
   }>;
 };
 
-export function listWebhookSubscriptions(
+export async function listWebhookSubscriptions(
   database: AppDatabase,
   context: TenantContext,
 ): Promise<SubscriptionView[]> {
@@ -281,7 +284,7 @@ export async function createWebhookSubscription(
   });
 }
 
-export function setWebhookSubscriptionActive(
+export async function setWebhookSubscriptionActive(
   database: AppDatabase,
   context: TenantContext,
   input: { id: string; version: number; active: boolean },
@@ -308,7 +311,7 @@ export function setWebhookSubscriptionActive(
   });
 }
 
-export function removeWebhookSubscription(
+export async function removeWebhookSubscription(
   database: AppDatabase,
   context: TenantContext,
   id: string,

@@ -144,7 +144,7 @@ export async function createSharedInbox(
 }
 
 /** The inboxes the reader runs or approves for, or all of them for an admin, each with its latest mail. */
-export function listSharedInboxes(
+export async function listSharedInboxes(
   database: AppDatabase,
   context: TenantContext,
 ): Promise<InboxView[]> {
@@ -190,7 +190,7 @@ export function listSharedInboxes(
   });
 }
 
-export function setSharedInboxActive(
+export async function setSharedInboxActive(
   database: AppDatabase,
   context: TenantContext,
   input: { id: string; version: number; active: boolean },
@@ -215,7 +215,7 @@ export function setSharedInboxActive(
 }
 
 /** Removes an inbox and the mail kept in it. Work it already filed stays. */
-export function removeSharedInbox(
+export async function removeSharedInbox(
   database: AppDatabase,
   context: TenantContext,
   id: string,
