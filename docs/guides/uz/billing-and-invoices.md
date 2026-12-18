@@ -44,7 +44,7 @@ Mamlakatingiz uçun soliq sozlanmagan bólsa, hisob-fakturani çiqarib bólmaydi
 
 ## Hisob-fakturani tólaş
 
-Onlayn tólay olişingiz Ensemus’ni yurituvçi odam nimalarni sozlaganiga va hisob-fakturaning valyutasiga boǵliq. Yangi órnatmada onlayn tólaş yóli yóq va haqiqiy tólovni hali heç kim boşidan oxirigaça sinab kórmagan. Payme va Click ózbek sómidagi hisob-fakturalar uçun. Paddle orqali karta bilan tólaş AQŞ dollari yoki yevrodagi hisob-fakturalar uçun.
+Onlayn tólay olişingiz Ensemus’ni yurituvçi odam nimalarni sozlaganiga va hisob-fakturaning valyutasiga boǵliq. Yangi órnatmada bu sozlanmaguniça onlayn tólaş yóli yóq. Payme va Click ózbek sómidagi hisob-fakturalar uçun. Paddle orqali karta bilan tólaş AQŞ dollari yoki yevrodagi hisob-fakturalar uçun.
 
 1. Hisob-fakturani oçing va **Pay this invoice** (bu hisob-fakturani tólaş) tugmasini bosing.
 2. **How would you like to pay?** (Qanday tólamoqçisiz?) ostida **Payme**, **Click** yoki **Visa or Mastercard** (Visa yoki Mastercard) bandini tanlang. Siz faqat şu hisob-fakturaga mos keladiganlarini kórasiz.

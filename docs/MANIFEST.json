@@ -1402,8 +1402,8 @@
     },
     {
       "path": "guides/ru/billing-and-invoices.md",
-      "size_bytes": 9591,
-      "sha256": "4ad9318528ffdb8faea9972a70d2757d72385d498d51d38914a84aadc2b5deb5"
+      "size_bytes": 9518,
+      "sha256": "9e88386f1cadbd4ca58b04d828ab06f5f1705b2d00f2bab732cecc0065c86c33"
     },
     {
       "path": "guides/ru/clients-and-projects.md",
@@ -1727,8 +1727,8 @@
     },
     {
       "path": "guides/user/billing-and-invoices.md",
-      "size_bytes": 6267,
-      "sha256": "aca5765130b38d6476ed84156055d585d8bf108daaafd70b8fe3a43f91f2a835"
+      "size_bytes": 6223,
+      "sha256": "5c0d976e2d2f02c66969142b0f68455f6a639780a4f84ccaf266c730dead47ba"
     },
     {
       "path": "guides/user/clients-and-projects.md",
@@ -2057,8 +2057,8 @@
     },
     {
       "path": "guides/uz/billing-and-invoices.md",
-      "size_bytes": 6776,
-      "sha256": "9b1ef3c83681c73ab605caae48bbea6d311a6fcb094dd049944bba4037127487"
+      "size_bytes": 6725,
+      "sha256": "cee9c6252664455088ad60bb3cf67cb4bc1c3539a6c0b315a8c314628997eaba"
     },
     {
       "path": "guides/uz/clients-and-projects.md",

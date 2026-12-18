@@ -51,7 +51,7 @@ If tax for your country has not been set up, the invoice cannot be issued. Ask s
 
 ## Pay an invoice
 
-Whether you can pay online depends on what whoever runs Ensemus has set up, and on the invoice’s currency. A new installation offers no way to pay online, and nobody has yet tested a real payment from start to finish. Payme and Click are for invoices in Uzbek so'm. Card payment through Paddle is for invoices in US dollars or euros.
+Whether you can pay online depends on what whoever runs Ensemus has set up, and on the invoice’s currency. A new installation offers no way to pay online until that is done. Payme and Click are for invoices in Uzbek so'm. Card payment through Paddle is for invoices in US dollars or euros.
 
 1. Open the invoice and choose **Pay this invoice**.
 2. Under **How would you like to pay?**, choose **Payme**, **Click** or **Visa or Mastercard**. You see only the ones that fit this invoice.
