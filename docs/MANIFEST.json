@@ -197,8 +197,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-057-api-keys-and-outgoing-webhooks.md",
-      "size_bytes": 4020,
-      "sha256": "00ca7fc1dea9ef4052c38d80d49b12761195c8faaef76c40b3447fa9fdb892e1"
+      "size_bytes": 3915,
+      "sha256": "c07a5325807ccaffc2a2db5e0fb7466bc184a2c6940e3ad1a1cb3d8666435a78"
     },
     {
       "path": "00-foundation/adr/ADR-058-installable-web-app.md",
@@ -264,6 +264,11 @@
       "path": "00-foundation/adr/ADR-070-standing-instructions.md",
       "size_bytes": 4146,
       "sha256": "1bc66e0ad411a8b32963bd51958b4a85d8be1b0a41cd0f42880f0ac2e9f42752"
+    },
+    {
+      "path": "00-foundation/adr/ADR-071-links-keys-and-addresses.md",
+      "size_bytes": 5237,
+      "sha256": "1c92e5d2541f704ce01bfea6f8cac1b4a6e6f80f72414cf9a21fc50d07bda5e5"
     },
     {
       "path": "01-product/01-product-requirements.md",
@@ -1307,13 +1312,13 @@
     },
     {
       "path": "guides/operator/after-a-restore.md",
-      "size_bytes": 24006,
-      "sha256": "bebe7c836bed524dbab83f68bf415233e269aee648a1fb708fcfd4ce3354e2aa"
+      "size_bytes": 24097,
+      "sha256": "8b496d5f2a7758818c0493b44c360e0b1458ed4557087706fd8254dd55605127"
     },
     {
       "path": "guides/operator/backup-and-restore.md",
-      "size_bytes": 21433,
-      "sha256": "912597d5d87c248fbc7f1ee8bdfad17ed8cad2116b5445b1b3e42106c4c83a49"
+      "size_bytes": 21548,
+      "sha256": "2d9716231bfe5f00a26cf6e074496db25e01621ebc7fc3bf3d4a87c6696d89da"
     },
     {
       "path": "guides/operator/billing-operations.md",
@@ -1322,8 +1327,8 @@
     },
     {
       "path": "guides/operator/configuration.md",
-      "size_bytes": 52282,
-      "sha256": "ae84a7b19c75dd9c6e07f223a1a7e44a3a833f4e1db1777bbd02447961c22b0f"
+      "size_bytes": 52156,
+      "sha256": "616b8634a01a5a9dd3243df916df59e4b80542d9b3c53eb2832efc343ee1ef40"
     },
     {
       "path": "guides/operator/connector-worker.md",
@@ -1352,8 +1357,8 @@
     },
     {
       "path": "guides/operator/incidents.md",
-      "size_bytes": 25069,
-      "sha256": "fb5ad8548ef541191b4b6b74769b724fbf663d28e967a7d1859d4246f13e9400"
+      "size_bytes": 25174,
+      "sha256": "61e7fc962cb85c8320c0e553a9d50ccb826d8fec391f7f709482d7798f8a0429"
     },
     {
       "path": "guides/operator/install-compose.md",
@@ -1377,8 +1382,8 @@
     },
     {
       "path": "guides/operator/observability.md",
-      "size_bytes": 14083,
-      "sha256": "a21ca6c57f2b5a324b694ff9f9d065d68d5167a86fdf2624ef6cf3d5f4974996"
+      "size_bytes": 14064,
+      "sha256": "a4f5a4c026f946a5be07d899089bcf2abd7dee6c0245a030e42428aefa6743c9"
     },
     {
       "path": "guides/operator/offline-install.md",
@@ -1392,18 +1397,18 @@
     },
     {
       "path": "guides/operator/outbound-traffic.md",
-      "size_bytes": 17388,
-      "sha256": "88d5f1cfc6eddbbacbe5dc5709c032072f26802aeb52347b34dc3377f4a14cba"
+      "size_bytes": 17504,
+      "sha256": "39076d047e12f8061062d2c4b35da1d2c4b6e56f7ba1cf9f49f8f93ec2e27ec4"
     },
     {
       "path": "guides/operator/overview.md",
-      "size_bytes": 15974,
-      "sha256": "abb54c489f4bf6f9864fad2832ed1e18f1888086692ad20b2288c6cb9eb83c35"
+      "size_bytes": 16020,
+      "sha256": "29310e84ce77766119030402807f256e805b2fa6beb711c26968c51cd6b4384d"
     },
     {
       "path": "guides/operator/provisioning-and-suspension.md",
-      "size_bytes": 8915,
-      "sha256": "0b57b2d8d371235c1f69e46fe927ae4ccd57cf7bd49dcac8e6f718eddf6dc3c0"
+      "size_bytes": 9426,
+      "sha256": "3a03eec654c46b0407dbdc10359ebe6adb50984d078be958823e087e34bea021"
     },
     {
       "path": "guides/operator/read-only-connectors.md",
@@ -1422,8 +1427,8 @@
     },
     {
       "path": "guides/operator/secrets.md",
-      "size_bytes": 24347,
-      "sha256": "d13aa10b1bba933d8ccfc83d1090df603eb4d56166b9b05a0f293816a3363285"
+      "size_bytes": 24743,
+      "sha256": "d58108c1ded20062548bfab302c443e90664c7d108ee387b78e638e2f5dc63c7"
     },
     {
       "path": "guides/operator/support-access.md",
@@ -1447,8 +1452,8 @@
     },
     {
       "path": "guides/operator/workers-and-workflows.md",
-      "size_bytes": 16843,
-      "sha256": "866cb9bf63e5460b0b40c61ef16b49df34decfe6b33202e768a2299b499239cb"
+      "size_bytes": 16910,
+      "sha256": "c4b365c83962fcf253f2f60ab61270183050ce4e0ebcafee3e62afde967b1747"
     },
     {
       "path": "guides/user/accessibility.md",
@@ -1482,8 +1487,8 @@
     },
     {
       "path": "guides/user/api-keys-and-webhooks.md",
-      "size_bytes": 1991,
-      "sha256": "a1cfeb2e239d658a29d9dcf376c588737ff0ddc818bfc51b71fed17cf1b0d433"
+      "size_bytes": 2355,
+      "sha256": "1b6ccdfe9a0063fa0f298acf75814587f4ce2a6e095812ae7c2289c8b1fe83cc"
     },
     {
       "path": "guides/user/approval-rules.md",
@@ -1542,8 +1547,8 @@
     },
     {
       "path": "guides/user/client-portal.md",
-      "size_bytes": 1473,
-      "sha256": "05f04a1ae0ce853db4ceb0f9a1abe3074680eb28e46da1a6d46520ac44412398"
+      "size_bytes": 1604,
+      "sha256": "d6a5f5071fe4dc5abef88f57ff23c7b8a8bda315479e26093269fc06a64597bd"
     },
     {
       "path": "guides/user/clients-and-projects.md",
@@ -1982,8 +1987,8 @@
     },
     {
       "path": "specifications/openapi.yaml",
-      "size_bytes": 608395,
-      "sha256": "ff4af07720dfb9b5784370ac163043ef6922e87174104e91cf3d24561b81c4a8"
+      "size_bytes": 608422,
+      "sha256": "0dafa4fc35ba920761ed373e1d4e897f6f1888728ef6533825b3163d2384d971"
     },
     {
       "path": "specifications/qa-scenarios.csv",

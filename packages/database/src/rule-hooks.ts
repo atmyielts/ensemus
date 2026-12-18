@@ -2,8 +2,9 @@
 // that one active rule, and from its row binds the tenant, so nothing about the tenant comes from the
 // request. The same shape as withWebhookEndpointTx (ADR-027 D4), for one more narrow case: the policies in
 // 0901 let this transaction read that rule and add one pending event for it, and nothing else. Answers
-// null, without calling `fn`, when no active rule has that hash.
+// null, without calling `fn`, when no active rule has that hash, or the company takes nothing in now (ADR-071).
 import { and, eq, sql } from 'drizzle-orm';
+import { doorServes } from './public-doors';
 import { automationRules } from './schema-automation';
 import type { AppDatabase, Tx } from './tenant';
 
@@ -33,6 +34,7 @@ export function withRuleHookTx<T>(
           set_config('app.user_id','',true),set_config('app.membership_id','',true),
           set_config('app.agent_run_id','',true)`,
       );
+      if (!(await doorServes(tx, rule.organizationId, 'write'))) return null;
       return fn(tx, { organizationId: rule.organizationId, ruleId: rule.id });
     },
   );

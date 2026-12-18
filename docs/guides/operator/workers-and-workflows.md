@@ -62,7 +62,7 @@ Delivery is at least once, so a crash in the dispatcher repeats an action, and e
 | `tenantRemindersWorkflow` | A Temporal schedule for each organization, every 15 minutes | The tenant's upkeep: reminders, overdue approvals, unfinished byte deletions, stranded runs |
 | `knowledgeSweepWorkflow` | The same kind of schedule | Brings in changed connector content, and finishes closures and deletions |
 | `suiteUpkeepWorkflow` | The same kind of schedule, and a sign-in attempt that ended | Clears old Google and Microsoft sign-in attempts and reads |
-| `tenantAutomationWorkflow` | A Temporal schedule for each organization, every minute | The small jobs people wait for: Telegram commands, rules, shared inbox sorting, retried runs, digests, and webhooks to other systems |
+| `tenantAutomationWorkflow` | A Temporal schedule for each organization, every minute | The small jobs people wait for: Telegram commands, rules, shared inbox sorting, retried runs, digests, and webhooks to other systems. They wait while the organization is read-only, suspended or leaving |
 | `externalActionWorkflow` | The event for an approved action | Takes one action to sent, failed, unknown or cancelled. It never retries a send blindly. Its workflow ID can only ever run once |
 | `webhookDeliveryWorkflow` | The event for a stored webhook | Gives one delivery a durable place to be verified, in the connector worker |
 | `connectorSyncWorkflow` | A sync request, or a revoked connection | Runs passes of a connection's sync, with the cursor kept in PostgreSQL |
@@ -165,7 +165,7 @@ The namespace keeps a closed run's history for 72 hours, or for `ENSEMUS_TEMPORA
 - **`worker.crashed` or `dispatcher.crashed` with `errorCode` `ConfigError`, and the process exits.** A secret or setting is missing or empty. The log holds only the code, and not which one, so go through the secrets that service has in `compose.yaml`, and check that each file is mounted and not empty.
 - **`Temporal codec key must be 32 bytes`.** `TEMPORAL_CODEC_KEY` is not a base64 value of 32 bytes. The dispatcher and every worker that polls Temporal have to hold the same one. This codec takes one key, so changing it while runs are open leaves them unable to read their own history.
 - **`worker.probe_failed`.** The worker could not ask Temporal whether a run is open. It treats the answer as open, and asks again at the next sweep, so nobody's work is failed because of it.
-- **`automation.failed`.** One of the jobs that run every minute failed for one organization. The log line has an `errorCode`, and does not say which job. The other jobs still ran, and it is tried again.
+- **`automation.failed`.** One of the jobs that run every minute failed for one organization. The log line has an `errorCode`, and `job` says which one. The other jobs still ran, and it is tried again.
 - **`work.run_stranded` or `work.failed`.** The upkeep found work whose run has closed, and marked it. People see it on the work's page.
 - **A second start of the same action.** The dispatcher treats "already started" as success. It does not start a second run, and that is what stops a redelivered event sending twice.
 

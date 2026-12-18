@@ -174,14 +174,14 @@ There is no rotate command, and these steps have not been exercised. Work out wh
 | Secret | Held by | What it opens |
 |---|---|---|
 | `db_app_url` | `web` | Tenant data, one tenant at a time, as the application role |
-| `db_worker_url`, `db_connector_url`, `db_knowledge_url` | `worker`, `connector-worker` and `knowledge-worker`, one each. `federation-worker` and `restore-reconcile` use the first too | The same reach as `db_app_url`. The first also reads the signing secrets of webhooks to other systems |
+| `db_worker_url`, `db_connector_url`, `db_knowledge_url` | `worker`, `connector-worker` and `knowledge-worker`, one each. `federation-worker` and `restore-reconcile` use the first too | The same reach as `db_app_url`. The first also reads the sealed signing secrets of webhooks to other systems, which need the private sealing key to open |
 | `db_agent_url` | `agent-worker`, `restore-reconcile` | The same, and what assistants were sent and answered |
 | `db_auth_url` | `web`, `auth-restore` | Identity tables |
 | `db_mailer_url` | `mail-worker`, `alert-worker` | Mail and alerts waiting to go, and every account's name and email address |
 | `db_federation_url` | `federation-worker` | What organizations on this deployment share with each other |
 | `db_dispatcher_url` | `dispatcher`, `isolation-report`, `restore-reconcile` | The outbox, with no content |
 | `db_secrets_url` | `worker`, `agent-worker`, `connector-worker` | Sealed secrets, which still need the private key |
-| `sealing_private_key.pem` | `worker`, `agent-worker`, `connector-worker`, `mail-worker` | Opens what the secrets role reads, such as customers' AI model keys and connection credentials |
+| `sealing_private_key.pem` | `worker`, `agent-worker`, `connector-worker`, `mail-worker` | Opens what the secrets role reads, such as customers' AI model keys and connection credentials, and the signing secrets of webhooks to other systems |
 | `temporal_codec_key` | `worker`, `agent-worker`, `knowledge-worker`, `dispatcher`, `connector-worker`, `federation-worker` | Temporal payloads |
 | `evaluation_signing_key.pem` | `agent-worker` | Can forge the passed checks that an assistant needs before it is published |
 | `objects_access_key`, `objects_secret_key` | `web`, `worker`, `agent-worker`, `knowledge-worker`, `federation-worker`, `migrate`, `isolation-report`, `restore-reconcile` | Customer bytes |

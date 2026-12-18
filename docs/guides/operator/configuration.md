@@ -34,7 +34,7 @@ These are the ones you are expected to set. None is a secret.
 | Setting | Read by | Required | Default in `compose.yaml` | What it does |
 |---|---|---|---|---|
 | `ENSEMUS_MODE` | `web`, `worker`, `agent-worker`, `connector-worker`, `sandbox-worker`, `ops.js tenant provision` | **Yes.** The code has no default, so outside Compose it must be set | `sovereign` | `cloud`, `byom` or `sovereign`. Any other value is a `ConfigError` |
-| `ENSEMUS_PUBLIC_URL` | `web`, `connector-worker`, `mail-worker`, `alert-worker`, `ops.js tenant provision`. `worker` reads it too, and `compose.yaml` does not pass it there, so a digest sent to Telegram shows a path with no address in front | **Yes**, in the same way | `https://localhost:8443` | The address people use. It has to be a URL with no slash at the end. Sign-in trusts this origin and no other, and it decides whether cookies are marked `Secure` |
+| `ENSEMUS_PUBLIC_URL` | `web`, `worker`, `connector-worker`, `mail-worker`, `alert-worker`, `ops.js tenant provision` | **Yes**, in the same way | `https://localhost:8443` | The address people use. It has to be a URL with no slash at the end. Sign-in trusts this origin and no other, and it decides whether cookies are marked `Secure` |
 | `ENSEMUS_ALLOW_SIGNUP` | `web` | No | `false` | `true` lets anyone who can reach this deployment create an account and an organization of their own. Joining yours still takes an invitation |
 | `ENSEMUS_HOSTNAME` | `proxy` | For anything but `localhost` | `localhost` | The one name the proxy answers to. The name alone, with no scheme or port. It has to match `ENSEMUS_PUBLIC_URL`. Any other name fails at the TLS handshake |
 | `ENSEMUS_BIND_ADDRESS` | Compose | No | `127.0.0.1` | The host address the proxy's port is published on. The default reaches nothing beyond this host |
@@ -80,8 +80,8 @@ Each is a file under `.local/secrets`, mounted at `/run/secrets`, unless the las
 | `OBJECT_STORAGE_SECRET_KEY` | The same | **Yes** | `objects_secret_key`. `sandbox-worker` gets `sandbox_objects_secret_key` instead |
 | `OBJECT_STORAGE_LEDGER_ACCESS_KEY` | `dispatcher`, the diagnostics command | **Yes** | `objects_ledger_access_key` |
 | `OBJECT_STORAGE_LEDGER_SECRET_KEY` | The same | **Yes** | `objects_ledger_secret_key` |
-| `SECRET_SEALING_PUBLIC_KEY` | `web`, when someone submits a credential, and at its first request if `ENSEMUS_MAIL_ENABLED` is `true`. Also `ops.js tenant provision` with mail on | With connections, model keys or mail | `sealing_public_key.pem` |
-| `SECRET_SEALING_PRIVATE_KEY` | `agent-worker`, `connector-worker`, `mail-worker`. `compose.yaml` also gives it to `worker`, whose code does not read it | **Yes** | `sealing_private_key.pem` |
+| `SECRET_SEALING_PUBLIC_KEY` | `web`, when someone submits a credential or adds a webhook to another system, and at its first request if `ENSEMUS_MAIL_ENABLED` is `true`. Also `ops.js tenant provision` with mail on | With connections, model keys or mail | `sealing_public_key.pem` |
+| `SECRET_SEALING_PRIVATE_KEY` | `agent-worker`, `connector-worker`, `mail-worker`, and `worker` when `ENSEMUS_OUTGOING_WEBHOOKS` is `on` | **Yes** | `sealing_private_key.pem` |
 | `ENSEMUS_EVALUATION_SIGNING_KEY` | `agent-worker` | **Yes** | `evaluation_signing_key.pem` |
 | `ENSEMUS_MAIL_PASSWORD` | `mail-worker` | With the `mail` profile | `mail_relay_password` |
 | `ENSEMUS_TELEGRAM_BOT_TOKEN` | `alert-worker` | With the `alerts` profile | `telegram_bot_token`. A file holding `off` turns Telegram off |
@@ -271,7 +271,7 @@ With no scanner, files are not scanned. `compose.malware-scan.yaml` puts its `sc
 
 | Setting | Read by | Default | What it does |
 |---|---|---|---|
-| `ENSEMUS_OUTGOING_WEBHOOKS` | `worker` | Off. **Not passed** by `compose.yaml` | Only the exact value `on` lets Ensemus send events to the addresses an organization has added |
+| `ENSEMUS_OUTGOING_WEBHOOKS` | `worker` | `off` | Only the exact value `on` lets Ensemus send events to the addresses an organization has added |
 
 While it is off, people can still add an address, and its events are stored and wait. They are sent once you turn it on. See [outbound traffic](outbound-traffic.md) before you do.
 
@@ -351,7 +351,7 @@ Do not set an ID to an empty value. An empty string is not a UUID, and it stops 
 
 | Setting | What that file does with it |
 |---|---|
-| `ENSEMUS_HOSTNAME` | Required. `ENSEMUS_PUBLIC_URL` becomes `https://` and this name for `web`, `connector-worker` and `mail-worker`. The file leaves out `alert-worker`, so with the `alerts` profile set `ENSEMUS_PUBLIC_URL` to the same address yourself. Without that, links in alerts lead to `localhost` |
+| `ENSEMUS_HOSTNAME` | Required. `ENSEMUS_PUBLIC_URL` becomes `https://` and this name for `web`, `worker`, `connector-worker` and `mail-worker`. The file leaves out `alert-worker`, so with the `alerts` profile set `ENSEMUS_PUBLIC_URL` to the same address yourself. Without that, links in alerts lead to `localhost` |
 | `ENSEMUS_BIND_ADDRESS` | The default becomes `0.0.0.0`, which is every address of the host |
 | `ENSEMUS_TRUSTED_PROXIES` | Always empty |
 | `ENSEMUS_TLS_PROFILE` | Set to `ensemus_public_tls`. `proxy/Caddyfile` uses `ensemus_internal_tls` when it is unset, and `compose.yaml` does not pass it |

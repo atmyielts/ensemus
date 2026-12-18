@@ -12,7 +12,7 @@ import {
 } from '@ensemus/application/api-keys-and-webhooks';
 import { errorCode } from '@ensemus/telemetry';
 import { redirect } from 'next/navigation';
-import { getRuntime } from './runtime';
+import { getRuntime, sealSigningSecret } from './runtime';
 import { requireTenant } from './tenant';
 
 const page = (organizationId: string) => `/o/${organizationId}/automation/developers`;
@@ -52,11 +52,16 @@ export async function createWebhookAction(
 ): Promise<SecretState> {
   const { context, database } = await requireTenant(organizationId);
   try {
-    const { signingSecret } = await createWebhookSubscription(database, context, {
-      name: text(form, 'name'),
-      url: text(form, 'url'),
-      eventTypes: form.getAll('eventTypes').filter((v): v is string => typeof v === 'string'),
-    });
+    const { signingSecret } = await createWebhookSubscription(
+      database,
+      context,
+      {
+        name: text(form, 'name'),
+        url: text(form, 'url'),
+        eventTypes: form.getAll('eventTypes').filter((v): v is string => typeof v === 'string'),
+      },
+      sealSigningSecret,
+    );
     return { secret: signingSecret };
   } catch (error) {
     getRuntime().log.info('developers.webhook_refused', { errorCode: errorCode(error) });

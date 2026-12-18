@@ -38,7 +38,7 @@ A line looks like this:
 
 **So you will not find content in a log,** such as a work title, a file name or a person's address. That is why a line tells you what kind of thing broke, and a person then looks at the row. `organizationId` and `userId` can appear, so treat your log store as holding identifiers.
 
-A line with a non-zero `droppedFields` means code tried to log something the allowlist does not hold. That is worth a report, and it is not itself an incident. `alert_worker.started` always has 2 and `automation.failed` always has 1, which are known faults.
+A line with a non-zero `droppedFields` means code tried to log something the allowlist does not hold. That is worth a report, and it is not itself an incident. `alert_worker.started` always has 2, which is a known fault.
 
 **Log rotation.** `compose.yaml` sets none, so the Docker daemon's own settings apply. Set rotation there, or the logs can fill the disk.
 
@@ -64,7 +64,7 @@ A line with a non-zero `droppedFields` means code tried to log something the all
 | `blobs.purge_failed` | `worker` | Byte deletions the store refused. They are tried again later |
 | `work.failed`, `work.run_stranded` | `worker` | Work failed, or its run closed under it |
 | `reminders.failed` | `worker` | One tenant's reminders could not be raised |
-| `automation.failed` | `worker` | One of the jobs that run every minute failed for one tenant. It is tried again |
+| `automation.failed` | `worker` | One of the jobs that run every minute failed for one tenant. `job` says which. It is tried again |
 | `rules.hook_failed`, `inbox.intake_failed` | `web` | A call to a rule's address, or mail for a shared inbox, could not be stored. The sender got a 503 |
 | `audit.refusal_failed` | `web` | A refusal could not be recorded. The refusal itself still held |
 | `auth.error`, `auth.warning` | `web` | The sign-in library reported a problem, by code |

@@ -1,10 +1,9 @@
-import { readPortal } from '@ensemus/application/client-portal';
 import { notFound } from 'next/navigation';
 import { SubmitButton } from '@/components/submit-button';
 import { formatDate, formatDateTime, PageHead } from '@/components/ui';
 import { Label } from '@/components/ui/label';
 import { clientCommentAction } from '@/server/portal-actions';
-import { getRuntime } from '@/server/runtime';
+import { openPortal } from '@/server/portal-door';
 
 export const metadata = { title: 'Your work with us | Ensemus', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -32,7 +31,7 @@ export default async function PortalPage({
 }) {
   const { token } = await params;
   const query = await searchParams;
-  const view = await readPortal(getRuntime().app, token);
+  const view = await openPortal(token);
   if (!view) notFound();
   return (
     <main id="main" className="content">

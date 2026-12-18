@@ -5,7 +5,7 @@ area: op-install
 tickets: [FOUND-05]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/temporal/temporal-start.sh, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/secrets/src/broker.ts, packages/workflows/src/codec.ts, packages/auth/src/index.ts, apps/web/start.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/main.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/specifications/implementation-backlog.csv, apps/web/src/server/api.ts, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/postgres/upgrade-roles.sql, infrastructure/compose/postgres/upgrade-roles-workers.sql, infrastructure/compose/postgres/upgrade-roles-mail.sql, infrastructure/compose/postgres/upgrade-roles-m8.sql, infrastructure/compose/postgres/provision-federation.sh, infrastructure/compose/postgres/provision-marketplace.sql, infrastructure/compose/compose.backup.yaml, infrastructure/compose/compose.sandbox.yaml, infrastructure/compose/compose.residency.yaml, infrastructure/compose/sandbox.md, infrastructure/compose/sovereign/compose.sovereign.yaml, infrastructure/scripts/evaluation-key.mjs, workers/workflow/src/agent-main.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alerts/config.ts, workers/workflow/src/connector-composition.ts, workers/workflow/src/checkout-composition.ts, packages/auth/src/mfa.ts, packages/auth/src/restore.ts, workers/workflow/src/identity-operator.ts, packages/database/migrations/0905_api_keys_and_webhooks.sql, packages/application/src/client-portal.ts]
+sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/temporal/temporal-start.sh, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/secrets/src/broker.ts, packages/workflows/src/codec.ts, packages/auth/src/index.ts, apps/web/start.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/main.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/specifications/implementation-backlog.csv, apps/web/src/server/api.ts, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/postgres/upgrade-roles.sql, infrastructure/compose/postgres/upgrade-roles-workers.sql, infrastructure/compose/postgres/upgrade-roles-mail.sql, infrastructure/compose/postgres/upgrade-roles-m8.sql, infrastructure/compose/postgres/provision-federation.sh, infrastructure/compose/postgres/provision-marketplace.sql, infrastructure/compose/compose.backup.yaml, infrastructure/compose/compose.sandbox.yaml, infrastructure/compose/compose.residency.yaml, infrastructure/compose/sandbox.md, infrastructure/compose/sovereign/compose.sovereign.yaml, infrastructure/scripts/evaluation-key.mjs, workers/workflow/src/agent-main.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alerts/config.ts, workers/workflow/src/connector-composition.ts, workers/workflow/src/checkout-composition.ts, packages/auth/src/mfa.ts, packages/auth/src/restore.ts, workers/workflow/src/identity-operator.ts, packages/database/migrations/0905_api_keys_and_webhooks.sql, packages/application/src/client-portal.ts, packages/database/migrations/0919_public_doors.sql]
 tests: []
 ---
 
@@ -84,7 +84,7 @@ Anyone who can run Docker on this host can read every one of these files, from t
 | What | How it is stored |
 |---|---|
 | API keys, client portal links, and the addresses for rules and shared inboxes | Only as a SHA-256 hash. Nobody can read one back, so a lost one has to be made again |
-| Signing secrets of webhooks to other systems | **As plain text, not sealed.** `web` cannot read them back. The `ensemus_worker` login, the superuser and anyone with an unencrypted copy of the database can |
+| Signing secrets of webhooks to other systems | Sealed to the sealing key, like a connection's secret. `web` can make one and cannot read it back. `worker` opens it with the private key to sign each message. **Before migration 0919 they were plain text**, so treat any from then as exposed. The migration drops them and pauses those webhooks, and each one has to be removed and added again |
 
 ## Creating secrets for a new installation
 
@@ -256,7 +256,7 @@ If you believe it has leaked, tell your security owner. What it protects is a se
 
 `SecretBroker` can hold several keys and rewrap a tenant's data keys under a new one, but nothing lets you use that. Each worker is given exactly one private key, there is no setting for a second, and no command calls `rotateTenant`.
 
-If you replace the pair, every existing sealed credential stops opening. The code answers `SECRET_UNAVAILABLE`, and each one has to be entered again. Since real credentials must not be stored yet, there should be none to lose.
+If you replace the pair, every existing sealed credential stops opening. The code answers `SECRET_UNAVAILABLE`, and each one has to be entered again. A webhook to another system is paused until someone removes it and adds it again. Since real credentials must not be stored yet, there should be none to lose.
 
 This gap is listed for the project to close before the outside review.
 
@@ -287,6 +287,6 @@ This gap is listed for the project to close before the outside review.
 
   Row-level security limits `ensemus_app` to a bound tenant, but whoever holds the login can bind any tenant.
 
-  If it was `ensemus_worker`, the signing secrets of webhooks to other systems may have leaked too. Ask each organization that has one to remove it and add it again, which makes a new secret.
+  `ensemus_worker` can read the sealed signing secrets of webhooks to other systems, which are no use without the private sealing key. If that key may have leaked as well, ask each organization that has a webhook to remove it and add it again, which makes a new secret.
 
 A leak of customer data can carry duties of its own, which are for your organization to work out.

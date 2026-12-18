@@ -35,9 +35,31 @@ describe('where a webhook may go', () => {
       '::1',
       'fd00::1',
       '::ffff:10.0.0.1',
+      // An IPv4 address carried inside an IPv6 one, however it is written.
+      '::ffff:7f00:1',
+      '::7f00:1',
+      '64:ff9b::7f00:1',
+      '64:ff9b:1::a00:1',
+      '2002:7f00:1::',
+      '2001:0:7f00:1::',
+      '::',
+      'fe80::1',
+      'fe80::1%eth0',
+      'ff02::1',
+      '2001:db8::1',
+      '100.64.0.1',
+      '192.0.0.8',
+      '192.0.2.1',
+      '198.18.0.1',
+      '203.0.113.9',
+      '224.0.0.1',
+      '255.255.255.255',
+      '0.0.0.0',
+      'hooks.example.com',
     ])
       expect(isPrivateAddress(a), a).toBe(true);
-    for (const a of ['93.184.216.34', '2606:4700::1']) expect(isPrivateAddress(a), a).toBe(false);
+    for (const a of ['93.184.216.34', '172.32.0.1', '2606:4700::1', '2a00:1450::200e'])
+      expect(isPrivateAddress(a), a).toBe(false);
   });
 });
 

@@ -1702,6 +1702,13 @@
       "when": 1796275151000,
       "tag": "0916_telegram_chat_live",
       "breakpoints": true
+    },
+    {
+      "idx": 243,
+      "version": "7",
+      "when": 1796534351000,
+      "tag": "0919_public_doors",
+      "breakpoints": true
     }
   ]
 }

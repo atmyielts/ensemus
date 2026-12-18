@@ -227,7 +227,7 @@ Running the command again is safe. Each run starts over and gives a new `auth_re
 
 ## Scheduled PostgreSQL backups
 
-`compose.backup.yaml` copies the whole PostgreSQL server on a timer, and each finished piece of its log in between. **It holds no files and none of `.local/secrets`, and it is not encrypted.** Anyone who can read the bucket can read the database, including the signing secrets of webhooks to other systems, which are stored as plain text.
+`compose.backup.yaml` copies the whole PostgreSQL server on a timer, and each finished piece of its log in between. **It holds no files and none of `.local/secrets`, and it is not encrypted.** Anyone who can read the bucket can read the database. Secrets people saved in the product are sealed in it, and need the private sealing key to open. A backup from before migration 0919 also holds the signing secrets of webhooks to other systems as plain text.
 
 Add your own numbers to `.local/ensemus.env`. Compose refuses to start without the first four, and these are only examples:
 

@@ -5,7 +5,7 @@ area: integrations
 tickets: [WORK-01]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/automation/developers/page.tsx, apps/web/src/components/automation/secret-forms.tsx, apps/web/src/server/developer-actions.ts, apps/web/src/app/api/v1/key/organizations/[organizationId]/work-units/[workUnitId]/route.ts, packages/application/src/api-keys-and-webhooks.ts, packages/application/src/outgoing-webhook-pass.ts, packages/domain/src/outgoing-webhooks.ts, workers/workflow/src/webhook-sender.ts, packages/database/migrations/0905_api_keys_and_webhooks.sql]
+sources: [apps/web/src/app/o/[organizationId]/automation/developers/page.tsx, apps/web/src/components/automation/secret-forms.tsx, apps/web/src/server/developer-actions.ts, apps/web/src/app/api/v1/key/organizations/[organizationId]/work-units/[workUnitId]/route.ts, packages/application/src/api-keys-and-webhooks.ts, packages/application/src/outgoing-webhook-pass.ts, packages/domain/src/outgoing-webhooks.ts, workers/workflow/src/webhook-sender.ts, packages/database/migrations/0905_api_keys_and_webhooks.sql, packages/database/migrations/0919_public_doors.sql]
 tests: []
 ---
 
@@ -33,3 +33,7 @@ Each delivery says what happened and to which work, by ID. It never includes tit
 ## When nothing arrives
 
 Deliveries are sent only once your operator has turned outgoing webhooks on. A webhook whose deliveries keep failing is paused, and says so.
+
+If it says it needs a new signing secret, or that its secret can no longer be opened, remove it and add it again, and give the new secret to the other system.
+
+After Ensemus is restored from a backup, every API key is revoked and every webhook is paused. Make new keys, and turn on the webhooks you still want.

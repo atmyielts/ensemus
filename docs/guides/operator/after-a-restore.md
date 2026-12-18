@@ -5,7 +5,7 @@ area: op-recover
 tickets: []
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [workers/workflow/src/auth-restore.ts, workers/workflow/src/reapply-command.ts, workers/workflow/src/restore-reconcile-command.ts, workers/workflow/src/restore-reconcile.ts, workers/workflow/src/restore-contributors.ts, workers/workflow/src/dispatcher.ts, packages/application/src/tombstone-ledger.ts, packages/application/src/restore-reconcile.ts, packages/application/src/restore-contributors.ts, packages/application/src/receipts.ts, packages/domain/src/external-action.ts, packages/domain/src/tombstone-ledger.ts, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/database/src/auth-restore-operator.ts, packages/database/src/mailer.ts, packages/auth/src/restore-admission.ts, packages/database/migrations/0422_restore_auth_authority.sql, packages/database/migrations/0545_restore_debt_present_owed_r6restore.sql, packages/database/migrations/0550_raw_restore_active_source_r8restore.sql, packages/database/migrations/0551_raw_restore_active_source_closure_r9restore.sql, packages/database/migrations/0571_platform_mail_security.sql, packages/database/migrations/0700_worker_login_roles.sql, apps/web/src/server/tenant.ts, apps/web/src/server/api.ts, apps/web/src/server/runtime.ts, apps/web/src/server/account-mail-actions.ts, apps/web/src/app/restoring/route.ts, infrastructure/compose/compose.yaml, infrastructure/scripts/restore-drill.mjs, packages/database/src/api-keys.ts, packages/database/src/portal.ts, packages/application/src/outgoing-webhook-pass.ts, packages/application/src/run-retries.ts]
+sources: [workers/workflow/src/auth-restore.ts, workers/workflow/src/reapply-command.ts, workers/workflow/src/restore-reconcile-command.ts, workers/workflow/src/restore-reconcile.ts, workers/workflow/src/restore-contributors.ts, workers/workflow/src/dispatcher.ts, packages/application/src/tombstone-ledger.ts, packages/application/src/restore-reconcile.ts, packages/application/src/restore-contributors.ts, packages/application/src/receipts.ts, packages/domain/src/external-action.ts, packages/domain/src/tombstone-ledger.ts, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/database/src/auth-restore-operator.ts, packages/database/src/mailer.ts, packages/auth/src/restore-admission.ts, packages/database/migrations/0422_restore_auth_authority.sql, packages/database/migrations/0545_restore_debt_present_owed_r6restore.sql, packages/database/migrations/0550_raw_restore_active_source_r8restore.sql, packages/database/migrations/0551_raw_restore_active_source_closure_r9restore.sql, packages/database/migrations/0571_platform_mail_security.sql, packages/database/migrations/0700_worker_login_roles.sql, apps/web/src/server/tenant.ts, apps/web/src/server/api.ts, apps/web/src/server/runtime.ts, apps/web/src/server/account-mail-actions.ts, apps/web/src/app/restoring/route.ts, infrastructure/compose/compose.yaml, infrastructure/scripts/restore-drill.mjs, packages/database/src/api-keys.ts, packages/database/src/portal.ts, packages/application/src/outgoing-webhook-pass.ts, packages/application/src/run-retries.ts, packages/database/migrations/0919_public_doors.sql, packages/application/src/public-doors.ts]
 tests: []
 ---
 
@@ -29,7 +29,9 @@ Start here when `sovereign_restore.finished` has been printed, as in [Backup and
 | A program using the API | Status 503, and the code `RESTORE_PENDING` |
 | You, in the `web` log | `restore_gate.closed`, with the organization and how many entries are missing |
 
-**This second lock does not cover everything.** Client portal links, API keys, and the addresses that start a rule or take in a shared inbox's mail do not check it, so they go on working for a locked organization. The first lock does stop them.
+The ways in that need no sign-in check this lock as well. A client portal link looks as if it does not exist. An API key, a rule's address and a shared inbox's address answer 503, so the sender can try again later.
+
+**One thing does not check this lock.** `worker` goes on running a locked organization's rules, digests and webhooks, for those that are still turned on. The first lock does stop it. So clear every locked organization soon after you open the install.
 
 Other organizations on the same install keep working while one is locked. A running `web` can take up to 30 seconds to notice. If the file store does not answer, `web` keeps its last answer, and lets people in if it has none yet. It logs `restore_gate.check_failed`. So make sure `objects` is healthy before you start `web`.
 
@@ -58,6 +60,7 @@ authority() {
 | Single sign-on connections | Kept, as they were at the backup |
 | Directory sync (SCIM) tokens | All revoked. Issue new ones |
 | Invitations not yet accepted, and setup codes not yet used | All revoked. Send new ones |
+| Client portal links, API keys, and the addresses of rules, shared inboxes and webhooks | All closed. See [below](#links-and-keys-that-work-without-sign-in) |
 | Email confirmation links sent before the restore | Refused |
 
 ### Look at what came back
@@ -108,29 +111,14 @@ authority inspect --generation "$GENERATION" --out /review/snapshot-2.json
 
 ### Links and keys that work without sign-in
 
-**The list above does not show these, and the restore does not revoke them.** One that someone revoked after the backup works again once the install is open. This shows them, with no secret:
+The restore closes all of these too, because one that someone revoked after the backup would otherwise come back to life:
 
-```sh
-compose exec postgres psql -U postgres -d ensemus -c \
-  "select 'api key' as kind, organization_id, id, created_at from work.api_keys
-     where revoked_at is null and (expires_at is null or expires_at > now())
-   union all select 'portal link', organization_id, id, created_at from work.portal_access
-     where revoked_at is null and expires_at > now()
-   union all select 'shared inbox address', organization_id, id, created_at from work.shared_inboxes
-     where status = 'active'
-   union all select 'rule address', organization_id, id, created_at from work.automation_rules
-     where status = 'active' and hook_token_sha256 is not null
-   order by 2, 1"
-```
+| What | After the restore |
+|---|---|
+| Client portal links and API keys | All revoked. They cannot be turned back on, so people make new ones |
+| Rules with a web address, shared inboxes, and webhooks to other systems | All paused. Each says that Ensemus was restored, and an owner or admin turns on the ones still wanted. Their addresses stay the same |
 
-To revoke an API key before you open the install, put its ID here. For a portal link, use `work.portal_access` instead:
-
-```sh
-compose exec postgres psql -U postgres -d ensemus -c \
-  "update work.api_keys set revoked_at = now() where id = '<the id>' and revoked_at is null"
-```
-
-For the other two, ask an owner or admin of the organization to pause or remove them after Step 6.
+There is nothing for you to run. Once the install is open, tell each organization's owners and admins that their clients need new links, and that they should look through their rules, shared inboxes and webhooks. **Ask them to check each one against what they had removed or paused since the backup, before they turn it on.** The restored database cannot tell which those were.
 
 ### Open the install
 

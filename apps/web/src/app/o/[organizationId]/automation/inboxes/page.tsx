@@ -83,7 +83,9 @@ export default async function SharedInboxesPage({
                 ? 'Taking mail.'
                 : inbox.stopCode === 'PERSON_LEFT'
                   ? 'Paused because the person it files work as left.'
-                  : 'Paused.'}{' '}
+                  : inbox.stopCode === 'RESTORED'
+                    ? 'Paused because Ensemus was restored from a backup. Turn it on again if you still want it.'
+                    : 'Paused.'}{' '}
               {inbox.repliesOn ? 'Replies are drafted for approval.' : 'No replies are drafted.'}
             </p>
             {inbox.messages.length === 0 ? (

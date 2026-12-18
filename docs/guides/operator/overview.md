@@ -80,7 +80,7 @@ The web tier is the largest thing exposed to the outside, so it is built to hold
 
 **It has no path to Temporal.** It shares no network with Temporal, has no pinned name for it, and its image holds no Temporal code. When someone starts or approves work, the web tier writes to PostgreSQL in one transaction, and the dispatcher passes that on. If Temporal is down, people can still save work, and the events wait in the outbox.
 
-**It cannot unseal secrets.** It holds only the public half of the sealing key, so it can lock a credential that someone submits and cannot open one. It has no private key, no database login for the `secrets` schema and no Temporal codec key. `agent-worker`, `connector-worker` and `mail-worker` hold the private key and use it. `compose.yaml` also mounts it in `worker`, whose code does not read it.
+**It cannot unseal secrets.** It holds only the public half of the sealing key, so it can lock a credential that someone submits and cannot open one. It has no private key, no database login for the `secrets` schema and no Temporal codec key. `agent-worker`, `connector-worker` and `mail-worker` hold the private key and use it. `worker` holds it too, and reads it only when webhooks to other systems are turned on, to open their signing secrets.
 
 **What it does hold.** A compromised web process would have the `ensemus_app` and `ensemus_auth` database logins, `auth_secret`, the Server Action key and the main file storage key, which can reach the whole bucket. ADR-025 is plain about this: the split between the two database logins protects against a query bug, and not against code running inside the web tier.
 
