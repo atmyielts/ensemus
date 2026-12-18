@@ -39,7 +39,7 @@ Hujjatning holatini kóriş va **Download source file** (manba faylini yuklab ol
 - Hujjatni óqiy olsa, **Source versions** (manba versiyalari) ostida uning yangiroq nusxasini yuklaş. Yangisi óqib bólinmaguniça odamlar avvalgi versiyadan qidiraveradi. Keyingi nusxani faqat oxirgisi óqib bólingaç yuklaş mumkin.
 - Uni olib taşlaş. [Manbaga kiriş huquqini olib taşlaş](removing-access.md) sahifasiga qarang.
 
-**Rad etilgan fayl ham, hatto virus tekşiruvi xavfli deb topgan fayl ham saqlanib turadi.** Sahifada u saqlanmagan deb yozilgan bólişi mumkin, lekin hujjatni óqiy oladigan har bir odam hali ham **Download source file** tugmasini bosa oladi. Bunday faylni oçmang. Manbani olib taşlang.
+**Rad etilgan fayl ham, hatto virus tekşiruvi xavfli deb topgan fayl ham saqlanib turadi.** Xavfli faylni heç kim qidira olmaydi va yuklab ola olmaydi, uning sahifasida **Download source file** tugmasi ham bólmaydi. Toza nusxasini yuklang yoki manbani olib taşlang. **Malware check** (zararli dastur tekşiruvi) qatorida **The check did not finish** (tekşiruv tugamadi) deb yozilgan bólsa, faylni hali ham yuklab oliş mumkin, şuning uçun u bilan ehtiyot bóling.
 
 Ulangan hisobdan kelgan faylni kim óqiy olişini bu yerda emas, óşa xizmatning ózida ózgartirasiz.
 

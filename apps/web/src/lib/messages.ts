@@ -210,6 +210,10 @@ const MESSAGE_FOR = new Map<string, string>([
   ],
   ['KNOWLEDGE_SOURCE_CLOSED', 'This source has been removed, so it cannot be used again.'],
   [
+    'KNOWLEDGE_FILE_INFECTED',
+    'The virus check found something unsafe in this file, so it cannot be downloaded.',
+  ],
+  [
     'KNOWLEDGE_FORMAT_UNSUPPORTED',
     `That kind of file cannot be added to company knowledge. Choose a ${KNOWLEDGE_FILE_KINDS} file.`,
   ],

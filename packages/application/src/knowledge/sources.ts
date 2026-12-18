@@ -26,6 +26,7 @@ import {
   INGESTIBLE_MEDIA_TYPES,
   knowledgeObjectKey,
   MAX_DOCUMENT_BYTES,
+  originalDownloadable,
   strongestClass,
 } from '@ensemus/domain/knowledge';
 import { can } from '@ensemus/domain/policy';
@@ -70,13 +71,6 @@ export type SourceSummary = {
 
 export type SourcePage = { items: readonly SourceSummary[]; next: string | null };
 
-/**
- * A document's malware check as a page reads it. `flagged` is never produced: migration 0710 renamed it
- * `infected`. It stays in this view type only so the source page, which the design session owns, keeps
- * compiling until it shows `infected` and `scan_failed` (ADR-029 D4 addendum). Remove it with that change.
- */
-export type ScanStateView = ScanState | 'flagged';
-
 export type SourceDetail = SourceSummary & {
   canManage: boolean;
   documentId: string | null;
@@ -84,7 +78,7 @@ export type SourceDetail = SourceSummary & {
   sizeBytes: number | null;
   sourceUrl: string | null;
   sourceVersion: string | null;
-  scanState: ScanStateView | null;
+  scanState: ScanState | null;
   rejectCode: string | null;
   grants: readonly (SourceGrantInput & { id: string })[];
   /** True for a connector's source, whose permissions come from the provider and cannot be edited here. */
@@ -95,7 +89,7 @@ export type SourceDetail = SourceSummary & {
     id: string;
     number: number;
     state: DocumentState;
-    scanState: ScanStateView;
+    scanState: ScanState;
     rejectCode: string | null;
   } | null;
 };
@@ -444,7 +438,12 @@ export function getSource(
   });
 }
 
-/** The original bytes, as a citation's path back to its source. NOT_FOUND through the ACL. */
+/**
+ * The original bytes, as a citation's path back to its source. NOT_FOUND through the ACL, and
+ * KNOWLEDGE_FILE_INFECTED for a reader of a file the malware check found unsafe (ADR-029 D4 addendum).
+ * The one place outside an export that hands an original to a person; an export takes only `searchable`
+ * documents, which the database never lets an infected one be.
+ */
 export async function openDocumentBytes(
   database: AppDatabase,
   store: ObjectStore,
@@ -459,6 +458,8 @@ export async function openDocumentBytes(
       if (!doc.objectKey || doc.state === 'purged') throw new AppError('NOT_FOUND');
       if (doc.objectKey !== knowledgeObjectKey(context.organizationId, id))
         throw new AppError('NOT_FOUND');
+      if (!originalDownloadable(doc.scanState as ScanState))
+        throw new AppError('KNOWLEDGE_FILE_INFECTED');
       const [source] = await tx
         .select({ classification: knowledgeSources.classification })
         .from(knowledgeSources)
@@ -479,7 +480,7 @@ export async function openDocumentBytes(
   } catch {
     throw new AppError('NOT_FOUND');
   }
-  // Revoking while storage was responding is not a right to receive the bytes afterwards.
+  // Revoking, or a scan finding something, while storage was responding still refuses the bytes.
   const current = await load();
   if (digest(body) !== doc.contentSha256) throw new AppError('INVALID_STATE');
   return {

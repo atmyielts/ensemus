@@ -2794,6 +2794,9 @@ paths:
       tags:
         - knowledge
       summary: The original bytes, as a citation's way back to its source
+      description: A file whose `scan_state` is `infected` is refused with 403 and
+        the code `KNOWLEDGE_FILE_INFECTED`. Any other scan state is served,
+        `scan_failed` and `not_scanned` included, so check `scan_state` first.
       responses:
         "200":
           description: The file, as an attachment
@@ -14300,9 +14303,9 @@ components:
             - scan_failed
             - null
           description: The malware check of the original file. `not_scanned` means no
-            scanner is configured; `infected` means it is quarantined and never
-            searchable; `scan_failed` means a scanner was asked and could not
-            answer.
+            scanner is configured; `infected` means it is quarantined, never
+            searchable and never downloadable; `scan_failed` means a scanner was
+            asked and could not answer.
         reject_code:
           type:
             - string

@@ -22,7 +22,7 @@ Bu siz fayl qóşganingizda ózi boşlanadi. Ensemus matnni ajratib oladi, uni b
 
 Matnda parol yoki kalit borga óxşasa, hujjat **Restricted** (çeklangan) darajasiga kótariladi. Unga jamoa orqali yoki hamma uçun berilgan ruxsat orqali kirgan odamlar endi uni óqiy olmaydi.
 
-Órnatmangizda zararli dasturlar skaneri bólmasligi mumkin. Unda **Malware check** (zararli dastur tekşiruvi) qatorida **Not scanned** (skanlanmagan) deb yoziladi, fayl esa baribir óqiladi. Skaner bólsa, u xavfli deb topgan fayl **Rejected** holatiga ótadi, heç qaçon óqilmaydi va qidiruvda çiqmaydi. Bunday fayl uçun ham **Malware check** xato ravişda **Not scanned** deb kórsatişi mumkin, şuning uçun **Reading** qatoriga va unda aytilgan sababga qarang.
+Órnatmangizda zararli dasturlar skaneri bólmasligi mumkin. Unda **Malware check** (zararli dastur tekşiruvi) qatorida **Not scanned** (skanlanmagan) deb yoziladi, fayl esa baribir óqiladi. Skaner bólsa, u xavfli deb topgan fayl **Rejected** holatiga ótadi, heç qaçon óqilmaydi va qidiruvda çiqmaydi. Bunday fayl uçun **Malware check** qatorida **Unsafe: malware found** (xavfli: zararli dastur topildi) deb yoziladi va uni heç kim yuklab ola olmaydi. Unda **The check did not finish** (tekşiruv tugamadi) deb yozilgan bólsa, fayl xavfsizligi hali noma’lum.
 
 ## Nima óqiladi va nima óqilmaydi
 

@@ -56696,7 +56696,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " The page may say it was not kept, but anyone who can read the document can still press "
+            "v": " Nobody can search or download an unsafe file, and its page has no "
           },
           {
             "t": "strong",
@@ -56704,7 +56704,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Do not open a file like that. Remove the source."
+            "v": " button. Upload a clean copy or remove the source. If "
+          },
+          {
+            "t": "strong",
+            "v": "Malware check"
+          },
+          {
+            "t": "text",
+            "v": " says "
+          },
+          {
+            "t": "strong",
+            "v": "The check did not finish"
+          },
+          {
+            "t": "text",
+            "v": ", the file can still be downloaded, so be careful with it."
           }
         ]
       },
@@ -57431,7 +57447,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Sahifada u saqlanmagan deb yozilgan bólişi mumkin, lekin hujjatni óqiy oladigan har bir odam hali ham "
+                "v": " Xavfli faylni heç kim qidira olmaydi va yuklab ola olmaydi, uning sahifasida "
               },
               {
                 "t": "strong",
@@ -57439,7 +57455,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosa oladi. Bunday faylni oçmang. Manbani olib taşlang."
+                "v": " tugmasi ham bólmaydi. Toza nusxasini yuklang yoki manbani olib taşlang. "
+              },
+              {
+                "t": "strong",
+                "v": "Malware check"
+              },
+              {
+                "t": "text",
+                "v": " (zararli dastur tekşiruvi) qatorida "
+              },
+              {
+                "t": "strong",
+                "v": "The check did not finish"
+              },
+              {
+                "t": "text",
+                "v": " (tekşiruv tugamadi) deb yozilgan bólsa, faylni hali ham yuklab oliş mumkin, şuning uçun u bilan ehtiyot bóling."
               }
             ]
           },
@@ -58194,7 +58226,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " На странице может быть написано, что он не сохранён, но каждый, кто может читать документ, по-прежнему может нажать "
+                "v": " Опасный файл никто не может найти через поиск или скачать, и на его странице нет кнопки "
               },
               {
                 "t": "strong",
@@ -58202,7 +58234,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Не открывайте такой файл. Удалите источник."
+                "v": ". Загрузите чистую копию или удалите источник. Если в строке "
+              },
+              {
+                "t": "strong",
+                "v": "Malware check"
+              },
+              {
+                "t": "text",
+                "v": " (проверка на вредоносные программы) написано "
+              },
+              {
+                "t": "strong",
+                "v": "The check did not finish"
+              },
+              {
+                "t": "text",
+                "v": " (проверка не завершилась), файл всё ещё можно скачать, поэтому будьте с ним осторожны."
               }
             ]
           },
@@ -58759,23 +58807,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " can wrongly say "
+            "v": " says "
           },
           {
             "t": "strong",
-            "v": "Not scanned"
+            "v": "Unsafe: malware found"
           },
           {
             "t": "text",
-            "v": " too, so go by "
+            "v": ", and nobody can download it. If it says "
           },
           {
             "t": "strong",
-            "v": "Reading"
+            "v": "The check did not finish"
           },
           {
             "t": "text",
-            "v": " and the reason given there."
+            "v": ", nobody knows yet whether the file is safe."
           }
         ]
       },
@@ -59463,7 +59511,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatiga ótadi, heç qaçon óqilmaydi va qidiruvda çiqmaydi. Bunday fayl uçun ham "
+                "v": " holatiga ótadi, heç qaçon óqilmaydi va qidiruvda çiqmaydi. Bunday fayl uçun "
               },
               {
                 "t": "strong",
@@ -59471,23 +59519,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " xato ravişda "
+                "v": " qatorida "
               },
               {
                 "t": "strong",
-                "v": "Not scanned"
+                "v": "Unsafe: malware found"
               },
               {
                 "t": "text",
-                "v": " deb kórsatişi mumkin, şuning uçun "
+                "v": " (xavfli: zararli dastur topildi) deb yoziladi va uni heç kim yuklab ola olmaydi. Unda "
               },
               {
                 "t": "strong",
-                "v": "Reading"
+                "v": "The check did not finish"
               },
               {
                 "t": "text",
-                "v": " qatoriga va unda aytilgan sababga qarang."
+                "v": " (tekşiruv tugamadi) deb yozilgan bólsa, fayl xavfsizligi hali noma’lum."
               }
             ]
           },
@@ -60163,23 +60211,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " тоже может быть ошибочно написано "
+                "v": " написано "
               },
               {
                 "t": "strong",
-                "v": "Not scanned"
+                "v": "Unsafe: malware found"
               },
               {
                 "t": "text",
-                "v": ", поэтому ориентируйтесь на строку "
+                "v": " (опасен: найдена вредоносная программа), и скачать его никто не может. Если там написано "
               },
               {
                 "t": "strong",
-                "v": "Reading"
+                "v": "The check did not finish"
               },
               {
                 "t": "text",
-                "v": " и указанную там причину."
+                "v": " (проверка не завершилась), пока неизвестно, безопасен ли файл."
               }
             ]
           },

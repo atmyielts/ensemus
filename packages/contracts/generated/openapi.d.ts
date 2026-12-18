@@ -3287,7 +3287,10 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** The original bytes, as a citation's way back to its source */
+        /**
+         * The original bytes, as a citation's way back to its source
+         * @description A file whose `scan_state` is `infected` is refused with 403 and the code `KNOWLEDGE_FILE_INFECTED`. Any other scan state is served, `scan_failed` and `not_scanned` included, so check `scan_state` first.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -14904,7 +14907,7 @@ export interface components {
             /** Format: date-time */
             source_modified_at: string | null;
             /**
-             * @description The malware check of the original file. `not_scanned` means no scanner is configured; `infected` means it is quarantined and never searchable; `scan_failed` means a scanner was asked and could not answer.
+             * @description The malware check of the original file. `not_scanned` means no scanner is configured; `infected` means it is quarantined, never searchable and never downloadable; `scan_failed` means a scanner was asked and could not answer.
              * @enum {string|null}
              */
             scan_state?: "not_scanned" | "clean" | "infected" | "scan_failed" | null;

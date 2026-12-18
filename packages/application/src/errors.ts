@@ -62,6 +62,7 @@ export type ErrorCode =
   | 'NO_ELIGIBLE_APPROVER'
   | 'DELEGATION_DENIED'
   | 'KNOWLEDGE_SOURCE_CLOSED'
+  | 'KNOWLEDGE_FILE_INFECTED'
   | 'KNOWLEDGE_FORMAT_UNSUPPORTED'
   | 'KNOWLEDGE_GRANT_TOO_WIDE'
   | 'KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE'
@@ -259,6 +260,8 @@ const MESSAGES: Record<ErrorCode, string> = {
   NO_ELIGIBLE_APPROVER: 'Nobody else can approve this, so it was not sent.',
   DELEGATION_DENIED: 'An agent cannot give another agent more than it has itself.',
   KNOWLEDGE_SOURCE_CLOSED: 'This source has been removed, and cannot be used again.',
+  KNOWLEDGE_FILE_INFECTED:
+    'The virus check found something unsafe in this file, so it cannot be downloaded.',
   KNOWLEDGE_FORMAT_UNSUPPORTED: 'That kind of file cannot be added to company knowledge yet.',
   KNOWLEDGE_GRANT_TOO_WIDE: 'A source this sensitive cannot be shared that widely.',
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE:
@@ -488,6 +491,7 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   NO_ELIGIBLE_APPROVER: 409,
   DELEGATION_DENIED: 403,
   KNOWLEDGE_SOURCE_CLOSED: 409,
+  KNOWLEDGE_FILE_INFECTED: 403,
   KNOWLEDGE_FORMAT_UNSUPPORTED: 415,
   KNOWLEDGE_GRANT_TOO_WIDE: 403,
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE: 409,
