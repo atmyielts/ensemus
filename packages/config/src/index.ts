@@ -72,6 +72,12 @@ const saasSchema = z
     // Off unless named, and then a limit is required, since there is no default length (ADR-032 D8).
     ENSEMUS_BREAK_GLASS_ENABLED: z.enum(['true', 'false']).default('false'),
     ENSEMUS_BREAK_GLASS_MAX_MINUTES: whole.optional(),
+    // Prepaid admission (ADR-051): the credit held for each hosted model call. Off unless named; it has to
+    // cover the costliest single call, and it needs billing on. Until then hosted calls stay refused.
+    ENSEMUS_PREPAID_HOLD_MICROCREDITS: z
+      .string()
+      .regex(/^[1-9][0-9]{0,12}$/)
+      .optional(),
   })
   .refine((c) => !(c.ENSEMUS_BILLING_ENABLED === 'true' && c.ENSEMUS_MODE === 'sovereign'), {
     path: ['ENSEMUS_BILLING_ENABLED'],
@@ -80,6 +86,11 @@ const saasSchema = z
     (c) =>
       c.ENSEMUS_BREAK_GLASS_ENABLED !== 'true' || c.ENSEMUS_BREAK_GLASS_MAX_MINUTES !== undefined,
     { path: ['ENSEMUS_BREAK_GLASS_MAX_MINUTES'] },
+  )
+  .refine(
+    (c) =>
+      c.ENSEMUS_PREPAID_HOLD_MICROCREDITS === undefined || c.ENSEMUS_BILLING_ENABLED === 'true',
+    { path: ['ENSEMUS_PREPAID_HOLD_MICROCREDITS'] },
   );
 
 /** The hosted service's settings, for the web tier and the workers alike (ADR-032). */
@@ -95,6 +106,10 @@ export function loadSaasConfig(env: NodeJS.ProcessEnv = process.env) {
     billingOrganizationId: c.ENSEMUS_BILLING_ORGANIZATION_ID ?? null,
     billingConnectionId: c.ENSEMUS_BILLING_CONNECTION_ID ?? null,
     paymentProcessor: c.ENSEMUS_PAYMENT_PROCESSOR ?? null,
+    prepaidHoldMicrocredits:
+      c.ENSEMUS_PREPAID_HOLD_MICROCREDITS === undefined
+        ? null
+        : BigInt(c.ENSEMUS_PREPAID_HOLD_MICROCREDITS),
     breakGlass:
       c.ENSEMUS_BREAK_GLASS_ENABLED === 'true' && c.ENSEMUS_BREAK_GLASS_MAX_MINUTES !== undefined
         ? { enabled: true as const, maxMinutes: c.ENSEMUS_BREAK_GLASS_MAX_MINUTES }

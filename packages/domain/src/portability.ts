@@ -405,6 +405,8 @@ export const PORTABILITY_INVENTORY = [
   inventory('ai.run_messages', 'agents', 'private_excluded'),
   // 0866. Which example companies were added; their clients, project and work are exported as themselves.
   inventory('experience.starter_sets', 'work', 'operational_excluded'),
+  // 0867. Short-lived holds on prepaid credit; the ledger is the record of what was spent.
+  inventory('billing.credit_holds', 'history', 'operational_excluded'),
 ] as const;
 
 /**
@@ -422,6 +424,7 @@ export const INVENTORY_LATER_TABLES: ReadonlySet<string> = new Set([
   'work.saved_work_views',
   'ai.run_messages',
   'experience.starter_sets',
+  'billing.credit_holds',
 ]);
 
 // Federation trust, copies and transfer receipts belong to their source deployment. The original

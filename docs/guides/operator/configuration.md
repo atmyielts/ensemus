@@ -159,6 +159,7 @@ These are set by `compose.yaml` and its scripts, for the images that read them. 
 | `ENSEMUS_PAYMENT_PROCESSOR` | `m8-foundation` | No | A lower-case name |
 | `ENSEMUS_BREAK_GLASS_ENABLED` | `m8-foundation` | No | Default `false` |
 | `ENSEMUS_BREAK_GLASS_MAX_MINUTES` | `m8-foundation` | No | Required when the one above is `true`. There is no default length |
+| `ENSEMUS_PREPAID_HOLD_MICROCREDITS` | `worker` | No | Hosted (Cloud) model calls stay refused until this is set. It is the prepaid credit held for each call, a whole number up to 13 digits, and has to cover the costliest single call. It needs `ENSEMUS_BILLING_ENABLED=true`. Do not set it before prices are published and the outside security review of migration 0867 has happened (ADR-051) |
 | `DATABASE_URL_OPERATOR`, `DATABASE_URL_SUPPORT`, `DATABASE_URL_ERASER` | `m8-foundation` | **Yes** | Named by the operations commands there, which are not built yet. The `ensemus_eraser` role cannot log in until an operator lets it |
 | `ENSEMUS_OTEL_ENDPOINT` | release candidate | No | Your own OTLP/HTTP collector base, such as `http://127.0.0.1:4318`, with no path, credentials, query or fragment. The process adds `/v1/traces` and `/v1/metrics`. Unset, exporters stay off |
 | `ENSEMUS_OTEL_SAMPLE_RATIO` | release candidate | No | From 0 to 1. Default 1. Setting it with no endpoint stops the process |
