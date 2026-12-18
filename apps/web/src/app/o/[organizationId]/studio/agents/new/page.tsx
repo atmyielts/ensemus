@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { getAgentDraftChoices } from '@ensemus/application/agent-drafts';
 import { BackLink, PageHead } from '@/components/ui';
+import { listSkillsForAgents } from '@ensemus/application/ai-agent-skills';
 import { AgentForm } from '@/components/studio/agent-form';
 import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
@@ -12,9 +13,10 @@ export default async function NewAgentPage({
 }) {
   const { organizationId } = await params,
     { database, context } = await requireStudio(organizationId),
-    [choices, tools] = await Promise.all([
+    [choices, tools, skills] = await Promise.all([
       studioRead(getAgentDraftChoices(database, context)),
       webProductPorts().toolCatalog.list(context),
+      studioRead(listSkillsForAgents(database, context)),
     ]);
   return (
     <>
@@ -28,6 +30,7 @@ export default async function NewAgentPage({
         ownerMembershipId={context.membershipId}
         {...choices}
         tools={tools}
+        skills={skills}
         requestKey={randomUUID()}
       />
     </>

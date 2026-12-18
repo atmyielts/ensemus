@@ -27,7 +27,9 @@ import {
 } from '@ensemus/domain/ai';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
+import { SKILL_BUNDLE_MAX_BYTES } from '@ensemus/domain/skill';
 import { AppError } from '../errors';
+import { readAgentSkillsInTx, skillAllowsClass, type AgentSkillFacts } from './agent-skills';
 import { canonicalId, idSchema } from '../ids';
 import { loadReadable } from '../work';
 import { lockArtifactInputSources } from '../knowledge/artifact-provenance';
@@ -113,7 +115,38 @@ export type LoadedRunBrief = {
   usableConnections?: readonly UsableConnection[];
   /** Reviewed tools of connected servers that this version names and this run could call now. */
   connectedTools?: readonly OfferedConnectedTool[];
+  /**
+   * The reviewed instructions of each skill the version names, checked against their signed bundle this
+   * turn (ADR-042). Absent means none, so a run without skills keeps its exact prompt.
+   */
+  skills?: readonly BriefSkill[];
 };
+
+export type BriefSkill = {
+  name: string;
+  semver: string;
+  instructions: string;
+  /** The most sensitive class of data this skill may be used with. */
+  maxClassification: 'public' | 'internal' | 'confidential';
+};
+
+/**
+ * Checks a skill's bundle against what was published and returns its instructions, or null for any
+ * mismatch at all. Supplied by the worker, which alone parses packages.
+ */
+export type SkillInstructionReader = (bytes: Buffer, skill: AgentSkillFacts) => string | null;
+
+/**
+ * A run whose data has become more sensitive than one of its skills allows stops, as a refusal (ADR-042
+ * D4). Called with the class a turn would have, before anything is sent.
+ */
+export function assertSkillsAllowClass(
+  skills: readonly BriefSkill[] | undefined,
+  runClass: AiClassification,
+): void {
+  if ((skills ?? []).some((skill) => !skillAllowsClass(skill, runClass)))
+    throw new AppError('SKILL_VERSION_NOT_USABLE');
+}
 
 export interface ContextSource {
   /** Throws NOT_FOUND when the initiator cannot read this work, whatever the agent role could. */
@@ -252,6 +285,8 @@ async function clientClassOf(tx: Tx, projectId: string | null) {
 export function createContextSource(deps: {
   database: AppDatabase;
   readObject: (objectKey: string, maxBytes: number) => Promise<Buffer>;
+  /** Without it, a version that names a skill cannot run. */
+  readSkillInstructions?: SkillInstructionReader;
 }): RunContextSource {
   const { database, readObject } = deps;
   return {
@@ -261,7 +296,7 @@ export function createContextSource(deps: {
       const workUnitId = idSchema.safeParse(run.workUnitId);
       const agentVersionId = idSchema.safeParse(run.agentVersionId);
       if (!workUnitId.success || !agentVersionId.success) throw new AppError('NOT_FOUND');
-      const [[row], usableConnections, connectedTools] = await withTenantTx(
+      const [[row], usableConnections, connectedTools, skillFacts] = await withTenantTx(
         database,
         context,
         async (tx) => {
@@ -296,6 +331,12 @@ export function createContextSource(deps: {
                   classOf(rows[0]!.run.effectiveClassification),
                 )
               : [],
+            // Refuses the run if one is no longer usable: revoked, yanked, untrusted or pulled.
+            granted.success && rows[0]
+              ? await readAgentSkillsInTx(tx, context.organizationId, granted.data.skills ?? [], {
+                  lockTrust: false,
+                })
+              : [],
           ] as const;
         },
       );
@@ -305,6 +346,20 @@ export function createContextSource(deps: {
       const scopes = delegatedScopesSchema.safeParse(row.run.delegatedScopes);
       if (!spec.success || !scopes.success) throw new AppError('INVALID_STATE');
       const { run: stored } = row;
+      const skills: BriefSkill[] = [];
+      for (const skill of skillFacts) {
+        const instructions = deps.readSkillInstructions?.(
+          await readObject(skill.bundleObjectKey, SKILL_BUNDLE_MAX_BYTES),
+          skill,
+        );
+        if (!instructions) throw new AppError('SKILL_VERSION_NOT_USABLE');
+        skills.push({
+          name: skill.name,
+          semver: skill.semver,
+          instructions,
+          maxClassification: skill.maxClassification,
+        });
+      }
       return {
         objective: spec.data.objective,
         instructions:
@@ -329,6 +384,7 @@ export function createContextSource(deps: {
         },
         usableConnections,
         ...(connectedTools.length > 0 ? { connectedTools } : {}),
+        ...(skills.length > 0 ? { skills } : {}),
       };
     },
 

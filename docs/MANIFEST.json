@@ -121,6 +121,11 @@
       "sha256": "bba4fdf6596df7b083e69de6b22d22bbc7c11b87c8ed2c59119e22b32ed07f8d"
     },
     {
+      "path": "00-foundation/adr/ADR-042-assistant-skills.md",
+      "size_bytes": 4057,
+      "sha256": "3b1a0f60e9a6f18470b0b91fbc41610dc2658e37c74683c8a42cac77f37b2ffa"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1312,8 +1317,8 @@
     },
     {
       "path": "guides/user/agent-studio.md",
-      "size_bytes": 3169,
-      "sha256": "540ea43b3c9968af6ca3151c855767b75f9d6cd8e5bca39649286a5f7b63c60f"
+      "size_bytes": 3762,
+      "sha256": "22be7262f92dce7cbf040e0c0e72b224378e3abcee2a0cd5718126744f33f48c"
     },
     {
       "path": "guides/user/agent-tools-and-approvals.md",
@@ -1322,8 +1327,8 @@
     },
     {
       "path": "guides/user/agents-and-runs.md",
-      "size_bytes": 6698,
-      "sha256": "aaa830078644034424f8c84048e9b9e55271fb18e99d01a7c415594fe41fa23d"
+      "size_bytes": 6758,
+      "sha256": "685546d71a2bd4e29d984a996b3a9cbd571ee6cd7555cdbea1c66b9b5f374d87"
     },
     {
       "path": "guides/user/approvals.md",
@@ -1707,8 +1712,8 @@
     },
     {
       "path": "specifications/openapi.yaml",
-      "size_bytes": 604134,
-      "sha256": "f6fb77ba9857e18e70e741fa4ca15ae08b98ac927e595aeaf1c8b394297b5d43"
+      "size_bytes": 604838,
+      "sha256": "dad8dbf6ead5ade89b7121b1dab8d2b02d277a4ae31553db88cc43728b439c80"
     },
     {
       "path": "specifications/qa-scenarios.csv",
@@ -1722,8 +1727,8 @@
     },
     {
       "path": "specifications/schemas/agent-definition.schema.json",
-      "size_bytes": 3800,
-      "sha256": "faa07ed7f77f9f42fdf92ba40d881125107969f27a6e857303771c3e9251a0b4"
+      "size_bytes": 3926,
+      "sha256": "8a6e8543a423cfe37322839533023d06b64f4124306c2dec36d704b85b94598b"
     },
     {
       "path": "specifications/schemas/client-brief.schema.json",

@@ -71,7 +71,7 @@ A refused publish creates nothing, and the form keeps what you typed so you can 
 | **It allows a tool no agent may have, such as one that reads secrets or changes a model, budget, policy or grant.** | Remove it. No setting allows these |
 | **It both allows and denies the same tool.** | Keep it in one list |
 | **A limit is higher than this organization allows. Without a policy that says otherwise, an agent cannot delegate.** | Lower the limit. With no policy, `max_delegation_depth` has to be 0 |
-| **It lists skills, and agents cannot use skills yet.** | Remove `skills` |
+| **Its skills must be up to five published skill version IDs, each named once.** | Fix `skills`: at most five version IDs, no repeats |
 | **Check these fields:** and a list | Those fields are missing or the wrong kind. Extra fields are refused too |
 | **Part of it could not be read.** | Check the JSON |
 

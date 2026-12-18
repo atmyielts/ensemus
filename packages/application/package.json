@@ -17,6 +17,7 @@
     "./ai-usage": "./src/ai/usage.ts",
     "./ai-budget": "./src/ai/budget.ts",
     "./ai-agents": "./src/ai/agents.ts",
+    "./ai-agent-skills": "./src/ai/agent-skills.ts",
     "./ai-evaluation-attestation": "./src/ai/evaluation-attestation.ts",
     "./ai-agent-evaluations": "./src/ai/agent-evaluations.ts",
     "./ai-agent-evaluation-store": "./src/ai/agent-evaluation-store.ts",

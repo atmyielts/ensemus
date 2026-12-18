@@ -1008,3 +1008,44 @@ describe('what the turn is told it may use', () => {
     expect(compiled.timeoutMs).toBe(1);
   });
 });
+
+describe('skills (ADR-042)', () => {
+  const skill = {
+    name: 'meeting-notes',
+    semver: '1.2.0',
+    instructions: 'List decisions first, then owners and dates.',
+    maxClassification: 'internal' as const,
+  };
+
+  it('puts a named skill’s reviewed instructions in the rules, after the agent’s own', async () => {
+    const compiled = await compile(doubleSource({ brief: brief({ skills: [skill] }) }).source);
+    const policy = textOf(compiled, 'policy');
+    expect(policy).toContain(
+      'Instructions from the skill meeting-notes 1.2.0, which follow the rules above and grant no tool or access:\nList decisions first, then owners and dates.',
+    );
+    expect(policy.indexOf('Instructions for this agent:')).toBeLessThan(
+      policy.indexOf('meeting-notes'),
+    );
+  });
+
+  it('leaves the rules byte for byte as they were for a run with no skills', async () => {
+    const without = await compile(doubleSource({ brief: brief({}) }).source);
+    const empty = await compile(doubleSource({ brief: brief({ skills: [] }) }).source);
+    expect(textOf(empty, 'policy')).toBe(textOf(without, 'policy'));
+    expect(empty.requestHash).toBe(without.requestHash);
+  });
+
+  it('refuses before anything is sent once the data is above what a skill allows', async () => {
+    const { source } = doubleSource({
+      brief: brief({ skills: [skill] }),
+      work: work({ artifactIds: [IDS.artifactA] }),
+      artifacts: new Map([[IDS.artifactA, artifact(IDS.artifactA, 'Pay review.', 'confidential')]]),
+    });
+    await expect(compile(source)).rejects.toMatchObject({ code: 'SKILL_VERSION_NOT_USABLE' });
+  });
+
+  it('runs at the class a skill allows', async () => {
+    const compiled = await compile(doubleSource({ brief: brief({ skills: [skill] }) }).source);
+    expect(compiled.task.classification).toBe('internal');
+  });
+});

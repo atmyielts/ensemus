@@ -15297,6 +15297,7 @@ export interface components {
                 boundaries: string[];
                 knowledgeSourceIds: string[];
                 toolIds: string[];
+                skillVersionIds?: string[];
                 /** @constant */
                 triggerKind: "manual";
                 maxCostMicros: number | null;
@@ -15327,6 +15328,7 @@ export interface components {
                 boundaries: string[];
                 knowledgeSourceIds: string[];
                 toolIds: string[];
+                skillVersionIds?: string[];
                 /** @constant */
                 triggerKind: "manual";
                 maxCostMicros: number | null;

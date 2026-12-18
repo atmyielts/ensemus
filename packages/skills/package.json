@@ -6,6 +6,7 @@
   "exports": {
     "./bundle": "./src/bundle.ts",
     "./signature": "./src/signature.ts",
+    "./instructions": "./src/instructions.ts",
     "./sign": "./src/sign.ts",
     "./review": "./src/review.ts",
     "./supply-chain": "./src/supply-chain.ts",

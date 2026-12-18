@@ -268,7 +268,9 @@ const spec = z.strictObject({
     memory_write_policy: z.enum(['none', 'propose_only']),
     max_input_tokens: z.int().min(128).optional(),
   }),
-  skills: z.array(z.string()).max(0).optional(),
+  // Skill version IDs from the source organization. An import is a definition to review, and publishing
+  // it checks each skill here, so one that does not exist in this organization is refused then.
+  skills: z.array(z.uuid()).max(5).optional(),
   tools: z.strictObject({
     allow: z.array(z.string().max(200)).max(100),
     deny: z.array(z.string().max(200)).max(100).optional(),

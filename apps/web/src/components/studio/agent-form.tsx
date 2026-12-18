@@ -6,6 +6,7 @@ import { NativeSelect } from '@/components/ui/native-select';
 
 import { useActionState, useEffect, useId, useRef } from 'react';
 import type { AgentDraftView } from '@ensemus/application/agent-drafts';
+import type { SkillChoice } from '@ensemus/application/ai-agent-skills';
 import type { ToolFacts } from '@ensemus/domain/agent-draft';
 import { usdTextFromMicros } from '@ensemus/domain/agent-draft';
 import type { StudioFormState } from '@/lib/studio-input';
@@ -24,6 +25,7 @@ export function AgentForm({
   people,
   sources,
   tools,
+  skills = [],
   requestKey,
 }: {
   organizationId: string;
@@ -32,6 +34,8 @@ export function AgentForm({
   people: readonly { id: string; name: string }[];
   sources: readonly { id: string; title: string; classification: string }[];
   tools: readonly ToolFacts[];
+  /** Published skills it may follow (ADR-042). The section is left out when there are none. */
+  skills?: readonly SkillChoice[];
   requestKey: string;
 }) {
   const [state, action] = useActionState<StudioFormState, FormData>(saveAgentDraftAction, {}),
@@ -49,6 +53,9 @@ export function AgentForm({
   );
   const missingTools = (state.values?.toolIds ?? a?.toolIds ?? []).filter(
     (id) => !tools.some((tool) => tool.id === id),
+  );
+  const missingSkills = (state.values?.skillVersionIds ?? a?.skillVersionIds ?? []).filter(
+    (id) => !skills.some((skill) => skill.skillVersionId === id),
   );
   const ceiling = a?.dataClasses.includes('confidential')
     ? 'confidential'
@@ -336,6 +343,49 @@ export function AgentForm({
             </details>
           )}
         </fieldset>
+        {(skills.length > 0 || missingSkills.length > 0) && (
+          <fieldset className="group">
+            <legend>Skills it follows</legend>
+            <small>
+              A skill adds reviewed instructions for how to do the work. It gives no extra ability
+              or access. Up to five.
+            </small>
+            <div className="choice-list">
+              {missingSkills.map((id) => (
+                <Label className="choice" key={id}>
+                  <input type="checkbox" name="skillVersionIds" value={id} defaultChecked />
+                  <strong>A skill version that can no longer be used</strong>
+                  <small>Untick it to remove it before saving.</small>
+                </Label>
+              ))}
+              {skills.map((skill) => (
+                <Label className="choice" key={skill.skillVersionId}>
+                  <input
+                    type="checkbox"
+                    name="skillVersionIds"
+                    value={skill.skillVersionId}
+                    defaultChecked={chosen(
+                      'skillVersionIds',
+                      skill.skillVersionId,
+                      a?.skillVersionIds ?? [],
+                    )}
+                  />
+                  <strong>
+                    {skill.displayName} {skill.semver}
+                  </strong>
+                  <small>
+                    {skill.summary ? `${skill.summary} ` : ''}
+                    {skill.maxClassification === 'confidential'
+                      ? 'May be used with confidential information.'
+                      : skill.maxClassification === 'internal'
+                        ? 'A run stops if it reads confidential information.'
+                        : 'A run stops if it reads anything but public information.'}
+                  </small>
+                </Label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         <fieldset className="group">
           <legend>How should it work?</legend>
           <div className="choice-list">

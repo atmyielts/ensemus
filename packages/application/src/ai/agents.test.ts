@@ -187,9 +187,11 @@ describe('preparePublication', () => {
       expect(refusal.message).not.toContain(secret);
     });
 
-    it('refuses skills, and says that is why', () => {
+    it('refuses a skill named by anything but a version ID, and says which field', () => {
       const spec = { ...testSpec(), skills: ['a-skill'] };
-      expect(lintCodesOf(() => prepare(spec, reportFor(spec)))).toEqual(['SKILLS_NOT_SUPPORTED']);
+      const refusal = refusalOf(() => prepare(spec, reportFor(spec)));
+      expect(refusal).toBeInstanceOf(AgentSpecRefused);
+      expect((refusal as AgentSpecRefused).fields).toEqual(['skills.0']);
     });
 
     it('refuses an unknown tool in allow', () => {

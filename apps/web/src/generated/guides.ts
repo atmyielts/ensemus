@@ -19049,17 +19049,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "It lists skills, and agents cannot use skills yet."
+                "v": "Its skills must be up to five published skill version IDs, each named once."
               }
             ],
             [
               {
                 "t": "text",
-                "v": "Remove "
+                "v": "Fix "
               },
               {
                 "t": "code",
                 "v": "skills"
+              },
+              {
+                "t": "text",
+                "v": ": at most five version IDs, no repeats"
               }
             ]
           ],
@@ -19670,6 +19674,42 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "t": "text",
             "v": "When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. Where an independent reviewer is required, the person who asked cannot decide it. Changing the draft makes the older rehearsal or review stale."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Skills it follows"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When your organization has published skills, the draft lists them under "
+          },
+          {
+            "t": "strong",
+            "v": "Skills it follows"
+          },
+          {
+            "t": "text",
+            "v": ". A skill adds reviewed instructions for how to do the work, after the assistant's own. It gives no ability or access. You can tick up to five."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each says what information it may be used with. A run stops if it reads anything more sensitive, and it stops if a skill it uses is withdrawn or its signer is no longer trusted. Publishing refuses a skill that cannot be used. Rehearsals do not include skill instructions yet, so read the skills a draft names before you approve it."
           }
         ]
       },

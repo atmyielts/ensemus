@@ -116,7 +116,7 @@ describe('lintAgentSpec', () => {
         'FORBIDDEN_TOOL',
         'UNKNOWN_TOOL',
         'TOOL_BOTH_ALLOWED_AND_DENIED',
-        'SKILLS_NOT_SUPPORTED',
+        'SKILLS_INVALID',
         'LIMIT_ABOVE_POLICY',
       ]);
     });
@@ -173,8 +173,18 @@ describe('lintAgentSpec', () => {
   });
 
   describe('skills', () => {
-    it('refuses them in M4', () => {
-      expect(codesOf(spec({ skills: ['a-skill'] }))).toEqual(['SKILLS_NOT_SUPPORTED']);
+    const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+
+    it('takes up to five skill version IDs, checked against the database when published', () => {
+      expect(lintAgentSpec(spec({ skills: [1, 2, 3, 4, 5].map(id) }), LIMITS)).toEqual({
+        ok: true,
+      });
+    });
+
+    it('refuses a name, a sixth, or the same one twice', () => {
+      expect(codesOf(spec({ skills: ['a-skill'] }))).toEqual(['SKILLS_INVALID']);
+      expect(codesOf(spec({ skills: [1, 2, 3, 4, 5, 6].map(id) }))).toEqual(['SKILLS_INVALID']);
+      expect(codesOf(spec({ skills: [id(1), id(1).toUpperCase()] }))).toEqual(['SKILLS_INVALID']);
     });
 
     it('accepts an empty list', () => {

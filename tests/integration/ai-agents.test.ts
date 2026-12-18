@@ -368,11 +368,19 @@ describe('publishing an agent, as the real roles', () => {
       await refused(() => publish(a.owner, spec), 'AGENT_SPEC_INVALID');
     });
 
-    it('skills, in M4', async () => {
+    it('a skill named by anything but a version ID', async () => {
       const spec = { ...freshSpec(), skills: ['a-skill'] };
       await refused(
-        () => publish(a.owner, spec, reportFor(freshSpec(), DEFAULT_AGENT_POLICY_VERSION)),
+        () => publish(a.owner, spec, reportFor(spec, DEFAULT_AGENT_POLICY_VERSION)),
         'AGENT_SPEC_INVALID',
+      );
+    });
+
+    it('a skill version this organization does not have', async () => {
+      const spec = { ...freshSpec(), skills: [randomUUID()] };
+      await refused(
+        () => publish(a.owner, spec, reportFor(spec, DEFAULT_AGENT_POLICY_VERSION)),
+        'SKILL_VERSION_NOT_USABLE',
       );
     });
 

@@ -23,6 +23,12 @@ Rehearsals use generated facts to check the proposed behavior and permission gat
 
 When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. Where an independent reviewer is required, the person who asked cannot decide it. Changing the draft makes the older rehearsal or review stale.
 
+## Skills it follows
+
+When your organization has published skills, the draft lists them under **Skills it follows**. A skill adds reviewed instructions for how to do the work, after the assistant's own. It gives no ability or access. You can tick up to five.
+
+Each says what information it may be used with. A run stops if it reads anything more sensitive, and it stops if a skill it uses is withdrawn or its signer is no longer trusted. Publishing refuses a skill that cannot be used. Rehearsals do not include skill instructions yet, so read the skills a draft names before you approve it.
+
 ## Publish the approved revision
 
 Open the approved review and read what it would publish. Publishing requires a recent authenticator or recovery code and permission to publish.

@@ -11,6 +11,7 @@ import {
 } from '@ensemus/application/ai-agent-evaluation-store';
 import { evaluationSigner } from '@ensemus/application/ai-evaluation-attestation';
 import { createContextSource } from '@ensemus/application/ai-context-source';
+import { readDeclarativeInstructions } from '@ensemus/skills/instructions';
 import {
   checkRunInputDispatch,
   createRunTranscriptPurge,
@@ -161,6 +162,8 @@ export function createAgentServices(deps: {
   const source = createContextSource({
     database,
     readObject: (key, maxBytes) => objects.get(key, maxBytes),
+    // A skill's text is used only once its bytes match what was signed and published (ADR-042).
+    readSkillInstructions: readDeclarativeInstructions,
   });
   const contextLimits = loadAgentContextLimits(env);
   const context = createKnowledgeContextCompiler({
