@@ -3,7 +3,7 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { repoRoot } from '../../helpers/stack';
 
 // WCAG 2.2 AA, which is every level up to and including that one.
@@ -96,6 +96,48 @@ async function findingsWithScriptingOff(page: Page): Promise<Finding[]> {
 export async function axeFindings(page: Page): Promise<Finding[]> {
   return (await scriptingOff(page)) ? findingsWithScriptingOff(page) : findingsOn(page);
 }
+
+/**
+ * The theme the page is really painted in, read from the color behind it. The workspace ignores the device's
+ * setting, so emulating a dark device says nothing about what is on screen. Check this before a scan.
+ */
+export const paintedTheme = (page: Page): Promise<Theme> =>
+  page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const brush = canvas.getContext('2d');
+    if (!brush) throw new Error('This browser cannot read a color back');
+    // The browser shows white where nothing is painted, so a transparent body counts as light.
+    for (const color of ['white', getComputedStyle(document.body).backgroundColor]) {
+      brush.fillStyle = color;
+      brush.fillRect(0, 0, 1, 1);
+    }
+    const [red = 0, green = 0, blue = 0] = brush.getImageData(0, 0, 1, 1).data;
+    return red + green + blue < (255 * 3) / 2 ? 'dark' : 'light';
+  });
+
+/**
+ * Puts the page as it stands in this theme with its own control, as a person would, so a state that a
+ * reload would lose can be checked in both. A click before React is ready does nothing, hence the retry.
+ * Motion is reduced, so colors have finished changing by the time axe measures them.
+ */
+export async function switchTheme(page: Page, theme: Theme) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(async () => {
+    if ((await paintedTheme(page)) !== theme) {
+      await page
+        .getByRole('button', { name: `Switch to ${theme} theme` })
+        .click({ timeout: 2_000 });
+      // Nothing is left looking hovered.
+      await page.mouse.move(0, 0);
+    }
+    expect(await paintedTheme(page), 'the theme the page is painted in').toBe(theme);
+  }).toPass({ timeout: 15_000 });
+}
+
+/** The themes this page can be in. With scripting off, Ensemus is always light. */
+export const themesOf = async (page: Page): Promise<Theme[]> =>
+  (await scriptingOff(page)) ? ['light'] : THEMES;
 
 /** How far the page scrolls sideways, which is never right at any width (WCAG 1.4.10). */
 export const sidewaysOverflow = (page: Page) =>

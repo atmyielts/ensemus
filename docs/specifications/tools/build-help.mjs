@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// DOC-01: writes what the product's Help pages show, from docs/guides/user. docs/ does not reach the
+// DOC-01: writes what the product's Help pages show, from docs/guides/user and its
+// translations in docs/guides/uz and docs/guides/ru. docs/ does not reach the
 // image, and Sovereign has to read its help with no network, so the content is compiled in, the same way
 // the API contract's generated types are. check-guides.mjs fails if this file is out of date.
 //   node docs/specifications/tools/build-help.mjs

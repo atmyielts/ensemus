@@ -293,7 +293,9 @@ only `searchable` documents, so no passage of an infected file can be served, ev
 
 The scan runs on the original bytes **before any parser**. An infected file is quarantined: rejected with
 `SCAN_FLAGGED`, never parsed, never chunked. Its bytes stay where they are under the source's normal
-lifecycle, no route serves them, and the source's deletion removes them. The scanner is ClamAV's `clamd`
+lifecycle, no route serves them (`openDocumentBytes` answers `KNOWLEDGE_FILE_INFECTED`), and the source's
+deletion removes them. A `scan_failed` original can still be downloaded, with a warning: a failed check is
+not a finding, and refusing it would lock a company out of its own files while the scanner is down. The scanner is ClamAV's `clamd`
 over TCP (`INSTREAM`) with no file name, tenant or title sent. A reply that is not `OK` or `FOUND`, a size
 limit, a timeout or a closed socket is a failed scan, never a clean one.
 

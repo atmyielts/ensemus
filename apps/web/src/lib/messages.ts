@@ -233,6 +233,10 @@ const MESSAGE_FOR = new Map<string, string>([
   ],
   ['KNOWLEDGE_SOURCE_CLOSED', 'This source has been removed, so it cannot be used again.'],
   [
+    'KNOWLEDGE_FILE_INFECTED',
+    'The virus check found something unsafe in this file, so it cannot be downloaded.',
+  ],
+  [
     'KNOWLEDGE_FORMAT_UNSUPPORTED',
     `That kind of file cannot be added to company knowledge. Choose a ${KNOWLEDGE_FILE_KINDS} file.`,
   ],
@@ -246,7 +250,11 @@ const MESSAGE_FOR = new Map<string, string>([
   ],
   [
     'KNOWLEDGE_NO_MODEL',
-    'No approved AI model can answer this, so your documents were not sent anywhere.',
+    'No AI model is approved to answer a question this private, so it was not saved or sent. If nothing in it is that private, choose a lower level. Otherwise, ask an owner or admin to approve a model for answers.',
+  ],
+  [
+    'KNOWLEDGE_MODEL_NOT_CHOSEN',
+    'Choose an AI model that is approved for a question this private, then ask again. If you see no models to choose from, reload the page first.',
   ],
   [
     'KNOWLEDGE_FACT_NEEDS_EVIDENCE',

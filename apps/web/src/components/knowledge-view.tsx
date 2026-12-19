@@ -40,6 +40,26 @@ export const sourceLevelChoices = (allowed?: readonly string[]) =>
   levelChoices(SOURCE_LEVEL_MEANING, allowed);
 /** Levels for a question, from the most open to the most private. */
 export const questionLevelChoices = () => levelChoices(QUESTION_LEVEL_MEANING);
+const levelLabel = (value: string) =>
+  KNOWLEDGE_CLASSES.find((option) => option.value === value)?.label ?? value;
+type AnswerModel = { approvalId: string; models: readonly string[]; maxClassification: string };
+/** The approved AI models a question can go to, each with the most private question it may take. */
+export const answerModelChoices = (models: readonly AnswerModel[]) =>
+  models.map((model) => ({
+    value: model.approvalId,
+    label: model.models.join(' or '),
+    description: `For questions up to ${levelLabel(model.maxClassification)}.`,
+  }));
+/** The most private level any approved model may answer at, or null when every level is covered. */
+export const highestAnswerLevel = (models: readonly AnswerModel[]) => {
+  const highest = Math.max(
+    ...models.map((model) => LEVEL_ORDER.indexOf(model.maxClassification)),
+    -1,
+  );
+  return highest < 0 || highest === LEVEL_ORDER.length - 1
+    ? null
+    : levelLabel(LEVEL_ORDER[highest]!);
+};
 
 /**
  * One radio per choice, each with a line that says what it means. It is a native radio group, so it

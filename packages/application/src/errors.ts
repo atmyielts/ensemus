@@ -73,10 +73,12 @@ export type ErrorCode =
   | 'NO_ELIGIBLE_APPROVER'
   | 'DELEGATION_DENIED'
   | 'KNOWLEDGE_SOURCE_CLOSED'
+  | 'KNOWLEDGE_FILE_INFECTED'
   | 'KNOWLEDGE_FORMAT_UNSUPPORTED'
   | 'KNOWLEDGE_GRANT_TOO_WIDE'
   | 'KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE'
   | 'KNOWLEDGE_NO_MODEL'
+  | 'KNOWLEDGE_MODEL_NOT_CHOSEN'
   | 'KNOWLEDGE_FACT_NEEDS_EVIDENCE'
   | 'KNOWLEDGE_FACT_NEEDS_PERSON'
   | 'KNOWLEDGE_ARTIFACT_NOT_GROUNDED'
@@ -284,11 +286,14 @@ const MESSAGES: Record<ErrorCode, string> = {
   NO_ELIGIBLE_APPROVER: 'Nobody else can approve this, so it was not sent.',
   DELEGATION_DENIED: 'An agent cannot give another agent more than it has itself.',
   KNOWLEDGE_SOURCE_CLOSED: 'This source has been removed, and cannot be used again.',
+  KNOWLEDGE_FILE_INFECTED:
+    'The virus check found something unsafe in this file, so it cannot be downloaded.',
   KNOWLEDGE_FORMAT_UNSUPPORTED: 'That kind of file cannot be added to company knowledge yet.',
   KNOWLEDGE_GRANT_TOO_WIDE: 'A source this sensitive cannot be shared that widely.',
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE:
     'Who can see this comes from where it is stored. Change it there.',
   KNOWLEDGE_NO_MODEL: 'No approved model can answer this. Your documents were not sent anywhere.',
+  KNOWLEDGE_MODEL_NOT_CHOSEN: 'Choose a model that is approved for a question this private.',
   KNOWLEDGE_FACT_NEEDS_EVIDENCE:
     'A fact has to rest on a passage from a source that is still open.',
   KNOWLEDGE_FACT_NEEDS_PERSON:
@@ -524,10 +529,12 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   NO_ELIGIBLE_APPROVER: 409,
   DELEGATION_DENIED: 403,
   KNOWLEDGE_SOURCE_CLOSED: 409,
+  KNOWLEDGE_FILE_INFECTED: 403,
   KNOWLEDGE_FORMAT_UNSUPPORTED: 415,
   KNOWLEDGE_GRANT_TOO_WIDE: 403,
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE: 409,
   KNOWLEDGE_NO_MODEL: 409,
+  KNOWLEDGE_MODEL_NOT_CHOSEN: 409,
   KNOWLEDGE_FACT_NEEDS_EVIDENCE: 409,
   KNOWLEDGE_FACT_NEEDS_PERSON: 403,
   KNOWLEDGE_ARTIFACT_NOT_GROUNDED: 409,

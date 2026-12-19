@@ -40,7 +40,7 @@ import type { ProviderKind } from '@ensemus/domain/ai';
 import { kindServesPurpose } from '@ensemus/domain/ai-providers';
 import { can, type Classification } from '@ensemus/domain/policy';
 import { strongestClass } from '@ensemus/domain/knowledge';
-import { and, asc, eq, gt, isNull, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, isNull, ne, sql } from 'drizzle-orm';
 import { modelUseTargetRef, NOTIFY_MODEL_USE_READY } from '@ensemus/domain/knowledge-events';
 import { settleDecisionNotices } from '../decision-notices';
 import { AppError, busyFromDatabase } from '../errors';
@@ -758,6 +758,23 @@ export async function requestDocumentModelJob(
       await wake(tx, context, jobId, classification);
       return { jobId };
     }
+    // Nothing is under way without an approval, so the document says that instead of waiting for ever. The
+    // sweep comes back to it, as soon as a newer approval covers it. One that is already indexed is left.
+    await tx
+      .update(knowledgeDocuments)
+      .set({
+        embeddingState: 'denied',
+        embeddingReason: 'NO_APPROVED_MODEL',
+        version: sql`${knowledgeDocuments.version}+1`,
+        updatedAt: new Date(),
+      })
+      .where(
+        and(
+          eq(knowledgeDocuments.id, document.document.id),
+          eq(knowledgeDocuments.state, 'searchable'),
+          ne(knowledgeDocuments.embeddingState, 'embedded'),
+        ),
+      );
     return null;
   });
 }

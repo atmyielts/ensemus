@@ -13,7 +13,7 @@ tests: [tests/unit/i18n.test.ts]
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-You can see the menus in English, Oʻzbekcha or Русский.
+You can see the menus in English, Ózbekça or Русский.
 
 1. Open **Account and support**.
 2. At the bottom, under **Language**, choose your language.
@@ -21,4 +21,4 @@ You can see the menus in English, Oʻzbekcha or Русский.
 
 Your choice is remembered in this browser. On another browser or device, choose it again.
 
-So far the menus are translated. Pages that are not translated yet stay in English.
+So far the menus and these guides are translated. Pages that are not translated yet stay in English.

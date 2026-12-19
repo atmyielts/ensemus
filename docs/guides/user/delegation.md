@@ -11,4 +11,4 @@ tests: []
 
 # Agents delegating to agents
 
-This is not in the product yet. No agent can run, so none can hand work to another.
+This is not in the product yet. You can draft an assistant that may ask another one for help, but it cannot be published, so no agent can hand work to another.

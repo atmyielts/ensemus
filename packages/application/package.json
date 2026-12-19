@@ -45,6 +45,7 @@
     "./suite-live-check": "./src/suite-live-check.ts",
     "./knowledge/ports": "./src/knowledge/ports.ts",
     "./knowledge/model-jobs": "./src/knowledge/model-jobs.ts",
+    "./knowledge/answer-models": "./src/knowledge/answer-models.ts",
     "./knowledge/sources": "./src/knowledge/sources.ts",
     "./knowledge/domain-grants": "./src/knowledge/domain-grants.ts",
     "./knowledge/ingest": "./src/knowledge/ingest.ts",

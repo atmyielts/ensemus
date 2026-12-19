@@ -11,7 +11,7 @@ import {
   BackLink,
   formatDateTime,
 } from '@/components/ui';
-import { knowledgeRefusalWords } from '@/lib/knowledge-refusal';
+import { answerRefusalWords } from '@/lib/knowledge-refusal';
 import { requireTenant } from '@/server/tenant';
 import { knowledgeOrNotFound as orNotFound } from '@/server/knowledge-page';
 export const metadata = { title: 'Knowledge answer | Ensemus' };
@@ -69,7 +69,7 @@ export default async function AnswerPage({
             </>
           ) : (
             <p className="notice">
-              {knowledgeRefusalWords(answer.refusalCode) ??
+              {answerRefusalWords(answer.refusalCode) ??
                 (answer.state === 'no_evidence'
                   ? 'No passage in your documents answers this. Try asking more specifically, or add a document that covers it.'
                   : answer.state === 'refused'

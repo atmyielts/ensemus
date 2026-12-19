@@ -93,8 +93,8 @@ export default async function AccountPage({
               </NativeSelect>
             </Label>
             <p className="muted">
-              Oʻzbekcha and Русский cover the menus so far; pages not yet translated stay in
-              English. This browser remembers your choice.
+              Ózbekça and Русский cover the menus so far; pages not yet translated stay in English.
+              This browser remembers your choice.
             </p>
             <div>
               <SubmitButton working="Saving">Save language</SubmitButton>

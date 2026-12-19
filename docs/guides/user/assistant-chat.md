@@ -5,7 +5,7 @@ area: agents
 tickets: [UX-19]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/work/[workUnitId]/chat/page.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/chat/actions.ts, packages/application/src/ai/chat.ts, packages/application/src/ai/run-control.ts, packages/application/src/ai/context-source.ts, packages/agent-runtime/src/context/template.ts, packages/database/migrations/0865_run_messages.sql]
+sources: [apps/web/src/app/o/[organizationId]/work/[workUnitId]/chat/page.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/chat/actions.ts, packages/application/src/ai/chat.ts, packages/application/src/ai/run-control.ts, packages/application/src/ai/context-source.ts, packages/agent-runtime/src/context/template.ts, packages/database/migrations/0865_run_messages.sql, packages/application/src/ai/runs.ts, packages/domain/src/policy.ts]
 tests: []
 ---
 
@@ -23,7 +23,7 @@ Open a piece of work, then **Assistant activity**. At the bottom, choose **Tell 
 
 - Each message you send starts a run of the assistant you choose, on that work. It works the same way as **Start a run**: the same access, limits, budget and approvals.
 - The assistant reads your message, and your earlier messages on the same work, up to the last ten. The newest is the one it answers.
-- One assistant works on a piece of work at a time. While one is working, wait for it to finish before you send the next message.
+- One assistant works on a piece of work at a time. Wait for it to finish, then open the work and press **Back to in progress** before you send the next message. If the work shows **Failed**, say why it is worth trying again and press **Try again** instead.
 - The assistant cannot stop and ask you a question halfway. If it needs more from you, send another message.
 
 ## Where the answer is
@@ -36,7 +36,7 @@ Only you. An assistant reads them only on runs you start on that work. Other peo
 
 ## What you need
 
-- A role that can run assistants, and the right to change the work.
+- You have to be an owner or admin, and able to see the work.
 - The work has to be in progress or not started yet, as for any run.
 - At least one published assistant.
 

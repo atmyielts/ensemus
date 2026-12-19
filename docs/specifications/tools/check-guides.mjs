@@ -18,11 +18,12 @@ import {
 } from './guide-rules.mjs';
 
 const release = process.argv.includes('--release');
-const { index, tickets, exempt, files, pages } = loadGuides();
+const { index, tickets, exempt, files, pages, orphans } = loadGuides();
 
 const problems = [
   ...indexProblems(index, files),
   ...pages.flatMap((page) => page.problems.map((problem) => `${page.path}: ${problem}`)),
+  ...orphans.map((file) => `${file} translates a guide that does not exist`),
   ...coverageProblems(pages, exempt, tickets),
 ];
 if (release) problems.push(...releaseProblems(pages));

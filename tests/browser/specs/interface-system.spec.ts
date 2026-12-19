@@ -1,7 +1,7 @@
 // Shared design contract: real pages, permissions, keyboard/native navigation, responsive overflow
 // and WCAG checks. Screenshots are evidence for human review, not a claim of visual acceptance.
 import { expect, test } from '../support/fixtures';
-import { axeFindings, saveLook, sidewaysOverflow } from '../support/look';
+import { axeFindings, paintedTheme, saveLook, sidewaysOverflow } from '../support/look';
 import { createOrganization, signUp } from '../../helpers/forms';
 
 test('saved dark mode applies before workspace scripts hydrate', async ({ open }) => {
@@ -9,6 +9,15 @@ test('saved dark mode applies before workspace scripts hydrate', async ({ open }
   await page.route('**/_next/static/**/*.js', (route) => route.abort());
   expect((await page.goto('/sign-in'))?.status()).toBe(200);
   await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+});
+
+// Next.js sends this 404 as an empty document for the browser to fill in, unlike an unknown address.
+test('saved dark mode applies to a page that is not found', async ({ open }) => {
+  const page = await open(null, { colorScheme: 'dark' });
+  expect((await page.goto('/help/never-written'))?.status()).toBe(404);
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
+  expect(await paintedTheme(page)).toBe('dark');
 });
 
 for (const theme of ['light', 'dark'] as const)

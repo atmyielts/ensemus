@@ -5,6 +5,7 @@ import {
   axeFindings,
   openPanels,
   openPhoneMenu,
+  paintedTheme,
   saveLook,
   sidewaysOverflow,
   THEMES,
@@ -17,24 +18,28 @@ for (const state of STATES) {
     open,
     world,
   }) => {
-    const page = await open(state.who(world));
     const path = state.path(world);
-    const response = await page.goto(path);
-    // A clean scan says nothing unless it is of the state named. An error page, a 404 and the sign-in
-    // page all pass axe, so each state has to show it arrived first.
-    expect(response?.status(), 'status').toBe(state.status ?? 200);
-    expect(new URL(page.url()).pathname, 'no redirect').toBe(new URL(path, page.url()).pathname);
-    await state.then?.(page);
-    for (const mark of state.shows(page)) await expect(mark.first()).toBeVisible();
-
     const problems: Record<string, unknown> = {};
     for (const theme of THEMES) {
+      // The theme is a setting Ensemus stores for itself, so each one is opened afresh, as by a person
+      // who had already chosen it.
+      const page = await open(state.who(world), { colorScheme: theme });
       // Reduced motion, so colors have finished changing by the time axe measures them.
-      await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const response = await page.goto(path);
+      // A clean scan says nothing unless it is of the state named. An error page, a 404 and the sign-in
+      // page all pass axe, so each state has to show it arrived first.
+      expect(response?.status(), 'status').toBe(state.status ?? 200);
+      expect(new URL(page.url()).pathname, 'no redirect').toBe(new URL(path, page.url()).pathname);
+      await state.then?.(page);
+      for (const mark of state.shows(page)) await expect(mark.first()).toBeVisible();
+
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: width === 375 ? 812 : 800 });
         const label = `${theme}-${width}`;
         const scan = async (suffix: string) => {
+          // Nor does it say anything about a theme the page is not in.
+          expect(await paintedTheme(page), `${label}${suffix} theme`).toBe(theme);
           const findings = await axeFindings(page);
           if (findings.length) problems[`${label}${suffix}`] = findings;
           const overflow = await sidewaysOverflow(page);

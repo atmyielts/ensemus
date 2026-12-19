@@ -15,6 +15,7 @@ import {
   setSourceGrants,
   raiseSourceClassification,
 } from '@ensemus/application/knowledge/sources';
+import { chooseAnswerModel, listAnswerModels } from '@ensemus/application/knowledge/answer-models';
 import { askQuestion } from '@ensemus/application/knowledge/answers';
 import { searchLexical } from '@ensemus/application/knowledge/retrieval';
 import { proposeFact, reviewFact } from '@ensemus/application/knowledge/facts';
@@ -149,12 +150,24 @@ export async function askKnowledgeAction(_state: KnowledgeFormState, form: FormD
       question: text(form, 'question'),
       classification: text(form, 'classification'),
     });
-    const row = await once(tenant, form, 'knowledge-answer', b, (db) =>
-      askQuestion(db, tenant.context, {
-        question: b.question,
-        classification: b.classification,
-        ...(b.model ? { model: b.model } : {}),
-      }),
+    // The worker answers only under an approval, so a question nobody approved a model for is refused
+    // here, with its words kept in the form, and not saved to be refused later.
+    const approvalId = optionalIdentifier(form, 'answerModel');
+    const model = chooseAnswerModel(await listAnswerModels(tenant.database, tenant.context), {
+      classification: b.classification,
+      approvalId,
+    });
+    const row = await once(
+      tenant,
+      form,
+      'knowledge-answer',
+      { ...b, answerModel: approvalId ?? null },
+      (db) =>
+        askQuestion(db, tenant.context, {
+          question: b.question,
+          classification: b.classification,
+          model,
+        }),
     );
     return `/o/${org}/knowledge/answers/${row.answerId}`;
   });

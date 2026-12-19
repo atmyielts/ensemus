@@ -5,7 +5,7 @@ area: start
 tickets: [UX-12]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/page.tsx, apps/web/src/lib/work-view.ts, apps/web/src/components/ui.tsx, packages/application/src/work.ts, packages/application/src/approvals.ts, packages/domain/src/work-unit.ts, tests/stack/pages.test.ts]
+sources: [apps/web/src/app/o/[organizationId]/page.tsx, apps/web/src/lib/work-view.ts, apps/web/src/components/ui.tsx, packages/application/src/work.ts, packages/application/src/approvals.ts, packages/domain/src/work-unit.ts, tests/stack/pages.test.ts, apps/web/src/lib/decision-view.ts, apps/web/src/components/home/news.tsx, packages/application/src/product/pulse.ts, apps/web/src/components/pulse/view.tsx, apps/web/src/components/live-workspace.tsx, packages/application/src/live.ts]
 tests: []
 ---
 
@@ -13,37 +13,37 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-**Home** shows what needs you first, and then what you are on. It says **Hello** and your first name, and **What needs you, and what is moving.** Press **New work** to start something. See [Work Units](work-units.md).
+**Home** opens on a page headed **My work**. It has three tabs, **Assigned to you**, **Needs attention** and **Reviews**, each with a number. Below the first, **Since you were last here** says what is new. Press **New work** to start something. See [Work Units](work-units.md).
 
 ## What you will see
 
-### Waiting for your approval
+### Reviews
 
-Each approval waiting for your decision, with the work's title and **Expires** and a date. Select one to decide it. This section appears only when something is waiting. See [Approvals](approvals.md).
+**Your decisions** lists each approval, and any other decision, that is waiting for you. An approval shows **Decide by** and a date. Select one to decide it. When nothing is waiting, the tab says **No reviews waiting**. See [Approvals](approvals.md).
 
 ### Needs attention
 
-Work you own or are on that is **Blocked** or **Failed**, or whose due date has passed. Each line says **You own this** or **You are on this**, and **Was due** with the date if it is late. Work due today is not late until that day is over, in UTC.
+The decisions waiting for you, then work you own or are on that is blocked or failed, or whose due date has passed. Work is grouped by status, and failed work is under **Needs another look**. Each line shows the due date if there is one. Work due today is not late until that day is over, in UTC.
 
-This section appears only when it has something in it. If it says **There is more than this**, choose **See all your work**.
+The tab is always there. When it is empty, it says **Nothing needs your attention**. If it says **More work is available.**, choose **Open all work**.
 
-### Your work
+### Assigned to you
 
-The rest of your open work, soonest due first, with work that has no due date last. Each line shows **You own this** or **You are on this**, the due date if there is one, and the status.
+Your open work, including anything that also needs attention, grouped by status. In each group, what is due soonest comes first, and work with no due date comes last. Select a line to see a preview, then **Open work details** to open the work.
 
 | You see | What it means |
 |---|---|
 | You are not on any open work. Start by describing the outcome you want. | You own nothing open and are on nothing open. **Describe an outcome** starts some |
-| Everything you are on is listed above. | All of it is under **Needs attention** |
-| These are the most urgent. | There is more. **See all work** shows it |
-| The most urgent are listed above, and there is more. | The same, when everything shown is under **Needs attention** |
+| Nothing needs your attention | No decision is waiting for you, and none of your work is late, blocked or failed |
+| More work is available. | The list is not complete. **Open all work** shows the rest |
+| Nothing new since, with a date and time | Since your last visit, nothing has been handed to you and no assistant you started has finished. None is waiting for you, and there is nothing to show under **Across the company** |
 
 ## What it will not do
 
-- It shows only work you own or are on. Other work you are allowed to see is under **Work**.
+- The work in its tabs is only work you own or are on. Other work you are allowed to see is under **Work**, and **Across the company** can name some of it.
 - It does not show **Done** or **Stopped** work. Find those under **Work**, with the **Status** filter.
-- It does not show anyone else's trouble, even if you are an owner or admin of the organization.
-- It does not change by itself. Reload it to see what is new. Only the page of a piece of work follows changes live. See [Live status and reconnecting](live-status.md).
+- It does not show everything that is going wrong. **Across the company** names at most three things, and **Open Company Pulse** shows the rest.
+- It does not follow everything. It updates by itself when something of yours changes. Reload it to see changes to work you are not on. See [Live status and reconnecting](live-status.md).
 
 ## When it refuses
 
