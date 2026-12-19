@@ -227,7 +227,7 @@ export const SECURITY: Phrases = {
   'Change your name': { uz: 'Ismni ózgartiriş', ru: 'Изменить имя' },
   Change: { uz: 'Ózgartiriş', ru: 'Изменить' },
   'Change your email address': {
-    uz: 'Elektron poçta manzilini almaştiriş',
+    uz: 'Elektron poçta manzilini ózgartiriş',
     ru: 'Изменить адрес почты',
   },
   'Change your password': { uz: 'Parolni ózgartiriş', ru: 'Изменить пароль' },

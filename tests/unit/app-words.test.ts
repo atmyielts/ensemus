@@ -25,6 +25,7 @@ import { CLIENT_WORDS, type ClientArea } from '../../apps/web/src/lib/words/clie
 import { appPhrases, browserModules, clientNeeds, phrasesIn } from '../helpers/app-phrases';
 import { unhandedAreas } from '../helpers/handed-words';
 import { plainEnglish, plainEnglishIn } from '../helpers/plain-english';
+import { spokenForm, spokenNames, spokenNamesIn } from '../helpers/spoken-names';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const files = appPhrases(repoRoot);
@@ -272,6 +273,29 @@ describe('saying them', () => {
       expect(textIn(language)(messageFor('FORBIDDEN'))).not.toBe(messageFor('FORBIDDEN'));
       expect(textIn(language)(messageFor('__proto__'))).not.toBe(messageFor('__proto__'));
     }
+  });
+});
+
+describe('the spoken name of a control (WCAG 2.5.3)', () => {
+  it('finds a control whose name holds the words on it', () => {
+    const source = "<summary aria-label={t('More options')}><b>{t('More')}</b></summary>";
+    expect(spokenNamesIn(source, 'a')).toEqual([
+      { where: 'a', spoken: { text: 'More options' }, shown: { text: 'More' } },
+    ]);
+  });
+
+  it('holds the words on the control in Uzbek and in Russian too', () => {
+    const pairs = spokenNames(repoRoot);
+    expect(pairs.length).toBeGreaterThan(0);
+    const apart = pairs.flatMap(({ where, spoken, shown }) =>
+      (['uz', 'ru'] as const).flatMap((language) => {
+        const t = textIn(language);
+        const name = t(spoken.text, undefined, spoken.context);
+        const words = t(shown.text, undefined, shown.context);
+        return spokenForm(name).includes(spokenForm(words)) ? [] : [`${where}: ${name} / ${words}`];
+      }),
+    );
+    expect(apart).toEqual([]);
   });
 });
 

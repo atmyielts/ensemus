@@ -3,7 +3,6 @@
 // JavaScript; the choice is remembered for the whole site and the product, and the visitor stays on this page.
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { closeOnEscape } from '@/lib/close-on-escape';
 import { LANGUAGES, SITE_LANGUAGE_NAMES, type Language } from '@/lib/marketing/i18n';
 import { setSiteLanguageAction } from '@/server/site-language-actions';
 
@@ -11,15 +10,19 @@ export function LanguageMenu({ current, label }: { current: Language; label: str
   const pathname = usePathname() ?? '/';
   const menu = useRef<HTMLDetailsElement>(null);
   const returnTo = useRef<HTMLInputElement>(null);
-  // Someone may have opened it before React took over, so it closes only once the page or the language changes.
-  const shown = useRef(`${current} ${pathname}`);
   useEffect(() => {
-    if (shown.current === `${current} ${pathname}`) return;
-    shown.current = `${current} ${pathname}`;
     if (menu.current) menu.current.open = false;
   }, [pathname, current]);
   return (
-    <details className="mk-lang" ref={menu} onKeyDown={closeOnEscape}>
+    <details
+      className="mk-lang"
+      ref={menu}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !event.currentTarget.open) return;
+        event.currentTarget.querySelector('summary')?.focus();
+        event.currentTarget.open = false;
+      }}
+    >
       {/* Its name holds the letters it shows, so someone can ask for it by what they see. */}
       <summary
         aria-label={`${label}: ${current.toUpperCase()}, ${SITE_LANGUAGE_NAMES[current]}`}
