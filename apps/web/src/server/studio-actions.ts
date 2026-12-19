@@ -4,6 +4,7 @@ import { createAgentDraft, updateAgentDraft } from '@ensemus/application/agent-d
 import { requestSimulation } from '@ensemus/application/simulations';
 import {
   requestPublishReview,
+  requestAgentEvaluation,
   decidePublishReview,
   publishApproved,
   cancelPublishReview,
@@ -159,9 +160,38 @@ export async function decideStudioReviewAction(form: FormData) {
     return `/o/${org}/studio/reviews/${input.reviewId}`;
   });
 }
+export async function runAssistantChecksAction(form: FormData) {
+  return native(form, async ({ database, context }, org) => {
+    const input = { reviewId: idOf(form, 'reviewId') };
+    await studioOnce(
+      database,
+      context,
+      idOf(form, 'requestKey'),
+      'agent-evaluation.request',
+      input,
+      (db) => requestAgentEvaluation(db, context, input),
+      202,
+    );
+    return `/o/${org}/studio/reviews/${input.reviewId}`;
+  });
+}
 export async function publishStudioReviewAction(form: FormData) {
   return native(form, async ({ database, context, actor }, org) => {
-    const input = { reviewId: idOf(form, 'reviewId'), expectedVersion: version(form) };
+    const raw = studioText(form, 'evaluationReport');
+    let evaluationReport: unknown;
+    if (raw.trim()) {
+      if (Buffer.byteLength(raw, 'utf8') > 256 * 1024) throw new AppError('INVALID_INPUT');
+      try {
+        evaluationReport = JSON.parse(raw);
+      } catch {
+        throw new AppError('AGENT_EVALUATION_UNVERIFIED');
+      }
+    }
+    const input = {
+      reviewId: idOf(form, 'reviewId'),
+      expectedVersion: version(form),
+      ...(evaluationReport === undefined ? {} : { evaluationReport }),
+    };
     await studioOnce(
       database,
       context,

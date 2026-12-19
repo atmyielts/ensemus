@@ -169,21 +169,24 @@ export const STATES: PageState[] = [
     name: 'home-empty',
     who: (w) => w.quiet,
     path: quiet,
-    shows: headed('Hello, Quinn', 'You are not on any open work.'),
+    shows: headed('My work', 'You are not on any open work.'),
   },
   {
     name: 'home-owner-busy',
     who: alice,
     path: org,
-    shows: (page) => [...heading('Hello, Alice')(page), ...heading('Needs attention')(page)],
+    shows: (page) => [
+      ...heading('My work')(page),
+      page.getByRole('navigation', { name: 'My work views' }),
+    ],
   },
   {
     name: 'home-reviewer',
     who: bob,
-    path: org,
+    path: (w) => `${org(w)}?view=reviews`,
     shows: (page) => [
-      ...heading('Hello, Bob')(page),
-      ...heading('Waiting for your approval')(page),
+      ...heading('My work')(page),
+      page.getByRole('heading', { name: /^Your decisions/ }),
     ],
   },
 
@@ -325,7 +328,7 @@ export const STATES: PageState[] = [
     shows: workShows(
       'Write the onboarding guide for new clients',
       'Waiting to start',
-      'This work is waiting on prerequisites that are not done.',
+      'This work waits for other work that is not done yet.',
     ),
   },
 
@@ -354,32 +357,32 @@ export const STATES: PageState[] = [
   {
     name: 'approval-approved',
     ...approval('approved'),
-    shows: headed('Approval', 'Approved by Bob Okafor'),
+    shows: headed('About this approval', 'Approved by Bob Okafor'),
   },
   {
     name: 'approval-denied',
     ...approval('denied'),
-    shows: headed('Approval', 'Denied by Bob Okafor'),
+    shows: headed('About this approval', 'Denied by Bob Okafor'),
   },
   {
     name: 'approval-expired',
     ...approval('expired'),
-    shows: headed('Approval', 'The time to decide has passed'),
+    shows: headed('About this approval', 'The time to decide has passed'),
   },
   {
     name: 'approval-closed',
     ...approval('closed'),
-    shows: headed('Approval', 'This was closed without a decision'),
+    shows: headed('About this approval', 'This was closed without a decision'),
   },
   {
     name: 'approval-someone-else-decides',
     ...approval('holding', alice),
-    shows: headed('Approval', 'Bob Okafor decides this one.'),
+    shows: headed('About this approval', 'Bob Okafor decides this one.'),
   },
   {
     name: 'approval-asked-by-me',
     ...approval('asked'),
-    shows: headed('Approval', 'Carol Reyes decides this one.'),
+    shows: headed('About this approval', 'Carol Reyes decides this one.'),
   },
 
   {
@@ -398,7 +401,7 @@ export const STATES: PageState[] = [
     name: 'people-empty',
     who: (w) => w.quiet,
     path: (w) => `${quiet(w)}/people`,
-    shows: headed('People and teams', 'No teams yet.'),
+    shows: headed('People and teams', 'No teams yet'),
   },
   {
     name: 'people-invitation-link-shown',
@@ -416,7 +419,7 @@ export const STATES: PageState[] = [
     name: 'clients-empty',
     who: (w) => w.quiet,
     path: (w) => `${quiet(w)}/clients`,
-    shows: headed('Clients and projects', 'No clients yet.'),
+    shows: headed('Clients and projects', 'No clients yet'),
   },
   {
     name: 'clients-owner',
@@ -432,6 +435,79 @@ export const STATES: PageState[] = [
     who: bob,
     path: (w) => `${org(w)}/clients`,
     shows: headed('Clients and projects', 'Harbour Foods'),
+  },
+  {
+    name: 'clients-archived-empty',
+    who: alice,
+    path: (w) => `${org(w)}/clients?show=archived`,
+    shows: headed('Archived clients and projects', 'No archived clients'),
+  },
+  {
+    name: 'client-owner',
+    who: alice,
+    path: (w) => `${org(w)}/clients/${w.related.client}`,
+    shows: (page) => [
+      ...heading('Harbour Foods')(page),
+      ...heading('Change this client')(page),
+      page.getByRole('link', { name: 'Website refresh' }),
+    ],
+  },
+  {
+    name: 'client-member',
+    who: bob,
+    path: (w) => `${org(w)}/clients/${w.related.client}`,
+    shows: headed('Harbour Foods', 'Only Alice Morgan can change this client.'),
+  },
+  {
+    name: 'client-who-loses-sight',
+    who: alice,
+    path: (w) => `${org(w)}/clients/${w.related.client}?see=restricted`,
+    shows: headed('Harbour Foods', 'Will no longer see this client and its projects:'),
+  },
+  {
+    name: 'client-missing',
+    who: bob,
+    path: (w) => `${org(w)}/clients/00000000-0000-4000-8000-000000000000`,
+    status: 404,
+    shows: (page) => [page.getByRole('heading', { level: 1 })],
+  },
+  {
+    name: 'project-owner',
+    who: alice,
+    path: (w) => `${org(w)}/projects/${w.related.project}`,
+    shows: (page) => [
+      ...heading('Website refresh')(page),
+      ...heading('Due next')(page),
+      ...heading('Change this project')(page),
+    ],
+  },
+  {
+    name: 'person-owner',
+    who: alice,
+    path: (w) => `${org(w)}/people/${w.membership.bob}`,
+    shows: (page) => [
+      ...heading('Waiting on Bob Okafor')(page),
+      ...heading('Responsible for')(page),
+      page.getByRole('button', { name: 'Save manager' }),
+    ],
+  },
+  {
+    name: 'person-member',
+    who: bob,
+    path: (w) => `${org(w)}/people/${w.membership.alice}`,
+    shows: (page) => [...heading('Alice Morgan')(page), ...heading('Responsible for')(page)],
+  },
+  {
+    name: 'team-owner',
+    who: alice,
+    path: (w) => `${org(w)}/people/teams/${w.related.team}`,
+    shows: headed('Design', 'Client services will move to the top, with no parent team.'),
+  },
+  {
+    name: 'team-not-on-it',
+    who: (w) => w.carol,
+    path: (w) => `${org(w)}/people/teams/${w.related.team}`,
+    shows: headed('Design', 'Who is on a team is shown to the people on it'),
   },
 
   {
@@ -451,7 +527,7 @@ export const STATES: PageState[] = [
     name: 'invitation-signed-out',
     who: () => null,
     path: (w) => `/invite/${w.inviteToken}`,
-    shows: headed('You have been invited', 'Sign in with the email address'),
+    shows: headed('You have been invited', 'Use the email address your inviter gave you'),
   },
   {
     name: 'invitation-signed-in',

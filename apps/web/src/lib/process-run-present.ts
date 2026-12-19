@@ -26,6 +26,12 @@ const codes: Record<string, string> = {
     'A person must write the proposed email. The saved reviewer rule selects a currently eligible independent approver.',
   REVIEWER_NEEDED:
     'Name an eligible reviewer on the workflow work before this step can ask for a decision.',
+  MANAGER_NEEDED:
+    'The person who started this has no manager set. Someone who manages members can choose one on that person’s page, and this step then asks them.',
+  MANAGER_LEFT:
+    'The manager of the person who started this is no longer active here. Someone who manages members can choose a new one on that person’s page, and this step then asks them.',
+  MANAGER_LEFT_UNDECIDED:
+    'The manager who was asked left before deciding, so the workflow stopped. Set a new manager for the person who started it, then start it again.',
   APPROVER_UNAVAILABLE: 'No eligible independent approver is available for this step.',
   EVIDENCE_MISSING: 'The required file, decision or delivery receipt has not been verified.',
   APPROVAL_PROOF_MISSING: 'The recorded approval cannot currently be verified for this exact step.',

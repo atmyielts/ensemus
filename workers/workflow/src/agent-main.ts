@@ -4,7 +4,7 @@
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readSecret } from '@ensemus/config';
+import { ConfigError, readSecret } from '@ensemus/config';
 import { openAgentDatabase } from '@ensemus/database/agent';
 import { openSecretsDatabase } from '@ensemus/database/secrets';
 import { FileKeyProvider, SecretBroker } from '@ensemus/secrets/broker';
@@ -85,6 +85,8 @@ async function main() {
 }
 
 main().catch((error: unknown) => {
+  // A setting is wrong, and the message says which and what to do. It never holds a value.
+  if (error instanceof ConfigError) process.stderr.write(`${error.message}\n`);
   log.error('agent_worker.crashed', { errorCode: errorCode(error) });
   process.exit(1);
 });

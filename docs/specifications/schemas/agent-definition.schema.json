@@ -29,7 +29,7 @@
         "max_input_tokens": {"type": "integer", "minimum": 128}
       }
     },
-    "skills": {"type": "array", "uniqueItems": true, "items": {"type": "string"}, "description": "Refused at publish in M4: skills arrive with Studio (ADR-028 G10)."},
+    "skills": {"type": "array", "uniqueItems": true, "maxItems": 5, "items": {"type": "string", "format": "uuid"}, "description": "Published declarative skill versions whose reviewed instructions the agent follows. Checked at publish and before every turn; a skill grants no tool (ADR-042)."},
     "tools": {
       "type": "object", "additionalProperties": false,
       "required": ["allow"],
@@ -65,6 +65,7 @@
         "suite_ref": {"type": "string"},
         "min_pass_rate": {"type": "number", "minimum": 0, "maximum": 1}
       }
-    }
+    },
+    "sandbox": {"const": true, "description": "A sandbox agent may publish on a scripted evaluation. Publish lint then allows it only tools that read or draft inside Ensemus, and no delegation (AGENT-16)."}
   }
 }

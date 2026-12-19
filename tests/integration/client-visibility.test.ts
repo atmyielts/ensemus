@@ -31,6 +31,7 @@ import { createDelegatedContext, createServiceContext } from '@ensemus/database/
 import { pgCode } from '../../packages/application/src/errors';
 import { seedMember, seedSearchableSource } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('named client visibility on PostgreSQL application roles', () => {
   let database: ReturnType<typeof openAppDatabase>, auth: pg.Client;
@@ -60,7 +61,7 @@ describe('named client visibility on PostgreSQL application roles', () => {
   const visible = (context: TenantContext, id: string) =>
     withTenantTx(database.db, context, (tx) => tx.select().from(clients).where(eq(clients.id, id)));
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     owner = await makeOwner();

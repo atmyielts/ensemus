@@ -302,6 +302,7 @@ export function sourceTenant(names = 'Source') {
             id: ids.project,
             client_id: ids.client,
             name: `${names} project`,
+            archived_at: at,
             created_at: at,
           },
         ],

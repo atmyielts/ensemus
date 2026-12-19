@@ -93,7 +93,8 @@ function entriesOfWorkerBuild() {
   return [...named, ...elsewhere];
 }
 
-describe('the vendor side stays out of every image', () => {
+// It reads every file the web tier can reach, which takes a slow disk longer than the usual 5 seconds.
+describe('the vendor side stays out of every image', { timeout: 60_000 }, () => {
   it('finds the worker build entries it is meant to check', () => {
     const entries = entriesOfWorkerBuild().map(pathFromRoot);
     for (const expected of [

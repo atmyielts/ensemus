@@ -14,7 +14,7 @@ const FAILURE_WORDS: Record<ExportFailureCode, string> = {
   STORE_UNAVAILABLE: 'File storage could not be reached. Ask for a new export once it is back.',
   BYTES_MISSING: 'A file this export needed was missing from storage.',
   BYTES_CHANGED:
-    'A file in storage no longer matched what was recorded for it, so the export stopped rather than copying it. Your operator should look at this.',
+    'A file in storage no longer matched what was recorded for it, so the export stopped rather than copying it. Ask whoever runs Ensemus for you to look at this.',
   RECORD_REFUSED:
     'A record did not pass the checks an archive holds to, so the export stopped rather than writing it.',
   TOO_MANY_PARTS: 'This organization has more than one archive can hold.',
@@ -112,7 +112,7 @@ export function ExportList({
               <p className="gap-above">
                 {/* A plain link, so it works with no JavaScript, and is never fetched ahead of time. */}
                 <a
-                  className="button"
+                  className="button secondary"
                   href={`/api/v1/organizations/${organizationId}/exports/${item.id}/archive`}
                   download
                 >

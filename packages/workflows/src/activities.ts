@@ -3,16 +3,21 @@
 import {
   applyTransition,
   closeOutdatedReviews,
+  closeReviewsOfDepartedMembers,
   createApprovalInTx,
   currentReviewAction,
   expireApprovalStatus,
+  expireDueGrants,
   expireOverdueApprovals,
   failRun,
   listHeldRuns,
+  notifyFederationGrantAccepted,
+  purgeAbandonedSkillUpload,
   loadChangeable,
   purgeDueBlobs,
   purgeExpiredExports,
   purgeExpiredWebhookDeliveries,
+  purgeRevokedBusinessRecords,
   recordApprovalClosed,
   reissueStaleRunRequests,
   REVIEW_HOURS,
@@ -21,6 +26,8 @@ import {
   type ObjectStore,
 } from '@ensemus/application';
 import { closeStrandedRunInTx } from '@ensemus/application/ai-runs';
+import { fireDueWorkSchedules } from '@ensemus/application/work-schedule-due';
+import { runAutomationPass } from '@ensemus/application/automation-pass';
 import { produceCompletionChecklist } from '@ensemus/application/knowledge/checklist-template';
 import { approvals, withTenantTx, type AppDatabase } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
@@ -29,6 +36,7 @@ import { createLogger, errorCode } from '@ensemus/telemetry';
 import { ApplicationFailure } from '@temporalio/common';
 import { and, eq } from 'drizzle-orm';
 import type {
+  FederationGrantAcceptedInput,
   PreparedWork,
   ProbeStep,
   ReviewRequest,
@@ -64,6 +72,8 @@ export type WorkflowProbe = (input: {
 export function createActivities(deps: {
   database: AppDatabase;
   store: ObjectStore;
+  /** The native platform worker supplies the skill bucket cleanup transport. */
+  skillCleanupStore?: ObjectStore;
   /** Asks Temporal whether a run is still open. Without one, stranded work is left for later. */
   probeWorkflow?: WorkflowProbe;
 }) {
@@ -251,6 +261,10 @@ export function createActivities(deps: {
       });
     },
 
+    async notifyFederationGrantAccepted(input: FederationGrantAcceptedInput): Promise<number> {
+      return notifyFederationGrantAccepted(database, input);
+    },
+
     /**
      * One tenant's periodic upkeep, which is why this one Activity does several jobs. Adding Activities
      * to a scheduled workflow would need a patch for no gain: nothing here depends on their order. One
@@ -270,12 +284,14 @@ export function createActivities(deps: {
         }
       };
       await attempt(() => expireOverdueApprovals(database, ctx, now), 0);
+      await attempt(() => closeReviewsOfDepartedMembers(database, ctx), 0);
       await attempt(() => reconcileStrandedRuns(input, now), 0);
       await attempt(
         () =>
           reissueStaleRunRequests(database, ctx, new Date(now.getTime() - UNCLAIMED_REQUEST_MS)),
         0,
       );
+      await attempt(() => fireDueWorkSchedules(database, ctx, now), 0);
       const reminders = await attempt(() => sendDueReminders(database, ctx, now), 0);
       // Last, because a store that hangs is the slowest way any of this can fail.
       const blobs = await attempt(() => purgeDueBlobs(database, store, ctx, now), {
@@ -284,9 +300,31 @@ export function createActivities(deps: {
       });
       if (blobs.failed > 0) log.warn('blobs.purge_failed', { count: blobs.failed });
       await attempt(() => purgeExpiredWebhookDeliveries(database, ctx, now), 0);
+      await attempt(() => expireDueGrants(database, ctx), 0);
       await attempt(() => purgeExpiredExports(database, store, ctx, now), 0);
+      await attempt(() => purgeRevokedBusinessRecords(database, ctx), 0);
+      if (deps.skillCleanupStore) {
+        const skillStore = deps.skillCleanupStore;
+        const cleanup = await attempt(
+          () => purgeAbandonedSkillUpload(database, skillStore, ctx),
+          null,
+        );
+        if (cleanup?.state === 'unconfirmed') log.warn('skill_upload.cleanup_unconfirmed');
+      }
       if (failures.length > 0) throw failures[0];
       return reminders;
+    },
+
+    /**
+     * One tenant's minute-by-minute automation (ADR-052 on): Telegram commands, and what later ADRs add to
+     * the same pass. Each job is its own; one failing is logged and fails the Activity, so it is retried.
+     */
+    async runAutomationPass(input: TenantInput): Promise<number> {
+      const { done, failures } = await runAutomationPass(database, context(input), new Date());
+      for (const failure of failures)
+        log.error('automation.failed', { job: failure.job, errorCode: errorCode(failure.error) });
+      if (failures.length > 0) throw failures[0]!.error;
+      return done;
     },
   };
 }

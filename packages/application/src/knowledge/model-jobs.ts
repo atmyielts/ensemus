@@ -36,9 +36,13 @@ import {
   type ModelJobBounds,
   type QualifiedModelOperation,
 } from '@ensemus/domain/knowledge-models';
+import type { ProviderKind } from '@ensemus/domain/ai';
+import { kindServesPurpose } from '@ensemus/domain/ai-providers';
 import { can, type Classification } from '@ensemus/domain/policy';
 import { strongestClass } from '@ensemus/domain/knowledge';
 import { and, asc, eq, gt, isNull, sql } from 'drizzle-orm';
+import { modelUseTargetRef, NOTIFY_MODEL_USE_READY } from '@ensemus/domain/knowledge-events';
+import { settleDecisionNotices } from '../decision-notices';
 import { AppError, busyFromDatabase } from '../errors';
 import { emit } from '../events';
 import { idFromRequest } from '../request-id';
@@ -124,7 +128,8 @@ export async function requestModelQualification(
       .for('update');
     if (!profile || !profile.allowedPurposes.includes(input.purpose))
       throw new AppError('NOT_FOUND');
-    if (profile.providerKind === 'anthropic_hosted' && input.purpose === 'embed')
+    // A kind with no wire protocol for this purpose here could never pass, so it is not asked to.
+    if (!kindServesPurpose(profile.providerKind as ProviderKind, input.purpose))
       throw new AppError('INVALID_INPUT');
     const qualificationId = randomUUID(),
       jobId = randomUUID();
@@ -313,6 +318,8 @@ export async function approveModelWorkload(
         qualificationId,
       })),
     );
+    for (const qualificationId of qualificationIds)
+      await settleDecisionNotices(tx, modelUseTargetRef(qualificationId), [NOTIFY_MODEL_USE_READY]);
     await appendAudit(tx, {
       organizationId: context.organizationId,
       ...actorOf(context),

@@ -29,7 +29,7 @@ import {
   sessions,
   users,
 } from './schema';
-import { artifacts, approvals, workUnits } from './schema-work';
+import { artifacts, approvals, projects, workUnits } from './schema-work';
 import { agentDefinitions, agentRuns } from './schema-ai';
 import { externalActions } from './schema-integrations';
 
@@ -136,6 +136,11 @@ export const securityPolicies = orgSchema.table(
     mfaForAdministration: boolean().notNull().default(false),
     mfaMaxAgeSeconds: integer().notNull(),
     ssoEnforcement: text().notNull().default('optional'),
+    /**
+     * Migration 0712, ADR-029 D2 addendum. Off by default. When on, a provider's share with a domain this
+     * organization verified reaches its active members with a verified email in that domain.
+     */
+    knowledgeDomainGrants: boolean().notNull().default(false),
     version: bigint({ mode: 'number' }).notNull().default(1),
     updatedByMembershipId: uuid(),
     updatedAt: updatedAt(),
@@ -921,6 +926,27 @@ export const pulseSignalStates = experienceSchema.table(
   ],
 );
 
+/** When someone was last on Home, for "since you were last here" (0821). Their own row, and only theirs. */
+export const homeVisits = experienceSchema.table(
+  'home_visits',
+  {
+    organizationId: tenantId(),
+    membershipId: uuid().notNull(),
+    /** Where "since" starts: the end of the visit before this one. */
+    sinceAt: timestamp({ withTimezone: true }).notNull(),
+    seenAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.organizationId, t.membershipId] }),
+    foreignKey({
+      name: 'home_visits_member_fk',
+      columns: [t.organizationId, t.membershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    check('home_visits_order_check', sql`${t.sinceAt} <= ${t.seenAt}`),
+  ],
+);
+
 /** An objective, what it was read as, and whether anyone has said yes. Nothing runs from here alone. */
 export const outcomeDrafts = experienceSchema.table(
   'outcome_drafts',
@@ -1060,6 +1086,53 @@ export const onboardingCompletions = experienceSchema.table(
     check(
       'onboarding_completions_first_simulation_sha256_check',
       sql`${t.firstSimulationSha256} ~ '^[0-9a-f]{64}$'`,
+    ),
+  ],
+);
+
+/** A ready-made example company someone added, and what it made, so it can be removed (ADR-047, 0866). */
+export const starterSets = experienceSchema.table(
+  'starter_sets',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    kind: text().notNull(),
+    installedByMembershipId: uuid().notNull(),
+    projectId: uuid().notNull(),
+    clientIds: uuid().array().notNull(),
+    workIds: uuid().array().notNull(),
+    installedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    removedAt: timestamp({ withTimezone: true }),
+    removedByMembershipId: uuid(),
+  },
+  (t) => [
+    primaryKey({ name: 'starter_sets_pk', columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'starter_sets_installer_fk',
+      columns: [t.organizationId, t.installedByMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    foreignKey({
+      name: 'starter_sets_remover_fk',
+      columns: [t.organizationId, t.removedByMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    foreignKey({
+      name: 'starter_sets_project_fk',
+      columns: [t.organizationId, t.projectId],
+      foreignColumns: [projects.organizationId, projects.id],
+    }),
+    uniqueIndex('starter_sets_one_live_idx')
+      .on(t.organizationId, t.kind)
+      .where(sql`${t.removedAt} is null`),
+    check('starter_sets_kind_check', sql`${t.kind} in ('agency','clinic','shop')`),
+    check(
+      'starter_sets_size_check',
+      sql`cardinality(${t.clientIds}) between 1 and 5 and cardinality(${t.workIds}) between 1 and 12`,
+    ),
+    check(
+      'starter_sets_removed_check',
+      sql`(${t.removedAt} is null) = (${t.removedByMembershipId} is null)`,
     ),
   ],
 );

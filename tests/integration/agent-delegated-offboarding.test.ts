@@ -21,7 +21,7 @@ import { closeDelegatedRecordInputsInTx } from '@ensemus/application/knowledge/d
 import { createOffboardingAgentHaltPort } from '@ensemus/application/saas/offboarding-agent-port';
 import { cancelOffboarding, getOffboarding } from '@ensemus/application/saas/offboarding';
 import { placeLegalHold, releaseLegalHold } from '@ensemus/application/saas/legal-holds';
-import { openAppDatabase, withTenantTx } from '@ensemus/database';
+import { withTenantTx } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
 import type { eraseTenantRows } from '@ensemus/database/eraser';
 import { eraseCommand } from '../../workers/workflow/src/ops-erase';
@@ -42,6 +42,7 @@ import { delegatedChildHarness } from '../helpers/delegated-child';
 import { qualifyDelegationForSuite } from '../helpers/delegation-capability';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
 import { readyToErase } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 type EraserDb = Parameters<typeof eraseTenantRows>[0];
 /** The ten tables 0515's lifecycle.delete_delegated_proof guards, plus the runs themselves. */
@@ -60,7 +61,7 @@ const PROOF_TABLES = [
 ] as const;
 
 describe('ADR-028 delegated child offboarding (L6, L8b)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4),
     su = new pg.Client({ connectionString: urls.superuser() }),
     eraserClient = new pg.Client({ connectionString: urls.superuser() });
@@ -414,7 +415,8 @@ describe('ADR-028 delegated child offboarding (L6, L8b)', () => {
         ).rows[0]?.n,
         table,
       ).toBe(0);
-  });
+    // Three whole erasures of a company. CI's slower machines need most of a minute for them.
+  }, 120_000);
 
   it('[ADR028-Q12-L8b] an active legal hold refuses the closure: no record tombstone and no seal', async () => {
     const { tenant, f } = await tenantWithEndedChild(),

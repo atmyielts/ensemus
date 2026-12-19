@@ -50,6 +50,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import type { InviteFormState, NewWorkFormState, WorkFormState } from '@/lib/form-state';
 import { stepUpPath } from '@/lib/step-up';
+import { readWorkListAddress, workListHref } from '@/lib/work-list-address';
 import { requireActor } from './actor';
 import { getRestoreGate, getRuntime, getStore } from './runtime';
 import { requireTenant } from './tenant';
@@ -227,7 +228,17 @@ export async function transitionWorkAction(form: FormData) {
   const { context, database } = await requireTenant(org);
   const to = text(form, 'to') as WorkState;
   const reason = orUndefined(text(form, 'reason'));
-  await run({ context, database }, `/o/${org}/work/${id}`, async () => {
+  // A card moved on the board goes back to that board. The address is rebuilt from its known parts, so
+  // what the form sent can only ever lead to this organization's own work list.
+  const board = text(form, 'board');
+  const back = form.has('board')
+    ? workListHref(
+        `/o/${org}`,
+        readWorkListAddress(Object.fromEntries(new URLSearchParams(board.slice(0, 2000)))),
+        { view: 'board' },
+      )
+    : `/o/${org}/work/${id}`;
+  await run({ context, database }, back, async () => {
     if (!WORK_STATES.includes(to)) throw new AppError('INVALID_INPUT');
     if (to === 'cancelled') {
       assertConfirmed(form);
@@ -403,9 +414,16 @@ export async function inviteAction(
   const role = text(form, 'role') === 'admin' ? 'admin' : 'member';
   const email = text(form, 'email');
   try {
-    const { token } = await createInvitation(database, context, { email, role });
+    const { config, invitationMail } = getRuntime();
+    const { token, emailed } = await createInvitation(
+      database,
+      context,
+      { email, role },
+      invitationMail ? { mail: invitationMail } : {},
+    );
     revalidatePath(`/o/${org}/people`);
-    return { link: `${getRuntime().config.publicUrl}/invite/${encodeURIComponent(token)}` };
+    // The link is still handed back when it was emailed, for anyone whose mail does not arrive.
+    return { link: `${config.publicUrl}/invite/${encodeURIComponent(token)}`, emailed };
   } catch (error) {
     return { code: await codeOf({ context, database }, error), values: { email, role } };
   }

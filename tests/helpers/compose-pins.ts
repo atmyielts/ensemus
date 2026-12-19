@@ -33,6 +33,25 @@ export const SHIPPED_CONNECTIONS: Record<string, string[]> = {
   objects: [],
 };
 
+/**
+ * Gateways that only an overlay adds (compose.models.yaml). Their names are pinned even when they are absent,
+ * so a lookup of one can never leave the network. The last two numbers of each address, under the prefix.
+ */
+export const OPTIONAL_PINS: Record<string, Record<string, string>> = {
+  'agent-worker': {
+    'egress-openai': '7.30',
+    'egress-anthropic': '7.31',
+    'egress-gemini': '7.32',
+    'egress-azure-openai': '7.33',
+    'egress-bedrock': '7.34',
+    'egress-cohere': '7.35',
+    'egress-voyage': '7.36',
+    'egress-openai-compatible': '7.37',
+    // The site's own model server, through the `local-model` gateway.
+    'model.internal': '7.38',
+  },
+};
+
 /** The same with compose.test.yaml, which the air-gap gate runs: a second replica and a test port. */
 export const TEST_CONNECTIONS: Record<string, string[]> = {
   ...SHIPPED_CONNECTIONS,
@@ -95,6 +114,11 @@ export function pinProblems(
       }
     }
     const pins = pinsOf(config, client);
+    for (const [name, suffix] of Object.entries(OPTIONAL_PINS[client] ?? {})) {
+      if (!pins[name]?.endsWith(`.${suffix}`))
+        problems.push(`${client} pins ${name} to ${pins[name] ?? 'nothing'}, expected .${suffix}`);
+      delete pins[name];
+    }
     for (const name of new Set([...Object.keys(expected), ...Object.keys(pins)])) {
       if (pins[name] !== expected[name]) {
         problems.push(

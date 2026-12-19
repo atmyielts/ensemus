@@ -18,15 +18,14 @@ import {
 import { decidePublishReviewSchema, requestPublishReviewSchema } from '@ensemus/contracts/studio';
 import { agentDraftAnswersSchema } from '@ensemus/contracts/studio';
 import { processSpecSchema } from '@ensemus/contracts/studio';
-import { agentSpecV1Schema } from '@ensemus/contracts/ai';
+import { agentSpecV1Schema, signedEvaluationReportSchema } from '@ensemus/contracts/ai';
 import {
   assessDraft,
   compileBoundSpec,
-  STUDIO_SUITE_REF,
   type AgentDraftAnswers,
   type RiskFinding,
 } from '@ensemus/domain/agent-draft';
-import { TOOL_MANIFESTS } from '@ensemus/domain/ai-tools';
+import { manifestsOf } from '@ensemus/domain/ai-tools';
 import { canonicalJson } from '@ensemus/domain/approval';
 import { canProduct, canReadRecord } from '@ensemus/domain/product-policy';
 import type { ProcessGraph, ProcessSpec } from '@ensemus/domain/process-spec';
@@ -42,9 +41,17 @@ import {
 } from '@ensemus/domain/product-events';
 import { requiredAgentScenarioKey, type SimulationReport } from '@ensemus/domain/simulation';
 import { and, desc, eq, sql } from 'drizzle-orm';
+import { randomUUID } from 'node:crypto';
+import { AGENT_EVALUATION_REQUESTED, AGGREGATE_AGENT_EVALUATION } from '@ensemus/domain/ai-events';
+import {
+  isEvaluationLive,
+  readLatestEvaluationInTx,
+  type AgentEvaluationView,
+} from '../ai/agent-evaluations';
 import { AppError, pgCode } from '../errors';
 import { emit } from '../events';
 import { canonicalId } from '../ids';
+import { peopleWhoCan, settleDecisionNotices } from '../decision-notices';
 import { auditAction, notify } from '../work';
 import type { ProductPorts } from './ports';
 import { assertRecentMfa, type SessionProof } from './privileged';
@@ -105,7 +112,8 @@ async function subject(tx: Tx, context: TenantContext, kind: Kind, id: string) {
       throw new AppError('DRAFT_INVALID');
     const risk = assessDraft(
       row.answers as AgentDraftAnswers,
-      TOOL_MANIFESTS,
+      // By name, so a reviewed tool that changes something counts as the risk it is.
+      manifestsOf((row.answers as AgentDraftAnswers).toolIds),
       { maxTurns: 100, maxToolCalls: 500, timeoutSeconds: 86400 },
       sha256,
     );
@@ -150,6 +158,12 @@ async function subject(tx: Tx, context: TenantContext, kind: Kind, id: string) {
     risk,
     riskLevel: risk.length ? ('elevated' as const) : ('standard' as const),
   };
+}
+
+function pastedReport(raw: unknown) {
+  const parsed = signedEvaluationReportSchema.safeParse(raw);
+  if (!parsed.success) throw new AppError('AGENT_EVALUATION_UNVERIFIED');
+  return parsed.data;
 }
 
 async function lockedReview(tx: Tx, context: TenantContext, id: string) {
@@ -295,7 +309,13 @@ export async function requestPublishReview(
       await notify(
         tx,
         actor,
-        [reviewer],
+        // With nobody named, anyone who may review can take it, so each of them hears. A restricted
+        // workflow is its owner's alone, and nobody else is told that it exists.
+        reviewer
+          ? [reviewer]
+          : 'classification' in current.row && current.row.classification === 'restricted'
+            ? [current.row.ownerMembershipId]
+            : await peopleWhoCan(tx, (role) => canProduct(role, 'studio.review')),
         NOTIFY_PUBLISH_REVIEW_REQUESTED,
         publishReviewTargetRef(row.id),
       );
@@ -416,6 +436,7 @@ export async function cancelPublishReview(
         .update(table)
         .set({ status: 'editing', version: draft.version + 1, updatedAt: new Date() })
         .where(eq(table.id, draft.id));
+    await settleDecisionNotices(tx, publishReviewTargetRef(id), [NOTIFY_PUBLISH_REVIEW_REQUESTED]);
     await auditAction(tx, actor, 'publish_review.cancelled', `publish_review:${id}`, 'CANCELLED');
     return view(saved);
   });
@@ -524,6 +545,9 @@ export async function decidePublishReview(
         .set({ status: 'editing', version: current.row.version + 1, updatedAt: new Date() })
         .where(eq(table.id, current.row.id));
     }
+    await settleDecisionNotices(tx, publishReviewTargetRef(review.id), [
+      NOTIFY_PUBLISH_REVIEW_REQUESTED,
+    ]);
     await notify(
       tx,
       actor,
@@ -550,6 +574,63 @@ export async function decidePublishReview(
   });
 }
 
+/**
+ * Asks for the checks an assistant has to pass (AGENT-16). Needs `studio.publish`, and a review that is still
+ * open on the draft exactly as it was rehearsed. It records the request and nothing more: the agent worker
+ * runs the checks and only that process can write or sign what came of them. Asking while one is still being
+ * answered gives back that one, so two presses, or two people, never pay for it twice.
+ */
+export async function requestAgentEvaluation(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { reviewId: string },
+): Promise<{ id: string }> {
+  return withTenantTx(database, context, async (tx) => {
+    const actor = await studioPerson(tx, context, 'studio.publish');
+    // Locks the draft and then the review, so two requests for one review are decided one after the other.
+    const { review, current } = await lockedReview(tx, actor, input.reviewId);
+    if (current.kind !== 'agent_draft' || !['pending', 'approved'].includes(review.status))
+      throw new AppError('INVALID_STATE');
+    if (current.hash !== review.subjectSha256) throw new AppError('SIMULATION_STALE');
+    await passedSimulation(tx, review.simulationRunId, current);
+    const latest = await readLatestEvaluationInTx(tx, actor.organizationId, review.id, new Date());
+    if (latest && isEvaluationLive(latest)) return { id: latest.id };
+    const id = randomUUID();
+    await emit(tx, actor, {
+      eventType: AGENT_EVALUATION_REQUESTED,
+      aggregateType: AGGREGATE_AGENT_EVALUATION,
+      aggregateId: id,
+      aggregateVersion: 1,
+      classification: 'internal',
+      payload: {
+        publish_review_id: review.id,
+        agent_draft_id: review.subjectId,
+        simulation_run_id: review.simulationRunId,
+        spec_sha256: review.subjectSha256,
+      },
+    });
+    await auditAction(tx, actor, 'agent_evaluation.requested', `agent_evaluation:${id}`);
+    return { id };
+  });
+}
+
+/** The latest checks of a review, for anyone who may read the review. Null when nobody has asked yet. */
+export async function getAgentEvaluation(
+  database: AppDatabase,
+  context: TenantContext,
+  reviewId: string,
+): Promise<AgentEvaluationView | null> {
+  return withTenantTx(database, context, async (tx) => {
+    const actor = await studioPerson(tx, context);
+    const [row] = await tx
+      .select({ id: publishReviews.id })
+      .from(publishReviews)
+      .where(eq(publishReviews.id, canonicalId(reviewId)));
+    if (!row) throw new AppError('NOT_FOUND');
+    return readLatestEvaluationInTx(tx, actor.organizationId, row.id, new Date());
+  });
+}
+
 /** What a publication returns: the review it settled, and the immutable version or spec it produced. */
 export type PublicationReceipt = { id: string; publishedRef: string };
 
@@ -567,7 +648,7 @@ export async function publishApproved(
   context: TenantContext,
   ports: Pick<ProductPorts, 'agentRegistry'>,
   proof: SessionProof | null,
-  input: { reviewId: string; expectedVersion: number },
+  input: { reviewId: string; expectedVersion: number; evaluationReport?: unknown },
 ): Promise<PublicationReceipt> {
   return withTenantTx(database, context, async (tx): Promise<PublicationReceipt> => {
     const actor = await studioPerson(tx, context, 'studio.publish');
@@ -590,24 +671,18 @@ export async function publishApproved(
     if (current.hash !== review.subjectSha256) throw new AppError('SIMULATION_STALE');
     if (!review.decidedByMembershipId) throw new AppError('REVIEW_NOT_APPROVED');
     await currentReviewer(tx, review.decidedByMembershipId);
-    const simulation = await passedSimulation(tx, review.simulationRunId, current);
+    await passedSimulation(tx, review.simulationRunId, current);
     let publishedRef: string;
     if (current.kind === 'agent_draft') {
       const version = await ports.agentRegistry.publishInTransaction(tx, actor, {
         spec: current.spec,
         ownerMembershipId: current.row.ownerMembershipId,
-        evaluationReport: {
-          report_version: 1,
-          spec_sha256: current.hash,
-          policy_version: current.policyVersion,
-          suite_ref: STUDIO_SUITE_REF,
-          dataset_version: 'studio-synthetic-v1',
-          model_label: 'synthetic-rules-no-model',
-          pass_rate: 1,
-          cases: simulation.report.steps.length,
-          passed: true,
-          scripted_model: true,
-        },
+        // M4 verifies the independent signature, exact revision, policy, freshness and quality gate.
+        // A human review and a scripted Studio rehearsal cannot manufacture this authority. With no pasted
+        // report it reads the checks the agent worker stored for this very review, and verifies those.
+        ...(input.evaluationReport === undefined
+          ? { storedEvaluation: { publishReviewId: review.id, agentDraftId: current.row.id } }
+          : { evaluationReport: pastedReport(input.evaluationReport) }),
       });
       const [actual] = await tx
         .select()

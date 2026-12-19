@@ -257,7 +257,7 @@ describe('who may do what', () => {
     it('shows a team inside its parent', async () => {
       const { top, middle, bottom } = await nested();
       const list = sectionOf((await read(people(), member.jar)).html, 'teams-heading');
-      const at = (name: string) => list.indexOf(`<strong>${name}</strong>`);
+      const at = (name: string) => list.indexOf(`>${name}</a></strong>`);
       expect(at(top)).toBeGreaterThan(-1);
       expect(at(middle)).toBeGreaterThan(at(top));
       expect(at(bottom)).toBeGreaterThan(at(middle));

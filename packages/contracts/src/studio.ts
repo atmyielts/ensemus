@@ -1,6 +1,7 @@
 // Runtime contracts for Agent Studio and process specs (ADR-031). The shapes match the planned operations in
 // docs/specifications/openapi.yaml.
 import { z } from 'zod';
+import { signedEvaluationReportSchema } from './ai';
 const uuid = z.uuid().toLowerCase();
 
 const plainText = (max: number) =>
@@ -20,6 +21,8 @@ export const agentDraftAnswersSchema = z.strictObject({
   boundaries: z.array(plainText(500)).max(20),
   knowledgeSourceIds: z.array(uuid).max(50),
   toolIds: z.array(z.string().regex(/^[a-z][a-z0-9_.-]{1,63}$/)).max(50),
+  /** Published declarative skill versions it follows (ADR-042). Left out when there are none. */
+  skillVersionIds: z.array(uuid).max(5).optional(),
   triggerKind: z.literal('manual'),
   maxCostMicros: z.number().int().positive().max(1_000_000_000_000).nullable(),
   maxTurns: z.number().int().min(1).max(1000),
@@ -246,4 +249,9 @@ export const processRunListSchema = z.strictObject({
 export const processSpecListSchema = z.strictObject({
   items: z.array(processSpecViewSchema).max(200),
   limited: z.boolean(),
+});
+
+/** Processes need their review; assistants additionally need independent evaluator evidence. */
+export const publishReviewedSnapshotSchema = z.strictObject({
+  evaluation_report: signedEvaluationReportSchema.optional(),
 });

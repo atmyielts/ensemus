@@ -111,6 +111,8 @@ export const companyOnboardingSchema = z.strictObject({
     z.strictObject({
       key: z.enum([
         'responsibility_statement',
+        'data_region',
+        'data_retention',
         'invite_team',
         'company_structure',
         'first_knowledge_source',
@@ -127,6 +129,8 @@ export const companyOnboardingSchema = z.strictObject({
   next: z
     .enum([
       'responsibility_statement',
+      'data_region',
+      'data_retention',
       'invite_team',
       'company_structure',
       'first_knowledge_source',

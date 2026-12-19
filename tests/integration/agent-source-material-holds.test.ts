@@ -2,7 +2,7 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, describe, expect, it } from 'vitest';
 import { sql } from 'drizzle-orm';
-import { openAppDatabase, withTenantTx, type Tx, type TenantContext } from '@ensemus/database';
+import { withTenantTx, type Tx, type TenantContext } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
 import { createRunTranscriptPurge } from '@ensemus/application/ai-input-ledger';
 import { createHaltCheck } from '@ensemus/application/ai-halt';
@@ -18,7 +18,7 @@ import { pgCode } from '../../packages/application/src/errors';
 import { seedSearchableSource } from '../helpers/knowledge';
 import { nativeKnowledgeStore } from '../helpers/knowledge-native';
 import { openAgentTestDatabase, seedAiTenant } from '../helpers/ai/fixtures';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 function barrier() {
   let resolve: () => void = () => undefined;
@@ -28,7 +28,7 @@ function barrier() {
   return { promise, resolve };
 }
 describe('source material hold authority (0515)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   afterAll(async () => {
     await agent.close();

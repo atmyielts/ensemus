@@ -11,9 +11,11 @@ import {
   agentDefinitions,
   agentRuns,
   agentVersions,
+  approvals,
   executionSteps,
   rateCards,
   runControls,
+  toolProposals,
   usageLedger,
   withTenantTx,
   workAssignments,
@@ -276,7 +278,32 @@ export type RunTimeline = {
   steps: readonly ExecutionStepView[];
   /** The last stop, pause or resume anyone asked for on the selected run. */
   latestControl: RunControlKind | null;
+  /** The approval the selected run is waiting for. Anyone who can read the work can already open it. */
+  pendingApprovalId: string | null;
 };
+
+async function pendingApprovalOf(tx: Tx, runId: string): Promise<string | null> {
+  const [row] = await tx
+    .select({ id: approvals.id })
+    .from(toolProposals)
+    .innerJoin(
+      approvals,
+      and(
+        eq(approvals.organizationId, toolProposals.organizationId),
+        eq(approvals.id, toolProposals.approvalId),
+      ),
+    )
+    .where(
+      and(
+        eq(toolProposals.runId, runId),
+        eq(toolProposals.status, 'awaiting_approval'),
+        eq(approvals.status, 'pending'),
+      ),
+    )
+    .orderBy(desc(toolProposals.createdAt))
+    .limit(1);
+  return row?.id ?? null;
+}
 
 /**
  * Everything the run page shows, read in one transaction so that its parts agree. PostgreSQL is the read
@@ -368,6 +395,10 @@ export async function getRunTimeline(
       selected: chosen ? summarize(chosen) : null,
       steps: chosen ? (await selectSteps(tx, chosen.run.id)).map(toStepView) : [],
       latestControl: chosen ? await latestControlOf(tx, chosen.run.id) : null,
+      pendingApprovalId:
+        chosen?.run.status === 'waiting_for_approval'
+          ? await pendingApprovalOf(tx, chosen.run.id)
+          : null,
     };
   });
 }

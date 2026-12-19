@@ -6,8 +6,21 @@ import { z } from 'zod';
 export const PROVIDER_LABEL: Record<string, string> = {
   openai_hosted: 'OpenAI',
   anthropic_hosted: 'Anthropic',
+  gemini_hosted: 'Google Gemini',
+  azure_openai: 'Azure OpenAI',
+  bedrock_hosted: 'Amazon Bedrock',
   openai_compatible: 'Another provider, on a public address',
   local_openai_compatible: 'A model on your own network',
+};
+
+/**
+ * Where each of these providers always is, so nobody has to look it up. Every other kind has an address of the
+ * customer's own. The same addresses as `checkEndpoint` in @ensemus/policy accepts, and a test holds them equal.
+ */
+export const PROVIDER_ADDRESS: Readonly<Record<string, string>> = {
+  openai_hosted: 'https://api.openai.com/v1',
+  anthropic_hosted: 'https://api.anthropic.com/v1',
+  gemini_hosted: 'https://generativelanguage.googleapis.com/v1beta',
 };
 
 /** What a person sees instead of a status name, and the badge's tone. */
@@ -85,9 +98,12 @@ function sharedFields(form: FormData) {
  * enters here is the customer's, and an Ensemus-managed model is not something a tenant can declare.
  */
 export function createInputFromForm(form: FormData): CreateModelProfile {
+  const fields = sharedFields(form);
+  const kind = text(form, 'providerKind');
   return {
-    ...sharedFields(form),
-    provider_kind: text(form, 'providerKind'),
+    ...fields,
+    endpoint_url: fields.endpoint_url || (PROVIDER_ADDRESS[kind] ?? ''),
+    provider_kind: kind,
     billing_owner: 'customer',
   } as CreateModelProfile;
 }
@@ -110,6 +126,17 @@ export const modelKeySchema = z
   .min(1)
   .max(8192)
   .regex(/^[\x21-\x7e]+$/);
+
+/**
+ * Amazon hands out its Bedrock key as one line of text, and the adapter takes it inside a small structure that
+ * says which sort of key it is. A person pastes what they were given, and this puts it in that structure.
+ */
+export function keyAsStored(kind: string, key: string): string {
+  const typed = key.trim();
+  return kind === 'bedrock_hosted' && typed.startsWith('ABSK')
+    ? JSON.stringify({ apiKey: typed })
+    : typed;
+}
 
 /** The body of the credential route, which takes the key once and answers with the view. */
 export const modelCredentialRequestSchema = z.strictObject({

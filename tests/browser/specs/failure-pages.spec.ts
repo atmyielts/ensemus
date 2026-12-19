@@ -28,23 +28,24 @@ test('when one page fails, the navigation stays and the page offers a way on', a
   scriptErrors,
 }) => {
   const page = await open(world.alice);
-  await world.sql.query('alter table work.clients rename to clients_broken_by_test');
+  // A table only this page reads. The counts in the navigation ask about work, and so about its clients.
+  await world.sql.query('alter table objects.types rename to types_broken_by_test');
   try {
-    await page.goto(`/o/${world.organization}/clients`);
+    await page.goto(`/o/${world.organization}/objects`);
     await expect(page.getByRole('heading', { name: 'This page could not be shown' })).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Go to Home' })).toBeVisible();
     await expect(page.getByRole('main').getByRole('alert')).toContainText(
       'Nothing you saved has been lost',
     );
-    await expect(page.locator('body')).not.toContainText(/clients_broken|relation|Failed query/);
+    await expect(page.locator('body')).not.toContainText(/types_broken|relation|Failed query/);
     await checkEverywhere(page, 'error-in-organization');
   } finally {
-    await world.sql.query('alter table work.clients_broken_by_test rename to clients');
+    await world.sql.query('alter table objects.types_broken_by_test rename to types');
   }
   // Try again really asks the server again, now that the failure is over.
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('heading', { name: 'Clients and projects' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Custom records' })).toBeVisible();
   // React reports the error it caught. That is the failure this test caused, not a new one.
   scriptErrors.length = 0;
 });
@@ -68,6 +69,6 @@ test('when the whole organization cannot load, the top-level error page takes ov
     await world.sql.query('alter table org.memberships_broken_by_test rename to memberships');
   }
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('heading', { name: 'Hello, Alice' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
   scriptErrors.length = 0;
 });

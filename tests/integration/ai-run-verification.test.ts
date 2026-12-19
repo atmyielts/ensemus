@@ -31,12 +31,12 @@ import {
   testAgentSpec,
   withAdmittedRunTx,
 } from '../helpers/ai/fixtures';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('run verification and run-end transcript erasure as actual roles', () => {
   let app: ReturnType<typeof openAppDatabase>, agent: ReturnType<typeof openAgentTestDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app(), { max: 4 });
+    app = openTieredAppDatabase({ max: 4 });
     agent = openAgentTestDatabase(4);
   });
   afterAll(async () => {

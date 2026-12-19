@@ -9,6 +9,7 @@ import { parseObjective } from '@ensemus/domain/outcome-composer';
 import { outcomeWorkObjective } from '@ensemus/application/outcomes';
 import { companyOnboardingSchema, outcomeDraftSchema } from '@ensemus/contracts/experience';
 import { experienceValues, previewFromForm } from '../../apps/web/src/lib/experience-input';
+import { SKIPPABLE_STEPS } from '@ensemus/domain/onboarding';
 import { SETUP_COPY, setupStateLabel } from '../../apps/web/src/lib/onboarding-copy';
 import { repoRoot } from '../helpers/stack';
 const id = '00000000-0000-4000-8000-000000000001';
@@ -119,6 +120,9 @@ describe('experience boundaries and truthful copy', () => {
   it('labels configuration separately from provider qualification', () => {
     expect(SETUP_COPY.model_provider.description).toContain('does not prove');
     expect(SETUP_COPY.first_knowledge_source.description).toContain('Indexing');
+    for (const key of SKIPPABLE_STEPS) expect(SETUP_COPY[key].skip, key).toBeTruthy();
+    expect(SETUP_COPY.data_region.unavailable).toContain('No home region has been confirmed');
+    expect(SETUP_COPY.data_retention.description).toContain('everything is kept');
     expect(setupStateLabel('done')).toBe('Recorded');
     expect(setupStateLabel('unavailable')).toBe('Not available here');
   });

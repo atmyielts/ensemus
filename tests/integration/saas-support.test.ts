@@ -3,7 +3,6 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import {
   memberships,
   organizations,
-  openAppDatabase,
   resolveTenantContext,
   ticketMessages,
   tickets,
@@ -37,9 +36,10 @@ import { lifecycleTenant } from './saas-lifecycle-fixture';
 import { readyToErase } from './saas-offboarding-fixture';
 import { beginErasure } from '@ensemus/application/saas/offboarding';
 import { sql } from 'drizzle-orm';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('support reads only what a customer deliberately supplies', () => {
-  const database = openAppDatabase(urls.app()),
+  const database = openTieredAppDatabase(),
     auth = new pg.Client({ connectionString: urls.auth() }),
     supportClient = new pg.Client({ connectionString: urls.superuser() });
   let desk: Parameters<typeof listDeskQueue>[0];

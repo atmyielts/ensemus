@@ -96,7 +96,7 @@ import {
   testAgentSpec,
   type AiTenant,
 } from '../helpers/ai/fixtures';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const bounds = {
   maxCalls: 6,
@@ -134,7 +134,7 @@ describe('bounded Knowledge model jobs and principal-bound result receipts (0216
   let app: ReturnType<typeof openAppDatabase>, agent: ReturnType<typeof openAgentTestDatabase>;
   let a: AiTenant, b: AiTenant, qualificationId: string, profileId: string;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app(), { max: 6 });
+    app = openTieredAppDatabase({ max: 6 });
     agent = openAgentTestDatabase(6);
     a = await seedAiTenant(app.db, { commercialMode: 'sovereign' });
     a.owner = await nativeModelContext(app.db, a.owner);
@@ -194,6 +194,7 @@ describe('bounded Knowledge model jobs and principal-bound result receipts (0216
     const calls = createKnowledgeCallStore(agent.db);
     let sends = 0;
     const gateway = createKnowledgeModelGateway({
+      residency: { check: async () => ({ allowed: true, requiredRegion: null }) },
       store: calls,
       entitlements: createEntitlements(agent.db),
       credentials: {
@@ -1497,7 +1498,7 @@ describe('bounded Knowledge model jobs and principal-bound result receipts (0216
         ceiling: { inputTokens: 31, outputTokens: 0 },
         policyVersion: 'generated-test-policy',
       }),
-    ).rejects.toThrow('BUDGET_EXHAUSTED');
+    ).rejects.toThrow('MODEL_NOT_ON_PLAN');
     const rows = await withTenantTx(app.db, tenant.owner, (tx) =>
       tx.select().from(modelCallAttempts).where(eq(modelCallAttempts.jobId, request.jobId)),
     );

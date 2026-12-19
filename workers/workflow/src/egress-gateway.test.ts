@@ -1,7 +1,12 @@
 import { connect, createServer, type AddressInfo, type Socket } from 'node:net';
 import { randomBytes } from 'node:crypto';
 import { afterEach, describe, expect, it } from 'vitest';
-import { parseEgressTarget, startEgressGateway, type GatewayLog } from './egress-gateway';
+import {
+  parseEgressTarget,
+  parseIdleMs,
+  startEgressGateway,
+  type GatewayLog,
+} from './egress-gateway';
 
 const closers: (() => Promise<void> | void)[] = [];
 afterEach(async () => {
@@ -206,5 +211,15 @@ describe('the gateway', () => {
     const late = dial(running.port);
     await late.closed;
     expect(late.received().length).toBe(0);
+  });
+});
+
+describe('how long a quiet connection is kept', () => {
+  it('is two minutes unless an operator says otherwise, in whole seconds up to an hour', () => {
+    expect(parseIdleMs(undefined)).toBe(120_000);
+    expect(parseIdleMs('')).toBe(120_000);
+    expect(parseIdleMs('900')).toBe(900_000);
+    for (const value of ['0', '-5', '1.5', '3601', 'forever'])
+      expect(() => parseIdleMs(value)).toThrow('INVALID_EGRESS_IDLE');
   });
 });

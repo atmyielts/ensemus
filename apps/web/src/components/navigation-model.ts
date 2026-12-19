@@ -2,6 +2,7 @@
 // working destinations belong here. Visibility helps discovery; every destination authorizes again.
 import { can, isRole, type Capability } from '@ensemus/domain/policy';
 import { canProduct, type ProductCapability } from '@ensemus/domain/product-policy';
+import type { HiddenArea } from '../lib/feature-off';
 
 export type NavigationIcon =
   | 'home'
@@ -13,6 +14,8 @@ export type NavigationIcon =
   | 'clients'
   | 'inbox'
   | 'studio'
+  | 'assistants'
+  | 'search'
   | 'settings'
   | 'connections'
   | 'models'
@@ -37,6 +40,7 @@ export type SettingsDestination = {
   icon: NavigationIcon;
   any: readonly Capability[];
   productAny?: readonly ProductCapability[];
+  area?: HiddenArea;
 };
 
 export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
@@ -83,6 +87,14 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
     description: 'Connect your tools and review their access to company work.',
     icon: 'connections',
     any: ['connection.manage'],
+    area: 'connections',
+  },
+  {
+    path: 'deployment',
+    label: 'Where your data is kept',
+    description: 'See which regions handle your data, and how it is kept apart from others.',
+    icon: 'safety',
+    any: ['tenancy.view'],
   },
   {
     path: 'settings/models',
@@ -106,6 +118,14 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
     any: ['ai.halt'],
   },
   {
+    path: 'settings/skills/signers',
+    label: 'Publisher keys',
+    description: 'Choose which publishers may provide signed skill packages for your company.',
+    icon: 'safety',
+    any: ['skill.manage'],
+    area: 'skills',
+  },
+  {
     path: 'settings/egress',
     label: 'Model data sharing',
     description: 'Inspect recorded sharing decisions and compare a proposed provider.',
@@ -114,11 +134,14 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
   },
 ];
 
-export const visibleSettings = (role: string) =>
+const NOTHING_HIDDEN: ReadonlySet<HiddenArea> = new Set();
+
+export const visibleSettings = (role: string, hidden = NOTHING_HIDDEN) =>
   SETTINGS_DESTINATIONS.filter(
     (item) =>
-      item.any.some((capability) => can(role, capability)) ||
-      item.productAny?.some((capability) => canProduct(role, capability)),
+      !(item.area && hidden.has(item.area)) &&
+      (item.any.some((capability) => can(role, capability)) ||
+        item.productAny?.some((capability) => canProduct(role, capability))),
   );
 
 const matchesPath = (pathname: string, href: string) =>
@@ -132,13 +155,20 @@ export function isNavigationCurrent(item: NavItem, pathname: string) {
   );
 }
 
+export function navigationCurrentState(item: NavItem, pathname: string) {
+  if (!isNavigationCurrent(item, pathname)) return undefined;
+  return pathname === item.href ? 'page' : 'location';
+}
+
 export function workspaceNavigation(input: {
   base: string;
   role: string;
   unread: number;
   pending: number;
+  /** Areas that are off on this server. Their pages still answer, and say why. */
+  hidden?: ReadonlySet<HiddenArea>;
 }): NavGroup[] {
-  const { base, role } = input;
+  const { base, role, hidden = NOTHING_HIDDEN } = input;
   const groups: NavGroup[] = [
     {
       label: 'Workspace',
@@ -180,16 +210,23 @@ export function workspaceNavigation(input: {
             { href: `${base}/external-actions`, label: 'External actions', icon: 'arrow' },
           ],
         },
+        { href: `${base}/meetings`, label: 'Meetings', icon: 'people' },
         { href: `${base}/people`, label: 'People and teams', icon: 'people' },
         {
           href: `${base}/clients`,
           label: 'Clients and projects',
           icon: 'clients',
+          matches: [`${base}/projects`],
           ...(can(role, 'client_onboarding.start')
             ? {
-                matches: [`${base}/onboarding`],
+                matches: [`${base}/projects`, `${base}/onboarding`],
                 children: [
-                  { href: `${base}/clients`, label: 'Clients and projects', icon: 'clients' },
+                  {
+                    href: `${base}/clients`,
+                    label: 'Clients and projects',
+                    icon: 'clients',
+                    matches: [`${base}/projects`],
+                  },
                   { href: `${base}/onboarding`, label: 'Client onboarding', icon: 'arrow' },
                 ],
               }
@@ -210,7 +247,11 @@ export function workspaceNavigation(input: {
         matches: [`${base}/search`],
       },
       { href: `${base}/objects`, label: 'Custom records', icon: 'records' },
-      { href: `${base}/assistants`, label: 'Assistants', icon: 'studio' },
+      { href: `${base}/records`, label: 'Source records', icon: 'records' },
+      { href: `${base}/assistants`, label: 'Assistants', icon: 'assistants' },
+      ...(hidden.has('skills')
+        ? []
+        : [{ href: `${base}/skills`, label: 'Skill catalog', icon: 'models' as const }]),
     );
   if (can(role, 'agent.publish') || can(role, 'agent.run'))
     groups.push({
@@ -261,7 +302,7 @@ export function workspaceNavigation(input: {
         },
       ],
     });
-  if (visibleSettings(role).length > 0)
+  if (visibleSettings(role, hidden).length > 0)
     groups.push({
       label: 'Organization',
       items: [
@@ -275,16 +316,21 @@ export function workspaceNavigation(input: {
             `${base}/license`,
             `${base}/data`,
             `${base}/get-started`,
+            `${base}/deployment`,
           ],
-          excludes: [`${base}/settings/agents`],
+          excludes: [`${base}/settings/agents`, `${base}/settings/connections`],
         },
       ],
     });
+  // Every member may connect their own mail and calendar (ADR-038 D5), so every member sees where.
+  const account: NavItem[] =
+    isRole(role) && !hidden.has('connections')
+      ? [{ href: `${base}/settings/connections`, label: 'My connections', icon: 'connections' }]
+      : [];
   if (can(role, 'support.use'))
-    groups.push({
-      label: 'Account',
-      items: [{ href: `${base}/account`, label: 'Account and support', icon: 'usage' }],
-    });
+    account.push({ href: `${base}/account`, label: 'Account and support', icon: 'usage' });
+  if (isRole(role)) account.push({ href: '/help', label: 'Help', icon: 'arrow' });
+  if (account.length > 0) groups.push({ label: 'Account', items: account });
   return groups;
 }
 

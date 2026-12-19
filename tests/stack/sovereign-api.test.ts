@@ -4,7 +4,6 @@
 // It needs the stack and the generated test trust root compose.test.yaml mounts into web, whose signing key
 // generate-test-secrets.mjs writes (see trustRootForTheStack below).
 import { createHash, createPrivateKey, createPublicKey, randomUUID } from 'node:crypto';
-import { openAppDatabase } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
 import { runOrganizationImport, SOURCE_PORTABILITY_SECTIONS } from '@ensemus/application';
 import { S3ObjectStore } from '@ensemus/storage';
@@ -28,6 +27,7 @@ import { contractProblems, operationName, operations } from '../helpers/openapi'
 import { BASE, createOrganization, join, type Person, signUp, submit } from '../helpers/forms';
 import { repoRoot, urls, secret } from '../helpers/stack';
 import { buildArchive } from '../integration/fixtures/archive-builder';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 type ApiError = components['schemas']['Error'];
 type LicenseStatus = components['schemas']['LicenseStatus'];
@@ -570,7 +570,7 @@ describe('the Sovereign API', () => {
         ],
         files: { [sourceArtifactId]: bytes },
       });
-    const app = openAppDatabase(urls.app()),
+    const app = openTieredAppDatabase(),
       store = new S3ObjectStore({
         endpoint: `http://127.0.0.1:${process.env.ENSEMUS_TEST_OBJECTS_PORT ?? '58333'}`,
         bucket: 'ensemus',
@@ -639,7 +639,7 @@ describe('the Sovereign API', () => {
           },
         ],
       });
-    const app = openAppDatabase(urls.app()),
+    const app = openTieredAppDatabase(),
       store = new S3ObjectStore({
         endpoint: `http://127.0.0.1:${process.env.ENSEMUS_TEST_OBJECTS_PORT ?? '58333'}`,
         bucket: 'ensemus',

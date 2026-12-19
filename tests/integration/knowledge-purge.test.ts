@@ -49,6 +49,7 @@ import {
 } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
 import { pgCode } from '../../packages/application/src/errors';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('closed sources purge only after durable writer and transcript fences', () => {
   let database: ReturnType<typeof openAppDatabase>,
@@ -138,7 +139,7 @@ describe('closed sources purge only after durable writer and transcript fences',
   const close = (sourceId: string) =>
     revokeSource(database.db, owner, { sourceId, expectedVersion: 1, reason: 'Generated reason' });
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     agent = openAgentDatabase(urls.agent());
     store = nativeKnowledgeStore(database.db, transport);
     auth = new pg.Client({ connectionString: urls.auth() });

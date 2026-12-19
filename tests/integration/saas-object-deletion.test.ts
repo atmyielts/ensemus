@@ -7,16 +7,17 @@ import {
   createSqlObjectDeletionAuthority,
 } from '@ensemus/application/saas/object-deletion';
 import { placeLegalHold } from '@ensemus/application/saas/legal-holds';
-import { blobLifecycle, openAppDatabase, withTenantTx } from '@ensemus/database';
+import { blobLifecycle, withTenantTx } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
 import { sql } from 'drizzle-orm';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { lifecycleArtifact, lifecycleTenant, LifecycleMemoryStore } from './saas-lifecycle-fixture';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('actual tenant deletion and hold admission', () => {
-  const app = openAppDatabase(urls.app()),
+  const app = openTieredAppDatabase(),
     auth = new pg.Client({ connectionString: urls.auth() });
   beforeAll(async () => {
     await auth.connect();
@@ -136,7 +137,7 @@ describe('actual tenant deletion and hold admission', () => {
   });
   it('observes the actual hold waiter before committing an admitted deletion', async () => {
     const f = await prepared(),
-      claim = new pg.Client({ connectionString: urls.app() }),
+      claim = new pg.Client({ connectionString: urls.worker() }),
       observer = new pg.Client({ connectionString: urls.superuser() });
     await claim.connect();
     await observer.connect();

@@ -5,6 +5,7 @@ workers/workflow/migrations
 .git
 .github
 .local
+**/.local
 .claude
 .playwright-cli
 .serena

@@ -32,9 +32,22 @@ export type NewWorkFormState = {
   };
 };
 
+/** A name that was refused, with what was typed still in it. */
+export type RenameFormState = { code?: string; value?: string };
+
+export type CommentFormState = {
+  code?: string;
+  /** What is wrong with the text itself, when that is the reason. */
+  field?: 'empty' | 'long';
+  values?: { body: string; mentions: string[] };
+  saved?: boolean;
+};
+
 export type InviteFormState = {
   code?: string;
   values?: { email: string; role: string };
   /** A live credential. It exists only in this response, and never in a URL. */
   link?: string;
+  /** It was also emailed to the address invited (0571). False where no mail is sent. */
+  emailed?: boolean;
 };

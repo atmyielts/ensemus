@@ -93,7 +93,7 @@ describe('the spec and the routes', () => {
     for (const route of routes) expect(inSpec, `${route} is not in the spec`).toContain(route);
   });
 
-  it('has no remaining planned operations after implementing the five actual process handlers', () => {
+  it('has a real handler for every declared operation', () => {
     // The adjacent assertions require every active operation to have a real exported route and
     // every route to have a contract. Runtime successful-response coverage remains a separate gate.
     expect(operations().filter((operation) => operation.status === 'planned')).toEqual([]);
@@ -208,7 +208,7 @@ describe('the busy answer', () => {
 });
 
 describe('how the API says you sign in', () => {
-  it('asks for the session cookie and nothing else', () => {
+  it('asks for the session cookie, and an API key only where ADR-057 allows one', () => {
     expect(spec.security).toEqual([{ sessionCookie: [] }]);
     expect(spec.components.securitySchemes).toEqual({
       sessionCookie: expect.objectContaining({
@@ -216,19 +216,21 @@ describe('how the API says you sign in', () => {
         in: 'cookie',
         name: '__Secure-better-auth.session_token',
       }),
+      apiKey: expect.objectContaining({ type: 'http', scheme: 'bearer' }),
     });
-    for (const scheme of Object.values(spec.components.securitySchemes)) {
-      expect(scheme.type).not.toBe('http');
-    }
   });
 
-  it('does not let any one operation ask for something else', () => {
-    for (const item of Object.values(spec.paths)) {
-      for (const operation of Object.values(item)) {
+  it('lets only a read under /key/ ask for an API key, and nothing else for anything', () => {
+    for (const [path, item] of Object.entries(spec.paths)) {
+      for (const [method, operation] of Object.entries(item)) {
         if (operation && typeof operation === 'object' && 'security' in operation) {
-          expect(operation.security).toEqual([{ sessionCookie: [] }]);
+          if (path.startsWith('/key/') && method === 'get')
+            expect(operation.security).toEqual([{ apiKey: [] }]);
+          else expect(operation.security).toEqual([{ sessionCookie: [] }]);
         }
       }
+      if (path.startsWith('/key/'))
+        expect(Object.keys(item).filter((key) => key !== 'parameters')).toEqual(['get']);
     }
   });
 });

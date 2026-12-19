@@ -1,7 +1,21 @@
+import {
+  Table,
+  TableCaption,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+} from '@/components/ui/table';
 import { getInvoice } from '@ensemus/application/saas/invoices';
+import { getCheckoutOptions } from '@ensemus/application/saas/checkout';
+import { listInvoicePayments } from '@ensemus/application/saas/payments';
+import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
 import { BillingMoney } from '@/components/billing-money';
-import { PageHead, formatDateTime } from '@/components/ui';
+import { InvoicePayment } from '@/components/invoice-payment';
+import { BackLink, ErrorNotice, PageHead, formatDateTime } from '@/components/ui';
+import { checkoutSettings } from '@/server/checkout-settings';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
 export const metadata = { title: 'Invoice | Ensemus' };
 const kinds: Record<string, string> = {
@@ -13,26 +27,33 @@ const kinds: Record<string, string> = {
 };
 export default async function InvoicePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ organizationId: string; invoiceId: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   const { organizationId, invoiceId } = await params;
   const { database, context } = await requireAccountTenant(organizationId);
-  const invoice = await orNotFound(getInvoice(database, context, invoiceId));
+  const [invoice, options, payments] = await Promise.all([
+    orNotFound(getInvoice(database, context, invoiceId)),
+    orNotFound(getCheckoutOptions(database, context, { invoiceId }, checkoutSettings())),
+    orNotFound(listInvoicePayments(database, context, { invoiceId })),
+  ]);
   const base = `/o/${organizationId}/account/invoices`;
   return (
     <div className="stack">
+      <BackLink href={base}>All invoices</BackLink>
       <PageHead
         title={
           invoice.invoiceNumber === null ? 'Draft invoice' : `Invoice ${invoice.invoiceNumber}`
         }
         description={
           invoice.kind === 'top_up'
-            ? 'Explicitly requested model capacity.'
-            : 'Your recorded subscription terms and usage statement.'
+            ? 'A top-up of AI model use that you ordered.'
+            : 'Your plan’s terms and what was used in this period.'
         }
-        actions={<Link href={base}>All invoices</Link>}
       />
+      <ErrorNotice code={(await searchParams).error} />
       {invoice.status === 'draft' ? (
         <p className="notice">
           This invoice is a draft. Tax and its final payable total are still being checked. Nothing
@@ -66,32 +87,32 @@ export default async function InvoicePage({
         )}
       </dl>
       <div className="table-wrap">
-        <table>
-          <caption>Every invoice line in {invoice.currency}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Description</th>
-              <th scope="col">Quantity</th>
-              <th scope="col">Amount</th>
-            </tr>
-          </thead>
-          <tbody>
+        <Table>
+          <TableCaption>Every invoice line in {invoice.currency}</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead scope="col">Description</TableHead>
+              <TableHead scope="col">Quantity</TableHead>
+              <TableHead scope="col">Amount</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {invoice.lines.map((line) => (
-              <tr key={line.lineNo}>
-                <th scope="row">
-                  {kinds[line.kind] ?? line.kind}
+              <TableRow key={line.lineNo}>
+                <TableHead scope="row">
+                  {kinds[line.kind] ?? 'Other charge'}
                   {line.meter && <p className="muted">{line.meter}</p>}
-                </th>
-                <td>
+                </TableHead>
+                <TableCell>
                   {line.quantity === null ? '—' : `${line.quantity.toString()} ${line.unit ?? ''}`}
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   <BillingMoney amount={line.amountMicros} currency={invoice.currency} />
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
       <dl className="facts">
         <dt>Subtotal including rounding</dt>
@@ -120,12 +141,15 @@ export default async function InvoicePage({
           <Link href={`/o/${organizationId}/account/credits`}>credit activity</Link>.
         </p>
       )}
-      {(invoice.status === 'open' || invoice.status === 'uncollectible') && (
-        <div>
-          <Link className="button" href={`${base}/${invoice.id}/pay`}>
-            Review payment
-          </Link>
-        </div>
+      {invoice.status !== 'draft' && (
+        <InvoicePayment
+          base={`${base}/${invoice.id}`}
+          supportHref={`/o/${organizationId}/account/support`}
+          organizationId={organizationId}
+          options={options}
+          payments={payments}
+          manageable={can(context.role, 'billing.manage')}
+        />
       )}
       <details>
         <summary>Pricing record</summary>

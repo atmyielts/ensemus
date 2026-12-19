@@ -1,13 +1,20 @@
+import { Card } from '@/components/ui/card';
 import { getTenantStanding } from '@ensemus/application/saas/standing';
 import { DestinationList, PageHead, formatDateTime } from '@/components/ui';
 import { accountDestinations } from '@/lib/account-destinations';
+import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
+import { SubmitButton } from '@/components/submit-button';
+import { LANGUAGES, LANGUAGE_NAMES } from '@/lib/i18n';
+import { getLanguage } from '@/server/language';
+import { setLanguageAction } from '@/server/language-actions';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
 
 export const metadata = { title: 'Account | Ensemus' };
 const standingText: Record<string, { title: string; detail: string }> = {
   active: {
     title: 'Your organization is active',
-    detail: 'Your account is available. The approved plan and existing permissions govern access.',
+    detail: 'Everything is available. Your plan and each person’s access decide what they can do.',
   },
   read_only: {
     title: 'Your organization is read-only',
@@ -27,10 +34,14 @@ const standingText: Record<string, { title: string; detail: string }> = {
 };
 export default async function AccountPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ organizationId: string }>;
+  searchParams: Promise<{ language?: string }>;
 }) {
   const { organizationId } = await params;
+  const saved = (await searchParams).language === 'saved';
+  const language = await getLanguage();
   const tenant = await requireAccountTenant(organizationId);
   const status = await orNotFound(getTenantStanding(tenant.database, tenant.context));
   const words = standingText[status.lifecycle]!;
@@ -39,21 +50,58 @@ export default async function AccountPage({
     <div className="stack">
       <PageHead
         title="Account"
-        description="Manage your organization’s account and access your data."
+        description="Your organization’s plan and standing, help from support, and your data."
       />
-      <section className="panel" aria-labelledby="account-standing">
-        <h2 id="account-standing">{words.title}</h2>
-        <p>{words.detail}</p>
-        {status.reasonCode && (
-          <p>
-            Reason: {status.reasonCode.toLowerCase().replaceAll('_', ' ')}.
-            {status.changedAt && <> Changed {formatDateTime(status.changedAt)}.</>}
-          </p>
-        )}
-      </section>
+      <Card asChild>
+        <section className="card" aria-labelledby="account-standing">
+          <div className="spread">
+            <h2 id="account-standing">{words.title}</h2>
+            <span className={`badge ${status.lifecycle === 'active' ? 'done' : 'attention'}`}>
+              {status.lifecycle === 'active' ? 'Active' : 'Needs attention'}
+            </span>
+          </div>
+          <p className="gap-above-small">{words.detail}</p>
+          {status.reasonCode && (
+            <p className="muted">
+              Reason: {status.reasonCode.toLowerCase().replaceAll('_', ' ')}.
+              {status.changedAt && <> Changed {formatDateTime(status.changedAt)}.</>}
+            </p>
+          )}
+        </section>
+      </Card>
       <nav aria-label="Account settings">
         <DestinationList items={destinations} label="Account destinations" />
       </nav>
+      <Card asChild>
+        <section className="card" aria-labelledby="account-language">
+          <h2 id="account-language">Language</h2>
+          {saved && (
+            <p className="notice good" role="status">
+              Saved for this browser.
+            </p>
+          )}
+          <form className="fields" action={setLanguageAction}>
+            <input type="hidden" name="organizationId" value={organizationId} />
+            <Label>
+              Language for menus
+              <NativeSelect name="language" defaultValue={language}>
+                {LANGUAGES.map((code) => (
+                  <option key={code} value={code} lang={code}>
+                    {LANGUAGE_NAMES[code]}
+                  </option>
+                ))}
+              </NativeSelect>
+            </Label>
+            <p className="muted">
+              Oʻzbekcha and Русский cover the menus so far; pages not yet translated stay in
+              English. This browser remembers your choice.
+            </p>
+            <div>
+              <SubmitButton working="Saving">Save language</SubmitButton>
+            </div>
+          </form>
+        </section>
+      </Card>
     </div>
   );
 }

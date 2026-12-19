@@ -12,7 +12,7 @@ test('an administrator can inspect sharing decisions and compare a proposal with
     page.getByRole('heading', { name: 'Model data sharing', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Download these decisions as JSON', exact: true }),
+    page.getByRole('link', { name: 'Download these decisions', exact: true }),
   ).toBeVisible();
   await page.getByText('Compare a proposed provider', { exact: true }).click();
   await page.getByLabel('Provider hostname', { exact: true }).fill('models.example.invalid');
@@ -31,6 +31,6 @@ test('an ordinary member cannot read sharing decisions', async ({ open, world })
     0,
   );
   await expect(
-    page.getByRole('link', { name: 'Download these decisions as JSON', exact: true }),
+    page.getByRole('link', { name: 'Download these decisions', exact: true }),
   ).toHaveCount(0);
 });

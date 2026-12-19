@@ -14,7 +14,6 @@ import { purgeRunTranscriptsForSource, revokeSource } from '@ensemus/application
 import {
   knowledgePurgeJobs,
   knowledgeSources,
-  openAppDatabase,
   organizations,
   recordPurgeJobs,
   tombstones,
@@ -30,9 +29,10 @@ import {
   runNativeKnowledgePurge,
 } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('actual protected material restore admission (0515)', () => {
-  const app = openAppDatabase(urls.app()),
+  const app = openTieredAppDatabase(),
     agent = openAgentTestDatabase();
   const migrator = new pg.Client({ connectionString: urls.migrator() });
   beforeAll(async () => {

@@ -76,7 +76,7 @@ const tenantBusy = (error: unknown) =>
  * VERSION_CONFLICT among them, and a write still busy after the last attempt, fails the fixture at once;
  * the fence itself is unchanged.
  */
-async function whileBusy<T>(write: () => Promise<T>): Promise<T> {
+export async function whileBusy<T>(write: () => Promise<T>): Promise<T> {
   for (let attempt = 1; ; attempt++) {
     try {
       return await write();
@@ -259,6 +259,7 @@ export async function seedQualifiedKnowledgeRoute(
   try {
     const calls = createKnowledgeCallStore(agent.db);
     const gateway = createKnowledgeModelGateway({
+      residency: { check: async () => ({ allowed: true, requiredRegion: null }) },
       store: calls,
       // A hosted deployment, as the worker binds it from its SaaS config. Sovereign still answers by
       // its licence, and Cloud model calls stay closed (no prepaid hold is bound yet).

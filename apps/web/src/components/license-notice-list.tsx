@@ -6,7 +6,7 @@ import type { TrustRootState } from '@/server/sovereign-runtime';
 // and a test reads these sources to hold that. Every code has words, or this does not typecheck.
 
 export const STANDING_WORDS: Record<LicenseStanding, string> = {
-  licensed: 'A license is installed, and its signature checks out against this deployment.',
+  licensed: 'A license is installed, and its signature checks out.',
   unlicensed: 'No license is installed for this organization.',
   unverifiable: 'A license is installed here, and it could not be checked.',
 };
@@ -23,7 +23,7 @@ const NOTICE_WORDS: Record<LicenseNotice, string> = {
   no_license:
     'No license is installed for this organization. The software keeps running without one.',
   license_unverifiable:
-    'A license is installed, and it could not be checked against this deployment. The software keeps running, and only what this page can tell you changes.',
+    'A license is installed, and it could not be checked here. The software keeps running, and only what this page can tell you changes.',
   no_maintenance: 'No maintenance agreement is installed. The license stands without one.',
   maintenance_lapsed:
     'Maintenance has lapsed. This changes your support status, and the software keeps running as it does today.',
@@ -84,9 +84,9 @@ export function LicenseTestKeyBanner() {
 
 const TRUST_ROOT_WORDS: Record<Exclude<TrustRootState, 'loaded'>, string> = {
   not_configured:
-    'This deployment has no trust root set, so signed documents cannot be checked or installed. The software keeps running. Your operator sets ENSEMUS_LICENSE_TRUST_ROOT_FILE to the file delivered with your contract, and restarts the web service.',
+    'There is no trust root here, the file that shows a license is genuine, so signed documents cannot be checked or installed. The software keeps running. Whoever runs Ensemus for you adds the file that came with your contract.',
   unreadable:
-    'The trust root this deployment names could not be read, so signed documents cannot be checked or installed. The software keeps running. Your operator can check the file set in ENSEMUS_LICENSE_TRUST_ROOT_FILE, and restart the web service.',
+    'The trust root, the file that shows a license is genuine, could not be read, so signed documents cannot be checked or installed. The software keeps running. Whoever runs Ensemus for you can put the file right.',
 };
 
 export function LicenseTrustRootNotice({ state }: { state: TrustRootState }) {

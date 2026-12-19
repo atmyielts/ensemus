@@ -34,6 +34,13 @@ const systemResolver: Resolver = async (host) => {
 
 type Pin = { address: string; family: 4 | 6 };
 
+/**
+ * A fixed way out that an operator set up for one provider host (ADR-027 D5). The gateway forwards bytes to
+ * the one target it was started with. TLS runs through it, with the certificate checked against `host`, so
+ * it sees only ciphertext and cannot stand in for the provider.
+ */
+export type ProviderRoute = { host: string; gateway: { host: string; port: number } };
+
 const stripBrackets = (host: string) =>
   host.startsWith('[') && host.endsWith(']') ? host.slice(1, -1) : host;
 
@@ -96,6 +103,34 @@ function agentFor(pin: Pin): Agent {
             return;
           }
           callback(null, socket);
+        },
+      );
+    },
+  });
+}
+
+/** To the provider's gateway and nowhere else. No name of the provider is ever looked up on this path. */
+function agentThrough(route: ProviderRoute): Agent {
+  const connector = buildConnector({ allowH2: false });
+  return new Agent({
+    allowH2: false,
+    pipelining: 0,
+    connect: (options, callback) => {
+      // Only TLS goes through a gateway: it is the certificate that says who answered at the far end.
+      if (options.protocol !== 'https:') {
+        callback(new EndpointRefused(), null);
+        return;
+      }
+      connector(
+        {
+          ...options,
+          hostname: route.gateway.host,
+          port: String(route.gateway.port),
+          servername: route.host,
+        },
+        (error, socket) => {
+          if (error || !socket) callback(error ?? new EndpointUnreachable(), null);
+          else callback(null, socket);
         },
       );
     },
@@ -204,10 +239,17 @@ export function cappedModelResponse(
   return new Response(counted, init);
 }
 
-export function createEndpointGuard(deps: { resolve?: Resolver } = {}): EndpointGuard {
+export function createEndpointGuard(
+  deps: { resolve?: Resolver; routes?: readonly ProviderRoute[] } = {},
+): EndpointGuard {
   const resolve = deps.resolve ?? systemResolver;
   return {
     fetchFor(endpoint) {
+      // A model on the site's own network is reached directly. Everything else that has a route uses it.
+      const route =
+        endpoint.protocol === 'https:' && endpoint.port === 443 && !endpoint.viaPrivateAllowlist
+          ? deps.routes?.find((item) => item.host === endpoint.host.toLowerCase())
+          : undefined;
       // Resolved once per guarded fetch, on first use, so it holds for everything this call sends. A
       // refusal is remembered too: a second request gets no second chance at a friendlier answer.
       let pinned: Promise<Pin> | undefined;
@@ -216,8 +258,12 @@ export function createEndpointGuard(deps: { resolve?: Resolver } = {}): Endpoint
         init?: Parameters<typeof fetch>[1],
       ): Promise<Response> => {
         const target = targetOf(input, endpoint);
-        pinned ??= pinFor(endpoint, resolve);
-        const agent = agentFor(await pinned);
+        let agent: Agent;
+        if (route) agent = agentThrough(route);
+        else {
+          pinned ??= pinFor(endpoint, resolve);
+          agent = agentFor(await pinned);
+        }
         let upstream: Awaited<ReturnType<typeof undiciFetch>>;
         try {
           upstream = await undiciFetch(target.href, {

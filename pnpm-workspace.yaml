@@ -9,3 +9,15 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - '@temporalio/core-bridge'
+# pdfjs-dist offers a native canvas for rendering. Knowledge only extracts text, so the native module
+# never ships, and nothing native reads an untrusted PDF (ADR-029 D4 addendum).
+ignoredOptionalDependencies:
+  - '@napi-rs/canvas'
+# drizzle-kit reaches esbuild 0.18 through @esbuild-kit, a dev-only loader that nobody maintains now, and
+# that release is under the development-server advisory GHSA-67mh-4wv8-2f99. Only this path moves, and to
+# the version drizzle-kit itself already uses, so no second esbuild comes in (ADR-037 D8).
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.12
+  # Build tools only (shadcn's CSS, and what starts a process from them). GHSA-ghv9-86vm-4v8m,
+  # GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f are fixed from 7.1.1, inside the same major version.
+  'cross-spawn@7': 7.1.2

@@ -2,10 +2,32 @@ import { listBreakGlassRequests } from '@ensemus/application/saas/break-glass';
 import { loadSaasConfig } from '@ensemus/config';
 import Link from 'next/link';
 import { ConfirmForm } from '@/components/confirm-form';
-import { Empty, ErrorNotice, PageHead, formatDateTime } from '@/components/ui';
+import {
+  ActionLink,
+  BackLink,
+  Empty,
+  ErrorNotice,
+  formatDateTime,
+  PageHead,
+} from '@/components/ui';
 import { decideBreakGlassAction } from '@/server/support-actions';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
 export const metadata = { title: 'Support access requests | Ensemus' };
+
+const subjects: Record<string, string> = {
+  work_unit: 'A piece of work',
+  artifact: 'A file',
+  client: 'A client',
+  project: 'A project',
+};
+const states: Record<string, string> = {
+  requested: 'Waiting for an answer',
+  authorized: 'Agreement recorded',
+  denied: 'Refused',
+  revoked: 'Withdrawn',
+  expired: 'Ended',
+};
+
 export default async function BreakGlassPage({
   params,
   searchParams,
@@ -19,24 +41,34 @@ export default async function BreakGlassPage({
     config = loadSaasConfig().breakGlass;
   return (
     <div className="stack">
+      <BackLink href={`/o/${organizationId}/account/support`}>Support</BackLink>
       <PageHead
         title="Support access requests"
-        description="Review the exact record, duration and signatures before recording a decision."
-        actions={<Link href={`/o/${organizationId}/account/support`}>Support</Link>}
+        description="Support can ask an owner to agree to it looking at one named item for a set time."
       />
       <ErrorNotice code={(await searchParams).error} />
       <p className="notice">
-        These requests record consent only. This deployment provides no support read path to your
-        work through an authorization.
+        <strong>Agreeing here does not let support see anything.</strong> Ensemus has no way for
+        support to open your work, so this only keeps a record that you agreed. You never need to
+        agree to get help: write what support needs to know in your ticket.
       </p>
       {!config.enabled && (
         <p className="notice">
-          New authorizations are turned off. You can still refuse a pending request or revoke an
-          existing one.
+          Support access requests are turned off here, so nobody can agree to a new one. You can
+          still refuse a request that is waiting, or withdraw one you agreed to before.
         </p>
       )}
       {requests.length === 0 ? (
-        <Empty>No support access requests have been recorded.</Empty>
+        <Empty
+          title="No requests"
+          action={
+            <ActionLink href={`/o/${organizationId}/account/support`} variant="secondary">
+              Back to support
+            </ActionLink>
+          }
+        >
+          Support has not asked to look at anything.
+        </Empty>
       ) : (
         <ul className="list">
           {requests.map((request) => (
@@ -45,22 +77,23 @@ export default async function BreakGlassPage({
                 <div>
                   <h2>{request.scopeLabel ?? 'Record no longer available'}</h2>
                   <p>
-                    {request.scopeType.replaceAll('_', ' ')} · {request.state}
+                    {subjects[request.scopeType] ?? 'An item'} ·{' '}
+                    {states[request.state] ?? 'Being worked out'}
                   </p>
                   <Link href={`/o/${organizationId}/account/support/${request.ticketId}`}>
                     Related ticket
                   </Link>
                 </div>
                 <dl className="facts">
-                  <dt>Reason code</dt>
-                  <dd>{request.reasonCode}</dd>
-                  <dt>Requested period</dt>
+                  <dt>Why they asked</dt>
+                  <dd>See the related ticket</dd>
+                  <dt>For how long</dt>
                   <dd>{request.requestedMinutes} minutes</dd>
-                  <dt>Operator signature</dt>
-                  <dd>{request.operatorAuthorized ? 'Recorded' : 'Pending'}</dd>
-                  <dt>Customer signature</dt>
-                  <dd>{request.customerAuthorized ? 'Recorded' : 'Pending'}</dd>
-                  <dt>Expiry</dt>
+                  <dt>Support’s own approval</dt>
+                  <dd>{request.operatorAuthorized ? 'Recorded' : 'Not yet'}</dd>
+                  <dt>Your agreement</dt>
+                  <dd>{request.customerAuthorized ? 'Recorded' : 'Not yet'}</dd>
+                  <dt>Ends</dt>
                   <dd>
                     {request.expiresAt
                       ? formatDateTime(request.expiresAt)
@@ -74,9 +107,9 @@ export default async function BreakGlassPage({
                   request.requestedMinutes <= config.maxMinutes && (
                     <ConfirmForm
                       action={decideBreakGlassAction}
-                      summary="Record consent"
-                      consequence="I approve this exact record and requested period. I understand that this records consent and gives support no read path in this deployment."
-                      confirmLabel="Record consent"
+                      summary="Record that you agree"
+                      consequence="I agree to this item and length of time. I understand this is only a record, and support still cannot see the item."
+                      confirmLabel="Record my agreement"
                       fields={
                         <>
                           <input type="hidden" name="organizationId" value={organizationId} />
@@ -90,14 +123,16 @@ export default async function BreakGlassPage({
                 {(request.state === 'requested' || request.state === 'authorized') && (
                   <ConfirmForm
                     action={decideBreakGlassAction}
-                    summary={request.state === 'authorized' ? 'Revoke consent' : 'Refuse request'}
+                    summary={
+                      request.state === 'authorized' ? 'Withdraw agreement' : 'Refuse request'
+                    }
                     consequence={
                       request.state === 'authorized'
-                        ? 'End this authorization immediately.'
-                        : 'Refuse this request. It cannot later be authorized.'
+                        ? 'Withdraw my agreement now.'
+                        : 'Refuse this request. Support would have to ask again.'
                     }
                     confirmLabel={
-                      request.state === 'authorized' ? 'Revoke consent' : 'Refuse request'
+                      request.state === 'authorized' ? 'Withdraw agreement' : 'Refuse request'
                     }
                     fields={
                       <>

@@ -31,6 +31,7 @@ import {
 import { seedAiTenant } from '../helpers/ai/fixtures';
 import { nativeKnowledgeStore, runNativeKnowledgePurge } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /** A memory bucket with the single-attempt and physical-absence capabilities the runtime store has. */
 class Bucket implements ObjectStore, LedgerReader {
@@ -100,7 +101,7 @@ describe('raw objects that survived a restore (0547)', () => {
     migrator: pg.Client,
     control: pg.Client;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     agent = openAgentDatabase(urls.agent());
     migrator = new pg.Client({ connectionString: urls.migrator() });
     control = new pg.Client({ connectionString: urls.superuser() });

@@ -503,3 +503,55 @@ describe('responses', () => {
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
   });
 });
+
+// ADR-027 D5: agent-worker has no route out of its own. Each provider's gateway is on its network.
+describe('a fixed route to a provider', () => {
+  async function gateway() {
+    const seen: string[] = [];
+    const server = createTcpServer((socket) => {
+      socket.on('error', () => undefined);
+      socket.once('data', (first) => {
+        // The first TLS message names who the caller wants to reach, in the clear.
+        seen.push(first.toString('latin1'));
+        socket.destroy();
+      });
+    });
+    return { port: await listen(server, '127.0.0.1'), seen };
+  }
+  const hosted = (host = 'api.openai.com', overrides: Partial<VerifiedEndpoint> = {}) =>
+    endpoint({ host, port: 443, protocol: 'https:', viaPrivateAllowlist: false, ...overrides });
+
+  it("goes to the gateway, asks for the provider's own certificate and looks no name up", async () => {
+    const { port, seen } = await gateway();
+    const { resolve, calls } = resolverOf(local('203.0.113.9'));
+    const guard = createEndpointGuard({
+      resolve,
+      routes: [{ host: 'api.openai.com', gateway: { host: '127.0.0.1', port } }],
+    });
+    // Whatever answers here holds no certificate for api.openai.com, so the call has to fail.
+    await expect(guard.fetchFor(hosted())('https://api.openai.com/v1/models')).rejects.toThrow();
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toContain('api.openai.com');
+    expect(calls).toEqual([]);
+  });
+
+  it('carries no other host, and no address a profile claims', async () => {
+    const { port, seen } = await gateway();
+    const { resolve, calls } = resolverOf(local('10.0.0.8'));
+    const guard = createEndpointGuard({
+      resolve,
+      routes: [{ host: 'api.openai.com', gateway: { host: '127.0.0.1', port } }],
+    });
+    for (const other of [hosted('api.openai.com.example.test'), hosted('api.anthropic.com')]) {
+      await expect(guard.fetchFor(other)(`https://${other.host}/v1/models`)).rejects.toBeInstanceOf(
+        EndpointRefused,
+      );
+    }
+    // Still held to the one address this fetch was made for.
+    await expect(
+      guard.fetchFor(hosted())('https://api.openai.com:8443/v1/models'),
+    ).rejects.toBeInstanceOf(EndpointRefused);
+    expect(seen).toEqual([]);
+    expect(calls).toEqual(['api.openai.com.example.test', 'api.anthropic.com']);
+  });
+});

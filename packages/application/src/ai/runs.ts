@@ -2,19 +2,23 @@
 // See docs/06-delivery/m4-slices.md and ADR-028 FD-1, FD-7, FD-12. Only agent-worker uses this, except
 // `closeStrandedRunInTx`, which the base worker's upkeep calls. No transaction here spans a model call.
 import { createHash } from 'node:crypto';
+import { CLIENT_BRIEF_SCHEMA_REF, clientBriefResultSchema } from '@ensemus/contracts/knowledge';
 import {
   actorOf,
   agentAssignments,
   agentRuns,
+  runInputObservations,
   agentVersions,
   appendAudit,
   approvals,
   artifactEvidence,
   budgetReservations,
   budgets,
+  clientOnboardings,
   egressDecisions,
   executionSteps,
   externalActions,
+  knowledgeArtifactCitations,
   modelProfiles,
   runControls,
   stepPayloads,
@@ -47,6 +51,7 @@ import { and, desc, eq, inArray, lte, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError, pgCode } from '../errors';
 import { emit } from '../events';
+import { readOnboardingOutputs } from '../knowledge/onboarding-output';
 import {
   applyTransition,
   closeOutdatedReviews,
@@ -201,6 +206,12 @@ export function resumePointFrom(
   return { kind: 'tool', outcome: 'done' };
 }
 
+/** How many of the given sources an answer names by ID, however the ID's letters are written. */
+export function sourcesNamedIn(answer: string, sources: readonly { id: string }[]): number {
+  const text = answer.toLowerCase();
+  return sources.filter(({ id }) => text.includes(id.toLowerCase())).length;
+}
+
 /**
  * Whether a finished answer has shown what its manifest asked. Each check says what it really looked at,
  * and a check nobody can perform makes the answer unverified, never quietly passed. `outcome_unverified` is
@@ -211,6 +222,9 @@ export function verdictFrom(input: {
   /** The last turn's answer, as stored, if its hash still matches. */
   answer: string | null;
   evidenceRows: number;
+  /** Sources this run really read whose IDs its answer names (ADR-041 D2). */
+  namedSources?: number;
+  onboardingReviewReady?: boolean;
   denials: number;
 }): 'completed' | 'outcome_unverified' {
   if (input.checks === null || input.answer === null || input.answer.length === 0) {
@@ -228,7 +242,12 @@ export function verdictFrom(input: {
         }
         break;
       case 'source_citation_check':
-        if (input.evidenceRows === 0) return 'outcome_unverified';
+        if (input.evidenceRows === 0 && (input.namedSources ?? 0) === 0)
+          return 'outcome_unverified';
+        break;
+      case 'human_artifact_acceptance':
+        // The onboarding worker will ground the exact brief and wait for its named reviewer.
+        if (!input.onboardingReviewReady) return 'outcome_unverified';
         break;
       // Anything policy refused during this run, even if the run found another way, goes to a person.
       case 'organization_policy_check':
@@ -1253,8 +1272,49 @@ export async function readToolWait(
 }
 
 const specChecks = z.looseObject({
-  output: z.looseObject({ verification: z.array(z.string()) }),
+  id: z.string(),
+  output: z.looseObject({ schema_ref: z.string(), verification: z.array(z.string()) }),
 });
+
+async function onboardingBriefReady(tx: Tx, run: RunRow, answer: string): Promise<boolean> {
+  let decoded: unknown;
+  try {
+    decoded = JSON.parse(answer);
+  } catch {
+    return false;
+  }
+  const parsed = clientBriefResultSchema.safeParse(decoded);
+  if (!parsed.success || run.parentRunId !== null) return false;
+  const [onboarding] = await tx
+    .select({ id: clientOnboardings.id })
+    .from(clientOnboardings)
+    .where(
+      and(
+        eq(clientOnboardings.organizationId, run.organizationId),
+        eq(clientOnboardings.agentRunId, run.id),
+        eq(clientOnboardings.briefWorkUnitId, run.workUnitId),
+        eq(clientOnboardings.requestedByMembershipId, run.initiatorMembershipId),
+        eq(clientOnboardings.state, 'waiting_for_brief'),
+      ),
+    )
+    .limit(1);
+  if (!onboarding) return false;
+  const output = await readOnboardingOutputs(tx, run);
+  if (output.artifactState !== 'ready' || output.artifactIds[0] !== parsed.data.artifact_id)
+    return false;
+  const [citation] = await tx
+    .select({ ordinal: knowledgeArtifactCitations.ordinal })
+    .from(knowledgeArtifactCitations)
+    .where(
+      and(
+        eq(knowledgeArtifactCitations.organizationId, run.organizationId),
+        eq(knowledgeArtifactCitations.artifactId, parsed.data.artifact_id),
+        eq(knowledgeArtifactCitations.recordedByMembershipId, run.initiatorMembershipId),
+      ),
+    )
+    .limit(1);
+  return Boolean(citation);
+}
 
 /** Checks a final output against what its manifest asks for, once, and keeps the answer in a step row. */
 export async function verifyOutput(
@@ -1321,10 +1381,34 @@ export async function verifyOutput(
       .from(toolProposals)
       .where(and(eq(toolProposals.runId, run.id), eq(toolProposals.status, 'denied')));
 
+    // What the run read is our own record, so an answer cannot pass by naming something it never saw.
+    const read =
+      intact && parsed.success
+        ? await tx
+            .selectDistinct({ id: runInputObservations.inputId })
+            .from(runInputObservations)
+            .where(
+              and(
+                eq(runInputObservations.runId, run.id),
+                inArray(runInputObservations.inputKind, ['work_unit', 'artifact']),
+              ),
+            )
+        : [];
+    const namedSources = answer ? sourcesNamedIn(answer.content, read) : 0;
+
+    const isClientBrief =
+      parsed.success &&
+      parsed.data.id === 'client-brief' &&
+      parsed.data.output.schema_ref === CLIENT_BRIEF_SCHEMA_REF;
+    const onboardingReviewReady =
+      isClientBrief && intact === true && (await onboardingBriefReady(tx, run, answer.content));
     const verdict = verdictFrom({
       checks: parsed.success ? parsed.data.output.verification : null,
-      answer: intact ? answer.content : null,
-      evidenceRows: evidence?.count ?? 0,
+      answer: intact && (!isClientBrief || onboardingReviewReady) ? answer.content : null,
+      evidenceRows: isClientBrief ? Number(onboardingReviewReady) : (evidence?.count ?? 0),
+      // The client brief has its own, stricter proof of sources.
+      namedSources: isClientBrief ? 0 : namedSources,
+      onboardingReviewReady,
       denials: (refusedEgress?.count ?? 0) + (refusedTools?.count ?? 0),
     });
     await tx.insert(executionSteps).values({

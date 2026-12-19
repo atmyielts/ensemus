@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import Link from 'next/link';
 import { listActionConnections, listProjects } from '@ensemus/application';
 import { NewWorkForm } from '@/components/new-work-form';
 import { ErrorNotice, PageHead } from '@/components/ui';
@@ -11,10 +12,10 @@ export default async function NewWorkPage({
   searchParams,
 }: {
   params: Promise<{ organizationId: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; project?: string }>;
 }) {
   const { organizationId } = await params;
-  const { error } = await searchParams;
+  const { error, project } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
   const [projects, actionConnections] = await Promise.all([
     listProjects(database, context),
@@ -23,18 +24,23 @@ export default async function NewWorkPage({
 
   return (
     <>
-      <PageHead title="New work" description="Describe the outcome you want." />
+      <PageHead
+        title="New work"
+        description="Describe the outcome you want. Saving it starts nothing: it records the work, with you as its owner, and you can hand it to someone else later."
+      />
       <ErrorNotice code={error} />
-      <p className="notice form-width">
-        Nothing runs until someone starts it. Creating this only records the outcome, with you as
-        the accountable owner. You can hand it to someone else later.
-      </p>
       <NewWorkForm
         organizationId={organizationId}
         projects={projects}
+        // From a project's page, that project is already chosen. One nobody can pick is ignored.
+        chosenProjectId={projects.find((row) => row.id === project)?.id ?? ''}
         requestKey={randomUUID()}
         canAskForReceipt={actionConnections.length > 0}
       />
+      <p className="muted">
+        Does this come round again?{' '}
+        <Link href={`/o/${organizationId}/work/repeating/new`}>Set up repeating work</Link>
+      </p>
     </>
   );
 }

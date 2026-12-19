@@ -32,7 +32,12 @@ import { stepUpPath } from '@/lib/step-up';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
 import { captureModelKey } from './capture';
-import { createInputFromForm, updateInputFromForm, usdPerMtokToMicros } from './model-form';
+import {
+  createInputFromForm,
+  keyAsStored,
+  updateInputFromForm,
+  usdPerMtokToMicros,
+} from './model-form';
 import { qualificationFromForm, workloadFromForm } from './workload-form';
 
 const text = (form: FormData, name: string) => {
@@ -121,7 +126,7 @@ export async function attachKeyAction(form: FormData) {
     await captureModelKey(tenant.database, tenant.context, {
       profileId,
       expectedVersion: versionOf(form),
-      key: text(form, 'key'),
+      key: keyAsStored(text(form, 'providerKind'), text(form, 'key')),
     });
   });
 }

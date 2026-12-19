@@ -21,12 +21,17 @@ import {
   memberships,
   modelProfiles,
   runControls,
+  runMessages,
   serviceIdentities,
   withTenantTx,
   workAssignments,
+  workScheduleOccurrences,
+  workSchedules,
+  workUnits,
   type AppDatabase,
   type TenantContext,
   type Tx,
+  runRetryChains,
 } from '@ensemus/database';
 import { processRuns, processRunSteps, processSpecs } from '@ensemus/database/product';
 import { canonicalJson } from '@ensemus/domain/approval';
@@ -44,6 +49,7 @@ import {
 } from '@ensemus/domain/ai-events';
 import { can } from '@ensemus/domain/policy';
 import { and, asc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm';
+import { z } from 'zod';
 import { AppError, foreignReference, pgCode, type ErrorCode } from '../errors';
 import { emit } from '../events';
 import { canonicalId, idSchema } from '../ids';
@@ -126,6 +132,37 @@ export function earlyRefusal(facts: {
 }
 
 const thisPeriod = (now: Date) => now.toISOString().slice(0, 7);
+
+/**
+ * What would stop any run from starting now, for a page to say before someone presses Start. Advice only: the
+ * start checks it again, and the gateway checks it at every call.
+ */
+export async function getRunReadiness(
+  database: AppDatabase,
+  context: TenantContext,
+): Promise<'MODEL_PROFILE_NOT_ACTIVE' | 'BUDGET_NOT_CONFIGURED' | null> {
+  assertPerson(context);
+  if (!can(context.role, 'agent.run')) throw new AppError('FORBIDDEN');
+  return withTenantTx(database, context, async (tx) => {
+    const [profile] = await tx
+      .select({ id: modelProfiles.id })
+      .from(modelProfiles)
+      .where(eq(modelProfiles.status, 'active'))
+      .limit(1);
+    // Any budget for this month counts, because which assistant will be started is not known yet.
+    const [budget] = await tx
+      .select({ id: budgets.id })
+      .from(budgets)
+      .where(
+        and(
+          eq(budgets.period, thisPeriod(new Date())),
+          inArray(budgets.scope, ['organization', 'agent_version']),
+        ),
+      )
+      .limit(1);
+    return earlyRefusal({ hasActiveProfile: Boolean(profile), hasBudget: Boolean(budget) });
+  });
+}
 
 async function runEarlyChecks(tx: Tx, agentVersionId: string) {
   const [profile] = await tx
@@ -295,6 +332,156 @@ export async function startAgentRun(
     if (pgCode(error) === UNIQUE_VIOLATION) throw new AppError('AGENT_RUN_ACTIVE');
     throw error;
   }
+}
+
+/** What a person may say to an assistant: plain text, lines and tabs allowed, nothing else unprintable. */
+export const assistantMessage = z
+  .string()
+  .trim()
+  .min(1)
+  .max(4000)
+  .refine((text) =>
+    [...text].every((ch) => {
+      const code = ch.codePointAt(0)!;
+      return code === 9 || code === 10 || code === 13 || (code >= 32 && code !== 127);
+    }),
+  );
+
+/**
+ * Says something to an assistant on a piece of work (ADR-046). It is an ordinary run start, with every check
+ * of one, and the message is written in the same transaction, so neither exists alone.
+ */
+export async function sendAssistantMessage(
+  database: AppDatabase,
+  context: TenantContext,
+  raw: { workUnitId: string; agentVersionId: string; message: unknown },
+): Promise<AgentRunView> {
+  assertPerson(context);
+  const workUnitId = idSchema.safeParse(raw.workUnitId);
+  const agentVersionId = idSchema.safeParse(raw.agentVersionId);
+  const message = assistantMessage.safeParse(raw.message);
+  if (!workUnitId.success || !agentVersionId.success || !message.success)
+    throw new AppError('INVALID_INPUT');
+  const work = canonicalId(workUnitId.data);
+  try {
+    return await withTenantTx(database, context, async (tx) => {
+      const run = await startRunInTx(tx, context, work, canonicalId(agentVersionId.data));
+      await tx.insert(runMessages).values({
+        organizationId: context.organizationId,
+        agentRunId: run.id,
+        workUnitId: work,
+        membershipId: context.membershipId,
+        body: message.data,
+      });
+      return toAgentRunView(run, true);
+    });
+  } catch (error) {
+    if (pgCode(error) === UNIQUE_VIOLATION) throw new AppError('AGENT_RUN_ACTIVE');
+    throw error;
+  }
+}
+
+/**
+ * When a person saves repeating work that names an assistant (ADR-043): they may run assistants now, and
+ * the version is published now. Both are checked again each time it fires.
+ */
+export async function assertSchedulableAgentInTx(
+  tx: Tx,
+  context: TenantContext,
+  agentVersionId: string,
+): Promise<void> {
+  assertPerson(context);
+  await freshRunInitiator(tx, context);
+  await loadRunnableVersion(tx, canonicalId(agentVersionId));
+}
+
+/**
+ * Trusted worker admission for repeating work (ADR-043), bound to the person's own saved schedule: it must
+ * be theirs, active, locked by this pass, and name this version. The run is theirs, with what they may do
+ * now, on work this pass made. Nothing here makes a worker into a person.
+ */
+export async function startScheduledAgentRunInTx(
+  tx: Tx,
+  context: TenantContext,
+  input: { scheduleId: string; workUnitId: string },
+): Promise<{ agentRunId: string }> {
+  if (context.actorType !== 'delegated') throw new AppError('FORBIDDEN');
+  const scheduleId = idSchema.safeParse(input.scheduleId),
+    workId = idSchema.safeParse(input.workUnitId);
+  if (!scheduleId.success || !workId.success) throw new AppError('INVALID_INPUT');
+  const [schedule] = await tx
+    .select({ agentVersionId: workSchedules.agentVersionId })
+    .from(workSchedules)
+    .where(
+      and(
+        eq(workSchedules.id, canonicalId(scheduleId.data)),
+        eq(workSchedules.createdByMembershipId, context.membershipId),
+        eq(workSchedules.status, 'active'),
+      ),
+    )
+    .for('update');
+  if (!schedule?.agentVersionId) throw new AppError('NOT_FOUND');
+  // Names this schedule to the database, which then lets the worker read back only work this person made in
+  // this transaction and no occurrence has recorded (0863). It grants nothing alone.
+  await tx.execute(
+    sql`select set_config('app.work_schedule_id',${canonicalId(scheduleId.data)},true)`,
+  );
+  // Work this pass made, by this person, and not yet recorded against any moment.
+  const workUnitId = canonicalId(workId.data);
+  const [made] = await tx
+    .select({ id: workUnits.id })
+    .from(workUnits)
+    .where(
+      and(eq(workUnits.id, workUnitId), eq(workUnits.createdByMembershipId, context.membershipId)),
+    );
+  const [recorded] = await tx
+    .select({ dueAt: workScheduleOccurrences.dueAt })
+    .from(workScheduleOccurrences)
+    .where(eq(workScheduleOccurrences.workUnitId, workUnitId))
+    .limit(1);
+  if (!made || recorded) throw new AppError('NOT_FOUND');
+  const run = await startRunInTx(tx, context, workUnitId, schedule.agentVersionId);
+  await tx.execute(sql`select set_config('app.work_schedule_id','',true)`);
+  return { agentRunId: run.id };
+}
+
+/**
+ * A retry of a run that stopped on a temporary problem (ADR-064), started by the platform worker as the run's
+ * own person, through the same start as any run. Only while a waiting retry chain names this person, this
+ * work and this version; nothing here makes a worker into a person.
+ */
+export async function startRetryRunInTx(
+  tx: Tx,
+  context: TenantContext,
+  input: { originalRunId: string; workUnitId: string; agentVersionId: string },
+): Promise<{ agentRunId: string }> {
+  if (context.actorType !== 'delegated') throw new AppError('FORBIDDEN');
+  const original = idSchema.safeParse(input.originalRunId),
+    workId = idSchema.safeParse(input.workUnitId),
+    versionId = idSchema.safeParse(input.agentVersionId);
+  if (!original.success || !workId.success || !versionId.success)
+    throw new AppError('INVALID_INPUT');
+  const [chain] = await tx
+    .select({ status: runRetryChains.status })
+    .from(runRetryChains)
+    .where(
+      and(
+        eq(runRetryChains.originalRunId, canonicalId(original.data)),
+        eq(runRetryChains.initiatorMembershipId, context.membershipId),
+        eq(runRetryChains.workUnitId, canonicalId(workId.data)),
+        eq(runRetryChains.agentVersionId, canonicalId(versionId.data)),
+        eq(runRetryChains.status, 'waiting'),
+      ),
+    )
+    .for('update');
+  if (!chain) throw new AppError('NOT_FOUND');
+  const run = await startRunInTx(
+    tx,
+    context,
+    canonicalId(workId.data),
+    canonicalId(versionId.data),
+  );
+  return { agentRunId: run.id };
 }
 
 /**

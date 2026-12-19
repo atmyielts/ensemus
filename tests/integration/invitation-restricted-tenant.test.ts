@@ -6,14 +6,19 @@
 // one that never existed (people.ts acceptInvitation). Both are reached here only the way the product
 // reaches them: requestOffboarding, and ops-erase's sequence through finishErasure.
 import { randomUUID } from 'node:crypto';
-import { acceptInvitation, createInvitation, pgCode } from '@ensemus/application';
+import {
+  acceptInvitation,
+  createInvitation,
+  pgCode,
+  revokeInvitation,
+  withInvitationRegistration,
+} from '@ensemus/application';
 import {
   createOrganization,
   getOrganization,
   invitations,
   memberships,
   offboardings,
-  openAppDatabase,
   organizations,
   resolveTenantContext,
   withTenantTx,
@@ -44,11 +49,12 @@ import { nativeSovereignContext } from '../helpers/sovereign';
 import { urls } from '../helpers/stack';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
 import { offboardingPorts } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const code = (name: string) => expect.objectContaining({ code: name });
 
 describe('invitation acceptance in restricted standing', () => {
-  const database = openAppDatabase(urls.app());
+  const database = openTieredAppDatabase();
   const auth = new pg.Client({ connectionString: urls.auth() });
   // ops-erase connects as ensemus_eraser. The stack gives that role no login, so take it as saas-erasure does.
   const eraserClient = new pg.Client({ connectionString: urls.superuser() });
@@ -255,6 +261,28 @@ describe('invitation acceptance in restricted standing', () => {
     await eraserClient.end();
     await auth.end();
     await database.close();
+  });
+
+  it('admits registration only for the current exact invitation in an active tenant', async () => {
+    const owner = await ownerOf(await tenant('registration'));
+    const email = `new-coworker-${randomUUID()}@example.invalid`;
+    const { id, token } = await createInvitation(database.db, owner, { email });
+    const registered: string[] = [];
+    const register = (key: string, address: string) =>
+      withInvitationRegistration(database.db, { token: key, email: address }, async (admitted) => {
+        registered.push(admitted);
+        return admitted;
+      });
+
+    expect(await register('x'.repeat(43), email)).toBeNull();
+    expect(await register(token, 'different@example.invalid')).toBeNull();
+    expect(await register(token, email.toUpperCase())).toBe(email);
+    await revokeInvitation(database.db, owner, { invitationId: id });
+    expect(await register(token, email)).toBeNull();
+    const live = await createInvitation(database.db, owner, { email });
+    await setStanding(owner, 'read_only');
+    expect(await register(live.token, email)).toBeNull();
+    expect(registered).toEqual([email]);
   });
 
   // ADR-032 D5 answers TENANT_SUSPENDED for `offboarding` as for `suspended`. Cancelling the offboarding is

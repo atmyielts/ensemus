@@ -585,11 +585,14 @@ describe('usage and budgets, as the real roles', () => {
 
     it('keeps one row per scope and month, leaves spending alone, and audits with no amount', async () => {
       const tenant = await freshTenant();
-      const first = await setBudget(app.db, tenant.owner, organizationBudget(100));
-      const again = await setBudget(app.db, tenant.owner, organizationBudget(200));
+      // Amounts no ID or timestamp in an audit row could hold by chance, as a time ending .200Z once did.
+      const FIRST = 314_159_265;
+      const SECOND = 271_828_182;
+      const first = await setBudget(app.db, tenant.owner, organizationBudget(FIRST));
+      const again = await setBudget(app.db, tenant.owner, organizationBudget(SECOND));
       expect(again.budgetId).toBe(first.budgetId);
       expect(await budgetRow(tenant, first.budgetId)).toMatchObject({
-        limitMicros: 200,
+        limitMicros: SECOND,
         reservedMicros: 0,
         spentMicros: 0,
       });
@@ -605,7 +608,9 @@ describe('usage and budgets, as the real roles', () => {
           ),
       );
       expect(audits).toHaveLength(2);
-      expect(JSON.stringify(audits)).not.toContain('200');
+      const audited = JSON.stringify(audits);
+      expect(audited).not.toContain(String(FIRST));
+      expect(audited).not.toContain(String(SECOND));
     });
 
     it('refuses a budget on another tenant’s agent version, as it would a mistyped one', async () => {
@@ -811,6 +816,43 @@ describe('usage and budgets, as the real roles', () => {
       });
     });
 
+    // ADR-051: with a configured hold, a Cloud model call is admitted only by holding prepaid credit, and
+    // open holds count against the balance, so two calls cannot spend the same credit.
+    it('admits Cloud model calls only while prepaid credit covers a new hold', async () => {
+      const tenant = await freshTenant('cloud');
+      const plan = await seedPlan({
+        mode: 'cloud',
+        rateCard: await seedBillingRateCard(),
+        features: [FEATURE_MODEL_CALL, FEATURE_AGENT_RUN],
+      });
+      await startSubscription(app.db, tenant.owner, plan);
+      const balance = plan.includedMicrocredits!;
+      const denied = { ok: false, code: 'ENTITLEMENT_DENIED' };
+      const entitled = { ok: true, billable: true, commercialMode: 'cloud' };
+      const holding = (hold: bigint, billingEnabled = true) =>
+        createEntitlements(app.db, { billingEnabled, prepaidHoldMicrocredits: hold });
+
+      // More than the balance: refused. Billing off: the hold setting means nothing.
+      await expect(holding(balance + 1n).check(tenant.owner, FEATURE_MODEL_CALL)).resolves.toEqual(
+        denied,
+      );
+      await expect(holding(1n, false).check(tenant.owner, FEATURE_MODEL_CALL)).resolves.toEqual(
+        denied,
+      );
+      // Exactly the balance: admitted once; the open hold then leaves nothing for a second call.
+      const exact = holding(balance);
+      await expect(exact.check(tenant.owner, FEATURE_MODEL_CALL)).resolves.toEqual(entitled);
+      await expect(exact.check(tenant.owner, FEATURE_MODEL_CALL)).resolves.toEqual(denied);
+      // Starting a run needs no hold, and is not billable; only a model call spends.
+      await expect(exact.check(tenant.owner, FEATURE_AGENT_RUN)).resolves.toEqual({
+        ...entitled,
+        billable: false,
+      });
+      // Another company's holds and balance are its own.
+      const other = await freshTenant('cloud');
+      await expect(exact.check(other.owner, FEATURE_MODEL_CALL)).resolves.toEqual(denied);
+    });
+
     it('gives Cloud nothing from a legacy entitlement row, the newest or any other', async () => {
       const tenant = await freshTenant('cloud');
       const entitlements = createEntitlements(agent.db);
@@ -894,6 +936,7 @@ describe('usage and budgets, as the real roles', () => {
       lender: RecordingLender,
     ) =>
       createInferenceGateway({
+        residency: { check: async () => ({ allowed: true, requiredRegion: null }) },
         entitlements,
         ledger: createUsageLedger(agent.db),
         withTx: (context, fn) => withTenantTx(agent.db, context, fn),

@@ -786,7 +786,8 @@ async function closeWork(tx: Tx, starter: TenantContext, workUnitId: string) {
 
 /**
  * Who is asked. Never the person asking, and never someone who could not read it, because being asked is not
- * an access grant. Nobody in this product records a manager, so `starter_manager` finds no one and says so.
+ * an access grant. `starter_manager` is whoever the person who started the run reports to (0811), and nobody
+ * else: with no manager, or one who has left, it finds no one, and `managerGap` says which of the two it is.
  */
 async function findApprover(
   tx: Tx,
@@ -810,6 +811,9 @@ async function findApprover(
       )
       .orderBy(asc(workAssignments.membershipId));
     candidates.push(...named.map(({ id }) => id));
+  } else if (role === 'starter_manager') {
+    const [manager] = await managerOf(tx, run.startedByMembershipId);
+    if (manager) candidates.push(manager.id);
   } else if (role === 'process_owner') {
     candidates.push(spec.publishedByMembershipId);
     const answerable = await tx
@@ -838,6 +842,33 @@ async function findApprover(
     if (await memberCanRead(tx, work, { membershipId: member.id, role: member.role })) return id;
   }
   return null;
+}
+
+/** Who someone reports to, read now and held until the request is written, as 0812 asks it again. */
+function managerOf(tx: Tx, membershipId: string) {
+  return tx
+    .select({ id: memberships.id, status: memberships.status })
+    .from(memberships)
+    .where(
+      inArray(
+        memberships.id,
+        tx
+          .select({ id: memberships.managerMembershipId })
+          .from(memberships)
+          .where(eq(memberships.id, membershipId)),
+      ),
+    );
+}
+
+/**
+ * Why there is no manager to ask, when someone can still put that right by setting one. The step waits and
+ * looks again, as it does for a missing reviewer. A manager who cannot open the work is neither of these:
+ * nobody named that person for it, so the step ends and says no approver is available.
+ */
+async function managerGap(tx: Tx, run: RunRow): Promise<'MANAGER_NEEDED' | 'MANAGER_LEFT' | null> {
+  const [manager] = await managerOf(tx, run.startedByMembershipId);
+  if (!manager) return 'MANAGER_NEEDED';
+  return manager.status === 'active' ? null : 'MANAGER_LEFT';
 }
 
 type RoundState = {
@@ -951,11 +982,18 @@ async function askApproval(
     return true;
   }
   if (!found.value) {
-    // A reviewer can still be named on the root, so that one goes on looking. Nobody else will appear.
-    if (step.approverRole === 'named_reviewer') {
-      if (row.status === 'ready' && row.stopCode === 'REVIEWER_NEEDED') return false;
-      await setStep(tx, run.id, step.key, { status: 'ready', stopCode: 'REVIEWER_NEEDED' });
-      rows.set(step.key, { ...row, status: 'ready', stopCode: 'REVIEWER_NEEDED' });
+    // A reviewer can still be named on the root, and a manager set, so those go on looking. Nobody else
+    // will appear.
+    const gap =
+      step.approverRole === 'named_reviewer'
+        ? 'REVIEWER_NEEDED'
+        : step.approverRole === 'starter_manager'
+          ? await managerGap(tx, run)
+          : null;
+    if (gap) {
+      if (row.status === 'ready' && row.stopCode === gap) return false;
+      await setStep(tx, run.id, step.key, { status: 'ready', stopCode: gap });
+      rows.set(step.key, { ...row, status: 'ready', stopCode: gap });
       return true;
     }
     await setStep(tx, run.id, step.key, { status: 'failed', stopCode: 'APPROVER_UNAVAILABLE' });
@@ -1100,14 +1138,22 @@ async function outcomeOfRecord(
   }
   if (step.kind === 'human_approval' && row.approvalId) {
     const [approval] = await tx
-      .select({ status: approvals.status })
+      .select({ status: approvals.status, approverStatus: memberships.status })
       .from(approvals)
+      .leftJoin(memberships, eq(memberships.id, approvals.approverMembershipId))
       .where(eq(approvals.id, row.approvalId));
     if (
       approval?.status === 'approved' &&
       !(await processApproval(tx, run.id, step.key, row.approvalId))
     )
       return { status: 'waiting', stopCode: 'APPROVAL_PROOF_MISSING' };
+    // Disabling someone closes what they were asked, so this is their leaving and not their answer.
+    if (
+      approval?.status === 'cancelled' &&
+      approval.approverStatus !== 'active' &&
+      step.approverRole === 'starter_manager'
+    )
+      return { status: 'failed', stopCode: 'MANAGER_LEFT_UNDECIDED' };
     return approvalStepOutcome(approval?.status ?? 'cancelled');
   }
   if (step.kind === 'external_action') {

@@ -7,6 +7,8 @@ import {
   retentionRules,
   retentionRuns,
   workArtifacts,
+  workComments,
+  workUnits,
   type AppDatabase,
   type TenantContext,
   type Tx,
@@ -28,6 +30,7 @@ import { idSchema } from '../ids';
 import { auditAction } from '../work';
 import { emit } from '../events';
 import { deleteArtifactInTx } from '../artifacts';
+import { removeWorkCommentInTx } from '../work-comments';
 import { isHeldInTx } from './legal-holds';
 import { artifactRetentionAuthorityInTx } from './retention-authority';
 import type { RetentionSource } from './ports';
@@ -337,6 +340,61 @@ export async function sweepRetention(
 }
 
 /**
+ * Comments go by the rule for files, on the same sweep. Checked again here against the rule and the sweep's
+ * own position, under its lock, so an ID alone removes nothing. Answers false when this is not a comment.
+ * The database refuses one whose work, project or client is held (0820).
+ */
+async function expireCommentInTx(tx: Tx, context: TenantContext, id: string): Promise<boolean> {
+  const [found] = await tx
+    .select({
+      createdAt: workComments.createdAt,
+      work: {
+        id: workUnits.id,
+        version: workUnits.version,
+        classification: workUnits.classification,
+      },
+    })
+    .from(workComments)
+    .innerJoin(
+      workUnits,
+      and(
+        eq(workUnits.organizationId, workComments.organizationId),
+        eq(workUnits.id, workComments.workUnitId),
+      ),
+    )
+    .where(and(eq(workComments.organizationId, context.organizationId), eq(workComments.id, id)));
+  if (!found) return false;
+  const rules = await tx
+    .select()
+    .from(retentionRules)
+    .where(and(eq(retentionRules.dataCategory, 'raw_files'), isNull(retentionRules.supersededAt)));
+  const rule =
+    rules.find((row) => row.classification === found.work.classification) ??
+    rules.find((row) => row.classification === '*');
+  const [position] = await tx
+    .select()
+    .from(retentionCursors)
+    .where(
+      and(
+        eq(retentionCursors.dataCategory, 'raw_files'),
+        eq(retentionCursors.classification, found.work.classification),
+      ),
+    )
+    .for('update');
+  if (
+    !rule ||
+    rule.retainDays === null ||
+    !position ||
+    position.completed ||
+    position.ruleId !== rule.id ||
+    found.createdAt >= position.cutoffAt
+  )
+    throw new AppError('INVALID_STATE');
+  await removeWorkCommentInTx(tx, context, found.work, id, 'RETENTION_EXPIRED');
+  return true;
+}
+
+/**
  * The source for `raw_files`, the one category M8 itself can sweep today, over the existing tombstone and
  * ledger path (LIFE-01). Other milestones add theirs at the final merge.
  */
@@ -383,7 +441,17 @@ export function createRawFilesRetentionSource(_store: unknown): RetentionSource 
         }
       }
       const result = await tx.execute(
-        sql`select a.id,to_char(a.created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as at from work.artifacts a where a.organization_id=${context.organizationId}::uuid and a.classification=${input.classification} and a.created_at<${input.before.toISOString()}::timestamptz and not exists(select 1 from platform.tombstones t where t.organization_id=a.organization_id and t.target_type='artifact' and t.target_id=a.id) ${after ? sql`and (a.created_at,a.id)>(${after.at}::timestamptz,${after.id}::uuid)` : sql``} order by a.created_at,a.id limit ${input.limit + 1}`,
+        sql`select r.id,to_char(r.created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as at from (
+          select a.id,a.created_at from work.artifacts a where a.organization_id=${context.organizationId}::uuid
+            and a.classification=${input.classification} and not exists(select 1 from platform.tombstones t
+              where t.organization_id=a.organization_id and t.target_type='artifact' and t.target_id=a.id)
+          union all
+          select c.id,c.created_at from work.work_comments c join work.work_units w
+            on w.organization_id=c.organization_id and w.id=c.work_unit_id
+            where c.organization_id=${context.organizationId}::uuid and w.classification=${input.classification}
+        ) r where r.created_at<${input.before.toISOString()}::timestamptz
+          ${after ? sql`and (r.created_at,r.id)>(${after.at}::timestamptz,${after.id}::uuid)` : sql``}
+          order by r.created_at,r.id limit ${input.limit + 1}`,
       );
       const rows = result.rows as { id: string; at: string }[];
       return {
@@ -406,6 +474,7 @@ export function createRawFilesRetentionSource(_store: unknown): RetentionSource 
     },
     async remove(tx, context, id) {
       if (context.actorType !== 'service') throw new AppError('NOT_FOUND');
+      if (await expireCommentInTx(tx, context, id)) return;
       if (await isHeldInTx(tx, context, { type: 'artifact', id }))
         throw new AppError('LEGAL_HOLD_ACTIVE');
       const [link] = await tx

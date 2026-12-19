@@ -7,13 +7,21 @@ import { describe, expect, it } from 'vitest';
 import { createModelProfileSchema, updateModelProfileSchema } from '@ensemus/contracts/ai';
 import {
   createInputFromForm,
+  keyAsStored,
   microsToUsd,
   modelCredentialRequestSchema,
   modelKeySchema,
+  PROVIDER_ADDRESS,
+  PROVIDER_LABEL,
   STATUS_LOOK,
   updateInputFromForm,
   usdPerMtokToMicros,
 } from '../../apps/web/src/app/o/[organizationId]/settings/models/model-form';
+import { whatIsMissing } from '../../apps/web/src/app/o/[organizationId]/settings/models/readiness';
+import type { ModelProfileView } from '@ensemus/contracts/ai';
+import { PROVIDER_KINDS, type ProviderKind } from '@ensemus/domain/ai';
+import { isRerankOnlyKind, modelKeyShapeHolds } from '@ensemus/domain/ai-providers';
+import { checkEndpoint } from '@ensemus/policy/endpoint';
 import { repoRoot } from '../helpers/stack';
 
 const form = (fields: Record<string, string | string[]>) => {
@@ -76,6 +84,115 @@ describe('the create form', () => {
       form({ ...filled, providerKind: 'openai_compatible', ...change }),
     );
     expect(createModelProfileSchema.safeParse(input).success).toBe(false);
+  });
+});
+
+describe('the providers a person can choose', () => {
+  it('are all the ones an assistant could use, and none that only ranks search results', () => {
+    expect(Object.keys(PROVIDER_LABEL).sort()).toEqual(
+      PROVIDER_KINDS.filter((kind) => !isRerankOnlyKind(kind)).sort(),
+    );
+  });
+
+  it.each(Object.entries(PROVIDER_ADDRESS))('know where %s is', (kind, address) => {
+    expect(checkEndpoint(kind as ProviderKind, address, { privateEndpoints: [] }).ok).toBe(true);
+    const input = createInputFromForm(form({ ...filled, endpointUrl: '', providerKind: kind }));
+    expect(input.endpoint_url).toBe(address);
+    expect(createModelProfileSchema.safeParse(input).success).toBe(true);
+  });
+
+  it('ask for an address where there is none to know', () => {
+    const input = createInputFromForm(
+      form({ ...filled, endpointUrl: '', providerKind: 'azure_openai' }),
+    );
+    expect(createModelProfileSchema.safeParse(input).success).toBe(false);
+  });
+
+  it('take an Amazon key as it was given', () => {
+    const given = `ABSK${'QmVkcm9ja0FQSUtleQ=='.repeat(3)}`;
+    expect(modelKeyShapeHolds('bedrock_hosted', keyAsStored('bedrock_hosted', ` ${given}\n`))).toBe(
+      true,
+    );
+    expect(keyAsStored('openai_hosted', given)).toBe(given);
+  });
+});
+
+describe('what is still missing before an assistant can use a model', () => {
+  const profile = (changes: Partial<ModelProfileView> = {}) =>
+    ({
+      id: randomUUID(),
+      version: 1,
+      provider_kind: 'openai_hosted',
+      model_id: 'a-model',
+      alias: 'A model',
+      endpoint_url: 'https://api.openai.com/v1',
+      has_credential: true,
+      billing_owner: 'customer',
+      region: 'eu',
+      capabilities: ['text'],
+      limits: { max_input_tokens: 4096, max_output_tokens: 512 },
+      allowed_classes: ['public', 'internal'],
+      allowed_purposes: ['reason'],
+      retention_basis: 'unreviewed',
+      contract_ref: null,
+      fallback_profile_ids: [],
+      status: 'active',
+      qualified_at: null,
+      ...changes,
+    }) as ModelProfileView;
+  const ready = { keysAllowed: true, hasRoute: true, hasPrice: true };
+
+  it('is nothing for a model that has everything', () => {
+    expect(whatIsMissing(profile(), ready)).toEqual([]);
+    expect(
+      whatIsMissing(
+        profile({
+          provider_kind: 'local_openai_compatible',
+          endpoint_url: 'http://models:8000/v1',
+          has_credential: false,
+          region: null,
+        }),
+        { ...ready, hasRoute: false },
+      ),
+    ).toEqual([]);
+  });
+
+  it('says who can turn on what nobody on this page can', () => {
+    const parts = whatIsMissing(profile({ has_credential: false }), {
+      keysAllowed: false,
+      hasRoute: false,
+      hasPrice: true,
+    });
+    expect(parts.map((part) => part.who)).toEqual(['installer', 'installer']);
+    for (const { text } of parts) expect(text).toContain('The person who set up Ensemus');
+  });
+
+  it.each([
+    ['a key', { has_credential: false }, {}, /no key/],
+    ['prices', {}, { hasPrice: false }, /no prices/],
+    ['internal information', { allowed_classes: ['public'] }, {}, /tick Internal/],
+    ['a region', { region: null }, {}, /no region/],
+    ['the purpose', { allowed_purposes: ['classify'] }, {}, /Working things out/],
+  ] as const)('names %s', (_name, change, site, words) => {
+    const parts = whatIsMissing(profile(change as Partial<ModelProfileView>), {
+      ...ready,
+      ...site,
+    });
+    expect(parts).toHaveLength(1);
+    expect(parts[0]).toMatchObject({ who: 'you', text: expect.stringMatching(words) });
+  });
+
+  it('never uses a setting name or a word only an engineer would know', () => {
+    const everything = whatIsMissing(
+      profile({
+        has_credential: false,
+        allowed_classes: ['public'],
+        allowed_purposes: ['classify'],
+      }),
+      { keysAllowed: false, hasRoute: false, hasPrice: false },
+    );
+    for (const { text } of everything)
+      expect(text).not.toMatch(/ENSEMUS_|operator|deployment|tenant|manifest|endpoint/i);
   });
 });
 

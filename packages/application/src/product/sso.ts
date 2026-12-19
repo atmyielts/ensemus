@@ -29,7 +29,7 @@ import {
 import { and, asc, eq, isNull, ne, sql } from 'drizzle-orm';
 import { AppError } from '../errors';
 import { emit } from '../events';
-import { auditAction, closeReviewsForLostAccess } from '../work';
+import { auditAction } from '../work';
 import { assertRecentMfa, withPrivilegeTx as withTenantTx, type SessionProof } from './privileged';
 
 async function manager(tx: Tx, context: TenantContext) {
@@ -834,7 +834,8 @@ async function changeScimUser(
             payload: { invitation_id: invitation.id },
           });
         }
-        await closeReviewsForLostAccess(tx, context, { approverMembershipId: member.id });
+        // Approvals waiting on them are closed by the platform worker (closeReviewsOfDepartedMembers). This
+        // runs in the web tier with no person behind it, and reads no work.
         await auditAction(
           tx,
           context,

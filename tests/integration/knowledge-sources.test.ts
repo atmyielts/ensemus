@@ -42,6 +42,7 @@ import {
   runNativeKnowledgePurge,
 } from '../helpers/knowledge-native';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('knowledge uploads and source authority', () => {
   let database: ReturnType<typeof openAppDatabase>;
@@ -74,7 +75,7 @@ describe('knowledge uploads and source authority', () => {
       { documentId },
     );
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     store = nativeKnowledgeStore(database.db, transport);
     agent = openAgentDatabase(urls.agent());
     auth = new pg.Client({ connectionString: urls.auth() });

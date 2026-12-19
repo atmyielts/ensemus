@@ -20,15 +20,24 @@ const ports = vi.hoisted(() => ({
   erase: vi.fn(),
   finish: vi.fn(),
   physical: vi.fn(),
+  purge: vi.fn(),
   begin: vi.fn(),
   appClose: vi.fn(),
   eraserClose: vi.fn(),
   order: [] as string[],
+  login: 'ensemus_worker',
 }));
 vi.mock('@ensemus/config', () => ({ readSecret: () => 'test-only-unused-url' }));
 vi.mock('@ensemus/database', async (original) => ({
   ...(await original<typeof import('@ensemus/database')>()),
-  openAppDatabase: () => ({ db: {}, close: ports.appClose }),
+  openAppDatabase: () => ({
+    // Answers the one question asked before anything else: which login this is (assertLoginRole).
+    db: {
+      run: (fn: (tx: unknown) => Promise<unknown>) =>
+        fn({ execute: async () => ({ rows: [{ role: ports.login }] }) }),
+    },
+    close: ports.appClose,
+  }),
   withTenantTx: async (_db: unknown, _context: unknown, fn: (tx: unknown) => Promise<unknown>) => {
     ports.order.push('transaction-start');
     const result = await fn({});
@@ -54,11 +63,7 @@ vi.mock('@ensemus/application/saas/offboarding', async (original) => ({
 }));
 vi.mock('@ensemus/application/saas/tenant-object-erasure', () => ({
   createTenantObjectErasure: () => ({
-    purge: async () => ({
-      files: { purged: 0, failed: 0 },
-      archives: { held: 0 },
-      unconfirmedDeletes: 0,
-    }),
+    purge: ports.purge,
     confirm: ports.physical,
   }),
 }));
@@ -75,6 +80,7 @@ let directory: string;
 beforeEach(() => {
   vi.resetAllMocks();
   ports.order.length = 0;
+  ports.login = 'ensemus_worker';
   directory = mkdtempSync(join(tmpdir(), 'ensemus-erase-seal-'));
   // A run resumed while already erasing, as before ADR-028 item 8b: the input closure is skipped.
   ports.inspect.mockResolvedValue({
@@ -94,6 +100,12 @@ beforeEach(() => {
   });
   ports.begin.mockResolvedValue({ more: false });
   ports.physical.mockResolvedValue({ confirmed: true, objectsRemaining: 0 });
+  ports.purge.mockResolvedValue({
+    files: { purged: 0, failed: 0 },
+    archives: { held: 0 },
+    skillBundlesRemoved: 0,
+    unconfirmedDeletes: 0,
+  });
   ports.seal.mockImplementation(async () => {
     ports.order.push('seal');
     return true;
@@ -142,6 +154,25 @@ async function run(
   };
 }
 describe('operator erasure material-witness composition', () => {
+  it('touches nothing under the web tier’s login (0844)', async () => {
+    ports.login = 'ensemus_app';
+    expect((await run()).code).not.toBe(0);
+    expect(ports.order).toEqual([]);
+    for (const step of [ports.inspect, ports.begin, ports.seal, ports.erase, ports.finish])
+      expect(step).not.toHaveBeenCalled();
+    expect(ports.appClose).toHaveBeenCalled();
+  });
+  it('continues paging when a batch only removed skill bundles', async () => {
+    ports.purge.mockResolvedValueOnce({
+      files: { purged: 0, failed: 0 },
+      archives: { held: 0 },
+      skillBundlesRemoved: 1,
+      unconfirmedDeletes: 0,
+    });
+    expect((await run()).code).toBe(0);
+    expect(ports.purge).toHaveBeenCalledTimes(2);
+    expect(ports.finish.mock.calls[0]?.[2]).toMatchObject({ blobsRemoved: 1 });
+  });
   it('commits the exact offboarding seal before row erasure', async () => {
     const result = await run();
     expect(result.code).toBe(0);

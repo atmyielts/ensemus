@@ -116,7 +116,7 @@ describe('lintAgentSpec', () => {
         'FORBIDDEN_TOOL',
         'UNKNOWN_TOOL',
         'TOOL_BOTH_ALLOWED_AND_DENIED',
-        'SKILLS_NOT_SUPPORTED',
+        'SKILLS_INVALID',
         'LIMIT_ABOVE_POLICY',
       ]);
     });
@@ -173,8 +173,18 @@ describe('lintAgentSpec', () => {
   });
 
   describe('skills', () => {
-    it('refuses them in M4', () => {
-      expect(codesOf(spec({ skills: ['a-skill'] }))).toEqual(['SKILLS_NOT_SUPPORTED']);
+    const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+
+    it('takes up to five skill version IDs, checked against the database when published', () => {
+      expect(lintAgentSpec(spec({ skills: [1, 2, 3, 4, 5].map(id) }), LIMITS)).toEqual({
+        ok: true,
+      });
+    });
+
+    it('refuses a name, a sixth, or the same one twice', () => {
+      expect(codesOf(spec({ skills: ['a-skill'] }))).toEqual(['SKILLS_INVALID']);
+      expect(codesOf(spec({ skills: [1, 2, 3, 4, 5, 6].map(id) }))).toEqual(['SKILLS_INVALID']);
+      expect(codesOf(spec({ skills: [id(1), id(1).toUpperCase()] }))).toEqual(['SKILLS_INVALID']);
     });
 
     it('accepts an empty list', () => {
@@ -183,6 +193,50 @@ describe('lintAgentSpec', () => {
 
     it('does not take a skills field it cannot read to mean there are none', () => {
       expect(codesOf(spec({ skills: 'a-skill' }))).toEqual(['NOT_LINTED']);
+    });
+  });
+
+  describe('a sandbox agent', () => {
+    const sandbox = (allow: unknown, execution: Execution = {}) => ({
+      ...spec({ allow, execution }),
+      sandbox: true,
+    });
+
+    it('may read and draft inside Ensemus', () => {
+      expect(
+        lintAgentSpec(
+          sandbox(['work.read', 'artifact.read_text', 'artifact.draft.create']),
+          LIMITS,
+        ),
+      ).toEqual({ ok: true });
+    });
+
+    it.each([
+      ['an external write that a person approves', 'email.send'],
+      [
+        'a draft in a connected mailbox, which is an action through a connection',
+        'gmail.create_draft',
+      ],
+      ['a suite write', 'sheets.write_range'],
+      ['delegation', 'agent.delegate'],
+      ['a tool of a connected server, even to read', `mcp.read.t_${'a'.repeat(32)}`],
+      ['a connected tool that changes something', `mcp.change.t_${'a'.repeat(32)}`],
+    ])('may not have %s', (_label, tool) => {
+      expect(codesOf(sandbox(['work.read', tool]))).toEqual(['SANDBOX_GRANT_TOO_WIDE']);
+    });
+
+    it('may not delegate even where policy would allow it', () => {
+      expect(codesOf(sandbox(['work.read'], { max_delegation_depth: 1 }))).toEqual([
+        'SANDBOX_GRANT_TOO_WIDE',
+      ]);
+    });
+
+    it('does not count an unknown tool as narrow', () => {
+      expect(codesOf(sandbox(['web.search']))).toEqual(['UNKNOWN_TOOL', 'SANDBOX_GRANT_TOO_WIDE']);
+    });
+
+    it('refuses a sandbox field it cannot read rather than taking it as "not a sandbox"', () => {
+      expect(codesOf({ ...spec(), sandbox: 'yes' })).toEqual(['NOT_LINTED']);
     });
   });
 

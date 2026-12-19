@@ -2,7 +2,8 @@
 // immutable version (ADR-028 FD-19, G10). It is here rather than in agent-runtime because the web tier
 // runs this, and it may not import agent-runtime.
 import { usdToMicros } from '@ensemus/domain/ai';
-import { FORBIDDEN_TOOL_PREFIXES, toolManifest } from '@ensemus/domain/ai-tools';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
+import { FORBIDDEN_TOOL_PREFIXES, isActionTool, toolManifest } from '@ensemus/domain/ai-tools';
 
 export type OrgAgentLimits = {
   maxDelegationDepth: number;
@@ -18,7 +19,8 @@ export type SpecLintCode =
   | 'FORBIDDEN_TOOL'
   | 'TOOL_BOTH_ALLOWED_AND_DENIED'
   | 'LIMIT_ABOVE_POLICY'
-  | 'SKILLS_NOT_SUPPORTED'
+  | 'SKILLS_INVALID'
+  | 'SANDBOX_GRANT_TOO_WIDE'
   | 'NOT_LINTED';
 
 export type SpecLintResult = { ok: true } | { ok: false; codes: readonly SpecLintCode[] };
@@ -86,10 +88,49 @@ function lintTools(tools: unknown, codes: Set<SpecLintCode>) {
   if (tools.allow.some((tool) => denied.has(tool))) codes.add('TOOL_BOTH_ALLOWED_AND_DENIED');
 }
 
+const SKILL_VERSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** The most skills a version may name (ADR-042). Whether each is usable is checked against the database. */
+export const MAX_SPEC_SKILLS = 5;
+
 function lintSkills(skills: unknown, codes: Set<SpecLintCode>) {
   if (skills === undefined) return;
-  if (!Array.isArray(skills)) codes.add('NOT_LINTED');
-  else if (skills.length > 0) codes.add('SKILLS_NOT_SUPPORTED');
+  if (!isStringList(skills)) {
+    codes.add('NOT_LINTED');
+    return;
+  }
+  if (
+    skills.length > MAX_SPEC_SKILLS ||
+    skills.some((id) => !SKILL_VERSION_ID.test(id)) ||
+    new Set(skills.map((id) => id.toLowerCase())).size !== skills.length
+  )
+    codes.add('SKILLS_INVALID');
+}
+
+/**
+ * A sandbox agent may publish on a scripted evaluation, which proves nothing about a model. So it may only
+ * read, or draft inside Ensemus: no tool that changes anything through a connection, nothing that needs a
+ * person to approve an effect outside, and no delegation, through which it could reach a wider agent.
+ * The gateway enforces a version's grants on every call, so narrowing them here narrows every run.
+ */
+function lintSandbox(spec: Record<string, unknown>, codes: Set<SpecLintCode>) {
+  if (spec.sandbox === undefined) return;
+  const tools = spec.tools;
+  const execution = spec.execution;
+  if (spec.sandbox !== true || !isRecord(tools) || !isStringList(tools.allow)) {
+    codes.add('NOT_LINTED');
+    return;
+  }
+  if (!isRecord(execution)) return; // lintLimits has already refused it.
+  const tooWide = tools.allow.some((tool) => {
+    const manifest = toolManifest(tool);
+    // An unknown tool is refused by lintTools already. Here it only must not count as narrow.
+    if (!manifest) return true;
+    const inside = manifest.class === 'read_only' || manifest.class === 'draft_only';
+    // Another company's server is outside, even to read from: what is asked of it leaves.
+    const elsewhere = parseConnectedToolId(tool) !== null;
+    return !inside || manifest.requiresApproval || isActionTool(manifest) || elsewhere;
+  });
+  if (tooWide || execution.max_delegation_depth !== 0) codes.add('SANDBOX_GRANT_TOO_WIDE');
 }
 
 /**
@@ -128,6 +169,7 @@ export function lintAgentSpec(spec: unknown, limits: OrgAgentLimits): SpecLintRe
   lintTools(spec.tools, codes);
   lintSkills(spec.skills, codes);
   lintLimits(spec.execution, limits, codes);
+  lintSandbox(spec, codes);
   if (codes.size === 0) return { ok: true };
   return { ok: false, codes: [...codes] };
 }

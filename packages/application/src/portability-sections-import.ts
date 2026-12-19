@@ -423,6 +423,7 @@ const WRITERS: {
           displayName: record.display_name,
           classification: record.classification,
           ownerMembershipId: custodian,
+          archivedAt: record.archived_at ? new Date(record.archived_at) : null,
           createdAt: new Date(record.created_at),
         })
         .onConflictDoNothing()
@@ -447,6 +448,7 @@ const WRITERS: {
           id: record.id,
           clientId,
           name: record.name,
+          archivedAt: record.archived_at ? new Date(record.archived_at) : null,
           createdAt: new Date(record.created_at),
         })
         .onConflictDoNothing()

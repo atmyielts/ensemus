@@ -7,7 +7,6 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { and, eq, sql } from 'drizzle-orm';
 import {
   connections,
-  openAppDatabase,
   paymentWebhookEvents,
   webhookDeliveries,
   withTenantTx,
@@ -34,6 +33,7 @@ import { nativePaymentFixture } from '../helpers/native-payment';
 import { seedTaxTreatment } from '../helpers/saas';
 import { urls } from '../helpers/stack';
 import { readyToErase } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const removedConstraints = [
   'payment_identity_connection',
@@ -55,7 +55,7 @@ const removedConstraints = [
 ];
 
 describe('historical payment witnesses and live private referent lifetime (0518)', () => {
-  const app = openAppDatabase(urls.app()),
+  const app = openTieredAppDatabase(),
     secrets = openSecretsDatabase(urls.secrets()),
     eraser = openEraserDatabase(urls.superuser()),
     auth = new pg.Client({ connectionString: urls.auth() }),
