@@ -13,13 +13,21 @@ import {
 } from '@/components/ui';
 import { ResourceRefresh } from '@/components/resource-refresh';
 import { SubmitButton } from '@/components/submit-button';
+import { ClientWords } from '@/components/client-words';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
 import { ProcessStepList } from '@/components/studio/process-step-list';
-import { runStatusNames, runCodeText, runCostText, liveRun } from '@/lib/process-run-present';
+import {
+  readyMadeText,
+  runStatusNames,
+  runCodeText,
+  runCostText,
+  liveRun,
+} from '@/lib/process-run-present';
+import { getText, titled } from '@/server/language';
 import { requireTenant, orNotFound } from '@/server/tenant';
 import { webProductPorts } from '@/server/product-ports';
 import { stopWorkflowRunAction } from '@/server/process-run-actions';
-export const metadata = { title: 'Workflow progress | Ensemus' };
+export const generateMetadata = titled('Workflow progress');
 export default async function ProcessRunPage({
   params,
   searchParams,
@@ -27,6 +35,7 @@ export default async function ProcessRunPage({
   params: Promise<{ organizationId: string; runId: string }>;
   searchParams: Promise<{ error?: string; stop?: string; proposal?: string }>;
 }) {
+  const t = await getText();
   const { organizationId, runId } = await params,
     { database, context } = await requireTenant(organizationId),
     base = `/o/${organizationId}`,
@@ -38,15 +47,18 @@ export default async function ProcessRunPage({
     if (!(error instanceof AppError && error.code === 'CAPABILITY_UNAVAILABLE')) throw error;
     return (
       <>
-        <BackLink href={`${base}/studio/runs`}>Workflow runs</BackLink>
-        <PageHead title="Workflow history unavailable" />
+        <BackLink href={`${base}/studio/runs`}>{t('Workflow runs')}</BackLink>
+        <PageHead title={t('Workflow history unavailable')} />
         <Empty
           action={
-            <ActionLink href={`${base}/studio/runs/${runId}`}>Refresh workflow status</ActionLink>
+            <ActionLink href={`${base}/studio/runs/${runId}`}>
+              {t('Refresh workflow status')}
+            </ActionLink>
           }
         >
-          We could not verify this workflow’s saved history. Ask an administrator to review it
-          before continuing.
+          {t(
+            'We could not verify this workflow’s saved history. Ask an administrator to review it before continuing.',
+          )}
         </Empty>
       </>
     );
@@ -61,69 +73,73 @@ export default async function ProcessRunPage({
           : 'active';
   return (
     <OneActionAtATime>
-      <BackLink href={`${base}/studio/runs`}>Workflow runs</BackLink>
+      <BackLink href={`${base}/studio/runs`}>{t('Workflow runs')}</BackLink>
       <PageHead
         title={run.title}
-        description={
-          <>
-            {run.processName} · Started {formatDateTime(run.createdAt)}
-          </>
-        }
+        description={t.parts('{name} · Started {date}', {
+          name: readyMadeText(run.processName, t),
+          date: formatDateTime(run.createdAt, t.language),
+        })}
         actions={
           <ActionLink href={`${base}/work/${run.rootWorkUnitId}`} variant="secondary">
-            Open workflow work
+            {t('Open workflow work')}
           </ActionLink>
         }
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       {query.proposal === 'saved' && (
         <p className="notice good" role="status">
-          The email was saved and is waiting for approval. Open the step’s outside action to follow
-          its approval and delivery.
+          {t(
+            'The email was saved and is waiting for approval. Open the step’s outside action to follow its approval and delivery.',
+          )}
         </p>
       )}
       {query.stop === 'requested' && (
         <p className="notice" role="status">
-          Your stop request is recorded. Refresh to see when the workflow has stopped; an action
-          already under way outside Ensemus may still need checking.
+          {t(
+            'Your stop request is recorded. Refresh to see when the workflow has stopped; an action already under way outside Ensemus may still need checking.',
+          )}
         </p>
       )}
       <div className="detail-layout">
-        <ProcessStepList organizationId={organizationId} run={run} />
+        <ClientWords t={t} areas={['workflow-email']}>
+          <ProcessStepList organizationId={organizationId} run={run} t={t} />
+        </ClientWords>
 
         <aside className="card" aria-labelledby="workflow-progress">
           <div className="spread">
-            <h2 id="workflow-progress">Progress</h2>
-            <span className={`badge ${tone}`}>{runStatusNames[run.status]}</span>
+            <h2 id="workflow-progress">{t('Progress')}</h2>
+            <span className={`badge ${tone}`}>{t(runStatusNames[run.status])}</span>
           </div>
-          {run.stopCode && <p className="notice gap-above">{runCodeText(run.stopCode)}</p>}
+          {run.stopCode && <p className="notice gap-above">{runCodeText(run.stopCode, t)}</p>}
           <dl className="details gap-above-small">
             <div>
-              <dt>Started</dt>
-              <dd>{formatDateTime(run.createdAt)}</dd>
+              <dt>{t('Started')}</dt>
+              <dd>{formatDateTime(run.createdAt, t.language)}</dd>
             </div>
             {run.finishedAt && (
               <div>
-                <dt>Finished</dt>
-                <dd>{formatDateTime(run.finishedAt)}</dd>
+                <dt>{t('Finished')}</dt>
+                <dd>{formatDateTime(run.finishedAt, t.language)}</dd>
               </div>
             )}
             <div>
-              <dt>Cost</dt>
-              <dd>{runCostText(run.cost)}</dd>
+              <dt>{t('Cost')}</dt>
+              <dd>{runCostText(run.cost, t)}</dd>
             </div>
           </dl>
           <ResourceRefresh active={liveRun(run.status)} />
           <p className="link-line divided">
-            <Link href={`${base}/studio/runs/${run.id}`}>Refresh workflow status</Link>
+            <Link href={`${base}/studio/runs/${run.id}`}>{t('Refresh workflow status')}</Link>
           </p>
           {run.canManage && liveRun(run.status) && run.stopCode !== 'STOP_REQUESTED' && (
             <section className="divided" aria-labelledby="stop-workflow">
-              <h3 id="stop-workflow">Stop further steps</h3>
+              <h3 id="stop-workflow">{t('Stop further steps')}</h3>
               <p className="muted">
                 <small>
-                  No new step will start. Something already under way outside Ensemus is not called
-                  back, and an unclear delivery is never marked as failed.
+                  {t(
+                    'No new step will start. Something already under way outside Ensemus is not called back, and an unclear delivery is never marked as failed.',
+                  )}
                 </small>
               </p>
               <form action={stopWorkflowRunAction} className="fields gap-above-small">
@@ -132,26 +148,28 @@ export default async function ProcessRunPage({
                 <input type="hidden" name="version" value={run.version} />
                 <input type="hidden" name="requestKey" value={randomUUID()} />
                 <Label className="check">
-                  <input type="checkbox" name="confirmed" value="yes" required />I want to stop
-                  further steps and review any action already in progress.
+                  <input type="checkbox" name="confirmed" value="yes" required />
+                  {t('I want to stop further steps and review any action already in progress.')}
                 </Label>
                 <div>
-                  <SubmitButton className="danger" working="Recording the stop request">
-                    Request stop
+                  <SubmitButton className="danger" working={t('Recording the stop request')}>
+                    {t('Request stop')}
                   </SubmitButton>
                 </div>
               </form>
             </section>
           )}
           <details className="divided">
-            <summary>Technical details</summary>
+            <summary>{t('Technical details')}</summary>
             <p className="gap-above-small">
-              Run identifier: <code>{run.id}</code>
+              {t.parts('Run identifier: {identifier}', { identifier: <code>{run.id}</code> })}
             </p>
             <p>
-              Workflow version identifier: <code>{run.specId}</code>
+              {t.parts('Workflow version identifier: {identifier}', {
+                identifier: <code>{run.specId}</code>,
+              })}
             </p>
-            <p>Record version: {run.version}</p>
+            <p>{t('Record version: {version}', { version: run.version })}</p>
           </details>
         </aside>
       </div>

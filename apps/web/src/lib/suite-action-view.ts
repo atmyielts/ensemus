@@ -11,7 +11,7 @@ import { looksLikeFormula, type SuiteToolArgs } from '@ensemus/contracts/suite-t
 import { toolManifest } from '@ensemus/domain/ai-tools';
 import type { SuiteToolId } from '@ensemus/domain/suite-tools';
 import { numberText, zonedText } from './moment-words';
-import { ENGLISH, phrases, type Text } from './text';
+import { ENGLISH, phrase, phrases, type Text } from './text';
 
 /** One address, and whether it belongs to no active member here. */
 export type ViewAddress = { address: string; outside: boolean };
@@ -87,6 +87,13 @@ const CELL_MAX = 500;
 const PROVIDERS: Readonly<Record<string, string>> = {
   google_workspace: 'Google Workspace',
   microsoft_365: 'Microsoft 365',
+};
+
+/** What each kind of file is called in the reader's language. In English it is shown as stored. */
+const FILE_KINDS: Readonly<Record<string, string>> = {
+  'text/plain': phrase('text/plain'),
+  'text/markdown': phrase('text/markdown'),
+  'text/csv': phrase('text/csv'),
 };
 
 const text = (label: string, value: string): ViewField => ({ kind: 'text', label, text: value });
@@ -396,7 +403,7 @@ function fileView(): Build<'onedrive.create_file'> {
       fields: [
         connectionField(facts, t),
         text(t('File name'), payload.name),
-        text(t('Kind'), payload.media_type),
+        text(t('Kind'), t(FILE_KINDS[payload.media_type] ?? payload.media_type)),
         text(
           t('Size'),
           t.count(bytes, '1 byte', '{number} bytes', { number: numberText(bytes, t.language) }),

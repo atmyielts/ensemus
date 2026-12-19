@@ -1,7 +1,7 @@
 import { ActionLink, Empty, PageHead } from '@/components/ui';
-import { getText } from '@/server/language';
+import { getText, titled } from '@/server/language';
 
-export const metadata = { title: 'Not found | Ensemus' };
+export const generateMetadata = titled('Not found');
 
 // Something inside an organization someone belongs to. The navigation stays, so there is a way on. The
 // wording is the same for "does not exist" and "you may not see this", so neither leaks the other. An

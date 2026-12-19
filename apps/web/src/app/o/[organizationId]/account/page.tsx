@@ -34,6 +34,15 @@ const standingText: Record<string, { title: string; detail: string }> = phrases(
       'Work is paused during the transition. The account options available to your role appear below.',
   },
 });
+/** Why the standing last changed, where Ensemus itself changed it. Any other reason is in the words of whoever did. */
+const REASONS: Record<string, string> = phrases({
+  COLLECTION_READ_ONLY: 'collection read only',
+  COLLECTION_SUSPEND: 'collection suspend',
+  COLLECTION_CLEARED: 'collection cleared',
+  PLAN_LIMIT_EXCEEDED: 'plan limit exceeded',
+  OFFBOARDING_REQUESTED: 'offboarding requested',
+  OFFBOARDING_CANCELLED: 'offboarding cancelled',
+});
 export default async function AccountPage({
   params,
   searchParams,
@@ -71,7 +80,10 @@ export default async function AccountPage({
           {status.reasonCode && (
             <p className="muted">
               {t.parts('Reason: {value}.', {
-                value: status.reasonCode.toLowerCase().replaceAll('_', ' '),
+                value: t(
+                  REASONS[status.reasonCode] ??
+                    status.reasonCode.toLowerCase().replaceAll('_', ' '),
+                ),
               })}
               {status.changedAt && (
                 <>
@@ -93,7 +105,7 @@ export default async function AccountPage({
           <h2 id="account-language">{t('Language')}</h2>
           {saved && (
             <p className="notice good" role="status">
-              {t('Saved for this browser.')}
+              {t('Language saved.')}
             </p>
           )}
           <form className="fields" action={setLanguageAction}>
@@ -110,7 +122,7 @@ export default async function AccountPage({
             </Label>
             <p className="muted">
               {t(
-                'Ózbekça and Русский cover the menus and the pages people use most; the rest stay in English. This browser remembers your choice.',
+                'Pages and the emails we send you follow this choice. What people write stays as they wrote it.',
               )}
             </p>
             <div>

@@ -8,9 +8,10 @@ import { canProduct } from '@ensemus/domain/product-policy';
 import Link from 'next/link';
 import { ActionLink, BackLink, Empty, PageHead, formatDateTime } from '@/components/ui';
 import { ResourceRefresh } from '@/components/resource-refresh';
-import { liveRun, runStatusNames, runCodeText } from '@/lib/process-run-present';
+import { liveRun, readyMadeText, runStatusNames, runCodeText } from '@/lib/process-run-present';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Workflow runs | Ensemus' };
+export const generateMetadata = titled('Workflow runs');
 const tone = (status: keyof typeof runStatusNames) =>
   status === 'failed'
     ? 'bad'
@@ -26,6 +27,7 @@ export default async function ProcessRunsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireTenant(organizationId),
     search = await searchParams,
@@ -37,13 +39,13 @@ export default async function ProcessRunsPage({
   if (!parsed.success)
     return (
       <>
-        <BackLink href={base}>Workflow runs</BackLink>
-        <PageHead title="Choose a valid workflow filter" />
+        <BackLink href={base}>{t('Workflow runs')}</BackLink>
+        <PageHead title={t('Choose a valid workflow filter')} />
         <Empty
-          title="This filter link does not work"
-          action={<ActionLink href={base}>Show all workflow runs</ActionLink>}
+          title={t('This filter link does not work')}
+          action={<ActionLink href={base}>{t('Show all workflow runs')}</ActionLink>}
         >
-          The status or page in the link is not one we recognise, so nothing was filtered.
+          {t('The status or page in the link is not one we recognise, so nothing was filtered.')}
         </Empty>
       </>
     );
@@ -60,62 +62,72 @@ export default async function ProcessRunsPage({
   return (
     <>
       <BackLink href={builder ? `/o/${organizationId}/studio` : `/o/${organizationId}/work`}>
-        {builder ? 'Automation Studio' : 'Work'}
+        {builder ? t('Automation Studio') : t('Work')}
       </BackLink>
       <PageHead
-        title="Workflow runs"
-        description="Each run is a published workflow doing real work. Follow its steps, the people deciding and anything sent outside Ensemus. You see the runs you have access to."
-        actions={builder ? <ActionLink href={`${base}/new`}>Start workflow</ActionLink> : undefined}
+        title={t('Workflow runs')}
+        description={t(
+          'Each run is a published workflow doing real work. Follow its steps, the people deciding and anything sent outside Ensemus. You see the runs you have access to.',
+        )}
+        actions={
+          builder ? <ActionLink href={`${base}/new`}>{t('Start workflow')}</ActionLink> : undefined
+        }
       />
       <form method="get" className="inline-form filter">
         <Label htmlFor="workflow-status">
-          Status
+          {t('Status')}
           <NativeSelect id="workflow-status" name="status" defaultValue={parsed.data.status ?? ''}>
-            <option value="">All runs</option>
+            <option value="">{t('All runs')}</option>
             {Object.entries(runStatusNames).map(([value, label]) => (
               <option key={value} value={value}>
-                {label}
+                {t(label)}
               </option>
             ))}
           </NativeSelect>
         </Label>
         <button type="submit" className="secondary">
-          Apply filter
+          {t('Apply filter')}
         </button>
       </form>
       {page === null ? (
         <Empty
-          title="Workflow history unavailable"
+          title={t('Workflow history unavailable')}
           action={
             <ActionLink href={base} variant="secondary">
-              Refresh workflow runs
+              {t('Refresh workflow runs')}
             </ActionLink>
           }
         >
-          We could not check the saved history of these runs. Ask an administrator to look into it
-          before you carry on.
+          {t(
+            'We could not check the saved history of these runs. Ask an administrator to look into it before you carry on.',
+          )}
         </Empty>
       ) : page.items.length ? (
         <Card asChild>
           <div className="card">
             <ResourceRefresh active={page.items.some((run) => liveRun(run.status))} />
-            <ul className="list" aria-label="Readable workflow runs">
+            <ul className="list" aria-label={t('Readable workflow runs')}>
               {page.items.map((run) => (
                 <li key={run.id}>
                   <span>
                     <Link href={`${base}/${run.id}`}>{run.title}</Link>
                     <br />
                     <small>
-                      {run.processName} · Started {formatDateTime(run.createdAt)}
+                      {t.parts('{name} · Started {date}', {
+                        name: readyMadeText(run.processName, t),
+                        date: formatDateTime(run.createdAt, t.language),
+                      })}
                     </small>
                     {run.stopCode && (
                       <>
                         <br />
-                        <small>{runCodeText(run.stopCode)}</small>
+                        <small>{runCodeText(run.stopCode, t)}</small>
                       </>
                     )}
                   </span>
-                  <span className={`badge ${tone(run.status)}`}>{runStatusNames[run.status]}</span>
+                  <span className={`badge ${tone(run.status)}`}>
+                    {t(runStatusNames[run.status])}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -125,7 +137,7 @@ export default async function ProcessRunsPage({
                   href={`${base}?${new URLSearchParams({ ...(query.status ? { status: query.status } : {}), after: page.next })}`}
                   variant="secondary"
                 >
-                  Next page
+                  {t('Next page')}
                 </ActionLink>
               </p>
             )}
@@ -133,28 +145,30 @@ export default async function ProcessRunsPage({
         </Card>
       ) : (
         <Empty
-          title={query.status ? 'No runs with this status' : 'No workflow runs yet'}
+          title={query.status ? t('No runs with this status') : t('No workflow runs yet')}
           action={
             query.status ? (
               <ActionLink href={base} variant="secondary">
-                Show all runs
+                {t('Show all runs')}
               </ActionLink>
             ) : builder ? (
               <ActionLink href={`${base}/new`} variant="secondary">
-                Start a workflow
+                {t('Start a workflow')}
               </ActionLink>
             ) : undefined
           }
         >
           {builder
-            ? 'Start a published workflow, or install a ready-made one, and its progress appears here.'
-            : 'When a workflow gives you a step to do, it appears here.'}
+            ? t(
+                'Start a published workflow, or install a ready-made one, and its progress appears here.',
+              )
+            : t('When a workflow gives you a step to do, it appears here.')}
         </Empty>
       )}
       {builder && (
         <p className="muted gap-above-large">
-          <Link href={`${base}/catalog`}>Ready-made workflows</Link> ·{' '}
-          <Link href={`/o/${organizationId}/studio/workflows`}>Build your own workflow</Link>
+          <Link href={`${base}/catalog`}>{t('Ready-made workflows')}</Link> ·{' '}
+          <Link href={`/o/${organizationId}/studio/workflows`}>{t('Build your own workflow')}</Link>
         </p>
       )}
     </>

@@ -5,23 +5,25 @@ import { listHaltableAgentVersions, listKillSwitches } from '@ensemus/applicatio
 import { can } from '@ensemus/domain/policy';
 import { ConfirmForm } from '@/components/confirm-form';
 import { Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
+import type { Text } from '@/lib/text';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { engageKillSwitchAction, releaseKillSwitchAction } from './actions';
 import { HALT_REASONS, reasonLabel, scopeLabel } from './safety-view';
 
-export const metadata = { title: 'Safety | Ensemus' };
+export const generateMetadata = titled('Safety');
 
-function ReasonField() {
+function ReasonField({ t }: { t: Text }) {
   return (
     <Label>
-      Why
+      {t('Why')}
       <NativeSelect name="reasonCode" required defaultValue="">
         <option value="" disabled>
-          Choose a reason
+          {t('Choose a reason')}
         </option>
         {HALT_REASONS.map(({ code, label }) => (
           <option key={code} value={code}>
-            {label}
+            {t(label)}
           </option>
         ))}
       </NativeSelect>
@@ -36,13 +38,16 @@ export default async function SafetyPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { error } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
   const head = (
     <PageHead
-      title="Safety"
-      description="An emergency stop for your AI agents (the assistants built in Automation Studio). People’s own work carries on, and only agents stop."
+      title={t('Safety')}
+      description={t(
+        'An emergency stop for your AI agents (the assistants built in Automation Studio). People’s own work carries on, and only agents stop.',
+      )}
     />
   );
 
@@ -50,9 +55,9 @@ export default async function SafetyPage({
     return (
       <>
         {head}
-        <ErrorNotice code={error} />
-        <Empty title="For owners and administrators">
-          Only owners and administrators can see and change emergency stops.
+        <ErrorNotice code={error} t={t} />
+        <Empty title={t('For owners and administrators')}>
+          {t('Only owners and administrators can see and change emergency stops.')}
         </Empty>
       </>
     );
@@ -63,7 +68,10 @@ export default async function SafetyPage({
     listHaltableAgentVersions(database, context),
   ]);
   const nameOf = new Map(
-    versions.map((version) => [version.id, `${version.name}, version ${version.versionNumber}`]),
+    versions.map((version) => [
+      version.id,
+      t('{name}, version {version}', { name: version.name, version: version.versionNumber }),
+    ]),
   );
   const org = <input type="hidden" name="organizationId" value={organizationId} />;
   const orgWideStop = switches.some((row) => row.scope === 'organization');
@@ -71,14 +79,14 @@ export default async function SafetyPage({
   return (
     <>
       {head}
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       <div className="stack">
         <Card asChild>
           <section className="card" aria-labelledby="stops-heading">
-            <h2 id="stops-heading">Stops in force</h2>
+            <h2 id="stops-heading">{t('Stops in force')}</h2>
             {switches.length === 0 ? (
-              <Empty title="Nothing is stopped">
-                Agents can run. If something goes wrong, use a stop below.
+              <Empty title={t('Nothing is stopped')}>
+                {t('Agents can run. If something goes wrong, use a stop below.')}
               </Empty>
             ) : (
               <ul className="list">
@@ -86,19 +94,25 @@ export default async function SafetyPage({
                   const covers = scopeLabel(
                     row,
                     row.targetRef ? nameOf.get(row.targetRef) : undefined,
+                    t,
                   );
                   return (
                     <li key={row.id} className="block">
                       <div className="spread">
                         <strong>{covers}</strong>
-                        <span className="badge bad">Stopped</span>
+                        <span className="badge bad">{t('Stopped')}</span>
                       </div>
                       <p className="muted">
-                        {reasonLabel(row.reasonCode)}. Since {formatDateTime(row.engagedAt)}.
+                        {t.parts('{reason}. Since {time}.', {
+                          reason: t(reasonLabel(row.reasonCode)),
+                          time: formatDateTime(row.engagedAt, t.language),
+                        })}
                       </p>
                       {row.operator ? (
                         <p className="muted gap-above-small">
-                          Set by whoever runs Ensemus for your company. Only they can lift it.
+                          {t(
+                            'Set by whoever runs Ensemus for your company. Only they can lift it.',
+                          )}
                         </p>
                       ) : (
                         <div className="gap-above-small">
@@ -110,10 +124,12 @@ export default async function SafetyPage({
                                 <input type="hidden" name="switch" value={row.id} />
                               </>
                             }
-                            summary="Lift this stop"
-                            summaryLabel={`Lift the stop on: ${covers}`}
-                            consequence="Let agents covered by this stop run again. Runs it already ended stay ended. Lifting it goes in the audit log."
-                            confirmLabel="Lift this stop"
+                            summary={t('Lift this stop')}
+                            summaryLabel={t('Lift the stop on: {covers}', { covers })}
+                            consequence={t(
+                              'Let agents covered by this stop run again. Runs it already ended stay ended. Lifting it goes in the audit log.',
+                            )}
+                            confirmLabel={t('Lift this stop')}
                           />
                         </div>
                       )}
@@ -127,14 +143,15 @@ export default async function SafetyPage({
 
         <Card asChild>
           <section className="card" aria-labelledby="stop-all-heading">
-            <h2 id="stop-all-heading">Stop every agent in your company</h2>
+            <h2 id="stop-all-heading">{t('Stop every agent in your company')}</h2>
             <p className="muted">
-              A model call in flight is cut off, and no queued run, model call or tool action can
-              start until this is lifted. Anything an agent already sent stays sent.
+              {t(
+                'A model call in flight is cut off, and no queued run, model call or tool action can start until this is lifted. Anything an agent already sent stays sent.',
+              )}
             </p>
             {orgWideStop && (
               <p className="notice warn flush gap-above-small">
-                A stop like this is already in force.
+                {t('A stop like this is already in force.')}
               </p>
             )}
             <div className="gap-above">
@@ -146,11 +163,13 @@ export default async function SafetyPage({
                     <input type="hidden" name="scope" value="organization" />
                   </>
                 }
-                summary="Stop every agent"
-                consequence="Stop every agent in this organization now. This goes in the audit log, and it stays until an owner or admin lifts it."
-                confirmLabel="Stop every agent"
+                summary={t('Stop every agent')}
+                consequence={t(
+                  'Stop every agent in this organization now. This goes in the audit log, and it stays until an owner or admin lifts it.',
+                )}
+                confirmLabel={t('Stop every agent')}
               >
-                <ReasonField />
+                <ReasonField t={t} />
               </ConfirmForm>
             </div>
           </section>
@@ -158,13 +177,13 @@ export default async function SafetyPage({
 
         <Card asChild>
           <section className="card" aria-labelledby="stop-one-heading">
-            <h2 id="stop-one-heading">Stop one agent version</h2>
+            <h2 id="stop-one-heading">{t('Stop one agent version')}</h2>
             <p className="muted">
-              Stop a single published version, and every other agent carries on.
+              {t('Stop a single published version, and every other agent carries on.')}
             </p>
             {versions.length === 0 ? (
-              <Empty title="No agents yet">
-                Once an agent is published in Automation Studio, you can stop it here.
+              <Empty title={t('No agents yet')}>
+                {t('Once an agent is published in Automation Studio, you can stop it here.')}
               </Empty>
             ) : (
               <ConfirmForm
@@ -175,15 +194,17 @@ export default async function SafetyPage({
                     <input type="hidden" name="scope" value="agent_version" />
                   </>
                 }
-                summary="Stop one agent version"
-                consequence="Stop this version now, in this organization. Other agents carry on. This goes in the audit log, and it stays until an owner or admin lifts it."
-                confirmLabel="Stop this version"
+                summary={t('Stop one agent version')}
+                consequence={t(
+                  'Stop this version now, in this organization. Other agents carry on. This goes in the audit log, and it stays until an owner or admin lifts it.',
+                )}
+                confirmLabel={t('Stop this version')}
               >
                 <Label>
-                  Agent version
+                  {t('Agent version')}
                   <NativeSelect name="target" required defaultValue="">
                     <option value="" disabled>
-                      Choose a version
+                      {t('Choose a version')}
                     </option>
                     {versions.map((version) => (
                       <option key={version.id} value={version.id}>
@@ -192,7 +213,7 @@ export default async function SafetyPage({
                     ))}
                   </NativeSelect>
                 </Label>
-                <ReasonField />
+                <ReasonField t={t} />
               </ConfirmForm>
             )}
           </section>

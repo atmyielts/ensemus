@@ -5,6 +5,8 @@ import type { ProcessGraph } from '@ensemus/domain/process-spec';
 import { microsFromUsdText, type AgentDraftAnswers } from '@ensemus/domain/agent-draft';
 export type StudioFormState = {
   code?: string;
+  /** The refusal in the person's language, when that is not English. */
+  message?: string;
   values?: Record<string, string[]>;
   revision?: number;
 };

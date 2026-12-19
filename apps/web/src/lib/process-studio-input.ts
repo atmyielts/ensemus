@@ -4,6 +4,8 @@ import { processGraphSchema } from '@ensemus/contracts/studio';
 import type { ProcessGraph, ProcessGraphNode } from '@ensemus/domain/process-spec';
 export type WorkflowFormState = {
   code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
   values?: Record<string, string[]>;
   revision?: number;
 };

@@ -247,7 +247,7 @@ describe('the website in three languages', () => {
   it('has Uzbek and Russian for every phrase a visitor reads', () => {
     const files = [
       ...websiteSources(),
-      ...['app/error.tsx'].map((path) => ({
+      ...['app/error.tsx', 'app/global-error.tsx'].map((path) => ({
         path,
         text: readFileSync(join(WEB_SRC, path), 'utf8'),
       })),

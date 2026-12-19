@@ -10,6 +10,7 @@ import {
 } from '@ensemus/application/shared-inboxes';
 import { errorCode } from '@ensemus/telemetry';
 import { redirect } from 'next/navigation';
+import { inWords } from './language';
 import { getRuntime } from './runtime';
 import { requireTenant } from './tenant';
 
@@ -23,7 +24,7 @@ const idOf = (form: FormData, name: string) => canonicalId(text(form, name));
 const optionalIdOf = (form: FormData, name: string) =>
   text(form, name) ? idOf(form, name) : undefined;
 
-export type InboxFormState = { code?: string; intakeToken?: string };
+export type InboxFormState = { code?: string; message?: string; intakeToken?: string };
 
 export async function createSharedInboxAction(
   organizationId: string,
@@ -45,7 +46,7 @@ export async function createSharedInboxAction(
     return { intakeToken };
   } catch (error) {
     getRuntime().log.info('inbox.create_refused', { errorCode: errorCode(error) });
-    return { code: codeOf(error) };
+    return inWords({ code: codeOf(error) });
   }
 }
 

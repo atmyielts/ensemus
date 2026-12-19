@@ -22,6 +22,7 @@ import type { AppDatabase, TenantContext } from '@ensemus/database';
 import { errorCode } from '@ensemus/telemetry';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { inWords } from './language';
 import { getRuntime } from './runtime';
 import { readRecipientKeyField } from './sovereign-dto';
 import { getSovereignRuntime } from './sovereign-runtime';
@@ -30,6 +31,8 @@ import { requestAccountExport } from '@ensemus/application/saas/exports';
 
 export type InstallDocumentState = {
   code?: string;
+  /** The sentence for that code, when the person reads another language than English. */
+  message?: string;
   installed?: {
     type: 'license' | 'maintenance' | 'advisory' | 'support_policy';
     created: boolean;
@@ -39,6 +42,7 @@ export type InstallDocumentState = {
 
 export type RequestExportState = {
   code?: string;
+  message?: string;
   /** Someone pasted the private half. It is said in words, and what they pasted is not kept or repeated. */
   privateKeyRefused?: boolean;
   requested?: boolean;
@@ -120,7 +124,7 @@ export async function installSignedDocumentAction(
       },
     };
   } catch (error) {
-    return { code: await codeOf(tenant, error) };
+    return inWords({ code: await codeOf(tenant, error) });
   }
 }
 
@@ -134,7 +138,9 @@ async function requestExport(
   const { context, database } = tenant;
   const field = readRecipientKeyField(text(form, 'recipientPublicKey'));
   if (!field.ok) {
-    return field.reason === 'private_key' ? { privateKeyRefused: true } : { code: 'INVALID_INPUT' };
+    return field.reason === 'private_key'
+      ? { privateKeyRefused: true }
+      : inWords({ code: 'INVALID_INPUT' });
   }
   try {
     await requestAccountExport(database, context, {
@@ -144,7 +150,7 @@ async function requestExport(
     revalidatePath(`/o/${org}/${account ? 'account/exports' : 'data'}`);
     return { requested: true };
   } catch (error) {
-    return { code: await codeOf(tenant, error) };
+    return inWords({ code: await codeOf(tenant, error) });
   }
 }
 

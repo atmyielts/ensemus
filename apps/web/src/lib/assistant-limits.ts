@@ -1,6 +1,8 @@
 // The words and the form of the limits a company sets for its assistants (ADR-074). Pure, so the page, the
 // action and the tests all read the same thing. What may be set is decided by the service.
 import { COMPANY_LIMIT_RANGES, type CompanyAgentLimits } from '@ensemus/policy/agent-spec-lint';
+import { numberText } from './moment-words';
+import { ENGLISH, phrases, type Text } from './text';
 
 type Numbered = Exclude<keyof CompanyAgentLimits, 'maxCostUsd' | 'maxDelegationDepth'>;
 
@@ -8,33 +10,33 @@ export const LIMIT_FIELDS: readonly {
   name: Numbered;
   label: string;
   hint: string;
-  unit: string;
-}[] = [
+  most: string;
+}[] = phrases([
   {
     name: 'maxModelTurns',
     label: 'Model replies in one run',
     hint: 'How many times it may ask the AI model.',
-    unit: 'model replies',
+    most: 'At most {count} model replies',
   },
   {
     name: 'maxToolCalls',
     label: 'Ability uses in one run',
     hint: 'How many times it may use an ability, such as reading a file. 0 means none.',
-    unit: 'ability uses',
+    most: 'At most {count} ability uses',
   },
   {
     name: 'maxTotalTokens',
     label: 'Tokens in one run',
     hint: 'A token is a piece of a word. This counts all the text it sends and receives.',
-    unit: 'tokens',
+    most: 'At most {count} tokens',
   },
   {
     name: 'timeoutSeconds',
     label: 'Working time in one run, in seconds',
     hint: 'Waiting for a person does not count.',
-    unit: 'seconds of working time',
+    most: 'At most {count} seconds of working time',
   },
-];
+]);
 
 /** The page says what the platform itself allows only where that number would mean something to a person. */
 export const platformMost = (name: Numbered): number | null =>
@@ -42,28 +44,37 @@ export const platformMost = (name: Numbered): number | null =>
 
 export const MOST_LEVELS = COMPANY_LIMIT_RANGES.maxDelegationDepth[1];
 
-export function handOnWords(levels: number): string {
-  if (levels === 0) return 'Not allowed';
-  return levels === 1 ? '1 level' : `${levels} levels`;
-}
+export const handOnText = (levels: number, t: Text) =>
+  levels === 0 ? t('Not allowed') : t.count(levels, '1 level', '{count} levels');
+
+export const handOnWords = (levels: number): string => handOnText(levels, ENGLISH);
 
 /** Every limit in one line each, the ones nobody set included. */
 export function limitLines(
   limits: CompanyAgentLimits,
+  t: Text = ENGLISH,
 ): readonly { label: string; value: string }[] {
   return [
-    { label: 'Handing work to another assistant', value: handOnWords(limits.maxDelegationDepth) },
-    ...LIMIT_FIELDS.map(({ name, label, unit }) => {
+    {
+      label: t('Handing work to another assistant'),
+      value: handOnText(limits.maxDelegationDepth, t),
+    },
+    ...LIMIT_FIELDS.map(({ name, label, most }) => {
       const value = limits[name];
       return {
-        label,
+        label: t(label),
         value:
-          value === null ? 'No company limit' : `At most ${value.toLocaleString('en-US')} ${unit}`,
+          value === null
+            ? t('No company limit')
+            : t(most, { count: numberText(value, t.language) }),
       };
     }),
     {
-      label: 'Spending in one run',
-      value: limits.maxCostUsd === null ? 'No company limit' : `At most USD ${limits.maxCostUsd}`,
+      label: t('Spending in one run'),
+      value:
+        limits.maxCostUsd === null
+          ? t('No company limit')
+          : t('At most USD {amount}', { amount: limits.maxCostUsd }),
     },
   ];
 }

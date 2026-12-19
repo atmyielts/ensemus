@@ -15,6 +15,8 @@ vi.mock('../../apps/web/src/server/tenant', () => ({
   requireTenant: async () => ({ context: { membershipId: MAKER, role: 'admin' }, database: {} }),
 }));
 
+vi.mock('../../apps/web/src/server/language', () => ({ inWords: async (state: unknown) => state }));
+
 const { createApiKeyAction } = await import('../../apps/web/src/server/developer-actions');
 
 const send = (fields: Record<string, string>) => {

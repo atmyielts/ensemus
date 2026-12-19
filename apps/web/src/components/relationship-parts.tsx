@@ -10,12 +10,14 @@ import { ENGLISH, type Text } from '@/lib/text';
 
 /** Someone's name, leading to their page. With no ID it is only the name, or whatever stands in for it. */
 export function PersonLink({
+  t = ENGLISH,
   base,
   membershipId,
   name,
-  fallback = 'Unknown',
+  fallback = t('Unknown'),
   className,
 }: {
+  t?: Text;
   /** The organization's path, `/o/{organizationId}`. */
   base: string;
   membershipId: string | null | undefined;

@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ActionLink, ClassificationBadge, Empty, PageHead, StatusBadge } from '@/components/ui';
 import { featureOffWords } from '@/lib/feature-off';
+import { phrase } from '@/lib/text';
 import { getSkillFeatureGate, skillFeatureOff } from '@/server/skill-runtime';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Skill catalog | Ensemus' };
+export const generateMetadata = titled('Skill catalog');
 
 export default async function SkillsPage({
   params,
@@ -17,6 +19,7 @@ export default async function SkillsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ cursor?: string }>;
 }) {
+  const t = await getText();
   const [{ organizationId }, { cursor }] = await Promise.all([params, searchParams]);
   const { database, context } = await requireTenant(organizationId);
   const base = `/o/${organizationId}`;
@@ -36,40 +39,40 @@ export default async function SkillsPage({
   return (
     <>
       <PageHead
-        title="Skill catalog"
+        title={t('Skill catalog')}
         actions={
           <>
             {marketplaceEnabled && (
               <ActionLink href={`${base}/marketplace`} variant="secondary">
-                Marketplace
+                {t('Marketplace')}
               </ActionLink>
             )}
             {manage && (
               <ActionLink href={`${base}/settings/skills/signers`} variant="secondary">
-                Publisher keys
+                {t('Publisher keys')}
               </ActionLink>
             )}
-            {canCreate && <ActionLink href={`${base}/skills/new`}>New package</ActionLink>}
+            {canCreate && <ActionLink href={`${base}/skills/new`}>{t('New package')}</ActionLink>}
           </>
         }
       />
       {creationOff && page.items.length > 0 && (
-        <p className="notice">{featureOffWords('Adding skill packages', creationOff)}</p>
+        <p className="notice">{featureOffWords(phrase('Adding skill packages'), creationOff, t)}</p>
       )}
       {page.items.length === 0 ? (
-        <Empty title={cursor ? 'No more packages' : 'No skill packages yet'}>
+        <Empty title={cursor ? t('No more packages') : t('No skill packages yet')}>
           {cursor ? (
-            <Link href={`${base}/skills`}>Back to the catalog</Link>
+            <Link href={`${base}/skills`}>{t('Back to the catalog')}</Link>
           ) : canCreate ? (
-            'Create a package to give a skill a name in this workspace.'
+            t('Create a package to give a skill a name in this workspace.')
           ) : creationOff ? (
-            featureOffWords('Adding skill packages', creationOff)
+            featureOffWords(phrase('Adding skill packages'), creationOff, t)
           ) : (
-            'Packages added by your workspace administrators will appear here.'
+            t('Packages added by your workspace administrators will appear here.')
           )}
         </Empty>
       ) : (
-        <section className="activity-list" aria-label="Skill packages">
+        <section className="activity-list" aria-label={t('Skill packages')}>
           <ul className="activity-rows" role="list">
             {page.items.map((pkg) => (
               <li key={pkg.id}>
@@ -79,8 +82,8 @@ export default async function SkillsPage({
                     <small className="font-mono">{pkg.name}</small>
                   </span>
                   <span className="activity-meta">
-                    <StatusBadge status={pkg.state} />
-                    <ClassificationBadge value={pkg.contentClassification} />
+                    <StatusBadge status={pkg.state} t={t} />
+                    <ClassificationBadge value={pkg.contentClassification} t={t} />
                   </span>
                   <ChevronRightIcon className="activity-chevron" aria-hidden="true" />
                 </Link>
@@ -95,7 +98,7 @@ export default async function SkillsPage({
             variant="secondary"
             href={`${base}/skills?cursor=${encodeURIComponent(page.nextCursor)}`}
           >
-            Next page
+            {t('Next page')}
           </ActionLink>
         </p>
       )}

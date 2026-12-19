@@ -92,7 +92,9 @@ export function plainEnglishIn(file: string, source: string): English[] {
       return;
     }
     if (ts.isStringLiteralLike(node)) {
-      if (drawn ? /\p{L}{2}/u.test(node.text) && !/^[a-z0-9_-]+$/.test(node.text) : reads(node.text))
+      if (
+        drawn ? /\p{L}{2}/u.test(node.text) && !/^[a-z0-9_-]+$/.test(node.text) : reads(node.text)
+      )
         add(node, node.text);
       return;
     }
@@ -110,6 +112,12 @@ export function plainEnglishIn(file: string, source: string): English[] {
       return;
     }
     if (ts.isBinaryExpression(node)) {
+      // Comparing with a word does not say it.
+      if (/^[!=]==?$/.test(node.operatorToken.getText(tree))) {
+        for (const each of [node.left, node.right])
+          if (!ts.isStringLiteralLike(each)) visit(each, false);
+        return;
+      }
       const passes = [
         ts.SyntaxKind.QuestionQuestionToken,
         ts.SyntaxKind.BarBarToken,

@@ -114,7 +114,7 @@ export default async function SecurityPage({
           <section className="card" aria-labelledby="your-details">
             <h2 id="your-details">{t('Your details')}</h2>
             <dl className="facts gap-above-small">
-              <dt>{t('Name')}</dt>
+              <dt>{t('Name', undefined, 'person')}</dt>
               <dd>
                 {actor.name}{' '}
                 <Link

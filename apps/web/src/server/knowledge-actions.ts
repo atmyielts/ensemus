@@ -32,8 +32,10 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import type { KnowledgeFormState } from '@/lib/knowledge-form-state';
 import { uploadMediaType } from '@/lib/knowledge-input';
+import { sharingReason } from '../lib/reason-words';
+import { phrases } from '../lib/text';
 import { assertConnectorsEnabled } from './api';
-import { inWords } from './language';
+import { getText, inWords } from './language';
 import { getStore, getRuntime } from './runtime';
 import { requireTenant } from './tenant';
 import { grantInput } from './knowledge-api';
@@ -393,6 +395,11 @@ export async function reviewKnowledgeMcpAction(_state: KnowledgeFormState, form:
     return `/o/${org}/settings/connections/${connectionId}/mcp-tools`;
   });
 }
+const KNOWLEDGE_USES: Record<string, string> = phrases({
+  embed: 'Search indexing',
+  rerank: 'Passage ranking',
+  answer: 'Answer',
+});
 export async function simulateKnowledgeEgressAction(_state: KnowledgeFormState, form: FormData) {
   return run(form, async (tenant) => {
     const b = parse(contracts.egressProposalSchema, {
@@ -418,6 +425,7 @@ export async function simulateKnowledgeEgressAction(_state: KnowledgeFormState, 
           purposes: b.purposes,
         },
       });
+    const t = await getText();
     return {
       coverage: ports.coverage,
       simulation: rows.map((row) => ({
@@ -426,6 +434,13 @@ export async function simulateKnowledgeEgressAction(_state: KnowledgeFormState, 
         purpose: row.purpose,
         wouldTransmit: row.wouldTransmit,
         reasonCode: row.reasonCode,
+        ...(t.language !== 'en' && {
+          name:
+            row.workloadKey === `knowledge-${row.purpose}`
+              ? t(KNOWLEDGE_USES[row.purpose] ?? row.purpose)
+              : t('Assistant {name}', { name: row.workloadKey }),
+          reason: t(sharingReason(row.reasonCode)),
+        }),
       })),
       values: Object.fromEntries(
         [...form].filter((entry): entry is [string, string] => typeof entry[1] === 'string'),

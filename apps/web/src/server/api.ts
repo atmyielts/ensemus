@@ -78,6 +78,7 @@ import { z } from 'zod';
 import { readBoundedBody } from '../lib/webhook-limiter';
 import { noteClientAddress } from './client-address';
 import { getRestoreGate, getRuntime } from './runtime';
+import { phrase } from '../lib/text';
 
 // The shared wrapper for /api/v1 (API-10). Every route gets the same order of checks: who is this,
 // did the browser send this from our own origin, is the input well formed, and are they in this
@@ -434,7 +435,7 @@ const BASIC_CONNECTOR_CATALOG: ReadonlyArray<{
     manifest: {
       type: EMAIL_CONNECTOR_TYPE,
       version: '1',
-      displayName: 'Email through your mail server',
+      displayName: phrase('Email through your mail server'),
       capabilities: {
         actions: [EMAIL_SEND_TOOL],
         reconcile: 'none',
@@ -462,7 +463,7 @@ const BASIC_CONNECTOR_CATALOG: ReadonlyArray<{
     manifest: {
       type: 'inbound_webhook',
       version: '1',
-      displayName: 'A signed callback from your own systems',
+      displayName: phrase('A signed callback from your own systems'),
       capabilities: {
         actions: [],
         reconcile: 'none',
@@ -500,7 +501,7 @@ const TOOL_SERVER_CATALOG = {
   manifest: {
     type: 'mcp_server',
     version: '1',
-    displayName: 'Tools from another system (MCP)',
+    displayName: phrase('Tools from another system (MCP)'),
     capabilities: {
       actions: [],
       reconcile: 'none',

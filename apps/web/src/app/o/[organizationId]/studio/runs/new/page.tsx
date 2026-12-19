@@ -8,10 +8,12 @@ import { getProcessSpec } from '@ensemus/application/process-specs';
 import Link from 'next/link';
 import { ActionLink, BackLink, Empty, PageHead, ClassificationBadge } from '@/components/ui';
 import { ProcessStartForm } from '@/components/studio/process-start-form';
+import { ClientWords } from '@/components/client-words';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
-import { stepKindNames } from '@/lib/process-run-present';
+import { readyMadeText, stepKindNames, stepOrderText } from '@/lib/process-run-present';
+import { getText, titled } from '@/server/language';
 import { requireStudio } from '@/server/studio-pages';
-export const metadata = { title: 'Start workflow | Ensemus' };
+export const generateMetadata = titled('Start workflow');
 export default async function StartProcessPage({
   params,
   searchParams,
@@ -19,6 +21,7 @@ export default async function StartProcessPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ spec?: string; installed?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireStudio(organizationId),
     query = await searchParams,
@@ -37,53 +40,58 @@ export default async function StartProcessPage({
   if (selected && !specs.some((spec) => spec.id === selected.id)) specs.unshift(selected);
   return (
     <OneActionAtATime>
-      <BackLink href={base}>Workflow runs</BackLink>
+      <BackLink href={base}>{t('Workflow runs')}</BackLink>
       <PageHead
-        title="Start an approved workflow"
-        description="Choose a published workflow, read its steps and give the work a name. Starting it creates real work for the people involved."
+        title={t('Start an approved workflow')}
+        description={t(
+          'Choose a published workflow, read its steps and give the work a name. Starting it creates real work for the people involved.',
+        )}
       />
       {query.installed === '1' && selected && (
         <p role="status" className="notice good">
-          The workflow is installed. Read its steps below and name the work to start it.
+          {t('The workflow is installed. Read its steps below and name the work to start it.')}
         </p>
       )}
       {query.spec && !selected && (
         <p className="notice">
-          That workflow is not available to you, so its details are hidden. Choose one of the
-          workflows you can start.
+          {t(
+            'That workflow is not available to you, so its details are hidden. Choose one of the workflows you can start.',
+          )}
         </p>
       )}
       {selected && selected.spec.steps.length === 0 ? (
         <Empty
-          title="This version has no steps to run"
+          title={t('This version has no steps to run')}
           action={
             <ActionLink href={`/o/${organizationId}/studio/workflows`} variant="secondary">
-              Go to workflow drafts
+              {t('Go to workflow drafts')}
             </ActionLink>
           }
         >
-          Add steps to its draft, rehearse it and publish a new version first.
+          {t('Add steps to its draft, rehearse it and publish a new version first.')}
         </Empty>
       ) : selected ? (
-        <ProcessStartForm
-          organizationId={organizationId}
-          specs={[
-            {
-              id: selected.id,
-              name: selected.name,
-              versionNumber: selected.versionNumber,
-              classification: selected.classification,
-            },
-          ]}
-          requestKey={randomUUID()}
-          selectedSpecId={selected.id}
-        />
+        <ClientWords t={t} areas={['start-workflow']}>
+          <ProcessStartForm
+            organizationId={organizationId}
+            specs={[
+              {
+                id: selected.id,
+                name: readyMadeText(selected.name, t),
+                versionNumber: selected.versionNumber,
+                classification: selected.classification,
+              },
+            ]}
+            requestKey={randomUUID()}
+            selectedSpecId={selected.id}
+          />
+        </ClientWords>
       ) : specs.length ? (
-        <form method="get" className="card fields" aria-label="Choose a definition to review">
+        <form method="get" className="card fields" aria-label={t('Choose a definition to review')}>
           <Label htmlFor="choose-start-definition">
-            <span id="choose-start-definition-label">Workflow</span>
+            <span id="choose-start-definition-label">{t('Workflow')}</span>
             <small id="choose-start-definition-help">
-              You will see its steps before anything starts.
+              {t('You will see its steps before anything starts.')}
             </small>
             <NativeSelect
               id="choose-start-definition"
@@ -93,24 +101,27 @@ export default async function StartProcessPage({
               aria-labelledby="choose-start-definition-label"
               aria-describedby="choose-start-definition-help"
             >
-              <option value="">Choose a workflow</option>
+              <option value="">{t('Choose a workflow')}</option>
               {specs.map((spec) => (
                 <option key={spec.id} value={spec.id}>
-                  {spec.name} · Version {spec.versionNumber}
+                  {t('{name} · Version {version}', {
+                    name: readyMadeText(spec.name, t),
+                    version: spec.versionNumber,
+                  })}
                 </option>
               ))}
             </NativeSelect>
           </Label>
           <div>
-            <button type="submit">Show its steps</button>
+            <button type="submit">{t('Show its steps')}</button>
           </div>
         </form>
       ) : (
         <Empty
-          title="No published workflows yet"
-          action={<ActionLink href={`${base}/catalog`}>See ready-made workflows</ActionLink>}
+          title={t('No published workflows yet')}
+          action={<ActionLink href={`${base}/catalog`}>{t('See ready-made workflows')}</ActionLink>}
         >
-          Install a ready-made workflow, or build, rehearse and publish one of your own.
+          {t('Install a ready-made workflow, or build, rehearse and publish one of your own.')}
         </Empty>
       )}
 
@@ -118,36 +129,42 @@ export default async function StartProcessPage({
         <Card asChild>
           <section className="card gap-above-large" aria-labelledby="selected-workflow">
             <div className="spread">
-              <h2 id="selected-workflow">Its steps: {selected.name}</h2>
-              <ClassificationBadge value={selected.classification} />
+              <h2 id="selected-workflow">
+                {t('Its steps: {name}', { name: readyMadeText(selected.name, t) })}
+              </h2>
+              <ClassificationBadge value={selected.classification} t={t} />
             </div>
             <p className="muted">
-              Version {selected.versionNumber}. Each step waits for the ones listed with it; steps
-              that do not wait for each other can happen at the same time.
+              {t(
+                'Version {version}. Each step waits for the ones listed with it; steps that do not wait for each other can happen at the same time.',
+                { version: selected.versionNumber },
+              )}
             </p>
             <ol className="list gap-above">
               {selected.spec.steps.map((step) => (
                 <li key={step.key}>
                   <span>
-                    <strong>{step.label}</strong>
+                    <strong>{readyMadeText(step.label, t)}</strong>
                     <br />
                     <small>
-                      {stepKindNames[step.kind]} ·{' '}
-                      {step.after.length
-                        ? `Waits for ${step.after.map((key) => selected.spec.steps.find((before) => before.key === key)?.label ?? 'a step that is no longer listed').join('; ')}`
-                        : 'First step'}
+                      {t(stepKindNames[step.kind])} ·{' '}
+                      {stepOrderText(step.after, selected.spec.steps, t)}
                     </small>
                   </span>
                 </li>
               ))}
             </ol>
             <details className="gap-above">
-              <summary>Technical details</summary>
+              <summary>{t('Technical details')}</summary>
               <p className="gap-above-small">
-                Definition fingerprint: <code>{selected.specSha256}</code>
+                {t.parts('Definition fingerprint: {fingerprint}', {
+                  fingerprint: <code>{selected.specSha256}</code>,
+                })}
               </p>
               <p>
-                Definition identifier: <code>{selected.id}</code>
+                {t.parts('Definition identifier: {identifier}', {
+                  identifier: <code>{selected.id}</code>,
+                })}
               </p>
             </details>
           </section>
@@ -156,11 +173,11 @@ export default async function StartProcessPage({
       <p className="muted gap-above-large">
         {selected && (
           <>
-            <Link href={`${base}/new`}>Choose another workflow</Link> ·{' '}
+            <Link href={`${base}/new`}>{t('Choose another workflow')}</Link> ·{' '}
           </>
         )}
-        <Link href={`${base}/catalog`}>Ready-made workflows</Link> ·{' '}
-        <Link href={`/o/${organizationId}/studio/workflows`}>Workflow drafts</Link>
+        <Link href={`${base}/catalog`}>{t('Ready-made workflows')}</Link> ·{' '}
+        <Link href={`/o/${organizationId}/studio/workflows`}>{t('Workflow drafts')}</Link>
       </p>
     </OneActionAtATime>
   );

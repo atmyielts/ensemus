@@ -7,6 +7,7 @@ import { listSsoConnections, listScimTokens } from '@ensemus/application/sso';
 import { getSecurityPolicy } from '@ensemus/application/security-policy';
 import { canProduct } from '@ensemus/domain/product-policy';
 import { BackLink, PageHead, formatDateTime } from '@/components/ui';
+import { ClientWords } from '@/components/client-words';
 import { SubmitButton } from '@/components/submit-button';
 import { TokenForm } from '@/components/security-sso/token-form';
 import {
@@ -18,9 +19,11 @@ import {
 } from '@/server/sso-actions';
 import { updateSecurityPolicyAction } from '@/server/security-actions';
 import { requireTenant, orNotFound } from '@/server/tenant';
+import { phrases } from '@/lib/text';
+import { getText, titled } from '@/server/language';
 import { getRuntime } from '@/server/runtime';
-export const metadata = { title: 'Company sign-in | Ensemus' };
-const errors: Record<string, string> = {
+export const generateMetadata = titled('Company sign-in');
+const errors: Record<string, string> = phrases({
   METADATA:
     'This metadata could not be used. Paste the complete SAML metadata file from your sign-in service, with a current signing certificate and a secure (https) sign-in address.',
   MFA_REQUIRED: 'Confirm your identity before changing company sign-in.',
@@ -29,7 +32,7 @@ const errors: Record<string, string> = {
   VERSION_CONFLICT: 'These settings changed. Refresh the page before saving again.',
   INVALID_INPUT: 'Check the company sign-in fields and try again.',
   UNAVAILABLE: 'Company sign-in could not be updated. Refresh the page before trying again.',
-};
+});
 export default async function SsoSettings({
   params,
   searchParams,
@@ -37,6 +40,7 @@ export default async function SsoSettings({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireTenant(organizationId),
     query = await searchParams;
@@ -56,25 +60,31 @@ export default async function SsoSettings({
   );
   const notice =
     query.notice === 'created'
-      ? 'Connection saved. Next, whoever set up Ensemus for your company checks the domain and sign-in service, and then you can turn it on.'
+      ? t(
+          'Connection saved. Next, whoever set up Ensemus for your company checks the domain and sign-in service, and then you can turn it on.',
+        )
       : query.notice === 'metadata'
-        ? 'Metadata saved, and the connection is turned off. Changed settings need checking again by whoever set up Ensemus for your company.'
+        ? t(
+            'Metadata saved, and the connection is turned off. Changed settings need checking again by whoever set up Ensemus for your company.',
+          )
         : query.notice === 'revoked'
-          ? 'Provisioning token revoked.'
+          ? t('Provisioning token revoked.')
           : query.notice === 'saved'
-            ? 'Company sign-in settings saved.'
+            ? t('Company sign-in settings saved.')
             : null;
   const origin = new URL(runtime.config.publicUrl).origin;
   return (
     <>
-      <BackLink href={`/o/${organizationId}/security`}>Back to security</BackLink>
+      <BackLink href={`/o/${organizationId}/security`}>{t('Back to security')}</BackLink>
       <PageHead
-        title="Company sign-in"
-        description="Let people sign in through your company’s own sign-in service (an identity provider, using SAML), and take away their access when they leave."
+        title={t('Company sign-in')}
+        description={t(
+          'Let people sign in through your company’s own sign-in service (an identity provider, using SAML), and take away their access when they leave.',
+        )}
       />
       {query.error && (
         <p className="notice error" role="alert">
-          {errors[query.error] ?? errors.UNAVAILABLE}
+          {t(errors[query.error] ?? errors.UNAVAILABLE ?? '')}
         </p>
       )}
       {notice && (
@@ -85,10 +95,11 @@ export default async function SsoSettings({
       <div className="stack">
         <Card asChild>
           <section className="card" aria-labelledby="sso-requirement">
-            <h2 id="sso-requirement">Who must use company sign-in</h2>
+            <h2 id="sso-requirement">{t('Who must use company sign-in')}</h2>
             <p>
-              Owners always keep a password or authenticator app as a way back in. If no sign-in
-              service is turned on, people can still sign in as before.
+              {t(
+                'Owners always keep a password or authenticator app as a way back in. If no sign-in service is turned on, people can still sign in as before.',
+              )}
             </p>
             {canProduct(context.role, 'security_policy.manage') ? (
               <form
@@ -103,20 +114,21 @@ export default async function SsoSettings({
                 />
                 <input type="hidden" name="mfaMaxAgeSeconds" value={policy.mfaMaxAgeSeconds} />
                 <Label>
-                  Company sign-in requirement
+                  {t('Company sign-in requirement')}
                   <NativeSelect name="ssoEnforcement" defaultValue={policy.ssoEnforcement}>
-                    <option value="optional">Optional</option>
-                    <option value="required">Required for members and administrators</option>
+                    <option value="optional">{t('Optional')}</option>
+                    <option value="required">{t('Required for members and administrators')}</option>
                   </NativeSelect>
                 </Label>
                 <div>
-                  <SubmitButton working="Saving">Save sign-in requirement</SubmitButton>
+                  <SubmitButton working={t('Saving')}>{t('Save sign-in requirement')}</SubmitButton>
                 </div>
               </form>
             ) : (
               <p className="muted gap-above-small">
-                A company owner can change this requirement. It is currently{' '}
-                {policy.ssoEnforcement === 'required' ? 'required' : 'optional'}.
+                {policy.ssoEnforcement === 'required'
+                  ? t('A company owner can change this requirement. It is currently required.')
+                  : t('A company owner can change this requirement. It is currently optional.')}
               </p>
             )}
           </section>
@@ -137,27 +149,27 @@ export default async function SsoSettings({
                   className={`badge ${connection.ready && connection.state === 'active' ? 'done' : 'attention'}`}
                 >
                   {!connection.ready
-                    ? 'Waiting for a domain check'
+                    ? t('Waiting for a domain check')
                     : connection.state === 'active'
-                      ? 'Active'
-                      : 'Ready to activate'}
+                      ? t('Active')
+                      : t('Ready to activate')}
                 </span>
               </div>
               {!connection.ready && (
                 <p>
-                  Whoever set up Ensemus for your company checks this domain and the current sign-in
-                  service. Until then, the connection can’t be turned on. Domains can’t be claimed
-                  or verified on this page.
+                  {t(
+                    'Whoever set up Ensemus for your company checks this domain and the current sign-in service. Until then, the connection can’t be turned on. Domains can’t be claimed or verified on this page.',
+                  )}
                 </p>
               )}
               <details>
-                <summary>Provider setup details</summary>
+                <summary>{t('Provider setup details')}</summary>
                 <p className="muted gap-above-small">
-                  What your sign-in service asks for when you add Ensemus to it.
+                  {t('What your sign-in service asks for when you add Ensemus to it.')}
                 </p>
                 <div className="field-group gap-above">
                   <Label>
-                    Service provider entity ID
+                    {t('Service provider entity ID')}
                     <Input
                       readOnly
                       value={
@@ -169,7 +181,7 @@ export default async function SsoSettings({
                     />
                   </Label>
                   <Label>
-                    Assertion consumer address
+                    {t('Assertion consumer address')}
                     <Input
                       readOnly
                       value={
@@ -178,18 +190,18 @@ export default async function SsoSettings({
                     />
                   </Label>
                   <Label>
-                    Connection reference
+                    {t('Connection reference')}
                     <Input readOnly value={connection.providerId} />
                   </Label>
                   {connection.configurationSha256 && (
                     <Label>
-                      Configuration fingerprint, for the domain check
+                      {t('Configuration fingerprint, for the domain check')}
                       <Input readOnly value={connection.configurationSha256} />
                     </Label>
                   )}
                   <p className="link-line">
                     <a href={`/api/auth/sso/saml2/sp/metadata?providerId=${connection.providerId}`}>
-                      Open service provider metadata
+                      {t('Open service provider metadata')}
                     </a>
                   </p>
                 </div>
@@ -200,7 +212,7 @@ export default async function SsoSettings({
               >
                 <input type="hidden" name="version" value={connection.version} />
                 <Label>
-                  Connection name
+                  {t('Connection name')}
                   <Input
                     name="displayName"
                     required
@@ -209,36 +221,38 @@ export default async function SsoSettings({
                   />
                 </Label>
                 <Label>
-                  Connection status
+                  {t('Connection status')}
                   <NativeSelect
                     name="state"
                     defaultValue={
                       connection.state === 'active' && connection.ready ? 'active' : 'disabled'
                     }
                   >
-                    <option value="disabled">Disabled</option>
+                    <option value="disabled">{t('Disabled')}</option>
                     <option value="active" disabled={!connection.ready}>
-                      Active
+                      {t('Active')}
                     </option>
                   </NativeSelect>
                 </Label>
                 <Label className="choice">
                   <input type="checkbox" name="autoJoin" defaultChecked={connection.autoJoin} />
-                  <strong>Let people in this verified domain join as members</strong>
+                  <strong>{t('Let people in this verified domain join as members')}</strong>
                   <small>
-                    New people join as members. The sign-in service can’t make anyone an
-                    administrator or owner, and people who were removed can’t rejoin by signing in.
+                    {t(
+                      'New people join as members. The sign-in service can’t make anyone an administrator or owner, and people who were removed can’t rejoin by signing in.',
+                    )}
                   </small>
                 </Label>
                 <div>
-                  <SubmitButton working="Saving">Save connection</SubmitButton>
+                  <SubmitButton working={t('Saving')}>{t('Save connection')}</SubmitButton>
                 </div>
               </form>
               <details>
-                <summary>Replace provider metadata</summary>
+                <summary>{t('Replace provider metadata')}</summary>
                 <p className="gap-above-small">
-                  This turns the connection off before changing its settings. Changed settings need
-                  checking again by whoever set up Ensemus for your company.
+                  {t(
+                    'This turns the connection off before changing its settings. Changed settings need checking again by whoever set up Ensemus for your company.',
+                  )}
                 </p>
                 <form
                   className="fields gap-above"
@@ -246,7 +260,7 @@ export default async function SsoSettings({
                 >
                   <input type="hidden" name="version" value={connection.version} />
                   <Label>
-                    New identity provider metadata (XML)
+                    {t('New identity provider metadata (XML)')}
                     <Textarea
                       name="metadata"
                       rows={7}
@@ -257,29 +271,32 @@ export default async function SsoSettings({
                     />
                   </Label>
                   <div>
-                    <SubmitButton className="secondary" working="Saving metadata">
-                      Disable and replace metadata
+                    <SubmitButton className="secondary" working={t('Saving metadata')}>
+                      {t('Disable and replace metadata')}
                     </SubmitButton>
                   </div>
                 </form>
               </details>
               <div className="divided stack">
-                <h3>Remove access through your sign-in service</h3>
+                <h3>{t('Remove access through your sign-in service')}</h3>
                 <p>
-                  Provisioning (SCIM) lets your sign-in service list people and turn their access
-                  off or back on. It can’t create people or change roles or groups.
+                  {t(
+                    'Provisioning (SCIM) lets your sign-in service list people and turn their access off or back on. It can’t create people or change roles or groups.',
+                  )}
                 </p>
                 <Label>
-                  Provisioning base address
+                  {t('Provisioning base address')}
                   <Input readOnly value={new URL('/api/scim/v2', origin).href} />
                 </Label>
                 {connection.ready && connection.state === 'active' ? (
-                  <TokenForm
-                    issueAction={issueScimTokenAction.bind(null, organizationId, connection.id)}
-                  />
+                  <ClientWords t={t} areas={['sso-token']}>
+                    <TokenForm
+                      issueAction={issueScimTokenAction.bind(null, organizationId, connection.id)}
+                    />
+                  </ClientWords>
                 ) : (
                   <p className="muted">
-                    Activate the reviewed connection before creating a provisioning token.
+                    {t('Activate the reviewed connection before creating a provisioning token.')}
                   </p>
                 )}
                 <ul className="list">
@@ -289,12 +306,17 @@ export default async function SsoSettings({
                       <li key={token.id}>
                         <div className="spread">
                           <div>
-                            Token created {formatDateTime(token.createdAt)} ·{' '}
-                            {token.state === 'active' ? 'Active' : 'Revoked'}
+                            {t.parts('Token created {date}', {
+                              date: formatDateTime(token.createdAt, t.language),
+                            })}{' '}
+                            · {token.state === 'active' ? t('Active') : t('Revoked')}
                             {token.lastUsedAt && (
                               <span className="muted">
                                 {' '}
-                                · Last used {formatDateTime(token.lastUsedAt)}
+                                ·{' '}
+                                {t.parts('Last used {date}', {
+                                  date: formatDateTime(token.lastUsedAt, t.language),
+                                })}
                               </span>
                             )}
                           </div>
@@ -302,8 +324,8 @@ export default async function SsoSettings({
                             <form
                               action={revokeScimTokenAction.bind(null, organizationId, token.id)}
                             >
-                              <SubmitButton className="danger" working="Revoking">
-                                Revoke token
+                              <SubmitButton className="danger" working={t('Revoking')}>
+                                {t('Revoke token')}
                               </SubmitButton>
                             </form>
                           )}
@@ -317,21 +339,27 @@ export default async function SsoSettings({
         ))}
         <Card asChild>
           <section className="card" aria-labelledby="sso-add">
-            <h2 id="sso-add">Add an identity provider</h2>
+            <h2 id="sso-add">{t('Add an identity provider')}</h2>
             <p>
-              Paste the SAML metadata file your sign-in service gives you. Ensemus doesn’t download
-              it or contact any server you name.
+              {t(
+                'Paste the SAML metadata file your sign-in service gives you. Ensemus doesn’t download it or contact any server you name.',
+              )}
             </p>
             <form
               className="fields gap-above"
               action={createSsoConnectionAction.bind(null, organizationId)}
             >
               <Label>
-                Connection name
-                <Input name="displayName" maxLength={120} required placeholder="Company sign-in" />
+                {t('Connection name')}
+                <Input
+                  name="displayName"
+                  maxLength={120}
+                  required
+                  placeholder={t('Company sign-in')}
+                />
               </Label>
               <Label>
-                Company email domain
+                {t('Company email domain')}
                 <Input
                   name="domain"
                   required
@@ -341,7 +369,7 @@ export default async function SsoSettings({
                 />
               </Label>
               <Label>
-                Identity provider metadata (XML)
+                {t('Identity provider metadata (XML)')}
                 <Textarea
                   name="metadata"
                   rows={7}
@@ -352,11 +380,14 @@ export default async function SsoSettings({
                 />
               </Label>
               <p className="muted">
-                Before it can be turned on, whoever set up Ensemus for your company checks that you
-                own the domain and that the sign-in service is current.
+                {t(
+                  'Before it can be turned on, whoever set up Ensemus for your company checks that you own the domain and that the sign-in service is current.',
+                )}
               </p>
               <div>
-                <SubmitButton working="Saving connection">Save connection for review</SubmitButton>
+                <SubmitButton working={t('Saving connection')}>
+                  {t('Save connection for review')}
+                </SubmitButton>
               </div>
             </form>
           </section>

@@ -12,6 +12,7 @@ import {
   unsharePortalWork,
 } from '@ensemus/application/client-portal';
 import { redirect } from 'next/navigation';
+import { inWords } from './language';
 import { commentThroughPortal } from './portal-door';
 import { requireTenant } from './tenant';
 
@@ -23,7 +24,7 @@ const text = (form: FormData, name: string) => {
 const idOf = (form: FormData, name: string) => canonicalId(text(form, name));
 const codeOf = (error: unknown) => (error instanceof AppError ? error.code : 'INVALID_INPUT');
 
-export type PortalLinkState = { code?: string; token?: string };
+export type PortalLinkState = { code?: string; message?: string; token?: string };
 
 export async function createPortalLinkAction(
   organizationId: string,
@@ -38,7 +39,7 @@ export async function createPortalLinkAction(
     });
     return { token };
   } catch (error) {
-    return { code: codeOf(error) };
+    return inWords({ code: codeOf(error) });
   }
 }
 

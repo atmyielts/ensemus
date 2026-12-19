@@ -3,21 +3,26 @@ import { listObjectTypes } from '@ensemus/application/custom-objects';
 import { canProduct } from '@ensemus/domain/product-policy';
 import { PageHead, Empty, BackLink } from '@/components/ui';
 import { ObjectTypeForm } from '@/components/objects/type-form';
+import { ClientWords } from '@/components/client-words';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Create custom type | Ensemus' };
+export const generateMetadata = titled('Create custom type');
 export default async function NewObjectType({
   params,
 }: {
   params: Promise<{ organizationId: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireTenant(organizationId);
   return (
-    <>
-      <BackLink href={`/o/${organizationId}/objects`}>Back to custom records</BackLink>
+    <ClientWords t={t} areas={['records']}>
+      <BackLink href={`/o/${organizationId}/objects`}>{t('Back to custom records')}</BackLink>
       <PageHead
-        title="Create record type"
-        description="Name the kind of record, such as Suppliers or Equipment, and choose the fields your team fills in. You can add more fields later."
+        title={t('Create record type')}
+        description={t(
+          'Name the kind of record, such as Suppliers or Equipment, and choose the fields your team fills in. You can add more fields later.',
+        )}
       />
       {canProduct(context.role, 'object_type.manage') ? (
         <ObjectTypeForm
@@ -26,10 +31,10 @@ export default async function NewObjectType({
           requestKey={randomUUID()}
         />
       ) : (
-        <Empty title="Creating record types is not part of your role">
-          Ask an administrator in your organization to set up the record type.
+        <Empty title={t('Creating record types is not part of your role')}>
+          {t('Ask an administrator in your organization to set up the record type.')}
         </Empty>
       )}
-    </>
+    </ClientWords>
   );
 }

@@ -1,5 +1,5 @@
 import { Card } from '@/components/ui/card';
-import { businessPayload } from '@/lib/business-action-payload';
+import { businessPayload, fieldWords } from '@/lib/business-action-payload';
 import { ENGLISH, type Text } from '@/lib/text';
 export { businessActionWords, businessPayload } from '@/lib/business-action-payload';
 export function BusinessActionPayload({
@@ -39,9 +39,7 @@ export function BusinessActionPayload({
             <dl className="details source-record-fields">
               {Object.entries(p.data.changes).map(([name, value]) => (
                 <div key={name}>
-                  <dt>
-                    {name.replaceAll('_', ' ').replace(/^./, (letter) => letter.toUpperCase())}
-                  </dt>
+                  <dt>{fieldWords(name, t)}</dt>
                   <dd>
                     {value === null
                       ? t('Clear this field')

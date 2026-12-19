@@ -1,7 +1,7 @@
 // Words shared by the client, project, person and team pages. Each sentence about who can see something
 // states what the database's own rule does (migrations 0209 and 0211), and nothing more.
 
-import { ENGLISH, phrases, type Text } from './text';
+import { ENGLISH, phrase, phrases, type Text } from './text';
 
 /** Who can see a client, in words that hold whoever is reading, not only its owner. */
 export const CLIENT_SEEN_BY: Readonly<Record<string, string>> = phrases({
@@ -20,7 +20,7 @@ export const CLIENT_VISIBILITY_CHOICES = phrases([
 
 export const visibilityLabel = (value: string) =>
   CLIENT_VISIBILITY_CHOICES.find((choice) => choice.value === value)?.label ??
-  'Everyone in this workspace';
+  phrase('Everyone in this workspace');
 
 export const peopleCount = (count: number, t: Text = ENGLISH) =>
   t.count(count, '1 person', '{count} people');

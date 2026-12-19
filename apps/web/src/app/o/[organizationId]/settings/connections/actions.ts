@@ -20,6 +20,7 @@ import { redirect } from 'next/navigation';
 import { stepUpPath } from '@/lib/step-up';
 import { assertManagesConnections } from '@/server/api';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
+import { inWords } from '@/server/language';
 import { OAUTH_BROWSER_COOKIE_OPTIONS } from '@/server/oauth';
 import {
   beginMyConnection,
@@ -79,7 +80,12 @@ export type MyConnectionDraft = {
   capabilities: string[];
 };
 
-export type MyConnectionFormState = { code?: string; values?: MyConnectionDraft };
+export type MyConnectionFormState = {
+  code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
+  values?: MyConnectionDraft;
+};
 
 /** Starts the member's own consent and sends the browser to the provider's own page. */
 export async function startMyConnectionAction(
@@ -99,7 +105,7 @@ export async function startMyConnectionAction(
       display_name: values.displayName,
       capabilities: values.capabilities,
     });
-    if (!body.success) return { code: 'INVALID_INPUT', values };
+    if (!body.success) return inWords({ code: 'INVALID_INPUT', values });
     const { started, browserBinding } = await beginMyConnection(
       tenant.database,
       tenant.context,
@@ -109,10 +115,10 @@ export async function startMyConnectionAction(
     (await cookies()).set(OAUTH_BROWSER_COOKIE, browserBinding, OAUTH_BROWSER_COOKIE_OPTIONS);
     target = started.authorize_url;
   } catch (error) {
-    return {
+    return inWords({
       code: await codeOf(tenant, error, minePage(tenant.context.organizationId)),
       values,
-    };
+    });
   }
   // The provider's own page, built on the server from fixed hosts. Nothing from the form chose it.
   redirect(target);

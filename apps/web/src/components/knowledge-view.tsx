@@ -16,12 +16,12 @@ export const KNOWLEDGE_CLASSES = phrases([
 export type DescribedChoice = { value: string; label: string; description: string };
 
 /** What each level means for a document. It matches who the document may be shared with. */
-const SOURCE_LEVEL_MEANING: Record<string, string> = {
+const SOURCE_LEVEL_MEANING: Record<string, string> = phrases({
   public: 'Nothing private in it. You can share it with everyone in the company.',
   internal: 'For people in the company. You can share it with everyone here.',
   confidential: 'Business-sensitive. You can share it with named people and teams.',
   restricted: 'The most private. You can share it only with people you name.',
-};
+});
 /** What each level means for a question someone asks. */
 const QUESTION_LEVEL_MEANING: Record<string, string> = phrases({
   public: 'Nothing private in the question.',
@@ -29,25 +29,24 @@ const QUESTION_LEVEL_MEANING: Record<string, string> = phrases({
   confidential: 'Business-sensitive details, such as prices, plans or contracts.',
   restricted: 'The most private details, such as personal information about someone.',
 });
-const LEVEL_ORDER = ['public', 'internal', 'confidential', 'restricted'];
-const levelChoices = (meaning: Record<string, string>, allowed?: readonly string[]) =>
-  LEVEL_ORDER.filter((value) => !allowed || allowed.includes(value)).map((value) => ({
-    value,
-    label: KNOWLEDGE_CLASSES.find((option) => option.value === value)?.label ?? value,
-    description: meaning[value] ?? '',
-  }));
-/** Levels for a document, from the most open to the most private. */
-export const sourceLevelChoices = (allowed?: readonly string[]) =>
-  levelChoices(SOURCE_LEVEL_MEANING, allowed);
-/** Levels for a question, from the most open to the most private. */
-export const questionLevelChoices = (t: Text = ENGLISH) =>
-  levelChoices(QUESTION_LEVEL_MEANING).map((choice) => ({
-    ...choice,
-    label: t(choice.label),
-    description: t(choice.description),
-  }));
 const levelLabel = (value: string) =>
   KNOWLEDGE_CLASSES.find((option) => option.value === value)?.label ?? value;
+const LEVEL_ORDER = ['public', 'internal', 'confidential', 'restricted'];
+const levelChoices = (
+  meaning: Record<string, string>,
+  t: Text,
+  allowed?: readonly string[],
+): DescribedChoice[] =>
+  LEVEL_ORDER.filter((value) => !allowed || allowed.includes(value)).map((value) => ({
+    value,
+    label: t(levelLabel(value)),
+    description: t(meaning[value] ?? ''),
+  }));
+/** Levels for a document, from the most open to the most private. */
+export const sourceLevelChoices = (allowed?: readonly string[], t: Text = ENGLISH) =>
+  levelChoices(SOURCE_LEVEL_MEANING, t, allowed);
+/** Levels for a question, from the most open to the most private. */
+export const questionLevelChoices = (t: Text = ENGLISH) => levelChoices(QUESTION_LEVEL_MEANING, t);
 type AnswerModel = { approvalId: string; models: readonly string[]; maxClassification: string };
 /** The approved AI models a question can go to, each with the most private question it may take. */
 export const answerModelChoices = (models: readonly AnswerModel[], t: Text = ENGLISH) =>

@@ -3,8 +3,9 @@ import { listObjectTypes } from '@ensemus/application/custom-objects';
 import { canProduct } from '@ensemus/domain/product-policy';
 import Link from 'next/link';
 import { PageHead, Empty, ClassificationBadge, ErrorNotice, ActionLink } from '@/components/ui';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Custom records | Ensemus' };
+export const generateMetadata = titled('Custom records');
 export default async function ObjectsPage({
   params,
   searchParams,
@@ -12,6 +13,7 @@ export default async function ObjectsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireTenant(organizationId),
     types = await listObjectTypes(database, context),
@@ -20,34 +22,40 @@ export default async function ObjectsPage({
   return (
     <div className="stack">
       <PageHead
-        title="Custom records"
-        description="A custom record is a list your company keeps in its own shape, such as suppliers or equipment, with the fields your team chooses."
+        title={t('Custom records')}
+        description={t(
+          'A custom record is a list your company keeps in its own shape, such as suppliers or equipment, with the fields your team chooses.',
+        )}
         actions={
           manager && types.length ? (
-            <ActionLink href={`${base}/new`}>Create record type</ActionLink>
+            <ActionLink href={`${base}/new`}>{t('Create record type')}</ActionLink>
           ) : undefined
         }
       />
-      <ErrorNotice code={(await searchParams).error} />
+      <ErrorNotice code={(await searchParams).error} t={t} />
       {types.length ? (
         <Card asChild>
           <section className="card" aria-labelledby="types-heading">
             <div className="section-heading">
-              <h2 id="types-heading">Record types</h2>
-              <p>Open a type to see its records or add one.</p>
+              <h2 id="types-heading">{t('Record types')}</h2>
+              <p>{t('Open a type to see its records or add one.')}</p>
             </div>
             <ul className="list">
-              {types.map((t) => (
-                <li key={t.id}>
+              {types.map((type) => (
+                <li key={type.id}>
                   <div>
-                    <Link href={`${base}/types/${t.id}`}>{t.displayName}</Link>
+                    <Link href={`${base}/types/${type.id}`}>{type.displayName}</Link>
                     <br />
                     <small>
-                      {t.fields.length} {t.fields.length === 1 ? 'field' : 'fields'} · field layout
-                      version {t.currentVersionNumber}
+                      {t.count(
+                        type.fields.length,
+                        '{count} field · field layout version {version}',
+                        '{count} fields · field layout version {version}',
+                        { version: type.currentVersionNumber },
+                      )}
                     </small>
                   </div>
-                  <ClassificationBadge value={t.classification} />
+                  <ClassificationBadge value={type.classification} t={t} />
                 </li>
               ))}
             </ul>
@@ -55,14 +63,20 @@ export default async function ObjectsPage({
         </Card>
       ) : (
         <Empty
-          title="No record types yet"
+          title={t('No record types yet')}
           action={
-            manager ? <ActionLink href={`${base}/new`}>Create record type</ActionLink> : undefined
+            manager ? (
+              <ActionLink href={`${base}/new`}>{t('Create record type')}</ActionLink>
+            ) : undefined
           }
         >
           {manager
-            ? 'Create a type, such as Suppliers or Equipment, and choose the fields your team fills in for each one.'
-            : 'An administrator can set up record types, such as Suppliers or Equipment, for your team to fill in.'}
+            ? t(
+                'Create a type, such as Suppliers or Equipment, and choose the fields your team fills in for each one.',
+              )
+            : t(
+                'An administrator can set up record types, such as Suppliers or Equipment, for your team to fill in.',
+              )}
         </Empty>
       )}
     </div>

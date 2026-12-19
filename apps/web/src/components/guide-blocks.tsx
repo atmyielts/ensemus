@@ -5,6 +5,7 @@ import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '.
 import Link from 'next/link';
 import type { GuideBlock, GuideInline } from '../generated/guides';
 import { type GuideHeading, headingsOf, hrefOf } from '../lib/guides';
+import { ENGLISH, type Text } from '../lib/text';
 
 function Inline({ parts }: { parts: readonly GuideInline[] }) {
   return parts.map((part, index) => {
@@ -25,7 +26,15 @@ function Inline({ parts }: { parts: readonly GuideInline[] }) {
   });
 }
 
-function Block({ block, heading }: { block: GuideBlock; heading: GuideHeading | undefined }) {
+function Block({
+  block,
+  heading,
+  t,
+}: {
+  block: GuideBlock;
+  heading: GuideHeading | undefined;
+  t: Text;
+}) {
   switch (block.b) {
     case 'h': {
       const Tag = heading?.level === 3 ? 'h3' : 'h2';
@@ -69,7 +78,7 @@ function Block({ block, heading }: { block: GuideBlock; heading: GuideHeading | 
     case 'table': {
       const columns = block.head.map((cell) => cell.map((part) => part.v).join('')).join(', ');
       return (
-        <Table scrollLabel={columns ? `Table: ${columns}` : 'Table'}>
+        <Table scrollLabel={columns ? t('Table: {columns}', { columns }) : t('Table')}>
           <TableHeader>
             <TableRow>
               {block.head.map((cell, index) => (
@@ -97,12 +106,12 @@ function Block({ block, heading }: { block: GuideBlock; heading: GuideHeading | 
 }
 
 /** Renders everything it is given, in order, so the banner on an untested page always comes first. */
-export function GuideBlocks({ blocks }: { blocks: readonly GuideBlock[] }) {
+export function GuideBlocks({ blocks, t = ENGLISH }: { blocks: readonly GuideBlock[]; t?: Text }) {
   const headings = headingsOf(blocks);
   return (
     <div className="guide">
       {blocks.map((block, index) => (
-        <Block key={index} block={block} heading={headings[index]} />
+        <Block key={index} block={block} heading={headings[index]} t={t} />
       ))}
     </div>
   );

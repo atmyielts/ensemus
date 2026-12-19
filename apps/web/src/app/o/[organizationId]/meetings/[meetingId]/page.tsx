@@ -28,10 +28,13 @@ import { ConnectedNotes } from './connected-notes';
 import { MeetingProcessing } from './processing';
 import { SubmitButton } from '@/components/submit-button';
 import { ConfirmForm } from '@/components/confirm-form';
+import { ClientWords } from '@/components/client-words';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
+import { CONSENT, DECISION } from '../labels';
 import { MeetingForm } from '../meeting-form';
 import { consentAction, reassignOrganizerAction, removeParticipantAction } from '../actions';
-export const metadata = { title: 'Meeting | Ensemus' };
+export const generateMetadata = titled('Meeting');
 export default async function MeetingPage({
   params,
   searchParams,
@@ -44,6 +47,7 @@ export default async function MeetingPage({
     processingError?: string;
   }>;
 }) {
+  const t = await getText();
   const { organizationId, meetingId } = await params,
     { actor, database, context } = await requireTenant(organizationId);
   let meeting;
@@ -107,41 +111,38 @@ export default async function MeetingPage({
     </>
   );
   return (
-    <>
-      <BackLink href={`/o/${organizationId}/meetings`}>Meetings</BackLink>
+    <ClientWords t={t} areas={['meeting', 'meeting-work', 'zoned-time']}>
+      <BackLink href={`/o/${organizationId}/meetings`}>{t('Meetings')}</BackLink>
       <PageHead
-        title={meeting.title ?? 'Private meeting'}
-        description={formatDateTime(meeting.occurredAt)}
+        title={meeting.title ?? t('Private meeting')}
+        description={formatDateTime(meeting.occurredAt, t.language)}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       <div className="row">
-        <ClassificationBadge value={meeting.classification} />
+        <ClassificationBadge value={meeting.classification} t={t} />
         <Badge variant="outline">
           {meeting.status === 'purged'
-            ? 'Removed after withdrawal'
-            : meeting.consent === 'complete'
-              ? 'Everyone agreed'
-              : meeting.consent === 'pending'
-                ? 'Awaiting consent'
-                : meeting.consent}
+            ? t('Removed after withdrawal')
+            : t(CONSENT[meeting.consent])}
         </Badge>
       </div>
       {canHandoff && organizerLeft && (
         <details className="group">
-          <summary>Hand off meeting</summary>
+          <summary>{t('Hand off meeting')}</summary>
           <form className="fields" action={reassignOrganizerAction}>
             <input type="hidden" name="organizationId" value={organizationId} />
             <input type="hidden" name="meetingId" value={meetingId} />
             <input type="hidden" name="version" value={meeting.version} />
             <p className="muted">
-              The organizer has left. Choose an active member who was already listed in the meeting.
-              The handoff keeps the existing participants and consent records.
+              {t(
+                'The organizer has left. Choose an active member who was already listed in the meeting. The handoff keeps the existing participants and consent records.',
+              )}
             </p>
             <Label>
-              New organizer
+              {t('New organizer')}
               <NativeSelect name="organizerMembershipId" defaultValue="" required>
                 <option value="" disabled>
-                  Choose a member
+                  {t('Choose a member')}
                 </option>
                 {directory
                   .filter((person) => person.status === 'active')
@@ -153,36 +154,39 @@ export default async function MeetingPage({
               </NativeSelect>
             </Label>
             <div>
-              <SubmitButton>Hand off meeting</SubmitButton>
+              <SubmitButton>{t('Hand off meeting')}</SubmitButton>
             </div>
           </form>
         </details>
       )}
       {!readable ? (
         <p className="notice">
-          You can see this meeting’s status. Its title, participants and notes are private to the
-          people in the room.
+          {t(
+            'You can see this meeting’s status. Its title, participants and notes are private to the people in the room.',
+          )}
         </p>
       ) : (
         <>
           {meeting.status === 'purged' && (
             <p className="notice">
-              Consent was withdrawn. Notes and derived content have been removed. A provider may
-              already have received an earlier copy; withdrawal cannot recall that.
+              {t(
+                'Consent was withdrawn. Notes and derived content have been removed. A provider may already have received an earlier copy; withdrawal cannot recall that.',
+              )}
             </p>
           )}
           <section className="group" aria-labelledby="participants-heading">
-            <h2 id="participants-heading">Participants and consent</h2>
+            <h2 id="participants-heading">{t('Participants and consent')}</h2>
             <p className="muted">
-              Notice reference: {settings.noticeRef ?? 'Not set'}. Your organization holds the
-              notice. Agreement covers storing notes and processing by any separately approved
-              providers, not general administrator access.
+              {t(
+                'Notice reference: {reference}. Your organization holds the notice. Agreement covers storing notes and processing by any separately approved providers, not general administrator access.',
+                { reference: settings.noticeRef ?? t('Not set') },
+              )}
             </p>
             {noticeChanged && (
               <p className="notice" role="status">
-                Your organization changed its notice after people agreed, so everyone who agreed
-                before is asked again. Nothing new is stored or processed until they do. If you
-                don’t agree to the new notice, withdraw, and what was stored is removed.
+                {t(
+                  'Your organization changed its notice after people agreed, so everyone who agreed before is asked again. Nothing new is stored or processed until they do. If you don’t agree to the new notice, withdraw, and what was stored is removed.',
+                )}
               </p>
             )}
             <ul className="list">
@@ -192,12 +196,16 @@ export default async function MeetingPage({
                     <strong>{p.displayName}</strong>
                     <Badge variant="outline">
                       {askedAgain(p)
-                        ? 'Agreed to an earlier notice'
-                        : (p.decision ?? 'Not answered')}
+                        ? t('Agreed to an earlier notice')
+                        : p.decision
+                          ? t(DECISION[p.decision])
+                          : t('Not answered')}
                     </Badge>
                   </div>
                   {p.basis === 'attested' && (
-                    <p className="muted">Attested by the organizer for an outside participant.</p>
+                    <p className="muted">
+                      {t('Attested by the organizer for an outside participant.')}
+                    </p>
                   )}
                   {open &&
                     (p.membershipId === context.membershipId ||
@@ -207,14 +215,14 @@ export default async function MeetingPage({
                           <form action={consentAction}>
                             {shared(p.id)}
                             <input type="hidden" name="decision" value="granted" />
-                            <SubmitButton working="Recording">
+                            <SubmitButton working={t('Recording')}>
                               {p.kind === 'external'
                                 ? askedAgain(p)
-                                  ? 'Attest agreement to the new notice'
-                                  : 'Attest agreement'
+                                  ? t('Attest agreement to the new notice')
+                                  : t('Attest agreement')
                                 : askedAgain(p)
-                                  ? 'I agree to the new notice'
-                                  : 'I agree'}
+                                  ? t('I agree to the new notice')
+                                  : t('I agree')}
                             </SubmitButton>
                           </form>
                         )}
@@ -222,8 +230,10 @@ export default async function MeetingPage({
                           <form action={consentAction}>
                             {shared(p.id)}
                             <input type="hidden" name="decision" value="declined" />
-                            <SubmitButton working="Recording">
-                              {p.kind === 'external' ? 'Attest refusal' : 'Decline'}
+                            <SubmitButton working={t('Recording')}>
+                              {p.kind === 'external'
+                                ? t('Attest refusal')
+                                : t('Decline', undefined, 'consent')}
                             </SubmitButton>
                           </form>
                         )}
@@ -235,11 +245,17 @@ export default async function MeetingPage({
                               <input type="hidden" name="decision" value="withdrawn" />
                             </>
                           }
-                          summary={p.kind === 'external' ? 'Attest withdrawal' : 'Withdraw consent'}
-                          summaryLabel={`Withdraw consent: ${p.displayName}`}
-                          consequence="This permanently removes every version of the meeting’s notes and derived content. People and providers may already have read it. Work someone separately created stays."
-                          confirmLabel="Withdraw and remove notes"
-                          confirmFullLabel={`Withdraw and remove notes: ${p.displayName}`}
+                          summary={
+                            p.kind === 'external' ? t('Attest withdrawal') : t('Withdraw consent')
+                          }
+                          summaryLabel={t('Withdraw consent: {name}', { name: p.displayName })}
+                          consequence={t(
+                            'This permanently removes every version of the meeting’s notes and derived content. People and providers may already have read it. Work someone separately created stays.',
+                          )}
+                          confirmLabel={t('Withdraw and remove notes')}
+                          confirmFullLabel={t('Withdraw and remove notes: {name}', {
+                            name: p.displayName,
+                          })}
                         />
                       </div>
                     )}
@@ -251,7 +267,9 @@ export default async function MeetingPage({
                       <form action={removeParticipantAction}>
                         {shared(p.id)}
                         <input type="hidden" name="version" value={meeting.version} />
-                        <SubmitButton working="Removing">Remove participant</SubmitButton>
+                        <SubmitButton working={t('Removing')}>
+                          {t('Remove participant')}
+                        </SubmitButton>
                       </form>
                     )}
                 </li>
@@ -259,7 +277,7 @@ export default async function MeetingPage({
             </ul>
             {organizer && open && !meeting.currentNotes && (
               <MeetingForm
-                summary="Add someone"
+                summary={t('Add someone', undefined, 'meeting')}
                 key={actor.userId + '-participant'}
                 kind="participant"
                 organizationId={organizationId}
@@ -270,17 +288,19 @@ export default async function MeetingPage({
             )}
           </section>
           <section className="group" aria-labelledby="notes-heading">
-            <h2 id="notes-heading">Notes</h2>
+            <h2 id="notes-heading">{t('Notes')}</h2>
             {meeting.currentNotes?.text ? (
               <>
                 <p className="muted">
-                  Version {meeting.currentNotes.version} ·{' '}
-                  {formatDateTime(meeting.currentNotes.createdAt)}
+                  {t.parts('Version {version} · {when}', {
+                    version: meeting.currentNotes.version,
+                    when: formatDateTime(meeting.currentNotes.createdAt, t.language),
+                  })}
                 </p>
                 <div className="whitespace-pre-wrap break-words">{meeting.currentNotes.text}</div>
               </>
             ) : (
-              <p className="muted">{open ? 'No notes stored.' : 'Notes removed.'}</p>
+              <p className="muted">{open ? t('No notes stored.') : t('Notes removed.')}</p>
             )}
             {organizer &&
               open &&
@@ -288,7 +308,7 @@ export default async function MeetingPage({
               (meeting.consent === 'complete' ? (
                 meeting.sourceKind === 'manual' && (
                   <MeetingForm
-                    summary={meeting.currentNotes ? 'Store a new version' : 'Add notes'}
+                    summary={meeting.currentNotes ? t('Store a new version') : t('Add notes')}
                     key={actor.userId + '-notes'}
                     kind="notes"
                     initialText={meeting.currentNotes?.text ?? ''}
@@ -300,12 +320,15 @@ export default async function MeetingPage({
               ) : (
                 <p className="muted">
                   {noticeChanged
-                    ? 'Everyone listed must agree to the new notice before more notes can be stored.'
-                    : 'Everyone listed must agree before notes can be stored.'}
+                    ? t(
+                        'Everyone listed must agree to the new notice before more notes can be stored.',
+                      )
+                    : t('Everyone listed must agree before notes can be stored.')}
                 </p>
               ))}
             {connectedImport && (
               <ConnectedNotes
+                t={t}
                 organizationId={organizationId}
                 meetingId={meetingId}
                 panel={connectedImport}
@@ -316,6 +339,7 @@ export default async function MeetingPage({
           </section>
           {open && meeting.currentNotes && (organizer || runs.length > 0) && (
             <MeetingProcessing
+              t={t}
               organizationId={organizationId}
               meetingId={meetingId}
               notes={meeting.currentNotes}
@@ -326,15 +350,20 @@ export default async function MeetingPage({
               unavailable={
                 organizer && options.length === 0
                   ? !settings.enabled
-                    ? 'Meetings are turned off for your company. An administrator can turn them on under Meeting settings.'
+                    ? t(
+                        'Meetings are turned off for your company. An administrator can turn them on under Meeting settings.',
+                      )
                     : meeting.classification === 'restricted'
-                      ? 'Restricted meeting notes cannot be sent to a model.'
-                      : 'A workspace administrator must approve a model for this meeting’s classification.'
+                      ? t('Restricted meeting notes cannot be sent to a model.')
+                      : t(
+                          'A workspace administrator must approve a model for this meeting’s classification.',
+                        )
                   : null
               }
             />
           )}
           <MeetingDerivedContent
+            t={t}
             organizationId={organizationId}
             meetingId={meetingId}
             currentMember={context.membershipId}
@@ -352,6 +381,6 @@ export default async function MeetingPage({
           />
         </>
       )}
-    </>
+    </ClientWords>
   );
 }

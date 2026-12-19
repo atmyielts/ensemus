@@ -6,10 +6,13 @@ import { hasRecentMfa } from '@ensemus/application/privileged';
 import { interactiveSessionOf } from '@ensemus/database';
 import { ActionLink, Empty, PageHead, formatDateTime } from '@/components/ui';
 import { Badge } from '@/components/ui/badge';
+import { ClientWords } from '@/components/client-words';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { stepUpPath } from '@/lib/step-up';
 import { MeetingForm } from './meeting-form';
-export const metadata = { title: 'Meetings | Ensemus' };
+import { CONSENT, LEVEL } from './labels';
+export const generateMetadata = titled('Meetings');
 export default async function MeetingsPage({
   params,
   searchParams,
@@ -17,6 +20,7 @@ export default async function MeetingsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ cursor?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { actor, database, context } = await requireTenant(organizationId),
     query = await searchParams;
@@ -30,21 +34,21 @@ export default async function MeetingsPage({
       ? await hasRecentMfa(database, context, 'meeting.manage', interactiveSessionOf(context))
       : false;
   return (
-    <>
+    <ClientWords t={t} areas={['meeting', 'zoned-time']}>
       <PageHead
-        title="Meetings"
-        description="Private notes for the people in the room."
+        title={t('Meetings')}
+        description={t('Private notes for the people in the room.')}
         actions={
           admin && (
             <ActionLink href={'/o/' + organizationId + '/meetings/providers'} variant="secondary">
-              Provider approvals
+              {t('Provider approvals')}
             </ActionLink>
           )
         }
       />
       {settings.enabled ? (
         <MeetingForm
-          summary="New meeting"
+          summary={t('New meeting')}
           disclosureClassName="group"
           key={actor.userId + '-create'}
           kind="create"
@@ -55,51 +59,46 @@ export default async function MeetingsPage({
         />
       ) : (
         <p className="notice">
-          New meetings are switched off.
+          {t('New meetings are switched off.')}{' '}
           {admin
-            ? ' Choose a notice reference in meeting settings to get started.'
-            : ' An administrator can turn them on.'}
+            ? t('Choose a notice reference in meeting settings to get started.')
+            : t('An administrator can turn them on.')}
         </p>
       )}
-      <section aria-label="Meetings list">
+      <section aria-label={t('Meetings list')}>
         {page.items.length ? (
           <ul className="list">
             {page.items.map((row) => (
               <li key={row.id}>
                 <div className="row spread">
                   <Link href={`/o/${organizationId}/meetings/${row.id}`}>
-                    {row.title ?? 'Private meeting'}
+                    {row.title ?? t('Private meeting')}
                   </Link>
                   <Badge variant="outline">
-                    {row.status === 'purged'
-                      ? 'Removed'
-                      : row.consent === 'complete'
-                        ? 'Everyone agreed'
-                        : row.consent === 'pending'
-                          ? 'Awaiting consent'
-                          : row.consent}
+                    {row.status === 'purged' ? t('Removed') : t(CONSENT[row.consent])}
                   </Badge>
                 </div>
                 <p className="muted">
-                  {formatDateTime(row.occurredAt)} · {row.classification}
+                  {formatDateTime(row.occurredAt, t.language)} · {t(LEVEL[row.classification])}
                 </p>
               </li>
             ))}
           </ul>
         ) : (
-          <Empty title="No meetings to show">
-            Meetings you organize or attend appear here. Administrators can also see other meetings’
-            status.
+          <Empty title={t('No meetings to show')}>
+            {t(
+              'Meetings you organize or attend appear here. Administrators can also see other meetings’ status.',
+            )}
           </Empty>
         )}
         {page.nextCursor && (
-          <Link href={`?cursor=${encodeURIComponent(page.nextCursor)}`}>More meetings</Link>
+          <Link href={`?cursor=${encodeURIComponent(page.nextCursor)}`}>{t('More meetings')}</Link>
         )}
       </section>
       {admin &&
         (ready ? (
           <MeetingForm
-            summary="Meeting settings"
+            summary={t('Meeting settings')}
             disclosureClassName="group"
             key={actor.userId + '-settings'}
             kind="settings"
@@ -110,15 +109,18 @@ export default async function MeetingsPage({
           />
         ) : (
           <details className="group">
-            <summary>Meeting settings</summary>
+            <summary>{t('Meeting settings')}</summary>
             <p>
-              <Link href={stepUpPath(organizationId, `/o/${organizationId}/meetings`)}>
-                Confirm your identity
-              </Link>{' '}
-              to change meeting settings.
+              {t.parts('{link} to change meeting settings.', {
+                link: (
+                  <Link href={stepUpPath(organizationId, `/o/${organizationId}/meetings`)}>
+                    {t('Confirm your identity', undefined, 'first')}
+                  </Link>
+                ),
+              })}
             </p>
           </details>
         ))}
-    </>
+    </ClientWords>
   );
 }

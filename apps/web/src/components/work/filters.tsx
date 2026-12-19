@@ -151,7 +151,7 @@ export function WorkFilters({
           <NativeSelect name="sort" defaultValue={address.sort}>
             {Object.entries(SORT_WORDS).map(([value, words]) => (
               <option key={value} value={value}>
-                {words}
+                {t(words)}
               </option>
             ))}
           </NativeSelect>

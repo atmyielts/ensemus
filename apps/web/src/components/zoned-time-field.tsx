@@ -3,6 +3,7 @@ import { useId, useState, useSyncExternalStore } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
+import { useText } from '@/components/words';
 import { momentsAt, zoneLabel, type MomentDraft } from '@/lib/local-moment';
 
 const subscribe = () => () => {};
@@ -29,6 +30,7 @@ export function ZonedTimeField({
   draft?: Partial<MomentDraft> | undefined;
   disabled?: boolean;
 }) {
+  const t = useText('zoned-time');
   const id = useId();
   const detected = useSyncExternalStore(subscribe, readersZone, unknownZone);
   const [local, setLocal] = useState(draft?.local ?? '');
@@ -54,16 +56,18 @@ export function ZonedTimeField({
       </Label>
       {found?.length === 0 && (
         <small className="field-error" id={`${id}-skipped`} role="alert">
-          The clocks go forward that day, so {clock} never happens in {zoneLabel(zone)}. Choose an
-          earlier or later time.
+          {t(
+            'The clocks go forward that day, so {clock} never happens in {zone}. Choose an earlier or later time.',
+            { clock, zone: zoneLabel(zone) },
+          )}
         </small>
       )}
       <Label htmlFor={`${id}-zone`}>
-        <span id={`${id}-zone-label`}>Time zone</span>
+        <span id={`${id}-zone-label`}>{t('Time zone')}</span>
         <small id={`${id}-zone-help`}>
           {detected && zone === detected
-            ? 'This is the one your device uses. Change it if the time above is somewhere else.'
-            : 'Choose the place whose clock shows the time above.'}
+            ? t('This is the one your device uses. Change it if the time above is somewhere else.')
+            : t('Choose the place whose clock shows the time above.')}
         </small>
         <NativeSelect
           // Once the browser knows the zone, the list starts again from it.
@@ -77,7 +81,7 @@ export function ZonedTimeField({
           onChange={(event) => setChosen(event.target.value)}
         >
           <option value="" disabled>
-            Choose a time zone
+            {t('Choose a time zone')}
           </option>
           {[...new Set(extra), ...zones].map((one) => (
             <option key={one} value={one}>
@@ -89,7 +93,9 @@ export function ZonedTimeField({
       {found?.length === 2 && (
         <fieldset className="choice-list">
           <legend>
-            The clocks go back that day, so {clock} happens twice. Which one do you mean?
+            {t('The clocks go back that day, so {clock} happens twice. Which one do you mean?', {
+              clock,
+            })}
           </legend>
           <Label className="choice">
             <input
@@ -99,8 +105,8 @@ export function ZonedTimeField({
               defaultChecked={draft?.repeat === 'first'}
               required
             />
-            <strong>The first {clock}</strong>
-            <small>Before the clocks go back.</small>
+            <strong>{t('The first {clock}', { clock })}</strong>
+            <small>{t('Before the clocks go back.')}</small>
           </Label>
           <Label className="choice">
             <input
@@ -110,8 +116,8 @@ export function ZonedTimeField({
               defaultChecked={draft?.repeat === 'second'}
               required
             />
-            <strong>The second {clock}</strong>
-            <small>An hour later, after the clocks go back.</small>
+            <strong>{t('The second {clock}', { clock })}</strong>
+            <small>{t('An hour later, after the clocks go back.')}</small>
           </Label>
         </fieldset>
       )}

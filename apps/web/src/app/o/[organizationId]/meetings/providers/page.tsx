@@ -15,17 +15,21 @@ import {
 } from '@/components/ui';
 import { Badge } from '@/components/ui/badge';
 import { stepUpPath } from '@/lib/step-up';
+import { ClientWords } from '@/components/client-words';
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
 import { requireTenant } from '@/server/tenant';
+import { LEVEL } from '../labels';
 import { ProviderForm } from './provider-form';
 import { revokeProvider } from './actions';
 
-export const metadata = { title: 'Meeting providers | Ensemus' };
+export const generateMetadata = titled('Meeting providers');
 
-const purposeLabels: Record<MeetingPurpose, string> = {
+const purposeLabels: Record<MeetingPurpose, string> = phrases({
   summarize: 'Summaries',
   extract_items: 'Suggestions',
   import_notes: 'Import notes',
-};
+});
 
 export default async function MeetingProvidersPage({
   params,
@@ -34,6 +38,7 @@ export default async function MeetingProvidersPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { database, context } = await requireTenant(organizationId);
   if (!canAdministerMeetings(context.role)) notFound();
@@ -52,16 +57,18 @@ export default async function MeetingProvidersPage({
   const base = '/o/' + organizationId;
   const now = new Date();
   return (
-    <>
-      <BackLink href={base + '/meetings'}>Meetings</BackLink>
+    <ClientWords t={t} areas={['meeting-provider', 'zoned-time']}>
+      <BackLink href={base + '/meetings'}>{t('Meetings')}</BackLink>
       <PageHead
-        title="Meeting providers"
-        description="Set which services may handle meeting notes and what each one is approved to do."
+        title={t('Meeting providers')}
+        description={t(
+          'Set which services may handle meeting notes and what each one is approved to do.',
+        )}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       {(query.notice === 'approved' || query.notice === 'revoked') && (
         <p className="notice good" role="status">
-          {query.notice === 'approved' ? 'Provider approved.' : 'Approval revoked.'}
+          {query.notice === 'approved' ? t('Provider approved.') : t('Approval revoked.')}
         </p>
       )}
       <div className="stack">
@@ -87,7 +94,9 @@ export default async function MeetingProvidersPage({
             )}
             {modelOptions.length === 0 && sourceOptions.length === 0 && (
               <p className="muted">
-                Connect a meeting notes source or activate a model profile to approve it here.
+                {t(
+                  'Connect a meeting notes source or activate a model profile to approve it here.',
+                )}
               </p>
             )}
           </>
@@ -96,26 +105,26 @@ export default async function MeetingProvidersPage({
             variant="secondary"
             href={stepUpPath(organizationId, base + '/meetings/providers')}
           >
-            Confirm your identity
+            {t('Confirm your identity')}
           </ActionLink>
         )}
         <section aria-labelledby="provider-approvals-heading">
-          <h2 id="provider-approvals-heading">Approvals</h2>
+          <h2 id="provider-approvals-heading">{t('Approvals', undefined, 'provider')}</h2>
           {approvals.length === 0 ? (
-            <Empty title="No providers approved">
-              Approved providers will appear here with their expiry dates.
+            <Empty title={t('No providers approved')}>
+              {t('Approved providers will appear here with their expiry dates.')}
             </Empty>
           ) : (
             <ul className="list">
               {approvals.map((row) => {
                 const name =
                   names.get(row.targetRef) ??
-                  (row.kind === 'model' ? 'Model profile' : 'Notes connection');
+                  (row.kind === 'model' ? t('Model profile') : t('Notes connection'));
                 const status = row.revokedAt
-                  ? 'Revoked'
+                  ? t('Revoked')
                   : row.expiresAt <= now
-                    ? 'Expired'
-                    : 'Approved';
+                    ? t('Expired')
+                    : t('Approved', undefined, 'provider');
                 return (
                   <li key={row.id}>
                     <div className="min-w-0">
@@ -124,22 +133,25 @@ export default async function MeetingProvidersPage({
                         <Badge variant="outline">{status}</Badge>
                       </p>
                       <small className="wrap-anywhere">
-                        {row.purposes.map((purpose) => purposeLabels[purpose]).join(' · ')}
+                        {row.purposes.map((purpose) => t(purposeLabels[purpose])).join(' · ')}
                         {' · '}
-                        {row.maxClassification}
-                        {' · '}Terms {row.termsRef}
+                        {t(LEVEL[row.maxClassification])}
+                        {' · '}
+                        {t('Terms {reference}', { reference: row.termsRef })}
                         <br />
-                        Expires {formatDateTime(row.expiresAt)}
+                        {t.parts('Expires {when}', {
+                          when: formatDateTime(row.expiresAt, t.language),
+                        })}
                       </small>
                     </div>
                     {canChange && !row.revokedAt && row.expiresAt > now && (
                       <ConfirmForm
                         action={revokeProvider.bind(null, organizationId, row.id)}
                         fields={null}
-                        summary="Revoke"
-                        summaryLabel={'Revoke ' + name}
-                        consequence="Future runs can no longer use this approval."
-                        confirmLabel="Revoke approval"
+                        summary={t('Revoke', undefined, 'provider')}
+                        summaryLabel={t('Revoke {name}', { name }, 'provider')}
+                        consequence={t('Future runs can no longer use this approval.')}
+                        confirmLabel={t('Revoke approval')}
                       />
                     )}
                   </li>
@@ -149,6 +161,6 @@ export default async function MeetingProvidersPage({
           )}
         </section>
       </div>
-    </>
+    </ClientWords>
   );
 }

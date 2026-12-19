@@ -7,21 +7,23 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import {
-  handOnWords,
+  handOnText,
   LIMIT_FIELDS,
   limitLines,
   MOST_LEVELS,
   platformMost,
 } from '@/lib/assistant-limits';
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
 import { requireTenant } from '@/server/tenant';
 import { setAssistantLimitsAction } from './actions';
 
-export const metadata = { title: 'Company limits for assistants | Ensemus' };
+export const generateMetadata = titled('Company limits for assistants');
 
-const NOTICES: Readonly<Record<string, string>> = {
+const NOTICES: Readonly<Record<string, string>> = phrases({
   saved: 'The new limits are in force.',
   same: 'These limits were already in force, so nothing changed.',
-};
+});
 
 export default async function AssistantLimitsPage({
   params,
@@ -30,17 +32,20 @@ export default async function AssistantLimitsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { error, notice } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
   const head = (
     <>
-      <BackLink href={`/o/${organizationId}/settings/agents`}>Assistant versions</BackLink>
+      <BackLink href={`/o/${organizationId}/settings/agents`}>{t('Assistant versions')}</BackLink>
       <PageHead
-        title="Company limits for assistants"
-        description="The most any assistant published in your company may be given. Each assistant still has limits of its own inside these, and your monthly budget applies as well."
+        title={t('Company limits for assistants')}
+        description={t(
+          'The most any assistant published in your company may be given. Each assistant still has limits of its own inside these, and your monthly budget applies as well.',
+        )}
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
     </>
   );
 
@@ -48,8 +53,10 @@ export default async function AssistantLimitsPage({
     return (
       <>
         {head}
-        <Empty title="Only owners can see this">
-          An owner sets the limits for every assistant here. Ask one of them if you need a change.
+        <Empty title={t('Only owners can see this')}>
+          {t(
+            'An owner sets the limits for every assistant here. Ask one of them if you need a change.',
+          )}
         </Empty>
       </>
     );
@@ -63,22 +70,22 @@ export default async function AssistantLimitsPage({
       {head}
       {said && (
         <p className="notice good" role="status">
-          {said}
+          {t(said)}
         </p>
       )}
       <div className="stack">
         <Card asChild>
           <section className="card" aria-labelledby="limits-now-heading">
-            <h2 id="limits-now-heading">Limits in force</h2>
+            <h2 id="limits-now-heading">{t('Limits in force')}</h2>
             {limits ? (
               <>
                 <p className="muted">
                   {view.version === null
-                    ? 'Nobody has set any yet, so only the limits of Ensemus itself apply.'
-                    : `Version ${view.version}.`}
+                    ? t('Nobody has set any yet, so only the limits of Ensemus itself apply.')
+                    : t('Version {number}.', { number: view.version })}
                 </p>
                 <dl className="details gap-above">
-                  {limitLines(limits).map((line) => (
+                  {limitLines(limits, t).map((line) => (
                     <div key={line.label}>
                       <dt>{line.label}</dt>
                       <dd>{line.value}</dd>
@@ -88,8 +95,9 @@ export default async function AssistantLimitsPage({
               </>
             ) : (
               <p className="notice warn flush">
-                The limits in force cannot be read, so no assistant can be published. Set them again
-                below.
+                {t(
+                  'The limits in force cannot be read, so no assistant can be published. Set them again below.',
+                )}
               </p>
             )}
           </section>
@@ -97,50 +105,52 @@ export default async function AssistantLimitsPage({
 
         <Card asChild>
           <section className="card" aria-labelledby="limits-set-heading">
-            <h2 id="limits-set-heading">Set new limits</h2>
+            <h2 id="limits-set-heading">{t('Set new limits')}</h2>
             <ul>
-              <li>They apply to every assistant published from now on.</li>
+              <li>{t('They apply to every assistant published from now on.')}</li>
               <li>
-                An assistant already published, and a run already going, keeps the limits it has.
-                Raising a limit here never gives either of them more.
+                {t(
+                  'An assistant already published, and a run already going, keeps the limits it has. Raising a limit here never gives either of them more.',
+                )}
               </li>
               <li>
-                Lowering how far work may be handed on applies at once. For any other limit, publish
-                the assistant again to bring it under the new one.
+                {t(
+                  'Lowering how far work may be handed on applies at once. For any other limit, publish the assistant again to bring it under the new one.',
+                )}
               </li>
               <li>
-                An assistant waiting to be published needs its checks on the real model run again.
+                {t(
+                  'An assistant waiting to be published needs its checks on the real model run again.',
+                )}
               </li>
-              <li>An older version of an assistant can no longer be put back in use.</li>
+              <li>{t('An older version of an assistant can no longer be put back in use.')}</li>
             </ul>
             <form action={setAssistantLimitsAction} className="fields gap-above">
               <input type="hidden" name="organizationId" value={organizationId} />
               <input type="hidden" name="version" value={view.latestVersion} />
               <Label>
-                Handing work to another assistant
+                {t('Handing work to another assistant')}
                 <NativeSelect
                   name="maxDelegationDepth"
                   defaultValue={limits?.maxDelegationDepth ?? 0}
                 >
                   {Array.from({ length: MOST_LEVELS + 1 }, (_, levels) => (
                     <option key={levels} value={levels}>
-                      {handOnWords(levels)}
+                      {handOnText(levels, t)}
                     </option>
                   ))}
                 </NativeSelect>
                 <small className="muted">
-                  With 1 level, an assistant may ask another one, which may not ask a third.
-                  Choosing a level lets such an assistant be published. It does not turn handing on
-                  itself on: that is off in every installation of Ensemus until whoever runs it has
-                  had it reviewed, and until then the run stops instead. It has not been tested with
-                  a real AI model.
+                  {t(
+                    'With 1 level, an assistant may ask another one, which may not ask a third. Choosing a level lets such an assistant be published. It does not turn handing on itself on: that is off in every installation of Ensemus until whoever runs it has had it reviewed, and until then the run stops instead. It has not been tested with a real AI model.',
+                  )}
                 </small>
               </Label>
               {LIMIT_FIELDS.map(({ name, label, hint }) => {
                 const most = platformMost(name);
                 return (
                   <Label key={name}>
-                    {label}
+                    {t(label)}
                     <Input
                       name={name}
                       inputMode="numeric"
@@ -149,14 +159,15 @@ export default async function AssistantLimitsPage({
                       defaultValue={limits?.[name] ?? ''}
                     />
                     <small className="muted">
-                      {hint} Leave it empty for no company limit.
-                      {most !== null && ` Ensemus never allows more than ${most}.`}
+                      {t(hint)} {t('Leave it empty for no company limit.')}
+                      {most !== null &&
+                        ` ${t('Ensemus never allows more than {count}.', { count: most })}`}
                     </small>
                   </Label>
                 );
               })}
               <Label>
-                Spending in one run, in US dollars
+                {t('Spending in one run, in US dollars')}
                 <Input
                   name="maxCostUsd"
                   inputMode="decimal"
@@ -165,11 +176,11 @@ export default async function AssistantLimitsPage({
                   defaultValue={limits?.maxCostUsd ?? ''}
                 />
                 <small className="muted">
-                  A ceiling and not a charge. Leave it empty for no company limit.
+                  {t('A ceiling and not a charge. Leave it empty for no company limit.')}
                 </small>
               </Label>
               <div>
-                <SubmitButton working="Saving">Set these limits</SubmitButton>
+                <SubmitButton working={t('Saving')}>{t('Set these limits')}</SubmitButton>
               </div>
             </form>
           </section>
@@ -177,35 +188,43 @@ export default async function AssistantLimitsPage({
 
         <Card asChild>
           <section className="card" aria-labelledby="limits-history-heading">
-            <h2 id="limits-history-heading">Earlier versions</h2>
+            <h2 id="limits-history-heading">{t('Earlier versions')}</h2>
             {view.history.length === 0 ? (
-              <Empty title="No versions yet">
-                Each time an owner sets limits, the version, the person and the time appear here.
+              <Empty title={t('No versions yet')}>
+                {t(
+                  'Each time an owner sets limits, the version, the person and the time appear here.',
+                )}
               </Empty>
             ) : (
               <ul className="list">
                 {view.history.map((row) => (
                   <li key={row.version} className="block">
                     <div className="spread">
-                      <strong>Version {row.version}</strong>
-                      {row.active && <span className="badge active">In force</span>}
+                      <strong>{t('Version {number}', { number: row.version })}</strong>
+                      {row.active && <span className="badge active">{t('In force')}</span>}
                     </div>
                     <small>
-                      Set by {row.createdBy ?? 'someone who has left'},{' '}
-                      {formatDateTime(row.createdAt)}
+                      {row.createdBy
+                        ? t.parts('Set by {name}, {date}', {
+                            name: row.createdBy,
+                            date: formatDateTime(row.createdAt, t.language),
+                          })
+                        : t.parts('Set by someone who has left, {date}', {
+                            date: formatDateTime(row.createdAt, t.language),
+                          })}
                     </small>
                     <details className="gap-above-small">
-                      <summary>What it allowed</summary>
+                      <summary>{t('What it allowed')}</summary>
                       {row.limits ? (
                         <ul>
-                          {limitLines(row.limits).map((line) => (
+                          {limitLines(row.limits, t).map((line) => (
                             <li key={line.label}>
                               {line.label}: {line.value}
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p>This version cannot be read.</p>
+                        <p>{t('This version cannot be read.')}</p>
                       )}
                     </details>
                   </li>

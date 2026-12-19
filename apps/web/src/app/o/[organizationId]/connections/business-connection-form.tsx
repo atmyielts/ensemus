@@ -6,12 +6,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice } from '@/components/ui';
+import { useText } from '@/components/words';
+import { phrases } from '@/lib/text';
 import {
   createConnectionFormAction,
   type ConnectionFormState,
 } from '@/server/external-action-actions';
 const INITIAL: ConnectionFormState = {};
-const GROUP_NAMES: Record<string, string> = {
+const GROUP_NAMES: Record<string, string> = phrases({
   'crm.accounts': 'Companies',
   'crm.contacts': 'Contacts',
   'crm.deals': 'Deals',
@@ -20,7 +22,7 @@ const GROUP_NAMES: Record<string, string> = {
   'accounting.invoices': 'Invoices',
   'accounting.bills': 'Bills',
   'accounting.payments': 'Payment records',
-};
+});
 export function BusinessConnectionForm({
   organizationId,
   type,
@@ -30,6 +32,7 @@ export function BusinessConnectionForm({
   type: BusinessConnectorType;
   requestKey: string;
 }) {
+  const t = useText('connection');
   const [state, action] = useActionState(createConnectionFormAction, INITIAL);
   type SafeDraft = {
     displayName: string;
@@ -58,13 +61,14 @@ export function BusinessConnectionForm({
   }, [state, kept]);
   return (
     <details className="gap-above" open={state.code || state.created ? true : undefined}>
-      <summary>Set up connection</summary>
+      <summary>{t('Set up connection')}</summary>
       <div className="gap-above">
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
         {state.created && (
           <p className="notice good" role="status">
-            Connection added. Selected records will appear after a successful sync, with their
-            source permissions.
+            {t(
+              'Connection added. Selected records will appear after a successful sync, with their source permissions.',
+            )}
           </p>
         )}
         <form className="fields" action={action}>
@@ -72,7 +76,7 @@ export function BusinessConnectionForm({
           <input type="hidden" name="connectorType" value={type} />
           <input type="hidden" name="requestKey" value={requestKey} />
           <Label>
-            Name
+            {t('Name')}
             <Input
               name="displayName"
               required
@@ -83,10 +87,11 @@ export function BusinessConnectionForm({
             />
           </Label>
           <fieldset className="group">
-            <legend>Records to import</legend>
+            <legend>{t('Records to import')}</legend>
             <p className="muted">
-              Choose what to keep in Ensemus. Only people authorized at the source can read it here.
-              Leaving all groups clear imports nothing.
+              {t(
+                'Choose what to keep in Ensemus. Only people authorized at the source can read it here. Leaving all groups clear imports nothing.',
+              )}
             </p>
             <div className="choice-list">
               {Object.keys(BUSINESS_STREAMS[type]).map((stream) => (
@@ -104,16 +109,17 @@ export function BusinessConnectionForm({
                       })
                     }
                   />
-                  {GROUP_NAMES[stream] ?? stream}
+                  {t(GROUP_NAMES[stream] ?? stream)}
                 </Label>
               ))}
             </div>
           </fieldset>
           <fieldset className="group">
-            <legend>Permissions Ensemus may use</legend>
+            <legend>{t('Permissions Ensemus may use')}</legend>
             <p className="muted">
-              Read the selected records using this credential. The source system must also allow
-              each request.
+              {t(
+                'Read the selected records using this credential. The source system must also allow each request.',
+              )}
             </p>
             <Label className="check">
               <input
@@ -123,18 +129,20 @@ export function BusinessConnectionForm({
                 checked={values.allowWrites}
                 onChange={(event) => change({ allowWrites: event.target.checked })}
               />
-              Allow proposals for reviewed changes
+              {t('Allow proposals for reviewed changes')}
             </Label>
             <p className="muted">
-              Every change still needs an independent approval. Accounting can create invoice drafts
-              and edit notes; it cannot pay, transfer or post money.
+              {t(
+                'Every change still needs an independent approval. Accounting can create invoice drafts and edit notes; it cannot pay, transfer or post money.',
+              )}
             </p>
           </fieldset>
           <Label>
-            Adapter certificate name
+            {t('Adapter certificate name')}
             <small>
-              Provided by whoever set up this adapter. Ensemus checks its certificate against this
-              name; this does not choose its network destination.
+              {t(
+                'Provided by whoever set up this adapter. Ensemus checks its certificate against this name; this does not choose its network destination.',
+              )}
             </small>
             <Input
               name="tlsServerName"
@@ -146,14 +154,16 @@ export function BusinessConnectionForm({
             />
           </Label>
           <Label>
-            Credential
+            {t('Credential')}
             <small>
-              Sealed on arrival and never shown again. Re-enter it after a refused submission.
+              {t(
+                'Sealed on arrival and never shown again. Re-enter it after a refused submission.',
+              )}
             </small>
             <Input name="credential" type="password" required maxLength={4096} autoComplete="off" />
           </Label>
           <div>
-            <SubmitButton>Add connection</SubmitButton>
+            <SubmitButton>{t('Add connection')}</SubmitButton>
           </div>
         </form>
       </div>

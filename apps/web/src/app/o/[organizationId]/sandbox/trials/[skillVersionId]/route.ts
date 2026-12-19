@@ -9,13 +9,19 @@ import { can } from '@ensemus/domain/policy';
 import { SANDBOX_INPUT_MAX_BYTES, sandboxAcceptsClassification } from '@ensemus/domain/sandbox';
 import { z } from 'zod';
 import { messageFor } from '@/lib/messages';
+import { phrases } from '@/lib/text';
 import { readBoundedBody } from '@/lib/webhook-limiter';
 import { apiRoute } from '@/server/api';
+import { getText } from '@/server/language';
 import { getSkillFeatureGate } from '@/server/skill-runtime';
 import { queueSandboxTrial, trialDraft, type SandboxTrialFormState } from '../../trial-submission';
 
 const params = z.object({ organizationId: idSchema, skillVersionId: idSchema });
-const labels = { public: 'Public', internal: 'Internal', confidential: 'Confidential' } as const;
+const labels = phrases({
+  public: 'Public',
+  internal: 'Internal',
+  confidential: 'Confidential',
+} as const);
 const formBytes = SANDBOX_INPUT_MAX_BYTES * 3 + 1024;
 
 function escapeHtml(value: string) {
@@ -27,7 +33,7 @@ function escapeHtml(value: string) {
     .replaceAll("'", '&#39;');
 }
 
-function retryForm(
+async function retryForm(
   organizationId: string,
   skillVersionId: string,
   requestToken: string,
@@ -35,6 +41,7 @@ function retryForm(
   state: SandboxTrialFormState,
   status: 408 | 413 | 422,
 ) {
+  const t = await getText();
   const classification =
     state.classification && classifications.includes(state.classification)
       ? state.classification
@@ -43,14 +50,24 @@ function retryForm(
         : 'public';
   const options = classifications.map(
     (value) =>
-      `<option value="${value}"${value === classification ? ' selected' : ''}>${labels[value]}</option>`,
+      `<option value="${value}"${value === classification ? ' selected' : ''}>${escapeHtml(t(labels[value]))}</option>`,
   );
-  const error = state.invalidJson ? 'Enter valid JSON.' : messageFor(state.code ?? 'INVALID_INPUT');
+  const error = t(
+    state.invalidJson ? 'Enter valid JSON.' : messageFor(state.code ?? 'INVALID_INPUT'),
+  );
+  const words = {
+    title: escapeHtml(t('Sandbox trial')),
+    version: escapeHtml(t('Skill version')),
+    classification: escapeHtml(t('Input classification')),
+    input: escapeHtml(t('JSON input')),
+    hint: escapeHtml(t('Use JSON that matches this version’s input schema. Maximum 1 MiB.')),
+    run: escapeHtml(t('Run trial')),
+  };
   return new Response(
     `<!doctype html>
-<html lang="en">
+<html lang="${t.language}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sandbox trial | Ensemus</title>
+<title>${words.title} | Ensemus</title>
 <style>
 :root{color-scheme:light dark}
 body{margin:0;font:1rem/1.5 system-ui,sans-serif}
@@ -62,19 +79,19 @@ button{width:100%}
 [aria-invalid="true"]{border:1px solid #bd5344}
 </style></head>
 <body><main>
-<a href="/o/${organizationId}/skills/versions/${skillVersionId}">Skill version</a>
-<h1>Sandbox trial</h1>
+<a href="/o/${organizationId}/skills/versions/${skillVersionId}">${words.version}</a>
+<h1>${words.title}</h1>
 <p id="trial-error" role="alert">${escapeHtml(error)}</p>
 <form method="post" action="/o/${organizationId}/sandbox/trials/${skillVersionId}">
 <input type="hidden" name="requestToken" value="${requestToken}">
-<label for="classification">Input classification</label>
+<label for="classification">${words.classification}</label>
 <select id="classification" name="classification">${options.join('')}</select>
-<label for="input">JSON input</label>
+<label for="input">${words.input}</label>
 <textarea id="input" name="input" required rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"
   aria-describedby="${state.invalidJson ? 'trial-error input-hint' : 'input-hint'}"${state.invalidJson ? ' aria-invalid="true"' : ''}>
 ${escapeHtml(state.input ?? '{}')}</textarea>
-<small id="input-hint">Use JSON that matches this version’s input schema. Maximum 1 MiB.</small>
-<button type="submit">Run trial</button>
+<small id="input-hint">${words.hint}</small>
+<button type="submit">${words.run}</button>
 </form></main></body></html>`,
     {
       status,

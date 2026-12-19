@@ -1,5 +1,7 @@
 // The app's words in Uzbek and Russian (ADR-075), held to the source that asks for them. What this cannot tell is
 // whether a translation reads well: a native speaker has to.
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { notificationTitle, TITLED_NOTIFICATION_KINDS } from '@ensemus/domain/notification-copy';
@@ -21,6 +23,8 @@ import { isTranslatedRoute, TRANSLATED_ROUTES } from '../../apps/web/src/lib/tra
 import { clientWords, DICTIONARIES, textIn } from '../../apps/web/src/lib/words';
 import { CLIENT_WORDS, type ClientArea } from '../../apps/web/src/lib/words/client';
 import { appPhrases, browserModules, clientNeeds, phrasesIn } from '../helpers/app-phrases';
+import { unhandedAreas } from '../helpers/handed-words';
+import { plainEnglish, plainEnglishIn } from '../helpers/plain-english';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const files = appPhrases(repoRoot);
@@ -100,7 +104,12 @@ describe('the dictionaries of the app (ADR-075)', () => {
     const latin = entries.filter(({ ru }) =>
       formsOf(ru).some((words) => letters(words).length > 0 && !/\p{Script=Cyrillic}/u.test(words)),
     );
-    expect(latin.map(({ key }) => key).sort()).toEqual(['Ensemus', 'Telegram']);
+    expect(latin.map(({ key }) => key).sort()).toEqual([
+      'Ensemus',
+      'Ensemus Cloud',
+      'Message-ID: {code}',
+      'Telegram',
+    ]);
   });
 });
 
@@ -134,8 +143,79 @@ describe('what the browser is sent', () => {
     const id = '00000000-0000-4000-8000-000000000000';
     expect(isTranslatedRoute(`/o/${id}`)).toBe(true);
     expect(isTranslatedRoute(`/o/${id}/work/${id}`)).toBe(true);
-    expect(isTranslatedRoute(`/o/${id}/work/repeating`)).toBe(false);
-    expect(isTranslatedRoute(`/o/${id}/people`)).toBe(false);
+    expect(isTranslatedRoute(`/o/${id}/people`)).toBe(true);
+    // Every page of an organization is translated now. One added later without its words is said to be English.
+    const all = readdirSync(join(repoRoot, 'apps/web/src/app/o/[organizationId]'), {
+      recursive: true,
+      encoding: 'utf8',
+    })
+      .map((path) => `/${path.replaceAll('\\', '/')}`)
+      .filter((path) => path.endsWith('/page.tsx'))
+      .map((path) => path.slice(0, -'/page.tsx'.length));
+    // These two only send the person on to another page.
+    const onwards = ['/account/invoices/[invoiceId]/pay', '/collaboration/received/[itemId]'];
+    expect(all.filter((route) => !pages.includes(route)).sort()).toEqual(onwards);
+    expect(isTranslatedRoute(`/o/${id}/a-page-nobody-wrote`)).toBe(false);
+  });
+});
+
+// Words that are the same in every language, or that no page shows. Each line says why; a page's own words never
+// belong here.
+const THE_SAME_IN_EVERY_LANGUAGE = new Set([
+  // Names of companies, products and languages.
+  ...['Ensemus', 'ensemus', 'Google Workspace', 'Microsoft 365', 'Google Gemini', 'Azure OpenAI'],
+  ...['Amazon Bedrock', 'Ózbekça', 'Русский', 'English'],
+  // Buttons and fields of other products, quoted as those products show them.
+  ...['Start', 'Message-ID'],
+  // Examples of what to type, and shapes of a value.
+  ...['support@your-company.uz', 'https://', '/mcp', 'example.com', 'email.send'],
+  'YYYY-MM-DDTHH:mm:ssZ',
+]);
+const NOT_A_PAGE: readonly RegExp[] = [
+  // The API answers in English (D4), and so do the provisioning protocol and the routes that send a file.
+  /\/server\/(?:api|scim)\.ts$|\/route\.ts$/,
+  // Browsers ask for it without saying whose it is, so it cannot follow a choice.
+  /\/app\/manifest\.ts$/,
+  // Sentences kept for tests of the home page's numbers; no page shows them.
+  /\/lib\/work-view\.ts$/,
+  // Lists of letters, drawings and internal names.
+  /\/font-families\.ts$|\/brand-wordmark\.tsx$|\/server\/(?:actions|business-record-actions|business-revision-actions)\.ts$/,
+  // Constants that the component showing them asks for by name: lib/i18n.ts for the menu, main-nav.tsx and ui.tsx
+  // for the theme button.
+  /\/navigation-model\.ts$|\/theme-toggle\.tsx$/,
+];
+
+describe('every page says its words in the chosen language', () => {
+  it('finds a word nobody asked for', () => {
+    expect(
+      plainEnglishIn(
+        'apps/web/src/app/example.tsx',
+        `export const Example = ({ t, open, name }) => (
+           <section aria-label="Left in English">
+             <h2>{t('Asked for')}</h2>
+             <p className="lede muted">{open ? 'Open now' : name}</p>
+             Between tags
+           </section>
+         );`,
+      ).map(({ text }) => text),
+    ).toEqual(['Left in English', 'Open now', 'Between tags']);
+  });
+
+  it('has no English on a page that the dictionaries were not asked for', () => {
+    expect(
+      plainEnglish(repoRoot)
+        .filter(({ file }) => !NOT_A_PAGE.some((pattern) => pattern.test(file)))
+        .filter(({ text }) => !THE_SAME_IN_EVERY_LANGUAGE.has(text))
+        // The product's name beside a title that was asked for.
+        .filter(({ text }) => !/^(?:… \| Ensemus|Ensemus — …)$/.test(text))
+        .map(({ file, line, text }) => `${file}:${line} ${text}`),
+    ).toEqual([]);
+  });
+
+  it('hands every client component its words on every page that draws it', () => {
+    expect(
+      unhandedAreas(repoRoot).map(({ page, area, through }) => `${page} ${area}: ${through}`),
+    ).toEqual([]);
   });
 });
 

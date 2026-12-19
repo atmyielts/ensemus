@@ -6,11 +6,17 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
+import { useText } from '@/components/words';
+import { phrases } from '@/lib/text';
 import { startSandboxTrial } from './actions';
 import type { SandboxTrialFormState } from './trial-submission';
 
 const initial: SandboxTrialFormState = {};
-const labels = { public: 'Public', internal: 'Internal', confidential: 'Confidential' } as const;
+const labels = phrases({
+  public: 'Public',
+  internal: 'Internal',
+  confidential: 'Confidential',
+} as const);
 
 export function SandboxTrialForm({
   organizationId,
@@ -23,6 +29,7 @@ export function SandboxTrialForm({
   requestToken: string;
   classifications: readonly (keyof typeof labels)[];
 }) {
+  const t = useText('skill-trial');
   const [state, action, pending] = useActionState(
     startSandboxTrial.bind(null, organizationId, skillVersionId, requestToken),
     initial,
@@ -49,9 +56,9 @@ export function SandboxTrialForm({
       className="grid max-w-2xl gap-4"
     >
       <input type="hidden" name="requestToken" value={requestToken} />
-      <ErrorNotice code={state.code} />
+      <ErrorNotice code={state.code} message={state.message} />
       <div className="grid gap-1.5">
-        <Label htmlFor={`${field}-classification`}>Input classification</Label>
+        <Label htmlFor={`${field}-classification`}>{t('Input classification')}</Label>
         <NativeSelect
           id={`${field}-classification`}
           name="classification"
@@ -60,13 +67,13 @@ export function SandboxTrialForm({
         >
           {classifications.map((value) => (
             <option key={value} value={value}>
-              {labels[value]}
+              {t(labels[value])}
             </option>
           ))}
         </NativeSelect>
       </div>
       <div className="grid min-w-0 gap-1.5">
-        <Label htmlFor={field}>JSON input</Label>
+        <Label htmlFor={field}>{t('JSON input')}</Label>
         <Textarea
           id={field}
           name="input"
@@ -82,20 +89,20 @@ export function SandboxTrialForm({
           aria-invalid={state.invalidJson || undefined}
         />
         <small id={`${field}-hint`} className="text-muted-foreground">
-          Written as JSON, in the shape this version asks for. Up to 1 MiB.
+          {t('Written as JSON, in the shape this version asks for. Up to 1 MiB.')}
         </small>
         {state.invalidJson && (
           <p id={`${field}-error`} role="alert" className="text-sm text-destructive">
-            Enter valid JSON.
+            {t('Enter valid JSON.')}
           </p>
         )}
       </div>
       <div>
         <Button type="submit" disabled={pending} aria-busy={pending} className="w-full sm:w-auto">
-          Run trial
+          {t('Run trial')}
         </Button>
         <span className="pending" role="status">
-          {pending ? 'Queuing trial' : ''}
+          {pending ? t('Queuing trial') : ''}
         </span>
       </div>
     </form>

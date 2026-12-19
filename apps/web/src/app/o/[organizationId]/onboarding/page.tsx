@@ -7,11 +7,14 @@ import { KnowledgeForm } from '@/components/knowledge-form';
 import { ActionLink, Empty, PageHead } from '@/components/ui';
 import { startKnowledgeOnboardingAction } from '@/server/knowledge-actions';
 import { getRuntime } from '@/server/runtime';
+import { ClientWords } from '@/components/client-words';
+import { phrases, type Text } from '@/lib/text';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Start client onboarding | Ensemus' };
+export const generateMetadata = titled('Start client onboarding');
 
 /** What starting an onboarding sets going, in the order it happens. */
-const STEPS = [
+const STEPS = phrases([
   {
     title: 'The client is set up',
     text: 'Ensemus adds the client, its project and the work that tracks the onboarding.',
@@ -28,18 +31,18 @@ const STEPS = [
     title: 'The welcome email goes out',
     text: 'The same colleague approves the exact recipient and message. Nothing is sent before that.',
   },
-] as const;
+] as const);
 
-function Steps() {
+function Steps({ t }: { t: Text }) {
   return (
     <Card asChild>
       <section className="card" aria-labelledby="onboarding-steps-heading">
-        <h2 id="onboarding-steps-heading">What happens when you start</h2>
+        <h2 id="onboarding-steps-heading">{t('What happens when you start')}</h2>
         <ol className="onboarding-steps">
           {STEPS.map((step) => (
             <li key={step.title}>
-              <strong>{step.title}</strong>
-              <span>{step.text}</span>
+              <strong>{t(step.title)}</strong>
+              <span>{t(step.text)}</span>
             </li>
           ))}
         </ol>
@@ -53,15 +56,17 @@ export default async function StartOnboardingPage({
 }: {
   params: Promise<{ organizationId: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { context, database } = await requireTenant(organizationId);
   if (!can(context.role, 'client_onboarding.start'))
     return (
       <>
-        <PageHead title="Client onboarding" />
-        <Empty title="Only owners and admins start onboarding">
-          Your role cannot start client onboarding. Ask an owner or admin of your organization to
-          start it for you.
+        <PageHead title={t('Client onboarding')} />
+        <Empty title={t('Only owners and admins start onboarding')}>
+          {t(
+            'Your role cannot start client onboarding. Ask an owner or admin of your organization to start it for you.',
+          )}
         </Empty>
       </>
     );
@@ -77,98 +82,107 @@ export default async function StartOnboardingPage({
   return (
     <>
       <PageHead
-        title="Start client onboarding"
-        description="Welcome a new client in four checked steps. Nothing reaches the client until a second person has approved the exact email."
+        title={t('Start client onboarding')}
+        description={t(
+          'Welcome a new client in four checked steps. Nothing reaches the client until a second person has approved the exact email.',
+        )}
       />
       <div className="stack">
-        <Steps />
+        <Steps t={t} />
         {!connectorsEnabled && (
           <p className="notice warn flush">
-            Email sending is switched off for this Ensemus installation, so the welcome email could
-            never go out and onboarding cannot start. Whoever runs Ensemus for your organization can
-            switch it on.
+            {t(
+              'Email sending is switched off for this Ensemus installation, so the welcome email could never go out and onboarding cannot start. Whoever runs Ensemus for your organization can switch it on.',
+            )}
           </p>
         )}
         {!email.length ? (
           <Empty
-            title="Connect an email account first"
+            title={t('Connect an email account first')}
             action={
               <ActionLink href={`/o/${organizationId}/connections`} variant="secondary">
-                Go to Connections
+                {t('Go to Connections')}
               </ActionLink>
             }
           >
-            The welcome email needs an account to go out from, and none is connected and working
-            yet. Connect one, then come back here to start.
+            {t(
+              'The welcome email needs an account to go out from, and none is connected and working yet. Connect one, then come back here to start.',
+            )}
           </Empty>
         ) : (
-          <KnowledgeForm
-            action={startKnowledgeOnboardingAction}
-            hidden={{ organizationId, requestKey: randomUUID() }}
-            submit="Start onboarding"
-            description="Contact details stay in your organization's records."
-            fields={[
-              {
-                name: 'clientName',
-                label: 'Client name',
-                required: true,
-                maxLength: 200,
-              },
-              {
-                name: 'projectName',
-                label: 'Project name',
-                required: true,
-                maxLength: 200,
-                help: 'What the work for them is called, such as "Website refresh".',
-              },
-              {
-                name: 'dealRef',
-                label: 'Deal reference',
-                required: true,
-                maxLength: 128,
-                help: 'A reference from your sales records. One onboarding is allowed per deal.',
-              },
-              {
-                name: 'ownerMembershipId',
-                kind: 'select',
-                label: 'Accountable owner',
-                help: 'The person who answers for this onboarding until it is done.',
-                required: true,
-                value: context.membershipId,
-                options: people,
-              },
-              {
-                name: 'reviewerMembershipId',
-                kind: 'select',
-                label: 'Brief reviewer and email approver',
-                help: 'Someone other than you and the owner. They check the brief, then approve the welcome email.',
-                required: true,
-                options: [
-                  { value: '', label: 'Choose a different person' },
-                  ...people.filter((p) => p.value !== context.membershipId),
-                ],
-              },
-              {
-                name: 'emailConnectionId',
-                kind: 'select',
-                label: 'Send from',
-                help: 'The email account the welcome email goes out from.',
-                required: true,
-                options: [
-                  { value: '', label: 'Choose an email account' },
-                  ...email.map((c) => ({ value: c.id, label: c.displayName })),
-                ],
-              },
-              {
-                name: 'contactEmail',
-                kind: 'email',
-                label: 'Client contact email',
-                help: 'Who receives the welcome email.',
-                required: true,
-                maxLength: 254,
-              },
-            ]}
-          />
+          <ClientWords t={t} areas={['knowledge']}>
+            <KnowledgeForm
+              action={startKnowledgeOnboardingAction}
+              hidden={{ organizationId, requestKey: randomUUID() }}
+              submit={t('Start onboarding')}
+              description={t("Contact details stay in your organization's records.")}
+              fields={[
+                {
+                  name: 'clientName',
+                  label: t('Client name'),
+                  required: true,
+                  maxLength: 200,
+                },
+                {
+                  name: 'projectName',
+                  label: t('Project name'),
+                  required: true,
+                  maxLength: 200,
+                  help: t('What the work for them is called, such as "Website refresh".'),
+                },
+                {
+                  name: 'dealRef',
+                  label: t('Deal reference'),
+                  required: true,
+                  maxLength: 128,
+                  help: t(
+                    'A reference from your sales records. One onboarding is allowed per deal.',
+                  ),
+                },
+                {
+                  name: 'ownerMembershipId',
+                  kind: 'select',
+                  label: t('Accountable owner'),
+                  help: t('The person who answers for this onboarding until it is done.'),
+                  required: true,
+                  value: context.membershipId,
+                  options: people,
+                },
+                {
+                  name: 'reviewerMembershipId',
+                  kind: 'select',
+                  label: t('Brief reviewer and email approver'),
+                  help: t(
+                    'Someone other than you and the owner. They check the brief, then approve the welcome email.',
+                  ),
+                  required: true,
+                  options: [
+                    { value: '', label: t('Choose a different person') },
+                    ...people.filter((p) => p.value !== context.membershipId),
+                  ],
+                },
+                {
+                  name: 'emailConnectionId',
+                  kind: 'select',
+                  label: t('Send from'),
+                  help: t('The email account the welcome email goes out from.'),
+                  required: true,
+                  options: [
+                    { value: '', label: t('Choose an email account') },
+                    ...email.map((c) => ({ value: c.id, label: c.displayName })),
+                  ],
+                },
+                {
+                  name: 'contactEmail',
+                  kind: 'email',
+                  label: t('Client contact email'),
+                  help: t('Who receives the welcome email.'),
+                  required: true,
+                  maxLength: 254,
+                },
+              ]}
+            />
+          </ClientWords>
         )}
       </div>
     </>

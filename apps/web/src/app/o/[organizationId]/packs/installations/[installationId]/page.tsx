@@ -14,9 +14,10 @@ import {
 import { BackLink, Empty, ErrorNotice, PageHead } from '@/components/ui';
 import { activatePackAction, rollbackPackAction } from '@/server/pack-actions';
 import { webProductPorts } from '@/server/product-ports';
+import { getText, titled } from '@/server/language';
 import { orNotFound, requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Review a pack | Ensemus' };
+export const generateMetadata = titled('Review a pack');
 
 export default async function PackInstallationPage({
   params,
@@ -25,6 +26,7 @@ export default async function PackInstallationPage({
   params: Promise<{ organizationId: string; installationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId, installationId } = await params;
   const { error } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -45,36 +47,38 @@ export default async function PackInstallationPage({
 
   return (
     <>
-      <BackLink href={`${base}/packs`}>Packs</BackLink>
+      <BackLink href={`${base}/packs`}>{t('Packs')}</BackLink>
       <PageHead
         title={`${review.name} ${installation.packVersion}`}
         description={review.description}
-        actions={<PackStatusBadge status={installation.status} />}
+        actions={<PackStatusBadge status={installation.status} t={t} />}
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       <p className="notice">
-        Accepting something records your decision; it gives nobody new permissions or a new role.
-        Nothing runs because of it: each assistant and workflow starts as a draft and has to be
-        rehearsed and reviewed like any other.
+        {t(
+          'Accepting something records your decision; it gives nobody new permissions or a new role. Nothing runs because of it: each assistant and workflow starts as a draft and has to be rehearsed and reviewed like any other.',
+        )}
       </p>
       {review.toolCatalog === 'unavailable' && (
         <p className="notice warn">
-          The list of tools cannot be read here yet. You can still decide, and anything that needs a
-          tool is left out for now.
+          {t(
+            'The list of tools cannot be read here yet. You can still decide, and anything that needs a tool is left out for now.',
+          )}
         </p>
       )}
       <div className="stack">
         <Card asChild>
           <section className="card" aria-labelledby="requests-heading">
-            <h2 id="requests-heading">What this pack asks for</h2>
+            <h2 id="requests-heading">{t('What this pack asks for')}</h2>
             {review.requests.length === 0 ? (
-              <Empty title="Nothing to decide">
-                This version asks for nothing, so you can go straight to installing it.
+              <Empty title={t('Nothing to decide')}>
+                {t('This version asks for nothing, so you can go straight to installing it.')}
               </Empty>
             ) : (
               <ul className="list">
                 {review.requests.map((request) => (
                   <CapabilityRequest
+                    t={t}
                     key={request.key}
                     organizationId={organizationId}
                     installationId={installation.id}
@@ -89,12 +93,14 @@ export default async function PackInstallationPage({
 
         <Card asChild>
           <section className="card" aria-labelledby="makes-heading">
-            <h2 id="makes-heading">{reviewing ? 'What it would make' : 'What it made'}</h2>
+            <h2 id="makes-heading">{reviewing ? t('What it would make') : t('What it made')}</h2>
             {review.willMake.length === 0 ? (
-              <Empty title={reviewing ? 'Nothing yet' : 'Nothing was made'}>
+              <Empty title={reviewing ? t('Nothing yet') : t('Nothing was made')}>
                 {reviewing
-                  ? 'With the decisions so far, it would make nothing. Accept what it asks for to see what it would make.'
-                  : 'This version made nothing.'}
+                  ? t(
+                      'With the decisions so far, it would make nothing. Accept what it asks for to see what it would make.',
+                    )
+                  : t('This version made nothing.')}
               </Empty>
             ) : (
               <ul className="list">
@@ -106,7 +112,7 @@ export default async function PackInstallationPage({
                   return (
                     <li key={`${item.kind}-${item.key}`}>
                       <span>{href ? <Link href={href}>{item.name}</Link> : item.name}</span>
-                      <small>{ITEM_KIND_WORDS[item.kind] ?? 'Item'}</small>
+                      <small>{t(ITEM_KIND_WORDS[item.kind] ?? 'Item')}</small>
                     </li>
                   );
                 })}
@@ -114,13 +120,13 @@ export default async function PackInstallationPage({
             )}
             {review.leftOut.length > 0 && (
               <>
-                <h3>Left out</h3>
+                <h3>{t('Left out')}</h3>
                 <ul className="list">
                   {review.leftOut.map((item) => (
                     <li key={item.name}>
                       <span>{item.name}</span>
                       <small>
-                        {LEFT_OUT_WORDS[item.reason] ?? 'It cannot be made here.'}
+                        {t(LEFT_OUT_WORDS[item.reason] ?? 'It cannot be made here.')}
                         {item.subject ? ` (${item.subject})` : ''}
                       </small>
                     </li>
@@ -134,21 +140,28 @@ export default async function PackInstallationPage({
         {reviewing && (
           <Card asChild>
             <section className="card" aria-labelledby="activate-heading">
-              <h2 id="activate-heading">Install it</h2>
+              <h2 id="activate-heading">{t('Install it')}</h2>
               {review.canActivate ? (
                 <ConfirmForm
                   action={activatePackAction}
                   fields={hidden}
-                  summary="Install this version"
-                  consequence="Create the listed record types and inactive drafts. I understand assistants and workflows need their own rehearsal, review and publication before running."
-                  confirmLabel="Install"
-                  confirmFullLabel={`Install ${review.name} ${installation.packVersion}`}
+                  summary={t('Install this version')}
+                  consequence={t(
+                    'Create the listed record types and inactive drafts. I understand assistants and workflows need their own rehearsal, review and publication before running.',
+                  )}
+                  confirmLabel={t('Install')}
+                  confirmFullLabel={t('Install {name} {version}', {
+                    name: review.name,
+                    version: installation.packVersion,
+                  })}
                 />
               ) : (
                 <p className="muted">
-                  {undecided === 1
-                    ? 'Decide the one thing still open above, then you can install it.'
-                    : `Decide the ${undecided} things still open above, then you can install it.`}
+                  {t.count(
+                    undecided,
+                    'Decide the one thing still open above, then you can install it.',
+                    'Decide the {count} things still open above, then you can install it.',
+                  )}
                 </p>
               )}
             </section>
@@ -158,18 +171,24 @@ export default async function PackInstallationPage({
         {review.canRollback && (
           <Card asChild>
             <section className="card" aria-labelledby="rollback-heading">
-              <h2 id="rollback-heading">Go back to the earlier version</h2>
+              <h2 id="rollback-heading">{t('Go back to the earlier version')}</h2>
               <p className="muted">
-                Drafts only this version made are archived, unless they have been published. Record
-                types stay, with every record in them.
+                {t(
+                  'Drafts only this version made are archived, unless they have been published. Record types stay, with every record in them.',
+                )}
               </p>
               <ConfirmForm
                 action={rollbackPackAction}
                 fields={hidden}
-                summary="Roll back this version"
-                consequence="Archive the unpublished drafts this version made, and make the earlier version active again."
-                confirmLabel="Roll back"
-                confirmFullLabel={`Roll back ${review.name} ${installation.packVersion}`}
+                summary={t('Roll back this version')}
+                consequence={t(
+                  'Archive the unpublished drafts this version made, and make the earlier version active again.',
+                )}
+                confirmLabel={t('Roll back')}
+                confirmFullLabel={t('Roll back {name} {version}', {
+                  name: review.name,
+                  version: installation.packVersion,
+                })}
               />
             </section>
           </Card>
@@ -178,12 +197,12 @@ export default async function PackInstallationPage({
         {review.rollback && (
           <Card asChild>
             <section className="card" aria-labelledby="after-rollback-heading">
-              <h2 id="after-rollback-heading">After the rollback</h2>
+              <h2 id="after-rollback-heading">{t('After the rollback')}</h2>
               {review.rollback.published.length > 0 ? (
                 <>
-                  <h3>Published, and yours to decide on</h3>
+                  <h3>{t('Published, and yours to decide on')}</h3>
                   <p className="muted">
-                    These went through their own review, so a rollback left them as they are.
+                    {t('These went through their own review, so a rollback left them as they are.')}
                   </p>
                   <ul className="list">
                     {review.rollback.published.map((item) => {
@@ -191,18 +210,18 @@ export default async function PackInstallationPage({
                       return (
                         <li key={item.id}>
                           <span>{href ? <Link href={href}>{item.name}</Link> : item.name}</span>
-                          <small>{ITEM_KIND_WORDS[item.kind] ?? 'Item'}</small>
+                          <small>{t(ITEM_KIND_WORDS[item.kind] ?? 'Item')}</small>
                         </li>
                       );
                     })}
                   </ul>
                 </>
               ) : (
-                <p className="muted">Nothing this version made had been published.</p>
+                <p className="muted">{t('Nothing this version made had been published.')}</p>
               )}
               {review.rollback.keptTypes.length > 0 && (
                 <>
-                  <h3>Kept, with their records</h3>
+                  <h3>{t('Kept, with their records')}</h3>
                   <ul className="list">
                     {review.rollback.keptTypes.map((item) => (
                       <li key={item.id}>
@@ -214,12 +233,12 @@ export default async function PackInstallationPage({
               )}
               {review.rollback.archived.length > 0 && (
                 <>
-                  <h3>Archived</h3>
+                  <h3>{t('Archived')}</h3>
                   <ul className="list">
                     {review.rollback.archived.map((item) => (
                       <li key={item.id}>
                         <span>{item.name}</span>
-                        <small>{ITEM_KIND_WORDS[item.kind] ?? 'Item'}</small>
+                        <small>{t(ITEM_KIND_WORDS[item.kind] ?? 'Item')}</small>
                       </li>
                     ))}
                   </ul>

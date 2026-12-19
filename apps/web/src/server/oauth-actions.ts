@@ -18,6 +18,7 @@ import { redirect } from 'next/navigation';
 import { stepUpPath } from '@/lib/step-up';
 import { assertManagesConnections } from './api';
 import { redirectForSsoRefusal } from './interactive-refusal';
+import { inWords } from './language';
 import { OAUTH_BROWSER_COOKIE } from '@ensemus/domain/workspace-suites';
 import { beginAuthorization, OAUTH_BROWSER_COOKIE_OPTIONS } from './oauth';
 import { getRuntime } from './runtime';
@@ -40,7 +41,12 @@ export type SuiteConnectDraft = {
   tenant: string;
 };
 
-export type SuiteConnectFormState = { code?: string; values?: SuiteConnectDraft };
+export type SuiteConnectFormState = {
+  code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
+  values?: SuiteConnectDraft;
+};
 
 const driveIdsOf = (value: string) => [...new Set(value.split(/[\s,;]+/).filter(Boolean))];
 
@@ -99,13 +105,13 @@ export async function startSuiteConnectionAction(
             }
           : { kind: 'platform' },
     });
-    if (!body.success) return { code: 'INVALID_INPUT', values };
+    if (!body.success) return inWords({ code: 'INVALID_INPUT', values });
     const { started, browserBinding } = await beginAuthorization(database, context, body.data);
     // The callback answers only in the browser holding this (ADR-038 D1).
     (await cookies()).set(OAUTH_BROWSER_COOKIE, browserBinding, OAUTH_BROWSER_COOKIE_OPTIONS);
     target = started.authorize_url;
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values };
+    return inWords({ code: await codeOf({ context, database }, error), values });
   }
   // The provider's own page, built on the server from fixed hosts. Nothing from the form chose it.
   redirect(target);

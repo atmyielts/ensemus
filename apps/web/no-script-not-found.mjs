@@ -29,8 +29,37 @@ export const NOT_FOUND_COPY = {
   home: 'Go to your home page',
 };
 
+/**
+ * The same in the other languages, which the unit test holds to the app's dictionary. This file runs before the app
+ * is loaded, so it cannot read it from there (ADR-075).
+ * @type {Readonly<Record<string, typeof NOT_FOUND_COPY>>}
+ */
+export const NOT_FOUND_IN = {
+  en: NOT_FOUND_COPY,
+  uz: {
+    title: 'Sahifa topilmadi',
+    body: 'Bunday sahifa yóq yoki uni kórişga ruxsatingiz yóq.',
+    home: 'Boş sahifaga ótiş',
+  },
+  ru: {
+    title: 'Страница не найдена',
+    body: 'Такой страницы нет, или у вас нет к ней доступа.',
+    home: 'Перейти на главную',
+  },
+};
+
+/**
+ * The language the visitor chose, from the cookie the app keeps it in (lib/languages.ts). Anything unknown is English.
+ * @param {string | undefined} cookies
+ */
+export function languageOfCookies(cookies) {
+  const chosen = /(?:^|;)\s*ensemus_lang=([a-z]{2})\s*(?:;|$)/.exec(cookies ?? '')?.[1] ?? 'en';
+  return Object.hasOwn(NOT_FOUND_IN, chosen) ? chosen : 'en';
+}
+
 // The error shell links no stylesheet, so the few rules it needs travel with it, in both themes.
-const NO_SCRIPT_NOT_FOUND =
+/** @param {typeof NOT_FOUND_COPY} copy */
+const noScriptNotFound = (copy) =>
   '<noscript>' +
   '<style>' +
   ':root{color-scheme:light dark}' +
@@ -43,9 +72,9 @@ const NO_SCRIPT_NOT_FOUND =
   '</style>' +
   '<main class="no-script-not-found">' +
   '<p><a href="/">Ensemus</a></p>' +
-  `<h1>${NOT_FOUND_COPY.title}</h1>` +
-  `<p>${NOT_FOUND_COPY.body}</p>` +
-  `<p><a href="/">${NOT_FOUND_COPY.home}</a></p>` +
+  `<h1>${copy.title}</h1>` +
+  `<p>${copy.body}</p>` +
+  `<p><a href="/">${copy.home}</a></p>` +
   '</main>' +
   '</noscript>';
 
@@ -54,9 +83,10 @@ const NO_SCRIPT_NOT_FOUND =
  * when this is any other document. With scripts on, a <noscript> is inert, and Next.js renders the
  * page into the document as before.
  * @param {string} html
+ * @param {string} [language] the one the visitor chose
  * @returns {string | null}
  */
-export function withNoScriptNotFound(html) {
+export function withNoScriptNotFound(html, language = 'en') {
   const start = DOCUMENT_START.exec(html);
   const attributes = start?.[1] ?? '';
   if (!start || !ERROR_SHELL_ID.test(attributes)) return null;
@@ -64,12 +94,13 @@ export function withNoScriptNotFound(html) {
   const body = /<body(?:\s[^>]*)?>/i.exec(rest);
   if (!body) return null;
   const bodyEnd = body.index + body[0].length;
-  // The shell names no language; the rest of the product says English (app/layout.tsx).
+  // The shell names no language; the rest of the product says the chosen one (app/layout.tsx).
   const tagEnd = start[0].length - 1;
   const opening = /\slang=/i.test(attributes)
     ? start[0]
-    : `${start[0].slice(0, tagEnd)} lang="en"${start[0].slice(tagEnd)}`;
-  return opening + rest.slice(0, bodyEnd) + NO_SCRIPT_NOT_FOUND + rest.slice(bodyEnd);
+    : `${start[0].slice(0, tagEnd)} lang="${language}"${start[0].slice(tagEnd)}`;
+  const copy = noScriptNotFound(NOT_FOUND_IN[language] ?? NOT_FOUND_COPY);
+  return opening + rest.slice(0, bodyEnd) + copy + rest.slice(bodyEnd);
 }
 
 /**
@@ -213,7 +244,9 @@ export function holdNotFoundShell(req, res) {
       held = [];
       const coding = String(res.getHeader('content-encoding') ?? 'identity');
       const decoded = decodeBody(body, coding);
-      const changed = decoded ? withNoScriptNotFound(decoded.toString('utf8')) : null;
+      const changed = decoded
+        ? withNoScriptNotFound(decoded.toString('utf8'), languageOfCookies(req.headers.cookie))
+        : null;
       if (changed === null) {
         writeHeadOnce();
         return original.end.call(res, body, callback);

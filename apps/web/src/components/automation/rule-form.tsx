@@ -7,25 +7,21 @@ import { useActionState, useState, useSyncExternalStore } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
-import {
-  ACTION_WORDS,
-  EMPTY_STEP,
-  RULE_STEPS,
-  TRIGGER_WORDS,
-  type RuleDraft,
-  type RuleStep,
-} from '@/lib/rule-words';
-import { WORK_STATUS_LABEL } from '@/lib/work-view';
+import { useText } from '@/components/words';
+import { phrases } from '@/lib/text';
+import { EMPTY_STEP, RULE_STEPS, type RuleDraft, type RuleStep } from '@/lib/rule-words';
 import { replaceRuleAction, type ReplaceRuleState } from '@/server/automation-rule-actions';
 import { SubmitButton } from '../submit-button';
 import { ErrorNotice } from '../ui';
 
 const CATEGORIES = [
-  ['invoice', 'Invoices'],
-  ['order', 'Orders'],
-  ['complaint', 'Complaints'],
-  ['question', 'Questions'],
-  ['other', 'Everything else'],
+  ...phrases([
+    ['invoice', 'Invoices'],
+    ['order', 'Orders'],
+    ['complaint', 'Complaints'],
+    ['question', 'Questions'],
+  ] as const),
+  ['other', ''],
 ] as const;
 /** What sets a rule off about work that already exists. The others bring something new. */
 const ON_WORK = ['overdue', 'due_soon', 'status_changed', 'owner_changed'];
@@ -34,7 +30,13 @@ const subscribe = () => () => {};
 const inBrowser = () => true;
 const onServer = () => false;
 
+/** A choice already in the person's language. */
+type Choice = { value: string; label: string };
 type Choices = {
+  /** What can set a rule off, what it can do, and each status work can have. */
+  triggers: readonly Choice[];
+  does: readonly Choice[];
+  statuses: readonly Choice[];
   projects: ReadonlyArray<{ id: string; name: string }>;
   members: ReadonlyArray<{ membershipId: string; name: string }>;
 };
@@ -49,43 +51,53 @@ export function RuleForm({
   rule: { id: string; version: number };
   draft: RuleDraft;
 } & Choices) {
+  const t = useText('rule-form');
   const [state, action] = useActionState(replaceRuleAction.bind(null, organizationId), INITIAL);
   const back = `/o/${organizationId}/automation/rules`;
   if (state.hookToken)
     return (
       <section className="card fields" role="status">
         <p>
-          Saved, and the old rule is gone. Send a POST to this address to set the new one off. It is
-          shown only now: keep it secret, like a password.
+          {t(
+            'Saved, and the old rule is gone. Send a POST to this address to set the new one off. It is shown only now: keep it secret, like a password.',
+          )}
         </p>
         <p>
           <code>/api/rules/{state.hookToken}</code>
         </p>
         <div>
           <Link className="button secondary" href={back}>
-            Back to rules
+            {t('Back to rules')}
           </Link>
         </div>
       </section>
     );
   return (
     <form className="card fields" action={action}>
-      <ErrorNotice code={state.code} />
+      <ErrorNotice code={state.code} message={state.message} />
       <input type="hidden" name="id" value={rule.id} />
       <input type="hidden" name="version" value={rule.version} />
       {/* Starts again from what came back after a refusal. */}
       <RuleFields key={state.revision ?? 0} draft={state.values ?? draft} {...choices} />
       <div className="row">
-        <SubmitButton working="Saving">Save and end the old one</SubmitButton>
+        <SubmitButton working={t('Saving')}>{t('Save and end the old one')}</SubmitButton>
         <Link className="button secondary" href={back}>
-          Cancel
+          {t('Cancel')}
         </Link>
       </div>
     </form>
   );
 }
 
-function RuleFields({ draft, projects, members }: { draft: RuleDraft } & Choices) {
+function RuleFields({
+  draft,
+  projects,
+  members,
+  triggers,
+  does,
+  statuses,
+}: { draft: RuleDraft } & Choices) {
+  const t = useText('rule-form');
   const scripted = useSyncExternalStore(subscribe, inBrowser, onServer);
   const [trigger, setTrigger] = useState(draft.trigger);
   const [kinds, setKinds] = useState(() =>
@@ -99,20 +111,20 @@ function RuleFields({ draft, projects, members }: { draft: RuleDraft } & Choices
   return (
     <>
       <Label>
-        Name
+        {t('Name')}
         <Input name="name" required maxLength={80} autoComplete="off" defaultValue={draft.name} />
       </Label>
       <div className="form-section">
-        <h2 id="rule-when">When</h2>
+        <h2 id="rule-when">{t('When')}</h2>
         <fieldset className="group fields" aria-labelledby="rule-when">
           <Label>
-            What sets it off
+            {t('What sets it off')}
             <NativeSelect
               name="trigger"
               defaultValue={draft.trigger}
               onChange={(event) => setTrigger(event.target.value)}
             >
-              {TRIGGER_WORDS.map((one) => (
+              {triggers.map((one) => (
                 <option key={one.value} value={one.value}>
                   {one.label}
                 </option>
@@ -121,8 +133,8 @@ function RuleFields({ draft, projects, members }: { draft: RuleDraft } & Choices
           </Label>
           {shows('overdue', 'due_soon') && (
             <Label>
-              Days{scripted ? '' : ', for overdue or due soon'}
-              <small>How many days overdue, or how many days before it is due.</small>
+              {t(scripted ? 'Days' : 'Days, for overdue or due soon')}
+              <small>{t('How many days overdue, or how many days before it is due.')}</small>
               <Input
                 name="days"
                 type="number"
@@ -135,10 +147,10 @@ function RuleFields({ draft, projects, members }: { draft: RuleDraft } & Choices
           )}
           {shows('status_changed') && (
             <Label>
-              To this status{scripted ? '' : ', when it changes status'}
+              {t(scripted ? 'To this status' : 'To this status, when it changes status')}
               <NativeSelect name="to" defaultValue={draft.to}>
-                <option value="">Any status</option>
-                {Object.entries(WORK_STATUS_LABEL).map(([value, label]) => (
+                <option value="">{t('Any status')}</option>
+                {statuses.map(({ value, label }) => (
                   <option key={value} value={value}>
                     {label}
                   </option>
@@ -148,12 +160,18 @@ function RuleFields({ draft, projects, members }: { draft: RuleDraft } & Choices
           )}
           {shows('email_received') && (
             <Label>
-              Only this kind of email{scripted ? '' : ', when an email arrives'}
+              {t(
+                scripted
+                  ? 'Only this kind of email'
+                  : 'Only this kind of email, when an email arrives',
+              )}
               <NativeSelect name="emailCategory" defaultValue={draft.emailCategory}>
-                <option value="">Any email</option>
+                <option value="">{t('Any email')}</option>
                 {CATEGORIES.map(([value, label]) => (
                   <option key={value} value={value}>
-                    {label}
+                    {value === 'other'
+                      ? t('Everything else', undefined, 'kind of email')
+                      : t(label)}
                   </option>
                 ))}
               </NativeSelect>
@@ -162,12 +180,16 @@ function RuleFields({ draft, projects, members }: { draft: RuleDraft } & Choices
           {shows(...ON_WORK) && (
             <>
               <Label>
-                Only work in this project{scripted ? '' : ', for work that already exists'}
+                {t(
+                  scripted
+                    ? 'Only work in this project'
+                    : 'Only work in this project, for work that already exists',
+                )}
                 <NativeSelect name="projectId" defaultValue={draft.projectId}>
-                  <option value="">Any project</option>
+                  <option value="">{t('Any project')}</option>
                   {lostProject && (
                     <option value={draft.projectId}>
-                      The project it had, which is not in this list
+                      {t('The project it had, which is not in this list')}
                     </option>
                   )}
                   {projects.map((project) => (
@@ -178,12 +200,16 @@ function RuleFields({ draft, projects, members }: { draft: RuleDraft } & Choices
                 </NativeSelect>
               </Label>
               <Label>
-                Only work that is{scripted ? '' : ', for work that already exists'}
-                <small>A rule never acts on confidential or restricted work.</small>
+                {t(
+                  scripted
+                    ? 'Only work that is'
+                    : 'Only work that is, for work that already exists',
+                )}
+                <small>{t('A rule never acts on confidential or restricted work.')}</small>
                 <NativeSelect name="classification" defaultValue={draft.classification}>
-                  <option value="">Public or internal</option>
-                  <option value="public">Public</option>
-                  <option value="internal">Internal</option>
+                  <option value="">{t('Public or internal')}</option>
+                  <option value="public">{t('Public')}</option>
+                  <option value="internal">{t('Internal')}</option>
                 </NativeSelect>
               </Label>
             </>
@@ -191,10 +217,11 @@ function RuleFields({ draft, projects, members }: { draft: RuleDraft } & Choices
         </fieldset>
       </div>
       <div className="form-section">
-        <h2 id="rule-then">Then</h2>
+        <h2 id="rule-then">{t('Then')}</h2>
         <p className="muted">
-          For an email or a web address, one step has to create work, and no step can give work away
-          or move its due date. For the others, no step can create work.
+          {t(
+            'For an email or a web address, one step has to create work, and no step can give work away or move its due date. For the others, no step can create work.',
+          )}
         </p>
         {Array.from({ length: steps }, (_, index) => (
           <StepFields
@@ -207,6 +234,7 @@ function RuleFields({ draft, projects, members }: { draft: RuleDraft } & Choices
             }
             scripted={scripted}
             members={members}
+            does={does}
           />
         ))}
       </div>
@@ -221,6 +249,7 @@ function StepFields({
   onKind,
   scripted,
   members,
+  does,
 }: {
   index: number;
   step: RuleStep;
@@ -228,23 +257,27 @@ function StepFields({
   onKind: (kind: string) => void;
   scripted: boolean;
   members: Choices['members'];
+  does: Choices['does'];
 }) {
+  const t = useText('rule-form');
   const shows = (...wanted: string[]) => !scripted || wanted.includes(kind);
   const who = step.who || 'owner';
   const named = who === 'owner' || who === 'rule_owner';
   const lostPerson = !named && !members.some((one) => one.membershipId === who);
   return (
     <fieldset className="group fields">
-      <legend>Step {index + 1}</legend>
+      <legend>{t('Step {number}', { number: index + 1 })}</legend>
       <Label>
-        What it does
+        {t('What it does')}
         <NativeSelect
           name={`kind${index}`}
           defaultValue={step.kind}
           onChange={(event) => onKind(event.target.value)}
         >
-          <option value="">{index === 0 ? 'Choose what it does' : 'Nothing more'}</option>
-          {ACTION_WORDS.map((one) => (
+          <option value="">
+            {index === 0 ? t('Choose what it does') : t('Nothing more', undefined, 'rule step')}
+          </option>
+          {does.map((one) => (
             <option key={one.value} value={one.value}>
               {one.label}
             </option>
@@ -253,15 +286,15 @@ function StepFields({
       </Label>
       {shows('alert', 'reassign') && (
         <Label>
-          Who{scripted ? '' : ', to alert or give the work to'}
+          {t(scripted ? 'Who' : 'Who, to alert or give the work to')}
           <NativeSelect name={`who${index}`} defaultValue={who}>
             {(!scripted || kind === 'alert') && (
               <>
-                <option value="owner">The work’s owner</option>
-                <option value="rule_owner">You</option>
+                <option value="owner">{t('The work’s owner')}</option>
+                <option value="rule_owner">{t('You')}</option>
               </>
             )}
-            {lostPerson && <option value={who}>Someone who is no longer here</option>}
+            {lostPerson && <option value={who}>{t('Someone who is no longer here')}</option>}
             {members.map((member) => (
               <option key={member.membershipId} value={member.membershipId}>
                 {member.name}
@@ -274,12 +307,15 @@ function StepFields({
         <Label>
           {scripted
             ? kind === 'comment'
-              ? 'What the comment says'
-              : 'Title of the new work'
-            : 'What the comment says, or the title of the new work'}
+              ? t('What the comment says')
+              : t('Title of the new work')
+            : t('What the comment says, or the title of the new work')}
           {shows('create_work') && (
             <small>
-              In a title, {'{title}'} and {'{from}'} are filled in from what arrived.
+              {t('In a title, {title} and {from} are filled in from what arrived.', {
+                title: '{title}',
+                from: '{from}',
+              })}
             </small>
           )}
           <Input
@@ -292,7 +328,7 @@ function StepFields({
       )}
       {shows('move_due') && (
         <Label>
-          Days later{scripted ? '' : ', to move the due date'}
+          {t(scripted ? 'Days later' : 'Days later, to move the due date')}
           <Input
             name={`days${index}`}
             type="number"

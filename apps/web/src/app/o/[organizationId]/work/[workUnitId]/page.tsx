@@ -528,7 +528,7 @@ export default async function WorkDetailPage({
     <div className="stack work-story">
       <Card asChild>
         <section className="card work-purpose" aria-labelledby="purpose-heading">
-          <h2 id="purpose-heading">{t('Purpose')}</h2>
+          <h2 id="purpose-heading">{t('Purpose', undefined, 'work')}</h2>
           <p className="pre-wrap">{work.objective || t('No details were written.')}</p>
           <dl className="work-purpose-facts">
             <div className="work-done-when">
@@ -897,7 +897,11 @@ export default async function WorkDetailPage({
                   <Link href={`${base}/external-actions/${action.id}`}>
                     {action.subject ?? t('An action outside Ensemus')}
                   </Link>
-                  <ReceiptStatusBadge status={action.status} statusReason={action.statusReason} />
+                  <ReceiptStatusBadge
+                    status={action.status}
+                    statusReason={action.statusReason}
+                    t={t}
+                  />
                 </li>
               ))}
             </ul>
@@ -960,7 +964,7 @@ export default async function WorkDetailPage({
       <Card asChild>
         <div className="card">
           <section aria-labelledby="owner-heading">
-            <h2 id="owner-heading">{t('People')}</h2>
+            <h2 id="owner-heading">{t('People', undefined, 'work')}</h2>
             <dl>
               <dt>{t('Accountable owner')}</dt>
               <dd>

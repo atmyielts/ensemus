@@ -49,6 +49,7 @@ export type CommentFormState = {
 
 export type InviteFormState = {
   code?: string;
+  message?: string;
   values?: { email: string; role: string };
   /** A live credential. It exists only in this response, and never in a URL. */
   link?: string;

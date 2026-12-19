@@ -311,7 +311,7 @@ export default async function ClientPage({
               {!canManage && !canAssignOwner && (
                 <p className="muted gap-above">
                   {t.parts('Only {name} can change this client.', {
-                    name: owner?.name ?? t('its owner'),
+                    name: owner?.name ?? t('its owner', undefined, 'client'),
                   })}
                 </p>
               )}

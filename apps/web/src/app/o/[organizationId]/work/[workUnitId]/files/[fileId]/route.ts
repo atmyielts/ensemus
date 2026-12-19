@@ -3,6 +3,7 @@ import { errorCode } from '@ensemus/telemetry';
 import { unstable_rethrow } from 'next/navigation';
 import { z } from 'zod';
 import { declaredLength } from '@/lib/declared-length';
+import { getText } from '@/server/language';
 import { getRuntime, getStore } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
 
@@ -48,7 +49,8 @@ function contentDisposition(name: string) {
 // no-transform as well: the app's own compression would otherwise gzip a text or CSV file, and an encoded
 // body is sent with no Content-Length at all, since the length the route declares is not what is sent.
 const NO_STORE = { 'Cache-Control': 'private, no-store, no-transform' };
-const notFoundResponse = () => new Response('Not found', { status: 404, headers: NO_STORE });
+const notFoundResponse = async () =>
+  new Response((await getText())('Not found'), { status: 404, headers: NO_STORE });
 
 export async function GET(
   _request: Request,
@@ -92,6 +94,7 @@ export async function GET(
       return notFoundResponse();
     }
     getRuntime().log.error('file.download_failed', { errorCode: errorCode(error) });
-    return new Response('Something went wrong', { status: 500, headers: NO_STORE });
+    const t = await getText();
+    return new Response(t('Something went wrong'), { status: 500, headers: NO_STORE });
   }
 }

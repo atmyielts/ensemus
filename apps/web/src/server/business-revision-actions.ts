@@ -19,6 +19,7 @@ import type { BusinessProposalFormState } from '@/lib/business-proposal-form';
 import { businessRevisionFields, businessRevisionPayload } from '@/lib/business-revision-input';
 import { requireTenantForAction } from './tenant';
 import { assertConnectorsEnabled } from './api';
+import { inWords } from './language';
 import { getRuntime } from './runtime';
 const text = (form: FormData, name: string) => {
   const value = form.get(name);
@@ -30,7 +31,7 @@ export async function reviseBusinessProposalAction(
   form: FormData,
 ): Promise<BusinessProposalFormState> {
   const org = idSchema.safeParse(idOf(form, 'organizationId'));
-  if (!org.success) return { code: 'INVALID_INPUT' };
+  if (!org.success) return inWords({ code: 'INVALID_INPUT' });
   const { database, context } = await requireTenantForAction(org.data);
   const values: Record<string, string> = {};
   let approvalId: string;
@@ -97,7 +98,7 @@ export async function reviseBusinessProposalAction(
           getRuntime().log.error('audit.refusal_failed', { errorCode: errorCode(failure) }),
       );
     if (!(error instanceof AppError)) throw error;
-    return { code: error.code, values, revision: (state.revision ?? 0) + 1 };
+    return inWords({ code: error.code, values, revision: (state.revision ?? 0) + 1 });
   }
   revalidatePath(`/o/${org.data}/external-actions`);
   revalidatePath(`/o/${org.data}/approvals`);

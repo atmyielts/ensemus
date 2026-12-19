@@ -214,45 +214,44 @@ export function KnowledgeForm({
         </section>
       )}
       {state.simulation && (
-        <section aria-label="Simulation result" className="stack">
+        <section aria-label={t('Simulation result')} className="stack">
           <h2 tabIndex={-1} ref={resultHeading}>
-            What this proposal would allow
+            {t('What this proposal would allow')}
           </h2>
           {state.coverage !== 'complete' && (
             <p className="notice">
-              These results cover company knowledge only. Everything else is shown as not permitted,
-              because the rules for assistants cannot be compared here yet.
+              {t(
+                'These results cover company knowledge only. Everything else is shown as not permitted, because the rules for assistants cannot be compared here yet.',
+              )}
             </p>
           )}
           {!state.simulation.length ? (
-            <Empty>No current workloads were available to compare.</Empty>
+            <Empty>{t('No current workloads were available to compare.')}</Empty>
           ) : (
             <div className="table-wrap">
               <Table>
                 <TableCaption>
-                  Data-sharing policy for this proposal. This comparison sends nothing.
+                  {t('Data-sharing policy for this proposal. This comparison sends nothing.')}
                 </TableCaption>
                 <TableHeader>
                   <TableRow>
-                    <TableHead scope="col">Workload</TableHead>
-                    <TableHead scope="col">Sensitivity</TableHead>
-                    <TableHead scope="col">Policy permits sharing?</TableHead>
-                    <TableHead scope="col">Reason</TableHead>
+                    <TableHead scope="col">{t('Workload')}</TableHead>
+                    <TableHead scope="col">{t('Sensitivity')}</TableHead>
+                    <TableHead scope="col">{t('Policy permits sharing?')}</TableHead>
+                    <TableHead scope="col">{t('Reason')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {state.simulation.map((row, i) => (
                     <TableRow key={i}>
+                      <TableCell>{row.name ?? `${row.key} · ${row.purpose}`}</TableCell>
                       <TableCell>
-                        {row.key} · {row.purpose}
+                        <ClassificationBadge value={row.classification} t={t} />
                       </TableCell>
                       <TableCell>
-                        <ClassificationBadge value={row.classification} />
+                        {t(row.wouldTransmit ? 'Compatible with this proposal' : 'Not permitted')}
                       </TableCell>
-                      <TableCell>
-                        {row.wouldTransmit ? 'Compatible with this proposal' : 'Not permitted'}
-                      </TableCell>
-                      <TableCell>{sharingReason(row.reasonCode)}</TableCell>
+                      <TableCell>{row.reason ?? sharingReason(row.reasonCode)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

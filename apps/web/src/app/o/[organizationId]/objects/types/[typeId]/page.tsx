@@ -32,14 +32,16 @@ import {
 import { SubmitButton } from '@/components/submit-button';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
 import { raiseObjectTypeAction, retryObjectMigrationAction } from '@/server/object-actions';
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
 import { requireTenant, orNotFound } from '@/server/tenant';
-export const metadata = { title: 'Custom type | Ensemus' };
-const LEVEL: Record<string, string> = {
+export const generateMetadata = titled('Custom type');
+const LEVEL: Record<string, string> = phrases({
   public: 'Public',
   internal: 'Internal',
   confidential: 'Confidential',
   restricted: 'Restricted',
-};
+});
 export default async function TypePage({
   params,
   searchParams,
@@ -53,6 +55,7 @@ export default async function TypePage({
     saved?: string;
   }>;
 }) {
+  const t = await getText();
   const { organizationId, typeId } = await params,
     { database, context } = await requireTenant(organizationId),
     type = await orNotFound(getObjectType(database, context, typeId)),
@@ -78,51 +81,54 @@ export default async function TypePage({
     classes = ['public', 'internal', 'confidential', 'restricted'];
   return (
     <OneActionAtATime>
-      <BackLink href={base}>Back to custom records</BackLink>
+      <BackLink href={base}>{t('Back to custom records')}</BackLink>
       <PageHead
         title={type.displayName}
-        description="Each record here follows the same fields. Open one to see or change it."
+        description={t('Each record here follows the same fields. Open one to see or change it.')}
         actions={
           <>
-            {type.state === 'active' && <ActionLink href={`${path}/new`}>Create record</ActionLink>}
+            {type.state === 'active' && (
+              <ActionLink href={`${path}/new`}>{t('Create record')}</ActionLink>
+            )}
             {manager && (
               <ActionLink variant="secondary" href={`${path}/edit`}>
-                Edit type fields
+                {t('Edit type fields')}
               </ActionLink>
             )}
           </>
         }
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       {query.saved && (
         <p className="notice good" role="status">
-          The new version is saved. Existing records are updated in the background; a record that
-          cannot be updated keeps its earlier version.
+          {t(
+            'The new version is saved. Existing records are updated in the background; a record that cannot be updated keeps its earlier version.',
+          )}
         </p>
       )}
       <dl className="facts type-summary">
         <div>
-          <dt>Who can see records, at the least</dt>
+          <dt>{t('Who can see records, at the least')}</dt>
           <dd>
-            <ClassificationBadge value={type.classification} />
+            <ClassificationBadge value={type.classification} t={t} />
           </dd>
         </div>
         <div>
-          <dt>Fields</dt>
+          <dt>{t('Fields')}</dt>
           <dd>{type.fields.length}</dd>
         </div>
         <div>
-          <dt>Field layout version</dt>
+          <dt>{t('Field layout version')}</dt>
           <dd>{type.currentVersionNumber}</dd>
         </div>
       </dl>
       <Card asChild>
         <section className="card" aria-labelledby="records-heading">
-          <h2 id="records-heading">Records</h2>
+          <h2 id="records-heading">{t('Records')}</h2>
           {type.fields.some((f) => f.indexed) && (
             <form method="get" className="inline-form filter">
               <Label htmlFor="object-filter-field">
-                Filter by
+                {t('Filter by')}
                 <NativeSelect id="object-filter-field" name="field" defaultValue={query.field}>
                   {type.fields
                     .filter((f) => f.indexed)
@@ -134,7 +140,7 @@ export default async function TypePage({
                 </NativeSelect>
               </Label>
               <Label htmlFor="object-filter-value">
-                Equals
+                {t('Equals')}
                 <Input
                   id="object-filter-value"
                   name="equals"
@@ -143,11 +149,11 @@ export default async function TypePage({
                 />
               </Label>
               <button type="submit" className="secondary">
-                Filter records
+                {t('Filter records')}
               </button>
               {filter && (
                 <span className="link-line">
-                  <Link href={path}>Clear filter</Link>
+                  <Link href={path}>{t('Clear filter')}</Link>
                 </span>
               )}
             </form>
@@ -156,13 +162,13 @@ export default async function TypePage({
             <div className="table-wrap">
               <Table className="work-table">
                 <TableCaption className="visually-hidden">
-                  Readable {type.displayName} records
+                  {t('Readable {name} records', { name: type.displayName })}
                 </TableCaption>
                 <TableHeader>
                   <TableRow>
-                    <TableHead scope="col">Record</TableHead>
-                    <TableHead scope="col">Who can see this</TableHead>
-                    <TableHead scope="col">Field layout</TableHead>
+                    <TableHead scope="col">{t('Record')}</TableHead>
+                    <TableHead scope="col">{t('Who can see this')}</TableHead>
+                    <TableHead scope="col">{t('Field layout')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -172,11 +178,15 @@ export default async function TypePage({
                         <Link href={`${base}/records/${r.id}`}>{r.displayName}</Link>
                       </TableCell>
                       <TableCell>
-                        <ClassificationBadge value={r.classification} />
+                        <ClassificationBadge value={r.classification} t={t} />
                       </TableCell>
                       <TableCell>
-                        Version {r.typeVersionNumber}
-                        {r.typeVersionNumber < type.currentVersionNumber ? ' (earlier)' : ''}
+                        {t(
+                          r.typeVersionNumber < type.currentVersionNumber
+                            ? 'Version {version} (earlier)'
+                            : 'Version {version}',
+                          { version: r.typeVersionNumber },
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -184,12 +194,12 @@ export default async function TypePage({
               </Table>
             </div>
           ) : (
-            <Empty title={filter ? 'No records match this filter' : 'No records yet'}>
+            <Empty title={filter ? t('No records match this filter') : t('No records yet')}>
               {filter
-                ? 'Try another value, or clear the filter to see every record you can read.'
+                ? t('Try another value, or clear the filter to see every record you can read.')
                 : type.state === 'active'
-                  ? 'Records you create, and records others share with you, appear here.'
-                  : 'This type has been archived, so it no longer takes new records.'}
+                  ? t('Records you create, and records others share with you, appear here.')
+                  : t('This type has been archived, so it no longer takes new records.')}
             </Empty>
           )}
           {page.next && (
@@ -197,7 +207,7 @@ export default async function TypePage({
               <Link
                 href={`${path}?${new URLSearchParams({ after: page.next, ...(filter ? { field: filter.fieldKey, equals: filter.equals } : {}) })}`}
               >
-                Next records
+                {t('Next records')}
               </Link>
             </p>
           )}
@@ -206,11 +216,11 @@ export default async function TypePage({
       {manager && (
         <section className="settings-section" aria-labelledby="updates-heading">
           <div className="section-intro">
-            <h2 id="updates-heading">Updates to existing records</h2>
+            <h2 id="updates-heading">{t('Updates to existing records')}</h2>
             <p>
-              When you change the fields, existing records are updated in the background. A record
-              that cannot be updated keeps its earlier version, and its owner can correct it before
-              you retry.
+              {t(
+                'When you change the fields, existing records are updated in the background. A record that cannot be updated keeps its earlier version, and its owner can correct it before you retry.',
+              )}
             </p>
           </div>
           {migrations.length ? (
@@ -220,15 +230,17 @@ export default async function TypePage({
                   {migrations.map((m) => (
                     <li key={m.id}>
                       <div>
-                        Version {m.from} → {m.to}
+                        {t('Version {from} → {to}', { from: m.from, to: m.to })}
                         <br />
                         <small>
-                          {m.migrated} updated · {m.failed} could not be updated and keep their
-                          earlier version
+                          {t(
+                            '{updated} updated · {failed} could not be updated and keep their earlier version',
+                            { updated: m.migrated, failed: m.failed },
+                          )}
                         </small>
                       </div>
                       <div className="row">
-                        <StatusBadge status={m.status} />
+                        <StatusBadge status={m.status} t={t} />
                         {m.status === 'failed' &&
                           m.to === type.currentVersionNumber &&
                           !migrations.some(
@@ -241,7 +253,7 @@ export default async function TypePage({
                               <input type="hidden" name="version" value={type.version} />
                               <input type="hidden" name="requestKey" value={randomUUID()} />
                               <SubmitButton className="secondary">
-                                Retry remaining records
+                                {t('Retry remaining records')}
                               </SubmitButton>
                             </form>
                           )}
@@ -252,31 +264,32 @@ export default async function TypePage({
               </div>
             </Card>
           ) : (
-            <p className="muted">The fields have not changed since this type was created.</p>
+            <p className="muted">{t('The fields have not changed since this type was created.')}</p>
           )}
           {classes.indexOf(type.classification) < 3 && (
             <details className="gap-above-large">
-              <summary>Make records of this type more private</summary>
+              <summary>{t('Make records of this type more private')}</summary>
               <p className="gap-above-small">
-                This also moves existing records up to the new level. Their owners keep them, and
-                people who no longer qualify lose access. You cannot undo this for this type.
+                {t(
+                  'This also moves existing records up to the new level. Their owners keep them, and people who no longer qualify lose access. You cannot undo this for this type.',
+                )}
               </p>
               <form action={raiseObjectTypeAction} className="fields">
                 <input type="hidden" name="organizationId" value={organizationId} />
                 <input type="hidden" name="typeId" value={type.id} />
                 <input type="hidden" name="version" value={type.version} />
                 <Label htmlFor="object-floor">
-                  New lowest level
+                  {t('New lowest level')}
                   <NativeSelect id="object-floor" name="classification">
                     {classes.slice(classes.indexOf(type.classification) + 1).map((c) => (
                       <option key={c} value={c}>
-                        {LEVEL[c]}
+                        {t(LEVEL[c] ?? c)}
                       </option>
                     ))}
                   </NativeSelect>
                 </Label>
                 <div className="row">
-                  <SubmitButton className="danger">Make more private</SubmitButton>
+                  <SubmitButton className="danger">{t('Make more private')}</SubmitButton>
                 </div>
               </form>
             </details>

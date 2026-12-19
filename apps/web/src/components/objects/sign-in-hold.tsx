@@ -8,6 +8,7 @@ import {
 } from '@/lib/object-editor';
 import { ActionLink, ErrorNotice, ReloadLink } from '../ui';
 import { SubmitButton } from '../submit-button';
+import { useText } from '@/components/words';
 /** No schema/source props, fetches, persistence, or blank invented editor. Only this POST's values. */
 export function ObjectSignInHold({
   scope,
@@ -18,6 +19,7 @@ export function ObjectSignInHold({
   state: ObjectFormState;
   action: (form: FormData) => void;
 }) {
+  const t = useText('records');
   const notice = useRef<HTMLDivElement>(null),
     submitted = state.code === 'SSO_REQUIRED' && objectSubmissionMatches(scope, state.values),
     values = submitted ? state.values : undefined;
@@ -26,31 +28,42 @@ export function ObjectSignInHold({
   }, [submitted, state.revision]);
   const label =
     values?.intent === 'add-field'
-      ? 'Retry adding the field'
+      ? t('Retry adding the field')
       : values?.intent === 'add-relation'
-        ? 'Retry adding the connection'
-        : 'Retry these changes';
+        ? t('Retry adding the connection')
+        : t('Retry these changes');
   return (
-    <section className="fields" aria-label="Company sign-in needed">
+    <section className="fields" aria-label={t('Company sign-in needed')}>
       <div ref={notice} tabIndex={-1}>
-        <ErrorNotice code="SSO_REQUIRED" />
+        <ErrorNotice
+          code="SSO_REQUIRED"
+          message={t(
+            'This organization asks you to sign in with your company account. On the sign-in page, choose “Sign in through your company”.',
+          )}
+        />
       </div>
       <p>
         {submitted
-          ? 'Your submitted values are held on this page. No changes have been saved. Verify company sign-in in another tab, then return here to retry with the original version.'
-          : 'Verify company sign-in before opening this editor. No record or field layout has been loaded.'}
+          ? t(
+              'Your submitted values are held on this page. No changes have been saved. Verify company sign-in in another tab, then return here to retry with the original version.',
+            )
+          : t(
+              'Verify company sign-in before opening this editor. No record or field layout has been loaded.',
+            )}
       </p>
       <div>
         <ActionLink href="/sign-in/sso" target="_blank" variant="secondary">
-          Verify company sign-in in another tab
+          {t('Verify company sign-in in another tab')}
         </ActionLink>
       </div>
       {values && (
         <>
           <details>
-            <summary>Review the submitted values</summary>
+            <summary>{t('Review the submitted values')}</summary>
             <p>
-              These are the values you submitted, without loading the saved record or field layout.
+              {t(
+                'These are the values you submitted, without loading the saved record or field layout.',
+              )}
             </p>
             <dl className="facts">
               {Object.entries(values).map(([name, value]) => (
@@ -58,7 +71,7 @@ export function ObjectSignInHold({
                   <dt>
                     <code>{name}</code>
                   </dt>
-                  <dd>{value || 'Blank'}</dd>
+                  <dd>{value || t('Blank')}</dd>
                 </div>
               ))}
             </dl>
@@ -67,20 +80,20 @@ export function ObjectSignInHold({
             action={action}
             key={state.revision ?? 0}
             className="fields"
-            aria-label="Retry submitted changes"
+            aria-label={t('Retry submitted changes')}
           >
             {Object.entries(values).map(([name, value]) => (
               <input type="hidden" key={name} name={name} value={value} />
             ))}
-            <SubmitButton working="Checking sign-in and retrying">{label}</SubmitButton>
+            <SubmitButton working={t('Checking sign-in and retrying')}>{label}</SubmitButton>
           </form>
         </>
       )}
       <p>
         <ReloadLink href={objectEditorDestination(scope)}>
           {submitted
-            ? 'Discard submitted values and open the original page'
-            : 'Open the original page after verification'}
+            ? t('Discard submitted values and open the original page')
+            : t('Open the original page after verification')}
         </ReloadLink>
       </p>
     </section>

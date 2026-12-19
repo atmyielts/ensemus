@@ -104,7 +104,7 @@ export const SHARED: Phrases = {
   'Could not answer': { uz: 'Javob berib bólmadi', ru: 'Не удалось ответить' },
   'Not available': { uz: 'Mavjud emas', ru: 'Недоступно' },
   'Getting started': { uz: 'Boşlanmoqda', ru: 'Начинается' },
-  'Preparing the brief': { uz: 'Topşiriq tayyorlanmoqda', ru: 'Готовится задание' },
+  'Preparing the brief': { uz: 'Ma’lumotnoma tayyorlanmoqda', ru: 'Готовится справка' },
   'Waiting for a person to review': {
     uz: 'Xodim tekşiruvini kutmoqda',
     ru: 'Ожидает проверки сотрудником',
@@ -247,7 +247,7 @@ export const SHARED: Phrases = {
     },
   'Owner confirms': { uz: 'Mas’ul tasdiqlaydi', ru: 'Подтверждает ответственный' },
   'a file is attached': { uz: 'fayl biriktirilgan', ru: 'прикреплён файл' },
-  'a reviewer approves': { uz: 'tekşiruvçi ma’qullagan', ru: 'проверяющий одобрил' },
+  'a reviewer approves': { uz: 'tekşiruvçi tasdiqlagan', ru: 'проверяющий согласовал' },
   'the outside system confirms it': {
     uz: 'taşqi tizim tasdiqlagan',
     ru: 'внешняя система подтвердила',

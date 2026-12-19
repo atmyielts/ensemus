@@ -22,6 +22,7 @@ import { notFound, redirect } from 'next/navigation';
 import type { BillingAccountFormState } from '@/components/billing-account-form';
 import { requireAccountTenant } from './tenant';
 import { getRuntime } from './runtime';
+import { inWords } from './language';
 
 const text = (form: FormData, key: string) => {
   const value = form.get(key);
@@ -74,11 +75,11 @@ export async function saveBillingAccountFormAction(
     revalidatePath(`/o/${organizationId}/account/billing`);
     return { values, version: result.version, saved: true };
   } catch (error) {
-    return {
+    return inWords({
       values,
       version: /^[1-9]\d*$/.test(wireVersion) ? Number(wireVersion) : null,
       code: await codeFor(error, tenant),
-    };
+    });
   }
 }
 

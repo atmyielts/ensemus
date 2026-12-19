@@ -6,13 +6,15 @@ import { AppError, canonicalId } from '@ensemus/application';
 import {
   createRule,
   draftRule,
+  listRuleMembers,
   removeRule,
   replaceRule,
   setRuleActive,
 } from '@ensemus/application/automation-rules';
 import { errorCode } from '@ensemus/telemetry';
 import { redirect } from 'next/navigation';
-import { RULE_STEPS, ruleDefinitionOf, type RuleDraft } from '@/lib/rule-words';
+import { RULE_STEPS, ruleDefinitionOf, ruleSummary, type RuleDraft } from '@/lib/rule-words';
+import { getText, inWords } from './language';
 import { getRuntime } from './runtime';
 import { requireTenant } from './tenant';
 
@@ -24,7 +26,15 @@ const text = (form: FormData, name: string) => {
 };
 const idOf = (form: FormData, name: string) => canonicalId(text(form, name));
 
-export type RuleFormState = { code?: string; draft?: string; hookToken?: string; reason?: string };
+export type RuleFormState = {
+  code?: string;
+  message?: string;
+  draft?: string;
+  /** The draft in plain words, for a person who does not read English. */
+  summary?: string;
+  hookToken?: string;
+  reason?: string;
+};
 
 /** Reads a sentence into a draft, shown back for the person to check and save. */
 export async function draftRuleAction(
@@ -36,9 +46,14 @@ export async function draftRuleAction(
   try {
     const result = await draftRule(database, context, text(form, 'words'));
     if (!result.ok) return { reason: result.reason };
-    return { draft: JSON.stringify({ name: result.name, ...result.definition }) };
+    const draft = JSON.stringify({ name: result.name, ...result.definition });
+    const t = await getText();
+    if (t.language === 'en') return { draft };
+    const people = await listRuleMembers(database, context);
+    const nameOf = (id: string) => people.find((one) => one.membershipId === id)?.name;
+    return { draft, summary: ruleSummary(result.definition, nameOf, t, true) };
   } catch (error) {
-    return { code: codeOf(error) };
+    return inWords({ code: codeOf(error) });
   }
 }
 
@@ -59,12 +74,13 @@ export async function saveRuleAction(
     return hookToken ? { hookToken } : { draft: '' };
   } catch (error) {
     getRuntime().log.info('rules.save_refused', { errorCode: errorCode(error) });
-    return { code: codeOf(error) };
+    return inWords({ code: codeOf(error) });
   }
 }
 
 export type ReplaceRuleState = {
   code?: string;
+  message?: string;
   hookToken?: string;
   values?: RuleDraft;
   /** Changes with each refusal, so the form starts again from what came back. */
@@ -104,7 +120,7 @@ export async function replaceRuleAction(
     if (hookToken) return { hookToken };
   } catch (error) {
     getRuntime().log.info('rules.replace_refused', { errorCode: errorCode(error) });
-    return { code: codeOf(error), values, revision: (previous.revision ?? 0) + 1 };
+    return inWords({ code: codeOf(error), values, revision: (previous.revision ?? 0) + 1 });
   }
   redirect(`${page(organizationId)}?notice=changed`);
 }

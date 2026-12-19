@@ -16,13 +16,19 @@ import { revalidatePath } from 'next/cache';
 import { notFound, redirect } from 'next/navigation';
 import { stepUpPath } from '@/lib/step-up';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
+import { inWords } from '@/server/language';
 import { requireMarketplace } from '@/server/marketplace-api';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
 
 export type MarketplaceOperation =
   'register' | 'submit' | 'withdraw' | 'delist' | 'install' | 'remove';
-export type MarketplaceFormState = { code?: string; stepUp?: string; displayName?: string };
+export type MarketplaceFormState = {
+  code?: string;
+  message?: string;
+  stepUp?: string;
+  displayName?: string;
+};
 
 export async function marketplaceAction(
   operation: MarketplaceOperation,
@@ -83,10 +89,14 @@ export async function marketplaceAction(
     if (failure?.code === 'RESTORE_PENDING') redirect('/restoring');
     const values = operation === 'register' ? { displayName: displayName.slice(0, 120) } : {};
     if (failure?.code === 'MFA_REQUIRED')
-      return { ...values, code: failure.code, stepUp: stepUpPath(organizationId, returnPath) };
-    if (failure) return { ...values, code: failure.code };
+      return inWords({
+        ...values,
+        code: failure.code,
+        stepUp: stepUpPath(organizationId, returnPath),
+      });
+    if (failure) return inWords({ ...values, code: failure.code });
     getRuntime().log.error('marketplace.change_failed', { errorCode: errorCode(error) });
-    return { ...values, code: 'UNEXPECTED' };
+    return inWords({ ...values, code: 'UNEXPECTED' });
   }
   revalidatePath(base, 'layout');
   if (operation === 'remove') revalidatePath(`${root}/skills`, 'layout');

@@ -8,6 +8,7 @@ import type { ObjectField } from '@ensemus/domain/custom-object';
 
 export type ObjectFormState = {
   code?: string;
+  message?: string;
   values?: Record<string, string>;
   revision?: number;
   notice?: 'field_added' | 'relation_added';

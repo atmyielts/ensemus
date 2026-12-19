@@ -9,15 +9,19 @@ import {
   type SuiteCapability,
   type SuiteConnectorType,
 } from '@ensemus/domain/workspace-suites';
+import { ClientWords } from '@/components/client-words';
 import { ConfirmForm } from '@/components/confirm-form';
 import { ResourceRefresh } from '@/components/resource-refresh';
 import { Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
 import { messageFor } from '@/lib/messages';
+import { phrases, type Text } from '@/lib/text';
+import { getText, titled } from '@/server/language';
 import { platformClientId } from '@/server/oauth';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
 import { revokeMyConnectionAction } from './actions';
 import {
+  attemptLabel,
   capabilityLabel,
   CONNECTION_STATE_WORDS,
   MEMBER_CAPABILITY_WORDS,
@@ -25,10 +29,10 @@ import {
 } from './capability-words';
 import { MyConnectForm, type MyCapabilityChoice } from './my-connect-form';
 
-export const metadata = { title: 'Your connections | Ensemus' };
+export const generateMetadata = titled('Your connections');
 
 /** Where the member's own consent got to, in plain words. Never the provider's own text. */
-const ATTEMPT_WORDS: Record<string, { label: string; tone: string; detail: string }> = {
+const ATTEMPT_WORDS: Record<string, { label: string; tone: string; detail: string }> = phrases({
   pending: {
     label: 'Waiting for you',
     tone: 'attention',
@@ -52,15 +56,15 @@ const ATTEMPT_WORDS: Record<string, { label: string; tone: string; detail: strin
     tone: '',
     detail: 'This took longer than ten minutes, so nothing was connected. Start again.',
   },
-};
+});
 
 const IN_PROGRESS = new Set(['pending', 'code_received', 'exchanging']);
 
 /** What each account brings, in a line, before anyone chooses. */
-const PROVIDER_BLURB: Record<SuiteConnectorType, string> = {
+const PROVIDER_BLURB: Record<SuiteConnectorType, string> = phrases({
   google_workspace: 'Your Google mail, calendar and documents.',
   microsoft_365: 'Your Microsoft mail, calendar and documents, and Teams chat.',
-};
+});
 
 /** The member's own attempt the callback sent them back to, or nothing if it is not theirs. */
 async function ownAttempt(
@@ -82,19 +86,18 @@ async function ownAttempt(
 function choicesFor(
   connectorType: SuiteConnectorType,
   allowed: readonly SuiteCapability[],
+  t: Text,
 ): MyCapabilityChoice[] {
   return Object.entries(MEMBER_CAPABILITY_WORDS).flatMap(([id, words]) => {
     const scopes = CAPABILITY_SCOPES[connectorType][id as SuiteCapability];
     return allowed.includes(id as SuiteCapability) && scopes.length > 0
-      ? [{ id, label: words.label, description: words.description, scopes }]
+      ? [{ id, label: t(words.label), description: t(words.description), scopes }]
       : [];
   });
 }
 
-const listed = (capabilities: readonly SuiteCapability[]) =>
-  capabilities.length === 0
-    ? 'nothing yet'
-    : capabilities.map((capability) => capabilityLabel(capability).toLowerCase()).join(', ');
+const listed = (capabilities: readonly SuiteCapability[], t: Text) =>
+  capabilities.map((capability) => t(capabilityLabel(capability)).toLowerCase()).join(', ');
 
 export default async function MyConnectionsPage({
   params,
@@ -103,6 +106,7 @@ export default async function MyConnectionsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; authorization?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { error, authorization } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -119,25 +123,34 @@ export default async function MyConnectionsPage({
   return (
     <>
       <PageHead
-        title="Your connections"
-        description="Connect your own Google or Microsoft account, so assistants you start can help with your mail, calendar and documents. Only you, and assistants you start, can use it."
+        title={t('Your connections')}
+        description={t(
+          'Connect your own Google or Microsoft account, so assistants you start can help with your mail, calendar and documents. Only you, and assistants you start, can use it.',
+        )}
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       <div className="stack">
         {attempt && attemptWords && (
           <Card asChild>
             <section className="card" aria-labelledby="attempt-heading">
-              <h2 id="attempt-heading">Connecting</h2>
+              <h2 id="attempt-heading">{t('Connecting')}</h2>
               <div role="status">
                 <span className="row">
                   <strong>{attempt.displayName}</strong>
-                  <span className={`badge ${attemptWords.tone}`}>{attemptWords.label}</span>
+                  <span className={`badge ${attemptWords.tone}`}>
+                    {attemptLabel(attemptWords.label, t)}
+                  </span>
                 </span>
                 <p className="muted">
-                  {SUITE_NAMES[attempt.connectorType]}, started {formatDateTime(attempt.createdAt)}.{' '}
-                  {(isOAuthErrorCode(attempt.errorCode) && messageFor(attempt.errorCode)) ||
-                    attemptWords.detail ||
-                    'Nothing was connected. Start again.'}
+                  {t.parts('{service}, started {date}.', {
+                    service: SUITE_NAMES[attempt.connectorType],
+                    date: formatDateTime(attempt.createdAt, t.language),
+                  })}{' '}
+                  {t(
+                    (isOAuthErrorCode(attempt.errorCode) && messageFor(attempt.errorCode)) ||
+                      attemptWords.detail ||
+                      'Nothing was connected. Start again.',
+                  )}
                 </p>
               </div>
               <ResourceRefresh active={IN_PROGRESS.has(attempt.status)} />
@@ -146,17 +159,19 @@ export default async function MyConnectionsPage({
         )}
         <Card asChild>
           <section className="card" aria-labelledby="mine-heading">
-            <h2 id="mine-heading">Connected accounts</h2>
+            <h2 id="mine-heading">{t('Connected accounts')}</h2>
             {mine.length === 0 ? (
-              <Empty title="No accounts connected yet">
-                Connect Google Workspace or Microsoft 365 below, and assistants you start can work
-                with it.
+              <Empty title={t('No accounts connected yet')}>
+                {t(
+                  'Connect Google Workspace or Microsoft 365 below, and assistants you start can work with it.',
+                )}
               </Empty>
             ) : (
               <>
                 <p className="muted">
-                  Nobody else at your company can use these or see what they reach. An administrator
-                  can see that you have one, and can disconnect it.
+                  {t(
+                    'Nobody else at your company can use these or see what they reach. An administrator can see that you have one, and can disconnect it.',
+                  )}
                 </p>
                 <ul className="list gap-above">
                   {mine.map((connection) => {
@@ -168,12 +183,18 @@ export default async function MyConnectionsPage({
                       <li key={connection.id} className="block">
                         <span className="row">
                           <strong>{connection.displayName}</strong>
-                          <span className={`badge ${state.tone}`}>{state.label}</span>
+                          <span className={`badge ${state.tone}`}>{t(state.label)}</span>
                         </span>
                         <p className="muted">
-                          {SUITE_NAMES[connection.connectorType]}, connected{' '}
-                          {formatDateTime(connection.createdAt)}. Assistants you start may use it
-                          for {listed(connection.capabilities)}.
+                          {t.parts('{service}, connected {date}.', {
+                            service: SUITE_NAMES[connection.connectorType],
+                            date: formatDateTime(connection.createdAt, t.language),
+                          })}{' '}
+                          {connection.capabilities.length === 0
+                            ? t('Assistants you start may use it for nothing yet.')
+                            : t('Assistants you start may use it for {list}.', {
+                                list: listed(connection.capabilities, t),
+                              })}
                         </p>
                         {connection.state !== 'revoked' && (
                           <div className="gap-above">
@@ -189,11 +210,18 @@ export default async function MyConnectionsPage({
                                   <input type="hidden" name="connectionId" value={connection.id} />
                                 </>
                               }
-                              summary="Disconnect"
-                              summaryLabel={`Disconnect ${connection.displayName}`}
-                              consequence={`Disconnect ${connection.displayName} for good. Assistants stop using it at once, and anything not yet sent through it will not go out. To use it again, connect it again.`}
-                              confirmLabel="Disconnect for good"
-                              confirmFullLabel={`Disconnect for good: ${connection.displayName}`}
+                              summary={t('Disconnect')}
+                              summaryLabel={t('Disconnect {name}', {
+                                name: connection.displayName,
+                              })}
+                              consequence={t(
+                                'Disconnect {name} for good. Assistants stop using it at once, and anything not yet sent through it will not go out. To use it again, connect it again.',
+                                { name: connection.displayName },
+                              )}
+                              confirmLabel={t('Disconnect for good')}
+                              confirmFullLabel={t('Disconnect for good: {name}', {
+                                name: connection.displayName,
+                              })}
                             />
                           </div>
                         )}
@@ -207,28 +235,30 @@ export default async function MyConnectionsPage({
         </Card>
         <section aria-labelledby="connect-heading">
           <div className="section-intro">
-            <h2 id="connect-heading">Connect an account</h2>
+            <h2 id="connect-heading">{t('Connect an account')}</h2>
             <p>
-              You agree on Google’s or Microsoft’s own page, and Ensemus never sees your password.
-              Anything an assistant sends or changes through it waits for approval, as your
-              company’s rules say.
+              {t(
+                'You agree on Google’s or Microsoft’s own page, and Ensemus never sees your password. Anything an assistant sends or changes through it waits for approval, as your company’s rules say.',
+              )}
             </p>
           </div>
           {!enabled ? (
             <p className="notice warn flush">
-              Connecting accounts isn’t turned on for your company yet. Ask whoever set up Ensemus
-              for your company to turn it on.
+              {t(
+                'Connecting accounts isn’t turned on for your company yet. Ask whoever set up Ensemus for your company to turn it on.',
+              )}
             </p>
           ) : allowed.length === 0 ? (
-            <Empty title="Not available at your company">
-              Your company doesn’t let people connect their own accounts. Ask an administrator if
-              you need to.
+            <Empty title={t('Not available at your company')}>
+              {t(
+                'Your company doesn’t let people connect their own accounts. Ask an administrator if you need to.',
+              )}
             </Empty>
           ) : (
             <div className="stack">
               {SUITE_CONNECTOR_TYPES.map((connectorType) => {
                 const providerName = SUITE_NAMES[connectorType];
-                const choices = choicesFor(connectorType, allowed);
+                const choices = choicesFor(connectorType, allowed, t);
                 const ready = platformClientId(SUITE_PROVIDER[connectorType]) !== null;
                 return (
                   <Card asChild>
@@ -238,43 +268,49 @@ export default async function MyConnectionsPage({
                       aria-labelledby={`provider-${connectorType}`}
                     >
                       <h3 id={`provider-${connectorType}`}>{providerName}</h3>
-                      <p className="muted">{PROVIDER_BLURB[connectorType]}</p>
+                      <p className="muted">{t(PROVIDER_BLURB[connectorType])}</p>
                       <dl className="details gap-above">
                         <div>
-                          <dt>What it allows</dt>
+                          <dt>{t('What it allows')}</dt>
                           <dd>
                             {choices.length === 0
-                              ? 'Nothing yet'
+                              ? t('Nothing yet')
                               : choices.map((choice) => choice.label).join(', ')}
                           </dd>
                         </div>
                         <div>
-                          <dt>Who can use it</dt>
-                          <dd>Only you, and assistants you start</dd>
+                          <dt>{t('Who can use it')}</dt>
+                          <dd>{t('Only you, and assistants you start')}</dd>
                         </div>
                         <div>
-                          <dt>To stop</dt>
-                          <dd>Disconnect it on this page, at any time</dd>
+                          <dt>{t('To stop')}</dt>
+                          <dd>{t('Disconnect it on this page, at any time')}</dd>
                         </div>
                       </dl>
                       <div className="divided">
                         {!ready ? (
                           <p className="muted">
-                            Connecting {providerName} isn’t set up for your company yet. Ask whoever
-                            set up Ensemus for your company to set it up.
+                            {t(
+                              'Connecting {service} isn’t set up for your company yet. Ask whoever set up Ensemus for your company to set it up.',
+                              { service: providerName },
+                            )}
                           </p>
                         ) : choices.length === 0 ? (
                           <p className="muted">
-                            Nothing your company lets people connect is available for {providerName}{' '}
-                            yet.
+                            {t(
+                              'Nothing your company lets people connect is available for {service} yet.',
+                              { service: providerName },
+                            )}
                           </p>
                         ) : (
-                          <MyConnectForm
-                            organizationId={organizationId}
-                            connectorType={connectorType}
-                            providerName={providerName}
-                            capabilities={choices}
-                          />
+                          <ClientWords t={t} areas={['my-connection']}>
+                            <MyConnectForm
+                              organizationId={organizationId}
+                              connectorType={connectorType}
+                              providerName={providerName}
+                              capabilities={choices}
+                            />
+                          </ClientWords>
                         )}
                       </div>
                     </section>
