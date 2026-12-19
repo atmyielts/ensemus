@@ -1,91 +1,91 @@
 ---
-title: Boşlaş
+title: Işni boşlaş
 ---
 
-# Boşlaş
+# Işni boşlaş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Ensemus taşkilotingizning işlari, odamlari va tasdiqlaşlarini bir joyda saqlaydi. Bu sahifa sizni hisob oçişdan birinçi işingizni yaratişgaça olib boradi.
+Ensemus taşkilotingizning vazifalari, xodimlari va tasdiqlarini bir joyda saqlaydi. Bu sahifa hisob oçişdan birinçi vazifani yaratişgaça bólgan yólni kórsatadi.
 
 ## Hisob oçiş
 
-Hisobni qanday oçişingiz órnatmangiz qanday sozlanganiga boǵliq.
+Hisob qanday oçilişi Ensemus’ingiz qanday sozlanganiga boǵliq.
 
-- Agar kiriş sahifasida **New here? Create an account** (Bu yerda yangimisiz? Hisob yarating) deb yozilgan bólsa, **Create an account** (hisob yaratiş) havolasini tanlang. **Name** (ism), **Email** (elektron poçta) va **Password** (parol) maydonlarini tóldiring, keyin **Create account** (hisob yaratiş) tugmasini bosing.
-- Agar **Given a setup code? Use it here** (Sizga sozlaş kodi berilganmi? Uni şu yerda işlating) deb yozilgan bólsa, erkin róyxatdan ótiş óçirilgan. Sozlaş kodini sizga órnatmani yurituvçi odam beradi. **Use it here** (şu yerda işlatiş) havolasini tanlang, **Setup code** (sozlaş kodi), **Name**, **Email** va **Password** maydonlarini tóldiring, keyin **Create account** tugmasini bosing.
-- Agar sizni kimdir taklif qilgan bólsa, avval uning havolasini oçing va [Odamlarni taklif qiliş](members-and-invitations.md) sahifasidagi kórsatmalarga amal qiling.
+- Kiriş sahifasida **Hali hisobingiz yóqmi? Hisob yaratiş** deb yozilgan bólsa, **Hisob yaratiş** havolasini bosing. **Ism**, **Elektron poçta** va **Parol** maydonlarini tóldiring, keyin **Hisob yaratiş** tugmasini bosing.
+- **Sizga faollaştiriş kodi berilganmi? Kodni kiritiş** deb yozilgan bólsa, hammaga oçiq róyxatdan ótiş óçirilgan. Faollaştiriş kodini sizga Ensemus’ni boşqaradigan mutaxassis beradi. **Kodni kiritiş** havolasini bosing, **Faollaştiriş kodi**, **Ism**, **Elektron poçta** va **Parol** maydonlarini tóldiring, keyin **Hisob yaratiş** tugmasini bosing.
+- Sizni kimdir taklif qilgan bólsa, avval u yuborgan havolani oçing va [Xodimlarni taklif qiliş](members-and-invitations.md) sahifasidagi kórsatmalarga amal qiling.
 
-Parol kamida 12 ta belgidan iborat bólişi kerak. Sozlaş kodi bir marta, bitta hisob uçun işlaydi.
+Parol kamida 12 belgidan iborat bólişi kerak. Faollaştiriş kodi bir marta, bitta hisob uçun işlaydi.
 
 ## Taşkilotingizni yaratiş
 
-Tizimga kirgan bólsangiz va heç qaysi taşkilotga a’zo bólmasangiz, **Set up your organization** (taşkilotingizni sozlang) sahifasini kórasiz.
+Hisobingizga kirgan bólsangiz va hali heç qaysi taşkilotga qóşilmagan bólsangiz, **Taşkilotingizni yarating** sahifasini kórasiz.
 
-1. **Organization name** (taşkilot nomi) maydonini tóldiring, kópi bilan 120 ta belgi.
-2. **Who is responsible for your data** (ma’lumotlaringiz uçun kim javobgar) bólimini óqing. Unda bu qanday turdagi órnatma ekani aytilgan.
-3. **Create organization** (taşkilot yaratiş) tugmasini bosing.
+1. **Taşkilot nomi** maydonini tóldiring, kópi bilan 120 belgi.
+2. **Ma’lumotlaringiz uçun kim javob beradi** bólimini óqing. Unda Ensemus’ning qaysi turidan foydalanayotganingiz yozilgan.
+3. **Taşkilot yaratiş** tugmasini bosing.
 
-Siz taşkilotning egasiga aylanasiz va uning [Boş sahifasi](home.md) oçiladi. Tugmani ikki marta bossangiz ham, bitta taşkilot yaratiladi.
+Siz taşkilot egasi bólasiz va uning [boş sahifasi](home.md) oçiladi. Tugmani ikki marta bossangiz ham, bitta taşkilot yaratiladi.
 
-Keyinçalik ega nomni ózgartirişi mumkin. **Boşqaruv** sahifasini oçing, **Company name** (kompaniya nomi) bólimini toping, **Rename** (nomini ózgartiriş) bólimini oçing va **Save name** (nomni saqlaş) tugmasini bosing. Yangi nomni hamma darhol kóradi va ózgariş audit jurnaliga yoziladi. Siz allaqaçon birga işlayotgan hamkor kompaniya eski nomni kórişda davom etişi mumkin.
+Taşkilot egasi nomni keyin ózgartirişi mumkin. **Boşqaruv** bólimini oçing, **Kompaniya nomi** bólimini toping, **Nomini ózgartiriş** bandini oçing va **Nomni saqlaş** tugmasini bosing. Yangi nomni hamma darhol kóradi, ózgariş amallar tarixiga yoziladi. Siz allaqaçon birga işlayotgan hamkor kompaniyaga eski nom kórinişda davom etişi mumkin.
 
-## Ma’lumotlaringiz uçun kim javobgar (Who is responsible for your data)
+## Ma’lumotlaringiz uçun kim javob beradi
 
-Sahifa órnatmangizga tegişli bayonotni quyidagi sózlar bilan kórsatadi.
+Sahifada foydalanayotgan Ensemus turiga mos matn kórsatiladi. Uning sózlari quyidagiça.
 
 ### Ensemus Cloud
 
-- "Ensemus hosts this service and stores your organization’s data. The data stays yours." (Ensemus bu xizmatni óz serverlarida yuritadi va taşkilotingiz ma’lumotlarini saqlaydi. Ma’lumotlar sizniki bólib qoladi.)
-- "Ensemus supplies the approved AI model providers. Content may be sent to those providers under the applicable terms and your organization’s policy." (Tasdiqlangan AI model provayderlarini Ensemus taqdim etadi. Kontent tegişli şartlar va taşkilotingiz qoidalariga muvofiq şu provayderlarga yuborilişi mumkin.)
+- “Xizmatni Ensemus yuritadi va taşkilotingiz ma’lumotlarini ózida saqlaydi. Ma’lumotlar sizniki bólib qoladi.”
+- “Tasdiqlangan AI modeli provayderlarini Ensemus taqdim etadi. Ma’lumotlar ularga amaldagi şartlar va taşkilotingiz qoidalariga muvofiq yuborilişi mumkin.”
 
-### Óz modellaringiz bilan işlaydigan Ensemus
+### Óz AI modellaringiz bilan Ensemus
 
-- "Ensemus hosts this service and stores your organization’s data. The data stays yours." (Ensemus bu xizmatni óz serverlarida yuritadi va taşkilotingiz ma’lumotlarini saqlaydi. Ma’lumotlar sizniki bólib qoladi.)
-- "For third-party providers, you connect models with your own keys and pay those providers directly." (Uçinçi tomon provayderlarining modellarini óz kalitlaringiz bilan ulaysiz va şu provayderlarga tóǵridan-tóǵri ózingiz tólaysiz.)
-- "Ensemus still processes your data in the hosted service." (Şunda ham Ensemus ma’lumotlaringizni óz serverlaridagi xizmatda qayta işlaydi.)
+- “Xizmatni Ensemus yuritadi va taşkilotingiz ma’lumotlarini ózida saqlaydi. Ma’lumotlar sizniki bólib qoladi.”
+- “Boşqa provayderlarning modellarini óz kalitlaringiz bilan ulaysiz va haqini bevosita ularga tólaysiz.”
+- “Bunda ham ma’lumotlaringizni Ensemus óz xizmatida qayta işlaydi.”
 
 ### Ensemus Sovereign
 
-- "Your organization runs Ensemus on infrastructure it controls, including the database, the file storage and the AI models." (Taşkilotingiz Ensemus’ni ózi nazorat qiladigan infratuzilmada yuritadi, jumladan ma’lumotlar bazasi, fayllar ombori va AI modellarini ham.)
-- "This installation can run independently of Ensemus-hosted services. Diagnostics leave only if you choose to send them." (Bu órnatma Ensemus serverlaridagi xizmatlardan mustaqil işlay oladi. Diagnostika ma’lumotlari faqat siz yuborişni tanlasangiz taşqariga çiqadi.)
-- "Your organization is responsible for operating, securing and backing up this installation, and for what its models cost." (Bu órnatmani işlatiş, himoyalaş va zaxira nusxasini oliş, şuningdek modellar xarajati uçun taşkilotingiz javobgar.)
+- “Ensemus taşkilotingiz ózi boşqaradigan serverlarda işlaydi. Ma’lumotlar bazasi, fayllar ombori va AI modellari ham şu yerda joylaşgan.”
+- “Bu tizim Ensemus serverlariga boǵlanmasdan mustaqil işlay oladi. Nosozliklarni aniqlaş uçun kerakli texnik ma’lumotlar faqat ózingiz yuborsangiz taşqariga çiqadi.”
+- “Tizimning işlaşi, himoyasi va zaxira nusxalari, şuningdek AI modellari xarajatlari uçun taşkilotingiz javob beradi.”
 
-AI imkoniyatlari taşkilotingiz uçun tasdiqlangan modellardan foydalanadi. Bu modellar qanday ma’lumotlarni olişi mumkinligini taşkilotingiz qoidalari belgilaydi.
+AI imkoniyatlari taşkilotingiz uçun tasdiqlangan modellar yordamida işlaydi. Bu modellarga qanday ma’lumotlar berilişini taşkilotingiz qoidalari belgilaydi.
 
-## Tizimda yól topiş
+## Kerakli sahifani topiş
 
-Kengroq ekranlarda iş maydoni sahifalari órtasida ótiş uçun çap tomondagi menyudan foydalaning. Telefonda **Boş sahifa**, **Işlar**, **Tasdiqlaşlar** va **Xabarlar** pastki panelda turadi. Tóliq menyu va hisobingiz uçun **More** (yana) tugmasini bosing. Sizni biror narsa kutayotgan bólsa, **Tasdiqlaşlar** va **Xabarlar** yonida raqam kórinadi.
+Keng ekranda sahifalar orasida ótiş uçun çap tomondagi menyudan foydalaning. Telefonda **Boş sahifa**, **Vazifalar**, **Tasdiqlaş** va **Xabarlar** pastki qatorda turadi. Tóliq menyu va hisobingizni oçiş uçun **Yana** tugmasini bosing. Sizni biror narsa kutayotgan bólsa, **Tasdiqlaş** va **Xabarlar** yonida uning soni kórinadi.
 
 Keyingi qadamlar:
 
-1. **New work** (yangi iş) tugmasini bosing va xohlagan natijangizni tasvirlang. [Işlar (Work Units)](work-units.md) sahifasiga qarang.
-2. **Odamlar va jamoalar** sahifasini oçing va kimnidir taklif qiling. [Odamlarni taklif qiliş](members-and-invitations.md) sahifasiga qarang.
-3. Işlarni guruhlamoqçi bólsangiz, **Mijozlar va loyihalar** sahifasini oçing. [Mijozlar va loyihalar](clients-and-projects.md) sahifasiga qarang.
+1. **Yangi vazifa** tugmasini bosing va qanday natija kerakligini yozing. [Vazifalar](work-units.md) sahifasiga qarang.
+2. **Xodimlar va jamoalar** sahifasini oçing va kimnidir taklif qiling. [Xodimlarni taklif qiliş](members-and-invitations.md) sahifasiga qarang.
+3. Vazifalarni guruhlamoqçi bólsangiz, **Mijozlar va loyihalar** sahifasini oçing. [Mijozlar va loyihalar](clients-and-projects.md) sahifasiga qarang.
 
-## Agar bir neçta taşkilotga a’zo bólsangiz
+## Bir neçta taşkilotda işlasangiz
 
-Bir neçta taşkilotingiz bólsa, menyuda **Switch organization** (taşkilotni almaştiriş) paydo bóladi. U **Your workspaces** (iş maydonlaringiz) róyxatini kórsatadi. Birini tanlang yoki **Open workspace list** (iş maydonlari róyxatini oçiş) bandini tanlang: **Your organizations** (taşkilotlaringiz) róyxati va har biridagi rolingiz kórinadi. Faqat bitta taşkilotga a’zo bólsangiz, tizimga kirganingizdan keyin u darhol oçiladi.
+Taşkilotingiz bittadan kóp bólsa, menyuda **Boşqa taşkilotga ótiş** tugmasi va **Taşkilotlaringiz** róyxati paydo bóladi. Róyxatdan birini tanlang yoki **Taşkilotlar róyxatini oçiş** bandini bosing: unda **Taşkilotlaringiz** va har biridagi rolingiz kórinadi. Faqat bitta taşkilotingiz bólsa, hisobingizga kirganingizdan keyin u darhol oçiladi.
 
-Har bir taşkilot alohida. Birida kórganlaringiz boşqasi haqida heç narsa bildirmaydi, biridagi rolingiz esa boşqasida heç qanday huquq bermaydi.
+Har bir taşkilot alohida işlaydi. Birida kórgan narsalaringiz boşqasi haqida heç narsa aytmaydi, biridagi rolingiz esa boşqasida heç qanday huquq bermaydi.
 
-## Nima qilmaydi
+## Nimalarni qilib bólmaydi
 
-- **Create organization** tugmasi faqat heç qaysi taşkilotga a’zo bólmaganingizda taklif qilinadi. Biror taşkilotga a’zo bólganingizdan keyin bu şakl kórsatilmaydi.
-- Kiriş sahifasida unutilgan parol uçun havola yóq, lekin elektron poçta sozlangan joyda parolni tiklay olasiz. [Tizimga kiriş](sign-in.md) sahifasiga qarang.
+- **Taşkilot yaratiş** tugmasi faqat heç qaysi taşkilotga qóşilmagan bólsangiz kórinadi. Taşkilotga qóşilganingizdan keyin bu şakl kórsatilmaydi.
+- Kiriş sahifasida unutilgan parol uçun havola yóq, lekin elektron poçta sozlangan bólsa, parolni tiklaş mumkin. [Tizimga kiriş](sign-in.md) sahifasiga qarang.
 
-## Rad etganda
+## Rad etilsa
 
-| Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
+| Ekranda | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| That email and password did not match. (Bu elektron poçta va parol mos kelmadi.) | Ulardan biri notóǵri yoki bunday hisob yóq. Qaysi biri ekani aytilmaydi | Ikkalasini tekşirib, qayta urinib kóring |
-| Too many attempts from here. Wait a minute, then try again. (Bu yerdan juda kóp urinildi. Bir daqiqa kutib, qayta urinib kóring.) | Qisqa vaqt içida juda kóp uriniş bólgan | Bir daqiqa kuting |
-| We could not create that account. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Hisob yaratilmadi. Sababi aytilmaydi, şuning uçun bu orqali kimning hisobi borligini bilib bólmaydi | Ma’lumotlaringizni va parolingiz uzunligini tekşiring |
-| That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Uni sizga bergan odamdan yangisini sórang.) | Koddan foydalanib bólmaydi | Yangi kod sórang |
-| We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik, sozlaş kodingiz esa hali ham işlaydi. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Kod tóǵri edi, ma’lumotlar esa yaroqsiz edi | Ma’lumotlaringizni tekşiring va óşa kodning ózini işlating |
-| Enter a name of up to 120 characters. (Kópi bilan 120 ta belgidan iborat nom kiriting.) | Taşkilot nomi bóş yoki juda uzun | Nomni ózgartiring |
-| Page not found. This page does not exist, or you do not have access to it. (Sahifa topilmadi. Bu sahifa mavjud emas yoki sizda unga kiriş huquqi yóq.) | Ikkala holat uçun ham javob bir xil, şuning uçun heç kim boşqa joyda nima borligini bilib ololmaydi. Róyxatdan ótiş óçirilgan joyda **Create an account** ham şu javobni beradi | Havolani tekşiring yoki taşkilotdagi biror kişidan kiriş huquqini sórang |
-| You do not have permission to do that. (Buni qilişga ruxsatingiz yóq.) | Rolingiz bunga yól qóymaydi | Taşkilot egasiga yoki administratoriga murojaat qiling |
-| This organization is being restored (Bu taşkilot tiklanmoqda) | Administratoringiz uni zaxira nusxadan tiklamoqda. [Óçirilgan kontent bilan nima bóladi](deleted-content.md) sahifasiga qarang | Keyinroq qayta urinib kóring yoki administratoringizdan iş qanday ketayotganini sórang |
+| Elektron poçta yoki parol notóǵri. | Ulardan biri xato yoki bunday hisob yóq. Aynan qaysi biri ekani aytilmaydi | Ikkalasini tekşirib, qayta urinib kóring |
+| Sizning tarmoǵingizdan juda kóp urinildi. Bir daqiqa kutib, qayta urining. | Qisqa vaqtda juda kóp urinilgan | Bir daqiqa kuting |
+| Hisobni yaratib bólmadi. Ma’lumotlaringizni tekşiring, parol kamida 12 belgidan iborat bólsin. | Hisob yaratilmadi. Sababi aytilmaydi, toki bu orqali kimning hisobi borligini bilib bólmasin | Ma’lumotlaringizni va parolning uzunligini tekşiring |
+| Bu faollaştiriş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Kodni bergan xodimdan yangisini sórang. | Bu koddan foydalanib bólmaydi | Yangi kod sórang |
+| Hisobni yaratib bólmadi, lekin faollaştiriş kodingiz hali amal qiladi. Ma’lumotlaringizni tekşiring, parol kamida 12 belgidan iborat bólsin. | Kod tóǵri, lekin ma’lumotlarda xato bor | Ma’lumotlaringizni tekşiring va óşa kodni qayta işlating |
+| Nom kiriting, kópi bilan 120 belgi. | Taşkilot nomi bóş yoki juda uzun | Nomni ózgartiring |
+| Sahifa topilmadi. Bunday sahifa yóq yoki uni kórişga ruxsatingiz yóq. | Ikkala holatda ham javob bir xil, şuning uçun boşqa joyda nima borligini heç kim bilib ololmaydi. Hammaga oçiq róyxatdan ótiş óçirilgan bólsa, **Hisob yaratiş** havolasi ham şu javobni beradi | Havolani tekşiring yoki taşkilotdagi biror xodimdan ruxsat sórang |
+| Bu amal uçun ruxsatingiz yóq. | Rolingiz bunga yól qóymaydi | Taşkilot egasiga yoki administratorga murojaat qiling |
+| Taşkilot ma’lumotlari tiklanmoqda | Administrator taşkilotingizni zaxira nusxadan tiklamoqda. [Óçirilgan ma’lumotlar bilan nima bóladi](deleted-content.md) sahifasiga qarang | Keyinroq qayta urinib kóring yoki administratordan tiklaş qaçon tugaşini sórang |
 
-Agar sahifani kórsatib bólmasa, **Something went wrong** (nimadir xato ketdi) yoki **This page could not be shown** (bu sahifani kórsatib bólmadi) degan xabarni va **Try again** (qayta uriniş) tugmasini kórasiz. Saqlagan narsalaringizning heç biri yóqolmagan. Bu takrorlanaversa va sahifada **If this keeps happening** (bu takrorlanaversa) bólimi bólsa, uni oçing va unda kórsatilgan xato kodini (reference) administratoringizga bering.
+Sahifani kórsatib bólmasa, **Xatolik yuz berdi** yoki **Sahifani oçib bólmadi** degan yozuv va **Qayta uriniş** tugmasi çiqadi. Saqlagan ma’lumotlaringiz yóqolmagan bóladi. Xatolik takrorlanaversa va sahifada **Xatolik takrorlansa** bólimi bólsa, uni oçing va undagi murojaat kodini administratorga bering.

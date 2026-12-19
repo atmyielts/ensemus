@@ -6,66 +6,66 @@ title: Foydalaniş va byudjetlar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-**Budgets and usage** (byudjetlar va foydalaniş) sahifasi agentlar qança sarflaşi mumkinligini, qança sarflaganini va ba’zilari nima uçun tóxtatilganini kórsatadi. Byudjet belgilanmagan bólsa, heç bir agent işga tuşa olmaydi. Byudjet óz-ózidan belgilanmaydi, uni sizning órningizga heç narsa belgilab bermaydi.
+**Byudjet va foydalaniş** sahifasida yordamçilar qança sarflaşi mumkinligi, qança sarflagani va ba’zilari nima uçun tóxtatilgani kórinadi. Byudjet belgilanmagan bólsa, heç bir yordamçi işga tuşa olmaydi. Byudjet óz-ózidan paydo bólmaydi, uni ózingiz belgilaysiz.
 
-Sahifa taşkilotingiz manzili ostidagi `/settings/budgets` yólida joylaşgan. Unga ótiş uçun **Boşqaruv** bólimini, keyin **Budgets and usage** sahifasini oçing.
+Sahifa taşkilotingiz manzilidagi `/settings/budgets` yólida joylaşgan. Unga ótiş uçun **Boşqaruv** bólimini, keyin **Byudjet va foydalaniş** sahifasini oçing.
 
 ## Kim foydalana oladi
 
-Sahifani taşkilot egalari va administratorlari kóra oladi va byudjetlarni ham ular belgilaydi. Boşqa har qanday odam mavjud bólmagan sahifa uçun çiqadigan **Page not found** (sahifa topilmadi) javobining ózini oladi.
+Sahifani taşkilot egalari va administratorlari kóradi, byudjetlarni ham ular belgilaydi. Boşqalar uçun mavjud bólmagan sahifadagi kabi **Sahifa topilmadi** javobi çiqadi.
 
 ## Byudjet belgilaş
 
-1. **Month** (oy) ostida oyni tanlang va **Show month** (oyni kórsatiş) tugmasini bosing. Oylar UTC vaqti bóyiça hisoblanadi va sahifa joriy oy bilan oçiladi.
-2. Óşa oyning **Budgets for** (şu oy uçun byudjetlar) bólimida byudjet nimaga tegişli ekanini **Applies to** (nimaga tegişli) maydonida tanlang: **The whole company** (butun kompaniya) yoki agentning naşr qilingan bitta versiyasi.
-3. **Limit in US dollars** (AQŞ dollaridagi çegara) maydonini tóldiring va **Set budget** (byudjetni belgilaş) tugmasini bosing.
+1. **Oy** ostida oyni tanlang va **Oyni kórsatiş** tugmasini bosing. Oylar UTC vaqti bóyiça hisoblanadi, sahifa joriy oy bilan oçiladi.
+2. **Byudjet:** sózi va óşa oy kórsatilgan bólimda **Kimga taalluqli** maydonini tóldiring: **Butun kompaniya** yoki yordamçining e’lon qilingan bitta versiyasi.
+3. **Çegara, AQŞ dollarida (masalan, 50.25)** maydonini tóldiring va **Byudjetni belgilaş** tugmasini bosing.
 
-Byudjet bir oyga amal qiladi, şuning uçun yangi oyga yangisi kerak. Uni qayta belgilasangiz, çegara almaşadi, allaqaçon sarflangan va band qilingan summalar esa óz holiça qoladi. Çegarani sarflangan summadan past qilib belgilaş ham mumkin: bu modelga qilinadigan yangi murojaatlarni tóxtatadi, lekin heç narsani qaytarib olmaydi.
+Byudjet bir oyga amal qiladi, şuning uçun har bir yangi oyga alohida byudjet kerak. Qayta belgilasangiz, çegara almaşadi, allaqaçon sarflangan va band qilingan summalar esa óz holiça qoladi. Çegarani sarflangan summadan past qilib belgilaş ham mumkin: bunda modelga yangi murojaatlar tóxtaydi, lekin sarflangan pul qaytmaydi.
 
-Agent versiyasining byudjeti taşkilot byudjeti içida turadi. Modelga har bir murojaat ikkalasiga ham siǵişi kerak.
+Yordamçi versiyasining byudjeti taşkilot byudjeti içida turadi. Modelga har bir murojaat ikkalasiga ham siǵişi kerak.
 
 ## Foydalaniş kórsatkiçlarini óqiş
 
 | Siz kórasiz | Bu nimani anglatadi |
 |---|---|
-| **Spend** (sarflangan) yoki **Estimated spend** (taxminiy sarf) | Óşa oydagi murojaatlar qançaga tuşgani. Uning biror qismi taxminiy bólsa, **Estimated spend** deb yoziladi |
-| **Held for work in progress** (bajarilayotgan iş uçun band qilingan) | Hali tugamagan murojaatlar uçun ajratib qóyilgan summa. Şu sabab ikki murojaat byudjetning oxirgi qoldiǵini baravar ola olmaydi |
-| **Company limit** (kompaniya çegarasi) | Taşkilotning óşa oydagi byudjeti yoki **Not set** (belgilanmagan) |
-| **Tokens sent and received** (yuborilgan va olingan tokenlar) | Har bir yónaliş bóyiça ólçangan tokenlar |
+| **Xarajat** yoki **Taxminiy xarajat** | Óşa oyda modelga qilingan murojaatlar narxi. Uning biror qismi taxminiy bólsa, **Taxminiy xarajat** deb yoziladi |
+| **Bajarilayotgan işlar uçun band qilingan** | Hali tugamagan murojaatlar uçun ajratib qóyilgan summa. Şu tufayli ikkita murojaat byudjetning oxirgi qoldiǵini bir vaqtda ola olmaydi |
+| **Kompaniya çegarasi** | Taşkilotning óşa oydagi byudjeti yoki **Belgilanmagan** |
+| **Yuborilgan va olingan tokenlar** | Har bir yónaliş bóyiça ólçangan tokenlar soni |
 
-**Taxminiy summalar haqiqiy hisobdan yuqori bólişi mumkin.** Ular narxlar jadvallaringizdan olinadi, javobi yóqolgan murojaat esa u turişi mumkin bólgan eng yuqori narxda hisoblanadi. Şuning uçun kórsatilgan summa provayderingiz hisob-fakturasidagidan yuqori bólişi mumkin. Bu ataylab şunday qilingan: byudjet murojaatni ortiqça hisoblaşi mumkin, lekin birortasini unutib qoldirmasligi kerak.
+**Taxminiy summalar haqiqiy hisobdan yuqori bólişi mumkin.** Ular siz kiritgan narxlar jadvalidan hisoblanadi, javobi yetib kelmagan murojaat esa eng yuqori narxda hisobga olinadi. Şuning uçun kórsatilgan summa provayderingiz hisob-fakturasidagidan kóp bólişi mumkin. Bu ataylab şunday qilingan: byudjet murojaatni ortiqça hisoblaşi mumkin, lekin birortasini ham qoldirib ketmasligi kerak.
 
-Óşa oyda modelga birinçi murojaat qilinmaguniça sarf va token kórsatkiçlari nolda turadi. [Agentlar va işga tuşirişlar](agents-and-runs.md) sahifasiga qarang.
+Óşa oyda modelga birinçi murojaat qilinmaguniça xarajat va tokenlar soni nolda turadi. [Yordamçilar va ularni işga tuşiriş](agents-and-runs.md) sahifasiga qarang.
 
 ## Rejimlar órtasidagi farqlar
 
-| | Ensemus Cloud | Óz model provayderingiz yoki óz órnatmangiz |
+| | Ensemus Cloud | Óz AI provayderingiz yoki óz serveringizdagi Ensemus |
 |---|---|---|
-| **What your plan includes** (tarifingizga nimalar kiradi) | Tarifingizga kiritilmaguniça heç narsa. Siz **Nothing included yet** (hali heç narsa kiritilmagan) yozuvini kórasiz va agentlar işga tuşa olmaydi | Óz órnatmangizda **Running assistants** (yordamçilarni işga tuşiriş) va **Calling a model** (modelga murojaat qiliş). Ensemus Cloud’da óz model provayderingiz bilan işlasangiz, tarifingizga nima kirsa, óşa |
-| **Raqamlar** | **Spend**, uning biror qismi taxminiy bólmasa | Har doim taxminiy va şu qator bilan: **Ensemus does not bill for this usage: the company behind your AI model does.** (Ensemus bu foydalaniş uçun hisob yozmaydi: buni AI modelingizni taqdim etuvçi kompaniya qiladi.) |
+| **Tarifingizga nimalar kiradi** | Tarifingizga kiritilmaguniça heç narsa. Siz **Hali heç narsa kirmagan** yozuvini kórasiz va yordamçilar işga tuşa olmaydi | Óz serveringizda **Yordamçilarni işga tuşiriş** va **AI modelidan foydalaniş**. Ensemus Cloud’da óz AI provayderingiz bilan işlasangiz, tarifingizga nima kirsa, óşa |
+| **Raqamlar** | **Xarajat**, uning biror qismi taxminiy bólmasa | Har doim taxminiy va şu qator bilan: **Buning uçun Ensemus pul olmaydi: hisobni AI modelingiz provayderi çiqaradi.** |
 
-Bu sahifada narxlar kórsatilmaydi. **What your plan includes** ostida **Credits left** (qolgan kreditlar), **Credits included each period** (har bir davrga beriladigan kreditlar) va **Active member limit** (faol a’zolar çegarasi) kórsatiladi, óqiladigan raqam bólmasa, **Unavailable** (mavjud emas) deb yoziladi.
+Bu sahifada narxlar kórsatilmaydi. **Tarifingizga nimalar kiradi** ostida **Qolgan kreditlar**, **Har bir davr uçun kreditlar** va **Faol xodimlarning eng kóp soni** kórsatiladi. Raqamni aniqlab bólmasa, **Ma’lumot yóq** deb yoziladi.
 
-## Rad etganda
+## Rad etilganda
 
-- **"No budget for this month".** (Bu oy uçun byudjet yóq.) Bu byudjetlar róyxati bóş ekanini bildiradi. Óşa oy uçun byudjet belgilang.
-- **"Please check the details and try again."** (Ma’lumotlarni tekşirib, qayta urinib kóring.) Çegara oddiy son bólişi, kasr qismi kópi bilan olti xonali bólişi va valyuta belgisisiz yozilişi kerak. Agent versiyasi boşqa taşkilotga tegişli bólsa ham şuni kórasiz: byudjetni faqat óz agentingizga belgilay olasiz.
-- **"Page not found".** (Sahifa topilmadi.) Siz taşkilot egasi yoki administratori emassiz yoxud rolingiz ózgargan. Ulardan biriga murojaat qiling.
+- **“Bu oy uçun byudjet belgilanmagan”.** Byudjetlar róyxati bóş. Óşa oy uçun byudjet belgilang.
+- **“Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring.”** Çegara oddiy son bólişi, kasr qismi kópi bilan olti xonali bólişi va valyuta belgisisiz yozilişi kerak. Yordamçi versiyasi boşqa taşkilotga tegişli bólsa ham şuni kórasiz: byudjetni faqat óz yordamçingizga belgilay olasiz.
+- **“Sahifa topilmadi”.** Siz taşkilot egasi yoki administratori emassiz yoxud rolingiz ózgargan. Ulardan biriga murojaat qiling.
 
-Agent heç qaçon byudjet belgilay olmaydi yoki uni oşira olmaydi. Buni faqat odam qila oladi.
+Yordamçi heç qaçon byudjet belgilay olmaydi va uni oşira olmaydi. Buni faqat inson qila oladi.
 
-## Yordamçilar nima uçun tóxtatilgan (Why assistants were stopped)
+## Yordamçilar nega tóxtatilgan
 
-Bu bólimda óşa oydagi tóxtatişlar sababi va işga tuşirişlar soni bilan kórsatiladi, işning mazmuni esa kórsatilmaydi. Unda uç xil javob bir-biridan ajratilgan, çunki ularning har birida boşqa joyga murojaat qilasiz:
+Bu bólimda óşa oydagi tóxtatişlar sababi va işga tuşirişlar soni bilan kórsatiladi, vazifaning mazmuni esa kórsatilmaydi. Uç xil sabab bir-biridan ajratilgan, çunki har birini boşqa joyda hal qiliş kerak:
 
-| Siz kórasiz | Uning ostidagi satr | Nima qiliş kerak |
+| Siz kórasiz | Uning ostidagi qator | Nima qiliş kerak |
 |---|---|---|
-| **Not included for this organization. This is about the account, not your rules.** (Bu taşkilot uçun kiritilmagan. Gap qoidalaringizda emas, hisobda.) | "Your plan does not include this." (Tarifingizga bu kirmaydi.) | Hisobingizni tekşiring. Ensemus Cloud’da óz model provayderingizsiz işlasangiz, modelga keyingi murojaat uçun kredit yetmay qolganda ham şuni kórasiz, şuning uçun **Credits left** qiymatini ham tekşiring. Bunga qoidalaringiz sabab bólmagan |
-| **Stopped by a spending limit, or by an AI model with no prices set.** (Xarajat çegarasi yoki narxlari belgilanmagan AI modeli sababli tóxtatilgan.) | "The spending limit has been reached." (Xarajat çegarasiga yetildi.), "No spending limit has been set yet." (Xarajat çegarasi hali belgilanmagan.), "The AI model has no prices set, so its cost could not be tracked." (AI modelining narxlari belgilanmagan, şuning uçun uning xarajatini hisoblab bólmadi.) yoki "It could not be confirmed as allowed, so nothing was sent." (Bunga ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.) | Byudjetni oşiring yoki belgilang yoxud modelga narxlar jadvalini kiriting |
-| **Stopped by your organization’s own policy. The account would have allowed it.** (Taşkilotingizning óz qoidalari tóxtatgan. Hisob bunga yól qóygan bólardi.) | "It could not be confirmed as allowed, so nothing was sent." (Bunga ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.) yoki "The AI model’s settings changed while this was being decided." (Bu hal qilinayotganda AI modelining sozlamalari ózgardi.) | Óz qoidalaringiz va model profilingizni tekşiring |
+| **Taşkilotingiz uçun bu imkoniyat yoqilmagan. Sabab qoidalaringizda emas, hisobingizda.** | “Bu sizning tarifingizga kirmaydi.” | Hisobingizni tekşiring. Ensemus Cloud’da óz AI provayderingizsiz işlasangiz, modelga keyingi murojaat uçun kredit yetmay qolganda ham şuni kórasiz, şuning uçun **Qolgan kreditlar** qiymatini ham tekşiring. Bunga qoidalaringiz sabab bólmagan |
+| **Xarajat çegarasi yoki AI modeli narxlari kiritilmagani sababli tóxtatildi.** | “Xarajat çegarasiga yetildi.”, “Xarajat çegarasi hali belgilanmagan.”, “AI modeli uçun narxlar kiritilmagan, şuning uçun xarajatni hisoblab bólmas edi.” yoki “Ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.” | Byudjetni oşiring yoki belgilang yoxud model uçun narxlar jadvalini kiriting |
+| **Taşkilotingizning óz qoidasi bóyiça tóxtatildi. Hisobingiz bunga ruxsat bergan bólardi.** | “Ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.” yoki “Qaror qabul qilinayotgan paytda AI modelining sozlamalari ózgardi.” | Óz qoidalaringiz va AI modeli sozlamalarini tekşiring |
 
-Hisobga berilgan huquq murojaatni faqat tóxtata oladi. U qoidalaringiz taqiqlagan narsaga heç qaçon ruxsat bera olmaydi.
+Tarifdagi huquq murojaatni faqat tóxtata oladi. U qoidalaringiz taqiqlagan narsaga heç qaçon ruxsat bera olmaydi.
 
 ## Oçiq API orqali
 
-Xuddi şu javoblarni `GET /api/v1/organizations/<id>/usage?period=2026-01`, `GET /api/v1/organizations/<id>/entitlements` va `POST /api/v1/organizations/<id>/budgets` ham beradi, ruxsat tekşiruvlari ham bir xil. Boşqa taşkilot ma’lumotlari sóralsa, ulardan heç narsa kórsatilmaydi.
+Xuddi şu ma’lumotlarni `GET /api/v1/organizations/<id>/usage?period=2026-01`, `GET /api/v1/organizations/<id>/entitlements` va `POST /api/v1/organizations/<id>/budgets` sórovlari ham beradi, ruxsatlar ham xuddi şunday tekşiriladi. Boşqa taşkilot ma’lumotlari sóralsa, ulardan heç narsa kórsatilmaydi.

@@ -6,24 +6,24 @@ title: Tasdiqlaş qoidalari
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Har bir qadam avvalgidek óz tasdiqlovçisini talab qiladi. Kompaniyangiz ayrim qadamlarga ikkinçi odamning ham rozi bólişini sóraşi mumkin. Tasdiqlovçi esa hozirgina tasdiqlagan qadamiga óxşaş qadamlarni bir kun davomida tasdiqlab turişi mumkin.
+Har bir qadamni avvalgidek óz tasdiqlovçisi tasdiqlaydi. Kompaniyangiz ayrim qadamlar uçun ikkinçi xodim roziligini ham talab qilişi mumkin. Tasdiqlovçi esa hozirgina tasdiqlagan qadamiga óxşaş qadamlarni bir kunga oldindan tasdiqlab qóyişi mumkin.
 
-## Ikkinçi odamdan sóraş (egalar va administratorlar)
+## Ikkinçi xodim roziligini talab qiliş (taşkilot egalari va administratorlari)
 
-1. **Işlar** sahifasining pastidagi **Automation** (avtomatlaştiriş), keyin **Open approval rules** (tasdiqlaş qoidalarini oçiş) havolasini bosing.
-2. **Steps that need a second person** (ikkinçi odam kerak bóladigan qadamlar) ostida **Everything sent or changed outside Ensemus** (Ensemus’dan taşqarida yuboriladigan yoki ózgartiriladigan hamma narsa) bandini belgilang yoki qadamlarning nomini yozing.
-3. **Save** (saqlaş) tugmasini bosing.
+1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Tasdiqlaş qoidalarini oçiş** havolasini bosing.
+2. **Ikkinçi xodim roziligi kerak bólgan qadamlar** bólimida **Ensemus’dan taşqariga yuboriladigan yoki taşqi tizimlarda ózgartiriladigan hamma narsa** bandini belgilang yoki qadamlarning nomini yozing.
+3. **Saqlaş** tugmasini bosing.
 
-Şundan keyin tasdiqlovçi faqat boşqa odam aynan şu qadamga rozi bólganidan keyin tasdiqlay oladi.
+Şundan keyin tasdiqlovçi qadamni faqat boşqa xodim aynan şu qadamga rozilik berganidan keyin tasdiqlay oladi.
 
-## Ikkinçi odam sifatida rozi bóliş
+## Ikkinçi xodim sifatida rozilik beriş
 
-**Steps waiting for a second person** (ikkinçi odamni kutayotgan qadamlar) ostida qadamni óqing va **Agree to exactly this** (aynan şunga rozi bóliş) tugmasini bosing. Keyin qadam ózgarsa, roziligingiz hisobga olinmaydi.
+**Ikkinçi xodim roziligini kutayotgan qadamlar** bólimida qadamni óqing va **Aynan şunga rozilik beriş** tugmasini bosing. Qadam keyin ózgarsa, roziligingiz hisobga olinmaydi.
 
-## Óxşaş qadamlarni bir kun davomida tasdiqlaş
+## Óxşaş qadamlarni bir kunga tasdiqlaş
 
-**Approve similar steps for a day** (óxşaş qadamlarni bir kun davomida tasdiqlaş) ostida ózingiz tasdiqlagan qadam yonidagi **Approve similar for a day** (óxşaşlarini bir kun davomida tasdiqlaş) tugmasini bosing. Keyingi bir kun davomida ommaviy yoki içki darajadagi işlarda, óşa ulaniş orqali bajariladigan şu turdagi yana kópi bilan 20 ta qadam tasdiqlanadi. Buni tóxtatiş uçun **End now** (hozir tugatiş) tugmasini bosing.
+**Óxşaş qadamlarni bir kunga tasdiqlaş** bólimida ózingiz tasdiqlagan qadam yonidagi **Óxşaşlarini bir kunga tasdiqlaş** tugmasini bosing. Keyingi bir kun davomida oçiq yoki içki ma’lumotli vazifalarda, óşa ulaniş orqali bajariladigan şu turdagi yana kópi bilan 20 ta qadam tasdiqlanadi. Buni tóxtatiş uçun **Hozir yakunlaş** tugmasini bosing.
 
 ## Ózgartirib tasdiqlaş
 
-Xat yuborilişidan oldin uning matnini ózgartiriş uçun uni işning ózida tahrirlang. Bunda yangi versiya hosil bóladi va u qaytadan tasdiqlanişi kerak.
+Xat yuborilişidan oldin uning matnini ózgartiriş uçun uni vazifaning ózida tahrirlang. Bunda yangi versiya yaratiladi va uni qaytadan tasdiqlaş kerak.

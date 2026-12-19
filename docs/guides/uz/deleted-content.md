@@ -1,64 +1,64 @@
 ---
-title: Óçirilgan kontent bilan nima bóladi
+title: Óçirilgan ma’lumotlar bilan nima bóladi
 ---
 
-# Óçirilgan kontent bilan nima bóladi
+# Óçirilgan ma’lumotlar bilan nima bóladi
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Bu sahifa işga biriktirilgan faylni óçiriş haqida. Fayl butunlay óçiriladi.
+Bu sahifa vazifaga biriktirilgan faylni óçiriş haqida. Fayl butunlay óçiriladi.
 
 ## Faylni óçiriş
 
-1. Işni oçing va **Files** (fayllar) bólimiga óting.
-2. Fayl yonidagi **Delete** (óçiriş) tugmasini bosing.
-3. Katakçani belgilang. Unda **for good. It cannot be recovered.** (butunlay. Uni tiklab bólmaydi.) deb yozilgan.
-4. **Delete permanently** (butunlay óçiriş) tugmasini bosing.
+1. Vazifani oçing va **Fayllar** bólimiga óting.
+2. Fayl yonidagi **Óçiriş** tugmasini bosing.
+3. Katakçani belgilang. Unda fayl **butunlay óçirilsin. Uni qayta tiklab bólmaydi.** deb yozilgan.
+4. **Butunlay óçiriş** tugmasini bosing.
 
-Buning uçun işni ózgartira olişingiz kerak. Faylni iş oçiq paytda va **Stopped** (tóxtatildi) holatidagi işda óçira olasiz. Faylga, uning işi, loyihasi yoki mijoziga yoxud butun taşkilotingizga huquqiy saqlaş talabi qóyilgan bólsa, faylni óçira olmaysiz. Bunday talabni faqat taşkilot egasi qóya oladi va bekor qila oladi: buning uçun **Hisob va yordam** sahifasi, keyin **Legal holds** (huquqiy saqlaş talablari) oçiladi. Iş kórib çiqiş uçun tóxtatib turilganda yoki **Done** (bajarildi) holatida ham faylni óçira olmaysiz. **Files on finished work are its record. Reopen it to change them.** (Tugagan işdagi fayllar uning qaydidir. Ularni ózgartiriş uçun işni qayta oçing.)
+Buning uçun vazifani ózgartiriş huquqingiz bólişi kerak. Faylni vazifa oçiq paytda va **Tóxtatilgan** holatida óçirsa bóladi. Faylning óziga, uning vazifasi, loyihasi yoki mijoziga yoxud butun taşkilotga óçirişga huquqiy taqiq qóyilgan bólsa, faylni óçirib bólmaydi. Taqiqni faqat taşkilot egasi qóyadi va bekor qiladi: **Hisob va yordam** sahifasi, keyin **Óçirişga huquqiy taqiqlar**. Vazifa tekşiruv uçun tóxtatib turilganda yoki **Bajarildi** holatida ham faylni óçirib bólmaydi. **Vazifa tugagan, fayllari uning tarixi sifatida saqlanadi. Ularni ózgartiriş uçun vazifani qayta oçing.**
 
-## Keyin nimani kórasiz
+## Óçirilgandan keyin
 
-- Fayl **Files** bólimidan darhol, hamma uçun yóqoladi.
-- Saqlab qóyilgan yuklab oliş havolasi heç qaçon mavjud bólmagan havola kabi **Not found** (topilmadi) javobini beradi.
-- Óşa iş bóyiça oçiq kórib çiqiş yopiladi, çunki u qamrab olgan narsa ózgardi. Uni sóragan odamga bu haqda xabar beriladi.
-- Óşa işning tasdiqlangan kórib çiqilişi **Out of date** (eskirgan) deb kórinadi va endi dalil hisoblanmaydi.
-- Eski kórib çiqiş sahifasida u qamrab olgan fayllardan neçtasi şundan beri óçirilgani aytiladi, masalan **One file this covered has since been deleted.** (Bu kórib çiqiş qamrab olgan bitta fayl şundan beri óçirilgan.)
-- Agar işda **Someone attaches a file** (kimdir fayl biriktiradi) sóralgan va bu yagona fayl bólgan bólsa, **Checks and reviews** (tekşiruvlar va kórib çiqişlar) bólimida bu talab yana **Still needed** (hali kerak) deb kórinadi.
+- Fayl **Fayllar** bólimida darhol va hamma uçun kórinmay qoladi.
+- Saqlab qóyilgan yuklab oliş havolasi oçilsa, heç qaçon bólmagan havoladagi kabi **Topilmadi** deb yoziladi.
+- Óşa vazifadagi oçiq tekşiruv yopiladi, çunki tekşirilayotgan narsa ózgardi. Tekşiruv sóragan xodimga bu haqda xabar beriladi.
+- Vazifaning tasdiqlangan tekşiruvi **Eskirgan** deb kórinadi va endi tasdiqlovçi ma’lumot hisoblanmaydi.
+- Eski tekşiruv sahifasida unga kirgan fayllardan neçtasi keyinroq óçirilgani yoziladi, masalan **Tekşiruvga kirgan 1 ta fayl keyinroq óçirilgan.**
+- Vazifada **Fayl biriktirilgan** talabi bólsa va bu yagona fayl bólgan bólsa, **Tasdiqlovçi ma’lumotlar va tekşiruvlar** bólimida bu talab yana **Hali yóq** deb kórinadi.
 
-## Agar fayl içidagi ma’lumotlarni darhol olib taşlab bólmasa
+## Fayl içidagi ma’lumotlarni darhol óçirib bólmasa
 
-Faylga kiriş tósilgaç, sizdan boşqa heç narsa talab qilinmaydi, kiriş esa birinçi navbatda tósiladi. Agar óşa paytda fayllar ombori işlamayotgan bólsa, Ensemus davriy tekşiruvlarida qayta urinaveradi. Bu orada heç kim faylni yuklab ola olmaydi.
+Fayl yopilişi bilan siz qiladigan iş tugaydi va bu birinçi bólib bajariladi. Agar óşa paytda fayllar ombori işlamayotgan bólsa, Ensemus davriy tekşiruvlarda qayta urinaveradi. Bu orada faylni heç kim yuklab ola olmaydi.
 
-Amaldagi [huquqiy saqlaş talabi](legal-hold.md) ham buni keçiktiradi. Taşkilotingizda birorta bunday talab amalda ekan, u aynan şu faylga tegişli bólmasa ham, fayl içidagi ma’lumotlar kamida barça talablar bekor qilinguniça omborda qoladi. Faylni heç bir talab qamrab olmasa, uni baribir óçira olasiz va keyin uni heç kim yuklab ola olmaydi.
+Amaldagi [huquqiy taqiq](legal-hold.md) ham buni keçiktiradi. Taşkilotingizda birorta taqiq amalda ekan, u aynan şu faylga tegişli bólmasa ham, fayl içidagi ma’lumotlar kamida barça taqiqlar bekor qilinguniça omborda qoladi. Faylning óziga taqiq qóyilmagan bólsa, uni baribir óçira olasiz va keyin uni heç kim yuklab ola olmaydi.
 
 ## Zaxira nusxadan tiklangandan keyin
 
-Agar administratoringiz taşkilotingizni zaxira nusxadan tiklasa, óşa nusxadan keyin óçirilgan fayl u bilan birga qaytib qolişi mumkin. Buning oldini oliş uçun Ensemus óçirişlarning óz qaydini yuritadi.
+Administrator taşkilotingizni zaxira nusxadan tiklasa, óşa nusxadan keyin óçirilgan fayl u bilan birga qaytib qolişi mumkin edi. Buning oldini oliş uçun Ensemus óçirilgan narsalar róyxatini alohida yuritadi.
 
-Ensemus tiklangan taşkilot óşa qayddan orqada ekanini aniqlasa, siz **This organization is being restored** (bu taşkilot tiklanmoqda) degan xabarni kórasiz va administratoringiz óşa óçirişlarni qayta qóllamaguniça taşkilotga kirib bólmaydi. Keyinroq qayta urinib kóring yoki administratoringizdan iş qanday ketayotganini sórang.
+Tiklangan taşkilot şu róyxatdan orqada qolgani aniqlansa, **Taşkilot ma’lumotlari tiklanmoqda** degan sahifa oçiladi. Administrator óşa fayllarni qaytadan óçirmaguniça taşkilotga kirib bólmaydi. Keyinroq qayta urinib kóring yoki administratordan tiklaş qaçon tugaşini sórang.
 
-## Nima qoladi
+## Nimalar saqlanib qoladi
 
-- Işning **History** (tarix) bólimi va fayl óçirilgani haqidagi qayd saqlanib qoladi. Bu qaydda fayl nomi yoki mazmuni emas, faqat identifikator bóladi.
-- Siz yozgan izoh, sabab yoki nom óz işi bilan birga qoladi. Faylni óçiriş ularni olib taşlamaydi.
+- Vazifaning **Tarix** bólimi va fayl óçirilgani haqidagi yozuv saqlanadi. Bu yozuvda faylning nomi yoki içidagi ma’lumot emas, faqat kodi bóladi.
+- Siz yozgan izoh, sabab yoki nom vazifa bilan birga qoladi. Fayl óçirilsa, ular óçmaydi.
 
-## Nima qilmaydi
+## Nimalarni qilib bólmaydi
 
-- Unda óçirişni ortga qaytariş imkoni ham, óçirilganlar savati ham yóq.
-- Unda iş, mijoz, loyiha yoki odamni óçiriş imkoni yóq. Işni tóxtatiş, mijoz va loyihalarni arxivlaş, odamlarni esa óçirib qóyiş mumkin. Jamoani esa butunlay óçirsa bóladi. [Işlar (Work Units)](work-units.md), [Mijozlar va loyihalar](clients-and-projects.md) va [Odamlar va jamoalar](people-and-teams.md) sahifalariga qarang.
-- Bu sahifada zaxira nusxa qança vaqt saqlanişi aytilmagan. Buni operatoringiz yoki şartnomangiz belgilaydi. [Saqlaş muddatlari](retention.md) sahifasiga qarang.
+- Óçirişni bekor qilib bólmaydi, óçirilganlar savati ham yóq.
+- Vazifa, mijoz, loyiha yoki xodimni óçirib bólmaydi. Vazifani tóxtatiş, mijoz va loyihani arxivlaş, xodimning kirişini yopiş mumkin. Jamoani esa óçirsa bóladi. [Vazifalar](work-units.md), [Mijozlar va loyihalar](clients-and-projects.md) va [Xodimlar va jamoalar](people-and-teams.md) sahifalariga qarang.
+- Bu sahifada zaxira nusxa qança saqlanişi aytilmagan. Buni Ensemus’ni boşqaradigan mutaxassis yoki şartnomangiz belgilaydi. [Saqlaş muddatlari](retention.md) sahifasiga qarang.
 
-## Rad etganda
+## Rad etilsa
 
-| Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
+| Ekranda | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| That cannot be done while the work has this status. Reload to see where it stands. (Iş şu holatda turganda buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani qayta yuklang.) | Iş tóxtatib turilgan yoki **Done** holatida, şuning uçun uning fayllarini ózgartirib bólmaydi | Qarorni kuting yoki işni qayta oçing |
-| You do not have permission to do that. (Buni qilişga ruxsatingiz yóq.) | Siz bu işni kóra olasiz, lekin ózgartira olmaysiz | Işning mas’ul egasiga, taşkilot egasiga yoki administratoriga murojaat qiling |
-| Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Katakça belgilanmagan. Heç narsa óçirilmadi | Uni belgilang va tugmani qayta bosing |
-| We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.) | Fayl allaqaçon yóq yoki u bu işda emas | Sahifani qayta yuklang |
-| This organization is being restored (Bu taşkilot tiklanmoqda) | Tiklaş tugamaguniça taşkilotingizga kirib bólmaydi | Keyinroq qayta urinib kóring |
+| Vazifaning hozirgi holatida bu amalni bajarib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang. | Vazifa tóxtatib turilgan yoki **Bajarildi** holatida, şuning uçun fayllarini ózgartirib bólmaydi | Qarorni kuting yoki vazifani qayta oçing |
+| Bu amal uçun ruxsatingiz yóq. | Vazifani kóra olasiz, lekin ózgartira olmaysiz | Vazifaning mas’ul xodimiga, taşkilot egasiga yoki administratorga murojaat qiling |
+| Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring. | Katakça belgilanmagan. Heç narsa óçirilmadi | Katakçani belgilang va tugmani qayta bosing |
+| Topilmadi. Óçirilgan yoki sizga oçilmagan bólişi mumkin. | Fayl allaqaçon óçirilgan yoki u bu vazifada emas | Sahifani yangilang |
+| Taşkilot ma’lumotlari tiklanmoqda | Taşkilot tiklanmoqda, tiklaş tugamaguniça unga kirib bólmaydi | Keyinroq qayta urinib kóring |
 
 ## Boşqa taşkilot nimani kóradi
 
-Heç narsani, oldin ham, keyin ham. Faylga faqat óz taşkilotidagi óz işi orqali yetib boriş mumkin. Bir taşkilot tiklanayotgani haqida undan taşqaridagi heç kimga xabar berilmaydi.
+Óçirişdan oldin ham, keyin ham heç narsani. Faylni faqat óz taşkilotidagi óz vazifasi orqali oçiş mumkin. Taşkilot tiklanayotgani haqida taşqaridagilarga heç narsa aytilmaydi.

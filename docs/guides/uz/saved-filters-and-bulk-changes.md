@@ -1,30 +1,30 @@
 ---
-title: Saqlangan filtrlar va bir neçtasini birdaniga ózgartiriş
+title: Saqlangan filtrlar va bir neça vazifani birdan ózgartiriş
 ---
 
-# Saqlangan filtrlar va bir neçtasini birdaniga ózgartiriş
+# Saqlangan filtrlar va bir neça vazifani birdan ózgartiriş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
 ## Filtrni saqlaş
 
-1. **Işlar** sahifasida róyxatni ózingiz xohlagandek filtrlang va **Filter** (filtrlaş) tugmasini bosing.
-2. Róyxat ostidagi **Saved filters** (saqlangan filtrlar) bólimida nom yozing va **Save filter** (filtrni saqlaş) tugmasini bosing.
+1. **Vazifalar** sahifasida róyxat uçun kerakli filtrlarni tanlang va **Filtrlaş** tugmasini bosing.
+2. Róyxat ostidagi **Saqlangan filtrlar** bólimida nom yozing va **Filtrni saqlaş** tugmasini bosing.
 
-Saqlangan filtrlaringiz óşa yerda nomi bilan kórsatiladi. Róyxatni yana şunday filtrlangan holda oçiş uçun birini bosing. U işlarni hozirgi holatida va faqat siz kóra oladiganlarini kórsatadi.
+Saqlangan filtrlaringiz şu yerda nomi bilan turadi. Birini bossangiz, róyxat yana óşa filtr bilan oçiladi. Unda vazifalarning hozirgi holati va faqat siz kóra oladiganlari kórsatiladi.
 
-Avval işlatgan nomingiz bilan saqlasangiz, óşa filtr almaştiriladi. Kópi bilan 20 ta filtr saqlaşingiz mumkin. Birini olib taşlaş uçun yonidagi **Remove** (olib taşlaş) tugmasini bosing. Faqat filtr óçadi; işlar qanday bólsa, şundayligiça qoladi.
+Avval işlatilgan nom bilan saqlasangiz, eski filtr yangisi bilan almaşadi. Kópi bilan 20 ta filtr saqlaş mumkin. Filtrni olib taşlaş uçun yonidagi **Olib taşlaş** tugmasini bosing. Faqat filtr óçadi, vazifalar ózgarmaydi.
 
-Saqlangan filtrlaringiz faqat sizniki. Kompaniyangizdagi boşqa heç kim ularni kórmaydi.
+Saqlangan filtrlaringizni faqat ózingiz kórasiz. Ular kompaniyangizdagi boşqa heç kimga kórinmaydi.
 
-## Bir neçta işni birdaniga ózgartiriş
+## Bir neça vazifani birdan ózgartiriş
 
-1. **Işlar** sahifasida róyxatni ózgartirmoqçi bólgan işlaringiz qoladigan qilib filtrlang.
-2. Róyxat ostidagi **Change several of these at once** (bulardan bir neçtasini birdaniga ózgartiriş) havolasini bosing.
-3. Ózgartiriladigan işlarni belgilang. Faqat siz ózgartira oladigan işlar kórsatiladi.
-4. **Give it to** (kimga beriş) va kişini yoki **Set the due date** (muddatni belgilaş) va sanani tanlang. Muddatni olib taşlaş uçun **Clear it instead** (órniga uni tozalaş) katakçasini belgilang.
-5. **Change the ticked work** (belgilangan işlarni ózgartiriş) tugmasini bosing.
+1. **Vazifalar** sahifasida filtr yordamida ózgartirmoqçi bólgan vazifalaringizni ajrating.
+2. Róyxat ostidagi **Bir neça vazifani birdan ózgartiriş** tugmasini bosing.
+3. Ózgartiriladigan vazifalarni belgilang. Róyxatda faqat siz ózgartira oladigan vazifalar bóladi.
+4. **Xodimga topşiriş** bandini va xodimni yoki **Muddat belgilaş** bandini va sanani tanlang. Muddatni olib taşlaş uçun **Muddatni olib taşlaş** katakçasini belgilang.
+5. **Belgilangan vazifalarni ózgartiriş** tugmasini bosing.
 
-Har bir iş alohida ózgartiriladi va óz sahifasidagi tekşiruvlarning ózidan ótadi. Keyin sahifa neçta iş ózgargani va neçtasi avvalgi holiça qolganini, şuningdek ózgarmay qolgan birinçi işning sababini aytadi. Masalan, siz tanlayotganingizda işni kimdir ózgartirgan bólsa, u ózgartirilmay qoldiriladi.
+Har bir vazifa alohida ózgartiriladi va óz sahifasidagi kabi tekşiruvlardan ótadi. Keyin sahifada neçta vazifa ózgargani, neçtasi avvalgiça qolgani va ulardan birinçisi nima uçun ózgarmagani yoziladi. Masalan, siz tanlayotganingizda vazifani boşqa kişi ózgartirgan bólsa, u avvalgiça qoladi.
 
-Bir safarda kópi bilan 50 ta işni ózgartira olasiz. Holat avvalgidek bittalab, işning óz sahifasida yoki **Board** (doska) kórinişida ózgartiriladi, çunki işni tugatiş uçun uning dalillari kerak.
+Bir safarda kópi bilan 50 ta vazifani ózgartiriş mumkin. Holatni esa faqat bittalab, vazifaning óz sahifasida yoki **Doska** kórinişida ózgartirasiz, çunki vazifani yakunlaş uçun uning tasdiqlovçi ma’lumotlari kerak.

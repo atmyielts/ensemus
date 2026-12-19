@@ -1,49 +1,49 @@
 ---
-title: Tayyor iş jarayonlari va tóplamlar
+title: Tayyor jarayonlar va tayyor yeçimlar
 ---
 
-# Tayyor iş jarayonlari va tóplamlar
+# Tayyor jarayonlar va tayyor yeçimlar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Tóplam yozuv turlari, yordamçi qoralamalari va iş jarayoni qoralamalarini beradi. U reliz bilan birga keladi va heç narsani yuklab olmaydi. Tóplamni órnatiş uning yordamçilari yoki iş jarayonlarini işga tuşirmaydi va heç kimga yangi ruxsat bermaydi.
+Tayyor yeçimda reyestrlar, yordamçi qoralamalari va jarayon qoralamalari bóladi. U Ensemus versiyasi bilan birga keladi va heç narsa yuklab olinmaydi. Tayyor yeçimni órnatiş uning yordamçilari yoki jarayonlarini işga tuşirmaydi va heç kimga yangi ruxsat bermaydi.
 
-## Tóplamni kórib çiqiş
+## Tayyor yeçimni kórib çiqiş
 
-Taşkilot egasi yoki administratori **Avtomatlaştiriş studiyasi** sahifasini, keyin **Tóplamlar** sahifasini oçadi. Bu relizda **Sales operations** (savdo işlari), **Marketing operations** (marketing işlari) va **HR operations** (kadrlar işlari) tóplamlari taklif qilinadi, har biri **1.0.0** va **1.1.0** versiyalarida. Moliya va óquv tóplamlari hali işlab çiqilmoqda va taklif qilinmaydi.
+Taşkilot egasi yoki administratori **Avtomatlaştiriş studiyasi** bólimini, keyin **Tayyor yeçimlar** sahifasini oçadi. Bu versiyada savdo uçun **Sales operations**, marketing uçun **Marketing operations** va kadrlar bólimi uçun **HR operations** yeçimlari bor, har biri **1.0.0** va **1.1.0** versiyalarida. Moliya va óquv yeçimlari hali işlab çiqilmoqda va taklif qilinmaydi.
 
-1. Kerakli versiyada **Review what it asks for** (nima sóraşini kórib çiqiş) tugmasini bosing.
-2. **What this pack asks for** (bu tóplam nima sóraydi) bólimini óqing. Har bir sórovda u nega kerakligi, nimani óqişi va nimani ózgartirişi mumkinligi tuşuntirilgan.
-3. Har bir sórov uçun **Accept** (qabul qiliş) yoki **Decline** (rad etiş) tugmasini tanlang. Hammasini birdaniga qabul qiladigan qaror yóq.
-4. **What it would make** (nima yaratiladi) va **Left out** (kiritilmagan) bólimlarini tekşiring. Sórovni rad etsangiz, unga boǵliq narsalar kiritilmaydi. Vosita yetişmasa ham, unga boǵliq narsa kiritilmaydi; uning sórovini qabul qiliş vosita yoki ulaniş yaratmaydi.
-5. Barça sórovlar bóyiça qaror qabul qilingaç, **Install this version** (bu versiyani órnatiş) bólimini oçing, tasdiq matnini óqib belgilang va **Install** (órnatiş) tugmasini bosing. Sóralsa, xavfsizlik tekşiruvidan óting va kórib çiqişga qayting.
+1. Kerakli versiyada **Nimalar sóralişini kóriş** tugmasini bosing.
+2. **Bu tayyor yeçimga nimalar kerak** bólimini óqing. Har bir sórov nega kerakligi, nimani óqişi va nimani ózgartirişi mumkinligi tuşuntirilgan.
+3. Har bir sórov uçun **Qabul qiliş** yoki **Rad etiş** tugmasini tanlang. Hammasini birdaniga qabul qiladigan tugma yóq.
+4. **Nimalar yaratiladi** va **Qóşilmaydiganlar** bólimlarini tekşiring. Sórovni rad etsangiz, unga boǵliq narsalar qóşilmaydi. Kerakli vosita bólmasa ham şunday; sórovni qabul qilganingiz bilan vosita yoki ulaniş paydo bólmaydi.
+5. Barça sórovlar bóyiça qaror qabul qilgaç, **Bu versiyani órnatiş** bólimini oçing, tasdiq matnini óqib, katakçani belgilang va **Órnatiş** tugmasini bosing. Sóralsa, xavfsizlik tekşiruvidan óting va şu sahifaga qayting.
 
-**What it made** (nima yaratildi) bólimida yozuv turlari va qoralamalarga havolalar bor. Har bir yordamçi va iş jarayoni işlay olişi uçun avval óz sozlamalari, maşqi, kórib çiqilişi va naşri kerak. Xarajat çegarasi, ruxsatlar, model va taşqi ulaniş alohida sozlamalardir; tóplam ularning heç birini siz uçun tanlamaydi.
+**Nimalar yaratilgan** bólimida reyestrlar va qoralamalarga havolalar bor. Har bir yordamçi va jarayon işga tuşişidan oldin óz sozlamalari, sinovi, tekşiruvi va e’lon qilinişi kerak. Xarajat çegarasi, ruxsatlar, AI modeli va taşqi ulaniş alohida sozlanadi; tayyor yeçim ularning heç birini siz uçun tanlamaydi.
 
-## Marketing işlari (Marketing operations)
+## Marketing uçun yeçim: Marketing operations
 
-Bu tóplam **Campaign** (kampaniya) va **Claim source** (da’vo manbasi) yozuv turlarini hamda **Campaign planner** (kampaniya rejalaştiruvçi) va **Claims checker** (da’volarni tekşiruvçi) yordamçi qoralamalarini yaratadi. Yordamçilar faqat alohida ruxsat berilgan işlar va artefaktlarni óqiydi, qoralamalar tayyorlaydi va heç kim bilan boǵlanmaydi. Yetişmayotgan manbalar odam kórib çiqişi uçun tekşirilmagan holda qoladi.
+Bu yeçim kampaniyalar uçun **Campaign** va da’volar manbalari uçun **Claim source** reyestrlarini hamda kampaniyani rejalaştiradigan **Campaign planner** va da’volarni tekşiradigan **Claims checker** yordamçilarining qoralamalarini yaratadi. Yordamçilar faqat alohida ruxsat berilgan vazifalar va fayllarni óqiydi, qoralamalar tayyorlaydi va heç kim bilan boǵlanmaydi. Manbasi yóq ma’lumotlar tekşirilmagan holda qoladi, ularni xodim kórib çiqadi.
 
-Taklif qilingan **Review a campaign message** (kampaniya xabarini kórib çiqiş) iş jarayonida taklif qilinadigan xatdan oldin biriktirilgan da’vo va manbalarni kórib çiqiş hamda odamning tasdiǵi turadi. Xat uçun baribir óz sozlangan ulanişi va tasdiǵi kerak. **An action outside your organization** (taşkilotingizdan taşqaridagi amal; texnik tafsilotlarida `email.send`) sórovini rad etsangiz, bu iş jarayoni kiritilmaydi, lekin yozuv turlari va yordamçi qoralamalari baribir yaratilişi mumkin. Tóplamda ommaviy yuboriş yóq.
+Taklif qilinadigan **Review a campaign message** jarayoni kampaniya xabarini tekşiriş uçun: avval biriktirilgan da’volar va manbalar tekşiriladi, xodim tasdiqlaydi, şundan keyingina xat taklif qilinadi. Xat uçun baribir óz sozlangan ulanişi va tasdiǵi kerak. **Taşkilotingizdan taşqaridagi amal** sórovini (texnik tafsilotlarida `email.send`) rad etsangiz, bu jarayon qóşilmaydi, lekin reyestrlar va yordamçi qoralamalari baribir yaratilişi mumkin. Bu yeçimda ommaviy yuboriş yóq.
 
-**1.1.0** versiyasi Campaign yozuviga ixtiyoriy **Review note** (kórib çiqiş izohi) maydonini qóşadi. U heç qanday yangi imkoniyat kiritmaydi.
+**1.1.0** versiyasi Campaign reyestriga izoh yoziş uçun ixtiyoriy **Review note** maydonini qóşadi. Yangi imkoniyat kiritilmaydi.
 
-## Kadrlar işlari (HR operations)
+## Kadrlar bólimi uçun yeçim: HR operations
 
-Bu tóplam odamlar qólda yuritişi uçun **Employee onboarding** (yangi xodimni işga kiritiş), **Employment record** (mehnat yozuvi) va **Policy acknowledgement** (qoidalar bilan tanişganlik tasdiǵi) yozuv turlarini yaratadi, ularning hammasi **Restricted** (çeklangan) darajasida. Órnatiş şaxsiy yozuvlarga qóşimça odamlarga kiriş huquqini bermaydi. **Onboarding coordinator** (yangi xodimlar koordinatori) yordamçisi qoralamalarni faqat alohida ruxsat berilgan ommaviy va içki işlar asosida tayyorlaydi; unga mehnat yozuvlari bilan işlaydigan vosita berilmaydi.
+Bu yeçim xodimlar qólda yuritadigan uçta reyestr yaratadi: yangi xodimlar uçun **Employee onboarding**, mehnat ma’lumotlari uçun **Employment record** va qoidalar bilan tanişganlik uçun **Policy acknowledgement**. Ularning hammasi **Qat’iy maxfiy** darajasida. Órnatiş şaxsiy yozuvlarni qóşimça heç kimga oçmaydi. **Onboarding coordinator** yordamçisi qoralamalarni faqat alohida ruxsat berilgan oçiq va içki vazifalar asosida tayyorlaydi; unga mehnat ma’lumotlari bilan işlaydigan vosita berilmaydi.
 
-Uçta sórov **A level of data** (ma’lumot darajasi) sarlavhasi bilan turadi. Ulardan çeklangan yozuv turlariga tegişlisini (texnik tafsilotlarida `restricted`) rad etsangiz, uçala şaxsiy yozuv turi ham kiritilmaydi. Yordamçi va **Review an onboarding checklist** (yangi xodim uçun tekşiruv róyxatini kórib çiqiş) iş jarayoni qoralamalari ularning óz sórovlari qabul qilinsa, baribir yaratilişi mumkin. Iş jarayoni kiriş huquqi sórovlari bóyiça qarorni odamdan sóraydi; u rol bermaydi va bu qarorlarni avtomatik qóllamaydi.
+Uçta sórovning sarlavhasi **Ma’lumotlarning maxfiylik darajasi** bóladi. Ulardan qat’iy maxfiy reyestrlarga tegişlisini (texnik tafsilotlarida `restricted`) rad etsangiz, şaxsiy yozuvlar uçun uçala reyestr ham qóşilmaydi. Yordamçi va yangi xodim róyxatini tekşiriş uçun **Review an onboarding checklist** jarayonining qoralamalari óz sórovlari qabul qilinsa, baribir yaratilişi mumkin. Ruxsat sórovlari bóyiça qarorni jarayon xodimdan sóraydi; u rol bermaydi va bu qarorlarni avtomatik bajarmaydi.
 
-**1.1.0** versiyasi Employment record yozuviga ixtiyoriy **Private custody note** (saqlaş haqida şaxsiy qayd) maydonini qóşadi. Orqaga qaytarilganda kiritilgan qaydlar va yozuvlarning çeklangan himoyasi saqlanib qoladi.
+**1.1.0** versiyasi Employment record reyestriga saqlaş haqida şaxsiy qayd uçun ixtiyoriy **Private custody note** maydonini qóşadi. Oldingi versiyaga qaytilganda kiritilgan qaydlar ham, yozuvlarning qat’iy maxfiyligi ham saqlanib qoladi.
 
-## Yangilaş va orqaga qaytariş
+## Yangilaş va oldingi versiyaga qaytiş
 
-**Tóplamlar** sahifasini oçing va yangiroq versiyani xuddi şunday kórib çiqing. Yangi imkoniyatlar har doim yangi qarorni talab qiladi. Yangiroq versiya órnatilgaç, u avval órnatilgan versiyaning órnini egallaydi.
+**Tayyor yeçimlar** sahifasini oçing va yangiroq versiyani xuddi şunday kórib çiqing. Yangi imkoniyatlar har doim yangi qarorni talab qiladi. Yangiroq versiya órnatilgaç, avval órnatilganining órnini egallaydi.
 
-Órnatilgan versiyada **Roll back this version** (bu versiyani orqaga qaytariş) taklif qilinsa, amalni óqib tasdiqlang. Orqaga qaytariş oldingi versiyani yana faol qiladi va faqat yangiroq versiya yaratgan, naşr qilinmagan qoralamalarni arxivga oladi. Kiritilgan yozuvlar va qóşilgan maydonlar qoladi. U taşqi amalni bekor qilmaydi va yozuvlardagi ma’lumotlarni óçirmaydi. Allaqaçon naşr qilingan har qanday narsa alohida kórib çiqilişi kerak va bildirmasdan eskiroq qoralamaga aylanib qola olmaydi.
+Órnatilgan versiyada **Oldingi versiyani qaytariş** tugmasi bólsa, şartlarini óqib, tasdiqlang. Şunda oldingi versiya yana faol bóladi, faqat yangiroq versiya yaratgan va hali e’lon qilinmagan qoralamalar esa arxivga olinadi. Kiritilgan yozuvlar va qóşilgan maydonlar qoladi. Taşqi tizimdagi amal bekor bólmaydi va yozuvlardagi ma’lumotlar óçirilmaydi. E’lon qilib bólingan har qanday narsa alohida tekşirilişi kerak, u sizga bildirmasdan eski qoralamaga aylanib qolmaydi.
 
-## Biror narsa mavjud bólmaganda
+## Biror narsa mavjud bólmasa
 
-Vositalar róyxatini óqib bólmasa, sahifa buni aytadi va vositalarga boǵliq narsalarni kiritmaydi. Imkoniyat rad etilgan yoki vosita yetişmayotgan bólsa, **Left out** bólimida sababi kórsatiladi. Órnatilgan tóplamni foydalanişga tayyor deb hisoblaşdan oldin bu natijalarni kórib çiqing.
+Vositalar róyxatini óqib bólmasa, sahifada bu yoziladi va vositalarga boǵliq narsalar qóşilmaydi. Imkoniyat rad etilgan yoki vosita yetişmayotgan bólsa, **Qóşilmaydiganlar** bólimida sababi kórsatiladi. Órnatilgan yeçimni foydalanişga tayyor deb hisoblaşdan oldin bu natijalarni kórib çiqing.
 
-**Jarayonlar ijrosi** sahifasidagi havola orqali oçiladigan **Ready-made workflows** (tayyor iş jarayonlari) boşqaça işlaydi: ulardan birini órnatsangiz, u darhol naşr qilinadi. Har birida unga nima kerakligi yozilgan, masalan, uçraşuv qaydlari yoki buxgalteriya ulanişi. Kerakli narsa yonida **Not available here** (bu yerda mavjud emas) deb yozilgan bólsa, iş jarayoni undan foydalanadigan qadamga yetganda óşa qadam tóxtaydi.
+**Işga tuşirilgan jarayonlar** sahifasidagi havola orqali oçiladigan **Tayyor jarayonlar** boşqaça işlaydi: ulardan birini órnatsangiz, u darhol e’lon qilinadi. Har birida nima kerakligi yozilgan, masalan, uçraşuv qaydlari yoki buxgalteriya ulanişi. Kerakli narsa yonida **Bu yerda mavjud emas** deb yozilgan bólsa, jarayon undan foydalanadigan qadamga yetganda óşa qadam tóxtaydi.

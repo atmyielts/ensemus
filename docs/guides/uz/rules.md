@@ -6,44 +6,44 @@ title: Qoidalar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Qoida iş ustida ózi amal bajaradi. Qoidalarni egalar va administratorlar yaratadi. Qoida uni saqlagan odam nomidan va óşa paytdagi huquqlari doirasida işlaydi.
+Qoida vazifalar bóyiça kerakli amalni ózi bajaradi. Qoidalarni taşkilot egalari va administratorlari yaratadi. Qoida uni saqlagan xodim nomidan va uning şu paytdagi huquqlari doirasida işlaydi.
 
 ## Qoida yaratiş
 
-1. **Işlar** sahifasining pastidagi **Automation** (avtomatlaştiriş), keyin **Open rules** (qoidalarni oçiş) havolasini bosing.
-2. **New rule** (yangi qoida) ostida nima bólişi kerakligini ingliz tilida yozing, masalan "If overdue 2 days, reassign to Aziz and alert" (muddati 2 kun ótsa, Azizga topşir va ogohlantir).
-3. **Draft the rule** (qoida qoralamasini tuziş) tugmasini bosing, qoralamani tekşiring va **Save rule** (qoidani saqlaş) tugmasini bosing.
+1. **Vazifalar** sahifasi pastidagi **Avtomatlaştiriş** havolasini, keyin **Qoidalarni oçiş** havolasini bosing.
+2. **Yangi qoida** ostida nima bólişi kerakligini ingliz tilida yozing, masalan, “If overdue 2 days, reassign to Aziz and alert” (muddatidan 2 kun ótsa, vazifa Azizga topşirilsin va bildirişnoma yuborilsin).
+3. **Qoida qoralamasini tayyorlaş** tugmasini bosing, qoralamani tekşiring va **Qoidani saqlaş** tugmasini bosing.
 
-Qoidalar sahifasi tuşunadigan boşqa gaplar:
+Qoidalar sahifasi quyidagi gaplarni ham tuşunadi:
 
-- "When due in 3 days, alert the owner" (muddatiga 3 kun qolganda egasini ogohlantir)
-- "When status changes to blocked, alert me" (holati "bloklangan"ga ózgarsa, meni ogohlantir)
-- "When an email arrives, create work and notify me" (xat kelganda iş yarat va menga xabar ber)
-- "When a webhook arrives, create work" (webhook kelganda iş yarat)
+- “When due in 3 days, alert the owner” (muddatiga 3 kun qolganda mas’ul xodimga bildirişnoma yuborilsin)
+- “When status changes to blocked, alert me” (vazifa holati “Tósiq bor”ga ózgarsa, menga bildirişnoma yuborilsin)
+- “When an email arrives, create work and notify me” (xat kelganda vazifa yaratilsin va menga xabar berilsin)
+- “When a webhook arrives, create work” (vebhuk kelganda vazifa yaratilsin)
 
-Ism bitta a’zoning tóliq ismiga aynan mos kelişi kerak. Faqat bitta odamda şunday ism bólsa, ismning ózi ham yetadi.
+Ism bitta xodimning tóliq ismiga aynan mos kelişi kerak. Bunday ismli xodim bitta bólsa, ismining ózi yetarli.
 
-## Qoidalar nima qila oladi
+## Qoidalar nimalarni qila oladi
 
-- Işni kimgadir topşiradi, kimnidir ogohlantiradi, izoh qóşadi yoki muddatni keyinroqqa suradi.
-- Xat va webhook qoidalari bitta iş yaratadi va ogohlantira oladi.
-- Biror narsa har safar sodir bólganda qoida bir marta işlaydi. Muddat surilsa, muddati ótgan işlar haqidagi qoida yana işlaşga tayyor bóladi.
-- Qoidalar faqat ommaviy va içki işlarni hamda faqat qoida egasi kóra oladigan işlarni tekşiradi.
-- Qoida qilgan ózgariş boşqa qoidalarni işga tuşirmaydi.
+- Vazifani xodimga topşiradi, kimgadir bildirişnoma yuboradi, izoh qóşadi yoki muddatni keyinroqqa suradi.
+- Xat yoki vebhuk bilan işga tuşadigan qoidalar bitta vazifa yaratadi va bildirişnoma yuborişi mumkin.
+- Qoida har bir hodisa uçun bir marta işlaydi. Muddat surilsa, muddati ótgan vazifalar haqidagi qoida yana işga tayyor bóladi.
+- Qoidalar faqat “Oçiq” va “Içki” darajadagi hamda qoidani saqlagan xodim kóra oladigan vazifalarga qóllanadi.
+- Qoida kiritgan ózgariş boşqa qoidalarni işga tuşirmaydi.
 
 ## Qoidaning veb-manzili
 
-Webhook qoidasi óz manzilini bir marta, uni saqlaganingizda kórsatadi. Uni sir saqlang. Unga tanasi JSON bólgan POST sórovini yuboring. `title` va `from` maydonlari yangi işning nomini tóldiradi.
+Vebhuk bilan işga tuşadigan qoidaning manzili faqat bir marta, uni saqlaganingizda kórsatiladi. Uni sir saqlang. Bu manzilga tanasi JSON bólgan POST sórovini yuboring. `title` va `from` qiymatlaridan yangi vazifaning nomi tuziladi.
 
 ## Qoidani ózgartiriş
 
-Saqlangan qoida óz holiça qoladi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying.
+Saqlangan qoidaning ózi ózgarmaydi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying.
 
-1. Qoidalar sahifasida qoida yonidagi **Copy and change** (nusxalab ózgartiriş) tugmasini bosing. Şakl avvalgisidan tóldirilgan bóladi.
-2. Kerakli joylarini ózgartiring va **Save and end the old one** (saqlaş va avvalgisini tugatiş) tugmasini bosing.
+1. Qoidalar sahifasida qoida yonidagi **Nusxalab ózgartiriş** tugmasini bosing. Şakl eski qoida ma’lumotlari bilan tóldirilgan bóladi.
+2. Kerakli joylarini ózgartiring va **Saqlaş va eskisini tóxtatiş** tugmasini bosing.
 
-Bitta qadamda yangi qoida boşlanadi va avvalgisi olib taşlanadi. Şundan keyin u sizning nomingizdan harakat qiladi va avvalgisi tóxtatib turilgan bólsa ham yoqilgan bóladi. Qoidani veb-manzil işga tuşirar ekan, manzil ózgarmaydi. U avvalgisi nima qilganining róyxatini saqlab qoladi, şuning uçun óşa muddat yoki voqea bóyiça iş ustida yana harakat qilmaydi. Uni nima işga tuşirişini ózgartirsangiz, u boşidan boşlaydi.
+Yangi qoida boşlanişi va eskisi olib taşlanişi bir vaqtda sodir bóladi. Şundan keyin qoida sizning nomingizdan işlaydi va eskisi tóxtatib turilgan bólsa ham yoqilgan bóladi. Qoida veb-manzil orqali işga tuşadigan bólib qolsa, manzil ózgarmaydi. Eski qoida nimalar qilgani róyxati saqlanadi, şuning uçun yangisi óşa muddat yoki hodisa bóyiça vazifaga qayta qóllanmaydi. Qoidani nima işga tuşirişini ózgartirsangiz, u yangidan boşlaydi.
 
 ## Qoidani tóxtatib turiş yoki olib taşlaş
 
-Qoidalar sahifasida **Pause** (tóxtatib turiş) yoki **Remove** (olib taşlaş) tugmasini bosing. Egasi kompaniyadan ketgan qoida tóxtatib qóyiladi va bu haqda yozib qóyiladi.
+Qoidalar sahifasida **Tóxtatib turiş** yoki **Olib taşlaş** tugmasini bosing. Qoidani saqlagan xodim ketsa, qoida tóxtatib turiladi va bu haqda yozib qóyiladi.

@@ -6,12 +6,12 @@ title: Yordamçilar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-**Yordamçilar** sahifasida sizning nomingizdan boşlangan işga tuşirişlar róyxati turadi: hali davom etayotganlari ham, tugaganlari ham. Har biri óz qadamlari kórsatilgan sahifani oçadi. Işga tuşiriş davom etayotgan paytda uni şu sahifadan tóxtatiş mumkin.
+**Yordamçilar** sahifasida sizning nomingizdan işga tuşirilgan yordamçilar róyxati turadi: hali işlayotganlari ham, işini tugatganlari ham. Har birini tanlasangiz, uning qadamlari kórsatilgan sahifa oçiladi. Yordamçi işlayotgan paytda uni şu sahifadan tóxtatiş mumkin.
 
 ## Işga tuşiriş
 
-Yordamçini taşkilot egalari va administratorlari işga tuşira oladi. Işni oçing, keyin undagi yordamçi faoliyatiga óting, naşr qilingan yordamçini tanlang va **Start a run** (işga tuşiriş) tugmasini bosing. Yordamçi sizning kiriş huquqingiz doirasida işlaydi, undan ortiq emas.
+Yordamçini taşkilot egalari va administratorlari işga tuşira oladi. Vazifani, keyin undagi yordamçi faoliyatini oçing, e’lon qilingan yordamçini tanlang va **Yordamçini işga tuşiriş** tugmasini bosing. Yordamçi faqat sizning kiriş huquqingiz doirasida işlaydi.
 
-Agar hali heç narsa işga tuşa olmasa, sahifa buni siz boşlaşingizdan oldin aytadi: birorta AI modeli yoqilmagan bólsa yoki şu oy uçun xarajat çegarasi belgilanmagan bólsa. Xarajat çegarasi har oy uçun alohida belgilanadi, şuning uçun yangi oyga ham u kerak bóladi.
+Hozirça heç qaysi yordamçini işga tuşirib bólmasa, sahifa buni oldindan aytadi: birorta AI modeli yoqilmagan yoki şu oy uçun xarajat çegarasi belgilanmagan bóladi. Xarajat çegarasi har oy uçun alohida belgilanadi, yangi oyga ham u kerak.
 
-Işga tuşiriş davom etayotganda óşa işda boşqasini boşlab bólmaydi. U tugagaç, [Agent natijasini tekşiriş va qabul qiliş](agent-output.md) sahifasiga qarang.
+Yordamçi işlayotganda óşa vazifada boşqasini işga tuşirib bólmaydi. U işini tugatgaç, [Yordamçi natijasini tekşiriş va qabul qiliş](agent-output.md) sahifasini óqing.

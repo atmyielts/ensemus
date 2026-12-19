@@ -1,63 +1,63 @@
 ---
-title: Takrorlanuvçi işlar
+title: Takrorlanuvçi vazifalar
 ---
 
-# Takrorlanuvçi işlar
+# Takrorlanuvçi vazifalar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Ba’zi işlar takrorlanib turadi, masalan, har duşanba tayyorlanadigan hisobot. Uni bir marta sozlang va Ensemus har safar işni siz uçun yaratadi.
+Ayrim vazifalar takrorlanib turadi, masalan, har duşanba tayyorlanadigan hisobot. Uni bir marta sozlang, Ensemus vazifani har safar ózi yaratadi.
 
 ## Sozlaş
 
-**Işlar** sahifasini oçing, **New work** (yangi iş) tugmasini bosing, keyin şakl ostidagi **Set up repeating work** (takrorlanuvçi işni sozlaş) havolasiga óting.
+**Vazifalar** sahifasini oçing, **Yangi vazifa** tugmasini bosing, keyin şakl ostidagi **Takrorlanuvçi vazifa yaratiş** havolasiga óting.
 
 | Maydon | Nima yoziş kerak |
 |---|---|
-| **What should be true each time?** (Har safar nima amalga oşgan bólişi kerak?) | Har bir iş oladigan nom |
-| **Pattern** (takrorlaniş turi) va **How often** (qançalik tez-tez) | Kun, hafta yoki oy bóyiça, va son: 1 — har birida, 2 — har ikkinçisida va hokazo |
-| **On these days** (şu kunlarda) | Haftalik takrorlaniş uçun. Kamida bittasini tanlang |
-| **Day of the month** (oyning kuni) | Oylik takrorlaniş uçun. Qisqaroq oyda uning oxirgi kuni olinadi |
-| **Time** (vaqt) va **Time zone** (vaqt mintaqasi) | Soat kórsatadigan vaqt va qaysi joyning soati ekani |
-| **Starts on** (boşlaniş sanasi) | Iş heç qaçon bu sanadan oldin yaratilmaydi |
-| **Days until it is due** (muddatgaça kunlar) | Ixtiyoriy. 0 iş paydo bóladigan kunning ózi |
+| **Har safar qanday natija kutiladi?** | Har bir vazifaga beriladigan nom |
+| **Takrorlaniş turi** va **Qançalik tez-tez** | Kun, hafta yoki oy bóyiça, va son: 1 — har safar, 2 — har ikkinçi safar va hokazo |
+| **Hafta kunlari** | Haftalik takrorlaniş uçun. Kamida bittasini tanlang |
+| **Oyning kuni** | Oylik takrorlaniş uçun. Oy qisqaroq bólsa, oxirgi kuni olinadi |
+| **Vaqt** va **Vaqt mintaqasi** | Soat neçada va bu qaysi joyning vaqti ekani |
+| **Boşlaniş sanasi** | Vazifa bu sanadan oldin yaratilmaydi |
+| **Bajariş uçun neça kun beriladi** | Ixtiyoriy. 0 — vazifa paydo bólgan kunning ózi |
 
-Iş siz tanlagan vaqtdan keyin taxminan 15 daqiqa içida paydo bóladi. Siz uning egasi bólasiz va u yaratilgandan keyin boşqa kişiga topşirişingiz mumkin.
+Vazifa siz tanlagan vaqtdan keyin taxminan 15 daqiqa içida paydo bóladi. Unga ózingiz mas’ul bólasiz, yaratilgandan keyin uni boşqa xodimga topşirişingiz mumkin.
 
-## Uni yordamçi boşlaşi
+## Vazifani yordamçi boşlaşi
 
-Yordamçilarni işga tuşirişga ruxsatingiz bólsa va naşr qilingan yordamçi bólsa, şakl **Assistant to start on it** (uni boşlaydigan yordamçi) maydonini taklif qiladi. Iş har safar paydo bólganda, óşa yordamçi uni sizning nomingizdan, óşa kuni sizga ruxsat etilgan amallar doirasida boşlaydi. Uning işga tuşirilişi işning yordamçi sahifasida kórinadi va takrorlanuvçi iş sahifasida unga havola bóladi.
+Yordamçilarni işga tuşiriş huquqingiz bólsa va e’lon qilingan yordamçi bor bólsa, şaklda **Vazifani boşlaydigan yordamçi** maydoni çiqadi. Vazifa har safar paydo bólganda yordamçi uni sizning nomingizdan, óşa kundagi huquqlaringiz doirasida boşlaydi. Işga tuşiriş vazifaning yordamçi sahifasida kórinadi, takrorlanuvçi vazifa sahifasida esa unga havola bóladi.
 
-Agar yordamçi boşlay olmasa, masalan, uning versiyasi qaytarib olingan yoki bu oy uçun xarajat çegarasi belgilanmagan bólsa, iş baribir yaratiladi. Sizga xabar beriladi, sahifa sababini aytadi va siz davom ettirmaguningizça u tóxtab turadi. Iş jarayonlari hozirça takrorlana olmaydi.
+Yordamçi boşlay olmasa, masalan, uning versiyasi qaytarib olingan yoki bu oy uçun xarajat çegarasi belgilanmagan bólsa, vazifa baribir yaratiladi. Sizga xabar beriladi, sababi sahifada yoziladi va siz davom ettirmaguningizça takrorlaniş tóxtab turadi. Jarayonlarni hozirça takrorlanadigan qilib bólmaydi.
 
-Soat yozgi yoki qişki vaqtga ótganda, soatdagi vaqt ózgarmaydi.
+Soat yozgi yoki qişki vaqtga ótkazilganda ham belgilangan vaqt ózgarmaydi.
 
-## Nima qilganini kóriş
+## Qaysi vazifalar yaratilganini kóriş
 
-Uni keyinroq topiş uçun **Işlar** sahifasini oçing, **New work** tugmasini bosing, **Set up repeating work** havolasiga óting, keyin róyxatni kóriş uçun sahifa yuqorisidagi **Repeating work** (takrorlanuvçi işlar) havolasini bosing. Róyxatdan birini tanlasangiz, uning óz sahifasi oçiladi. Unda keyingi uçta sana, oxirgi sanalar nima bilan tugagani va har bir işga havola kórsatiladi.
+Keyinroq topiş uçun **Vazifalar** sahifasini oçing, **Yangi vazifa** tugmasini bosing, **Takrorlanuvçi vazifa yaratiş** havolasiga óting, keyin sahifa yuqorisidagi **Takrorlanuvçi vazifalar** havolasini bosing. Róyxatdan birini tanlasangiz, uning óz sahifasi oçiladi. Unda keyingi uçta sana va oxirgi sanalar natijasi, har bir vazifaga havolasi bilan kórsatiladi.
 
-Siz óz takrorlanuvçi işlaringizni kórasiz. Taşkilot egalari va administratorlari hammanikini kóradi, çeklangan işlar uçun va ular kóra olmaydigan loyihalar uçun bólganlari bundan mustasno.
+Siz óz takrorlanuvçi vazifalaringizni kórasiz. Taşkilot egalari va administratorlari hammanikini kóradi, qat’iy maxfiy vazifalar va ular kóra olmaydigan loyihalarga oidlari bundan mustasno.
 
-## Ózgartiriş, tóxtatib turiş yoki tugatiş
+## Ózgartiriş, tóxtatib turiş yoki yakunlaş
 
-Saqlagan narsangiz óz holiça qoladi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying.
+Saqlangan takrorlanuvçi vazifaning ózi ózgarmaydi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying.
 
-1. Uning sahifasini oçing va **Copy and change** (nusxalab ózgartiriş) tugmasini bosing. Şakl avvalgisidan tóldirilgan bóladi.
-2. Kerakli joylarini ózgartiring va **Save and end the old one** (saqlaş va avvalgisini tugatiş) tugmasini bosing.
+1. Sahifasini oçing va **Nusxalab ózgartiriş** tugmasini bosing. Şakl avvalgisining ma’lumotlari bilan tóldirilgan bóladi.
+2. Kerakli joylarini ózgartiring va **Saqlaş va eskisini tóxtatiş** tugmasini bosing.
 
-Bitta qadamda yangisi boşlanadi va avvalgisi tugaydi, şuning uçun heç qaysi sana ótkazib yuborilmaydi ham, ikki marta bajarilmaydi ham. Yaratilgan işlar qoladi. Nusxa uni saqlagan kişiga tegişli bóladi va avvalgisi tóxtatib turilgan bólsa ham işlay boşlaydi. Boşqa birovnikidan nusxa olgan ega yoki administrator óşa paytdan boşlab işlarni ózi oladi.
+Yangisi boşlanişi va eskisi tugaşi bir vaqtda sodir bóladi, şuning uçun heç qaysi sana tuşib qolmaydi va ikki marta bajarilmaydi. Yaratilgan vazifalar qoladi. Nusxa uni saqlagan xodimga tegişli bóladi va eskisi tóxtatib turilgan bólsa ham işlay boşlaydi. Taşkilot egasi yoki administratori boşqa xodimnikidan nusxa olsa, şundan keyingi vazifalar uning ózida bóladi.
 
-- **Pause** (tóxtatib turiş) uni hozirça tóxtatadi. Taşkilot egalari va administratorlari boşqa birovnikini ham tóxtatib turişi mumkin. Lekin uni faqat u tegişli bólgan kişining ózi qayta boşlay oladi.
-- **End it for good** (butunlay tugatiş) amalini ortga qaytarib bólmaydi. U yaratib bólgan işlar qoladi.
+- **Tóxtatib turiş** uni hozirça tóxtatadi. Taşkilot egalari va administratorlari boşqa xodimnikini ham tóxtatib turişi mumkin. Lekin uni faqat u tegişli bólgan xodim qayta boşlay oladi.
+- **Butunlay yakunlaş** amalini qaytarib bólmaydi. Yaratilgan vazifalar qoladi.
 
-## Óz-ózidan tóxtaganda
+## Óz-ózidan tóxtab qolsa
 
-U sizning nomingizdan, óşa kuni sizga ruxsat etilgan amallar doirasida harakat qiladi. Agar bu endi işlamasa, u heç narsa yaratmaydi, tóxtab turadi va sizga bildirişnoma yuboradi. Sahifa sababini aytadi. Bu uning loyihasi arxivlanganda yoki siz óşa loyihani endi oça olmaganingizda yuz beradi.
+Takrorlanuvçi vazifa sizning nomingizdan, óşa kundagi huquqlaringiz doirasida yaratiladi. Buning imkoni bólmay qolsa, yangi vazifa yaratilmaydi, takrorlaniş tóxtab turadi va sizga bildirişnoma keladi. Sababi sahifada yoziladi. Bu loyiha arxivlanganda yoki siz óşa loyihani endi oça olmay qolganingizda yuz beradi.
 
-U tegişli bólgan kişi ketgan bólsa, kompaniya egalariga bildirişnoma yuboriladi. Takrorlanuvçi iş çeklangan işga oid bólsa, ularga xabar berilmaydi.
+U tegişli bólgan xodim ketgan bólsa, taşkilot egalariga bildirişnoma yuboriladi. Qat’iy maxfiy vazifalar bóyiça ularga xabar berilmaydi.
 
-Ensemus bir muddat işlamay turgan yoki kompaniyangiz vaqtinça tóxtatilgan bólsa, faqat eng oxirgi ótkazib yuborilgan sana uçun iş yaratiladi. Qolganlarini sahifa sanab kórsatadi.
+Ensemus bir muddat işlamagan yoki kompaniyangiz faoliyati vaqtinça tóxtatilgan bólsa, faqat oxirgi ótkazib yuborilgan sana uçun vazifa yaratiladi. Qolganlarining soni sahifada kórsatiladi.
 
-## Hozirça nima qila olmaydi
+## Hozirça nimalarni qilib bólmaydi
 
-U iş yaratadi va uni boşlaş uçun yordamçini işga tuşira oladi. U iş jarayonini işga tuşira olmaydi. Uni óz kodingizdan ham sozlaşingiz mumkin. [Oçiq API](public-api.md) sahifasiga qarang.
+Bu imkoniyat vazifa yaratadi va unda yordamçini işga tuşira oladi, lekin jarayonni işga tuşira olmaydi. Uni óz dasturingizdan ham sozlaşingiz mumkin. [Oçiq API](public-api.md) sahifasiga qarang.

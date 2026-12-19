@@ -1,112 +1,112 @@
 ---
-title: Odamlar va jamoalar
+title: Xodimlar va jamoalar
 ---
 
-# Odamlar va jamoalar
+# Xodimlar va jamoalar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-**Odamlar va jamoalar** sahifasi bu yerda kimlar borligini va ular qanday guruhlanganini kórsatadi.
+**Xodimlar va jamoalar** sahifasida taşkilotda kimlar borligi va ular qanday jamoalarga bólingani kórinadi.
 
 ## Kim nima qila oladi
 
-| | A’zo | Administrator | Ega |
+| | Xodim | Administrator | Taşkilot egasi |
 |---|---|---|---|
-| Ismlarni, kiriş huquqlarini va kimlar faol ekanini kóriş | Ha | Ha | Ha |
+| Ismlarni, rollarni va kimlar faol ekanini kóriş | Ha | Ha | Ha |
 | Elektron poçta manzillarini kóriş | Faqat ózinikini | Ha | Ha |
-| Işlar, mijozlar va loyihalar yaratiş | Ha | Ha | Ha |
-| Odamlarni taklif qiliş | Yóq | Ha | Ha |
-| Kiriş huquqini ózgartiriş, odamlarni óçirib qóyiş va qaytariş | Yóq | Egalardan taşqari | Ha |
-| Kimnidir ega qiliş | Yóq | Yóq | Ha |
+| Vazifa, mijoz va loyiha yaratiş | Ha | Ha | Ha |
+| Yangi xodimlarni taklif qiliş | Yóq | Ha | Ha |
+| Rolni ózgartiriş, kirişni yopiş va tiklaş | Yóq | Taşkilot egalaridan taşqari | Ha |
+| Boşqa xodimga egalik huquqini beriş | Yóq | Yóq | Ha |
 | Jamoalarni boşqariş | Yóq | Ha | Ha |
-| Kim kimga hisobot berişini tanlaş | Yóq | Egalar uçun emas | Ha |
-| Ózi kóra olmaydigan çeklangan işga, uning egasi óçirib qóyilgan bólsa, yangi ega tanlaş | Yóq | Yóq | Ha |
+| Xodimning bevosita rahbarini tanlaş | Yóq | Taşkilot egalaridan taşqari | Ha |
+| Mas’ul xodimining kirişi yopilgan, ózi kóra olmaydigan qat’iy maxfiy vazifaga yangi mas’ul tanlaş | Yóq | Yóq | Ha |
 
-## A’zolar
+## Xodimlar
 
-Har bir a’zoning ismi va kiriş huquqi kórsatiladi, óçirib qóyilgan bólsa, **Disabled** (óçirib qóyilgan) deb ham yoziladi. Agar ularni boşqara olmasangiz, kiriş huquqini oddiy matn kórinişida kórasiz. Egaga qarayotgan administrator **Only an owner can change this** (buni faqat ega ózgartira oladi) yozuvini kóradi. Ega bitta bólsa, administratorlar va eganing ózi buning órniga **The only owner, so this stays as it is** (yagona ega, şuning uçun bu óz holiça qoladi) yozuvini kóradi va yana bir ega paydo bólmaguniça bu eganing huquqini ózgartirib ham, uni óçirib qóyib ham bólmaydi.
+Har bir xodimning ismi va roli kórsatiladi. Kirişi yopilgan bólsa, **Kirişi yopilgan** deb ham yoziladi. Xodimlarni boşqariş huquqingiz bólmasa, rol oddiy matn kórinişida turadi. Administrator taşkilot egasining qatorida **Buni faqat taşkilot egasi ózgartira oladi** yozuvini kóradi. Taşkilot egasi bitta bólsa, administratorlar va eganing ózi buning órniga **Yagona egasi, şuning uçun rolini ózgartirib bólmaydi** yozuvini kóradi. Yana bir ega paydo bólmaguniça uning rolini ózgartirib ham, kirişini yopib ham bólmaydi.
 
-### Biror kişining sahifasini oçiş
+### Xodimning sahifasini oçiş
 
-Kişining ismini şu yerda yoki u ega sifatida kóringan istalgan joyda tanlang. Uning sahifasida kiriş huquqi, jamoalari, nimalar uçun mas’ul ekani va nimalar uni kutib turgani kórsatiladi. A’zolar faqat óşa kişi bilan umumiy jamoalarini kóradi. Unda faqat ózingiz kóra oladigan işlar va mijozlar bóladi.
+Xodimning ismini şu yerda yoki u mas’ul sifatida kórsatilgan istalgan joyda bosing. Uning sahifasida roli, jamoalari, nimalarga mas’ulligi va undan nimalar kutilayotgani kórinadi. Xodimlar boşqa xodimning faqat ózlari bilan umumiy jamoalarini kóradi. Sahifada faqat ózingiz kóra oladigan vazifa va mijozlar bóladi.
 
-### Biror kişining rahbarini tanlaş
+### Xodimning rahbarini tanlaş
 
-Egalar va administratorlar óşa kişining sahifasidagi **Reports to** (kimga hisobot beradi) ostida rahbarni tanlaydi va **Save manager** (rahbarni saqlaş) tugmasini bosadi. Har bir kişining bitta rahbari bóladi yoki rahbari bólmaydi. Ikki kişi bir-biriga tóǵridan-tóǵri ham, boşqalar orqali ham hisobot bera olmaydi.
+Taşkilot egalari va administratorlari xodim sahifasidagi **Bevosita rahbari** ostida rahbarni tanlaydi va **Rahbarni saqlaş** tugmasini bosadi. Har bir xodimning bitta rahbari bóladi yoki umuman bólmaydi. Ikki xodim bir-biriga bóysuna olmaydi, boşqalar orqali ham.
 
-Iş jarayoni uni boşlagan kişi rahbarining tasdiǵini sóraşi mumkin. Agar óşa kişining rahbari bólmasa yoki rahbari ketgan bólsa, rahbar tanlanmaguniça qadam kutib turadi va buni aytadi. Rahbar bóliş heç narsaga kiriş huquqini bermaydi.
+Jarayonda uni işga tuşirgan xodim rahbarining tasdiǵi sóralişi mumkin. Xodimning rahbari bólmasa yoki rahbari ketgan bólsa, yangisi tanlanmaguniça qadam kutib turadi va bu haqda yozib qóyiladi. Rahbarlik heç qanday qóşimça kiriş huquqini bermaydi.
 
-### Biror kişining kiriş huquqini ózgartiriş
+### Xodimning rolini ózgartiriş
 
-Ismi yonida **Owner** (ega), **Admin** (administrator) yoki **Member** (a’zo) qiymatini tanlang va **Save** (saqlaş) tugmasini bosing. Administratorga **Owner** taklif qilinmaydi.
+Ismi yonida **Egasi**, **Administrator** yoki **Xodim** rolini tanlang va **Saqlaş** tugmasini bosing. Administratorga **Egasi** roli taklif qilinmaydi.
 
-Kimnidir **Member** roliga ótkaziş u yaratgan takliflarni bekor qiladi. U endi kóra olmaydigan har qanday kórib çiqiş yopiladi.
+Kimnidir **Xodim** roliga ótkazsangiz, u yuborgan takliflar bekor bóladi. U endi kóra olmaydigan tekşiruvlar yopiladi.
 
-### Biror kişini óçirib qóyiş
+### Xodimning kirişini yopiş
 
-1. Ismi yonidagi **Disable** (óçirib qóyiş) tugmasini bosing.
-2. Katakçani belgilang. Unda aytilişiça, bu kişi keyingi bosişidayoq kiriş huquqini yóqotadi, u yaratgan takliflar işlamay qoladi va undan sóralgan oçiq kórib çiqişlar yopiladi.
-3. Yana **Disable** tugmasini bosing.
+1. Ismi yonidagi **Kirişni yopiş** tugmasini bosing.
+2. Katakçani belgilang. Unda xodim keyingi bosişidayoq kiriş huquqini yóqotişi, u yuborgan takliflar işlamay qolişi va undan sóralgan oçiq tekşiruvlar yopilişi yozilgan.
+3. Yana **Kirişni yopiş** tugmasini bosing.
 
-Bu uning keyingi bosişida kuçga kiradi. Yangi taklif uni qaytarmaydi. Buni faqat quyidagi qadamlar qiladi.
+Xodim keyingi safar biror narsani bosganida bu kuçga kiradi. Yangi taklif yuboriş uning kirişini tiklamaydi, buning uçun faqat quyidagi qadamlar kerak.
 
-### Biror kişini qaytariş
+### Xodimning kirişini tiklaş
 
-1. Ismi yonidagi **Bring back** (qaytariş) tugmasini bosing. U faqat óçirib qóyilgan kişi yonida paydo bóladi, administrator esa uni ega yonida kórmaydi.
-2. Katakçani belgilang. Unda nimalar qaytişi va nimalar óçiq qolişi aytilgan.
-3. Yana **Bring back** tugmasini bosing.
+1. Ismi yonidagi **Kirişni tiklaş** tugmasini bosing. Tugma faqat kirişi yopilgan xodim yonida çiqadi. Administrator uni taşkilot egasi yonida kórmaydi.
+2. Katakçani belgilang. Unda nimalar tiklanişi va nimalar óçiq qolişi yozilgan.
+3. Yana **Kirişni tiklaş** tugmasini bosing.
 
-Uning kiriş huquqi, jamoalari va işlari avvalgidek bóladi. Avval u hamma joyda, boşqa taşkilotlarida ham, tizimdan çiqariladi va qaytadan kiradi.
+Xodimning roli, jamoalari va vazifalari avvalgidek bóladi. Avval u hamma joyda, jumladan boşqa taşkilotlarida ham hisobdan çiqariladi va qaytadan kiradi.
 
-Uning nomidan harakat qila oladigan narsalar óçiq qoladi. API kalitlari butunlay bekor qilinadi. [Qoidalari](rules.md), [umumiy poçta qutilari](shared-inboxes.md) va [takrorlanuvçi işlari](repeating-work.md) kimdir ularni yoqmaguniça tóxtab turadi. U yaratgan takliflar va yopilgan kórib çiqişlar qaytmaydi. Agar uning çeklangan takrorlanuvçi işini kóra olmasangiz, u tóxtatilmaydi, şuning uçun uni tekşirişni óşa kişining ózidan sórang.
+Uning nomidan işlay oladigan narsalar óçiq qoladi. API kalitlari butunlay bekor qilinadi. Uning [qoidalari](rules.md), [umumiy poçta qutilari](shared-inboxes.md) va [takrorlanuvçi vazifalari](repeating-work.md) kimdir yoqmaguniça tóxtab turadi. U yuborgan takliflar va yopilgan tekşiruvlar tiklanmaydi. Xodimning qat’iy maxfiy takrorlanuvçi vazifasini siz kóra olmasangiz, u tóxtatilmagan bóladi, şuning uçun uni tekşirişni xodimning ózidan sórang.
 
-## Egasi óçirib qóyilgan işlar
+## Mas’ul xodimining kirişi yopilgan vazifalar
 
-Bunday işlar bólganda, bu bólim egalar va administratorlarga kórinadi. Unda **Each of these needs someone new to answer for it.** (Bularning har biri uçun javob beradigan yangi odam kerak.) deb yozilgan.
+Şunday vazifalar bólsa, bu bólim taşkilot egalari va administratorlariga kórinadi. Unda **Bu vazifalarning har biriga yangi mas’ul xodim kerak.** deb yozilgan.
 
-- Siz kóra oladigan işlar nomi bilan kórsatiladi. Işni oçing va **Hand over to** (kimga topşiriş) maydonidan foydalaning.
-- Siz kóra olmaydigan **Restricted work** (çeklangan iş) faqat taşkilot egalariga, nomisiz kórinadi. **Choose a new owner** (yangi ega tanlaş) tugmasini bosing, **New owner** (yangi ega) ostida tanlang, katakçani belgilang va **Make them the owner** (uni ega qiliş) tugmasini bosing.
+- Siz kóra oladigan vazifalar nomi bilan turadi. Vazifani oçing va **Kimga topşiriladi** maydonida yangi mas’ulni tanlang.
+- Siz kóra olmaydigan vazifalar faqat taşkilot egalariga, nomisiz, **Heç bir faol xodim oça olmaydigan qat’iy maxfiy vazifa** deb kórinadi. **Yangi mas’ulni tanlaş** tugmasini bosing, **Yangi mas’ul** ostida xodimni tanlang, katakçani belgilang va **Mas’ul etib tayinlaş** tugmasini bosing.
 
-Yangi egani bu yól bilan tanlaş sizga iş haqida heç narsa kórsatmaydi va ózingizni tanlamagan bólsangiz, uni baribir oça olmaysiz. Bu audit jurnaliga yoziladi va boşqa egalar bólsa, ularga xabar beriladi.
+Mas’ulni şu yól bilan tanlaganingizda sizga vazifa haqida heç narsa kórsatilmaydi. Ózingizni tanlamagan bólsangiz, uni baribir oça olmaysiz. Bu amallar tarixiga yoziladi va boşqa egalar bólsa, ularga xabar beriladi.
 
 ## Jamoalar
 
-Egalar va administratorlar jamoalarni yaratişi va tartibga solişi mumkin.
+Jamoalarni taşkilot egalari va administratorlari yaratadi va tartibga soladi.
 
-- Jamoa yaratiş uçun **Team name** (jamoa nomi) maydonini tóldiring, u boşqa jamoa içida turadigan bólsa, **Inside another team (optional)** (boşqa jamoa içida, ixtiyoriy) ostida óşa jamoani tanlang va **Create team** (jamoa yaratiş) tugmasini bosing.
-- Kimnidir qóşiş uçun **Add to** (qayerga qóşiş) yozuvi va jamoa nomi kórsatilgan maydondan foydalaning, keyin **Add** (qóşiş) tugmasini bosing.
-- Kimnidir jamoadan çiqariş uçun ismi yonidagi **Remove** (olib taşlaş) tugmasini bosing.
-- Jamoani kóçiriş uçun **Move** (kóçiriş) yozuvi va jamoa nomi kórsatilgan maydondan foydalaning, jamoani yoki **No parent team** (yuqori jamoasiz) bandini tanlang va **Move** tugmasini bosing.
+- Jamoa yaratiş uçun **Jamoa nomi** maydonini tóldiring. Jamoa boşqa jamoa tarkibiga kirsa, óşasini **Yuqori jamoa (ixtiyoriy)** ostida tanlang va **Jamoa yaratiş** tugmasini bosing.
+- Xodim qóşiş uçun **Jamoaga qóşiş** yozuvi va jamoa nomi turgan maydonda xodimni tanlang, keyin **Qóşiş** tugmasini bosing.
+- Xodimni jamoadan çiqariş uçun ismi yonidagi **Olib taşlaş** tugmasini bosing.
+- Jamoani kóçiriş uçun **jamoasini qaysi jamoa tarkibiga kóçiriş** yozuvi turgan maydonda boşqa jamoani yoki **Yuqori jamoasiz** bandini tanlang va **Kóçiriş** tugmasini bosing.
 
-- Jamoa nomini ózgartiriş uçun uning nomini tanlang, **Rename** (nomini ózgartiriş) bólimini oçing va **Save name** (nomni saqlaş) tugmasini bosing.
-- Jamoani óçiriş uçun uning nomini tanlang. **Delete this team** (bu jamoani óçiriş) bólimida nima bólişi sanab ótilgan: undagi odamlar qoladi, içidagi jamoalar bir poǵona yuqoriga ótadi, u bilan ulaşilgan hujjatlar esa endi u bilan ulaşilmaydi. **Delete** (óçiriş) tugmasini bosing, katakçani belgilang va **Delete team** (jamoani óçiriş) tugmasini bosing. Buni ortga qaytarib bólmaydi.
+- Jamoa nomini ózgartiriş uçun nomini bosing, **Nomini ózgartiriş** qismini oçing va **Nomni saqlaş** tugmasini bosing.
+- Jamoani óçiriş uçun nomini bosing. **Jamoani óçiriş** qismida nima bólişi yozilgan: undagi xodimlar taşkilotda qoladi, tarkibidagi jamoalar bir poǵona yuqoriga ótadi, jamoaga oçilgan hujjatlar esa unga boşqa oçiq bólmaydi. **Óçiriş** tugmasini bosing, katakçani belgilang va **Jamoani óçiriş** tugmasini bosing. Buni qaytarib bólmaydi.
 
-Qanday jamoalar borligini, ular bir-birining içida qanday joylaşganini va har birida neça kişi borligini hamma kóradi. Jamoada kimlar borligi faqat undagi odamlarga hamda egalar va administratorlarga kórsatiladi.
+Qanday jamoalar borligini, qaysi biri qaysinisining tarkibida ekanini va har birida neça kişi borligini hamma kóradi. Jamoada aynan kimlar borligini faqat undagi xodimlar, taşkilot egalari va administratorlari kóradi.
 
-## Nima qilmaydi
+## Nimalarni bilib qóyiş kerak
 
-- **Jamoa işlarga kiriş huquqini bermaydi.** Kiriş huquqi işning maxfiylik darajasidan, şuningdek uning egasi bólişdan yoki unda qatnaşişdan kelib çiqadi. [Işlar (Work Units)](work-units.md) sahifasiga qarang.
-- Óz ismingiz yonida **Disable** taklif qilinmaydi.
+- **Jamoa vazifalarni kóriş huquqini bermaydi.** Bu huquq vazifaning maxfiylik darajasiga hamda kişi unga mas’ul yoki iştirokçi ekaniga boǵliq. [Vazifalar](work-units.md) sahifasiga qarang.
+- Óz ismingiz yonida **Kirişni yopiş** tugmasi bólmaydi.
 - Taşkilotda doim kamida bitta faol ega qoladi.
 
-## Rad etganda
+## Rad etilsa
 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| An organization must keep at least one owner. (Taşkilotda kamida bitta ega qolişi kerak.) | Aks holda faol ega qolmasdi | Avval boşqa kimnidir ega qiling |
-| You do not have permission to do that. (Buni qilişga ruxsatingiz yóq.) | Rolingiz bunga yól qóymaydi. Masalan, administrator egani ózgartira olmaydi | Taşkilot egasiga murojaat qiling |
-| A team cannot sit inside itself or inside one of its own teams. Choose a different parent. (Jamoa ózining yoki óz içidagi jamoalardan birining içida tura olmaydi. Boşqa yuqori jamoani tanlang.) | Bu jamoalarning yopiq halqasini hosil qilardi | Boşqa yuqori jamoani tanlang |
-| Someone cannot report to themselves, or to anyone who reports to them. (Kişi óziga yoki óziga hisobot beradigan odamga hisobot bera olmaydi.) | Bu yopiq halqa hosil qilardi | Boşqa rahbarni tanlang |
-| This team comes from your directory, so it changes only there. (Bu jamoa katalogingizdan keladi, şuning uçun u faqat óşa yerda ózgaradi.) | U Google yoki Microsoft guruhining aksi | Guruhni provayder tomonida ózgartiring |
-| Your company directory turned this person’s access off, so nothing was changed here. Turn them on again in the directory. (Kompaniyangiz katalogi bu kişining kiriş huquqini óçirgan, şuning uçun bu yerda heç narsa ózgarmadi. Uni katalogda qayta yoqing.) | Uni katalog bilan sinxronlaş olib taşlagan va buni faqat şu sinxronlaş qaytara oladi | Uni katalogda yoqing |
-| Your plan has no room for another active person, so nobody was brought back. Disable someone else first, or ask an owner about a larger plan. (Tarifingizda yana bir faol kişi uçun joy yóq, şuning uçun heç kim qaytarilmadi. Avval boşqa kimnidir óçirib qóying yoki egadan kattaroq tarif haqida sórang.) | Tarif faol kişilarni sanaydi va u tólgan | Joy boşating yoki egadan tarif haqida sórang |
-| Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Katakça belgilanmagan, nom bóş yoki juda uzun, yoxud kişi óçirib qóyilgan yoki bu taşkilotda emas | Şaklni tekşirib, qayta urinib kóring |
-| We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.) | Bu kişi yoki jamoa endi bu yerda mavjud emas yoki bu taşkilotda emas | Sahifani qayta yuklang |
+| Taşkilotning kamida bitta egasi bólişi kerak. Avval boşqa xodimga egalik huquqini bering. | Bu amaldan keyin taşkilotda faol ega qolmaydi | Avval boşqa xodimga egalik huquqini bering |
+| Bu amal uçun ruxsatingiz yóq. | Rolingiz bunga yól qóymaydi. Masalan, administrator taşkilot egasining rolini ózgartira olmaydi | Taşkilot egasiga murojaat qiling |
+| Jamoani óziga yoki óz tarkibidagi jamoaga qóşib bólmaydi. Boşqa yuqori jamoani tanlang. | Aks holda jamoalar bir-birining içida aylanib qoladi | Boşqa yuqori jamoani tanlang |
+| Xodim óziga yoki óz qól ostidagi xodimga bóysuna olmaydi. Boşqa rahbarni tanlang. | Aks holda xodimlar bir-biriga bóysunib qoladi | Boşqa rahbarni tanlang |
+| Bu jamoa kompaniyaning xodimlar katalogidan olingan, uni faqat óşa yerda ózgartiriş mumkin. Katalogdagi guruhga ózgariş kiriting. | Jamoa Google yoki Microsoft’dagi guruhning nusxasi | Guruhni Google yoki Microsoft’da ózgartiring |
+| Bu xodimning kirişi kompaniyaning xodimlar katalogida óçirilgan, şuning uçun bu yerda heç narsa ózgarmadi. Uni óşa katalogda qayta yoqing. | Xodimning kirişi katalogdan olingan ma’lumot bóyiça yopilgan va faqat şu yól bilan tiklanadi | Xodimni katalogda yoqing |
+| Tarifingizdagi faol xodimlar soni çegaraga yetgan, şuning uçun xodimning kirişi tiklanmadi. Avval boşqa xodimning kirişini yoping yoki taşkilot egasidan kattaroq tarif haqida sórang. | Tarifda faol xodimlar soni hisobga olinadi va u tólgan | Joy boşating yoki taşkilot egasidan tarif haqida sórang |
+| Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring. | Katakça belgilanmagan, nom bóş yoki juda uzun, yoxud xodimning kirişi yopilgan yoki u bu taşkilotda emas | Şaklni tekşirib, qayta urinib kóring |
+| Topilmadi. Óçirilgan yoki sizga oçilmagan bólişi mumkin. | Bu xodim yoki jamoa endi yóq yoki bu taşkilotga tegişli emas | Sahifani yangilang |
 
 ## Boşqa taşkilot nimani kóradi
 
-Bu yerdagi heç narsani. A’zolar, jamoalar va takliflar faqat óz taşkiloti içida kórinadi. Boşqa taşkilotdagi kişi yoki jamoa kórsatilgan şakl yuqoridagi xabarlardan biri bilan rad etiladi va ular mavjud bólsa ham, bólmasa ham javob bir xil.
+Heç narsani. Xodimlar, jamoalar va takliflar faqat óz taşkiloti içida kórinadi. Boşqa taşkilotdagi xodim yoki jamoa kórsatilgan sórov yuqoridagi xabarlardan biri bilan rad etiladi. Ular bor bólsa ham, bólmasa ham javob bir xil.
 
-## Provayderdan kóçirilgan jamoalar
+## Google yoki Microsoft’dan olingan jamoalar
 
-Ulangan Google Workspace yoki Microsoft 365 katalogi guruhlarni jamoalar kórinişida aks ettirişi mumkin. Ularning tarkibini sinxronlaş belgilaydi; aks ettirilgan jamoani tahrirlaş órniga manbadagi guruhni ózgartiring. Guruh içidagi guruhlarda bólgan odamlar ham qóşiladi, kópi bilan beş poǵona pastgaça. Kiriş huquqidagi ózgarişlar sinxronlaş muvaffaqiyatli ótgandan keyin kuçga kiradi, ulanişni bekor qiliş esa u orqali aks ettirilgan jamoalarni olib taşlaydi.
+Google Workspace yoki Microsoft 365 katalogi ulangan bólsa, undagi guruhlar Ensemus’da jamoa bólib kórinişi mumkin. Ularning tarkibi katalogdan olinadi, şuning uçun jamoani emas, manbadagi guruhni ózgartiring. Guruh içidagi guruhlarda bólgan xodimlar ham qóşiladi, kópi bilan beş poǵonagaça. Kiriş huquqidagi ózgarişlar ma’lumotlar muvaffaqiyatli yangilangandan keyin kuçga kiradi. Ulaniş bekor qilinsa, undan olingan jamoalar olib taşlanadi.

@@ -1,49 +1,49 @@
 ---
-title: Agent studiyasi
+title: Avtomatlaştiriş studiyasi
 ---
 
-# Agent studiyasi
+# Avtomatlaştiriş studiyasi
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga taklif qilingan ruxsatlarni maşqda sinab kórasiz va kórib çiqişni sóraysiz. Qoralama heç narsani işga tuşirmaydi va heç qanday kiriş huquqini bermaydi. Avtomatlaştiriş studiyasidan faqat taşkilot egalari va administratorlari foydalana oladi. Órnatilgan bólim tóplami ham boşlanǵiç qoralama berişi mumkin; [Tayyor iş jarayonlari va tóplamlar](workflows-and-packs.md) sahifasiga qarang.
+Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga móljallangan ruxsatlarni sinab kórasiz va tekşiruv sóraysiz. Qoralama heç narsani işga tuşirmaydi va heç qanday kiriş huquqini bermaydi. Avtomatlaştiriş studiyasidan faqat taşkilot egalari va administratorlari foydalana oladi. Bólim uçun órnatilgan tayyor yeçimda ham boşlanǵiç qoralama bólişi mumkin. Bu haqda [Tayyor jarayonlar va tayyor yeçimlar](workflows-and-packs.md) sahifasini óqing.
 
-## Tayyorlaş va maşq
+## Tayyorlaş va sinab kóriş
 
-**Avtomatlaştiriş studiyasi** sahifasini oçing va ustida işlamoqçi bólgan yordamçi qoralamasini tanlang. Uning vazifasini, kutilayotgan natijasini, çegaralarini, mas’ul odamini, ruxsat etilgan manbalari va vositalarini hamda limitlarini tasvirlang. Yetişmayotgan sozlamalar hali bajarilişi kerak bólgan iş bólib qoladi. Qoralamani saqlaş uni naşr qilmaydi.
+**Avtomatlaştiriş studiyasi** sahifasini oçing va kerakli yordamçi qoralamasini tanlang. Uning rolini, kutilayotgan natijani, nimalar qilmasligini, mas’ul xodimni, ruxsat etilgan manbalar va vositalarni hamda çegaralarini yozing. Tóldirilmagan sozlamalar hali bajarilişi kerak bólgan iş bólib qoladi. Qoralamani saqlaş uni e’lon qilmaydi.
 
-Maşqlar (sinov ijrolari) taklif qilingan xatti-harakatni va ruxsat tekşiruvlarini sinaş uçun óylab topilgan ma’lumotlardan foydalanadi. Ulardagi muvaffaqiyatsiz holatlarni va nimalar tasdiq talab qilişini óqing. Maşqdan ótgani haqiqiy model yaxşi natija berişini kórsatmaydi.
+Sinovda yordamçining móljallangan harakatlari va ruxsat tekşiruvlari óylab topilgan ma’lumotlarda tekşiriladi. Sinovda nimalar ótmaganini va nimalarga tasdiq kerak bólişini óqing. Sinovdan ótgani haqiqiy model yaxşi natija berişini kórsatmaydi.
 
-Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Agar yordamçi elektron xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, kórib çiqişni sóragan odamning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotingizning boşqa bir egasi yoki administratori qabul qilişi kerak. Boşqa yordamçidan yordam sóray oladigan yordamçini faqat taşkilot egasi kompaniya limitlarida bunga ruxsat bergandan keyin naşr qiliş mumkin; [Agentlar işni boşqa agentlarga topşirişi](delegation.md) sahifasiga qarang. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi.
+Hozirgi versiya kerakli sinovdan ótgaç, tekşiruv sórang. Tekşiruv aynan şu versiyaga va uning mas’ul xodimiga boǵlanadi. Yordamçi xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, tekşiruvni sóragan xodimning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotning boşqa egasi yoki administratori qabul qilişi kerak. Boşqa yordamçidan yordam sóray oladigan yordamçini faqat taşkilot egasi kompaniya çegaralarida bunga ruxsat bergandan keyin e’lon qiliş mumkin. Bu haqda [Yordamçi işni boşqa yordamçiga topşirişi](delegation.md) sahifasini óqing. Qoralama ózgartirilsa, avvalgi sinov va tekşiruv eskirgan hisoblanadi.
 
-## U amal qiladigan kónikmalar
+## Yordamçi amal qiladigan kónikmalar
 
-Taşkilotingizda naşr qilingan kónikmalar bólsa, qoralama ularni **Skills it follows** (u amal qiladigan kónikmalar) bólimida sanab beradi. Kónikma yordamçining óz kórsatmalaridan keyin işni qanday bajariş haqidagi kórib çiqilgan kórsatmalarni qóşadi. U heç qanday imkoniyat yoki kiriş huquqi bermaydi. Kópi bilan beştasini belgilaşingiz mumkin.
+Taşkilotingizda e’lon qilingan kónikmalar bólsa, qoralamada ular **Yordamçining kónikmalari** bólimida turadi. Kónikma yordamçining óz kórsatmalaridan keyin işni qanday bajariş haqida tekşirilgan kórsatmalarni qóşadi. U heç qanday imkoniyat yoki kiriş huquqi bermaydi. Kópi bilan beştasini belgilaşingiz mumkin.
 
-Har birida uni qanday ma’lumotlar bilan işlatiş mumkinligi aytilgan. Işga tuşiriş bundan maxfiyroq narsani óqisa, tóxtaydi; u foydalanayotgan kónikma qaytarib olinsa yoki uni imzolagan tomonga endi işonilmasa ham tóxtaydi. Foydalanib bólmaydigan kónikma bilan naşr qiliş rad etiladi. Yordamçining óz kórsatmalari içki ma’lumot hisoblanadi, şuning uçun faqat ommaviy ma’lumotlarga móljallangan kónikma heç bir yordamçi bilan işlamaydi.
+Har bir kónikmada uni qanday ma’lumotlar bilan işlatiş mumkinligi yozilgan. Yordamçi bundan maxfiyroq narsani óqisa, işi tóxtaydi. U foydalanayotgan kónikma qaytarib olinsa yoki uni imzolagan tomon endi işonçli hisoblanmasa ham işi tóxtaydi. Foydalanib bólmaydigan kónikmasi bor yordamçi e’lon qilinmaydi. Yordamçining óz kórsatmalari içki ma’lumot hisoblanadi, şuning uçun faqat oçiq ma’lumotlarga móljallangan kónikma heç bir yordamçi bilan işlamaydi.
 
-Qoralama, uning maşqlari va kórib çiqilişi yordamçida qanday kónikmalar bólişini va har birining versiyasini sanab beradi. Maşq ularni óqimaydi, çunki unda heç qanday model qatnaşmaydi. Haqiqiy modeldagi tekşiruvlar esa óqiydi: yordamçiga kónikmalari iş vaqtidagidek aytiladi. Ularsiz yoki boşqa versiya bilan ótkazilgan tekşiruvlar hisobga olinmaydi.
+Qoralama, uning sinovlari va tekşiruvida yordamçining barça kónikmalari va har birining versiyasi kórsatiladi. Sinovda kónikmalar óqilmaydi, çunki unda AI modeli qatnaşmaydi. Haqiqiy modeldagi tekşiruvlarda esa óqiladi: kónikmalar yordamçiga amaldagi işda qanday aytilsa, bu yerda ham şunday aytiladi. Kónikmalarsiz yoki ularning boşqa versiyasi bilan ótkazilgan tekşiruvlar hisobga olinmaydi.
 
-## Tasdiqlangan tahrirni naşr qiliş
+## Tasdiqlangan versiyani e’lon qiliş
 
-Tasdiqlangan kórib çiqişni oçing va u nimani naşr qilişini óqing. Naşr qiliş uçun yaqinda kiritilgan autentifikator yoki tiklaş kodi va naşr qiliş ruxsati kerak.
+Tasdiqlangan tekşiruvni oçing va unda nima e’lon qilinişini óqing. E’lon qiliş uçun yaqinda kiritilgan autentifikator kodi yoki tiklaş kodi va e’lon qiliş ruxsati kerak.
 
-Yordamçi uçun avval **Run the checks** (tekşiruvlarni boşlaş) tugmasini bosing. Bunda yordamçi haqiqatda foydalanadigan modelda bir neçta kiçik óylab topilgan iş bajariladi. Uning vositalari heç narsa qilmaydi va kompaniyangiz matnlaridan faqat uning óz kórsatmalari va kónikmalari işlatiladi, lekin murojaatlar uçun model provayderingizga haq tólaysiz. Sahifa tekşiruvlarni kuzatib boradi, keyin nimalar ótgani, nimalar ótmagani, bu qança turgani va model qança vaqt sarflaganini aytadi. Biror narsa ótmagan bólsa, odatda nima yordam berişini aytadi. Maşq buning órnini bosmaydi, çunki unda heç qanday model qatnaşmaydi.
+Yordamçi uçun avval **Tekşiruvlarni işga tuşiriş** tugmasini bosing. Bunda yordamçi amalda foydalanadigan modelda bir neçta kiçik óylab topilgan vazifa bajariladi. Uning vositalari heç narsa qilmaydi va kompaniyangiz matnlaridan faqat yordamçining óz kórsatmalari va kónikmalari işlatiladi. Lekin modelga qilingan murojaatlar uçun model provayderingizga haq tólaysiz. Sahifa tekşiruvlarning borişini kórsatib turadi, keyin nimalar ótgani, nimalar ótmagani, bu qança turgani va model qança vaqt sarflaganini aytadi. Biror narsa ótmagan bólsa, odatda nima yordam berişini ham yozadi. Sinov tekşiruvlarning órnini bosmaydi, çunki unda AI modeli qatnaşmaydi.
 
-Natija aynan şu versiya uçun bir hafta amal qiladi. Qoralama, kompaniyangiz qoidalari yoki model ózgarsa, tekşiruvlarni qaytadan ótkazing. Maşq modeli javob bergan tekşiruvlar heç qaçon hisobga olinmaydi. Óz baholovçisi bor kompaniya **Use a report from your own evaluator instead** (buning órniga óz baholovçingizning hisobotidan foydalaniş) bólimini oçib, uning imzolangan hisobotini qóyişi mumkin.
+Natija aynan şu versiya uçun bir hafta amal qiladi. Qoralama, kompaniyangiz qoidalari yoki model ózgarsa, tekşiruvlarni qaytadan ótkazing. Sinov modeli javob bergan tekşiruvlar heç qaçon hisobga olinmaydi. Óz baholaş tizimi bor kompaniya **Buning órniga óz baholaş tizimingiz hisobotidan foydalaniş** bólimini oçib, uning imzolangan hisobotini joylaştirişi mumkin.
 
-**Publish approved snapshot** (tasdiqlangan nusxani naşr qiliş) amalini tasdiqlang. Naşr qilingan versiyani heç qaçon ózgartirib bólmaydi. Tugmani ikki marta bossangiz ham, u ikki marta naşr qilinmaydi. Naşr versiyani foydalanişga tayyor qiladi va óz-ózidan heç qanday işni boşlamaydi. Allaqaçon davom etayotgan iş óziga biriktirilgan versiyada qoladi.
+**Tasdiqlangan versiyani e’lon qiliş** amalini tasdiqlang. E’lon qilingan versiyani heç qaçon ózgartirib bólmaydi. Tugmani ikki marta bossangiz ham, versiya ikki marta e’lon qilinmaydi. E’lon qilingan versiya foydalanişga tayyor bóladi, lekin óz-ózidan heç qanday işni boşlamaydi. Boşlangan iş óz versiyasida davom etadi.
 
-Iş jarayonini kórib çiqiş uçun uning óz maşqi, kórib çiqilişi va xavfsizlik tekşiruvi kerak, lekin model tekşiruvlari kerak emas.
+Jarayonni e’lon qiliş uçun uning óz sinovi, tekşiruvi va xavfsizlik tekşiruvi kerak, modeldagi tekşiruvlar esa kerak emas.
 
-## Kompaniya limitlari
+## Kompaniya çegaralari
 
-Taşkilot egasi har qanday yordamçiga beriladigan eng yuqori çegarani belgilaşi mumkin. **Boşqaruv** bólimini, keyin **Company limits for assistants** (yordamçilar uçun kompaniya limitlari) sahifasini oçing. Bitta işga tuşirişdagi model javoblari, imkoniyatlardan foydalanişlar, tokenlar, iş vaqti va xarajatni hamda iş qança uzoqqa topşirilişini çeklaşingiz mumkin. Bóş qoldirilgan maydon kompaniya limiti yóqligini bildiradi, Ensemus’ning óz limitlari esa baribir amal qiladi. **Set these limits** (şu limitlarni belgilaş) tugmasi bosilganda yaqinda kiritilgan autentifikator yoki tiklaş kodi sóraladi. Har bir ózgariş yangi versiya bóladi va sahifa uni kim va qaçon belgilaganini kórsatadi.
+Taşkilot egasi har qanday yordamçiga beriladigan eng yuqori çegarani belgilaşi mumkin. **Boşqaruv** bólimini, keyin **Yordamçilar uçun kompaniya çegaralari** sahifasini oçing. Bitta işga tuşirişdagi model javoblari, imkoniyatlardan foydalaniş, matn hajmi (token), iş vaqti va xarajatni hamda vazifa neça bosqiçgaça topşirilişini çeklaşingiz mumkin. Bóş qoldirilgan maydon kompaniya çegarasi yóqligini bildiradi, Ensemus’ning óz çegaralari esa baribir amal qiladi. **Çegaralarni saqlaş** tugmasi bosilganda yaqinda kiritilgan autentifikator kodi yoki tiklaş kodi sóraladi. Har bir ózgariş yangi versiya bóladi va sahifada uni kim va qaçon belgilagani kórsatiladi.
 
-- Yangi limitlar şundan keyin naşr qilingan har bir yordamçiga qóllanadi.
-- Limitni oşiriş allaqaçon naşr qilingan yordamçiga yoki davom etayotgan işga tuşirişga heç qaçon kóproq bermaydi.
-- Işni topşiriş çegarasini kamaytiriş darhol kuçga kiradi. Boşqa limitlar uçun yordamçini yangi limit ostiga olişga uni qayta naşr qiling.
-- Ózgarişdan oldin ótkazilgan tekşiruvlar endi hisobga olinmaydi, şuning uçun naşrdan oldin ularni qaytadan ótkazing.
-- Yordamçining boşqa limitlar ostida naşr qilingan eski versiyasini yana işga qaytarib bólmaydi.
+- Yangi çegaralar şundan keyin e’lon qilingan har bir yordamçiga qóllanadi.
+- Çegara oşirilsa, bu e’lon qilib bólingan yordamçiga yoki davom etayotgan işga tuşirişga heç qaçon kóproq imkoniyat bermaydi.
+- Vazifani topşiriş bosqiçlari kamaytirilsa, bu darhol kuçga kiradi. Boşqa çegaralar yordamçiga amal qilişi uçun uni qayta e’lon qiling.
+- Ózgarişdan oldin ótkazilgan tekşiruvlar endi hisobga olinmaydi, şuning uçun e’lon qilişdan oldin ularni qaytadan ótkazing.
+- Yordamçining boşqa çegaralar bilan e’lon qilingan eski versiyasini yana işga qaytarib bólmaydi.
 
-Administrator, yordamçi, qoida yoki API kaliti bu limitlarni ózgartira olmaydi.
+Administrator, yordamçi, qoida yoki API kaliti bu çegaralarni ózgartira olmaydi.

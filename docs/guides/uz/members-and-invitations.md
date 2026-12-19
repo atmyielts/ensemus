@@ -1,73 +1,73 @@
 ---
-title: Odamlarni taklif qiliş
+title: Xodimlarni taklif qiliş
 ---
 
-# Odamlarni taklif qiliş
+# Xodimlarni taklif qiliş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Egalar va administratorlar óz taşkilotiga odamlarni taklif qila oladi. Boşqalar **Invite someone** (kimnidir taklif qiliş) bólimini kórmaydi.
+Taşkilot egalari va administratorlar taşkilotga xodimlarni taklif qila oladi. Qolganlarga **Xodim taklif qiliş** bólimi kórinmaydi.
 
-## Kimnidir taklif qiliş
+## Xodimni taklif qiliş
 
-1. **Odamlar va jamoalar** sahifasini oçing va yuqoridagi **Invite someone** tugmasini bosing.
-2. **Invite someone** ostida **Email address** (elektron poçta manzili) maydonini tóldiring.
-3. **Access** (kiriş huquqi) maydonida **Member** (a’zo) yoki **Admin** (administrator) qiymatini tanlang.
-4. **Create invitation** (taklif yaratiş) tugmasini bosing.
-5. **Invitation link** (taklif havolasi) maydonidagi havoladan nusxa oling va uni ózingiz faqat óşa odamning óziga yuboring.
+1. **Xodimlar va jamoalar** sahifasini oçing va yuqoridagi **Xodim taklif qiliş** tugmasini bosing.
+2. **Xodim taklif qiliş** bólimida **Elektron poçta manzili** maydonini tóldiring.
+3. **Rol** maydonida **Xodim** yoki **Administrator** variantini tanlang.
+4. **Taklif yaratiş** tugmasini bosing.
+5. **Taklif havolasi** maydonidagi havolani nusxalang va uni şaxsan ózingiz, faqat óşa odamga yuboring.
 
-Havola şaklda bir marta kórsatiladi. Sahifadan çiqişdan yoki uni qayta yuklaşdan oldin nusxa oling. Uni çatda şaxsiy xabar orqali ulaşişingiz mumkin. Órnatmangizda poçta yoqilgan bólsa, Ensemus taklifni elektron xat orqali ham yubora oladi.
+Havola bir marta kórsatiladi. Sahifadan çiqişdan yoki uni yangilaşdan oldin nusxalab oling. Havolani çatda şaxsiy xabar qilib yuborsangiz bóladi. Ensemus’ingizda elektron poçta yoqilgan bólsa, taklif xat orqali ham yuborilişi mumkin.
 
-Havola bir marta, faqat siz taklif qilgan elektron poçta manzili uçun işlaydi. Uning muddati 7 kundan keyin yoki odamlarni taklif qiliş huquqini yóqotişingiz bilanoq tugaydi.
+Havola bir marta, faqat siz kórsatgan elektron poçta manzili uçun işlaydi. U 7 kundan keyin yoki sizning taklif qiliş huquqingiz olib qóyilişi bilan óz kuçini yóqotadi.
 
 ## Taklifni qabul qiliş
 
-1. Havolani oçing. **You have been invited** (siz taklif qilindingiz) yozuvini kórasiz. Qabul qilmaguningizça sahifa taşkilotni ham, rolni ham kórsatmaydi, çunki havola qólida bólgan har kim ularni óqişi mumkin edi.
-2. Sizni taklif qilgan kişi kiritgan manzildan foydalaning. Hisobingiz bólsa, tizimga kiring. Aks holda **Create an account** (hisob yaratiş) havolasini tanlang va ismingizni, taklif qilingan manzilni hamda parolni kiriting. Erkin róyxatdan ótiş óçirilgan órnatmada ham taklif şakli sizga hisob yarata oladi.
-3. **Accept invitation** (taklifni qabul qiliş) tugmasini bosing.
+1. Havolani oçing. **Sizni taklif qilişdi** degan yozuv çiqadi. Siz qabul qilmaguningizça sahifada taşkilot ham, rol ham kórsatilmaydi, çunki ularni havola qóliga tuşgan har kim óqişi mumkin edi.
+2. Sizni taklif qilgan xodim kórsatgan manzildan foydalaning. Hisobingiz bólsa, unga kiring. Bólmasa, **Hisob yaratiş** havolasini bosing va ismingizni, taklif yuborilgan manzilni va parolni kiriting. Hammaga oçiq róyxatdan ótiş óçirilgan bólsa ham, taklif şakli orqali hisob yaratiş mumkin.
+3. **Taklifni qabul qiliş** tugmasini bosing.
 
-Manzilingiz allaqaçon tasdiqlangan bólsa, siz qóşilasiz va taşkilot oçiladi. Tasdiqlanmagan bólsa, **Waiting for confirmation** (tasdiq kutilmoqda) yozuvini kórasiz va taşkilotdagi kimdir sizni tasdiqlaşi kerak bóladi. Elektron poçta sozlangan bólsa, buning órniga Ensemus yuborgan xat orqali manzilingizni ózingiz tasdiqlaşingiz, keyin taklifni qayta oçib, **Accept invitation** tugmasini bosişingiz mumkin.
+Manzilingiz avval tasdiqlangan bólsa, siz taşkilotga qóşilasiz va u oçiladi. Tasdiqlanmagan bólsa, **Tasdiq kutilmoqda** deb yoziladi va sizni taşkilotdan kimdir tasdiqlaşi kerak bóladi. Elektron poçta sozlangan bólsa, buning órniga Ensemus yuborgan xat orqali manzilingizni ózingiz tasdiqlaysiz, keyin taklifni qayta oçib, **Taklifni qabul qiliş** tugmasini bosasiz.
 
-Notóǵri hisob bilan kirgan bólsangiz, **Use a different account** (boşqa hisobdan foydalaniş) havolasini tanlang.
+Boşqa hisob bilan kirib qolgan bólsangiz, **Boşqa hisob bilan kiriş** havolasini bosing.
 
-## Qóşilişni sórayotgan odamni tasdiqlaş
+## Qóşilişni sóragan odamni tasdiqlaş
 
-Qólida havola va taklif qilingan manzilga oçilgan hisobi bor odam bu manzil unga tegişli ekanini isbotlamagan. Şuning uçun u kutadi.
+Havolaga ega bólgan va taklif qilingan manzilga hisob oçgan odam manzil haqiqatan uniki ekanini hali tasdiqlamagan. Şuning uçun u kutib turadi.
 
-1. Uni taklif qilgan kişi **Xabarlar** sahifasida **Someone is asking to join, and needs confirming** (Kimdir qóşilişni sórayapti va uni tasdiqlaş kerak) xabarini kóradi. **Odamlar va jamoalar** sahifasida uning taklifi yonida **Asking to join** (qóşilişni sóramoqda) deb yoziladi.
-2. Óşa odamning ózidan tóǵridan-tóǵri aniqlaştiring. Istalgan ega yoki administrator tasdiqlay oladi.
-3. **Confirm** (tasdiqlaş) tugmasini bosing, katakçani belgilang va yana **Confirm** tugmasini bosing. Katakça yonida uning manzili kórsatiladi va şunday yozilgan: "Someone holding this link signed in with this address, but nothing has proven the address is theirs. Only confirm if you have checked with them." (Bu havola qólida bólgan kimdir şu manzil bilan tizimga kirdi, ammo manzil unga tegişli ekani heç narsa bilan isbotlanmagan. Faqat uning ózidan aniqlaştirgan bólsangiz tasdiqlang.)
+1. Uni taklif qilgan xodim **Xabarlar** sahifasida **Taşkilotga qóşiliş uçun sórov keldi, uni tasdiqlaş kerak** degan xabarni kóradi. **Xodimlar va jamoalar** sahifasida taklif yonida **Qóşilişni sóramoqda** deb yoziladi.
+2. Óşa odamning ózidan bevosita aniqlang. Istalgan taşkilot egasi yoki administrator tasdiqlay oladi.
+3. **Tasdiqlaş** tugmasini bosing, katakçani belgilang va yana **Tasdiqlaş** tugmasini bosing. Katakça yonida odamning manzili va şunday matn turadi: “Kimdir şu havola orqali kirib, şu manzilni kórsatdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan aniqlagan bólsangizgina tasdiqlang.”
 
-Tasdiqlangandan keyin u odam taşkilotni oçiş uçun taklif sahifasida **Check access** (kiriş huquqini tekşiriş) tugmasini bosadi. Sahifani yopib qóygan bólsa, havolani qayta oçib, óşa hisobning ózi bilan kirişi mumkin. Bitta taklif orqali odam taşkilotga faqat bir marta qóşila oladi.
+Tasdiqlangandan keyin u taklif sahifasida **Ruxsatni tekşiriş** tugmasini bosib, taşkilotni oçadi. Sahifani yopib qóygan bólsa, havolani qayta oçib, óşa hisob bilan kiradi. Bitta taklif orqali taşkilotga faqat bir marta qóşiliş mumkin.
 
 ## Takliflarni kóriş va qaytarib oliş
 
-Har bir taklifda uning manzili, kiriş huquqi va bitta holati kórsatiladi. Endi oçiq bólmaganlari **Past invitations** (avvalgi takliflar) ostida turadi.
+Har bir taklifda manzil, rol va bitta holat kórsatiladi. Yopilganlari **Avvalgi takliflar** ostida turadi.
 
 | Holat | Bu nimani anglatadi |
 |---|---|
-| **Waiting** (kutilmoqda) | Yuborilgan, lekin işlatilmagan. **Withdraw** (qaytarib oliş) uni bekor qiladi |
-| **Asking to join** | Kimdir undan foydalangan va tasdiqlanişi kerak. **Confirm** yoki **Withdraw** |
-| **Accepted** (qabul qilingan) | Odam qóşilgan. Qaytarib oliş buni bekor qila olmaydi. Kimnidir óçirib qóyiş uçun [Odamlar va jamoalar](people-and-teams.md) sahifasiga qarang |
-| **Withdrawn** (qaytarib olingan) | Kimdir uni qaytarib olgan yoki uni yuborgan kişi taklif qiliş huquqini yóqotgan |
-| **Expired** (muddati tugagan) | 7 kunlik muddat tugagan |
+| **Kutilmoqda** | Yuborilgan, lekin hali işlatilmagan. **Qaytarib oliş** tugmasi uni bekor qiladi |
+| **Qóşilişni sóramoqda** | Kimdir undan foydalangan va uni tasdiqlaş kerak. **Tasdiqlaş** yoki **Qaytarib oliş** tugmasini bosing |
+| **Qabul qilingan** | Xodim taşkilotga qóşilgan. Endi taklifni qaytarib oliş yordam bermaydi. Xodimning kirişini yopiş uçun [Xodimlar va jamoalar](people-and-teams.md) sahifasiga qarang |
+| **Qaytarib olingan** | Kimdir uni qaytarib olgan yoki uni yuborgan xodimning taklif qiliş huquqi olib qóyilgan |
+| **Muddati tugagan** | 7 kunlik muddat ótgan |
 
-## Nima qilmaydi
+## Nimalarni qilib bólmaydi
 
-- Taklif heç kimni ega qila olmaydi. Keyinçalik ega uning kiriş huquqini **Odamlar va jamoalar** sahifasida ózgartira oladi.
-- U óçirib qóyilgan a’zoni qaytara olmaydi. Buni ega yoki administrator [Odamlar va jamoalar](people-and-teams.md) sahifasida qiladi.
-- U faqat ózi yaratilgan taşkilotga kiriş huquqini beradi. Boşqa heç qaysi taşkilotda heç narsa bermaydi.
-- Havolani qayta kórsatib bólmaydi, çunki uning faqat óqib bólmaydigan kórinişga keltirilgan nusxasi saqlanadi.
+- Taklif orqali odamni taşkilot egasi qilib bólmaydi. Keyin taşkilot egasi uning rolini **Xodimlar va jamoalar** sahifasida ózgartira oladi.
+- Taklif kirişi yopilgan xodimni qaytarmaydi. Buni taşkilot egasi yoki administrator [Xodimlar va jamoalar](people-and-teams.md) sahifasida qiladi.
+- Taklif faqat ózi yaratilgan taşkilotga kiriş huquqini beradi. Boşqa taşkilotlarda u heç narsa bermaydi.
+- Havolani qayta kórsatib bólmaydi, çunki uning faqat óqib bólmaydigan kórinişdagi nusxasi saqlanadi.
 
-## Rad etganda
+## Rad etilsa
 
-| Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
+| Ekranda | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| This invitation is not valid. It may have been used already, run out, or been sent to a different email address. Ask the person who invited you for a new one. (Bu taklif yaroqsiz. U allaqaçon işlatilgan, muddati tugagan yoki boşqa elektron poçta manziliga yuborilgan bólişi mumkin. Sizni taklif qilgan odamdan yangisini sórang.) | Havola işlatilgan, qaytarib olingan, muddati tugagan yoki taxmin qilib yozilgan, yoxud u boşqa manzilga yuborilgan. Uni yuborgan kişi taklif qiliş huquqini yóqotgan yoki siz bu taşkilotda óçirib qóyilgan bólişingiz mumkin. Bularning hammasi uçun javob bir xil, şuning uçun havola begona odamga heç narsani bildirmaydi | Taklif qilingan manzil bilan kirganingizni tekşiring. Şunday bólsa, yangi taklif sórang |
-| You do not have permission to do that. (Buni qilişga ruxsatingiz yóq.) | Rolingiz taklif qiliş, qaytarib oliş yoki tasdiqlaşga yól qóymaydi | Taşkilot egasiga yoki administratoriga murojaat qiling |
-| Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Elektron poçta manzili yaroqsiz yoki tasdiqlaşda katakça belgilanmagan | Tuzating va tugmani qayta bosing |
-| Page not found. This page does not exist, or you do not have access to it. (Sahifa topilmadi. Bu sahifa mavjud emas yoki sizda unga kiriş huquqi yóq.) | Havola buzilgan yoki siz hali bu taşkilotda emassiz. Tasdiqni kutiş sizga kiriş huquqini bermaydi | Havolani qayta sórang yoki sizni tasdiqlaşlarini sórang |
+| Taklif amal qilmaydi. U avval işlatilgan, muddati tugagan yoki boşqa elektron poçta manziliga yuborilgan bólişi mumkin. Sizni taklif qilgan xodimdan yangi taklif sórang. | Havola işlatilgan, qaytarib olingan, muddati tugagan, taxminan yozilgan yoki boşqa manzilga yuborilgan. Uni yuborgan xodimning taklif qiliş huquqi olib qóyilgan yoki bu taşkilotda sizning kirişingiz yopilgan bólişi ham mumkin. Hamma holatda javob bir xil, şuning uçun begona odam havoladan heç narsa bilib ololmaydi | Taklif yuborilgan manzil bilan kirganingizni tekşiring. Şunday bólsa, yangi taklif sórang |
+| Bu amal uçun ruxsatingiz yóq. | Rolingiz taklif qilişga, qaytarib olişga yoki tasdiqlaşga imkon bermaydi | Taşkilot egasiga yoki administratorga murojaat qiling |
+| Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring. | Elektron poçta manzili yaroqsiz yoki tasdiqlaşda katakça belgilanmagan | Xatoni tuzating va tugmani qayta bosing |
+| Sahifa topilmadi. Bunday sahifa yóq yoki uni kórişga ruxsatingiz yóq. | Havola buzilgan yoki siz hali bu taşkilotga qóşilmagansiz. Tasdiq kutilayotganda taşkilotga kirib bólmaydi | Havolani qayta yuborişlarini yoki sizni tasdiqlaşlarini sórang |
 
 ## Boşqa taşkilot nimani kóradi
 
-Taklifning havolasi, manzili va holati faqat óz taşkilotining egalari va administratorlariga kórinadi. Boşqa taşkilotdagi heç kim uni kóra olmaydi. Ikkinçi taşkilotga taklif qilingan odam birinçisidagi hamma narsasini saqlab qoladi va taşkilotlarning heç biri ikkinçisining işlarini kórmaydi.
+Taklifning havolasi, manzili va holatini faqat óz taşkilotining egalari va administratorlari kóradi. Boşqa taşkilotda uni heç kim kóra olmaydi. Ikkinçi taşkilotga taklif qilingan odam birinçisidagi hamma narsasini saqlab qoladi, taşkilotlar esa bir-birining vazifalarini kórmaydi.

@@ -6,65 +6,65 @@ title: Tizimga kiriş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Tizimga **Sign in to Ensemus** (Ensemus’ga kiriş) sarlavhali sahifada elektron poçta va parol bilan yoki kompaniyangizning óz kiriş tizimi orqali kirasiz. Tizimga kirmagan holda hisob talab qiladigan sahifani oçsangiz, şu sahifaga ótkazilasiz.
+Tizimga **Ensemus’ga kiriş** sarlavhali sahifada elektron poçta va parol bilan yoki kompaniyangizning óz kiriş xizmati orqali kirasiz. Hisobingizga kirmasdan hisob talab qiladigan sahifani oçsangiz, şu sahifaga ótasiz.
 
 ## Kiriş
 
-1. **Email** (elektron poçta) va **Password** (parol) maydonlarini tóldiring.
-2. **Sign in** (kiriş) tugmasini bosing.
+1. **Elektron poçta** va **Parol** maydonlarini tóldiring.
+2. **Kiriş** tugmasini bosing.
 
-Agar sahifada **Continue with** (… orqali davom etiş) bilan boşlanadigan tugma ham bólsa, tizimingizni yuritadigan odam hamma uçun kiriş xizmatini ulagan. Óşa yerda, Ensemus parolisiz kiriş uçun uni bosing.
+Agar sahifada **orqali davom etiş** sózlari bilan tugaydigan tugma ham bólsa, Ensemus’ni boşqaradigan mutaxassis hamma uçun umumiy kiriş xizmatini ulagan. Tugmani bosib, óşa xizmat orqali Ensemus parolisiz kirasiz.
 
-Qaysi sahifaga tuşişingiz hisobingizga boǵliq:
+Kirganingizdan keyin qaysi sahifa oçilişi hisobingizga boǵliq:
 
 | Hisobingizda nima bor | Siz kórasiz |
 |---|---|
-| Birorta ham taşkilot yóq | **Set up your organization** (taşkilotingizni sozlang) |
+| Birorta ham taşkilot yóq | **Taşkilotingizni yarating** |
 | Bitta taşkilot | Óşa taşkilotning boş sahifasi |
-| Bittadan ortiq taşkilot | **Your organizations** (taşkilotlaringiz): har biridagi rolingiz kórsatilgan róyxat |
-| Sizni bu yerga olib kelgan taklif | Yana óşa taklif, uni qabul qilişingiz uçun |
+| Bittadan ortiq taşkilot | **Taşkilotlaringiz**: har biridagi rolingiz kórsatilgan róyxat |
+| Siz şu yerga taklif havolasi orqali kelgansiz | Yana óşa taklif, uni qabul qilişingiz uçun |
 
 ## Agar hali hisobingiz bólmasa
 
-Şakl ostidagi qator órnatmangizda qaysi yól işlatilişini aytadi. Buni órnatmani yurituvçi odam tanlaydi.
+Hisob qanday yaratilişi şakl ostidagi qatorda kórinadi. Qaysi usul işlatilişini Ensemus’ni boşqaradigan mutaxassis tanlaydi.
 
-- **New here? Create an account** (Bu yerda yangimisiz? Hisob yarating) **Create your account** (hisobingizni yarating) sahifasini oçadi. **Name** (ism), **Email** va **Password** maydonlarini tóldiring, keyin **Create account** (hisob yaratiş) tugmasini bosing.
-- **Given a setup code? Use it here** (Sizga sozlaş kodi berilganmi? Uni şu yerda işlating) **Set up your account** (hisobingizni sozlang) sahifasini oçadi. Órnatmangizni yurituvçi odam bergan kodni **Setup code** (sozlaş kodi) maydoniga, keyin óz ma’lumotlaringizni kiriting, sóngra **Create account** tugmasini bosing. Kod bir marta, bitta hisob uçun işlaydi.
+- **Hali hisobingiz yóqmi? Hisob yaratiş** qatori **Hisob yarating** sahifasini oçadi. **Ism**, **Elektron poçta** va **Parol** maydonlarini tóldiring, keyin **Hisob yaratiş** tugmasini bosing.
+- **Sizga faollaştiriş kodi berilganmi? Kodni kiritiş** qatori **Hisob yaratiş** sahifasini oçadi. Ensemus’ni boşqaradigan mutaxassis bergan kodni **Faollaştiriş kodi** maydoniga, keyin óz ma’lumotlaringizni kiriting, sóngra **Hisob yaratiş** tugmasini bosing. Kod bir marta, bitta hisob uçun işlaydi.
 
 Parol kamida 12 ta va kópi bilan 128 ta belgidan iborat bóladi. Hisob yaratilişi bilan siz tizimga kirgan bólasiz.
 
 ## Tizimda qoliş va undan çiqiş
 
-Seansingiz oxirgi marta yangilangan paytdan boşlab yetti kun davomida tizimda qolasiz, Ensemus’dan foydalaniş esa uni yangilab turadi. Seans tugagaç, keyingi oçgan sahifangiz sizni kiriş sahifasiga olib boradi.
+Kirişingiz oxirgi marta yangilangan paytdan boşlab yetti kun amal qiladi, Ensemus’dan foydalansangiz, bu muddat yangilanib turadi. Muddat tugagaç, keyingi oçgan sahifangiz órniga kiriş sahifasi çiqadi.
 
-Şu brauzerdagi seansni tugatiş uçun **Çiqiş** tugmasini bosing. Siz kiriş sahifasiga qaytasiz. Boşqa brauzerdagi seans ózi tugaguniça yoki siz parolingizni ózgartirguningizça yoxud tiklaguningizça davom etadi.
+Şu brauzerda hisobdan çiqiş uçun **Çiqiş** tugmasini bosing. Siz kiriş sahifasiga qaytasiz. Boşqa brauzerdagi kirişingiz muddati tugaguniça yoki parolingizni ózgartirguningizça yoxud tiklaguningizça amal qiladi.
 
-## Nima qila olmaydi
+## Nimalarni qilib bólmaydi
 
-- **Unda yóqolgan parol uçun havola yóq.** Elektron poçta sozlangan bólsa, órnatmangiz manziliga `/forgot-password` qóşib oçing, elektron poçtangizni kiriting va **Send me a link** (menga havola yuboring) tugmasini bosing. Havola bir marta, 30 daqiqa davomida işlaydi. Elektron poçta sozlanmagan bólsa, órnatmangizni yurituvçi odamga murojaat qiling. Ózingiz biladigan parolni ózgartiriş uçun menyuda ismingizni, keyin **Password** yonidagi **Change** (ózgartiriş) havolasini tanlang. Sozlaş kodi yangi hisob yaratadi, eskisini tiklamaydi.
-- **Kompaniyangizning óz kiriş tizimi bor-yóqligini ayta olmaydi.** **Sign in through your company** (kompaniyangiz orqali kiriş) sahifada doim turadi, lekin u faqat kompaniyangiz óz kiriş xizmatini ulagan bólsa işlaydi. Ulamagan bólsa, elektron poçta va parolingizdan foydalaning.
-- **Siz yoqqaningizdan keyin ikkinçi bosqiçni ótkazib yubora olmaydi.** **Security** (xavfsizlik) bólimida autentifikator ilovasini sozlagan bólsangiz, paroldan keyin **Confirm your sign-in** (kirişingizni tasdiqlang) sahifasida uning kodini yoki tiklaş kodini ham kiritasiz. Sozlamagan bólsangiz, bu sizdan sóralmaydi.
-- **Manzilga tegişli hisob bor-yóqligini aytmaydi.** Notóǵri parol ham, noma’lum manzil ham bir xil javob oladi, şuning uçun heç kim bu sahifa orqali kimda hisob borligini bilib ololmaydi.
+- **Bu sahifada unutilgan parolni tiklaş havolasi yóq.** Elektron poçta sozlangan bólsa, Ensemus manzilingiz oxiriga `/forgot-password` qóşib oçing, elektron poçtangizni kiriting va **Havolani yuboriş** tugmasini bosing. Havola bir marta, 30 daqiqa davomida işlaydi. Elektron poçta sozlanmagan bólsa, Ensemus’ni boşqaradigan mutaxassisga murojaat qiling. Ózingiz biladigan parolni ózgartiriş uçun menyuda ismingizni, keyin **Parol** yonidagi **Ózgartiriş** havolasini tanlang. Faollaştiriş kodi yangi hisob yaratadi, eskisini tiklamaydi.
+- **Sahifa kompaniyangizning óz kiriş xizmati bor-yóqligini ayta olmaydi.** **Korporativ hisob orqali kiriş** havolasi sahifada doim turadi, lekin u faqat kompaniyangiz óz kiriş xizmatini ulagan bólsa işlaydi. Ulamagan bólsa, elektron poçta va parolingiz bilan kiring.
+- **Yoqilgan ikkinçi bosqiçni ótkazib yuborib bólmaydi.** **Xavfsizlik** bólimida autentifikator ilovasini sozlagan bólsangiz, paroldan keyin **Kirişingizni tasdiqlang** sahifasida ilovadagi kodni yoki tiklaş kodini ham kiritasiz. Sozlamagan bólsangiz, bu sóralmaydi.
+- **Sahifa kiritilgan manzilda hisob bor-yóqligini aytmaydi.** Notóǵri parol uçun ham, noma’lum manzil uçun ham javob bir xil, şuning uçun bu sahifa orqali kimda hisob borligini heç kim bila olmaydi.
 
-## Rad etganda
+## Rad etilganda
 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| That email and password did not match. (Bu elektron poçta va parol mos kelmadi.) | Elektron poçta yoki parol notóǵri yoxud bu manzilda heç qanday hisob yóq. Qaysi biri ekani aytilmaydi. | Ikkalasini tekşirib, qayta urinib kóring. Parolni yóqotgan bólsangiz, yuqoridagi **Nima qila olmaydi** bólimiga qarang. |
-| Too many attempts from here. Wait a minute, then try again. (Bu yerdan juda kóp urinildi. Bir daqiqa kutib, qayta urinib kóring.) | Tarmoq manzilingizdan qisqa vaqt içida juda kóp uriniş bólgan. Parolingiz tóǵri bólişi mumkin. | Bir daqiqa kuting, keyin diqqat bilan bir marta urinib kóring. |
-| Sign-in with your service did not finish. Try again, or ask your administrator for help. (Xizmatingiz orqali kiriş yakunlanmadi. Qayta urinib kóring yoki administratoringizdan yordam sórang.) | Siz orqaga qaytgansiz yoki **Continue with** ortidagi xizmat sizni rad etgan yoxud javob bermagan. | Yana bir marta urinib kóring. Takrorlansa, tizimingizni yuritadigan odamga murojaat qiling. |
-| That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Uni sizga bergan odamdan yangisini sórang.) | Kod işlatilgan, muddati tugagan yoki xato terilgan. | Terişda xato yóqligini tekşiring, keyin yangi kod sórang. |
-| We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik, sozlaş kodingiz esa hali ham işlaydi. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Ma’lumotlar qabul qilinmadi. Kod sarflanmadi. | Ma’lumotlarni tuzatib, şaklni qayta yuboring. Agar bu manzilda allaqaçon hisob bólsa, órniga tizimga kiring. |
-| We could not create that account. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Ma’lumotlar qabul qilinmadi yoki bu manzilda allaqaçon hisob bor. | Ma’lumotlarni tuzating yoki órniga tizimga kiring. |
-| Róyxatdan ótiş sahifasini oçganda **Page not found** (sahifa topilmadi) | Bu órnatmada róyxatdan ótiş óçirilgan. | Órnatmangizni yurituvçi odamdan sozlaş kodini sórang. |
-| **Page not found**: This page does not exist, or you do not have access to it. (Sahifa topilmadi. Bu sahifa mavjud emas yoki sizda unga kiriş huquqi yóq.) | Siz bu taşkilot a’zosi emassiz, kiriş huquqingiz óçirilgan yoki bunday taşkilot mavjud emas. Uçala holatda ham javob bir xil, şuning uçun taşkilotdan taşqaridagi heç kim uning mavjudligini bila olmaydi. | Manzilni tekşiring, keyin óşa taşkilot egasi yoki administratoriga murojaat qiling. Rad etilgan uriniş yozib qóyiladi. |
-| Óz taşkilotingizni kórişni kutganingizda **Set up your organization** | Bu hisobda siz foydalana oladigan taşkilot yóq. Boşqa elektron poçta manzilini işlatgan bólişingiz yoki kiriş huquqingiz óçirilgan bólişi mumkin. | Sahifada kórsatilgan elektron poçta manzilini tekşiring, keyin taşkilot egasi yoki administratoriga murojaat qiling. Yangi taşkilot bóş holda boşlanadi va işlaringizni qaytarmaydi. |
-| **This organization is being restored** (bu taşkilot tiklanmoqda) | Administratoringiz uni zaxira nusxadan tiklamoqda va bu tugaguniça undan foydalanib bólmaydi. | Keyinroq qayta urinib kóring yoki administratoringizdan iş qanday ketayotganini sórang. |
+| “Elektron poçta yoki parol notóǵri.” | Elektron poçta yoki parol xato yoxud bu manzilda hisob yóq. Aynan qaysi biri ekani aytilmaydi. | Ikkalasini tekşirib, qayta urinib kóring. Parolni yóqotgan bólsangiz, yuqoridagi **Nimalarni qilib bólmaydi** bólimiga qarang. |
+| “Sizning tarmoǵingizdan juda kóp urinildi. Bir daqiqa kutib, qayta urining.” | Tarmoq manzilingizdan qisqa vaqt içida juda kóp uriniş bólgan. Parolingiz tóǵri bólişi mumkin. | Bir daqiqa kuting, keyin diqqat bilan bir marta urinib kóring. |
+| Xizmat nomi va “orqali kirib bólmadi. Qayta urining yoki administratorga murojaat qiling.” | Siz orqaga qaytgansiz yoki **orqali davom etiş** tugmasidagi xizmat sizni rad etgan yoxud javob bermagan. | Yana bir marta urinib kóring. Takrorlansa, Ensemus’ni boşqaradigan mutaxassisga murojaat qiling. |
+| “Bu faollaştiriş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Kodni bergan xodimdan yangisini sórang.” | Kod işlatilgan, muddati tugagan yoki xato kiritilgan. | Kod tóǵri terilganini tekşiring, keyin yangisini sórang. |
+| “Hisobni yaratib bólmadi, lekin faollaştiriş kodingiz hali amal qiladi. Ma’lumotlaringizni tekşiring, parol kamida 12 belgidan iborat bólsin.” | Ma’lumotlar qabul qilinmadi. Kod sarflanmadi. | Ma’lumotlarni tuzatib, şaklni qayta yuboring. Agar bu manzilda allaqaçon hisob bólsa, yangisini yaratmasdan, óşa hisobga kiring. |
+| “Hisobni yaratib bólmadi. Ma’lumotlaringizni tekşiring, parol kamida 12 belgidan iborat bólsin.” | Ma’lumotlar qabul qilinmadi yoki bu manzilda allaqaçon hisob bor. | Ma’lumotlarni tuzating yoki mavjud hisobingizga kiring. |
+| Róyxatdan ótiş sahifasini oçganda **Sahifa topilmadi** | Sizdagi Ensemus’da róyxatdan ótiş yopilgan. | Ensemus’ni boşqaradigan mutaxassisdan faollaştiriş kodini sórang. |
+| **Sahifa topilmadi**: “Bunday sahifa yóq yoki uni kórişga ruxsatingiz yóq.” | Siz bu taşkilot xodimi emassiz, kirişingiz yopilgan yoki bunday taşkilot yóq. Uçala holatda ham javob bir xil, şuning uçun taşkilotdan taşqaridagi heç kim uning borligini bila olmaydi. | Manzilni tekşiring, keyin óşa taşkilot egasi yoki administratoriga murojaat qiling. Rad etilgan uriniş qayd etiladi. |
+| Óz taşkilotingizni kutganingizda **Taşkilotingizni yarating** | Bu hisobda siz foydalana oladigan taşkilot yóq. Boşqa elektron poçta manzili bilan kirgan bólişingiz yoki kirişingiz yopilgan bólişi mumkin. | Sahifada kórsatilgan elektron poçta manzilini tekşiring, keyin taşkilot egasi yoki administratoriga murojaat qiling. Yangi taşkilot bóş holda oçiladi va avvalgi vazifalaringizni qaytarmaydi. |
+| **Taşkilot ma’lumotlari tiklanmoqda** | Administratoringiz taşkilot ma’lumotlarini zaxira nusxadan tiklamoqda. Tiklaş tugaguniça taşkilotdan foydalanib bólmaydi. | Keyinroq qayta urinib kóring yoki administratoringizdan tiklaş qanday ketayotganini sórang. |
 
 ## Boşqa taşkilotlar
 
-Bitta hisob bir neçta taşkilotga tegişli bólişi mumkin. Tizimga kirganingizda faqat ózingiz a’zo bólgan taşkilotlar oçiladi, ulardan biriga kiriş huquqingiz óçirilsa, u keyingi sórovingizdayoq tóxtaydi.
+Bitta hisob bir neçta taşkilotga tegişli bólişi mumkin. Tizimga kirganingizda faqat ózingiz işlaydigan taşkilotlar oçiladi. Ulardan birida kirişingiz yopilsa, bu keyingi amalingizdayoq kuçga kiradi.
 
 ## Rejimlar órtasidagi farqlar
 
-Tizimga kiriş uçala rejimda ham bir xil işlaydi. Róyxatdan ótiş oçiqligi rejimga emas, órnatmaga boǵliq va órnatmani yurituvçi odam uni yoqmaguniça óçirilgan holda turadi.
+Tizimga kiriş uçala rejimda ham bir xil işlaydi. Róyxatdan ótiş oçiqligi rejimga emas, Ensemus qanday sozlanganiga boǵliq: uni boşqaradigan mutaxassis yoqmaguniça u yopiq turadi.

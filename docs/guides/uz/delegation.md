@@ -1,32 +1,32 @@
 ---
-title: Agentlar işni boşqa agentlarga topşirişi
+title: Yordamçi işni boşqa yordamçiga topşirişi
 ---
 
-# Agentlar işni boşqa agentlarga topşirişi
+# Yordamçi işni boşqa yordamçiga topşirişi
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Yordamçini işining bir qismida naşr qilingan boşqa yordamçidan yordam sóraydigan qilib sozlaş mumkin. **Bugun işni topşiriş Ensemus’ning barça órnatmalarida óçirilgan.** Siz bunga kompaniyangizda ruxsat berişingiz va şunday yordamçini naşr qilişingiz mumkin, lekin u işni topşirmoqçi bólsa, rad etiladi va işga tuşirişi tóxtaydi.
+Yordamçini işining bir qismida boşqa e’lon qilingan yordamçidan yordam sóraydigan qilib sozlaş mumkin. **Hozirça Ensemus órnatilgan hamma joyda işni topşiriş óçirilgan.** Kompaniyangizda bunga ruxsat berişingiz va şunday yordamçini e’lon qilişingiz mumkin, lekin u işni topşirmoqçi bólsa, rad javobini oladi va işga tuşiriş tóxtaydi.
 
-Órnatmangizni yuritadigan tomon buni kórib çiqişdan ótkazib yoqmaguniça, u óçirilgan holda qoladi. Mahsulotdagi heç bir sahifa buni qilmaydi. Bu haqiqiy AI model bilan ham sinalmagan.
+Ensemus’ni boşqaradigan mutaxassis bu imkoniyatni tekşiruvdan ótkazib yoqmaguniça, u óçirilgan holda qoladi. Uni dasturning biror sahifasidan yoqib bólmaydi. Bu imkoniyat haqiqiy AI modeli bilan ham sinalmagan.
 
 ## Kompaniyangizda ruxsat beriş
 
-Buni faqat taşkilot egasi qila oladi. **Boşqaruv** bólimini, keyin **Company limits for assistants** (yordamçilar uçun kompaniya limitlari) sahifasini oçing va **Handing work to another assistant** (işni boşqa yordamçiga topşiriş) ostida darajani tanlang.
+Buni faqat taşkilot egasi qila oladi. **Boşqaruv** bólimini, keyin **Yordamçilar uçun kompaniya çegaralari** sahifasini oçing va **Işni boşqa yordamçiga topşiriş** maydonida kerakli bosqiçni tanlang.
 
-| Daraja | Nimaga ruxsat beradi |
+| Bosqiç | Nimaga ruxsat beradi |
 |---|---|
-| **Not allowed** (ruxsat etilmagan) | Boşqa yordamçidan sóray oladigan heç bir yordamçini naşr qilib bólmaydi. Har bir kompaniya şundan boşlaydi |
-| **1 level** (1 daraja) | Yordamçi boşqasidan sóraşi mumkin, u esa uçinçisidan sóray olmaydi |
-| **2 levels** (2 daraja) dan **5 levels** (5 daraja) gaça | Har bir keyingi daraja kómakçiga yana bittasidan sóraşga imkon beradi. Ensemus eng kópi bilan beştaga ruxsat beradi |
+| **Ruxsat berilmagan** | Boşqa yordamçiga murojaat qila oladigan yordamçini e’lon qilib bólmaydi. Har bir kompaniyada boşida şu tanlangan bóladi |
+| **1 bosqiç** | Yordamçi boşqa yordamçiga murojaat qila oladi, u esa uçinçisiga murojaat qila olmaydi |
+| **2 bosqiç** va undan yuqori, kópi bilan **5 bosqiç** | Har bir keyingi bosqiç kómakçi yordamçiga yana bittasiga murojaat qiliş imkonini beradi. Ensemus kópi bilan beş bosqiçga ruxsat beradi |
 
-Şundan keyin **Can ask another assistant for help** (boşqa yordamçidan yordam sóray oladi) belgilangan yordamçini, agar uning kórib çiqilişini taşkilotning boşqa egasi yoki administratori tasdiqlasa, naşr qiliş mumkin. Avtomatlaştiriş studiyasida yaratilgan yordamçi işni kópi bilan 1 darajaga topşira oladi.
+Şundan keyin **Boşqa yordamçidan yordam sóraş** belgilangan yordamçini e’lon qiliş mumkin, agar uning tekşiruvini boşqa taşkilot egasi yoki administrator tasdiqlasa. Avtomatlaştiriş studiyasida yaratilgan yordamçi işni kópi bilan 1 bosqiç topşira oladi.
 
-## Yoqilgandan keyin limitlar nimani uşlab turadi
+## Yoqilgandan keyin qanday çegaralar amal qiladi
 
-- Kómakçi faqat yordam sóragan yordamçining ózida bor imkoniyatlarni va uning hali sarflaşi mumkin bólgan mablaǵining bir qismini oladi.
-- U birinçi işga tuşirişni boşlagan odamning kiriş huquqi bilan işlaydi.
-- Yordamçi bir vaqtda bitta kómakçidan sóraydi va uni kutadi.
-- Yuqoriroq darajani tanlaş allaqaçon naşr qilingan yordamçiga yoki davom etayotgan işga tuşirişga heç qaçon kóproq bermaydi. Pastroǵini tanlaş darhol kuçga kiradi va yana yuqorisini tanlaş uni óşa işga tuşirişga qaytarib bermaydi.
+- Kómakçi yordamçi faqat yordam sóragan yordamçining ózida bor imkoniyatlarga ega bóladi va u hali sarflaşi mumkin bólgan mablaǵning bir qismidan foydalanadi.
+- U birinçi işga tuşirişni boşlagan xodimning ruxsatlari bilan işlaydi.
+- Yordamçi bir vaqtda bitta kómakçiga murojaat qiladi va uning javobini kutadi.
+- Yuqoriroq bosqiç tanlansa ham, allaqaçon e’lon qilingan yordamçi yoki davom etayotgan işga tuşiriş qóşimça imkoniyat olmaydi. Pastroq bosqiç darhol kuçga kiradi, keyin yana yuqoriroǵi tanlansa ham, óşa işga tuşirişga avvalgi imkoniyat qaytmaydi.
 
 Yordamçiga boşqa qanday yordamçilar borligi aytilmaydi.

@@ -1,38 +1,38 @@
 ---
-title: Iş jarayonini óz sózlaringiz bilan tasvirlang
+title: Jarayonni óz sózlaringiz bilan tasvirlaş
 ---
 
-# Iş jarayonini óz sózlaringiz bilan tasvirlang
+# Jarayonni óz sózlaringiz bilan tasvirlaş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Har bir qadamni qólda joylaştiriş órniga, jarayon qanday borişini aytib berişingiz va qadamlar qoralamasini yordamçiga tayyorlatişingiz mumkin.
+Har bir qadamni qólda joylaştirmasdan, jarayon qanday borişini yozib berişingiz mumkin. Qadamlar qoralamasini yordamçi tayyorlaydi.
 
 ## Boşlaşdan oldin
 
 - Siz taşkilot egasi yoki administratori bólişingiz kerak.
-- Yordamçilarni boşqaradigan odam qoralama fayllarni saqlay oladigan yordamçini naşr qilgan bólişi kerak.
+- Yordamçilarni boşqaradigan xodim qoralama fayllarni saqlay oladigan yordamçini e’lon qilgan bólişi kerak.
 
 ## Qoralama sóraş
 
-1. **Avtomatlaştiriş studiyasi** sahifasini, keyin **Jarayon qoralamalari** sahifasini oçing.
-2. Róyxat ostida **Describe a workflow in your own words** (iş jarayonini óz sózlaringiz bilan tasvirlang) havolasini tanlang.
-3. Jarayon qanday borişini yozing: kim nima qiladi, kim tasdiqlaydi va iş bajarilganini nima isbotlaydi.
-4. Yordamçini tanlang va **Ask for a draft** (qoralama sóraş) tugmasini bosing.
+1. **Avtomatlaştiriş studiyasi** bólimini, keyin **Jarayon qoralamalari** sahifasini oçing.
+2. Róyxat ostida **Jarayonni óz sózlaringiz bilan tasvirlaş** havolasini bosing.
+3. Jarayon qanday borişini yozing: kim nima qiladi, kim tasdiqlaydi va bajarilganini nima tasdiqlaydi.
+4. Yordamçini tanlang va **Qoralama sóraş** tugmasini bosing.
 
-Bunda tavsifingiz yozilgan iş yaratiladi va yordamçi şu iş ustida işga tuşiriladi. U sizning kiriş huquqlaringiz bilan, naşr qilinganda belgilangan çegaralar içida işlaydi va bu işga tuşiriş boşqalari kabi byudjetingizdan hisoblanadi.
+Şunda tavsifingiz yozilgan vazifa yaratiladi va yordamçi uni bajarişga kirişadi. U sizning ruxsatlaringiz bilan, e’lon qilinganda belgilangan çegaralar içida işlaydi. Bu işga tuşiriş ham boşqalari kabi byudjetingizdan hisoblanadi.
 
 ## Qoralamadan foydalaniş
 
-Yordamçi tugatgaç, sahifa yangilanadi. U saqlagan har bir fayl uçun quyidagilarni kórasiz:
+Yordamçi işini tugatgaç, sahifa yangilanadi. U saqlagan har bir fayl uçun quyidagilarni kórasiz:
 
 - u tuzgan qadamlar, tartibi bilan
-- iş jarayonini maşq qilib kórişdan oldin Studiya sizdan tuzatişni sóraydigan narsalar
+- jarayonni sinab kórişdan oldin Studiya sizdan tuzatişni sóraydigan joylar
 
-Iş jarayoniga nom bering va **Use this draft** (bu qoralamadan foydalaniş) tugmasini bosing. Yangi iş jarayoni qoralamasi oçiladi, unda har bir qadamni ózgartirişingiz mumkin. U siz qólda tuzgan har qanday iş jarayoni kabi maşq qilinadi, kórib çiqiladi va naşr qilinadi.
+Jarayonga nom bering va **Şu qoralamadan foydalaniş** tugmasini bosing. Yangi jarayon qoralamasi oçiladi, unda har bir qadamni ózgartirişingiz mumkin. U siz qólda tuzgan har qanday jarayon kabi sinab kóriladi, tekşiriladi va e’lon qilinadi.
 
-## Nima qilmaydi
+## Bu nimalarni qilmaydi
 
-- Undan faqat odamlar, tasdiqlaşlar va tekşiruvlar uçun qadamlar tuziş sóraladi. Qoralamadan foydalanişdan oldin qadamlarni óqib çiqing. Iş jarayonida yordamçilar yoki Ensemus’dan taşqaridagi amallar kerak bólsa, ularni Studiyada ózingiz qóşing.
-- Siz **Use this draft** tugmasini bosmaguningizça heç narsa iş jarayoniga aylanmaydi.
-- Yordamçi fayl saqlamasa yoki iş jarayoni bólmagan faylni saqlasa, sahifa buni aytadi. Qaytadan sóraşingiz mumkin. Unga işning xabarlari orqali kóproq ma’lumot beriş uçun avval işni oçing va **Back to in progress** (bajarişga qaytariş) tugmasini, iş **Failed** (bajarilmadi) holatida bólsa, **Try again** (qayta uriniş) tugmasini bosing.
+- Yordamçidan faqat xodimlar bajaradigan qadamlar, tasdiqlar va tekşiruvlarni tuziş sóraladi. Qoralamadan foydalanişdan oldin qadamlarni óqib çiqing. Jarayonda yordamçilar yoki Ensemus’dan taşqaridagi amallar kerak bólsa, ularni Studiyada ózingiz qóşing.
+- **Şu qoralamadan foydalaniş** tugmasini bosmaguningizça heç narsa jarayonga aylanmaydi.
+- Yordamçi heç qanday fayl saqlamasa yoki saqlagan fayli jarayon bólmasa, bu sahifada yoziladi. Qaytadan sóraşingiz mumkin. Unga vazifadagi xabarlar orqali kóproq ma’lumot beriş uçun avval vazifani oçing va **Işga qaytariş** tugmasini, vazifa **Bajarilmadi** holatida bólsa, **Qayta uriniş** tugmasini bosing.

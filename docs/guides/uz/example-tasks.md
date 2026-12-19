@@ -1,25 +1,25 @@
 ---
-title: Yordamçilar uçun namuna vazifalar
+title: Yordamçi uçun namunaviy topşiriqlar
 ---
 
-# Yordamçilar uçun namuna vazifalar
+# Yordamçi uçun namunaviy topşiriqlar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Egalar va administratorlar yordamçi qoralamasi uçun namuna vazifalarni saqlaşi va naşr qilişdan oldin ózgariş har birini yaxşiladimi yoki yomonlaştirdimi, tekşirişi mumkin.
+Taşkilot egalari va administratorlar yordamçi qoralamasi uçun namunaviy topşiriqlarni saqlab qóyişi mumkin. Keyin e’lon qilişdan oldin ózgariş har bir topşiriqning bajarilişini yaxşiladimi yoki yomonlaştirdimi, şuni tekşiradilar.
 
 ## Namunani saqlaş
 
-1. **Işlar** sahifasining pastidagi **Automation** (avtomatlaştiriş), keyin **Open example tasks** (namuna vazifalarni oçiş) havolasini bosing.
+1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Namunaviy topşiriqlarni oçiş** havolasini bosing.
 2. Yordamçi qoralamasini tanlang.
-3. **New example** (yangi namuna) ostida unga nom bering va vazifani tasvirlang.
-4. Vazifaning qadamlarini va har bir qadam qanday ma’lumot bilan işlaşini tanlang.
-5. Vazifa ótişi kerakmi yoki tóxtatilişi kerakmi, belgilang va **Save example** (namunani saqlaş) tugmasini bosing.
+3. **Yangi namuna** bólimida nom bering va topşiriqni tasvirlang.
+4. Topşiriqni bajariş qadamlarini va har bir qadamda qanday ma’lumot işlatilişini tanlang.
+5. Topşiriq bajarilişi kerakmi yoki tóxtatilişi kerakmi, şuni kórsating va **Namunani saqlaş** tugmasini bosing.
 
 ## Namunalarni tekşiriş
 
-**Check every example now** (barça namunalarni hozir tekşiriş) tugmasini bosing. Taxminan bir daqiqa içida har bir namuna kutilgandek ótgan-ótmagani va bu hozir naşr qilingan versiyaga nisbatan yaxşiroq, yomonroq yoki bir xil ekani kórinadi.
+**Barça namunalarni hozir tekşiriş** tugmasini bosing. Taxminan bir daqiqada har bir namuna kutilgandek ótgan-ótmagani, natija hozir e’lon qilingan versiyanikidan yaxşiroqmi, yomonroqmi yoki bir xilmi, kórinadi.
 
 ## Tekşiruv nimani kórsatadi
 
-Tekşiruv yordamçiga har bir vazifada nima qilişga ruxsat berilganini kórsatadi: uning vositalari, foydalana oladigan ma’lumotlari, çegaralari va kerakli tasdiqlaşlar. Bunda heç qanday model çaqirilmaydi, şuning uçun u yordamçi yozgan matnning sifatini baholamaydi. Naşr qiliş uçun majburiy tekşiruvlar avvalgidek ótkaziladi.
+Tekşiruv har bir topşiriqda yordamçiga nimalar mumkinligini kórsatadi: qaysi vositalar va ma’lumotlardan foydalana oladi, qanday çegaralar amal qiladi, qanday tasdiqlar kerak. Bunda AI modeliga murojaat qilinmaydi, şuning uçun yordamçi yozgan matnning sifati baholanmaydi. E’lon qiliş uçun şart bólgan tekşiruvlar avvalgidek ótkaziladi.
