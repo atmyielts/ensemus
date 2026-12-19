@@ -169,7 +169,7 @@ For sign-in refusals across everyone, the usual cause is your own proxy in front
 
 ## A credential you think is stolen
 
-There is no rotate command, and these steps have not been exercised. Work out what it reaches first. This is what `compose.yaml` gives each service. The optional Compose files give a few of these to more services, and [secrets](secrets.md) lists them:
+Only the sealing key has a command that moves what it protects to a new key, and none of these steps have been exercised. Work out what it reaches first. This is what `compose.yaml` gives each service. The optional Compose files give a few of these to more services, and [secrets](secrets.md) lists them:
 
 | Secret | Held by | What it opens |
 |---|---|---|
@@ -199,7 +199,7 @@ There is no rotate command, and these steps have not been exercised. Work out wh
 1. Stop sends: `compose stop connector-worker`. Stop each service that holds the credential too, if you can do without it.
 2. For a database password, follow "Database passwords" in [secrets](secrets.md). Each login has a `*_password` file as well as its `*_url` file, and both have to change. For the workers' logins, `provision-roles` sets the password from that file at every `compose up`, so if you change only the role and the `*_url` file, **the stolen password comes back**.
 3. For an object store key, change its identity in `objects_identity`, update the secret files, and restart.
-4. **Do not simply replace `temporal_codec_key` or `sealing_private_key.pem`.** The codec takes one key, so open runs could no longer read their history. Each service is given one sealing key, so secrets sealed under the old one could no longer be opened, and webhooks show `SECRET_UNAVAILABLE`. Neither has a working rotation path yet, so stop, and take it to whoever owns security at your site.
+4. **Do not simply replace `temporal_codec_key` or `sealing_private_key.pem`.** The codec takes one key, so open runs could no longer read their history. It has no working rotation path yet, so stop, and take it to whoever owns security at your site. For the sealing key, follow "The sealing key pair" in [secrets](secrets.md), which keeps the old key beside the new one until every secret has moved. Whoever took the old key can still open a copy of the database they took with it, so the credentials themselves have to be changed at their providers as well.
 5. Then read the audit trail and the logs for what the credential did.
 
 See [secrets](secrets.md). A connector credential or an AI model key is a customer's, so tell its owner, and they make a new one at that company.

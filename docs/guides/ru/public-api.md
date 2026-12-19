@@ -16,6 +16,10 @@ API читает и изменяет работы, согласования, к�
 | Изменить её название, цель или срок | `PATCH /organizations/{organization_id}/work-units/{work_unit_id}` |
 | Следить за ней в реальном времени | `GET /organizations/{organization_id}/work-units/{work_unit_id}/events` |
 | Добавить то, от чего она зависит | `POST /organizations/{organization_id}/work-units/{work_unit_id}/dependencies` |
+| Получить список повторяющейся работы | `GET /organizations/{organization_id}/work-schedules` |
+| Сохранить повторяющуюся работу | `POST /organizations/{organization_id}/work-schedules` |
+| Прочитать одну и узнать, что она сделала | `GET /organizations/{organization_id}/work-schedules/{schedule_id}` |
+| Приостановить, возобновить или завершить одну | `POST /organizations/{organization_id}/work-schedules/{schedule_id}/pause`, `.../resume` или `.../end` |
 | Получить список согласований, которые ждут вас | `GET /organizations/{organization_id}/approvals` |
 | Прочитать одно согласование | `GET /organizations/{organization_id}/approvals/{approval_id}` |
 | Принять по нему решение | `POST /organizations/{organization_id}/approvals/{approval_id}/decisions` |
@@ -29,7 +33,7 @@ API читает и изменяет работы, согласования, к�
 
 ## Как выполняется вход
 
-**Ключи API и токены пока недоступны.** API принимает сеанс, который вы получаете при входе в Ensemus. В развёртывании, работающем по https, это cookie с именем `__Secure-better-auth.session_token`.
+**Ключ API подходит только для нескольких запросов о работе.** У них свои адреса: смотрите [Ключи API и вебхуки](api-keys-and-webhooks.md). Всё на этой странице принимает сеанс, который вы получаете при входе в Ensemus. В развёртывании, работающем по https, это cookie с именем `__Secure-better-auth.session_token`.
 
 Сеанс принадлежит одному человеку, поэтому вызов может делать то же, что и этот человек. Сеанс перестаёт действовать, когда человек выходит или когда сеанс заканчивается, а если человека отключили, API отвечает так же, как на запрос о том, чего он не может видеть.
 
@@ -89,6 +93,10 @@ curl -X PATCH "https://localhost:8443/api/v1/organizations/$ORG/work-units/$WORK
 
 Отправьте `{ "prerequisite_id": "..." }`. Ответ — 201 без тела, и повторное добавление той же зависимости не считается ошибкой. См. [Зависимости между работами](dependencies.md).
 
+## Сохранить повторяющуюся работу
+
+Для сохранения нужен `Idempotency-Key`, как и для работы. `rule` говорит, когда: например, `"frequency": "weekly"`, `"weekdays": [1]`, `"at": "09:00"` и `time_zone`. Работа, которую она создаёт, ваша. Чтобы приостановить, возобновить или завершить её, отправьте в `If-Match` версию, которую вы прочитали последней, без тела. Содержание здесь изменить нельзя, поэтому завершите её и сохраните новую или нажмите **Copy and change** (скопировать и изменить) на её странице. См. [Повторяющаяся работа](repeating-work.md).
+
 ## Принять решение по согласованию
 
 Сначала прочитайте согласование и посмотрите на `action`: это именно то, по чему вы принимаете решение. Отправьте его `action_hash` обратно вместе с решением.
@@ -142,7 +150,7 @@ curl -X PATCH "https://localhost:8443/api/v1/organizations/$ORG/work-units/$WORK
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Отправляйте `application/json` |
 | 428 | `PRECONDITION_REQUIRED` | Отсутствует `If-Match` |
 | 500 | `INTERNAL_ERROR` | Произошёл сбой на нашей стороне. Не считайте, что повторить запрос безопасно |
-| 503 | `RESTORE_PENDING`, `TENANT_BUSY` | Организация восстанавливается или занята другим изменением. Ничего не выполнено, и это единственные коды, у которых `retryable` равно `true` |
+| 503 | `RESTORE_PENDING`, `TENANT_BUSY` | Организация восстанавливается или занята другим изменением. Ничего не выполнено, и это единственные коды, у которых `retryable` равно `true`. Подождите столько секунд, сколько указано в `Retry-After`, и отправьте тот же запрос снова |
 
 ## Что видит другая организация
 

@@ -5,7 +5,7 @@ area: work
 tickets: [WORK-01]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/automation/page.tsx, apps/web/src/app/o/[organizationId]/automation/rules/page.tsx, apps/web/src/components/automation/rule-drafter.tsx, apps/web/src/server/automation-rule-actions.ts, apps/web/src/server/rule-hook-ingress.ts, packages/application/src/automation-rules.ts, packages/application/src/automation-rule-pass.ts, packages/domain/src/automation-rules.ts, packages/database/migrations/0901_automation_rules.sql]
+sources: [apps/web/src/app/o/[organizationId]/automation/page.tsx, apps/web/src/app/o/[organizationId]/automation/rules/page.tsx, apps/web/src/app/o/[organizationId]/automation/rules/[ruleId]/page.tsx, apps/web/src/components/automation/rule-form.tsx, apps/web/src/components/automation/rule-drafter.tsx, apps/web/src/server/automation-rule-actions.ts, apps/web/src/server/rule-hook-ingress.ts, packages/application/src/automation-rules.ts, packages/application/src/automation-rule-pass.ts, packages/domain/src/automation-rules.ts, packages/database/migrations/0901_automation_rules.sql]
 tests: []
 ---
 
@@ -41,6 +41,15 @@ Names must match one member exactly, or by first name when only one person has i
 ## A rule's web address
 
 A webhook rule shows its address once, when you save it. Keep it secret. Send it a POST with a JSON body. A `title` and a `from` fill the new work's title.
+
+## Change a rule
+
+A saved rule stays as it was. To change it, put a changed copy in its place.
+
+1. On the rules page, press **Copy and change** on the rule. The form is filled in from the old one.
+2. Change what you need, and press **Save and end the old one**.
+
+The new rule starts and the old one is removed in the same step. From then on it acts as you, and it is on even if the old one was paused. A web address stays the same while a web address sets the rule off. It keeps the list of what the old one did, so it does not act again on work for the same due date or event. If you change what sets it off, it starts afresh.
 
 ## Pause or remove a rule
 

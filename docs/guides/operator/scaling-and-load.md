@@ -43,7 +43,7 @@ In the commands below, `compose` is the helper from [Installing with Docker Comp
 | Webhook calls with a token nobody issued | The webhook limiter | 300 a minute from one address |
 | Webhook calls on one replica | The webhook limiter | 3000 a minute, and 32 at once |
 | Calls to rule addresses, and to shared inbox addresses | The same limiter, counted apart for each kind | The same two limits |
-| Client portal pages and API key reads | Not set | No limit of their own |
+| Client portal pages and API key requests | Not set | No limit of their own |
 | Connections through the gateway | The gateway | Refused above 64 sockets, which is 32 connections |
 | Activities at once in `worker` | `workers/workflow/src/worker-limits.ts` | 8 |
 | Activities at once in `connector-worker` | `ENSEMUS_CONNECTOR_ACTIVITY_SLOTS` | 8, and you can set 1 to 32 |

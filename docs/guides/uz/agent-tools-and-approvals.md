@@ -17,7 +17,7 @@ Yordamçi faqat uni Avtomatlaştiriş studiyasida sozlaş paytida belgilab qóyi
 | **Can prepare draft files** (qoralama fayllar tayyorlay oladi) | Işga qoralama fayl saqlaydi. Yangi yordamçilarda bu boşidan belgilangan bóladi, çunki işga tuşirişning óz javobi u tugaganda óçiriladi |
 | **Can propose emails** (elektron xat taklif qila oladi) | Odam tasdiqlaşi uçun xatning aniq matnini yozadi. Xatni heç qaçon ózi yubormaydi |
 
-Bu tóliq róyxat emas. Şaklda boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Boşqa yordamçidan yordam sóray oladigan yordamçini hozirça naşr qilib bólmaydi. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi.
+Bu tóliq róyxat emas. Şaklda boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Boşqa yordamçidan yordam sóray oladigan yordamçini faqat taşkilot egasi ruxsat bergandan keyin naşr qiliş mumkin, işni topşirişning ózi esa hali óçirilgan; [Agentlar işni boşqa agentlarga topşirişi](delegation.md) sahifasiga qarang. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi.
 
 ## Tasdiqlaşlar
 

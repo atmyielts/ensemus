@@ -5,7 +5,7 @@ area: start
 tickets: [ID-01, UX-11]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/page.tsx, apps/web/src/app/sign-up/page.tsx, apps/web/src/app/sign-in/page.tsx, apps/web/src/app/setup/page.tsx, apps/web/src/app/not-found.tsx, apps/web/src/app/error.tsx, apps/web/src/app/o/[organizationId]/layout.tsx, apps/web/src/app/o/[organizationId]/error.tsx, apps/web/src/app/o/[organizationId]/not-found.tsx, apps/web/src/server/actions.ts, apps/web/src/server/tenant.ts, apps/web/src/lib/messages.ts, packages/auth/src/index.ts, packages/contracts/src/index.ts, tests/stack/product-flows.test.ts, apps/web/src/components/organization-switcher.tsx, apps/web/src/app/forgot-password/page.tsx]
+sources: [apps/web/src/app/page.tsx, apps/web/src/app/sign-up/page.tsx, apps/web/src/app/sign-in/page.tsx, apps/web/src/app/setup/page.tsx, apps/web/src/app/not-found.tsx, apps/web/src/app/error.tsx, apps/web/src/app/o/[organizationId]/layout.tsx, apps/web/src/app/o/[organizationId]/error.tsx, apps/web/src/app/o/[organizationId]/not-found.tsx, apps/web/src/server/actions.ts, apps/web/src/server/tenant.ts, apps/web/src/lib/messages.ts, packages/auth/src/index.ts, packages/contracts/src/index.ts, tests/stack/product-flows.test.ts, apps/web/src/components/organization-switcher.tsx, apps/web/src/app/forgot-password/page.tsx, apps/web/src/app/o/[organizationId]/settings/page.tsx, packages/application/src/organization-name.ts]
 tests: []
 ---
 
@@ -34,6 +34,8 @@ When you are signed in and belong to no organization, you see **Set up your orga
 3. Press **Create organization**.
 
 You become the organization's owner, and its [Home page](home.md) opens. Pressing the button twice makes one organization.
+
+An owner can change the name later. Open **Administration**, find **Company name**, open **Rename**, and press **Save name**. Everyone sees the new name at once, and the change goes in the audit log. A partner company you already work with may go on seeing the old one.
 
 ## Who is responsible for your data
 

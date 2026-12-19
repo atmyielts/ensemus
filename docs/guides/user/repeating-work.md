@@ -5,7 +5,7 @@ area: work
 tickets: [WORK-01]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/work/repeating/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/new/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/[scheduleId]/page.tsx, apps/web/src/components/work/schedule-form.tsx, apps/web/src/server/work-schedule-actions.ts, packages/application/src/work-schedules.ts, packages/application/src/work-schedule-due.ts, packages/domain/src/recurrence.ts, packages/database/migrations/0860_work_schedules.sql, packages/database/migrations/0861_scheduled_assistant_runs.sql, apps/web/src/app/o/[organizationId]/work/new/page.tsx, apps/web/src/app/o/[organizationId]/work/page.tsx]
+sources: [apps/web/src/app/o/[organizationId]/work/repeating/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/new/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/[scheduleId]/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/[scheduleId]/change/page.tsx, apps/web/src/app/api/v1/organizations/[organizationId]/work-schedules/route.ts, apps/web/src/components/work/schedule-form.tsx, apps/web/src/server/work-schedule-actions.ts, packages/application/src/work-schedules.ts, packages/application/src/work-schedule-due.ts, packages/domain/src/recurrence.ts, packages/database/migrations/0860_work_schedules.sql, packages/database/migrations/0861_scheduled_assistant_runs.sql, apps/web/src/app/o/[organizationId]/work/new/page.tsx, apps/web/src/app/o/[organizationId]/work/page.tsx]
 tests: []
 ---
 
@@ -47,7 +47,12 @@ You see your own. Owners and admins see everyone's, except those for restricted 
 
 ## Change, pause or end it
 
-What you saved cannot be edited. To change it, end it and save another.
+What you saved stays as it was. To change it, put a changed copy in its place.
+
+1. Open its page and press **Copy and change**. The form is filled in from the old one.
+2. Change what you need, and press **Save and end the old one**.
+
+The new one starts and the old one ends in the same step, so no date is missed or made twice. Work already created stays. The copy belongs to whoever saves it, and it starts even if the old one was paused. An owner or admin who copies someone else's gets the work from then on.
 
 - **Pause** stops it for now. Owners and admins can pause someone else's. Only the person it belongs to can start it again.
 - **End it for good** cannot be undone. Work it already created stays.
@@ -62,4 +67,4 @@ If Ensemus was not running for a while, or your company was suspended, only the 
 
 ## What it cannot do yet
 
-It creates work, and can start an assistant on it. It cannot start a workflow.
+It creates work, and can start an assistant on it. It cannot start a workflow. You can also set it up from your own code. See [The public API](public-api.md).

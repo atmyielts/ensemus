@@ -65,7 +65,7 @@ Provisioning (SCIM) orqali kiriş xizmatingiz şu ulanişga boǵlangan odamlar r
 1. Ulaniş **Active** bólganda **Create provisioning token** (provisioning tokenini yaratiş) tugmasini bosing. Tokendan hozir nusxa oling, çunki u faqat bir marta kórsatiladi.
 2. Uni va **Provisioning base address** (provisioning asosiy manzili) qiymatini kiriş xizmatingizga qóying.
 
-Óçirilgan odam keyingi bosişidayoq, administrator uni óçirib qóygandek, kiriş huquqini yóqotadi. U yaratgan takliflar işlamay qoladi. Xizmatingiz buni egaga nisbatan ham qila oladi, lekin yagona faol egaga nisbatan emas. U faqat ózi óçirgan odamni qayta yoqa oladi, ega yoki administrator Ensemus’da óçirib qóygan odamni emas.
+Óçirilgan odam keyingi bosişidayoq, administrator uni óçirib qóygandek, kiriş huquqini yóqotadi. U yaratgan takliflar işlamay qoladi. Xizmatingiz buni egaga nisbatan ham qila oladi, lekin yagona faol egaga nisbatan emas. U faqat ózi óçirgan odamni qayta yoqa oladi, ega yoki administrator Ensemus’da óçirib qóygan odamni emas. Qayta yoqilgan odam tizimga qaytadan kiradi va uning nomidan harakat qila oladigan narsalar óçiq qoladi: API kalitlari bekor qilinadi, yordamçilarining tugamagan işlari tóxtaydi, qoidalari, umumiy poçta qutilari va takrorlanuvçi işlari tóxtatib turiladi.
 
 Provisioning’ni tóxtatiş uçun **Revoke token** (tokenni bekor qiliş) tugmasini bosing yoki ulanişni óçiring.
 

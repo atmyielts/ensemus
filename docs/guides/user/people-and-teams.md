@@ -23,7 +23,7 @@ tests: []
 | See email addresses | Only their own | Yes | Yes |
 | Create work, clients and projects | Yes | Yes | Yes |
 | Invite people | No | Yes | Yes |
-| Change access and disable people | No | Not owners | Yes |
+| Change access, disable people and bring them back | No | Not owners | Yes |
 | Make someone an owner | No | No | Yes |
 | Manage teams | No | Yes | Yes |
 | Choose who someone reports to | No | Not for owners | Yes |
@@ -55,7 +55,17 @@ Moving someone to **Member** withdraws the invitations they made. Any review the
 2. Tick the box. It says they lose access on their next click, the invitations they made stop working, and open reviews they were asked for close.
 3. Press **Disable** again.
 
-It takes effect on their next click. There is no button to bring them back, and a new invitation does not do it.
+It takes effect on their next click. A new invitation does not bring them back. Only the steps below do.
+
+### Bring someone back
+
+1. Press **Bring back** next to their name. It appears only for someone who is disabled, and an admin does not see it for an owner.
+2. Tick the box. It says what they get back and what stays off.
+3. Press **Bring back** again.
+
+They have the same access, teams and work as before. They are signed out everywhere first, in their other organizations too, and sign in again.
+
+What could act for them stays off. Their API keys are revoked for good. Their [rules](rules.md), [shared inboxes](shared-inboxes.md) and [repeating work](repeating-work.md) are paused until someone turns them on. Invitations they made and reviews that closed do not come back. If you cannot see their restricted repeating work, it is not paused, so ask them to check it.
 
 ## Work whose owner was disabled
 
@@ -95,6 +105,8 @@ Everyone sees which teams there are, how they nest, and how many people each has
 | A team cannot sit inside itself or inside one of its own teams. Choose a different parent. | This would make a loop of teams | Choose a different parent |
 | Someone cannot report to themselves, or to anyone who reports to them. | This would make a loop | Choose a different manager |
 | This team comes from your directory, so it changes only there. | It mirrors a Google or Microsoft group | Change the group at the provider |
+| Your company directory turned this person’s access off, so nothing was changed here. Turn them on again in the directory. | Directory sync removed them, and only it can undo that | Turn them on in the directory |
+| Your plan has no room for another active person, so nobody was brought back. Disable someone else first, or ask an owner about a larger plan. | The plan counts active people, and it is full | Make room, or ask an owner about the plan |
 | Please check the details and try again. | The box was not ticked, the name is empty or too long, or the person is disabled or is not in this organization | Check the form, and try again |
 | We could not find that. It may have been removed, or it is not shared with you. | That person or team no longer exists here, or is not in this organization | Reload the page |
 

@@ -40,7 +40,7 @@ Owners and admins can see the list and publish. Anyone else sees **Owners and ad
 Most assistants are published in [Automation Studio](agent-studio.md). For one written as a manifest, **Publish from a manifest (advanced)** takes two things, each pasted as JSON. If you are asked to confirm it is you, do that and paste both again:
 
 - **Agent manifest:** the agent's definition.
-- **Evaluation report:** the passing report for exactly that manifest. It has to name the manifest's SHA-256 and the policy version the page shows you. Changing the manifest needs a new report.
+- **Evaluation report:** the passing report for exactly that manifest. It has to name the manifest's SHA-256 and the policy version the page shows you. Changing the manifest needs a new report. If the manifest names skills, the report also has to list them under `skills`, in the same order, each with its `version_id` and `digest`.
 
 Ensemus does not make this report for a pasted manifest. It has to be signed by an evaluator your installation trusts. For an assistant built in Automation Studio, Ensemus runs the checks itself. Choose **Publish this version**. When it works, you see **Version 1 is published, and new runs will use it. Runs already going keep the version they started on.**, with your version's number.
 
@@ -70,7 +70,7 @@ A refused publish creates nothing, and the form keeps what you typed so you can 
 | **It allows a tool that does not exist.** | Remove it from `allow` |
 | **It allows a tool no agent may have, such as one that reads secrets or changes a model, budget, policy or grant.** | Remove it. No setting allows these |
 | **It both allows and denies the same tool.** | Keep it in one list |
-| **A limit is higher than this organization allows. Without a policy that says otherwise, an agent cannot delegate.** | Lower the limit. With no policy, `max_delegation_depth` has to be 0 |
+| **A limit is higher than this organization allows. Without a policy that says otherwise, an agent cannot delegate.** | Lower the limit, or ask an owner to change the [company limits](agent-studio.md). With none set, `max_delegation_depth` has to be 0 |
 | **Its skills must be up to five published skill version IDs, each named once.** | Fix `skills`: at most five version IDs, no repeats |
 | **Check these fields:** and a list | Those fields are missing or the wrong kind. Extra fields are refused too |
 | No reason at all | Most often the manifest is not valid JSON, or has an extra field at its top level. Check both |

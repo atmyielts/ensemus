@@ -13,6 +13,8 @@ Tizimga **Sign in to Ensemus** (Ensemus’ga kiriş) sarlavhali sahifada elektro
 1. **Email** (elektron poçta) va **Password** (parol) maydonlarini tóldiring.
 2. **Sign in** (kiriş) tugmasini bosing.
 
+Agar sahifada **Continue with** (… orqali davom etiş) bilan boşlanadigan tugma ham bólsa, tizimingizni yuritadigan odam hamma uçun kiriş xizmatini ulagan. Óşa yerda, Ensemus parolisiz kiriş uçun uni bosing.
+
 Qaysi sahifaga tuşişingiz hisobingizga boǵliq:
 
 | Hisobingizda nima bor | Siz kórasiz |
@@ -50,6 +52,7 @@ Seansingiz oxirgi marta yangilangan paytdan boşlab yetti kun davomida tizimda q
 |---|---|---|
 | That email and password did not match. (Bu elektron poçta va parol mos kelmadi.) | Elektron poçta yoki parol notóǵri yoxud bu manzilda heç qanday hisob yóq. Qaysi biri ekani aytilmaydi. | Ikkalasini tekşirib, qayta urinib kóring. Parolni yóqotgan bólsangiz, yuqoridagi **Nima qila olmaydi** bólimiga qarang. |
 | Too many attempts from here. Wait a minute, then try again. (Bu yerdan juda kóp urinildi. Bir daqiqa kutib, qayta urinib kóring.) | Tarmoq manzilingizdan qisqa vaqt içida juda kóp uriniş bólgan. Parolingiz tóǵri bólişi mumkin. | Bir daqiqa kuting, keyin diqqat bilan bir marta urinib kóring. |
+| Sign-in with your service did not finish. Try again, or ask your administrator for help. (Xizmatingiz orqali kiriş yakunlanmadi. Qayta urinib kóring yoki administratoringizdan yordam sórang.) | Siz orqaga qaytgansiz yoki **Continue with** ortidagi xizmat sizni rad etgan yoxud javob bermagan. | Yana bir marta urinib kóring. Takrorlansa, tizimingizni yuritadigan odamga murojaat qiling. |
 | That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Uni sizga bergan odamdan yangisini sórang.) | Kod işlatilgan, muddati tugagan yoki xato terilgan. | Terişda xato yóqligini tekşiring, keyin yangi kod sórang. |
 | We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik, sozlaş kodingiz esa hali ham işlaydi. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Ma’lumotlar qabul qilinmadi. Kod sarflanmadi. | Ma’lumotlarni tuzatib, şaklni qayta yuboring. Agar bu manzilda allaqaçon hisob bólsa, órniga tizimga kiring. |
 | We could not create that account. Check your details, and use a password of at least 12 characters. (Bu hisobni yarata olmadik. Ma’lumotlaringizni tekşiring va kamida 12 ta belgidan iborat parol işlating.) | Ma’lumotlar qabul qilinmadi yoki bu manzilda allaqaçon hisob bor. | Ma’lumotlarni tuzating yoki órniga tizimga kiring. |

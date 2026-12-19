@@ -31,7 +31,9 @@ Start here when `sovereign_restore.finished` has been printed, as in [Backup and
 
 The ways in that need no sign-in check this lock as well. A client portal link looks as if it does not exist. An API key, a rule's address and a shared inbox's address answer 503, so the sender can try again later.
 
-**One thing does not check this lock.** `worker` goes on running a locked organization's rules, digests and webhooks, for those that are still turned on. The first lock does stop it. So clear every locked organization soon after you open the install.
+**`worker` checks it too.** While an organization is locked, its rules, schedules, reminders, digests, webhooks and everything else `worker` does for it wait, and it logs `restore_lock.closed` with the organization and how many deletions are missing. Erasing goes on. If the file store does not answer, `worker` treats every organization as locked until it does, and logs `restore_lock.check_failed`. What waited starts again by itself after the lock opens. Something that was already running and is tried only a few times can end as failed, and a person starts it again.
+
+**The other workers do not check it.** Mail and alerts that were already waiting are still sent, and an assistant's run that had already started goes on. So clear every locked organization soon after you open the install.
 
 Other organizations on the same install keep working while one is locked. A running `web` can take up to 30 seconds to notice. If the file store does not answer, `web` keeps its last answer, and lets people in if it has none yet. It logs `restore_gate.check_failed`. So make sure `objects` is healthy before you start `web`.
 

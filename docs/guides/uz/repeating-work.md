@@ -40,7 +40,12 @@ Siz óz takrorlanuvçi işlaringizni kórasiz. Taşkilot egalari va administrato
 
 ## Ózgartiriş, tóxtatib turiş yoki tugatiş
 
-Saqlagan narsangizni tahrirlab bólmaydi. Uni ózgartiriş uçun avvalgisini tugating va yangisini saqlang.
+Saqlagan narsangiz óz holiça qoladi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying.
+
+1. Uning sahifasini oçing va **Copy and change** (nusxalab ózgartiriş) tugmasini bosing. Şakl avvalgisidan tóldirilgan bóladi.
+2. Kerakli joylarini ózgartiring va **Save and end the old one** (saqlaş va avvalgisini tugatiş) tugmasini bosing.
+
+Bitta qadamda yangisi boşlanadi va avvalgisi tugaydi, şuning uçun heç qaysi sana ótkazib yuborilmaydi ham, ikki marta bajarilmaydi ham. Yaratilgan işlar qoladi. Nusxa uni saqlagan kişiga tegişli bóladi va avvalgisi tóxtatib turilgan bólsa ham işlay boşlaydi. Boşqa birovnikidan nusxa olgan ega yoki administrator óşa paytdan boşlab işlarni ózi oladi.
 
 - **Pause** (tóxtatib turiş) uni hozirça tóxtatadi. Taşkilot egalari va administratorlari boşqa birovnikini ham tóxtatib turişi mumkin. Lekin uni faqat u tegişli bólgan kişining ózi qayta boşlay oladi.
 - **End it for good** (butunlay tugatiş) amalini ortga qaytarib bólmaydi. U yaratib bólgan işlar qoladi.
@@ -55,4 +60,4 @@ Ensemus bir muddat işlamay turgan yoki kompaniyangiz vaqtinça tóxtatilgan bó
 
 ## Hozirça nima qila olmaydi
 
-U iş yaratadi va uni boşlaş uçun yordamçini işga tuşira oladi. U iş jarayonini işga tuşira olmaydi.
+U iş yaratadi va uni boşlaş uçun yordamçini işga tuşira oladi. U iş jarayonini işga tuşira olmaydi. Uni óz kodingizdan ham sozlaşingiz mumkin. [Oçiq API](public-api.md) sahifasiga qarang.

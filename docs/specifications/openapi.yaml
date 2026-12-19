@@ -139,6 +139,97 @@ paths:
           $ref: "#/components/responses/InternalError"
         "503":
           $ref: "#/components/responses/RestorePending"
+  /key/organizations/{organization_id}/work-units:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+    get:
+      tags:
+        - work
+      summary: List Work Units with an API key
+      description: "ADR-076. The same list, filter and pages as the signed-in
+        operation, of the work the key's member may read now. A key someone else
+        made shows only what its maker may read too. The key is the only
+        authority, and everything it cannot reach answers 404 alike (ADR-071)."
+      security:
+        - apiKey: []
+      parameters:
+        - name: cursor
+          in: query
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: status
+          in: query
+          schema:
+            $ref: "#/components/schemas/WorkStatus"
+      responses:
+        "200":
+          description: A page of work, as the key's member may read it
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - next_cursor
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/KeyWorkUnit"
+                  next_cursor:
+                    type:
+                      - string
+                      - "null"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+    post:
+      tags:
+        - work
+      summary: Create a Work Unit with an API key
+      description: "ADR-076. Only for a key that was made to write, which acts as the
+        owner or admin who made it. They create it and own it, with their rights now,
+        and the audit log names the key. A key that only reads answers 404, like a
+        key that does not exist."
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateWorkUnit"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KeyWorkUnit"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
   /key/organizations/{organization_id}/work-units/{work_unit_id}:
     parameters:
       - $ref: "#/components/parameters/OrganizationID"
@@ -154,9 +245,11 @@ paths:
       summary: Read one Work Unit with an API key
       description: "ADR-057. Takes no session: the API key in the Authorization header
         (Bearer ens_...) is the only authority, and it reads as the member the key
-        was made for, under their access now. Only the title, status and dates come
-        back. A missing, revoked or expired key, another company, a suspended one,
-        and work the member cannot read all answer 404 alike (ADR-071)."
+        was made for, under their access now, and shows only what the person who
+        made it may read too. Only the title, status and dates come back. A
+        missing, revoked or expired key, one whose member or maker has left,
+        another company, a suspended one, and work either of them cannot read all
+        answer 404 alike (ADR-071)."
       security:
         - apiKey: []
       responses:
@@ -168,6 +261,68 @@ paths:
                 $ref: "#/components/schemas/KeyWorkUnit"
         "404":
           $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /key/organizations/{organization_id}/work-units/{work_unit_id}/comments:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: work_unit_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags:
+        - work
+      summary: Comment on a Work Unit with an API key
+      description: "ADR-076. Only for a key that was made to write. The comment is
+        the key's maker's, who has to be able to read the work now, and the audit
+        log names the key."
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - body
+              properties:
+                body:
+                  type: string
+                  minLength: 1
+                  maxLength: 4000
+      responses:
+        "201":
+          description: Added
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - id
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
         "500":
           $ref: "#/components/responses/InternalError"
         "503":
@@ -400,6 +555,253 @@ paths:
           $ref: "#/components/responses/PayloadTooLarge"
         "415":
           $ref: "#/components/responses/UnsupportedMediaType"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/work-schedules:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+    get:
+      tags:
+        - work
+      summary: List the repeating work you may see
+      description: Your own, and for an owner or admin everyone's except restricted
+        ones. Paused ones come first, then active ones by next date, then ended
+        ones. At most 200 come back, and is_cut says whether there are more.
+      responses:
+        "200":
+          description: Repeating work
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - is_cut
+                properties:
+                  items:
+                    type: array
+                    maxItems: 200
+                    items:
+                      $ref: "#/components/schemas/WorkSchedule"
+                  is_cut:
+                    type: boolean
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+    post:
+      tags:
+        - work
+      summary: Save repeating work
+      description: It belongs to you and creates work as you, with what you may do on
+        the day. What it creates is fixed once saved. One person may have at most
+        100 that have not ended.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateWorkSchedule"
+      responses:
+        "201":
+          description: Saved
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkSchedule"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/work-schedules/{schedule_id}:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: schedule_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags:
+        - work
+      summary: Read one, and what its latest 20 dates came to
+      responses:
+        "200":
+          description: Repeating work
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkSchedule"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/work-schedules/{schedule_id}/pause:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: schedule_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags:
+        - work
+      summary: Pause repeating work
+      description: Its person, an owner or an admin may. Nothing is created until its person resumes it.
+      parameters:
+        - $ref: "#/components/parameters/IfMatch"
+      responses:
+        "200":
+          description: As it is now
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkSchedule"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "428":
+          $ref: "#/components/responses/PreconditionRequired"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/work-schedules/{schedule_id}/resume:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: schedule_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags:
+        - work
+      summary: Resume paused repeating work
+      description: Only its person may. It carries on from its next date, and dates that passed
+        while it was paused are not made up.
+      parameters:
+        - $ref: "#/components/parameters/IfMatch"
+      responses:
+        "200":
+          description: As it is now
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkSchedule"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "428":
+          $ref: "#/components/responses/PreconditionRequired"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/RestorePending"
+  /organizations/{organization_id}/work-schedules/{schedule_id}/end:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationID"
+      - name: schedule_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags:
+        - work
+      summary: End repeating work for good
+      description: Its person, an owner or an admin may. It cannot be started again. Work it
+        already created stays.
+      parameters:
+        - $ref: "#/components/parameters/IfMatch"
+      responses:
+        "200":
+          description: As it is now
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkSchedule"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "428":
+          $ref: "#/components/responses/PreconditionRequired"
         "500":
           $ref: "#/components/responses/InternalError"
         "503":
@@ -12018,8 +12420,9 @@ components:
       type: http
       scheme: bearer
       description: "An API key an owner or admin made (ADR-057), as Bearer ens_<id>_<secret>.
-        It is shown once. It reads work as the member it was made for, and only
-        through the /key/ operations."
+        It is shown once. It reads work as the member it was made for. One that was
+        made to write also makes work and comments, and acts only as the person who
+        made it (ADR-076). It works only through the /key/ operations."
     sessionCookie:
       type: apiKey
       in: cookie
@@ -12860,6 +13263,268 @@ components:
         confirmed_at:
           type: string
           format: date-time
+    WorkScheduleRule:
+      description: When it falls due. Dates and the time are read on the clock of
+        time_zone.
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [frequency, every, starts_on, at, time_zone]
+          properties:
+            frequency:
+              type: string
+              const: daily
+            every:
+              type: integer
+              minimum: 1
+              maximum: 30
+              description: 1 is every day, 2 is every second day.
+            starts_on:
+              type: string
+              format: date
+            at:
+              type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            time_zone:
+              type: string
+              description: An IANA name, such as Asia/Tashkent.
+        - type: object
+          additionalProperties: false
+          required: [frequency, every, weekdays, starts_on, at, time_zone]
+          properties:
+            frequency:
+              type: string
+              const: weekly
+            every:
+              type: integer
+              minimum: 1
+              maximum: 12
+            weekdays:
+              type: array
+              minItems: 1
+              maxItems: 7
+              uniqueItems: true
+              description: 1 is Monday and 7 is Sunday.
+              items:
+                type: integer
+                minimum: 1
+                maximum: 7
+            starts_on:
+              type: string
+              format: date
+            at:
+              type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            time_zone:
+              type: string
+        - type: object
+          additionalProperties: false
+          required: [frequency, every, month_day, starts_on, at, time_zone]
+          properties:
+            frequency:
+              type: string
+              const: monthly
+            every:
+              type: integer
+              minimum: 1
+              maximum: 12
+            month_day:
+              type: integer
+              minimum: 1
+              maximum: 31
+              description: A shorter month uses its last day.
+            starts_on:
+              type: string
+              format: date
+            at:
+              type: string
+              pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            time_zone:
+              type: string
+    CreateWorkSchedule:
+      type: object
+      additionalProperties: false
+      required:
+        - title
+        - rule
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        objective:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        project_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        classification:
+          type: string
+          enum: [public, internal, confidential, restricted]
+          default: internal
+        completion_criteria:
+          type: object
+          additionalProperties: false
+          description: Which evidence each piece needs before it can be completed.
+          properties:
+            artifact_exists:
+              type: boolean
+            reviewer_approved:
+              type: boolean
+        due_in_days:
+          type:
+            - integer
+            - "null"
+          minimum: 0
+          maximum: 365
+          description: Whole days from the date it appears to the date it is due.
+        agent_version_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+          description: A published assistant to start on each piece, as you.
+        rule:
+          $ref: "#/components/schemas/WorkScheduleRule"
+    WorkSchedule:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - organization_id
+        - person_membership_id
+        - person_name
+        - title
+        - objective
+        - project_id
+        - classification
+        - completion_criteria
+        - due_in_days
+        - agent_version_id
+        - rule
+        - status
+        - stop_code
+        - next_due_at
+        - version
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        organization_id:
+          type: string
+          format: uuid
+        person_membership_id:
+          type: string
+          format: uuid
+          description: Who it belongs to and creates work as.
+        person_name:
+          type: string
+        title:
+          type: string
+        objective:
+          type:
+            - string
+            - "null"
+        project_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        classification:
+          type: string
+          enum: [public, internal, confidential, restricted]
+        completion_criteria:
+          type: object
+          additionalProperties: false
+          required: [artifact_exists, reviewer_approved]
+          properties:
+            artifact_exists:
+              type: boolean
+            reviewer_approved:
+              type: boolean
+        due_in_days:
+          type:
+            - integer
+            - "null"
+        agent_version_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        rule:
+          $ref: "#/components/schemas/WorkScheduleRule"
+        status:
+          type: string
+          enum: [active, paused, ended]
+        stop_code:
+          type:
+            - string
+            - "null"
+          description: Why Ensemus paused it. Null when a person did.
+        next_due_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+          description: Null unless it is active.
+        version:
+          type: integer
+          minimum: 1
+        created_at:
+          type: string
+          format: date-time
+        occurrences:
+          type: array
+          maxItems: 20
+          description: On reading one, what its latest dates came to, newest first.
+          items:
+            $ref: "#/components/schemas/WorkScheduleOccurrence"
+    WorkScheduleOccurrence:
+      type: object
+      additionalProperties: false
+      required:
+        - due_at
+        - outcome
+        - work_unit_id
+        - stop_code
+        - missed
+        - agent_run_id
+        - run_stop_code
+      properties:
+        due_at:
+          type: string
+          format: date-time
+        outcome:
+          type: string
+          enum: [created, skipped]
+        work_unit_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        stop_code:
+          type:
+            - string
+            - "null"
+          description: Why nothing was created, when outcome is skipped.
+        missed:
+          type: integer
+          minimum: 0
+          description: Earlier dates that passed while nothing could be created.
+        agent_run_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        run_stop_code:
+          type:
+            - string
+            - "null"
+          description: Why its assistant did not start, when one was named.
     EmailContent:
       type: object
       additionalProperties: false
@@ -14220,6 +14885,10 @@ components:
             - work.transitioned
             - work.owner_changed
             - approval.resolved
+            - approval.requested
+            - work.assigned
+            - work.comment_added
+            - work.artifact_added
         organization_id:
           type: string
           format: uuid
@@ -16079,6 +16748,8 @@ components:
           enum:
             - expired
             - model_changed
+            - skills_not_checked
+            - limits_changed
             - null
           description: Why a result that passed can no longer publish.
         requested_at:
@@ -21091,14 +21762,14 @@ components:
         from a backup and is behind the tombstone ledger, so nothing is served
         until an operator has re-applied the ledger. TENANT_BUSY means a
         background job in the organization, such as the purge of a deleted
-        record, held a row this request needed; send the same request again,
-        with the same Idempotency-Key and If-Match, after the seconds in
-        Retry-After. Both are retryable. Only members of the organization see
-        this.
+        record, held a row this request needed. Both are retryable; send the
+        same request again, with the same Idempotency-Key and If-Match, after
+        the seconds in Retry-After. Only members of the organization, and
+        whoever holds a live key of theirs, see this.
       headers:
         Retry-After:
           description: Seconds to wait before sending the same request again. Sent with
-            TENANT_BUSY.
+            TENANT_BUSY and RESTORE_PENDING.
           required: false
           schema:
             type: string

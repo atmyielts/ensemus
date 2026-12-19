@@ -35,6 +35,15 @@ Ism bitta a’zoning tóliq ismiga aynan mos kelişi kerak. Faqat bitta odamda �
 
 Webhook qoidasi óz manzilini bir marta, uni saqlaganingizda kórsatadi. Uni sir saqlang. Unga tanasi JSON bólgan POST sórovini yuboring. `title` va `from` maydonlari yangi işning nomini tóldiradi.
 
+## Qoidani ózgartiriş
+
+Saqlangan qoida óz holiça qoladi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying.
+
+1. Qoidalar sahifasida qoida yonidagi **Copy and change** (nusxalab ózgartiriş) tugmasini bosing. Şakl avvalgisidan tóldirilgan bóladi.
+2. Kerakli joylarini ózgartiring va **Save and end the old one** (saqlaş va avvalgisini tugatiş) tugmasini bosing.
+
+Bitta qadamda yangi qoida boşlanadi va avvalgisi olib taşlanadi. Şundan keyin u sizning nomingizdan harakat qiladi va avvalgisi tóxtatib turilgan bólsa ham yoqilgan bóladi. Qoidani veb-manzil işga tuşirar ekan, manzil ózgarmaydi. U avvalgisi nima qilganining róyxatini saqlab qoladi, şuning uçun óşa muddat yoki voqea bóyiça iş ustida yana harakat qilmaydi. Uni nima işga tuşirişini ózgartirsangiz, u boşidan boşlaydi.
+
 ## Qoidani tóxtatib turiş yoki olib taşlaş
 
 Qoidalar sahifasida **Pause** (tóxtatib turiş) yoki **Remove** (olib taşlaş) tugmasini bosing. Egasi kompaniyadan ketgan qoida tóxtatib qóyiladi va bu haqda yozib qóyiladi.

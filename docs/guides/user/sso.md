@@ -72,7 +72,7 @@ Through provisioning (SCIM), your sign-in service can list the people linked to 
 1. With the connection **Active**, press **Create provisioning token**. Copy the token now, because it is shown only once.
 2. Paste it, and the **Provisioning base address**, into your sign-in service.
 
-Someone who is switched off loses access on their next click, as if an admin had disabled them. The invitations they made stop working. Your service can do this to an owner too, but not to the only active one. It can switch back on only someone it switched off, not someone an owner or admin disabled in Ensemus.
+Someone who is switched off loses access on their next click, as if an admin had disabled them. The invitations they made stop working. Your service can do this to an owner too, but not to the only active one. It can switch back on only someone it switched off, not someone an owner or admin disabled in Ensemus. Someone switched back on signs in again, and what could act for them stays off: their API keys are revoked, their assistants’ unfinished runs stop, and their rules, shared inboxes and repeating work are paused.
 
 To stop provisioning, press **Revoke token** or turn the connection off.
 

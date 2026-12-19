@@ -42,7 +42,7 @@ Each of these opens a path that is closed until you ask for it. Each gateway for
 
 | Path | Off until | Who connects | To where |
 |---|---|---|---|
-| One sign-in provider for the deployment, over OIDC | You set `ENSEMUS_OIDC_DISCOVERY_URL`, with `ENSEMUS_OIDC_CLIENT_ID` and `ENSEMUS_OIDC_CLIENT_SECRET`, in a Compose file of your own | `web` | The identity provider you named. See [Identity providers](identity-providers.md) |
+| One sign-in provider for the deployment, over OIDC | You set `ENSEMUS_OIDC_DISCOVERY_URL` and `ENSEMUS_OIDC_CLIENT_ID`, and add `compose.sign-in.yaml` for the client secret | `web` | The identity provider you named. See [Identity providers](identity-providers.md) |
 | Sending email | You start the `connectors` profile and set `ENSEMUS_EGRESS_TARGET` and `ENSEMUS_CONNECTORS_ENABLED=true` | `egress-gateway`, for `connector-worker` | One relay, as one `host:port` |
 | Account email, such as invitations and password resets | You start the `mail` profile and set `ENSEMUS_MAIL_RELAY_TARGET` and `ENSEMUS_MAIL_ENABLED=true` | `mail-gateway`, for `mail-worker` | One relay |
 | Google Workspace | You start the `suite-google` profile with `connectors`, and set the `ENSEMUS_EGRESS_GOOGLE_*_TARGET` settings | Five gateways, for `connector-worker` | One Google host each |

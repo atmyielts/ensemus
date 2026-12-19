@@ -55,7 +55,7 @@ Har bir taklifda uning manzili, kiriş huquqi va bitta holati kórsatiladi. Endi
 ## Nima qilmaydi
 
 - Taklif heç kimni ega qila olmaydi. Keyinçalik ega uning kiriş huquqini **Odamlar va jamoalar** sahifasida ózgartira oladi.
-- U óçirib qóyilgan a’zoni qaytara olmaydi. Óçirib qóyilgan a’zo şundayligiça qoladi va yangi taklif buni ózgartirmaydi.
+- U óçirib qóyilgan a’zoni qaytara olmaydi. Buni ega yoki administrator [Odamlar va jamoalar](people-and-teams.md) sahifasida qiladi.
 - U faqat ózi yaratilgan taşkilotga kiriş huquqini beradi. Boşqa heç qaysi taşkilotda heç narsa bermaydi.
 - Havolani qayta kórsatib bólmaydi, çunki uning faqat óqib bólmaydigan kórinişga keltirilgan nusxasi saqlanadi.
 

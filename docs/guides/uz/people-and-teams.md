@@ -16,7 +16,7 @@ title: Odamlar va jamoalar
 | Elektron poçta manzillarini kóriş | Faqat ózinikini | Ha | Ha |
 | Işlar, mijozlar va loyihalar yaratiş | Ha | Ha | Ha |
 | Odamlarni taklif qiliş | Yóq | Ha | Ha |
-| Kiriş huquqini ózgartiriş va odamlarni óçirib qóyiş | Yóq | Egalardan taşqari | Ha |
+| Kiriş huquqini ózgartiriş, odamlarni óçirib qóyiş va qaytariş | Yóq | Egalardan taşqari | Ha |
 | Kimnidir ega qiliş | Yóq | Yóq | Ha |
 | Jamoalarni boşqariş | Yóq | Ha | Ha |
 | Kim kimga hisobot berişini tanlaş | Yóq | Egalar uçun emas | Ha |
@@ -48,7 +48,17 @@ Kimnidir **Member** roliga ótkaziş u yaratgan takliflarni bekor qiladi. U endi
 2. Katakçani belgilang. Unda aytilişiça, bu kişi keyingi bosişidayoq kiriş huquqini yóqotadi, u yaratgan takliflar işlamay qoladi va undan sóralgan oçiq kórib çiqişlar yopiladi.
 3. Yana **Disable** tugmasini bosing.
 
-Bu uning keyingi bosişida kuçga kiradi. Uni qaytaradigan tugma yóq va yangi taklif ham buni qilmaydi.
+Bu uning keyingi bosişida kuçga kiradi. Yangi taklif uni qaytarmaydi. Buni faqat quyidagi qadamlar qiladi.
+
+### Biror kişini qaytariş
+
+1. Ismi yonidagi **Bring back** (qaytariş) tugmasini bosing. U faqat óçirib qóyilgan kişi yonida paydo bóladi, administrator esa uni ega yonida kórmaydi.
+2. Katakçani belgilang. Unda nimalar qaytişi va nimalar óçiq qolişi aytilgan.
+3. Yana **Bring back** tugmasini bosing.
+
+Uning kiriş huquqi, jamoalari va işlari avvalgidek bóladi. Avval u hamma joyda, boşqa taşkilotlarida ham, tizimdan çiqariladi va qaytadan kiradi.
+
+Uning nomidan harakat qila oladigan narsalar óçiq qoladi. API kalitlari butunlay bekor qilinadi. [Qoidalari](rules.md), [umumiy poçta qutilari](shared-inboxes.md) va [takrorlanuvçi işlari](repeating-work.md) kimdir ularni yoqmaguniça tóxtab turadi. U yaratgan takliflar va yopilgan kórib çiqişlar qaytmaydi. Agar uning çeklangan takrorlanuvçi işini kóra olmasangiz, u tóxtatilmaydi, şuning uçun uni tekşirişni óşa kişining ózidan sórang.
 
 ## Egasi óçirib qóyilgan işlar
 
@@ -88,6 +98,8 @@ Qanday jamoalar borligini, ular bir-birining içida qanday joylaşganini va har 
 | A team cannot sit inside itself or inside one of its own teams. Choose a different parent. (Jamoa ózining yoki óz içidagi jamoalardan birining içida tura olmaydi. Boşqa yuqori jamoani tanlang.) | Bu jamoalarning yopiq halqasini hosil qilardi | Boşqa yuqori jamoani tanlang |
 | Someone cannot report to themselves, or to anyone who reports to them. (Kişi óziga yoki óziga hisobot beradigan odamga hisobot bera olmaydi.) | Bu yopiq halqa hosil qilardi | Boşqa rahbarni tanlang |
 | This team comes from your directory, so it changes only there. (Bu jamoa katalogingizdan keladi, şuning uçun u faqat óşa yerda ózgaradi.) | U Google yoki Microsoft guruhining aksi | Guruhni provayder tomonida ózgartiring |
+| Your company directory turned this person’s access off, so nothing was changed here. Turn them on again in the directory. (Kompaniyangiz katalogi bu kişining kiriş huquqini óçirgan, şuning uçun bu yerda heç narsa ózgarmadi. Uni katalogda qayta yoqing.) | Uni katalog bilan sinxronlaş olib taşlagan va buni faqat şu sinxronlaş qaytara oladi | Uni katalogda yoqing |
+| Your plan has no room for another active person, so nobody was brought back. Disable someone else first, or ask an owner about a larger plan. (Tarifingizda yana bir faol kişi uçun joy yóq, şuning uçun heç kim qaytarilmadi. Avval boşqa kimnidir óçirib qóying yoki egadan kattaroq tarif haqida sórang.) | Tarif faol kişilarni sanaydi va u tólgan | Joy boşating yoki egadan tarif haqida sórang |
 | Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Katakça belgilanmagan, nom bóş yoki juda uzun, yoxud kişi óçirib qóyilgan yoki bu taşkilotda emas | Şaklni tekşirib, qayta urinib kóring |
 | We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.) | Bu kişi yoki jamoa endi bu yerda mavjud emas yoki bu taşkilotda emas | Sahifani qayta yuklang |
 

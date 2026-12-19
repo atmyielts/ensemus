@@ -16,6 +16,10 @@ API işlar, tasdiqlaşlar, mijozlar, loyihalar, odamlar va jamoalarni sahifalard
 | Uning nomini, maqsadini yoki muddatini ózgartiriş | `PATCH /organizations/{organization_id}/work-units/{work_unit_id}` |
 | Uni jonli kuzatiş | `GET /organizations/{organization_id}/work-units/{work_unit_id}/events` |
 | U boǵliq bólgan işni qóşiş | `POST /organizations/{organization_id}/work-units/{work_unit_id}/dependencies` |
+| Takrorlanuvçi işlar róyxati | `GET /organizations/{organization_id}/work-schedules` |
+| Takrorlanuvçi iş saqlaş | `POST /organizations/{organization_id}/work-schedules` |
+| Bittasini va nima qilganini óqiş | `GET /organizations/{organization_id}/work-schedules/{schedule_id}` |
+| Bittasini tóxtatib turiş, davom ettiriş yoki tugatiş | `POST /organizations/{organization_id}/work-schedules/{schedule_id}/pause`, `.../resume` yoki `.../end` |
 | Sizni kutayotgan tasdiqlaşlar róyxati | `GET /organizations/{organization_id}/approvals` |
 | Bitta tasdiqni óqiş | `GET /organizations/{organization_id}/approvals/{approval_id}` |
 | Tasdiq bóyiça qaror qiliş | `POST /organizations/{organization_id}/approvals/{approval_id}/decisions` |
@@ -29,7 +33,7 @@ API işlar, tasdiqlaşlar, mijozlar, loyihalar, odamlar va jamoalarni sahifalard
 
 ## Tizimga qanday kirasiz
 
-**API kalitlari va tokenlar hali mavjud emas.** API Ensemus’ga kirganingizda oçiladigan seansni qabul qiladi. https orqali işlaydigan órnatmada bu `__Secure-better-auth.session_token` nomli cookie’dir.
+**API kaliti faqat iş haqidagi bir neçta sórov uçun işlaydi.** Ularning óz manzillari bor: [API kalitlari va webhooklar](api-keys-and-webhooks.md) sahifasiga qarang. Bu sahifadagi hamma narsa Ensemus’ga kirganingizda oçiladigan seansni qabul qiladi. https orqali işlaydigan órnatmada bu `__Secure-better-auth.session_token` nomli cookie’dir.
 
 Seans bitta odamga tegişli, şuning uçun sórov şu odam qila oladigan işlarni qila oladi. Odam tizimdan çiqsa yoki seans muddati tugasa, seans işlamay qoladi. Odamning hisobi óçirib qóyilganda esa API u kóra olmaydigan har qanday narsadagi kabi javob beradi.
 
@@ -89,6 +93,10 @@ curl -X PATCH "https://localhost:8443/api/v1/organizations/$ORG/work-units/$WORK
 
 `{ "prerequisite_id": "..." }` yuboring. Javob tanasiz 201 bóladi va xuddi şu boǵliqlikni yana qóşiş xato hisoblanmaydi. [Işlar órtasidagi boǵliqliklar](dependencies.md) sahifasiga qarang.
 
+## Takrorlanuvçi iş saqlaş
+
+Saqlaş uçun iş yaratişdagi kabi `Idempotency-Key` kerak. `rule` qaçonligini bildiradi: masalan, `"frequency": "weekly"`, `"weekdays": [1]`, `"at": "09:00"` va `time_zone`. U yaratadigan iş sizniki bóladi. Bittasini tóxtatib turiş, davom ettiriş yoki tugatiş uçun oxirgi óqigan versiyangizni `If-Match` da, tanasiz yuboring. Uning mazmunini bu yerda ózgartirib bólmaydi, şuning uçun uni tugatib, yangisini saqlang yoki uning sahifasidagi **Copy and change** (nusxalab ózgartiriş) tugmasidan foydalaning. [Takrorlanuvçi işlar](repeating-work.md) sahifasiga qarang.
+
 ## Tasdiq bóyiça qaror qiliş
 
 Avval tasdiqni óqing va `action` ga qarang: siz aynan şu haqda qaror qilasiz. Uning `action_hash` qiymatini qaroringiz bilan birga qaytarib yuboring.
@@ -142,7 +150,7 @@ Har bir rad javobi bir xil kórinişga ega. Xabarlar ózgarmas matn bólib, siz 
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | `application/json` yuboring |
 | 428 | `PRECONDITION_REQUIRED` | `If-Match` yóq |
 | 500 | `INTERNAL_ERROR` | Bizning tomonimizda xato yuz berdi. Takrorlaş xavfsiz deb hisoblamang |
-| 503 | `RESTORE_PENDING`, `TENANT_BUSY` | Taşkilot ma’lumotlari tiklanmoqda yoki taşkilot boşqa ózgariş bilan band. Heç narsa bajarilmadi. `retryable` qiymati faqat şu kodlarda `true` bóladi |
+| 503 | `RESTORE_PENDING`, `TENANT_BUSY` | Taşkilot ma’lumotlari tiklanmoqda yoki taşkilot boşqa ózgariş bilan band. Heç narsa bajarilmadi. `retryable` qiymati faqat şu kodlarda `true` bóladi. `Retry-After` dagi soniyalarça kuting va óşa sórovni qayta yuboring |
 
 ## Boşqa taşkilot nimani kóradi
 

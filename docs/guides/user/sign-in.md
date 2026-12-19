@@ -20,6 +20,8 @@ You sign in on the page headed **Sign in to Ensemus**, with an email and a passw
 1. Enter your **Email** and **Password**.
 2. Select **Sign in**.
 
+If the page also has a button that starts with **Continue with**, whoever runs your deployment has connected a sign-in service for everyone. Select it to sign in there, with no Ensemus password.
+
 Where you land depends on your account:
 
 | Your account has | You see |
@@ -57,6 +59,7 @@ Select **Sign out** to end your session in this browser. You go back to the sign
 |---|---|---|
 | That email and password did not match. | The email or the password is wrong, or no account uses that address. It does not say which. | Check both, and try again. If you have lost the password, see **What it cannot do** above. |
 | Too many attempts from here. Wait a minute, then try again. | Too many tries came from your network address in a short time. Your password may be right. | Wait a minute, then try once, carefully. |
+| Sign-in with your service did not finish. Try again, or ask your administrator for help. | You went back, or the service behind **Continue with** refused you or did not answer. | Try once more. If it happens again, ask whoever runs your deployment. |
 | That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. | The code has been used, has run out, or was mistyped. | Check it for typing mistakes, then ask for a new one. |
 | We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters. | The details were refused. The code was not used up. | Fix the details and send the form again. If that address already has an account, sign in instead. |
 | We could not create that account. Check your details, and use a password of at least 12 characters. | The details were refused, or that address already has an account. | Fix the details, or sign in instead. |

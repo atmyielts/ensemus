@@ -27,7 +27,7 @@ Four ways in need no sign-in: a client portal link, an API key, a rule's web add
 
 - **Callbacks from connected providers and directory sync (SCIM) do not check standing.** A payment result is lost for good if it is refused, and directory sync is what takes access from someone who left. Both check their own secret.
 - **Mail sent to a suspended company's inbox is refused, not kept.** Keeping it would mean taking in new data for a company that is closed.
-- **The platform worker does not check one company's restore lock.** It never has, for any of its jobs. After D6 nothing that a link or an address starts is still on, but a rule on a timer, or one that watches work, runs for a company whose deletions are not yet reapplied.
+- **The platform worker does not check one company's restore lock.** It never has, for any of its jobs. After D6 nothing that a link or an address starts is still on, but a rule on a timer, or one that watches work, runs for a company whose deletions are not yet reapplied. Closed by ADR-073 D1.
 - **A public address that belongs to the deployment's own network looks public.** The operator's firewall has to cover that.
 
 ## Not proven

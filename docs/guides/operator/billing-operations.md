@@ -5,8 +5,8 @@ area: op-run
 tickets: [COMM-01, BILL-01, BILL-02, BILL-03, BILL-04, BILL-05]
 modes: [cloud, byom]
 status: written_untested
-sources: [workers/workflow/src/ops.ts, workers/workflow/src/ops-catalog.ts, workers/workflow/src/agent-composition.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/checkout-composition.ts, workers/workflow/src/payment-composition.ts, workers/workflow/src/dispatcher.ts, packages/application/src/saas/operator-catalog.ts, packages/application/src/saas/catalog.ts, packages/application/src/saas/subscriptions.ts, packages/application/src/saas/credits.ts, packages/application/src/saas/stuck.ts, packages/application/src/saas/invoices.ts, packages/application/src/saas/collections.ts, packages/application/src/saas/payments.ts, packages/application/src/saas/checkout.ts, packages/application/src/saas/checkout-callbacks.ts, packages/application/src/saas/entitlements.ts, packages/application/src/saas/entitlement-metadata.ts, packages/application/src/connections.ts, packages/application/src/webhooks.ts, packages/application/src/ai/usage.ts, packages/commercial/src/index.ts, packages/contracts/src/saas.ts, packages/saas/src/entitlements.ts, packages/saas/src/checkout.ts, packages/domain/src/ai.ts, packages/domain/src/connector.ts, packages/domain/src/webhook.ts, packages/workflows/src/billing-cycle-step.ts, packages/workflows/src/billing-cycle-workflow.ts, packages/workflows/src/billing-activities.ts, packages/workflows/src/credit-activities.ts, packages/workflows/src/tax-activities.ts, packages/workflows/src/saas-schemas.ts, packages/config/src/index.ts, packages/config/src/checkout.ts, packages/database/migrations/0500_saas_tables.sql, packages/database/migrations/0501_saas_security.sql, infrastructure/compose/postgres/provision.sql, infrastructure/compose/compose.yaml, infrastructure/scripts/air-gap-gate.mjs, tests/integration/saas-catalog.test.ts, tests/integration/saas-checkout.test.ts]
-tests: []
+sources: [workers/workflow/src/ops.ts, workers/workflow/src/ops-catalog.ts, workers/workflow/src/ops-invoice.ts, workers/workflow/src/agent-composition.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/checkout-composition.ts, workers/workflow/src/payment-composition.ts, workers/workflow/src/dispatcher.ts, packages/application/src/saas/operator-catalog.ts, packages/application/src/saas/operator-invoices.ts, packages/application/src/saas/catalog.ts, packages/application/src/saas/subscriptions.ts, packages/application/src/saas/credits.ts, packages/application/src/saas/stuck.ts, packages/application/src/saas/invoices.ts, packages/application/src/saas/collections.ts, packages/application/src/saas/payments.ts, packages/application/src/saas/checkout.ts, packages/application/src/saas/checkout-callbacks.ts, packages/application/src/saas/entitlements.ts, packages/application/src/saas/entitlement-metadata.ts, packages/application/src/connections.ts, packages/application/src/webhooks.ts, packages/application/src/ai/usage.ts, packages/commercial/src/index.ts, packages/contracts/src/saas.ts, packages/saas/src/entitlements.ts, packages/saas/src/checkout.ts, packages/domain/src/ai.ts, packages/domain/src/connector.ts, packages/domain/src/webhook.ts, packages/workflows/src/billing-cycle-step.ts, packages/workflows/src/billing-cycle-workflow.ts, packages/workflows/src/billing-activities.ts, packages/workflows/src/credit-activities.ts, packages/workflows/src/tax-activities.ts, packages/workflows/src/saas-schemas.ts, packages/config/src/index.ts, packages/config/src/checkout.ts, packages/database/migrations/0500_saas_tables.sql, packages/database/migrations/0501_saas_security.sql, packages/database/migrations/0934_outside_payments.sql, infrastructure/compose/postgres/provision.sql, infrastructure/compose/compose.yaml, infrastructure/scripts/air-gap-gate.mjs, tests/integration/saas-catalog.test.ts, tests/integration/saas-checkout.test.ts, tests/integration/saas-operator-invoices.test.ts]
+tests: [workers/workflow/src/ops-invoice.test.ts, packages/application/src/saas/operator-invoices.test.ts]
 ---
 
 # Billing operations
@@ -331,6 +331,72 @@ These settings belong to the same unfinished part, so leave them unset too:
 
 Until this is finished, customers see that an invoice cannot be paid online, and they ask you how to pay.
 
+## Settle an invoice by hand
+
+Use this when a customer pays you another way, such as by bank transfer, or when an invoice should not be paid at all. **These commands move no money.** They record what you say happened, so look at the bank account first.
+
+Both need the operator role from [step 1](#step-1-let-the-operator-role-log-in) and the web tier's own login, `db_app_url`. The worker's login is refused.
+
+```sh
+invoice() {
+  compose run --rm --no-deps -T \
+    -v "$PWD/.local/operator/db_operator_url:/operator/db_operator_url:ro" \
+    -v "$PWD/.local/secrets/db_app_url:/operator/db_app_url:ro" \
+    -v "$PWD/.local/operator/$2:/operator/input.json:ro" \
+    -e DATABASE_URL_OPERATOR_FILE=/operator/db_operator_url \
+    -e DATABASE_URL_APP_FILE=/operator/db_app_url \
+    worker node dist/ops.js invoice "$1" --file /operator/input.json
+}
+```
+
+Find the invoice by the number the customer gives you. Numbers start again for each organization, so check the organization too:
+
+```sh
+compose exec postgres psql -U postgres -d ensemus -c \
+  "select organization_id, id, status, total_micros, currency, due_at from billing.invoices where invoice_number = 1"
+```
+
+### A payment you received
+
+```json
+{
+  "operatorRef": "change-1042",
+  "organizationId": "00000000-0000-4000-8000-000000000001",
+  "invoiceId": "00000000-0000-4000-8000-000000000002",
+  "reference": "REPLACE_WITH_THE_BANK_REFERENCE",
+  "amountMicros": "REPLACE_WITH_MICROS",
+  "currency": "USD",
+  "receivedOn": "2026-01-15"
+}
+```
+
+Run `invoice record-payment payment.json`. Every field is needed.
+
+- `reference` is what the bank calls this one transfer. It can settle one invoice, for all your customers together, whatever spaces or capitals you type. A word such as `cash` would work only once.
+- `amountMicros` and `currency` have to be exactly what the invoice asks for. There are no part payments. If a customer paid less, more or in another currency, settle that with them first.
+- `receivedOn` is the day the money came.
+
+**Success looks like this:** a line holding `invoice.payment_recorded` with `RECORDED`, and exit status 0. The invoice is paid, its owners are told, and a top-up gives its credits. Its collection ends, and a restriction that came from late invoices is lifted once no plan invoice is late. Run the same file again and you get `UNCHANGED`. Nothing is recorded twice.
+
+**A recorded payment cannot be taken back.** No command undoes one, so check the file before you run it.
+
+### An invoice nobody should pay
+
+```json
+{
+  "operatorRef": "change-1042",
+  "organizationId": "00000000-0000-4000-8000-000000000001",
+  "invoiceId": "00000000-0000-4000-8000-000000000002",
+  "reasonCode": "ISSUED_IN_ERROR"
+}
+```
+
+Run `invoice void void.json`. `reasonCode` is your own code in capital letters, digits and `_`. It is kept in the customer's audit log, so do not put a name in it.
+
+**Success looks like this:** `invoice.voided` with `VOIDED`, and exit status 0. The invoice stays in the customer's list as void. Its collection case is written off, and a restriction is lifted in the same way as for a payment. No new invoice is made for that period, and a paid invoice cannot be voided.
+
+Each command is kept in `billing.operator_actions` with your `operatorRef`, and in the customer's own audit log as `payment.recorded_outside` or `invoice.voided`.
+
 ## When a command refuses
 
 | What you see | Exit | What it means |
@@ -346,14 +412,24 @@ Until this is finished, customers see that an invoice cannot be paid online, and
 | `catalog.refused` with `INVALID_INPUT` | 2 | The plan code exists with another name or mode, no rate card has that `rateCardId`, or a value is out of range |
 | `catalog.refused` with `VERSION_CONFLICT` | 2 | The row exists already |
 | `catalog.failed` | 1 | Something else, such as no database. Check before you run it again |
+| `invoice.refused` with `INVALID_COMMAND_OR_CONFIGURATION` | 2 | The command, the file or an amount is not valid, or a database address is missing. Nothing was opened |
+| `invoice.refused` with `28P01`, `28000` or `42501` | 2 | As for `catalog`, and `DATABASE_URL_APP` has to be the web tier's login |
+| `invoice.refused` with `NOT_FOUND` | 2 | That organization has no such invoice |
+| `invoice.refused` with `PAYMENT_DOES_NOT_MATCH` | 2 | The amount or the currency is not what the invoice asks for |
+| `invoice.refused` with `PAYMENT_REFERENCE_USED` | 2 | This reference has settled an invoice already |
+| `invoice.refused` with `PAYMENT_UNDER_WAY` | 2 | A payment for this invoice has started and has no result yet, such as an open payment page. Wait until it ends |
+| `invoice.refused` with `INVOICE_NOT_PAYABLE` | 2 | It is still a draft, or it is paid or void already |
+| `invoice.refused` with `INVALID_INPUT` | 2 | The day is in the future, or a value is out of range |
+| `invoice.failed` with `EN803` | 1 | The database had no fresh statement from the operator role. Use the web tier's login, and run it again |
+| `invoice.failed` with another code | 1 | Something else, such as no database. You can run the same file again |
 
 ## What is not there
 
-- No command or page records a payment made another way, such as a bank transfer, or marks an invoice as paid.
-- No command or page withdraws an invoice, writes one off or refunds a payment.
+- No command takes a part of an invoice as paid, or undoes a payment you recorded.
+- No command or page refunds a payment. Give the money back outside the product.
 - No command withdraws a plan. You can only replace it with a new version.
 - No command moves an existing subscription to new collection rules.
 - No card is saved, and no invoice is charged by itself.
 - The product does not give tax advice, and no tax rate is built in.
 
-**So if a customer pays you directly, the invoice stays open and the collection rules still run.** If they restrict that customer, use `tenant resume`. A later step can restrict them again, so keep the steps few until payments can be recorded.
+**Until you record a payment, the invoice stays open and the collection rules still run.** So record it on the day you see it.

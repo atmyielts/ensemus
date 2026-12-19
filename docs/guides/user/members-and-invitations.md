@@ -62,7 +62,7 @@ Each invitation shows its address, its access and one state. Those no longer ope
 ## What it will not do
 
 - An invitation cannot make someone an owner. An owner can change their access afterwards on **People and teams**.
-- It cannot bring a disabled member back. A disabled member stays disabled, and a new invitation does not change that.
+- It cannot bring a disabled member back. An owner or admin does that on [People and teams](people-and-teams.md).
 - It gives only the organization it was made in. It gives nothing in any other organization.
 - A link cannot be shown again, because only a scrambled copy of it is kept.
 

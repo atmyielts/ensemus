@@ -28,6 +28,8 @@ Tizimga kirgan bólsangiz va heç qaysi taşkilotga a’zo bólmasangiz, **Set u
 
 Siz taşkilotning egasiga aylanasiz va uning [Boş sahifasi](home.md) oçiladi. Tugmani ikki marta bossangiz ham, bitta taşkilot yaratiladi.
 
+Keyinçalik ega nomni ózgartirişi mumkin. **Boşqaruv** sahifasini oçing, **Company name** (kompaniya nomi) bólimini toping, **Rename** (nomini ózgartiriş) bólimini oçing va **Save name** (nomni saqlaş) tugmasini bosing. Yangi nomni hamma darhol kóradi va ózgariş audit jurnaliga yoziladi. Siz allaqaçon birga işlayotgan hamkor kompaniya eski nomni kórişda davom etişi mumkin.
+
 ## Ma’lumotlaringiz uçun kim javobgar (Who is responsible for your data)
 
 Sahifa órnatmangizga tegişli bayonotni quyidagi sózlar bilan kórsatadi.
