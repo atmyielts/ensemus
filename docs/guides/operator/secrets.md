@@ -5,7 +5,7 @@ area: op-install
 tickets: [FOUND-05]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/temporal/temporal-start.sh, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/secrets/src/broker.ts, packages/workflows/src/codec.ts, packages/auth/src/index.ts, apps/web/start.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/main.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/specifications/implementation-backlog.csv, apps/web/src/server/api.ts]
+sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/temporal/temporal-start.sh, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/secrets/src/broker.ts, packages/workflows/src/codec.ts, packages/auth/src/index.ts, apps/web/start.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/main.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/specifications/implementation-backlog.csv, apps/web/src/server/api.ts, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/postgres/upgrade-roles.sql, infrastructure/compose/postgres/upgrade-roles-workers.sql, infrastructure/compose/postgres/upgrade-roles-mail.sql, infrastructure/compose/postgres/upgrade-roles-m8.sql, infrastructure/compose/postgres/provision-federation.sh, infrastructure/compose/postgres/provision-marketplace.sql, infrastructure/compose/compose.backup.yaml, infrastructure/compose/compose.sandbox.yaml, infrastructure/compose/compose.residency.yaml, infrastructure/compose/sandbox.md, infrastructure/compose/sovereign/compose.sovereign.yaml, infrastructure/scripts/evaluation-key.mjs, workers/workflow/src/agent-main.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alerts/config.ts, workers/workflow/src/connector-composition.ts, workers/workflow/src/checkout-composition.ts, packages/auth/src/mfa.ts, packages/auth/src/restore.ts, workers/workflow/src/identity-operator.ts, packages/database/migrations/0905_api_keys_and_webhooks.sql, packages/application/src/client-portal.ts, packages/database/migrations/0919_public_doors.sql]
 tests: []
 ---
 
@@ -23,7 +23,7 @@ The files on this page are the install's own keys and passwords, and you have to
 
 ## Where they live
 
-Every file sits in `.local/secrets`, in the repository's top folder. `compose.yaml` names these paths directly, and mounts each file at `/run/secrets` in only the containers listed for it. The `.local` folder is ignored by git, and `.dockerignore` keeps it out of the image builds.
+Every file sits in `.local/secrets`, in the repository's top folder. `compose.yaml` names these paths directly, except for three that a setting can move, and mounts each file at `/run/secrets` in only the containers listed for it. The `.local` folder is ignored by git, and `.dockerignore` keeps it out of the image builds.
 
 **File permissions.** Compose mounts each file with its permissions from the host, and the containers do not run as root, so each file has to be readable by everyone (`644`), as the generator makes them. Protect the folder instead, so that only the account running Compose can open it:
 
@@ -39,31 +39,52 @@ Anyone who can run Docker on this host can read every one of these files, from t
 
 | File | Given to | What it is | Form |
 |---|---|---|---|
-| `db_superuser_password` | `postgres` | The `postgres` superuser. Used only to create the database, on an empty data folder | Hex |
-| `db_migrator_password`, `db_migrator_url` | `postgres`, `migrate` | Schema owner | Hex, and a URL |
+| `db_superuser_password` | `postgres`, `provision-roles`, `provision-federation`, `pg-backup`, `pg-drill` | The `postgres` superuser. It creates the database on an empty data folder. The other four log in with it each time they run | Hex |
+| `db_migrator_password`, `db_migrator_url` | `postgres`, `migrate`, `isolation-report`, `residency-profile` | Schema owner | Hex, and a URL |
 | `db_app_password`, `db_app_url` | `postgres`, `web` | Tenant data through row-level security | Hex, and a URL |
-| `db_agent_password`, `db_agent_url` | `postgres`, `provision-roles`, `agent-worker` | Agent worker's database login | Hex, and a URL |
-| `db_worker_password`, `db_worker_url` | `postgres`, `provision-roles`, `worker`, `federation-worker` | Workflow worker's database login | Hex, and a URL |
+| `db_agent_password`, `db_agent_url` | `postgres`, `provision-roles`, `agent-worker`, `restore-reconcile` | Agent worker's database login | Hex, and a URL |
+| `db_worker_password`, `db_worker_url` | `postgres`, `provision-roles`, `worker`, `federation-worker`, `sandbox-worker`, `restore-reconcile` | Workflow worker's database login | Hex, and a URL |
 | `db_connector_password`, `db_connector_url` | `postgres`, `provision-roles`, `connector-worker` | Connector worker's database login | Hex, and a URL |
 | `db_knowledge_password`, `db_knowledge_url` | `postgres`, `provision-roles`, `knowledge-worker` | Knowledge worker's database login | Hex, and a URL |
-| `db_mailer_password`, `db_mailer_url` | `provision-roles`, `mail-worker` | Mail worker's database login | Hex, and a URL |
+| `db_mailer_password`, `db_mailer_url` | `provision-roles`, `mail-worker`, `alert-worker` | The database login of the mail and alert workers | Hex, and a URL |
 | `db_federation_password`, `db_federation_url` | `provision-federation`, `federation-worker` | Federation worker's separate database login | Hex, and a URL |
 | `mail_relay_password` | `mail-worker` | Relay password supplied by its operator | Provider-supplied text |
-| `db_auth_password`, `db_auth_url` | `postgres`, `web` | Sign-in tables | Hex, and a URL |
-| `db_dispatcher_password`, `db_dispatcher_url` | `postgres`, `dispatcher` | Outbox | Hex, and a URL |
+| `telegram_bot_token` | `alert-worker` | Your Telegram bot's token | Provider-supplied text, or `off` |
+| `web_push_private_key` | `alert-worker` | Signs browser alerts. Its public half is the setting `ENSEMUS_WEB_PUSH_PUBLIC_KEY` | A VAPID private key, or `off` |
+| `sandbox_runner_token` | `sandbox-worker`, and your runner | Lets the worker hand jobs to the runner | At least 32 random bytes, as text |
+| `sandbox_objects_access_key`, `sandbox_objects_secret_key` | `sandbox-worker` | A store identity for reading skill files only, which you create | Text |
+| `license_trust_root` | `web`, `worker`, in the Sovereign bundle | Public keys that signed licenses are checked against. Not a secret | JSON |
+| `db_auth_password`, `db_auth_url` | `postgres`, `web`, `auth-restore` | Sign-in tables | Hex, and a URL |
+| `db_dispatcher_password`, `db_dispatcher_url` | `postgres`, `dispatcher`, `restore-reconcile`, `isolation-report` | Outbox | Hex, and a URL |
 | `db_secrets_password`, `db_secrets_url` | `postgres`, `worker`, `agent-worker`, `connector-worker` | The `secrets` schema | Hex, and a URL |
 | `db_temporal_password` | `postgres`, `temporal`, `temporal-schema` | Temporal's database | Hex |
-| `objects_access_key`, `objects_secret_key` | `migrate`, `web`, workflow and processing workers | The store's main identity, which is an administrator of the whole store | Hex |
+| `objects_access_key`, `objects_secret_key` | `migrate`, `web`, `worker`, `agent-worker`, `knowledge-worker`, `federation-worker`, `restore-reconcile`, `isolation-report` | The store's main identity, which is an administrator of the whole store | Hex |
 | `objects_ledger_access_key`, `objects_ledger_secret_key` | `dispatcher` | Reaches only the `tombstone-ledger/` prefix. See [After a restore](after-a-restore.md) | Hex |
 | `objects_backup_access_key`, `objects_backup_secret_key` | `pg-backup-offsite` | Can read, write and list only the backup bucket | Hex |
 | `objects_identity.json` | `objects` | Lists the object-store identities and what each may do | JSON |
-| `auth_secret` | `web` | Signs session cookies, and encrypts provider tokens from sign-in | 32 bytes, base64 |
+| `auth_secret` | `web`, `auth-restore` | Signs session cookies. Encrypts provider tokens from sign-in, and everyone's two-step sign-in keys and recovery codes | 32 bytes, base64 |
 | `next_server_actions_key` | `web` | Encrypts Server Action data for this deployment, in place of the key built into the image | 32 bytes, base64 |
 | `temporal_codec_key` | Temporal workers and `dispatcher` | Encrypts what Temporal stores | 32 bytes, base64. Anything else stops the process |
 | `sealing_public_key.pem` | `web` | Seals credentials people submit | RSA 3072, SPKI PEM |
 | `sealing_private_key.pem` | `worker`, `agent-worker`, `connector-worker`, `mail-worker` | Unseals credentials | RSA 3072, PKCS8 PEM |
 | `evaluation_signing_key.pem` | `agent-worker` | Signs the checks an assistant has to pass before it is published | Ed25519, PKCS8 PEM |
 | `evaluation_public_key` | `web` | Checks that signature. It cannot make one | One line, a key id and a public key |
+
+**Secrets that have no file until you add one.** `compose.yaml` names a path for these and mounts nothing, or does not mention them at all. Each needs an override file that mounts it:
+
+| Secret | Read by | When you need it |
+|---|---|---|
+| The Google and Microsoft OAuth client secrets | `connector-worker`, through `ENSEMUS_OAUTH_GOOGLE_CLIENT_SECRET_FILE` and `ENSEMUS_OAUTH_MICROSOFT_CLIENT_SECRET_FILE` | With that provider's client ID set |
+| The Paddle API key | `connector-worker`, through `ENSEMUS_PADDLE_API_KEY_FILE` | With `paddle` as a checkout provider |
+| The OIDC client ID and secret | `web` | With `ENSEMUS_OIDC_DISCOVERY_URL` set. See [identity providers](identity-providers.md) |
+| Database URLs for `ensemus_operator`, `ensemus_support`, `ensemus_eraser` and `ensemus_marketplace` | The operator commands | Only for those commands. The first three roles cannot log in until you let them, and the last does not exist until you create it. See [configuration](configuration.md) |
+
+**Secrets that live in the database.** People make these in the product, so they have no file:
+
+| What | How it is stored |
+|---|---|
+| API keys, client portal links, and the addresses for rules and shared inboxes | Only as a SHA-256 hash. Nobody can read one back, so a lost one has to be made again |
+| Signing secrets of webhooks to other systems | Sealed to the sealing key, like a connection's secret. `web` can make one and cannot read it back. `worker` opens it with the private key to sign each message. **Before migration 0919 they were plain text**, so treat any from then as exposed. The migration drops them and pauses those webhooks, and each one has to be removed and added again |
 
 ## Creating secrets for a new installation
 
@@ -73,7 +94,7 @@ From the repository root, run this with Node.js 24:
 node infrastructure/scripts/generate-install-secrets.mjs
 ```
 
-The command requires a new `.local/secrets` directory. It generates the database passwords and matching connection URLs, three runtime keys, the RSA sealing pair, and credentials for the main object store, tombstone ledger and optional backup bucket. It creates the directory with mode `700` and sets each file to `644` so the containers can read their own mounts. An existing directory is preserved. Keep its keys to retain access to existing encrypted data.
+The command requires a new `.local/secrets` directory. It generates the database passwords and matching connection URLs, three runtime keys, the RSA sealing pair, the key pair for assistant checks, and credentials for the main object store, tombstone ledger and optional backup bucket. It creates the directory with mode `700` and sets each file to `644` so the containers can read their own mounts. An existing directory is preserved. Keep its keys to retain access to existing encrypted data.
 
 An installation made before assistants were checked by the agent worker has no `evaluation_signing_key.pem`. Add that pair, and nothing else, before you upgrade:
 
@@ -82,6 +103,8 @@ node infrastructure/scripts/generate-install-secrets.mjs --add-evaluation-key
 ```
 
 If you enable the optional mail profile, set `ENSEMUS_MAIL_PASSWORD_FILE` in the Compose settings to the absolute path of the relay password file. The generator supplies the mailer database credentials. The relay password comes from your relay operator.
+
+For the optional `alerts` profile, the generator makes no files either. `telegram_bot_token` and `web_push_private_key` both have to exist, and the one you do not use holds the word `off`. `ENSEMUS_TELEGRAM_BOT_TOKEN_SECRET_FILE` and `ENSEMUS_WEB_PUSH_PRIVATE_KEY_SECRET_FILE` name other paths for them. The three sandbox files are yours to make as well, as `infrastructure/compose/sandbox.md` describes.
 
 Before starting the stack, check the mounts for the Compose files and profiles you intend to use. The same `compose` helper is defined in [Installing with Docker Compose](install-compose.md).
 
@@ -101,7 +124,7 @@ A database backup does not hold these. Losing some of them costs more than losin
 |---|---|
 | `sealing_private_key.pem` | Every sealed credential can never be opened again, and has to be entered again |
 | `temporal_codec_key` | Running and paused workflows can no longer be decoded |
-| `auth_secret` | Everyone is signed out. Provider tokens stored from sign-in cannot be read until the next sign-in |
+| `auth_secret` | Everyone is signed out. **Nobody who uses two-step sign-in can get back in** until you reset it for them, one by one. See below. Provider tokens stored from sign-in cannot be read until the next sign-in |
 | Any database password | Reset it. See below |
 | `objects_*` | Make new ones. See below |
 
@@ -117,14 +140,17 @@ Nothing in this section has been run. No test in this project changes any of the
 |---|---|---|
 | Database passwords and URLs | Yes, in two places | Services restart |
 | `objects_*` and the identity file | Yes | File access stops briefly |
-| `auth_secret` | Yes, there is one value at a time | Everyone is signed out |
+| `auth_secret` | Only with work for each person who uses two-step sign-in | Everyone is signed out, and those people are locked out until you reset their second step. See below |
 | `next_server_actions_key` | Yes, there is one value at a time | Pages already open have to be reloaded |
 | `temporal_codec_key` | **No safe way today** | See below |
 | Sealing key pair | **No way today** | See below |
+| `evaluation_signing_key.pem` and `evaluation_public_key` | Yes, together | Checks signed with the old key stop counting, so an assistant has to pass its checks again before it can be published |
+| `mail_relay_password`, `telegram_bot_token` | Yes, with the provider first | `mail-worker` or `alert-worker` restarts |
+| `web_push_private_key` | Yes, with its public half | People have to turn browser alerts on again |
 
 ### Database passwords
 
-The password files are only read on an empty data folder, so changing the file does not change the database. Change the role first, then both files. `\password` prompts for the value, which keeps it out of your shell history and the process list:
+For most roles the password file is only read on an empty data folder, so changing the file does not change the database. These are `ensemus_app`, `ensemus_auth`, `ensemus_dispatcher`, `ensemus_secrets`, `ensemus_migrator`, `temporal` and `postgres`. Change the role first, then both files. `\password` prompts for the value, which keeps it out of your shell history and the process list:
 
 ```sh
 compose exec postgres psql -U postgres -d postgres
@@ -141,23 +167,32 @@ Then put the same value in `.local/secrets/db_app_password`, change the password
 compose up -d --no-deps --force-recreate --wait web
 ```
 
+**The worker logins are different.** `provision-roles` sets the passwords of `ensemus_agent`, `ensemus_worker`, `ensemus_connector`, `ensemus_knowledge` and `ensemus_mailer` from their files on every `compose up`. So change the two files and not the role. A password you set with `\password` alone is put back at the next `up`. For example, for `ensemus_worker`:
+
+```sh
+compose run --rm --no-deps provision-roles
+compose up -d --no-deps --force-recreate --wait worker
+```
+
+**For `ensemus_federation`,** run `provision-federation` in place of `provision-roles`. It changes the password only while `ENSEMUS_CROSS_ORG_ENABLED` is `true`. With it off, the job exits 0 and changes nothing, so the old password still works. If you have turned that feature off, change the role with `\password ensemus_federation` as well as the two files.
+
 | Role | Files to change | Recreate |
 |---|---|---|
 | `ensemus_app` | `db_app_password`, `db_app_url` | `web` |
 | `ensemus_agent` | `db_agent_password`, `db_agent_url` | `agent-worker` |
-| `ensemus_worker` | `db_worker_password`, `db_worker_url` | `worker`, and `federation-worker` if enabled |
+| `ensemus_worker` | `db_worker_password`, `db_worker_url` | `worker`, and `federation-worker` and `sandbox-worker` if enabled |
 | `ensemus_connector` | `db_connector_password`, `db_connector_url` | `connector-worker` if enabled |
 | `ensemus_knowledge` | `db_knowledge_password`, `db_knowledge_url` | `knowledge-worker` |
-| `ensemus_mailer` | `db_mailer_password`, `db_mailer_url` | `mail-worker` if enabled |
+| `ensemus_mailer` | `db_mailer_password`, `db_mailer_url` | `mail-worker` and `alert-worker` if enabled |
 | `ensemus_federation` | `db_federation_password`, `db_federation_url` | `federation-worker` if enabled |
 | `ensemus_auth` | `db_auth_password`, `db_auth_url` | `web` |
 | `ensemus_dispatcher` | `db_dispatcher_password`, `db_dispatcher_url` | `dispatcher` |
 | `ensemus_secrets` | `db_secrets_password`, `db_secrets_url` | `worker`, `agent-worker`, and `connector-worker` if enabled |
 | `ensemus_migrator` | `db_migrator_password`, `db_migrator_url` | Nothing. `migrate` reads it on its next run |
-| `temporal` | `db_temporal_password` | `temporal`, then `worker` and `dispatcher` |
-| `postgres` | `db_superuser_password` | Nothing. It is only read on an empty data folder |
+| `temporal` | `db_temporal_password` | `temporal`, then `dispatcher` and every worker that polls Temporal |
+| `postgres` | `db_superuser_password` | `pg-backup` if you use `compose.backup.yaml`. `provision-roles` logs in with this file on every `up`, so if the file and the role disagree, it fails and `migrate` does not run |
 
-**How to tell it worked:** `compose ps` shows each one healthy. A wrong value shows as `errorCode` `28P01` in that service's log.
+**How to tell it worked:** use the service, then look for `errorCode` `28P01` in its log, which means the URL and the role disagree. For `ensemus_auth`, sign in. **Healthy in `compose ps` is not proof.** The check on `web` uses only `ensemus_app`, and several workers connect only when there is work, or keep running and log each failed try.
 
 ### File storage keys
 
@@ -178,16 +213,38 @@ compose run --rm --no-deps dispatcher node dist/ledger-backlog.js
 
 ### `auth_secret`
 
-The code reads one value, and there is no setting for an old one. Everyone is signed out when `web` is recreated, and has to sign in again. Their data is not touched.
+The code reads one value, and there is no setting for an old one. Everyone is signed out when `web` is recreated, and has to sign in again. API keys and client portal links do not depend on it, so they go on working.
+
+**This locks out everyone who uses two-step sign-in.** Their authenticator keys and recovery codes are encrypted with this value, so under a new one neither their app nor a recovery code works. That can include you and every owner. List them first, and plan how you will reach them:
 
 ```sh
+compose exec postgres psql -U postgres -d ensemus -c "select email from identity.users where two_factor_enabled"
+```
+
+Keep a copy of the old file. Until people set two-step sign-in up again, putting it back and recreating `web` undoes the change.
+
+```sh
+cp -p .local/secrets/auth_secret .local/secrets/auth_secret.old
 openssl rand -base64 32 | tr -d '\r\n' > .local/secrets/auth_secret
 compose up -d --no-deps --force-recreate --wait web
 ```
 
+Then turn the second step off for each person on the list, so they can sign in with their password or through their company and set it up again:
+
+```sh
+compose run --rm --no-deps -T migrate node dist/identity-operator.js reset-second-factor person@example.invalid
+```
+
+Their account is open to anyone who has their password until they set it up again. [Connecting an identity provider](identity-providers.md) says what the command prints. Links already emailed to confirm an address stop working too. When everyone is back in, delete the old copy.
+
 ### `next_server_actions_key`
 
-The same, with its own file. A page already open in a browser holds data encrypted with the old key, so its forms stop working until it is reloaded.
+A page already open in a browser holds data encrypted with the old key, so its forms stop working until it is reloaded. Nobody is signed out or locked out.
+
+```sh
+openssl rand -base64 32 | tr -d '\r\n' > .local/secrets/next_server_actions_key
+compose up -d --no-deps --force-recreate --wait web
+```
 
 ### `temporal_codec_key`: no safe way today
 
@@ -197,9 +254,9 @@ If you believe it has leaked, tell your security owner. What it protects is a se
 
 ### The sealing key pair: no way today
 
-`SecretBroker` can hold several keys and rewrap a tenant's data keys under a new one, but nothing lets you use that. The worker is given exactly one private key, there is no setting for a second, and no command calls `rotateTenant`.
+`SecretBroker` can hold several keys and rewrap a tenant's data keys under a new one, but nothing lets you use that. Each worker is given exactly one private key, there is no setting for a second, and no command calls `rotateTenant`.
 
-If you replace the pair, every existing sealed credential stops opening. The code answers `SECRET_UNAVAILABLE`, and each one has to be entered again. Since real credentials must not be stored yet, there should be none to lose.
+If you replace the pair, every existing sealed credential stops opening. The code answers `SECRET_UNAVAILABLE`, and each one has to be entered again. A webhook to another system is paused until someone removes it and adds it again. Since real credentials must not be stored yet, there should be none to lose.
 
 This gap is listed for the project to close before the outside review.
 
@@ -216,10 +273,20 @@ This gap is listed for the project to close before the outside review.
 
 ## If a secret leaks
 
-- **What a compromised web tier holds** is in [What you are running](overview.md). It does not hold the private key or the codec key.
+- **What a compromised web tier holds** is in [What you are running](overview.md). It does not hold the private sealing key or the codec key.
+- **`db_superuser_password`:** it reaches every row of every tenant, past row-level security. Change the role and the file at once, end the open `postgres` connections as for a database login below, and tell your security owner.
+- **`evaluation_signing_key.pem`:** whoever has it can sign a passing check for an assistant that did not pass. Delete both files, run `node infrastructure/scripts/generate-install-secrets.mjs --add-evaluation-key`, and recreate `web` and `agent-worker`.
 - **`objects_ledger_*`:** whoever has it can refuse any tenant by writing one object, and can write entries naming files. It cannot read or delete a customer's file. Rotate it, and read [After a restore](after-a-restore.md).
 - **`objects_access_key`:** it reaches every file in the store. Rotate it and tell your security owner.
-- **`auth_secret`:** rotate it, which signs everyone out.
-- **A database login:** change the password as above. Row-level security limits `ensemus_app` to a bound tenant, but whoever holds the login can bind any tenant.
+- **`auth_secret`:** rotate it as above, which signs everyone out and locks out people who use two-step sign-in until you reset it for them.
+- **A database login:** change the password as above, then end the connections already open. A new password does not close them, so whoever is connected stays connected. For `ensemus_app`, run this as `postgres`, after you recreate what uses the login. The services connect again by themselves:
+
+  ```sh
+  compose exec postgres psql -U postgres -d postgres -c "select pg_terminate_backend(pid) from pg_stat_activity where usename = 'ensemus_app' and pid <> pg_backend_pid()"
+  ```
+
+  Row-level security limits `ensemus_app` to a bound tenant, but whoever holds the login can bind any tenant.
+
+  `ensemus_worker` can read the sealed signing secrets of webhooks to other systems, which are no use without the private sealing key. If that key may have leaked as well, ask each organization that has a webhook to remove it and add it again, which makes a new secret.
 
 A leak of customer data can carry duties of its own, which are for your organization to work out.

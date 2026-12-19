@@ -20,6 +20,13 @@ describe('logger', () => {
     });
   });
 
+  it('says which every-minute job failed', () => {
+    const { lines, log } = capture();
+    log.error('automation.failed', { job: 'shared_inbox_triage', errorCode: 'BOOM' });
+    expect(JSON.parse(lines[0]!)).toMatchObject({ job: 'shared_inbox_triage', errorCode: 'BOOM' });
+    expect(JSON.parse(lines[0]!).droppedFields).toBeUndefined();
+  });
+
   it.each([
     ['unknown field', { apiKey: CANARY }],
     ['prompt field', { prompt: `please use ${CANARY}` }],

@@ -5,7 +5,7 @@ area: op-sovereign
 tickets: [SOV-04, SOV-05]
 modes: [sovereign]
 status: written_untested
-sources: [packages/application/src/licensing.ts, workers/workflow/src/sovereign-license-command.ts, packages/domain/src/license.ts, packages/sovereign/src/documents.ts, docs/05-operations/sovereign/supported-branches.md, docs/05-operations/sovereign/license-and-maintenance.md, packages/sovereign/src/issuer.ts, tests/unit/advisory-rehearsal.test.ts, docs/05-operations/sovereign/advisories.md, workers/workflow/src/tools/install-bundle.ts, docs/00-foundation/adr/ADR-030-sovereign-license-and-bundle.md]
+sources: [packages/application/src/licensing.ts, workers/workflow/src/sovereign-license-command.ts, packages/domain/src/license.ts, packages/sovereign/src/documents.ts, docs/05-operations/sovereign/supported-branches.md, docs/05-operations/sovereign/license-and-maintenance.md, packages/sovereign/src/issuer.ts, tests/unit/advisory-rehearsal.test.ts, docs/05-operations/sovereign/advisories.md, workers/workflow/src/tools/install-bundle.ts, docs/00-foundation/adr/ADR-030-sovereign-license-and-bundle.md, apps/web/src/app/o/[organizationId]/license/page.tsx, apps/web/src/components/license-advisories.tsx, apps/web/src/components/license-install-form.tsx, apps/web/src/server/sovereign-runtime.ts, infrastructure/compose/sovereign/compose.sovereign.yaml, infrastructure/scripts/build-bundle.mjs]
 tests: []
 ---
 
@@ -21,36 +21,38 @@ No advisory has been issued, and no support policy has been published. Every sig
 
 | Part | State |
 |---|---|
-| The advisory and support policy formats, and verifying them with no network | Written, on `m6-license` |
-| Attaching them to an organization with the operator's command | Written, on `m6-license` |
-| Working out what a support policy adds to a license | Written, on `m6-license` |
-| Issuing an advisory or a support policy, as a rehearsal with generated keys | Written, on `m6-tools`. See [Issuing and installing a license](license-issuance.md) |
-| A rehearsal of a signed advisory and a patched bundle | A unit test on `m6-tools` walks it, with generated keys. **Nothing has run on a real deployment or with a real customer** |
-| The page that shows advisories to an administrator | **Not built** |
+| The advisory and support policy formats, and verifying them with no network | Written |
+| Attaching them to an organization, with the operator's command or on the license page | Written |
+| Working out what a support policy adds to a license | Written |
+| Issuing an advisory or a support policy, as a rehearsal with generated keys | Written. See [Issuing and installing a license](license-issuance.md) |
+| A rehearsal of a signed advisory and a patched bundle | A unit test walks it, with generated keys. **Nothing has run on a real deployment or with a real customer** |
+| The page that shows advisories to an owner or administrator | Written, under **Administration**, then **License and support** |
 | Named people, response times and a delivery route | **Not decided.** No name, rota or response time exists, and the owner has to set them |
 
 ## What an advisory is
 
 An advisory is a signed file with an ID, a severity of `low`, `moderate`, `high` or `critical`, a title, a summary, the versions it affects and the versions that fix it. It reaches you the way a license does, because the product fetches nothing. Whoever issues it decides how it gets to you, and your agreement says who that is.
 
-Check it and attach it with the same command as a license. The command works out the kind of document from the file itself.
+Check it and attach it with the same command as a license. The command works out the kind of document from the file itself. `compose` and the trust root are set up as in [Issuing and installing a license](license-issuance.md). On a bundle install, leave out the `-e` line, because the trust root is mounted already.
 
 ```sh
-docker compose -f infrastructure/compose/compose.yaml run --rm --no-deps \
+compose run --rm --no-deps \
   -v "$PWD/license:/license:ro" \
   worker node dist/sovereign-license.js verify /license/advisory.dsse.json \
   --trust-root /license/trust-root.json
 
-docker compose -f infrastructure/compose/compose.yaml run --rm --no-deps \
+compose run --rm --no-deps \
   -v "$PWD/license:/license:ro" \
   -e ENSEMUS_LICENSE_TRUST_ROOT_FILE=/license/trust-root.json \
   worker node dist/sovereign-license.js install \
   --organization 00000000-0000-4000-8000-000000000002 /license/advisory.dsse.json
 ```
 
-A good `verify` exits 0 and prints `"type":"advisory"`, the advisory's ID, and `"standing":null`, because an advisory says nothing about a license. A good `install` prints `"created":true`, or `"created":false` for a file it already holds. Attach it to each organization that should see it.
+A good `verify` exits 0 and prints `"type":"advisory"`, the advisory's ID, and `"standing":null`, because an advisory says nothing about a license. A good `install` prints `"created":true`, or `"created":false` for a file it already holds. Attach it to each organization that should see it. An owner can also attach it without you, on the **License and support** page, under **Install a signed document**.
 
-When the service reads advisories back, it checks each signature again, shows the newest first, and lets a reissue under the same ID replace the older one. It also says whether the running release is one the advisory names, when it knows the running release.
+When the service reads advisories back, it checks each signature again, shows the newest first, and lets a reissue under the same ID replace the older one. It also says whether the running release is one the advisory names, when it knows the running release. It knows that only on an install from a bundle, where `web` can check the bundle's signed manifest. On a source install the page says the running version is not known, so compare the listed versions with your own.
+
+The page shows each advisory's title, severity, summary, issue date, affected versions and fixed versions. It shows nothing until the trust root is set up for `web`.
 
 An advisory changes nothing by itself. It stops nothing and installs nothing. Acting on it, which usually means [installing a patched bundle](offline-upgrades.md), is your decision. An advisory on a machine nobody updates stays unread, because nothing can reach an isolated machine from outside.
 
@@ -70,7 +72,7 @@ These are the values the owner has to decide. The format carries them, and no co
 | `outside_rights_on_install` | Each license | Whether the install tool warns or refuses for a bundle outside these rights |
 | `branches`, `security_patches_after_lapse_grant` | The signed support policy | The lines, and the grant to everyone |
 
-Whether a release is covered rests on dates signed into the release and the maintenance statements, so moving a clock cannot grant one. These values only ever concern a new install, and they cannot affect the version already running. A bundle carries its signed support policy in `support-policy/`, and `install-bundle.mjs` reads it from there.
+Whether a release is covered rests on dates signed into the release and the maintenance statements, so moving a clock cannot grant one. The one exception is a license that says `not_kept` for `releases_published_during_maintenance`, which also asks whether maintenance covers today. These values only ever concern a new install, and they cannot affect the version already running. A bundle carries its signed support policy in `support-policy/`, and `install-bundle.mjs` reads it from there.
 
 ## When it refuses
 

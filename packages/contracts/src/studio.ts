@@ -21,6 +21,8 @@ export const agentDraftAnswersSchema = z.strictObject({
   boundaries: z.array(plainText(500)).max(20),
   knowledgeSourceIds: z.array(uuid).max(50),
   toolIds: z.array(z.string().regex(/^[a-z][a-z0-9_.-]{1,63}$/)).max(50),
+  /** Published declarative skill versions it follows (ADR-042). Left out when there are none. */
+  skillVersionIds: z.array(uuid).max(5).optional(),
   triggerKind: z.literal('manual'),
   maxCostMicros: z.number().int().positive().max(1_000_000_000_000).nullable(),
   maxTurns: z.number().int().min(1).max(1000),

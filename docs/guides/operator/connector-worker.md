@@ -5,7 +5,7 @@ area: op-run
 tickets: []
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [docs/00-foundation/adr/ADR-027-verified-external-actions.md, workers/workflow/src/connector-worker.ts, workers/workflow/src/egress-gateway.ts, infrastructure/compose/compose.yaml, docs/05-operations/05-container-deployment-runbook.md, docs/06-delivery/evidence/M3-report.md, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/domain/src/webhook.ts, apps/web/src/lib/webhook-limiter.ts, apps/web/src/server/api.ts, packages/application/src/errors.ts]
+sources: [docs/00-foundation/adr/ADR-027-verified-external-actions.md, workers/workflow/src/connector-worker.ts, workers/workflow/src/egress-gateway.ts, infrastructure/compose/compose.yaml, docs/05-operations/05-container-deployment-runbook.md, docs/06-delivery/evidence/M3-report.md, packages/workflows/src/external-action-workflow.ts, packages/workflows/src/external-action-step.ts, packages/domain/src/webhook.ts, apps/web/src/lib/webhook-limiter.ts, apps/web/src/server/api.ts, packages/application/src/errors.ts, workers/workflow/src/worker-limits.ts, workers/workflow/src/connector-composition.ts, packages/application/src/webhooks.ts, packages/application/src/external-actions.ts, packages/database/migrations/0571_platform_mail_security.sql, packages/domain/src/alerts.ts, infrastructure/compose/compose.business.yaml, packages/contracts/src/business-adapter.ts, apps/web/src/server/rule-hook-ingress.ts]
 tests: []
 ---
 
@@ -15,7 +15,7 @@ tests: []
 
 The connector worker and its fixed-target relays carry supported external actions, synchronization and webhooks. They are off by default, and no install needs them.
 
-**Use generated test values against a test relay only, for now.** The design needs an outside security review before any real credential is stored. No real provider or relay has been used. The tests for this path are written, and the M3 report records them as not yet run.
+**Use generated test values against a test relay only, for now.** The design needs an outside security review before any real credential is stored. The M3 report records the tests for this path passing on a local stack, against a test relay. It records no real provider or relay.
 
 ## What each one is
 
@@ -23,19 +23,19 @@ The rule is that one service has credentials and no route out, and one has a rou
 
 | Service | Holds | Reaches | Cannot reach |
 |---|---|---|---|
-| `connector-worker` | The app and secrets database URLs, the private sealing key, the Temporal codec key | PostgreSQL, Temporal and the gateway, on the internal `connectors` network | Anything else. That network has no route out |
-| `egress-gateway` | No secret | The `connectors` network, and the one target you name, over `outbound` | Any database, or any other target |
+| `connector-worker` | Its own database login and the secrets database URL, the private sealing key, the Temporal codec key, and any OAuth client secret or Paddle key you mount | PostgreSQL, Temporal and its gateways, on the internal `connectors` network | Anything else. That network has no route out |
+| `egress-gateway`, and each optional gateway | No secret | The `connectors` network, and the one target you name for it, over `outbound` | Any database, or any other target |
 | `web` | Can seal a secret, and cannot unseal one | Neither network | The connector worker and the gateway |
 
 The gateway forwards bytes and reads nothing. TLS runs through it, from the connector to the relay, so it sees ciphertext. All parsing of what strangers send happens in the connector worker, on the network with no way out.
 
 ## With the profile off
 
-There is no connector worker and no gateway, and the stack makes no outbound attempt. The API answers `CONNECTOR_NOT_AVAILABLE`, with the words "This connector is not available on this deployment." The webhook address answers 404.
+There is no connector worker and no gateway, so nothing goes out this way. The API answers `CONNECTOR_NOT_AVAILABLE`, with the words "This connector is not available on this deployment." The webhook address answers 404. The addresses for rules and shared inboxes are separate, and answer with this profile off too.
 
 ## Turning it on
 
-Set these in the environment Compose reads. `compose` means `docker compose -f infrastructure/compose/compose.yaml`.
+Set these in the environment Compose reads. `compose` is the helper from [Installing with Docker Compose](install-compose.md). To keep them, put them in `.local/ensemus.env`. One you only export is gone in your next shell, and the next `compose up` from there goes back to the default.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -44,6 +44,10 @@ Set these in the environment Compose reads. `compose` means `docker compose -f i
 | `ENSEMUS_EGRESS_TARGET=host:port` | The one relay the gateway forwards to. One name and one port: not a list, a URL or a path | Empty, and the gateway will not start |
 | `ENSEMUS_SMTP_TLS` | Anything but `none` requires TLS, and a relay that does not offer it is refused. Set `none` only for a relay on a trusted site network | `required` |
 | `ENSEMUS_SMTP_MESSAGE_ID_DOMAIN` | The domain in each Message-ID. It is what someone searches the relay's log for | `ensemus.invalid` |
+| `ENSEMUS_MAIL_ID_DOMAIN` | The same, for mail sent through Google or Microsoft. A value that is not a host name stops the worker | The host of `ENSEMUS_PUBLIC_URL` |
+| `ENSEMUS_CONNECTOR_ACTIVITY_SLOTS` | How much the worker does at once, from 1 to 32. It opens this many database connections and 2 more. Anything else stops it | `8` |
+
+Google, Microsoft, checkout and business adapters have settings of their own. [Configuration reference](configuration.md) lists every one.
 
 ```sh
 export COMPOSE_PROFILES=connectors
@@ -59,7 +63,11 @@ compose logs --tail 20 connector-worker egress-gateway
 Use `--profile suite-google` with `--profile connectors` for Google routes,
 `--profile suite-microsoft` for Microsoft routes, or `--profile checkout-paddle` for Paddle.
 Configure every selected relay target before starting its profile; an empty target still refuses
-startup. Leaving these optional profiles off starts no provider relay and requires no provider
+startup. The target settings are `ENSEMUS_EGRESS_GOOGLE_API_TARGET`,
+`ENSEMUS_EGRESS_GOOGLE_OAUTH_TARGET`, `ENSEMUS_EGRESS_GOOGLE_GMAIL_TARGET`,
+`ENSEMUS_EGRESS_GOOGLE_DOCS_TARGET`, `ENSEMUS_EGRESS_GOOGLE_SHEETS_TARGET`,
+`ENSEMUS_EGRESS_MS_GRAPH_TARGET`, `ENSEMUS_EGRESS_MS_LOGIN_TARGET` and
+`ENSEMUS_EGRESS_PADDLE_TARGET`. Leaving these optional profiles off starts no provider relay and requires no provider
 credentials. The base connectors profile still requires its SMTP target.
 
 **On a Sovereign site**, make the target an on-site relay, and have the site's firewall limit the `outbound` network to it. An install with no relay runs no profile, and makes no attempt. This page does not say that a site is isolated: that is for the offline acceptance test. See [outbound traffic](outbound-traffic.md).
@@ -78,7 +86,7 @@ compose --profile connectors stop connector-worker
 
 `unknown` means an attempt could have gone through and the relay cannot say. For email that is every timeout after the end of a message. Ensemus never retries one, and never guesses. A person has to look.
 
-- **Who is told:** the accountable owner and whoever asked, in their inbox, once. Nothing is emailed, and no alert reaches an operator. An unknown action nobody opens stays unknown.
+- **Who is told:** the accountable owner and whoever asked, in their inbox, once. Email, Telegram and browser alerts carry it too, if you run the `mail` or `alerts` profile and the person's own settings allow it. No alert reaches an operator. An unknown action nobody opens stays unknown.
 - **Who answers:** the accountable owner, and organization owners and admins who can see the work, on the external actions page under `Needs a decision`. They search the relay's log for the Message-ID shown, and say what they found. There is no send button there.
 - **What you do:** give those people access to the relay's log, because the answer is only there. Watch how many are waiting, and how old they are.
 
@@ -112,7 +120,7 @@ compose exec postgres psql -U postgres -d ensemus -c \
 | `duplicate` | That event ID was already applied, so nothing happened | Nothing |
 | `received`, and old | The worker or Temporal is down, or the event is dead in the outbox | Check the worker. Put dead events back, as in [workers and workflows](workers-and-workflows.md) |
 
-A sender getting 429 has hit a limit. These are starting values in the code, not measurements: 300 calls a minute from one address for tokens nobody issued, 3000 a minute on one web replica, and each endpoint's own limit on its row. Someone with a leaked address can fill that endpoint's window, and delay genuine callbacks. Make a new endpoint and move the sender to it. No route disables the old one yet, so you do it directly, and it takes effect at once:
+A sender getting 429 has hit a limit. These are starting values in the code, not measurements: 300 calls a minute from one address for tokens nobody issued, 3000 a minute on one web replica, and each endpoint's own limit on its row. Someone with a leaked address can fill that endpoint's window, and delay genuine callbacks. Make a new endpoint and move the sender to it. No page or API call disables the old one yet, so you do it directly, and it takes effect at once:
 
 ```sh
 compose exec postgres psql -U postgres -d ensemus -c \
@@ -123,10 +131,11 @@ compose exec postgres psql -U postgres -d ensemus -c \
 
 | What you see | What it means | What to do |
 |---|---|---|
-| `egress_gateway.no_target`, and the gateway exits | `ENSEMUS_EGRESS_TARGET` is empty, or is not one `host:port` | Set it. The refusal is the point: with no target there is nowhere it may send |
+| `egress_gateway.no_target`, and the gateway exits | That gateway's target setting is empty, or is not one `host:port` | Set it. The refusal is the point: with no target there is nowhere it may send |
 | `egress_gateway.target_unreachable` | The relay did not answer. This is the relay or the route to it, not Ensemus | Check the relay. What each action then shows depends on how far it got, so read its page |
-| `egress_gateway.at_capacity` | The gateway refused a connection. Its limit is in the code, and has not been tuned against load | Look at how many sends are running, and whether the relay has stalled |
+| `egress_gateway.at_capacity` | The gateway refused a connection. Its limit, 32 connections, is in the code, and has not been tuned against load | Look at how many sends are running, and whether the relay has stalled |
 | `connector_worker.crashed` with an `errorCode` | Often a missing secret or no Temporal. `ConfigError` means a setting, and the log does not say which | Read the code, and check `DATABASE_URL_SECRETS` and `SECRET_SEALING_PRIVATE_KEY` |
+| `egress_gateway.idle_closed` | A connection carried nothing for 120 seconds, and the gateway closed it | Look at whether the relay has stalled |
 | TLS refused by the connector | The relay does not offer TLS, or its name does not match | Fix the relay. Do not set `ENSEMUS_SMTP_TLS=none` for a relay that is not on a trusted site network |
 
 The gateway logs codes only. Who connected, and to what, are not written down. So a relay's log, not Ensemus's, is where a message is traced.

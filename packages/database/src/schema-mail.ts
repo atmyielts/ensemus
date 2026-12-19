@@ -137,3 +137,66 @@ export const notificationPreferences = orgSchema.table(
     check('notification_preferences_delivery', sql`${t.delivery} in ('immediate','daily','off')`),
   ],
 );
+
+// --- Alerts on Telegram and on a phone (0862, ADR-044). Flagged for human security review with it.
+
+/** One person's way of being alerted. Where it goes is fixed when it is added; it can only be removed. */
+export const alertChannels = platformSchema.table(
+  'alert_channels',
+  {
+    organizationId: uuid()
+      .notNull()
+      .references(() => organizations.id),
+    id: uuid().notNull().defaultRandom(),
+    membershipId: uuid().notNull(),
+    kind: text().notNull(),
+    status: text().notNull(),
+    label: text().notNull(),
+    topics: text()
+      .array()
+      .notNull()
+      .default(sql`'{approvals,answers}'::text[]`),
+    /** SHA-256 of the one-time code that links a Telegram chat. Gone once it is used. */
+    linkCodeSha256: text(),
+    linkExpiresAt: when(),
+    telegramChatId: text(),
+    pushEndpoint: text(),
+    // Named outright: the default casing would split the digits off (push_p_256dh).
+    pushP256dh: text('push_p256dh'),
+    pushAuth: text(),
+    /** Why the sender removed it, such as the person blocking the bot. Empty when the person did. */
+    revokeCode: text(),
+    createdAt: when().notNull().defaultNow(),
+    activatedAt: when(),
+    revokedAt: when(),
+    updatedAt: when().notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'alert_channels_pk', columns: [t.organizationId, t.id] }),
+    index('alert_channels_person_idx').on(t.organizationId, t.membershipId, t.createdAt, t.id),
+  ],
+);
+
+/** Each notification goes to each channel at most once. The pair is the key. */
+export const alertDeliveries = platformSchema.table(
+  'alert_deliveries',
+  {
+    organizationId: uuid()
+      .notNull()
+      .references(() => organizations.id),
+    channelId: uuid().notNull(),
+    notificationId: uuid().notNull(),
+    status: text().notNull(),
+    attempts: integer().notNull().default(0),
+    nextAttemptAt: when(),
+    lastCode: text(),
+    createdAt: when().notNull().defaultNow(),
+    updatedAt: when().notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'alert_deliveries_pk',
+      columns: [t.organizationId, t.channelId, t.notificationId],
+    }),
+  ],
+);

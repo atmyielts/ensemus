@@ -40,6 +40,15 @@ const RESIDENCY_PORTABILITY_VERSION = 'ensemus.residency/11';
 const SKILL_BUNDLE_PORTABILITY_VERSION = 'ensemus.skill-bundles/12';
 const SANDBOX_HISTORY_PORTABILITY_VERSION = 'ensemus.sandbox-history/13';
 const MARKETPLACE_HISTORY_PORTABILITY_VERSION = 'ensemus.marketplace-history/14';
+/**
+ * How many tables a manifest may name, read before anything else in an archive. They are size bounds only:
+ * each archive's inventory must also match its own profile's list entry for entry (matchesPortabilityInventory).
+ * Raised with room as tables are added (288 and 256 before 0862-0865, 320 and 288 before 0900-0912); a unit
+ * test fails once any profile outgrows them, so this is seen before an export refuses.
+ */
+export const MANIFEST_INVENTORY_MAX = 352;
+/** The same, for the profiles that do not carry meeting history. */
+export const PROFILE_INVENTORY_MAX = 320;
 const carriesSandboxHistory = (version: unknown) =>
   version === SANDBOX_HISTORY_PORTABILITY_VERSION ||
   version === MARKETPLACE_HISTORY_PORTABILITY_VERSION;
@@ -268,7 +277,9 @@ const spec = z.strictObject({
     memory_write_policy: z.enum(['none', 'propose_only']),
     max_input_tokens: z.int().min(128).optional(),
   }),
-  skills: z.array(z.string()).max(0).optional(),
+  // Skill version IDs from the source organization. An import is a definition to review, and publishing
+  // it checks each skill here, so one that does not exist in this organization is refused then.
+  skills: z.array(z.uuid()).max(5).optional(),
   tools: z.strictObject({
     allow: z.array(z.string().max(200)).max(100),
     deny: z.array(z.string().max(200)).max(100).optional(),
@@ -1304,7 +1315,7 @@ const manifestV2Schema = manifestV1Schema.extend({
         version: z.literal(1),
       }),
     )
-    .max(288),
+    .max(MANIFEST_INVENTORY_MAX),
 });
 export const exportManifestSchema = z
   .discriminatedUnion('schema_version', [manifestV1Schema, manifestV2Schema])
@@ -1347,13 +1358,13 @@ export const exportManifestSchema = z
     if (
       value.schema_version === 2 &&
       !carriesMeetingHistory(value.inventory_version) &&
-      value.inventory.length > 256
+      value.inventory.length > PROFILE_INVENTORY_MAX
     )
       ctx.addIssue({
         code: 'too_big',
         path: ['inventory'],
         origin: 'array',
-        maximum: 256,
+        maximum: PROFILE_INVENTORY_MAX,
         inclusive: true,
         message: 'Inventory exceeds profile bound',
       });

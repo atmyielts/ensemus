@@ -37,6 +37,7 @@ import {
 } from '@ensemus/policy/agent-spec-lint';
 import { and, desc, eq, isNull, sql } from 'drizzle-orm';
 import { assertReviewedToolsInTx } from '../connected-tools';
+import { readAgentSkillsInTx } from './agent-skills';
 import { AppError, pgCode } from '../errors';
 import { emit } from '../events';
 import { idSchema } from '../ids';
@@ -385,6 +386,8 @@ export async function publishAgentVersion(
       );
       const { spec } = prepared;
       await assertReviewedToolsInTx(tx, spec.tools.allow);
+      // Each skill is published, declarative and still trusted now (ADR-042).
+      await readAgentSkillsInTx(tx, context.organizationId, spec.skills ?? [], { lockTrust: true });
 
       const ownerInput =
         input.ownerMembershipId === undefined ? null : idSchema.safeParse(input.ownerMembershipId);
@@ -533,6 +536,8 @@ export async function pinAgentVersion(
         lint = lintAgentSpec(spec, limitsOf(bundle));
       if (!lint.ok) throw new AgentSpecRefused(lint.codes);
       await assertReviewedToolsInTx(tx, spec.tools.allow);
+      // Each skill is published, declarative and still trusted now (ADR-042).
+      await readAgentSkillsInTx(tx, context.organizationId, spec.skills ?? [], { lockTrust: true });
       if (
         version.policyVersion !== policyVersionOf(bundle) ||
         agentSpecSha256(spec) !== version.specSha256 ||

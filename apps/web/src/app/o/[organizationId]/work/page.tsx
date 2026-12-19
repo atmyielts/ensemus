@@ -30,6 +30,8 @@ import { PersonLink } from '@/components/relationship-parts';
 import { WorkBoard } from '@/components/work/board';
 import { WorkCalendar } from '@/components/work/calendar';
 import { WorkFilters, WorkViewTabs } from '@/components/work/filters';
+import { SavedViews } from '@/components/work/saved-views';
+import { listMySavedViews } from '@ensemus/application/saved-views';
 import {
   calendarMonth,
   isFiltered,
@@ -82,7 +84,7 @@ export default async function WorkPage({
     });
   };
   const month = calendarMonth(address.month, now);
-  const [people, clients, projects, page, columns, due] = await Promise.all([
+  const [people, clients, projects, page, columns, due, views] = await Promise.all([
     listDirectory(database, context),
     listClients(database, context),
     listProjects(database, context),
@@ -91,6 +93,7 @@ export default async function WorkPage({
     address.view === 'calendar'
       ? listWorkDueBetween(database, context, { from: month.from, to: month.to, filter }, now)
       : null,
+    listMySavedViews(database, context),
   ]);
   // An archived project is offered by no picker, and a link to its work still says which one it is.
   const shown =
@@ -117,6 +120,11 @@ export default async function WorkPage({
         actions={<ActionLink href={`${base}/work/new`}>New work</ActionLink>}
       />
       <ErrorNotice code={notice} />
+      {raw.saved === '1' && (
+        <p className="notice good" role="status">
+          Saved. It is in your saved filters below the list.
+        </p>
+      )}
       {address.project && (
         <p className="notice">
           Showing work in {projectName ?? 'this project'}.{' '}
@@ -199,6 +207,20 @@ export default async function WorkPage({
           >
             Next page
           </ActionLink>
+        </p>
+      )}
+      {!bare && (
+        <SavedViews
+          organizationId={organizationId}
+          address={address}
+          views={views}
+          hasWork={!nothing}
+        />
+      )}
+      {!bare && (
+        <p className="muted gap-above-small">
+          <Link href={`/o/${organizationId}/automation`}>Automation</Link>: rules, shared inboxes
+          and more that work by themselves.
         </p>
       )}
     </>

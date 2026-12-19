@@ -32,6 +32,7 @@ export default defineConfig({
     './src/schema-skills.ts',
     './src/schema-tenancy.ts',
     './src/schema-federation.ts',
+    './src/schema-automation.ts',
   ],
   out: './migrations',
   casing: 'snake_case',

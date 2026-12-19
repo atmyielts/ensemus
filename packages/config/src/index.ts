@@ -40,6 +40,19 @@ const webSchema = z.object({
   // Off unless the mail worker is running (the `mail` profile). Off means nobody is promised an email:
   // password reset by email is not offered, and an invitation is a link to copy (0571).
   ENSEMUS_MAIL_ENABLED: z.enum(['true', 'false']).default('false'),
+  // Alerts (ADR-044). Each is offered only when its public half is named, and the alert worker holds the
+  // secret half. Neither is a secret: the bot's username and the VAPID public key are shown to people.
+  // Compose passes an unset one as empty, which means off.
+  ENSEMUS_TELEGRAM_BOT_USERNAME: z
+    .string()
+    .regex(/^[A-Za-z][A-Za-z0-9_]{3,30}[Bb][Oo][Tt]$/)
+    .or(z.literal(''))
+    .optional(),
+  ENSEMUS_WEB_PUSH_PUBLIC_KEY: z
+    .string()
+    .regex(/^B[A-Za-z0-9_-]{86}$/)
+    .or(z.literal(''))
+    .optional(),
 });
 
 const uuidValue = z.uuid();
@@ -59,6 +72,12 @@ const saasSchema = z
     // Off unless named, and then a limit is required, since there is no default length (ADR-032 D8).
     ENSEMUS_BREAK_GLASS_ENABLED: z.enum(['true', 'false']).default('false'),
     ENSEMUS_BREAK_GLASS_MAX_MINUTES: whole.optional(),
+    // Prepaid admission (ADR-051): the credit held for each hosted model call. Off unless named; it has to
+    // cover the costliest single call, and it needs billing on. Until then hosted calls stay refused.
+    ENSEMUS_PREPAID_HOLD_MICROCREDITS: z
+      .string()
+      .regex(/^[1-9][0-9]{0,12}$/)
+      .optional(),
   })
   .refine((c) => !(c.ENSEMUS_BILLING_ENABLED === 'true' && c.ENSEMUS_MODE === 'sovereign'), {
     path: ['ENSEMUS_BILLING_ENABLED'],
@@ -67,6 +86,11 @@ const saasSchema = z
     (c) =>
       c.ENSEMUS_BREAK_GLASS_ENABLED !== 'true' || c.ENSEMUS_BREAK_GLASS_MAX_MINUTES !== undefined,
     { path: ['ENSEMUS_BREAK_GLASS_MAX_MINUTES'] },
+  )
+  .refine(
+    (c) =>
+      c.ENSEMUS_PREPAID_HOLD_MICROCREDITS === undefined || c.ENSEMUS_BILLING_ENABLED === 'true',
+    { path: ['ENSEMUS_PREPAID_HOLD_MICROCREDITS'] },
   );
 
 /** The hosted service's settings, for the web tier and the workers alike (ADR-032). */
@@ -82,6 +106,10 @@ export function loadSaasConfig(env: NodeJS.ProcessEnv = process.env) {
     billingOrganizationId: c.ENSEMUS_BILLING_ORGANIZATION_ID ?? null,
     billingConnectionId: c.ENSEMUS_BILLING_CONNECTION_ID ?? null,
     paymentProcessor: c.ENSEMUS_PAYMENT_PROCESSOR ?? null,
+    prepaidHoldMicrocredits:
+      c.ENSEMUS_PREPAID_HOLD_MICROCREDITS === undefined
+        ? null
+        : BigInt(c.ENSEMUS_PREPAID_HOLD_MICROCREDITS),
     breakGlass:
       c.ENSEMUS_BREAK_GLASS_ENABLED === 'true' && c.ENSEMUS_BREAK_GLASS_MAX_MINUTES !== undefined
         ? { enabled: true as const, maxMinutes: c.ENSEMUS_BREAK_GLASS_MAX_MINUTES }
@@ -109,6 +137,10 @@ export function loadWebConfig(env: NodeJS.ProcessEnv = process.env) {
     allowSignup: parsed.data.ENSEMUS_ALLOW_SIGNUP === 'true',
     connectorsEnabled: parsed.data.ENSEMUS_CONNECTORS_ENABLED === 'true',
     mailEnabled: parsed.data.ENSEMUS_MAIL_ENABLED === 'true',
+    alerts: {
+      telegramBot: parsed.data.ENSEMUS_TELEGRAM_BOT_USERNAME || null,
+      pushPublicKey: parsed.data.ENSEMUS_WEB_PUSH_PUBLIC_KEY || null,
+    },
   };
 }
 

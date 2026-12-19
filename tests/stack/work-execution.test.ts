@@ -429,6 +429,7 @@ describe('durable work execution', () => {
   });
 
   it('keeps ordinary edits working through a Temporal outage, then runs the work', async () => {
+    const since = new Date().toISOString();
     compose('stop', 'temporal');
     let id: string;
     try {
@@ -459,7 +460,17 @@ describe('durable work execution', () => {
     } finally {
       compose('start', 'temporal');
     }
-    await waitForStatus(id, 'verifying');
+    await waitForStatus(id, 'verifying').catch((error: unknown) => {
+      // CI keeps only the last lines of the job, long after this. These are the server's own, about how
+      // it came back: no payloads, and the workflow IDs in them are made up for the test.
+      const said = compose('logs', '--no-log-prefix', '--since', since, 'temporal').split('\n');
+      const matching = (what: RegExp) => said.filter((line) => what.test(line)).slice(0, 40);
+      const lines = [
+        ...matching(/membership|bootstrap|ringpop/i),
+        ...matching(/"level":"(warn|error|fatal)"/),
+      ].map((line) => line.slice(0, 400));
+      throw new Error(`The work never ran. Temporal said:\n${lines.join('\n')}`, { cause: error });
+    });
   }, 120_000);
 
   it('does nothing new when an event is delivered twice (WORK-06)', async () => {

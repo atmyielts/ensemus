@@ -87,6 +87,11 @@ export default async function WorkflowsPage({
           while you prepare it.
         </Empty>
       )}
+      {!showsArchived && (
+        <p className="gap-above">
+          <Link href={`${base}/describe`}>Describe a workflow in your own words</Link>
+        </p>
+      )}
     </>
   );
 }

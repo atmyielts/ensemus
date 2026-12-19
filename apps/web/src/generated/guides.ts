@@ -4828,6 +4828,794 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "repeating-work",
+    "title": "Repeating work",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Some work comes round again, such as a report every Monday. Set it up once, and Ensemus creates the work for you each time."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Set it up"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open "
+          },
+          {
+            "t": "strong",
+            "v": "Work"
+          },
+          {
+            "t": "text",
+            "v": ", press "
+          },
+          {
+            "t": "strong",
+            "v": "New work"
+          },
+          {
+            "t": "text",
+            "v": ", then follow "
+          },
+          {
+            "t": "strong",
+            "v": "Set up repeating work"
+          },
+          {
+            "t": "text",
+            "v": " below the form."
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "Field"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What to put"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "What should be true each time?"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The title every piece of work gets"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Pattern"
+              },
+              {
+                "t": "text",
+                "v": " and "
+              },
+              {
+                "t": "strong",
+                "v": "How often"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "By day, week or month, and whether it is every one or every second one"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "On these days"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "For a weekly pattern. Choose at least one"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Day of the month"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "For a monthly pattern. A shorter month uses its last day"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Time"
+              },
+              {
+                "t": "text",
+                "v": " and "
+              },
+              {
+                "t": "strong",
+                "v": "Time zone"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A clock time, and the place whose clock shows it"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Starts on"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "It never falls before this date"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Days until it is due"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Optional. 0 is the day the work appears"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The work appears within about 15 minutes of the time you chose. You are its owner, and you can hand it to someone else once it exists."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Have an assistant start on it"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If you may run assistants and one is published, the form offers "
+          },
+          {
+            "t": "strong",
+            "v": "Assistant to start on it"
+          },
+          {
+            "t": "text",
+            "v": ". Each time the work appears, that assistant starts on it as you, with what you may do on that day. Its run shows on the work's assistant page, and the repeating work's page links to it."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If the assistant cannot start, for example because its version was withdrawn or no spending limit is set this month, the work is still created. You are told, the page says why, and it pauses until you resume it. Workflows cannot repeat yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When the clocks change, the time on the clock stays the same."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "See what it has done"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each one has its own page. It shows the next three dates, and what the latest dates came to, with a link to each piece of work."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You see your own. Owners and admins see everyone's, except those for restricted work and those for projects they cannot see."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Change, pause or end it"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "What you saved cannot be edited. To change it, end it and save another."
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Pause"
+            },
+            {
+              "t": "text",
+              "v": " stops it for now. Owners and admins can pause someone else's. Only the person it belongs to can start it again."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "End it for good"
+            },
+            {
+              "t": "text",
+              "v": " cannot be undone. Work it already created stays."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When it stops by itself"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "It acts as you, with what you may do on the day. If that no longer works, it creates nothing, pauses, and sends you a notification. The page says why. This happens when its project has been archived, or when you can no longer open that project."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If the person it belongs to has left, the company's owners are notified. They are not told about one for restricted work."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If Ensemus was not running for a while, or your company was suspended, only the latest missed date is made up. The page counts the others."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it cannot do yet"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "It creates work for people. It cannot start a workflow or an assistant."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "saved-filters-and-bulk-changes",
+    "title": "Saved filters and changing several at once",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Save a filter"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", filter the list the way you want it, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Filter"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under the list, in "
+            },
+            {
+              "t": "strong",
+              "v": "Saved filters"
+            },
+            {
+              "t": "text",
+              "v": ", type a name and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save filter"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Your saved filters are listed there by name. Press one to open the list filtered that way again. It shows the work as it is now, and only what you can see."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Saving under a name you already used replaces that filter. You can keep up to 20. To remove one, press "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": " beside it. Only the filter goes; the work stays as it is."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Your saved filters are yours alone. Nobody else in your company sees them."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Change several pieces of work at once"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", filter the list to the work you want to change."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under the list, press "
+            },
+            {
+              "t": "strong",
+              "v": "Change several of these at once"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Tick the work to change. Only work you may change is listed."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose "
+            },
+            {
+              "t": "strong",
+              "v": "Give it to"
+            },
+            {
+              "t": "text",
+              "v": " and a person, or "
+            },
+            {
+              "t": "strong",
+              "v": "Set the due date"
+            },
+            {
+              "t": "text",
+              "v": " and a date. To take the due date away, tick "
+            },
+            {
+              "t": "strong",
+              "v": "Clear it instead"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Change the ticked work"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each piece is changed on its own, with the same checks as on its own page. The page then says how many changed and how many were left as they were, and why the first was left. A piece is left as it was when, for example, someone changed it while you were choosing."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can change up to 50 at a time. A status is still changed one piece at a time, on the work's own page, because finishing work needs its evidence."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "example-companies",
+    "title": "Example companies",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An empty organization is hard to picture. An example company fills it with made-up clients, a project and work, so you can see how lists, due dates and reviews look before you add your own."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Add one"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Get started"
+            },
+            {
+              "t": "text",
+              "v": ". At the bottom, choose "
+            },
+            {
+              "t": "strong",
+              "v": "Add an example company to see how it looks"
+            },
+            {
+              "t": "text",
+              "v": ". Owners and admins see the link."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Pick "
+            },
+            {
+              "t": "strong",
+              "v": "Marketing agency"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "strong",
+              "v": "Clinic"
+            },
+            {
+              "t": "text",
+              "v": " or "
+            },
+            {
+              "t": "strong",
+              "v": "Online shop"
+            },
+            {
+              "t": "text",
+              "v": ", and press "
+            },
+            {
+              "t": "strong",
+              "v": "Add this example"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each adds one or two clients, one project and four pieces of work, due over the next two weeks. Every name starts with \"Example\". The clinic example holds no patient data. Nothing is sent to anyone, no assistant runs, and nobody gets new access."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can add each kind once at a time."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Remove one"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": " beside an example you added, tick the box and confirm. Its open work is cancelled and its project and clients are archived, following the same rules as doing that yourself. Nothing is deleted, and work someone has completed stays completed."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If the usual rules refuse a change (for example, someone else now owns a piece of work and only they may cancel it), that item is left as it was and the page says how many. Sort those out, then remove the example again."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "dependencies",
     "title": "Dependencies between work",
     "section": "work",
@@ -7254,6 +8042,228 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "approval-rules",
+    "title": "Approval rules",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Every step still needs its own approver. Your company can also ask a second person to agree to some steps, and an approver can approve steps like one they just approved, for a day."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Ask a second person (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open approval rules"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "Steps that need a second person"
+            },
+            {
+              "t": "text",
+              "v": ", tick "
+            },
+            {
+              "t": "strong",
+              "v": "Everything sent or changed outside Ensemus"
+            },
+            {
+              "t": "text",
+              "v": ", or name steps."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Save"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The approver can then approve only after someone else has agreed to that exact step."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Agree as the second person"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "In "
+          },
+          {
+            "t": "strong",
+            "v": "Steps waiting for a second person"
+          },
+          {
+            "t": "text",
+            "v": ", read the step and press "
+          },
+          {
+            "t": "strong",
+            "v": "Agree to exactly this"
+          },
+          {
+            "t": "text",
+            "v": ". If the step changes afterwards, your agreement no longer counts."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Approve similar steps for a day"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Under "
+          },
+          {
+            "t": "strong",
+            "v": "Approve similar steps for a day"
+          },
+          {
+            "t": "text",
+            "v": ", press "
+          },
+          {
+            "t": "strong",
+            "v": "Approve similar for a day"
+          },
+          {
+            "t": "text",
+            "v": " next to a step you approved. Up to 20 more steps of the same kind, through the same connection, on public or internal work, are approved for the next day. Press "
+          },
+          {
+            "t": "strong",
+            "v": "End now"
+          },
+          {
+            "t": "text",
+            "v": " to stop it."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Approving with changes"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "To change what an email says before it goes, edit it on the work. That makes a new version, which needs approving again."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "notifications",
     "title": "Notifications and reminders",
     "section": "work",
@@ -7853,6 +8863,2589 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "t": "text",
             "v": "Nothing. Your inbox is yours alone, within one organization. Nobody else in it can read it, and neither can anyone in another organization."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "alerts",
+    "title": "Telegram and phone alerts",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Get a short alert on Telegram or your phone when something needs you. Open "
+          },
+          {
+            "t": "strong",
+            "v": "Email notifications"
+          },
+          {
+            "t": "text",
+            "v": " and press "
+          },
+          {
+            "t": "strong",
+            "v": "Telegram and phone alerts"
+          },
+          {
+            "t": "text",
+            "v": " at the bottom. The button is there only when your company's Ensemus has alerts set up."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What an alert says"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "One sentence about what kind of thing is waiting, such as \"Something is waiting for your decision in Ensemus.\", and a link to your inbox. It never says what the work is, who it is from, or which company it is in. Open the link to see it."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Connect Telegram"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Connect Telegram"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Open Telegram"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "Start"
+            },
+            {
+              "t": "text",
+              "v": " in the chat with the bot."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The bot answers \"Connected\". Your alerts page now lists the chat."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The link works once, for 15 minutes. If it runs out, press "
+          },
+          {
+            "t": "strong",
+            "v": "Connect Telegram"
+          },
+          {
+            "t": "text",
+            "v": " again."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Turn on alerts on a phone or computer"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Get alerts on this device"
+          },
+          {
+            "t": "text",
+            "v": " and allow notifications when your browser asks. Do this on each device you want alerts on."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On an iPhone, first add Ensemus to your Home Screen from the Share menu, then open it from there."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What you get alerts about"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Alerts come only for topics you get by email "
+          },
+          {
+            "t": "strong",
+            "v": "As it happens"
+          },
+          {
+            "t": "text",
+            "v": ". For each chat or device, tick the topics you want, then press "
+          },
+          {
+            "t": "strong",
+            "v": "Save topics"
+          },
+          {
+            "t": "text",
+            "v": ". Approvals and reviews, and answers and mentions, are ticked to start with."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A few alerts about your company's access to Ensemus always come. You get at most 30 alerts an hour on each chat or device; anything past that waits in your inbox. Anything you open within half a minute is not alerted."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Stop alerts"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": " under the chat or device. Nothing more is sent there."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If you block the bot in Telegram, or your device stops accepting alerts, Ensemus stops by itself, and your alerts page says why."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You get alerts only in the company where you set them up. Set them up in each company you belong to."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "telegram-commands",
+    "title": "Working from Telegram",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can add work, see what waits for you, comment, and approve or reject simple steps by sending commands to your company's Ensemus bot in Telegram."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Before you start"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Your company has a Telegram bot set up, and you have linked a chat on "
+            },
+            {
+              "t": "strong",
+              "v": "Notifications"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "strong",
+              "v": "Telegram and phone alerts"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "An owner or admin has allowed work in Telegram. When it is allowed, the bot sends work titles and step names to the chats that take commands, and Telegram keeps them."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Allow it for the company (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Notifications"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "Telegram and phone alerts"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "Working from Telegram"
+            },
+            {
+              "t": "text",
+              "v": ", press "
+            },
+            {
+              "t": "strong",
+              "v": "Allow work in Telegram"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Stop work in Telegram"
+          },
+          {
+            "t": "text",
+            "v": " to turn it off again. Chats stop taking commands at once."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Take commands in your chat"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "Working from Telegram"
+            },
+            {
+              "t": "text",
+              "v": ", find your chat and press "
+            },
+            {
+              "t": "strong",
+              "v": "Take commands here"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A chat takes commands for one company at a time."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Commands"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "code",
+              "v": "/new"
+            },
+            {
+              "t": "text",
+              "v": " and a title: new work for you."
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "/list"
+            },
+            {
+              "t": "text",
+              "v": ": what waits for you, each with a code that works for a day."
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "/reply"
+            },
+            {
+              "t": "text",
+              "v": ", a code and your text: a comment on that work."
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "/approve"
+            },
+            {
+              "t": "text",
+              "v": " and a code: approve that step."
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "/reject"
+            },
+            {
+              "t": "text",
+              "v": ", a code and why: reject that step."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The bot answers within a minute or so."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What you cannot do from a chat"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Steps that send something outside Ensemus, change something through a connection, ask you to review the work itself, or concern confidential or restricted work are decided in Ensemus. "
+          },
+          {
+            "t": "code",
+            "v": "/list"
+          },
+          {
+            "t": "text",
+            "v": " tells you how many of those are waiting. If a step changed after you listed it, send "
+          },
+          {
+            "t": "code",
+            "v": "/list"
+          },
+          {
+            "t": "text",
+            "v": " again. Your own confidential or restricted work is not listed, so its title never goes to Telegram."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "install-on-your-phone",
+    "title": "Install Ensemus on your phone",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can add Ensemus to your phone's home screen, so it opens like an app."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "On Android, in Chrome"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open Ensemus and sign in."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Open the browser menu and choose "
+            },
+            {
+              "t": "strong",
+              "v": "Install app"
+            },
+            {
+              "t": "text",
+              "v": " or "
+            },
+            {
+              "t": "strong",
+              "v": "Add to home screen"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "On an iPhone, in Safari"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open Ensemus and sign in."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Share"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "Add to Home Screen"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it keeps on your phone"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Nothing you see in Ensemus is stored on the phone. Every page comes from your company's Ensemus each time, under your access. To get alerts on the phone, turn them on in "
+          },
+          {
+            "t": "strong",
+            "v": "Notifications"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "strong",
+            "v": "Telegram and phone alerts"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "digests",
+    "title": "Your digests",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can get a summary of what waits for you, every day or once a week, at the hour you choose."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Turn on a digest"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open your digests"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose "
+            },
+            {
+              "t": "strong",
+              "v": "By email"
+            },
+            {
+              "t": "text",
+              "v": " or "
+            },
+            {
+              "t": "strong",
+              "v": "On Telegram"
+            },
+            {
+              "t": "text",
+              "v": ". Telegram appears once you have linked a chat on your alerts page."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose how often, the day for a weekly one, the hour and your time zone."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Turn on"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What a digest says"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "On Telegram:"
+            },
+            {
+              "t": "text",
+              "v": " how many decisions wait for you, how much of your work is overdue or due soon, and how many notices you have not read, with a link to your inbox. It never says what the things are."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "By email:"
+            },
+            {
+              "t": "text",
+              "v": " that your digest is ready, with a link to your inbox. Your email choices on "
+            },
+            {
+              "t": "strong",
+              "v": "Notifications"
+            },
+            {
+              "t": "text",
+              "v": " apply."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Turn off"
+          },
+          {
+            "t": "text",
+            "v": " to stop it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rules",
+    "title": "Rules",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A rule acts on work by itself. Owners and admins make rules. A rule acts as the person who saved it, with what they may do at the time."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Make a rule"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open rules"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New rule"
+            },
+            {
+              "t": "text",
+              "v": ", say what should happen, such as \"If overdue 2 days, reassign to Aziz and alert\"."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Draft the rule"
+            },
+            {
+              "t": "text",
+              "v": ", check the draft, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save rule"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Other sentences the rules page reads:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "When due in 3 days, alert the owner"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "When status changes to blocked, alert me"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "When an email arrives, create work and notify me"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "When a webhook arrives, create work"
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Names must match one member exactly, or by first name when only one person has it."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What rules can do"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Give the work to someone, alert someone, add a comment, or move the due date later."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Email and webhook rules make one piece of work, and can alert."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A rule acts once for each time something happens. Moving a due date arms an overdue rule again."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Rules look at public and internal work only, and only at work the rule's person can see."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A change made by a rule does not set off other rules."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "A rule's web address"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A webhook rule shows its address once, when you save it. Keep it secret. Send it a POST with a JSON body. A "
+          },
+          {
+            "t": "code",
+            "v": "title"
+          },
+          {
+            "t": "text",
+            "v": " and a "
+          },
+          {
+            "t": "code",
+            "v": "from"
+          },
+          {
+            "t": "text",
+            "v": " fill the new work's title."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Pause or remove a rule"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On the rules page, press "
+          },
+          {
+            "t": "strong",
+            "v": "Pause"
+          },
+          {
+            "t": "text",
+            "v": " or "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": ". A rule whose person leaves is paused, and says so."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shared-inboxes",
+    "title": "Shared inboxes",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Mail to a shared address, such as your support address, becomes work. A reply is drafted for a second person to approve, and nothing is sent until they do."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Set up a shared inbox (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open shared inboxes"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Fill in "
+            },
+            {
+              "t": "strong",
+              "v": "New shared inbox"
+            },
+            {
+              "t": "text",
+              "v": ": its name, the address people write to, and who it files work as."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "To get drafted replies, also pick who approves replies and the email connection they go out through."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Set up inbox"
+            },
+            {
+              "t": "text",
+              "v": ", and copy the forwarding address it shows. It is shown only once."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In your mail service, forward each message to that address as JSON with "
+            },
+            {
+              "t": "code",
+              "v": "from"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "code",
+              "v": "name"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "code",
+              "v": "subject"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "code",
+              "v": "text"
+            },
+            {
+              "t": "text",
+              "v": " and "
+            },
+            {
+              "t": "code",
+              "v": "message_id"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What happens to each message"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Within a minute or so, it becomes work, titled by its kind: invoice, order, complaint, question or email. Urgent mail starts with "
+            },
+            {
+              "t": "code",
+              "v": "!"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The work holds who wrote and what they wrote."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "If replies are on, a short reply in the sender's language waits for the approver. They can change it before approving, as with any email."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Your company's email rules hear of it."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Pause or remove an inbox"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Pause"
+          },
+          {
+            "t": "text",
+            "v": " or "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": ". Removing it stops its forwarding address and deletes the mail kept there. Work it filed stays."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ready-made-assistants",
+    "title": "Ready-made assistants",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can install a ready-made assistant for a department: an accountant, HR onboarding, sales follow-up, support triage or procurement assistant. Each comes with its skills and a starter workflow of rules."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Install one"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open ready-made assistants"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Install"
+            },
+            {
+              "t": "text",
+              "v": " on the one you want."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Follow "
+            },
+            {
+              "t": "strong",
+              "v": "Review the draft"
+            },
+            {
+              "t": "text",
+              "v": ". In the Studio, check what it says, give it a budget, and publish it as you would any assistant."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Follow "
+            },
+            {
+              "t": "strong",
+              "v": "turn its rules on"
+            },
+            {
+              "t": "text",
+              "v": " and turn on the rules you want."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Nothing runs until you publish the draft and turn the rules on."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What every ready-made assistant does"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It reads work and files, and drafts. It never sends, pays or signs anything."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "It works with public and internal information only."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Its skills are written into its instructions, so you read them when you review it."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Remove one"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Remove"
+          },
+          {
+            "t": "text",
+            "v": ". The draft is put away and its starter rules are deleted. A version you already published goes on working until you stop it in the Studio."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "example-tasks",
+    "title": "Example tasks for assistants",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can save example tasks for an assistant draft, and check before publishing whether a change makes each one better or worse."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Save an example"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open example tasks"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Pick the assistant draft."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New example"
+            },
+            {
+              "t": "text",
+              "v": ", give it a name and describe the task."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose the steps the task takes, and the kind of data each step touches."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Say whether it should go through or be stopped, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save example"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Check the examples"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Check every example now"
+          },
+          {
+            "t": "text",
+            "v": ". Within a minute or so, each example shows whether it went as expected, and whether that is better, worse or the same as the version published now."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What a check shows"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A check shows what the assistant is allowed to do for each task: its tools, the data it may use, its limits and the approvals it needs. No model is called, so it does not judge the quality of the assistant's words. The checks required to publish still run as before."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "api-keys-and-webhooks",
+    "title": "API keys and webhooks",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can let another system read work with an API key, and tell it when work changes with a webhook."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Make an API key"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open API keys and webhooks"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New API key"
+            },
+            {
+              "t": "text",
+              "v": ", give it a name, choose the member it reads work as, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Make API key"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Copy the key. It is shown only once."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The other system sends it as "
+          },
+          {
+            "t": "code",
+            "v": "Authorization: Bearer ens_…"
+          },
+          {
+            "t": "text",
+            "v": " to "
+          },
+          {
+            "t": "code",
+            "v": "/api/v1/key/organizations/<company>/work-units/<work>"
+          },
+          {
+            "t": "text",
+            "v": ". It gets the title, status and dates of work that member can read, and nothing else. Press "
+          },
+          {
+            "t": "strong",
+            "v": "Revoke"
+          },
+          {
+            "t": "text",
+            "v": " to stop a key at once."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Add a webhook"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New webhook"
+            },
+            {
+              "t": "text",
+              "v": ", give it a name and an https address, and tick what to send."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Add webhook"
+            },
+            {
+              "t": "text",
+              "v": ", and copy the signing secret. It is shown only once."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each delivery says what happened and to which work, by ID. It never includes titles or other content. Check the "
+          },
+          {
+            "t": "code",
+            "v": "X-Ensemus-Signature"
+          },
+          {
+            "t": "text",
+            "v": " header with the signing secret, and read details with an API key."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When nothing arrives"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Deliveries are sent only once your operator has turned outgoing webhooks on. A webhook whose deliveries keep failing is paused, and says so."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If it says it needs a new signing secret, or that its secret can no longer be opened, remove it and add it again, and give the new secret to the other system."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "After Ensemus is restored from a backup, every API key is revoked and every webhook is paused. Make new keys, and turn on the webhooks you still want."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "assistant-memory",
+    "title": "Assistant memory",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Assistants remember your company's verified facts, and nothing else. People propose facts and review them in Knowledge. Owners and admins can see that memory in one place and have a fact forgotten."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "See what assistants are given"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On "
+          },
+          {
+            "t": "strong",
+            "v": "Work"
+          },
+          {
+            "t": "text",
+            "v": ", follow "
+          },
+          {
+            "t": "strong",
+            "v": "Automation"
+          },
+          {
+            "t": "text",
+            "v": " at the bottom of the page, then "
+          },
+          {
+            "t": "strong",
+            "v": "Open assistant memory"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Have a fact forgotten"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Find the fact and press "
+            },
+            {
+              "t": "strong",
+              "v": "Forget"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Say why, and confirm."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Within a minute or so the fact is deleted, and assistants are no longer given it. This cannot be undone."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When a fact is not forgotten"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The page says why. A legal hold keeps a fact until the hold ends. A fact that a newer fact replaced stays while the newer one points to it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "assistant-cost-and-quality",
+    "title": "Assistant cost and quality",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can see, for each assistant, what it spent and how well it did."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open the scorecards"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On "
+          },
+          {
+            "t": "strong",
+            "v": "Work"
+          },
+          {
+            "t": "text",
+            "v": ", follow "
+          },
+          {
+            "t": "strong",
+            "v": "Automation"
+          },
+          {
+            "t": "text",
+            "v": " at the bottom of the page, then "
+          },
+          {
+            "t": "strong",
+            "v": "Open assistant cost and quality"
+          },
+          {
+            "t": "text",
+            "v": ". Choose the last 7, 30 or 90 days."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What each scorecard shows"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Runs"
+            },
+            {
+              "t": "text",
+              "v": ", and how many finished well, did not, or were stopped."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Success rate"
+            },
+            {
+              "t": "text",
+              "v": ": runs that finished well, out of those that finished."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Spent"
+            },
+            {
+              "t": "text",
+              "v": ": what the usage ledger recorded, and the cost of each run that finished well."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Steps people refused"
+            },
+            {
+              "t": "text",
+              "v": ": of the steps people were asked to approve, how many they refused."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where there is nothing to count yet, it says \"not yet\"."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "assistant-handoffs",
+    "title": "Handoffs between assistants",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When one assistant finishes some work, the person who started it can hand the work to the next assistant."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Plan a handoff (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open handoffs between assistants"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "In "
+            },
+            {
+              "t": "strong",
+              "v": "New handoff"
+            },
+            {
+              "t": "text",
+              "v": ", choose the assistant that finishes first and the one that takes over."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Save handoff"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When work is offered to you"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You get a notice when an assistant you started has finished and the next one is ready. On the handoffs page, press "
+          },
+          {
+            "t": "strong",
+            "v": "Start"
+          },
+          {
+            "t": "text",
+            "v": " to hand it on, or "
+          },
+          {
+            "t": "strong",
+            "v": "Not now"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Starting it is the same as starting any assistant: it must be published, you must be allowed to run it, and every step it takes needs the usual approvals."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "retried-runs",
+    "title": "Retried runs",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When an assistant run stops because the model could not be reached, no worker was free, or it was left unfinished, Ensemus tries it again for you."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "How it works"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It tries again after five minutes, and once more after twenty if it stops the same way."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "It runs as you, with your access, within your company's budget, and the same approvals apply."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "It never retries a run that was refused, stopped by a person, or ran out of budget."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "You get one notice when it finishes, or when Ensemus stops trying."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "See what was retried"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On "
+          },
+          {
+            "t": "strong",
+            "v": "Work"
+          },
+          {
+            "t": "text",
+            "v": ", follow "
+          },
+          {
+            "t": "strong",
+            "v": "Automation"
+          },
+          {
+            "t": "text",
+            "v": " at the bottom of the page, then "
+          },
+          {
+            "t": "strong",
+            "v": "Open retried runs"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       }
@@ -8493,6 +12086,659 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "t": "text",
             "v": "Nothing. Each organization has its own clients and projects, and two organizations can each have a client of the same name without seeing the other. A form that names a client or project from another organization gets the same answer as a typing mistake."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "client-portal",
+    "title": "Client portal",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can let a client see the work you share with them, and talk about it, without making them a member."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Share work with a client"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open client portal"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "Shared work"
+            },
+            {
+              "t": "text",
+              "v": ", enter the work's ID and press "
+            },
+            {
+              "t": "strong",
+              "v": "Share with its client"
+            },
+            {
+              "t": "text",
+              "v": ". The work must be in one of the client's projects, and public or internal."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The client sees its title, status and due date, kept up to date. Never internal comments, files or confidential work."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Give a contact a link"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "New link"
+            },
+            {
+              "t": "text",
+              "v": ", choose the client and type the contact's name."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Make link"
+            },
+            {
+              "t": "text",
+              "v": ", and send the link to the contact. It is shown only once and works for 90 days."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Revoke"
+          },
+          {
+            "t": "text",
+            "v": " to stop a link at once. If Ensemus is restored from a backup, every link is revoked, so make new ones."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Talk with the client"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The client comments on their page. The work's owner gets a notice. Reply under the work in "
+          },
+          {
+            "t": "strong",
+            "v": "Shared work"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "document-templates",
+    "title": "Document templates",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can fill in a service contract, an act of completed work or an invoice, in Uzbek or Russian, and save it as a file on a piece of work."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Make a document"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open document templates"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose the document and the language."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Fill in the fields you know. Empty ones become blanks to fill by hand."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Enter the ID of the work to save it on, from the work's page."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Save as a file on the work"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What to check"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each document is a starting draft. It does not calculate tax, totals or amounts in words. Check it with your lawyer or accountant before anyone signs it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "audit-export",
+    "title": "Audit export",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins can download a range of the company's audit log as one file, to give to an auditor."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Download it"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open audit export"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose the first and last day, up to a year."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Download"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What is in the file"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "The entries, as CSV: when, who, what they did or tried, to what, and whether it was allowed."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A manifest with the range, the number of entries, who made the file and when, and the SHA-256 of the CSV. Anyone can recompute the SHA-256 to check the CSV was not changed."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A range with more than 50,000 entries is refused; choose fewer days. Making the file is itself recorded in the audit log."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "payme-and-click-links",
+    "title": "Payme and Click links",
+    "section": "work",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can draft a Payme or Click payment link for an invoice, on the piece of work it is about, and send it to your client."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Add your company's IDs (owners and admins)"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On "
+            },
+            {
+              "t": "strong",
+              "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", follow "
+            },
+            {
+              "t": "strong",
+              "v": "Automation"
+            },
+            {
+              "t": "text",
+              "v": " at the bottom of the page, then "
+            },
+            {
+              "t": "strong",
+              "v": "Open Payme and Click links"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Enter your Payme merchant ID, or your Click service and merchant IDs, from your own merchant accounts, and the page your client returns to after paying."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Save"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "These IDs are shown on any checkout page and are not secrets."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Draft a link"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "New payment link"
+            },
+            {
+              "t": "text",
+              "v": ", enter the work's ID, choose Payme or Click, and enter the amount in so'm and what it is for."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Draft link"
+            },
+            {
+              "t": "text",
+              "v": ", copy the link, and send it to your client."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Cancel this link"
+          },
+          {
+            "t": "text",
+            "v": " if you no longer want it used."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Checking it was paid"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Ensemus does not contact Payme or Click and does not see whether a link was paid. Check that in your Payme or Click account."
           }
         ]
       }
@@ -18521,8 +22767,9 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 "v": "). See "
               },
               {
-                "t": "text",
-                "v": "What agents may do, and approvals"
+                "t": "link",
+                "v": "What agents may do, and approvals",
+                "href": "agent-tools-and-approvals"
               }
             ]
           ],
@@ -18691,17 +22938,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "It lists skills, and agents cannot use skills yet."
+                "v": "Its skills must be up to five published skill version IDs, each named once."
               }
             ],
             [
               {
                 "t": "text",
-                "v": "Remove "
+                "v": "Fix "
               },
               {
                 "t": "code",
                 "v": "skills"
+              },
+              {
+                "t": "text",
+                "v": ": at most five version IDs, no repeats"
               }
             ]
           ],
@@ -18868,6 +23119,367 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ]
   },
   {
+    "slug": "agent-tools-and-approvals",
+    "title": "What agents may do, and approvals",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An assistant may use only the abilities ticked when it was set up in Automation Studio, and only with the access of the person who started it. It cannot give itself more."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Abilities"
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "Ability"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What it does"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Can read the work it is given"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Reads that work's title, details and progress"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Can read attached files"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Reads the text of files attached to that work"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Can prepare draft files"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Saves a draft file on the work. New assistants start with this ticked, because a run's own answer is deleted when the run ends"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Can propose emails"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Writes an exact email for a person to approve. It never sends one itself"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Approvals"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When an assistant proposes an email, its run waits. The run page says "
+          },
+          {
+            "t": "strong",
+            "v": "Waiting for approval"
+          },
+          {
+            "t": "text",
+            "v": " and links to the approval."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The person asked is the work's accountable owner. If that is the person who started the run, or they cannot do it, another owner or admin who can see the work is asked. Nobody approves their own run's action."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The approval shows exactly what would be sent. Nothing goes out unless that person approves it. Once it is sent, the run carries on."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it cannot do"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It cannot send anything without a person's approval."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "If anything it tried was refused, its run does not end as "
+            },
+            {
+              "t": "strong",
+              "v": "Finished"
+            },
+            {
+              "t": "text",
+              "v": ". See "
+            },
+            {
+              "t": "link",
+              "v": "Checking and accepting agent output",
+              "href": "agent-output"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "agent-output",
+    "title": "Checking and accepting agent output",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open a piece of work, then its assistant activity, to see how a run ended."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "How a run ends"
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "Status"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Means"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Finished"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "It gave an answer, the answer named at least one work item or file it really read, or a draft file it saved lists its sources, and nothing it tried was refused"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Outcome unknown"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "One of those was missing. Check its result before relying on it"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Finished"
+          },
+          {
+            "t": "text",
+            "v": " does not mean the result is right. It means the checks above passed."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where the result is"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "What a run read and wrote is deleted when it ends. A draft file it saved stays with the work's files, and the run page links there. An assistant that may not save draft files leaves nothing to read, and Automation Studio warns about that."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Accepting it"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A run never marks work as done. When it ends, the work waits to be checked. A person reads the result, then marks the work done or moves it back to in progress. Another run can start once the work is back in progress."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "agent-studio",
     "title": "Agent Studio",
     "section": "agents",
@@ -18960,6 +23572,42 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
+            "v": "Skills it follows"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When your organization has published skills, the draft lists them under "
+          },
+          {
+            "t": "strong",
+            "v": "Skills it follows"
+          },
+          {
+            "t": "text",
+            "v": ". A skill adds reviewed instructions for how to do the work, after the assistant's own. It gives no ability or access. You can tick up to five."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Each says what information it may be used with. A run stops if it reads anything more sensitive, and it stops if a skill it uses is withdrawn or its signer is no longer trusted. Publishing refuses a skill that cannot be used. Rehearsals do not include skill instructions yet, so read the skills a draft names before you approve it."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
             "v": "Publish the approved revision"
           }
         ]
@@ -19031,6 +23679,966 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "t": "text",
             "v": "A workflow review needs its own rehearsal, review and security check, but no model checks."
           }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "assistants",
+    "title": "Assistants",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Assistants"
+          },
+          {
+            "t": "text",
+            "v": " lists the runs started on your behalf, those still going and those that have ended. Each opens a page with its steps, and a way to stop it while it runs."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Starting one"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open a piece of work, then its assistant activity, choose a published assistant and press "
+          },
+          {
+            "t": "strong",
+            "v": "Start a run"
+          },
+          {
+            "t": "text",
+            "v": ". It works with your access and no more."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Before you start, the page says if nothing can run yet: when no AI model is turned on, or no spending limit is set for this month. A spending limit is set per month, so a new month needs one too."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "While a run is going, the work cannot take another. After it ends, see "
+          },
+          {
+            "t": "link",
+            "v": "Checking and accepting agent output",
+            "href": "agent-output"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "assistant-chat",
+    "title": "Ask an assistant",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can tell an assistant what you need on a piece of work, in your own words, and send it more messages afterwards."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where it is"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open a piece of work, then "
+          },
+          {
+            "t": "strong",
+            "v": "Assistant activity"
+          },
+          {
+            "t": "text",
+            "v": ". At the bottom, choose "
+          },
+          {
+            "t": "strong",
+            "v": "Tell an assistant what you need, in your own words"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "How it works"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Each message you send starts a run of the assistant you choose, on that work. It works the same way as "
+            },
+            {
+              "t": "strong",
+              "v": "Start a run"
+            },
+            {
+              "t": "text",
+              "v": ": the same access, limits, budget and approvals."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The assistant reads your message, and your earlier messages on the same work, up to the last ten. The newest is the one it answers."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "One assistant works on a piece of work at a time. While one is working, wait for it to finish before you send the next message."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The assistant cannot stop and ask you a question halfway. If it needs more from you, send another message."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where the answer is"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An assistant's answer is what it saves to the work's files. Each of your messages shows the files its run saved and links to "
+          },
+          {
+            "t": "strong",
+            "v": "What it did"
+          },
+          {
+            "t": "text",
+            "v": ". What the model wrote along the way is deleted when the run ends, so an assistant that is not allowed to save a draft file leaves nothing to read."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Who sees your messages"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Only you. An assistant reads them only on runs you start on that work. Other people's comments on the work are never given to an assistant."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What you need"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "A role that can run assistants, and the right to change the work."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "The work has to be in progress or not started yet, as for any run."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "At least one published assistant."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Messages are plain text, up to 4,000 characters."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "assistant-value-report",
+    "title": "What assistants did",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A monthly page for people who publish assistants: what each assistant did, what it cost and how often people turned it down."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Where it is"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open "
+          },
+          {
+            "t": "strong",
+            "v": "Assistants"
+          },
+          {
+            "t": "text",
+            "v": ". At the bottom, choose "
+          },
+          {
+            "t": "strong",
+            "v": "What assistants did this month"
+          },
+          {
+            "t": "text",
+            "v": ". Owners and admins see the link. Use "
+          },
+          {
+            "t": "strong",
+            "v": "Month before"
+          },
+          {
+            "t": "text",
+            "v": " and "
+          },
+          {
+            "t": "strong",
+            "v": "Month after"
+          },
+          {
+            "t": "text",
+            "v": " to move between months."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it counts"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Runs an assistant started in that month (in UTC), on work you can see. A helper run that an assistant started for itself counts as part of its parent run."
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Finished"
+            },
+            {
+              "t": "text",
+              "v": ": ended with an answer that passed its checks."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Not confirmed"
+            },
+            {
+              "t": "text",
+              "v": ": ended with an answer its checks could not confirm."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Stopped by a person"
+            },
+            {
+              "t": "text",
+              "v": ": someone pressed stop."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Ended otherwise"
+            },
+            {
+              "t": "text",
+              "v": ": failed, ran out of budget or time, or a rule refused it."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Still going"
+            },
+            {
+              "t": "text",
+              "v": ": not ended yet."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Approvals asked"
+            },
+            {
+              "t": "text",
+              "v": " and "
+            },
+            {
+              "t": "strong",
+              "v": "Turned down"
+            },
+            {
+              "t": "text",
+              "v": ": requests that needed someone's approval, and how many were refused."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Work since completed"
+            },
+            {
+              "t": "text",
+              "v": ": runs whose piece of work a person has since marked complete. It does not mean the assistant did all of that work."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Recorded cost"
+            },
+            {
+              "t": "text",
+              "v": ": what the run recorded. It can be an estimate, not a bill."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it does not do"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "It reports facts from the records and nothing else. It scores no person or assistant, and it does not guess why a run ended as it did. Runs on work you cannot see are not counted, so two people can see different numbers."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "assistant-track-record",
+    "title": "An assistant's track record",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If you publish assistants, you can see how far each one has earned your trust, from what its runs actually did."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open it"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Assistants"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "What assistants did"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Select an assistant's name."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it shows"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "For each published version, over the last 90 days, on work you can see:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "how many runs it had, and how they ended"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "how many of its requests people turned down, and how many runs a person stopped"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "what it cost, as recorded"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "a stage, with the reasons for it"
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A new version starts its own record, because it can behave differently from the one before."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "The stages"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "New"
+            },
+            {
+              "t": "text",
+              "v": ": fewer than 10 runs have ended. There is not enough to go on yet."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Building a record"
+            },
+            {
+              "t": "text",
+              "v": ": it is mostly doing well, but not yet long or well enough to be steady."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Steady"
+            },
+            {
+              "t": "text",
+              "v": ": at least 25 runs have ended, at least 80% finished with an answer that passed its checks, and nobody said no."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Needs attention"
+            },
+            {
+              "t": "text",
+              "v": ": someone turned down one of its requests or stopped one of its runs. Look at those runs first."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it does not do"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The stage is advice. It never changes what the assistant may do: anything it sends outside Ensemus still needs someone's approval, whatever its record. Giving it more work or more people is your decision."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "workflow-from-words",
+    "title": "Describe a workflow in your own words",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Instead of placing every step by hand, you can say how a process goes and let an assistant draft the steps."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Before you start"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "You need to be able to build workflows in the Automation Studio and to start assistants."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Someone who manages assistants has to have published one that can save draft files."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Ask for a draft"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Automation Studio"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "Workflow drafts"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under the list, choose "
+            },
+            {
+              "t": "strong",
+              "v": "Describe a workflow in your own words"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Write how the process goes: who does what, who approves, and what proves it is done."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose the assistant and select "
+            },
+            {
+              "t": "strong",
+              "v": "Ask for a draft"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "This makes a piece of work holding your description and starts the assistant on it. It works with your access, within the limits set when it was published, and the run counts toward your budget like any other."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Use the draft"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The page updates when the assistant has finished. For each file it saved, you see:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "the steps it drafted, in order"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "anything the Studio will ask you to fix before the workflow can be rehearsed"
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Give the workflow a name and select "
+          },
+          {
+            "t": "strong",
+            "v": "Use this draft"
+          },
+          {
+            "t": "text",
+            "v": ". You land on the new workflow draft, where you can change every step. It is reviewed, rehearsed and published like any workflow you build by hand."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it will not do"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It drafts steps for people, approvals and checks only. It never adds assistants or actions outside Ensemus; you add those yourself in the Studio."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Nothing becomes a workflow until you select "
+            },
+            {
+              "t": "strong",
+              "v": "Use this draft"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "If the assistant saves no file, or a file that is not a workflow, the page says so. You can tell it more from the work's messages, or ask again."
+            }
+          ]
         ]
       }
     ]
@@ -20936,6 +26544,106 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "t": "text",
             "v": "A license is installed for one organization. On a deployment with several, it has to be installed for each, and each organization sees only its own files."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "language",
+    "title": "Choose your language",
+    "section": "admin",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can see the menus in English, Oʻzbekcha or Русский."
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Account and support"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "At the bottom, under "
+            },
+            {
+              "t": "strong",
+              "v": "Language"
+            },
+            {
+              "t": "text",
+              "v": ", choose your language."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Select "
+            },
+            {
+              "t": "strong",
+              "v": "Save language"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Your choice is remembered in this browser. On another browser or device, choose it again."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "So far the menus are translated. Pages that are not translated yet stay in English."
           }
         ]
       }

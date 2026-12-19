@@ -392,6 +392,68 @@ export const PORTABILITY_INVENTORY = [
   inventory('work.work_comments', 'history', 'quarantined'),
   // 0821. When one person last opened Home. It means nothing anywhere else, and is never exported.
   inventory('experience.home_visits', 'policy', 'private_excluded'),
+  // 0860. A copy that began making work in another system would surprise people, so none leaves.
+  inventory('work.work_schedules', 'work', 'operational_excluded'),
+  inventory('work.work_schedule_occurrences', 'work', 'operational_excluded'),
+  // 0862. Where a person's alerts go is theirs and this deployment's, and a copy must never send to it.
+  inventory('platform.alert_channels', 'people', 'credentials_excluded'),
+  inventory('platform.alert_deliveries', 'people', 'operational_excluded'),
+  inventory('platform.alert_telegram_cursor', 'people', 'operational_excluded'),
+  // 0864. A person's own shortcuts into this deployment's list, naming its people and projects by ID.
+  inventory('work.saved_work_views', 'work', 'operational_excluded'),
+  // 0865. What a person said to an assistant, kept with its run like the run's own words.
+  inventory('ai.run_messages', 'agents', 'private_excluded'),
+  // 0866. Which example companies were added; their clients, project and work are exported as themselves.
+  inventory('experience.starter_sets', 'work', 'operational_excluded'),
+  // 0867. Short-lived holds on prepaid credit; the ledger is the record of what was spent.
+  inventory('billing.credit_holds', 'history', 'operational_excluded'),
+  // 0900. Which chats take commands, what they sent, the day-long codes and the replies all belong to this
+  // deployment's bot and its people's chats. A copy must never act on them or send to them.
+  inventory('platform.telegram_settings', 'connections', 'operational_excluded'),
+  inventory('platform.telegram_command_chats', 'people', 'credentials_excluded'),
+  inventory('platform.telegram_commands', 'people', 'private_excluded'),
+  inventory('platform.telegram_refs', 'people', 'operational_excluded'),
+  inventory('platform.telegram_outbox', 'people', 'private_excluded'),
+  // 0901. A rule acts as a person of this deployment, and a webhook rule's address is a secret here. A copy
+  // that started acting on its own would surprise people, so none of it leaves.
+  inventory('work.automation_rules', 'work', 'operational_excluded'),
+  inventory('work.automation_events', 'work', 'private_excluded'),
+  inventory('work.automation_firings', 'work', 'operational_excluded'),
+  inventory('work.automation_cursors', 'work', 'operational_excluded'),
+  // 0902. An inbox's forwarding address is a secret of this deployment, and its kept mail is filed as work,
+  // which leaves with the work. A copy must never take mail at the old address.
+  inventory('work.shared_inboxes', 'connections', 'credentials_excluded'),
+  inventory('work.shared_inbox_messages', 'work', 'private_excluded'),
+  // 0903. Which templates this deployment installed. The draft and rules they made follow their own rules.
+  inventory('work.assistant_installs', 'agents', 'operational_excluded'),
+  // 0904. Examples and trials are checks of this deployment's drafts. A copy re-checks its own.
+  inventory('work.assistant_examples', 'agents', 'operational_excluded'),
+  inventory('work.example_trials', 'agents', 'operational_excluded'),
+  // 0905. Keys and signing secrets are credentials of this deployment; deliveries are its own log.
+  inventory('work.api_keys', 'connections', 'credentials_excluded'),
+  inventory('work.webhook_subscriptions', 'connections', 'credentials_excluded'),
+  inventory('work.outgoing_webhook_deliveries', 'connections', 'operational_excluded'),
+  // 0906. A record that a fact was asked to be forgotten, by whom and why. It stays with this deployment.
+  inventory('work.memory_forget_requests', 'knowledge', 'operational_excluded'),
+  // 0907. Plans name this deployment's assistants; offers are for its people. A copy plans its own.
+  inventory('work.assistant_handoffs', 'agents', 'operational_excluded'),
+  inventory('work.handoff_offers', 'agents', 'operational_excluded'),
+  // 0908. A company's approval choices, second signatures and day-long allowances belong to this deployment.
+  inventory('work.approval_policies', 'policy', 'operational_excluded'),
+  inventory('work.approval_cosigns', 'history', 'operational_excluded'),
+  inventory('work.approval_allowances', 'policy', 'operational_excluded'),
+  // 0909. A person's own digest choice, naming this deployment's chat. A copy sends nothing to it.
+  inventory('work.digest_subscriptions', 'people', 'operational_excluded'),
+  // 0910. Retries of this deployment's runs. They mean nothing in a copy.
+  inventory('work.run_retry_chains', 'agents', 'operational_excluded'),
+  // 0911. Portal links are secrets of this deployment; shares are snapshots; the client conversation
+  // stays with this deployment's portal.
+  inventory('work.portal_access', 'clients', 'credentials_excluded'),
+  inventory('work.portal_shares', 'clients', 'operational_excluded'),
+  inventory('work.portal_comments', 'clients', 'private_excluded'),
+  // 0912. A company's own merchant IDs and the payment links it drafted belong to this deployment.
+  inventory('work.payment_link_settings', 'connections', 'operational_excluded'),
+  inventory('work.invoice_payment_drafts', 'work', 'operational_excluded'),
 ] as const;
 
 /**
@@ -401,6 +463,45 @@ export const PORTABILITY_INVENTORY = [
 export const INVENTORY_LATER_TABLES: ReadonlySet<string> = new Set([
   'work.work_comments',
   'experience.home_visits',
+  'work.work_schedules',
+  'work.work_schedule_occurrences',
+  'platform.alert_channels',
+  'platform.alert_deliveries',
+  'platform.alert_telegram_cursor',
+  'work.saved_work_views',
+  'ai.run_messages',
+  'experience.starter_sets',
+  'billing.credit_holds',
+  'platform.telegram_settings',
+  'platform.telegram_command_chats',
+  'platform.telegram_commands',
+  'platform.telegram_refs',
+  'platform.telegram_outbox',
+  'work.automation_rules',
+  'work.automation_events',
+  'work.automation_firings',
+  'work.automation_cursors',
+  'work.shared_inboxes',
+  'work.shared_inbox_messages',
+  'work.assistant_installs',
+  'work.assistant_examples',
+  'work.example_trials',
+  'work.api_keys',
+  'work.webhook_subscriptions',
+  'work.outgoing_webhook_deliveries',
+  'work.memory_forget_requests',
+  'work.assistant_handoffs',
+  'work.handoff_offers',
+  'work.approval_policies',
+  'work.approval_cosigns',
+  'work.approval_allowances',
+  'work.digest_subscriptions',
+  'work.run_retry_chains',
+  'work.portal_access',
+  'work.portal_shares',
+  'work.portal_comments',
+  'work.payment_link_settings',
+  'work.invoice_payment_drafts',
 ]);
 
 // Federation trust, copies and transfer receipts belong to their source deployment. The original

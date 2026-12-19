@@ -77,7 +77,32 @@ describe('loadWebConfig', () => {
       allowSignup: false,
       connectorsEnabled: false,
       mailEnabled: false,
+      alerts: { telegramBot: null, pushPublicKey: null },
     });
+  });
+
+  it('offers alerts only when their public halves are named, and well formed', () => {
+    const key = `B${'a'.repeat(86)}`;
+    expect(
+      loadWebConfig({
+        ...valid,
+        ENSEMUS_TELEGRAM_BOT_USERNAME: 'EnsemusAlertsBot',
+        ENSEMUS_WEB_PUSH_PUBLIC_KEY: key,
+      }).alerts,
+    ).toEqual({ telegramBot: 'EnsemusAlertsBot', pushPublicKey: key });
+    expect(
+      loadWebConfig({
+        ...valid,
+        ENSEMUS_TELEGRAM_BOT_USERNAME: '',
+        ENSEMUS_WEB_PUSH_PUBLIC_KEY: '',
+      }).alerts,
+    ).toEqual({ telegramBot: null, pushPublicKey: null });
+    expect(() => loadWebConfig({ ...valid, ENSEMUS_TELEGRAM_BOT_USERNAME: 'not a bot' })).toThrow(
+      'ENSEMUS_TELEGRAM_BOT_USERNAME',
+    );
+    expect(() => loadWebConfig({ ...valid, ENSEMUS_WEB_PUSH_PUBLIC_KEY: 'short' })).toThrow(
+      'ENSEMUS_WEB_PUSH_PUBLIC_KEY',
+    );
   });
 
   it('turns platform email on only when asked', () => {

@@ -15,8 +15,10 @@ import {
   type ToolConnectorType,
   type ToolManifest,
 } from '@ensemus/domain/ai-tools';
+import { EMAIL_SEND_CONNECTION } from '@ensemus/domain/suite-tools';
 import type { ConnectionFacts, ResourceFacts, SourceAccess } from '@ensemus/policy';
 import { and, asc, eq, inArray, isNull, or } from 'drizzle-orm';
+import { z } from 'zod';
 
 const SOURCE_ACCESS: readonly SourceAccess[] = ['read', 'write', 'owner'];
 
@@ -142,6 +144,8 @@ export type UsableConnection = {
   displayName: string;
   /** The suite tools this run could use it for, by the rule's owner and scopes. */
   toolIds: readonly string[];
+  /** For email only: the one address this connection sends as. An email from any other is refused. */
+  sendsAs?: string;
 };
 
 const suiteManifests = (TOOL_MANIFESTS as readonly ToolManifest[]).filter(
@@ -163,6 +167,46 @@ export function toolsUsableOn(connection: ConnectionFacts, membershipId: string)
       return binding.scopes.every((scope) => connection.grantedScopes.includes(scope));
     })
     .map((tool) => tool.id);
+}
+
+const senderSchema = z.object({ fromAddress: z.email().max(254) });
+
+/**
+ * The organization's active email connections, for a run that was granted `email.send` (ADR-041 D3). The tool
+ * has always needed a connection named, and a model can only name one it was told about.
+ */
+export async function listEmailSendConnections(tx: Tx): Promise<readonly UsableConnection[]> {
+  const rows = await tx
+    .select({
+      id: connections.id,
+      displayName: connections.displayName,
+      config: connections.config,
+    })
+    .from(connections)
+    .where(
+      and(
+        eq(connections.state, 'active'),
+        inArray(connections.connectorType, [...EMAIL_SEND_CONNECTION.connectorTypes]),
+        isNull(connections.ownerMembershipId),
+      ),
+    )
+    .orderBy(asc(connections.displayName), asc(connections.id))
+    .limit(50);
+  // One with no address it can send as could only be refused, so it is not offered.
+  return rows.flatMap(({ config, id, displayName }) => {
+    const sender = senderSchema.safeParse(config);
+    if (!sender.success) return [];
+    return [
+      {
+        id,
+        displayName,
+        connectorType: 'email_smtp' as const,
+        owner: 'organization' as const,
+        toolIds: ['email.send'],
+        sendsAs: sender.data.fromAddress,
+      },
+    ];
+  });
 }
 
 /**

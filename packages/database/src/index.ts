@@ -79,3 +79,4 @@ export * from './schema-expansion';
 export * from './schema-skills';
 export * from './schema-tenancy';
 export * from './schema-federation';
+export * from './schema-automation';

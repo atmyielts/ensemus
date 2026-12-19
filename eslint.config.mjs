@@ -386,6 +386,16 @@ const mailWorkerFiles = [
   'workers/workflow/src/mail-worker.ts',
   'workers/workflow/src/mail/**/*.ts',
 ];
+// The alert sender logs in as the mailer in its own process (ADR-044 D5), through its own module, which
+// only its own files may open. Neither worker may open the other's.
+const alertDatabase = {
+  group: ['@ensemus/database/alerts'],
+  message: 'Alert-worker only: this login reads every tenant member and alert channel (0862).',
+};
+const alertWorkerFiles = [
+  'workers/workflow/src/alert-worker.ts',
+  'workers/workflow/src/alerts/**/*.ts',
+];
 
 // Files that are agent-worker's own, so they alone may name the agent database entry.
 const agentWorkerFiles = [
@@ -501,6 +511,7 @@ export default tseslint.config(
       vendorIssuer,
       agentDatabase,
       mailerDatabase,
+      alertDatabase,
       operatorDatabase,
     ],
     ['packages/database/**', 'packages/auth/**', 'tests/**', 'apps/web/**'],
@@ -542,6 +553,7 @@ export default tseslint.config(
       knowledgeWorkerCode,
       ssoOperator,
       mailerDatabase,
+      alertDatabase,
     ],
   ),
   restrict(
@@ -555,9 +567,10 @@ export default tseslint.config(
       testDoubles,
       agentDatabase,
       mailerDatabase,
+      alertDatabase,
       operatorDatabase,
     ],
-    [...agentWorkerFiles, ...mailWorkerFiles],
+    [...agentWorkerFiles, ...mailWorkerFiles, ...alertWorkerFiles],
   ),
   restrict(mailWorkerFiles, [
     rawDatabase,
@@ -567,6 +580,17 @@ export default tseslint.config(
     vendorIssuer,
     testDoubles,
     agentDatabase,
+    alertDatabase,
+  ]),
+  restrict(alertWorkerFiles, [
+    rawDatabase,
+    authDatabase,
+    bridge,
+    deployJobs,
+    vendorIssuer,
+    testDoubles,
+    agentDatabase,
+    mailerDatabase,
   ]),
   // Agent code. A rule set on the same files replaces the one before it, so each names everything.
   restrict(
@@ -799,6 +823,7 @@ export default tseslint.config(
       testDoubles,
       agentDatabase,
       mailerDatabase,
+      alertDatabase,
     ],
   ),
   restrict(
@@ -812,6 +837,7 @@ export default tseslint.config(
       testDoubles,
       agentDatabase,
       mailerDatabase,
+      alertDatabase,
       operatorDatabase,
       sandboxWorkerReach,
     ],
@@ -839,6 +865,7 @@ export default tseslint.config(
     testDoubles,
     agentDatabase,
     mailerDatabase,
+    alertDatabase,
     operatorDatabase,
     deployJobs,
   ]),
@@ -849,6 +876,7 @@ export default tseslint.config(
     testDoubles,
     agentDatabase,
     mailerDatabase,
+    alertDatabase,
     operatorDatabase,
     bridge,
   ]),

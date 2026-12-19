@@ -23,7 +23,7 @@ const LINT_WORDS = new Map<SpecLintCode, string>([
     'LIMIT_ABOVE_POLICY',
     'A limit is higher than this organization allows. Without a policy that says otherwise, an agent cannot delegate.',
   ],
-  ['SKILLS_NOT_SUPPORTED', 'It lists skills, and agents cannot use skills yet.'],
+  ['SKILLS_INVALID', 'Its skills must be up to five published skill version IDs, each named once.'],
   ['NOT_LINTED', 'Part of it could not be read.'],
 ]);
 

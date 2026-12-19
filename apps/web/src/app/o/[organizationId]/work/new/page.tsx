@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import Link from 'next/link';
 import { listActionConnections, listProjects } from '@ensemus/application';
 import { NewWorkForm } from '@/components/new-work-form';
 import { ErrorNotice, PageHead } from '@/components/ui';
@@ -36,6 +37,10 @@ export default async function NewWorkPage({
         requestKey={randomUUID()}
         canAskForReceipt={actionConnections.length > 0}
       />
+      <p className="muted">
+        Does this come round again?{' '}
+        <Link href={`/o/${organizationId}/work/repeating/new`}>Set up repeating work</Link>
+      </p>
     </>
   );
 }

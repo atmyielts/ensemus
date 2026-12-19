@@ -22,6 +22,12 @@
     "./support": "./src/support.ts",
     "./eraser": "./src/eraser.ts",
     "./mailer": "./src/mailer.ts",
+    "./alerts": "./src/alerts.ts",
+    "./rule-hooks": "./src/rule-hooks.ts",
+    "./inbox-intake": "./src/inbox-intake.ts",
+    "./api-keys": "./src/api-keys.ts",
+    "./portal": "./src/portal.ts",
+    "./public-doors": "./src/public-doors.ts",
     "./marketplace-operator": "./src/marketplace-operator.ts",
     "./federation": "./src/federation.ts",
     "./deployment": "./src/deployment.ts"
