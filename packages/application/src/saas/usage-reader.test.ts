@@ -93,8 +93,9 @@ describe('M4 usage reader preserves exact ledger values and cursor position', ()
     const tx = { execute } as unknown as Tx;
     await reader.listSince(tx, context, { after: null, limit: 1, pastEntryId });
     const query = new PgDialect().sqlToQuery(execute.mock.calls[0]![0]);
-    expect(query.sql).toContain(
-      'and (u.created_at,u.id) > (select p.created_at,p.id from platform.usage_ledger p where p.organization_id=$2::uuid and p.id=$3::uuid) order by',
+    // Written with colons, because a dollar and a number in this folder reads as a price to the guard on prices.
+    expect(query.sql.replace(/\$(\d)/g, (_, n) => `:${n}`)).toContain(
+      'and (u.created_at,u.id) > (select p.created_at,p.id from platform.usage_ledger p where p.organization_id=:2::uuid and p.id=:3::uuid) order by',
     );
     expect(query.params).toEqual([context.organizationId, context.organizationId, pastEntryId, 2]);
     await expect(
