@@ -21,6 +21,7 @@ import {
   mailRetryDelayMs,
 } from '@ensemus/domain/mail';
 import { renderMail, type MailContent } from '@ensemus/domain/mail-templates';
+import { messageLanguage } from '@ensemus/domain/mail-words';
 import { buildPlatformMessage, UnsafeMessage, type PlatformMessage } from './mime';
 import {
   accountMailContent,
@@ -157,10 +158,12 @@ function render(
   to: string,
   messageId: string,
   content: MailContent,
+  /** The language the recipient chose, as the database keeps it. */
+  language: string | null,
   unsubscribeToken: string | null,
   now: Date,
 ): PlatformMessage {
-  const mail = renderMail(content);
+  const mail = renderMail(content, messageLanguage(language));
   return buildPlatformMessage({
     fromAddress: deps.sender.fromAddress,
     fromName: deps.sender.fromName,
@@ -245,7 +248,9 @@ async function sendAccount(deps: MailDeps, claimed: ClaimedAccountMail) {
       deps.publicUrl,
       claimed.address,
     );
-    return content ? render(deps, claimed.address, claimed.messageId, content, null, now) : null;
+    return content
+      ? render(deps, claimed.address, claimed.messageId, content, claimed.language, null, now)
+      : null;
   });
 }
 
@@ -271,7 +276,7 @@ async function sendTenant(
       invitationLink,
     });
     return content
-      ? render(deps, claim.address, claim.messageId, content, unsubscribeToken, now)
+      ? render(deps, claim.address, claim.messageId, content, facts.language, unsubscribeToken, now)
       : null;
   });
 }

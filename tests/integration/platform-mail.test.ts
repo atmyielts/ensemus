@@ -23,7 +23,12 @@ import {
   withTenantTx,
   type TenantContext,
 } from '@ensemus/database';
-import { openAuthDatabase, queueAccountMail } from '@ensemus/database/auth';
+import {
+  openAuthDatabase,
+  queueAccountMail,
+  readPersonLanguage,
+  savePersonLanguage,
+} from '@ensemus/database/auth';
 import {
   claimAccountMail,
   claimTenantMail,
@@ -320,6 +325,32 @@ describe('platform mail', () => {
         ]),
         'EN572',
       );
+    });
+
+    it('knows the language the person chose, and only the auth role can say it (ADR-075)', async () => {
+      const user = await makeUser('acct-language');
+      expect(await readPersonLanguage(authDb.db, user.id)).toBeNull();
+      await savePersonLanguage(authDb.db, user.id, 'uz', { onlyIfUnset: true });
+      // Signing in on another browser never replaces what they chose; choosing again does.
+      await savePersonLanguage(authDb.db, user.id, 'ru', { onlyIfUnset: true });
+      expect(await readPersonLanguage(authDb.db, user.id)).toBe('uz');
+      await savePersonLanguage(authDb.db, user.id, 'ru');
+      expect(await readPersonLanguage(authDb.db, user.id)).toBe('ru');
+      await expect(
+        auth.query(`update identity.users set language = 'de' where id = $1`, [user.id]),
+      ).rejects.toThrow(/users_language_known/);
+      for (const client of [appClient, mailerClient])
+        await expect(
+          client.query(`update identity.users set language = 'en' where id = $1`, [user.id]),
+        ).rejects.toThrow(/permission denied/);
+      await expect(
+        appClient.query('select language from identity.users where id = $1', [user.id]),
+      ).rejects.toThrow(/permission denied/);
+
+      const id = await queue({ userId: user.id, address: user.email });
+      await onlyOursDue([id]);
+      expect(await claimAccountMail(mailer.db, DOMAIN)).toMatchObject({ id, language: 'ru' });
+      await recordOutcome(mailer.db, 'account', id, { status: 'sent' });
     });
 
     it('calls a claim a dead worker left unknown, and never sends it again', async () => {

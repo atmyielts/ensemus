@@ -12,6 +12,7 @@ import {
   telegramLinkCode,
 } from '@ensemus/domain/alerts';
 import { notificationTopicOf, type NotificationDelivery } from '@ensemus/domain/mail';
+import { messageLanguage } from '@ensemus/domain/mail-words';
 import {
   COMMANDS_PER_HOUR,
   TELEGRAM_HELP,
@@ -144,7 +145,7 @@ export async function sendTelegramReplies(deps: AlertDeps): Promise<number> {
 export { COMMANDS_PER_HOUR };
 
 async function deliver(deps: AlertDeps, due: DueAlert, now: Date): Promise<AlertOutcome> {
-  const sentence = alertSentence(due.notificationKind);
+  const sentence = alertSentence(due.notificationKind, messageLanguage(due.language));
   const path = alertPath(due.organizationId);
   if (due.channelKind === 'telegram') {
     if (!deps.telegram || !due.telegramChatId)

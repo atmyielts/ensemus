@@ -80,6 +80,8 @@ export type DueAlert = {
   telegramChatId: string | null;
   push: { endpoint: string; p256dh: string; auth: string } | null;
   recipientActive: boolean;
+  /** The language the person chose, or null (0935). */
+  language: string | null;
   read: boolean;
   /** The person's email choices, by topic. A topic with no row has its default. */
   deliveries: Record<string, string>;
@@ -100,6 +102,7 @@ type DueRow = {
   push_p256dh: string | null;
   push_auth: string | null;
   member_status: string | null;
+  language: string | null;
   read_at: Date | null;
   deliveries: Record<string, string> | null;
   sent_this_hour: number;
@@ -136,6 +139,7 @@ export async function gatherDueAlerts(
              n.kind as notification_kind, n.read_at,
              c.kind as channel_kind, c.topics, c.telegram_chat_id, c.push_endpoint, c.push_p256dh, c.push_auth,
              c.status as channel_status, m.status as member_status,
+             (select u.language from identity.users u where u.id = m.user_id) as language,
              (select jsonb_object_agg(p.topic, p.delivery) from org.notification_preferences p
                where p.organization_id = c.organization_id and p.membership_id = c.membership_id) as deliveries,
              (select count(*)::int from platform.alert_deliveries s
@@ -160,6 +164,7 @@ export async function gatherDueAlerts(
           ? { endpoint: row.push_endpoint, p256dh: row.push_p256dh, auth: row.push_auth }
           : null,
       recipientActive: row.member_status === 'active',
+      language: row.language,
       read: row.read_at !== null,
       deliveries: row.deliveries ?? {},
       sentThisHour: Number(row.sent_this_hour),

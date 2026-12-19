@@ -21,6 +21,7 @@ const notification = (overrides: Partial<TenantMailFacts> = {}): TenantMailFacts
   attempts: 0,
   sendBefore: new Date('2026-11-15T10:00:00Z'),
   organization: { name: 'Northwind', lifecycle: 'active' },
+  language: null,
   member: {
     membershipId: '44444444-4444-4444-8444-444444444444',
     name: 'Ada',

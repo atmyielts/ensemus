@@ -155,6 +155,9 @@ export function loadWebConfig(env: NodeJS.ProcessEnv = process.env) {
   };
 }
 
+/** What the provider is called until an operator names it. A page says this one in the reader's language. */
+export const UNNAMED_SIGN_IN_PROVIDER = 'your company account';
+
 /**
  * The one sign-in provider an operator may set up for the whole deployment, over OIDC. A discovery address
  * turns it on, and then the client's details have to be there. Compose passes an unset one as empty.
@@ -163,7 +166,7 @@ export function loadSignInProvider(env: NodeJS.ProcessEnv = process.env) {
   const discoveryUrl = env.ENSEMUS_OIDC_DISCOVERY_URL?.trim();
   if (!discoveryUrl) return null;
   // What its button says after "Continue with".
-  const name = env.ENSEMUS_OIDC_NAME?.trim() || 'your company account';
+  const name = env.ENSEMUS_OIDC_NAME?.trim() || UNNAMED_SIGN_IN_PROVIDER;
   if (name.length > 60) throw new ConfigError('ENSEMUS_OIDC_NAME is longer than 60 characters');
   return {
     name,

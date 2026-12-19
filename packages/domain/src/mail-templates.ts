@@ -3,6 +3,8 @@
 // company's own name, or anything a notification points at: it says what happened and links to Ensemus,
 // which checks access when the link is opened.
 import type { AccountMailKind } from './mail';
+import { messageText, type MessageLanguage } from './mail-words';
+import { notificationTitleIn } from './notification-words';
 
 export type RenderedMail = { subject: string; text: string; html: string };
 
@@ -66,8 +68,6 @@ type _AccountKindsCovered = AccountMailKind extends MailContent['kind'] ? true :
 const _covered: _AccountKindsCovered = true;
 void _covered;
 
-const SIGN_OFF = 'The Ensemus team';
-
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -89,8 +89,6 @@ function clean(value: string, max = 200): string {
   const folded = value.replace(CONTROL_OR_LINE_BREAK, ' ').trim();
   return folded.length > max ? `${folded.slice(0, max - 1)}…` : folded;
 }
-
-const greeting = (name: string) => (clean(name) ? `Hi ${clean(name, 80)},` : 'Hello,');
 
 /** A line of the message: plain words, or a link with the words for it. */
 type Block =
@@ -116,7 +114,7 @@ function toText(blocks: Block[]): string {
 
 const FONT = "font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
-function toHtml(subject: string, blocks: Block[]): string {
+function toHtml(subject: string, blocks: Block[], language: MessageLanguage): string {
   const body = blocks
     .map((block) => {
       if (block.type === 'p')
@@ -127,7 +125,7 @@ function toHtml(subject: string, blocks: Block[]): string {
           `style="display:inline-block;padding:12px 20px;border-radius:8px;background:#1f2a1c;` +
           `color:#ffffff;text-decoration:none;font-weight:600">${escapeHtml(block.label)}</a></p>` +
           `<p style="margin:0 0 16px;line-height:1.5;font-size:14px;color:#4a4a4a">` +
-          `If the button does not work, copy this address into your browser:<br>` +
+          `${escapeHtml(messageText(language, 'If the button does not work, copy this address into your browser:'))}<br>` +
           `<span style="word-break:break-all">${escapeHtml(block.href)}</span></p>`
         );
       if (block.type === 'list')
@@ -148,7 +146,7 @@ function toHtml(subject: string, blocks: Block[]): string {
     })
     .join('\n');
   return (
-    `<!doctype html>\n<html lang="en"><head><meta charset="utf-8">` +
+    `<!doctype html>\n<html lang="${language}"><head><meta charset="utf-8">` +
     `<meta name="viewport" content="width=device-width,initial-scale=1">` +
     `<title>${escapeHtml(subject)}</title></head>\n` +
     `<body style="margin:0;padding:24px;background:#f6f6f4;color:#1a1a1a;${FONT}">\n` +
@@ -157,157 +155,224 @@ function toHtml(subject: string, blocks: Block[]): string {
   );
 }
 
-function render(subject: string, blocks: Block[]): RenderedMail {
-  const safeSubject = clean(subject, 150);
-  return { subject: safeSubject, text: toText(blocks), html: toHtml(safeSubject, blocks) };
-}
-
-const plural = (count: number, one: string, many: string) => (count === 1 ? one : many);
-
 /** Every platform email. Throws on nothing: unexpected values are cleaned, never trusted. */
-export function renderMail(content: MailContent): RenderedMail {
+export function renderMail(content: MailContent, language: MessageLanguage = 'en'): RenderedMail {
+  const t = (english: string, values?: Readonly<Record<string, string | number>>) =>
+    messageText(language, english, values);
+  const greeting = (name: string) =>
+    clean(name) ? t('Hi {name},', { name: clean(name, 80) }) : t('Hello,');
+  const render = (subject: string, blocks: Block[]): RenderedMail => {
+    const safeSubject = clean(subject, 150);
+    return {
+      subject: safeSubject,
+      text: toText(blocks),
+      html: toHtml(safeSubject, blocks, language),
+    };
+  };
   const hello: Block = { type: 'p', text: greeting(content.recipientName) };
-  const signOff: Block = { type: 'p', text: SIGN_OFF };
+  const signOff: Block = { type: 'p', text: t('The Ensemus team') };
   switch (content.kind) {
     case 'password_reset':
-      return render('Reset your Ensemus password', [
+      return render(t('Reset your Ensemus password'), [
         hello,
         {
           type: 'p',
-          text: 'Someone asked to reset the password for your Ensemus account. If that was you, choose a new password here.',
+          text: t(
+            'Someone asked to reset the password for your Ensemus account. If that was you, choose a new password here.',
+          ),
         },
-        { type: 'link', label: 'Choose a new password', href: content.link },
+        { type: 'link', label: t('Choose a new password'), href: content.link },
         {
           type: 'p',
-          text: `The link works once, for the next ${content.validMinutes} minutes. If you didn't ask, you can ignore this email: your password stays as it is.`,
+          text: t(
+            "The link works once, for the next {minutes} minutes. If you didn't ask, you can ignore this email: your password stays as it is.",
+            { minutes: content.validMinutes },
+          ),
         },
         signOff,
       ]);
     case 'email_verification':
-      return render('Confirm your email address for Ensemus', [
+      return render(t('Confirm your email address for Ensemus'), [
         // No name: whoever created the account typed it, and that may not be the person reading this.
         { type: 'p', text: greeting('') },
         {
           type: 'p',
           text: content.account
-            ? `Someone created an Ensemus account that signs in as ${clean(content.account, 254)}. If that was you, confirm that this is your email address. It lets us tell you when something needs you, and helps you back in if you ever forget your password.`
-            : 'Someone created an Ensemus account with this email address. If that was you, confirm that the address is yours.',
+            ? t(
+                'Someone created an Ensemus account that signs in as {account}. If that was you, confirm that this is your email address. It lets us tell you when something needs you, and helps you back in if you ever forget your password.',
+                { account: clean(content.account, 254) },
+              )
+            : t(
+                'Someone created an Ensemus account with this email address. If that was you, confirm that the address is yours.',
+              ),
         },
-        { type: 'link', label: 'Confirm my email address', href: content.link },
+        { type: 'link', label: t('Confirm my email address'), href: content.link },
         {
           type: 'p',
-          text: `The link works for the next ${content.validHours} hours. Open it where you're signed in to Ensemus, or be ready to choose a password.`,
+          text: t(
+            "The link works for the next {hours} hours. Open it where you're signed in to Ensemus, or be ready to choose a password.",
+            { hours: content.validHours },
+          ),
         },
         {
           type: 'p',
-          text: "If you didn't create this account, don't follow the link. The address stays unconfirmed, and you don't need to do anything else.",
+          text: t(
+            "If you didn't create this account, don't follow the link. The address stays unconfirmed, and you don't need to do anything else.",
+          ),
         },
         signOff,
       ]);
     case 'email_change_confirm':
-      return render('Approve the change to your Ensemus email address', [
+      return render(t('Approve the change to your Ensemus email address'), [
         hello,
         {
           type: 'p',
-          text: `Someone asked to move your Ensemus account to ${clean(content.newAddress, 254)}. If that was you, approve it here, and we'll send one last link to the new address.`,
+          text: t(
+            "Someone asked to move your Ensemus account to {address}. If that was you, approve it here, and we'll send one last link to the new address.",
+            { address: clean(content.newAddress, 254) },
+          ),
         },
-        { type: 'link', label: 'Approve the change', href: content.link },
+        { type: 'link', label: t('Approve the change'), href: content.link },
         {
           type: 'p',
-          text: `The link works for the next ${content.validHours} hours. If you didn't ask for this, don't follow the link, and change your password to be safe.`,
+          text: t(
+            "The link works for the next {hours} hours. If you didn't ask for this, don't follow the link, and change your password to be safe.",
+            { hours: content.validHours },
+          ),
         },
         signOff,
       ]);
     case 'email_change_verify':
-      return render('Confirm your new email address for Ensemus', [
+      return render(t('Confirm your new email address for Ensemus'), [
         { type: 'p', text: greeting('') },
         {
           type: 'p',
           text: content.account
-            ? `Someone asked to move the Ensemus account that signs in as ${clean(content.account, 254)} to this email address. If that was you, finish the move here.`
-            : 'Someone asked to move an Ensemus account to this email address. If that was you, finish the move here.',
+            ? t(
+                'Someone asked to move the Ensemus account that signs in as {account} to this email address. If that was you, finish the move here.',
+                { account: clean(content.account, 254) },
+              )
+            : t(
+                'Someone asked to move an Ensemus account to this email address. If that was you, finish the move here.',
+              ),
         },
-        { type: 'link', label: 'Use this email address', href: content.link },
+        { type: 'link', label: t('Use this email address'), href: content.link },
         {
           type: 'p',
-          text: `The link works for the next ${content.validHours} hours, where you're signed in to that account. If it isn't yours, don't follow the link: nothing changes, and you don't need to do anything else.`,
+          text: t(
+            "The link works for the next {hours} hours, where you're signed in to that account. If it isn't yours, don't follow the link: nothing changes, and you don't need to do anything else.",
+            { hours: content.validHours },
+          ),
         },
         signOff,
       ]);
     case 'password_changed':
-      return render('Your Ensemus password was changed', [
+      return render(t('Your Ensemus password was changed'), [
         hello,
         {
           type: 'p',
-          text: 'The password for your Ensemus account was just changed, and you were signed out everywhere else. If that was you, there is nothing more to do.',
+          text: t(
+            'The password for your Ensemus account was just changed, and you were signed out everywhere else. If that was you, there is nothing more to do.',
+          ),
         },
         {
           type: 'p',
-          text: "If it wasn't you, reset your password straight away, and tell whoever looks after Ensemus at your company.",
+          text: t(
+            "If it wasn't you, reset your password straight away, and tell whoever looks after Ensemus at your company.",
+          ),
         },
-        { type: 'link', label: 'Reset my password', href: content.resetLink },
+        { type: 'link', label: t('Reset my password'), href: content.resetLink },
         signOff,
       ]);
     case 'email_changed':
-      return render('Your Ensemus email address was changed', [
+      return render(t('Your Ensemus email address was changed'), [
         hello,
         {
           type: 'p',
-          text: `Your Ensemus account was just moved away from ${clean(content.account, 254)}. It signs in with a different email address now, and was signed out everywhere else. If that was you, there is nothing more to do.`,
+          text: t(
+            'Your Ensemus account was just moved away from {account}. It signs in with a different email address now, and was signed out everywhere else. If that was you, there is nothing more to do.',
+            { account: clean(content.account, 254) },
+          ),
         },
         {
           type: 'p',
-          text: "If it wasn't you, tell whoever looks after Ensemus at your company straight away. They can stop the account from being used while you get it back.",
+          text: t(
+            "If it wasn't you, tell whoever looks after Ensemus at your company straight away. They can stop the account from being used while you get it back.",
+          ),
         },
         signOff,
       ]);
     case 'invitation': {
       const org = clean(content.organizationName, 120);
-      const inviter = clean(content.inviterName, 80) || 'Someone';
-      return render(`${inviter} invited you to ${org} on Ensemus`, [
-        { type: 'p', text: 'Hello,' },
-        {
-          type: 'p',
-          text: `${inviter} invited you to join ${org} on Ensemus, where the team keeps its work, approvals and knowledge.`,
-        },
-        { type: 'link', label: `Join ${org}`, href: content.link },
-        {
-          type: 'p',
-          text: `The invitation works once, for this email address, and expires in ${content.validDays} days. If you weren't expecting it, you can ignore this email.`,
-        },
-        signOff,
-      ]);
+      const named = clean(content.inviterName, 80) || 'Someone';
+      // An invitation from Ensemus itself carries this name, which is words and not a person's name.
+      const inviter = ['Someone', 'The Ensemus team'].includes(named) ? t(named) : named;
+      return render(
+        t('{inviter} invited you to {organization} on Ensemus', { inviter, organization: org }),
+        [
+          { type: 'p', text: t('Hello,') },
+          {
+            type: 'p',
+            text: t(
+              '{inviter} invited you to join {organization} on Ensemus, where the team keeps its work, approvals and knowledge.',
+              { inviter, organization: org },
+            ),
+          },
+          {
+            type: 'link',
+            label: t('Join {organization}', { organization: org }),
+            href: content.link,
+          },
+          {
+            type: 'p',
+            text: t(
+              "The invitation works once, for this email address, and expires in {days} days. If you weren't expecting it, you can ignore this email.",
+              { days: content.validDays },
+            ),
+          },
+          signOff,
+        ],
+      );
     }
     case 'notification': {
       const org = clean(content.organizationName, 120);
-      const title = clean(content.title);
+      const title = clean(notificationTitleIn(language, content.title));
       const footerLinks = [
         ...(content.preferencesLink
-          ? [{ label: 'Choose what we email you', href: content.preferencesLink }]
+          ? [{ label: t('Choose what we email you'), href: content.preferencesLink }]
           : []),
         ...(content.unsubscribeLink
-          ? [{ label: 'Stop these emails', href: content.unsubscribeLink }]
+          ? [{ label: t('Stop these emails'), href: content.unsubscribeLink }]
           : []),
       ];
-      return render(content.reminder ? `Reminder: ${title}` : title, [
+      return render(content.reminder ? t('Reminder: {title}', { title }) : title, [
         hello,
         {
           type: 'p',
           text: content.reminder
-            ? `A reminder from ${org}: ${lowerFirst(title)}. It's still waiting for you.`
-            : `${title} in ${org}.`,
+            ? t("A reminder from {organization}: {title}. It's still waiting for you.", {
+                organization: org,
+                title: language === 'en' ? lowerFirst(title) : title,
+              })
+            : t('{title} in {organization}.', { title, organization: org }),
         },
-        { type: 'link', label: 'Open it in Ensemus', href: content.link },
+        { type: 'link', label: t('Open it in Ensemus'), href: content.link },
         {
           type: 'p',
-          text: "To keep your company's work private, the details are only shown in Ensemus after you sign in.",
+          text: t(
+            "To keep your company's work private, the details are only shown in Ensemus after you sign in.",
+          ),
         },
         signOff,
         {
           type: 'small',
           text: footerLinks.length
-            ? `You're getting this because of your email settings for ${org}.`
-            : `You're getting this because it's about your company's access to Ensemus, and can't be turned off.`,
+            ? t("You're getting this because of your email settings for {organization}.", {
+                organization: org,
+              })
+            : t(
+                "You're getting this because it's about your company's access to Ensemus, and can't be turned off.",
+              ),
           links: footerLinks,
         },
       ]);
@@ -315,32 +380,44 @@ export function renderMail(content: MailContent): RenderedMail {
     case 'digest': {
       const org = clean(content.organizationName, 120);
       const total = content.items.reduce((sum, item) => sum + item.count, 0);
-      const topic = clean(content.topicLabel, 60);
-      return render(`Your daily ${topic} summary for ${org}`, [
-        hello,
-        {
-          type: 'p',
-          text: `Here's your ${topic} in ${org} since your last summary: ${total} ${plural(total, 'update', 'updates')}.`,
-        },
-        {
-          type: 'list',
-          items: content.items.map((item) =>
-            item.count > 1 ? `${clean(item.title)} (${item.count})` : clean(item.title),
-          ),
-        },
-        { type: 'link', label: 'Open your inbox', href: content.inboxLink },
-        signOff,
-        {
-          type: 'small',
-          text: `You're getting this daily summary of ${topic} because of your email settings for ${org}.`,
-          links: [
-            { label: 'Choose what we email you', href: content.preferencesLink },
-            ...(content.unsubscribeLink
-              ? [{ label: 'Stop these emails', href: content.unsubscribeLink }]
-              : []),
-          ],
-        },
-      ]);
+      const topic = clean(t(content.topicLabel), 60);
+      return render(
+        t('Your daily {topic} summary for {organization}', { topic, organization: org }),
+        [
+          hello,
+          {
+            type: 'p',
+            text: t(
+              total === 1
+                ? "Here's your {topic} in {organization} since your last summary: {count} update."
+                : "Here's your {topic} in {organization} since your last summary: {count} updates.",
+              { topic, organization: org, count: total },
+            ),
+          },
+          {
+            type: 'list',
+            items: content.items.map((item) => {
+              const title = clean(notificationTitleIn(language, item.title));
+              return item.count > 1 ? `${title} (${item.count})` : title;
+            }),
+          },
+          { type: 'link', label: t('Open your inbox'), href: content.inboxLink },
+          signOff,
+          {
+            type: 'small',
+            text: t(
+              "You're getting this daily summary of {topic} because of your email settings for {organization}.",
+              { topic, organization: org },
+            ),
+            links: [
+              { label: t('Choose what we email you'), href: content.preferencesLink },
+              ...(content.unsubscribeLink
+                ? [{ label: t('Stop these emails'), href: content.unsubscribeLink }]
+                : []),
+            ],
+          },
+        ],
+      );
     }
   }
 }
