@@ -1,0 +1,1541 @@
+diff --git a/packages/agent-runtime/src/tools/index.ts b/packages/agent-runtime/src/tools/index.ts
+index 5ed25b24..975a019b 100644
+--- a/packages/agent-runtime/src/tools/index.ts
++++ b/packages/agent-runtime/src/tools/index.ts
+@@ -1,14 +1,37 @@
+ // Owned by the tools slice (AGENT-03). See docs/06-delivery/m4-slices.md and ADR-028 FD-18. The model is
+ // untrusted, and this is what makes that safe: allowlist, parse, principal and resource ACL, class,
+-// approval policy, halt check, idempotent effect, receipt, audit, in that order. This stub denies.
++// approval policy, halt check, idempotent effect, receipt, audit, in that order. Nothing here asks a model
++// anything or believes what one said: a proposal is only a request, and every check reads PostgreSQL.
++//
++// Only codes leave this file. A tool's output goes to `ai.step_payloads` and the result carries an outcome
++// and a reason code, so nothing a document or a model said can reach Temporal, a row a page reads, or a log.
+ import type {
+   AgentContext,
+   ApprovalBinder,
+   ExternalActionPort,
+   HaltCheck,
++  Tx,
+ } from '@ensemus/application/ai-ports';
+-import type { ContextSource } from '@ensemus/application/ai-context-source';
+-import type { AiReasonCode, ToolOutcome } from '@ensemus/domain/ai';
++import type { ContextSource, LoadedWork } from '@ensemus/application/ai-context-source';
++import type {
++  DraftEvidence,
++  ProposalStatus,
++  StoredProposal,
++  ToolRunFacts,
++  ToolStepStore,
++} from '@ensemus/application/ai-tool-steps';
++import {
++  TOOL_ARGS_SCHEMAS,
++  type agentDelegateArgsSchema,
++  type artifactDraftCreateArgsSchema,
++  type artifactReadTextArgsSchema,
++  type emailSendArgsSchema,
++  type workReadArgsSchema,
++} from '@ensemus/contracts/ai-tools';
++import type { AiClassification, AiReasonCode, ToolOutcome } from '@ensemus/domain/ai';
++import { toolManifest, type ToolManifest } from '@ensemus/domain/ai-tools';
++import { decideAction, strongest } from '@ensemus/policy';
++import type { z } from 'zod';
+ 
+ export type ToolStepRef = {
+   runId: string;
+@@ -29,15 +52,696 @@ export interface ToolGateway {
+   handle(context: AgentContext, step: ToolStepRef): Promise<ToolHandleResult>;
+ }
+ 
+-export function createToolGateway(_deps: {
++/** The most one tool's output may put in front of the next turn. Larger is refused, never cut short. */
++export const MAX_TOOL_OUTPUT_BYTES = 1_048_576;
++
++const result = (
++  outcome: ToolOutcome,
++  decisionCode: AiReasonCode | null = null,
++  delegationRequested = false,
++): ToolHandleResult => ({ outcome, decisionCode, delegationRequested });
++
++/** A check said no. Thrown so the transaction it was in rolls back, and recorded in a fresh one. */
++class Refusal extends Error {
++  constructor(
++    readonly code: AiReasonCode,
++    /** Says more than the reason code can, for the audit row only. */
++    readonly auditAs?: string,
++  ) {
++    super(code);
++  }
++}
++
++/** The run must not go on. No effect happens, and the workflow ends it. */
++class Stop extends Error {
++  constructor(readonly code: AiReasonCode | null) {
++    super(code ?? 'STOPPED');
++  }
++}
++
++/** Another attempt at this step got there first, so its answer is the answer. */
++class AlreadyHandled extends Error {}
++
++/** What an application error means here. Anything not listed is not a decision, so it is thrown on. */
++const APP_ERROR_REASONS: Partial<Record<string, AiReasonCode>> = {
++  NOT_FOUND: 'RESOURCE_NOT_PERMITTED',
++  FORBIDDEN: 'RESOURCE_NOT_PERMITTED',
++  INVALID_STATE: 'RESOURCE_NOT_PERMITTED',
++  CONNECTION_NOT_ACTIVE: 'RESOURCE_NOT_PERMITTED',
++  CONNECTOR_NOT_AVAILABLE: 'RESOURCE_NOT_PERMITTED',
++  TOOL_DENIED: 'RESOURCE_NOT_PERMITTED',
++  POLICY_DENIED: 'RESOURCE_NOT_PERMITTED',
++  DELEGATION_DENIED: 'DELEGATION_WIDENED',
++  INVALID_INPUT: 'TOOL_ARGS_INVALID',
++  RESTRICTED_NOT_ALLOWED: 'CLASS_DENIED',
++  NO_ELIGIBLE_APPROVER: 'APPROVAL_REQUIRED',
++  REVIEW_ALREADY_OPEN: 'APPROVAL_REQUIRED',
++  APPROVAL_SELF_APPROVAL: 'APPROVAL_REQUIRED',
++  APPROVAL_WRONG_APPROVER: 'APPROVAL_REQUIRED',
++};
++
++const errorName = (error: unknown) => (error instanceof Error ? error.name : '');
++const appErrorCode = (error: unknown) =>
++  errorName(error) === 'AppError' ? (error as { code?: unknown }).code : undefined;
++
++const sameId = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
++
++const classOfWork = (work: LoadedWork): AiClassification =>
++  work.clientClassification
++    ? strongest(work.classification, work.clientClassification)
++    : work.classification;
++
++/** A future tool might carry these. None does in M4, and a tool that does is denied by default. */
++const isDestructive = (manifest: ToolManifest | undefined) => {
++  const flags = manifest as { destructive?: unknown; financial?: unknown } | undefined;
++  return flags?.destructive === true || flags?.financial === true;
++};
++
++type Deps = {
+   source: ContextSource;
+   externalActions: ExternalActionPort;
+   approvals: ApprovalBinder;
+   halt: HaltCheck;
+-}): ToolGateway {
++  /** The gateway has no database, by lint. `createToolStepStore` in @ensemus/application/ai-tool-steps. */
++  store: ToolStepStore;
++};
++
++/** One tool step, as it stands once the proposal and its row have been found. */
++type Turn = {
++  deps: Deps;
++  context: AgentContext;
++  step: ToolStepRef;
++  proposal: StoredProposal;
++  stepId: string;
++};
++
++/**
++ * Whether this context still speaks for this run. The membership is read again here, and a role that moved
++ * since the context was made counts: everything the ACL decides rests on that role, so a stale one must not
++ * decide anything. A new context comes with the next Activity, for a run someone starts again.
++ */
++function principalStop(facts: ToolRunFacts, context: AgentContext): Stop | null {
++  if (facts.initiatorRole === null || facts.initiatorRole !== context.role) {
++    return new Stop('INITIATOR_INACTIVE');
++  }
++  if (facts.status !== 'running' || facts.stopRequested || facts.workStopped) return new Stop(null);
++  return null;
++}
++
++/**
++ * The recheck immediately before an effect (ADR-024 D3), in the transaction that commits it. A signal is
++ * only a wake-up: a stop committed with its signal lost is found here, and so is a run that ended or a
++ * switch engaged while a slow read was going on. The run row stays locked until the effect commits.
++ */
++async function gate(turn: Turn, tx: Tx): Promise<ToolRunFacts> {
++  const { deps, context, step, proposal } = turn;
++  try {
++    await deps.halt.assertRunning(tx, context, { agentVersionId: step.agentVersionId });
++  } catch {
++    // FD-15: state that cannot be read counts as halted, so every failure here does.
++    throw new Stop('HALTED');
++  }
++  const locked = await deps.store.lockProposal(tx, proposal.id);
++  if (locked?.status !== 'proposed') throw new AlreadyHandled();
++  const facts = await deps.store.readRun(tx, context, step.runId, { lock: true });
++  if (!facts) throw new Refusal('POLICY_UNREADABLE');
++  const stop = principalStop(facts, context);
++  if (stop) throw stop;
++  return facts;
++}
++
++const inGate = <T>(turn: Turn, body: (tx: Tx, facts: ToolRunFacts) => Promise<T>): Promise<T> =>
++  turn.deps.store.withTx(turn.context, async (tx) => body(tx, await gate(turn, tx)));
++
++const proposalRef = (proposal: StoredProposal) => `tool_proposal:${proposal.id}`;
++
++/** Output, receipt, ledger and audit, in the effect's own transaction. They exist together or not at all. */
++async function finishDone(
++  turn: Turn,
++  tx: Tx,
++  input: { classification: AiClassification; content: string },
++) {
++  const { deps, context, step, proposal, stepId } = turn;
++  await deps.store.writeOutput(tx, context, {
++    stepId,
++    classification: input.classification,
++    content: input.content,
++  });
++  await deps.store.moveProposal(tx, {
++    proposalId: proposal.id,
++    status: 'done',
++    decisionCode: null,
++  });
++  await deps.store.updateStep(tx, {
++    stepId,
++    state: 'completed',
++    outcome: 'done',
++    decisionCode: null,
++  });
++  await deps.store.recordToolCall(tx, context, {
++    runId: step.runId,
++    stepNumber: step.stepNumber,
++    stepId,
++    workUnitId: step.workUnitId,
++  });
++  await deps.store.audit(tx, context, {
++    action: 'ai.tool_done',
++    targetRef: proposalRef(proposal),
++    decision: 'allow',
++  });
++}
++
++/** Raises the run's class in the same commit as the output, so no later turn can see one without the other. */
++function commitOutput(turn: Turn, classification: AiClassification, content: string) {
++  if (Buffer.byteLength(content, 'utf8') > MAX_TOOL_OUTPUT_BYTES) {
++    throw new Refusal('RESOURCE_NOT_PERMITTED', 'TOOL_OUTPUT_TOO_LARGE');
++  }
++  return inGate(turn, async (tx) => {
++    const raised = await turn.deps.store.raiseRunClass(tx, {
++      runId: turn.step.runId,
++      atLeast: classification,
++    });
++    await finishDone(turn, tx, { classification: raised, content });
++    return result('done');
++  });
++}
++
++// --- The tools. Each does its own resource ACL and class, then its effect through the gate.
++
++async function workRead(turn: Turn, args: z.infer<typeof workReadArgsSchema>) {
++  const work = await turn.deps.source.loadWork(turn.context, args.work_unit_id.toLowerCase());
++  const classification = classOfWork(work);
++  return commitOutput(
++    turn,
++    classification,
++    JSON.stringify({
++      id: work.id,
++      title: work.title,
++      objective: work.objective,
++      classification,
++      artifact_ids: work.artifactIds,
++    }),
++  );
++}
++
++async function loadReadableText(turn: Turn, artifactId: string) {
++  const loaded = await turn.deps.source.loadArtifactText(turn.context, {
++    workUnitId: turn.step.workUnitId,
++    artifactId: artifactId.toLowerCase(),
++    maxBytes: MAX_TOOL_OUTPUT_BYTES,
++  });
++  if ('refused' in loaded) {
++    throw new Refusal(
++      'RESOURCE_NOT_PERMITTED',
++      loaded.refused === 'TOO_LARGE' ? 'TOOL_OUTPUT_TOO_LARGE' : `ARTIFACT_${loaded.refused}`,
++    );
++  }
++  return loaded;
++}
++
++async function artifactReadText(turn: Turn, args: z.infer<typeof artifactReadTextArgsSchema>) {
++  const artifact = await loadReadableText(turn, args.artifact_id);
++  return commitOutput(
++    turn,
++    artifact.classification,
++    JSON.stringify({
++      id: artifact.id,
++      sha256: artifact.sha256,
++      classification: artifact.classification,
++      text: artifact.text,
++    }),
++  );
++}
++
++/** Every source must be one this initiator can read now: a citation of anything else is refused. */
++async function checkedEvidence(
++  turn: Turn,
++  evidence: z.infer<typeof artifactDraftCreateArgsSchema>['evidence'],
++) {
++  const sources = new Map<string, DraftEvidence & { classification: AiClassification }>();
++  for (const source of evidence) {
++    const sourceId = source.source_id.toLowerCase();
++    const key = `${source.source_type}:${sourceId}`;
++    if (sources.has(key)) continue;
++    if (source.source_type === 'work_unit') {
++      const work = await turn.deps.source.loadWork(turn.context, sourceId);
++      sources.set(key, {
++        sourceType: 'work_unit',
++        sourceId,
++        sourceSha256: null,
++        classification: classOfWork(work),
++      });
++    } else {
++      const artifact = await loadReadableText(turn, sourceId);
++      sources.set(key, {
++        sourceType: 'artifact',
++        sourceId,
++        sourceSha256: artifact.sha256,
++        classification: artifact.classification,
++      });
++    }
++  }
++  return [...sources.values()];
++}
++
++/**
++ * A draft is at least the run's class, its work's class and every source's class. The arguments have no
++ * class field, so a model has nothing to lower it with. Bytes go up outside any transaction, under an ID
++ * from the run and the step, so a retry overwrites its own object, and the sweep removes them if the row
++ * never arrives. Nothing here sends a draft anywhere, and `createdByMembershipId` stays null.
++ */
++async function artifactDraftCreate(
++  turn: Turn,
++  args: z.infer<typeof artifactDraftCreateArgsSchema>,
++) {
++  const { deps, context, step } = turn;
++  const work = await deps.source.loadWork(context, step.workUnitId);
++  const evidence = await checkedEvidence(turn, args.evidence);
++  const classification = evidence.reduce<AiClassification>(
++    (strongestSoFar, source) => strongest(strongestSoFar, source.classification),
++    classOfWork(work),
++  );
++  const draftId = deps.store.draftIdFor(context, {
++    runId: step.runId,
++    stepNumber: step.stepNumber,
++  });
++  await inGate(turn, (tx) =>
++    deps.store.noteDraftUpload(tx, context, { draftId, workUnitId: step.workUnitId }),
++  );
++  await deps.store.putDraft(context, { draftId, text: args.text });
++  return inGate(turn, async (tx, facts) => {
++    const written = await deps.store.insertDraft(tx, context, {
++      draftId,
++      runId: step.runId,
++      stepId: turn.stepId,
++      workUnitId: step.workUnitId,
++      name: args.name,
++      text: args.text,
++      classification: strongest(facts.classification, classification),
++      evidence: evidence.map(({ sourceType, sourceId, sourceSha256 }) => ({
++        sourceType,
++        sourceId,
++        sourceSha256,
++      })),
++    });
++    const raised = await deps.store.raiseRunClass(tx, {
++      runId: step.runId,
++      atLeast: written.classification,
++    });
++    await finishDone(turn, tx, {
++      classification: raised,
++      content: JSON.stringify({
++        status: 'draft_created',
++        artifact_id: draftId,
++        classification: written.classification,
++      }),
++    });
++    return result('done');
++  });
++}
++
++/**
++ * Proposes only. M3's own workflow sends it, once a person approved these exact bytes (ADR-027 D1). The
++ * intent, its approval and this proposal's link to them commit together, so a retry either finds all of it
++ * and never proposes again, or finds nothing and proposes for the first time.
++ */
++async function emailSend(
++  turn: Turn,
++  manifest: ToolManifest,
++  args: z.infer<typeof emailSendArgsSchema>,
++) {
++  const { deps, context, step, proposal, stepId } = turn;
++  const work = await deps.source.loadWork(context, step.workUnitId);
++  return inGate(turn, async (tx, facts) => {
++    if (strongest(facts.classification, classOfWork(work)) === 'restricted') {
++      throw new Refusal('CLASS_DENIED');
++    }
++    const ref = await deps.approvals.request(tx, context, {
++      proposalId: proposal.id,
++      runId: step.runId,
++      workUnitId: step.workUnitId,
++      connectionId: args.connection_id.toLowerCase(),
++      toolId: manifest.id,
++      toolVersion: manifest.version,
++      payload: args.email,
++    });
++    await deps.store.attachExternalAction(tx, {
++      proposalId: proposal.id,
++      approvalId: ref.approvalId,
++      externalActionId: ref.externalActionId,
++    });
++    await deps.store.updateStep(tx, {
++      stepId,
++      state: 'in_flight',
++      outcome: null,
++      decisionCode: 'APPROVAL_REQUIRED',
++      labelCode: 'WAITING_FOR_APPROVAL',
++    });
++    await deps.store.recordToolCall(tx, context, {
++      runId: step.runId,
++      stepNumber: step.stepNumber,
++      stepId,
++      workUnitId: step.workUnitId,
++    });
++    await deps.store.audit(tx, context, {
++      action: 'ai.tool_proposed',
++      targetRef: proposalRef(proposal),
++      decision: 'allow',
++      safeReason: 'APPROVAL_REQUIRED',
++    });
++    return result('needs_approval', 'APPROVAL_REQUIRED');
++  });
++}
++
++/** Creates nothing. The workflow starts the child, and `createChildRun` makes the stored checks again. */
++async function agentDelegate(
++  turn: Turn,
++  facts: ToolRunFacts,
++  args: z.infer<typeof agentDelegateArgsSchema>,
++) {
++  await turn.deps.source.loadWork(turn.context, turn.step.workUnitId);
++  if (facts.maxDelegationDepth < 1) throw new Refusal('DELEGATION_DEPTH');
++  const held = facts.delegated ?? [];
++  if (!args.tools.every((tool) => held.includes(tool))) throw new Refusal('DELEGATION_WIDENED');
++  return inGate(turn, async (tx, current) => {
++    await finishDone(turn, tx, {
++      classification: current.classification,
++      content: JSON.stringify({ status: 'delegation_requested' }),
++    });
++    return result('done', null, true);
++  });
++}
++
++// --- The pipeline.
++
++async function runPipeline(turn: Turn, facts: ToolRunFacts): Promise<ToolHandleResult> {
++  const { proposal } = turn;
++
++  // Allowlist. A name in no manifest does not exist, whatever the spec says about it.
++  if (facts.allow === null || facts.deny === null || facts.delegated === null) {
++    throw new Refusal('POLICY_UNREADABLE');
++  }
++  const manifest = toolManifest(proposal.toolId);
++  const action = decideAction({
++    toolId: proposal.toolId,
++    toolClass: manifest?.class ?? null,
++    allow: facts.allow,
++    deny: facts.deny,
++    delegated: facts.delegated,
++    dataClass: facts.classification,
++    destructive: isDestructive(manifest),
++    requiresApproval: manifest?.requiresApproval ?? true,
++  });
++  if (action.decision === 'deny') throw new Refusal(action.reasonCode);
++  if (!manifest) throw new Refusal('TOOL_UNKNOWN');
++  if (manifest.version !== proposal.toolVersion) throw new Refusal('POLICY_UNREADABLE');
++
++  // Parse, strictly: an extra argument is a refusal, not something ignored.
++  const schema: z.ZodType | undefined =
++    TOOL_ARGS_SCHEMAS[manifest.id as keyof typeof TOOL_ARGS_SCHEMAS];
++  if (!schema) throw new Refusal('TOOL_UNKNOWN');
++  const parsed = schema.safeParse(proposal.args);
++  if (!parsed.success) throw new Refusal('TOOL_ARGS_INVALID');
++
++  // Principal.
++  const stop = principalStop(facts, turn.context);
++  if (stop) throw stop;
++
++  // Approval policy. `email.send` is the only path to a person, and it always takes it, even if a decision
++  // said `allow`: that tool can do nothing else. Anything else that has to ask has no way to, so it stops.
++  const mustAsk = manifest.requiresApproval || action.decision === 'require_approval';
++  if (mustAsk && manifest.id !== 'email.send') throw new Refusal('APPROVAL_REQUIRED');
++
++  // Resource ACL, class, then the gated effect, tool by tool.
++  switch (manifest.id) {
++    case 'work.read':
++      return workRead(turn, parsed.data as z.infer<typeof workReadArgsSchema>);
++    case 'artifact.read_text':
++      return artifactReadText(turn, parsed.data as z.infer<typeof artifactReadTextArgsSchema>);
++    case 'artifact.draft.create':
++      return artifactDraftCreate(
++        turn,
++        parsed.data as z.infer<typeof artifactDraftCreateArgsSchema>,
++      );
++    case 'email.send':
++      return emailSend(turn, manifest, parsed.data as z.infer<typeof emailSendArgsSchema>);
++    case 'agent.delegate':
++      return agentDelegate(turn, facts, parsed.data as z.infer<typeof agentDelegateArgsSchema>);
++    default:
++      throw new Refusal('TOOL_UNKNOWN');
++  }
++}
++
++/** What a finished proposal said. Undefined when it has not finished. Nothing runs twice. */
++function storedResult(proposal: { toolId: string; status: string; decisionCode: string | null }) {
++  const code = proposal.decisionCode as AiReasonCode | null;
++  switch (proposal.status) {
++    case 'done':
++      return result('done', null, proposal.toolId === 'agent.delegate');
++    case 'denied':
++    case 'failed':
++      return result('denied', code);
++    case 'cancelled':
++      return result('stopped', code);
++    case 'unknown_external_state':
++      return result('unknown_external_state');
++    default:
++      return undefined;
++  }
++}
++
++const isWaiting = (proposal: StoredProposal) =>
++  proposal.externalActionId !== null || proposal.status !== 'proposed';
++
++/** A refusal or a stop, in one fresh transaction. Whatever tried to happen has already rolled back. */
++async function recordEnd(
++  turn: Turn,
++  ending: {
++    outcome: 'denied' | 'stopped';
++    code: AiReasonCode | null;
++    auditAs?: string | undefined;
++  },
++): Promise<ToolHandleResult> {
++  const { deps, context, step, proposal, stepId } = turn;
++  const denied = ending.outcome === 'denied';
++  const recorded = await deps.store.withTx(context, async (tx) => {
++    const locked = await deps.store.lockProposal(tx, proposal.id);
++    if (locked?.status !== 'proposed') return null;
++    await deps.store.moveProposal(tx, {
++      proposalId: proposal.id,
++      status: denied ? 'denied' : 'cancelled',
++      decisionCode: ending.code,
++    });
++    await deps.store.updateStep(tx, {
++      stepId,
++      state: denied ? 'failed' : 'cancelled',
++      outcome: ending.outcome,
++      decisionCode: ending.code,
++    });
++    if (denied) {
++      // The next turn has to be able to read why. Our own words, and no echo of what was asked for.
++      const facts = await deps.store.readRun(tx, context, step.runId, { lock: false });
++      await deps.store.writeOutput(tx, context, {
++        stepId,
++        classification: facts?.classification ?? 'restricted',
++        content: JSON.stringify({ status: 'denied', code: ending.code }),
++      });
++    }
++    const reason = ending.auditAs ?? ending.code;
++    await deps.store.audit(tx, context, {
++      action: denied ? 'ai.tool_denied' : 'ai.tool_stopped',
++      targetRef: proposalRef(proposal),
++      decision: 'deny',
++      ...(reason ? { safeReason: reason } : {}),
++    });
++    return result(ending.outcome, ending.code);
++  });
++  return recorded ?? resume(turn);
++}
++
++/** Another attempt at this step moved it on while this one was working, so this one takes its answer. */
++async function resume(turn: Turn): Promise<ToolHandleResult> {
++  const current = await turn.deps.store.loadProposal(turn.context, {
++    runId: turn.step.runId,
++    stepNumber: turn.step.stepNumber,
++  });
++  if (!current) return result('denied', 'POLICY_UNREADABLE');
++  return storedResult(current) ?? reconcile({ ...turn, proposal: current });
++}
++
++async function finishWithDecision(
++  turn: Turn,
++  run: () => Promise<ToolHandleResult>,
++): Promise<ToolHandleResult> {
++  try {
++    return await run();
++  } catch (error) {
++    if (error instanceof Refusal) {
++      return recordEnd(turn, { outcome: 'denied', code: error.code, auditAs: error.auditAs });
++    }
++    if (error instanceof Stop) return recordEnd(turn, { outcome: 'stopped', code: error.code });
++    if (error instanceof AlreadyHandled) return resume(turn);
++    if (errorName(error) === 'TenantAccessDenied') {
++      return recordEnd(turn, { outcome: 'stopped', code: 'INITIATOR_INACTIVE' });
++    }
++    const code = appErrorCode(error);
++    if (code === 'AI_HALTED') return recordEnd(turn, { outcome: 'stopped', code: 'HALTED' });
++    const reason = typeof code === 'string' ? APP_ERROR_REASONS[code] : undefined;
++    if (typeof code === 'string' && reason) {
++      return recordEnd(turn, { outcome: 'denied', code: reason, auditAs: code });
++    }
++    // Not a decision: the database went away, say. Nothing was committed, so the Activity's retry is safe.
++    throw error;
++  }
++}
++
++/** What M3 says, and what that makes this step. Anything not on this list is unknown. */
++function fromExternalStatus(status: string | null): {
++  proposal: ProposalStatus;
++  outcome: ToolOutcome;
++  code: AiReasonCode | null;
++} {
++  switch (status) {
++    case 'awaiting_approval':
++      return {
++        proposal: 'awaiting_approval',
++        outcome: 'needs_approval',
++        code: 'APPROVAL_REQUIRED',
++      };
++    case 'ready':
++      return { proposal: 'approved', outcome: 'needs_approval', code: 'APPROVAL_REQUIRED' };
++    // Sending, or finding out what a send did. It can still go either way, so this step keeps waiting.
++    case 'sending':
++    case 'reconciling':
++      return { proposal: 'running', outcome: 'needs_approval', code: 'APPROVAL_REQUIRED' };
++    case 'sent':
++      return { proposal: 'done', outcome: 'done', code: null };
++    case 'failed':
++      return { proposal: 'failed', outcome: 'denied', code: null };
++    case 'cancelled':
++      return { proposal: 'denied', outcome: 'denied', code: 'APPROVAL_REQUIRED' };
++    default:
++      return { proposal: 'unknown_external_state', outcome: 'unknown_external_state', code: null };
++  }
++}
++
++/**
++ * This step already proposed, so it only reads where M3 has got to, however it got here: a retry after a
++ * timeout, a poll, or the end of an approval wait. It never proposes again, and it never sends: M3 does
++ * that, with its own at-most-one rule. An `unknown` stays unknown for good here, and a person resolves it
++ * through M3's own flow.
++ */
++function reconcile(turn: Turn): Promise<ToolHandleResult> {
++  const { deps, context, step, proposal, stepId } = turn;
++  return deps.store.withTx(context, async (tx) => {
++    const locked = await deps.store.lockProposal(tx, proposal.id);
++    const settled = storedResult({
++      toolId: proposal.toolId,
++      status: locked?.status ?? 'denied',
++      decisionCode: locked ? locked.decisionCode : 'POLICY_UNREADABLE',
++    });
++    if (settled) return settled;
++    let status: string | null = null;
++    if (proposal.externalActionId) {
++      try {
++        status = (await deps.externalActions.readState(tx, context, proposal.externalActionId))
++          .status;
++      } catch (error) {
++        // The intent cannot be found, so nobody here can say what it did. Any other failure says
++        // nothing about the intent, so it is thrown on and the read is tried again.
++        if (appErrorCode(error) !== 'NOT_FOUND') throw error;
++      }
++    }
++    const next = fromExternalStatus(status);
++    await deps.store.moveProposal(tx, {
++      proposalId: proposal.id,
++      status: next.proposal,
++      decisionCode: next.code,
++    });
++    if (next.outcome === 'needs_approval') return result('needs_approval', next.code);
++
++    // `completed` rather than `failed` for an unknown one: a page must not say it failed.
++    await deps.store.updateStep(tx, {
++      stepId,
++      state:
++        next.proposal === 'done' || next.proposal === 'unknown_external_state'
++          ? 'completed'
++          : 'failed',
++      outcome: next.outcome,
++      decisionCode: next.code,
++    });
++    const facts = await deps.store.readRun(tx, context, step.runId, { lock: false });
++    await deps.store.writeOutput(tx, context, {
++      stepId,
++      classification: facts?.classification ?? 'restricted',
++      content: JSON.stringify({ status: next.proposal, code: next.code }),
++    });
++    await deps.store.audit(tx, context, {
++      action: next.outcome === 'done' ? 'ai.tool_done' : 'ai.tool_stopped',
++      targetRef: proposalRef(proposal),
++      decision: next.outcome === 'done' ? 'allow' : 'deny',
++      ...(next.outcome === 'unknown_external_state'
++        ? { safeReason: 'UNKNOWN_EXTERNAL_STATE' }
++        : {}),
++    });
++    return result(next.outcome, next.code);
++  });
++}
++
++/** Refused before there is a proposal or a step to write on: only the audit row can say so. */
++async function refuseUnrecorded(deps: Deps, context: AgentContext, step: ToolStepRef) {
++  await deps.store.withTx(context, (tx) =>
++    deps.store.audit(tx, context, {
++      action: 'ai.tool_denied',
++      targetRef: `agent_run:${step.runId}`,
++      decision: 'deny',
++      safeReason: 'POLICY_UNREADABLE',
++    }),
++  );
++  return result('denied', 'POLICY_UNREADABLE');
++}
++
++export function createToolGateway(deps: Deps): ToolGateway {
++  const { store } = deps;
+   return {
+-    async handle() {
+-      return { outcome: 'denied', decisionCode: 'POLICY_UNREADABLE', delegationRequested: false };
++    async handle(context, step) {
++      // A context speaks for one run. Nothing is read for any other, and nothing is written.
++      if (context.actorType !== 'agent' || !sameId(context.agentRunId, step.runId)) {
++        return result('denied', 'POLICY_UNREADABLE');
++      }
++      const facts = await store.withTx(context, (tx) =>
++        store.readRun(tx, context, step.runId, { lock: false }),
++      );
++      // Row-level security makes another tenant's run look absent here, so it ends the same way.
++      if (
++        !facts ||
++        !sameId(facts.initiatorMembershipId, context.membershipId) ||
++        !sameId(facts.workUnitId, step.workUnitId) ||
++        !sameId(facts.agentVersionId, step.agentVersionId)
++      ) {
++        return refuseUnrecorded(deps, context, step);
++      }
++      const proposal = await store.loadProposal(context, {
++        runId: step.runId,
++        stepNumber: step.stepNumber,
++      });
++      if (!proposal) return refuseUnrecorded(deps, context, step);
++
++      const stored = storedResult(proposal);
++      if (stored) return stored;
++
++      const opened = await store.withTx(context, (tx) =>
++        store.openStep(tx, context, {
++          runId: step.runId,
++          stepNumber: step.stepNumber,
++          toolId: proposal.toolId,
++        }),
++      );
++      if (!opened) return refuseUnrecorded(deps, context, step);
++
++      const turn: Turn = { deps, context, step, proposal, stepId: opened.stepId };
++      if (isWaiting(proposal)) return reconcile(turn);
++      return finishWithDecision(turn, () => runPipeline(turn, facts));
+     },
+   };
+ }
+diff --git a/packages/application/src/ai/tool-steps.ts b/packages/application/src/ai/tool-steps.ts
+index d8aea170..039a49e9 100644
+--- a/packages/application/src/ai/tool-steps.ts
++++ b/packages/application/src/ai/tool-steps.ts
+@@ -1,6 +1,54 @@
+ // Owned by the tools slice (AGENT-03). The storage side of the tool gateway. See
+-// docs/06-delivery/m4-slices.md and ADR-028 FD-18. Only agent-worker uses this. Every stub refuses.
+-import type { AgentContext, AppDatabase } from '@ensemus/database';
++// docs/06-delivery/m4-slices.md and ADR-028 FD-18. Only agent-worker uses this: it reads and writes
++// `ai.step_payloads`, which no other role can reach.
++//
++// `@ensemus/agent-runtime` has no database import, by lint, so the gateway names what it needs in
++// `ToolStepStore` below and `createToolStepStore` supplies it. Each write takes the caller's transaction,
++// so everything one tool step decides commits together or not at all, and a retry finds it whole.
++import { createHash, randomUUID } from 'node:crypto';
++import {
++  actorOf,
++  agentRuns,
++  agentVersions,
++  appendAudit,
++  approvals,
++  artifactEvidence,
++  artifacts,
++  blobLifecycle,
++  executionSteps,
++  externalActions,
++  memberships,
++  organizations,
++  runControls,
++  stepPayloads,
++  toolProposals,
++  usageLedger,
++  withTenantTx,
++  workArtifacts,
++  workUnits,
++  type AgentContext,
++  type AppDatabase,
++  type Tx,
++} from '@ensemus/database';
++import {
++  strongestClassification,
++  toolLedgerKey,
++  type AgentRunStatus,
++  type AiClassification,
++  type StepLabelCode,
++  type StepState,
++  type ToolOutcome,
++} from '@ensemus/domain/ai';
++import { toolManifest } from '@ensemus/domain/ai-tools';
++import { canChangeContent, type WorkState } from '@ensemus/domain/work-unit';
++import { and, eq, inArray } from 'drizzle-orm';
++import { z } from 'zod';
++import { type ObjectStore, objectKey } from '../artifacts';
++import { AppError } from '../errors';
++import { emit } from '../events';
++import { canonicalId } from '../ids';
++import { idFromRequest } from '../request-id';
++import { closeOutdatedReviews, loadChangeable } from '../work';
+ 
+ export type StoredProposal = {
+   id: string;
+@@ -11,31 +59,717 @@ export type StoredProposal = {
+   payloadHash: string;
+   idempotencyKey: string;
+   status: string;
+-  /** From `ai.step_payloads`. This is why only the agent role can run this. */
++  decisionCode: string | null;
++  approvalId: string | null;
++  externalActionId: string | null;
++  /**
++   * From `ai.step_payloads`. This is why only the agent role can run this. Undefined when the payload is
++   * gone or no longer matches `payloadHash`, which the gateway's parse then refuses.
++   */
+   args: unknown;
+ };
+ 
+-/** Written by the model turn that proposed it, with its arguments in `ai.step_payloads`. */
+-export function storeProposal(
+-  _database: AppDatabase,
+-  _context: AgentContext,
+-  _input: { runId: string; stepNumber: number; toolId: string; args: unknown },
++/**
++ * What `tool_id` holds for a name no manifest has. `ai.tool_proposals` is readable by the web tier, and a
++ * tool name a model made up is the model's own words, so it never reaches that row. The name itself stays
++ * in the agent-only payload, and the gateway refuses `unknown` like any other tool that does not exist.
++ */
++export const UNKNOWN_TOOL_ID = 'unknown';
++
++/**
++ * Far above what any tool's schema accepts, and below the 4 MiB the table's check allows. A model that
++ * sends more gets a recorded refusal, rather than an Activity that keeps failing on a constraint.
++ */
++export const MAX_TOOL_ARGS_BYTES = 1_048_576;
++
++const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
++
++/** The key a proposal is stored under, so asking again for this run and step finds the same one. */
++export const proposalKey = (runId: string, stepNumber: number) =>
++  `proposal:${canonicalId(runId)}:${stepNumber}`;
++
++function serializeArgs(args: unknown): string | null {
++  try {
++    return JSON.stringify(args ?? null);
++  } catch {
++    return null;
++  }
++}
++
++/** Pure, so what may and may not reach a web-readable row can be tested without a database. */
++export function proposalRecordFor(input: {
++  runId: string;
++  stepNumber: number;
++  toolId: string;
++  args: unknown;
++}) {
++  const manifest = toolManifest(input.toolId);
++  const serialized = serializeArgs(input.args);
++  const refused = serialized === null || Buffer.byteLength(serialized) > MAX_TOOL_ARGS_BYTES;
++  return {
++    toolId: manifest?.id ?? UNKNOWN_TOOL_ID,
++    toolVersion: manifest?.version ?? '0',
++    idempotencyKey: proposalKey(input.runId, input.stepNumber),
++    payloadHash: sha256(serialized ?? ''),
++    content: refused ? null : serialized,
++    status: refused ? ('denied' as const) : ('proposed' as const),
++    decisionCode: refused ? ('TOOL_ARGS_INVALID' as const) : null,
++  };
++}
++
++const labelFor = (toolId: string): StepLabelCode => {
++  switch (toolId) {
++    case 'work.read':
++      return 'READING_WORK';
++    case 'artifact.read_text':
++      return 'READING_FILE';
++    case 'artifact.draft.create':
++      return 'DRAFTING';
++    case 'email.send':
++      return 'PROPOSING_EMAIL';
++    case 'agent.delegate':
++      return 'DELEGATING';
++    default:
++      return 'CHECKING_RESULT';
++  }
++};
++
++const assertOwnRun = (context: AgentContext, runId: string) => {
++  if (canonicalId(context.agentRunId) !== canonicalId(runId)) throw new AppError('FORBIDDEN');
++};
++
++/** The run's step row at this number, made if nobody has made it yet. */
++async function ensureStep(
++  tx: Tx,
++  context: AgentContext,
++  input: { runId: string; stepNumber: number; labelCode: StepLabelCode },
++) {
++  await tx
++    .insert(executionSteps)
++    .values({
++      organizationId: context.organizationId,
++      runId: input.runId,
++      stepNumber: input.stepNumber,
++      kind: 'tool_call',
++      state: 'in_flight',
++      labelCode: input.labelCode,
++    })
++    .onConflictDoNothing();
++  const [row] = await tx
++    .select({ id: executionSteps.id, kind: executionSteps.kind })
++    .from(executionSteps)
++    .where(
++      and(eq(executionSteps.runId, input.runId), eq(executionSteps.stepNumber, input.stepNumber)),
++    );
++  if (!row) throw new AppError('NOT_FOUND');
++  return row;
++}
++
++/**
++ * Written by the model turn that proposed it, with its arguments in `ai.step_payloads`. `stepNumber` is
++ * the turn's own number, or the number of the tool step that follows it: `loadProposal` finds it from
++ * either. The first one stored stands, so a retried turn cannot change what was proposed.
++ */
++export async function storeProposal(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { runId: string; stepNumber: number; toolId: string; args: unknown },
+ ): Promise<{ proposalId: string }> {
+-  throw new Error('NOT_IMPLEMENTED');
++  assertOwnRun(context, input.runId);
++  const record = proposalRecordFor(input);
++  return withTenantTx(database, context, async (tx) => {
++    const [run] = await tx
++      .select({ classification: agentRuns.effectiveClassification })
++      .from(agentRuns)
++      .where(eq(agentRuns.id, input.runId));
++    if (!run) throw new AppError('NOT_FOUND');
++    const step = await ensureStep(tx, context, {
++      runId: input.runId,
++      stepNumber: input.stepNumber,
++      labelCode: labelFor(record.toolId),
++    });
++    const id = randomUUID();
++    const [inserted] = await tx
++      .insert(toolProposals)
++      .values({
++        organizationId: context.organizationId,
++        id,
++        runId: input.runId,
++        stepId: step.id,
++        toolId: record.toolId,
++        toolVersion: record.toolVersion,
++        payloadHash: record.payloadHash,
++        idempotencyKey: record.idempotencyKey,
++        status: record.status,
++        decisionCode: record.decisionCode,
++      })
++      .onConflictDoNothing()
++      .returning({ id: toolProposals.id });
++    if (!inserted) {
++      const [existing] = await tx
++        .select({ id: toolProposals.id })
++        .from(toolProposals)
++        .where(eq(toolProposals.stepId, step.id));
++      if (!existing) throw new AppError('NOT_FOUND');
++      return { proposalId: existing.id };
++    }
++    if (record.content === null) {
++      await appendAudit(tx, {
++        organizationId: context.organizationId,
++        ...actorOf(context),
++        action: 'ai.tool_denied',
++        targetRef: `tool_proposal:${id}`,
++        decision: 'deny',
++        safeReason: 'TOOL_ARGS_INVALID',
++      });
++      return { proposalId: id };
++    }
++    await tx.insert(stepPayloads).values({
++      organizationId: context.organizationId,
++      stepId: step.id,
++      kind: 'tool_args',
++      classification: run.classification,
++      content: record.content,
++      contentSha256: record.payloadHash,
++    });
++    return { proposalId: id };
++  });
++}
++
++/** Parsed only if it is exactly what was stored. Anything else is undefined, which the parse refuses. */
++function argsFrom(payload: { content: string } | undefined, payloadHash: string): unknown {
++  if (!payload || sha256(payload.content) !== payloadHash) return undefined;
++  try {
++    return JSON.parse(payload.content) as unknown;
++  } catch {
++    return undefined;
++  }
+ }
+ 
+-export function loadProposal(
+-  _database: AppDatabase,
+-  _context: AgentContext,
+-  _input: { runId: string; stepNumber: number },
++async function loadProposalInTx(
++  tx: Tx,
++  input: { runId: string; stepNumber: number },
+ ): Promise<StoredProposal | null> {
+-  throw new Error('NOT_IMPLEMENTED');
++  const rows = await tx
++    .select({
++      proposal: toolProposals,
++      stepNumber: executionSteps.stepNumber,
++      kind: executionSteps.kind,
++    })
++    .from(toolProposals)
++    .innerJoin(executionSteps, eq(executionSteps.id, toolProposals.stepId))
++    .where(
++      and(
++        eq(toolProposals.runId, input.runId),
++        inArray(executionSteps.stepNumber, [input.stepNumber, input.stepNumber - 1]),
++      ),
++    );
++  // Its own step, or the model turn just before it. A tool step before this one is someone else's.
++  const found =
++    rows.find((row) => row.stepNumber === input.stepNumber) ??
++    rows.find((row) => row.kind === 'model_turn');
++  if (!found) return null;
++  const { proposal } = found;
++  const [payload] = await tx
++    .select({ content: stepPayloads.content })
++    .from(stepPayloads)
++    .where(and(eq(stepPayloads.stepId, proposal.stepId), eq(stepPayloads.kind, 'tool_args')));
++  return {
++    id: proposal.id,
++    runId: proposal.runId,
++    stepId: proposal.stepId,
++    toolId: proposal.toolId,
++    toolVersion: proposal.toolVersion,
++    payloadHash: proposal.payloadHash,
++    idempotencyKey: proposal.idempotencyKey,
++    status: proposal.status,
++    decisionCode: proposal.decisionCode,
++    approvalId: proposal.approvalId,
++    externalActionId: proposal.externalActionId,
++    args: argsFrom(payload, proposal.payloadHash),
++  };
++}
++
++export async function loadProposal(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { runId: string; stepNumber: number },
++): Promise<StoredProposal | null> {
++  assertOwnRun(context, input.runId);
++  return withTenantTx(database, context, (tx) => loadProposalInTx(tx, input));
++}
++
++export const PROPOSAL_STATUSES = [
++  'proposed',
++  'denied',
++  'awaiting_approval',
++  'approved',
++  'running',
++  'done',
++  'failed',
++  'unknown_external_state',
++  'cancelled',
++] as const;
++export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
++
++/** Nothing moves a proposal out of these. An unknown state is resolved through M3, never from here. */
++const SETTLED_PROPOSALS: readonly string[] = [
++  'denied',
++  'done',
++  'failed',
++  'unknown_external_state',
++  'cancelled',
++];
++
++async function moveProposal(
++  tx: Tx,
++  input: { proposalId: string; status: ProposalStatus; decisionCode: string | null },
++) {
++  const [row] = await tx
++    .select({ status: toolProposals.status })
++    .from(toolProposals)
++    .where(eq(toolProposals.id, input.proposalId))
++    .for('update');
++  if (!row) throw new AppError('NOT_FOUND');
++  if (row.status === input.status) return;
++  if (SETTLED_PROPOSALS.includes(row.status)) throw new AppError('INVALID_STATE');
++  await tx
++    .update(toolProposals)
++    .set({ status: input.status, decisionCode: input.decisionCode, updatedAt: new Date() })
++    .where(eq(toolProposals.id, input.proposalId));
+ }
+ 
+ export function setProposalStatus(
+-  _database: AppDatabase,
+-  _context: AgentContext,
+-  _input: { proposalId: string; status: string; decisionCode: string | null },
++  database: AppDatabase,
++  context: AgentContext,
++  input: { proposalId: string; status: string; decisionCode: string | null },
+ ): Promise<void> {
+-  throw new Error('NOT_IMPLEMENTED');
++  const status = z.enum(PROPOSAL_STATUSES).safeParse(input.status);
++  if (!status.success) return Promise.reject(new AppError('INVALID_INPUT'));
++  return withTenantTx(database, context, (tx) =>
++    moveProposal(tx, {
++      proposalId: input.proposalId,
++      status: status.data,
++      decisionCode: input.decisionCode,
++    }),
++  );
++}
++
++export type ToolWait =
++  'waiting' | 'done' | 'denied' | 'expired' | 'failed' | 'unknown_external_state';
++
++/** Pure. `unknown`, and anything not on this list, says unknown: never that it failed or was sent. */
++export function toolWaitFor(actionStatus: string, approvalStatus: string | null): ToolWait {
++  switch (actionStatus) {
++    case 'awaiting_approval':
++    case 'ready':
++    case 'sending':
++    case 'reconciling':
++      return 'waiting';
++    case 'sent':
++      return 'done';
++    case 'failed':
++      return 'failed';
++    case 'cancelled':
++      return approvalStatus === 'expired' ? 'expired' : 'denied';
++    default:
++      return 'unknown_external_state';
++  }
++}
++
++/**
++ * Where a waiting tool step has got to, for `readToolWait`. It reads PostgreSQL and changes nothing, so it
++ * is safe to poll. When it stops saying `waiting`, the workflow calls `ToolGateway.handle` for the same
++ * step, which records the receipt and the output the next turn needs.
++ */
++export async function readToolWaitState(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { runId: string; stepNumber: number },
++): Promise<ToolWait> {
++  assertOwnRun(context, input.runId);
++  return withTenantTx(database, context, async (tx) => {
++    const proposal = await loadProposalInTx(tx, input);
++    if (!proposal?.externalActionId) return 'unknown_external_state';
++    const [row] = await tx
++      .select({ status: externalActions.status, approval: approvals.status })
++      .from(externalActions)
++      .leftJoin(approvals, eq(approvals.id, externalActions.approvalId))
++      .where(eq(externalActions.id, proposal.externalActionId));
++    return row ? toolWaitFor(row.status, row.approval) : 'unknown_external_state';
++  });
++}
++
++// --- What the gateway needs. It holds no database, so this is its whole view of storage.
++
++/** Everything the pipeline checks about a run. Null lists mean the row could not be read as a policy. */
++export type ToolRunFacts = {
++  status: AgentRunStatus;
++  workUnitId: string;
++  agentVersionId: string;
++  initiatorMembershipId: string;
++  /** The membership as it stands now: null when it is missing or not active. */
++  initiatorRole: string | null;
++  stopRequested: boolean;
++  workStopped: boolean;
++  classification: AiClassification;
++  maxDelegationDepth: number;
++  allow: readonly string[] | null;
++  deny: readonly string[] | null;
++  delegated: readonly string[] | null;
++};
++
++export type DraftEvidence = {
++  sourceType: 'work_unit' | 'artifact';
++  sourceId: string;
++  sourceSha256: string | null;
++};
++
++export type ToolAudit = {
++  action: 'ai.tool_done' | 'ai.tool_denied' | 'ai.tool_proposed' | 'ai.tool_stopped';
++  targetRef: string;
++  decision: 'allow' | 'deny';
++  safeReason?: string;
++};
++
++export interface ToolStepStore {
++  /** One short transaction under the agent's tenant. Never held across a network call. */
++  withTx<T>(context: AgentContext, fn: (tx: Tx) => Promise<T>): Promise<T>;
++  /** `lock` holds the run row, so nothing can end it between this check and the effect committing. */
++  readRun(
++    tx: Tx,
++    context: AgentContext,
++    runId: string,
++    options: { lock: boolean },
++  ): Promise<ToolRunFacts | null>;
++  loadProposal(
++    context: AgentContext,
++    input: { runId: string; stepNumber: number },
++  ): Promise<StoredProposal | null>;
++  /** The tool step's row, made if needed. Null when this number belongs to some other kind of step. */
++  openStep(
++    tx: Tx,
++    context: AgentContext,
++    input: { runId: string; stepNumber: number; toolId: string },
++  ): Promise<{ stepId: string } | null>;
++  /** Locks the proposal, so two workers on one step run the effect once. */
++  lockProposal(
++    tx: Tx,
++    proposalId: string,
++  ): Promise<{ status: string; decisionCode: string | null } | null>;
++  moveProposal(
++    tx: Tx,
++    input: { proposalId: string; status: ProposalStatus; decisionCode: string | null },
++  ): Promise<void>;
++  /** In the same transaction as M3's intent, so a retry either finds both or proposes from nothing. */
++  attachExternalAction(
++    tx: Tx,
++    input: { proposalId: string; approvalId: string; externalActionId: string },
++  ): Promise<void>;
++  updateStep(
++    tx: Tx,
++    input: {
++      stepId: string;
++      state: StepState;
++      outcome: ToolOutcome | null;
++      decisionCode: string | null;
++      labelCode?: StepLabelCode;
++    },
++  ): Promise<void>;
++  writeOutput(
++    tx: Tx,
++    context: AgentContext,
++    input: { stepId: string; classification: AiClassification; content: string },
++  ): Promise<void>;
++  /** Strongest of what the run has and `atLeast`. Answers the class it now holds. */
++  raiseRunClass(
++    tx: Tx,
++    input: { runId: string; atLeast: AiClassification },
++  ): Promise<AiClassification>;
++  /** Same run and step twice is one row. Nothing is charged: a price for a tool call is not ours to set. */
++  recordToolCall(
++    tx: Tx,
++    context: AgentContext,
++    input: { runId: string; stepNumber: number; stepId: string; workUnitId: string },
++  ): Promise<void>;
++  audit(tx: Tx, context: AgentContext, entry: ToolAudit): Promise<void>;
++  /** From the run and the step, so a retry writes the same object and the same row. */
++  draftIdFor(context: AgentContext, input: { runId: string; stepNumber: number }): string;
++  /** Checks the initiator may add to this work now, and notes the bytes that are about to exist. */
++  noteDraftUpload(
++    tx: Tx,
++    context: AgentContext,
++    input: { draftId: string; workUnitId: string },
++  ): Promise<void>;
++  /** Outside any transaction: this is a network call. */
++  putDraft(context: AgentContext, input: { draftId: string; text: string }): Promise<void>;
++  /** Answers the class written, which is never below `classification` or the work's own. */
++  insertDraft(
++    tx: Tx,
++    context: AgentContext,
++    input: {
++      draftId: string;
++      runId: string;
++      stepId: string;
++      workUnitId: string;
++      name: string;
++      text: string;
++      classification: AiClassification;
++      evidence: readonly DraftEvidence[];
++    },
++  ): Promise<{ classification: AiClassification }>;
++}
++
++const specTools = z.object({
++  tools: z.object({ allow: z.array(z.string()), deny: z.array(z.string()).optional() }),
++});
++const scopeTools = z.object({ tools: z.array(z.string()) });
++
++const DRAFT_MIME_TYPE = 'text/plain';
++/** The same grace as a person's upload: the sweep removes bytes whose row never arrived. */
++const DRAFT_UPLOAD_GRACE_MS = 60 * 60 * 1000;
++
++const STOPPED_WORK: readonly string[] = ['completed', 'failed', 'cancelled'];
++
++export function createToolStepStore(deps: {
++  database: AppDatabase;
++  objects: Pick<ObjectStore, 'put'>;
++}): ToolStepStore {
++  const { database, objects } = deps;
++  return {
++    withTx: (context, fn) => withTenantTx(database, context, fn),
++
++    async readRun(tx, _context, runId, options) {
++      const query = tx.select().from(agentRuns).where(eq(agentRuns.id, runId));
++      const [run] = await (options.lock ? query.for('update') : query);
++      if (!run) return null;
++      const [version] = await tx
++        .select({ spec: agentVersions.spec })
++        .from(agentVersions)
++        .where(eq(agentVersions.id, run.agentVersionId));
++      const [initiator] = await tx
++        .select({ role: memberships.role })
++        .from(memberships)
++        .where(
++          and(eq(memberships.id, run.initiatorMembershipId), eq(memberships.status, 'active')),
++        );
++      const [work] = await tx
++        .select({ status: workUnits.status })
++        .from(workUnits)
++        .where(eq(workUnits.id, run.workUnitId));
++      const [stop] = await tx
++        .select({ id: runControls.id })
++        .from(runControls)
++        .where(and(eq(runControls.runId, runId), eq(runControls.kind, 'stop')))
++        .limit(1);
++      const spec = specTools.safeParse(version?.spec);
++      const scopes = scopeTools.safeParse(run.delegatedScopes);
++      return {
++        status: run.status as AgentRunStatus,
++        workUnitId: run.workUnitId,
++        agentVersionId: run.agentVersionId,
++        initiatorMembershipId: run.initiatorMembershipId,
++        initiatorRole: initiator?.role ?? null,
++        stopRequested: Boolean(stop),
++        workStopped: !work || STOPPED_WORK.includes(work.status),
++        classification: run.effectiveClassification as AiClassification,
++        maxDelegationDepth: run.maxDelegationDepth,
++        allow: spec.success ? spec.data.tools.allow : null,
++        deny: spec.success ? (spec.data.tools.deny ?? []) : null,
++        delegated: scopes.success ? scopes.data.tools : null,
++      };
++    },
++
++    loadProposal: (context, input) => loadProposal(database, context, input),
++
++    async openStep(tx, context, input) {
++      const step = await ensureStep(tx, context, {
++        runId: input.runId,
++        stepNumber: input.stepNumber,
++        labelCode: labelFor(input.toolId),
++      });
++      return step.kind === 'tool_call' ? { stepId: step.id } : null;
++    },
++
++    async lockProposal(tx, proposalId) {
++      const [row] = await tx
++        .select({ status: toolProposals.status, decisionCode: toolProposals.decisionCode })
++        .from(toolProposals)
++        .where(eq(toolProposals.id, proposalId))
++        .for('update');
++      return row ?? null;
++    },
++
++    moveProposal,
++
++    async attachExternalAction(tx, input) {
++      await tx
++        .update(toolProposals)
++        .set({
++          approvalId: input.approvalId,
++          externalActionId: input.externalActionId,
++          status: 'awaiting_approval',
++          decisionCode: 'APPROVAL_REQUIRED',
++          updatedAt: new Date(),
++        })
++        .where(eq(toolProposals.id, input.proposalId));
++    },
++
++    async updateStep(tx, input) {
++      const settled = input.state !== 'in_flight';
++      await tx
++        .update(executionSteps)
++        .set({
++          state: input.state,
++          outcome: input.outcome,
++          decisionCode: input.decisionCode,
++          ...(input.labelCode ? { labelCode: input.labelCode } : {}),
++          ...(settled ? { endedAt: new Date() } : {}),
++        })
++        .where(eq(executionSteps.id, input.stepId));
++    },
++
++    async writeOutput(tx, context, input) {
++      await tx.insert(stepPayloads).values({
++        organizationId: context.organizationId,
++        stepId: input.stepId,
++        kind: 'tool_output',
++        classification: input.classification,
++        content: input.content,
++        contentSha256: sha256(input.content),
++      });
++    },
++
++    async raiseRunClass(tx, input) {
++      const [run] = await tx
++        .select({ classification: agentRuns.effectiveClassification })
++        .from(agentRuns)
++        .where(eq(agentRuns.id, input.runId))
++        .for('update');
++      if (!run) throw new AppError('NOT_FOUND');
++      const current = run.classification as AiClassification;
++      const next = strongestClassification(current, input.atLeast);
++      if (next !== current) {
++        await tx
++          .update(agentRuns)
++          .set({ effectiveClassification: next })
++          .where(eq(agentRuns.id, input.runId));
++      }
++      return next;
++    },
++
++    async recordToolCall(tx, context, input) {
++      const [organization] = await tx
++        .select({ commercialMode: organizations.commercialMode })
++        .from(organizations)
++        .where(eq(organizations.id, context.organizationId));
++      if (!organization) throw new AppError('NOT_FOUND');
++      await tx
++        .insert(usageLedger)
++        .values({
++          organizationId: context.organizationId,
++          idempotencyKey: toolLedgerKey(input.runId, input.stepNumber),
++          meter: 'tool_call',
++          quantity: 1,
++          unit: 'call',
++          costMicros: 0,
++          billingPeriod: new Date().toISOString().slice(0, 7),
++          commercialMode: organization.commercialMode,
++          workUnitId: input.workUnitId,
++          runId: input.runId,
++          stepId: input.stepId,
++          status: 'final',
++          billable: false,
++        })
++        .onConflictDoNothing();
++    },
++
++    async audit(tx, context, entry) {
++      await appendAudit(tx, {
++        organizationId: context.organizationId,
++        ...actorOf(context),
++        action: entry.action,
++        targetRef: entry.targetRef,
++        decision: entry.decision,
++        ...(entry.safeReason ? { safeReason: entry.safeReason } : {}),
++      });
++    },
++
++    draftIdFor: (context, input) =>
++      idFromRequest('agent_draft', context.membershipId, input.runId, [input.stepNumber]),
++
++    async noteDraftUpload(tx, context, input) {
++      const work = await loadChangeable(tx, context, input.workUnitId);
++      if (!canChangeContent(work.status as WorkState)) throw new AppError('INVALID_STATE');
++      await tx
++        .insert(blobLifecycle)
++        .values({
++          organizationId: context.organizationId,
++          artifactId: input.draftId,
++          objectKey: objectKey(context.organizationId, input.draftId),
++          state: 'uploading',
++          purgeAfter: new Date(Date.now() + DRAFT_UPLOAD_GRACE_MS),
++        })
++        .onConflictDoNothing();
++    },
++
++    async putDraft(context, input) {
++      await objects.put(
++        objectKey(context.organizationId, input.draftId),
++        Buffer.from(input.text, 'utf8'),
++        DRAFT_MIME_TYPE,
++      );
++    },
++
++    async insertDraft(tx, context, input) {
++      const work = await loadChangeable(tx, context, input.workUnitId);
++      if (!canChangeContent(work.status as WorkState)) throw new AppError('INVALID_STATE');
++      const classification = strongestClassification(
++        input.classification,
++        work.classification as AiClassification,
++      );
++      const body = Buffer.from(input.text, 'utf8');
++      await tx.insert(artifacts).values({
++        organizationId: context.organizationId,
++        id: input.draftId,
++        name: input.name,
++        objectKey: objectKey(context.organizationId, input.draftId),
++        sha256: createHash('sha256').update(body).digest('hex'),
++        mimeType: DRAFT_MIME_TYPE,
++        sizeBytes: body.length,
++        classification,
++        // Nobody added this. `evidenceFor` counts only files a person added, so a draft proves nothing.
++        createdByMembershipId: null,
++      });
++      await tx.insert(workArtifacts).values({
++        organizationId: context.organizationId,
++        workUnitId: input.workUnitId,
++        artifactId: input.draftId,
++      });
++      await tx.delete(blobLifecycle).where(eq(blobLifecycle.artifactId, input.draftId));
++      if (input.evidence.length > 0) {
++        await tx.insert(artifactEvidence).values(
++          input.evidence.map((source) => ({
++            organizationId: context.organizationId,
++            artifactId: input.draftId,
++            sourceType: source.sourceType,
++            sourceId: source.sourceId,
++            sourceSha256: source.sourceSha256,
++            runId: input.runId,
++            stepId: input.stepId,
++          })),
++        );
++      }
++      await emit(tx, context, {
++        eventType: 'work.artifact_added',
++        aggregateType: 'work_unit',
++        aggregateId: input.workUnitId,
++        aggregateVersion: work.version,
++        classification,
++        payload: { work_unit_id: input.workUnitId, artifact_id: input.draftId },
++      });
++      await closeOutdatedReviews(tx, context, work);
++      return { classification };
++    },
++  };
+ }

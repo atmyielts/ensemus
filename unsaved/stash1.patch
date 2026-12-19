@@ -1,0 +1,991 @@
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/agent-drafts/[agentDraftId]/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/agent-drafts/[agentDraftId]/route.ts
+new file mode 100644
+index 00000000..f625a6bd
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/agent-drafts/[agentDraftId]/route.ts
+@@ -0,0 +1,16 @@
++import {getAgentDraft,updateAgentDraft} from '@ensemus/application/agent-drafts';
++import {updateAgentDraftSchema} from '@ensemus/contracts/studio';
++import {apiRoute,readJson,readIfMatch,etag} from '@/server/api';
++import {agentDraftDto,agentDraftParams} from '@/server/studio-api';
++import {webProductPorts} from '@/server/product-ports';
++export const dynamic='force-dynamic';
++export const GET=apiRoute(agentDraftParams,async({database,context,params})=>{
++ const row=await getAgentDraft(database,context,params.agentDraftId);
++ return Response.json(agentDraftDto(row),{headers:{ETag:etag(row.version)}});
++});
++export const PATCH=apiRoute(agentDraftParams,async({database,context,params,request})=>{
++ const expectedVersion=readIfMatch(request),b=await readJson(request,updateAgentDraftSchema);
++ const row=await updateAgentDraft(database,context,webProductPorts(),{draftId:params.agentDraftId,expectedVersion,
++ ...b.name!==undefined?{name:b.name}:{},...b.answers!==undefined?{answers:b.answers}:{}});
++ return Response.json(agentDraftDto(row),{headers:{ETag:etag(row.version)}});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/agent-drafts/[agentDraftId]/simulations/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/agent-drafts/[agentDraftId]/simulations/route.ts
+new file mode 100644
+index 00000000..01f1635a
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/agent-drafts/[agentDraftId]/simulations/route.ts
+@@ -0,0 +1,10 @@
++import {requestSimulation,getSimulation} from '@ensemus/application/simulations';
++import {requestSimulationSchema} from '@ensemus/contracts/studio';
++import {apiRoute,readJson} from '@/server/api';
++import {agentDraftParams,simulationDto,studioOnce} from '@/server/studio-api';
++export const dynamic='force-dynamic';
++export const POST=apiRoute(agentDraftParams,async({database,context,params,request})=>{
++ const b=await readJson(request,requestSimulationSchema),input={subject:{kind:'agent_draft' as const,draftId:params.agentDraftId},scenarioKey:b.scenario_key};
++ const id=await studioOnce(database,context,request.headers.get('idempotency-key')??'','simulation.request',input,db=>requestSimulation(db,context,input),202);
++ return Response.json(simulationDto(await getSimulation(database,context,id)),{status:202});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/agent-drafts/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/agent-drafts/route.ts
+new file mode 100644
+index 00000000..f9fb57e2
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/agent-drafts/route.ts
+@@ -0,0 +1,13 @@
++import {createAgentDraft,getAgentDraft,listAgentDrafts} from '@ensemus/application/agent-drafts';
++import {createAgentDraftSchema} from '@ensemus/contracts/studio';
++import {apiRoute,organizationParams,readJson,etag} from '@/server/api';
++import {agentDraftDto,studioOnce} from '@/server/studio-api';
++import {webProductPorts} from '@/server/product-ports';
++export const dynamic='force-dynamic';
++export const GET=apiRoute(organizationParams,async({database,context})=>Response.json({items:(await listAgentDrafts(database,context)).map(agentDraftDto)}));
++export const POST=apiRoute(organizationParams,async({database,context,request})=>{
++ const b=await readJson(request,createAgentDraftSchema),input={name:b.name,answers:b.answers,...b.agent_definition_id?{agentDefinitionId:b.agent_definition_id}:{}};
++ const id=await studioOnce(database,context,request.headers.get('idempotency-key')??'','agent-draft.create',input,db=>createAgentDraft(db,context,webProductPorts(),input));
++ const row=await getAgentDraft(database,context,id);
++ return Response.json(agentDraftDto(row),{status:201,headers:{ETag:etag(row.version)}});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/process-drafts/[processDraftId]/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/process-drafts/[processDraftId]/route.ts
+new file mode 100644
+index 00000000..48d2986e
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/process-drafts/[processDraftId]/route.ts
+@@ -0,0 +1,16 @@
++import {getProcessDraft,updateProcessDraft} from '@ensemus/application/process-specs';
++import {updateProcessDraftSchema} from '@ensemus/contracts/studio';
++import {apiRoute,readJson,readIfMatch,etag} from '@/server/api';
++import {processDraftDto,processDraftParams} from '@/server/studio-api';
++import {webProductPorts} from '@/server/product-ports';
++export const dynamic='force-dynamic';
++export const GET=apiRoute(processDraftParams,async({database,context,params})=>{
++ const row=await getProcessDraft(database,context,webProductPorts(),params.processDraftId);
++ return Response.json(processDraftDto(row),{headers:{ETag:etag(row.version)}});
++});
++export const PATCH=apiRoute(processDraftParams,async({database,context,params,request})=>{
++ const expectedVersion=readIfMatch(request),b=await readJson(request,updateProcessDraftSchema);
++ const row=await updateProcessDraft(database,context,webProductPorts(),{draftId:params.processDraftId,expectedVersion,
++ ...b.name!==undefined?{name:b.name}:{},...b.classification?{classification:b.classification}:{},...b.graph?{graph:b.graph}:{}});
++ return Response.json(processDraftDto(row),{headers:{ETag:etag(row.version)}});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/process-drafts/[processDraftId]/simulations/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/process-drafts/[processDraftId]/simulations/route.ts
+new file mode 100644
+index 00000000..afc21e95
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/process-drafts/[processDraftId]/simulations/route.ts
+@@ -0,0 +1,10 @@
++import {requestSimulation,getSimulation} from '@ensemus/application/simulations';
++import {requestSimulationSchema} from '@ensemus/contracts/studio';
++import {apiRoute,readJson} from '@/server/api';
++import {processDraftParams,simulationDto,studioOnce} from '@/server/studio-api';
++export const dynamic='force-dynamic';
++export const POST=apiRoute(processDraftParams,async({database,context,params,request})=>{
++ const b=await readJson(request,requestSimulationSchema),input={subject:{kind:'process_draft' as const,draftId:params.processDraftId},scenarioKey:b.scenario_key};
++ const id=await studioOnce(database,context,request.headers.get('idempotency-key')??'','simulation.request',input,db=>requestSimulation(db,context,input),202);
++ return Response.json(simulationDto(await getSimulation(database,context,id)),{status:202});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/process-drafts/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/process-drafts/route.ts
+new file mode 100644
+index 00000000..6b11a8b1
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/process-drafts/route.ts
+@@ -0,0 +1,13 @@
++import {createProcessDraft,getProcessDraft,listProcessDrafts} from '@ensemus/application/process-specs';
++import {createProcessDraftSchema} from '@ensemus/contracts/studio';
++import {apiRoute,organizationParams,readJson,etag} from '@/server/api';
++import {processDraftDto,studioOnce} from '@/server/studio-api';
++import {webProductPorts} from '@/server/product-ports';
++export const dynamic='force-dynamic';
++export const GET=apiRoute(organizationParams,async({database,context})=>Response.json({items:(await listProcessDrafts(database,context)).map(processDraftDto)}));
++export const POST=apiRoute(organizationParams,async({database,context,request})=>{
++ const input=await readJson(request,createProcessDraftSchema);
++ const id=await studioOnce(database,context,request.headers.get('idempotency-key')??'','process-draft.create',input,db=>createProcessDraft(db,context,input));
++ const row=await getProcessDraft(database,context,webProductPorts(),id);
++ return Response.json(processDraftDto(row),{status:201,headers:{ETag:etag(row.version)}});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/[publishReviewId]/decisions/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/[publishReviewId]/decisions/route.ts
+new file mode 100644
+index 00000000..259878e6
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/[publishReviewId]/decisions/route.ts
+@@ -0,0 +1,13 @@
++import {decidePublishReview,getPublishReview} from '@ensemus/application/publish-reviews';
++import {decidePublishReviewSchema} from '@ensemus/contracts/studio';
++import {apiRoute,readJson,readIfMatch,etag} from '@/server/api';
++import {publishReviewDto,publishReviewParams,studioOnce} from '@/server/studio-api';
++export const dynamic='force-dynamic';
++export const POST=apiRoute(publishReviewParams,async({database,context,params,request,sessionId})=>{
++ const expectedVersion=readIfMatch(request),b=await readJson(request,decidePublishReviewSchema),
++ input={reviewId:params.publishReviewId,expectedVersion,decision:b.decision,...b.reason!==undefined?{reason:b.reason}:{}};
++ const id=await studioOnce(database,context,request.headers.get('idempotency-key')??'','publish-review.decide',input,
++ db=>decidePublishReview(db,context,{sessionId},input),200);
++ const row=await getPublishReview(database,context,id);
++ return Response.json(publishReviewDto(row),{headers:{ETag:etag(row.version)}});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/[publishReviewId]/publication/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/[publishReviewId]/publication/route.ts
+new file mode 100644
+index 00000000..747db8ca
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/[publishReviewId]/publication/route.ts
+@@ -0,0 +1,12 @@
++import {publishApproved,getPublishReview} from '@ensemus/application/publish-reviews';
++import {apiRoute,readIfMatch,etag} from '@/server/api';
++import {publishReviewDto,publishReviewParams,studioOnce} from '@/server/studio-api';
++import {webProductPorts} from '@/server/product-ports';
++export const dynamic='force-dynamic';
++export const POST=apiRoute(publishReviewParams,async({database,context,params,request,sessionId})=>{
++ const input={reviewId:params.publishReviewId,expectedVersion:readIfMatch(request)};
++ const id=await studioOnce(database,context,request.headers.get('idempotency-key')??'','publish-review.publish',input,
++ async db=>{await publishApproved(db,context,webProductPorts(),{sessionId},input);return{id:input.reviewId};},200);
++ const row=await getPublishReview(database,context,id);
++ return Response.json(publishReviewDto(row),{headers:{ETag:etag(row.version)}});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/[publishReviewId]/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/[publishReviewId]/route.ts
+new file mode 100644
+index 00000000..76d6f710
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/[publishReviewId]/route.ts
+@@ -0,0 +1,8 @@
++import {getPublishReview} from '@ensemus/application/publish-reviews';
++import {apiRoute,etag} from '@/server/api';
++import {publishReviewDto,publishReviewParams} from '@/server/studio-api';
++export const dynamic='force-dynamic';
++export const GET=apiRoute(publishReviewParams,async({database,context,params})=>{
++ const row=await getPublishReview(database,context,params.publishReviewId);
++ return Response.json(publishReviewDto(row),{headers:{ETag:etag(row.version)}});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/route.ts
+new file mode 100644
+index 00000000..517024e5
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/publish-reviews/route.ts
+@@ -0,0 +1,13 @@
++import {requestPublishReview,getPublishReview,listPublishReviews} from '@ensemus/application/publish-reviews';
++import {requestPublishReviewSchema} from '@ensemus/contracts/studio';
++import {apiRoute,organizationParams,readJson,etag} from '@/server/api';
++import {publishReviewDto,studioOnce} from '@/server/studio-api';
++export const dynamic='force-dynamic';
++export const GET=apiRoute(organizationParams,async({database,context})=>Response.json({items:(await listPublishReviews(database,context)).map(publishReviewDto)}));
++export const POST=apiRoute(organizationParams,async({database,context,request})=>{
++ const b=await readJson(request,requestPublishReviewSchema),input={subjectKind:b.subject_kind,subjectId:b.subject_id,
++ simulationRunId:b.simulation_run_id,...b.reviewer_membership_id?{reviewerMembershipId:b.reviewer_membership_id}:{}};
++ const id=await studioOnce(database,context,request.headers.get('idempotency-key')??'','publish-review.request',input,db=>requestPublishReview(db,context,input));
++ const row=await getPublishReview(database,context,id);
++ return Response.json(publishReviewDto(row),{status:201,headers:{ETag:etag(row.version)}});
++});
+diff --git a/apps/web/src/app/api/v1/organizations/[organizationId]/studio/simulations/[simulationId]/route.ts b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/simulations/[simulationId]/route.ts
+new file mode 100644
+index 00000000..f4714a3e
+--- /dev/null
++++ b/apps/web/src/app/api/v1/organizations/[organizationId]/studio/simulations/[simulationId]/route.ts
+@@ -0,0 +1,5 @@
++import {getSimulation} from '@ensemus/application/simulations';
++import {apiRoute} from '@/server/api';
++import {simulationDto,simulationParams} from '@/server/studio-api';
++export const dynamic='force-dynamic';
++export const GET=apiRoute(simulationParams,async({database,context,params})=>Response.json(simulationDto(await getSimulation(database,context,params.simulationId))));
+diff --git a/apps/web/src/components/studio/agent-form.tsx b/apps/web/src/components/studio/agent-form.tsx
+new file mode 100644
+index 00000000..b2dc6837
+--- /dev/null
++++ b/apps/web/src/components/studio/agent-form.tsx
+@@ -0,0 +1,72 @@
++'use client';
++import { useActionState,useEffect,useId,useRef } from 'react';
++import type { AgentDraftView } from '@ensemus/application/agent-drafts';
++import type { ToolFacts } from '@ensemus/domain/agent-draft';
++import { usdTextFromMicros } from '@ensemus/domain/agent-draft';
++import type { StudioFormState } from '@/lib/studio-input';
++import { saveAgentDraftAction } from '@/server/studio-actions';
++import { ErrorNotice } from '../ui';
++import { SubmitButton } from '../submit-button';
++const TOOL_NAMES:Record<string,string>={'work.read':'Read the work details','artifact.read_text':'Read an attached file',
++  'artifact.draft.create':'Prepare a draft file','email.send':'Propose an email for approval','agent.delegate':'Ask another assistant'};
++export function AgentForm({organizationId,draft,ownerMembershipId,people,sources,tools,requestKey}:{organizationId:string;
++  draft?:AgentDraftView;ownerMembershipId:string;people:readonly{id:string;name:string}[];
++  sources:readonly{id:string;title:string;classification:string}[];tools:readonly ToolFacts[];requestKey:string}){
++  const [state,action]=useActionState<StudioFormState,FormData>(saveAgentDraftAction,{}),prefix=useId(),error=useRef<HTMLDivElement>(null),
++    a=draft?.answers;
++  useEffect(()=>{if(state.code)error.current?.focus();},[state]);
++  const value=(name:string,initial='')=>state.values?.[name]?.[0]??initial;
++  const chosen=(name:string,id:string,initial:readonly string[])=>state.values?state.values[name]?.includes(id)??false:initial.includes(id);
++  const ceiling=a?.dataClasses.includes('confidential')?'confidential':a?.dataClasses.includes('internal')?'internal':'public';
++  function number(name:string,label:string,initial:number|undefined,min:number,max:number,help?:string){
++    const id=`${prefix}-${name}`;
++    return <label htmlFor={id}><span id={`${id}-label`}>{label}</span><input id={id} name={name} type="number" min={min} max={max}
++      step="1" required defaultValue={value(name,initial===undefined?'':String(initial))} aria-labelledby={`${id}-label`}
++      aria-describedby={help?`${id}-help`:undefined}/>{help&&<small id={`${id}-help`}>{help}</small>}</label>;
++  }
++  return <form action={action} className="card fields">
++    <input type="hidden" name="organizationId" value={organizationId}/><input type="hidden" name="requestKey" value={requestKey}/>
++    {draft&&<><input type="hidden" name="draftId" value={draft.id}/><input type="hidden" name="version" value={draft.version}/></>}
++    <div ref={error} tabIndex={-1}><ErrorNotice code={state.code}/></div>
++    <h2>Purpose and responsibility</h2>
++    <label htmlFor={`${prefix}-name`}>Assistant name<input id={`${prefix}-name`} name="name" required maxLength={120} defaultValue={value('name',draft?.name)}/></label>
++    <label htmlFor={`${prefix}-role`}>What should it help with?<textarea id={`${prefix}-role`} name="role" required rows={3} maxLength={2000} defaultValue={value('role',a?.role)}/></label>
++    <label htmlFor={`${prefix}-outcome`}>What should a good result contain?<textarea id={`${prefix}-outcome`} name="intendedOutcome" required rows={3} minLength={10} maxLength={1000} defaultValue={value('intendedOutcome',a?.intendedOutcome)}/></label>
++    <label htmlFor={`${prefix}-owner`}>Responsible person<select id={`${prefix}-owner`} name="ownerMembershipId" defaultValue={value('ownerMembershipId',a?.ownerMembershipId??ownerMembershipId)} disabled={Boolean(draft?.agentDefinitionId)}>
++      {people.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
++    {draft?.agentDefinitionId&&<><input type="hidden" name="ownerMembershipId" value={a?.ownerMembershipId}/><p className="muted">A published assistant keeps its responsible person. Create a separate assistant to choose someone else.</p></>}
++    <label htmlFor={`${prefix}-boundaries`}>What must it avoid?<textarea id={`${prefix}-boundaries`} name="boundaries" rows={3} maxLength={10020} defaultValue={value('boundaries',a?.boundaries.join('\n'))}/><small>One boundary per line. Keep confidential reference material in Knowledge sources.</small></label>
++    <h2>Company information</h2>
++    <label htmlFor={`${prefix}-ceiling`}><span id={`${prefix}-ceiling-label`}>Company-data ceiling</span><select id={`${prefix}-ceiling`} name="dataCeiling" aria-labelledby={`${prefix}-ceiling-label`} aria-describedby={`${prefix}-ceiling-help`} defaultValue={value('dataCeiling',a?ceiling:'internal')}>
++      <option value="public">Public only</option><option value="internal">Up to internal</option><option value="confidential">Up to confidential — requires another reviewer</option>
++    </select><small id={`${prefix}-ceiling-help`}>This limits company material it can read. Current sharing rules still apply. Its instructions receive at least internal protection.</small></label>
++    <details><summary>Choose Knowledge sources (optional)</summary><fieldset className="group"><legend>Only selected sources may be searched</legend>
++      {sources.length===0?<p className="muted">No searchable sources you can read are available.</p>:sources.map(source=><label className="check" key={source.id}>
++        <input type="checkbox" name="knowledgeSourceIds" value={source.id} defaultChecked={chosen('knowledgeSourceIds',source.id,a?.knowledgeSourceIds??[])}/>
++        <span>{source.title} <small>· {source.classification}</small></span></label>)}
++      <p className="muted">Up to 200 current readable sources are shown. Sharing and sensitivity are checked again when it runs.</p>
++    </fieldset></details>
++    <h2>Actions and review</h2>
++    <fieldset className="group"><legend>Additional tools</legend>{tools.map(tool=><label className="check" key={tool.id}>
++      <input type="checkbox" name="toolIds" value={tool.id} defaultChecked={chosen('toolIds',tool.id,a?.toolIds??[])}/>
++      <span>{TOOL_NAMES[tool.id]??tool.id}{tool.requiresApproval?' · approval required':''}</span></label>)}</fieldset>
++    <label htmlFor={`${prefix}-autonomy`}>How should it work?<select id={`${prefix}-autonomy`} name="autonomy" defaultValue={value('autonomy',a?.autonomy??'suggest_only')}>
++      <option value="suggest_only">Make suggestions</option><option value="draft_for_review">Prepare drafts for review</option><option value="act_with_approval">Propose actions for approval</option>
++    </select></label>
++    <label htmlFor={`${prefix}-output`}>Result format<select id={`${prefix}-output`} name="outputFormat" defaultValue={value('outputFormat',a?.outputFormat??'markdown_brief')}>
++      <option value="markdown_brief">A brief with citations</option><option value="structured_report">A structured report with citations</option></select></label>
++    <label htmlFor={`${prefix}-memory`}>Company memory<select id={`${prefix}-memory`} name="memoryWrite" defaultValue={value('memoryWrite',a?.memoryWrite??'none')}>
++      <option value="none">Do not propose new memory</option><option value="propose_only">Propose facts for a person to verify</option></select></label>
++    <h2>Limits for each run</h2><p className="muted">Choose these explicitly. Saving or rehearsing a draft does not make a paid model call.</p>
++    <label htmlFor={`${prefix}-cost`}>Maximum cost per run (USD)<input id={`${prefix}-cost`} name="maxCostUsd" inputMode="decimal" required
++      pattern="[0-9]+([.][0-9]{1,6})?" defaultValue={value('maxCostUsd',a?.maxCostMicros?usdTextFromMicros(a.maxCostMicros):'')}/></label>
++    {number('maxTurns','Maximum model turns',a?.maxTurns,1,100,'A turn is one response from the model.')}
++    {number('maxToolCalls','Maximum tool calls',a?.maxToolCalls,0,500)}
++    {number('maxTotalTokens','Maximum total tokens',a?.maxTotalTokens,1,100000000,'Tokens measure the text a model reads and writes.')}
++    {number('timeoutSeconds','Maximum running time (seconds)',a?.timeoutSeconds,1,86400)}
++    <label htmlFor={`${prefix}-quality`}>Model quality<select id={`${prefix}-quality`} name="qualityTier" defaultValue={value('qualityTier',a?.qualityTier??'balanced')}>
++      <option value="economy">Economy</option><option value="balanced">Balanced</option><option value="high">High</option></select></label>
++    <SubmitButton working="Saving draft">{draft?'Save draft':'Create draft'}</SubmitButton>
++    <p className="muted">Next: rehearse with synthetic scenarios, review the exact revision, then publish. Publishing does not start a run.</p>
++  </form>;
++}
+diff --git a/apps/web/src/lib/studio-input.ts b/apps/web/src/lib/studio-input.ts
+new file mode 100644
+index 00000000..c72839c7
+--- /dev/null
++++ b/apps/web/src/lib/studio-input.ts
+@@ -0,0 +1,30 @@
++import { AppError, idSchema } from '@ensemus/application';
++import { agentDraftAnswersSchema } from '@ensemus/contracts/studio';
++import { microsFromUsdText, type AgentDraftAnswers } from '@ensemus/domain/agent-draft';
++export type StudioFormState={code?:string;values?:Record<string,string[]>;revision?:number};
++export const studioText=(form:FormData,key:string)=>{
++  const value=form.get(key);if(value===null)return '';if(typeof value!=='string')throw new AppError('INVALID_INPUT');
++  return value;
++};
++const strings=(form:FormData,key:string)=>form.getAll(key).map(value=>{
++  if(typeof value!=='string')throw new AppError('INVALID_INPUT');return value;
++});
++const identifier=(value:string)=>{const parsed=idSchema.safeParse(value);if(!parsed.success)throw new AppError('INVALID_INPUT');return parsed.data;};
++const count=(form:FormData,key:string)=>{
++  const value=studioText(form,key);if(!/^(0|[1-9]\d{0,9})$/.test(value))throw new AppError('INVALID_INPUT');return Number(value);
++};
++export function agentFormAnswers(form:FormData):AgentDraftAnswers{
++  const money=studioText(form,'maxCostUsd').trim(),maxCostMicros=money?microsFromUsdText(money):null;
++  if(money&&maxCostMicros===null)throw new AppError('INVALID_INPUT');
++  const parsed=agentDraftAnswersSchema.safeParse({role:studioText(form,'role'),intendedOutcome:studioText(form,'intendedOutcome'),
++    boundaries:studioText(form,'boundaries').split(/\r?\n/).map(line=>line.trim()).filter(Boolean),
++    knowledgeSourceIds:strings(form,'knowledgeSourceIds').map(identifier),toolIds:strings(form,'toolIds'),triggerKind:'manual',
++    maxCostMicros,maxTurns:count(form,'maxTurns'),maxToolCalls:count(form,'maxToolCalls'),maxTotalTokens:count(form,'maxTotalTokens'),
++    timeoutSeconds:count(form,'timeoutSeconds'),qualityTier:studioText(form,'qualityTier'),autonomy:studioText(form,'autonomy'),
++    memoryWrite:studioText(form,'memoryWrite'),outputFormat:studioText(form,'outputFormat'),dataClasses:[studioText(form,'dataCeiling')],
++    ownerMembershipId:identifier(studioText(form,'ownerMembershipId'))});
++  if(!parsed.success)throw new AppError('INVALID_INPUT');return parsed.data;
++}
++const RETAIN=['name','role','intendedOutcome','boundaries','knowledgeSourceIds','toolIds','ownerMembershipId','maxCostUsd',
++  'maxTurns','maxToolCalls','maxTotalTokens','timeoutSeconds','qualityTier','autonomy','memoryWrite','outputFormat','dataCeiling'];
++export const studioFormValues=(form:FormData)=>Object.fromEntries(RETAIN.map(key=>[key,strings(form,key)]));
+diff --git a/apps/web/src/server/studio-actions.ts b/apps/web/src/server/studio-actions.ts
+new file mode 100644
+index 00000000..a5693c45
+--- /dev/null
++++ b/apps/web/src/server/studio-actions.ts
+@@ -0,0 +1,91 @@
++'use server';
++import { AppError, idSchema } from '@ensemus/application';
++import { createAgentDraft,updateAgentDraft } from '@ensemus/application/agent-drafts';
++import { requestSimulation } from '@ensemus/application/simulations';
++import { requestPublishReview,decidePublishReview,publishApproved } from '@ensemus/application/publish-reviews';
++import { errorCode } from '@ensemus/telemetry';
++import { revalidatePath } from 'next/cache';
++import { redirect } from 'next/navigation';
++import { agentFormAnswers,studioText,studioFormValues,type StudioFormState } from '@/lib/studio-input';
++import { stepUpPath } from '@/lib/step-up';
++import { requireTenant } from './tenant';
++import { webProductPorts } from './product-ports';
++import { studioOnce } from './studio-api';
++import { getRuntime } from './runtime';
++const idOf=(form:FormData,key:string)=>{const parsed=idSchema.safeParse(studioText(form,key));if(!parsed.success)throw new AppError('INVALID_INPUT');return parsed.data;};
++const version=(form:FormData)=>{
++  const raw=studioText(form,'version');if(!/^[1-9]\d{0,9}$/.test(raw)||Number(raw)>2147483647)throw new AppError('INVALID_INPUT');return Number(raw);
++};
++type Tenant=Awaited<ReturnType<typeof requireTenant>>;
++async function failure(error:unknown,org:string,path:string){
++  if(error instanceof AppError&&error.code==='SSO_REQUIRED')redirect('/sign-in/sso');
++  if(error instanceof AppError&&error.code==='MFA_REQUIRED')redirect(stepUpPath(org,path));
++  if(error instanceof AppError)return error.code;
++  getRuntime().log.error('studio.action_failed',{errorCode:errorCode(error)});
++  throw error;
++}
++export async function saveAgentDraftAction(state:StudioFormState,form:FormData):Promise<StudioFormState>{
++  const org=idOf(form,'organizationId'),tenant=await requireTenant(org),raw=studioText(form,'draftId');
++  let path:string;
++  try{
++    const input={name:studioText(form,'name'),answers:agentFormAnswers(form)},
++      id=raw?(await updateAgentDraft(tenant.database,tenant.context,webProductPorts(),{
++        ...input,draftId:idOf(form,'draftId'),expectedVersion:version(form)})).id
++      :await studioOnce(tenant.database,tenant.context,idOf(form,'requestKey'),'agent-draft.create',input,
++        db=>createAgentDraft(db,tenant.context,webProductPorts(),input));
++    path=`/o/${org}/studio/agents/${id}`;
++    revalidatePath(`/o/${org}/studio`,'layout');
++  }catch(error){
++    return {code:await failure(error,org,`/o/${org}/studio`),values:studioFormValues(form),revision:(state.revision??0)+1};
++  }
++  redirect(path);
++}
++async function native(form:FormData,work:(tenant:Tenant,org:string)=>Promise<string>){
++  const org=idOf(form,'organizationId'),tenant=await requireTenant(org),
++    draft=studioText(form,'draftId'),review=studioText(form,'reviewId');
++  let path:string;
++  try{path=await work(tenant,org);revalidatePath(`/o/${org}/studio`,'layout');}
++  catch(error){
++    const back=review&&idSchema.safeParse(review).success?`/o/${org}/studio/reviews/${idOf(form,'reviewId')}`
++      :draft&&idSchema.safeParse(draft).success?`/o/${org}/studio/agents/${idOf(form,'draftId')}`:`/o/${org}/studio`;
++    const code=await failure(error,org,back);redirect(`${back}?error=${encodeURIComponent(code)}`);
++  }
++  redirect(path);
++}
++export async function simulateAgentAction(form:FormData){
++  return native(form,async({database,context},org)=>{
++    const input={subject:{kind:'agent_draft' as const,draftId:idOf(form,'draftId')},scenarioKey:studioText(form,'scenarioKey')};
++    const id=await studioOnce(database,context,idOf(form,'requestKey'),'simulation.request',input,
++      db=>requestSimulation(db,context,input),202);
++    return `/o/${org}/studio/simulations/${id}`;
++  });
++}
++export async function requestStudioReviewAction(form:FormData){
++  return native(form,async({database,context},org)=>{
++    const reviewer=studioText(form,'reviewerMembershipId'),
++      input={subjectKind:'agent_draft' as const,subjectId:idOf(form,'draftId'),simulationRunId:idOf(form,'simulationId'),
++        ...reviewer?{reviewerMembershipId:idOf(form,'reviewerMembershipId')}:{}},
++      id=await studioOnce(database,context,idOf(form,'requestKey'),'publish-review.request',input,
++        db=>requestPublishReview(db,context,input));
++    return `/o/${org}/studio/reviews/${id}`;
++  });
++}
++export async function decideStudioReviewAction(form:FormData){
++  return native(form,async({database,context,actor},org)=>{
++    const decision=studioText(form,'decision');if(decision!=='approved'&&decision!=='rejected')throw new AppError('INVALID_INPUT');
++    const reason=studioText(form,'reason').trim(),input={reviewId:idOf(form,'reviewId'),expectedVersion:version(form),decision,
++      ...reason?{reason}:{} };
++    await studioOnce(database,context,idOf(form,'requestKey'),'publish-review.decide',input,
++      db=>decidePublishReview(db,context,{sessionId:actor.sessionId},input),200);
++    return `/o/${org}/studio/reviews/${input.reviewId}`;
++  });
++}
++export async function publishStudioReviewAction(form:FormData){
++  return native(form,async({database,context,actor},org)=>{
++    const input={reviewId:idOf(form,'reviewId'),expectedVersion:version(form)};
++    await studioOnce(database,context,idOf(form,'requestKey'),'publish-review.publish',input,async db=>{
++      await publishApproved(db,context,webProductPorts(),{sessionId:actor.sessionId},input);return{id:input.reviewId};
++    },200);
++    return `/o/${org}/studio/reviews/${input.reviewId}`;
++  });
++}
+diff --git a/apps/web/src/server/studio-api.ts b/apps/web/src/server/studio-api.ts
+new file mode 100644
+index 00000000..867653c9
+--- /dev/null
++++ b/apps/web/src/server/studio-api.ts
+@@ -0,0 +1,45 @@
++import 'server-only';
++import { AppError, idSchema, requestHash, runIdempotent } from '@ensemus/application';
++import type { AgentDraftView } from '@ensemus/application/agent-drafts';
++import type { ProcessDraftView } from '@ensemus/application/process-specs';
++import type { PublishReviewView } from '@ensemus/application/publish-reviews';
++import type { SimulationView } from '@ensemus/application/simulations';
++import type { AppDatabase, TenantContext } from '@ensemus/database';
++import { canonicalJson } from '@ensemus/domain/approval';
++import { organizationParams } from './api';
++
++export const agentDraftParams=organizationParams.extend({agentDraftId:idSchema});
++export const processDraftParams=organizationParams.extend({processDraftId:idSchema});
++export const simulationParams=organizationParams.extend({simulationId:idSchema});
++export const publishReviewParams=organizationParams.extend({publishReviewId:idSchema});
++export const agentDraftDto=(row:AgentDraftView)=>({id:row.id,name:row.name,owner_membership_id:row.ownerMembershipId,
++  agent_definition_id:row.agentDefinitionId,answers:row.answers,spec_sha256:row.specSha256,status:row.status,
++  from_pack_installation_id:row.fromPackInstallationId,version:row.version,updated_at:row.updatedAt.toISOString()});
++export const processDraftDto=(row:ProcessDraftView)=>({id:row.id,name:row.name,owner_membership_id:row.ownerMembershipId,
++  classification:row.classification,graph:row.graph,spec_sha256:row.specSha256,issues:row.issues,status:row.status,
++  version:row.version,updated_at:row.updatedAt.toISOString()});
++export const simulationDto=(row:SimulationView)=>({id:row.id,subject_kind:row.subjectKind,subject_id:row.subjectId,
++  subject_key:row.subjectKey,subject_sha256:row.subjectSha256,scenario_key:row.scenarioKey,status:row.status,
++  outcome_code:row.outcomeCode,report:row.report,created_at:row.createdAt.toISOString(),finished_at:row.finishedAt?.toISOString()??null});
++export const publishReviewDto=(row:PublishReviewView)=>({id:row.id,subject_kind:row.subjectKind,subject_id:row.subjectId,
++  subject_sha256:row.subjectSha256,simulation_run_id:row.simulationRunId,risk_level:row.riskLevel,risk_summary:row.riskSummary,
++  requested_by_membership_id:row.requestedByMembershipId,reviewer_membership_id:row.reviewerMembershipId,status:row.status,
++  decision_reason:row.decisionReason,published_ref:row.publishedRef,version:row.version,created_at:row.createdAt.toISOString()});
++
++/** Store only the committed identity. Every replay rereads through current native/tenant/record ACL. */
++export async function studioOnce(database:AppDatabase,context:TenantContext,key:string,operation:string,input:unknown,
++  effect:(db:AppDatabase)=>Promise<{id:string}>,status=201):Promise<string>{
++  const once=()=>runIdempotent(database,context,{key,requestHash:requestHash([operation,canonicalJson(input)])},effect,
++    row=>({status,body:{id:row.id}}));
++  let result;
++  try{result=await once();}catch(error){
++    // A review's uniqueness guard can see the winning transaction before the key insertion does.
++    // Retry only this known conflict once; the fresh key lookup either replays it or refuses again.
++    if(!(error instanceof AppError)||error.code!=='REVIEW_ALREADY_OPEN')throw error;
++    result=await once();
++  }
++  if(result.kind==='conflict')throw new AppError('IDEMPOTENCY_KEY_REUSED');
++  const parsed=idSchema.safeParse(typeof result.body==='object'&&result.body!==null&&'id' in result.body?result.body.id:null);
++  if(!parsed.success)throw new AppError('INVALID_STATE');
++  return parsed.data;
++}
+diff --git a/packages/application/src/ai/agents.ts b/packages/application/src/ai/agents.ts
+index 46800ba2..ab4217c3 100644
+--- a/packages/application/src/ai/agents.ts
++++ b/packages/application/src/ai/agents.ts
+@@ -206,21 +206,33 @@ async function assertStillPublisher(tx: Tx, context: TenantContext) {
+ }
+ 
+ /** The definition for this manifest's `id`. A first publish also makes the identity it runs under. */
+-async function findOrCreateDefinition(tx: Tx, context: TenantContext, slug: string) {
++async function findOrCreateDefinition(tx: Tx, context: TenantContext, slug: string, requestedOwner?:string) {
+   const organizationId = context.organizationId;
++  if(requestedOwner){
++    const [owner]=await tx.select({id:memberships.id}).from(memberships).where(and(
++      eq(memberships.organizationId,organizationId),eq(memberships.id,requestedOwner),eq(memberships.status,'active'))).for('share');
++    if(!owner)throw new AppError('NOT_FOUND');
++  }
+   const [existing] = await tx
+-    .select({ id: agentDefinitions.id })
++    .select({ id: agentDefinitions.id,ownerMembershipId:agentDefinitions.ownerMembershipId })
+     .from(agentDefinitions)
+     .where(
+       and(eq(agentDefinitions.organizationId, organizationId), eq(agentDefinitions.slug, slug)),
+     );
+-  if (existing) return existing.id;
++  if (existing) {
++    if(requestedOwner&&requestedOwner!==existing.ownerMembershipId)throw new AppError('INVALID_INPUT');
++    return existing.id;
++  }
++  const ownerMembershipId=requestedOwner??context.membershipId;
++  const [owner]=await tx.select({id:memberships.id}).from(memberships).where(and(
++    eq(memberships.organizationId,organizationId),eq(memberships.id,ownerMembershipId),eq(memberships.status,'active'))).for('share');
++  if(!owner)throw new AppError('NOT_FOUND');
+   const serviceIdentityId = randomUUID();
+   const id = randomUUID();
+   await tx.insert(serviceIdentities).values({
+     organizationId,
+     id: serviceIdentityId,
+-    ownerMembershipId: context.membershipId,
++    ownerMembershipId,
+     purpose: `agent:${slug}`,
+   });
+   await tx.insert(agentDefinitions).values({
+@@ -228,7 +240,7 @@ async function findOrCreateDefinition(tx: Tx, context: TenantContext, slug: stri
+     id,
+     slug,
+     name: slug,
+-    ownerMembershipId: context.membershipId,
++    ownerMembershipId,
+     serviceIdentityId,
+   });
+   return id;
+@@ -260,7 +272,7 @@ function versionView(row: VersionRow): AgentVersionView {
+ export async function publishAgentVersion(
+   database: AppDatabase,
+   context: TenantContext,
+-  input: { spec: unknown; evaluationReport: unknown; policyVersion: string },
++  input: { spec: unknown; evaluationReport: unknown; policyVersion: string; ownerMembershipId?:string },
+ ): Promise<AgentVersionView> {
+   requirePublisher(context);
+   const organizationId = context.organizationId;
+@@ -273,7 +285,10 @@ export async function publishAgentVersion(
+       const prepared = preparePublication(input, limitsOf(bundle), policyVersion);
+       const { spec } = prepared;
+ 
+-      const definitionId = await findOrCreateDefinition(tx, context, spec.id);
++      const ownerInput=input.ownerMembershipId===undefined?null:idSchema.safeParse(input.ownerMembershipId);
++      if(ownerInput&&!ownerInput.success)throw new AppError('INVALID_INPUT');
++      const requestedOwner=ownerInput?.success?ownerInput.data:undefined;
++      const definitionId = await findOrCreateDefinition(tx, context, spec.id,requestedOwner);
+       const [newest] = await tx
+         .select({ versionNumber: agentVersions.versionNumber })
+         .from(agentVersions)
+diff --git a/packages/application/src/product/agent-drafts.ts b/packages/application/src/product/agent-drafts.ts
+index e7fa7ae4..a88dfa10 100644
+--- a/packages/application/src/product/agent-drafts.ts
++++ b/packages/application/src/product/agent-drafts.ts
+@@ -9,6 +9,7 @@ import {
+   agentDefinitions,
+   agentVersions,
+   knowledgeSources,
++  users,
+   memberships,
+   type AppDatabase,
+   type TenantContext,
+@@ -100,20 +101,22 @@ async function compiled(
+   let slug = agentSpecId(name, sha256);
+   if (definitionId) {
+     const [definition] = await tx
+-      .select({ slug: agentDefinitions.slug })
++      .select({ slug: agentDefinitions.slug,ownerMembershipId:agentDefinitions.ownerMembershipId })
+       .from(agentDefinitions)
+       .where(eq(agentDefinitions.id, definitionId))
+       .for('share');
+     if (!definition) throw new AppError('NOT_FOUND');
++    if(definition.ownerMembershipId!==answers.ownerMembershipId)throw new AppError('INVALID_INPUT');
+     slug = definition.slug;
+   }
+   const [latest] = await tx
+-    .select({ version: agentVersions.versionNumber })
++    .select({ version: agentVersions.versionNumber,ownerMembershipId:agentDefinitions.ownerMembershipId })
+     .from(agentVersions)
+     .innerJoin(agentDefinitions, eq(agentDefinitions.id, agentVersions.definitionId))
+     .where(eq(agentDefinitions.slug, slug))
+     .orderBy(desc(agentVersions.versionNumber))
+     .limit(1);
++  if(latest&&latest.ownerMembershipId!==answers.ownerMembershipId)throw new AppError('INVALID_INPUT');
+   const assessment = bindAgentSpec(
+     assessDraft(answers, catalog.tools, catalog.limits, sha256),
+     answers,
+@@ -164,6 +167,27 @@ export type AgentDraftView = {
+   updatedAt: Date;
+ };
+ 
++/** Readable choices are filtered before the bound; a manager's source metadata is not a body grant. */
++export async function getAgentDraftChoices(database:AppDatabase,context:TenantContext,selectedOwner?:string){
++  return withTenantTx(database,context,async tx=>{
++    await studioPerson(tx,context);
++    const owner=selectedOwner?canonicalId(selectedOwner):context.membershipId;
++    const people=await tx.select({id:memberships.id,name:users.name}).from(memberships)
++      .innerJoin(users,eq(users.id,memberships.userId)).where(eq(memberships.status,'active'))
++      .orderBy(sql`case when ${memberships.id}=${owner}::uuid then 0 else 1 end`,users.name,memberships.id).limit(200);
++    const sources=await tx.execute<{id:string;title:string;classification:'public'|'internal'|'confidential'}>(sql`
++      select s.id,d.title,s.classification from knowledge.sources s
++      join lateral(select doc.title from knowledge.documents doc where doc.organization_id=s.organization_id
++        and doc.source_id=s.id and doc.state='searchable' and doc.superseded_at is null
++        order by doc.version_no desc limit 1)d on true
++      where s.organization_id=${context.organizationId}::uuid and s.state='active'
++        and s.classification in ('public','internal','confidential')
++        and s.id in(select knowledge.readable_source_ids(app.current_membership_id()))
++      order by s.updated_at desc,s.id desc limit 200`);
++    return {people,sources:sources.rows};
++  });
++}
++
+ /** Needs `studio.author`. A draft can act on nothing, so writing one takes no MFA. */
+ export async function createAgentDraft(
+   database: AppDatabase,
+@@ -171,17 +195,16 @@ export async function createAgentDraft(
+   ports: Ports,
+   input: { name: string; answers: AgentDraftAnswers; agentDefinitionId?: string },
+ ): Promise<AgentDraftView> {
+-  await withTenantTx(database, context, (tx) => studioPerson(tx, context));
+   const parsed = createAgentDraftSchema.safeParse({
+     name: input.name,
+     answers: input.answers,
+     ...(input.agentDefinitionId ? { agent_definition_id: input.agentDefinitionId } : {}),
+   });
+   if (!parsed.success) throw new AppError('INVALID_INPUT');
+-  const catalog = await catalogs(context, ports);
+   return withTenantTx(database, context, async (tx) => {
+     const actor = await studioPerson(tx, context),
+       answers = parsed.data.answers;
++    const catalog=await catalogs(actor,ports);
+     await selectedReferences(tx, answers);
+     const binding = await compiled(
+       tx,
+@@ -284,19 +307,18 @@ export async function updateAgentDraft(
+   ports: Ports,
+   input: { draftId: string; expectedVersion: number; name?: string; answers?: AgentDraftAnswers },
+ ): Promise<AgentDraftView> {
+-  await withTenantTx(database, context, (tx) => studioPerson(tx, context));
+   const parsed = updateAgentDraftSchema.safeParse({
+     ...(input.name !== undefined ? { name: input.name } : {}),
+     ...(input.answers !== undefined ? { answers: input.answers } : {}),
+   });
+   if (!parsed.success || !Number.isSafeInteger(input.expectedVersion) || input.expectedVersion < 1)
+     throw new AppError('INVALID_INPUT');
+-  const catalog = await catalogs(context, ports);
+   return withTenantTx(database, context, async (tx) => {
+     const actor = await studioPerson(tx, context),
+       row = await load(tx, input.draftId, true);
+     if (row.version !== input.expectedVersion) throw new AppError('VERSION_CONFLICT');
+     if (row.status === 'archived') throw new AppError('INVALID_STATE');
++    const catalog=await catalogs(actor,ports);
+     const answers = parsed.data.answers ?? (row.answers as AgentDraftAnswers),
+       name = parsed.data.name ?? row.name;
+     await selectedReferences(tx, answers);
+diff --git a/packages/application/src/product/ports.ts b/packages/application/src/product/ports.ts
+index fa065256..c857c882 100644
+--- a/packages/application/src/product/ports.ts
++++ b/packages/application/src/product/ports.ts
+@@ -43,13 +43,13 @@ export type EvaluationReportInput = {
+ export interface AgentRegistryPort {
+   publish(
+     context: TenantContext,
+-    input: { spec: Record<string, unknown>; evaluationReport: EvaluationReportInput },
++    input: { spec: Record<string, unknown>; evaluationReport: EvaluationReportInput;ownerMembershipId?:string },
+   ): Promise<PublishedAgentVersion>;
+   /** The real local M4 publication must join the final review transaction: it also activates a version. */
+   publishInTransaction(
+     tx: Tx,
+     context: TenantContext,
+-    input: { spec: Record<string, unknown>; evaluationReport: EvaluationReportInput },
++    input: { spec: Record<string, unknown>; evaluationReport: EvaluationReportInput;ownerMembershipId?:string },
+   ): Promise<PublishedAgentVersion>;
+   list(context: TenantContext): Promise<readonly AgentVersionSummary[]>;
+   /** Points an agent back at an older version. Work already running keeps its own version. */
+diff --git a/packages/application/src/product/publish-reviews.ts b/packages/application/src/product/publish-reviews.ts
+index 26b56b5b..6615a425 100644
+--- a/packages/application/src/product/publish-reviews.ts
++++ b/packages/application/src/product/publish-reviews.ts
+@@ -15,6 +15,7 @@ import {
+   simulationRuns,
+ } from '@ensemus/database/product';
+ import { decidePublishReviewSchema, requestPublishReviewSchema } from '@ensemus/contracts/studio';
++import { agentDraftAnswersSchema } from '@ensemus/contracts/studio';
+ import { agentSpecV1Schema } from '@ensemus/contracts/ai';
+ import {
+   assessDraft,
+@@ -87,7 +88,9 @@ async function subject(tx: Tx, context: TenantContext, kind: Kind, id: string) {
+     )
+       throw new AppError('DRAFT_INVALID');
+     const parsedSpec = agentSpecV1Schema.safeParse(JSON.parse(row.compiledSpecCanonical));
++    const parsedAnswers=agentDraftAnswersSchema.safeParse(row.answers);
+     if (
++      !parsedAnswers.success || parsedAnswers.data.ownerMembershipId!==row.ownerMembershipId ||
+       !parsedSpec.success ||
+       compileBoundSpec(
+         row.answers as AgentDraftAnswers,
+@@ -160,6 +163,7 @@ async function lockedReview(tx: Tx, context: TenantContext, id: string) {
+     .where(eq(publishReviews.id, canonical))
+     .for('update');
+   if (!review) throw new AppError('NOT_FOUND');
++  if(review.subjectOwnerMembershipId!==current.row.ownerMembershipId)throw new AppError('SIMULATION_STALE');
+   return { review, current };
+ }
+ 
+@@ -263,6 +267,7 @@ export async function requestPublishReview(
+           subjectKind: current.kind,
+           subjectId: current.row.id,
+           subjectSha256: current.hash,
++          subjectOwnerMembershipId:current.row.ownerMembershipId,
+           simulationRunId: canonicalId(input.simulationRunId),
+           riskLevel: current.riskLevel,
+           riskSummary: current.risk,
+@@ -449,6 +454,7 @@ export async function publishApproved(
+     if (current.kind === 'agent_draft') {
+       const version = await ports.agentRegistry.publishInTransaction(tx, actor, {
+         spec: current.spec,
++        ownerMembershipId:current.row.ownerMembershipId,
+         evaluationReport: {
+           report_version: 1,
+           spec_sha256: current.hash,
+diff --git a/packages/application/src/transaction-database.ts b/packages/application/src/transaction-database.ts
+index 3a2b4ae6..cd2ec63b 100644
+--- a/packages/application/src/transaction-database.ts
++++ b/packages/application/src/transaction-database.ts
+@@ -8,7 +8,9 @@ const EMPTY_BINDINGS = {
+   'app.actor_type': '',
+   'app.agent_run_id': '',
+   'app.agent_input_protocol': '',
++  'app.agent_scope_protocol': '',
+   'app.knowledge_model_protocol': '',
++  'app.model_job_id': '',
+   'app.interactive_session_id': '',
+   'app.invitation_token_hash': '',
+   'app.webhook_token_hash': '',
+diff --git a/packages/database/migrations/0412_studio_admission.sql b/packages/database/migrations/0412_studio_admission.sql
+index 444c29c3..e536b449 100644
+--- a/packages/database/migrations/0412_studio_admission.sql
++++ b/packages/database/migrations/0412_studio_admission.sql
+@@ -10,6 +10,9 @@ ALTER TABLE studio.agent_drafts ADD CONSTRAINT agent_drafts_compilation CHECK(
+     AND spec_sha256=encode(sha256(convert_to(compiled_spec_canonical,'UTF8')),'hex')));
+ -- Legacy draft hashes remain historical. A real save supplies the exact compilation before simulation.
+ GRANT UPDATE(compiled_spec,compiled_spec_canonical,compile_policy_version) ON studio.agent_drafts TO ensemus_app;
++ALTER TABLE studio.publish_reviews ADD COLUMN subject_owner_membership_id uuid,
++  ADD CONSTRAINT publish_reviews_subject_owner_fk FOREIGN KEY(organization_id,subject_owner_membership_id)
++    REFERENCES org.memberships(organization_id,id);
+ CREATE TABLE studio.simulation_inputs(
+   organization_id uuid NOT NULL,simulation_run_id uuid NOT NULL,source_version bigint NOT NULL,
+   spec_canonical text NOT NULL,policy_version text NOT NULL,requested_by_membership_id uuid NOT NULL,
+@@ -124,7 +127,10 @@ BEGIN
+    IF TG_RELID='studio.agent_drafts'::regclass THEN
+      IF NOT EXISTS(SELECT 1 FROM ai.agent_versions v JOIN ai.agent_publications p
+        ON p.organization_id=v.organization_id AND p.definition_id=v.definition_id AND p.version_id=v.id
++       JOIN ai.agent_definitions d ON d.organization_id=v.organization_id AND d.id=v.definition_id
++       JOIN org.service_identities identity ON identity.organization_id=d.organization_id AND identity.id=d.service_identity_id
+        WHERE v.organization_id=NEW.organization_id AND v.definition_id=NEW.agent_definition_id
++         AND d.owner_membership_id=NEW.owner_membership_id AND identity.owner_membership_id=NEW.owner_membership_id
+          AND v.spec_sha256=NEW.spec_sha256 AND v.spec=NEW.compiled_spec AND p.active_from<=now()
+          AND (p.active_until IS NULL OR p.active_until>now())) THEN
+        RAISE EXCEPTION 'DRAFT_REAL_AGENT_VERSION_REQUIRED' USING ERRCODE='EN412';END IF;
+@@ -210,21 +216,22 @@ CREATE POLICY reviews_current_person ON studio.publish_reviews AS RESTRICTIVE TO
+    WHERE d.organization_id=publish_reviews.organization_id AND d.id=publish_reviews.subject_id)))
+  WITH CHECK(studio.current_author());
+ CREATE FUNCTION studio.guard_review_authority() RETURNS trigger LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+-DECLARE subject_hash text;subject_status text;simulation studio.simulation_runs%ROWTYPE;
+-  snapshot studio.simulation_inputs%ROWTYPE;spec jsonb;requires_second boolean;reviewer uuid;
++DECLARE subject_hash text;subject_status text;subject_owner uuid;simulation studio.simulation_runs%ROWTYPE;
++  snapshot studio.simulation_inputs%ROWTYPE;spec jsonb;requires_second boolean;reviewer uuid;definition_key uuid;identity_key uuid;
+ BEGIN
+  IF NEW.organization_id IS DISTINCT FROM app.current_organization_id() OR NOT studio.current_author() THEN
+    RAISE EXCEPTION 'REVIEW_PERSON_REQUIRED' USING ERRCODE='EN412';END IF;
+  IF NEW.subject_kind='agent_draft' THEN
+-   SELECT d.spec_sha256,d.status INTO subject_hash,subject_status FROM studio.agent_drafts d
++   SELECT d.spec_sha256,d.status,d.owner_membership_id INTO subject_hash,subject_status,subject_owner FROM studio.agent_drafts d
+      WHERE d.organization_id=NEW.organization_id AND d.id=NEW.subject_id FOR SHARE;
+  ELSE
+-   SELECT d.spec_sha256,d.status INTO subject_hash,subject_status FROM studio.process_drafts d
++   SELECT d.spec_sha256,d.status,d.owner_membership_id INTO subject_hash,subject_status,subject_owner FROM studio.process_drafts d
+      WHERE d.organization_id=NEW.organization_id AND d.id=NEW.subject_id FOR SHARE;
+  END IF;
+  IF TG_OP='INSERT' THEN
+    IF NEW.requested_by_membership_id IS DISTINCT FROM app.current_membership_id() OR NOT studio.author_allowed()
+-     OR subject_hash IS DISTINCT FROM NEW.subject_sha256 OR subject_status='archived' THEN
++     OR subject_hash IS DISTINCT FROM NEW.subject_sha256 OR subject_status='archived'
++     OR NEW.subject_owner_membership_id IS NULL OR NEW.subject_owner_membership_id IS DISTINCT FROM subject_owner THEN
+      RAISE EXCEPTION 'REVIEW_SUBJECT_CHANGED' USING ERRCODE='EN412';END IF;
+    SELECT s.* INTO simulation FROM studio.simulation_runs s
+      WHERE s.organization_id=NEW.organization_id AND s.id=NEW.simulation_run_id FOR SHARE;
+@@ -253,10 +260,12 @@ BEGIN
+    IF NEW.decided_by_membership_id IS DISTINCT FROM app.current_membership_id()
+      OR (NEW.reviewer_membership_id IS NOT NULL AND NEW.reviewer_membership_id<>app.current_membership_id())
+      OR subject_hash IS DISTINCT FROM NEW.subject_sha256 OR subject_status='archived'
++     OR NEW.subject_owner_membership_id IS NULL OR NEW.subject_owner_membership_id IS DISTINCT FROM subject_owner
+      OR NOT app.interactive_privilege_allowed('studio.review_decision') THEN
+      RAISE EXCEPTION 'REVIEW_DECISION_AUTHORITY_REQUIRED' USING ERRCODE='EN412';END IF;
+  ELSIF NEW.status='published' AND OLD.status='approved' THEN
+    IF subject_hash IS DISTINCT FROM NEW.subject_sha256 OR subject_status<>'published'
++     OR NEW.subject_owner_membership_id IS NULL OR NEW.subject_owner_membership_id IS DISTINCT FROM subject_owner
+      OR NOT app.interactive_privilege_allowed('studio.publish') THEN
+      RAISE EXCEPTION 'REVIEW_PUBLISH_AUTHORITY_REQUIRED' USING ERRCODE='EN412';END IF;
+    SELECT m.id INTO reviewer FROM org.memberships m WHERE m.organization_id=NEW.organization_id
+@@ -268,12 +277,22 @@ BEGIN
+    spec:=snapshot.spec_canonical::jsonb;
+    IF NEW.subject_kind='agent_draft' THEN
+      -- Immutable metadata hashes alone cannot stand in for the actual reviewed manifest/body.
++     SELECT d.id,d.service_identity_id INTO definition_key,identity_key FROM ai.agent_versions v JOIN ai.agent_definitions d
++       ON d.organization_id=v.organization_id AND d.id=v.definition_id
++       WHERE v.organization_id=NEW.organization_id AND v.id=NEW.published_ref AND v.spec_sha256=NEW.subject_sha256;
++     IF definition_key IS NULL OR NOT pg_try_advisory_xact_lock_shared(hashtextextended(
++       'ensemus:agent-publication:'||NEW.organization_id::text||':'||definition_key::text,0)) THEN
++       RAISE EXCEPTION 'REVIEW_PUBLICATION_BUSY' USING ERRCODE='55P03';END IF;
++     PERFORM 1 FROM org.service_identities i WHERE i.organization_id=NEW.organization_id AND i.id=identity_key
++       AND i.status='active' AND (i.expires_at IS NULL OR i.expires_at>now()) FOR SHARE NOWAIT;
++     IF NOT FOUND THEN RAISE EXCEPTION 'REVIEW_IDENTITY_CLOSED' USING ERRCODE='EN412';END IF;
+      IF NOT EXISTS(SELECT 1 FROM ai.agent_versions v JOIN ai.agent_definitions d
+        ON d.organization_id=v.organization_id AND d.id=v.definition_id JOIN org.service_identities identity
+        ON identity.organization_id=d.organization_id AND identity.id=d.service_identity_id
+        JOIN studio.agent_drafts draft ON draft.organization_id=v.organization_id AND draft.id=NEW.subject_id
+        WHERE v.organization_id=NEW.organization_id AND v.id=NEW.published_ref AND v.spec_sha256=NEW.subject_sha256
+          AND v.spec=spec AND draft.compiled_spec=spec AND draft.agent_definition_id=d.id AND d.slug=spec->>'id'
++         AND d.owner_membership_id=NEW.subject_owner_membership_id AND identity.owner_membership_id=NEW.subject_owner_membership_id
+          AND identity.status='active' AND (identity.expires_at IS NULL OR identity.expires_at>now())
+          AND (SELECT count(*) FROM ai.agent_publications p WHERE p.organization_id=v.organization_id
+            AND p.definition_id=d.id AND p.active_from<=now() AND (p.active_until IS NULL OR p.active_until>now()))=1
+diff --git a/packages/database/src/schema-product.ts b/packages/database/src/schema-product.ts
+index b8adfaad..2b524e21 100644
+--- a/packages/database/src/schema-product.ts
++++ b/packages/database/src/schema-product.ts
+@@ -416,6 +416,8 @@ export const publishReviews = studioSchema.table(
+     subjectId: uuid().notNull(),
+     subjectSha256: text().notNull(),
+     simulationRunId: uuid().notNull(),
++    /** The responsible person reviewed along with the spec; nullable only for legacy receipts. */
++    subjectOwnerMembershipId:uuid(),
+     riskLevel: text().notNull(),
+     /** The capabilities the reader is asked to accept, as data. Fixed once written. */
+     riskSummary: jsonb().notNull(),
+@@ -434,6 +436,8 @@ export const publishReviews = studioSchema.table(
+   },
+   (t) => [
+     primaryKey({ columns: [t.organizationId, t.id] }),
++    foreignKey({name:'publish_reviews_subject_owner_fk',columns:[t.organizationId,t.subjectOwnerMembershipId],
++      foreignColumns:[memberships.organizationId,memberships.id]}),
+     foreignKey({
+       columns: [t.organizationId, t.simulationRunId],
+       foreignColumns: [simulationRuns.organizationId, simulationRuns.id],
+diff --git a/tests/integration/studio-publishing.test.ts b/tests/integration/studio-publishing.test.ts
+index 09f22146..f0fee9af 100644
+--- a/tests/integration/studio-publishing.test.ts
++++ b/tests/integration/studio-publishing.test.ts
+@@ -1,5 +1,5 @@
+ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+-import { openAppDatabase, withTenantTx, agentVersions } from '@ensemus/database';
++import { openAppDatabase, withTenantTx, agentVersions,agentDefinitions,serviceIdentities } from '@ensemus/database';
+ import { createServiceContext } from '@ensemus/database/service';
+ import { createAgentDraft, updateAgentDraft } from '@ensemus/application/agent-drafts';
+ import { requestSimulation, runSimulationStep } from '@ensemus/application/simulations';
+@@ -204,4 +204,21 @@ describe('Studio publishes only the actually rehearsed and reviewed revision', (
+       await withTenantTx(app.db, f.a.owner.context, (tx) => tx.select().from(agentVersions)),
+     ).toHaveLength(1);
+   });
++  it('publishes with the actual reviewed responsible person while retaining the native human signer',async()=>{
++    const {a}=await makeTwoTenants(app.db),ports=createRuntimeProductPorts(app.db),
++      draft=await createAgentDraft(app.db,a.owner.context,ports,{name:`Generated accountable ${a.organizationId}`,
++        answers:testAnswers(a.member.context.membershipId)}),
++      simulation=await requestSimulation(app.db,a.owner.context,{subject:{kind:'agent_draft',draftId:draft.id},scenarioKey:'standard.draft_only'});
++    await runSimulationStep(app.db,createServiceContext(a.organizationId),{simulationId:simulation.id});
++    await proveSecondFactor(a.owner);
++    const proof={sessionId:a.owner.sessionId},review=await requestPublishReview(app.db,a.owner.context,{
++      subjectKind:'agent_draft',subjectId:draft.id,simulationRunId:simulation.id}),
++      approved=await decidePublishReview(app.db,a.owner.context,proof,{reviewId:review.id,expectedVersion:1,decision:'approved'});
++    await publishApproved(app.db,a.owner.context,ports,proof,{reviewId:review.id,expectedVersion:approved.version});
++    expect(await withTenantTx(app.db,a.owner.context,tx=>tx.select({owner:agentDefinitions.ownerMembershipId,
++      identityOwner:serviceIdentities.ownerMembershipId,signer:agentVersions.publishedByMembershipId}).from(agentVersions)
++      .innerJoin(agentDefinitions,eq(agentDefinitions.id,agentVersions.definitionId))
++      .innerJoin(serviceIdentities,eq(serviceIdentities.id,agentDefinitions.serviceIdentityId))))
++      .toEqual([{owner:a.member.context.membershipId,identityOwner:a.member.context.membershipId,signer:a.owner.context.membershipId}]);
++  });
+ });
+diff --git a/tests/stack/studio.test.ts b/tests/stack/studio.test.ts
+new file mode 100644
+index 00000000..a4bf16a8
+--- /dev/null
++++ b/tests/stack/studio.test.ts
+@@ -0,0 +1,90 @@
++// Actual proxy/SQL/worker/native-MFA journey. Authored until the built stack gate runs.
++import { randomUUID } from 'node:crypto';
++import pg from 'pg';
++import { afterAll, beforeAll, describe, expect, it } from 'vitest';
++import { BASE, PASSWORD, assembled, createOrganization, join, signUp, submit, type Person } from '../helpers/forms';
++import { contractProblems, operationName, operations } from '../helpers/openapi';
++import { testAnswers } from '../helpers/product';
++import { totpFromUri } from '../helpers/totp';
++import { urls } from '../helpers/stack';
++
++describe('Studio actual HTTP contracts and synthetic rehearsal',()=>{
++  let owner:Person,member:Person,foreign:Person,org:string,ownerId:string,su:pg.Client;
++  const validated=new Set<string>();
++  beforeAll(async()=>{
++    owner=await signUp('Generated Studio owner');org=await createOrganization(owner,'Generated Studio company');
++    member=await join(owner,org,'Generated Studio member');foreign=await signUp('Generated Studio outsider');
++    await createOrganization(foreign,'Other generated Studio company');
++    su=new pg.Client({connectionString:urls.superuser()});await su.connect();
++    ownerId=(await su.query<{id:string}>('select m.id from org.memberships m join identity.users u on u.id=m.user_id where m.organization_id=$1 and u.email=$2',[org,owner.email])).rows[0]!.id;
++  });
++  afterAll(async()=>{await su?.end();});
++  async function call(person:Person|undefined,method:string,suffix:string,body?:unknown,extra:Record<string,string>={}){
++    const path=`/api/v1/organizations/${org}/studio/${suffix}`,response=await fetch(BASE+path,{method,
++      headers:{...person?{cookie:person.jar.cookie}:{},...method==='GET'?{}:{origin:BASE},
++        ...body===undefined?{}:{'content-type':'application/json'},...extra},
++      ...body===undefined?{}:{body:JSON.stringify(body)},redirect:'manual'}),text=await response.text(),
++      contract=contractProblems({method,path,status:response.status,headers:response.headers,text});
++    expect(contract.problems,text).toEqual([]);
++    if(contract.operation&&response.status<400)validated.add(contract.operation);
++    expect(response.headers.get('cache-control')).toContain('no-store');
++    return {status:response.status,body:text?JSON.parse(text) as Record<string,unknown>:null,headers:response.headers};
++  }
++  it('denies anonymous/member/foreign and cross-origin attempts before effects',async()=>{
++    expect((await call(undefined,'GET','agent-drafts')).status).toBe(401);
++    expect((await call(member,'GET','agent-drafts')).status).toBe(403);
++    expect((await call(foreign,'GET','agent-drafts')).status).toBe(404);
++    expect((await call(owner,'POST','agent-drafts',{name:'Generated denied draft',answers:testAnswers(ownerId)},
++      {origin:'https://example.invalid','idempotency-key':randomUUID()})).status).toBe(403);
++  });
++  it('validates all Studio operations with real rehearsal, MFA, publication and optimistic/idempotent writes',async()=>{
++    const key=randomUUID(),input={name:`Generated reviewed ${randomUUID()}`,answers:testAnswers(ownerId)},
++      [first,repeated]=await Promise.all([call(owner,'POST','agent-drafts',input,{'idempotency-key':key}),
++        call(owner,'POST','agent-drafts',input,{'idempotency-key':key})]);
++    expect(first.status).toBe(201);expect(repeated.body?.id).toBe(first.body?.id);
++    expect((await call(owner,'POST','agent-drafts',{...input,name:'Changed intent'},{'idempotency-key':key})).status).toBe(409);
++    const agentPath=`agent-drafts/${String(first.body?.id)}`;
++    expect((await call(owner,'GET','agent-drafts')).status).toBe(200);
++    expect((await call(owner,'GET',agentPath)).status).toBe(200);
++    expect((await call(owner,'PATCH',agentPath,{name:input.name})).status).toBe(428);
++    const patched=await call(owner,'PATCH',agentPath,{name:input.name},{'if-match':first.headers.get('etag')!});
++    expect(patched.status).toBe(200);
++    // A real authenticator enrollment; no SQL proof or copied session UUID authorizes publication.
++    const security=`/o/${org}/security/two-factor`,prepared=await submit(security,owner.jar,/Set up authenticator app/,{password:PASSWORD}),
++      uri=/href="(otpauth:\/\/[^"]+)"/.exec(assembled(await prepared.text()))?.[1]?.replaceAll('&amp;','&');
++    if(!uri)throw new Error('TEST_STUDIO_NATIVE_MFA_SETUP_MISSING');
++    expect((await submit(security,owner.jar,/Finish setup/,{kind:'totp',code:totpFromUri(uri,Date.now()-30000)})).status).toBe(303);
++    const process=await call(owner,'POST','process-drafts',{name:'Generated process rehearsal',classification:'internal'},
++      {'idempotency-key':randomUUID()}),processPath=`process-drafts/${String(process.body?.id)}`;
++    expect(process.status).toBe(201);expect((await call(owner,'GET','process-drafts')).status).toBe(200);
++    expect((await call(owner,'GET',processPath)).status).toBe(200);
++    const graph={schemaVersion:1,nodes:[{id:'start',kind:'start',label:'Start',x:0,y:0},
++      {id:'prepare',kind:'work_item',label:'Prepare a result',x:100,y:0},{id:'end',kind:'end',label:'Finish',x:200,y:0}],
++      edges:[{from:'start',to:'prepare'},{from:'prepare',to:'end'}]};
++    expect((await call(owner,'PATCH',processPath,{graph},{'if-match':process.headers.get('etag')!})).status).toBe(200);
++    for(const [path,kind,scenario] of [[agentPath,'agent_draft','standard.draft_only'],[processPath,'process_draft','standard.process']] as const){
++      const queued=await call(owner,'POST',`${path}/simulations`,{scenario_key:scenario},{'idempotency-key':randomUUID()});
++      expect(queued.status).toBe(202);
++      const simulationId=String(queued.body?.id);
++      await expect.poll(async()=>String((await call(owner,'GET',`simulations/${simulationId}`)).body?.status),{timeout:45000,interval:250}).toBe('passed');
++      const review=await call(owner,'POST','publish-reviews',{subject_kind:kind,subject_id:path.split('/')[1],simulation_run_id:simulationId},
++        {'idempotency-key':randomUUID()});
++      expect(review.status).toBe(201);
++      const reviewPath=`publish-reviews/${String(review.body?.id)}`;
++      expect((await call(owner,'GET',reviewPath)).status).toBe(200);
++      expect((await call(owner,'POST',`${reviewPath}/decisions`,{decision:'approved',session_id:randomUUID()},
++        {'if-match':review.headers.get('etag')!,'idempotency-key':randomUUID()})).status).toBe(400);
++      const approved=await call(owner,'POST',`${reviewPath}/decisions`,{decision:'approved'},
++        {'if-match':review.headers.get('etag')!,'idempotency-key':randomUUID()});
++      expect(approved.status).toBe(200);
++      const publishKey=randomUUID(),published=await call(owner,'POST',`${reviewPath}/publication`,undefined,
++        {'if-match':approved.headers.get('etag')!,'idempotency-key':publishKey});
++      expect(published.status).toBe(200);expect(published.body?.status).toBe('published');
++      expect((await call(owner,'POST',`${reviewPath}/publication`,undefined,
++        {'if-match':approved.headers.get('etag')!,'idempotency-key':publishKey})).body?.published_ref).toBe(published.body?.published_ref);
++    }
++    expect((await call(owner,'GET','publish-reviews')).status).toBe(200);
++    expect(operations().filter(op=>op.path.includes('/studio/')&&op.status==='implemented')
++      .map(operationName).filter(name=>!validated.has(name))).toEqual([]);
++  });
++});
+diff --git a/tests/unit/web-studio-input.test.ts b/tests/unit/web-studio-input.test.ts
+new file mode 100644
+index 00000000..fa6d6b28
+--- /dev/null
++++ b/tests/unit/web-studio-input.test.ts
+@@ -0,0 +1,31 @@
++import { describe, expect, it } from 'vitest';
++import { agentFormAnswers } from '../../apps/web/src/lib/studio-input';
++const owner='e6f6b4c3-6c7f-42f7-9612-bbfaaf6db747';
++function form(){
++  const data=new FormData();
++  for(const [key,value] of Object.entries({role:'Prepare a short brief.',intendedOutcome:'A factual brief with citations.',
++    boundaries:'Do not send anything.\nUse only the supplied facts.',ownerMembershipId:owner.toUpperCase(),
++    maxCostUsd:'0.125001',maxTurns:'4',maxToolCalls:'2',maxTotalTokens:'1000',timeoutSeconds:'60',
++    qualityTier:'balanced',autonomy:'draft_for_review',memoryWrite:'none',outputFormat:'markdown_brief',dataCeiling:'internal'}))data.set(key,value);
++  return data;
++}
++describe('guided Studio form inputs',()=>{
++  it('converts explicit money exactly and canonicalizes selected IDs',()=>{
++    const data=form();data.append('knowledgeSourceIds',owner.toUpperCase());data.append('toolIds','work.read');
++    const answers=agentFormAnswers(data);
++    expect(answers.maxCostMicros).toBe(125001);expect(answers.ownerMembershipId).toBe(owner);
++    expect(answers.knowledgeSourceIds).toEqual([owner]);expect(answers.dataClasses).toEqual(['internal']);
++    expect(answers.boundaries).toEqual(['Do not send anything.','Use only the supplied facts.']);
++  });
++  it('retains no-spend draft semantics instead of inventing a budget',()=>{
++    const data=form();data.set('maxCostUsd','');expect(agentFormAnswers(data).maxCostMicros).toBeNull();
++  });
++  it.each([['maxCostUsd','1e3'],['maxCostUsd','0.0000001'],['maxTurns',''],['maxTurns','Infinity'],
++    ['maxTotalTokens','-1'],['dataCeiling','restricted'],['ownerMembershipId','not-an-id']])('refuses malformed %s', (key,value)=>{
++      const data=form();data.set(key,value);expect(()=>agentFormAnswers(data)).toThrow();
++    });
++  it('does not take identity or proof from a forged field',()=>{
++    const data=form();data.set('sessionId',owner);data.set('userId',owner);
++    expect(agentFormAnswers(data)).not.toHaveProperty('sessionId');expect(agentFormAnswers(data)).not.toHaveProperty('userId');
++  });
++});

@@ -1,0 +1,2544 @@
+diff --git a/packages/agent-runtime/src/reducer.ts b/packages/agent-runtime/src/reducer.ts
+index 5f1ed520..bb09f0cf 100644
+--- a/packages/agent-runtime/src/reducer.ts
++++ b/packages/agent-runtime/src/reducer.ts
+@@ -28,23 +28,200 @@ export type ReducerState = {
+ export type LastStep =
+   | { kind: 'none' }
+   | { kind: 'model'; outcome: string }
++  /** Any TOOL_OUTCOMES entry, or `delegate` when a tool call asked for a child (FD-16). */
+   | { kind: 'tool'; outcome: string }
+   | { kind: 'wait'; state: string }
+   | { kind: 'child'; status: string };
+ 
++export type StopStatus =
++  | 'failed'
++  | 'cancelled'
++  | 'budget_exhausted'
++  | 'policy_denied'
++  | 'timed_out'
++  | 'outcome_unverified';
++
++export type RunStop = { kind: 'stop'; status: StopStatus; stopCode: string };
++
+ export type NextStep =
+   | { kind: 'model_turn' }
+   | { kind: 'tool_call' }
+   | { kind: 'wait_for_tool' }
+   | { kind: 'start_child' }
+   | { kind: 'verify' }
+-  | {
+-      kind: 'stop';
+-      status: 'failed' | 'cancelled' | 'budget_exhausted' | 'policy_denied' | 'timed_out';
+-      stopCode: string;
+-    };
+-
+-/** Fails closed until the spine slice fills it in. Any input ends the run. */
+-export function decideNext(_state: ReducerState, _last: LastStep): NextStep {
+-  return { kind: 'stop', status: 'failed', stopCode: 'INTERNAL_ERROR' };
++  | RunStop;
++
++const stop = (status: StopStatus, stopCode: string): RunStop => ({ kind: 'stop', status, stopCode });
++
++const internalError = () => stop('failed', 'INTERNAL_ERROR');
++
++const isCount = (value: unknown) =>
++  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
++
++/** A number this cannot trust ends the run. It must never read as "still under the limit". */
++const isSound = ({ counters, limits }: ReducerState) =>
++  Object.values(counters).every(isCount) &&
++  Object.values(limits).every(isCount) &&
++  limits.timeoutSeconds > 0;
++
++/**
++ * Tokens, money and active time. `reached` asks whether another step may start, so being exactly at a
++ * limit stops it. Asked of a finished answer, only going over counts: reaching the limit with the answer
++ * in hand is what a limit allows.
++ */
++function spent({ counters, limits }: ReducerState, reached: boolean): RunStop | null {
++  const hit = (used: number, limit: number) => (reached ? used >= limit : used > limit);
++  if (hit(counters.costMicros, limits.maxCostMicros)) return stop('budget_exhausted', 'COST_LIMIT');
++  const tokens = counters.inputTokens + counters.outputTokens;
++  if (hit(tokens, limits.maxTotalTokens)) return stop('budget_exhausted', 'TOKEN_LIMIT');
++  if (hit(counters.activeMs, limits.timeoutSeconds * 1000)) return stop('timed_out', 'TIME_LIMIT');
++  return null;
++}
++
++function modelTurn(state: ReducerState): NextStep {
++  if (state.counters.modelTurns >= state.limits.maxModelTurns) {
++    return stop('budget_exhausted', 'TURN_LIMIT');
++  }
++  return spent(state, true) ?? { kind: 'model_turn' };
++}
++
++function toolCall(state: ReducerState): NextStep {
++  if (state.counters.toolCalls >= state.limits.maxToolCalls) {
++    return stop('budget_exhausted', 'TOOL_LIMIT');
++  }
++  return spent(state, true) ?? { kind: 'tool_call' };
++}
++
++function afterModel(state: ReducerState, outcome: string): NextStep {
++  switch (outcome) {
++    case 'tool_proposed':
++      return toolCall(state);
++    case 'final_output':
++      return spent(state, false) ?? { kind: 'verify' };
++    case 'invalid_output':
++      return stop('failed', 'INVALID_OUTPUT');
++    case 'budget_exhausted':
++      return stop('budget_exhausted', 'BUDGET_EXHAUSTED');
++    case 'policy_denied':
++      return stop('policy_denied', 'POLICY_DENIED');
++    case 'model_unavailable':
++      return stop('failed', 'MODEL_UNAVAILABLE');
++    case 'credential_unavailable':
++      return stop('failed', 'CREDENTIAL_UNAVAILABLE');
++    case 'stopped':
++      return stop('cancelled', 'STOPPED_BY_PERSON');
++    default:
++      return internalError();
++  }
++}
++
++function afterTool(state: ReducerState, outcome: string): NextStep {
++  switch (outcome) {
++    case 'done':
++      return modelTurn(state);
++    case 'needs_approval':
++      return { kind: 'wait_for_tool' };
++    case 'delegate':
++      // The application refuses this as well. A run with no depth left never gets as far as asking.
++      if (state.limits.maxDelegationDepth < 1) return stop('policy_denied', 'DELEGATION_DENIED');
++      return spent(state, true) ?? { kind: 'start_child' };
++    case 'denied':
++      return stop('policy_denied', 'POLICY_DENIED');
++    case 'unknown_external_state':
++      return stop('outcome_unverified', 'UNKNOWN_EXTERNAL_STATE');
++    case 'budget_exhausted':
++      return stop('budget_exhausted', 'BUDGET_EXHAUSTED');
++    case 'stopped':
++      return stop('cancelled', 'STOPPED_BY_PERSON');
++    default:
++      return internalError();
++  }
++}
++
++function afterWait(state: string): NextStep {
++  switch (state) {
++    case 'waiting':
++      return { kind: 'wait_for_tool' };
++    case 'done':
++      // Back through the same tool step, which finds the send by its key and records the receipt the next
++      // turn needs. It is not a new call and spends nothing, so no limit applies here. The next turn is
++      // checked as usual.
++      return { kind: 'tool_call' };
++    case 'denied':
++      return stop('policy_denied', 'APPROVAL_DENIED');
++    case 'expired':
++      return stop('failed', 'APPROVAL_EXPIRED');
++    case 'failed':
++      return stop('failed', 'INTERNAL_ERROR');
++    case 'unknown_external_state':
++      return stop('outcome_unverified', 'UNKNOWN_EXTERNAL_STATE');
++    default:
++      return internalError();
++  }
++}
++
++function afterChild(state: ReducerState, status: string): NextStep {
++  switch (status) {
++    case 'completed':
++      return modelTurn(state);
++    case 'budget_exhausted':
++      return stop('budget_exhausted', 'BUDGET_EXHAUSTED');
++    case 'outcome_unverified':
++      return stop('outcome_unverified', 'OUTPUT_UNVERIFIED');
++    default:
++      // Failed, cancelled, denied, timed out or never claimed. Whatever it was, the parent does not guess.
++      return stop('failed', 'CHILD_FAILED');
++  }
++}
++
++/**
++ * What a run does next, from its counters, its limits and how the last step ended. A last step that ends
++ * the run wins over a limit, because it says what really happened: an unknown send stays unknown, even on
++ * a run that has also run out of money. No input can raise a limit: they are read here and written nowhere.
++ */
++export function decideNext(state: ReducerState, last: LastStep): NextStep {
++  if (!isSound(state)) return internalError();
++  switch (last.kind) {
++    case 'none':
++      return modelTurn(state);
++    case 'model':
++      return afterModel(state, last.outcome);
++    case 'tool':
++      return afterTool(state, last.outcome);
++    case 'wait':
++      return afterWait(last.state);
++    case 'child':
++      return afterChild(state, last.status);
++    default:
++      return internalError();
++  }
++}
++
++/** A stop or a kill switch found in PostgreSQL. */
++export function stopForDirective(directive: 'stop' | 'halted'): RunStop {
++  return directive === 'halted'
++    ? stop('cancelled', 'HALTED')
++    : stop('cancelled', 'STOPPED_BY_PERSON');
++}
++
++/**
++ * An Activity's failure, by its type. Only the type crosses Temporal, and these are what it can say on
++ * purpose. Anything else is a fault, stated as one, and never read as a policy decision.
++ */
++export function stopForFailure(code: string | null): RunStop {
++  switch (code) {
++    case 'INITIATOR_INACTIVE':
++      return stop('cancelled', 'INITIATOR_INACTIVE');
++    case 'AI_HALTED':
++      return stop('cancelled', 'HALTED');
++    case 'NOT_FOUND':
++    case 'FORBIDDEN':
++      return stop('policy_denied', 'POLICY_DENIED');
++    case 'WORK_STOPPED':
++      return stop('cancelled', 'WORK_STOPPED');
++    case 'WORKER_UNAVAILABLE':
++      return stop('failed', 'WORKER_UNAVAILABLE');
++    default:
++      return internalError();
++  }
+ }
+diff --git a/packages/application/src/ai/runs.ts b/packages/application/src/ai/runs.ts
+index 47865332..877d0a5d 100644
+--- a/packages/application/src/ai/runs.ts
++++ b/packages/application/src/ai/runs.ts
+@@ -1,15 +1,54 @@
+ // Owned by the spine slice (AGENT-02, AI-13). The worker side of a run: claim, step rows, counters, finish.
+ // See docs/06-delivery/m4-slices.md and ADR-028 FD-1, FD-7, FD-12. Only agent-worker uses this, except
+-// `closeStrandedRun`, which the base worker's upkeep calls. Every stub refuses.
+-import type { AgentContext, AppDatabase, TenantContext } from '@ensemus/database';
+-import type {
+-  AgentRunStatus,
+-  AiClassification,
+-  RunCounters,
+-  RunLimits,
+-  StopCode,
++// `closeStrandedRun`, which the base worker's upkeep calls. No transaction here spans a model call.
++import { createHash } from 'node:crypto';
++import {
++  actorOf,
++  agentAssignments,
++  agentRuns,
++  agentVersions,
++  appendAudit,
++  approvals,
++  artifactEvidence,
++  budgetReservations,
++  budgets,
++  egressDecisions,
++  executionSteps,
++  externalActions,
++  modelProfiles,
++  runControls,
++  stepPayloads,
++  TenantAccessDenied,
++  toolProposals,
++  withTenantTx,
++  workUnits,
++  type AgentContext,
++  type AppDatabase,
++  type TenantContext,
++  type Tx,
++} from '@ensemus/database';
++import { createAgentContext, withRunLookupTx } from '@ensemus/database/agent';
++import {
++  AGENT_RUN_STATUSES,
++  canTransitionAgentRun,
++  isTerminalAgentRun,
++  strongestClassification,
++  type AgentRunStatus,
++  type AiClassification,
++  type ProviderKind,
++  type RunControlKind,
++  type RunCounters,
++  type RunLimits,
++  type StepState,
++  type StopCode,
+ } from '@ensemus/domain/ai';
+-import type { TurnStore } from './ports';
++import { AGENT_RUN_FINISHED, AGENT_RUN_STARTED } from '@ensemus/domain/ai-events';
++import { and, desc, eq, inArray, isNotNull, lte, sql } from 'drizzle-orm';
++import { z } from 'zod';
++import { AppError } from '../errors';
++import { emit } from '../events';
++import { applyTransition, closeOutdatedReviews, failRun, loadChangeable } from '../work';
++import type { HaltCheck, TurnStart, TurnStore } from './ports';
+ 
+ export type ClaimedRun = {
+   agentRunId: string;
+@@ -20,73 +59,1223 @@ export type ClaimedRun = {
+   nextStepNumber: number;
+ };
+ 
++const LIVE_STATUSES = AGENT_RUN_STATUSES.filter((status) => !isTerminalAgentRun(status));
++
++type RunRow = typeof agentRuns.$inferSelect;
++type WorkFacts = { status: string; runId: string | null; runRequestedAt: Date | null };
++
++const limitsOf = (run: RunRow): RunLimits => ({
++  maxModelTurns: run.maxModelTurns,
++  maxToolCalls: run.maxToolCalls,
++  maxTotalTokens: run.maxTotalTokens,
++  maxCostMicros: run.maxCostMicros,
++  timeoutSeconds: run.timeoutSeconds,
++  maxDelegationDepth: run.maxDelegationDepth,
++});
++
++const countersOf = (run: RunRow): RunCounters => ({
++  modelTurns: run.modelTurns,
++  toolCalls: run.toolCalls,
++  inputTokens: run.inputTokens,
++  outputTokens: run.outputTokens,
++  costMicros: run.costMicros,
++  activeMs: run.activeMs,
++});
++
++// --- Pure rules, so each can be tested without a database.
++
++/**
++ * Whether a run may take this Work Unit (ADR-028 trap 2). It shares its workflow ID with a plan's
++ * workflow, so a plan that holds the work, or has asked to, keeps it. A person working it by hand has no
++ * run on it, so the agent can join them there. `ours` is a retry of this same claim.
++ */
++export function claimDecision(
++  work: WorkFacts,
++  temporalRunId: string,
++): 'take' | 'hold' | 'ours' | 'refuse' {
++  if (work.runRequestedAt) return 'refuse';
++  if (work.runId) {
++    return work.runId === temporalRunId && work.status === 'running' ? 'ours' : 'refuse';
++  }
++  if (work.status === 'ready') return 'take';
++  if (work.status === 'running') return 'hold';
++  return 'refuse';
++}
++
++/**
++ * The way from one run status to another. A run may be ended from a state the table does not allow
++ * directly, such as `paused` to `outcome_unverified`, and it goes through `running`, as the trigger
++ * requires. Null means there is no way, and the caller refuses.
++ */
++export function pathTo(from: AgentRunStatus, to: AgentRunStatus): readonly AgentRunStatus[] | null {
++  if (from === to) return [];
++  if (canTransitionAgentRun(from, to)) return [to];
++  if (canTransitionAgentRun(from, 'running') && canTransitionAgentRun('running', to)) {
++    return ['running', to];
++  }
++  return null;
++}
++
++/**
++ * The answer for this step, and PostgreSQL's alone: a signal only wakes the workflow to come and ask. A stop
++ * stands whatever comes after it. Otherwise the newest control wins, so a resume ends a pause.
++ */
++export function directiveFrom(input: {
++  runStatus: AgentRunStatus;
++  held: boolean;
++  parentStopped: boolean;
++  /** Newest first. */
++  controls: readonly RunControlKind[];
++  halted: boolean;
++}): 'continue' | 'pause' | 'stop' | 'halted' {
++  if (isTerminalAgentRun(input.runStatus)) return 'stop';
++  if (input.controls.includes('stop') || input.parentStopped || !input.held) return 'stop';
++  if (input.halted) return 'halted';
++  return input.controls[0] === 'pause' ? 'pause' : 'continue';
++}
++
++export type ToolWaitAnswer =
++  | 'waiting'
++  | 'done'
++  | 'denied'
++  | 'expired'
++  | 'failed'
++  | 'unknown_external_state';
++
++/**
++ * Where a send M3 is carrying out has got to. Anything not on this list says unknown, never that it failed
++ * or was sent. Only a person, through M3's own flow, can settle an unknown (ADR-028).
++ */
++export function toolWaitFrom(input: {
++  actionStatus: string | null;
++  approvalStatus: string | null;
++}): ToolWaitAnswer {
++  switch (input.actionStatus) {
++    case 'awaiting_approval':
++      if (input.approvalStatus === 'denied') return 'denied';
++      if (input.approvalStatus === 'expired') return 'expired';
++      return 'waiting';
++    case 'ready':
++    case 'sending':
++    case 'reconciling':
++      return 'waiting';
++    case 'sent':
++      return 'done';
++    case 'failed':
++      return 'failed';
++    case 'cancelled':
++      return input.approvalStatus === 'expired' ? 'expired' : 'denied';
++    default:
++      return 'unknown_external_state';
++  }
++}
++
++export type ResumePoint =
++  | { kind: 'none' }
++  | { kind: 'model'; outcome: string }
++  | { kind: 'tool'; outcome: string };
++
++/**
++ * What a continued run was doing. Continue-as-new carries IDs, so this comes from the step rows. The
++ * workflow only continues between finished steps or during a wait, so a tool step with no outcome yet can
++ * only be one that was waiting.
++ */
++export function resumePointFrom(
++  last: { kind: string; outcome: string | null } | undefined,
++): ResumePoint {
++  if (!last || last.kind === 'prepare' || last.kind === 'verification') return { kind: 'none' };
++  if (last.kind === 'model_turn') return { kind: 'model', outcome: last.outcome ?? 'invalid_output' };
++  if (last.kind === 'tool_call') return { kind: 'tool', outcome: last.outcome ?? 'needs_approval' };
++  return { kind: 'tool', outcome: 'done' };
++}
++
++/**
++ * Whether a finished answer has shown what its manifest asked. Each check says what it really looked at,
++ * and a check nobody can perform makes the answer unverified, never quietly passed. `outcome_unverified` is
++ * an honest result, and a person decides either way: nothing here completes the Work Unit.
++ */
++export function verdictFrom(input: {
++  checks: readonly string[] | null;
++  /** The last turn's answer, as stored, if its hash still matches. */
++  answer: string | null;
++  evidenceRows: number;
++  denials: number;
++}): 'completed' | 'outcome_unverified' {
++  if (input.checks === null || input.answer === null || input.answer.length === 0) {
++    return 'outcome_unverified';
++  }
++  for (const check of input.checks) {
++    switch (check) {
++      // The gateway holds a turn to the compiled schema, so what is left to see here is that a
++      // structured answer arrived at all. Plain text is not one.
++      case 'schema_check':
++        try {
++          JSON.parse(input.answer);
++        } catch {
++          return 'outcome_unverified';
++        }
++        break;
++      case 'source_citation_check':
++        if (input.evidenceRows === 0) return 'outcome_unverified';
++        break;
++      // Anything policy refused during this run, even if the run found another way, goes to a person.
++      case 'organization_policy_check':
++        if (input.denials > 0) return 'outcome_unverified';
++        break;
++      default:
++        return 'outcome_unverified';
++    }
++  }
++  return 'completed';
++}
++
++// --- Row helpers, inside the caller's transaction.
++
++const lockRun = async (tx: Tx, agentRunId: string): Promise<RunRow | null> => {
++  const [run] = await tx.select().from(agentRuns).where(eq(agentRuns.id, agentRunId)).for('update');
++  return run ?? null;
++};
++
++/** Moves a run, along the only path the trigger allows, and answers the row as it now stands. */
++async function moveRun(
++  tx: Tx,
++  run: RunRow,
++  to: AgentRunStatus,
++  stopCode: StopCode | null,
++  extra: { temporalRunId?: string; startedAt?: Date } = {},
++): Promise<RunRow> {
++  const path = pathTo(run.status as AgentRunStatus, to);
++  if (!path) throw new AppError('INVALID_STATE');
++  let current = run;
++  for (const status of path) {
++    const ends = isTerminalAgentRun(status);
++    const [row] = await tx
++      .update(agentRuns)
++      .set({
++        status,
++        ...(ends ? { stopCode, endedAt: new Date() } : {}),
++        ...extra,
++        updatedAt: new Date(),
++        version: sql`${agentRuns.version} + 1`,
++      })
++      .where(eq(agentRuns.id, run.id))
++      .returning();
++    if (!row) throw new AppError('NOT_FOUND');
++    current = row;
++  }
++  return current;
++}
++
++const nextStepOf = async (tx: Tx, agentRunId: string) => {
++  const [row] = await tx
++    .select({ top: executionSteps.stepNumber })
++    .from(executionSteps)
++    .where(eq(executionSteps.runId, agentRunId))
++    .orderBy(desc(executionSteps.stepNumber))
++    .limit(1);
++  return row ? row.top + 1 : 0;
++};
++
++const claimedView = async (tx: Tx, run: RunRow): Promise<ClaimedRun> => ({
++  agentRunId: run.id,
++  agentVersionId: run.agentVersionId,
++  initiatorMembershipId: run.initiatorMembershipId,
++  limits: limitsOf(run),
++  counters: countersOf(run),
++  nextStepNumber: await nextStepOf(tx, run.id),
++});
++
++async function auditRun(
++  tx: Tx,
++  organizationId: string,
++  run: RunRow,
++  action: string,
++  decision: 'allow' | 'deny',
++  safeReason: string | null,
++) {
++  await appendAudit(tx, {
++    organizationId,
++    // With no context to hand, because the initiator has gone, the run still names itself.
++    actorType: 'agent',
++    actorId: run.id,
++    action,
++    targetRef: `agent_run:${run.id}`,
++    decision,
++    ...(safeReason ? { safeReason } : {}),
++  });
++}
++
++/** Ends a run that never got going, and says why. Its budget and payloads were never touched. */
++async function refuseClaim(
++  tx: Tx,
++  organizationId: string,
++  run: RunRow,
++  status: AgentRunStatus,
++  stopCode: StopCode,
++) {
++  const ended = await moveRun(tx, run, status, stopCode);
++  await auditRun(tx, organizationId, ended, 'ai.run_refused', 'deny', stopCode);
++}
++
++/**
++ * What a finished run leaves behind. A hold on a call that may have reached a provider is not released
++ * without a charge: the caller has charged those already, or, with no way to charge them because the
++ * initiator has gone, passes `keepLost` so the budget goes on over-counting (FD-12). Prompts and answers go
++ * now (FD-5), and nothing further can act on a proposal.
++ */
++async function clearRunLeftovers(tx: Tx, agentRunId: string, options: { keepLost: boolean }) {
++  const held = await tx
++    .select({
++      id: budgetReservations.id,
++      budgetId: budgetReservations.budgetId,
++      amountMicros: budgetReservations.amountMicros,
++      attempt: budgetReservations.attempt,
++      stepKind: executionSteps.kind,
++      stepState: executionSteps.state,
++      stepAttempt: executionSteps.attempt,
++    })
++    .from(budgetReservations)
++    .innerJoin(executionSteps, eq(executionSteps.id, budgetReservations.stepId))
++    .where(and(eq(budgetReservations.runId, agentRunId), eq(budgetReservations.status, 'held')));
++  const now = new Date();
++  for (const row of held) {
++    if (options.keepLost && mayHaveReachedProvider(row)) continue;
++    await tx
++      .update(budgetReservations)
++      .set({ status: 'released', settledAt: now })
++      .where(eq(budgetReservations.id, row.id));
++    await tx
++      .update(budgets)
++      .set({ reservedMicros: sql`greatest(${budgets.reservedMicros} - ${row.amountMicros}, 0)` })
++      .where(eq(budgets.id, row.budgetId));
++  }
++  await tx
++    .update(executionSteps)
++    .set({ state: 'cancelled', endedAt: now })
++    .where(and(eq(executionSteps.runId, agentRunId), eq(executionSteps.state, 'in_flight')));
++  await tx
++    .update(toolProposals)
++    .set({ status: 'cancelled', updatedAt: now })
++    .where(
++      and(
++        eq(toolProposals.runId, agentRunId),
++        inArray(toolProposals.status, ['proposed', 'awaiting_approval', 'approved']),
++      ),
++    );
++  await tx.delete(stepPayloads).where(
++    inArray(
++      stepPayloads.stepId,
++      tx
++        .select({ id: executionSteps.id })
++        .from(executionSteps)
++        .where(eq(executionSteps.runId, agentRunId)),
++    ),
++  );
++  await tx.delete(agentAssignments).where(eq(agentAssignments.agentRunId, agentRunId));
++}
++
++const mayHaveReachedProvider = (row: {
++  stepKind: string;
++  stepState: string;
++  stepAttempt: number;
++  attempt: number;
++}) => row.stepKind === 'model_turn' && (row.stepState === 'in_flight' || row.attempt < row.stepAttempt);
++
++// --- Claiming.
++
++const isAccessRefusal = (error: unknown) =>
++  error instanceof AppError && (error.code === 'NOT_FOUND' || error.code === 'FORBIDDEN');
++
+ /** Finds the queued run through `withRunLookupTx`, then claims it under its initiator's context. */
+-export function claimQueuedRun(
+-  _database: AppDatabase,
+-  _input: { organizationId: string; workUnitId: string; temporalRunId: string },
++export async function claimQueuedRun(
++  database: AppDatabase,
++  input: { organizationId: string; workUnitId: string; temporalRunId: string },
+ ): Promise<ClaimedRun | null> {
+-  throw new Error('NOT_IMPLEMENTED');
++  const { organizationId, workUnitId, temporalRunId } = input;
++  const found = await withRunLookupTx(database, organizationId, async (tx) => {
++    const [run] = await tx
++      .select()
++      .from(agentRuns)
++      .where(and(eq(agentRuns.workUnitId, workUnitId), inArray(agentRuns.status, LIVE_STATUSES)))
++      .limit(1);
++    return run ?? null;
++  });
++  if (!found) return null;
++
++  let context: AgentContext;
++  try {
++    context = await createAgentContext(database, {
++      organizationId,
++      initiatorMembershipId: found.initiatorMembershipId,
++      agentRunId: found.id,
++    });
++  } catch (error) {
++    if (!(error instanceof TenantAccessDenied)) throw error;
++    // A retry of a claim that already happened leaves this to the next step, which ends the run.
++    if (found.status === 'queued') {
++      await withRunLookupTx(database, organizationId, async (tx) => {
++        const run = await lockRun(tx, found.id);
++        if (run?.status === 'queued') {
++          await refuseClaim(tx, organizationId, run, 'cancelled', 'INITIATOR_INACTIVE');
++        }
++      });
++    }
++    return null;
++  }
++
++  return withTenantTx(database, context, async (tx) => {
++    // Two workers can get this far. The row lock decides, and the loser finds it no longer queued.
++    const run = await lockRun(tx, found.id);
++    if (!run) return null;
++    if (run.status !== 'queued') {
++      return run.temporalRunId === temporalRunId && !isTerminalAgentRun(run.status as AgentRunStatus)
++        ? claimedView(tx, run)
++        : null;
++    }
++
++    // The initiator's own access decides, exactly as for a person. The agent role could read this row
++    // whatever they could do, which is why that is not what is asked.
++    let work: Awaited<ReturnType<typeof loadChangeable>>;
++    try {
++      work = await loadChangeable(tx, context, workUnitId);
++    } catch (error) {
++      if (!isAccessRefusal(error)) throw error;
++      await refuseClaim(tx, organizationId, run, 'policy_denied', 'POLICY_DENIED');
++      return null;
++    }
++
++    const decision = claimDecision(work, temporalRunId);
++    if (decision === 'refuse') {
++      await refuseClaim(tx, organizationId, run, 'failed', 'WORK_STOPPED');
++      return null;
++    }
++    if (decision === 'take') {
++      await applyTransition(tx, context, work, 'running', { runId: temporalRunId });
++    } else if (decision === 'hold') {
++      await tx
++        .update(workUnits)
++        .set({ runId: temporalRunId, updatedAt: new Date() })
++        .where(eq(workUnits.id, work.id));
++    }
++
++    const claimed = await moveRun(tx, run, 'preparing', null, {
++      temporalRunId,
++      startedAt: new Date(),
++    });
++    await tx
++      .insert(agentAssignments)
++      .values({
++        organizationId,
++        workUnitId,
++        serviceIdentityId: run.serviceIdentityId,
++        agentRunId: run.id,
++      })
++      .onConflictDoNothing();
++    await tx
++      .insert(executionSteps)
++      .values({
++        organizationId,
++        runId: run.id,
++        stepNumber: 0,
++        kind: 'prepare',
++        state: 'completed',
++        labelCode: 'PREPARING',
++        endedAt: new Date(),
++      })
++      .onConflictDoNothing();
++    await appendAudit(tx, {
++      organizationId,
++      ...actorOf(context),
++      action: 'ai.run_claimed',
++      targetRef: `agent_run:${run.id}`,
++      decision: 'allow',
++    });
++    await emit(tx, context, {
++      eventType: AGENT_RUN_STARTED,
++      aggregateType: 'agent_run',
++      aggregateId: run.id,
++      aggregateVersion: claimed.version,
++      classification: claimed.effectiveClassification,
++      payload: { agent_run_id: run.id, work_unit_id: workUnitId },
++    });
++    return claimedView(tx, claimed);
++  });
++}
++
++/**
++ * After continue-as-new the old workflow run reads as closed, and the upkeep sweep probes exactly that, so
++ * this run takes the hold over before anything else (ADR-028 trap 1). The hold has to be the one the same
++ * run took last time, and that is the proof: nothing else can move this from one run ID to another.
++ */
++export async function reclaimRun(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { workUnitId: string; agentRunId: string; temporalRunId: string },
++): Promise<ClaimedRun | null> {
++  return withTenantTx(database, context, async (tx) => {
++    const run = await lockRun(tx, input.agentRunId);
++    if (!run || run.workUnitId !== input.workUnitId) return null;
++    if (isTerminalAgentRun(run.status as AgentRunStatus) || !run.temporalRunId) return null;
++    if (run.temporalRunId === input.temporalRunId) return claimedView(tx, run);
++
++    const work = await loadChangeable(tx, context, input.workUnitId);
++    if (work.runId !== null && work.runId !== run.temporalRunId) return null;
++    if (work.runId !== null) {
++      // The version stays. Nothing about the work changed, and a person's open form should not conflict.
++      await tx
++        .update(workUnits)
++        .set({ runId: input.temporalRunId, updatedAt: new Date() })
++        .where(eq(workUnits.id, work.id));
++    }
++    const [moved] = await tx
++      .update(agentRuns)
++      .set({ temporalRunId: input.temporalRunId, updatedAt: new Date() })
++      .where(eq(agentRuns.id, run.id))
++      .returning();
++    return moved ? claimedView(tx, moved) : null;
++  });
++}
++
++/**
++ * A run nothing ever claimed, because no agent-worker was there or the work was stopped first. Only this
++ * role can say so, which is why it runs on the agent queue, whenever a worker comes back. It touches a run
++ * still queued and nothing else.
++ */
++export async function closeUnclaimedRun(
++  database: AppDatabase,
++  input: {
++    organizationId: string;
++    workUnitId: string;
++    status: AgentRunStatus;
++    stopCode: StopCode;
++  },
++): Promise<void> {
++  await withRunLookupTx(database, input.organizationId, async (tx) => {
++    const [queued] = await tx
++      .select()
++      .from(agentRuns)
++      .where(and(eq(agentRuns.workUnitId, input.workUnitId), eq(agentRuns.status, 'queued')))
++      .for('update');
++    if (queued) await refuseClaim(tx, input.organizationId, queued, input.status, input.stopCode);
++  });
+ }
+ 
+ /**
+  * The initiator's context for this run, read fresh. Every Activity starts here. Throws
+  * TenantAccessDenied when the initiator is disabled, which ends the run as INITIATOR_INACTIVE.
+  */
+-export function contextForRun(
+-  _database: AppDatabase,
+-  _input: { organizationId: string; agentRunId: string },
++export async function contextForRun(
++  database: AppDatabase,
++  input: { organizationId: string; agentRunId: string },
+ ): Promise<AgentContext> {
+-  throw new Error('NOT_IMPLEMENTED');
++  const [run] = await withRunLookupTx(database, input.organizationId, (tx) =>
++    tx
++      .select({ initiatorMembershipId: agentRuns.initiatorMembershipId })
++      .from(agentRuns)
++      .where(eq(agentRuns.id, input.agentRunId)),
++  );
++  // Same as a missing membership, so one tenant cannot tell another's run from no run at all.
++  if (!run) throw new TenantAccessDenied();
++  return createAgentContext(database, {
++    organizationId: input.organizationId,
++    initiatorMembershipId: run.initiatorMembershipId,
++    agentRunId: input.agentRunId,
++  });
++}
++
++export type RunFacts = {
++  status: AgentRunStatus;
++  temporalRunId: string | null;
++  workUnitId: string;
++  agentVersionId: string;
++  classification: AiClassification;
++  bound: { profileId: string; profileVersion: number; providerKind: ProviderKind } | null;
++  limits: RunLimits;
++  counters: RunCounters;
++};
++
++/** What an Activity needs to know about its run, read in one short transaction. */
++export async function readRunFacts(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string },
++): Promise<RunFacts | null> {
++  const [row] = await withTenantTx(database, context, (tx) =>
++    tx
++      .select({ run: agentRuns, providerKind: modelProfiles.providerKind })
++      .from(agentRuns)
++      .leftJoin(modelProfiles, eq(modelProfiles.id, agentRuns.boundProfileId))
++      .where(eq(agentRuns.id, input.agentRunId)),
++  );
++  if (!row) return null;
++  const { run, providerKind } = row;
++  return {
++    status: run.status as AgentRunStatus,
++    temporalRunId: run.temporalRunId,
++    workUnitId: run.workUnitId,
++    agentVersionId: run.agentVersionId,
++    classification: run.effectiveClassification as AiClassification,
++    bound:
++      run.boundProfileId && run.boundProfileVersion !== null && providerKind
++        ? {
++            profileId: run.boundProfileId,
++            profileVersion: run.boundProfileVersion,
++            providerKind: providerKind as ProviderKind,
++          }
++        : null,
++    limits: limitsOf(run),
++    counters: countersOf(run),
++  };
++}
++
++/** Reads the controls and the switches. Anything that cannot be read about a switch counts as halted. */
++export async function readRunDirective(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string; temporalRunId: string; halt: () => HaltCheck },
++): Promise<'continue' | 'pause' | 'stop' | 'halted'> {
++  return withTenantTx(database, context, async (tx) => {
++    const [row] = await tx
++      .select({
++        status: agentRuns.status,
++        parentRunId: agentRuns.parentRunId,
++        agentVersionId: agentRuns.agentVersionId,
++        providerKind: modelProfiles.providerKind,
++        workStatus: workUnits.status,
++        workRunId: workUnits.runId,
++      })
++      .from(agentRuns)
++      .innerJoin(workUnits, eq(workUnits.id, agentRuns.workUnitId))
++      .leftJoin(modelProfiles, eq(modelProfiles.id, agentRuns.boundProfileId))
++      .where(eq(agentRuns.id, input.agentRunId));
++    if (!row) return 'stop';
++
++    const controls = await tx
++      .select({ kind: runControls.kind })
++      .from(runControls)
++      .where(eq(runControls.runId, input.agentRunId))
++      .orderBy(desc(runControls.createdAt));
++
++    // A child looks at its parent as well, so a stop reaches it even if the parent's signal to the child
++    // workflow never does (FD-16). Each child does the same one level down.
++    let parentStopped = false;
++    if (row.parentRunId) {
++      const [parent] = await tx
++        .select({ status: agentRuns.status })
++        .from(agentRuns)
++        .where(eq(agentRuns.id, row.parentRunId));
++      const [stopped] = await tx
++        .select({ id: runControls.id })
++        .from(runControls)
++        .where(and(eq(runControls.runId, row.parentRunId), eq(runControls.kind, 'stop')))
++        .limit(1);
++      parentStopped =
++        !parent || isTerminalAgentRun(parent.status as AgentRunStatus) || stopped !== undefined;
++    }
++
++    let halted = false;
++    try {
++      await input.halt().assertRunning(tx, context, {
++        agentVersionId: row.agentVersionId,
++        ...(row.providerKind ? { providerKind: row.providerKind as ProviderKind } : {}),
++      });
++    } catch {
++      halted = true;
++    }
++
++    return directiveFrom({
++      runStatus: row.status as AgentRunStatus,
++      held:
++        row.workRunId === input.temporalRunId &&
++        (row.workStatus === 'running' || row.workStatus === 'awaiting_approval'),
++      parentStopped,
++      controls: controls.map(({ kind }) => kind as RunControlKind),
++      halted,
++    });
++  });
++}
++
++/** Which stop this was, for the row: a control someone recorded, or the work itself having been stopped. */
++export async function stopReason(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string },
++): Promise<'STOPPED_BY_PERSON' | 'WORK_STOPPED'> {
++  const [control] = await withTenantTx(database, context, (tx) =>
++    tx
++      .select({ id: runControls.id })
++      .from(runControls)
++      .where(and(eq(runControls.runId, input.agentRunId), eq(runControls.kind, 'stop')))
++      .limit(1),
++  );
++  return control ? 'STOPPED_BY_PERSON' : 'WORK_STOPPED';
+ }
+ 
+-export function setRunStatus(
+-  _database: AppDatabase,
+-  _context: AgentContext,
+-  _input: { agentRunId: string; status: AgentRunStatus },
++export async function setRunStatus(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string; status: AgentRunStatus },
+ ): Promise<void> {
+-  throw new Error('NOT_IMPLEMENTED');
++  await withTenantTx(database, context, async (tx) => {
++    const run = await lockRun(tx, input.agentRunId);
++    if (!run) throw new AppError('NOT_FOUND');
++    // A run that has ended stays ended. The next directive says so, and nothing is reported from here.
++    if (isTerminalAgentRun(run.status as AgentRunStatus)) return;
++    await moveRun(tx, run, input.status, null);
++  });
++}
++
++const COUNTER_COLUMNS = {
++  modelTurns: agentRuns.modelTurns,
++  toolCalls: agentRuns.toolCalls,
++  inputTokens: agentRuns.inputTokens,
++  outputTokens: agentRuns.outputTokens,
++  costMicros: agentRuns.costMicros,
++  activeMs: agentRuns.activeMs,
++} as const;
++
++/** Each column adds in the database, so two writers cannot lose one another's numbers. */
++export async function addToCountersInTx(
++  tx: Tx,
++  input: { agentRunId: string; delta: Partial<RunCounters> },
++): Promise<RunCounters> {
++  const set: Record<string, unknown> = { updatedAt: new Date() };
++  for (const [name, column] of Object.entries(COUNTER_COLUMNS)) {
++    const amount = input.delta[name as keyof RunCounters] ?? 0;
++    // Counters only rise. The trigger holds that too, and this says so before it gets that far.
++    if (!Number.isSafeInteger(amount) || amount < 0) throw new AppError('INVALID_INPUT');
++    if (amount > 0) set[name] = sql`${column} + ${amount}`;
++  }
++  const [row] = await tx
++    .update(agentRuns)
++    .set(set as Partial<typeof agentRuns.$inferInsert>)
++    .where(eq(agentRuns.id, input.agentRunId))
++    .returning();
++  if (!row) throw new AppError('NOT_FOUND');
++  return countersOf(row);
+ }
+ 
+ export function addToCounters(
+-  _database: AppDatabase,
+-  _context: AgentContext,
+-  _input: { agentRunId: string; delta: Partial<RunCounters> },
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string; delta: Partial<RunCounters> },
+ ): Promise<RunCounters> {
+-  throw new Error('NOT_IMPLEMENTED');
++  return withTenantTx(database, context, (tx) => addToCountersInTx(tx, input));
++}
++
++/**
++ * Counts tool steps by their rows, and adds what this Activity spent. A step that waited for a person, or a
++ * retry, passes through here again, and a count taken from the rows cannot count it twice.
++ */
++export function countToolSteps(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string; activeMs: number },
++): Promise<RunCounters> {
++  return withTenantTx(database, context, async (tx) => {
++    const [row] = await tx
++      .select({ count: sql<number>`count(*)::int` })
++      .from(executionSteps)
++      .where(and(eq(executionSteps.runId, input.agentRunId), eq(executionSteps.kind, 'tool_call')));
++    const [run] = await tx
++      .select({ toolCalls: agentRuns.toolCalls })
++      .from(agentRuns)
++      .where(eq(agentRuns.id, input.agentRunId))
++      .for('update');
++    if (!run) throw new AppError('NOT_FOUND');
++    return addToCountersInTx(tx, {
++      agentRunId: input.agentRunId,
++      delta: {
++        toolCalls: Math.max((row?.count ?? 0) - run.toolCalls, 0),
++        activeMs: Math.max(Math.round(input.activeMs), 0),
++      },
++    });
++  });
++}
++
++/** Mixing inherits the strongest class, and a class only rises (FD-13). Answers where it now stands. */
++export async function raiseClassification(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string; atLeast: AiClassification },
++): Promise<AiClassification> {
++  return withTenantTx(database, context, async (tx) => {
++    const run = await lockRun(tx, input.agentRunId);
++    if (!run) throw new AppError('NOT_FOUND');
++    const current = run.effectiveClassification as AiClassification;
++    const next = strongestClassification(current, input.atLeast);
++    if (next !== current) {
++      await tx
++        .update(agentRuns)
++        .set({ effectiveClassification: next, updatedAt: new Date() })
++        .where(eq(agentRuns.id, run.id));
++    }
++    return next;
++  });
++}
++
++// --- A model turn's row.
++
++const STATE_FOR_OUTCOME: Record<string, StepState> = {
++  tool_proposed: 'completed',
++  final_output: 'completed',
++  stopped: 'cancelled',
++};
++
++/**
++ * Ends a turn and counts it in one transaction, so a retry can neither lose the count nor add it twice. An
++ * old attempt that outlived its retry changes nothing: the row is no longer at its attempt.
++ */
++export async function completeTurn(
++  database: AppDatabase,
++  context: AgentContext,
++  input: {
++    agentRunId: string;
++    stepId: string;
++    attempt: number;
++    outcome: string;
++    /** Why, as a stop code when it has one and a reason code otherwise. */
++    code: string | null;
++    delta: Partial<RunCounters>;
++  },
++): Promise<RunCounters | null> {
++  return withTenantTx(database, context, async (tx) => {
++    const [ended] = await tx
++      .update(executionSteps)
++      .set({
++        state: STATE_FOR_OUTCOME[input.outcome] ?? 'failed',
++        outcome: input.outcome,
++        decisionCode: input.code,
++        endedAt: new Date(),
++      })
++      .where(
++        and(
++          eq(executionSteps.id, input.stepId),
++          eq(executionSteps.state, 'in_flight'),
++          eq(executionSteps.attempt, input.attempt),
++        ),
++      )
++      .returning({ id: executionSteps.id });
++    if (!ended) return null;
++    return addToCountersInTx(tx, { agentRunId: input.agentRunId, delta: input.delta });
++  });
++}
++
++/** A finished turn's stored answer, for a retry that found it finished. */
++export async function storedTurn(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string; stepId: string },
++): Promise<{ code: string | null; counters: RunCounters }> {
++  return withTenantTx(database, context, async (tx) => {
++    const [step] = await tx
++      .select({ code: executionSteps.decisionCode })
++      .from(executionSteps)
++      .where(eq(executionSteps.id, input.stepId));
++    const [run] = await tx.select().from(agentRuns).where(eq(agentRuns.id, input.agentRunId));
++    if (!run) throw new AppError('NOT_FOUND');
++    return { code: step?.code ?? null, counters: countersOf(run) };
++  });
++}
++
++export type LostAttempt = {
++  stepId: string;
++  stepNumber: number;
++  attempt: number;
++  reservationId: string;
++  amountMicros: number;
++};
++
++/**
++ * Holds on calls that may have reached a provider and never reported back, oldest first. One reservation
++ * is one row per budget, and closing any of them closes them all, so each attempt appears once.
++ */
++export async function listLostAttempts(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string },
++): Promise<readonly LostAttempt[]> {
++  const rows = await withTenantTx(database, context, (tx) =>
++    tx
++      .select({
++        stepId: budgetReservations.stepId,
++        stepNumber: executionSteps.stepNumber,
++        attempt: budgetReservations.attempt,
++        reservationId: budgetReservations.id,
++        amountMicros: budgetReservations.amountMicros,
++        stepKind: executionSteps.kind,
++        stepState: executionSteps.state,
++        stepAttempt: executionSteps.attempt,
++      })
++      .from(budgetReservations)
++      .innerJoin(executionSteps, eq(executionSteps.id, budgetReservations.stepId))
++      .where(and(eq(budgetReservations.runId, input.agentRunId), eq(budgetReservations.status, 'held')))
++      .orderBy(executionSteps.stepNumber, budgetReservations.attempt, budgetReservations.budgetId),
++  );
++  const seen = new Set<string>();
++  return rows.flatMap(({ stepKind, stepState, stepAttempt, ...lost }) => {
++    const group = `${lost.stepId}:${lost.attempt}`;
++    if (seen.has(group)) return [];
++    if (!mayHaveReachedProvider({ stepKind, stepState, stepAttempt, attempt: lost.attempt })) {
++      return [];
++    }
++    seen.add(group);
++    return [lost];
++  });
+ }
+ 
+ /** Terminal status, reservations released, payloads purged. Safe to repeat. */
+-export function finishRun(
+-  _database: AppDatabase,
+-  _context: AgentContext,
+-  _input: { agentRunId: string; status: AgentRunStatus; stopCode: StopCode | null },
++export async function finishRun(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string; status: AgentRunStatus; stopCode: StopCode | null },
++): Promise<void> {
++  await withTenantTx(database, context, async (tx) => {
++    const run = await lockRun(tx, input.agentRunId);
++    if (!run) throw new AppError('NOT_FOUND');
++    if (isTerminalAgentRun(run.status as AgentRunStatus)) {
++      await clearRunLeftovers(tx, run.id, { keepLost: false });
++      return;
++    }
++    const ended = await moveRun(tx, run, input.status, input.stopCode);
++    await clearRunLeftovers(tx, run.id, { keepLost: false });
++    await releaseWork(tx, context, run, input.status);
++    await appendAudit(tx, {
++      organizationId: context.organizationId,
++      ...actorOf(context),
++      action: 'ai.run_finished',
++      targetRef: `agent_run:${run.id}`,
++      decision: 'allow',
++      ...(input.stopCode ? { safeReason: input.stopCode } : {}),
++    });
++    await emit(tx, context, {
++      eventType: AGENT_RUN_FINISHED,
++      aggregateType: 'agent_run',
++      aggregateId: run.id,
++      aggregateVersion: ended.version,
++      classification: ended.effectiveClassification,
++      payload: { agent_run_id: run.id, status: input.status, stop_code: input.stopCode },
++    });
++  });
++}
++
++/**
++ * Ends this run's hold on its work. A finished answer goes for a person to check, and stops there:
++ * completing it takes the accountable owner, and `work.ts` checks that it is a person. An initiator who can
++ * no longer change the work cannot move it, and the upkeep sweep finds it once the workflow has closed.
++ */
++async function releaseWork(
++  tx: Tx,
++  context: AgentContext,
++  run: RunRow,
++  status: AgentRunStatus,
+ ): Promise<void> {
+-  throw new Error('NOT_IMPLEMENTED');
++  if (!run.temporalRunId) return;
++  let work: Awaited<ReturnType<typeof loadChangeable>>;
++  try {
++    work = await loadChangeable(tx, context, run.workUnitId);
++  } catch (error) {
++    if (isAccessRefusal(error)) return;
++    throw error;
++  }
++  if (work.runId !== run.temporalRunId) return;
++  if (status === 'completed' || status === 'outcome_unverified') {
++    if (work.status !== 'running') return;
++    const checking = await applyTransition(tx, context, work, 'verifying');
++    await closeOutdatedReviews(tx, context, checking);
++    return;
++  }
++  await failRun(tx, context, work);
+ }
+ 
+-/** The base worker's upkeep found the workflow gone. The one update `ensemus_app` may make to a run. */
+-export function closeStrandedRun(
+-  _database: AppDatabase,
+-  _context: TenantContext,
+-  _input: { workUnitId: string },
++/**
++ * The initiator has gone, so no agent context can be made for this run, and every service needs one. This
++ * does only what needs none: the run's own row and leftovers. A hold that may have reached a provider stays
++ * held, so the budget over-counts. The Work Unit is left to the upkeep sweep, once the workflow has closed.
++ */
++export async function closeRunWithoutContext(
++  database: AppDatabase,
++  input: {
++    organizationId: string;
++    agentRunId: string;
++    status: AgentRunStatus;
++    stopCode: StopCode | null;
++  },
++): Promise<void> {
++  await withRunLookupTx(database, input.organizationId, async (tx) => {
++    const run = await lockRun(tx, input.agentRunId);
++    if (!run) return;
++    if (!isTerminalAgentRun(run.status as AgentRunStatus)) {
++      const ended = await moveRun(tx, run, input.status, input.stopCode);
++      await auditRun(tx, input.organizationId, ended, 'ai.run_finished', 'deny', input.stopCode);
++    }
++    await clearRunLeftovers(tx, run.id, { keepLost: true });
++  });
++}
++
++/**
++ * The base worker's upkeep found the workflow gone. The one update `ensemus_app` may make to a run, and the
++ * trigger allows nothing else. A queued run has no workflow to have lost, so it is left alone.
++ */
++export async function closeStrandedRun(
++  database: AppDatabase,
++  context: TenantContext,
++  input: { workUnitId: string },
+ ): Promise<void> {
+-  throw new Error('NOT_IMPLEMENTED');
++  await withTenantTx(database, context, (tx) =>
++    tx
++      .update(agentRuns)
++      .set({
++        status: 'failed',
++        stopCode: 'STRANDED',
++        endedAt: new Date(),
++        updatedAt: new Date(),
++        version: sql`${agentRuns.version} + 1`,
++      })
++      .where(
++        and(
++          eq(agentRuns.workUnitId, input.workUnitId),
++          inArray(agentRuns.status, LIVE_STATUSES),
++          isNotNull(agentRuns.temporalRunId),
++        ),
++      ),
++  );
+ }
+ 
+ /** Writes a prompt or an answer to `ai.step_payloads`, with its class and hash. Nothing else does. */
+-export function storeStepPayload(
+-  _database: AppDatabase,
+-  _context: AgentContext,
+-  _input: {
++export async function storeStepPayload(
++  database: AppDatabase,
++  context: AgentContext,
++  input: {
+     stepId: string;
+     kind: 'prompt' | 'completion' | 'tool_args' | 'tool_output';
+     classification: AiClassification;
+     content: string;
+   },
+ ): Promise<void> {
+-  throw new Error('NOT_IMPLEMENTED');
++  const contentSha256 = createHash('sha256').update(input.content).digest('hex');
++  await withTenantTx(database, context, async (tx) => {
++    // A step has one of each. A retried attempt's words replace an earlier attempt's, so the next turn
++    // never reads the same step twice.
++    await tx
++      .delete(stepPayloads)
++      .where(and(eq(stepPayloads.stepId, input.stepId), eq(stepPayloads.kind, input.kind)));
++    await tx.insert(stepPayloads).values({
++      organizationId: context.organizationId,
++      stepId: input.stepId,
++      kind: input.kind,
++      classification: input.classification,
++      content: input.content,
++      contentSha256,
++    });
++  });
+ }
+ 
+-export function createTurnStore(_database: AppDatabase): TurnStore {
+-  throw new Error('NOT_IMPLEMENTED');
++/** Where the last step left this run, for a run continued as new. */
++export async function readResumePoint(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string },
++): Promise<ResumePoint> {
++  const [last] = await withTenantTx(database, context, (tx) =>
++    tx
++      .select({ kind: executionSteps.kind, outcome: executionSteps.outcome })
++      .from(executionSteps)
++      .where(eq(executionSteps.runId, input.agentRunId))
++      .orderBy(desc(executionSteps.stepNumber))
++      .limit(1),
++  );
++  return resumePointFrom(last);
++}
++
++/** Where a waiting tool step has got to. Reads PostgreSQL only, so it is safe to poll for days. */
++export async function readToolWait(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string; stepNumber: number },
++): Promise<ToolWaitAnswer> {
++  const [row] = await withTenantTx(database, context, (tx) =>
++    tx
++      .select({ action: externalActions.status, approval: approvals.status })
++      .from(toolProposals)
++      .innerJoin(executionSteps, eq(executionSteps.id, toolProposals.stepId))
++      .leftJoin(externalActions, eq(externalActions.id, toolProposals.externalActionId))
++      .leftJoin(approvals, eq(approvals.id, toolProposals.approvalId))
++      .where(
++        and(
++          eq(toolProposals.runId, input.agentRunId),
++          lte(executionSteps.stepNumber, input.stepNumber),
++        ),
++      )
++      .orderBy(desc(executionSteps.stepNumber))
++      .limit(1),
++  );
++  return toolWaitFrom({ actionStatus: row?.action ?? null, approvalStatus: row?.approval ?? null });
++}
++
++const specChecks = z.looseObject({
++  output: z.looseObject({ verification: z.array(z.string()) }),
++});
++
++/** Checks a final output against what its manifest asks for, once, and keeps the answer in a step row. */
++export async function verifyOutput(
++  database: AppDatabase,
++  context: AgentContext,
++  input: { agentRunId: string },
++): Promise<'completed' | 'outcome_unverified'> {
++  return withTenantTx(database, context, async (tx) => {
++    const run = await lockRun(tx, input.agentRunId);
++    if (!run) throw new AppError('NOT_FOUND');
++    const [earlier] = await tx
++      .select({ outcome: executionSteps.outcome })
++      .from(executionSteps)
++      .where(and(eq(executionSteps.runId, run.id), eq(executionSteps.kind, 'verification')))
++      .limit(1);
++    if (earlier) return earlier.outcome === 'completed' ? 'completed' : 'outcome_unverified';
++
++    const [version] = await tx
++      .select({ spec: agentVersions.spec })
++      .from(agentVersions)
++      .where(eq(agentVersions.id, run.agentVersionId));
++    const parsed = specChecks.safeParse(version?.spec);
++
++    const [answer] = await tx
++      .select({ content: stepPayloads.content, sha256: stepPayloads.contentSha256 })
++      .from(executionSteps)
++      .innerJoin(stepPayloads, eq(stepPayloads.stepId, executionSteps.id))
++      .where(
++        and(
++          eq(executionSteps.runId, run.id),
++          eq(executionSteps.kind, 'model_turn'),
++          eq(executionSteps.outcome, 'final_output'),
++          eq(stepPayloads.kind, 'completion'),
++        ),
++      )
++      .orderBy(desc(executionSteps.stepNumber))
++      .limit(1);
++    const intact =
++      answer && createHash('sha256').update(answer.content).digest('hex') === answer.sha256;
++
++    const [evidence] = await tx
++      .select({ count: sql<number>`count(*)::int` })
++      .from(artifactEvidence)
++      .where(eq(artifactEvidence.runId, run.id));
++    const [refusedEgress] = await tx
++      .select({ count: sql<number>`count(*)::int` })
++      .from(egressDecisions)
++      .where(and(eq(egressDecisions.runId, run.id), eq(egressDecisions.decision, 'deny')));
++    const [refusedTools] = await tx
++      .select({ count: sql<number>`count(*)::int` })
++      .from(toolProposals)
++      .where(and(eq(toolProposals.runId, run.id), eq(toolProposals.status, 'denied')));
++
++    const verdict = verdictFrom({
++      checks: parsed.success ? parsed.data.output.verification : null,
++      answer: intact ? answer.content : null,
++      evidenceRows: evidence?.count ?? 0,
++      denials: (refusedEgress?.count ?? 0) + (refusedTools?.count ?? 0),
++    });
++    await tx.insert(executionSteps).values({
++      organizationId: context.organizationId,
++      runId: run.id,
++      stepNumber: await nextStepOf(tx, run.id),
++      kind: 'verification',
++      state: 'completed',
++      outcome: verdict,
++      labelCode: 'CHECKING_RESULT',
++      endedAt: new Date(),
++    });
++    return verdict;
++  });
++}
++
++/**
++ * FD-12. A retry must never forget a call a provider may have billed, so `beginTurn` hands the caller any
++ * hold an earlier attempt left. No transaction stays open across the model call: this one writes the row,
++ * and returns before anything is sent.
++ */
++export function createTurnStore(database: AppDatabase): TurnStore {
++  return {
++    beginTurn(context, step): Promise<TurnStart> {
++      return withTenantTx(database, context, async (tx) => {
++        const [fresh] = await tx
++          .insert(executionSteps)
++          .values({
++            organizationId: context.organizationId,
++            runId: step.runId,
++            stepNumber: step.stepNumber,
++            kind: 'model_turn',
++            state: 'in_flight',
++            labelCode: 'THINKING',
++            attempt: 1,
++          })
++          .onConflictDoNothing()
++          .returning({ id: executionSteps.id });
++        if (fresh) return { kind: 'begin', stepId: fresh.id, attempt: 1, lostAttempt: null };
++
++        const [row] = await tx
++          .select()
++          .from(executionSteps)
++          .where(
++            and(eq(executionSteps.runId, step.runId), eq(executionSteps.stepNumber, step.stepNumber)),
++          )
++          .for('update');
++        if (!row) throw new AppError('NOT_FOUND');
++        if (row.kind !== 'model_turn') throw new AppError('INVALID_STATE');
++        if (row.state !== 'in_flight') {
++          return { kind: 'already_done', stepId: row.id, outcome: row.outcome ?? 'invalid_output' };
++        }
++
++        const [held] = await tx
++          .select({
++            id: budgetReservations.id,
++            attempt: budgetReservations.attempt,
++            amountMicros: budgetReservations.amountMicros,
++          })
++          .from(budgetReservations)
++          .where(and(eq(budgetReservations.stepId, row.id), eq(budgetReservations.status, 'held')))
++          .orderBy(budgetReservations.attempt, budgetReservations.budgetId)
++          .limit(1);
++
++        const attempt = row.attempt + 1;
++        await tx
++          .update(executionSteps)
++          .set({ attempt })
++          .where(eq(executionSteps.id, row.id));
++        return {
++          kind: 'begin',
++          stepId: row.id,
++          attempt,
++          lostAttempt: held
++            ? { attempt: held.attempt, reservationId: held.id, amountMicros: held.amountMicros }
++            : null,
++        };
++      });
++    },
++
++    bindProfile(context, binding) {
++      return withTenantTx(database, context, async (tx) => {
++        const run = await lockRun(tx, binding.runId);
++        if (!run) throw new AppError('NOT_FOUND');
++        if (run.boundProfileId) {
++          // The same profile at the same version is a retry. Anything else is a run trying to move.
++          if (
++            run.boundProfileId !== binding.profileId ||
++            run.boundProfileVersion !== binding.profileVersion
++          ) {
++            throw new AppError('POLICY_DENIED');
++          }
++          return;
++        }
++        await tx
++          .update(agentRuns)
++          .set({
++            boundProfileId: binding.profileId,
++            boundProfileVersion: binding.profileVersion,
++            updatedAt: new Date(),
++          })
++          .where(eq(agentRuns.id, run.id));
++      });
++    },
++  };
+ }
+diff --git a/packages/workflows/src/agent-activities.ts b/packages/workflows/src/agent-activities.ts
+index 69e363cc..45f83bb6 100644
+--- a/packages/workflows/src/agent-activities.ts
++++ b/packages/workflows/src/agent-activities.ts
+@@ -1,7 +1,47 @@
+ // Owned by the spine slice (AGENT-02, AI-13). See docs/06-delivery/m4-slices.md and ADR-028. These run on
+ // AGENT_TASK_QUEUE, in agent-worker only: lint keeps this module from the web tier and from the base
+-// worker. Nothing here holds a transaction open across a model call. Every stub fails closed.
+-import type { AppDatabase } from '@ensemus/database';
++// worker. Nothing here holds a transaction open across a model call.
++import { createChildRun, settleChildRun } from '@ensemus/application/ai-delegation';
++import { createHaltCheck } from '@ensemus/application/ai-halt';
++import type { HaltCheck, UsageLedger } from '@ensemus/application/ai-ports';
++import {
++  addToCountersInTx,
++  claimQueuedRun,
++  closeRunWithoutContext,
++  closeUnclaimedRun,
++  completeTurn,
++  contextForRun,
++  countToolSteps,
++  createTurnStore,
++  finishRun,
++  listLostAttempts,
++  raiseClassification,
++  readResumePoint,
++  readRunDirective,
++  readRunFacts,
++  readToolWait,
++  reclaimRun,
++  setRunStatus,
++  stopReason,
++  storedTurn,
++  storeStepPayload,
++  verifyOutput,
++  type ClaimedRun,
++  type LostAttempt,
++  type ResumePoint,
++  type RunFacts,
++} from '@ensemus/application/ai-runs';
++import { storeProposal } from '@ensemus/application/ai-tool-steps';
++import { createUsageLedger } from '@ensemus/application/ai-usage';
++import { TenantAccessDenied, withTenantTx, type AgentContext, type AppDatabase } from '@ensemus/database';
++import {
++  modelLedgerKey,
++  STOP_CODES,
++  strongestClassification,
++  type StopCode,
++} from '@ensemus/domain/ai';
++import { createLogger, errorCode } from '@ensemus/telemetry';
++import { ApplicationFailure } from '@temporalio/common';
+ import type {
+   ClaimInput,
+   ClaimResult,
+@@ -15,20 +55,65 @@ import type {
+   ToolWaitState,
+ } from './agent-schemas';
+ 
++const log = createLogger('agent-worker');
++
++/** How often a model call tells Temporal it is alive. A cancel arrives on the answer to one of these. */
++const HEARTBEAT_EVERY_MS = 5_000;
++
++/** What an Activity needs from Temporal's own context while a call is out. */
++export type ActivityPulse = { heartbeat(): void; signal: AbortSignal };
++
++type TemporalActivityContext = { heartbeat(details?: unknown): void; cancellationSignal: AbortSignal };
++
++/**
++ * `@temporalio/activity` is not a dependency of this package, and the lockfile is frozen for M4's builders.
++ * The SDK publishes its context storage under this registered symbol so that several copies of itself can
++ * share it, and worker and version here are pinned exactly. The wiring slice may swap this for
++ * `Context.current()` through `pulse` once the dependency is added. Outside an Activity this refuses, so
++ * nothing can make a call that a person could not cancel.
++ */
++const CONTEXT_STORAGE = Symbol.for('__temporal_activity_context_storage__');
++
++function temporalPulse(): ActivityPulse {
++  const storage = (
++    globalThis as unknown as Record<symbol, { getStore(): TemporalActivityContext | undefined }>
++  )[CONTEXT_STORAGE];
++  const current = storage?.getStore();
++  if (!current) throw new Error('NO_ACTIVITY_CONTEXT');
++  return { heartbeat: () => current.heartbeat(), signal: current.cancellationSignal };
++}
++
+ /**
+  * What agent-worker hands these Activities. The wiring slice builds the real objects in agent-main.ts.
+- * Each field is typed where its slice owns it, so tests can give a double for any one of them.
++ * Each field is typed where its slice owns it, so tests can give a double for any one of them. The optional
++ * ones default to the real thing, made on first use, so a part that is not built yet refuses at that moment
++ * and no earlier: a stub never starts a run, and a double is only ever passed in.
+  */
+ export type AgentActivityDeps = {
+   database: AppDatabase;
+   gateway: import('@ensemus/intelligence').InferenceGateway;
+   tools: import('@ensemus/agent-runtime/tools').ToolGateway;
+   context: import('@ensemus/agent-runtime/context').ContextCompiler;
++  usage?: UsageLedger;
++  halt?: HaltCheck;
++  /** Aborts an in-flight call when a kill switch covers it. See workers/workflow/src/kill-switch.ts. */
++  haltWatcher?: {
++    signalFor(run: {
++      organizationId: string;
++      agentVersionId: string;
++      providerKind: string;
++    }): AbortSignal;
++  };
++  pulse?: () => ActivityPulse;
+ };
+ 
+ export interface AgentActivities {
+   /** Finds the queued run in PostgreSQL, moves it to preparing and claims the Work Unit. */
+   claimAgentRun(input: ClaimInput): Promise<ClaimResult>;
++  /** The first Activity after continue-as-new: moves the hold to this workflow run's ID. */
++  reclaimAgentRun(input: RunRef): Promise<ClaimResult>;
++  /** What the last step was, for a run continued as new. Continue-as-new carries only IDs. */
++  readResumePoint(input: RunRef): Promise<ResumePoint>;
+   /** Reads run_controls and kill switches. The answer for this step comes from here, never a signal. */
+   readRunDirective(input: RunRef): Promise<RunDirective>;
+   /** One model turn: compile, route, reserve, send, validate, record. */
+@@ -45,43 +130,427 @@ export interface AgentActivities {
+   ): Promise<void>;
+   /** Filled in by the delegation slice, in @ensemus/application/ai-delegation. */
+   createChildRun(input: CreateChildRunInput): Promise<ToolCallResult>;
++  /** Hands back what a finished child did not use. Safe to repeat. */
++  settleChildRun(input: StepInput & { childRunId: string }): Promise<void>;
+   /** Checks a final output against its criteria. `outcome_unverified` is an honest answer. */
+   verifyRunOutput(input: RunRef): Promise<'completed' | 'outcome_unverified'>;
+   /** The run's terminal status, settling reservations and purging payloads. Safe to repeat. */
+   finishAgentRun(input: FinishRunInput): Promise<void>;
++  /** Ends a run nothing ever claimed. It touches a run still queued, and nothing else. */
++  closeQueuedRun(
++    input: ClaimInput & { stopCode: 'WORKER_UNAVAILABLE' | 'WORK_STOPPED' },
++  ): Promise<void>;
++}
++
++const STOP_CODE_SET: ReadonlySet<string> = new Set(STOP_CODES);
++const asStopCode = (code: string | null | undefined): StopCode | null =>
++  code && STOP_CODE_SET.has(code) ? (code as StopCode) : null;
++
++const refusal = (type: string) =>
++  ApplicationFailure.create({ type, message: 'Agent run refused', nonRetryable: true });
++
++/**
++ * Only a code crosses Temporal. A raw error can quote a prompt: an SDK's does, and the message would sit in
++ * Temporal's history, so nothing thrown below leaves here with its own words. A decision, which can never
++ * succeed by trying again, ends the attempts. Anything else may be an outage, and it retries.
++ */
++function acrossTemporal(error: unknown): unknown {
++  if (error instanceof ApplicationFailure) return error;
++  if (error instanceof TenantAccessDenied) return refusal('INITIATOR_INACTIVE');
++  const code = errorCode(error);
++  if (error instanceof Error && error.name === 'AppError') return refusal(code);
++  // A stub that is not built yet. It will not get better by being asked again.
++  if (error instanceof Error && error.message === 'NOT_IMPLEMENTED') return refusal('NOT_IMPLEMENTED');
++  log.warn('agent.activity_failed', { errorCode: code });
++  return ApplicationFailure.create({ type: code, message: 'Agent activity failed' });
+ }
+ 
+-const notBuilt = () => new Error('NOT_IMPLEMENTED');
++/** Every Activity ends here, so the rule above has no way round it. */
++async function guarded<T>(work: () => Promise<T>): Promise<T> {
++  try {
++    return await work();
++  } catch (error) {
++    throw acrossTemporal(error);
++  }
++}
++
++export function createAgentActivities(deps: AgentActivityDeps): AgentActivities {
++  const { database } = deps;
++  const turns = createTurnStore(database);
++  const pulse = deps.pulse ?? temporalPulse;
++
++  let usage = deps.usage;
++  const ledger = () => (usage ??= createUsageLedger(database));
++  let halt = deps.halt;
++  const haltCheck = () => (halt ??= createHaltCheck());
++
++  /** A fresh context from PostgreSQL, for every Activity. An initiator who has gone ends the run here. */
++  const contextOf = (input: RunRef) =>
++    contextForRun(database, { organizationId: input.organizationId, agentRunId: input.agentRunId });
++
++  /** The run as it stands, refusing an old workflow run that is still acting on a run that moved on. */
++  const factsOf = async (context: AgentContext, input: RunRef): Promise<RunFacts> => {
++    const facts = await readRunFacts(database, context, { agentRunId: input.agentRunId });
++    if (!facts || facts.workUnitId !== input.workUnitId) throw refusal('NOT_FOUND');
++    if (facts.temporalRunId !== input.temporalRunId) throw refusal('RUN_SUPERSEDED');
++    return facts;
++  };
++
++  /**
++   * FD-12. The provider may have billed this and nobody knows how much, so it is charged at what was
++   * reserved. The key is the attempt's, so whichever of a retry and a late answer gets there first is the
++   * only one to count, and the cost counter moves in the same transaction.
++   */
++  const chargeLostAttempt = (context: AgentContext, facts: RunFacts, lost: LostAttempt) =>
++    withTenantTx(database, context, async (tx) => {
++      const written = await ledger().record(tx, context, {
++        idempotencyKey: modelLedgerKey(context.agentRunId, lost.stepNumber, lost.attempt),
++        meter: 'model_input_tokens',
++        quantity: 0,
++        unit: 'token',
++        costMicros: lost.amountMicros,
++        rateCardId: null,
++        rateCardVersion: null,
++        reservationId: lost.reservationId,
++        workUnitId: facts.workUnitId,
++        runId: context.agentRunId,
++        stepId: lost.stepId,
++        profileId: facts.bound?.profileId ?? null,
++        profileVersion: facts.bound?.profileVersion ?? null,
++        providerKind: facts.bound?.providerKind ?? null,
++        requestHash: null,
++        status: 'estimated',
++      });
++      if (!written) return false;
++      await ledger().settle(tx, context, {
++        reservationId: lost.reservationId,
++        actualMicros: lost.amountMicros,
++      });
++      await addToCountersInTx(tx, {
++        agentRunId: context.agentRunId,
++        delta: { costMicros: lost.amountMicros },
++      });
++      return true;
++    });
++
++  const claimed = (run: ClaimedRun | null): ClaimResult =>
++    run
++      ? {
++          kind: 'claimed',
++          agentRunId: run.agentRunId,
++          limits: run.limits,
++          counters: run.counters,
++          nextStepNumber: run.nextStepNumber,
++        }
++      : { kind: 'nothing_queued' };
+ 
+-/** Fails closed until the spine slice fills it in, so nothing can run half-built. */
+-export function createAgentActivities(_deps: AgentActivityDeps): AgentActivities {
+   return {
+-    async claimAgentRun() {
+-      throw notBuilt();
+-    },
+-    async readRunDirective() {
+-      return 'stop';
+-    },
+-    async runModelTurn() {
+-      throw notBuilt();
+-    },
+-    async runToolCall() {
+-      throw notBuilt();
+-    },
+-    async readToolWait() {
+-      throw notBuilt();
+-    },
+-    async setRunStatus() {
+-      throw notBuilt();
+-    },
+-    async createChildRun() {
+-      throw notBuilt();
+-    },
+-    async verifyRunOutput() {
+-      return 'outcome_unverified';
+-    },
+-    async finishAgentRun() {
+-      throw notBuilt();
+-    },
++    claimAgentRun: (input) => guarded(async () => claimed(await claimQueuedRun(database, input))),
++
++    reclaimAgentRun: (input) =>
++      guarded(async () => {
++        const context = await contextOf(input);
++        return claimed(await reclaimRun(database, context, input));
++      }),
++
++    readResumePoint: (input) =>
++      guarded(async () =>
++        readResumePoint(database, await contextOf(input), { agentRunId: input.agentRunId }),
++      ),
++
++    readRunDirective: (input) =>
++      guarded(async () =>
++        readRunDirective(database, await contextOf(input), {
++          agentRunId: input.agentRunId,
++          temporalRunId: input.temporalRunId,
++          halt: haltCheck,
++        }),
++      ),
++
++    runModelTurn: (input) =>
++      guarded(async () => {
++        const startedAt = Date.now();
++        const context = await contextOf(input);
++        let facts = await factsOf(context, input);
++        const { agentRunId } = input;
++
++        const start = await turns.beginTurn(context, {
++          runId: agentRunId,
++          stepNumber: input.stepNumber,
++        });
++        // The turn finished, and only its answer was lost. Nothing is sent again.
++        if (start.kind === 'already_done') {
++          const stored = await storedTurn(database, context, {
++            agentRunId,
++            stepId: start.stepId,
++          });
++          return {
++            outcome: start.outcome as ModelTurnResult['outcome'],
++            stopCode: asStopCode(stored.code),
++            counters: stored.counters,
++          };
++        }
++
++        if (start.lostAttempt) {
++          await chargeLostAttempt(context, facts, {
++            stepId: start.stepId,
++            stepNumber: input.stepNumber,
++            ...start.lostAttempt,
++            reservationId: start.lostAttempt.reservationId,
++          });
++          facts = await factsOf(context, input);
++          // That may have been the last of what this run was allowed. It does not call again to find out.
++          if (facts.counters.costMicros >= facts.limits.maxCostMicros) {
++            const counters = await completeTurn(database, context, {
++              agentRunId,
++              stepId: start.stepId,
++              attempt: start.attempt,
++              outcome: 'budget_exhausted',
++              code: 'COST_LIMIT',
++              delta: { activeMs: Date.now() - startedAt },
++            });
++            return {
++              outcome: 'budget_exhausted',
++              stopCode: 'COST_LIMIT',
++              counters: counters ?? facts.counters,
++            };
++          }
++        }
++
++        const compiled = await deps.context.compile(context, {
++          runId: agentRunId,
++          workUnitId: input.workUnitId,
++          agentVersionId: facts.agentVersionId,
++        });
++        // The run's class already holds what earlier tools raised it to, and it only rises (FD-13). The
++        // binding is the run's too, so a compiler cannot forget a pin.
++        const classification = await raiseClassification(database, context, {
++          agentRunId,
++          atLeast: strongestClassification(facts.classification, compiled.classification),
++        });
++
++        const { heartbeat, signal: temporalSignal } = pulse();
++        const watched = deps.haltWatcher?.signalFor({
++          organizationId: input.organizationId,
++          agentVersionId: facts.agentVersionId,
++          providerKind: facts.bound?.providerKind ?? '',
++        });
++        const signal = watched ? AbortSignal.any([temporalSignal, watched]) : temporalSignal;
++        const remainingMs = facts.limits.timeoutSeconds * 1000 - facts.counters.activeMs;
++
++        heartbeat();
++        const beat = setInterval(heartbeat, HEARTBEAT_EVERY_MS);
++        let outcome: Awaited<ReturnType<typeof deps.gateway.turn>>;
++        try {
++          outcome = await deps.gateway.turn(
++            context,
++            {
++              runId: agentRunId,
++              stepId: start.stepId,
++              stepNumber: input.stepNumber,
++              attempt: start.attempt,
++              workUnitId: input.workUnitId,
++              agentVersionId: facts.agentVersionId,
++            },
++            {
++              ...compiled,
++              // Time left, so one slow call cannot carry a run past its limit (FD-22).
++              timeoutMs: Math.max(1, Math.min(compiled.timeoutMs, remainingMs)),
++              task: {
++                ...compiled.task,
++                runId: agentRunId,
++                classification,
++                pinned: facts.bound
++                  ? {
++                      profileId: facts.bound.profileId,
++                      profileVersion: facts.bound.profileVersion,
++                    }
++                  : null,
++              },
++            },
++            signal,
++          );
++        } finally {
++          clearInterval(beat);
++        }
++
++        // Temporal aborts a call for a worker going away as well as for a person. A person's stop reaches
++        // the row. Anything else leaves the step in flight for the next attempt, which charges an estimate
++        // if a hold is left, and the run carries on: a rolled worker is not a stop.
++        const reason = (temporalSignal.reason as { message?: unknown } | undefined)?.message;
++        if (temporalSignal.aborted && reason !== 'CANCELLED') {
++          throw ApplicationFailure.create({
++            type: 'WORKER_INTERRUPTED',
++            message: 'Agent activity interrupted',
++          });
++        }
++
++        // The answer is stored before the step says finished, so a finished step always has one.
++        let final = outcome.outcome;
++        if (final === 'final_output' && outcome.text) {
++          await storeStepPayload(database, context, {
++            stepId: start.stepId,
++            kind: 'completion',
++            classification,
++            content: outcome.text,
++          });
++        } else if (final === 'tool_proposed' && outcome.toolCall) {
++          await storeProposal(database, context, {
++            runId: agentRunId,
++            stepNumber: input.stepNumber,
++            toolId: outcome.toolCall.toolId,
++            args: outcome.toolCall.args,
++          });
++        } else if (final === 'final_output' || final === 'tool_proposed') {
++          final = 'invalid_output';
++        }
++
++        const haltedNow = watched?.aborted === true && final === 'stopped';
++        const stopCode: StopCode | null = haltedNow ? 'HALTED' : outcome.stopCode;
++        const counters = await completeTurn(database, context, {
++          agentRunId,
++          stepId: start.stepId,
++          attempt: start.attempt,
++          outcome: final,
++          code: stopCode ?? outcome.decisionCode,
++          delta: {
++            modelTurns: 1,
++            inputTokens: outcome.usage.inputTokens,
++            outputTokens: outcome.usage.outputTokens,
++            costMicros: outcome.usage.costMicros,
++            activeMs: Date.now() - startedAt,
++          },
++        });
++        // Null means a later attempt has taken this step over. Its answer is the step's answer.
++        return {
++          outcome: final,
++          stopCode,
++          counters: counters ?? (await factsOf(context, input)).counters,
++        };
++      }),
++
++    runToolCall: (input) =>
++      guarded(async () => {
++        const startedAt = Date.now();
++        const context = await contextOf(input);
++        const facts = await factsOf(context, input);
++        const handled = await deps.tools.handle(context, {
++          runId: input.agentRunId,
++          stepNumber: input.stepNumber,
++          workUnitId: input.workUnitId,
++          agentVersionId: facts.agentVersionId,
++        });
++        const counters = await countToolSteps(database, context, {
++          agentRunId: input.agentRunId,
++          activeMs: Date.now() - startedAt,
++        });
++        return {
++          outcome: handled.outcome,
++          stopCode: asStopCode(handled.decisionCode),
++          counters,
++          // The asking run for now. `createChildRun` answers with the child's own Work Unit.
++          delegation: handled.delegationRequested
++            ? { organizationId: input.organizationId, workUnitId: input.workUnitId }
++            : null,
++        };
++      }),
++
++    readToolWait: (input) =>
++      guarded(async () =>
++        readToolWait(database, await contextOf(input), {
++          agentRunId: input.agentRunId,
++          stepNumber: input.stepNumber,
++        }),
++      ),
++
++    setRunStatus: (input) =>
++      guarded(async () => {
++        const context = await contextOf(input);
++        await setRunStatus(database, context, {
++          agentRunId: input.agentRunId,
++          status: input.status,
++        });
++      }),
++
++    createChildRun: (input) =>
++      guarded(async () => {
++        const context = await contextOf(input);
++        const created = await createChildRun(database, context, {
++          parentRunId: input.agentRunId,
++          stepNumber: input.stepNumber,
++        });
++        const { counters } = await factsOf(context, input);
++        if (created.kind === 'denied') {
++          return {
++            outcome: created.code === 'BUDGET_EXHAUSTED' ? 'budget_exhausted' : 'denied',
++            stopCode: created.code === 'BUDGET_EXHAUSTED' ? 'BUDGET_EXHAUSTED' : 'DELEGATION_DENIED',
++            counters,
++            delegation: null,
++          };
++        }
++        return {
++          outcome: 'done',
++          stopCode: null,
++          counters,
++          delegation: {
++            organizationId: input.organizationId,
++            workUnitId: created.childWorkUnitId,
++          },
++        };
++      }),
++
++    settleChildRun: (input) =>
++      guarded(async () => {
++        const context = await contextOf(input);
++        await settleChildRun(database, context, {
++          parentRunId: input.agentRunId,
++          childRunId: input.childRunId,
++        });
++      }),
++
++    verifyRunOutput: (input) =>
++      guarded(async () =>
++        verifyOutput(database, await contextOf(input), { agentRunId: input.agentRunId }),
++      ),
++
++    finishAgentRun: (input) =>
++      guarded(async () => {
++        const { agentRunId, organizationId, status } = input;
++        let context: AgentContext;
++        try {
++          context = await contextOf(input);
++        } catch (error) {
++          if (!(error instanceof TenantAccessDenied)) throw error;
++          await closeRunWithoutContext(database, {
++            organizationId,
++            agentRunId,
++            status: status === 'completed' ? 'cancelled' : status,
++            stopCode: 'INITIATOR_INACTIVE',
++          });
++          return;
++        }
++        const facts = await readRunFacts(database, context, { agentRunId });
++        // Not this workflow's to end, or already gone. Repeating this must be harmless.
++        if (!facts || facts.temporalRunId !== input.temporalRunId) return;
++
++        for (const lost of await listLostAttempts(database, context, { agentRunId })) {
++          await chargeLostAttempt(context, facts, lost);
++        }
++        const stopCode =
++          input.stopCode === 'STOPPED_BY_PERSON'
++            ? await stopReason(database, context, { agentRunId })
++            : asStopCode(input.stopCode);
++        await finishRun(database, context, { agentRunId, status, stopCode });
++      }),
++
++    closeQueuedRun: (input) =>
++      guarded(async () => {
++        await closeUnclaimedRun(database, {
++          organizationId: input.organizationId,
++          workUnitId: input.workUnitId,
++          status: input.stopCode === 'WORK_STOPPED' ? 'cancelled' : 'failed',
++          stopCode: input.stopCode,
++        });
++      }),
+   };
+ }
+diff --git a/packages/workflows/src/agent-run.ts b/packages/workflows/src/agent-run.ts
+index d563b0b9..16be04a0 100644
+--- a/packages/workflows/src/agent-run.ts
++++ b/packages/workflows/src/agent-run.ts
+@@ -1,16 +1,410 @@
+ // Owned by the spine slice (AGENT-02, AI-13). See docs/06-delivery/m4-slices.md and ADR-028 FD-1, FD-2, FD-7,
+-// FD-12, FD-16 and FD-22. Deterministic workflow code: only @temporalio/workflow, types and
+-// @ensemus/agent-runtime/reducer, which imports nothing, may be imported here.
+-import { ApplicationFailure } from '@temporalio/workflow';
+-import type { AgentRunCarry, AgentRunInput, AgentRunResult } from './agent-schemas';
++// FD-12, FD-16 and FD-22. Deterministic workflow code: only @temporalio/workflow, types, constants.ts and
++// @ensemus/agent-runtime/reducer, which imports nothing, may be imported here. Approval waits last days
++// across upgrades, so changing the order of steps below needs `patched`, and the corpus fails if it is
++// forgotten.
++import {
++  decideNext,
++  stopForDirective,
++  stopForFailure,
++  type LastStep,
++  type RunStop,
++} from '@ensemus/agent-runtime/reducer';
++import {
++  ActivityCancellationType,
++  ActivityFailure,
++  ApplicationFailure,
++  CancellationScope,
++  ChildWorkflowFailure,
++  condition,
++  ContinueAsNew,
++  continueAsNew,
++  defineSignal,
++  executeChild,
++  isCancellation,
++  ParentClosePolicy,
++  proxyActivities,
++  setHandler,
++  TimeoutFailure,
++  workflowInfo,
++} from '@temporalio/workflow';
++import type { AgentActivities } from './agent-activities';
++import type {
++  AgentRunCarry,
++  AgentRunInput,
++  AgentRunResult,
++  ClaimResult,
++  FinishRunInput,
++  RunDirective,
++  RunRef,
++} from './agent-schemas';
++import {
++  AGENT_RUN_CONTROL_SIGNAL,
++  AGENT_SCHEDULE_TO_START,
++  AGENT_TASK_QUEUE,
++  TOOL_WAIT_POLL,
++} from './constants';
++
++/** A wake-up to look at `ai.run_controls`. It carries nothing: PostgreSQL has the answer. */
++export const agentRunControlSignal = defineSignal(AGENT_RUN_CONTROL_SIGNAL);
++/** Sent for any approval on this Work Unit. It carries nothing either. Same name as in workflows.ts. */
++export const agentApprovalResolvedSignal = defineSignal('approvalResolved');
++
++// Everything goes to agent-worker's queue (FD-2), and if nothing picks it up within the limit the run says
++// so. A schedule-to-start timeout is never retried, so it surfaces here at once. A database outage must
++// not end a run, so these retry for a day, and a refusal says it is final by itself.
++const onAgentQueue = {
++  taskQueue: AGENT_TASK_QUEUE,
++  scheduleToStartTimeout: AGENT_SCHEDULE_TO_START,
++  // So a cancel never leaves the workflow going on while an Activity is still writing.
++  cancellationType: ActivityCancellationType.WAIT_CANCELLATION_COMPLETED,
++};
++const retryThroughOutage = { initialInterval: '1 second', maximumInterval: '1 minute' };
++
++const database = proxyActivities<AgentActivities>({
++  ...onAgentQueue,
++  startToCloseTimeout: '2 minutes',
++  scheduleToCloseTimeout: '24 hours',
++  retry: retryThroughOutage,
++});
++
++// A heartbeat is how a cancel reaches the call, and how a dead worker is noticed. A retry goes through the
++// durable step row (FD-12), so it never repeats a finished turn, and an estimate is charged for a lost
++// one. Attempts stay few because each lost one may have cost money.
++const modelCalls = proxyActivities<AgentActivities>({
++  ...onAgentQueue,
++  startToCloseTimeout: '15 minutes',
++  heartbeatTimeout: '30 seconds',
++  retry: { initialInterval: '2 seconds', maximumInterval: '1 minute', maximumAttempts: 4 },
++});
++
++// The gateway finds its own earlier work by run and step, so these may retry. M3 does any sending.
++const toolCalls = proxyActivities<AgentActivities>({
++  ...onAgentQueue,
++  startToCloseTimeout: '5 minutes',
++  scheduleToCloseTimeout: '1 hour',
++  retry: retryThroughOutage,
++});
++
++// Only the agent role can end a run (ADR-028). When no agent-worker is there at all, this waits for one
++// to come back, and if none does, the upkeep sweep closes a claimed run as STRANDED.
++const closing = proxyActivities<AgentActivities>({
++  ...onAgentQueue,
++  scheduleToStartTimeout: '24 hours',
++  scheduleToCloseTimeout: '48 hours',
++  startToCloseTimeout: '2 minutes',
++  retry: retryThroughOutage,
++});
++
++const isWorkerAbsent = (error: unknown) =>
++  error instanceof ActivityFailure &&
++  error.cause instanceof TimeoutFailure &&
++  error.cause.timeoutType === 'SCHEDULE_TO_START';
++
++/** What an Activity's failure says about itself. Only a type crosses: no message, no provider text. */
++function failureCode(error: unknown): string | null {
++  if (isWorkerAbsent(error)) return 'WORKER_UNAVAILABLE';
++  if (error instanceof ActivityFailure && error.cause instanceof ApplicationFailure) {
++    return error.cause.type ?? null;
++  }
++  return null;
++}
+ 
+ /**
+- * The bounded loop. Runs under the Work Unit's standard workflow ID. No event starts this until the
+- * spine slice lands, and the stub refuses, so a half-built loop cannot touch anything.
++ * Standard ID (FD-1), so approval.resolved and work.stop_requested reach a child unchanged, and the upkeep
++ * sweep probes the right thing. schemas.ts has the same line, and cannot be imported here: a test holds
++ * them equal.
++ */
++const childWorkflowId = (input: AgentRunInput) =>
++  `work-${input.organizationId}-${input.workUnitId}`;
++
++/**
++ * The bounded loop. Runs under the Work Unit's standard workflow ID, with Activities on the agent queue.
++ * Each pass reads what PostgreSQL says, asks the reducer what comes next, and does that one thing. Time in
++ * waits and pauses counts for nothing: `activeMs` only grows inside the Activities (FD-22).
+  */
+ export async function agentRunWorkflow(
+-  _input: AgentRunInput,
+-  _carry?: AgentRunCarry,
++  input: AgentRunInput,
++  carry?: AgentRunCarry,
+ ): Promise<AgentRunResult> {
+-  throw ApplicationFailure.nonRetryable('Not built yet', 'NOT_IMPLEMENTED');
++  const { organizationId, workUnitId } = input;
++  const temporalRunId = workflowInfo().runId;
++
++  let woken = false;
++  const wake = () => {
++    woken = true;
++  };
++  setHandler(agentRunControlSignal, wake);
++  setHandler(agentApprovalResolvedSignal, wake);
++
++  // --- Claim. A continued run takes its own hold over first, so the upkeep sweep never finds it closed.
++  let claim: ClaimResult;
++  try {
++    claim = carry
++      ? await database.reclaimAgentRun({
++          organizationId,
++          workUnitId,
++          agentRunId: carry.agentRunId,
++          temporalRunId,
++        })
++      : await database.claimAgentRun({ organizationId, workUnitId, temporalRunId });
++  } catch (error) {
++    const stopCode = isCancellation(error) ? ('WORK_STOPPED' as const) : ('WORKER_UNAVAILABLE' as const);
++    if (carry) {
++      // A claimed run has a row to end, so it goes through the ordinary path.
++      const stop = isCancellation(error)
++        ? stopForFailure('WORK_STOPPED')
++        : stopForFailure(failureCode(error));
++      const status = await finish(
++        { organizationId, workUnitId, agentRunId: carry.agentRunId, temporalRunId },
++        stop,
++      );
++      return { workUnitId, agentRunId: carry.agentRunId, status };
++    }
++    if (!isCancellation(error) && !isWorkerAbsent(error)) throw error;
++    try {
++      await CancellationScope.nonCancellable(() =>
++        closing.closeQueuedRun({ organizationId, workUnitId, temporalRunId, stopCode }),
++      );
++    } catch (closeError) {
++      if (!isWorkerAbsent(closeError)) throw closeError;
++    }
++    return { workUnitId, agentRunId: null, status: isCancellation(error) ? 'cancelled' : 'failed' };
++  }
++  if (claim.kind === 'nothing_queued') {
++    return { workUnitId, agentRunId: carry?.agentRunId ?? null, status: 'nothing_queued' };
++  }
++
++  const { agentRunId, limits } = claim;
++  const ref: RunRef = { organizationId, workUnitId, agentRunId, temporalRunId };
++  const result = (status: AgentRunResult['status']): AgentRunResult => ({
++    workUnitId,
++    agentRunId,
++    status,
++  });
++
++  let counters = claim.counters;
++  let nextStep = Math.max(claim.nextStepNumber, carry?.nextStepNumber ?? 0);
++  // The step a wait belongs to. After continue-as-new, that is the last one written.
++  let toolStep = nextStep - 1;
++  let last: LastStep = { kind: 'none' };
++  /** A code the last step gave, which says more than the reducer's general one for that outcome. */
++  let lastStopCode: string | null = null;
++  /** While waiting, an absent worker only means nobody can look yet. It holds nothing, so wait on. */
++  let waiting = false;
++  /** A stop found while a call was out, which is why that call was cancelled. */
++  let stopFound: 'stop' | 'halted' | null = null;
++  /** Unknown after continue-as-new, and setting it twice does nothing. */
++  let status: FinishRunInput['status'] | RunStatusMove | 'preparing' | null = carry ? null : 'preparing';
++
++  const moveTo = async (to: RunStatusMove) => {
++    if (status === to) return;
++    await database.setRunStatus({ ...ref, status: to });
++    status = to;
++  };
++
++  const readDirective = async (): Promise<RunDirective> => {
++    try {
++      return await database.readRunDirective(ref);
++    } catch (error) {
++      if (waiting && isWorkerAbsent(error)) return status === 'paused' ? 'pause' : 'continue';
++      throw error;
++    }
++  };
++
++  const carryOn = (): Promise<never> =>
++    continueAsNew<typeof agentRunWorkflow>(input, { agentRunId, nextStepNumber: nextStep });
++
++  /**
++   * Runs a call that can be aborted. A signal only says to look, so this looks, and only what PostgreSQL
++   * says cancels the call. The Activity's cancellation signal then reaches the adapter (ADR-024 D3).
++   */
++  const abortable = async <T>(call: () => Promise<T>): Promise<T> => {
++    const scope = new CancellationScope();
++    let settled = false;
++    const watcher = (async () => {
++      try {
++        for (;;) {
++          await condition(() => woken || settled);
++          if (settled) return;
++          woken = false;
++          const directive = await database.readRunDirective(ref);
++          if (directive === 'stop' || directive === 'halted') {
++            stopFound = directive;
++            scope.cancel();
++            return;
++          }
++        }
++      } catch {
++        // The loop reads this again itself as soon as the call is over. Nothing is lost by not knowing yet.
++      }
++    })();
++    try {
++      return await scope.run(call);
++    } finally {
++      settled = true;
++      await watcher;
++    }
++  };
++
++  try {
++    if (carry) last = await database.readResumePoint(ref);
++
++    for (;;) {
++      if (stopFound) return result(await finish(ref, stopForDirective(stopFound)));
++
++      // Cleared before reading, so a signal arriving after the read still wakes the wait below.
++      woken = false;
++      const directive = await readDirective();
++      if (directive === 'stop' || directive === 'halted') {
++        return result(await finish(ref, stopForDirective(directive)));
++      }
++      if (directive === 'pause') {
++        await moveTo('paused');
++        waiting = true;
++        // A child not started yet is the one thing the step rows cannot show, so that waits to continue.
++        const asksForChild = last.kind === 'tool' && last.outcome === 'delegate';
++        if (workflowInfo().continueAsNewSuggested && !asksForChild) await carryOn();
++        await condition(() => woken, TOOL_WAIT_POLL);
++        continue;
++      }
++
++      const next = decideNext({ counters, limits }, last);
++      switch (next.kind) {
++        case 'stop':
++          return result(
++            await finish(ref, { ...next, stopCode: lastStopCode ?? next.stopCode }),
++          );
++
++        case 'verify': {
++          await moveTo('verifying');
++          const verdict = await database.verifyRunOutput(ref);
++          return result(
++            await finish(
++              ref,
++              verdict === 'completed'
++                ? { kind: 'stop', status: 'completed' as never, stopCode: '' }
++                : { kind: 'stop', status: 'outcome_unverified', stopCode: 'OUTPUT_UNVERIFIED' },
++            ),
++          );
++        }
++
++        case 'wait_for_tool': {
++          await moveTo('waiting_for_approval');
++          waiting = true;
++          if (workflowInfo().continueAsNewSuggested) await carryOn();
++          let state: Awaited<ReturnType<AgentActivities['readToolWait']>> = 'waiting';
++          try {
++            state = await database.readToolWait({ ...ref, stepNumber: toolStep });
++          } catch (error) {
++            if (!isWorkerAbsent(error)) throw error;
++          }
++          if (state === 'waiting') {
++            await condition(() => woken, TOOL_WAIT_POLL);
++          } else {
++            waiting = false;
++            last = { kind: 'wait', state };
++          }
++          continue;
++        }
++
++        case 'model_turn': {
++          waiting = false;
++          if (workflowInfo().continueAsNewSuggested) await carryOn();
++          await moveTo('running');
++          const stepNumber = nextStep++;
++          const turn = await abortable(() => modelCalls.runModelTurn({ ...ref, stepNumber }));
++          counters = turn.counters;
++          lastStopCode = turn.stopCode;
++          last = { kind: 'model', outcome: turn.outcome };
++          continue;
++        }
++
++        case 'tool_call': {
++          waiting = false;
++          if (workflowInfo().continueAsNewSuggested) await carryOn();
++          await moveTo('running');
++          // After a wait this is the same step going back for its receipt, which is not a new call.
++          if (last.kind !== 'wait') toolStep = nextStep++;
++          const stepNumber = toolStep;
++          const call = await abortable(() => toolCalls.runToolCall({ ...ref, stepNumber }));
++          counters = call.counters;
++          lastStopCode = call.stopCode;
++          last = { kind: 'tool', outcome: call.delegation ? 'delegate' : call.outcome };
++          continue;
++        }
++
++        case 'start_child': {
++          waiting = false;
++          const created = await toolCalls.createChildRun({ ...ref, stepNumber: toolStep });
++          counters = created.counters;
++          lastStopCode = created.stopCode;
++          if (!created.delegation) {
++            last = { kind: 'tool', outcome: created.outcome };
++            continue;
++          }
++          await moveTo('waiting_for_child');
++          const childInput = created.delegation;
++          lastStopCode = null;
++          // Native, so cancelling this cancels that, and closing this asks it to stop (FD-16). This never
++          // continues as new while a child runs: the wait uses no timers, so history barely grows.
++          let childStatus: string;
++          let childRunId: string | null = null;
++          try {
++            const finished = await abortable(() =>
++              executeChild<typeof agentRunWorkflow>('agentRunWorkflow', {
++                args: [childInput],
++                workflowId: childWorkflowId(childInput),
++                parentClosePolicy: ParentClosePolicy.REQUEST_CANCEL,
++              }),
++            );
++            childStatus = finished.status;
++            childRunId = finished.agentRunId;
++          } catch (error) {
++            const parentStopped =
++              stopFound !== null || CancellationScope.current().consideredCancelled;
++            if (parentStopped || !(error instanceof ChildWorkflowFailure)) throw error;
++            childStatus = 'failed';
++          }
++          if (childRunId) {
++            await database.settleChildRun({ ...ref, stepNumber: toolStep, childRunId });
++          }
++          last = { kind: 'child', status: childStatus };
++          continue;
++        }
++      }
++    }
++  } catch (error) {
++    if (error instanceof ContinueAsNew) throw error;
++    if (stopFound) return result(await finish(ref, stopForDirective(stopFound)));
++    // A cancel comes from work.stop_requested, so the work itself was stopped.
++    if (isCancellation(error)) return result(await finish(ref, stopForFailure('WORK_STOPPED')));
++    return result(await finish(ref, stopForFailure(failureCode(error))));
++  }
++}
++
++type RunStatusMove = 'running' | 'paused' | 'waiting_for_approval' | 'waiting_for_child' | 'verifying';
++
++/**
++ * Writes the end, whatever is happening to this workflow, so a stop can never leave a run saying it is
++ * running. If no worker comes back to write it, this still reports what happened, and the upkeep sweep
++ * closes the row once this workflow has closed. Any other failure fails the workflow, where it stays visible.
++ */
++async function finish(
++  ref: RunRef,
++  stop: Pick<RunStop, 'status' | 'stopCode'> | { status: 'completed'; stopCode: '' },
++): Promise<FinishRunInput['status']> {
++  const status = stop.status as FinishRunInput['status'];
++  try {
++    await CancellationScope.nonCancellable(() =>
++      closing.finishAgentRun({
++        ...ref,
++        status,
++        stopCode: stop.stopCode === '' ? null : stop.stopCode,
++      }),
++    );
++  } catch (error) {
++    if (!isWorkerAbsent(error)) throw error;
++  }
++  return status;
+ }

@@ -1,0 +1,695 @@
+diff --git a/packages/application/src/licensing.ts b/packages/application/src/licensing.ts
+index cdff8848..2e521fb5 100644
+--- a/packages/application/src/licensing.ts
++++ b/packages/application/src/licensing.ts
+@@ -35,7 +35,11 @@ import { AGGREGATE_LICENSE, LICENSE_DOCUMENT_INSTALLED } from '@ensemus/domain/s
+ import type { DocumentFor } from '@ensemus/sovereign/documents';
+ import { MAX_ENVELOPE_BYTES, PAYLOAD_TYPES } from '@ensemus/sovereign/envelope';
+ import type { TrustRoot } from '@ensemus/sovereign/trust-root';
+-import { verifyDocument, type DocumentRefusal, type DocumentVerdict } from '@ensemus/sovereign/verify';
++import {
++  verifyDocument,
++  type DocumentRefusal,
++  type DocumentVerdict,
++} from '@ensemus/sovereign/verify';
+ import { and, count, desc, eq, inArray } from 'drizzle-orm';
+ import { AppError } from './errors';
+ import { emit } from './events';
+@@ -96,8 +100,7 @@ export type AdvisoryView = {
+   testKey: boolean;
+ };
+ 
+-const INSTALLABLE = ['license', 'maintenance', 'advisory', 'support_policy'] as const;
+-type InstallableKind = (typeof INSTALLABLE)[number];
++type InstallableKind = InstalledDocument['type'];
+ 
+ type CheckedAs<K extends InstallableKind> = {
+   type: K;
+@@ -110,7 +113,8 @@ type CheckedAs<K extends InstallableKind> = {
+ };
+ 
+ export type CheckedDocument = { [K in InstallableKind]: CheckedAs<K> }[InstallableKind];
+-export type DocumentCheck = { ok: true; checked: CheckedDocument } | { ok: false; code: DocumentRefusal };
++export type DocumentCheck =
++  { ok: true; checked: CheckedDocument } | { ok: false; code: DocumentRefusal };
+ 
+ function checkedAs<K extends InstallableKind>(
+   type: K,
+@@ -267,9 +271,7 @@ export function licenseStatusFromDocuments(
+     standing,
+     license: license ? toLicenseView(license) : null,
+     maintenance,
+-    runningRelease: deps.runningRelease
+-      ? { version: deps.runningRelease.version, verdict }
+-      : null,
++    runningRelease: deps.runningRelease ? { version: deps.runningRelease.version, verdict } : null,
+     seatsInUse,
+     notices: licenseNotices({
+       standing,
+@@ -503,7 +505,11 @@ export async function installSignedDocument(
+       aggregateId: id,
+       aggregateVersion: 1,
+       classification: 'internal',
+-      payload: { documentType: checked.type, documentId: checked.documentId, testKey: checked.testKey },
++      payload: {
++        documentType: checked.type,
++        documentId: checked.documentId,
++        testKey: checked.testKey,
++      },
+     });
+     return { type: checked.type, id, created: true, testKey: checked.testKey };
+   });
+@@ -534,7 +540,10 @@ export async function getLicenseStatus(
+       .select({ n: count() })
+       .from(memberships)
+       .where(
+-        and(eq(memberships.organizationId, context.organizationId), eq(memberships.status, 'active')),
++        and(
++          eq(memberships.organizationId, context.organizationId),
++          eq(memberships.status, 'active'),
++        ),
+       );
+     return { stored: { licenses, documents }, seatsInUse: seats?.n ?? 0 };
+   });
+@@ -586,7 +595,9 @@ export async function readVerifiedLicenseFacts(
+   components: readonly string[];
+   footprint: LicenseFootprint;
+ } | null> {
+-  const envelopes = await withTenantTx(database, context, (tx) => readLicenseEnvelopes(tx, context));
++  const envelopes = await withTenantTx(database, context, (tx) =>
++    readLicenseEnvelopes(tx, context),
++  );
+   const license = latestLicense(verifiedOfKind('license', envelopes, deps.trustRoot));
+   if (!license) return null;
+   return {
+diff --git a/tests/fixtures/license-corpus/v1/README.md b/tests/fixtures/license-corpus/v1/README.md
+index fa997571..e8e2bd1d 100644
+--- a/tests/fixtures/license-corpus/v1/README.md
++++ b/tests/fixtures/license-corpus/v1/README.md
+@@ -6,13 +6,13 @@ Each document was signed once, on 2026-11-06, with a generated key of its own. T
+ 
+ Everything in them is a generated test value, including the names, dates, footprints and rights. None of it is a policy, an offer or a term, and every key is marked `test_only`, so these documents say they were signed with a test key wherever they are shown.
+ 
+-| File | What it is |
+-|---|---|
+-| `license.dsse.json` | A perpetual license |
+-| `pilot-license.dsse.json` | A pilot license with a review date |
+-| `maintenance.dsse.json` | A maintenance statement for the perpetual license |
+-| `advisory.dsse.json` | A security advisory |
+-| `support-policy.dsse.json` | A support policy |
+-| `trust-root.json` | The public keys that verify them, one purpose each |
++| File                       | What it is                                         |
++| -------------------------- | -------------------------------------------------- |
++| `license.dsse.json`        | A perpetual license                                |
++| `pilot-license.dsse.json`  | A pilot license with a review date                 |
++| `maintenance.dsse.json`    | A maintenance statement for the perpetual license  |
++| `advisory.dsse.json`       | A security advisory                                |
++| `support-policy.dsse.json` | A support policy                                   |
++| `trust-root.json`          | The public keys that verify them, one purpose each |
+ 
+ A new `format_version` gets its own new folder beside this one. This folder stays as it is. `tests/unit/license-corpus.test.ts` verifies each file and evaluates what it grants.
+diff --git a/tests/fixtures/license-corpus/v1/trust-root.json b/tests/fixtures/license-corpus/v1/trust-root.json
+index 96d1187c..b2faba45 100644
+--- a/tests/fixtures/license-corpus/v1/trust-root.json
++++ b/tests/fixtures/license-corpus/v1/trust-root.json
+@@ -6,9 +6,7 @@
+       "key_id": "corpus-v1-license",
+       "algorithm": "ed25519",
+       "public_key": "MCowBQYDK2VwAyEAo1p/7CrnPWDvjaOCFpkh428+DjcV/IjYx3ySV50cFwo=",
+-      "purposes": [
+-        "license"
+-      ],
++      "purposes": ["license"],
+       "retired_on": null,
+       "compromised_on": null,
+       "test_only": true
+@@ -17,9 +15,7 @@
+       "key_id": "corpus-v1-pilot-license",
+       "algorithm": "ed25519",
+       "public_key": "MCowBQYDK2VwAyEA2BjN82XivCVL08HCTKbBfpR3/U5wgH+eLWuyTxwxhgw=",
+-      "purposes": [
+-        "license"
+-      ],
++      "purposes": ["license"],
+       "retired_on": null,
+       "compromised_on": null,
+       "test_only": true
+@@ -28,9 +24,7 @@
+       "key_id": "corpus-v1-maintenance",
+       "algorithm": "ed25519",
+       "public_key": "MCowBQYDK2VwAyEALwE1pfExF9ZYA6sZA4Ak4KYxojmNG0j+PKO02izs1eI=",
+-      "purposes": [
+-        "maintenance"
+-      ],
++      "purposes": ["maintenance"],
+       "retired_on": null,
+       "compromised_on": null,
+       "test_only": true
+@@ -39,9 +33,7 @@
+       "key_id": "corpus-v1-advisory",
+       "algorithm": "ed25519",
+       "public_key": "MCowBQYDK2VwAyEAXpep4BsqW67Szcm1b/9N4nrs7yBGUnU555zYzeg51O8=",
+-      "purposes": [
+-        "advisory"
+-      ],
++      "purposes": ["advisory"],
+       "retired_on": null,
+       "compromised_on": null,
+       "test_only": true
+@@ -50,9 +42,7 @@
+       "key_id": "corpus-v1-support-policy",
+       "algorithm": "ed25519",
+       "public_key": "MCowBQYDK2VwAyEA11KY1VNRU8unxGZuVKNza+s6B1N4o0t2P/99il1iPII=",
+-      "purposes": [
+-        "support_policy"
+-      ],
++      "purposes": ["support_policy"],
+       "retired_on": null,
+       "compromised_on": null,
+       "test_only": true
+diff --git a/tests/integration/licensing.test.ts b/tests/integration/licensing.test.ts
+index 8fc98458..0196b81e 100644
+--- a/tests/integration/licensing.test.ts
++++ b/tests/integration/licensing.test.ts
+@@ -327,9 +327,7 @@ describe('licensing', () => {
+         standing: 'unverifiable',
+         license: null,
+       });
+-      await expect(
+-        readVerifiedLicenseFacts(db(), owner, { trustRoot }),
+-      ).resolves.toBeNull();
++      await expect(readVerifiedLicenseFacts(db(), owner, { trustRoot })).resolves.toBeNull();
+ 
+       const { license, licenseId } = freshDocuments();
+       await installSignedDocument(db(), owner, { envelope: license }, { trustRoot });
+@@ -392,7 +390,12 @@ describe('licensing', () => {
+     it('writes one row, its audit entry and its event, in the one transaction', async () => {
+       const owner = await newOrg();
+       const { license, licenseId } = freshDocuments();
+-      const installed = await installSignedDocument(db(), owner, { envelope: license }, { trustRoot });
++      const installed = await installSignedDocument(
++        db(),
++        owner,
++        { envelope: license },
++        { trustRoot },
++      );
+       expect(installed).toMatchObject({ type: 'license', created: true, testKey: false });
+ 
+       const [row] = await licenseRows(owner);
+@@ -471,7 +474,11 @@ describe('licensing', () => {
+         const installed = await installSignedDocument(
+           db(),
+           owner,
+-          { envelope: signForTest('advisory', advisory({ advisory_id: id, issued_at: issued }), [key]) },
++          {
++            envelope: signForTest('advisory', advisory({ advisory_id: id, issued_at: issued }), [
++              key,
++            ]),
++          },
+           { trustRoot },
+         );
+         expect(installed.type).toBe('advisory');
+@@ -623,9 +630,7 @@ describe('licensing', () => {
+       return path;
+     };
+     const env = () => ({
+-      ENSEMUS_LICENSE_TRUST_ROOT_FILE: fileWith(
+-        testTrustRootText([{ ...key, testOnly: false }]),
+-      ),
++      ENSEMUS_LICENSE_TRUST_ROOT_FILE: fileWith(testTrustRootText([{ ...key, testOnly: false }])),
+     });
+     afterAll(() => rmSync(folder, { recursive: true, force: true }));
+ 
+diff --git a/tests/unit/license-corpus.test.ts b/tests/unit/license-corpus.test.ts
+index c8151106..597bc181 100644
+--- a/tests/unit/license-corpus.test.ts
++++ b/tests/unit/license-corpus.test.ts
+@@ -32,11 +32,7 @@ import {
+   type TenantContext,
+ } from '@ensemus/database';
+ import { createServiceContext } from '@ensemus/database/service';
+-import {
+-  evaluateUpdateRight,
+-  maintenanceStatus,
+-  type ReleaseFacts,
+-} from '@ensemus/domain/license';
++import { evaluateUpdateRight, maintenanceStatus, type ReleaseFacts } from '@ensemus/domain/license';
+ import { parseTrustRoot } from '@ensemus/sovereign/trust-root';
+ import {
+   generateTestSigningKey,
+@@ -187,9 +183,12 @@ describe('the frozen corpus', () => {
+     });
+   });
+ 
+-  it.each(Object.entries(corpus))('works out what %s is from its payload type alone', (_n, text) => {
+-    expect(checkSignedDocument(text, corpusRoot).ok).toBe(true);
+-  });
++  it.each(Object.entries(corpus))(
++    'works out what %s is from its payload type alone',
++    (_n, text) => {
++      expect(checkSignedDocument(text, corpusRoot).ok).toBe(true);
++    },
++  );
+ 
+   it('holds its keys to one purpose, so a document cannot pass as another kind', () => {
+     expect(verifyDocument('license', corpus.maintenance, corpusRoot)).toEqual({
+@@ -381,10 +380,14 @@ describe('QA-021 and SOV-TS-02: what a lapse changes', () => {
+ 
+   it('takes nothing from a column, because it is never given one', () => {
+     expect(
+-      licenseStatusFromDocuments({ licenses: ['not a document', '', 'null'], documents: ['{'] }, 0, {
+-        trustRoot: root,
+-        runningRelease: null,
+-      }),
++      licenseStatusFromDocuments(
++        { licenses: ['not a document', '', 'null'], documents: ['{'] },
++        0,
++        {
++          trustRoot: root,
++          runningRelease: null,
++        },
++      ),
+     ).toMatchObject({ standing: 'unverifiable', license: null });
+   });
+ 
+@@ -401,7 +404,10 @@ describe('QA-021 and SOV-TS-02: what a lapse changes', () => {
+ 
+   it('skips a row that fails, and uses the one that verifies', () => {
+     const status = licenseStatusFromDocuments(
+-      { licenses: ['garbage', signedLicense, signForTest('license', testLicense(), [stranger])], documents: [] },
++      {
++        licenses: ['garbage', signedLicense, signForTest('license', testLicense(), [stranger])],
++        documents: [],
++      },
+       0,
+       { trustRoot: root, runningRelease: null, now: at('2030-01-01') },
+     );
+@@ -439,21 +445,31 @@ describe('which documents count', () => {
+       testLicense({ license_id: secondId, issued_at: '2028-01-01T00:00:00.000Z' }),
+       [key],
+     );
+-    const status = licenseStatusFromDocuments({ licenses: [signedLicense, later], documents: [] }, 0, {
+-      trustRoot: root,
+-      runningRelease: null,
+-    });
++    const status = licenseStatusFromDocuments(
++      { licenses: [signedLicense, later], documents: [] },
++      0,
++      {
++        trustRoot: root,
++        runningRelease: null,
++      },
++    );
+     expect(status.license?.licenseId).toBe(secondId);
+     expect(status.license?.issuedAt).toEqual(new Date('2028-01-01T00:00:00.000Z'));
+   });
+ 
+   it('counts maintenance only for the license it says it is for', () => {
+-    const otherLicense = signForTest('maintenance', testMaintenance({ license_id: secondId }), [key]);
+-    const status = licenseStatusFromDocuments({ licenses: [signedLicense], documents: [otherLicense] }, 0, {
+-      trustRoot: root,
+-      runningRelease: null,
+-      now: at('2027-06-01'),
+-    });
++    const otherLicense = signForTest('maintenance', testMaintenance({ license_id: secondId }), [
++      key,
++    ]);
++    const status = licenseStatusFromDocuments(
++      { licenses: [signedLicense], documents: [otherLicense] },
++      0,
++      {
++        trustRoot: root,
++        runningRelease: null,
++        now: at('2027-06-01'),
++      },
++    );
+     expect(status.maintenance.status).toBe('no_agreement');
+   });
+ 
+@@ -566,8 +582,16 @@ describe('advisories', () => {
+   it('are newest first, and a reissue replaces what it reissues', () => {
+     const envelopes = [
+       signForTest('advisory', advisory(), [key]),
+-      signForTest('advisory', advisory({ advisory_id: 'TEST-ADV-2', issued_at: '2028-01-01T00:00:00.000Z' }), [key]),
+-      signForTest('advisory', advisory({ issued_at: '2027-03-01T00:00:00.000Z', title: 'Reissued' }), [key]),
++      signForTest(
++        'advisory',
++        advisory({ advisory_id: 'TEST-ADV-2', issued_at: '2028-01-01T00:00:00.000Z' }),
++        [key],
++      ),
++      signForTest(
++        'advisory',
++        advisory({ issued_at: '2027-03-01T00:00:00.000Z', title: 'Reissued' }),
++        [key],
++      ),
+     ];
+     const views = advisoriesFromDocuments(envelopes, { trustRoot: root, runningRelease: null });
+     expect(views.map(({ advisoryId }) => advisoryId)).toEqual(['TEST-ADV-2', 'TEST-ADV-1']);
+@@ -611,8 +635,16 @@ describe('working out what a file is', () => {
+     ['a bundle manifest', signForTest('bundle', {}, [key]), 'WRONG_TYPE'],
+     ['a type named after an object method', '{"payloadType":"constructor"}', 'WRONG_TYPE'],
+     ['an oversized file', 'x'.repeat(1024 * 1024 + 1), 'TOO_LARGE'],
+-    ['nonsense signed by a good key', signForTest('license', Buffer.from('nonsense'), [key]), 'CONTENT_INVALID'],
+-    ['a signature from nobody here', signForTest('license', testLicense(), [stranger]), 'UNKNOWN_KEY'],
++    [
++      'nonsense signed by a good key',
++      signForTest('license', Buffer.from('nonsense'), [key]),
++      'CONTENT_INVALID',
++    ],
++    [
++      'a signature from nobody here',
++      signForTest('license', testLicense(), [stranger]),
++      'UNKNOWN_KEY',
++    ],
+     [
+       'a maintenance statement relabelled as a license',
+       signedAs(lapsedStatement, 'application/vnd.ensemus.license+json'),
+@@ -682,10 +714,8 @@ function databaseDouble(seats = 1) {
+               where: () => chain,
+               orderBy: () => chain,
+               limit: () => chain,
+-              then: (
+-                resolve: (value: Row[]) => unknown,
+-                reject: (reason: unknown) => unknown,
+-              ) => answer().then(resolve, reject),
++              then: (resolve: (value: Row[]) => unknown, reject: (reason: unknown) => unknown) =>
++                answer().then(resolve, reject),
+             };
+             return chain;
+           },
+@@ -718,7 +748,12 @@ describe('installing, on a database double', () => {
+   it('stores a license with who installed it, an audit row and an event, in one transaction', async () => {
+     const { database, rows, transaction } = databaseDouble();
+     const owner = asRole('owner');
+-    const installed = await installSignedDocument(database, owner, { envelope: signedLicense }, deps);
++    const installed = await installSignedDocument(
++      database,
++      owner,
++      { envelope: signedLicense },
++      deps,
++    );
+     expect(installed).toMatchObject({ type: 'license', created: true, testKey: false });
+     expect(transaction).toHaveBeenCalledOnce();
+     expect(rows(owner, licenseRecords)).toHaveLength(1);
+@@ -786,7 +821,12 @@ describe('installing, on a database double', () => {
+     const { database, rows } = databaseDouble();
+     const owner = asRole('owner');
+     await installSignedDocument(database, owner, { envelope: signedLicense }, deps);
+-    const installed = await installSignedDocument(database, owner, { envelope: lapsedStatement }, deps);
++    const installed = await installSignedDocument(
++      database,
++      owner,
++      { envelope: lapsedStatement },
++      deps,
++    );
+     expect(installed.type).toBe('maintenance');
+     expect(rows(owner, signedDocuments)[0]).toMatchObject({
+       id: installed.id,
+@@ -812,7 +852,12 @@ describe('installing, on a database double', () => {
+     const owner = asRole('owner');
+     const otherSigner = generateTestSigningKey('other-signer');
+     const bothRoot = testTrustRoot([{ ...key, testOnly: false }, otherSigner]);
+-    await installSignedDocument(database, owner, { envelope: signedLicense }, { trustRoot: bothRoot });
++    await installSignedDocument(
++      database,
++      owner,
++      { envelope: signedLicense },
++      { trustRoot: bothRoot },
++    );
+     const statementByOther = signForTest('maintenance', testMaintenance(), [otherSigner]);
+     await expect(
+       installSignedDocument(
+@@ -826,11 +871,25 @@ describe('installing, on a database double', () => {
+   });
+ 
+   it.each([
+-    ['a forged envelope', JSON.stringify({ ...(JSON.parse(signedLicense) as object), payload: Buffer.from(JSON.stringify(testLicense({ components: ['more'] }))).toString('base64') })],
++    [
++      'a forged envelope',
++      JSON.stringify({
++        ...(JSON.parse(signedLicense) as object),
++        payload: Buffer.from(JSON.stringify(testLicense({ components: ['more'] }))).toString(
++          'base64',
++        ),
++      }),
++    ],
+     ['a signature from a stranger', signForTest('license', testLicense(), [stranger])],
+     ['text that is not a document', 'not a document'],
+     ['a wrong kind, a bundle manifest', signForTest('bundle', {}, [key])],
+-    ['a wrong kind, a statement relabelled', JSON.stringify({ ...(JSON.parse(lapsedStatement) as object), payloadType: 'application/vnd.ensemus.license+json' })],
++    [
++      'a wrong kind, a statement relabelled',
++      JSON.stringify({
++        ...(JSON.parse(lapsedStatement) as object),
++        payloadType: 'application/vnd.ensemus.license+json',
++      }),
++    ],
+   ])('refuses %s, and never opens a transaction', async (_name, envelope) => {
+     const { database, transaction } = databaseDouble();
+     await expect(
+@@ -842,18 +901,26 @@ describe('installing, on a database double', () => {
+   it('refuses everything with no trust root, and does not throw anything else', async () => {
+     const { database, transaction } = databaseDouble();
+     await expect(
+-      installSignedDocument(database, asRole('owner'), { envelope: signedLicense }, { trustRoot: null }),
++      installSignedDocument(
++        database,
++        asRole('owner'),
++        { envelope: signedLicense },
++        { trustRoot: null },
++      ),
+     ).rejects.toMatchObject({ code: 'LICENSE_NOT_VALID' });
+     expect(transaction).not.toHaveBeenCalled();
+   });
+ 
+-  it.each(['admin', 'member', 'nonsense'])('gives %s FORBIDDEN, before looking at the file', async (role) => {
+-    const { database, transaction } = databaseDouble();
+-    await expect(
+-      installSignedDocument(database, asRole(role), { envelope: 'not even a document' }, deps),
+-    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+-    expect(transaction).not.toHaveBeenCalled();
+-  });
++  it.each(['admin', 'member', 'nonsense'])(
++    'gives %s FORBIDDEN, before looking at the file',
++    async (role) => {
++      const { database, transaction } = databaseDouble();
++      await expect(
++        installSignedDocument(database, asRole(role), { envelope: 'not even a document' }, deps),
++      ).rejects.toMatchObject({ code: 'FORBIDDEN' });
++      expect(transaction).not.toHaveBeenCalled();
++    },
++  );
+ });
+ 
+ describe('reading, on a database double', () => {
+@@ -866,12 +933,16 @@ describe('reading, on a database double', () => {
+   it.each(['member', 'nonsense'])('gives %s FORBIDDEN on every read', async (role) => {
+     const { database, transaction } = databaseDouble();
+     const context = asRole(role);
+-    await expect(getLicenseStatus(database, context, status(at('2030-01-01')))).rejects.toMatchObject({
+-      code: 'FORBIDDEN',
+-    });
+-    await expect(listAdvisories(database, context, status(at('2030-01-01')))).rejects.toMatchObject({
++    await expect(
++      getLicenseStatus(database, context, status(at('2030-01-01'))),
++    ).rejects.toMatchObject({
+       code: 'FORBIDDEN',
+     });
++    await expect(listAdvisories(database, context, status(at('2030-01-01')))).rejects.toMatchObject(
++      {
++        code: 'FORBIDDEN',
++      },
++    );
+     expect(transaction).not.toHaveBeenCalled();
+   });
+ 
+@@ -886,24 +957,37 @@ describe('reading, on a database double', () => {
+   it('lets the operator read where things stand, and not the advisories', async () => {
+     const { database } = databaseDouble();
+     const service = createServiceContext(randomUUID());
+-    await expect(getLicenseStatus(database, service, status(at('2030-01-01')))).resolves.toMatchObject({
++    await expect(
++      getLicenseStatus(database, service, status(at('2030-01-01'))),
++    ).resolves.toMatchObject({
+       standing: 'unlicensed',
+     });
+-    await expect(listAdvisories(database, service, status(at('2030-01-01')))).rejects.toMatchObject({
+-      code: 'FORBIDDEN',
+-    });
++    await expect(listAdvisories(database, service, status(at('2030-01-01')))).rejects.toMatchObject(
++      {
++        code: 'FORBIDDEN',
++      },
++    );
+   });
+ 
+   it('does not show one tenant what another installed', async () => {
+     const { database } = databaseDouble();
+     const organizationId = randomUUID();
+-    await installSignedDocument(database, asRole('owner', organizationId), { envelope: signedLicense }, { trustRoot: root });
++    await installSignedDocument(
++      database,
++      asRole('owner', organizationId),
++      { envelope: signedLicense },
++      { trustRoot: root },
++    );
+     const other = asRole('owner');
+-    await expect(getLicenseStatus(database, other, status(at('2030-01-01')))).resolves.toMatchObject({
++    await expect(
++      getLicenseStatus(database, other, status(at('2030-01-01'))),
++    ).resolves.toMatchObject({
+       standing: 'unlicensed',
+       license: null,
+     });
+-    await expect(readVerifiedLicenseFacts(database, other, { trustRoot: root })).resolves.toBeNull();
++    await expect(
++      readVerifiedLicenseFacts(database, other, { trustRoot: root }),
++    ).resolves.toBeNull();
+     await expect(
+       installSignedDocument(database, other, { envelope: lapsedStatement }, { trustRoot: root }),
+     ).rejects.toMatchObject({ code: 'LICENSE_NOT_VALID' });
+@@ -913,12 +997,25 @@ describe('reading, on a database double', () => {
+     const { database } = databaseDouble(3);
+     const owner = asRole('owner');
+     await installSignedDocument(database, owner, { envelope: signedLicense }, { trustRoot: root });
+-    await installSignedDocument(database, owner, { envelope: lapsedStatement }, { trustRoot: root });
++    await installSignedDocument(
++      database,
++      owner,
++      { envelope: lapsedStatement },
++      { trustRoot: root },
++    );
+ 
+     const lapsed = { standing: 'licensed', notices: ['maintenance_lapsed'] };
+-    await expect(getLicenseStatus(database, owner, status(at('2030-01-01')))).resolves.toMatchObject(lapsed);
+-    await expect(getLicenseStatus(database, owner, status(at('2040-01-01')))).resolves.toMatchObject(lapsed);
+-    const unverifiable = { standing: 'unverifiable', license: null, notices: ['license_unverifiable'] };
++    await expect(
++      getLicenseStatus(database, owner, status(at('2030-01-01'))),
++    ).resolves.toMatchObject(lapsed);
++    await expect(
++      getLicenseStatus(database, owner, status(at('2040-01-01'))),
++    ).resolves.toMatchObject(lapsed);
++    const unverifiable = {
++      standing: 'unverifiable',
++      license: null,
++      notices: ['license_unverifiable'],
++    };
+     await expect(
+       getLicenseStatus(database, owner, status(at('2030-01-01'), null)),
+     ).resolves.toMatchObject(unverifiable);
+@@ -931,13 +1028,21 @@ describe('reading, on a database double', () => {
+     const { database } = databaseDouble();
+     const owner = asRole('owner');
+     await installSignedDocument(database, owner, { envelope: signedLicense }, { trustRoot: root });
+-    await expect(readVerifiedLicenseFacts(database, asRole('member', owner.organizationId), { trustRoot: root })).resolves.toEqual({
++    await expect(
++      readVerifiedLicenseFacts(database, asRole('member', owner.organizationId), {
++        trustRoot: root,
++      }),
++    ).resolves.toEqual({
+       licenseId: LICENSE_ID,
+       components: ['web', 'worker'],
+       footprint: testLicense().footprint,
+     });
+-    await expect(readVerifiedLicenseFacts(database, owner, { trustRoot: null })).resolves.toBeNull();
+-    await expect(readVerifiedLicenseFacts(database, owner, { trustRoot: strangersRoot })).resolves.toBeNull();
++    await expect(
++      readVerifiedLicenseFacts(database, owner, { trustRoot: null }),
++    ).resolves.toBeNull();
++    await expect(
++      readVerifiedLicenseFacts(database, owner, { trustRoot: strangersRoot }),
++    ).resolves.toBeNull();
+   });
+ 
+   it('lists an installed advisory for someone who may read', async () => {
+@@ -958,7 +1063,12 @@ describe('reading, on a database double', () => {
+       },
+       [key],
+     );
+-    const installed = await installSignedDocument(database, owner, { envelope: advisory }, { trustRoot: root });
++    const installed = await installSignedDocument(
++      database,
++      owner,
++      { envelope: advisory },
++      { trustRoot: root },
++    );
+     expect(installed.type).toBe('advisory');
+     const views = await listAdvisories(database, asRole('admin', owner.organizationId), {
+       trustRoot: root,
+diff --git a/workers/workflow/src/sovereign-license-command.test.ts b/workers/workflow/src/sovereign-license-command.test.ts
+index 0fa5a879..bce4627c 100644
+--- a/workers/workflow/src/sovereign-license-command.test.ts
++++ b/workers/workflow/src/sovereign-license-command.test.ts
+@@ -329,10 +329,13 @@ describe('install', () => {
+   it('installs as a service for that organization, with the bytes exactly as they are', async () => {
+     const given = standIns();
+     const text = `${readFileSync(licenseFile, 'utf8')}\n`;
+-    const { code, result } = await run(['install', '--organization', organization, fileWith(text)], {
+-      env,
+-      ...given,
+-    });
++    const { code, result } = await run(
++      ['install', '--organization', organization, fileWith(text)],
++      {
++        env,
++        ...given,
++      },
++    );
+     expect(code).toBe(VERIFIED);
+     const [db, context, input] = given.services.installSignedDocument.mock.calls[0] as unknown as [
+       AppDatabase,
+@@ -378,7 +381,12 @@ describe('install', () => {
+     const given = standIns();
+     given.services.installSignedDocument.mockRejectedValue(new AppError('LICENSE_NOT_VALID'));
+     const { code, refusal } = await run(
+-      ['install', '--organization', organization, fileWith(signed('maintenance', maintenance, key))],
++      [
++        'install',
++        '--organization',
++        organization,
++        fileWith(signed('maintenance', maintenance, key)),
++      ],
+       { env, ...given },
+     );
+     expect(code).toBe(NOT_VERIFIED);
+@@ -429,7 +437,10 @@ describe('the frozen corpus', () => {
+   it.each(['license', 'pilot-license', 'maintenance', 'advisory', 'support-policy'])(
+     'verifies %s with the trust root it was issued with',
+     async (name) => {
+-      const { code } = await verify(join(corpus, `${name}.dsse.json`), join(corpus, 'trust-root.json'));
++      const { code } = await verify(
++        join(corpus, `${name}.dsse.json`),
++        join(corpus, 'trust-root.json'),
++      );
+       expect(code).toBe(VERIFIED);
+     },
+   );
+diff --git a/workers/workflow/src/sovereign-license-command.ts b/workers/workflow/src/sovereign-license-command.ts
+index a6b22c4b..0f8800da 100644
+--- a/workers/workflow/src/sovereign-license-command.ts
++++ b/workers/workflow/src/sovereign-license-command.ts
+@@ -25,7 +25,12 @@ import { ConfigError } from '@ensemus/config';
+ import { loadSovereignConfig } from '@ensemus/config/sovereign';
+ import type { AppDatabase } from '@ensemus/database';
+ import { createServiceContext } from '@ensemus/database/service';
+-import { dayOf, licenseNotices, maintenanceStatus, type LicenseNotice } from '@ensemus/domain/license';
++import {
++  dayOf,
++  licenseNotices,
++  maintenanceStatus,
++  type LicenseNotice,
++} from '@ensemus/domain/license';
+ import { MAX_ENVELOPE_BYTES } from '@ensemus/sovereign/envelope';
+ import { loadTrustRootFile, type TrustRoot } from '@ensemus/sovereign/trust-root';
+ 
+@@ -95,7 +100,8 @@ function readTrustRoot(given: string | null, env: NodeJS.ProcessEnv): TrustRoot
+     try {
+       path = loadSovereignConfig(env).trustRootFile;
+     } catch (error) {
+-      if (error instanceof ConfigError) throw new Refused(CANNOT_CHECK, 'TRUST_ROOT_NOT_CONFIGURED');
++      if (error instanceof ConfigError)
++        throw new Refused(CANNOT_CHECK, 'TRUST_ROOT_NOT_CONFIGURED');
+       throw error;
+     }
+   }

@@ -1,0 +1,1043 @@
+diff --git a/docs/guides/operator/configuration.md b/docs/guides/operator/configuration.md
+index a8922319..167ce3eb 100644
+--- a/docs/guides/operator/configuration.md
++++ b/docs/guides/operator/configuration.md
+@@ -4,11 +4,193 @@ audience: operator
+ area: op-install
+ tickets: [FOUND-04]
+ modes: [cloud, byom, sovereign]
+-status: not_written
+-sources: []
++status: written_untested
++sources: [packages/config/src/index.ts, infrastructure/compose/compose.yaml, infrastructure/compose/compose.test.yaml, infrastructure/compose/compose.capture.yaml, infrastructure/compose/proxy/Caddyfile, infrastructure/containers/Dockerfile.web, infrastructure/containers/Dockerfile.worker, apps/web/start.mjs, apps/web/next.config.ts, apps/web/src/server/runtime.ts, apps/web/src/instrumentation.ts, workers/workflow/src/main.ts, workers/workflow/src/dispatcher.ts, workers/workflow/src/migrate.ts, workers/workflow/src/setup-token.ts, workers/workflow/src/redrive.ts, workers/workflow/src/ledger-backlog.ts, workers/workflow/src/reapply-ledger.ts, workers/workflow/src/connector-worker.ts, infrastructure/scripts/upgrade-gate.mjs, infrastructure/scripts/parity-gate.mjs, infrastructure/scripts/build-release.mjs, tests/helpers/forms.ts, tests/helpers/stack.ts, docs/05-operations/05-container-deployment-runbook.md, m3-verified-actions:infrastructure/compose/compose.yaml, m3-verified-actions:workers/workflow/src/egress-gateway.ts, m3-verified-actions:apps/web/src/server/api.ts, m4-foundation:packages/config/src/index.ts, m4-foundation:workers/workflow/src/agent-main.ts, m6-foundation:packages/config/src/sovereign.ts, m8-foundation:packages/config/src/index.ts, m8-foundation:workers/workflow/src/ops-erase.ts, hx-foundation:packages/config/src/index.ts]
+ tests: []
+ ---
+ 
+ # Configuration reference
+ 
+-This page has not been written yet.
++> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
++
++This lists every setting the code reads, which was found by searching for `process.env` and `readSecret` in the code, and for variables in the Compose files. It describes this tree first. Settings that exist only on a branch still being written are in their own section, so you can tell them apart.
++
++## How a setting reaches the code
++
++**Your settings file.** Compose fills in `${NAME:-default}` in `compose.yaml` from `.local/ensemus.env`, as [Installing with Docker Compose](install-compose.md) sets up. A variable in your shell overrides the file.
++
++**Secrets.** The code reads a secret from `NAME_FILE`, which is the path of a mounted file, or from `NAME`. The file wins. `compose.yaml` uses only the file form. Avoid the plain form, because anyone who can inspect the container can read it. A setting that is not in `compose.yaml` does not reach the container, whatever is in your settings file. It needs an override file, as [Connecting an identity provider](identity-providers.md) shows.
++
++**Changing a setting.** Recreate what reads it. Setting it in the file does nothing to a running container:
++
++```sh
++compose up -d --wait --wait-timeout 300
++```
++
++## Settings you choose
++
++These are the ones you are expected to set. None is a secret.
++
++| Setting | Read by | Required | Default in `compose.yaml` | What it does |
++|---|---|---|---|---|
++| `ENSEMUS_MODE` | `web` | **Yes.** The code has no default, so outside Compose it must be set | `sovereign` | `cloud`, `byom` or `sovereign`. Any other value is a `ConfigError` |
++| `ENSEMUS_PUBLIC_URL` | `web` | **Yes**, in the same way | `https://localhost:8443` | The address people use. It has to be a URL with no slash at the end. Sign-in trusts this origin and no other, and it decides whether cookies are marked `Secure` |
++| `ENSEMUS_ALLOW_SIGNUP` | `web` | No | `false` | `true` lets anyone who can reach this deployment create an account and an organization of their own. Joining yours still takes an invitation |
++| `ENSEMUS_HOSTNAME` | `proxy` | For anything but `localhost` | `localhost` | The one name the proxy answers to. The name alone, with no scheme or port. It has to match `ENSEMUS_PUBLIC_URL`. Any other name fails at the TLS handshake |
++| `ENSEMUS_BIND_ADDRESS` | Compose | No | `127.0.0.1` | The host address the proxy's port is published on. The default reaches nothing beyond this host |
++| `ENSEMUS_HTTPS_PORT` | Compose | No | `8443` | The host port for HTTPS |
++| `ENSEMUS_TRUSTED_PROXIES` | `proxy` | Only with a proxy of yours in front | Empty | Who may state a client's address. See below |
++| `ENSEMUS_NETWORK_PREFIX` | Compose | No | `172.30` | The first two parts of every internal address. Set it before the first start, because changing it later recreates the networks |
++
++### `ENSEMUS_TRUSTED_PROXIES`
++
++It takes addresses or CIDR ranges, separated by spaces. Sign-in allows 10 attempts a minute for each client address, and sign-up allows 5, so this decides who shares an allowance.
++
++- **People connect directly to this proxy:** leave it empty. Whatever `X-Forwarded-For` a client sends is overwritten with the address of its connection.
++- **A proxy of yours is in front, and this is empty:** everyone appears to come from your proxy. Ten wrong passwords from anyone then refuse sign-in for everyone for up to a minute, and nothing warns you.
++- **A proxy of yours is in front, and this names it:** a connection from a listed address has its `X-Forwarded-For` read from the right, passing over listed addresses. Anything else is treated as a direct client.
++
++If you set it:
++
++- Your proxy must add the address it received the connection from to the right of `X-Forwarded-For`, or replace the header with that address. A proxy that passes on the client's own header lets every client choose its address.
++- List only proxies you run, and let only them reach the published port. A wide range trusts everyone on that range.
++- List the address this proxy sees, which may not be your proxy's own. Through a port published on the same host, it is normally Docker's gateway on the `edge` network. While your proxy is carrying traffic, the foreign address on port 443 in `compose exec proxy netstat -tn` is the one to list.
++- Send `ENSEMUS_HOSTNAME` from your proxy as both the TLS server name and the `Host` header, and have it set `X-Forwarded-Host` and `X-Forwarded-Proto` to the public values.
++
++A value the proxy cannot read stops it from starting. `node infrastructure/scripts/check-proxy.mjs` checks this proxy's behaviour in containers. It cannot check yours.
++
++## Secrets
++
++Each is a file under `.local/secrets`, mounted at `/run/secrets`. [Secrets and key rotation](secrets.md) says how to make and change each one.
++
++| Setting | Read by | Required | File |
++|---|---|---|---|
++| `DATABASE_URL_APP` | `web`, `worker`, the re-apply command, the connector worker | **Yes** | `db_app_url` |
++| `DATABASE_URL_AUTH` | `web` | **Yes** | `db_auth_url` |
++| `DATABASE_URL_DISPATCHER` | `dispatcher`, the redrive and backlog commands | **Yes** | `db_dispatcher_url` |
++| `DATABASE_URL_MIGRATOR` | `migrate`, the setup code command | **Yes** | `db_migrator_url` |
++| `DATABASE_URL_SECRETS` | The connector worker. `compose.yaml` also gives it to `worker`, whose code does not read it | Only for the connector worker | `db_secrets_url` |
++| `AUTH_SECRET` | `web` | **Yes** | `auth_secret` |
++| `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | `web`, at start, in `start.mjs` | **Yes.** `web` refuses to start without it | `next_server_actions_key` |
++| `TEMPORAL_CODEC_KEY` | `worker`, `dispatcher`, the connector worker | **Yes.** It has to decode to 32 bytes | `temporal_codec_key` |
++| `OBJECT_STORAGE_ACCESS_KEY` | `web`, `worker`, `migrate`, the re-apply command | **Yes** | `objects_access_key` |
++| `OBJECT_STORAGE_SECRET_KEY` | The same | **Yes** | `objects_secret_key` |
++| `OBJECT_STORAGE_LEDGER_ACCESS_KEY` | `dispatcher` | **Yes** | `objects_ledger_access_key` |
++| `OBJECT_STORAGE_LEDGER_SECRET_KEY` | `dispatcher` | **Yes** | `objects_ledger_secret_key` |
++| `SECRET_SEALING_PUBLIC_KEY` | `web`. `compose.yaml` mounts it, and in this tree no code reads it. The code that does is on `m3-verified-actions` | With connections | `sealing_public_key.pem` |
++| `SECRET_SEALING_PRIVATE_KEY` | The connector worker. `compose.yaml` also gives it to `worker`, whose code does not read it | Only for the connector worker | `sealing_private_key.pem` |
++| `ENSEMUS_OIDC_CLIENT_ID` | `web`, only if a discovery URL is set | With OIDC | Not in `compose.yaml` |
++| `ENSEMUS_OIDC_CLIENT_SECRET` | The same | With OIDC | Not in `compose.yaml` |
++
++These secret files are read by the containers themselves, not through the code's settings:
++
++| File | Read by | What it is |
++|---|---|---|
++| `db_superuser_password` | `postgres`, on an empty data folder, through `POSTGRES_PASSWORD_FILE` | The `postgres` superuser's password |
++| `db_migrator_password`, `db_app_password`, `db_auth_password`, `db_dispatcher_password`, `db_secrets_password` | `postgres`, on an empty data folder | The passwords those roles are created with. Each has to match the password in the `_url` file |
++| `db_temporal_password` | `postgres` on an empty data folder, `temporal`, `temporal-schema` | Temporal's database password |
++| `objects_identity.json` | `objects`, through `-s3.config` | Who may use the store, and what each identity may do |
++
++## Settings `compose.yaml` fixes
++
++These are set to a value in the file, with no variable. You can only change them with an override file, and you should not need to. The code has a default for most of them, and those defaults matter only outside Compose.
++
++| Setting | Read by | Value | Note |
++|---|---|---|---|
++| `OBJECT_STORAGE_ENDPOINT` | `web`, `worker`, `dispatcher`, `migrate`, the re-apply command | Port 8333 on `objects`, over plain HTTP on the `data` network | The code's default is the same |
++| `OBJECT_STORAGE_BUCKET` | The same | `ensemus` | The ledger identity's scope in `objects_identity.json` names this bucket, so the two have to change together |
++| `TEMPORAL_ADDRESS` | `worker`, `dispatcher`, the connector worker | `temporal:7233` | The code's default is the same. `web` never has it |
++| `TEMPORAL_NAMESPACE` | The same | `default` | `setup-namespace.sh` creates this one name, with 72 hours of history retention. That is a starting value, and ADR-025 says it needs review |
++
++## Settings the images set
++
++Leave these alone. They are part of the image.
++
++| Setting | Where | Value | Why |
++|---|---|---|---|
++| `NODE_ENV` | Both images | `production` | |
++| `NEXT_TELEMETRY_DISABLED` | `web` image | `1` | No outbound telemetry from the framework |
++| `HOSTNAME`, `PORT` | `web` image | `0.0.0.0`, `3000` | Where the server listens, for the proxy to reach it |
++| `NEXT_RUNTIME` | Set by the framework | | The code reads it, and you never set it |
++
++`ENSEMUS_RELEASE` is a build setting in this tree. `apps/web/next.config.ts` and `Dockerfile.web` use it as the deployment ID, and `build-release.mjs` puts it in the manifest. `compose.yaml` does not pass it, so a `compose build` uses `local`. To set it, use `compose build --build-arg ENSEMUS_RELEASE=<your release name>`.
++
++## Settings for the third-party services
++
++These are set by `compose.yaml` and its scripts, for the images that read them. Changing one can break the stack or its promises.
++
++| Setting | Service | Note |
++|---|---|---|
++| `POSTGRES_USER`, `POSTGRES_PASSWORD_FILE` | `postgres` | Used only on an empty data folder |
++| `DB`, `DB_PORT`, `POSTGRES_SEEDS`, `POSTGRES_USER`, `POSTGRES_PWD` | `temporal` | `temporal-start.sh` sets `POSTGRES_PWD` from the mounted secret |
++| `BIND_ON_IP` | `temporal` | `0.0.0.0`, because it is on two networks |
++| `TEMPORAL_VERSION_CHECK_DISABLED` | `temporal` | **Keep this.** With `dynamicconfig.yaml`, it stops the server calling out to check for new versions |
++| `SQL_PASSWORD` | `temporal-schema` | `setup-schema.sh` sets it from the mounted secret |
++| `TEMPORAL_ADDRESS` | `temporal-namespace` | `setup-namespace.sh` sets a `passthrough:///` address, which avoids a DNS lookup that hangs on an isolated network |
++
++## Settings for the connector worker
++
++`connector-worker.ts` is in this tree and reads these, and `compose.yaml` here has no service that runs it. The profile that starts it is on `m3-verified-actions`. See [The connector worker](connector-worker.md).
++
++| Setting | Read by | Required | Default | What it does |
++|---|---|---|---|---|
++| `ENSEMUS_CONNECTORS_ENABLED` | `web` | No | `false` | Lets `web` create connections and answer the webhook route. Off, the webhook address answers as if it does not exist. Leave it off unless the worker is running |
++| `ENSEMUS_EGRESS_GATEWAY` | Connector worker | No | `egress-gateway:2525` | Where the connector worker sends its traffic |
++| `ENSEMUS_EGRESS_TARGET` | Egress gateway, on `m3-verified-actions` | With the profile | None | One `host:port`, and the only way out of the stack. The gateway refuses to start without a valid value |
++| `ENSEMUS_SMTP_TLS` | Connector worker | No | `required` | Anything but `none` requires TLS, and a relay that does not offer it is refused. Use `none` only for a relay on a trusted site network |
++| `ENSEMUS_SMTP_MESSAGE_ID_DOMAIN` | Connector worker | No | `ensemus.invalid` | The domain in each Message-ID, which is what someone searches a relay's log for |
++| `COMPOSE_PROFILES` | Compose | No | Empty | `connectors` starts both services. Use it on every command, because a command without it does not see them |
++
++## Settings on branches still being written
++
++**None of these is in this tree.** They were read from the branch named, and each one may change before it merges. `guides-sweep` checks them again against the merged code. A setting existing does not mean its feature is finished.
++
++| Setting | Branch | Secret | What the code says |
++|---|---|---|---|
++| `DATABASE_URL_AGENT` | `m4-foundation` | **Yes** | The agent worker's database login. The `ensemus_agent` role behind it has to exist before the migration that needs it |
++| `ENSEMUS_PRIVATE_MODEL_ENDPOINTS` | `m4-foundation` | No | A comma-separated list of origins that may be private or plain HTTP. Tenants cannot set it |
++| `ENSEMUS_MODEL_CREDENTIALS_REVIEWED` | `m4-foundation` | No | A review reference. With none, a key for a hosted model provider cannot be stored. This is the interlock for the outside review. Do not set it until that review has happened |
++| `ENSEMUS_LICENSE_TRUST_ROOT_FILE` | `m6-foundation` | No, public keys only | The file holding the trust root. Without it, a notice appears on one page, and nothing fails to start |
++| `ENSEMUS_BUNDLE_MANIFEST_FILE` | `m6-foundation` | No | The installed bundle's manifest, so a deployment can say which release it runs |
++| `ENSEMUS_RELEASE` | `m6-foundation` | No | Read at runtime too, there. Default `unreleased` |
++| `ENSEMUS_EXPORT_RETENTION_HOURS` | `m6-foundation` | No | How long an export archive stays in the store. A whole number from 1 to 8760, default 24. It is the operator's to set, and is no promise to anyone |
++| `ENSEMUS_BILLING_ENABLED` | `m8-foundation` | No | Default `false`. Refused with `ENSEMUS_MODE=sovereign` |
++| `ENSEMUS_BILLING_ORGANIZATION_ID`, `ENSEMUS_BILLING_CONNECTION_ID` | `m8-foundation` | No | IDs. Each has to be a UUID |
++| `ENSEMUS_PAYMENT_PROCESSOR` | `m8-foundation` | No | A lower-case name |
++| `ENSEMUS_BREAK_GLASS_ENABLED` | `m8-foundation` | No | Default `false` |
++| `ENSEMUS_BREAK_GLASS_MAX_MINUTES` | `m8-foundation` | No | Required when the one above is `true`. There is no default length |
++| `DATABASE_URL_OPERATOR`, `DATABASE_URL_SUPPORT`, `DATABASE_URL_ERASER` | `m8-foundation` | **Yes** | Named by the operations commands there, which are not built yet. The `ensemus_eraser` role cannot log in until an operator lets it |
++| `ENSEMUS_OTEL_ENDPOINT` | `hx-foundation` | No | Your own trace collector, as an http or https URL with no credentials, query or fragment. Unset, traces go nowhere |
++| `ENSEMUS_OTEL_SAMPLE_RATIO` | `hx-foundation` | No | From 0 to 1. Default 1. Setting it with no endpoint stops the process |
++
++## Test-only settings
++
++**These are not options for a real install.** They are for the project's own tests and gates, and several of them weaken what the product does.
++
++| Setting | Used by | What it does |
++|---|---|---|
++| `ENSEMUS_TEST_BASE` | `tests/helpers/forms.ts`, the gates | The address tests talk to |
++| `ENSEMUS_TEST_PG_PORT` | `compose.test.yaml`, `tests/helpers/stack.ts` | The host port tests reach PostgreSQL on |
++| `ENSEMUS_TEST_TEMPORAL_PORT` | `compose.capture.yaml`, `tests/replay` | The host port tests reach Temporal on |
++| `ENSEMUS_TEST_SMTP_CONTROL_PORT` | `compose.test.yaml` on `m3-verified-actions` | The control port of a test mail sink |
++| `ENSEMUS_COMPOSE_AIRGAP` | `tests/helpers/stack.ts`, the gates | Adds the overlay that makes outside lookups unreachable |
++| `ENSEMUS_UPGRADE_PORT` | `upgrade-gate.mjs` | The port for the gate's own stack. Default 18443 |
++| `ENSEMUS_PARITY_MODE` | `parity-gate.mjs`, `tests/parity/harness.ts` | The mode a parity run expects |
++| `NODE_TLS_REJECT_UNAUTHORIZED` | `tests/helpers/forms.ts`, set to `0` | Turns certificate checks off for tests. **Never set this on anything real** |
++| `DISPATCH_URL`, `KILL_ON` | A test fixture | Crashes a dispatcher on purpose |
++
++`compose.test.yaml` as a whole is test-only. It publishes the database, the store and Temporal to localhost, turns sign-up on by default, adds a second web replica and adds a mock identity provider. `compose.capture.yaml` is test-only too.
++
++## When a setting is wrong
++
++| What you set | What happens |
++|---|---|
++| `ENSEMUS_MODE` missing or unknown, `ENSEMUS_PUBLIC_URL` not a URL or ending in a slash | The first request fails, and so does the health check. The real message names the setting, but the log keeps only `errorCode` `ConfigError`, because the web tier strips error text from its logs |
++| A required secret missing, or its file empty | The same `ConfigError`, in `web`. A worker logs `worker.crashed` with `errorCode` `ConfigError` and exits |
++| `ENSEMUS_OIDC_DISCOVERY_URL` set, with no client ID or secret | The same. **Every request fails, not only sign-in** |
++| `TEMPORAL_CODEC_KEY` not 32 bytes | The process exits, and the log gives `errorCode` `Error` |
++| `next_server_actions_key` missing | `web` exits with `Refusing to start: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY_FILE is not set.` |
++| `ENSEMUS_TRUSTED_PROXIES` unreadable | `proxy` will not start, and who is trusted does not widen |
++| `ENSEMUS_ALLOW_SIGNUP` anything but `true` or `false` | `ConfigError`, as above. It does not fall back to on or off |
++
++A config error names the setting and never its value, so a secret cannot reach a log this way.
+diff --git a/docs/guides/operator/first-owner.md b/docs/guides/operator/first-owner.md
+index 8c4a476f..875adaa5 100644
+--- a/docs/guides/operator/first-owner.md
++++ b/docs/guides/operator/first-owner.md
+@@ -2,13 +2,111 @@
+ title: The first owner and setup token
+ audience: operator
+ area: op-install
+-tickets: []
++tickets: [ID-01]
+ modes: [cloud, byom, sovereign]
+-status: not_written
+-sources: []
++status: written_untested
++sources: [workers/workflow/src/setup-token.ts, packages/database/src/setup-token.ts, packages/auth/src/index.ts, apps/web/src/app/setup/page.tsx, apps/web/src/app/sign-in/page.tsx, apps/web/src/app/page.tsx, apps/web/src/app/invite/[token]/page.tsx, packages/config/src/index.ts, tests/stack/first-owner.test.ts, docs/05-operations/05-container-deployment-runbook.md]
+ tests: []
+ ---
+ 
+ # The first owner and setup token
+ 
+-This page has not been written yet.
++> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
++
++Sign-up is off by default (`ENSEMUS_ALLOW_SIGNUP` is `false`), so a new install has no way for anyone to get an account until you make one possible. You do that by issuing a setup code. The page calls it a setup code, and the database calls it a setup token.
++
++## Step 1: Issue a code
++
++The stack has to be up and migrated. `compose` is the helper from [Installing with Docker Compose](install-compose.md).
++
++```sh
++compose run --rm --no-deps -T migrate node dist/setup-token.js
++```
++
++**Success looks like this,** with a real code and date in place of these:
++
++```text
++Setup code, for one new account, until 2026-01-01T00:00:00.000Z:
++
++AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
++
++Give it to the person setting up, by a private route. They open /setup on this deployment and
++enter it there with their name, email and a password. This code is not stored and cannot be
++shown again. Run this command again if it is lost or runs out.
++```
++
++The code is 43 characters. It goes to this terminal and nowhere else. Only a hash of it is stored, and it is never logged, so if you lose it, run the command again.
++
++**If it fails,** it prints a line holding `setup_token.failed` with an `errorCode` and exits 1. It usually means `postgres` is not running, or a database login is wrong.
++
++## Step 2: Hand it over
++
++Give the code to the first owner by a private route. It works **once**, for **one** account, for **24 hours**. The time is set in the code, not by a setting.
++
++## Step 3: They set up their account
++
++They open `/setup` on your deployment, such as `https://localhost:8443/setup`. They can also get there from the sign-in page, through `Given a setup code? Use it here`. The page asks for `Setup code`, `Name`, `Email` and `Password`, and the button says `Create account`. The password has to be at least 12 characters.
++
++The code goes in the form, and never in an address, so it stays out of browser history and proxy logs.
++
++## Step 4: They create the organization
++
++They are signed in and land on `Set up your organization`. Under `Who is responsible for your data`, the page states who is responsible in this deployment's mode, and it comes from `ENSEMUS_MODE`:
++
++| Mode | The page says this deployment is |
++|---|---|
++| `cloud` | `Ensemus Cloud` |
++| `byom` | `Ensemus with your own models` |
++| `sovereign` | `Ensemus Sovereign` |
++
++**Check this says what you intend.** If it names the wrong mode, stop and fix `ENSEMUS_MODE`, because the organization records the mode it was created in.
++
++They enter a name and choose `Create organization`. They become its `Owner`, and can invite people.
++
++## How to tell it worked
++
++- They reach their organization's home page.
++- This prints how many codes are still usable, and no codes:
++
++```sh
++compose exec -T postgres psql -U postgres -d ensemus -c "select count(*) from identity.setup_tokens where used_at is null and expires_at > now()"
++```
++
++## When it refuses
++
++| What they see | What it means | What to do |
++|---|---|---|
++| `That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one.` | The code was wrong, used or out of time. The message is the same for all three, on purpose, so that nobody can test whether a guess was close | Issue a new one |
++| `We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters.` | The password was too short or too long, or that email already has an account. The code was given back | Try again with the same code |
++| `/sign-up` answers 404 | Sign-up is off. This is the default | Use a code |
++| The API answers 400 with `EMAIL_PASSWORD_SIGN_UP_DISABLED` | Someone tried to sign up directly while it is off. No account was made | Nothing |
++
++## What a code does not do
++
++- **It makes an account and nothing more.** It gives no access to any existing organization. Someone with a new account sees only what they create. Another organization on this deployment answers them with 404, the same as one that does not exist.
++- **It cannot be withdrawn.** There is no command to cancel a code before its time is up. If one leaks, the cost is an unwanted, empty account. Anyone who could reach `/setup` could use it during those 24 hours.
++- **It is not a way to reset a password or recover an account.** It always makes a new account.
++
++## Letting more people in
++
++While sign-up is off, there are two ways for someone else to join.
++
++**Invite them and issue another code.** Someone who can invite does so from the organization's people page. The invitation page tells the person, `No account yet? Ask the person who invited you how to get one`, and links to `/setup`, which brings them back to the invitation afterwards. Issue one code per person.
++
++Ensemus sends no account mail, so a password account's address is unproven. The person sees that they are waiting, and someone who can invite still confirms them on the people page.
++
++**Connect an identity provider.** See [Connecting an identity provider](identity-providers.md), which also says what is not finished.
++
++## Turning sign-up on
++
++Set `ENSEMUS_ALLOW_SIGNUP=true` only if anyone who can reach this deployment should be able to create an account and an organization of their own. Their organizations are isolated from yours, and joining yours still takes an invitation. The limit is 5 sign-ups a minute for each client address, which relies on the setting in [Configuration reference](configuration.md) for `ENSEMUS_TRUSTED_PROXIES`.
++
++Then recreate the web tier, and the sign-in page shows `New here? Create an account`:
++
++```sh
++compose up -d --no-deps --force-recreate --wait web
++```
++
++## Modes
++
++The steps are the same in all three. Who runs them differs: in Sovereign, the customer's operator. For the hosted services, see [Provisioning and suspension](provisioning-and-suspension.md).
+diff --git a/docs/guides/operator/identity-providers.md b/docs/guides/operator/identity-providers.md
+index 3db38296..79b8062b 100644
+--- a/docs/guides/operator/identity-providers.md
++++ b/docs/guides/operator/identity-providers.md
+@@ -2,13 +2,128 @@
+ title: Connecting an identity provider
+ audience: operator
+ area: op-install
+-tickets: []
++tickets: [ID-03]
+ modes: [cloud, byom, sovereign]
+-status: not_written
+-sources: []
++status: written_untested
++sources: [apps/web/src/server/runtime.ts, packages/auth/src/index.ts, apps/web/src/app/sign-in/page.tsx, infrastructure/compose/compose.yaml, infrastructure/compose/compose.test.yaml, tests/integration/auth.test.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/05-operations/05-container-deployment-runbook.md, m7-foundation:packages/auth/src/sso.ts, m7-foundation:docs/06-delivery/m7-slices.md]
+ tests: []
+ ---
+ 
+ # Connecting an identity provider
+ 
+-This page has not been written yet.
++> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
++
++Ensemus has its own accounts, with email and password, built into the web tier. No identity provider is needed. It can also use one provider over OIDC. **That is only partly finished today, so read the next section before you plan around it.**
++
++## What works and what does not
++
++| Thing | State |
++|---|---|
++| Local accounts | Work, and need nothing on this page |
++| The OIDC sign-in flow, with PKCE | The code is there. A test does a full round trip against a mock provider, through the library, without going through the deployed stack |
++| A button for it on the sign-in page | **Not there.** `Sign in to Ensemus` shows the email and password form only. Nothing a person can click starts OIDC |
++| Compose passing the settings to `web` | **Not there.** `compose.yaml` does not name them, so setting them in your settings file does nothing. Step 3 adds them |
++| More than one provider | Not possible. The code has one, named `company-sso` |
++| SAML, multi-factor sign-in, one provider per organization | Not in this tree. These are being written on the M7 branches, and `m7-foundation` holds only the outline |
++| Removing someone when your provider removes them | Not in this tree either |
++
++So you can connect a provider today and check the flow, but people cannot use it from the page until a button exists. This has been reported to the project.
++
++## How it behaves
++
++- **Anyone your provider lets in gets an Ensemus account,** even with `ENSEMUS_ALLOW_SIGNUP=false`. That setting closes email and password sign-up only. So limit who can use this client at your provider.
++- **An account gives access to nothing but itself.** Someone with a new account can see no organization until they are invited, and can create one of their own.
++- **It asks for** the `openid`, `email` and `profile` scopes, using the authorization-code flow with PKCE.
++- **Provider tokens** are encrypted using `auth_secret` before they are stored.
++- **Sessions** last 7 days, and renew once a day while in use. This is set in the code, not by a setting.
++- **Not tested:** what happens when a provider's address matches an existing password account. Try that on a test install before you rely on either answer.
++
++## Step 1: Register a client at your provider
++
++Use the authorization-code flow. The redirect address is your `ENSEMUS_PUBLIC_URL`, followed by a fixed path:
++
++```text
++https://ensemus.example.invalid:8443/api/auth/callback/company-sso
++```
++
++Have your provider send an email claim. Note the client ID, the client secret and the provider's discovery address, which normally ends in `/.well-known/openid-configuration`.
++
++While the review in [Secrets and key rotation](secrets.md) is outstanding, use a test client on a test provider, and not a real one.
++
++## Step 2: Put the client details in files
++
++```sh
++printf '%s' 'the client id' > .local/secrets/oidc_client_id
++printf '%s' 'the client secret' > .local/secrets/oidc_client_secret
++chmod 644 .local/secrets/oidc_client_id .local/secrets/oidc_client_secret
++```
++
++The first command leaves the value in your shell history if your shell keeps one, so clear that afterwards, or write the files with an editor.
++
++## Step 3: Pass them to the web tier
++
++`compose.yaml` does not carry these, so add a small file of your own at `.local/compose.oidc.yaml`. Paths in it are relative to `infrastructure/compose`, not to this file:
++
++```yaml
++services:
++  web:
++    environment:
++      ENSEMUS_OIDC_DISCOVERY_URL: https://idp.example.invalid/.well-known/openid-configuration
++      ENSEMUS_OIDC_CLIENT_ID_FILE: /run/secrets/oidc_client_id
++      ENSEMUS_OIDC_CLIENT_SECRET_FILE: /run/secrets/oidc_client_secret
++    secrets:
++      - oidc_client_id
++      - oidc_client_secret
++
++secrets:
++  oidc_client_id: { file: ../../.local/secrets/oidc_client_id }
++  oidc_client_secret: { file: ../../.local/secrets/oidc_client_secret }
++```
++
++Then change your `compose` helper so that **every** command from now on uses it. Otherwise the next `up` removes the settings again:
++
++```sh
++compose() { docker compose --env-file .local/ensemus.env -f infrastructure/compose/compose.yaml -f .local/compose.oidc.yaml "$@"; }
++compose up -d --no-deps --force-recreate --wait web
++```
++
++## Step 4: Check the flow starts
++
++There is no button, so ask the sign-in route directly. Use your own public address for both the URL and the `origin`:
++
++```sh
++curl --cacert ensemus-root.crt -s -X POST https://localhost:8443/api/auth/sign-in/social \
++  -H 'content-type: application/json' -H 'origin: https://localhost:8443' \
++  -d '{"provider":"company-sso","callbackURL":"/"}'
++```
++
++**Success:** a JSON answer with a `url` at your provider, holding `code_challenge=`. Opening that address should take you to your provider's sign-in, and after that back to the path in Step 1.
++
++This reads the provider's discovery address, so `web` has to be able to reach it.
++
++## When it refuses
++
++| What you see | What it means | What to do |
++|---|---|---|
++| Every page fails, and the `web` log has `errorCode` `ConfigError` | `ENSEMUS_OIDC_DISCOVERY_URL` is set, and a client ID or secret is missing or empty. The web tier builds everything together, so this stops all of it, **including password sign-in** | Fix the files, or remove the override |
++| Status 403 from Step 4 | The `origin` is not your `ENSEMUS_PUBLIC_URL` | Make them match |
++| An error about an unknown provider from Step 4 | `web` did not get the settings | Check Step 3, and run `compose exec -T web ls /run/secrets` |
++| Your provider says the redirect address is wrong | The address registered in Step 1 is not exact | Compare them, including the port |
++| An error after coming back from your provider | Look in the `web` log for `auth.error` and its `errorCode`. The log leaves out addresses and SQL on purpose | Check that your provider sends an email claim |
++
++## An outside connection
++
++An identity provider means the web tier connects to something outside the stack. The project's outbound gate runs with no provider configured, so that traffic is not part of what it counts. On a Sovereign site, the provider has to be on your own network, and your site's firewall decides what `web` can reach. See [Outbound traffic](outbound-traffic.md).
++
++## Turning it off
++
++Go back to the helper with no override, then recreate `web`. People who signed in through the provider keep their accounts and organizations, and have no password, so they cannot sign in until it is connected again or you give them another way in.
++
++```sh
++compose() { docker compose --env-file .local/ensemus.env -f infrastructure/compose/compose.yaml "$@"; }
++compose up -d --no-deps --force-recreate --wait web
++```
++
++## For tests only
++
++`compose.test.yaml` has an `oidc-mock` service under the `test-oidc` profile, with the client ID `ensemus` and a made-up user. It takes anyone, and is for the project's own tests. Never connect it to anything real.
+diff --git a/docs/guides/operator/install-compose.md b/docs/guides/operator/install-compose.md
+index 8ec4891c..fbcee6c0 100644
+--- a/docs/guides/operator/install-compose.md
++++ b/docs/guides/operator/install-compose.md
+@@ -4,12 +4,188 @@ audience: operator
+ area: op-install
+ tickets: [PLAT-15, PLAT-11]
+ modes: [cloud, byom, sovereign]
+-status: not_written
+-sources: []
++status: written_untested
++sources: [infrastructure/compose/compose.yaml, infrastructure/compose/proxy/Caddyfile, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/postgres/provision.sql, infrastructure/compose/temporal/setup-schema.sh, infrastructure/compose/temporal/setup-namespace.sh, infrastructure/containers/Dockerfile.web, infrastructure/containers/Dockerfile.worker, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/telemetry/src/console-guard.ts, apps/web/start.mjs, apps/web/src/app/api/health/ready/route.ts, apps/web/src/app/api/health/live/route.ts, apps/web/src/app/sign-in/page.tsx, workers/workflow/src/migrate.ts, docs/05-operations/05-container-deployment-runbook.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, tests/stack/platform.test.ts]
+ tests: []
+ needs_walkthrough: true
+ ---
+ 
+ # Installing with Docker Compose
+ 
+-This page has not been written yet.
++> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
++
++This installs Ensemus on one host, from a copy of the repository, using `infrastructure/compose/compose.yaml`. It is the same for all three modes, apart from the value of `ENSEMUS_MODE`.
++
++**Read [What you are running](overview.md) first.** It says why you must not store a real credential yet. For a site with no network, this page is not the whole story, so see [Installing with no network](offline-install.md).
++
++## What you need
++
++- Docker Engine with the Compose plugin. The file uses `depends_on` conditions and `--wait`, so it needs Compose version 2.
++- A copy of this repository at the commit you are installing, on the host. There is no published image to pull, so the images are built here.
++- `openssl`, to make your secrets, or Node.js 24 if you are using the generated test values.
++- Network access during the build, for the base images and packages.
++
++No hardware size is given here, because none has been measured. `compose.yaml` limits `web` to 1G of memory, `worker` to 2G and `dispatcher` to 512M. Those are ceilings in a file, not a statement of what you need.
++
++Run every command on this page from the top folder of the repository.
++
++## Step 1: Write your settings
++
++Compose fills in `compose.yaml` from a file of settings. Keep yours in `.local/ensemus.env`. The `.local` folder is ignored by git and stays out of the image builds.
++
++```sh
++mkdir -p .local
++cat > .local/ensemus.env <<'EOF'
++ENSEMUS_MODE=sovereign
++ENSEMUS_HOSTNAME=localhost
++ENSEMUS_PUBLIC_URL=https://localhost:8443
++ENSEMUS_HTTPS_PORT=8443
++ENSEMUS_BIND_ADDRESS=127.0.0.1
++ENSEMUS_ALLOW_SIGNUP=false
++ENSEMUS_TRUSTED_PROXIES=
++ENSEMUS_NETWORK_PREFIX=172.30
++EOF
++```
++
++For a host people reach by name, change three of those together. `ENSEMUS_HOSTNAME` is the name alone, `ENSEMUS_PUBLIC_URL` has the scheme, name and port people use, with no slash at the end, and `ENSEMUS_BIND_ADDRESS` is the address to listen on. For example, `ensemus.example.invalid`, `https://ensemus.example.invalid:8443` and that host's own address. [Configuration reference](configuration.md) explains each setting.
++
++If `172.30.0.0/16` is already in use at your site, set `ENSEMUS_NETWORK_PREFIX` now, such as `172.29`. Changing it later recreates the networks.
++
++## Step 2: Set up the compose command
++
++Every command in these guides uses this helper. Define it in each shell you use:
++
++```sh
++compose() { docker compose --env-file .local/ensemus.env -f infrastructure/compose/compose.yaml "$@"; }
++```
++
++**Always use the same settings.** A plain `docker compose` without the file falls back to the defaults, which can change the network addresses and the public address of a running install. With the helper, a missing settings file stops the command. Variables in your shell override the file, so check that none of these are set: `env | grep ENSEMUS_`.
++
++## Step 3: Make the secrets
++
++The stack reads 22 files from `.local/secrets`. There are two ways to make them.
++
++- **For a real install,** follow [Secrets and key rotation](secrets.md), which gives every command.
++- **For a trial with nothing real in it,** run the generator. Its values are random, but the project calls them throwaway and treats them that way, and nothing looks after them:
++
++```sh
++node infrastructure/scripts/generate-test-secrets.mjs
++```
++
++Either way, check the count. This prints `22`:
++
++```sh
++ls .local/secrets | wc -l
++```
++
++## Step 4: Check that the settings resolve
++
++```sh
++compose config --quiet
++```
++
++It prints nothing and exits 0. Then look at what you are about to run, and confirm the addresses and mode are the ones you meant:
++
++```sh
++compose config | grep -E 'ENSEMUS_(MODE|PUBLIC_URL|HOSTNAME|ALLOW_SIGNUP)'
++```
++
++## Step 5: Build and start
++
++```sh
++compose up -d --build --wait --wait-timeout 300
++```
++
++Three hundred seconds is what the project's CI allows for the stack to become healthy once the images are built. It is not a measurement of how long this takes on your host.
++
++The order follows from `compose.yaml`. `postgres` starts first and, on an empty data folder only, creates the roles and databases. `objects` comes up. `migrate` applies migrations and creates the bucket. `temporal-schema`, `temporal` and `temporal-namespace` follow. Then `web`, `worker` and `dispatcher` start, and `proxy` starts last, once `web` is healthy.
++
++## Step 6: See that it worked
++
++**Every service is where it should be:**
++
++```sh
++compose ps -a
++```
++
++| Service | What success looks like |
++|---|---|
++| `postgres`, `temporal`, `valkey`, `objects`, `web`, `worker`, `dispatcher` | `running`, with `(healthy)` |
++| `proxy` | `running`. It has no health check of its own |
++| `migrate`, `temporal-schema`, `temporal-namespace` | `exited (0)` |
++
++**Migrations finished.** This prints a line holding `migrate.done`:
++
++```sh
++compose logs migrate | grep migrate.done
++```
++
++**The site answers over TLS.** The proxy makes its own certificate from its own local authority, and asks nothing from outside. Copy the root out and use it. People's browsers have to trust this root too, or they will see a warning:
++
++```sh
++compose cp proxy:/data/caddy/pki/authorities/local/root.crt ./ensemus-root.crt
++curl --cacert ensemus-root.crt https://localhost:8443/api/health/ready
++```
++
++That prints `{"status":"ready"}`. It means the web tier can reach PostgreSQL. It says nothing about Temporal or the store, so the `compose ps` check above still matters. `/api/health/live` prints `{"status":"ok"}` as long as the process is answering.
++
++**The sign-in page shows up.** Open `https://localhost:8443/sign-in`, or your own address. You see `Sign in to Ensemus`, and below the form, `Given a setup code? Use it here`. If you see `Create an account` instead, sign-up is on.
++
++**The boundaries hold.** Run the checks at the end of [What you are running](overview.md).
++
++## Step 7: Let the first person in
++
++Sign-up is off by default, so nobody can get an account until you issue a code. See [The first owner and setup token](first-owner.md).
++
++## Step 8: Write down what you installed
++
++Keep a local record, away from this host, of:
++
++- the commit you installed, from `git rev-parse HEAD`
++- the image IDs, from `docker image inspect ensemus/web:local ensemus/worker:local --format '{{.Id}}'`
++- your `.local/ensemus.env`
++- the date of your first good backup, from [Backup and restore](backup-and-restore.md)
++
++You will need these for [Upgrading a release](upgrade.md) and [Rolling back a release](rollback.md).
++
++## When it does not work
++
++| What you see | What it means | What to do |
++|---|---|---|
++| `Couldn't find env file` | You are not in the top folder, or Step 1 was skipped | Change folder, or write the file |
++| An error naming a path under `.local/secrets` | A secret file is missing | Make it. `ls .local/secrets` should show 22 files |
++| An error about an overlapping address pool | `172.30.0.0/16` is already in use | Set `ENSEMUS_NETWORK_PREFIX`, then start again |
++| `compose logs web` says `Refusing to start: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY_FILE is not set.` | The Server Action key is missing or empty. This is on purpose, and it will not fall back to the key built into the image | Check `next_server_actions_key` |
++| `web` stays unhealthy, and its log has `errorCode` `ConfigError` | A required setting or secret is missing or invalid. The log leaves out which one | Check `ENSEMUS_MODE`, then `ENSEMUS_PUBLIC_URL` for a slash at the end, then every file `web` reads, using [Configuration reference](configuration.md) |
++| `migrate` shows `exited (1)`, and its log has `migrate.failed` | Look at its `errorCode`. Web, worker and dispatcher wait for this job and will not start | `28P01` means a password in `.local/secrets` does not match the database. See below |
++| `worker` keeps restarting, and its log has `worker.crashed` | Look at its `errorCode`. A wrong-length `temporal_codec_key` stops it here | Check the file against [Secrets and key rotation](secrets.md) |
++| `compose logs proxy` shows a configuration error | The proxy cannot read `ENSEMUS_TRUSTED_PROXIES` or `ENSEMUS_HOSTNAME` | Correct the value. A bad value stops it, and does not widen who is trusted |
++| The connection fails during the TLS handshake | The name you asked for is not `ENSEMUS_HOSTNAME`. The proxy answers to one name | Use that name, or change the setting |
++| `curl: (60)`, or a browser warning | The client does not trust the proxy's local authority | Use the root from Step 6 |
++| The page loads, and every form fails | `ENSEMUS_PUBLIC_URL` does not match the address in the browser. Sign-in refuses requests from any other origin | Make them match |
++| Sign-in says `Too many attempts from here. Wait a minute, then try again.` for everyone | A proxy of yours is in front of this one, and everyone shares its address | See `ENSEMUS_TRUSTED_PROXIES` in [Configuration reference](configuration.md) |
++
++**The database is only set up once.** `postgres` creates its roles from your password files on an empty data folder, and never again. If you change those files afterwards, nothing updates the database, and connections fail. To change a password on a running install, see [Secrets and key rotation](secrets.md). If first boot went wrong and **there is nothing in this install you want to keep**, remove the data and start over:
++
++```sh
++compose down -v
++```
++
++**Never run `compose down -v` on an install you care about.** The `-v` deletes the database, the file storage and the proxy's certificate authority.
++
++## Day to day
++
++```sh
++compose stop
++compose up -d --wait --wait-timeout 300
++compose logs --tail 40 web worker dispatcher
++```
++
++`stop` keeps everything. Each `up` runs the three one-shot jobs again, which is safe, because each one finds nothing to do.
++
++## What this page leaves out
++
++- **Sending email and webhooks.** These need the `connectors` profile. See [The connector worker](connector-worker.md).
++- **More than one web replica.** `web` has a fixed address, so `--scale web=2` cannot work. See [Scaling and load](scaling-and-load.md).
++- **A hosted service.** See [Hosted environments](hosted-environments.md).
++- **Verifying a release before installing.** See [Verifying a release](verify-a-release.md).
+diff --git a/docs/guides/operator/overview.md b/docs/guides/operator/overview.md
+index 2e81fbc3..9cc1190c 100644
+--- a/docs/guides/operator/overview.md
++++ b/docs/guides/operator/overview.md
+@@ -4,11 +4,135 @@ audience: operator
+ area: op-install
+ tickets: [PLAT-12]
+ modes: [cloud, byom, sovereign]
+-status: not_written
+-sources: []
++status: written_untested
++sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/provision.sql, infrastructure/compose/proxy/Caddyfile, infrastructure/containers/Dockerfile.web, infrastructure/containers/Dockerfile.worker, apps/web/src/server/runtime.ts, apps/web/src/app/page.tsx, apps/web/start.mjs, workers/workflow/src/main.ts, workers/workflow/src/dispatcher.ts, workers/workflow/src/connector-worker.ts, tests/stack/platform.test.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/05-operations/05-container-deployment-runbook.md, m3-verified-actions:infrastructure/compose/compose.yaml]
+ tests: []
+ ---
+ 
+ # What you are running
+ 
+-This page has not been written yet.
++> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
++
++Ensemus runs as a set of containers. The same two images, `web` and `worker`, run in all three commercial modes. The mode is a setting, not a different build. This page says what each part does and which boundaries you are relying on, so you can tell when one has been broken.
++
++## Before you store anything real
++
++ADR-024 says the database roles and the secret-sealing design need an outside security review before any real credential is stored. That review has not happened. Until it has, use generated test values and local test services, and do not put a real provider key, mail password or customer data into a deployment.
++
++Nothing here has had an outside audit or penetration test. The boundaries below are what the code and the stack tests intend. Check them yourself on your own install, using the commands at the end of this page.
++
++## The parts
++
++These are the services in `infrastructure/compose/compose.yaml`.
++
++| Service | What it does | Runs |
++|---|---|---|
++| `proxy` | Caddy. Ends TLS and passes requests to `web`. It holds the only published port | All the time |
++| `web` | The Next.js server: every page, the public API and sign-in | All the time |
++| `worker` | Polls Temporal, and runs workflow steps and upkeep | All the time |
++| `dispatcher` | Takes events from the outbox in PostgreSQL and hands them to Temporal. Also writes the tombstone ledger | All the time |
++| `migrate` | Applies database migrations and creates the storage bucket, then exits | Once per `up` |
++| `postgres` | PostgreSQL with pgvector. Holds Ensemus and, in separate databases, Temporal | All the time |
++| `temporal-schema` | Creates or updates Temporal's own tables, then exits | Once per `up` |
++| `temporal` | The Temporal server, which owns durable workflow state | All the time |
++| `temporal-namespace` | Creates the `default` namespace if it is not there, then exits | Once per `up` |
++| `valkey` | A cache with nothing saved to disk. It runs and is health-checked, and no code connects to it yet | All the time |
++| `objects` | SeaweedFS, as S3-compatible file storage | All the time |
++
++The `connectors` profile adds `connector-worker` and `egress-gateway`. That profile is on the branch `m3-verified-actions` and is off unless you turn it on. See [The connector worker](connector-worker.md).
++
++## The networks
++
++| Network | Who is on it | Why |
++|---|---|---|
++| `edge` | `proxy`, `web` | Requests reach the web tier |
++| `data` | `web`, `worker`, `dispatcher`, `migrate`, `postgres`, `valkey`, `objects` | PostgreSQL and file storage |
++| `temporal` | `worker`, `dispatcher`, `temporal`, `temporal-namespace` | Workflows. **`web` is not on it** |
++| `temporal-db` | `postgres`, `temporal`, `temporal-schema` | Temporal's own database |
++
++Internal names are pinned to fixed addresses under `ENSEMUS_NETWORK_PREFIX`, which is `172.30` unless you change it. Without the pins, Docker would send the name of a stopped container to your site's resolver, and internal names would leave the network during an outage.
++
++## What the web tier cannot do
++
++The web tier is the largest thing exposed to the outside, so it is built to hold as little as possible.
++
++**It has no path to Temporal.** It shares no network with Temporal, has no pinned name for it, and its image holds no Temporal code. When someone starts or approves work, the web tier writes to PostgreSQL in one transaction, and the dispatcher passes that on. If Temporal is down, people can still save work, and the events wait in the outbox.
++
++**It cannot unseal secrets.** It holds only the public half of the sealing key, so it can lock a credential that someone submits and cannot open one. It has no private key, no database login for the `secrets` schema and no Temporal codec key. Only the connector worker holds the private key.
++
++**What it does hold.** A compromised web process would have the `ensemus_app` and `ensemus_auth` database logins, `auth_secret`, the Server Action key and the main file storage key, which can reach the whole bucket. ADR-025 is plain about this: the split between the two database logins protects against a query bug, and not against code running inside the web tier.
++
++## Database roles are narrow
++
++No role has `SUPERUSER`, `CREATEROLE` or `BYPASSRLS`, and that is set in `infrastructure/compose/postgres/provision.sql`. Tenant tables use row-level security, so a query that is not bound to an organization sees no tenant rows.
++
++| Role | Used by | Reaches |
++|---|---|---|
++| `ensemus_migrator` | `migrate`, and the setup code command | Owns the schema. Nothing that stays running uses it |
++| `ensemus_app` | `web`, `worker`, the re-apply command, the connector worker | Tenant tables through row-level security. Not the `secrets` schema |
++| `ensemus_auth` | `web`, for sign-in | The `identity` schema only |
++| `ensemus_dispatcher` | `dispatcher`, the redrive and backlog commands | Outbox state and event metadata across tenants. No event payloads, and no work tables |
++| `ensemus_secrets` | The connector worker | The `secrets` schema only |
++| `temporal` | `temporal`, `temporal-schema` | Temporal's two databases only |
++
++The `postgres` superuser is for provisioning, and for the backup and restore commands you run yourself. Never give it to a service. Other milestones add roles, and [Upgrading a release](upgrade.md) says what that asks of you.
++
++## Other things to rely on, and to keep true
++
++- **Only the proxy publishes a port.** Publishing a container port makes Docker accept traffic to it from other networks, which quietly undoes the network separation above. Do not publish PostgreSQL, Temporal or the store.
++- **Do not use `compose.test.yaml` on a real install.** It publishes those ports, turns sign-up on and adds a test identity provider.
++- **Only IDs cross Temporal.** Workflow inputs and results hold identifiers, outcomes and counters. Content stays in PostgreSQL and file storage. A codec also encrypts what Temporal stores, as a second layer.
++- **`web` and `worker` run as a non-root user on a read-only filesystem.** `web` also refuses to start without a Server Action key for this deployment.
++- **Secrets arrive at runtime as mounted files.** The image builds use none. See [Secrets and key rotation](secrets.md).
++- **Logs hold codes and identifiers, not content.** That also means an error can be just a code. A bad setting shows up in the `web` log as `ConfigError`, with no name attached.
++
++## What the mode changes
++
++Set `ENSEMUS_MODE` to `cloud`, `byom` or `sovereign`. The setup page tells each new organization owner who is responsible, under the heading `Who is responsible for your data`, and the organization records the mode it was created in.
++
++| Mode | The page calls it | Who runs it |
++|---|---|---|
++| `cloud` | `Ensemus Cloud` | Ensemus hosts it and supplies the approved model providers |
++| `byom` | `Ensemus with your own models` | Ensemus hosts it, and the customer brings providers and keys. The page says this does not keep data from Ensemus |
++| `sovereign` | `Ensemus Sovereign` | The customer runs it on infrastructure they control, and is responsible for operating, securing and backing it up |
++
++If you leave `ENSEMUS_MODE` unset, `compose.yaml` uses `sovereign`. Choose before the first owner signs in, because the statement they read is the one in force at that moment.
++
++## Check these on your own install
++
++Run these after installing. `compose` is the helper from [Installing with Docker Compose](install-compose.md).
++
++The web tier holds the public key and no private key. This lists `sealing_public_key.pem`, and nothing with `private` in its name, no `temporal_codec_key` and no `db_secrets_url`:
++
++```sh
++compose exec -T web ls /run/secrets
++```
++
++The web tier cannot connect to Temporal. This prints `blocked`. If you changed `ENSEMUS_NETWORK_PREFIX`, change the address to match:
++
++```sh
++compose exec -T web node -e "const s=require('net').connect({host:'172.30.3.10',port:7233,timeout:3000});s.on('connect',()=>{console.log('connected');s.destroy()});s.on('timeout',()=>{console.log('blocked');s.destroy()});s.on('error',()=>console.log('blocked'))"
++```
++
++The same command against `worker` prints `connected`. That is the control: without it, `blocked` could only mean the address was wrong.
++
++The web tier's database login cannot read sealed secrets. This prints `42501`, PostgreSQL's code for permission denied:
++
++```sh
++compose exec -T web node -e "const {Client}=require('/app/node_modules/.pnpm/node_modules/pg');const c=new Client({connectionString:require('fs').readFileSync('/run/secrets/db_app_url','utf8').trim()});c.connect().then(()=>c.query('select * from secrets.sealed_secrets')).then(()=>console.log('read'),e=>console.log(e.code)).finally(()=>c.end())"
++```
++
++Only the proxy publishes a port. This lists `proxy` and nothing else:
++
++```sh
++compose ps --format '{{.Service}} {{.Publishers}}'
++```
++
++If any of these answers differently, stop and treat it as a security problem, not a setup problem. Find out what changed the configuration before you let anyone in. `tests/stack/platform.test.ts` holds the same checks, for the project's own test runs.
++
++## Where to go next
++
++- [Installing with Docker Compose](install-compose.md)
++- [Configuration reference](configuration.md)
++- [Backup and restore](backup-and-restore.md)
++- [Upgrading a release](upgrade.md)
+diff --git a/docs/guides/operator/secrets.md b/docs/guides/operator/secrets.md
+index 9dbc5632..42c24b31 100644
+--- a/docs/guides/operator/secrets.md
++++ b/docs/guides/operator/secrets.md
+@@ -4,11 +4,238 @@ audience: operator
+ area: op-install
+ tickets: [FOUND-05]
+ modes: [cloud, byom, sovereign]
+-status: not_written
+-sources: []
++status: written_untested
++sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/temporal/temporal-start.sh, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/secrets/src/broker.ts, packages/workflows/src/codec.ts, packages/auth/src/index.ts, apps/web/start.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/main.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/specifications/implementation-backlog.csv, m3-verified-actions:apps/web/src/server/api.ts]
+ tests: []
+ ---
+ 
+ # Secrets and key rotation
+ 
+-This page has not been written yet.
++> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
++
++The stack reads 22 secret files. This page says what each one is for, how to make it, how to change it, and **which ones cannot be changed safely today**. Read that part before you rely on any of them.
++
++## Do not store real provider credentials yet
++
++The way Ensemus seals credentials is in ADR-024 D5. The backlog ticket for it, `FOUND-05`, is waiting on an outside security review, and its acceptance says that review must finish before any real credential is stored. Until then, use only generated test values for provider keys and mail passwords, against local test services.
++
++The files on this page are the install's own keys and passwords, and you have to have them for the stack to run at all. Make them properly anyway, and treat them as secrets.
++
++## Where they live
++
++Every file sits in `.local/secrets`, in the repository's top folder. `compose.yaml` names these paths directly, and mounts each file at `/run/secrets` in only the containers listed for it. The `.local` folder is ignored by git, and `.dockerignore` keeps it out of the image builds.
++
++**File permissions.** Compose mounts each file with its permissions from the host, and the containers do not run as root, so each file has to be readable by everyone (`644`), as the generator makes them. Protect the folder instead, so that only the account running Compose can open it:
++
++```sh
++chmod 700 .local/secrets
++```
++
++That folder setting has not been tried on a running system. If a container reports that it cannot read a secret, this is the first thing to look at.
++
++Anyone who can run Docker on this host can read every one of these files, from the host or through a container. Limit who has that.
++
++## Who gets what
++
++| File | Given to | What it is | Form |
++|---|---|---|---|
++| `db_superuser_password` | `postgres` | The `postgres` superuser. Used only to create the database, on an empty data folder | Hex |
++| `db_migrator_password`, `db_migrator_url` | `postgres`, `migrate` | Schema owner | Hex, and a URL |
++| `db_app_password`, `db_app_url` | `postgres`, `web`, `worker` | Tenant data through row-level security | Hex, and a URL |
++| `db_auth_password`, `db_auth_url` | `postgres`, `web` | Sign-in tables | Hex, and a URL |
++| `db_dispatcher_password`, `db_dispatcher_url` | `postgres`, `dispatcher` | Outbox | Hex, and a URL |
++| `db_secrets_password`, `db_secrets_url` | `postgres`, `worker` | The `secrets` schema. Only the connector worker's code reads it | Hex, and a URL |
++| `db_temporal_password` | `postgres`, `temporal`, `temporal-schema` | Temporal's database | Hex |
++| `objects_access_key`, `objects_secret_key` | `web`, `worker`, `migrate` | The store's main identity, which is an administrator of the whole store | Hex |
++| `objects_ledger_access_key`, `objects_ledger_secret_key` | `dispatcher` | Reaches only the `tombstone-ledger/` prefix. See [After a restore](after-a-restore.md) | Hex |
++| `objects_identity.json` | `objects` | Lists both identities above and what each may do | JSON |
++| `auth_secret` | `web` | Signs session cookies, and encrypts provider tokens from sign-in | 32 bytes, base64 |
++| `next_server_actions_key` | `web` | Encrypts Server Action data for this deployment, in place of the key built into the image | 32 bytes, base64 |
++| `temporal_codec_key` | `worker`, `dispatcher` | Encrypts what Temporal stores | 32 bytes, base64. Anything else stops the process |
++| `sealing_public_key.pem` | `web` | Seals credentials people submit | RSA 3072, SPKI PEM |
++| `sealing_private_key.pem` | `worker` | Unseals them. Only the connector worker's code reads it | RSA 3072, PKCS8 PEM |
++
++## Making them
++
++These commands make all 22 files. Run them from the repository's top folder, on the host, with a shell such as `bash`:
++
++```sh
++mkdir -p .local/secrets
++cd .local/secrets
++
++for role in superuser migrator app auth dispatcher secrets temporal; do
++  openssl rand -hex 24 | tr -d '\r\n' > "db_${role}_password"
++done
++
++for role in migrator app auth dispatcher secrets; do
++  printf 'postgres://ensemus_%s:%s@postgres:5432/ensemus' "$role" "$(cat "db_${role}_password")" > "db_${role}_url"
++done
++
++openssl rand -hex 12 | tr -d '\r\n' > objects_access_key
++openssl rand -hex 24 | tr -d '\r\n' > objects_secret_key
++openssl rand -hex 12 | tr -d '\r\n' > objects_ledger_access_key
++openssl rand -hex 24 | tr -d '\r\n' > objects_ledger_secret_key
++
++cat > objects_identity.json <<EOF
++{
++  "identities": [
++    {
++      "name": "ensemus",
++      "credentials": [
++        { "accessKey": "$(cat objects_access_key)", "secretKey": "$(cat objects_secret_key)" }
++      ],
++      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
++    },
++    {
++      "name": "ensemus-ledger",
++      "credentials": [
++        { "accessKey": "$(cat objects_ledger_access_key)", "secretKey": "$(cat objects_ledger_secret_key)" }
++      ],
++      "actions": ["Read:ensemus/tombstone-ledger/*", "Write:ensemus/tombstone-ledger/*"]
++    }
++  ]
++}
++EOF
++
++openssl rand -base64 32 | tr -d '\r\n' > auth_secret
++openssl rand -base64 32 | tr -d '\r\n' > temporal_codec_key
++openssl rand -base64 32 | tr -d '\r\n' > next_server_actions_key
++
++openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out sealing_private_key.pem
++openssl pkey -in sealing_private_key.pem -pubout -out sealing_public_key.pem
++
++chmod 644 ./*
++cd ../..
++chmod 700 .local/secrets
++```
++
++**How to tell it worked.** `ls .local/secrets | wc -l` prints `22`. These commands were run on a machine with no containers, and the results had the file names `compose.yaml` asks for and the forms the code reads. That does not show that a stack starts with them.
++
++**Use hex for your own passwords.** Passwords go inside a URL, so any character that means something in a URL has to be percent-encoded, in the URL and not in the password file. If the `_url` and `_password` files disagree, the role is created with one password and the service tries another.
++
++**The generator.** `node infrastructure/scripts/generate-test-secrets.mjs` makes the same files for test stacks. Its own header says they are test values only. It leaves any existing file alone, apart from `objects_identity.json`, which it rewrites from the current keys every time.
++
++## Keep a copy, away from this host
++
++A database backup does not hold these. Losing some of them costs more than losing others:
++
++| If you lose | What happens |
++|---|---|
++| `sealing_private_key.pem` | Every sealed credential can never be opened again, and has to be entered again |
++| `temporal_codec_key` | Running and paused workflows can no longer be decoded |
++| `auth_secret` | Everyone is signed out. Provider tokens stored from sign-in cannot be read until the next sign-in |
++| Any database password | Reset it. See below |
++| `objects_*` | Make new ones. See below |
++
++Keep the copy encrypted, in a different place from your database backups. Whoever has both has everything.
++
++## Changing them
++
++Replacing a file does not change a running container, so each change ends by recreating what uses it. Where a change has a cost to people, the table says so.
++
++Nothing in this section has been run. No test in this project changes any of these on a running stack, so try it on a copy first.
++
++| File | Can you change it today | What it costs |
++|---|---|---|
++| Database passwords and URLs | Yes, in two places | Services restart |
++| `objects_*` and the identity file | Yes | File access stops briefly |
++| `auth_secret` | Yes, there is one value at a time | Everyone is signed out |
++| `next_server_actions_key` | Yes, there is one value at a time | Pages already open have to be reloaded |
++| `temporal_codec_key` | **No safe way today** | See below |
++| Sealing key pair | **No way today** | See below |
++
++### Database passwords
++
++The password files are only read on an empty data folder, so changing the file does not change the database. Change the role first, then both files. `\password` prompts for the value, which keeps it out of your shell history and the process list:
++
++```sh
++compose exec postgres psql -U postgres -d postgres
++```
++
++```text
++\password ensemus_app
++\q
++```
++
++Then put the same value in `.local/secrets/db_app_password`, change the password in `.local/secrets/db_app_url`, and recreate what uses it:
++
++```sh
++compose up -d --no-deps --force-recreate --wait web worker
++```
++
++| Role | Files to change | Recreate |
++|---|---|---|
++| `ensemus_app` | `db_app_password`, `db_app_url` | `web`, `worker` |
++| `ensemus_auth` | `db_auth_password`, `db_auth_url` | `web` |
++| `ensemus_dispatcher` | `db_dispatcher_password`, `db_dispatcher_url` | `dispatcher` |
++| `ensemus_secrets` | `db_secrets_password`, `db_secrets_url` | `worker`, and the connector worker if you run it |
++| `ensemus_migrator` | `db_migrator_password`, `db_migrator_url` | Nothing. `migrate` reads it on its next run |
++| `temporal` | `db_temporal_password` | `temporal`, then `worker` and `dispatcher` |
++| `postgres` | `db_superuser_password` | Nothing. It is only read on an empty data folder |
++
++**How to tell it worked:** `compose ps` shows each one healthy. A wrong value shows as `errorCode` `28P01` in that service's log.
++
++### File storage keys
++
++`objects` reads its identities when it starts. To change either pair, write the new values to the two key files, rewrite `objects_identity.json` using the block above, then recreate the store first and everything using the key after it:
++
++```sh
++compose up -d --no-deps --force-recreate --wait objects
++compose up -d --no-deps --force-recreate --wait web worker dispatcher
++```
++
++**How to tell it worked:** `https://localhost:8443/api/health/ready` does not cover the store, so upload a file to a work item, then download it. For the ledger pair, delete a test file, then see that the backlog stays at zero:
++
++```sh
++compose run --rm --no-deps dispatcher node dist/ledger-backlog.js
++```
++
++**Rotate the ledger pair whenever you find a forged entry,** because the same key can write another. See [After a restore](after-a-restore.md).
++
++### `auth_secret`
++
++The code reads one value, and there is no setting for an old one. Everyone is signed out when `web` is recreated, and has to sign in again. Their data is not touched.
++
++```sh
++openssl rand -base64 32 | tr -d '\r\n' > .local/secrets/auth_secret
++compose up -d --no-deps --force-recreate --wait web
++```
++
++### `next_server_actions_key`
++
++The same, with its own file. A page already open in a browser holds data encrypted with the old key, so its forms stop working until it is reloaded.
++
++### `temporal_codec_key`: no safe way today
++
++The codec holds one key and has no way to try an older one. Everything Temporal has stored under the old key, including open workflows, paused approvals and each organization's reminder schedule, becomes unreadable to the worker. **Do not replace it on a running install.** There is no re-encryption command.
++
++If you believe it has leaked, tell your security owner. What it protects is a second layer over payloads that should hold only IDs, so a leak needs someone who can also read Temporal's database, and that database is not published.
++
++### The sealing key pair: no way today
++
++`SecretBroker` can hold several keys and rewrap a tenant's data keys under a new one, but nothing lets you use that. The worker is given exactly one private key, there is no setting for a second, and no command calls `rotateTenant`.
++
++If you replace the pair, every existing sealed credential stops opening. The code answers `SECRET_UNAVAILABLE`, and each one has to be entered again. Since real credentials must not be stored yet, there should be none to lose.
++
++This gap is listed for the project to close before the outside review.
++
++## When something refuses
++
++| What you see | What it means |
++|---|---|
++| `Refusing to start: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY_FILE is not set.` | The key file is missing or empty. It will not fall back to the key built into the image |
++| `errorCode` `ConfigError` in a log | A required secret is missing, or its file is empty. The original message says which, as `Missing required secret NAME or NAME_FILE` or `NAME_FILE points to an empty file`. The web tier's logs keep only the code |
++| `errorCode` `EACCES` | A container could not read a file. Check that it is `644` |
++| `errorCode` `Error` as the worker starts | Often `temporal_codec_key` not decoding to 32 bytes |
++| `errorCode` `28P01` | A database password is wrong. The URL and the role disagree |
++| A file in the store refused with status 403 | The identity does not reach it. This is what the ledger identity should get for a customer's file |
++
++## If a secret leaks
++
++- **What a compromised web tier holds** is in [What you are running](overview.md). It does not hold the private key or the codec key.
++- **`objects_ledger_*`:** whoever has it can refuse any tenant by writing one object, and can write entries naming files. It cannot read or delete a customer's file. Rotate it, and read [After a restore](after-a-restore.md).
++- **`objects_access_key`:** it reaches every file in the store. Rotate it and tell your security owner.
++- **`auth_secret`:** rotate it, which signs everyone out.
++- **A database login:** change the password as above. Row-level security limits `ensemus_app` to a bound tenant, but whoever holds the login can bind any tenant.
++
++A leak of customer data can carry duties of its own, which are for your organization to work out.

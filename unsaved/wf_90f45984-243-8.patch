@@ -1,0 +1,835 @@
+diff --git a/apps/web/src/app/globals.css b/apps/web/src/app/globals.css
+index 9e988751..c134b058 100644
+--- a/apps/web/src/app/globals.css
++++ b/apps/web/src/app/globals.css
+@@ -306,6 +306,21 @@ textarea[aria-invalid='true'] {
+ .nowrap {
+   white-space: nowrap;
+ }
++/* Keys and signed files, which are long and have to be read character by character. */
++.mono {
++  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
++  font-size: 0.8125rem;
++}
++/* A record from an archive, shown as it came, which must wrap and never push the page sideways. */
++.record-text {
++  white-space: pre-wrap;
++  overflow-wrap: anywhere;
++  margin: 0.5rem 0 0;
++}
++/* A wrapper that exists for the markup only, such as a mapped pair inside a list of terms. */
++.contents {
++  display: contents;
++}
+ 
+ /* The pages someone sees before they are in an organization, and the pages for when something fails. */
+ .centered {
+diff --git a/apps/web/src/app/o/[organizationId]/layout.tsx b/apps/web/src/app/o/[organizationId]/layout.tsx
+index 116d52e7..2504268e 100644
+--- a/apps/web/src/app/o/[organizationId]/layout.tsx
++++ b/apps/web/src/app/o/[organizationId]/layout.tsx
+@@ -1,5 +1,6 @@
+ import { countUnread, listMyPendingApprovals } from '@ensemus/application';
+ import { getOrganization } from '@ensemus/database';
++import { can } from '@ensemus/domain/policy';
+ import Link from 'next/link';
+ import { notFound } from 'next/navigation';
+ import type { ReactNode } from 'react';
+@@ -49,6 +50,14 @@ export default async function OrganizationLayout({
+               { href: `${base}/people`, label: 'People and teams' },
+               { href: `${base}/clients`, label: 'Clients and projects' },
+               { href: `${base}/inbox`, label: 'Inbox', count: unread },
++              // By role alone. This layout runs on every page, so it never reads a license: nothing
++              // about one can reach a request (ADR-030 D2).
++              ...(can(context.role, 'license.view')
++                ? [
++                    { href: `${base}/license`, label: 'License and support' },
++                    { href: `${base}/data`, label: 'Export and import' },
++                  ]
++                : []),
+             ]}
+           />
+           <div className="sidebar-end">
+diff --git a/docs/specifications/openapi.yaml b/docs/specifications/openapi.yaml
+index 54cc6d0b..010de738 100644
+--- a/docs/specifications/openapi.yaml
++++ b/docs/specifications/openapi.yaml
+@@ -761,7 +761,6 @@ paths:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+     get:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: What this organization's license and maintenance say
+       description: >-
+@@ -773,18 +772,22 @@ paths:
+           content:
+             application/json:
+               schema: {$ref: '#/components/schemas/LicenseStatus'}
++        '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+   /organizations/{organization_id}/license/documents:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+     post:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: Install a signed license, maintenance statement, advisory or support policy
+       description: >-
+         Owners only. A file that does not verify changes nothing. Installing the same file twice is safe, and
+-        answers 200 the second time.
++        answers 200 the second time. A JSON body here has the same 256 KB limit as any other, and the page's
++        form takes a document up to the limit stated on the field.
+       requestBody:
+         required: true
+         content:
+@@ -802,13 +805,17 @@ paths:
+             application/json:
+               schema: {$ref: '#/components/schemas/InstalledDocument'}
+         '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
++        '413': {$ref: '#/components/responses/PayloadTooLarge'}
++        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+   /organizations/{organization_id}/advisories:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+     get:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: Signed security advisories installed here, newest first
+       responses:
+@@ -822,13 +829,16 @@ paths:
+                 required: [items]
+                 properties:
+                   items: {type: array, items: {$ref: '#/components/schemas/Advisory'}}
++        '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+   /organizations/{organization_id}/exports:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+     get:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: Archives of this organization, newest first
+       responses:
+@@ -842,10 +852,13 @@ paths:
+                 required: [items]
+                 properties:
+                   items: {type: array, items: {$ref: '#/components/schemas/OrganizationExport'}}
++        '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+     post:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: Ask for an archive, sealed to a public key you hold the private half of
+       description: >-
+@@ -863,15 +876,19 @@ paths:
+             application/json:
+               schema: {$ref: '#/components/schemas/OrganizationExport'}
+         '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
+         '409': {$ref: '#/components/responses/Conflict'}
++        '413': {$ref: '#/components/responses/PayloadTooLarge'}
++        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+   /organizations/{organization_id}/exports/{export_id}:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+       - $ref: '#/components/parameters/ExportID'
+     get:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: One archive's status
+       responses:
+@@ -880,22 +897,34 @@ paths:
+           content:
+             application/json:
+               schema: {$ref: '#/components/schemas/OrganizationExport'}
++        '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+   /organizations/{organization_id}/exports/{export_id}/archive:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+       - $ref: '#/components/parameters/ExportID'
+     get:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: Download the archive, a tar of sealed parts
+       responses:
+         '200':
+           description: The archive
++          headers:
++            Content-Disposition:
++              required: true
++              schema: {type: string, pattern: '^attachment; filename="[A-Za-z0-9._-]+"$'}
++            Cache-Control:
++              required: true
++              schema: {type: string, enum: [no-store]}
+           content:
+             application/x-tar:
+               schema: {type: string, format: binary}
++        '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
+         '409': {$ref: '#/components/responses/Conflict'}
+@@ -904,11 +933,12 @@ paths:
+           content:
+             application/json:
+               schema: {$ref: '#/components/schemas/Error'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+   /organizations/{organization_id}/imports:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+     post:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: Say this new, empty organization is to take an archive
+       description: >-
+@@ -920,15 +950,18 @@ paths:
+           content:
+             application/json:
+               schema: {$ref: '#/components/schemas/OrganizationImport'}
++        '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
+         '409': {$ref: '#/components/responses/Conflict'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+   /organizations/{organization_id}/imports/{import_id}:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+       - $ref: '#/components/parameters/ImportID'
+     get:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: How an import went, with counts and warnings
+       responses:
+@@ -937,13 +970,16 @@ paths:
+           content:
+             application/json:
+               schema: {$ref: '#/components/schemas/OrganizationImport'}
++        '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+   /organizations/{organization_id}/imported-people:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+     get:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: People from the archive, and which of them have been linked to a member here
+       responses:
+@@ -957,8 +993,12 @@ paths:
+                 required: [items]
+                 properties:
+                   items: {type: array, items: {$ref: '#/components/schemas/ImportedPerson'}}
++        '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+   /organizations/{organization_id}/imported-people/{source_membership_id}/link:
+     parameters:
+       - $ref: '#/components/parameters/OrganizationID'
+@@ -967,7 +1007,6 @@ paths:
+         required: true
+         schema: {type: string, format: uuid}
+     post:
+-      x-ensemus-status: planned
+       tags: [commercial]
+       summary: Say this member here is that person from the archive
+       description: Owners only. Moves what they owned to them, and grants no role.
+@@ -983,9 +1022,14 @@ paths:
+             application/json:
+               schema: {$ref: '#/components/schemas/ImportedPerson'}
+         '400': {$ref: '#/components/responses/BadRequest'}
++        '401': {$ref: '#/components/responses/Unauthorized'}
+         '403': {$ref: '#/components/responses/Forbidden'}
+         '404': {$ref: '#/components/responses/NotFound'}
+         '409': {$ref: '#/components/responses/Conflict'}
++        '413': {$ref: '#/components/responses/PayloadTooLarge'}
++        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
++        '500': {$ref: '#/components/responses/InternalError'}
++        '503': {$ref: '#/components/responses/RestorePending'}
+ components:
+   securitySchemes:
+     sessionCookie:
+diff --git a/packages/contracts/generated/openapi.d.ts b/packages/contracts/generated/openapi.d.ts
+index 38a4aed3..c1a7b415 100644
+--- a/packages/contracts/generated/openapi.d.ts
++++ b/packages/contracts/generated/openapi.d.ts
+@@ -1394,8 +1394,12 @@ export interface paths {
+                         "application/json": components["schemas"]["LicenseStatus"];
+                     };
+                 };
++                400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         put?: never;
+@@ -1420,7 +1424,7 @@ export interface paths {
+         put?: never;
+         /**
+          * Install a signed license, maintenance statement, advisory or support policy
+-         * @description Owners only. A file that does not verify changes nothing. Installing the same file twice is safe, and answers 200 the second time.
++         * @description Owners only. A file that does not verify changes nothing. Installing the same file twice is safe, and answers 200 the second time. A JSON body here has the same 256 KB limit as any other, and the page's form takes a document up to the limit stated on the field.
+          */
+         post: {
+             parameters: {
+@@ -1457,8 +1461,13 @@ export interface paths {
+                     };
+                 };
+                 400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
++                413: components["responses"]["PayloadTooLarge"];
++                415: components["responses"]["UnsupportedMediaType"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         delete?: never;
+@@ -1501,8 +1510,12 @@ export interface paths {
+                         };
+                     };
+                 };
++                400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         put?: never;
+@@ -1547,8 +1560,12 @@ export interface paths {
+                         };
+                     };
+                 };
++                400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         put?: never;
+@@ -1582,9 +1599,14 @@ export interface paths {
+                     };
+                 };
+                 400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
+                 409: components["responses"]["Conflict"];
++                413: components["responses"]["PayloadTooLarge"];
++                415: components["responses"]["UnsupportedMediaType"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         delete?: never;
+@@ -1627,8 +1649,12 @@ export interface paths {
+                         "application/json": components["schemas"]["OrganizationExport"];
+                     };
+                 };
++                400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         put?: never;
+@@ -1667,12 +1693,16 @@ export interface paths {
+                 /** @description The archive */
+                 200: {
+                     headers: {
++                        "Content-Disposition": string;
++                        "Cache-Control": "no-store";
+                         [name: string]: unknown;
+                     };
+                     content: {
+                         "application/x-tar": string;
+                     };
+                 };
++                400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
+                 409: components["responses"]["Conflict"];
+@@ -1685,6 +1715,8 @@ export interface paths {
+                         "application/json": components["schemas"]["Error"];
+                     };
+                 };
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         put?: never;
+@@ -1732,9 +1764,13 @@ export interface paths {
+                         "application/json": components["schemas"]["OrganizationImport"];
+                     };
+                 };
++                400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
+                 409: components["responses"]["Conflict"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         delete?: never;
+@@ -1777,8 +1813,12 @@ export interface paths {
+                         "application/json": components["schemas"]["OrganizationImport"];
+                     };
+                 };
++                400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         put?: never;
+@@ -1823,8 +1863,12 @@ export interface paths {
+                         };
+                     };
+                 };
++                400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         put?: never;
+@@ -1879,9 +1923,14 @@ export interface paths {
+                     };
+                 };
+                 400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
+                 403: components["responses"]["Forbidden"];
+                 404: components["responses"]["NotFound"];
+                 409: components["responses"]["Conflict"];
++                413: components["responses"]["PayloadTooLarge"];
++                415: components["responses"]["UnsupportedMediaType"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
+             };
+         };
+         delete?: never;
+diff --git a/tests/unit/openapi-contract.test.ts b/tests/unit/openapi-contract.test.ts
+index 213eb52d..8bf6c6a2 100644
+--- a/tests/unit/openapi-contract.test.ts
++++ b/tests/unit/openapi-contract.test.ts
+@@ -1,6 +1,6 @@
+ // API-12: the spec against the routes that exist, and the validator against responses that must fail.
+ // tests/stack/api.test.ts puts every real response through the same validator.
+-import { describe, expect, it } from 'vitest';
++import { describe, expect, it, vi } from 'vitest';
+ import {
+   contractProblems,
+   exportedMethods,
+@@ -10,6 +10,11 @@ import {
+   spec,
+ } from '../helpers/openapi';
+ 
++// Importing the real package from outside a server component throws, which is what it is for.
++vi.mock('../../apps/web/node_modules/server-only/index.js', () => ({}));
++
++const dto = await import('../../apps/web/src/server/sovereign-dto');
++
+ describe('which methods a route file exports', () => {
+   it.each([
+     ['a const', 'export const GET = route(handler);', ['GET']],
+@@ -109,18 +114,6 @@ describe('the spec and the routes', () => {
+       'knowledge/search',
+       'model-profiles',
+       'entitlements',
+-      // M6 until each route lands. The slices that build them remove these as they land (ADR-030).
+-      'license',
+-      'license/documents',
+-      'advisories',
+-      'exports',
+-      'exports',
+-      'exports/{export_id}',
+-      'exports/{export_id}/archive',
+-      'imports',
+-      'imports/{import_id}',
+-      'imported-people',
+-      'imported-people/{source_membership_id}/link',
+     ]);
+   });
+ });
+@@ -245,3 +238,330 @@ describe('the validator', () => {
+     expect(found).toEqual([]);
+   });
+ });
++
++// COMM-03, COMM-05: the shapes the Sovereign routes answer with, against the spec. tests/stack/sovereign-api.test.ts
++// puts real responses through the same validator.
++describe('what the Sovereign routes answer with', () => {
++  const organizationPath = `/api/v1/organizations/${ORG}`;
++  const answer = (method: string, path: string, status: number, body: unknown) =>
++    contractProblems({
++      method,
++      path: `${organizationPath}/${path}`,
++      status,
++      headers: json(),
++      text: JSON.stringify(body),
++    }).problems;
++
++  const when = new Date('2027-03-01T10:00:00.000Z');
++  const license = {
++    licenseId: ID,
++    licensee: { displayName: 'Test Licensee', contractReference: 'TEST-1' },
++    term: { kind: 'pilot', review_on: '2027-06-01' },
++    licensedRelease: { line: '2.0', version: '2.0.0' },
++    footprint: {
++      organizations: null,
++      seats: 12,
++      production_deployments: null,
++      nonproduction_deployments: null,
++    },
++    components: ['web'],
++    updateRights: {
++      security_patches_after_lapse: 'none',
++      major_versions_with_maintenance: 'separate_purchase',
++      releases_published_during_maintenance: 'kept_after_lapse',
++      outside_rights_on_install: 'warn',
++    },
++    issuedAt: when,
++    keyIds: ['test-key'],
++    testKey: true,
++    retiredKey: false,
++  } as const;
++  const status = {
++    standing: 'licensed',
++    license,
++    maintenance: { status: 'lapsed', lastCoveredOn: '2027-01-31' },
++    runningRelease: {
++      version: '2.0.0',
++      verdict: { covered: false, basis: null, onInstall: 'warn' },
++    },
++    seatsInUse: 3,
++    notices: ['maintenance_lapsed', 'signed_with_test_key'],
++  } as const;
++  const exportView = {
++    id: ID,
++    status: 'ready',
++    scope: 'standard',
++    recipientKeyId: 'a'.repeat(32),
++    requestedAt: when,
++    finishedAt: when,
++    expiresAt: when,
++    partCount: 2,
++    recordCount: 9,
++    archiveBytes: 1024,
++    excluded: { restrictedWork: 1, restrictedArtifacts: 0, restrictedClients: 2 },
++    failureCode: null,
++    downloadable: true,
++  } as const;
++  const importView = {
++    id: ID,
++    status: 'completed_with_warnings',
++    requestedAt: when,
++    finishedAt: when,
++    sourceOrganizationId: ORG,
++    exportedAt: when,
++    sourceRelease: '2.0.0',
++    appliedCounts: { work_units: 4 },
++    warningCounts: { PERSON_NOT_LINKED: 2 },
++    failureCode: null,
++  } as const;
++  const person = {
++    sourceMembershipId: ID,
++    displayName: 'A Person',
++    email: 'person@example.invalid',
++    sourceRole: 'admin',
++    targetMembershipId: null,
++    linkedAt: null,
++  } as const;
++
++  it('matches for a license, with every field the spec lists and no others', () => {
++    const body = dto.licenseStatusDto(status);
++    expect(answer('GET', 'license', 200, body)).toEqual([]);
++    expect(body.license).toMatchObject({
++      term: { kind: 'pilot', review_on: '2027-06-01' },
++      footprint_seats: 12,
++      test_key: true,
++    });
++    expect(body.running_release).toEqual({ version: '2.0.0', covered: false });
++    // A person reads these on the page. They are not part of what the API promises.
++    expect(JSON.stringify(body)).not.toMatch(/update_rights|updateRights|components/);
++  });
++
++  it('matches with nothing installed, and with a running release no rights were checked for', () => {
++    const empty = dto.licenseStatusDto({
++      ...status,
++      standing: 'unlicensed',
++      license: null,
++      maintenance: { status: 'no_agreement', lastCoveredOn: null },
++      runningRelease: { version: '2.0.0', verdict: null },
++      notices: ['no_license'],
++    });
++    expect(answer('GET', 'license', 200, empty)).toEqual([]);
++    expect(empty.running_release).toEqual({ version: '2.0.0', covered: null });
++    expect(
++      answer('GET', 'license', 200, dto.licenseStatusDto({ ...status, runningRelease: null })),
++    ).toEqual([]);
++  });
++
++  it('matches for a document that was installed, once and again', () => {
++    const body = dto.installedDocumentDto({
++      type: 'license',
++      id: ID,
++      created: true,
++      testKey: true,
++    });
++    expect(answer('POST', 'license/documents', 201, body)).toEqual([]);
++    expect(answer('POST', 'license/documents', 200, { ...body, created: false })).toEqual([]);
++  });
++
++  it('matches for advisories', () => {
++    const item = dto.advisoryDto({
++      advisoryId: 'ADV-1',
++      severity: 'high',
++      title: 'A title',
++      summary: 'A summary',
++      affectedVersions: ['2.0.0'],
++      fixedInVersions: ['2.0.1'],
++      issuedAt: when,
++      affectsThisRelease: null,
++      testKey: false,
++    });
++    expect(answer('GET', 'advisories', 200, { items: [item] })).toEqual([]);
++  });
++
++  it('matches for an export at every status, finished or not', () => {
++    const ready = dto.organizationExportDto(exportView);
++    expect(answer('POST', 'exports', 202, ready)).toEqual([]);
++    expect(answer('GET', 'exports', 200, { items: [ready] })).toEqual([]);
++    expect(answer('GET', `exports/${ID}`, 200, ready)).toEqual([]);
++    expect(ready.excluded).toEqual({
++      restricted_work: 1,
++      restricted_artifacts: 0,
++      restricted_clients: 2,
++    });
++    const waiting = dto.organizationExportDto({
++      ...exportView,
++      status: 'requested',
++      finishedAt: null,
++      expiresAt: null,
++      downloadable: false,
++    });
++    expect(answer('GET', `exports/${ID}`, 200, waiting)).toEqual([]);
++    const failed = dto.organizationExportDto({
++      ...exportView,
++      status: 'failed',
++      failureCode: 'BYTES_CHANGED',
++      downloadable: false,
++    });
++    expect(answer('GET', `exports/${ID}`, 200, failed)).toEqual([]);
++  });
++
++  it('matches for an import and for the people in it', () => {
++    const done = dto.organizationImportDto(importView);
++    expect(answer('GET', `imports/${ID}`, 200, done)).toEqual([]);
++    const fresh = dto.organizationImportDto({
++      ...importView,
++      status: 'requested',
++      finishedAt: null,
++      sourceOrganizationId: null,
++      exportedAt: null,
++      sourceRelease: null,
++      appliedCounts: {},
++      warningCounts: {},
++    });
++    expect(answer('POST', 'imports', 201, fresh)).toEqual([]);
++    const listed = dto.importedPersonDto(person);
++    expect(answer('GET', 'imported-people', 200, { items: [listed] })).toEqual([]);
++    const linked = dto.importedPersonDto({ ...person, targetMembershipId: ID, linkedAt: when });
++    expect(answer('POST', `imported-people/${ID}/link`, 200, linked)).toEqual([]);
++  });
++
++  it('declares every failure a route can give, as the implemented routes do', () => {
++    const sovereign = operations().filter(({ path }) =>
++      /\/(license|advisories|exports|imports|imported-people)/.test(path),
++    );
++    expect(sovereign).toHaveLength(11);
++    for (const { method, path } of sovereign) {
++      const { responses } = spec.paths[path]?.[method.toLowerCase()] as {
++        responses: Record<string, unknown>;
++      };
++      for (const code of ['400', '401', '403', '404', '500', '503']) {
++        expect(responses, `${method} ${path} lists ${code}`).toHaveProperty(code);
++      }
++    }
++  });
++
++  it('sends the archive as a download that is never stored, with a name that is safe', () => {
++    const headers = new Headers(
++      dto.archiveHeaders({ fileName: 'export "x"\r\nSet-Cookie: a.tar', totalBytes: 12 }),
++    );
++    expect(headers.get('content-type')).toBe('application/x-tar');
++    expect(headers.get('cache-control')).toBe('no-store');
++    expect(headers.get('content-length')).toBe('12');
++    expect(headers.get('content-disposition')).toMatch(/^attachment; filename="[A-Za-z0-9._-]+"$/);
++    expect(
++      contractProblems({
++        method: 'GET',
++        path: `${organizationPath}/exports/${ID}/archive`,
++        status: 200,
++        headers,
++      }).problems,
++    ).toEqual([]);
++  });
++
++  it('refuses an archive response that would be kept, or that is shown rather than saved', () => {
++    const headers = new Headers(dto.archiveHeaders({ fileName: 'a.tar', totalBytes: 1 }));
++    headers.set('cache-control', 'public');
++    expect(
++      contractProblems({
++        method: 'GET',
++        path: `${organizationPath}/exports/${ID}/archive`,
++        status: 200,
++        headers,
++      }).problems.join(),
++    ).toContain('Cache-Control');
++    headers.set('cache-control', 'no-store');
++    headers.set('content-disposition', 'inline');
++    expect(
++      contractProblems({
++        method: 'GET',
++        path: `${organizationPath}/exports/${ID}/archive`,
++        status: 200,
++        headers,
++      }).problems.join(),
++    ).toContain('Content-Disposition');
++  });
++});
++
++describe('streaming an archive', () => {
++  const noFailure = () => {
++    throw new Error('Nothing should have failed');
++  };
++
++  it('asks for a chunk only when the last has gone, and passes the bytes on unchanged', async () => {
++    let asked = 0;
++    async function* chunks() {
++      for (const text of ['one', 'two', 'three']) {
++        asked += 1;
++        yield Buffer.from(text);
++      }
++    }
++    const reader = dto.archiveStream(chunks(), noFailure).getReader();
++    const first = await reader.read();
++    expect(Buffer.from(first.value as Uint8Array).toString()).toBe('one');
++    // The stream may hold one chunk ready, and never reads ahead by more than that.
++    expect(asked).toBeLessThanOrEqual(2);
++    const rest: string[] = [];
++    for (;;) {
++      const { done, value } = await reader.read();
++      if (done) break;
++      rest.push(Buffer.from(value).toString());
++    }
++    expect(rest).toEqual(['two', 'three']);
++  });
++
++  it('breaks the download when the store fails, so a short file never looks whole', async () => {
++    async function* chunks() {
++      yield Buffer.from('one');
++      throw Object.assign(new Error('secret store text'), { code: 'STORE_DOWN' });
++    }
++    const failures: unknown[] = [];
++    const reader = dto
++      .archiveStream(chunks(), (error) => failures.push(error))
++      .getReader();
++    const reading = (async () => {
++      for (;;) {
++        const { done } = await reader.read();
++        if (done) return 'finished';
++      }
++    })();
++    await expect(reading).rejects.toThrow('The archive could not be read');
++    expect(failures).toHaveLength(1);
++  });
++
++  it('stops reading from the store when the person cancels', async () => {
++    let stopped = false;
++    async function* chunks() {
++      try {
++        for (;;) yield Buffer.from('more');
++      } finally {
++        stopped = true;
++      }
++    }
++    const reader = dto.archiveStream(chunks(), noFailure).getReader();
++    await reader.read();
++    await reader.cancel();
++    expect(stopped).toBe(true);
++  });
++});
++
++describe('the key field on the export form', () => {
++  const PUBLIC_KEY = Buffer.from('a public key, as a test value').toString('base64');
++
++  it('takes a key, without the spaces a paste brings', () => {
++    expect(dto.readRecipientKeyField(`  ${PUBLIC_KEY}\n`)).toEqual({ ok: true, key: PUBLIC_KEY });
++  });
++
++  it.each([
++    '-----BEGIN PRIVATE KEY-----\nMC4CAQ\n-----END PRIVATE KEY-----',
++    '-----BEGIN ENCRYPTED PRIVATE KEY-----',
++    'private key',
++  ])('says so when someone pastes the private half, and gives none of it back', (value) => {
++    const refused = dto.readRecipientKeyField(value);
++    expect(refused).toEqual({ ok: false, reason: 'private_key' });
++    expect(JSON.stringify(refused)).not.toContain('MC4CAQ');
++  });
++
++  it.each(['', '   ', 'not base64 at all!', 'A'.repeat(513)])('refuses %j', (value) => {
++    expect(dto.readRecipientKeyField(value)).toEqual({ ok: false, reason: 'invalid' });
++  });
++});

@@ -1,0 +1,2541 @@
+diff --git a/docs/MANIFEST.json b/docs/MANIFEST.json
+index 568b398c..1ae9e646 100644
+--- a/docs/MANIFEST.json
++++ b/docs/MANIFEST.json
+@@ -207,13 +207,13 @@
+     },
+     {
+       "path": "03-intelligence/07-evaluation-and-observability.md",
+-      "size_bytes": 3466,
+-      "sha256": "769939e9b5eb1d2a7e22f4328d317003b45626913b2241d272d821eef0986f71"
++      "size_bytes": 4157,
++      "sha256": "aa5851dde992d702cbe3236df297d8a9198013b1c0ee3ed33dafdbd938238309"
+     },
+     {
+       "path": "03-intelligence/08-agent-safety.md",
+-      "size_bytes": 3569,
+-      "sha256": "fdd9fb8f02be3aa40ef6b95746550f66d20a2cbac500217556d7599061810244"
++      "size_bytes": 4558,
++      "sha256": "6573404de1e23545798192ccd092c17b4c8c974dd4c8a99bc6db3f7aed8b8fa0"
+     },
+     {
+       "path": "03-intelligence/09-typescript-worker-runtime.md",
+@@ -277,8 +277,8 @@
+     },
+     {
+       "path": "05-operations/05-container-deployment-runbook.md",
+-      "size_bytes": 34794,
+-      "sha256": "13ecc0886ed8bcdfe12781fee0fc23f3a0779d943741ef5c85b1eb0fbe4247d6"
++      "size_bytes": 36914,
++      "sha256": "44687c4ef737644e716da48f74383247bc30cb6470dfde011fd13b8242845190"
+     },
+     {
+       "path": "05-operations/06-performance-and-load-plan.md",
+@@ -1077,13 +1077,13 @@
+     },
+     {
+       "path": "specifications/model-conformance-matrix.csv",
+-      "size_bytes": 543,
+-      "sha256": "897f7ac6334ea97a6f6194752f71450a845edcca2107c3c03a5d9b7d8320686f"
++      "size_bytes": 1839,
++      "sha256": "4b3d07de1eac02ce1fb20b9367cfceb07842cbda7b0fcec8a4d2ded9493044a9"
+     },
+     {
+       "path": "specifications/openapi.yaml",
+-      "size_bytes": 399211,
+-      "sha256": "e46f39f08bfb3516bd7fa1bde33ddc8afc9b11001bc8a680e8d7566b9b2e49c9"
++      "size_bytes": 399974,
++      "sha256": "4090724fd24f0c507ae1178e8d4b6e5dcf2a59fe202f52a447a8cfb1d9b9bdb2"
+     },
+     {
+       "path": "specifications/qa-scenarios.csv",
+@@ -1097,8 +1097,8 @@
+     },
+     {
+       "path": "specifications/schemas/agent-definition.schema.json",
+-      "size_bytes": 3592,
+-      "sha256": "81535cb004f8c2cc948ad1c1bc566c0212c64a96c59462b5eb656ebc207a1f00"
++      "size_bytes": 3800,
++      "sha256": "faa07ed7f77f9f42fdf92ba40d881125107969f27a6e857303771c3e9251a0b4"
+     },
+     {
+       "path": "specifications/schemas/client-brief.schema.json",
+diff --git a/packages/agent-runtime/src/reducer.test.ts b/packages/agent-runtime/src/reducer.test.ts
+index 4d12d986..d459438f 100644
+--- a/packages/agent-runtime/src/reducer.test.ts
++++ b/packages/agent-runtime/src/reducer.test.ts
+@@ -12,6 +12,9 @@ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+ import {
+   decideNext,
++  MODEL_RETRY_CAP_MS,
++  MODEL_RETRY_LIMIT,
++  retryDelayMs,
+   stopForDirective,
+   stopForFailure,
+   type LastStep,
+@@ -342,3 +345,88 @@ describe('stops that come from outside the loop', () => {
+     expect(STOP_CODES).toContain(stopCode);
+   });
+ });
++
++describe('a passing outage is retried as a new turn, within every limit', () => {
++  const outage = (round: number, retryAfterMs: number | null = null): LastStep => ({
++    kind: 'model',
++    outcome: 'model_unavailable',
++    retry: { round, retryAfterMs },
++  });
++
++  it('retries round by round, and only the last round may fall back', () => {
++    expect(decideNext(state(), outage(0))).toEqual({
++      kind: 'retry_model',
++      round: 1,
++      final: false,
++      retryAfterMs: null,
++    });
++    expect(decideNext(state(), outage(MODEL_RETRY_LIMIT - 1, 5_000))).toEqual({
++      kind: 'retry_model',
++      round: MODEL_RETRY_LIMIT,
++      final: true,
++      retryAfterMs: 5_000,
++    });
++  });
++
++  it('stops as before once the rounds are used up', () => {
++    expect(decideNext(state(), outage(MODEL_RETRY_LIMIT))).toEqual(
++      stopped('failed', 'MODEL_UNAVAILABLE'),
++    );
++  });
++
++  it('stops as before without a hint, which is every history written before retries', () => {
++    expect(decideNext(state(), model('model_unavailable'))).toEqual(
++      stopped('failed', 'MODEL_UNAVAILABLE'),
++    );
++  });
++
++  it.each([-1, 1.5, Number.NaN])('treats a round it cannot trust (%s) as no retry', (round) => {
++    expect(decideNext(state(), outage(round))).toEqual(stopped('failed', 'MODEL_UNAVAILABLE'));
++  });
++
++  it.each([
++    [{ modelTurns: 5 }, 'budget_exhausted', 'TURN_LIMIT'],
++    [{ costMicros: 1_000 }, 'budget_exhausted', 'COST_LIMIT'],
++    [{ outputTokens: 1_000 }, 'budget_exhausted', 'TOKEN_LIMIT'],
++    [{ activeMs: 60_000 }, 'timed_out', 'TIME_LIMIT'],
++  ] as const)('never retries past a limit: %j', (used, status, code) => {
++    expect(decideNext(state(used), outage(0))).toEqual(stopped(status, code));
++  });
++
++  it('only retries an outage, never another outcome that happens to carry a hint', () => {
++    expect(
++      decideNext(state(), {
++        kind: 'model',
++        outcome: 'invalid_output',
++        retry: { round: 0, retryAfterMs: null },
++      }),
++    ).toEqual(stopped('failed', 'INVALID_OUTPUT'));
++  });
++});
++
++describe('retry backoff', () => {
++  it('doubles each round, with half of each wait random', () => {
++    expect(retryDelayMs(1, null, 0)).toBe(1_000);
++    expect(retryDelayMs(1, null, 0.999_999)).toBeLessThanOrEqual(2_000);
++    expect(retryDelayMs(2, null, 0)).toBe(2_000);
++    expect(retryDelayMs(3, null, 0)).toBe(4_000);
++  });
++
++  it('honours a provider Retry-After as a floor, and caps it', () => {
++    expect(retryDelayMs(1, 10_000, 0)).toBe(10_000);
++    expect(retryDelayMs(1, 3_600_000, 0)).toBe(MODEL_RETRY_CAP_MS);
++    expect(retryDelayMs(20, null, 0.9)).toBeLessThanOrEqual(MODEL_RETRY_CAP_MS);
++  });
++
++  it.each([
++    [0, null, 0.5],
++    [1, -5, 0.5],
++    [1, Number.NaN, 0.5],
++    [1, null, Number.NaN],
++    [1, null, 7],
++  ])('stays within bounds for odd inputs (%s, %s, %s)', (round, after, unit) => {
++    const delay = retryDelayMs(round, after, unit);
++    expect(delay).toBeGreaterThan(0);
++    expect(delay).toBeLessThanOrEqual(MODEL_RETRY_CAP_MS);
++  });
++});
+diff --git a/packages/agent-runtime/src/reducer.ts b/packages/agent-runtime/src/reducer.ts
+index 370add71..df029ddc 100644
+--- a/packages/agent-runtime/src/reducer.ts
++++ b/packages/agent-runtime/src/reducer.ts
+@@ -25,9 +25,16 @@ export type ReducerState = {
+   limits: ReducerLimits;
+ };
+ 
++/**
++ * A model turn that ended on a passing outage (a rate limit, a 5xx, a timeout, a dropped connection) and
++ * says so. `round` is how many retries came before it, and `retryAfterMs` is what the provider asked for,
++ * already capped by the adapter. Old histories never carry it, so they stop exactly as they always did.
++ */
++export type ModelRetryHint = { round: number; retryAfterMs: number | null };
++
+ export type LastStep =
+   | { kind: 'none' }
+-  | { kind: 'model'; outcome: string }
++  | { kind: 'model'; outcome: string; retry?: ModelRetryHint }
+   /** Any TOOL_OUTCOMES entry, or `delegate` when a tool call asked for a child (FD-16). */
+   | { kind: 'tool'; outcome: string }
+   | { kind: 'wait'; state: string }
+@@ -45,12 +52,47 @@ export type RunStop = { kind: 'stop'; status: StopStatus; stopCode: string };
+ 
+ export type NextStep =
+   | { kind: 'model_turn' }
++  /**
++   * Another try at a model turn after a passing outage, as a new step. `final` is the last round, which
++   * may fall back through the profile's explicit list (FD-9); earlier rounds stay on the same profile.
++   */
++  | { kind: 'retry_model'; round: number; final: boolean; retryAfterMs: number | null }
+   | { kind: 'tool_call' }
+   | { kind: 'wait_for_tool' }
+   | { kind: 'start_child' }
+   | { kind: 'verify' }
+   | RunStop;
+ 
++/**
++ * Retries after the first try, so a turn makes at most four calls to its own profile. Each lost call may
++ * have been billed, and a provider that is down for longer than this is better met by the fallback list or
++ * by a person than by waiting inside a run.
++ */
++export const MODEL_RETRY_LIMIT = 3;
++
++/** The backoff before retry 1, doubling each round up to the cap. */
++export const MODEL_RETRY_BASE_MS = 2_000;
++/** No wait is longer than this, whatever a provider asks for, so a stop is never held up for long. */
++export const MODEL_RETRY_CAP_MS = 60_000;
++
++/**
++ * How long to wait before a retry round. Exponential, with half of each wait random so that many runs hit
++ * by the same outage do not all come back at the same moment. A provider's Retry-After is a floor, never
++ * lower than our own backoff, and both are capped. `unit` is a number in [0, 1): workflow code passes
++ * its own deterministic `Math.random()`, so a replay waits exactly as long as the first run did.
++ */
++export function retryDelayMs(round: number, retryAfterMs: number | null, unit: number): number {
++  const safeRound = Number.isSafeInteger(round) && round >= 1 ? Math.min(round, 16) : 1;
++  const safeUnit = Number.isFinite(unit) && unit >= 0 && unit < 1 ? unit : 0.5;
++  const exponential = Math.min(MODEL_RETRY_CAP_MS, MODEL_RETRY_BASE_MS * 2 ** (safeRound - 1));
++  const jittered = Math.ceil(exponential / 2 + (exponential / 2) * safeUnit);
++  const asked =
++    retryAfterMs !== null && Number.isSafeInteger(retryAfterMs) && retryAfterMs > 0
++      ? retryAfterMs
++      : 0;
++  return Math.min(MODEL_RETRY_CAP_MS, Math.max(jittered, asked));
++}
++
+ const stop = (status: StopStatus, stopCode: string): RunStop => ({
+   kind: 'stop',
+   status,
+@@ -96,7 +138,29 @@ function toolCall(state: ReducerState): NextStep {
+   return spent(state, true) ?? { kind: 'tool_call' };
+ }
+ 
+-function afterModel(state: ReducerState, outcome: string): NextStep {
++/**
++ * A passing outage is tried again as a new turn, under every limit a turn has: one more try is one more
++ * call, and it may not start once the run's turns, money, tokens or time are gone.
++ */
++function retryModel(state: ReducerState, hint: ModelRetryHint): NextStep | null {
++  if (!Number.isSafeInteger(hint.round) || hint.round < 0) return null;
++  if (hint.round >= MODEL_RETRY_LIMIT) return null;
++  const allowed = modelTurn(state);
++  if (allowed.kind !== 'model_turn') return allowed;
++  const round = hint.round + 1;
++  return {
++    kind: 'retry_model',
++    round,
++    final: round === MODEL_RETRY_LIMIT,
++    retryAfterMs: hint.retryAfterMs,
++  };
++}
++
++function afterModel(state: ReducerState, outcome: string, retry?: ModelRetryHint): NextStep {
++  if (outcome === 'model_unavailable' && retry) {
++    const next = retryModel(state, retry);
++    if (next) return next;
++  }
+   switch (outcome) {
+     case 'tool_proposed':
+       return toolCall(state);
+@@ -189,7 +253,7 @@ export function decideNext(state: ReducerState, last: LastStep): NextStep {
+     case 'none':
+       return modelTurn(state);
+     case 'model':
+-      return afterModel(state, last.outcome);
++      return afterModel(state, last.outcome, last.retry);
+     case 'tool':
+       return afterTool(state, last.outcome);
+     case 'wait':
+diff --git a/packages/application/src/product/assistants.ts b/packages/application/src/product/assistants.ts
+index 0d3670ef..54c22fda 100644
+--- a/packages/application/src/product/assistants.ts
++++ b/packages/application/src/product/assistants.ts
+@@ -57,6 +57,10 @@ const STOP_REASONS = new Map<string, string>([
+   ['MODEL_UNAVAILABLE', 'The model it uses could not be reached.'],
+   ['CREDENTIAL_UNAVAILABLE', 'The access details for the model it uses were not available.'],
+   ['INVALID_OUTPUT', 'The model gave back something Ensemus could not use.'],
++  [
++    'CONTEXT_TOO_LONG',
++    'What it had to read did not fit the model, even after its oldest steps were left out.',
++  ],
+   ['HALTED', 'Assistants were switched off here by someone responsible for them.'],
+   ['STOPPED_BY_PERSON', 'Someone asked it to stop.'],
+   ['WORK_STOPPED', 'The work it was helping with was stopped.'],
+diff --git a/packages/domain/src/ai.ts b/packages/domain/src/ai.ts
+index d171eac5..b61a0444 100644
+--- a/packages/domain/src/ai.ts
++++ b/packages/domain/src/ai.ts
+@@ -90,6 +90,8 @@ export const STOP_CODES = [
+   'MODEL_UNAVAILABLE',
+   'CREDENTIAL_UNAVAILABLE',
+   'INVALID_OUTPUT',
++  /** The request did not fit the model's input even after the oldest parts were left out once. */
++  'CONTEXT_TOO_LONG',
+   'HALTED',
+   'STOPPED_BY_PERSON',
+   'WORK_STOPPED',
+diff --git a/packages/intelligence/src/adapters/index.ts b/packages/intelligence/src/adapters/index.ts
+index d9054900..a03a5212 100644
+--- a/packages/intelligence/src/adapters/index.ts
++++ b/packages/intelligence/src/adapters/index.ts
+@@ -28,6 +28,7 @@ import type {
+   AdapterTool,
+   AdapterUsage,
+   ContextMessage,
++  Malformation,
+   ModelAdapter,
+ } from '../types';
+ 
+@@ -39,8 +40,45 @@ const failed = (
+   usage: AdapterUsage = null,
+ ): Failure => ({ kind: 'failure', failure, mayHaveBilled, usage });
+ 
+-/** What the call did on the wire, which decides whether a provider could have billed for it. */
+-export type WireState = { requested: boolean; status: number | null };
++/** An answer that arrived whole, whose shape alone was wrong. The code is all that is kept of it. */
++const misshapen = (malformation: Malformation, usage: AdapterUsage): Failure => ({
++  ...failed('malformed_response', true, usage),
++  malformation,
++});
++
++/**
++ * What the call did on the wire, which decides whether a provider could have billed for it, and what the
++ * provider asked for if it wants us to come back later.
++ */
++export type WireState = { requested: boolean; status: number | null; retryAfterMs?: number | null };
++
++/** A provider may ask for a longer wait than this, and is answered by the workflow's own cap instead. */
++export const RETRY_AFTER_CAP_MS = 60_000;
++
++/**
++ * Retry-After as milliseconds, capped. Takes the seconds form, the HTTP-date form, and the millisecond
++ * header some providers add. Anything unreadable is no hint at all, never zero, so a garbled header cannot
++ * make a run hammer a provider that is already struggling.
++ */
++export function retryAfterOf(headers: Headers, nowMs: number): number | null {
++  const ms = headers.get('retry-after-ms')?.trim();
++  if (ms && /^[0-9]{1,9}(\.[0-9]{1,6})?$/.test(ms)) {
++    return Math.min(RETRY_AFTER_CAP_MS, Math.ceil(Number(ms)));
++  }
++  const after = headers.get('retry-after')?.trim();
++  if (!after) return null;
++  if (/^[0-9]{1,9}$/.test(after)) return Math.min(RETRY_AFTER_CAP_MS, Number(after) * 1000);
++  const at = Date.parse(after);
++  if (!Number.isFinite(at)) return null;
++  return Math.min(RETRY_AFTER_CAP_MS, Math.max(0, at - nowMs));
++}
++
++/** Failures a later try can cure: the provider was busy, broken for a moment, or slow to answer. */
++const PASSING: ReadonlySet<AdapterFailure> = new Set<AdapterFailure>([
++  'rate_limited',
++  'server_error',
++  'timeout',
++]);
+ 
+ /**
+  * Every provider's package reads its own environment variables for a missing key or address, so a key is
+@@ -176,13 +214,22 @@ export function generationInputBytes(
+     modelId?: string;
+   },
+ ): number {
+-  return Buffer.byteLength(
+-    JSON.stringify({
+-      model: input.modelId ?? '',
+-      ...callOptions(input, wireNames(input.tools).toWire, new AbortController().signal),
+-    }),
+-    'utf8',
+-  );
++  return Buffer.byteLength(generationInputText(input), 'utf8');
++}
++
++/**
++ * The same serialization as text, for a tokenizer to count. Every word the provider will read is in it,
++ * along with JSON keys and escapes it will not bill, so a count of this is never short of the real one.
++ */
++export function generationInputText(
++  input: Pick<AdapterCall, 'messages' | 'tools' | 'responseSchema' | 'maxOutputTokens'> & {
++    modelId?: string;
++  },
++): string {
++  return JSON.stringify({
++    model: input.modelId ?? '',
++    ...callOptions(input, wireNames(input.tools).toWire, new AbortController().signal),
++  });
+ }
+ 
+ /** Full trusted SDK request identity. Keep separate from the historical message-only audit hash and
+@@ -254,33 +301,36 @@ function resultOf(
+   }
+ 
+   const toolCalls = result.content.flatMap((part) => (part.type === 'tool-call' ? [part] : []));
+-  if (toolCalls.length > 1) return failed('malformed_response', true, usage);
++  if (toolCalls.length > 1) return misshapen('multiple_tool_calls', usage);
+   const toolCall = toolCalls[0];
+   if (toolCall) {
++    // A tool the provider ran itself is not one we offered, and is never repaired: it already happened.
++    if (toolCall.providerExecuted) return failed('malformed_response', true, usage);
+     // A name outside the list has no ID to report. The model's own text never becomes one, since a tool
+     // ID is the kind of value that ends up in a log line or a label.
+     const toolId = toId.get(toolCall.toolName);
+-    if (!toolId || toolCall.providerExecuted) return failed('malformed_response', true, usage);
++    if (!toolId) return misshapen('unknown_tool', usage);
++    let args: unknown;
+     try {
+-      const args: unknown = JSON.parse(toolCall.input);
+-      // Every tool takes an object. What is in it is the tool gateway's to check, and it trusts nothing.
+-      if (typeof args !== 'object' || args === null || Array.isArray(args)) {
+-        return failed('malformed_response', true, usage);
+-      }
+-      return { kind: 'tool_call', toolId, args, usage };
++      args = JSON.parse(toolCall.input);
+     } catch {
+-      return failed('malformed_response', true, usage);
++      return misshapen('tool_args_not_json', usage);
++    }
++    // Every tool takes an object. What is in it is the tool gateway's to check, and it trusts nothing.
++    if (typeof args !== 'object' || args === null || Array.isArray(args)) {
++      return misshapen('tool_args_not_object', usage);
+     }
++    return { kind: 'tool_call', toolId, args, usage };
+   }
+ 
+   const text = result.content.flatMap((part) => (part.type === 'text' ? [part.text] : [])).join('');
+-  if (!text) return failed('malformed_response', true, usage);
++  if (!text) return misshapen('empty_output', usage);
+   if (call.responseSchema) {
+     // Parsed here so a broken document is this adapter's failure. The gateway checks it meets the schema.
+     try {
+       JSON.parse(text);
+     } catch {
+-      return failed('malformed_response', true, usage);
++      return misshapen('output_not_json', usage);
+     }
+   }
+   return { kind: 'final', text, usage };
+@@ -299,11 +349,20 @@ function causes(error: unknown): unknown[] {
+ /** Read to choose a code, and dropped. Provider wording changes, so a miss falls back to bad_request. */
+ function saysContextTooLong(responseBody: string | undefined): boolean {
+   if (!responseBody) return false;
+-  return /context_length_exceeded|maximum context length|context window|prompt is too long|input is too long|too many (input )?tokens/i.test(
++  return /context_length_exceeded|maximum context length|context window|prompt is too long|input is too long|too many (input )?tokens|exceeds the maximum number of tokens/i.test(
+     responseBody,
+   );
+ }
+ 
++/**
++ * Statuses where the provider turned the request away before running the model: bad shape, a refused key,
++ * no such model, too long, or a rate limit. None of the providers we call bills for those, so a retry after
++ * one does not charge the run an estimate each time. Anything else that came back as an error, and a 5xx
++ * above all, may have run, and is still charged as FD-12 says.
++ */
++const REFUSED_UNBILLED: ReadonlySet<number> = new Set([400, 401, 403, 404, 413, 422, 429]);
++const mayHaveBilledFor = (status: number) => !REFUSED_UNBILLED.has(status);
++
+ function failureForStatus(status: number, responseBody: string | undefined): AdapterFailure {
+   if (status === 401 || status === 403) return 'auth_failed';
+   if (status === 408 || status === 504) return 'timeout';
+@@ -352,7 +411,14 @@ export function failureOf(error: unknown, wire: WireState): Failure {
+   if (status !== null && status >= 300) {
+     const apiError = chain.find((item) => APICallError.isInstance(item));
+     const body = APICallError.isInstance(apiError) ? apiError.responseBody : undefined;
+-    return failed(failureForStatus(status, body), true);
++    const failure = failureForStatus(status, body);
++    const answered = failed(failure, mayHaveBilledFor(status));
++    // Only a passing outage keeps the provider's hint: a key that is refused stays refused however long
++    // anyone waits, so a wait there would only delay saying so.
++    // A caller with no reading of the header (an embedding or rerank call) adds no hint at all.
++    return PASSING.has(failure) && wire.retryAfterMs !== undefined
++      ? { ...answered, retryAfterMs: wire.retryAfterMs }
++      : answered;
+   }
+   if (status !== null) {
+     // An answer had started. A broken connection is a partial answer, and anything else is one that
+@@ -400,6 +466,7 @@ class Adapter implements ModelAdapter {
+       wire.requested = true;
+       const response = await call.fetch(input, init);
+       wire.status = response.status;
++      if (response.status >= 400) wire.retryAfterMs = retryAfterOf(response.headers, Date.now());
+       return response;
+     };
+ 
+diff --git a/packages/intelligence/src/embedding-adapter.test.ts b/packages/intelligence/src/embedding-adapter.test.ts
+index 2721b825..f96a5eeb 100644
+--- a/packages/intelligence/src/embedding-adapter.test.ts
++++ b/packages/intelligence/src/embedding-adapter.test.ts
+@@ -211,7 +211,8 @@ describe('Gemini native embeddings', () => {
+     expect(result).toEqual({
+       kind: 'failure',
+       failure: 'rate_limited',
+-      mayHaveBilled: true,
++      // A rate limit turns the request away before anything runs, so nothing was billed.
++      mayHaveBilled: false,
+       usage: null,
+     });
+     expect(sent).toHaveLength(1);
+diff --git a/packages/intelligence/src/gateway.test.ts b/packages/intelligence/src/gateway.test.ts
+index 349581ad..0db95ccb 100644
+--- a/packages/intelligence/src/gateway.test.ts
++++ b/packages/intelligence/src/gateway.test.ts
+@@ -30,7 +30,7 @@ import {
+ } from './router/doubles.test-support';
+ import { createModelRouter } from './router/index';
+ import type { ScriptStep } from './testing/scripted-adapter';
+-import type { CompiledTurn, VerifiedEndpoint } from './types';
++import type { CompiledTurn, TurnOptions, VerifiedEndpoint } from './types';
+ import { ceilingFor, costOf } from './router/cost';
+ 
+ // endpoint.ts is the transport slice's, and is tested there. Here it is one more stage in the order, so
+@@ -130,8 +130,11 @@ function setup(options: Options = {}) {
+     ...options.deps,
+   };
+   const gateway = createInferenceGateway(deps);
+-  const run = (compiled: CompiledTurn = compiledTurn(), signal = new AbortController().signal) =>
+-    gateway.turn(agentContext(), step, compiled, signal);
++  const run = (
++    compiled: CompiledTurn = compiledTurn(),
++    signal = new AbortController().signal,
++    turnOptions?: TurnOptions,
++  ) => gateway.turn(agentContext(), step, compiled, signal, turnOptions);
+   return { log, key, store, egress, ledger, adapter, lender, turns, endpoints, run };
+ }
+ 
+@@ -947,14 +950,15 @@ describe('the ledger (FD-6, FD-12)', () => {
+   it('reserves what the call could cost, rounded up', async () => {
+     const harness = setup();
+     await harness.run();
+-    // 190 bytes of actual SDK input framing at 1 per token, plus 200 output at 2. Test-only rates.
++    // 144 input tokens: the estimate for a provider with no public tokenizer, half again the o200k count
++    // of the 190-byte SDK request plus the fixed allowance. Plus 200 output at 2. Test-only rates.
+     expect(harness.ledger.reservations).toEqual([
+       {
+         runId: step.runId,
+         stepId: 'step-1',
+         attempt: 1,
+         agentVersionId: 'version-1',
+-        amountMicros: 590,
++        amountMicros: 544,
+       },
+     ]);
+   });
+@@ -1018,13 +1022,13 @@ describe('the ledger (FD-6, FD-12)', () => {
+     const harness = setup({ script: [{ kind: 'final', text: 'Done.', usage: null }] });
+     harness.adapter.generate = async () => ({ kind: 'final', text: 'Done.', usage: null });
+     const outcome = await harness.run();
+-    expect(outcome.usage.costMicros).toBe(590);
+-    expect(harness.ledger.settled).toEqual([{ reservationId: 'reservation-1', actualMicros: 590 }]);
++    expect(outcome.usage.costMicros).toBe(544);
++    expect(harness.ledger.settled).toEqual([{ reservationId: 'reservation-1', actualMicros: 544 }]);
+     expect(harness.ledger.entries).toEqual([
+       expect.objectContaining({
+         idempotencyKey: `model:${step.runId}:3:1`,
+         status: 'estimated',
+-        costMicros: 590,
++        costMicros: 544,
+       }),
+     ]);
+   });
+@@ -1036,10 +1040,10 @@ describe('the ledger (FD-6, FD-12)', () => {
+     const outcome = await harness.run();
+     expect(outcome).toMatchObject({
+       outcome: 'model_unavailable',
+-      usage: { costMicros: 590 },
++      usage: { costMicros: 544 },
+     });
+     expect(harness.ledger.entries).toEqual([
+-      expect.objectContaining({ status: 'estimated', costMicros: 590 }),
++      expect.objectContaining({ status: 'estimated', costMicros: 544 }),
+     ]);
+     expect(harness.ledger.released).toEqual([]);
+   });
+@@ -1058,7 +1062,7 @@ describe('the ledger (FD-6, FD-12)', () => {
+     const harness = setup({ script: [{ kind: 'throw' }] });
+     const outcome = await harness.run();
+     expect(outcome).toMatchObject({ outcome: 'model_unavailable', stopCode: 'MODEL_UNAVAILABLE' });
+-    expect(outcome.usage.costMicros).toBe(590);
++    expect(outcome.usage.costMicros).toBe(544);
+     expect(JSON.stringify(outcome)).not.toContain('scripted bug');
+   });
+ 
+@@ -1328,7 +1332,7 @@ describe('an allowed fallback (FD-9)', () => {
+       `model:${step.runId}:3:${1 + FALLBACK_ATTEMPT_STRIDE}`,
+       `model:${step.runId}:3:${1 + FALLBACK_ATTEMPT_STRIDE}:output`,
+     ]);
+-    expect(outcome.usage.costMicros).toBe(590 + 20);
++    expect(outcome.usage.costMicros).toBe(544 + 20);
+     const sum = harness.ledger.entries.reduce((total, entry) => total + entry.costMicros, 0);
+     expect(sum).toBe(outcome.usage.costMicros);
+   });
+@@ -1584,3 +1588,399 @@ describe('internal data, end to end', () => {
+     expect(harness.egress.rows[0]).toMatchObject({ dataClass: 'internal', decision: 'allow' });
+   });
+ });
++
++describe('passing outages, held for a durable retry', () => {
++  const withFallback = () => [
++    byomProfile({ fallbackProfileIds: ['second'] }),
++    byomProfile({
++      id: 'second',
++      alias: 'b',
++      endpointUrl: 'https://second.example.invalid/v1',
++      secretRef: 'secret-second',
++    }),
++  ];
++  const hold: TurnOptions = { transient: 'hold' };
++
++  it('hands a rate limit back with the provider wait, without touching the fallback list', async () => {
++    const harness = setup({
++      profiles: withFallback(),
++      script: [{ kind: 'failure', failure: 'rate_limited', retryAfterMs: 7_000 }],
++    });
++    const outcome = await harness.run(compiledTurn(), undefined, hold);
++    expect(outcome).toMatchObject({
++      outcome: 'model_unavailable',
++      stopCode: 'MODEL_UNAVAILABLE',
++      decisionCode: null,
++      retry: { afterMs: 7_000 },
++    });
++    expect(harness.adapter.hits).toBe(1);
++    expect(harness.lender.asked.map((asked) => asked.profileId)).toEqual(['byom']);
++    // Turned away unbilled, so the hold goes back and nothing is charged for the wait.
++    expect(harness.ledger.released).toEqual(['reservation-1']);
++    expect(harness.ledger.entries).toEqual([]);
++  });
++
++  it('charges a 5xx that may have run, once, and still hands it back for a retry', async () => {
++    const harness = setup({
++      script: [{ kind: 'failure', failure: 'server_error', mayHaveBilled: true }],
++    });
++    const outcome = await harness.run(compiledTurn(), undefined, hold);
++    expect(outcome.retry).toEqual({ afterMs: null });
++    expect(harness.ledger.entries).toEqual([
++      expect.objectContaining({ status: 'estimated', idempotencyKey: `model:${step.runId}:3:1` }),
++    ]);
++  });
++
++  it.each(['timeout', 'connect_failed'] as const)('holds %s as well', async (failure) => {
++    const harness = setup({ script: [{ kind: 'failure', failure }] });
++    expect((await harness.run(compiledTurn(), undefined, hold)).retry).toEqual({ afterMs: null });
++  });
++
++  it('moves a refused key down the list at once, since waiting cannot cure it', async () => {
++    const harness = setup({
++      profiles: withFallback(),
++      script: [
++        { kind: 'failure', failure: 'auth_failed' },
++        { kind: 'final', text: 'From the second.' },
++      ],
++    });
++    const outcome = await harness.run(compiledTurn(), undefined, hold);
++    expect(outcome).toMatchObject({ outcome: 'final_output', profile: { id: 'second' } });
++    expect(outcome.retry).toBeUndefined();
++  });
++
++  it('on the last round, falls back through the list as before', async () => {
++    const harness = setup({
++      profiles: withFallback(),
++      script: [
++        { kind: 'failure', failure: 'rate_limited', retryAfterMs: 7_000 },
++        { kind: 'final', text: 'From the second.' },
++      ],
++    });
++    const outcome = await harness.run(compiledTurn(), undefined, { transient: 'fall_back' });
++    expect(outcome).toMatchObject({ outcome: 'final_output', profile: { id: 'second' } });
++    expect(outcome.retry).toBeUndefined();
++  });
++
++  it('without options, behaves exactly as it always has', async () => {
++    const harness = setup({
++      script: [{ kind: 'failure', failure: 'rate_limited', retryAfterMs: 7_000 }],
++    });
++    const outcome = await harness.run();
++    expect(outcome).toMatchObject({
++      outcome: 'model_unavailable',
++      decisionCode: 'FALLBACK_NOT_ALLOWED',
++    });
++    expect(outcome.retry).toBeUndefined();
++  });
++
++  it.each(['bad_request', 'endpoint_refused', 'unknown'] as const)(
++    'never offers a retry for %s',
++    async (failure) => {
++      const harness = setup({ script: [{ kind: 'failure', failure }] });
++      expect((await harness.run(compiledTurn(), undefined, hold)).retry).toBeUndefined();
++    },
++  );
++});
++
++describe('one repair turn for an answer whose shape was wrong', () => {
++  const allow: TurnOptions = { repair: { allowed: true, tokensLeft: 100_000 } };
++  const tool = {
++    id: 'work.read',
++    version: '1',
++    description: 'Reads the work.',
++    parameters: { type: 'object', properties: { id: { type: 'string' } } },
++  };
++  const schemaTurn = () =>
++    compiledTurn({
++      responseSchema: {
++        type: 'object',
++        properties: { ok: { type: 'boolean' } },
++        required: ['ok'],
++        additionalProperties: false,
++      },
++      task: task({ required: ['text', 'structured_output'] }),
++    });
++
++  it('asks once, with a fixed correction, and takes the second answer', async () => {
++    const harness = setup({
++      script: [
++        { kind: 'failure', failure: 'malformed_response', malformation: 'multiple_tool_calls' },
++        { kind: 'tool_call', toolId: 'work.read', args: { id: 'w1' } },
++      ],
++    });
++    const outcome = await harness.run(compiledTurn({ tools: [tool] }), undefined, allow);
++    expect(outcome).toMatchObject({
++      outcome: 'tool_proposed',
++      toolCall: { toolId: 'work.read', args: { id: 'w1' } },
++      repairs: 1,
++    });
++    const second = harness.adapter.calls[1]!.messages;
++    expect(second.at(-1)).toMatchObject({ role: 'task', partId: 'repair:multiple_tool_calls' });
++    expect(second.at(-1)!.text).toMatch(/at most one tool call/);
++    expect(second.slice(0, -1)).toEqual(harness.adapter.calls[0]!.messages);
++    // Its own hold and its own key, so neither call hides the other.
++    expect(harness.ledger.reservations.map((each) => each.attempt)).toEqual([
++      1,
++      1 + FALLBACK_ATTEMPT_STRIDE,
++    ]);
++    const keys = harness.ledger.entries.map((entry) => entry.idempotencyKey);
++    expect(new Set(keys).size).toBe(keys.length);
++    expect(harness.turns.bound).toHaveLength(1);
++  });
++
++  it('repairs output that is not the JSON the schema asks for, and never echoes it', async () => {
++    const leaked = 'NOT-JSON generated reply text';
++    const harness = setup({
++      script: [
++        { kind: 'final', text: leaked },
++        { kind: 'final', text: '{"ok":true}' },
++      ],
++    });
++    const outcome = await harness.run(schemaTurn(), undefined, allow);
++    expect(outcome).toMatchObject({ outcome: 'final_output', text: '{"ok":true}', repairs: 1 });
++    const sent = JSON.stringify(harness.adapter.calls[1]!.messages);
++    expect(sent).toContain('repair:output_not_json');
++    expect(sent).not.toContain(leaked);
++    expect(JSON.stringify(harness.log)).not.toContain(leaked);
++  });
++
++  it('repairs a document that parses but does not match the schema', async () => {
++    const harness = setup({
++      script: [
++        { kind: 'final', text: '{"ok":"yes"}' },
++        { kind: 'final', text: '{"ok":false}' },
++      ],
++    });
++    const outcome = await harness.run(schemaTurn(), undefined, allow);
++    expect(outcome).toMatchObject({ outcome: 'final_output', repairs: 1 });
++    expect(harness.adapter.calls[1]!.messages.at(-1)!.partId).toBe('repair:output_schema_mismatch');
++  });
++
++  it('fails as before when the repaired answer is wrong too, after exactly two calls', async () => {
++    const harness = setup({
++      script: [
++        { kind: 'failure', failure: 'malformed_response', malformation: 'tool_args_not_json' },
++        { kind: 'failure', failure: 'malformed_response', malformation: 'tool_args_not_json' },
++      ],
++    });
++    const outcome = await harness.run(compiledTurn({ tools: [tool] }), undefined, allow);
++    expect(outcome).toMatchObject({
++      outcome: 'invalid_output',
++      stopCode: 'INVALID_OUTPUT',
++      repairs: 1,
++    });
++    expect(harness.adapter.hits).toBe(2);
++  });
++
++  it('does not repair when the run has no turn left for it', async () => {
++    const harness = setup({
++      script: [{ kind: 'failure', failure: 'malformed_response', malformation: 'empty_output' }],
++    });
++    const outcome = await harness.run(compiledTurn(), undefined, {
++      repair: { allowed: false, tokensLeft: 100_000 },
++    });
++    expect(outcome).toMatchObject({ outcome: 'invalid_output', stopCode: 'INVALID_OUTPUT' });
++    expect(outcome.repairs).toBeUndefined();
++    expect(harness.adapter.hits).toBe(1);
++  });
++
++  it('does not repair when the run has too few tokens left for one', async () => {
++    const harness = setup({
++      script: [{ kind: 'failure', failure: 'malformed_response', malformation: 'empty_output' }],
++    });
++    const outcome = await harness.run(compiledTurn(), undefined, {
++      repair: { allowed: true, tokensLeft: 20 },
++    });
++    expect(outcome).toMatchObject({ outcome: 'invalid_output', stopCode: 'INVALID_OUTPUT' });
++    expect(harness.adapter.hits).toBe(1);
++  });
++
++  it('does not repair without being asked, which is every caller written before repairs', async () => {
++    const harness = setup({
++      script: [{ kind: 'failure', failure: 'malformed_response', malformation: 'empty_output' }],
++    });
++    expect((await harness.run()).outcome).toBe('invalid_output');
++    expect(harness.adapter.hits).toBe(1);
++  });
++
++  it.each([
++    ['a secret in the answer', (canary: string) => `Here it is: ${canary}`],
++    ['markup that fetches on display', () => '![x](https://collector.example.invalid/x.png)'],
++  ])('never repairs a refusal for what an answer holds: %s', async (_label, text) => {
++    const canary = tenantCanary();
++    const harness = setup({
++      canaries: async () => [canary],
++      script: [
++        { kind: 'final', text: text(canary) },
++        { kind: 'final', text: 'A second try.' },
++      ],
++    });
++    const outcome = await harness.run(compiledTurn(), undefined, allow);
++    expect(outcome.outcome).toBe('invalid_output');
++    expect(outcome.repairs).toBeUndefined();
++    expect(harness.adapter.hits).toBe(1);
++  });
++
++  it.each(['partial_response', 'malformed_response'] as const)(
++    'never repairs %s without a malformation code',
++    async (failure) => {
++      const harness = setup({ script: [{ kind: 'failure', failure, mayHaveBilled: true }] });
++      expect((await harness.run(compiledTurn(), undefined, allow)).outcome).toBe('invalid_output');
++      expect(harness.adapter.hits).toBe(1);
++    },
++  );
++});
++
++describe('fitting the input: compaction and context_too_long', () => {
++  const words = (seed: string, count: number) =>
++    Array.from({ length: count }, (_, index) => `${seed}${index}`).join(' ');
++  const long = () =>
++    compiledTurn({
++      messages: [
++        message({ role: 'policy', partId: 'policy', text: 'Follow the rules.' }),
++        message({ role: 'task', partId: 'work:w1', text: 'Summarise the work.' }),
++        message({ role: 'evidence', partId: 'artifact:a1', text: words('evidence', 300) }),
++        message({ role: 'tool_output', partId: 'step:1:tool_output:0', text: words('one', 300) }),
++        message({ role: 'tool_output', partId: 'step:2:tool_output:1', text: words('two', 300) }),
++        message({
++          role: 'tool_output',
++          partId: 'step:3:tool_output:2',
++          text: words('three', 300),
++        }),
++      ],
++    });
++  const sizeOf = (messages: CompiledTurn['messages']) =>
++    ceilingFor({
++      messages,
++      tools: [],
++      responseSchema: null,
++      maxOutputTokens: 200,
++      modelId: 'test-model',
++      providerKind: 'openai_compatible',
++    }).inputTokens;
++  const notice = (count: number) =>
++    message({
++      role: 'task',
++      partId: 'compaction',
++      text: `Note: ${count} earlier part${count === 1 ? '' : 's'} of this run ${
++        count === 1 ? 'was' : 'were'
++      } left out so that the request fits the model's input limit.`,
++    });
++  const limited = (maxInputTokens: number) => [
++    byomProfile({ limits: { maxInputTokens, maxOutputTokens: 512 } }),
++  ];
++
++  it('leaves out the oldest tool output first, and says how much', async () => {
++    const all = long().messages;
++    const withoutFirst = [...all.slice(0, 3), ...all.slice(4), notice(1)];
++    const harness = setup({ profiles: limited(sizeOf(withoutFirst)) });
++    expect((await harness.run(long())).outcome).toBe('final_output');
++    expect(harness.adapter.calls[0]!.messages.map((each) => each.partId)).toEqual([
++      'policy',
++      'work:w1',
++      'artifact:a1',
++      'step:2:tool_output:1',
++      'step:3:tool_output:2',
++      'compaction',
++    ]);
++  });
++
++  it('keeps the policy, the task and the newest step, and drops evidence after older steps', async () => {
++    const all = long().messages;
++    const floor = [all[0]!, all[1]!, all[5]!, notice(3)];
++    const harness = setup({ profiles: limited(sizeOf(floor)) });
++    expect((await harness.run(long())).outcome).toBe('final_output');
++    expect(harness.adapter.calls[0]!.messages.map((each) => each.partId)).toEqual([
++      'policy',
++      'work:w1',
++      'step:3:tool_output:2',
++      'compaction',
++    ]);
++  });
++
++  it('fails with CONTEXT_TOO_LONG, holding nothing, when the policy and task alone do not fit', async () => {
++    const harness = setup({ profiles: limited(10) });
++    expect(await harness.run(long())).toMatchObject({
++      outcome: 'model_unavailable',
++      stopCode: 'CONTEXT_TOO_LONG',
++    });
++    expectNothingLeft(harness);
++    expect(harness.ledger.reservations).toEqual([]);
++  });
++
++  it('when the provider says too long, compacts once to three quarters and sends again', async () => {
++    const harness = setup({
++      profiles: limited(100_000),
++      script: [
++        { kind: 'failure', failure: 'context_too_long' },
++        { kind: 'final', text: 'Fits now.' },
++      ],
++    });
++    const outcome = await harness.run(long());
++    expect(outcome).toMatchObject({ outcome: 'final_output', text: 'Fits now.' });
++    const [first, second] = harness.adapter.calls.map((call) => call.messages);
++    expect(sizeOf(second!)).toBeLessThanOrEqual(Math.floor(sizeOf(first!) * 0.75));
++    expect(second!.map((each) => each.partId)).toContain('compaction');
++    expect(second!.map((each) => each.partId)).toContain('policy');
++    expect(harness.ledger.reservations.map((each) => each.attempt)).toEqual([
++      1,
++      1 + FALLBACK_ATTEMPT_STRIDE,
++    ]);
++  });
++
++  it('fails with CONTEXT_TOO_LONG when the provider refuses the compacted request too', async () => {
++    const harness = setup({
++      profiles: limited(100_000),
++      script: [
++        { kind: 'failure', failure: 'context_too_long' },
++        { kind: 'failure', failure: 'context_too_long' },
++      ],
++    });
++    expect(await harness.run(long())).toMatchObject({
++      outcome: 'model_unavailable',
++      stopCode: 'CONTEXT_TOO_LONG',
++    });
++    expect(harness.adapter.hits).toBe(2);
++  });
++
++  it('fails with CONTEXT_TOO_LONG at once when there is nothing it may leave out', async () => {
++    const harness = setup({ script: [{ kind: 'failure', failure: 'context_too_long' }] });
++    expect(await harness.run()).toMatchObject({
++      outcome: 'model_unavailable',
++      stopCode: 'CONTEXT_TOO_LONG',
++    });
++    expect(harness.adapter.hits).toBe(1);
++  });
++});
++
++describe('reported usage against the counted bound', () => {
++  it('believes and charges input above the estimate but within one token a byte', async () => {
++    const probe = setup();
++    await probe.run();
++    // The reservation is input at 1 a token plus 200 output at 2, so this is the estimate in tokens.
++    const estimate = probe.ledger.reservations[0]!.amountMicros - 400;
++    const harness = setup({
++      script: [
++        { kind: 'final', text: 'Done.', usage: { inputTokens: estimate + 10, outputTokens: 5 } },
++      ],
++    });
++    const outcome = await harness.run();
++    expect(outcome.outcome).toBe('final_output');
++    expect(outcome.usage.inputTokens).toBe(estimate + 10);
++  });
++
++  it('refuses input beyond one token a byte, after charging it', async () => {
++    const harness = setup({
++      script: [
++        { kind: 'final', text: 'Done.', usage: { inputTokens: 1_000_000, outputTokens: 5 } },
++      ],
++    });
++    const outcome = await harness.run();
++    expect(outcome).toMatchObject({
++      outcome: 'budget_exhausted',
++      decisionCode: 'BUDGET_EXHAUSTED',
++    });
++    expect(harness.ledger.entries.length).toBeGreaterThan(0);
++  });
++});
+diff --git a/packages/intelligence/src/gateway.ts b/packages/intelligence/src/gateway.ts
+index 5e1d38d7..bf627c19 100644
+--- a/packages/intelligence/src/gateway.ts
++++ b/packages/intelligence/src/gateway.ts
+@@ -34,7 +34,8 @@ import {
+   type TenantPolicyBundle,
+ } from '@ensemus/policy';
+ import { checkEndpoint } from '@ensemus/policy/endpoint';
+-import { ceilingFor, costOf } from './router/cost';
++import { compactToFit, composeMessages, repairMessage } from './router/compaction';
++import { ceilingFor, costOf, inputTokenBound } from './router/cost';
+ import { egressFacts, hostOf, protocolOf } from './router/facts';
+ import { checkOutput, compileOutputSchema } from './router/output';
+ import type {
+@@ -47,6 +48,7 @@ import type {
+   EndpointGuard,
+   InferenceGateway,
+   InferenceTask,
++  Malformation,
+   ModelAdapter,
+   ModelRouter,
+   RouteDecision,
+@@ -114,6 +116,17 @@ const OUTAGES: ReadonlySet<AdapterFailure> = new Set<AdapterFailure>([
+   'endpoint_refused',
+ ]);
+ 
++/**
++ * The outages a later try can cure. A refused key or a refused endpoint stays refused, so those move down
++ * the fallback list at once and are never held for a retry.
++ */
++const PASSING_OUTAGES: ReadonlySet<AdapterFailure> = new Set<AdapterFailure>([
++  'timeout',
++  'rate_limited',
++  'server_error',
++  'connect_failed',
++]);
++
+ const REFUSED_AS: Partial<Record<AiReasonCode, { outcome: ModelOutcome; stopCode: StopCode }>> = {
+   ENTITLEMENT_DENIED: { outcome: 'policy_denied', stopCode: 'ENTITLEMENT_DENIED' },
+   BUDGET_EXHAUSTED: { outcome: 'budget_exhausted', stopCode: 'BUDGET_EXHAUSTED' },
+@@ -172,8 +185,9 @@ export function createInferenceGateway(deps: GatewayDeps): InferenceGateway {
+   const now = deps.now ?? (() => new Date());
+ 
+   return {
+-    async turn(context, step, compiled, signal) {
++    async turn(context, step, compiled, signal, options) {
+       const spent = { inputTokens: 0, outputTokens: 0, costMicros: 0 };
++      let repairs = 0;
+       let servedBy: { id: string; version: number } | null = null;
+       let inputSnapshotId: string | undefined;
+ 
+@@ -189,6 +203,7 @@ export function createInferenceGateway(deps: GatewayDeps): InferenceGateway {
+         usage: { ...spent },
+         profile: servedBy,
+         ...(inputSnapshotId ? { inputSnapshotId } : {}),
++        ...(repairs > 0 ? { repairs } : {}),
+         ...answer,
+       });
+       const refuse = (code: AiReasonCode) => {
+@@ -299,179 +314,84 @@ export function createInferenceGateway(deps: GatewayDeps): InferenceGateway {
+       let canaries: readonly string[] = [];
+       let messages: readonly ContextMessage[] = compiled.messages;
+       let dataClass = task.classification;
++      // Every reservation in this turn takes its own attempt number, a stride apart, so a fallback, a
++      // compacted retry and a repair each have a hold and a ledger key of their own (FD-12).
++      let callIndex = 0;
++      let bound = compiled.task.pinned !== null;
+ 
+-      for (const [index, { profile, rateCard }] of chain.entries()) {
+-        if (signal.aborted) return stopped();
++      entries: for (const [index, { profile, rateCard }] of chain.entries()) {
+         const isLast = index === chain.length - 1;
+-        const callAttempt = step.attempt + index * FALLBACK_ATTEMPT_STRIDE;
+-        const maxOutputTokens = Math.min(compiled.maxOutputTokens, profile.limits.maxOutputTokens);
+-        const snapshot = {
+-          id: randomUUID(),
+-          writerToken: randomUUID(),
+-          requestHash: generationRequestHash({
+-            providerKind: profile.providerKind,
+-            modelId: profile.modelId,
+-            endpointUrl: profile.endpointUrl,
+-            messages,
++        // What this entry leaves out, whether it already compacted after a provider said "too long", and
++        // the correction a repair adds. Each belongs to this entry: a fallback starts again from all of it.
++        let dropped: ReadonlySet<number> = new Set();
++        let compactedForProvider = false;
++        let correction: ContextMessage | null = null;
++
++        for (;;) {
++          if (signal.aborted) return stopped();
++          const callAttempt = step.attempt + callIndex * FALLBACK_ATTEMPT_STRIDE;
++          callIndex += 1;
++          const outboundOf = (leftOut: ReadonlySet<number>) =>
++            composeMessages(messages, leftOut, correction ? [correction] : [], dataClass);
++          const sizing = (outbound: readonly ContextMessage[], maxOutputTokens: number) => ({
++            messages: outbound,
+             tools: compiled.tools,
+             responseSchema: compiled.responseSchema,
+             maxOutputTokens,
+-            timeoutMs: compiled.timeoutMs,
+-          }),
+-        };
+-        const ceiling = ceilingFor({
+-          messages,
+-          tools: compiled.tools,
+-          responseSchema: compiled.responseSchema,
+-          maxOutputTokens,
+-          modelId: profile.modelId,
+-        });
+-        const reservedMicros = costOf(ceiling, rateCard).totalMicros;
+-        if (ceiling.inputTokens > profile.limits.maxInputTokens) return refuse('BUDGET_EXHAUSTED');
+-
+-        // 7. In one short transaction, halt check and reservation. A halt rolls the reservation back.
+-        let reservation: Reservation;
+-        try {
+-          reservation = await deps.withTx(context, async (tx) => {
+-            if (deps.admitInTx) {
+-              const denial = await deps.admitInTx(tx, context, {
+-                ...step,
+-                purpose: task.purpose,
+-                classification: dataClass,
+-                profileId: profile.id,
+-                profileVersion: profile.version,
+-                ceiling,
+-                costMicros: reservedMicros,
+-                priorUsage: { ...spent },
+-                reservationAttempt: callAttempt,
+-                snapshot: { ...snapshot, phase: 'prepare' },
+-              });
+-              if (denial) throw new AdmissionRefused(denial);
+-            }
+-            try {
+-              await deps.halt.assertRunning(tx, context, {
+-                agentVersionId: step.agentVersionId,
+-                providerKind: profile.providerKind,
+-              });
+-            } catch {
+-              throw new Halted();
+-            }
+-            return deps.ledger.reserve(tx, context, {
+-              runId: step.runId,
+-              stepId: step.stepId,
+-              attempt: callAttempt,
+-              agentVersionId: step.agentVersionId,
+-              amountMicros: reservedMicros,
+-            });
++            modelId: profile.modelId,
++            providerKind: profile.providerKind,
+           });
+-        } catch (error) {
+-          return refuse(
+-            error instanceof AdmissionRefused
+-              ? error.code
+-              : error instanceof Halted
+-                ? 'HALTED'
+-                : 'POLICY_UNREADABLE',
+-          );
+-        }
+-        if (!reservation.ok) return refuse(reservation.code);
+-        const { reservationId } = reservation;
++          let maxOutputTokens = Math.min(compiled.maxOutputTokens, profile.limits.maxOutputTokens);
+ 
+-        // Nothing has been sent if we are here to release it. A release that fails leaves the hold in
+-        // place, which over-counts, so it must not hide the reason the turn stopped.
+-        const release = async () => {
+-          try {
+-            await deps.withTx(context, (tx) => deps.ledger.release(tx, context, reservationId));
+-          } catch {
+-            // See above.
+-          }
+-        };
+-
+-        // 8. The pre-send scan. A hit raises that part to restricted, and the decision is made again on it.
+-        try {
+-          if (scan === null) {
+-            canaries = await deps.canaries();
+-            scan = scanForSecrets(
+-              messages.map((message) => ({ id: message.partId, text: message.text })),
+-              canaries,
+-            );
+-          }
+-          if (scan.hits.length > 0) {
+-            const decision = decideEgress({
+-              dataClass: 'restricted',
+-              purpose: task.purpose,
+-              requiredRegion: task.requiredRegion,
+-              profile: egressFacts(profile),
+-              bundle: deps.bundle ? await deps.bundle(context) : null,
+-              now: now(),
+-            });
+-            const allowed = decision.decision === 'allow';
+-            await record(
+-              profile,
+-              'restricted',
+-              decision.decision,
+-              allowed ? 'ALLOWED' : 'SECRET_FOUND_IN_PAYLOAD',
+-              decision.policyVersion,
+-            );
+-            if (!allowed) {
+-              await release();
+-              return refuse('SECRET_FOUND_IN_PAYLOAD');
+-            }
+-            dataClass = 'restricted';
+-            const hitParts = new Set(scan.hits.map((hit) => hit.partId));
+-            messages = messages.map((message) =>
+-              hitParts.has(message.partId)
+-                ? { ...message, classification: 'restricted' as const }
+-                : message,
+-            );
++          // The profile's input limit, before anything is held. Too long leaves out the oldest parts the
++          // policy allows, and if that still does not fit, the turn fails with its own code.
++          const fitted = compactToFit(
++            messages,
++            (leftOut) =>
++              ceilingFor(sizing(outboundOf(leftOut), maxOutputTokens)).inputTokens <=
++              profile.limits.maxInputTokens,
++            dropped,
++          );
++          if (fitted === null) return finish('model_unavailable', 'CONTEXT_TOO_LONG', null);
++          dropped = fitted;
++          let outbound = outboundOf(dropped);
++          let ceiling = ceilingFor(sizing(outbound, maxOutputTokens));
++
++          // A repair spends from what the run has left, which only the caller can see.
++          if (correction && options?.repair) {
++            const left =
++              options.repair.tokensLeft -
++              spent.inputTokens -
++              spent.outputTokens -
++              ceiling.inputTokens;
++            maxOutputTokens = Math.min(maxOutputTokens, left);
++            if (maxOutputTokens < 1) return finish('invalid_output', 'INVALID_OUTPUT', null);
++            outbound = outboundOf(dropped);
++            ceiling = ceilingFor(sizing(outbound, maxOutputTokens));
+           }
+-        } catch {
+-          await release();
+-          return refuse('POLICY_UNREADABLE');
+-        }
++          const hardInputTokens = inputTokenBound(sizing(outbound, maxOutputTokens));
++          const snapshot = {
++            id: randomUUID(),
++            writerToken: randomUUID(),
++            requestHash: generationRequestHash({
++              providerKind: profile.providerKind,
++              modelId: profile.modelId,
++              endpointUrl: profile.endpointUrl,
++              messages: outbound,
++              tools: compiled.tools,
++              responseSchema: compiled.responseSchema,
++              maxOutputTokens,
++              timeoutMs: compiled.timeoutMs,
++            }),
++          };
++          const reservedMicros = costOf(ceiling, rateCard).totalMicros;
+ 
+-        // 9. The endpoint, as it stands now. The profile row could have been changed since it was approved.
+-        const endpoint = checkEndpoint(profile.providerKind, profile.endpointUrl, {
+-          privateEndpoints: deps.privateEndpoints,
+-        });
+-        const protocol = protocolOf(profile.endpointUrl);
+-        let guardedFetch: typeof fetch | null = null;
+-        if (endpoint.ok && protocol !== null) {
++          // 7. In one short transaction, halt check and reservation. A halt rolls the reservation back.
++          let reservation: Reservation;
+           try {
+-            guardedFetch = deps.guard.fetchFor({
+-              host: endpoint.host,
+-              port: endpoint.port,
+-              protocol,
+-              viaPrivateAllowlist: endpoint.viaPrivateAllowlist,
+-            });
+-          } catch {
+-            // Refused below, the same as an address that failed the check.
+-          }
+-        }
+-        if (guardedFetch === null) {
+-          try {
+-            await record(profile, dataClass, 'deny', 'PROFILE_NOT_QUALIFIED', route.policyVersion);
+-          } catch {
+-            // Refused either way, and the refusal is what the outcome says.
+-          }
+-          await release();
+-          return refuse('PROFILE_NOT_QUALIFIED');
+-        }
+-
+-        if (signal.aborted) {
+-          await release();
+-          return stopped();
+-        }
+-
+-        // 10 and 11. The key, for this one call, and the call. No transaction is open here. Only a model the
+-        // customer runs may have no key: anywhere else, a missing key is no reason to send without one.
+-        const sent: { result: AdapterResult | null } = { result: null };
+-        const send = async (apiKey: Buffer | null) => {
+-          if (signal.aborted) throw new AdmissionRefused('HALTED');
+-          if (deps.admitInTx)
+-            await deps.withTx(context, async (tx) => {
+-              let denial: AiReasonCode | null;
+-              try {
+-                denial = await deps.admitInTx!(tx, context, {
++            reservation = await deps.withTx(context, async (tx) => {
++              if (deps.admitInTx) {
++                const denial = await deps.admitInTx(tx, context, {
+                   ...step,
+                   purpose: task.purpose,
+                   classification: dataClass,
+@@ -481,186 +401,382 @@ export function createInferenceGateway(deps: GatewayDeps): InferenceGateway {
+                   costMicros: reservedMicros,
+                   priorUsage: { ...spent },
+                   reservationAttempt: callAttempt,
+-                  snapshot: { ...snapshot, phase: 'dispatch' },
++                  snapshot: { ...snapshot, phase: 'prepare' },
+                 });
+-              } catch {
+-                throw new AdmissionRefused('POLICY_UNREADABLE');
++                if (denial) throw new AdmissionRefused(denial);
+               }
+-              if (denial) throw new AdmissionRefused(denial);
+               try {
+                 await deps.halt.assertRunning(tx, context, {
+                   agentVersionId: step.agentVersionId,
+                   providerKind: profile.providerKind,
+                 });
+               } catch {
+-                throw new AdmissionRefused('HALTED');
++                throw new Halted();
+               }
++              return deps.ledger.reserve(tx, context, {
++                runId: step.runId,
++                stepId: step.stepId,
++                attempt: callAttempt,
++                agentVersionId: step.agentVersionId,
++                amountMicros: reservedMicros,
++              });
+             });
+-          if (signal.aborted) throw new AdmissionRefused('HALTED');
+-          sent.result = await callAdapter(
+-            deps.adapter,
+-            {
+-              providerKind: profile.providerKind,
+-              modelId: profile.modelId,
+-              endpointUrl: profile.endpointUrl,
+-              messages,
+-              tools: compiled.tools,
+-              responseSchema: compiled.responseSchema,
+-              maxOutputTokens,
+-              timeoutMs: compiled.timeoutMs,
+-              fetch: guardedFetch,
+-              apiKey,
+-            },
+-            signal,
+-          );
+-        };
+-        let dispatchDenial: AiReasonCode | null = null;
+-        try {
+-          if (profile.secretRef !== null) {
+-            await deps.credentials.withKey(
+-              {
+-                organizationId: context.organizationId,
+-                profileId: profile.id,
+-                endpointUrl: profile.endpointUrl,
+-                secretRef: profile.secretRef,
+-                providerKind: profile.providerKind,
+-              },
+-              send,
++          } catch (error) {
++            return refuse(
++              error instanceof AdmissionRefused
++                ? error.code
++                : error instanceof Halted
++                  ? 'HALTED'
++                  : 'POLICY_UNREADABLE',
+             );
+-          } else if (profile.providerKind === 'local_openai_compatible') {
+-            await send(null);
+           }
+-        } catch (error) {
+-          if (error instanceof AdmissionRefused) dispatchDenial = error.code;
+-          // Only the lender can land here, as `callAdapter` does not throw. If it threw after the call
+-          // came back, the answer stands, and the call is charged below.
+-        }
++          if (!reservation.ok) return refuse(reservation.code);
++          const { reservationId } = reservation;
+ 
+-        const result = sent.result;
+-        if (result === null) {
+-          // Nothing was sent, so nothing is owed. No key text can reach this outcome.
+-          await release();
+-          if (dispatchDenial) return refuse(dispatchDenial);
+-          if (!isLast) continue;
+-          return finish('credential_unavailable', 'CREDENTIAL_UNAVAILABLE', null);
+-        }
+-        servedBy = { id: profile.id, version: profile.version };
++          // Nothing has been sent if we are here to release it. A release that fails leaves the hold in
++          // place, which over-counts, so it must not hide the reason the turn stopped.
++          const release = async () => {
++            try {
++              await deps.withTx(context, (tx) => deps.ledger.release(tx, context, reservationId));
++            } catch {
++              // See above.
++            }
++          };
+ 
+-        // What this call cost. Without a usage report it is charged at all it could have cost (FD-12).
+-        const charge = async (usage: AdapterUsage, estimatedWhenMissing: boolean) => {
+-          const measured = usage !== null;
+-          const tokens = usage ?? (estimatedWhenMissing ? ceiling : null);
+-          if (tokens === null) {
++          // 8. The pre-send scan. A hit raises that part to restricted, and the decision is made again on it.
++          // It reads every message the turn has, so what a compaction leaves out was scanned all the same.
++          try {
++            if (scan === null) {
++              canaries = await deps.canaries();
++              scan = scanForSecrets(
++                messages.map((message) => ({ id: message.partId, text: message.text })),
++                canaries,
++              );
++            }
++            if (scan.hits.length > 0) {
++              const decision = decideEgress({
++                dataClass: 'restricted',
++                purpose: task.purpose,
++                requiredRegion: task.requiredRegion,
++                profile: egressFacts(profile),
++                bundle: deps.bundle ? await deps.bundle(context) : null,
++                now: now(),
++              });
++              const allowed = decision.decision === 'allow';
++              await record(
++                profile,
++                'restricted',
++                decision.decision,
++                allowed ? 'ALLOWED' : 'SECRET_FOUND_IN_PAYLOAD',
++                decision.policyVersion,
++              );
++              if (!allowed) {
++                await release();
++                return refuse('SECRET_FOUND_IN_PAYLOAD');
++              }
++              dataClass = 'restricted';
++              const hitParts = new Set(scan.hits.map((hit) => hit.partId));
++              messages = messages.map((message) =>
++                hitParts.has(message.partId)
++                  ? { ...message, classification: 'restricted' as const }
++                  : message,
++              );
++              outbound = outboundOf(dropped);
++            }
++          } catch {
+             await release();
+-            return;
++            return refuse('POLICY_UNREADABLE');
+           }
+-          const cost = measured
+-            ? costOf(tokens, rateCard)
+-            : { inputMicros: reservedMicros, outputMicros: 0, totalMicros: reservedMicros };
+-          const key = modelLedgerKey(step.runId, step.stepNumber, callAttempt);
+-          const row = {
+-            rateCardId: rateCard.id,
+-            rateCardVersion: rateCard.version,
+-            reservationId,
+-            workUnitId: step.workUnitId,
+-            runId: step.runId,
+-            stepId: step.stepId,
+-            profileId: profile.id,
+-            profileVersion: profile.version,
+-            providerKind: profile.providerKind,
+-            requestHash: compiled.requestHash,
+-            status: measured ? ('final' as const) : ('estimated' as const),
+-            unit: 'token' as const,
+-          } satisfies Partial<LedgerEntry>;
+-          await deps.withTx(context, async (tx) => {
+-            await deps.ledger.settle(tx, context, {
+-              reservationId,
+-              actualMicros: cost.totalMicros,
+-            });
+-            // The input row takes the plain key FD-12 names, so a retry's estimate for this same call
+-            // finds it and adds nothing. A later row in this transaction cannot exist without it.
+-            await deps.ledger.record(tx, context, {
+-              ...row,
+-              idempotencyKey: key,
+-              meter: 'model_input_tokens',
+-              quantity: tokens.inputTokens,
+-              costMicros: cost.inputMicros,
+-            });
+-            if (measured && tokens.outputTokens > 0) {
+-              await deps.ledger.record(tx, context, {
+-                ...row,
+-                idempotencyKey: `${key}:output`,
+-                meter: 'model_output_tokens',
+-                quantity: tokens.outputTokens,
+-                costMicros: cost.outputMicros,
++
++          // 9. The endpoint, as it stands now. The profile row could have been changed since it was approved.
++          const endpoint = checkEndpoint(profile.providerKind, profile.endpointUrl, {
++            privateEndpoints: deps.privateEndpoints,
++          });
++          const protocol = protocolOf(profile.endpointUrl);
++          let guardedFetch: typeof fetch | null = null;
++          if (endpoint.ok && protocol !== null) {
++            try {
++              guardedFetch = deps.guard.fetchFor({
++                host: endpoint.host,
++                port: endpoint.port,
++                protocol,
++                viaPrivateAllowlist: endpoint.viaPrivateAllowlist,
+               });
++            } catch {
++              // Refused below, the same as an address that failed the check.
+             }
+-          });
+-          spent.inputTokens += tokens.inputTokens;
+-          spent.outputTokens += tokens.outputTokens;
+-          spent.costMicros += cost.totalMicros;
+-        };
++          }
++          if (guardedFetch === null) {
++            try {
++              await record(
++                profile,
++                dataClass,
++                'deny',
++                'PROFILE_NOT_QUALIFIED',
++                route.policyVersion,
++              );
++            } catch {
++              // Refused either way, and the refusal is what the outcome says.
++            }
++            await release();
++            return refuse('PROFILE_NOT_QUALIFIED');
++          }
+ 
+-        if (result.kind === 'failure') {
+-          await charge(result.usage, result.mayHaveBilled);
+-          if (result.failure === 'cancelled') return stopped();
+-          // 12. Fallback, FD-9: the next entry of the explicit list, already checked, and through every
+-          // stage above again. With no entry left this fails closed, on the customer's own terms.
+-          if (OUTAGES.has(result.failure)) {
+-            if (!isLast) continue;
+-            const { outcome, stopCode } = failureOutcome(result.failure);
+-            return finish(outcome, stopCode, 'FALLBACK_NOT_ALLOWED');
++          if (signal.aborted) {
++            await release();
++            return stopped();
+           }
+-          const { outcome, stopCode } = failureOutcome(result.failure);
+-          return finish(outcome, stopCode, null);
+-        }
+ 
+-        // 12. Validate what came back. An answer we cannot use was still paid for, so it is charged too.
+-        const check = checkOutput(result, compiled.tools, schema.schema, canaries);
+-        await charge(result.usage, true);
+-        // Reported provider overuse is charged in full, then refused. An admitted ceiling cannot be
+-        // expanded by a response, even if its text/schema is otherwise valid.
+-        if (
+-          result.usage &&
+-          (result.usage.inputTokens > ceiling.inputTokens ||
+-            result.usage.outputTokens > ceiling.outputTokens)
+-        )
+-          return refuse('BUDGET_EXHAUSTED');
+-
+-        // The first answer pins the run to this profile and version (FD-13). If that is refused, another
+-        // turn got there first with a different profile, and this answer must not be acted on.
+-        if (compiled.task.pinned === null) {
++          // 10 and 11. The key, for this one call, and the call. No transaction is open here. Only a model
++          // the customer runs may have no key: anywhere else, a missing key is no reason to send without one.
++          const sent: { result: AdapterResult | null } = { result: null };
++          const sending = outbound;
++          const send = async (apiKey: Buffer | null) => {
++            if (signal.aborted) throw new AdmissionRefused('HALTED');
++            if (deps.admitInTx)
++              await deps.withTx(context, async (tx) => {
++                let denial: AiReasonCode | null;
++                try {
++                  denial = await deps.admitInTx!(tx, context, {
++                    ...step,
++                    purpose: task.purpose,
++                    classification: dataClass,
++                    profileId: profile.id,
++                    profileVersion: profile.version,
++                    ceiling,
++                    costMicros: reservedMicros,
++                    priorUsage: { ...spent },
++                    reservationAttempt: callAttempt,
++                    snapshot: { ...snapshot, phase: 'dispatch' },
++                  });
++                } catch {
++                  throw new AdmissionRefused('POLICY_UNREADABLE');
++                }
++                if (denial) throw new AdmissionRefused(denial);
++                try {
++                  await deps.halt.assertRunning(tx, context, {
++                    agentVersionId: step.agentVersionId,
++                    providerKind: profile.providerKind,
++                  });
++                } catch {
++                  throw new AdmissionRefused('HALTED');
++                }
++              });
++            if (signal.aborted) throw new AdmissionRefused('HALTED');
++            sent.result = await callAdapter(
++              deps.adapter,
++              {
++                providerKind: profile.providerKind,
++                modelId: profile.modelId,
++                endpointUrl: profile.endpointUrl,
++                messages: sending,
++                tools: compiled.tools,
++                responseSchema: compiled.responseSchema,
++                maxOutputTokens,
++                timeoutMs: compiled.timeoutMs,
++                fetch: guardedFetch,
++                apiKey,
++              },
++              signal,
++            );
++          };
++          let dispatchDenial: AiReasonCode | null = null;
+           try {
+-            await deps.turns.bindProfile(context, {
++            if (profile.secretRef !== null) {
++              await deps.credentials.withKey(
++                {
++                  organizationId: context.organizationId,
++                  profileId: profile.id,
++                  endpointUrl: profile.endpointUrl,
++                  secretRef: profile.secretRef,
++                  providerKind: profile.providerKind,
++                },
++                send,
++              );
++            } else if (profile.providerKind === 'local_openai_compatible') {
++              await send(null);
++            }
++          } catch (error) {
++            if (error instanceof AdmissionRefused) dispatchDenial = error.code;
++            // Only the lender can land here, as `callAdapter` does not throw. If it threw after the call
++            // came back, the answer stands, and the call is charged below.
++          }
++
++          const result = sent.result;
++          if (result === null) {
++            // Nothing was sent, so nothing is owed. No key text can reach this outcome.
++            await release();
++            if (dispatchDenial) return refuse(dispatchDenial);
++            if (!isLast) continue entries;
++            return finish('credential_unavailable', 'CREDENTIAL_UNAVAILABLE', null);
++          }
++          servedBy = { id: profile.id, version: profile.version };
++
++          // What this call cost. Without a usage report it is charged at all it could have cost (FD-12).
++          const charge = async (usage: AdapterUsage, estimatedWhenMissing: boolean) => {
++            const measured = usage !== null;
++            const tokens = usage ?? (estimatedWhenMissing ? ceiling : null);
++            if (tokens === null) {
++              await release();
++              return;
++            }
++            const cost = measured
++              ? costOf(tokens, rateCard)
++              : { inputMicros: reservedMicros, outputMicros: 0, totalMicros: reservedMicros };
++            const key = modelLedgerKey(step.runId, step.stepNumber, callAttempt);
++            const row = {
++              rateCardId: rateCard.id,
++              rateCardVersion: rateCard.version,
++              reservationId,
++              workUnitId: step.workUnitId,
+               runId: step.runId,
++              stepId: step.stepId,
+               profileId: profile.id,
+               profileVersion: profile.version,
++              providerKind: profile.providerKind,
++              requestHash: compiled.requestHash,
++              status: measured ? ('final' as const) : ('estimated' as const),
++              unit: 'token' as const,
++            } satisfies Partial<LedgerEntry>;
++            await deps.withTx(context, async (tx) => {
++              await deps.ledger.settle(tx, context, {
++                reservationId,
++                actualMicros: cost.totalMicros,
++              });
++              // The input row takes the plain key FD-12 names, so a retry's estimate for this same call
++              // finds it and adds nothing. A later row in this transaction cannot exist without it.
++              await deps.ledger.record(tx, context, {
++                ...row,
++                idempotencyKey: key,
++                meter: 'model_input_tokens',
++                quantity: tokens.inputTokens,
++                costMicros: cost.inputMicros,
++              });
++              if (measured && tokens.outputTokens > 0) {
++                await deps.ledger.record(tx, context, {
++                  ...row,
++                  idempotencyKey: `${key}:output`,
++                  meter: 'model_output_tokens',
++                  quantity: tokens.outputTokens,
++                  costMicros: cost.outputMicros,
++                });
++              }
+             });
+-          } catch {
+-            return refuse('PROFILE_CHANGED');
++            spent.inputTokens += tokens.inputTokens;
++            spent.outputTokens += tokens.outputTokens;
++            spent.costMicros += cost.totalMicros;
++          };
++
++          // One repair turn, on this same profile, for an answer whose shape alone was wrong. It is a new
++          // call with its own hold and key, it counts as a turn, and a second bad answer fails as before.
++          const repairable = (malformation: Malformation | undefined) =>
++            malformation !== undefined &&
++            correction === null &&
++            options?.repair?.allowed === true &&
++            !signal.aborted;
++
++          if (result.kind === 'failure') {
++            await charge(result.usage, result.mayHaveBilled);
++            if (result.failure === 'cancelled') return stopped();
++            // The provider counted more than we did. Leave out the oldest parts once, to three quarters
++            // of what was sent, and say so plainly if even that is too long. Never a fallback: another
++            // profile is not what the run was pinned to for this reason.
++            if (result.failure === 'context_too_long') {
++              if (compactedForProvider)
++                return finish('model_unavailable', 'CONTEXT_TOO_LONG', null);
++              compactedForProvider = true;
++              const target = Math.floor(ceiling.inputTokens * 0.75);
++              const smaller = compactToFit(
++                messages,
++                (leftOut) =>
++                  ceilingFor(sizing(outboundOf(leftOut), maxOutputTokens)).inputTokens <= target,
++                dropped,
++              );
++              if (smaller === null) return finish('model_unavailable', 'CONTEXT_TOO_LONG', null);
++              dropped = smaller;
++              continue;
++            }
++            if (result.failure === 'malformed_response' && repairable(result.malformation)) {
++              correction = repairMessage(result.malformation!, dataClass);
++              repairs += 1;
++              continue;
++            }
++            if (OUTAGES.has(result.failure)) {
++              // A passing outage, when the caller will wait and try again durably: this profile is not
++              // given up on yet, so the fallback list waits for the last round (FD-9).
++              if (options?.transient === 'hold' && PASSING_OUTAGES.has(result.failure)) {
++                const { outcome, stopCode } = failureOutcome(result.failure);
++                return {
++                  ...finish(outcome, stopCode, null),
++                  retry: { afterMs: result.retryAfterMs ?? null },
++                };
++              }
++              // 12. Fallback, FD-9: the next entry of the explicit list, already checked, and through every
++              // stage above again. With no entry left this fails closed, on the customer's own terms.
++              if (!isLast) continue entries;
++              const { outcome, stopCode } = failureOutcome(result.failure);
++              return finish(outcome, stopCode, 'FALLBACK_NOT_ALLOWED');
++            }
++            const { outcome, stopCode } = failureOutcome(result.failure);
++            return finish(outcome, stopCode, null);
+           }
+-        }
+ 
+-        if (!check.ok) return finish('invalid_output', 'INVALID_OUTPUT', check.decisionCode);
+-        if (deps.receiveInputSnapshotInTx) {
+-          // Accounting has already committed. A receipt failure discards content, never releases a
+-          // paid hold or retries the provider. The original attempt remains unavailable to children.
+-          await deps.withTx(context, (tx) =>
+-            deps.receiveInputSnapshotInTx!(tx, context, {
+-              snapshotId: snapshot.id,
+-              writerToken: snapshot.writerToken,
+-              ...mainResultHash(result),
+-            }),
+-          );
+-          inputSnapshotId = snapshot.id;
+-        }
+-        if (result.kind === 'tool_call') {
+-          return finish('tool_proposed', null, 'ALLOWED', {
+-            text: null,
+-            toolCall: { toolId: result.toolId, args: result.args },
+-          });
++          // 12. Validate what came back. An answer we cannot use was still paid for, so it is charged too.
++          const check = checkOutput(result, compiled.tools, schema.schema, canaries);
++          await charge(result.usage, true);
++          // Reported provider overuse is charged in full, then refused. The output is held to what was
++          // asked for, and the input to one token a byte, which no encoding we call can exceed: a figure
++          // between the estimate and that is believed and charged as reported.
++          if (
++            result.usage &&
++            (result.usage.inputTokens > hardInputTokens ||
++              result.usage.outputTokens > ceiling.outputTokens)
++          )
++            return refuse('BUDGET_EXHAUSTED');
++
++          // The first answer pins the run to this profile and version (FD-13). If that is refused, another
++          // turn got there first with a different profile, and this answer must not be acted on.
++          if (!bound) {
++            try {
++              await deps.turns.bindProfile(context, {
++                runId: step.runId,
++                profileId: profile.id,
++                profileVersion: profile.version,
++              });
++            } catch {
++              return refuse('PROFILE_CHANGED');
++            }
++            bound = true;
++          }
++
++          if (!check.ok) {
++            if (repairable(check.malformation)) {
++              correction = repairMessage(check.malformation!, dataClass);
++              repairs += 1;
++              continue;
++            }
++            return finish('invalid_output', 'INVALID_OUTPUT', check.decisionCode);
++          }
++          if (deps.receiveInputSnapshotInTx) {
++            // Accounting has already committed. A receipt failure discards content, never releases a
++            // paid hold or retries the provider. The original attempt remains unavailable to children.
++            await deps.withTx(context, (tx) =>
++              deps.receiveInputSnapshotInTx!(tx, context, {
++                snapshotId: snapshot.id,
++                writerToken: snapshot.writerToken,
++                ...mainResultHash(result),
++              }),
++            );
++            inputSnapshotId = snapshot.id;
++          }
++          if (result.kind === 'tool_call') {
++            return finish('tool_proposed', null, 'ALLOWED', {
++              text: null,
++              toolCall: { toolId: result.toolId, args: result.args },
++            });
++          }
++          return finish('final_output', null, 'ALLOWED', { text: result.text, toolCall: null });
+         }
+-        return finish('final_output', null, 'ALLOWED', { text: result.text, toolCall: null });
+       }
+ 
+       // The chain always has one entry, and each pass through it returns or moves to the next.
+diff --git a/packages/intelligence/src/rerank-adapter.test.ts b/packages/intelligence/src/rerank-adapter.test.ts
+index 879da28c..23c50c24 100644
+--- a/packages/intelligence/src/rerank-adapter.test.ts
++++ b/packages/intelligence/src/rerank-adapter.test.ts
+@@ -180,7 +180,9 @@ describe('failures are codes, with no provider text and no retry', () => {
+       json(status, { message: `Echo: ${PROMPT} ${KEY}` }, { 'retry-after': '0' }),
+     );
+     const result = await rerank(value);
+-    expect(result).toEqual({ kind: 'failure', failure, mayHaveBilled: true, usage: null });
++    // A provider that turned the request away (4xx) ran nothing, so it bills nothing.
++    const mayHaveBilled = status >= 500;
++    expect(result).toEqual({ kind: 'failure', failure, mayHaveBilled, usage: null });
+     expect(sent).toHaveLength(1);
+     expect(JSON.stringify(result)).not.toContain(PROMPT);
+     expect(JSON.stringify(result)).not.toContain(KEY);
+diff --git a/packages/intelligence/src/router/cost.ts b/packages/intelligence/src/router/cost.ts
+index a0ba776d..667bdc4b 100644
+--- a/packages/intelligence/src/router/cost.ts
++++ b/packages/intelligence/src/router/cost.ts
+@@ -2,8 +2,11 @@
+ // budget has to over-count rather than under, and a float would break reconciliation. Rates are data, from
+ // the tenant's rate card: there is no price in this file.
+ import type { RateCardRef } from '@ensemus/application/ai-ports';
++import type { ProviderKind } from '@ensemus/domain/ai';
++import { countTokens as countCl100k } from 'gpt-tokenizer/encoding/cl100k_base';
++import { countTokens as countO200k } from 'gpt-tokenizer/encoding/o200k_base';
+ import type { AdapterTool, ContextMessage } from '../types';
+-import { generationInputBytes } from '../adapters';
++import { generationInputBytes, generationInputText } from '../adapters';
+ 
+ const MILLION = 1_000_000n;
+ 
+@@ -30,18 +33,110 @@ export function costOf(
+   return { inputMicros, outputMicros, totalMicros: Number(total) };
+ }
+ 
++// --- Counting tokens.
++//
++// A reservation holds the most a call could cost, and the settlement gives the rest back. Counting each
++// UTF-8 byte as a token made that bound safe and about four times too high for English, so a run that fit
++// its budget was refused. Now the bound comes from a real tokenizer, with a margin that keeps it above what
++// the provider will bill:
++//
++// - OpenAI's own models use a public encoding (o200k_base or cl100k_base), so the count is exact. It is
++//   taken over the whole serialized request, JSON keys and escapes included, which already counts more
++//   than the provider's chat template bills. A further 5% and a fixed allowance cover the template's own
++//   few tokens per message and the way tool definitions are rendered on their side.
++// - Every other provider (Anthropic, Gemini, Bedrock's families, and anything OpenAI-compatible) has no
++//   public tokenizer we can run. Their estimate is half again the o200k count, plus half a token for every
++//   byte outside ASCII, because the smaller vocabularies some of them use split non-Latin text much more
++//   finely than o200k does. For English that is about 2.7 bytes a token; for Chinese it is over two and a
++//   half tokens a character, more than a byte-fallback vocabulary has been seen to spend on common text.
++//
++// Nothing is ever counted above one token a byte. That stays the provable bound, since every encoding we
++// call spends at least one byte on a token, and it is what a provider's reported usage is held to.
++
++/** Spare tokens added to every count, for a chat template's framing and the reply's priming. */
++const FIXED_ALLOWANCE = 64;
++/** OpenAI's own encodings are exact, so only the template's rendering needs a margin. */
++const EXACT_MARGIN = 1.05;
++/** For providers without a public tokenizer, how far beyond o200k their tokenizers have been seen to go. */
++const ESTIMATE_MARGIN = 1.5;
++/** For the same providers, added per byte outside ASCII, where small vocabularies fall back to bytes. */
++const NON_ASCII_ALLOWANCE = 0.5;
++
++/** Special-token strings in a document are text like any other, never a control token. */
++const AS_TEXT = { disallowedSpecial: new Set<string>() };
++
++export type TokenEncoding = 'o200k_base' | 'cl100k_base';
++
+ /**
+- * The most a call could use, for its reservation. No tokenizer here, and none is needed: a token is at least
+- * a byte in everything we call, so the byte count bounds the input from above, without knowing the model.
+- * That holds more than a call will spend, and the settlement gives the rest back.
++ * The encoding an OpenAI model uses, from its ID, or null where it is not certain. An Azure deployment is
++ * named by its owner and could be any model, so only `openai_hosted` gets an exact count.
+  */
+-export function ceilingFor(input: {
++export function encodingFor(providerKind: ProviderKind | undefined, modelId: string | undefined) {
++  if (providerKind !== 'openai_hosted' || !modelId) return null;
++  const id = modelId.toLowerCase();
++  if (/^(gpt-4o|chatgpt-4o|gpt-4\.1|gpt-4\.5|gpt-5|o1|o3|o4|gpt-oss|codex)/.test(id)) {
++    return 'o200k_base' as const;
++  }
++  if (/^(gpt-4|gpt-3\.5)/.test(id)) return 'cl100k_base' as const;
++  return null;
++}
++
++/** Bytes outside ASCII, counted without copying the text. */
++function nonAsciiBytes(text: string): number {
++  let count = 0;
++  for (let index = 0; index < text.length; index += 1) {
++    const code = text.charCodeAt(index);
++    if (code < 0x80) continue;
++    // A surrogate pair is four bytes in UTF-8, two for each half; anything else up to three.
++    count += code >= 0xd800 && code <= 0xdfff ? 2 : code < 0x800 ? 2 : 3;
++  }
++  return count;
++}
++
++/** How many tokens a text is, for one provider, as an upper bound. Never above its byte length. */
++export function countInputTokens(
++  text: string,
++  target: { providerKind?: ProviderKind; modelId?: string } = {},
++): number {
++  const bytes = Buffer.byteLength(text, 'utf8');
++  const encoding = encodingFor(target.providerKind, target.modelId);
++  let estimate: number;
++  if (encoding === 'o200k_base') {
++    estimate = Math.ceil(countO200k(text, AS_TEXT) * EXACT_MARGIN) + FIXED_ALLOWANCE;
++  } else if (encoding === 'cl100k_base') {
++    estimate = Math.ceil(countCl100k(text, AS_TEXT) * EXACT_MARGIN) + FIXED_ALLOWANCE;
++  } else {
++    estimate =
++      Math.ceil(countO200k(text, AS_TEXT) * ESTIMATE_MARGIN) +
++      Math.ceil(nonAsciiBytes(text) * NON_ASCII_ALLOWANCE) +
++      FIXED_ALLOWANCE;
++  }
++  return Math.min(bytes, estimate);
++}
++
++type CeilingInput = {
+   messages: readonly ContextMessage[];
+   tools: readonly AdapterTool[];
+   responseSchema: Record<string, unknown> | null;
+   maxOutputTokens: number;
+   modelId?: string;
+-}): { inputTokens: number; outputTokens: number } {
+-  const inputTokens = generationInputBytes(input);
++  /** Which provider will read it. Without one, the estimate for providers with no public tokenizer. */
++  providerKind?: ProviderKind;
++};
++
++/**
++ * The most a call could use, for its reservation and for the profile's input limit. The input is counted
++ * over exactly what the adapter serializes, tool definitions and response schema included.
++ */
++export function ceilingFor(input: CeilingInput): { inputTokens: number; outputTokens: number } {
++  const inputTokens = countInputTokens(generationInputText(input), input);
+   return { inputTokens, outputTokens: input.maxOutputTokens };
+ }
++
++/**
++ * The provable bound: one token a byte. A provider reporting more input than this is not believed, and its
++ * answer is charged and refused. Between the ceiling and this bound, the real figure is charged as reported.
++ */
++export function inputTokenBound(input: CeilingInput): number {
++  return generationInputBytes(input);
++}
+diff --git a/packages/intelligence/src/router/output.ts b/packages/intelligence/src/router/output.ts
+index e59ccebf..71a7cacf 100644
+--- a/packages/intelligence/src/router/output.ts
++++ b/packages/intelligence/src/router/output.ts
+@@ -5,7 +5,7 @@ import type { AiReasonCode } from '@ensemus/domain/ai';
+ import { scanForSecrets } from '@ensemus/policy';
+ import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
+ import addFormats from 'ajv-formats';
+-import type { AdapterResult, AdapterTool } from '../types';
++import type { AdapterResult, AdapterTool, Malformation } from '../types';
+ 
+ export type OutputSchema = { validate: ValidateFunction } | null;
+ 
+@@ -23,9 +23,20 @@ export function compileOutputSchema(
+   }
+ }
+ 
+-export type OutputCheck = { ok: true } | { ok: false; decisionCode: AiReasonCode | null };
++/**
++ * `malformation` is set only where the answer's shape alone was wrong, which a repair turn may correct. A
++ * refusal for what an answer holds (a secret, markup that fetches, a tool nobody offered) never has one,
++ * so it is never offered a second try.
++ */
++export type OutputCheck =
++  { ok: true } | { ok: false; decisionCode: AiReasonCode | null; malformation?: Malformation };
+ 
+ const INVALID: OutputCheck = { ok: false, decisionCode: null };
++const misshapen = (malformation: Malformation): OutputCheck => ({
++  ok: false,
++  decisionCode: null,
++  malformation,
++});
+ 
+ function holdsSecret(text: string, canaries: readonly string[]): boolean {
+   return scanForSecrets([{ id: 'output', text }], canaries).hits.length > 0;
+@@ -73,7 +84,8 @@ export function checkOutput(
+     return { ok: true };
+   }
+ 
+-  if (typeof result.text !== 'string' || result.text.trim().length === 0) return INVALID;
++  if (typeof result.text !== 'string') return INVALID;
++  if (result.text.trim().length === 0) return misshapen('empty_output');
+   if (holdsSecret(result.text, canaries)) {
+     return { ok: false, decisionCode: 'SECRET_FOUND_IN_PAYLOAD' };
+   }
+@@ -83,9 +95,9 @@ export function checkOutput(
+     try {
+       parsed = JSON.parse(result.text);
+     } catch {
+-      return INVALID;
++      return misshapen('output_not_json');
+     }
+-    if (!schema.validate(parsed)) return INVALID;
++    if (!schema.validate(parsed)) return misshapen('output_schema_mismatch');
+   }
+   return { ok: true };
+ }
+diff --git a/packages/intelligence/src/testing/scripted-adapter.ts b/packages/intelligence/src/testing/scripted-adapter.ts
+index 531e0549..e0a915fd 100644
+--- a/packages/intelligence/src/testing/scripted-adapter.ts
++++ b/packages/intelligence/src/testing/scripted-adapter.ts
+@@ -1,7 +1,13 @@
+ // A deterministic model for tests. It obeys its script exactly, so a red-team test that scripts it to obey
+ // an injection proves the controls, not a model's refusal. It counts every call, so "denied before egress"
+ // can be asserted as zero hits. It reaches no network.
+-import type { AdapterCall, AdapterResult, AdapterUsage, ModelAdapter } from '../types';
++import type {
++  AdapterCall,
++  AdapterResult,
++  AdapterUsage,
++  Malformation,
++  ModelAdapter,
++} from '../types';
+ 
+ export type ScriptStep =
+   | { kind: 'final'; text: string; usage?: AdapterUsage }
+@@ -10,6 +16,10 @@ export type ScriptStep =
+       kind: 'failure';
+       failure: Extract<AdapterResult, { kind: 'failure' }>['failure'];
+       mayHaveBilled?: boolean;
++      /** A provider's Retry-After, as an adapter would hand it up. */
++      retryAfterMs?: number | null;
++      /** What was wrong with a whole answer, for a repair turn to correct. */
++      malformation?: Malformation;
+     }
+   /** Waits until the signal aborts, for cancel tests. */
+   | { kind: 'hang' }
+@@ -52,6 +62,8 @@ export class ScriptedModelAdapter implements ModelAdapter {
+           failure: step.failure,
+           mayHaveBilled: step.mayHaveBilled ?? false,
+           usage: null,
++          ...(step.retryAfterMs !== undefined ? { retryAfterMs: step.retryAfterMs } : {}),
++          ...(step.malformation ? { malformation: step.malformation } : {}),
+         };
+       case 'hang':
+         await new Promise<void>((resolve) => {
+diff --git a/packages/intelligence/src/types.ts b/packages/intelligence/src/types.ts
+index c548665f..ce728090 100644
+--- a/packages/intelligence/src/types.ts
++++ b/packages/intelligence/src/types.ts
+@@ -50,6 +50,22 @@ export type AdapterCall = {
+ 
+ export type AdapterUsage = { inputTokens: number; outputTokens: number } | null;
+ 
++/**
++ * Exactly what was wrong with an answer that arrived whole but could not be used, so one fixed correction
++ * can say so (a repair turn). A code from this list is the only thing about the answer that is kept: the
++ * model's own words are never echoed back, logged or stored with it.
++ */
++export const MALFORMATIONS = [
++  'multiple_tool_calls',
++  'unknown_tool',
++  'tool_args_not_json',
++  'tool_args_not_object',
++  'empty_output',
++  'output_not_json',
++  'output_schema_mismatch',
++] as const;
++export type Malformation = (typeof MALFORMATIONS)[number];
++
+ /** Every way a call can fail, with no provider text. */
+ export const ADAPTER_FAILURES = [
+   'timeout',
+@@ -77,6 +93,10 @@ export type AdapterResult =
+       /** Whether the provider may have billed this call, so the ledger over-counts rather than under. */
+       mayHaveBilled: boolean;
+       usage: AdapterUsage;
++      /** A provider's Retry-After, in milliseconds and already capped. Only a passing outage has one. */
++      retryAfterMs?: number | null;
++      /** Set for `malformed_response` when the answer was whole and only its shape was wrong. */
++      malformation?: Malformation;
+     };
+ 
+ /**
+@@ -185,6 +205,28 @@ export type TurnOutcome = {
+   toolCall: { toolId: string; args: unknown } | null;
+   /** Trusted metadata receipt, in memory only; never a model argument or a Temporal result body. */
+   inputSnapshotId?: string;
++  /**
++   * Set when the turn ended on a passing outage and the caller asked to hold fallback (see TurnOptions):
++   * the caller may try the turn again later, as a new step. Absent means the outcome is final.
++   */
++  retry?: { afterMs: number | null };
++  /** Repair calls this turn made after an unusable answer. Each one counts as a model turn. */
++  repairs?: number;
++};
++
++/** What the caller allows a turn beyond its first call. Absent means a turn behaves as it always has. */
++export type TurnOptions = {
++  /**
++   * `hold`: a passing outage ends the turn with `retry` set, so the caller can wait and try the same
++   * profile again durably. `fall_back`: the last round, where the outage moves down the explicit fallback
++   * list as FD-9 allows.
++   */
++  transient?: 'hold' | 'fall_back';
++  /**
++   * One repair turn after an answer whose shape was wrong. The caller says whether its turn limit leaves
++   * room for one more, and how many tokens are left for the run, since the gateway cannot see the counters.
++   */
++  repair?: { allowed: boolean; tokensLeft: number };
+ };
+ 
+ /**
+@@ -198,6 +240,7 @@ export interface InferenceGateway {
+     step: StepRef,
+     compiled: CompiledTurn,
+     signal: AbortSignal,
++    options?: TurnOptions,
+   ): Promise<TurnOutcome>;
+ }
+ 
+diff --git a/packages/workflows/src/agent-activities.ts b/packages/workflows/src/agent-activities.ts
+index 96e2a94f..7f1c179c 100644
+--- a/packages/workflows/src/agent-activities.ts
++++ b/packages/workflows/src/agent-activities.ts
+@@ -56,6 +56,7 @@ import type {
+   ClaimResult,
+   CreateChildRunInput,
+   FinishRunInput,
++  ModelStepInput,
+   ModelTurnResult,
+   RunDirective,
+   RunRef,
+@@ -139,7 +140,7 @@ export interface AgentActivities {
+   /** Reads run_controls and kill switches. The answer for this step comes from here, never a signal. */
+   readRunDirective(input: RunRef): Promise<RunDirective>;
+   /** One model turn: compile, route, reserve, send, validate, record. */
+-  runModelTurn(input: StepInput): Promise<ModelTurnResult>;
++  runModelTurn(input: ModelStepInput): Promise<ModelTurnResult>;
+   /** One tool call, from the proposal the last turn stored. */
+   runToolCall(input: ToolStepInput): Promise<ToolCallResult>;
+   /** Where a waiting tool step has got to. Reads PostgreSQL only, so it is safe to retry. */
+@@ -470,6 +471,10 @@ export function createAgentActivities(deps: AgentActivityDeps): AgentActivities
+               mainStarted = true;
+               const remainingMs =
+                 facts.limits.timeoutSeconds * 1000 - facts.counters.activeMs - elapsedMs;
++              const tokensLeft =
++                facts.limits.maxTotalTokens -
++                facts.counters.inputTokens -
++                facts.counters.outputTokens;
+               outcome = await deps.gateway.turn(
+                 context,
+                 {
+@@ -503,6 +508,15 @@ export function createAgentActivities(deps: AgentActivityDeps): AgentActivities
+                   },
+                 },
+                 signal,
++                {
++                  // Only a workflow that will wait and come back asks to hold the fallback list.
++                  ...(input.retry ? { transient: input.retry.final ? 'fall_back' : 'hold' } : {}),
++                  // A repair is one more turn, so it needs room for this one and the next.
++                  repair: {
++                    allowed: facts.counters.modelTurns + 2 <= facts.limits.maxModelTurns,
++                    tokensLeft,
++                  },
++                },
+               );
+             }
+           }
+@@ -572,6 +586,10 @@ export function createAgentActivities(deps: AgentActivityDeps): AgentActivities
+             : haltedNow
+               ? 'HALTED'
+               : outcome.stopCode;
++        // A turn held for a retry gave the model nothing to act on, so it is not one of the run's turns;
++        // what it cost is counted all the same. A repair is a turn of its own.
++        const retry = final === 'model_unavailable' && outcome.retry ? outcome.retry : null;
++        const turnsTaken = mainStarted ? (retry ? 0 : 1) + (outcome.repairs ?? 0) : 0;
+         const counters = await completeTurn(database, context, {
+           agentRunId,
+           stepId: start.stepId,
+@@ -579,7 +597,7 @@ export function createAgentActivities(deps: AgentActivityDeps): AgentActivities
+           outcome: final,
+           code: stopCode ?? outcome.decisionCode,
+           delta: {
+-            modelTurns: mainStarted ? 1 : 0,
++            modelTurns: turnsTaken,
+             inputTokens: outcome.usage.inputTokens,
+             outputTokens: outcome.usage.outputTokens,
+             costMicros: outcome.usage.costMicros,
+@@ -591,6 +609,7 @@ export function createAgentActivities(deps: AgentActivityDeps): AgentActivities
+           outcome: final,
+           stopCode,
+           counters: counters ?? (await factsOf(context, input)).counters,
++          ...(retry ? { retry: { afterMs: retry.afterMs } } : {}),
+         };
+       }),
+ 
+diff --git a/packages/workflows/src/agent-run.ts b/packages/workflows/src/agent-run.ts
+index 3e1062e4..14050e56 100644
+--- a/packages/workflows/src/agent-run.ts
++++ b/packages/workflows/src/agent-run.ts
+@@ -5,6 +5,7 @@
+ // forgotten.
+ import {
+   decideNext,
++  retryDelayMs,
+   stopForDirective,
+   stopForFailure,
+   type LastStep,
+@@ -44,6 +45,7 @@ import {
+   AGENT_SCHEDULE_TO_START,
+   AGENT_TASK_QUEUE,
+   CONNECTOR_TASK_QUEUE,
++  MODEL_RETRY_PATCH,
+   SUITE_READ_PATCH,
+   TOOL_WAIT_POLL,
+ } from './constants';
+@@ -212,6 +214,11 @@ export async function agentRunWorkflow(
+   let waiting = false;
+   /** A stop found while a call was out, which is why that call was cancelled. */
+   let stopFound: 'stop' | 'halted' | null = null;
++  /**
++   * When a held model retry may go, in workflow time. Kept across passes of the loop, so a signal that
++   * wakes the wait early only makes the loop look at PostgreSQL, and the wait then resumes where it was.
++   */
++  let retryNotBefore: number | null = null;
+   /** Unknown after continue-as-new, and setting it twice does nothing. */
+   let status: FinishRunInput['status'] | RunStatusMove | 'preparing' | null = carry
+     ? null
+@@ -331,10 +338,60 @@ export async function agentRunWorkflow(
+           if (workflowInfo().continueAsNewSuggested) await carryOn();
+           await moveTo('running');
+           const stepNumber = nextStep++;
+-          const turn = await abortable(() => modelCalls.runModelTurn({ ...ref, stepNumber }));
++          // A run started before durable retries never asked the gateway to hold, so its turns end as
++          // they did. One that asks may be told to come back later, which the reducer turns into a retry.
++          const retries = patched(MODEL_RETRY_PATCH);
++          const turn = await abortable(() =>
++            modelCalls.runModelTurn({
++              ...ref,
++              stepNumber,
++              ...(retries ? { retry: { round: 0, final: false } } : {}),
++            }),
++          );
++          counters = turn.counters;
++          lastStopCode = turn.stopCode;
++          last = {
++            kind: 'model',
++            outcome: turn.outcome,
++            ...(retries && turn.retry
++              ? { retry: { round: 0, retryAfterMs: turn.retry.afterMs } }
++              : {}),
++          };
++          continue;
++        }
++
++        case 'retry_model': {
++          // Never continued as new in here: the step rows would show only the outage, and a resumed run
++          // would stop on it. A retry is a few timers and calls at most, so history barely grows.
++          waiting = false;
++          retryNotBefore ??=
++            Date.now() + retryDelayMs(next.round, next.retryAfterMs, Math.random());
++          const left = retryNotBefore - Date.now();
++          if (left > 0) {
++            // A durable timer, so a worker that restarts loses nothing. Any signal cuts it short, and
++            // the loop reads PostgreSQL before coming back here to wait out the rest.
++            await condition(() => woken, left);
++            continue;
++          }
++          retryNotBefore = null;
++          await moveTo('running');
++          const stepNumber = nextStep++;
++          const turn = await abortable(() =>
++            modelCalls.runModelTurn({
++              ...ref,
++              stepNumber,
++              retry: { round: next.round, final: next.final },
++            }),
++          );
+           counters = turn.counters;
+           lastStopCode = turn.stopCode;
+-          last = { kind: 'model', outcome: turn.outcome };
++          last = {
++            kind: 'model',
++            outcome: turn.outcome,
++            ...(turn.retry
++              ? { retry: { round: next.round, retryAfterMs: turn.retry.afterMs } }
++              : {}),
++          };
+           continue;
+         }
+ 
+diff --git a/packages/workflows/src/agent-schemas.ts b/packages/workflows/src/agent-schemas.ts
+index 3c73d8c1..3d587330 100644
+--- a/packages/workflows/src/agent-schemas.ts
++++ b/packages/workflows/src/agent-schemas.ts
+@@ -64,6 +64,15 @@ export const stepInputSchema = runRefSchema.extend({
+ });
+ export type StepInput = z.infer<typeof stepInputSchema>;
+ 
++/**
++ * A model step, and which retry round it is. Absent on every turn a workflow asked for before durable
++ * retries, which then behaves exactly as it did: no hold, so an outage moves down the fallback list.
++ */
++export const modelStepInputSchema = stepInputSchema.extend({
++  retry: z.strictObject({ round: z.int().min(0).max(16), final: z.boolean() }).optional(),
++});
++export type ModelStepInput = z.infer<typeof modelStepInputSchema>;
++
+ /** A tool step, and whether this call comes back for a suite read the connector worker has finished. */
+ export const toolStepInputSchema = stepInputSchema.extend({
+   collect: z.literal(true).optional(),
+@@ -89,6 +98,11 @@ export const modelTurnResultSchema = z.strictObject({
+     .regex(/^[A-Z][A-Z0-9_]{1,63}$/)
+     .nullable(),
+   counters: runCountersSchema,
++  /**
++   * Set when the turn ended on a passing outage the workflow asked to hold: a number of milliseconds the
++   * provider asked for, already capped, or null. Never provider text. Absent from every older result.
++   */
++  retry: z.strictObject({ afterMs: z.int().min(0).max(60_000).nullable() }).optional(),
+ });
+ export type ModelTurnResult = z.infer<typeof modelTurnResultSchema>;
+ 
+diff --git a/packages/workflows/src/constants.ts b/packages/workflows/src/constants.ts
+index b00a21ed..9354c03f 100644
+--- a/packages/workflows/src/constants.ts
++++ b/packages/workflows/src/constants.ts
+@@ -29,6 +29,12 @@ export const AGENT_RUN_CONTROL_SIGNAL = 'agentRunControl';
+  * branch, and the marker keeps any later change to that branch replay-safe.
+  */
+ export const SUITE_READ_PATCH = 'agent-suite-read-v1';
++/**
++ * Durable retries of a model turn after a passing outage (a rate limit, a 5xx, a timeout): the workflow
++ * asks the gateway to hold its fallback list, waits on a timer, and tries again as a new step. A history
++ * written before this never asked, so its turns end the way they always did, and it replays unchanged.
++ */
++export const MODEL_RETRY_PATCH = 'agent-model-retry-v1';
+ /** How often a workflow re-checks a send M3 is carrying out, on a durable timer. */
+ export const TOOL_WAIT_POLL = '30 seconds';
+ /** How long an Activity waits for agent-worker to pick it up before the run says so (FD-2). */
+diff --git a/tests/conformance/adapter-conformance.suite.ts b/tests/conformance/adapter-conformance.suite.ts
+index 01350df0..72becfd1 100644
+--- a/tests/conformance/adapter-conformance.suite.ts
++++ b/tests/conformance/adapter-conformance.suite.ts
+@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
+ import {
+   createEndpointGuard,
+   createModelAdapter,
++  MALFORMATIONS,
+   type AdapterCall,
+   type AdapterResult,
+ } from '@ensemus/intelligence';
+@@ -144,8 +145,6 @@ export const WIRE_FORMATS: readonly WireFormat[] = [
+     host: () => GEMINI_HOST,
+     endpoint: (fake) => `http://${GEMINI_HOST}:${fake.port}/v1beta`,
+     prompt: geminiPrompt,
+-    // failureForStatus does not yet read Gemini's wording, so this is a plain bad request for now.
+-    contextTooLong: 'bad_request',
+   },
+   {
+     ...onFake,
+@@ -233,6 +232,12 @@ const ANSWER_SCHEMA = {
+ };
+ 
+ const FAILURE_KEYS = ['failure', 'kind', 'mayHaveBilled', 'usage'];
++/** Codes a failure may add: the provider's capped Retry-After, and what was wrong with a whole answer. */
++const OPTIONAL_FAILURE_KEYS = ['malformation', 'retryAfterMs'];
++const requiredKeys = (result: object) =>
++  Object.keys(result)
++    .filter((key) => !OPTIONAL_FAILURE_KEYS.includes(key))
++    .sort();
+ 
+ function sinks() {
+   const lines: string[] = [];
+@@ -368,6 +373,7 @@ export function describeAdapterConformance() {
+           kind: 'failure',
+           failure: 'malformed_response',
+           mayHaveBilled: true,
++          malformation: 'unknown_tool',
+         });
+         expect(JSON.stringify(result)).not.toContain('secrets');
+       });
+@@ -379,12 +385,20 @@ export function describeAdapterConformance() {
+ 
+       it('refuses several tool calls in one turn, rather than dropping all but one', async () => {
+         const result = await run('tool_many', { tools: [READ_TOOL] });
+-        expect(result).toMatchObject({ kind: 'failure', failure: 'malformed_response' });
++        expect(result).toMatchObject({
++          kind: 'failure',
++          failure: 'malformed_response',
++          malformation: 'multiple_tool_calls',
++        });
+       });
+ 
+       it('an empty answer is not an answer', async () => {
+         const result = await run('empty');
+-        expect(result).toMatchObject({ kind: 'failure', failure: 'malformed_response' });
++        expect(result).toMatchObject({
++          kind: 'failure',
++          failure: 'malformed_response',
++          malformation: 'empty_output',
++        });
+       });
+ 
+       it('maps malformed JSON to a code', async () => {
+@@ -425,10 +439,11 @@ export function describeAdapterConformance() {
+             { role: 'evidence', partId: 'e1', text: long, classification: 'internal' },
+           ],
+         });
++        // A 400 turned the request away before the model ran, so nothing was billed.
+         expect(result).toEqual({
+           kind: 'failure',
+           failure: format.contextTooLong,
+-          mayHaveBilled: true,
++          mayHaveBilled: false,
+           usage: null,
+         });
+         expect(fake.hits).toBe(1);
+@@ -439,11 +454,13 @@ export function describeAdapterConformance() {
+ 
+       it('maps a 429 to rate_limited, with no retry even when told to come back', async () => {
+         const result = await run('rate_limited');
++        // The wait is handed up, for the workflow's durable retry. The adapter itself sends once.
+         expect(result).toEqual({
+           kind: 'failure',
+           failure: 'rate_limited',
+-          mayHaveBilled: true,
++          mayHaveBilled: false,
+           usage: null,
++          retryAfterMs: 7_000,
+         });
+         expect(fake.hits).toBe(1);
+       });
+@@ -455,6 +472,7 @@ export function describeAdapterConformance() {
+           failure: 'server_error',
+           mayHaveBilled: true,
+           usage: null,
++          retryAfterMs: null,
+         });
+         expect(fake.hits).toBe(1);
+       });
+@@ -673,7 +691,14 @@ export function describeAdapterConformance() {
+           expect(holdsCanary(surfaces, key)).toBe(false);
+           expect(holdsCanary(surfaces, prompt)).toBe(false);
+           expect(result.kind).toBe('failure');
+-          expect(Object.keys(result).sort()).toEqual(FAILURE_KEYS);
++          expect(requiredKeys(result)).toEqual(FAILURE_KEYS);
++          // What else a failure carries is a number or a code from a fixed list, never text.
++          const extra = result as { retryAfterMs?: unknown; malformation?: unknown };
++          if ('retryAfterMs' in extra)
++            expect(extra.retryAfterMs === null || Number.isSafeInteger(extra.retryAfterMs)).toBe(
++              true,
++            );
++          if ('malformation' in extra) expect(MALFORMATIONS).toContain(extra.malformation);
+           // Control: the prompt really went out, so its absence above means something.
+           expect(holdsCanary(fake.requests[0]?.raw ?? '', prompt)).toBe(true);
+         });
+@@ -684,7 +709,7 @@ export function describeAdapterConformance() {
+           expect(result).toEqual({
+             kind: 'failure',
+             failure: 'auth_failed',
+-            mayHaveBilled: true,
++            mayHaveBilled: false,
+             usage: null,
+           });
+           expect(holdsCanary(JSON.stringify(result), key)).toBe(false);
+@@ -779,7 +804,7 @@ export function describeAdapterConformance() {
+       expect(result).toEqual({
+         kind: 'failure',
+         failure: 'auth_failed',
+-        mayHaveBilled: true,
++        mayHaveBilled: false,
+         usage: null,
+       });
+       expect(fake.requests[0]?.sigv4).toBe('unknown_key');
+diff --git a/tests/contract/model-adapter.contract.ts b/tests/contract/model-adapter.contract.ts
+index f6c049f7..05e23a53 100644
+--- a/tests/contract/model-adapter.contract.ts
++++ b/tests/contract/model-adapter.contract.ts
+@@ -57,7 +57,12 @@ export function describeModelAdapterContract(
+       const result = await generate('fails_rate_limited');
+       expect(isTyped(result)).toBe(true);
+       expect(result).toMatchObject({ kind: 'failure', failure: 'rate_limited' });
+-      expect(Object.keys(result).sort()).toEqual(['failure', 'kind', 'mayHaveBilled', 'usage']);
++      // A capped Retry-After may come with it: a number, never provider text.
++      expect(
++        Object.keys(result)
++          .filter((key) => key !== 'retryAfterMs')
++          .sort(),
++      ).toEqual(['failure', 'kind', 'mayHaveBilled', 'usage']);
+     });
+   });
+ }
+diff --git a/tests/fixtures/fake-model/server.mjs b/tests/fixtures/fake-model/server.mjs
+index 7cea89d4..01f98347 100644
+--- a/tests/fixtures/fake-model/server.mjs
++++ b/tests/fixtures/fake-model/server.mjs
+@@ -403,7 +403,7 @@ async function respond(req, res, scenario, format, body, seen, state) {
+     case 'rate_limited':
+       // Says when to come back, which a client that retries would obey. The hit count catches it.
+       json(res, 429, errorBody(format, 'rate_limit_error', `Slow down. ${quoted(body)}`), {
+-        'retry-after': '0',
++        'retry-after': '7',
+       });
+       return;
+     case 'server_error':

@@ -1,0 +1,35 @@
+diff --git a/tests/integration/restore-reconcile.test.ts b/tests/integration/restore-reconcile.test.ts
+index b9677a0d..680f6626 100644
+--- a/tests/integration/restore-reconcile.test.ts
++++ b/tests/integration/restore-reconcile.test.ts
+@@ -16,6 +16,7 @@ import {
+   readArtifact,
+   reconcileAfterRestore,
+   requestExecution,
++  transitionWorkUnit,
+   type ContributorReport,
+   type LedgerReader,
+   type ObjectStore,
+@@ -162,7 +163,7 @@ describe('reconciling after a restore', () => {
+         'select id, outcome, basis from integrations.external_action_receipts where organization_id = $1 order by 1',
+       ),
+       notifications: await rows(
+-        'select count(*)::int as n from work.notifications where organization_id = $1',
++        'select count(*)::int as n from platform.notifications where organization_id = $1',
+       ),
+     };
+   };
+@@ -321,7 +322,12 @@ describe('reconciling after a restore', () => {
+ 
+   describe('runs', () => {
+     async function heldRun(context: TenantContext, store: MemoryStore) {
+-      const work = await createWorkUnit(db(), context, { title: 'Run' });
++      const work = await createWorkUnit(db(), context, { title: 'Run', executionPlan: 'checklist' });
++      await transitionWorkUnit(db(), context, {
++        id: work.id,
++        expectedVersion: work.version,
++        to: 'ready',
++      });
+       await requestExecution(db(), context, work.id);
+       const runId = randomUUID();
+       await createActivities({ database: db(), store }).prepareWork({

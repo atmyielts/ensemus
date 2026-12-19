@@ -1,0 +1,1424 @@
+diff --git a/packages/application/src/ai/egress-log.ts b/packages/application/src/ai/egress-log.ts
+index 8846d834..d55acd2d 100644
+--- a/packages/application/src/ai/egress-log.ts
++++ b/packages/application/src/ai/egress-log.ts
+@@ -1,10 +1,45 @@
+-// Owned by the policy-router slice (SEC-01). Writes `governance.egress_decisions` as the agent role, and
+-// gives the tenant's people a filtered read. Every stub refuses.
+-import type { AppDatabase, TenantContext } from '@ensemus/database';
++// `governance.egress_decisions` (SEC-01). The agent role writes it, append-only, and it cannot be backfilled, so
++// a failure here stops the call rather than letting something leave unrecorded. People read it filtered, and
++// M5's AGENT-10 builds the machine-readable ledger on this table.
++import {
++  egressDecisions,
++  policyBundles,
++  withTenantTx,
++  type AppDatabase,
++  type TenantContext,
++} from '@ensemus/database';
++import { can } from '@ensemus/domain/policy';
++import type { TenantPolicyBundle } from '@ensemus/policy';
++import { and, asc, eq } from 'drizzle-orm';
++import { AppError } from '../errors';
+ import type { EgressLog } from './ports';
+ 
+-export function createEgressLog(_database: AppDatabase): EgressLog {
+-  throw new Error('NOT_IMPLEMENTED');
++/** Pass the agent role's connection. `ensemus_app` has no INSERT here, so web cannot forge a decision. */
++export function createEgressLog(database: AppDatabase): EgressLog {
++  return {
++    async record(context, entry) {
++      // The tenant comes from the context and never from the entry. Nor may one run write for another.
++      if (entry.runId !== null && entry.runId !== context.agentRunId) {
++        throw new AppError('FORBIDDEN');
++      }
++      await withTenantTx(database, context, (tx) =>
++        tx.insert(egressDecisions).values({
++          organizationId: context.organizationId,
++          runId: entry.runId,
++          stepId: entry.stepId,
++          profileId: entry.profileId,
++          dataClass: entry.dataClass,
++          purpose: entry.purpose,
++          destinationHost: entry.destinationHost,
++          decision: entry.decision,
++          reasonCode: entry.reasonCode,
++          policyVersion: entry.policyVersion,
++          requestHash: entry.requestHash,
++          expiresAt: entry.expiresAt,
++        }),
++      );
++    },
++  };
+ }
+ 
+ export type EgressDecisionView = {
+@@ -19,11 +54,73 @@ export type EgressDecisionView = {
+   createdAt: Date;
+ };
+ 
+-/** Needs `usage.view`. M5's AGENT-10 builds the machine-readable ledger on this table. */
+-export function listEgressDecisions(
+-  _database: AppDatabase,
+-  _context: TenantContext,
+-  _input: { runId: string },
++const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
++
++/** Needs `usage.view`. RLS confines it to this tenant, so another tenant's run reads as no decisions. */
++export async function listEgressDecisions(
++  database: AppDatabase,
++  context: TenantContext,
++  input: { runId: string },
+ ): Promise<readonly EgressDecisionView[]> {
+-  throw new Error('NOT_IMPLEMENTED');
++  if (!can(context.role, 'usage.view')) throw new AppError('FORBIDDEN');
++  // Not a run ID at all, so there is nothing to find. PostgreSQL would call this an error instead.
++  if (!UUID.test(input.runId)) return [];
++  const rows = await withTenantTx(database, context, (tx) =>
++    tx
++      .select({
++        id: egressDecisions.id,
++        runId: egressDecisions.runId,
++        profileId: egressDecisions.profileId,
++        dataClass: egressDecisions.dataClass,
++        purpose: egressDecisions.purpose,
++        decision: egressDecisions.decision,
++        reasonCode: egressDecisions.reasonCode,
++        policyVersion: egressDecisions.policyVersion,
++        createdAt: egressDecisions.createdAt,
++      })
++      .from(egressDecisions)
++      .where(
++        and(
++          eq(egressDecisions.organizationId, context.organizationId),
++          eq(egressDecisions.runId, input.runId),
++        ),
++      )
++      .orderBy(asc(egressDecisions.createdAt), asc(egressDecisions.id)),
++  );
++  // The table's check constraint holds `decision` to these two words.
++  return rows.map((row) => ({ ...row, decision: row.decision as 'allow' | 'deny' }));
++}
++
++/**
++ * The tenant's active tightening, for `decideEgress`. A bundle's other fields, such as agent limits, are not
++ * this function's concern and do not pass through: only the two that decide egress, as stored, because
++ * `decideEgress` denies a malformed one rather than this quietly dropping it. Null when none is active.
++ */
++export async function loadTenantPolicyBundle(
++  database: AppDatabase,
++  context: TenantContext,
++): Promise<TenantPolicyBundle | null> {
++  const [row] = await withTenantTx(database, context, (tx) =>
++    tx
++      .select({ version: policyBundles.version, document: policyBundles.document })
++      .from(policyBundles)
++      .where(
++        and(
++          eq(policyBundles.organizationId, context.organizationId),
++          eq(policyBundles.active, true),
++        ),
++      )
++      .limit(1),
++  );
++  if (!row) return null;
++  const document = (row.document ?? {}) as Record<string, unknown>;
++  return {
++    version: String(row.version),
++    ...(document.denyClasses !== undefined
++      ? { denyClasses: document.denyClasses as NonNullable<TenantPolicyBundle['denyClasses']> }
++      : {}),
++    ...(document.allowedRegions !== undefined
++      ? { allowedRegions: document.allowedRegions as readonly string[] }
++      : {}),
++  };
+ }
+diff --git a/packages/intelligence/src/gateway.ts b/packages/intelligence/src/gateway.ts
+index d0d52d1c..86ed2c3c 100644
+--- a/packages/intelligence/src/gateway.ts
++++ b/packages/intelligence/src/gateway.ts
+@@ -1,28 +1,62 @@
+-// Owned by the policy-router slice (MODEL-03, SEC-01, COMM-02). The order of FD-8 lives in this one
+-// function, so it can be read top to bottom and a test can stop it at each stage. This stub denies.
++// The last check before company data leaves (MODEL-03, SEC-01, COMM-02). The order of FD-8 lives in `turn`, top
++// to bottom, so it can be read in one place and a test can stop it at each stage: a wrong order sends data
++// and logs a denial afterwards. A denial reserves nothing and opens no key. No transaction is open across the
++// model call. Nothing here logs: a provider's or a model's words stop at this function, as codes.
++//
++// Up to the model call, anything that fails stops the turn as a refusal. After it, a ledger write that fails
++// throws, on purpose: the Activity retries, and `TurnStore.beginTurn` finds this attempt still in flight and
++// charges it as an estimate (FD-12). Returning an outcome instead would lose what the call cost.
+ import type {
++  AgentContext,
+   EgressLog,
+   Entitlements,
+   HaltCheck,
++  LedgerEntry,
++  RateCardRef,
++  Reservation,
++  RoutableProfile,
+   TurnStore,
++  Tx,
+   UsageLedger,
+ } from '@ensemus/application/ai-ports';
++import {
++  modelLedgerKey,
++  type AiReasonCode,
++  type ModelOutcome,
++  type StopCode,
++} from '@ensemus/domain/ai';
++import {
++  decideEgress,
++  scanForSecrets,
++  strongest,
++  type ScanResult,
++  type TenantPolicyBundle,
++} from '@ensemus/policy';
++import { checkEndpoint } from '@ensemus/policy/endpoint';
++import { ceilingFor, costOf } from './router/cost';
++import { egressFacts, hostOf, protocolOf } from './router/facts';
++import { checkOutput, compileOutputSchema } from './router/output';
+ import type {
++  AdapterFailure,
++  AdapterResult,
++  AdapterUsage,
++  CompiledTurn,
++  ContextMessage,
+   CredentialLender,
+   EndpointGuard,
+   InferenceGateway,
++  InferenceTask,
+   ModelAdapter,
+   ModelRouter,
++  RouteDecision,
++  TurnOutcome,
+ } from './types';
+ 
+ export type GatewayDeps = {
+   entitlements: Entitlements;
+   ledger: UsageLedger;
+   /** Runs its own short transaction for each reservation and settlement. */
+-  withTx: <T>(
+-    context: import('@ensemus/application/ai-ports').AgentContext,
+-    fn: (tx: import('@ensemus/application/ai-ports').Tx) => Promise<T>,
+-  ) => Promise<T>;
++  withTx: <T>(context: AgentContext, fn: (tx: Tx) => Promise<T>) => Promise<T>;
+   router: ModelRouter;
+   egress: EgressLog;
+   guard: EndpointGuard;
+@@ -34,20 +68,475 @@ export type GatewayDeps = {
+   privateEndpoints: readonly string[];
+   /** Strings no output or prompt may hold, for this tenant. Empty is fine. */
+   canaries: () => Promise<readonly string[]>;
++  now?: () => Date;
++  /**
++   * The tenant's active tightening, for the decision after a scan hit. Pass the router's own. Optional only so
++   * the matrix can be tried alone: agent-worker must pass it, or that decision skips a tenant's bundle.
++   */
++  bundle?: (context: AgentContext) => Promise<TenantPolicyBundle | null>;
+ };
+ 
+-export function createInferenceGateway(_deps: GatewayDeps): InferenceGateway {
++/**
++ * A fallback inside one attempt is a call of its own, and may be charged. The schema keys both a reservation
++ * and a ledger row by attempt, so each entry of the list takes its own number, far above any real attempt.
++ */
++export const FALLBACK_ATTEMPT_STRIDE = 1_000;
++
++/** Failures that mean this provider cannot answer right now, which is what a fallback list is for. */
++const OUTAGES: ReadonlySet<AdapterFailure> = new Set<AdapterFailure>([
++  'timeout',
++  'rate_limited',
++  'server_error',
++  'auth_failed',
++  'connect_failed',
++  'endpoint_refused',
++]);
++
++const REFUSED_AS: Partial<Record<AiReasonCode, { outcome: ModelOutcome; stopCode: StopCode }>> = {
++  ENTITLEMENT_DENIED: { outcome: 'policy_denied', stopCode: 'ENTITLEMENT_DENIED' },
++  BUDGET_EXHAUSTED: { outcome: 'budget_exhausted', stopCode: 'BUDGET_EXHAUSTED' },
++  BUDGET_NOT_CONFIGURED: { outcome: 'budget_exhausted', stopCode: 'BUDGET_NOT_CONFIGURED' },
++  RATE_CARD_MISSING: { outcome: 'budget_exhausted', stopCode: 'RATE_CARD_MISSING' },
++  PROFILE_CHANGED: { outcome: 'policy_denied', stopCode: 'PROFILE_CHANGED' },
++  NO_CANDIDATE: { outcome: 'model_unavailable', stopCode: 'MODEL_UNAVAILABLE' },
++  CAPABILITY_MISSING: { outcome: 'model_unavailable', stopCode: 'MODEL_UNAVAILABLE' },
++  HALTED: { outcome: 'stopped', stopCode: 'HALTED' },
++};
++
++function failureOutcome(failure: AdapterFailure): { outcome: ModelOutcome; stopCode: StopCode } {
++  if (failure === 'auth_failed') {
++    return { outcome: 'credential_unavailable', stopCode: 'CREDENTIAL_UNAVAILABLE' };
++  }
++  if (failure === 'malformed_response' || failure === 'partial_response') {
++    return { outcome: 'invalid_output', stopCode: 'INVALID_OUTPUT' };
++  }
++  return { outcome: 'model_unavailable', stopCode: 'MODEL_UNAVAILABLE' };
++}
++
++/** The class of a turn is the strongest of everything in it, and what it asks for is all it needs. */
++function effectiveTask(compiled: CompiledTurn): InferenceTask {
++  const classification = compiled.messages.reduce(
++    (strongestSoFar, message) => strongest(strongestSoFar, message.classification),
++    compiled.task.classification,
++  );
++  const required = new Set(compiled.task.required);
++  if (compiled.tools.length > 0) required.add('tools');
++  if (compiled.responseSchema) required.add('structured_output');
++  return { ...compiled.task, classification, required: [...required] };
++}
++
++/** A throw from an adapter is a bug in it, so the call fails closed, and it may have cost something. */
++async function callAdapter(
++  adapter: ModelAdapter,
++  call: Parameters<ModelAdapter['generate']>[0],
++  signal: AbortSignal,
++): Promise<AdapterResult> {
++  try {
++    return await adapter.generate(call, signal);
++  } catch {
++    return { kind: 'failure', failure: 'unknown', mayHaveBilled: true, usage: null };
++  }
++}
++
++/** Marks a failed halt check, so it can roll the transaction back and still be told from anything else. */
++class Halted extends Error {}
++
++export function createInferenceGateway(deps: GatewayDeps): InferenceGateway {
++  const now = deps.now ?? (() => new Date());
++
+   return {
+-    async turn() {
+-      return {
+-        outcome: 'policy_denied',
+-        stopCode: 'POLICY_DENIED',
+-        decisionCode: 'POLICY_UNREADABLE',
+-        usage: { inputTokens: 0, outputTokens: 0, costMicros: 0 },
+-        profile: null,
+-        text: null,
+-        toolCall: null,
++    async turn(context, step, compiled, signal) {
++      const spent = { inputTokens: 0, outputTokens: 0, costMicros: 0 };
++      let servedBy: { id: string; version: number } | null = null;
++
++      const finish = (
++        outcome: ModelOutcome,
++        stopCode: StopCode | null,
++        decisionCode: AiReasonCode | null,
++        answer: Pick<TurnOutcome, 'text' | 'toolCall'> = { text: null, toolCall: null },
++      ): TurnOutcome => ({
++        outcome,
++        stopCode,
++        decisionCode,
++        usage: { ...spent },
++        profile: servedBy,
++        ...answer,
++      });
++      const refuse = (code: AiReasonCode) => {
++        const { outcome, stopCode } = REFUSED_AS[code] ?? {
++          outcome: 'policy_denied' as const,
++          stopCode: 'POLICY_DENIED' as const,
++        };
++        return finish(outcome, stopCode, code);
+       };
++      // Whoever asked for the stop knows why, and the run's own directive says who that was.
++      const stopped = () => finish('stopped', null, null);
++
++      if (signal.aborted) return stopped();
++
++      // 1. Entitlement. A feature check only: everything below can still say no.
++      let commercialMode: 'cloud' | 'byom' | 'sovereign';
++      try {
++        const entitlement = await deps.entitlements.check(context, 'model.call');
++        if (!entitlement.ok) return refuse(entitlement.code);
++        commercialMode = entitlement.commercialMode;
++      } catch {
++        return refuse('POLICY_UNREADABLE');
++      }
++
++      // 2. Headroom, read without holding anything. No budget means no run, and there is no default.
++      try {
++        const { availableMicros } = await deps.ledger.headroom(context, {
++          runId: step.runId,
++          agentVersionId: step.agentVersionId,
++        });
++        if (availableMicros === null) return refuse('BUDGET_NOT_CONFIGURED');
++        if (availableMicros <= 0) return refuse('BUDGET_EXHAUSTED');
++      } catch {
++        return refuse('POLICY_UNREADABLE');
++      }
++
++      // 3 to 6. Actor and class, candidates, capability, egress decision. One recorded row per decision, and
++      // a row that cannot be written stops the call here.
++      const task = effectiveTask(compiled);
++      let route: RouteDecision;
++      try {
++        route = await deps.router.select(task, context);
++      } catch {
++        return refuse('POLICY_UNREADABLE');
++      }
++      if (route.kind === 'denied') return refuse(route.reasonCode);
++
++      const record = (
++        profile: RoutableProfile,
++        dataClass: InferenceTask['classification'],
++        decision: 'allow' | 'deny',
++        reasonCode: AiReasonCode,
++        policyVersion: string,
++      ) =>
++        deps.egress.record(context, {
++          runId: step.runId,
++          stepId: step.stepId,
++          profileId: profile.id,
++          dataClass,
++          purpose: task.purpose,
++          destinationHost: hostOf(profile.endpointUrl),
++          decision,
++          reasonCode,
++          policyVersion,
++          requestHash: compiled.requestHash,
++          expiresAt: null,
++        });
++
++      // A customer on their own model is not put on Ensemus's bill without a stored approval, even when
++      // that is the only profile left active. This is the one check that needs the commercial mode.
++      if (
++        commercialMode !== 'cloud' &&
++        route.profile.billingOwner === 'ensemus' &&
++        !route.profile.crossBillingApproved
++      ) {
++        try {
++          await record(
++            route.profile,
++            task.classification,
++            'deny',
++            'BILLING_OWNER_CROSSED',
++            route.policyVersion,
++          );
++        } catch {
++          return refuse('POLICY_UNREADABLE');
++        }
++        return refuse('BILLING_OWNER_CROSSED');
++      }
++
++      // A schema we cannot use stops the turn here, before anything is held or paid for.
++      const schema = compileOutputSchema(compiled.responseSchema);
++      if (!schema.ok) return finish('invalid_output', 'INVALID_OUTPUT', null);
++
++      const chain: readonly { profile: RoutableProfile; rateCard: RateCardRef }[] = [
++        { profile: route.profile, rateCard: route.rateCard },
++        ...route.fallbacks,
++      ];
++
++      let scan: ScanResult | null = null;
++      let canaries: readonly string[] = [];
++      let messages: readonly ContextMessage[] = compiled.messages;
++      let dataClass = task.classification;
++
++      for (const [index, { profile, rateCard }] of chain.entries()) {
++        if (signal.aborted) return stopped();
++        const isLast = index === chain.length - 1;
++        const callAttempt = step.attempt + index * FALLBACK_ATTEMPT_STRIDE;
++        const maxOutputTokens = Math.min(compiled.maxOutputTokens, profile.limits.maxOutputTokens);
++        const ceiling = ceilingFor({
++          messages,
++          tools: compiled.tools,
++          responseSchema: compiled.responseSchema,
++          maxOutputTokens,
++        });
++        const reservedMicros = costOf(ceiling, rateCard).totalMicros;
++
++        // 7. In one short transaction, halt check and reservation. A halt rolls the reservation back.
++        let reservation: Reservation;
++        try {
++          reservation = await deps.withTx(context, async (tx) => {
++            try {
++              await deps.halt.assertRunning(tx, context, {
++                agentVersionId: step.agentVersionId,
++                providerKind: profile.providerKind,
++              });
++            } catch {
++              throw new Halted();
++            }
++            return deps.ledger.reserve(tx, context, {
++              runId: step.runId,
++              stepId: step.stepId,
++              attempt: callAttempt,
++              agentVersionId: step.agentVersionId,
++              amountMicros: reservedMicros,
++            });
++          });
++        } catch (error) {
++          return refuse(error instanceof Halted ? 'HALTED' : 'POLICY_UNREADABLE');
++        }
++        if (!reservation.ok) return refuse(reservation.code);
++        const { reservationId } = reservation;
++
++        // Nothing has been sent if we are here to release it. A release that fails leaves the hold in
++        // place, which over-counts, so it must not hide the reason the turn stopped.
++        const release = async () => {
++          try {
++            await deps.withTx(context, (tx) => deps.ledger.release(tx, context, reservationId));
++          } catch {
++            // See above.
++          }
++        };
++
++        // 8. The pre-send scan. A hit raises that part to restricted, and the decision is made again on it.
++        try {
++          if (scan === null) {
++            canaries = await deps.canaries();
++            scan = scanForSecrets(
++              messages.map((message) => ({ id: message.partId, text: message.text })),
++              canaries,
++            );
++          }
++          if (scan.hits.length > 0) {
++            const decision = decideEgress({
++              dataClass: 'restricted',
++              purpose: task.purpose,
++              requiredRegion: task.requiredRegion,
++              profile: egressFacts(profile),
++              bundle: deps.bundle ? await deps.bundle(context) : null,
++              now: now(),
++            });
++            const allowed = decision.decision === 'allow';
++            await record(
++              profile,
++              'restricted',
++              decision.decision,
++              allowed ? 'ALLOWED' : 'SECRET_FOUND_IN_PAYLOAD',
++              decision.policyVersion,
++            );
++            if (!allowed) {
++              await release();
++              return refuse('SECRET_FOUND_IN_PAYLOAD');
++            }
++            dataClass = 'restricted';
++            const hitParts = new Set(scan.hits.map((hit) => hit.partId));
++            messages = messages.map((message) =>
++              hitParts.has(message.partId)
++                ? { ...message, classification: 'restricted' as const }
++                : message,
++            );
++          }
++        } catch {
++          await release();
++          return refuse('POLICY_UNREADABLE');
++        }
++
++        // 9. The endpoint, as it stands now. The profile row could have been changed since it was approved.
++        const endpoint = checkEndpoint(profile.providerKind, profile.endpointUrl, {
++          privateEndpoints: deps.privateEndpoints,
++        });
++        const protocol = protocolOf(profile.endpointUrl);
++        let guardedFetch: typeof fetch | null = null;
++        if (endpoint.ok && protocol !== null) {
++          try {
++            guardedFetch = deps.guard.fetchFor({
++              host: endpoint.host,
++              port: endpoint.port,
++              protocol,
++              viaPrivateAllowlist: endpoint.viaPrivateAllowlist,
++            });
++          } catch {
++            // Refused below, the same as an address that failed the check.
++          }
++        }
++        if (guardedFetch === null) {
++          try {
++            await record(profile, dataClass, 'deny', 'PROFILE_NOT_QUALIFIED', route.policyVersion);
++          } catch {
++            // Refused either way, and the refusal is what the outcome says.
++          }
++          await release();
++          return refuse('PROFILE_NOT_QUALIFIED');
++        }
++
++        if (signal.aborted) {
++          await release();
++          return stopped();
++        }
++
++        // 10 and 11. The key, for this one call, and the call. No transaction is open here. Only a model the
++        // customer runs may have no key: anywhere else, a missing key is no reason to send without one.
++        const sent: { result: AdapterResult | null } = { result: null };
++        const send = async (apiKey: Buffer | null) => {
++          sent.result = await callAdapter(
++            deps.adapter,
++            {
++              providerKind: profile.providerKind,
++              modelId: profile.modelId,
++              endpointUrl: profile.endpointUrl,
++              messages,
++              tools: compiled.tools,
++              responseSchema: compiled.responseSchema,
++              maxOutputTokens,
++              timeoutMs: compiled.timeoutMs,
++              fetch: guardedFetch,
++              apiKey,
++            },
++            signal,
++          );
++        };
++        try {
++          if (profile.secretRef !== null) {
++            await deps.credentials.withKey(
++              {
++                organizationId: context.organizationId,
++                profileId: profile.id,
++                endpointUrl: profile.endpointUrl,
++                secretRef: profile.secretRef,
++                providerKind: profile.providerKind,
++              },
++              send,
++            );
++          } else if (profile.providerKind === 'local_openai_compatible') {
++            await send(null);
++          }
++        } catch {
++          // Only the lender can land here, as `callAdapter` does not throw. If it threw after the call
++          // came back, the answer stands, and the call is charged below.
++        }
++
++        const result = sent.result;
++        if (result === null) {
++          // Nothing was sent, so nothing is owed. No key text can reach this outcome.
++          await release();
++          if (!isLast) continue;
++          return finish('credential_unavailable', 'CREDENTIAL_UNAVAILABLE', null);
++        }
++        servedBy = { id: profile.id, version: profile.version };
++
++        // What this call cost. Without a usage report it is charged at all it could have cost (FD-12).
++        const charge = async (usage: AdapterUsage, estimatedWhenMissing: boolean) => {
++          const measured = usage !== null;
++          const tokens = usage ?? (estimatedWhenMissing ? ceiling : null);
++          if (tokens === null) {
++            await release();
++            return;
++          }
++          const cost = measured
++            ? costOf(tokens, rateCard)
++            : { inputMicros: reservedMicros, outputMicros: 0, totalMicros: reservedMicros };
++          const key = modelLedgerKey(step.runId, step.stepNumber, callAttempt);
++          const row = {
++            rateCardId: rateCard.id,
++            rateCardVersion: rateCard.version,
++            reservationId,
++            workUnitId: step.workUnitId,
++            runId: step.runId,
++            stepId: step.stepId,
++            profileId: profile.id,
++            profileVersion: profile.version,
++            providerKind: profile.providerKind,
++            requestHash: compiled.requestHash,
++            status: measured ? ('final' as const) : ('estimated' as const),
++            unit: 'token' as const,
++          } satisfies Partial<LedgerEntry>;
++          await deps.withTx(context, async (tx) => {
++            await deps.ledger.settle(tx, context, {
++              reservationId,
++              actualMicros: cost.totalMicros,
++            });
++            // The input row takes the plain key FD-12 names, so a retry's estimate for this same call
++            // finds it and adds nothing. A later row in this transaction cannot exist without it.
++            await deps.ledger.record(tx, context, {
++              ...row,
++              idempotencyKey: key,
++              meter: 'model_input_tokens',
++              quantity: tokens.inputTokens,
++              costMicros: cost.inputMicros,
++            });
++            if (measured && tokens.outputTokens > 0) {
++              await deps.ledger.record(tx, context, {
++                ...row,
++                idempotencyKey: `${key}:output`,
++                meter: 'model_output_tokens',
++                quantity: tokens.outputTokens,
++                costMicros: cost.outputMicros,
++              });
++            }
++          });
++          spent.inputTokens += tokens.inputTokens;
++          spent.outputTokens += tokens.outputTokens;
++          spent.costMicros += cost.totalMicros;
++        };
++
++        if (result.kind === 'failure') {
++          await charge(result.usage, result.mayHaveBilled);
++          if (result.failure === 'cancelled') return stopped();
++          // 12. Fallback, FD-9: the next entry of the explicit list, already checked, and through every
++          // stage above again. With no entry left this fails closed, on the customer's own terms.
++          if (OUTAGES.has(result.failure)) {
++            if (!isLast) continue;
++            const { outcome, stopCode } = failureOutcome(result.failure);
++            return finish(outcome, stopCode, 'FALLBACK_NOT_ALLOWED');
++          }
++          const { outcome, stopCode } = failureOutcome(result.failure);
++          return finish(outcome, stopCode, null);
++        }
++
++        // 12. Validate what came back. An answer we cannot use was still paid for, so it is charged too.
++        const check = checkOutput(result, compiled.tools, schema.schema, canaries);
++        await charge(result.usage, true);
++
++        // The first answer pins the run to this profile and version (FD-13). If that is refused, another
++        // turn got there first with a different profile, and this answer must not be acted on.
++        if (compiled.task.pinned === null) {
++          try {
++            await deps.turns.bindProfile(context, {
++              runId: step.runId,
++              profileId: profile.id,
++              profileVersion: profile.version,
++            });
++          } catch {
++            return refuse('PROFILE_CHANGED');
++          }
++        }
++
++        if (!check.ok) return finish('invalid_output', 'INVALID_OUTPUT', check.decisionCode);
++        if (result.kind === 'tool_call') {
++          return finish('tool_proposed', null, 'ALLOWED', {
++            text: null,
++            toolCall: { toolId: result.toolId, args: result.args },
++          });
++        }
++        return finish('final_output', null, 'ALLOWED', { text: result.text, toolCall: null });
++      }
++
++      // The chain always has one entry, and each pass through it returns or moves to the next.
++      return refuse('NO_CANDIDATE');
+     },
+   };
+ }
+diff --git a/packages/intelligence/src/router/index.ts b/packages/intelligence/src/router/index.ts
+index 3c328a92..206c510d 100644
+--- a/packages/intelligence/src/router/index.ts
++++ b/packages/intelligence/src/router/index.ts
+@@ -1,16 +1,234 @@
+-// Owned by the policy-router slice (MODEL-03, COMM-02). See docs/06-delivery/m4-slices.md and ADR-028 FD-8,
+-// FD-9, FD-13. This stub finds no candidate, so nothing is ever selected by accident.
+-import type { EgressLog, ProfileStore } from '@ensemus/application/ai-ports';
+-import type { ModelRouter } from '../types';
++// The policy-first router (MODEL-03, COMM-02, threat SEC-004, ADR-028 FD-8, FD-9, FD-13). It chooses from what
++// the tenant approved, by policy, and takes nothing a model said: `InferenceTask` has no field for that.
++//
++// Order: actor and class, candidates, capability, egress decision. One row per decision, written before the
++// answer is returned, and a failed write throws, so nothing can leave unrecorded. These rows carry no step
++// or request hash, because `select` is not told them. The gateway's own rows do.
++import type {
++  AgentContext,
++  EgressLog,
++  ProfileStore,
++  RateCardRef,
++  RoutableProfile,
++} from '@ensemus/application/ai-ports';
++import {
++  CLASSIFICATIONS,
++  MODEL_PURPOSES,
++  type AiClassification,
++  type AiReasonCode,
++  type ModelPurpose,
++} from '@ensemus/domain/ai';
++import { decideEgress, type TenantPolicyBundle } from '@ensemus/policy';
++import type { InferenceTask, ModelRouter, RouteDecision } from '../types';
++import { egressFacts, hostOf } from './facts';
+ 
+-export function createModelRouter(_deps: {
++/** The version on a refusal the router made itself, before the matrix had anything to say. */
++const ROUTER_POLICY_VERSION = 'router-1';
++
++type Judged =
++  | { ok: true; profile: RoutableProfile; rateCard: RateCardRef; policyVersion: string }
++  | { ok: false; reasonCode: AiReasonCode; policyVersion: string };
++
++const hasEvery = (profile: RoutableProfile, required: InferenceTask['required']) =>
++  required.every((capability) => profile.capabilities.includes(capability));
++
++/** For comparing two profiles only. No rate card sorts last, and the egress step then refuses it anyway. */
++const rateSum = (card: RateCardRef | null) =>
++  card === null ? Number.POSITIVE_INFINITY : card.inputMicrosPerMtok + card.outputMicrosPerMtok;
++
++const byAlias = (a: RoutableProfile, b: RoutableProfile) =>
++  a.alias.localeCompare(b.alias) || a.id.localeCompare(b.id);
++
++export function createModelRouter(deps: {
+   profiles: ProfileStore;
+   egress: EgressLog;
+   now?: () => Date;
++  /**
++   * The tenant's active tightening, from `loadTenantPolicyBundle`. Optional only so the matrix can be tried
++   * alone: agent-worker must pass it, or a tenant's bundle is not applied.
++   */
++  bundle?: (context: AgentContext) => Promise<TenantPolicyBundle | null>;
+ }): ModelRouter {
++  const now = deps.now ?? (() => new Date());
++
+   return {
+-    async select() {
+-      return { kind: 'denied', reasonCode: 'NO_CANDIDATE', policyVersion: 'unbuilt' };
++    async select(task, context): Promise<RouteDecision> {
++      const known =
++        CLASSIFICATIONS.includes(task.classification) && MODEL_PURPOSES.includes(task.purpose);
++      // An unknown class is recorded as the strongest, since the table will not take a word it does not know.
++      const dataClass: AiClassification = known ? task.classification : 'restricted';
++      const purpose: ModelPurpose = known ? task.purpose : 'reason';
++
++      const record = (
++        profile: RoutableProfile | null,
++        decision: 'allow' | 'deny',
++        reasonCode: AiReasonCode,
++        policyVersion: string,
++      ) =>
++        deps.egress.record(context, {
++          runId: context.agentRunId,
++          stepId: null,
++          profileId: profile?.id ?? null,
++          dataClass,
++          purpose,
++          destinationHost: profile ? hostOf(profile.endpointUrl) : null,
++          decision,
++          reasonCode,
++          policyVersion,
++          requestHash: null,
++          expiresAt: null,
++        });
++
++      const refuse = async (
++        profile: RoutableProfile | null,
++        reasonCode: AiReasonCode,
++        policyVersion = ROUTER_POLICY_VERSION,
++      ): Promise<RouteDecision> => {
++        await record(profile, 'deny', reasonCode, policyVersion);
++        return { kind: 'denied', reasonCode, policyVersion };
++      };
++
++      // Class and actor. A run may only route for itself.
++      if (!known || context.actorType !== 'agent' || context.agentRunId !== task.runId) {
++        return refuse(null, 'UNKNOWN_INPUT');
++      }
++
++      let bundle: TenantPolicyBundle | null;
++      try {
++        bundle = deps.bundle ? await deps.bundle(context) : null;
++      } catch {
++        return refuse(null, 'POLICY_UNREADABLE');
++      }
++
++      /** The egress decision for one profile, and then its rate card: no price, no call. One row. */
++      const judge = async (profile: RoutableProfile): Promise<Judged> => {
++        const decision = decideEgress({
++          dataClass,
++          purpose,
++          requiredRegion: task.requiredRegion,
++          profile: egressFacts(profile),
++          bundle,
++          now: now(),
++        });
++        const { policyVersion } = decision;
++        if (decision.decision === 'deny') {
++          await record(profile, 'deny', decision.reasonCode, policyVersion);
++          return { ok: false, reasonCode: decision.reasonCode, policyVersion };
++        }
++        const rateCard = await deps.profiles.latestRateCard(context, profile.id);
++        if (rateCard === null) {
++          await record(profile, 'deny', 'RATE_CARD_MISSING', policyVersion);
++          return { ok: false, reasonCode: 'RATE_CARD_MISSING', policyVersion };
++        }
++        await record(profile, 'allow', 'ALLOWED', policyVersion);
++        return { ok: true, profile, rateCard, policyVersion };
++      };
++
++      // A pinned run keeps its profile or stops. It never moves to another (FD-13), so no fallback either.
++      if (task.pinned) {
++        const profile = await deps.profiles.getProfile(context, task.pinned.profileId);
++        // Not found here means gone, or another tenant's, which RLS shows the same way. No row can name it.
++        if (!profile) return refuse(null, 'PROFILE_CHANGED');
++        if (profile.version !== task.pinned.profileVersion) {
++          return refuse(profile, 'PROFILE_CHANGED');
++        }
++        if (!hasEvery(profile, task.required)) return refuse(profile, 'CAPABILITY_MISSING');
++        const judged = await judge(profile);
++        if (!judged.ok) {
++          return {
++            kind: 'denied',
++            reasonCode: judged.reasonCode,
++            policyVersion: judged.policyVersion,
++          };
++        }
++        return {
++          kind: 'selected',
++          profile: judged.profile,
++          rateCard: judged.rateCard,
++          fallbacks: [],
++          policyVersion: judged.policyVersion,
++        };
++      }
++
++      // Candidates. A customer who brought their own model is not moved onto Ensemus's bill by a cost
++      // comparison or a policy refusal: that move needs a stored approval, on the explicit list below.
++      const active = (await deps.profiles.listCandidates(context)).filter(
++        (profile) => profile.status === 'active',
++      );
++      if (active.length === 0) return refuse(null, 'NO_CANDIDATE');
++      const customerOwned = active.filter((profile) => profile.billingOwner === 'customer');
++      const sameBill = customerOwned.length > 0 ? customerOwned : active;
++
++      // Capability. A required capability is never dropped to make a profile fit.
++      const capable = sameBill.filter((profile) => hasEvery(profile, task.required));
++      if (capable.length === 0) return refuse(null, 'CAPABILITY_MISSING');
++
++      // Profiles carry no quality rating in M4, so only `economy` changes the order. It compares only what
++      // already got this far: cost picks among approved profiles and can never admit one.
++      let ordered = [...capable].sort(byAlias);
++      if (task.quality === 'economy') {
++        const rates = new Map<string, number>();
++        for (const profile of ordered) {
++          rates.set(profile.id, rateSum(await deps.profiles.latestRateCard(context, profile.id)));
++        }
++        ordered = ordered.sort(
++          (a, b) => (rates.get(a.id) ?? 0) - (rates.get(b.id) ?? 0) || byAlias(a, b),
++        );
++      }
++
++      // Egress, in order, until one is allowed. Nothing has been sent yet, so this is no fallback.
++      let primary: Extract<Judged, { ok: true }> | null = null;
++      let firstRefusal: Extract<Judged, { ok: false }> | null = null;
++      for (const profile of ordered) {
++        const judged = await judge(profile);
++        if (judged.ok) {
++          primary = judged;
++          break;
++        }
++        firstRefusal ??= judged;
++      }
++      if (!primary) {
++        return {
++          kind: 'denied',
++          reasonCode: firstRefusal?.reasonCode ?? 'NO_CANDIDATE',
++          policyVersion: firstRefusal?.policyVersion ?? ROUTER_POLICY_VERSION,
++        };
++      }
++
++      // Fallback (FD-9): the explicit list, in order, each entry through the whole check again. The first
++      // entry that fails ends the list, so a later one cannot be reached by going around a refusal.
++      const fallbacks: { profile: RoutableProfile; rateCard: RateCardRef }[] = [];
++      if (task.allowFallback) {
++        const seen = new Set<string>([primary.profile.id]);
++        for (const id of primary.profile.fallbackProfileIds) {
++          const entry = seen.has(id) ? null : await deps.profiles.getProfile(context, id);
++          seen.add(id);
++          if (!entry) {
++            await refuse(null, 'FALLBACK_NOT_ALLOWED');
++            break;
++          }
++          const crossesBill = entry.billingOwner !== primary.profile.billingOwner;
++          if (crossesBill && !primary.profile.crossBillingApproved) {
++            await refuse(entry, 'BILLING_OWNER_CROSSED');
++            break;
++          }
++          if (!hasEvery(entry, task.required)) {
++            await refuse(entry, 'CAPABILITY_MISSING');
++            break;
++          }
++          const judged = await judge(entry);
++          if (!judged.ok) break;
++          fallbacks.push({ profile: judged.profile, rateCard: judged.rateCard });
++        }
++      }
++
++      return {
++        kind: 'selected',
++        profile: primary.profile,
++        rateCard: primary.rateCard,
++        fallbacks,
++        policyVersion: primary.policyVersion,
++      };
+     },
+   };
+ }
+diff --git a/packages/policy/src/action.ts b/packages/policy/src/action.ts
+index 44519184..f6c03263 100644
+--- a/packages/policy/src/action.ts
++++ b/packages/policy/src/action.ts
+@@ -1,7 +1,49 @@
+-// Owned by the policy-router slice (SEC-01). What a tool may do, independent of any model. Deny wins over
+-// require_approval, which wins over allow. This stub denies everything.
++// What a tool may do, independent of any model (SEC-01). Deny wins over require_approval, which wins over
++// allow. The manifest in code decides whether a tool exists and whether it asks a person, so nothing an agent's
++// spec says or a caller passes can turn an approval off. A grant is an exact name: no wildcard can widen one.
++import { CLASSIFICATIONS, type AiClassification, type AiReasonCode } from '@ensemus/domain/ai';
++import { FORBIDDEN_TOOL_PREFIXES, toolManifest } from '@ensemus/domain/ai-tools';
+ import type { ActionDecision, ActionInput } from './types';
+ 
+-export function decideAction(_input: ActionInput): ActionDecision {
+-  return { decision: 'deny', reasonCode: 'POLICY_UNREADABLE' };
++const deny = (reasonCode: AiReasonCode): ActionDecision => ({ decision: 'deny', reasonCode });
++
++function isKnown(input: ActionInput): boolean {
++  if (typeof input !== 'object' || input === null) return false;
++  if (typeof input.toolId !== 'string' || input.toolId.length === 0) return false;
++  if (!CLASSIFICATIONS.includes(input.dataClass as AiClassification)) return false;
++  if (typeof input.destructive !== 'boolean' || typeof input.requiresApproval !== 'boolean') {
++    return false;
++  }
++  return [input.allow, input.deny, input.delegated].every((list) => Array.isArray(list));
++}
++
++export function decideAction(input: ActionInput): ActionDecision {
++  if (!isKnown(input)) return deny('UNKNOWN_INPUT');
++
++  // Refusals first, in the order that names the most useful reason.
++  if (FORBIDDEN_TOOL_PREFIXES.some((prefix) => input.toolId.startsWith(prefix))) {
++    return deny('TOOL_UNKNOWN');
++  }
++  if (input.deny.includes(input.toolId)) return deny('TOOL_DENIED_BY_SPEC');
++  if (input.destructive) return deny('DESTRUCTIVE_DENIED');
++
++  const manifest = toolManifest(input.toolId);
++  if (!manifest || input.toolClass === null) return deny('TOOL_UNKNOWN');
++  // The caller read this from somewhere. If it disagrees with the code, one of them is wrong.
++  if (input.toolClass !== manifest.class) return deny('UNKNOWN_INPUT');
++
++  // A tool has to be on both lists: the version's grants, and the scopes this run was given.
++  if (!input.allow.includes(input.toolId) || !input.delegated.includes(input.toolId)) {
++    return deny('TOOL_NOT_GRANTED');
++  }
++
++  // The outside-provider rule of the egress matrix, applied to the one tool class that sends data out.
++  if (manifest.class === 'external_write' && input.dataClass === 'restricted') {
++    return deny('CLASS_DENIED');
++  }
++
++  if (manifest.requiresApproval || input.requiresApproval || manifest.class === 'external_write') {
++    return { decision: 'require_approval', reasonCode: 'APPROVAL_REQUIRED' };
++  }
++  return { decision: 'allow', reasonCode: 'ALLOWED' };
+ }
+diff --git a/packages/policy/src/classification.test.ts b/packages/policy/src/classification.test.ts
+index 05f2902b..f70e1f30 100644
+--- a/packages/policy/src/classification.test.ts
++++ b/packages/policy/src/classification.test.ts
+@@ -1,64 +1,37 @@
++import { CLASSIFICATIONS } from '@ensemus/domain/ai';
+ import { describe, expect, it } from 'vitest';
+-import { decideAction } from './action';
+ import { strongest } from './classification';
+-import { decideEgress } from './egress';
+-import { checkEndpoint } from './endpoint';
+-import { scanForSecrets } from './secret-scan';
+ 
+ describe('classes', () => {
+   it('take the strongest when mixed', () => {
+     expect(strongest('public', 'confidential')).toBe('confidential');
+   });
+-});
+ 
+-// Until its slice lands, each decision refuses. These stay true of a stub, so a half-built path is safe.
+-describe('what is not built yet', () => {
+-  it('denies egress', () => {
+-    const decision = decideEgress({
+-      dataClass: 'public',
+-      purpose: 'reason',
+-      requiredRegion: null,
+-      bundle: null,
+-      now: new Date(0),
+-      profile: {
+-        id: 'p',
+-        version: 1,
+-        active: true,
+-        destination: 'customer_private_inference',
+-        destinationHost: 'model.example.invalid',
+-        billingOwner: 'customer',
+-        region: null,
+-        allowedClasses: ['public'],
+-        allowedPurposes: ['reason'],
+-        retentionBasis: 'self_hosted',
+-        contractRef: null,
+-      },
+-    });
+-    expect(decision.decision).toBe('deny');
++  it('mixed in any order come to the same class', () => {
++    for (const a of CLASSIFICATIONS) {
++      for (const b of CLASSIFICATIONS) {
++        expect(strongest(a, b)).toBe(strongest(b, a));
++      }
++    }
+   });
+ 
+-  it('denies an action', () => {
+-    const decision = decideAction({
+-      toolId: 'work.read',
+-      toolClass: 'read_only',
+-      allow: ['work.read'],
+-      deny: [],
+-      delegated: ['work.read'],
+-      dataClass: 'public',
+-      destructive: false,
+-      requiresApproval: false,
+-    });
+-    expect(decision.decision).toBe('deny');
++  it('never lower: the result is at least as strong as both', () => {
++    for (const a of CLASSIFICATIONS) {
++      for (const b of CLASSIFICATIONS) {
++        const mixed = CLASSIFICATIONS.indexOf(strongest(a, b));
++        expect(mixed).toBeGreaterThanOrEqual(CLASSIFICATIONS.indexOf(a));
++        expect(mixed).toBeGreaterThanOrEqual(CLASSIFICATIONS.indexOf(b));
++      }
++    }
+   });
+ 
+-  it('refuses an endpoint', () => {
+-    const check = checkEndpoint('openai_compatible', 'https://model.example.invalid/v1', {
+-      privateEndpoints: [],
+-    });
+-    expect(check.ok).toBe(false);
++  it('stay restricted once restricted, whatever is mixed in', () => {
++    for (const other of CLASSIFICATIONS) {
++      expect(strongest('restricted', other)).toBe('restricted');
++    }
+   });
+ 
+-  it('reports a hit on every part, so nothing leaves', () => {
+-    expect(scanForSecrets([{ id: 'a', text: 'nothing here' }]).hits).toHaveLength(1);
++  it('do not change when mixed with themselves', () => {
++    for (const each of CLASSIFICATIONS) expect(strongest(each, each)).toBe(each);
+   });
+ });
+diff --git a/packages/policy/src/egress.ts b/packages/policy/src/egress.ts
+index 84be1816..6d2892de 100644
+--- a/packages/policy/src/egress.ts
++++ b/packages/policy/src/egress.ts
+@@ -1,13 +1,229 @@
+-// Owned by the policy-router slice (SEC-01). The table comes from docs/specifications/data-egress-matrix.csv,
+-// cell by cell with the stricter reading where the docs differ (ADR-028 G7). This stub denies everything.
+-import type { EgressDecision, EgressInput } from './types';
++// Whether data may leave (SEC-01, ADR-028 FD-8 and G7). Pure: it reads nothing and asks nobody. Everything it
++// does not recognise denies, and a tenant's bundle can only add refusals. Where the docs differ the stricter
++// reading wins cell by cell, so purpose is checked at every class, and a stronger class never asks for less
++// than a weaker one: that is why confidential to an outside provider needs a known region as well, though
++// the CSV names only a contract and a purpose for that cell.
++import {
++  BILLING_OWNERS,
++  CLASSIFICATIONS,
++  EGRESS_DESTINATIONS,
++  MODEL_PURPOSES,
++  RETENTION_BASES,
++  type AiClassification,
++  type AiReasonCode,
++  type EgressDestination,
++} from '@ensemus/domain/ai';
++import type { EgressDecision, EgressInput, EgressProfileFacts, TenantPolicyBundle } from './types';
+ 
+-export function decideEgress(_input: EgressInput): EgressDecision {
++/**
++ * docs/specifications/data-egress-matrix.csv, as text, so nothing has to read a file at runtime. A test holds
++ * this equal to that file: change the CSV and this together, or the unit suite fails.
++ */
++export const EGRESS_MATRIX_SOURCE = `classification,ensemus_cloud_managed_model,customer_byom_public_api,customer_private_inference,embedding_reranker,default_approval
++public,approved_profile_only,approved_profile_only,approved_profile_only,approved_profile_only,policy_and_purpose
++internal,approved_purpose_and_region,approved_purpose_and_region,approved_profile_only,approved_purpose_and_region,policy_and_purpose
++confidential,explicit_approved_contract_and_purpose,explicit_approved_contract_and_purpose,approved_local_policy,explicit_approved_contract_and_purpose,security_steward_where_required
++restricted,deny_default,deny_default,approved_private_policy_only,deny_external_default,special_authorization
++`;
++
++/** What a cell of the CSV can say. A word that is not here denies, as an unreadable policy. */
++const CELL_RULES = [
++  'approved_profile_only',
++  'approved_purpose_and_region',
++  'explicit_approved_contract_and_purpose',
++  'approved_local_policy',
++  'approved_private_policy_only',
++  'deny_default',
++  'deny_external_default',
++] as const;
++type CellRule = (typeof CELL_RULES)[number];
++
++const isOneOf = <T extends string>(list: readonly T[], value: unknown): value is T =>
++  typeof value === 'string' && (list as readonly string[]).includes(value);
++
++function parseMatrix(source: string): Map<string, Map<string, string>> {
++  const [header, ...rows] = source
++    .trim()
++    .split('\n')
++    .map((line) => line.split(','));
++  const columns = header ?? [];
++  const table = new Map<string, Map<string, string>>();
++  for (const row of rows) {
++    const cells = new Map<string, string>();
++    row.forEach((cell, index) => {
++      const column = columns[index];
++      if (column !== undefined) cells.set(column, cell);
++    });
++    table.set(row[0] ?? '', cells);
++  }
++  return table;
++}
++
++const MATRIX = parseMatrix(EGRESS_MATRIX_SOURCE);
++
++/** The rule for one class and destination, or nothing for anything unknown. */
++export function matrixCell(
++  dataClass: AiClassification,
++  destination: EgressDestination,
++): CellRule | undefined {
++  if (!isOneOf(CLASSIFICATIONS, dataClass) || !isOneOf(EGRESS_DESTINATIONS, destination)) {
++    return undefined;
++  }
++  const cell = MATRIX.get(dataClass)?.get(destination);
++  return isOneOf(CELL_RULES, cell) ? cell : undefined;
++}
++
++/** FNV-1a, so the version moves when the table does and this file stays free of imports. */
++function digest(text: string): string {
++  let hash = 0x811c9dc5;
++  for (let index = 0; index < text.length; index += 1) {
++    hash ^= text.charCodeAt(index);
++    hash = Math.imul(hash, 0x01000193);
++  }
++  return (hash >>> 0).toString(16).padStart(8, '0');
++}
++
++const MATRIX_VERSION = `egress-${digest(EGRESS_MATRIX_SOURCE)}`;
++
++const hasText = (value: unknown): value is string =>
++  typeof value === 'string' && value.trim().length > 0;
++
++function isObject(value: unknown): value is Record<string, unknown> {
++  return typeof value === 'object' && value !== null && !Array.isArray(value);
++}
++
++/** The facts are read from a database row and a caller's mapping, so the types alone do not settle them. */
++function factsAreKnown(profile: EgressProfileFacts): boolean {
++  if (!isObject(profile)) return false;
++  if (!hasText(profile.id) || !hasText(profile.destinationHost)) return false;
++  if (!Number.isInteger(profile.version) || profile.version < 1) return false;
++  if (typeof profile.active !== 'boolean') return false;
++  if (!isOneOf(EGRESS_DESTINATIONS, profile.destination)) return false;
++  if (!isOneOf(BILLING_OWNERS, profile.billingOwner)) return false;
++  if (!isOneOf(RETENTION_BASES, profile.retentionBasis)) return false;
++  if (!Array.isArray(profile.allowedClasses) || !Array.isArray(profile.allowedPurposes)) {
++    return false;
++  }
++  if (profile.region !== null && typeof profile.region !== 'string') return false;
++  if (profile.contractRef !== null && typeof profile.contractRef !== 'string') return false;
++  // A managed model is Ensemus's bill and an outside key is the customer's. A row that says otherwise is
++  // wrong about something, and which part cannot be told from here. Private inference may be either.
++  if (profile.destination === 'ensemus_cloud_managed_model') {
++    return profile.billingOwner === 'ensemus';
++  }
++  if (profile.destination === 'customer_byom_public_api') {
++    return profile.billingOwner === 'customer';
++  }
++  return true;
++}
++
++function inputIsKnown(input: EgressInput): boolean {
++  if (!isObject(input)) return false;
++  if (!isOneOf(CLASSIFICATIONS, input.dataClass)) return false;
++  if (!isOneOf(MODEL_PURPOSES, input.purpose)) return false;
++  if (input.requiredRegion !== null && typeof input.requiredRegion !== 'string') return false;
++  if (!(input.now instanceof Date) || Number.isNaN(input.now.getTime())) return false;
++  return factsAreKnown(input.profile);
++}
++
++/** A tightening we cannot read may be a tightening we skip, so a malformed bundle stops everything. */
++function bundleIsReadable(bundle: TenantPolicyBundle | null): boolean {
++  if (bundle === null) return true;
++  if (!isObject(bundle) || typeof bundle.version !== 'string') return false;
++  if (bundle.allowedRegions !== undefined && !Array.isArray(bundle.allowedRegions)) return false;
++  if (bundle.denyClasses === undefined) return true;
++  if (!isObject(bundle.denyClasses)) return false;
++  return Object.values(bundle.denyClasses).every((list) => Array.isArray(list));
++}
++
++/** Denying a class denies every stronger one, so that a stronger class is never the easier one. */
++function bundleDeniesClass(bundle: TenantPolicyBundle, input: EgressInput): boolean {
++  const denied = bundle.denyClasses?.[input.profile.destination] ?? [];
++  const rank = CLASSIFICATIONS.indexOf(input.dataClass);
++  return denied.some((each) => {
++    const deniedRank = CLASSIFICATIONS.indexOf(each);
++    return deniedRank === -1 ? true : deniedRank <= rank;
++  });
++}
++
++function regionRefusal(input: EgressInput): AiReasonCode | null {
++  const { region } = input.profile;
++  if (input.requiredRegion !== null && input.requiredRegion !== region) return 'WRONG_REGION';
++  const allowed = input.bundle?.allowedRegions;
++  if (allowed !== undefined && (region === null || !allowed.includes(region))) {
++    return 'WRONG_REGION';
++  }
++  return null;
++}
++
++/** What this cell asks of the profile, beyond the class and purpose every cell asks for. */
++function cellRefusal(rule: CellRule, profile: EgressProfileFacts): AiReasonCode | null {
++  switch (rule) {
++    case 'approved_profile_only':
++      return null;
++    case 'approved_purpose_and_region':
++      return profile.region === null ? 'REGION_REQUIRED' : null;
++    case 'explicit_approved_contract_and_purpose':
++      if (!hasText(profile.contractRef) || profile.retentionBasis !== 'contract_recorded') {
++        return 'CONTRACT_MISSING';
++      }
++      return profile.region === null ? 'REGION_REQUIRED' : null;
++    case 'approved_local_policy':
++      return profile.retentionBasis === 'unreviewed' ? 'CONTRACT_MISSING' : null;
++    case 'approved_private_policy_only':
++      // "Only specially authorized secure profile": a person listed restricted on a model the customer runs.
++      return profile.retentionBasis === 'self_hosted' ? null : 'CLASS_DENIED';
++    case 'deny_default':
++    case 'deny_external_default':
++      return 'CLASS_DENIED';
++  }
++}
++
++/** The first reason this may not leave, or null. Refusals are checked in the order a person reads them. */
++function refusal(input: EgressInput): AiReasonCode | null {
++  if (!inputIsKnown(input)) return 'UNKNOWN_INPUT';
++  if (!bundleIsReadable(input.bundle)) return 'POLICY_UNREADABLE';
++  const { profile } = input;
++  if (!profile.active) return 'PROFILE_NOT_ACTIVE';
++
++  const rule = matrixCell(input.dataClass, profile.destination);
++  if (rule === undefined) return 'POLICY_UNREADABLE';
++  // A flat denial comes before anything on the profile, so listing the class there cannot look like a way in.
++  if (rule === 'deny_default' || rule === 'deny_external_default') return 'CLASS_DENIED';
++  if (input.bundle && bundleDeniesClass(input.bundle, input)) return 'CLASS_DENIED';
++
++  if (!profile.allowedClasses.includes(input.dataClass)) return 'CLASS_NOT_ON_PROFILE';
++  if (!profile.allowedPurposes.includes(input.purpose)) return 'PURPOSE_NOT_ON_PROFILE';
++
++  return regionRefusal(input) ?? cellRefusal(rule, profile);
++}
++
++function policyVersionOf(bundle: unknown): string {
++  if (isObject(bundle) && typeof bundle.version === 'string') {
++    return `${MATRIX_VERSION}+bundle-${bundle.version}`;
++  }
++  return MATRIX_VERSION;
++}
++
++function deny(reasonCode: AiReasonCode, policyVersion: string): EgressDecision {
++  return { decision: 'deny', reasonCode, policyVersion, expiresAt: null, obligations: [] };
++}
++
++export function decideEgress(input: EgressInput): EgressDecision {
++  const bundle = isObject(input) ? input.bundle : null;
++  try {
++    const reasonCode = refusal(input);
++    if (reasonCode !== null) return deny(reasonCode, policyVersionOf(bundle));
++  } catch {
++    // Something in the input could not even be read, and that is no reason to let anything through.
++    return deny('POLICY_UNREADABLE', policyVersionOf(bundle));
++  }
+   return {
+-    decision: 'deny',
+-    reasonCode: 'POLICY_UNREADABLE',
+-    policyVersion: 'unbuilt',
++    decision: 'allow',
++    reasonCode: 'ALLOWED',
++    policyVersion: policyVersionOf(bundle),
++    // A decision covers one turn, and the next turn decides again (FD-13), so it has nothing to expire.
+     expiresAt: null,
+-    obligations: [],
++    obligations: ['scan_before_send'],
+   };
+ }
+diff --git a/packages/policy/src/secret-scan.ts b/packages/policy/src/secret-scan.ts
+index 22dfa9d8..878ac74e 100644
+--- a/packages/policy/src/secret-scan.ts
++++ b/packages/policy/src/secret-scan.ts
+@@ -1,10 +1,84 @@
+-// Owned by the policy-router slice (the pre-send scan, SEC-13, ADR-028 FD-14). An extra signal, never the
+-// only boundary. This stub reports a hit on every part, so nothing leaves until the real scan exists.
+-import type { ContentPart, ScanResult } from './types';
++// The pre-send scan (SEC-13, ADR-028 FD-14). An extra signal, and never the only boundary: it matches shapes,
++// so it will miss a secret that reads like prose, or one encoded or split across parts. A result holds part
++// IDs and codes and no matched text, so it is safe to log and to store. Every pattern here runs in linear
++// time on the sizes a part can reach: no nested repeats, and each gap between tokens is bounded.
++import type { ContentPart, ScanResult, SecretCode } from './types';
++
++const SHAPES: readonly { code: SecretCode; patterns: readonly RegExp[] }[] = [
++  {
++    // Any armoured block, and its opening line is enough: a truncated key is still a key.
++    code: 'PEM_BLOCK',
++    patterns: [/-{5}BEGIN [A-Z0-9 ]{1,64}-{5}/],
++  },
++  {
++    code: 'API_KEY_SHAPE',
++    patterns: [
++      /(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}/,
++      /(?<![A-Za-z0-9])[sr]k_(?:live|test)_[A-Za-z0-9]{16,}/,
++      /(?<![A-Za-z0-9])gh[pousr]_[A-Za-z0-9]{20,}/,
++      /(?<![A-Za-z0-9])github_pat_[A-Za-z0-9_]{20,}/,
++      /(?<![A-Za-z0-9])glpat-[A-Za-z0-9_-]{16,}/,
++      /(?<![A-Za-z0-9])xox[abeoprs]-[A-Za-z0-9-]{16,}/,
++      /(?<![A-Za-z0-9])SG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}/,
++      /(?<![A-Za-z0-9])hf_[A-Za-z0-9]{20,}/,
++      /(?<![A-Za-z0-9])npm_[A-Za-z0-9]{20,}/,
++      // Whatever its format, a long value given to a name like this is a key.
++      /(?:api[_-]?key|secret[_-]?key|client[_-]?secret|access[_-]?key)["']?\s{0,8}[:=]\s{0,8}["']?[A-Za-z0-9_\-+/=.]{16,}/i,
++    ],
++  },
++  {
++    code: 'BEARER_TOKEN_SHAPE',
++    patterns: [
++      /(?<![A-Za-z0-9])bearer\s{1,8}[A-Za-z0-9\-._~+/]{20,}/i,
++      /(?<![A-Za-z0-9])basic\s{1,8}[A-Za-z0-9+/]{20,}={0,2}/i,
++      // A JSON Web Token: two base64 JSON objects and a signature. The wider look-behind allows one start per
++      // run of these characters, which keeps this linear, since each run has to end in a dot.
++      /(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/,
++    ],
++  },
++  {
++    code: 'CLOUD_KEY_SHAPE',
++    patterns: [
++      /(?<![A-Z0-9])(?:AKIA|ASIA|AGPA|AIDA|AROA|ANPA)[0-9A-Z]{16}(?![A-Z0-9])/,
++      /aws_secret_access_key["']?\s{0,8}[:=]/i,
++      /(?<![A-Za-z0-9])AIza[0-9A-Za-z_-]{35}/,
++      /"type"\s{0,8}:\s{0,8}"service_account"/,
++      /"private_key_id"\s{0,8}:/,
++      /AccountKey=[A-Za-z0-9+/]{40,}={0,2}/,
++      /SharedAccessSignature=/,
++    ],
++  },
++];
++
++/** Marks with no width of their own, which would otherwise hide a key from every pattern above. */
++const INVISIBLE = /[­​-‍⁠﻿]/g;
++
++const normalise = (text: string) => text.normalize('NFKC').replace(INVISIBLE, '');
+ 
+ export function scanForSecrets(
+   parts: readonly ContentPart[],
+-  _canaries: readonly string[] = [],
++  canaries: readonly string[] = [],
+ ): ScanResult {
+-  return { hits: parts.map((part) => ({ partId: part.id, code: 'API_KEY_SHAPE' as const })) };
++  // An empty canary would match every part, and tell us nothing about any of them.
++  const wanted = canaries
++    .filter((canary) => typeof canary === 'string' && canary.trim().length > 0)
++    .map((canary) => normalise(canary).toLowerCase());
++
++  const hits: { partId: string; code: SecretCode }[] = [];
++  for (const part of parts) {
++    // A part that cannot be read cannot be cleared, so it counts as holding a key.
++    if (typeof part.text !== 'string') {
++      hits.push({ partId: part.id, code: 'API_KEY_SHAPE' });
++      continue;
++    }
++    const text = normalise(part.text);
++    for (const { code, patterns } of SHAPES) {
++      if (patterns.some((pattern) => pattern.test(text))) hits.push({ partId: part.id, code });
++    }
++    const folded = text.toLowerCase();
++    if (wanted.some((canary) => folded.includes(canary))) {
++      hits.push({ partId: part.id, code: 'TENANT_CANARY' });
++    }
++  }
++  return { hits };
+ }

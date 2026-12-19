@@ -1,0 +1,135 @@
+diff --git a/packages/contracts/src/portability-records.ts b/packages/contracts/src/portability-records.ts
+index 419a3820..c03b2b76 100644
+--- a/packages/contracts/src/portability-records.ts
++++ b/packages/contracts/src/portability-records.ts
+@@ -31,9 +31,12 @@ const EXPORT_SECTIONS = [
+ const FEDERATION_PROFILE = 'ensemus.m3-m7-federation/4';
+ const SKILL_METADATA_PORTABILITY_VERSION = 'ensemus.skill-metadata/5';
+ const MARKETPLACE_PUBLISHER_PORTABILITY_VERSION = 'ensemus.marketplace-publisher/6';
++const MEETING_CONFIGURATION_PORTABILITY_VERSION = 'ensemus.meeting-config/7';
++const carriesPublisherHistory = (version: unknown) =>
++  version === MARKETPLACE_PUBLISHER_PORTABILITY_VERSION ||
++  version === MEETING_CONFIGURATION_PORTABILITY_VERSION;
+ export const carriesPortableSkillMetadata = (version: unknown) =>
+-  version === SKILL_METADATA_PORTABILITY_VERSION ||
+-  version === MARKETPLACE_PUBLISHER_PORTABILITY_VERSION;
++  version === SKILL_METADATA_PORTABILITY_VERSION || carriesPublisherHistory(version);
+ const isJoinedInventory = (value: string) =>
+   value === 'ensemus.m3-m7/3' ||
+   value === FEDERATION_PROFILE ||
+@@ -405,7 +408,36 @@ export const SKILL_METADATA_RECORD_KINDS = [
+   'marketplace_failed_installation',
+ ] as const;
+ 
++export const MEETING_CONFIGURATION_RECORD_KINDS = [
++  'meeting_settings_history',
++  'meeting_provider_approval_history',
++] as const;
++const meetingReference = z.string().min(1).max(400).refine((value) => [...value].length <= 200);
++
+ export const extensionRecordSchema = z.discriminatedUnion('kind', [
++  z.strictObject({
++    kind: z.literal('meeting_settings_history'),
++    id,
++    enabled: z.boolean(),
++    notice_ref: meetingReference.nullable(),
++    version: z.string().regex(/^[1-9][0-9]{0,18}$/),
++    updated_by_membership_id: id,
++    updated_at: moment,
++  }),
++  z.strictObject({
++    kind: z.literal('meeting_provider_approval_history'),
++    id,
++    provider_kind: z.enum(['model', 'source']),
++    target_ref: z.string().regex(/^(model_profile|connection):[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/),
++    purposes: z.array(z.enum(['summarize', 'extract_items', 'import_notes'])).min(1).max(2),
++    max_classification: classification,
++    terms_ref: meetingReference,
++    approved_by_membership_id: id,
++    approved_at: moment,
++    expires_at: moment,
++    revoked_at: moment.nullable(),
++    revoked_by_membership_id: id.nullable(),
++  }),
+   z.strictObject({
+     kind: z.literal('marketplace_publisher_history'),
+     id,
+@@ -742,7 +774,7 @@ export const EXTENSION_SECTION_KINDS = {
+     'pack_installation',
+     'pack_item',
+   ],
+-  policy: ['budget', 'usage_entry', 'policy_definition', 'security_settings'],
++  policy: ['budget', 'usage_entry', 'policy_definition', 'security_settings', ...MEETING_CONFIGURATION_RECORD_KINDS],
+   skills: [...SKILL_METADATA_RECORD_KINDS, 'marketplace_publisher_history'],
+   'custom-objects': [
+     'custom_object_type',
+@@ -785,7 +817,12 @@ export function validatePortableRecord(
+     throw new Error('RECORD_REFUSED');
+   if (
+     extension.kind === 'marketplace_publisher_history' &&
+-    inventoryVersion !== MARKETPLACE_PUBLISHER_PORTABILITY_VERSION
++    !carriesPublisherHistory(inventoryVersion)
++  )
++    throw new Error('RECORD_REFUSED');
++  if (
++    (MEETING_CONFIGURATION_RECORD_KINDS as readonly string[]).includes(extension.kind) &&
++    inventoryVersion !== MEETING_CONFIGURATION_PORTABILITY_VERSION
+   )
+     throw new Error('RECORD_REFUSED');
+   const allowed = EXTENSION_SECTION_KINDS[section as keyof typeof EXTENSION_SECTION_KINDS] as
+@@ -841,6 +878,7 @@ const manifestV2Schema = manifestV1Schema.extend({
+     FEDERATION_PROFILE,
+     SKILL_METADATA_PORTABILITY_VERSION,
+     MARKETPLACE_PUBLISHER_PORTABILITY_VERSION,
++    MEETING_CONFIGURATION_PORTABILITY_VERSION,
+   ]),
+   record_max_bytes: z.literal(4 * 1024 * 1024).optional(),
+   generated_bodies_excluded: z.int().min(0),
+diff --git a/packages/domain/src/portability.ts b/packages/domain/src/portability.ts
+index ee262a95..83d731a3 100644
+--- a/packages/domain/src/portability.ts
++++ b/packages/domain/src/portability.ts
+@@ -53,17 +53,20 @@ export const PORTABILITY_INVENTORY_VERSION = 'ensemus.m3-m7/3' as const;
+ export const FEDERATION_PORTABILITY_VERSION = 'ensemus.m3-m7-federation/4' as const;
+ export const SKILL_METADATA_PORTABILITY_VERSION = 'ensemus.skill-metadata/5' as const;
+ export const MARKETPLACE_PUBLISHER_PORTABILITY_VERSION = 'ensemus.marketplace-publisher/6' as const;
++export const MEETING_CONFIGURATION_PORTABILITY_VERSION = 'ensemus.meeting-config/7' as const;
+ export type JoinedPortabilityVersion =
+   | typeof PORTABILITY_INVENTORY_VERSION
+   | typeof FEDERATION_PORTABILITY_VERSION
+   | typeof SKILL_METADATA_PORTABILITY_VERSION
+-  | typeof MARKETPLACE_PUBLISHER_PORTABILITY_VERSION;
++  | typeof MARKETPLACE_PUBLISHER_PORTABILITY_VERSION
++  | typeof MEETING_CONFIGURATION_PORTABILITY_VERSION;
+ export function isJoinedPortabilityVersion(profile: unknown): profile is JoinedPortabilityVersion {
+   return (
+     profile === PORTABILITY_INVENTORY_VERSION ||
+     profile === FEDERATION_PORTABILITY_VERSION ||
+     profile === SKILL_METADATA_PORTABILITY_VERSION ||
+-    profile === MARKETPLACE_PUBLISHER_PORTABILITY_VERSION
++    profile === MARKETPLACE_PUBLISHER_PORTABILITY_VERSION ||
++    profile === MEETING_CONFIGURATION_PORTABILITY_VERSION
+   );
+ }
+ export const PORTABLE_SOURCE_SECTIONS = [
+@@ -393,6 +396,12 @@ export const MARKETPLACE_PUBLISHER_PORTABILITY_INVENTORY = [
+   inventory('marketplace.publishers', 'skills', 'quarantined'),
+ ] as const;
+ 
++export const MEETING_CONFIGURATION_PORTABILITY_INVENTORY = [
++  ...MARKETPLACE_PUBLISHER_PORTABILITY_INVENTORY,
++  inventory('meetings.settings', 'policy', 'quarantined'),
++  inventory('meetings.provider_approvals', 'policy', 'quarantined'),
++] as const;
++
+ export const PORTABILITY_INVENTORY_PROFILES = {
+   [LEGACY_PORTABILITY_INVENTORY_VERSION]: PORTABILITY_INVENTORY_V1,
+   [PORTABILITY_INVENTORY_V2_VERSION]: PORTABILITY_INVENTORY_V2,
+@@ -400,6 +409,7 @@ export const PORTABILITY_INVENTORY_PROFILES = {
+   [FEDERATION_PORTABILITY_VERSION]: FEDERATION_PORTABILITY_INVENTORY,
+   [SKILL_METADATA_PORTABILITY_VERSION]: SKILL_METADATA_PORTABILITY_INVENTORY,
+   [MARKETPLACE_PUBLISHER_PORTABILITY_VERSION]: MARKETPLACE_PUBLISHER_PORTABILITY_INVENTORY,
++  [MEETING_CONFIGURATION_PORTABILITY_VERSION]: MEETING_CONFIGURATION_PORTABILITY_INVENTORY,
+ } as const;
+ 
+ export function matchesPortabilityInventory(

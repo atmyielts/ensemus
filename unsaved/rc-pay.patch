@@ -1,0 +1,1496 @@
+diff --git a/apps/web/src/server/api.ts b/apps/web/src/server/api.ts
+index 652d942e..8652b94f 100644
+--- a/apps/web/src/server/api.ts
++++ b/apps/web/src/server/api.ts
+@@ -54,6 +54,7 @@ import {
+   EMAIL_SEND_VERSION,
+ } from '@ensemus/domain/external-action';
+ import { can } from '@ensemus/domain/policy';
++import { SIGNATURE_SCHEMES } from '@ensemus/domain/webhook';
+ import { storeSecret } from '@ensemus/secrets/seal';
+ import { createLogger, errorCode } from '@ensemus/telemetry';
+ import { z } from 'zod';
+@@ -496,7 +497,10 @@ export async function addWebhookEndpoint(
+   assertConnectorsEnabled();
+   const connection = await getConnection(database, context, connectionId);
+   if (connection.state !== 'active') throw new AppError('CONNECTION_NOT_ACTIVE');
+-  const scheme = manifestOf(connection.connectorType)?.capabilities.webhooks?.scheme;
++  const declared = manifestOf(connection.connectorType)?.capabilities.webhooks?.scheme;
++  // A tenant's endpoint uses the tenant scheme only. Checkout schemes belong to the deployment's own
++  // billing addresses, which an operator command creates (ADR-032 D4a).
++  const scheme = SIGNATURE_SCHEMES.find((value) => value === declared);
+   if (!scheme) throw new AppError('INVALID_INPUT');
+   const signingSecret = randomBytes(32).toString('base64url');
+   const { secretRef } = await storeSecret(database, context, {
+diff --git a/docs/00-foundation/adr/ADR-032-saas-operations-and-billing.md b/docs/00-foundation/adr/ADR-032-saas-operations-and-billing.md
+index 3a046c1e..bc822b64 100644
+--- a/docs/00-foundation/adr/ADR-032-saas-operations-and-billing.md
++++ b/docs/00-foundation/adr/ADR-032-saas-operations-and-billing.md
+@@ -132,6 +132,28 @@ A refund or a dispute is recorded and flagged for a person. It takes no credits
+ 
+ **What this does not cover.** A database restore to before a charge loses the attempt row, the same gap as ADR-027 D2, and the same runbook rule applies: keep the connector worker stopped until unsettled payments are reviewed. A processor that loses a charge after answering is outside what any of this can see.
+ 
++### D4a. Hosted checkout: Paddle, Payme and Click (addendum, 2026-11-11)
++
++**The owner chose the processors.** Payme and Click for customers paying in so'm, and Paddle, as merchant of record, for Visa and Mastercard abroad: Paddle sells to the customer, works out and remits the tax, and pays out to us. All three are customer-initiated. The customer pays on the provider's own page, and Ensemus never holds a card and never starts a charge. That does not fit D4's charge contract, which is a merchant-initiated charge on a stored payment method, so this is added beside it rather than bent into it.
++
++**Each is still a `PaymentProcessor`.** `createPaddleProcessor`, `createPaymeProcessor` and `createClickProcessor` in `@ensemus/connectors/checkout` declare their manifests, and the connector worker's registry now answers them when the server names them (`ENSEMUS_CHECKOUT_PROVIDERS`), and null otherwise. Each answers `charge` with `not_sent`, `NO_PAYMENT_METHOD`, on purpose and without contact, so the D4 charge path can never reach a checkout provider. The connector conformance suite runs against each adapter and each checkout address, with local stand-ins of the three providers built from their published wire formats.
++
++**A checkout is a row with its own state.** `billing.checkout_sessions`, one per payment, in the paying tenant: `opening` (Paddle only, while its transaction is made), `open`, `reserved` (the provider started one payment, and nobody else may), `paid`, `cancelled`, `refunded`. Its ID is the order reference the provider sends back. The payment is committed as `sending` with the checkout in one transaction, so D4's one-live-payment index stops a second payment while the first could still take money. `billing.check_payment_change` (replaced in 0580, otherwise unchanged) takes a `paid` checkout as evidence of success, and refuses to end a payment while its checkout could still be paid.
++
++**Every money move needs the provider's verified word, checked twice.** Calls come down M3's path unchanged: stored by the web tier, verified in the connector worker against the endpoint's signing secret, which is the provider's key. Paddle signs with `Paddle-Signature`, HMAC-SHA-256 over `ts:body`. Payme sends Basic auth, which the web tier keeps only as a SHA-256 of the whole header, never the key. Click signs each call with an MD5 `sign_string` that includes the key. After the signature, the worker asks the secrets role for a 60-second, single-use attestation of that exact call (0512's envelope check, reused), and the delivery's transaction spends it in `billing.apply_checkout_change`, which allows only the moves the provider's protocol allows and checks amount, currency, order and transaction again. The web tier and the worker share `ensemus_app`, so without the attestation a compromised web tier could mark a checkout paid; with it, it cannot.
++
++**Payme and Click wait on the line.** Their routes, `/api/payments/payme/{token}` and `/api/payments/click/{token}`, store the bytes, then read back the answer the worker stored for that delivery, within `ENSEMUS_CHECKOUT_REPLY_WAIT_MS`. Every answer the web tier gives by itself reveals no order: a refused or unknown caller hears "not authorized", anything unfinished hears the provider's "try again". The answer and the move commit together, so a lost reply is answered the same way when the provider asks again. Payme repeats calls, and every method is idempotent by its transaction id. `GetStatement` is answered across tenants by a fixed function that needs an attested `GetStatement` call and returns protocol columns only.
++
++**The tenant comes from our row.** As in D4, by hash: the worker binds only the digest of the order or the provider's transaction (`withCheckoutRoute`), which reveals that one row, and binds its tenant from it inside the delivery's own transaction.
++
++**Reconciliation.** Paddle's `GET /transactions/{id}` is the transaction itself, so it is authoritative: a workflow looks it up on a widening schedule when a notification never comes, and the lookup is attested by the secrets role the same way. Payme has no API for us to ask: Payme reconciles against our rows through `CheckTransaction` and `GetStatement`. Click's Merchant API status lookup is built and tested (`readClickPaymentStatus`) but not wired to settle anything, because Click does not document every `payment_status` value.
++
++**Tax.** Paddle as merchant of record: `createPaddleTaxPort` gives an invoice whose place is `provider_computed` Paddle's own figures, from a transaction preview at the customer's billing address, and only for Paddle's currencies. The checkout then charges that same total, and a Paddle total that differs is not settled and goes to a person. Payme and Click invoices keep the treatment the operator approved for their place, and the Paddle port refuses them, so no rate is invented anywhere.
++
++**What needs outside review.** Migration 0580, flagged; the three signature checks; the Basic-auth digest; the cross-tenant `GetStatement` function; the reply bridge's wait.
++
++**Owed.** A reviewed operator path that creates the three `payment_checkout_*` connections and endpoints in the deployment's own organization (the existing services need an interactive, privileged person and a shipped connector type). Integration tests for 0580 are written and have not been run here. A replay history for `checkoutWorkflow`. Click's status lookup wiring, once Click confirms its status values. Fiscal receipts (`SetFiscalData`), which are an owner decision.
++
+ ### D5. Standing, suspension and downgrade
+ 
+ `org.organizations.lifecycle` is what standing is, and it now has five values:
+@@ -245,6 +267,7 @@ The final merge has to do these, and none is optional. The first fails to compil
+ 
+ - D3: the three roles and every grant in migration 0501.
+ - D4: `withPaymentCustomerTx` and its policy, and the payment triggers. Any processor adapter, before it holds a credential.
++- D4a: migration 0580, the three provider signature checks, the Payme credential digest, `checkout_payme_statement`, and the reply bridge.
+ - D5: `SET TRANSACTION READ ONLY` as the enforcement, the `withAccountTx` exemption, the refusal-audit exemption in `auditRefusal`, and the standing check in `acceptInvitation`, which has no tenant context to make it read-only.
+ - D7: `app.reject_change`, the eraser's reach, and `lifecycle.retained_table`.
+ - D8: the design, before any read path is proposed.
+@@ -255,7 +278,7 @@ The safest reversible default holds until each is made, and none blocks the code
+ 
+ | Decision | Default until then | Needs |
+ |---|---|---|
+-| Payment processor | None registered, so every charge refuses | Outside security review of the adapter |
++| Payment processor | Decided 2026-11-11: Payme and Click for so'm, Paddle for cards abroad (D4a). None is offered until the server names it, and the charge path refuses all three | Outside security review of the adapters and 0580; merchant accounts and keys |
+ | Tax provider, jurisdictions and treatment | None, so no invoice issues anywhere | Tax adviser (`BILL-03`) |
+ | Prices, credits, plans, payment terms, top-up offers | Empty tables, so nothing bills | Finance adviser |
+ | Rounding rule | Half away from zero on the total, on its own line | Finance adviser |
+diff --git a/docs/05-operations/05-container-deployment-runbook.md b/docs/05-operations/05-container-deployment-runbook.md
+index 2cb6c342..b208ff2b 100644
+--- a/docs/05-operations/05-container-deployment-runbook.md
++++ b/docs/05-operations/05-container-deployment-runbook.md
+@@ -120,6 +120,54 @@ An admin connects these by consent, from the connections page ([ADR-038](../00-f
+ 
+ Turn on `ENSEMUS_CONNECTORS_ENABLED` as for any connector. Microsoft issues a new refresh token on every refresh; the worker reseals it in place under the connection's existing secret, and a refresh that loses a race to another one is refused rather than written.
+ 
++### Hosted checkout: Paddle, Payme and Click
++
++The owner chose these on 2026-11-11 ([ADR-032 D4a](../00-foundation/adr/ADR-032-saas-operations-and-billing.md#d4a-hosted-checkout-paddle-payme-and-click-addendum-2026-11-11)): Payme and Click for invoices in so'm, and Paddle, as merchant of record, for card payments in USD or EUR. The customer pays on the provider's own page; Ensemus never holds a card number and never starts a charge. **Migration `0580` and the three adapters need an outside security review before any real merchant account, key or customer is used.** Until then, use each provider's sandbox with generated test values only.
++
++Nothing is offered unless you name it. Everything below is off by default, and a Sovereign install refuses all of it.
++
++| Setting | Read by | What it does |
++|---|---|---|
++| `ENSEMUS_BILLING_ENABLED=true` | `web`, `worker`, `connector-worker` | Required for any checkout. Naming a provider with billing off stops the process at start |
++| `ENSEMUS_BILLING_ORGANIZATION_ID` | `web`, `connector-worker` | The deployment's own organization, which holds the three checkout addresses. Set with an overlay; an empty value is refused |
++| `ENSEMUS_CHECKOUT_PROVIDERS` | `web`, `connector-worker` | Comma list of `paddle`, `payme`, `click`. Empty offers none. Both services must agree |
++| `ENSEMUS_PAYME_ENVIRONMENT`, `ENSEMUS_PAYME_MERCHANT_ID` | `web`, `connector-worker` | `sandbox` or `live`, and the merchant ID from the Payme Business cabinet. The checkout link goes to `test.paycom.uz` or `checkout.paycom.uz` |
++| `ENSEMUS_CLICK_ENVIRONMENT`, `ENSEMUS_CLICK_SERVICE_ID`, `ENSEMUS_CLICK_MERCHANT_ID` | `web`, `connector-worker` | The service and merchant IDs from Click's merchant cabinet. Every Click call must name this service ID, or it is refused |
++| `ENSEMUS_PADDLE_ENVIRONMENT`, `ENSEMUS_PADDLE_TAX_CATEGORY` | `web`, `connector-worker` | `sandbox` or `live`, and Paddle's tax category for what Ensemus sells. The category is a tax decision for the owner and adviser; there is no default |
++| `ENSEMUS_PADDLE_API_KEY_FILE` | `connector-worker` only | A mounted file holding a Paddle API key. A `pdl_live_apikey_` key is refused in sandbox and the other way round. Never put it in the environment and never give it to `web` |
++| `ENSEMUS_EGRESS_PADDLE_TARGET` | `egress-paddle` | `api.paddle.com:443` for live or `sandbox-api.paddle.com:443` for sandbox, or a site relay to it. The TLS name is fixed in code by the environment. Empty means the gateway does not start, and opening a Paddle checkout fails closed |
++| `ENSEMUS_CHECKOUT_REPLY_WAIT_MS` | `web` | How long the checkout door waits for the connector worker's answer to Payme or Click, 1000 to 25000, 8000 by default. A technical bound, not a commitment: neither provider publishes its own limit. Past it, Payme hears `-32400` and Click `-7`, and both try again |
++
++Payme and Click need no egress route: they call us, and we never call them. Paddle needs `connectors` profile running, because the connector worker makes each Paddle transaction.
++
++**The three addresses.** Each provider gets one address in the deployment's own organization: a connection of type `payment_checkout_paddle`, `payment_checkout_payme` or `payment_checkout_click` with one webhook endpoint whose signing secret is the provider's key (Paddle's notification secret, the Payme merchant key, the Click secret key) and whose scheme is `paddle_signature_v1`, `payme_basic_v1` or `click_md5_v1`. The click connection's settings are `{"serviceId": "<ENSEMUS_CLICK_SERVICE_ID>"}`. **This release has no command that creates them**: the existing connection and endpoint services require an interactive, privileged person and a shipped connector type, and adding a reviewed path is listed as owed in ADR-032 D4a. Register the URLs with each provider once they exist:
++
++- Paddle: `ENSEMUS_PUBLIC_URL/api/webhooks/<token>` as a notification destination, with at least `transaction.completed`, `transaction.paid`, `transaction.canceled`, `adjustment.created` and `adjustment.updated`. Set a default payment link in Paddle, since the checkout link Paddle returns is built on it.
++- Payme: `ENSEMUS_PUBLIC_URL/api/payments/payme/<token>` as the Merchant API endpoint, with one account field named `order_id`.
++- Click: `ENSEMUS_PUBLIC_URL/api/payments/click/<token>` as both the Prepare and the Complete URL.
++
++**Keys.** Rotating the Payme key means changing it in the Payme cabinet and the endpoint's signing secret together. Ensemus answers Payme's `ChangePassword` with "method not found", so the cabinet cannot change it for us. Payme's `SetFiscalData` gets the same answer: fiscal receipts are an owner decision this release does not make.
++
++**What the customer sees.** On an open invoice, `Pay this invoice` offers only the providers this server names that take the invoice's currency. The customer is sent to the provider's page and comes back to a status page that says waiting, processing, paid, not paid or refunded, and shows paid only once the provider's word has been verified. A payment under way blocks a second one for the same invoice.
++
++**What can need a person.** Each of these is audited as `payment.flagged` in the tenant, the tenant's owners are notified, and the connector worker logs `checkout.needs_person` with a reason code and no reference:
++
++| Reason | What it means | What to do |
++|---|---|---|
++| `CHECKOUT_MISMATCH_REPORTED` | Paddle reported an amount, currency or order that is not this checkout's, usually because the customer changed their address and Paddle's tax with it | Nothing was settled. Compare in Paddle's dashboard; refund there if the customer paid, and let them pay again |
++| `CHECKOUT_PAID_AFTER_CLOSE` | Paddle took money for a checkout we had already closed | Refund it in Paddle |
++| `CHECKOUT_PAID_INVOICE_CLOSED` | The money arrived after the invoice was voided | Decide with the customer: refund at the provider, or apply it by hand |
++| `PROCESSOR_REFUND_REPORTED`, `PROCESSOR_DISPUTE_REPORTED` | A refund or a chargeback at the provider | Recorded only. Nothing is taken away automatically (ADR-032 D4) |
++
++A Paddle checkout whose notification never comes is looked up against Paddle's own transaction 15 minutes, 1 hour, 6 hours, 1 day and 3 days after it opens. A Payme transaction Payme created but never performed is cancelled by Payme itself after 12 hours, which is Payme's protocol, not our setting.
++
++```sh
++compose exec postgres psql -U postgres -d ensemus -c \
++  "select processor, state, count(*), min(updated_at) from billing.checkout_sessions group by 1, 2"
++```
++
++A row in `opening` for more than a few minutes means the connector worker or the Paddle route is down. A row in `reserved` means Payme or Click started a payment and has not finished it; never close it by hand.
++
+ ### The `unknown` queue, and who watches it
+ 
+ `unknown` means an attempt could have gone through and the provider cannot say. For email that is every timeout after the end of a message. Ensemus never retries one and never guesses. A person has to look.
+diff --git a/docs/05-operations/08-runbooks.md b/docs/05-operations/08-runbooks.md
+index 786bc9be..d8800ccc 100644
+--- a/docs/05-operations/08-runbooks.md
++++ b/docs/05-operations/08-runbooks.md
+@@ -124,6 +124,18 @@ For reachability, `curl --fail --silent --show-error "$BASE_URL/api/health/live"
+ 
+ **Postcheck:** Deliver the event twice in the test fixture and verify one application, exact amount/currency match and no cross-tenant visibility.
+ 
++## Checkout needs a person
++
++**Diagnosis:** The connector worker logged `checkout.needs_person` with a reason code, and the tenant has a `payment.flagged` audit row. The reasons and what each means are in the [deployment runbook](05-container-deployment-runbook.md#hosted-checkout-paddle-payme-and-click).
++
++**Reversible mitigation:** Compare the checkout with the provider's own dashboard by its transaction reference, reached through authorized billing access. Refunds are made at the provider.
++
++**Safe fallback:** Leave the checkout and the invoice as they are. Never move a checkout row by hand: only a verified provider call or Paddle's own transaction can, and the database refuses anything else.
++
++**Communication:** Tell the customer whether their money was taken, from the provider's record, and how it will be returned or applied.
++
++**Postcheck:** One verified provider fact per transaction, the payment and invoice agree with it, and no second payment was started while one could still go through.
++
+ ## Suspended tenant return
+ 
+ **Diagnosis:** Determine the recorded standing reason, outstanding invoices and the pinned collection policy. Operator, offboarding, quota and provider halts are separate ownership boundaries.
+diff --git a/docs/specifications/implementation-backlog.csv b/docs/specifications/implementation-backlog.csv
+index 42bcae81..ba26a723 100644
+--- a/docs/specifications/implementation-backlog.csv
++++ b/docs/specifications/implementation-backlog.csv
+@@ -111,7 +111,7 @@ UX-24,UX,Usability studies with real participants,frontend,"UX-12,AGENT-08",all,
+ CONNECT-07,CONNECT,Connect Google Workspace and Microsoft 365 by consent,integrations,"CONNECT-04,CONNECT-05",all,M7,"An admin connects on the provider's own page with PKCE through the operator's app or their own; state is single use, bound to the tenant and the admin who started it, and expires in ten minutes; the worker exchanges the code once and records only granted scopes that were asked for; no code, verifier, token or secret reaches a log, an error, an event or Temporal",not_started,
+ CONNECT-08,CONNECT,Directory groups as sync-only teams,integrations,CONNECT-07,all,M7,"Each provider group is a team only its directory sync can change; nested groups flatten at most five deep with cycles cut; a group grant resolves to its team; leaving a group at the provider ends access at the next pass; revoking the connection removes its teams",not_started,
+ CONNECT-09,CONNECT,Suite tools for agents,integrations,"CONNECT-07,CONNECT-06,AGENT-03",all,M7,"Every suite read runs as the initiator within source permissions, and every change is an ADR-027 external action with its payload bound by approval and a receipt; each tool is denied for a missing scope, another member's connection, a restricted class and a payload changed after approval",not_started,
+-COMM-01,COMM,Cloud subscription entitlement enforcement,platform/commercial,"MODEL-04,FOUND-06",all,M8,"Included model capacity checked, top-ups explicit",not_started,
++COMM-01,COMM,Cloud subscription entitlement enforcement,platform/commercial,"MODEL-04,FOUND-06",all,M8,"Included model capacity checked, top-ups explicit",partial,
+ OPS-01,OPS,Performance and queue load harness,sre/qa,"WORK-01,MODEL-04,PLAT-17",all,M8,"Document p95 latency and tenant fairness; separate web and agent p95, event-loop delay, backlog and cost per outcome recorded",not_started,OPS-12
+ OPS-04,OPS,Observability dashboards and SLO alerting,sre/qa,"FOUND-04,AGENT-02",all,M8,Health/cost/trace correlation and sanitized logs,not_started,
+ OPS-06,OPS,Secure deployment operations runbooks,sre/qa,"OPS-02,OPS-03",all,M8,SRE can execute documented incident drill,not_started,
+@@ -119,11 +119,11 @@ PLAT-17,PLATFORM,Web and worker independent autoscaling,platform,PLAT-12,all,M8,
+ LIFE-02,LIFECYCLE,Retention configuration,platform/commercial,LIFE-01,all,M8,"Retention applies per data class; numeric defaults come from legal sign-off, not code",not_started,
+ LIFE-03,LIFECYCLE,Legal hold,platform/commercial,LIFE-01,all,M8,"Held records survive deletion requests, and the hold is audited",not_started,
+ LIFE-04,LIFECYCLE,Tenant offboarding,platform/commercial,"LIFE-01,COMM-05",all,M8,"Export offered, connections revoked, scheduled work ended, deletion verified and reported",not_started,
+-BILL-01,BILLING,Payment processor integration,platform/commercial,COMM-01,cloud;byom,M8,"Subscriptions charge correctly, and failed payments follow published rules without data loss",not_started,
+-BILL-02,BILLING,Invoicing,platform/commercial,BILL-01,cloud;byom,M8,Invoices match the usage ledger and subscription terms,not_started,
+-BILL-03,BILLING,Sales tax handling,platform/commercial,BILL-01,cloud;byom,M8,Tax treatment follows adviser guidance for the chosen jurisdictions,not_started,
+-BILL-04,BILLING,Versioned rate cards and AI credits,platform/commercial,MODEL-04,cloud,M8,"Prices live in versioned tables, and usage reconciles to provider bills",not_started,
+-BILL-05,BILLING,Credit top-ups and exhaustion handling,platform/commercial,"BILL-01,BILL-04",cloud,M8,"Runs pause or request a top-up at the limit, with no surprise charges",not_started,
++BILL-01,BILLING,Payment processor integration,platform/commercial,COMM-01,cloud;byom,M8,"Subscriptions charge correctly, and failed payments follow published rules without data loss",awaiting_outside_review,
++BILL-02,BILLING,Invoicing,platform/commercial,BILL-01,cloud;byom,M8,Invoices match the usage ledger and subscription terms,partial,
++BILL-03,BILLING,Sales tax handling,platform/commercial,BILL-01,cloud;byom,M8,Tax treatment follows adviser guidance for the chosen jurisdictions,partial,
++BILL-04,BILLING,Versioned rate cards and AI credits,platform/commercial,MODEL-04,cloud,M8,"Prices live in versioned tables, and usage reconciles to provider bills",partial,
++BILL-05,BILLING,Credit top-ups and exhaustion handling,platform/commercial,"BILL-01,BILL-04",cloud,M8,"Runs pause or request a top-up at the limit, with no surprise charges",partial,
+ OPS-21,OPS,"Tenant provisioning, plan changes and suspension",sre/qa,"OPS-20,BILL-01",cloud;byom,M8,"Downgrades never destroy data, and suspension follows published terms",not_started,
+ OPS-22,OPS,Support desk and coverage hours,sre/qa,OPS-20,all,M8,"Published hours match real staffing, and support has no default access to content",not_started,
+ OPS-23,OPS,Incident process and status communication,sre/qa,OPS-04,cloud;byom,M8,Drill completed with named roles; provider outages are distinguished from Ensemus outages,not_started,
+diff --git a/docs/specifications/openapi.yaml b/docs/specifications/openapi.yaml
+index d45aee0f..70ca984d 100644
+--- a/docs/specifications/openapi.yaml
++++ b/docs/specifications/openapi.yaml
+@@ -10,7 +10,11 @@ info:
+     other operation are validated against this file by tests/stack/api.test.ts, and
+     tests/unit/openapi-contract.test.ts keeps the two lists honest. The public webhook address, POST
+     /api/webhooks/{token}, is not here: it takes no session, it is not a client API, and it answers
+-    only 202, 404, 413 and 429 with no body, so a stranger learns nothing (ADR-027 D4)."
++    only 202, 404, 413 and 429 with no body, so a stranger learns nothing (ADR-027 D4). For the same
++    reasons the hosted checkout callbacks, POST /api/payments/payme/{token} and POST
++    /api/payments/click/{token}, are not here either: they take no session, and they speak Payme's
++    Merchant API and Click's SHOP API wire formats, answering only with those providers' own protocol
++    codes (ADR-032 D4a)."
+ servers:
+   - url: https://ensemus.example.invalid/api/v1
+     description: Illustrative placeholder; not a live endpoint.
+diff --git a/infrastructure/compose/compose.yaml b/infrastructure/compose/compose.yaml
+index b8e78bf7..9d3a345b 100644
+--- a/infrastructure/compose/compose.yaml
++++ b/infrastructure/compose/compose.yaml
+@@ -71,6 +71,18 @@ services:
+       # Billing is for a hosted mode that names it on, and a Sovereign deployment refuses to start with it
+       # (ADR-032 D1). Off unless set, here and in the worker, which must agree.
+       ENSEMUS_BILLING_ENABLED: ${ENSEMUS_BILLING_ENABLED:-false}
++      # Hosted checkout (ADR-032 D4a): public identifiers only, and none unless named. Keys are mounted files
++      # the connector worker alone reads. The web tier and the connector worker must agree.
++      ENSEMUS_CHECKOUT_PROVIDERS: ${ENSEMUS_CHECKOUT_PROVIDERS:-}
++      ENSEMUS_PAYME_ENVIRONMENT: ${ENSEMUS_PAYME_ENVIRONMENT:-}
++      ENSEMUS_PAYME_MERCHANT_ID: ${ENSEMUS_PAYME_MERCHANT_ID:-}
++      ENSEMUS_CLICK_ENVIRONMENT: ${ENSEMUS_CLICK_ENVIRONMENT:-}
++      ENSEMUS_CLICK_SERVICE_ID: ${ENSEMUS_CLICK_SERVICE_ID:-}
++      ENSEMUS_CLICK_MERCHANT_ID: ${ENSEMUS_CLICK_MERCHANT_ID:-}
++      ENSEMUS_PADDLE_ENVIRONMENT: ${ENSEMUS_PADDLE_ENVIRONMENT:-}
++      ENSEMUS_PADDLE_TAX_CATEGORY: ${ENSEMUS_PADDLE_TAX_CATEGORY:-}
++      # How long the checkout door waits for the connector worker's answer to Payme or Click.
++      ENSEMUS_CHECKOUT_REPLY_WAIT_MS: ${ENSEMUS_CHECKOUT_REPLY_WAIT_MS:-8000}
+       DATABASE_URL_APP_FILE: /run/secrets/db_app_url
+       OBJECT_STORAGE_ENDPOINT: http://objects:8333
+       OBJECT_STORAGE_BUCKET: ensemus
+@@ -274,6 +286,7 @@ services:
+       - egress-google-gmail:${ENSEMUS_NETWORK_PREFIX:-172.30}.5.17
+       - egress-google-docs:${ENSEMUS_NETWORK_PREFIX:-172.30}.5.18
+       - egress-google-sheets:${ENSEMUS_NETWORK_PREFIX:-172.30}.5.19
++      - egress-paddle:${ENSEMUS_NETWORK_PREFIX:-172.30}.5.20
+     environment:
+       TEMPORAL_ADDRESS: temporal:7233
+       TEMPORAL_NAMESPACE: default
+@@ -309,6 +322,23 @@ services:
+       ENSEMUS_OAUTH_GOOGLE_CLIENT_SECRET_FILE: ${ENSEMUS_OAUTH_GOOGLE_CLIENT_SECRET_FILE:-}
+       ENSEMUS_OAUTH_MICROSOFT_CLIENT_ID: ${ENSEMUS_MICROSOFT_CLIENT_ID:-}
+       ENSEMUS_OAUTH_MICROSOFT_CLIENT_SECRET_FILE: ${ENSEMUS_OAUTH_MICROSOFT_CLIENT_SECRET_FILE:-}
++      ENSEMUS_BILLING_ENABLED: ${ENSEMUS_BILLING_ENABLED:-false}
++      # ENSEMUS_BILLING_ORGANIZATION_ID, the deployment's own organization that holds the checkout
++      # addresses, is set with an overlay: an empty value is refused, so it has no line here.
++      # Hosted checkout (ADR-032 D4a): public identifiers only, and none unless named. Keys are mounted files
++      # the connector worker alone reads. The web tier and the connector worker must agree.
++      ENSEMUS_CHECKOUT_PROVIDERS: ${ENSEMUS_CHECKOUT_PROVIDERS:-}
++      ENSEMUS_PAYME_ENVIRONMENT: ${ENSEMUS_PAYME_ENVIRONMENT:-}
++      ENSEMUS_PAYME_MERCHANT_ID: ${ENSEMUS_PAYME_MERCHANT_ID:-}
++      ENSEMUS_CLICK_ENVIRONMENT: ${ENSEMUS_CLICK_ENVIRONMENT:-}
++      ENSEMUS_CLICK_SERVICE_ID: ${ENSEMUS_CLICK_SERVICE_ID:-}
++      ENSEMUS_CLICK_MERCHANT_ID: ${ENSEMUS_CLICK_MERCHANT_ID:-}
++      ENSEMUS_PADDLE_ENVIRONMENT: ${ENSEMUS_PADDLE_ENVIRONMENT:-}
++      ENSEMUS_PADDLE_TAX_CATEGORY: ${ENSEMUS_PADDLE_TAX_CATEGORY:-}
++      # Paddle's API key: a file an operator mounts with an overlay, read by this service only. Naming
++      # Paddle without it stops this worker at start. Its one way out is the egress-paddle route.
++      ENSEMUS_PADDLE_API_KEY_FILE: ${ENSEMUS_PADDLE_API_KEY_FILE:-}
++      ENSEMUS_EGRESS_PADDLE: egress-paddle:2525
+     secrets:
+       - db_app_url
+       - db_secrets_url
+@@ -484,6 +514,28 @@ services:
+     deploy:
+       resources: { limits: { memory: 128M } }
+ 
++  # Paddle's API (ADR-032 D4a). Same image, same rules: no secret, no database, one target, ciphertext only.
++  # The TLS name is fixed in code by the Paddle environment: api.paddle.com, or sandbox-api.paddle.com.
++  # Payme and Click need no route: they call us, and we never call them.
++  egress-paddle:
++    <<: *restart
++    profiles: ['connectors']
++    build:
++      context: ../..
++      dockerfile: infrastructure/containers/Dockerfile.worker
++    image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
++    command: ['node', 'dist/egress-gateway.js']
++    read_only: true
++    tmpfs: ['/tmp']
++    networks:
++      connectors: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.5.20' }
++      outbound: {}
++    environment:
++      # Empty refuses to start. api.paddle.com:443 or sandbox-api.paddle.com:443, or a site's relay to it.
++      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_PADDLE_TARGET:-}
++    deploy:
++      resources: { limits: { memory: 128M } }
++
+   provision-roles:
+     image: pgvector/pgvector:pg17@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8
+     user: postgres
+diff --git a/packages/application/src/integration-ports.ts b/packages/application/src/integration-ports.ts
+index 5c096f7a..ed92adda 100644
+--- a/packages/application/src/integration-ports.ts
++++ b/packages/application/src/integration-ports.ts
+@@ -3,7 +3,11 @@
+ import type { TenantContext, Tx } from '@ensemus/database';
+ import type { SyncPage } from '@ensemus/domain/connector';
+ import type { AttemptResult, ReconcileResult } from '@ensemus/domain/external-action';
+-import type { SignatureScheme, WebhookEffect, WebhookRejectCode } from '@ensemus/domain/webhook';
++import type {
++  StoredSignatureScheme,
++  WebhookEffect,
++  WebhookRejectCode,
++} from '@ensemus/domain/webhook';
+ 
+ /** Lends a secret for one call. SecretBroker implements this. There is no way to keep what it lends. */
+ export interface SecretLease {
+@@ -54,7 +58,7 @@ export type StoredDelivery = {
+   endpointId: string;
+   connectionId: string;
+   connectorType: string;
+-  scheme: SignatureScheme;
++  scheme: StoredSignatureScheme;
+   body: Buffer;
+   headers: Readonly<Record<string, string>>;
+   sizeBytes: number;
+@@ -75,6 +79,8 @@ export type DeliveryVerdict =
+       providerEventId: string;
+       effects: readonly WebhookEffect[];
+       paymentVerificationToken?: string;
++      /** ADR-032 D4a. The secrets-role attestation for a checkout call that can move money. */
++      checkoutVerificationToken?: string;
+     }
+   | { ok: false; code: WebhookRejectCode };
+ 
+@@ -112,6 +118,17 @@ export interface WebhookEffectHandlers {
+       paymentVerificationToken?: string;
+     }>,
+   ): Promise<void>;
++  /**
++   * ADR-032 D4a. A hosted checkout provider's verified call, applied to the one checkout row it names and
++   * answered in the same transaction. Optional so M3's own handlers need not know about checkout; a
++   * delivery with this effect and no handler is refused.
++   */
++  applyCheckoutCallback?(
++    tx: Tx,
++    context: TenantContext,
++    effect: Extract<WebhookEffect, { kind: 'checkout_callback' }>,
++    source: Readonly<{ deliveryId: string; checkoutVerificationToken: string | null }>,
++  ): Promise<void>;
+ }
+ 
+ /** The state of one stream, as a sync pass sees it. */
+diff --git a/packages/application/src/webhooks.ts b/packages/application/src/webhooks.ts
+index 82662815..342952a5 100644
+--- a/packages/application/src/webhooks.ts
++++ b/packages/application/src/webhooks.ts
+@@ -29,6 +29,7 @@ import {
+   webhookInboxEventId,
+   webhookRequestDigest,
+   type SignatureScheme,
++  type StoredSignatureScheme,
+   type WebhookDeliveryState,
+   type WebhookEffect,
+   type WebhookIngressOutcome,
+@@ -68,14 +69,34 @@ export async function ingestWebhookDelivery(
+     assertServing?: (context: TenantContext) => Promise<void>;
+   } = {},
+ ): Promise<WebhookIngressOutcome> {
+-  if (input.body.byteLength > WEBHOOK_MAX_BODY_BYTES) return 'too_large';
+-  if (!isWebhookTokenShape(input.token)) return 'not_found';
++  return (await ingestWebhookDeliveryWithId(database, input, options)).outcome;
++}
++
++/**
++ * The same door, also naming the stored delivery, new or an exact repeat. Hosted checkout providers that
++ * wait for an answer (ADR-032 D4a) need it to find the answer the worker writes for those bytes.
++ */
++export async function ingestWebhookDeliveryWithId(
++  database: AppDatabase,
++  input: IngestWebhookInput,
++  options: {
++    assertServing?: (context: TenantContext) => Promise<void>;
++    /** Only an endpoint with this scheme answers, so one provider's address cannot take another's calls. */
++    scheme?: string;
++  } = {},
++): Promise<{ outcome: WebhookIngressOutcome; deliveryId: string | null }> {
++  if (input.body.byteLength > WEBHOOK_MAX_BODY_BYTES)
++    return { outcome: 'too_large', deliveryId: null };
++  if (!isWebhookTokenShape(input.token)) return { outcome: 'not_found', deliveryId: null };
+   const size = input.body.byteLength;
+   try {
+     const outcome = await withWebhookEndpointTx(
+       database,
+       hashWebhookToken(input.token),
+-      async (tx, { endpoint, context }): Promise<WebhookIngressOutcome> => {
++      async (
++        tx,
++        { endpoint, context },
++      ): Promise<{ outcome: WebhookIngressOutcome; deliveryId: string | null }> => {
+         // A revoked connection's address answers as if it never existed, whatever its endpoint says.
+         const [connection] = await tx
+           .select({ state: connections.state })
+@@ -86,9 +107,13 @@ export async function ingestWebhookDelivery(
+               eq(connections.id, endpoint.connectionId),
+             ),
+           );
+-        if (connection?.state !== 'active') return 'not_found';
++        if (
++          connection?.state !== 'active' ||
++          (options.scheme !== undefined && endpoint.signatureScheme !== options.scheme)
++        )
++          return { outcome: 'not_found', deliveryId: null };
+         await options.assertServing?.(context);
+-        if (size > endpoint.maxBodyBytes) return 'too_large';
++        if (size > endpoint.maxBodyBytes) return { outcome: 'too_large', deliveryId: null };
+ 
+         const headers = storedWebhookHeaders(endpoint.signatureScheme, input.headers);
+         const deliveryId = randomUUID();
+@@ -107,7 +132,19 @@ export async function ingestWebhookDelivery(
+           .onConflictDoNothing()
+           .returning({ id: webhookDeliveries.id });
+         // The same bytes again: nothing new to do, and the sender hears what it heard the first time.
+-        if (inserted.length === 0) return 'accepted';
++        if (inserted.length === 0) {
++          const [existing] = await tx
++            .select({ id: webhookDeliveries.id })
++            .from(webhookDeliveries)
++            .where(
++              and(
++                eq(webhookDeliveries.organizationId, endpoint.organizationId),
++                eq(webhookDeliveries.endpointId, endpoint.id),
++                eq(webhookDeliveries.requestDigest, webhookRequestDigest(input.body, headers)),
++              ),
++            );
++          return { outcome: 'accepted', deliveryId: existing?.id ?? null };
++        }
+ 
+         const admission = await tx.execute(
+           sql`select integrations.admit_webhook_delivery(${endpoint.id}::uuid, ${size}::integer) as admitted`,
+@@ -122,12 +159,12 @@ export async function ingestWebhookDelivery(
+           classification: 'internal',
+           payload: { endpoint_id: endpoint.id, size_bytes: size },
+         });
+-        return 'accepted';
++        return { outcome: 'accepted', deliveryId };
+       },
+     );
+-    return outcome ?? 'not_found';
++    return outcome ?? { outcome: 'not_found', deliveryId: null };
+   } catch (error) {
+-    if (error instanceof NotAdmitted) return 'rate_limited';
++    if (error instanceof NotAdmitted) return { outcome: 'rate_limited', deliveryId: null };
+     throw error;
+   }
+ }
+@@ -405,7 +442,7 @@ export async function loadStoredDelivery(
+       endpointId: endpoint.id,
+       connectionId: endpoint.connectionId,
+       connectorType: row.connectorType,
+-      scheme: endpoint.signatureScheme as SignatureScheme,
++      scheme: endpoint.signatureScheme as StoredSignatureScheme,
+       body,
+       headers: (delivery.headers ?? {}) as Record<string, string>,
+       sizeBytes: delivery.sizeBytes,
+@@ -463,6 +500,7 @@ export async function applyVerifiedDelivery(
+     providerEventId: string;
+     effects: readonly WebhookEffect[];
+     paymentVerificationToken?: string;
++    checkoutVerificationToken?: string;
+   },
+   handlers: WebhookEffectHandlers,
+ ): Promise<DeliveryStep> {
+@@ -553,6 +591,24 @@ export async function applyVerifiedDelivery(
+                   : {}),
+               }),
+             );
++          } else if (effect.kind === 'checkout_callback') {
++            // ADR-032 D4a. One call per delivery, and only with a handler that knows checkout.
++            if (input.effects.length !== 1 || !handlers.applyCheckoutCallback)
++              throw new AppError('INVALID_INPUT');
++            if (
++              input.checkoutVerificationToken !== undefined &&
++              !/^[0-9a-f]{64}$/.test(input.checkoutVerificationToken)
++            )
++              throw new AppError('INVALID_INPUT');
++            await handlers.applyCheckoutCallback(
++              tx,
++              context,
++              effect,
++              Object.freeze({
++                deliveryId: delivery.id,
++                checkoutVerificationToken: input.checkoutVerificationToken ?? null,
++              }),
++            );
+           } else throw new AppError('INVALID_INPUT');
+         }
+       } catch (error) {
+diff --git a/packages/config/package.json b/packages/config/package.json
+index b4479bf4..78dcfec0 100644
+--- a/packages/config/package.json
++++ b/packages/config/package.json
+@@ -5,7 +5,8 @@
+   "type": "module",
+   "exports": {
+     ".": "./src/index.ts",
+-    "./sovereign": "./src/sovereign.ts"
++    "./sovereign": "./src/sovereign.ts",
++    "./checkout": "./src/checkout.ts"
+   },
+   "scripts": {
+     "typecheck": "tsc --noEmit"
+diff --git a/packages/connectors/src/payment/providers/click.ts b/packages/connectors/src/payment/providers/click.ts
+index 41ee2a59..f2a2f15f 100644
+--- a/packages/connectors/src/payment/providers/click.ts
++++ b/packages/connectors/src/payment/providers/click.ts
+@@ -4,12 +4,11 @@
+ // + sign_time), the prepare id only on Complete. Amounts are so'm with up to two decimals. We can ask Click
+ // about one payment through the Merchant API, with `Auth: merchant_user_id:sha1(timestamp + key):timestamp`.
+ import { createHash, timingSafeEqual } from 'node:crypto';
+-import { isOrderRef, type ClickCall } from '@ensemus/domain/checkout';
++import type { ClickCall } from '@ensemus/domain/checkout';
+ import type { PaymentProcessor } from '@ensemus/saas/payment';
+-import { tiyinToClickAmount } from '@ensemus/saas/checkout';
++export { CLICK_PAY_ORIGIN, clickCheckoutUrl } from '@ensemus/saas/checkout';
+ import { MalformedWebhook, type WebhookVerification } from '../../index';
+ 
+-export const CLICK_PAY_ORIGIN = 'https://my.click.uz';
+ /** The Merchant API's host, fixed in code as the TLS name its egress route may reach. */
+ export const CLICK_API_TLS_NAME = 'api.click.uz';
+ 
+@@ -117,31 +116,6 @@ export function parseClickCall(body: Uint8Array, expectedServiceId: string): Cli
+   };
+ }
+ 
+-/** The payment page link. `transaction_param` is our order reference, which Click sends back. */
+-export function clickCheckoutUrl(input: {
+-  serviceId: string;
+-  merchantId: string;
+-  orderRef: string;
+-  amountTiyin: bigint;
+-  returnUrl: string;
+-}): string {
+-  if (
+-    !DIGITS.test(input.serviceId) ||
+-    !DIGITS.test(input.merchantId) ||
+-    !isOrderRef(input.orderRef) ||
+-    input.amountTiyin <= 0n ||
+-    !/^https:\/\/\S{1,1024}$/.test(input.returnUrl)
+-  )
+-    throw new Error('CLICK_CHECKOUT_INVALID');
+-  const url = new URL('/services/pay', CLICK_PAY_ORIGIN);
+-  url.searchParams.set('service_id', input.serviceId);
+-  url.searchParams.set('merchant_id', input.merchantId);
+-  url.searchParams.set('amount', tiyinToClickAmount(input.amountTiyin));
+-  url.searchParams.set('transaction_param', input.orderRef);
+-  url.searchParams.set('return_url', input.returnUrl);
+-  return url.toString();
+-}
+-
+ /** The Merchant API's `Auth` header for one request. */
+ export function clickMerchantAuth(merchantUserId: string, secretKey: Buffer, nowSeconds: number) {
+   if (!DIGITS.test(merchantUserId) || !Number.isSafeInteger(nowSeconds) || nowSeconds < 1)
+diff --git a/packages/connectors/src/payment/providers/payme.ts b/packages/connectors/src/payment/providers/payme.ts
+index 7263cfae..fedc2230 100644
+--- a/packages/connectors/src/payment/providers/payme.ts
++++ b/packages/connectors/src/payment/providers/payme.ts
+@@ -7,14 +7,14 @@ import { isOrderRef, type JsonRpcId, type PaymeCall } from '@ensemus/domain/chec
+ import { PAYME_AUTHORIZATION_DIGEST_HEADER } from '@ensemus/domain/webhook';
+ import type { PaymentProcessor } from '@ensemus/saas/payment';
+ import { boundedRpcId, PAYME_ACCOUNT_FIELD } from '@ensemus/saas/checkout';
++export {
++  PAYME_CHECKOUT_ORIGINS,
++  paymeCheckoutUrl,
++  type CheckoutEnvironment,
++} from '@ensemus/saas/checkout';
+ import { MalformedWebhook, type WebhookVerification } from '../../index';
+ 
+ export const PAYME_LOGIN = 'Paycom';
+-export const PAYME_CHECKOUT_ORIGINS = {
+-  live: 'https://checkout.paycom.uz',
+-  sandbox: 'https://test.paycom.uz',
+-} as const;
+-export type CheckoutEnvironment = keyof typeof PAYME_CHECKOUT_ORIGINS;
+ 
+ const sha256 = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex');
+ 
+@@ -125,36 +125,6 @@ export function parsePaymeCall(body: Uint8Array): PaymeCall {
+   }
+ }
+ 
+-/**
+- * The checkout page link: base64 of `m=…;ac.order_id=…;a=…;c=…;l=…`, appended to the checkout origin.
+- * Every value is checked so none can add a parameter of its own.
+- */
+-export function paymeCheckoutUrl(input: {
+-  environment: CheckoutEnvironment;
+-  merchantId: string;
+-  orderRef: string;
+-  amountTiyin: bigint;
+-  returnUrl: string;
+-  language: 'ru' | 'uz' | 'en';
+-}): string {
+-  if (
+-    !/^[A-Za-z0-9]{1,64}$/.test(input.merchantId) ||
+-    !isOrderRef(input.orderRef) ||
+-    input.amountTiyin <= 0n ||
+-    !/^https:\/\/[^;\s]{1,1024}$/.test(input.returnUrl) ||
+-    !['ru', 'uz', 'en'].includes(input.language)
+-  )
+-    throw new Error('PAYME_CHECKOUT_INVALID');
+-  const params = [
+-    `m=${input.merchantId}`,
+-    `ac.${PAYME_ACCOUNT_FIELD}=${input.orderRef}`,
+-    `a=${input.amountTiyin}`,
+-    `c=${input.returnUrl}`,
+-    `l=${input.language}`,
+-  ].join(';');
+-  return `${PAYME_CHECKOUT_ORIGINS[input.environment]}/${Buffer.from(params).toString('base64')}`;
+-}
+-
+ /**
+  * The port's view of Payme. Payme takes no charge we start and has no customer to register: the customer
+  * pays on Payme's page and Payme calls us. So `charge` says, on purpose and without contact, that nothing
+diff --git a/packages/database/migrations/meta/_journal.json b/packages/database/migrations/meta/_journal.json
+index ff9e2f76..0af255d1 100644
+--- a/packages/database/migrations/meta/_journal.json
++++ b/packages/database/migrations/meta/_journal.json
+@@ -855,6 +855,13 @@
+       "when": 1794201807523,
+       "tag": "0565_suite_review_fixes",
+       "breakpoints": true
++    },
++    {
++      "idx": 122,
++      "version": "7",
++      "when": 1794201807524,
++      "tag": "0580_hosted_checkout",
++      "breakpoints": true
+     }
+   ]
+ }
+diff --git a/packages/database/src/payment-routing.ts b/packages/database/src/payment-routing.ts
+index 044053b8..00138c4d 100644
+--- a/packages/database/src/payment-routing.ts
++++ b/packages/database/src/payment-routing.ts
+@@ -2,6 +2,7 @@
+ // the only way a processor's event ever reaches a tenant (ADR-032 D4).
+ export { withPaymentCustomerTx } from './tenant';
+ 
++import { createHash } from 'node:crypto';
+ import { sql } from 'drizzle-orm';
+ import {
+   createServiceContext,
+@@ -116,3 +117,75 @@ export function withVerifiedPaymentEventTx<T>(
+     }
+   });
+ }
++
++/** The same digest as SQL's `billing.checkout_route`: an order reference, or one provider transaction. */
++export function checkoutRoute(kind: 'order' | 'txn', processor: string, ref: string): string {
++  return createHash('sha256')
++    .update(kind === 'order' ? `order:${ref}` : `txn:${processor}:${ref}`, 'utf8')
++    .digest('hex');
++}
++
++const CHECKOUT_GUCS = `set_config('app.user_id','',true),set_config('app.membership_id','',true),
++  set_config('app.actor_type','service',true),set_config('app.agent_run_id','',true),
++  set_config('app.interactive_session_id','',true)`;
++
++/**
++ * Inside a delivery's own transaction in the deployment's organization: binds only the hash of one order or
++ * provider transaction, which reveals that one checkout row, binds that row's tenant for `fn`, and binds
++ * the deployment's organization again before returning, so the reply and the delivery's own state commit
++ * with the change in one transaction. Nothing about the tenant comes from the provider. `fn` is not called
++ * when nothing matches. Worker-only (lint).
++ */
++export async function withCheckoutRoute<T>(
++  tx: Tx,
++  operator: TenantContext,
++  routeSha256: string,
++  fn: (
++    tx: Tx,
++    scope: { organizationId: string; sessionId: string; context: TenantContext },
++  ) => Promise<T>,
++): Promise<{ found: true; value: T } | { found: false }> {
++  if (operator.actorType !== 'service' || !/^[0-9a-f]{64}$/.test(routeSha256))
++    throw new TenantAccessDenied();
++  await tx.execute(sql`select set_config('app.checkout_route_sha256', ${routeSha256}, true)`);
++  let found: { organization_id: string; id: string }[];
++  try {
++    found = (
++      await tx.execute<{ organization_id: string; id: string }>(
++        sql`select organization_id, id from billing.checkout_sessions
++             where order_route_sha256 = ${routeSha256} or txn_route_sha256 = ${routeSha256}`,
++      )
++    ).rows;
++  } finally {
++    await restoreQuietly(tx, sql`select set_config('app.checkout_route_sha256', '', true)`);
++  }
++  if (found.length !== 1) return { found: false };
++  const [row] = found;
++  await tx.execute(
++    sql`select set_config('app.organization_id', ${row!.organization_id}, true), ${sql.raw(CHECKOUT_GUCS)}`,
++  );
++  try {
++    return {
++      found: true,
++      value: await fn(tx, {
++        organizationId: row!.organization_id,
++        sessionId: row!.id,
++        context: createServiceContext(row!.organization_id),
++      }),
++    };
++  } finally {
++    await restoreQuietly(
++      tx,
++      sql`select set_config('app.organization_id', ${operator.organizationId}, true), ${sql.raw(CHECKOUT_GUCS)}`,
++    );
++  }
++}
++
++/** After a failed statement the transaction only rolls back, so the original error is the one to keep. */
++async function restoreQuietly(tx: Tx, statement: ReturnType<typeof sql>) {
++  try {
++    await tx.execute(statement);
++  } catch {
++    // The transaction is already failing; it will roll back with every setting it made.
++  }
++}
+diff --git a/packages/database/src/schema-saas.ts b/packages/database/src/schema-saas.ts
+index d526af04..d9bd179f 100644
+--- a/packages/database/src/schema-saas.ts
++++ b/packages/database/src/schema-saas.ts
+@@ -1786,3 +1786,74 @@ export const objectRestoreDebts = lifecycleSchema.table(
+     check('object_restore_debts_kind_check', sql`${t.kind} in ('derived','archive')`),
+   ],
+ );
++
++// Hosted checkout (ADR-032 D4a). Guards, routing and the attestation table are in reviewed SQL, migration
++// 0580; the attestations are reached only through its fixed functions, so they have no table here.
++export const checkoutSessions = billingSchema.table(
++  'checkout_sessions',
++  {
++    organizationId: uuid().notNull(),
++    id: uuid().notNull().defaultRandom(),
++    paymentId: uuid().notNull(),
++    invoiceId: uuid().notNull(),
++    processor: text().notNull(),
++    environment: text().notNull(),
++    amountMicros: micros().notNull(),
++    currency: text().notNull(),
++    minorUnitExponent: integer().notNull(),
++    amountMinor: bigint({ mode: 'bigint' }).notNull(),
++    state: text().notNull(),
++    orderRouteSha256: text().notNull(),
++    txnRouteSha256: text(),
++    providerTxnRef: text(),
++    providerAuxRef: text(),
++    clickPrepareId: bigint({ mode: 'bigint' }),
++    checkoutUrl: text(),
++    providerTimeMs: bigint({ mode: 'bigint' }),
++    createdMs: bigint({ mode: 'bigint' }),
++    performedMs: bigint({ mode: 'bigint' }),
++    cancelledMs: bigint({ mode: 'bigint' }),
++    cancelReason: integer(),
++    taxMinor: bigint({ mode: 'bigint' }),
++    requestedByMembershipId: uuid().notNull(),
++    version: version(),
++    createdAt: createdAt(),
++    updatedAt: updatedAt(),
++  },
++  (t) => [
++    primaryKey({ name: 'checkout_sessions_pk', columns: [t.organizationId, t.id] }),
++    unique('checkout_sessions_one_per_payment').on(t.organizationId, t.paymentId),
++    unique('checkout_sessions_order_route').on(t.orderRouteSha256),
++    uniqueIndex('checkout_sessions_txn_route')
++      .on(t.txnRouteSha256)
++      .where(sql`${t.txnRouteSha256} IS NOT NULL`),
++    uniqueIndex('checkout_sessions_provider_ref')
++      .on(t.processor, t.providerTxnRef)
++      .where(sql`${t.providerTxnRef} IS NOT NULL`),
++    index('checkout_sessions_statement')
++      .on(t.processor, t.providerTimeMs)
++      .where(sql`${t.providerTimeMs} IS NOT NULL`),
++    foreignKey({
++      name: 'checkout_sessions_payment',
++      columns: [t.organizationId, t.paymentId],
++      foreignColumns: [payments.organizationId, payments.id],
++    }),
++    foreignKey({
++      name: 'checkout_sessions_invoice',
++      columns: [t.organizationId, t.invoiceId],
++      foreignColumns: [invoices.organizationId, invoices.id],
++    }),
++  ],
++);
++
++export const checkoutReplies = billingSchema.table(
++  'checkout_replies',
++  {
++    organizationId: uuid().notNull(),
++    deliveryId: uuid().notNull(),
++    processor: text().notNull(),
++    body: text().notNull(),
++    createdAt: createdAt(),
++  },
++  (t) => [primaryKey({ name: 'checkout_replies_pk', columns: [t.organizationId, t.deliveryId] })],
++);
+diff --git a/packages/database/src/secrets.ts b/packages/database/src/secrets.ts
+index 006808e2..7bbb4d9f 100644
+--- a/packages/database/src/secrets.ts
++++ b/packages/database/src/secrets.ts
+@@ -255,3 +255,60 @@ export function attestNativePaymentLookup(
+     return paymentAttestation(result.rows);
+   });
+ }
++
++/** ADR-032 D4a. A hosted checkout provider's call this worker verified, for one stored delivery. */
++export function attestCheckoutCallback(
++  db: EnsemusDrizzle,
++  input: {
++    organizationId: string;
++    deliveryId: string;
++    rowVersion: string;
++    restoreGeneration: string;
++    endpointId: string;
++    connectionId: string;
++    signingSecretId: string;
++    processor: string;
++    bodySha256: string;
++    requestDigest: string;
++    action: string;
++    routeSha256: string | null;
++    txnRef: string | null;
++    amountMinor: bigint | null;
++    currency: string | null;
++  },
++): Promise<PaymentAttestation> {
++  return db.transaction(async (tx) => {
++    await assertPaymentGeneration(tx, input.restoreGeneration);
++    await tx.execute(sql`select set_config('app.organization_id',${input.organizationId},true)`);
++    const result =
++      await tx.execute<PaymentAttestationRow>(sql`select * from billing.attest_checkout_callback(
++      ${input.deliveryId}::uuid,${input.rowVersion},${input.endpointId}::uuid,${input.connectionId}::uuid,${input.signingSecretId}::uuid,
++      ${input.processor},${input.bodySha256},${input.requestDigest},${input.action},${input.routeSha256},${input.txnRef},
++      ${input.amountMinor === null ? null : input.amountMinor.toString()}::bigint,${input.currency},${input.restoreGeneration}::uuid)`);
++    return paymentAttestation(result.rows);
++  });
++}
++
++/** ADR-032 D4a. What Paddle's own transaction said, read by this worker for one open checkout. */
++export function attestCheckoutLookup(
++  db: EnsemusDrizzle,
++  input: {
++    organizationId: string;
++    sessionId: string;
++    restoreGeneration: string;
++    action: 'paddle.lookup_paid' | 'paddle.lookup_cancelled';
++    txnRef: string;
++    amountMinor: bigint | null;
++    currency: string | null;
++  },
++): Promise<PaymentAttestation> {
++  return db.transaction(async (tx) => {
++    await assertPaymentGeneration(tx, input.restoreGeneration);
++    await tx.execute(sql`select set_config('app.organization_id',${input.organizationId},true)`);
++    const result =
++      await tx.execute<PaymentAttestationRow>(sql`select * from billing.attest_checkout_lookup(
++      ${input.sessionId}::uuid,${input.action},${input.txnRef},
++      ${input.amountMinor === null ? null : input.amountMinor.toString()}::bigint,${input.currency},${input.restoreGeneration}::uuid)`);
++    return paymentAttestation(result.rows);
++  });
++}
+diff --git a/packages/domain/src/checkout.ts b/packages/domain/src/checkout.ts
+index 5f806148..8b78b212 100644
+--- a/packages/domain/src/checkout.ts
++++ b/packages/domain/src/checkout.ts
+@@ -7,8 +7,12 @@ export type CheckoutProvider = (typeof CHECKOUT_PROVIDERS)[number];
+ export const isCheckoutProvider = (value: unknown): value is CheckoutProvider =>
+   typeof value === 'string' && (CHECKOUT_PROVIDERS as readonly string[]).includes(value);
+ 
+-/** A connection of this type, in the deployment's own organization, owns a provider's inbound address. */
+-export const CHECKOUT_CONNECTOR_PREFIX = 'checkout_';
++/**
++ * A connection of this type, in the deployment's own organization, owns a provider's inbound address. It
++ * starts with `payment_` so the reviewed payment webhook envelope check (0512) covers it unchanged, and the
++ * rest can never equal a charge processor's `payment_<processor>`.
++ */
++export const CHECKOUT_CONNECTOR_PREFIX = 'payment_checkout_';
+ 
+ /**
+  * `opening`: a Paddle transaction is being created. `open`: the customer can pay. `reserved`: the provider
+diff --git a/packages/domain/src/portability.ts b/packages/domain/src/portability.ts
+index 5c2426a6..31baee9e 100644
+--- a/packages/domain/src/portability.ts
++++ b/packages/domain/src/portability.ts
+@@ -261,6 +261,10 @@ export const PORTABILITY_INVENTORY = [
+   inventory('billing.payment_events', 'history', 'operational_excluded'),
+   inventory('billing.payment_webhook_events', 'history', 'operational_excluded'),
+   inventory('billing.collection_cases', 'history', 'operational_excluded'),
++  // Hosted checkout (ADR-032 D4a, 0580): payment records and provider witnesses, never a tenant's content.
++  inventory('billing.checkout_sessions', 'history', 'operational_excluded'),
++  inventory('billing.checkout_attestations', 'history', 'operational_excluded'),
++  inventory('billing.checkout_replies', 'history', 'operational_excluded'),
+   inventory('lifecycle.retention_rules', 'history', 'operational_excluded'),
+   inventory('lifecycle.retention_runs', 'history', 'operational_excluded'),
+   inventory('lifecycle.legal_holds', 'history', 'operational_excluded'),
+diff --git a/packages/saas/src/checkout.ts b/packages/saas/src/checkout.ts
+index 09c69945..aab9cea6 100644
+--- a/packages/saas/src/checkout.ts
++++ b/packages/saas/src/checkout.ts
+@@ -3,6 +3,7 @@
+ // checkout row, and the exact protocol answer. No price, fee, rate or time limit of ours is here. The only
+ // number below that is not a currency rule is Payme's own 12-hour transaction timeout, from its protocol.
+ import type {
++  CheckoutCallback,
+   CheckoutProvider,
+   CheckoutState,
+   ClickCall,
+@@ -10,6 +11,7 @@ import type {
+   PaddleFact,
+   PaymeCall,
+ } from '@ensemus/domain/checkout';
++import { isOrderRef } from '@ensemus/domain/checkout';
+ import type { Micros } from './money';
+ 
+ export type { CheckoutProvider, CheckoutState };
+@@ -651,20 +653,19 @@ export function decidePaddleLookup(
+ 
+ // --- What the web tier answers by itself, before or without the worker. None of these reveals a row.
+ 
+-/** Payme: not POST, not JSON, refused credentials, or no answer in time. */
++/** Payme: not POST, not JSON, not a JSON-RPC call, refused credentials, or no answer in time. */
+ export function paymeFallbackReply(
+-  kind: 'not_post' | 'parse' | 'unauthorized' | 'unavailable',
++  kind: 'not_post' | 'parse' | 'invalid_request' | 'unauthorized' | 'unavailable',
+   rpcId: JsonRpcId = null,
+ ): string {
+-  const code =
+-    kind === 'not_post'
+-      ? PAYME_ERRORS.notPost
+-      : kind === 'parse'
+-        ? PAYME_ERRORS.parse
+-        : kind === 'unauthorized'
+-          ? PAYME_ERRORS.insufficientPrivilege
+-          : PAYME_ERRORS.system;
+-  return paymeErrorReply(rpcId, code);
++  const codes = {
++    not_post: PAYME_ERRORS.notPost,
++    parse: PAYME_ERRORS.parse,
++    invalid_request: PAYME_ERRORS.invalidRequest,
++    unauthorized: PAYME_ERRORS.insufficientPrivilege,
++    unavailable: PAYME_ERRORS.system,
++  } as const;
++  return paymeErrorReply(rpcId, codes[kind]);
+ }
+ 
+ /** Click: a refused signature, a request that could not be read, or no answer in time. */
+@@ -700,3 +701,152 @@ export function checkoutDisplay(state: CheckoutState): CheckoutDisplay {
+       return 'refunded';
+   }
+ }
++
++// --- The links a customer is sent to. Built here, with no contact, from values checked so none can add a
++// parameter of its own.
++
++export const PAYME_CHECKOUT_ORIGINS = {
++  live: 'https://checkout.paycom.uz',
++  sandbox: 'https://test.paycom.uz',
++} as const;
++export type CheckoutEnvironment = keyof typeof PAYME_CHECKOUT_ORIGINS;
++
++/**
++ * The checkout page link: base64 of `m=…;ac.order_id=…;a=…;c=…;l=…`, appended to the checkout origin.
++ * Every value is checked so none can add a parameter of its own.
++ */
++export function paymeCheckoutUrl(input: {
++  environment: CheckoutEnvironment;
++  merchantId: string;
++  orderRef: string;
++  amountTiyin: bigint;
++  returnUrl: string;
++  language: 'ru' | 'uz' | 'en';
++}): string {
++  if (
++    !/^[A-Za-z0-9]{1,64}$/.test(input.merchantId) ||
++    !isOrderRef(input.orderRef) ||
++    input.amountTiyin <= 0n ||
++    !/^https:\/\/[^;\s]{1,1024}$/.test(input.returnUrl) ||
++    !['ru', 'uz', 'en'].includes(input.language)
++  )
++    throw new Error('PAYME_CHECKOUT_INVALID');
++  const params = [
++    `m=${input.merchantId}`,
++    `ac.${PAYME_ACCOUNT_FIELD}=${input.orderRef}`,
++    `a=${input.amountTiyin}`,
++    `c=${input.returnUrl}`,
++    `l=${input.language}`,
++  ].join(';');
++  return `${PAYME_CHECKOUT_ORIGINS[input.environment]}/${Buffer.from(params).toString('base64')}`;
++}
++
++export const CLICK_PAY_ORIGIN = 'https://my.click.uz';
++const CLICK_DIGITS = /^[0-9]{1,20}$/;
++
++/** The payment page link. `transaction_param` is our order reference, which Click sends back. */
++export function clickCheckoutUrl(input: {
++  serviceId: string;
++  merchantId: string;
++  orderRef: string;
++  amountTiyin: bigint;
++  returnUrl: string;
++}): string {
++  if (
++    !CLICK_DIGITS.test(input.serviceId) ||
++    !CLICK_DIGITS.test(input.merchantId) ||
++    !isOrderRef(input.orderRef) ||
++    input.amountTiyin <= 0n ||
++    !/^https:\/\/\S{1,1024}$/.test(input.returnUrl)
++  )
++    throw new Error('CLICK_CHECKOUT_INVALID');
++  const url = new URL('/services/pay', CLICK_PAY_ORIGIN);
++  url.searchParams.set('service_id', input.serviceId);
++  url.searchParams.set('merchant_id', input.merchantId);
++  url.searchParams.set('amount', tiyinToClickAmount(input.amountTiyin));
++  url.searchParams.set('transaction_param', input.orderRef);
++  url.searchParams.set('return_url', input.returnUrl);
++  return url.toString();
++}
++
++// --- What the connector worker attests for one verified call, before any row is read.
++
++/**
++ * The facts of a call that the secrets-role attestation binds: which move it can justify (`action`), the
++ * row it can reach (`route`: an order or a provider transaction), and the provider's own reference, amount
++ * and currency. `route` is computed by the caller with the same digest as SQL's `billing.checkout_route`.
++ */
++export type CheckoutAttestationFacts = {
++  processor: CheckoutProvider;
++  action: string;
++  route: { kind: 'order' | 'txn'; ref: string } | null;
++  txnRef: string | null;
++  amountMinor: bigint | null;
++  currency: string | null;
++};
++
++const ORDER = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
++
++export function checkoutAttestationFacts(
++  callback: CheckoutCallback,
++): CheckoutAttestationFacts | null {
++  if (callback.provider === 'payme') {
++    switch (callback.method) {
++      case 'CheckPerformTransaction':
++        return null;
++      case 'CreateTransaction':
++        return {
++          processor: 'payme',
++          action: 'payme.CreateTransaction',
++          route:
++            callback.orderRef && ORDER.test(callback.orderRef)
++              ? { kind: 'order', ref: callback.orderRef }
++              : null,
++          txnRef: callback.paymeTxnId,
++          amountMinor: parseMinor(callback.amount),
++          currency: 'UZS',
++        };
++      case 'PerformTransaction':
++      case 'CancelTransaction':
++        return {
++          processor: 'payme',
++          action: `payme.${callback.method}`,
++          route: { kind: 'txn', ref: callback.paymeTxnId },
++          txnRef: callback.paymeTxnId,
++          amountMinor: null,
++          currency: null,
++        };
++      case 'GetStatement':
++        return {
++          processor: 'payme',
++          action: 'payme.GetStatement',
++          route: null,
++          txnRef: null,
++          amountMinor: null,
++          currency: null,
++        };
++      default:
++        return null;
++    }
++  }
++  if (callback.provider === 'click') {
++    if ((callback.action !== 0 && callback.action !== 1) || !ORDER.test(callback.orderRef))
++      return null;
++    return {
++      processor: 'click',
++      action: callback.action === 0 ? 'click.prepare' : 'click.complete',
++      route: { kind: 'order', ref: callback.orderRef },
++      txnRef: callback.clickTransId,
++      amountMinor: clickAmountToTiyin(callback.amount),
++      currency: 'UZS',
++    };
++  }
++  return {
++    processor: 'paddle',
++    action: `paddle.${callback.kind}`,
++    route: { kind: 'txn', ref: callback.transactionId },
++    txnRef: callback.transactionId,
++    amountMinor: callback.kind === 'paid' ? parseMinor(callback.grandTotalMinor) : null,
++    currency: callback.kind === 'paid' ? callback.currency : null,
++  };
++}
+diff --git a/packages/saas/src/events.ts b/packages/saas/src/events.ts
+index 84b5786d..36647ee2 100644
+--- a/packages/saas/src/events.ts
++++ b/packages/saas/src/events.ts
+@@ -11,6 +11,7 @@ export const AGGREGATE_OFFBOARDING = 'offboarding';
+ export const AGGREGATE_TICKET = 'ticket';
+ export const AGGREGATE_BREAK_GLASS = 'break_glass';
+ export const AGGREGATE_ORGANIZATION = 'organization';
++export const AGGREGATE_CHECKOUT = 'checkout_session';
+ 
+ /** A live subscription exists. The dispatcher makes sure this tenant's billing schedule does. */
+ export const SUBSCRIPTION_STARTED = 'subscription.started';
+@@ -34,6 +35,8 @@ export const PAYMENT_FAILED = 'payment.failed';
+ export const PAYMENT_UNKNOWN = 'payment.unknown';
+ /** A verified event reached the operator's organization. The dispatcher starts paymentEventWorkflow. */
+ export const PAYMENT_EVENT_RECEIVED = 'payment_event.received';
++/** A Paddle checkout needs its transaction made. The dispatcher starts checkoutWorkflow, once (ADR-032 D4a). */
++export const CHECKOUT_REQUESTED = 'checkout.requested';
+ 
+ export const CREDITS_LOW = 'credits.low';
+ export const CREDITS_EXHAUSTED = 'credits.exhausted';
+diff --git a/packages/saas/src/payment.ts b/packages/saas/src/payment.ts
+index 531e3192..d91175af 100644
+--- a/packages/saas/src/payment.ts
++++ b/packages/saas/src/payment.ts
+@@ -62,6 +62,12 @@ export const PAYMENT_CODES = [
+   'REFUSED_BY_EVENT',
+   'CONFIRMED_BY_PERSON',
+   'DENIED_BY_PERSON',
++  /** Hosted checkout (ADR-032 D4a): closed by the customer before any provider transaction existed. */
++  'CHECKOUT_CLOSED',
++  /** Hosted checkout: the provider ended its transaction without taking the money. */
++  'CHECKOUT_CANCELLED',
++  /** Hosted checkout: the provider's attested word that it took the money. */
++  'CHECKOUT_PAID',
+ ] as const;
+ export type PaymentCode = (typeof PAYMENT_CODES)[number];
+ 
+diff --git a/packages/workflows/package.json b/packages/workflows/package.json
+index 11ae0ddb..55a62a76 100644
+--- a/packages/workflows/package.json
++++ b/packages/workflows/package.json
+@@ -45,6 +45,7 @@
+     "./credit-activities": "./src/credit-activities.ts",
+     "./tax-activities": "./src/tax-activities.ts",
+     "./payment-activities": "./src/payment-activities.ts",
++    "./checkout-activities": "./src/checkout-activities.ts",
+     "./retention-activities": "./src/retention-activities.ts",
+     "./offboarding-activities": "./src/offboarding-activities.ts"
+   },
+diff --git a/packages/workflows/src/connector-deps.ts b/packages/workflows/src/connector-deps.ts
+index 3da4bc49..bdc7179e 100644
+--- a/packages/workflows/src/connector-deps.ts
++++ b/packages/workflows/src/connector-deps.ts
+@@ -2,7 +2,8 @@
+ import type { SecretLease } from '@ensemus/application';
+ import type { ConnectorNetwork, ConnectorRegistry } from '@ensemus/connectors';
+ import type { AppDatabase } from '@ensemus/database';
+-import type { VerifiedPaymentWebhook } from './webhook-activities';
++import type { AgentHaltPort } from '@ensemus/application/saas/ports';
++import type { VerifiedCheckoutCallback, VerifiedPaymentWebhook } from './webhook-activities';
+ 
+ export type ConnectorActivityDeps = {
+   database: AppDatabase;
+@@ -21,4 +22,10 @@ export type ConnectorActivityDeps = {
+   attestPaymentWebhook?: (
+     proof: VerifiedPaymentWebhook,
+   ) => Promise<{ token: string; expiresAt: Date }>;
++  /** ADR-032 D4a. The deployment's own organization, which alone may hold checkout addresses. */
++  checkoutWebhook?: { billingOrganizationId: string | null; agents?: AgentHaltPort };
++  /** Secrets-role witness for one verified checkout call. Absent means checkout calls are refused. */
++  attestCheckoutCallback?: (
++    proof: VerifiedCheckoutCallback,
++  ) => Promise<{ token: string; expiresAt: Date }>;
+ };
+diff --git a/packages/workflows/src/saas-schemas.ts b/packages/workflows/src/saas-schemas.ts
+index 02512256..127a3e96 100644
+--- a/packages/workflows/src/saas-schemas.ts
++++ b/packages/workflows/src/saas-schemas.ts
+@@ -61,3 +61,15 @@ export type OffboardingStepResult =
+   | { kind: 'continue' }
+   | { kind: 'wait'; untilMs: number }
+   | { kind: 'stop'; outcome: OffboardingOutcome };
++
++/** ADR-032 D4a. A Paddle checkout: made once, then reconciled against Paddle's own transaction. */
++export const checkoutInputSchema = z.strictObject({
++  organizationId: z.uuid(),
++  sessionId: z.uuid(),
++});
++export type CheckoutInput = z.infer<typeof checkoutInputSchema>;
++export const checkoutWorkflowIdFor = (input: CheckoutInput) =>
++  `checkout-${input.organizationId}-${input.sessionId}`;
++export type CheckoutOpenStep = 'open' | 'cancelled' | 'settled';
++export type CheckoutLookupStep = 'settled' | 'still_open' | 'needs_person';
++export type CheckoutResult = { sessionId: string; outcome: CheckoutOpenStep | CheckoutLookupStep };
+diff --git a/packages/workflows/src/webhook-activities.ts b/packages/workflows/src/webhook-activities.ts
+index 1a8128d4..2b0d6a4d 100644
+--- a/packages/workflows/src/webhook-activities.ts
++++ b/packages/workflows/src/webhook-activities.ts
+@@ -18,6 +18,11 @@ import { MalformedWebhook, type ConnectorContext } from '@ensemus/connectors';
+ import { PAYMENT_CONNECTOR_PREFIX } from '@ensemus/connectors/payment';
+ import { verifyWebhookSignature } from '@ensemus/connectors/runtime';
+ import { recordPaymentEventInTx } from '@ensemus/application/saas/payment-events';
++import { applyCheckoutCallbackInTx } from '@ensemus/application/saas/checkout-callbacks';
++import { checkoutRoute } from '@ensemus/database/payment-routing';
++import { CHECKOUT_CONNECTOR_PREFIX } from '@ensemus/domain/checkout';
++import { checkoutAttestationFacts } from '@ensemus/saas/checkout';
++import { createLogger } from '@ensemus/telemetry';
+ import { connections, webhookEndpoints, withTenantTx, workUnits, type Tx } from '@ensemus/database';
+ import { createServiceContext } from '@ensemus/database/service';
+ import { SECRET_PURPOSE_WEBHOOK_SIGNING } from '@ensemus/domain/connector';
+@@ -54,6 +59,31 @@ export type VerifiedPaymentWebhook = Readonly<{
+ export const isVerifiedPaymentWebhook = (value: unknown): value is VerifiedPaymentWebhook =>
+   typeof value === 'object' && value !== null && paymentWebhookProofs.has(value);
+ 
++const checkoutProofs = new WeakSet<object>();
++/** ADR-032 D4a. Made only here, after the signature passed and the body was read, and never serialized. */
++export type VerifiedCheckoutCallback = Readonly<{
++  organizationId: string;
++  deliveryId: string;
++  rowVersion: string;
++  restoreGeneration: string;
++  endpointId: string;
++  connectionId: string;
++  signingSecretId: string;
++  processor: 'paddle' | 'payme' | 'click';
++  bodySha256: string;
++  requestDigest: string;
++  action: string;
++  routeSha256: string | null;
++  txnRef: string | null;
++  amountMinor: bigint | null;
++  currency: string | null;
++  verifiedAtEpochMs: number;
++}>;
++export const isVerifiedCheckoutCallback = (value: unknown): value is VerifiedCheckoutCallback =>
++  typeof value === 'object' && value !== null && checkoutProofs.has(value);
++
++const log = createLogger('webhook-activities');
++
+ type ProposeInTx = (
+   tx: Tx,
+   context: Parameters<typeof proposeExternalActionInTx>[1],
+@@ -76,8 +106,31 @@ const isSecretUnavailable = (error: unknown) => (error as Error).name === 'Secre
+ export function createWebhookEffectHandlers(
+   propose: ProposeInTx = proposeExternalActionInTx,
+   payment: ConnectorActivityDeps['paymentWebhook'] = undefined,
++  checkout: ConnectorActivityDeps['checkoutWebhook'] = undefined,
+ ): WebhookEffectHandlers {
+   return {
++    async applyCheckoutCallback(tx, context, effect, source) {
++      // Only the deployment's own organization holds a checkout address, and only a service applies one.
++      if (
++        !checkout?.billingOrganizationId ||
++        context.actorType !== 'service' ||
++        checkout.billingOrganizationId.toLowerCase() !== context.organizationId
++      )
++        throw new AppError('NOT_FOUND');
++      const outcome = await applyCheckoutCallbackInTx(
++        tx,
++        context,
++        effect.callback,
++        { deliveryId: source.deliveryId, verificationToken: source.checkoutVerificationToken },
++        checkout.agents,
++      );
++      if (outcome !== 'answered' && outcome !== 'applied')
++        log.warn('checkout.needs_person', {
++          organizationId: context.organizationId,
++          reasonCode: outcome,
++          processor: effect.callback.provider,
++        });
++    },
+     async proposeAction(tx, context, effect) {
+       const [work] = await tx
+         .select({ owner: workUnits.ownerMembershipId })
+@@ -350,11 +403,68 @@ export function createWebhookVerifier(deps: ConnectorActivityDeps): WebhookVerif
+             throw new AppError('PREREQUISITES_INCOMPLETE');
+           paymentVerificationToken = attestation.token;
+         }
++        let checkoutVerificationToken: string | undefined;
++        const checkout = effects.find((effect) => effect.kind === 'checkout_callback');
++        if (checkout?.kind === 'checkout_callback') {
++          const provider = checkout.callback.provider;
++          if (
++            effects.length !== 1 ||
++            delivery.connectorType !== CHECKOUT_CONNECTOR_PREFIX + provider
++          )
++            throw new MalformedWebhook();
++          const facts = checkoutAttestationFacts(checkout.callback);
++          if (facts) {
++            if (
++              !deps.attestCheckoutCallback ||
++              !delivery.rowVersion ||
++              !delivery.restoreGeneration ||
++              !delivery.bodySha256 ||
++              !delivery.requestDigest
++            )
++              throw new AppError('PREREQUISITES_INCOMPLETE');
++            const bodySha256 = createHash('sha256').update(delivery.body).digest('hex');
++            if (
++              bodySha256 !== delivery.bodySha256 ||
++              webhookRequestDigest(delivery.body, delivery.headers) !== delivery.requestDigest
++            )
++              throw new MalformedWebhook();
++            const proof: VerifiedCheckoutCallback = Object.freeze({
++              organizationId,
++              deliveryId: delivery.id,
++              rowVersion: delivery.rowVersion,
++              restoreGeneration: delivery.restoreGeneration,
++              endpointId: delivery.endpointId,
++              connectionId: delivery.connectionId,
++              signingSecretId: verdict.signingSecretId,
++              processor: facts.processor,
++              bodySha256,
++              requestDigest: delivery.requestDigest,
++              action: facts.action,
++              routeSha256: facts.route
++                ? checkoutRoute(facts.route.kind, facts.processor, facts.route.ref)
++                : null,
++              txnRef: facts.txnRef,
++              amountMinor: facts.amountMinor,
++              currency: facts.currency,
++              verifiedAtEpochMs: Date.now(),
++            });
++            checkoutProofs.add(proof);
++            const attestation = await deps.attestCheckoutCallback(proof);
++            if (
++              !/^[0-9a-f]{64}$/.test(attestation.token) ||
++              !(attestation.expiresAt instanceof Date) ||
++              attestation.expiresAt.getTime() <= Date.now()
++            )
++              throw new AppError('PREREQUISITES_INCOMPLETE');
++            checkoutVerificationToken = attestation.token;
++          }
++        }
+         return {
+           ok: true,
+           providerEventId: verdict.providerEventId,
+           effects,
+           ...(paymentVerificationToken ? { paymentVerificationToken } : {}),
++          ...(checkoutVerificationToken ? { checkoutVerificationToken } : {}),
+         };
+       } catch (error) {
+         if (error instanceof MalformedWebhook) return { ok: false, code: 'MALFORMED_PAYLOAD' };
+@@ -367,7 +477,11 @@ export function createWebhookVerifier(deps: ConnectorActivityDeps): WebhookVerif
+ /** On the connector queue, because this opens a signing secret and reads what a stranger sent. */
+ export function createWebhookActivities(
+   deps: ConnectorActivityDeps,
+-  handlers: WebhookEffectHandlers = createWebhookEffectHandlers(undefined, deps.paymentWebhook),
++  handlers: WebhookEffectHandlers = createWebhookEffectHandlers(
++    undefined,
++    deps.paymentWebhook,
++    deps.checkoutWebhook,
++  ),
+ ) {
+   const verifier = createWebhookVerifier(deps);
+   return {
+@@ -393,6 +507,9 @@ export function createWebhookActivities(
+           ...(verdict.paymentVerificationToken
+             ? { paymentVerificationToken: verdict.paymentVerificationToken }
+             : {}),
++          ...(verdict.checkoutVerificationToken
++            ? { checkoutVerificationToken: verdict.checkoutVerificationToken }
++            : {}),
+         },
+         handlers,
+       );
+diff --git a/packages/workflows/src/workflows.ts b/packages/workflows/src/workflows.ts
+index 3856c2e2..17173bf3 100644
+--- a/packages/workflows/src/workflows.ts
++++ b/packages/workflows/src/workflows.ts
+@@ -176,5 +176,7 @@ export { organizationExportWorkflow } from './portability-workflow';
+ // M8 (ADR-032). The same reason.
+ export { billingCycleWorkflow } from './billing-cycle-workflow';
+ export { paymentEventWorkflow, paymentWorkflow } from './payment-workflow';
++// ADR-032 D4a. Its own file and its own history.
++export { checkoutWorkflow } from './checkout-workflow';
+ export { retentionSweepWorkflow } from './retention-workflow';
+ export { tenantOffboardingWorkflow } from './offboarding-workflow';
+diff --git a/workers/workflow/src/connector-worker.ts b/workers/workflow/src/connector-worker.ts
+index f560bf18..95553578 100644
+--- a/workers/workflow/src/connector-worker.ts
++++ b/workers/workflow/src/connector-worker.ts
+@@ -40,6 +40,9 @@ import {
+ } from './connector-composition';
+ import { createPaymentRuntimeOptions } from './payment-composition';
+ import { createPaymentWebhookAttester } from './payment-webhook-attester';
++import { composeCheckout, createCheckoutAttesters } from './checkout-composition';
++import { createStandingAgentHaltPort } from '@ensemus/application/saas/standing-agent-port';
++import { createCheckoutConnectorActivities } from '@ensemus/workflows/checkout-activities';
+ 
+ const log = createLogger('connector-worker');
+ const here = path.dirname(fileURLToPath(import.meta.url));
+@@ -74,6 +77,9 @@ async function main() {
+     platformClients,
+     messageIdDomain,
+   });
++  // Hosted checkout (ADR-032 D4a). Nothing unless the server names a provider; then only what it names.
++  const checkout = composeCheckout();
++  const checkoutAttesters = createCheckoutAttesters(secretsDb.db);
+   const deps = {
+     database: app.db,
+     registry: createConnectorRegistry([
+@@ -84,22 +90,26 @@ async function main() {
+       createInboundConnector(),
+       createGoogleWorkspaceConnector(suiteDeps),
+       createMicrosoft365Connector(suiteDeps),
++      ...checkout.connectors,
+     ]),
+     secrets,
+     network: connectorNetwork(),
+   };
+-  // M8 (ADR-032 D4). Nothing here until the owner chooses a processor and a tax provider, and both have been
+-  // through outside security review. So a charge is refused, and `get` answering null is what says why.
++  // M8 (ADR-032 D4, D4a). The owner chose Paddle, Payme and Click (2026-11-11), all customer-initiated: the
++  // registry answers only the ones this server names, and each answers a merchant-initiated charge with
++  // `not_sent` and no contact. Unconfigured, `get` answers null and every charge is refused as before.
++  // Paddle's tax applies only to Paddle's currencies; any other invoice keeps its approved treatment.
+   const saas = loadSaasConfig();
+   const paymentDeps = {
+     ...deps,
+     billingEnabled: saas.billingEnabled,
+     paymentProcessor: saas.paymentProcessor,
+-    processors: { get: () => null },
++    processors: checkout.processors,
+     billingOrganizationId: saas.billingOrganizationId,
+     billingConnectionId: saas.billingConnectionId,
+-    tax: null,
++    tax: checkout.tax,
+   };
++  const agents = createStandingAgentHaltPort();
+   const worker = await Worker.create({
+     connection,
+     namespace: process.env.TEMPORAL_NAMESPACE ?? 'default',
+@@ -109,6 +119,8 @@ async function main() {
+       ...createWebhookActivities({
+         ...deps,
+         attestPaymentWebhook: createPaymentWebhookAttester(secretsDb.db),
++        checkoutWebhook: { billingOrganizationId: saas.billingOrganizationId, agents },
++        attestCheckoutCallback: checkoutAttesters.callback,
+         paymentWebhook: {
+           billingOrganizationId: saas.billingOrganizationId,
+           billingConnectionId: saas.billingConnectionId,
+@@ -141,6 +153,12 @@ async function main() {
+         createPaymentRuntimeOptions(paymentDeps, secretsDb.db),
+       ),
+       ...createTaxActivities(paymentDeps),
++      ...createCheckoutConnectorActivities({
++        database: app.db,
++        paddle: checkout.paddle,
++        attestLookup: checkoutAttesters.lookup,
++        agents,
++      }),
+     },
+     dataConverter: {
+       payloadCodecs: [new AesGcmPayloadCodec(readSecret('TEMPORAL_CODEC_KEY'))],
+diff --git a/workers/workflow/src/dispatcher.ts b/workers/workflow/src/dispatcher.ts
+index f06dc4ef..9ec7f7ff 100644
+--- a/workers/workflow/src/dispatcher.ts
++++ b/workers/workflow/src/dispatcher.ts
+@@ -71,6 +71,8 @@ import {
+   OFFBOARDING_REQUESTED,
+   OFFBOARDING_RESUMED,
+   PAYMENT_EVENT_RECEIVED,
++  CHECKOUT_REQUESTED,
++  AGGREGATE_CHECKOUT,
+   PAYMENT_REQUESTED,
+   RETENTION_RULE_SET,
+   SUBSCRIPTION_STARTED,
+@@ -108,6 +110,8 @@ import {
+   offboardingWorkflowIdFor,
+   paymentEventInputSchema,
+   paymentEventWorkflowIdFor,
++  checkoutInputSchema,
++  checkoutWorkflowIdFor,
+   paymentInputSchema,
+   paymentWorkflowIdFor,
+   RETENTION_SWEEP_INTERVAL,
+@@ -667,6 +671,18 @@ async function main() {
+         });
+         return;
+ 
++      // ADR-032 D4a. A Paddle checkout's transaction is made by one run, ever.
++      case CHECKOUT_REQUESTED:
++        if (event.aggregateType !== AGGREGATE_CHECKOUT) return;
++        await startOnce('checkoutWorkflow', {
++          input: checkoutInputSchema.parse({
++            organizationId: event.organizationId,
++            sessionId: event.aggregateId,
++          }),
++          workflowIdFor: checkoutWorkflowIdFor,
++        });
++        return;
++
+       case PAYMENT_EVENT_RECEIVED:
+         if (event.aggregateType !== AGGREGATE_PAYMENT_WEBHOOK_EVENT) return;
+         await startOnce('paymentEventWorkflow', {

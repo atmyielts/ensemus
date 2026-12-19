@@ -1,0 +1,13 @@
+diff --git a/packages/application/src/external-actions.ts b/packages/application/src/external-actions.ts
+index 1b955a94..9ec7a453 100644
+--- a/packages/application/src/external-actions.ts
++++ b/packages/application/src/external-actions.ts
+@@ -728,7 +728,7 @@ export function finishAttempt(
+     const status = action.status as ExternalActionStatus;
+ 
+     // Already answered, by this call before or by something that knew more.
+-    if (attempt.outcome !== null && attempt.outcome !== 'indeterminate') return stepFor(status);
++    
+ 
+     const isLate = status !== 'sending';
+     const providerAnswered = result.outcome === 'accepted' || result.outcome === 'rejected';

@@ -1,0 +1,1230 @@
+diff --git a/apps/web/src/lib/form-state.ts b/apps/web/src/lib/form-state.ts
+index 6895ef0f..d737ef6b 100644
+--- a/apps/web/src/lib/form-state.ts
++++ b/apps/web/src/lib/form-state.ts
+@@ -37,4 +37,6 @@ export type InviteFormState = {
+   values?: { email: string; role: string };
+   /** A live credential. It exists only in this response, and never in a URL. */
+   link?: string;
++  /** It was also emailed to the address invited (0571). False where no mail is sent. */
++  emailed?: boolean;
+ };
+diff --git a/apps/web/src/server/runtime.ts b/apps/web/src/server/runtime.ts
+index 0b30cc86..b2bd922f 100644
+--- a/apps/web/src/server/runtime.ts
++++ b/apps/web/src/server/runtime.ts
+@@ -9,6 +9,7 @@ import {
+ import { createAuth, type OidcProvider } from '@ensemus/auth';
+ import { loadWebConfig, readSecret } from '@ensemus/config';
+ import { openAppDatabase } from '@ensemus/database';
++import { sealSecret } from '@ensemus/secrets/seal';
+ import { S3ObjectStore } from '@ensemus/storage';
+ import { createLogger, errorCode } from '@ensemus/telemetry';
+ import { nextCookies } from 'better-auth/next-js';
+@@ -24,11 +25,27 @@ function loadOidc(): OidcProvider | undefined {
+   };
+ }
+ 
++/**
++ * Seals a link in an email to the mail worker's key (0571). Only where the mail worker runs: without it,
++ * nothing queues mail, so nothing is promised that no worker will send.
++ */
++function loadMailSealer(enabled: boolean) {
++  if (!enabled) return null;
++  const publicKeyPem = readSecret('SECRET_SEALING_PUBLIC_KEY');
++  return (input: {
++    organizationId: string;
++    secretId: string;
++    purpose: string;
++    plaintext: string;
++  }) => sealSecret({ ...input, publicKeyPem });
++}
++
+ function build() {
+   const config = loadWebConfig();
+   const oidc = loadOidc();
+   const app = openAppDatabase(readSecret('DATABASE_URL_APP')).db;
+-  const { auth, mfa, sso, redeemSetupToken, submitCredentials, readInteractiveSession } =
++  const sealMailLink = loadMailSealer(config.mailEnabled);
++  const { auth, mfa, sso, redeemSetupToken, submitCredentials, readInteractiveSession, account } =
+     createAuth({
+       databaseUrl: readSecret('DATABASE_URL_AUTH'),
+       secret: readSecret('AUTH_SECRET'),
+@@ -41,6 +58,7 @@ function build() {
+         currentPrimary: (input) => isSsoPrimaryCurrent(app, input),
+       },
+       plugins: [nextCookies()],
++      ...(sealMailLink ? { mail: { seal: sealMailLink } } : {}),
+     });
+   return {
+     config,
+@@ -50,6 +68,10 @@ function build() {
+     redeemSetupToken,
+     submitCredentials,
+     readInteractiveSession,
++    /** Password reset, email verification and change, through Better Auth's router (0571). */
++    account,
++    /** For an invitation's email. Null where the mail worker does not run. */
++    invitationMail: sealMailLink ? { seal: sealMailLink, publicUrl: config.publicUrl } : null,
+     app,
+     log: createLogger('web'),
+   };
+diff --git a/apps/web/src/server/work-actions.ts b/apps/web/src/server/work-actions.ts
+index 6d30841d..3cb63437 100644
+--- a/apps/web/src/server/work-actions.ts
++++ b/apps/web/src/server/work-actions.ts
+@@ -403,9 +403,16 @@ export async function inviteAction(
+   const role = text(form, 'role') === 'admin' ? 'admin' : 'member';
+   const email = text(form, 'email');
+   try {
+-    const { token } = await createInvitation(database, context, { email, role });
++    const { config, invitationMail } = getRuntime();
++    const { token, emailed } = await createInvitation(
++      database,
++      context,
++      { email, role },
++      invitationMail ? { mail: invitationMail } : {},
++    );
+     revalidatePath(`/o/${org}/people`);
+-    return { link: `${getRuntime().config.publicUrl}/invite/${encodeURIComponent(token)}` };
++    // The link is still handed back when it was emailed, for anyone whose mail does not arrive.
++    return { link: `${config.publicUrl}/invite/${encodeURIComponent(token)}`, emailed };
+   } catch (error) {
+     return { code: await codeOf({ context, database }, error), values: { email, role } };
+   }
+diff --git a/docs/05-operations/05-container-deployment-runbook.md b/docs/05-operations/05-container-deployment-runbook.md
+index 2cb6c342..6c92ae01 100644
+--- a/docs/05-operations/05-container-deployment-runbook.md
++++ b/docs/05-operations/05-container-deployment-runbook.md
+@@ -42,7 +42,33 @@ Set `ENSEMUS_ALLOW_SIGNUP=true` only if anyone who can reach this deployment sho
+ 
+ ## Notifications
+ 
+-In-app is the only channel for now. Approval requests and reminders appear in the person's inbox, and each reminder moves the item back to the top, up to three reminders a day apart. Someone who does not open Ensemus hears nothing until they do. This works the same in an air-gapped install. Notification email is not built, and has consent questions of its own. What M3 adds is different: outbound email as an action someone approves, and only with the connectors profile on (see [Connectors and outbound actions](#connectors-and-outbound-actions)). No approval request or reminder goes by email.
++Every notification appears in the person's inbox, and each approval reminder moves the item back to the top, up to three reminders a day apart. This works the same in an air-gapped install.
++
++**Email is off by default, and no install needs it.** Without it, nobody is promised an email: password reset by email is not offered, an invitation is a link to copy, and every notification stays in the inbox. Notification mail still queues in PostgreSQL either way, and expires unsent after three days if no mail worker comes.
++
++### Turning on platform email
++
++Ensemus's own email (password reset, email verification and change, invitations, and notifications) is not a connector and is not an action anyone approves. The web tier only queues it. The `mail-worker` sends it, from the internal `mail` network, through its own `mail-gateway` to the one relay you name. The worker has the relay password and no route out; the gateway has the route and no password. Why, and the reviewed SQL, are in `packages/database/migrations/0571_platform_mail_security.sql`, which is **flagged for human security review** like ADR-027's. Until it is reviewed, use test values against a test relay only.
++
++| Setting | What it does |
++|---|---|
++| `COMPOSE_PROFILES=mail`, or `--profile mail` | Starts `mail-worker` and `mail-gateway`. Use it on every Compose command |
++| `ENSEMUS_MAIL_ENABLED=true` | Lets `web` offer password reset, email verification and change, and email invitations. Leave it false unless the worker is running |
++| `ENSEMUS_MAIL_RELAY_TARGET=host:port` | The relay's submission port, such as `smtp.example.com:587`. The gateway refuses to start without it |
++| `ENSEMUS_MAIL_TLS_SERVER_NAME` | The name on the relay's certificate. TLS is required, and a relay that does not offer STARTTLS is refused |
++| `ENSEMUS_MAIL_TLS=none` | Only for a relay on a trusted site network. The test overlay is the only place in this repository that sets it |
++| `ENSEMUS_MAIL_FROM_ADDRESS`, `ENSEMUS_MAIL_FROM_NAME` | Who the mail is from. The name defaults to Ensemus |
++| `ENSEMUS_MAIL_USERNAME` | Who to log in to the relay as, when that is not the sender |
++| `ENSEMUS_MAIL_PASSWORD_FILE` | A file holding the relay password, mounted as a secret. Only `mail-worker` reads it |
++| `ENSEMUS_MAIL_MESSAGE_ID_DOMAIN` | The domain in each Message-ID, `<{message id}@{domain}>`, which is what someone searches the relay's log for. Empty means the host of `ENSEMUS_PUBLIC_URL` |
++
++The `ensemus_mailer` database role is created by `provision-roles`, from `.local/secrets/db_mailer_password` and `db_mailer_url` on a test stack (`pnpm stack:secrets`), or the same file names in a site's secrets folder.
++
++**What is sent, and to whom.** Account mail goes to the person's own address, at most five an hour to one address, and a reset to someone with no password (company sign-in only) is not sent. Notifications go only to confirmed addresses of active members, at the time the person chose on **Email notifications**: as it happens, once a day in the morning, or not at all. Decisions, answers, billing and support replies come at once by default, and everything else once a day. A person who gets more than twenty in an hour, or a company that sends more than five hundred, gets the rest in the next daily summary. An email never carries a company's content beyond its name: it says what happened and links to Ensemus, which checks access when the link is opened. Mail someone chose carries a one-click unsubscribe link; mail about a company's access to Ensemus does not.
++
++**When something goes wrong.** Each message is a row in `platform.mail_outbox` (tenant mail) or `platform.account_mail_outbox` (account mail). A relay that is busy or unreachable before the message is finished is tried again, up to six times over about an hour. A relay that refuses the address marks it bounced, and notification mail stops going to it until the person confirms it again. A message the relay may have taken, but did not say, is `unknown` and is never sent again: search the relay's log for its Message-ID. Settled rows are kept thirty days. The worker checks restore admission on every pass, so after a restore it sends nothing until the restore is admitted.
++
++**Testing locally.** `pnpm stack:mail:up` with `ENSEMUS_MAIL_ENABLED=true` runs a local Mailpit mailbox in the test overlay instead of a relay. Every message lands at http://127.0.0.1:58125, and nothing leaves the machine.
+ 
+ ## Web process
+ 
+diff --git a/docs/MANIFEST.json b/docs/MANIFEST.json
+index 568b398c..6f76da27 100644
+--- a/docs/MANIFEST.json
++++ b/docs/MANIFEST.json
+@@ -277,8 +277,8 @@
+     },
+     {
+       "path": "05-operations/05-container-deployment-runbook.md",
+-      "size_bytes": 34794,
+-      "sha256": "13ecc0886ed8bcdfe12781fee0fc23f3a0779d943741ef5c85b1eb0fbe4247d6"
++      "size_bytes": 38634,
++      "sha256": "21afc0577a6d2fc0663f9978972d154f97a78b317948e19395fb37cd2575cd0f"
+     },
+     {
+       "path": "05-operations/06-performance-and-load-plan.md",
+@@ -1082,8 +1082,8 @@
+     },
+     {
+       "path": "specifications/openapi.yaml",
+-      "size_bytes": 399211,
+-      "sha256": "e46f39f08bfb3516bd7fa1bde33ddc8afc9b11001bc8a680e8d7566b9b2e49c9"
++      "size_bytes": 403195,
++      "sha256": "b8ebbbf8b75c325b9dfeb3299c6bad50bddc20d599d45f7883aa1a6b246bc994"
+     },
+     {
+       "path": "specifications/qa-scenarios.csv",
+diff --git a/docs/specifications/openapi.yaml b/docs/specifications/openapi.yaml
+index d45aee0f..ba873c51 100644
+--- a/docs/specifications/openapi.yaml
++++ b/docs/specifications/openapi.yaml
+@@ -2197,6 +2197,69 @@ paths:
+           $ref: "#/components/responses/InternalError"
+         "503":
+           $ref: "#/components/responses/RestorePending"
++  /organizations/{organization_id}/notification-preferences:
++    parameters:
++      - $ref: "#/components/parameters/OrganizationID"
++    get:
++      tags:
++        - identity
++      summary: Read what the caller is emailed about in this organization
++      description: The caller's own choices, one per topic, with each topic's default where no choice
++        was made. Everything still appears in the in-app inbox, whatever is chosen. Essential mail
++        about the organization's access is always sent and has no topic here.
++      responses:
++        "200":
++          description: The caller's email choices
++          content:
++            application/json:
++              schema:
++                $ref: "#/components/schemas/NotificationPreferences"
++        "401":
++          $ref: "#/components/responses/Unauthorized"
++        "403":
++          $ref: "#/components/responses/Forbidden"
++        "404":
++          $ref: "#/components/responses/NotFound"
++        "500":
++          $ref: "#/components/responses/InternalError"
++        "503":
++          $ref: "#/components/responses/RestorePending"
++    put:
++      tags:
++        - identity
++      summary: Choose what the caller is emailed about in this organization
++      description: Sets the named topics only. A topic set to its default keeps no choice, so a later
++        default reaches it. Only a person can choose, never an agent or a service. Setting the same
++        choices again changes nothing.
++      requestBody:
++        required: true
++        content:
++          application/json:
++            schema:
++              $ref: "#/components/schemas/NotificationPreferencesUpdate"
++      responses:
++        "200":
++          description: The caller's email choices after the change
++          content:
++            application/json:
++              schema:
++                $ref: "#/components/schemas/NotificationPreferences"
++        "400":
++          $ref: "#/components/responses/BadRequest"
++        "401":
++          $ref: "#/components/responses/Unauthorized"
++        "403":
++          $ref: "#/components/responses/Forbidden"
++        "404":
++          $ref: "#/components/responses/NotFound"
++        "413":
++          $ref: "#/components/responses/PayloadTooLarge"
++        "415":
++          $ref: "#/components/responses/UnsupportedMediaType"
++        "500":
++          $ref: "#/components/responses/InternalError"
++        "503":
++          $ref: "#/components/responses/RestorePending"
+   /organizations/{organization_id}/entitlements:
+     parameters:
+       - $ref: "#/components/parameters/OrganizationID"
+@@ -8207,6 +8270,60 @@ components:
+         created_at:
+           type: string
+           format: date-time
++    NotificationTopic:
++      type: string
++      enum:
++        - approvals
++        - answers
++        - billing
++        - support
++        - activity
++    NotificationDelivery:
++      type: string
++      description: As it happens, one summary a day, or not by email at all.
++      enum:
++        - immediate
++        - daily
++        - "off"
++    NotificationPreferences:
++      type: object
++      additionalProperties: false
++      required:
++        - preferences
++      properties:
++        preferences:
++          type: array
++          minItems: 5
++          maxItems: 5
++          items:
++            type: object
++            additionalProperties: false
++            required:
++              - topic
++              - delivery
++              - isDefault
++            properties:
++              topic:
++                $ref: "#/components/schemas/NotificationTopic"
++              delivery:
++                $ref: "#/components/schemas/NotificationDelivery"
++              isDefault:
++                type: boolean
++                description: No choice was made, so this is the topic's default.
++    NotificationPreferencesUpdate:
++      type: object
++      additionalProperties: false
++      properties:
++        approvals:
++          $ref: "#/components/schemas/NotificationDelivery"
++        answers:
++          $ref: "#/components/schemas/NotificationDelivery"
++        billing:
++          $ref: "#/components/schemas/NotificationDelivery"
++        support:
++          $ref: "#/components/schemas/NotificationDelivery"
++        activity:
++          $ref: "#/components/schemas/NotificationDelivery"
+     MemberConnectionCapabilities:
+       type: object
+       additionalProperties: false
+diff --git a/eslint.config.mjs b/eslint.config.mjs
+index 0a60712e..e15216c9 100644
+--- a/eslint.config.mjs
++++ b/eslint.config.mjs
+@@ -304,6 +304,17 @@ const rawNetworkForModels = {
+   message: 'A model call goes out only through the guarded fetch in src/net (ADR-028 FD-10).',
+ };
+ 
++// Platform email. The mailer role reads every tenant's member names and addresses (0571), so only the
++// mail worker's own files may open it.
++const mailerDatabase = {
++  group: ['@ensemus/database/mailer'],
++  message: 'Mail-worker only: this role reads every tenant member address (0571).',
++};
++const mailWorkerFiles = [
++  'workers/workflow/src/mail-worker.ts',
++  'workers/workflow/src/mail/**/*.ts',
++];
++
+ // Files that are agent-worker's own, so they alone may name the agent database entry.
+ const agentWorkerFiles = [
+   'workers/workflow/src/agent-main.ts',
+@@ -395,7 +406,7 @@ export default tseslint.config(
+   },
+   restrict(
+     ['**/*.{ts,tsx}'],
+-    [rawDatabase, authDatabase, vendorIssuer, agentDatabase],
++    [rawDatabase, authDatabase, vendorIssuer, agentDatabase, mailerDatabase],
+     ['packages/database/**', 'packages/auth/**', 'tests/**', 'apps/web/**'],
+   ),
+   restrict(['packages/auth/**/*.ts'], [rawDatabase, temporal, broker, ssoOperator, vendorIssuer]),
+@@ -415,13 +426,15 @@ export default tseslint.config(
+       testDoubles,
+       knowledgeWorkerCode,
+       ssoOperator,
++      mailerDatabase,
+     ],
+   ),
+   restrict(
+     ['workers/**/*.ts', 'packages/workflows/**/*.ts'],
+-    [rawDatabase, authDatabase, vendorIssuer, testDoubles, agentDatabase],
+-    agentWorkerFiles,
++    [rawDatabase, authDatabase, vendorIssuer, testDoubles, agentDatabase, mailerDatabase],
++    [...agentWorkerFiles, ...mailWorkerFiles],
+   ),
++  restrict(mailWorkerFiles, [rawDatabase, authDatabase, vendorIssuer, testDoubles, agentDatabase]),
+   // Agent code. A rule set on the same files replaces the one before it, so each names everything.
+   restrict(
+     ['packages/policy/**/*.ts'],
+diff --git a/infrastructure/compose/compose.airgap.yaml b/infrastructure/compose/compose.airgap.yaml
+index c9c27566..da5ded08 100644
+--- a/infrastructure/compose/compose.airgap.yaml
++++ b/infrastructure/compose/compose.airgap.yaml
+@@ -15,6 +15,9 @@ services:
+   connector-worker: *dns
+   egress-gateway: *dns
+   smtp-sink: *dns
++  mail-worker: *dns
++  mail-gateway: *dns
++  mailpit: *dns
+   fake-model: *dns
+   fake-model-test-port: *dns
+   migrate: *dns
+diff --git a/infrastructure/compose/compose.test.yaml b/infrastructure/compose/compose.test.yaml
+index dad71770..40819359 100644
+--- a/infrastructure/compose/compose.test.yaml
++++ b/infrastructure/compose/compose.test.yaml
+@@ -140,6 +140,37 @@ services:
+       interval: 2s
+       timeout: 3s
+       retries: 30
++  # Ensemus's own email goes to a local test mailbox, so testers can read every message at
++  # http://127.0.0.1:58125 and nothing leaves the machine. Mailpit offers no TLS here, which is why the mail
++  # worker is told `none` here and nowhere else, and takes any login. Run with the `mail` profile and
++  # ENSEMUS_MAIL_ENABLED=true (pnpm stack:mail:up).
++  mail-worker:
++    environment:
++      ENSEMUS_MAIL_TLS: none
++      ENSEMUS_MAIL_FROM_ADDRESS: ${ENSEMUS_MAIL_FROM_ADDRESS:-ensemus@example.invalid}
++  mail-gateway:
++    extra_hosts: ['mailpit:${ENSEMUS_NETWORK_PREFIX:-172.30}.6.21']
++    environment:
++      ENSEMUS_EGRESS_TARGET: mailpit:1025
++  mailpit:
++    profiles: ['mail']
++    image: axllent/mailpit:v1.32.0@sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498
++    read_only: true
++    tmpfs: ['/data']
++    environment:
++      MP_SMTP_AUTH_ACCEPT_ANY: 'true'
++      MP_SMTP_AUTH_ALLOW_INSECURE: 'true'
++      MP_MAX_MESSAGES: '5000'
++      MP_DATABASE: /data/mailpit.db
++    networks:
++      outbound: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.6.21' }
++    # The web inbox and its API, for people and tests. SMTP itself is not published.
++    ports: ['127.0.0.1:${ENSEMUS_TEST_MAILPIT_PORT:-58125}:8025']
++    healthcheck:
++      test: ['CMD', '/mailpit', 'readyz']
++      interval: 2s
++      timeout: 3s
++      retries: 30
+   oidc-mock:
+     profiles: ['test-oidc']
+     image: ghcr.io/navikt/mock-oauth2-server:2.3.0
+diff --git a/infrastructure/compose/compose.yaml b/infrastructure/compose/compose.yaml
+index b8e78bf7..af86c622 100644
+--- a/infrastructure/compose/compose.yaml
++++ b/infrastructure/compose/compose.yaml
+@@ -16,6 +16,10 @@
+ # Sending email adds a way out, and only for installs that ask for it (ADR-027 D5). One service has
+ # credentials and no route out, one has a route out and no credentials, and neither exists without
+ # the `connectors` profile. With no profile nothing here can make an outbound attempt.
++#
++# Ensemus's own email (account recovery, invitations, notifications) follows the same rule under the
++# `mail` profile: the mail worker holds the relay credential and has no route out, and its gateway has a
++# route to one relay and no credential. The web tier only queues mail in PostgreSQL.
+ name: ensemus
+ 
+ x-secret-file: &restart
+@@ -63,6 +67,10 @@ services:
+       ENSEMUS_PUBLIC_URL: ${ENSEMUS_PUBLIC_URL:-https://localhost:8443}
+       ENSEMUS_ALLOW_SIGNUP: ${ENSEMUS_ALLOW_SIGNUP:-false}
+       ENSEMUS_CONNECTORS_ENABLED: ${ENSEMUS_CONNECTORS_ENABLED:-false}
++      # On only when the mail worker runs (the `mail` profile). Off, nobody is promised an email: password
++      # reset by email is not offered and an invitation is a link to copy. Mail queued either way waits
++      # in PostgreSQL and expires unsent if no worker comes.
++      ENSEMUS_MAIL_ENABLED: ${ENSEMUS_MAIL_ENABLED:-false}
+       # The operator's own Google and Microsoft apps, by public client ID only, to build the consent URL
+       # (ADR-038 D2). Unset offers only an admin's own app. The secrets go to the connector worker alone.
+       # Providers send the admin back to ENSEMUS_PUBLIC_URL/api/v1/oauth/callback, which must be registered.
+@@ -484,6 +492,70 @@ services:
+     deploy:
+       resources: { limits: { memory: 128M } }
+ 
++  # Ensemus's own email (0571). Holds the relay credential and the private sealing key, which opens the
++  # links in account and invitation mail, and reads every tenant's member names and addresses through the
++  # ensemus_mailer role. So it gets no route anywhere: the internal `mail` network alone, with PostgreSQL
++  # and its own gateway. It runs no Temporal worker: each message's row is its durable state.
++  mail-worker:
++    <<: *restart
++    profiles: ['mail']
++    build:
++      context: ../..
++      dockerfile: infrastructure/containers/Dockerfile.worker
++    image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
++    command: ['node', 'dist/mail-worker.js']
++    read_only: true
++    tmpfs: ['/tmp']
++    networks: [mail]
++    extra_hosts:
++      - postgres:${ENSEMUS_NETWORK_PREFIX:-172.30}.8.10
++      - mail-gateway:${ENSEMUS_NETWORK_PREFIX:-172.30}.8.12
++    environment:
++      DATABASE_URL_MAILER_FILE: /run/secrets/db_mailer_url
++      SECRET_SEALING_PRIVATE_KEY_FILE: /run/secrets/sealing_private_key.pem
++      ENSEMUS_MAIL_GATEWAY: mail-gateway:2525
++      ENSEMUS_PUBLIC_URL: ${ENSEMUS_PUBLIC_URL:-https://localhost:8443}
++      # The relay's TLS certificate name. `none` is for a relay on a trusted site network only.
++      ENSEMUS_MAIL_TLS: ${ENSEMUS_MAIL_TLS:-required}
++      ENSEMUS_MAIL_TLS_SERVER_NAME: ${ENSEMUS_MAIL_TLS_SERVER_NAME:-}
++      ENSEMUS_MAIL_FROM_ADDRESS: ${ENSEMUS_MAIL_FROM_ADDRESS:-}
++      ENSEMUS_MAIL_FROM_NAME: ${ENSEMUS_MAIL_FROM_NAME:-Ensemus}
++      # Who to log in to the relay as, when that is not the sender.
++      ENSEMUS_MAIL_USERNAME: ${ENSEMUS_MAIL_USERNAME:-}
++      ENSEMUS_MAIL_PASSWORD_FILE: /run/secrets/mail_relay_password
++      # Empty means the host of ENSEMUS_PUBLIC_URL.
++      ENSEMUS_MAIL_MESSAGE_ID_DOMAIN: ${ENSEMUS_MAIL_MESSAGE_ID_DOMAIN:-}
++    secrets:
++      - db_mailer_url
++      - sealing_private_key.pem
++      - mail_relay_password
++    depends_on:
++      migrate: { condition: service_completed_successfully }
++      mail-gateway: { condition: service_healthy }
++    deploy:
++      resources: { limits: { memory: 256M } }
++
++  # Forwards bytes to the one relay an operator set, and refuses to start without one. No secret, no
++  # database. TLS runs through it, so it sees only ciphertext.
++  mail-gateway:
++    <<: *restart
++    profiles: ['mail']
++    build:
++      context: ../..
++      dockerfile: infrastructure/containers/Dockerfile.worker
++    image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
++    command: ['node', 'dist/egress-gateway.js']
++    read_only: true
++    tmpfs: ['/tmp']
++    networks:
++      mail: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.8.12' }
++      outbound: {}
++    environment:
++      # Empty refuses to start. The relay's submission port, such as smtp.example.com:587.
++      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_MAIL_RELAY_TARGET:-}
++    deploy:
++      resources: { limits: { memory: 128M } }
++
+   provision-roles:
+     image: pgvector/pgvector:pg17@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8
+     user: postgres
+@@ -496,7 +568,8 @@ services:
+       - ./postgres/upgrade-roles.sh:/provision/upgrade-roles.sh:ro
+       - ./postgres/upgrade-roles.sql:/provision/upgrade-roles.sql:ro
+       - ./postgres/upgrade-roles-m8.sql:/provision/upgrade-roles-m8.sql:ro
+-    secrets: [db_superuser_password, db_agent_password]
++      - ./postgres/upgrade-roles-mail.sql:/provision/upgrade-roles-mail.sql:ro
++    secrets: [db_superuser_password, db_agent_password, db_mailer_password]
+     depends_on:
+       postgres: { condition: service_healthy }
+ 
+@@ -590,6 +663,7 @@ services:
+       temporal-db: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.4.10' }
+       connectors: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.5.10' }
+       agents: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.10' }
++      mail: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.8.10' }
+     secrets:
+       - db_superuser_password
+       - db_migrator_password
+@@ -758,7 +832,16 @@ networks:
+             subnet: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.0/24',
+             ip_range: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.128/25',
+           }
+-  # The way out, and only the gateway is on it. A sovereign site's firewall limits it to the relay.
++  # No gateway, so nothing on it has a route out. Only the mail worker, PostgreSQL and the mail gateway.
++  mail:
++    internal: true
++    ipam:
++      config:
++        - {
++            subnet: '${ENSEMUS_NETWORK_PREFIX:-172.30}.8.0/24',
++            ip_range: '${ENSEMUS_NETWORK_PREFIX:-172.30}.8.128/25',
++          }
++  # The way out, and only the gateways are on it. A sovereign site's firewall limits it to the relays.
+   outbound:
+     ipam:
+       config:
+@@ -786,6 +869,11 @@ secrets:
+   db_agent_url: { file: ../../.local/secrets/db_agent_url }
+   db_auth_url: { file: ../../.local/secrets/db_auth_url }
+   db_dispatcher_url: { file: ../../.local/secrets/db_dispatcher_url }
++  db_mailer_password: { file: ../../.local/secrets/db_mailer_password }
++  db_mailer_url: { file: ../../.local/secrets/db_mailer_url }
++  # The relay's password, which an operator mounts. Only the mail worker reads it.
++  mail_relay_password:
++    { file: '${ENSEMUS_MAIL_PASSWORD_FILE:-../../.local/secrets/mail_relay_password}' }
+   objects_access_key: { file: ../../.local/secrets/objects_access_key }
+   objects_secret_key: { file: ../../.local/secrets/objects_secret_key }
+   objects_ledger_access_key: { file: ../../.local/secrets/objects_ledger_access_key }
+diff --git a/infrastructure/compose/postgres/upgrade-roles.sh b/infrastructure/compose/postgres/upgrade-roles.sh
+index 5508f3b0..dd76c072 100644
+--- a/infrastructure/compose/postgres/upgrade-roles.sh
++++ b/infrastructure/compose/postgres/upgrade-roles.sh
+@@ -1,5 +1,5 @@
+ #!/bin/sh
+-# Runs as a one-shot job, with only the two mounted credentials needed for provisioning.
++# Runs as a one-shot job, with only the mounted credentials needed for provisioning.
+ # Both files are idempotent and run before every migration, so an install made before a role existed
+ # gets it, as provision.sql gives a new one. The migrator cannot create roles (ADR-028, ADR-032 D3).
+ set -eu
+@@ -10,3 +10,7 @@ psql -X -q -v ON_ERROR_STOP=1 --host postgres --username postgres --dbname ensem
+ # ADR-032 D3: the operator, support and eraser roles. They cannot log in and get no password here.
+ psql -X -q -v ON_ERROR_STOP=1 --host postgres --username postgres --dbname ensemus \
+   -f /provision/upgrade-roles-m8.sql
++# Platform email (0571): the mail worker's login, with its password from the mounted secret.
++psql -X -q -v ON_ERROR_STOP=1 --host postgres --username postgres --dbname ensemus \
++  -v mailer_password="$(cat /run/secrets/db_mailer_password)" \
++  -f /provision/upgrade-roles-mail.sql
+diff --git a/infrastructure/compose/sovereign/compose.sovereign.yaml b/infrastructure/compose/sovereign/compose.sovereign.yaml
+index 66a5598d..93a90b0d 100644
+--- a/infrastructure/compose/sovereign/compose.sovereign.yaml
++++ b/infrastructure/compose/sovereign/compose.sovereign.yaml
+@@ -75,6 +75,16 @@ services:
+     pull_policy: never
+     build: !reset null
+ 
++  mail-worker:
++    image: ensemus-sovereign/worker:${ENSEMUS_RELEASE:?set by install-bundle}
++    pull_policy: never
++    build: !reset null
++
++  mail-gateway:
++    image: ensemus-sovereign/worker:${ENSEMUS_RELEASE:?set by install-bundle}
++    pull_policy: never
++    build: !reset null
++
+   migrate:
+     image: ensemus-sovereign/worker:${ENSEMUS_RELEASE:?set by install-bundle}
+     pull_policy: never
+@@ -152,6 +162,13 @@ secrets:
+   db_auth_url: { file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/db_auth_url' }
+   db_dispatcher_url:
+     { file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/db_dispatcher_url' }
++  db_mailer_password:
++    { file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/db_mailer_password' }
++  db_mailer_url:
++    { file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/db_mailer_url' }
++  # Present even where no mail is sent, because compose names it. Only the mail worker reads it.
++  mail_relay_password:
++    { file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/mail_relay_password' }
+   objects_access_key:
+     { file: '${ENSEMUS_SECRETS_DIR:?the folder of secrets for this site}/objects_access_key' }
+   objects_secret_key:
+diff --git a/infrastructure/scripts/generate-test-secrets.mjs b/infrastructure/scripts/generate-test-secrets.mjs
+index 8b8dbfe7..dc63a0fc 100644
+--- a/infrastructure/scripts/generate-test-secrets.mjs
++++ b/infrastructure/scripts/generate-test-secrets.mjs
+@@ -26,6 +26,7 @@ for (const role of [
+   'dispatcher',
+   'secrets',
+   'temporal',
++  'mailer',
+ ]) {
+   put(`db_${role}_password`, password);
+ }
+@@ -36,6 +37,7 @@ for (const [name, role, file] of [
+   ['db_auth_url', 'ensemus_auth', 'db_auth_password'],
+   ['db_secrets_url', 'ensemus_secrets', 'db_secrets_password'],
+   ['db_dispatcher_url', 'ensemus_dispatcher', 'db_dispatcher_password'],
++  ['db_mailer_url', 'ensemus_mailer', 'db_mailer_password'],
+ ]) {
+   const pw = await read(file);
+   put(name, () => `postgres://${role}:${pw}@postgres:5432/ensemus`);
+@@ -70,6 +72,8 @@ writeFileSync(
+   }),
+   { mode: 0o644 },
+ );
++// The test mailbox (Mailpit, compose.test.yaml) takes any login, so this only has to exist.
++put('mail_relay_password', password);
+ put('auth_secret', () => randomBytes(32).toString('base64'));
+ put('temporal_codec_key', () => randomBytes(32).toString('base64'));
+ put('next_server_actions_key', () => randomBytes(32).toString('base64'));
+diff --git a/package.json b/package.json
+index ed9626b8..a740019c 100644
+--- a/package.json
++++ b/package.json
+@@ -27,6 +27,8 @@
+     "stack:down": "docker compose -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.test.yaml down -v",
+     "stack:connectors:up": "docker compose --profile connectors -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.test.yaml up -d --build --wait",
+     "stack:connectors:down": "docker compose --profile connectors -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.test.yaml down -v",
++    "stack:mail:up": "docker compose --profile mail -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.test.yaml up -d --build --wait",
++    "stack:mail:down": "docker compose --profile mail -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.test.yaml down -v",
+     "stack:slice-2": "vitest run --project stack tests/stack/slice-2.test.ts",
+     "db:generate": "pnpm --filter @ensemus/database generate"
+   },
+diff --git a/packages/application/package.json b/packages/application/package.json
+index adec3b1d..1a94d0a8 100644
+--- a/packages/application/package.json
++++ b/packages/application/package.json
+@@ -74,7 +74,8 @@
+     "./process-runs": "./src/product/process-runs.ts",
+     "./custom-objects": "./src/product/custom-objects.ts",
+     "./packs": "./src/product/packs.ts",
+-    "./saas/*": "./src/saas/*.ts"
++    "./saas/*": "./src/saas/*.ts",
++    "./platform-mail": "./src/platform-mail.ts"
+   },
+   "scripts": {
+     "typecheck": "tsc --noEmit"
+diff --git a/packages/application/src/people.ts b/packages/application/src/people.ts
+index 3dac438a..195d216c 100644
+--- a/packages/application/src/people.ts
++++ b/packages/application/src/people.ts
+@@ -26,6 +26,7 @@ import { idSchema } from './ids';
+ import { idFromRequest } from './request-id';
+ import { assertActiveMember, closeReviewsForLostAccess } from './work';
+ import { assertInteractivePrivilege, withPrivilegeTx as withTenantTx } from './product/privileged';
++import { queueInvitationMail, type InvitationMail } from './platform-mail';
+ 
+ const FOREIGN_KEY_VIOLATION = '23503';
+ const name = z.string().trim().min(1).max(200);
+@@ -373,11 +374,16 @@ export async function disableMember(
+ const INVITATION_DAYS = 7;
+ const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
+ 
+-/** Returns the token once. Only its hash is stored, so it can never be read back. */
++/**
++ * Returns the token once. Only its hash is stored, so it can never be read back. Where the mail worker
++ * runs, the invitation is also emailed, its link sealed to the worker's key, and `emailed` says whether it
++ * will go; the token is still returned, so the person inviting can copy the link if it does not.
++ */
+ export async function createInvitation(
+   database: AppDatabase,
+   context: TenantContext,
+   raw: { email: string; role?: 'admin' | 'member' },
++  options: { mail?: InvitationMail } = {},
+ ) {
+   requireCapability(context, 'member.invite');
+   const input = parse(
+@@ -408,7 +414,15 @@ export async function createInvitation(
+       targetRef: `invitation:${id}`,
+       decision: 'allow',
+     });
+-    return { id, token };
++    const emailed = options.mail
++      ? await queueInvitationMail(
++          tx,
++          context,
++          { invitationId: id, email: input.email, token },
++          options.mail,
++        )
++      : false;
++    return { id, token, emailed };
+   });
+ }
+ 
+diff --git a/packages/auth/package.json b/packages/auth/package.json
+index a3c920d9..36306037 100644
+--- a/packages/auth/package.json
++++ b/packages/auth/package.json
+@@ -7,7 +7,8 @@
+     ".": "./src/index.ts",
+     "./mfa": "./src/mfa.ts",
+     "./restore": "./src/restore.ts",
+-    "./sso": "./src/sso.ts"
++    "./sso": "./src/sso.ts",
++    "./account-mail": "./src/account-mail.ts"
+   },
+   "scripts": {
+     "typecheck": "tsc --noEmit"
+diff --git a/packages/auth/src/index.ts b/packages/auth/src/index.ts
+index 1d66eed9..739913f1 100644
+--- a/packages/auth/src/index.ts
++++ b/packages/auth/src/index.ts
+@@ -34,6 +34,18 @@ import { createSamlBrowserFlow } from './saml-browser-flow';
+ import { createSamlSelfLinkPlugin } from './saml-self-link';
+ import { createAuthRestoreAdmission } from './restore-admission';
+ import { SAML_BROWSER_COOKIE, samlBrowserCookieValue } from './saml-browser-binding';
++import {
++  accountMailSettings,
++  createAccountRecovery,
++  type AccountMailOptions,
++} from './account-mail';
++
++export {
++  verificationPurposeOf,
++  type AccountMailOptions,
++  type AccountRecovery,
++  type RecoveryOutcome,
++} from './account-mail';
+ 
+ export type OidcProvider = {
+   providerId: string;
+@@ -52,6 +64,11 @@ export type AuthOptions = {
+   sso?: SsoCallbacks;
+   /** Framework plugins, such as Next.js cookies. They run last. */
+   plugins?: BetterAuthPlugin[];
++  /**
++   * Only where the mail worker runs. With it: password reset by email, verified addresses, email change,
++   * and a notice when a password changes. Without it, none of these is offered.
++   */
++  mail?: AccountMailOptions;
+ };
+ 
+ const log = createLogger('auth');
+@@ -88,6 +105,7 @@ const TOO_MANY_REQUESTS = 429;
+ 
+ export function createAuth(options: AuthOptions) {
+   const { db, close } = openAuthDatabase(options.databaseUrl);
++  const mail = options.mail ? accountMailSettings(db, options.baseURL, options.mail) : null;
+   let currentOidcTrust: () => Promise<OidcTrust | null> = async () => null;
+   const primary = createPrimaryAuthentication(
+     db,
+@@ -155,6 +173,15 @@ export function createAuth(options: AuthOptions) {
+         minPasswordLength: 12,
+         maxPasswordLength: 128,
+         disableSignUp: !allowSignup,
++        ...(mail ? mail.emailAndPassword : {}),
++      },
++      ...(mail
++        ? { emailVerification: mail.emailVerification, user: { changeEmail: mail.changeEmail } }
++        : {}),
++      // A reset token is kept only as its hash, so a database read finds nothing that would work. Other
++      // identifiers stay as they are, because ADR-031's own code reads them by value.
++      verification: {
++        storeIdentifier: { default: 'plain', overrides: { 'reset-password:': 'hashed' } },
+       },
+       session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
+       databaseHooks: {
+@@ -177,6 +204,13 @@ export function createAuth(options: AuthOptions) {
+           '/sign-in/email': { window: 60, max: 10 },
+           '/sign-up/email': { window: 60, max: 5 },
+           '/sso/link-self': { window: 60, max: 5 },
++          // Account recovery and verification (0571). The mail queue also limits each address.
++          '/request-password-reset': { window: 60 * 60, max: 5 },
++          '/reset-password': { window: 60, max: 5 },
++          '/change-password': { window: 60, max: 5 },
++          '/change-email': { window: 60, max: 3 },
++          '/send-verification-email': { window: 5 * 60, max: 3 },
++          '/verify-email': { window: 60, max: 10 },
+         },
+       },
+       advanced: {
+@@ -428,7 +462,26 @@ export function createAuth(options: AuthOptions) {
+       },
+     };
+   }
+-  return { auth, close, mfa, redeemSetupToken, sso, submitCredentials, readInteractiveSession };
++  const account = createAccountRecovery({
++    db,
++    baseURL: options.baseURL,
++    handler: (request) => auth.handler(request),
++    verifyPassword: async (password, headers) =>
++      (await auth.api.verifyPassword({ body: { password }, headers })).status === true,
++    queuePasswordChanged: mail ? mail.queuePasswordChanged : null,
++  });
++  return {
++    auth,
++    close,
++    mfa,
++    redeemSetupToken,
++    sso,
++    submitCredentials,
++    readInteractiveSession,
++    /** Account recovery and verification. Each fails closed where `mail` was not given. */
++    account,
++    mailEnabled: mail !== null,
++  };
+ }
+ 
+ export type EnsemusAuth = ReturnType<typeof createAuth>['auth'];
+diff --git a/packages/config/src/index.test.ts b/packages/config/src/index.test.ts
+index 7ef2495b..abb97cef 100644
+--- a/packages/config/src/index.test.ts
++++ b/packages/config/src/index.test.ts
+@@ -25,9 +25,17 @@ describe('loadWebConfig', () => {
+       publicUrl: 'https://e.example',
+       allowSignup: false,
+       connectorsEnabled: false,
++      mailEnabled: false,
+     });
+   });
+ 
++  it('turns platform email on only when asked', () => {
++    expect(loadWebConfig({ ...valid, ENSEMUS_MAIL_ENABLED: 'true' }).mailEnabled).toBe(true);
++    expect(() => loadWebConfig({ ...valid, ENSEMUS_MAIL_ENABLED: 'yes' })).toThrow(
++      'ENSEMUS_MAIL_ENABLED',
++    );
++  });
++
+   it('turns connectors on only when asked', () => {
+     expect(loadWebConfig({ ...valid, ENSEMUS_CONNECTORS_ENABLED: 'true' }).connectorsEnabled).toBe(
+       true,
+diff --git a/packages/config/src/index.ts b/packages/config/src/index.ts
+index 7610c698..d62f3647 100644
+--- a/packages/config/src/index.ts
++++ b/packages/config/src/index.ts
+@@ -34,6 +34,9 @@ const webSchema = z.object({
+   // Off unless the connector worker is running. Off means no connection can be made, and the webhook
+   // address answers as if it does not exist, so nothing waits for a worker that is not there (ADR-027).
+   ENSEMUS_CONNECTORS_ENABLED: z.enum(['true', 'false']).default('false'),
++  // Off unless the mail worker is running (the `mail` profile). Off means nobody is promised an email:
++  // password reset by email is not offered, and an invitation is a link to copy (0571).
++  ENSEMUS_MAIL_ENABLED: z.enum(['true', 'false']).default('false'),
+ });
+ 
+ const uuidValue = z.uuid();
+@@ -94,6 +97,7 @@ export function loadWebConfig(env: NodeJS.ProcessEnv = process.env) {
+     publicUrl: parsed.data.ENSEMUS_PUBLIC_URL,
+     allowSignup: parsed.data.ENSEMUS_ALLOW_SIGNUP === 'true',
+     connectorsEnabled: parsed.data.ENSEMUS_CONNECTORS_ENABLED === 'true',
++    mailEnabled: parsed.data.ENSEMUS_MAIL_ENABLED === 'true',
+   };
+ }
+ 
+diff --git a/packages/connectors/package.json b/packages/connectors/package.json
+index c578d664..b586ab4e 100644
+--- a/packages/connectors/package.json
++++ b/packages/connectors/package.json
+@@ -20,7 +20,9 @@
+     "./microsoft/tools": "./src/microsoft/tools.ts",
+     "./microsoft": "./src/microsoft/index.ts",
+     "./mcp": "./src/mcp/index.ts",
+-    "./payment": "./src/payment/index.ts"
++    "./payment": "./src/payment/index.ts",
++    "./email/smtp": "./src/email/smtp.ts",
++    "./email/message": "./src/email/message.ts"
+   },
+   "scripts": {
+     "typecheck": "tsc --noEmit"
+diff --git a/packages/connectors/src/email/message.ts b/packages/connectors/src/email/message.ts
+index 1de26c45..7e831abd 100644
+--- a/packages/connectors/src/email/message.ts
++++ b/packages/connectors/src/email/message.ts
+@@ -1,6 +1,7 @@
+ // Turns an approved payload into the exact bytes that go out. Pure, so the rules can be tested with no
+ // socket. The contract schema already refuses a line break in any field, and this refuses it again on its
+-// own, because an injected header is an email to someone nobody approved (ADR-027 D1).
++// own, because an injected header is an email to someone nobody approved (ADR-027 D1). The platform
++// mailer (workers/workflow/src/mail) builds its messages from the same header and body rules.
+ import type { EmailSendPayload } from '@ensemus/contracts/external-actions';
+ 
+ /** Carries no text from what it refused, since that could be anything in the payload. */
+@@ -31,12 +32,12 @@ const MAX_ENCODED_WORD_BYTES = 42;
+ const MAX_BODY_LINE = 998;
+ const MAX_QP_LINE = 76;
+ 
+-function checkAddress(address: string): string {
++export function checkAddress(address: string): string {
+   if (typeof address !== 'string' || !ADDRESS.test(address)) throw new UnsafeMessage();
+   return address;
+ }
+ 
+-function checkText(text: string): string {
++export function checkText(text: string): string {
+   if (typeof text !== 'string' || LINE_BREAKING.test(text)) throw new UnsafeMessage();
+   return text;
+ }
+@@ -66,7 +67,7 @@ function encodedWords(text: string): string[] {
+ }
+ 
+ /** Folds on spaces. An encoded word or an address is never split, because neither holds a space. */
+-function header(name: string, value: string): string {
++export function header(name: string, value: string): string {
+   const lines: string[] = [];
+   let line = `${name}:`;
+   for (const token of value.split(' ')) {
+@@ -81,19 +82,19 @@ function header(name: string, value: string): string {
+   return lines.join('\r\n');
+ }
+ 
+-function phrase(name: string): string {
++export function phrase(name: string): string {
+   if (isPlainHeaderText(name)) return `"${name.replace(/(["\\])/g, '\\$1')}"`;
+   return encodedWords(name).join(' ');
+ }
+ 
+-const unstructured = (text: string) =>
++export const unstructured = (text: string) =>
+   isPlainHeaderText(text) ? text : encodedWords(text).join(' ');
+ 
+ const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+ const pad = (value: number) => String(value).padStart(2, '0');
+ 
+-function rfc5322Date(date: Date): string {
++export function rfc5322Date(date: Date): string {
+   return (
+     `${DAYS[date.getUTCDay()]}, ${pad(date.getUTCDate())} ${MONTHS[date.getUTCMonth()]} ` +
+     `${date.getUTCFullYear()} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:` +
+@@ -123,7 +124,7 @@ function quotedPrintableLine(line: string): string {
+   return out.join('');
+ }
+ 
+-function encodeBody(text: string): { encoding: '7bit' | 'quoted-printable'; body: string } {
++export function encodeBody(text: string): { encoding: '7bit' | 'quoted-printable'; body: string } {
+   const lines = text.split(/\r\n|\r|\n/);
+   const plain = lines.every(
+     (line) => line.length <= MAX_BODY_LINE && /^[\t\x20-\x7e]*$/.test(line),
+diff --git a/packages/contracts/generated/openapi.d.ts b/packages/contracts/generated/openapi.d.ts
+index 003ccb3e..67beb0e2 100644
+--- a/packages/contracts/generated/openapi.d.ts
++++ b/packages/contracts/generated/openapi.d.ts
+@@ -2718,6 +2718,94 @@ export interface paths {
+         patch?: never;
+         trace?: never;
+     };
++    "/organizations/{organization_id}/notification-preferences": {
++        parameters: {
++            query?: never;
++            header?: never;
++            path: {
++                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
++                organization_id: components["parameters"]["OrganizationID"];
++            };
++            cookie?: never;
++        };
++        /**
++         * Read what the caller is emailed about in this organization
++         * @description The caller's own choices, one per topic, with each topic's default where no choice was made. Everything still appears in the in-app inbox, whatever is chosen. Essential mail about the organization's access is always sent and has no topic here.
++         */
++        get: {
++            parameters: {
++                query?: never;
++                header?: never;
++                path: {
++                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
++                    organization_id: components["parameters"]["OrganizationID"];
++                };
++                cookie?: never;
++            };
++            requestBody?: never;
++            responses: {
++                /** @description The caller's email choices */
++                200: {
++                    headers: {
++                        [name: string]: unknown;
++                    };
++                    content: {
++                        "application/json": components["schemas"]["NotificationPreferences"];
++                    };
++                };
++                401: components["responses"]["Unauthorized"];
++                403: components["responses"]["Forbidden"];
++                404: components["responses"]["NotFound"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
++            };
++        };
++        /**
++         * Choose what the caller is emailed about in this organization
++         * @description Sets the named topics only. A topic set to its default keeps no choice, so a later default reaches it. Only a person can choose, never an agent or a service. Setting the same choices again changes nothing.
++         */
++        put: {
++            parameters: {
++                query?: never;
++                header?: never;
++                path: {
++                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
++                    organization_id: components["parameters"]["OrganizationID"];
++                };
++                cookie?: never;
++            };
++            requestBody: {
++                content: {
++                    "application/json": components["schemas"]["NotificationPreferencesUpdate"];
++                };
++            };
++            responses: {
++                /** @description The caller's email choices after the change */
++                200: {
++                    headers: {
++                        [name: string]: unknown;
++                    };
++                    content: {
++                        "application/json": components["schemas"]["NotificationPreferences"];
++                    };
++                };
++                400: components["responses"]["BadRequest"];
++                401: components["responses"]["Unauthorized"];
++                403: components["responses"]["Forbidden"];
++                404: components["responses"]["NotFound"];
++                413: components["responses"]["PayloadTooLarge"];
++                415: components["responses"]["UnsupportedMediaType"];
++                500: components["responses"]["InternalError"];
++                503: components["responses"]["RestorePending"];
++            };
++        };
++        post?: never;
++        delete?: never;
++        options?: never;
++        head?: never;
++        patch?: never;
++        trace?: never;
++    };
+     "/organizations/{organization_id}/entitlements": {
+         parameters: {
+             query?: never;
+@@ -9585,6 +9673,28 @@ export interface components {
+             /** Format: date-time */
+             created_at: string;
+         };
++        /** @enum {string} */
++        NotificationTopic: "approvals" | "answers" | "billing" | "support" | "activity";
++        /**
++         * @description As it happens, one summary a day, or not by email at all.
++         * @enum {string}
++         */
++        NotificationDelivery: "immediate" | "daily" | "off";
++        NotificationPreferences: {
++            preferences: {
++                topic: components["schemas"]["NotificationTopic"];
++                delivery: components["schemas"]["NotificationDelivery"];
++                /** @description No choice was made, so this is the topic's default. */
++                isDefault: boolean;
++            }[];
++        };
++        NotificationPreferencesUpdate: {
++            approvals?: components["schemas"]["NotificationDelivery"];
++            answers?: components["schemas"]["NotificationDelivery"];
++            billing?: components["schemas"]["NotificationDelivery"];
++            support?: components["schemas"]["NotificationDelivery"];
++            activity?: components["schemas"]["NotificationDelivery"];
++        };
+         MemberConnectionCapabilities: {
+             capabilities: ("mail" | "calendar" | "documents" | "chat")[];
+         };
+diff --git a/packages/database/drizzle.config.ts b/packages/database/drizzle.config.ts
+index 7362a8c1..3ca5a559 100644
+--- a/packages/database/drizzle.config.ts
++++ b/packages/database/drizzle.config.ts
+@@ -27,6 +27,7 @@ export default defineConfig({
+     './src/schema-process-authority.ts',
+     './src/schema-sovereign.ts',
+     './src/schema-saas.ts',
++    './src/schema-mail.ts',
+   ],
+   out: './migrations',
+   casing: 'snake_case',
+diff --git a/packages/database/migrations/meta/_journal.json b/packages/database/migrations/meta/_journal.json
+index ff9e2f76..ef7b7825 100644
+--- a/packages/database/migrations/meta/_journal.json
++++ b/packages/database/migrations/meta/_journal.json
+@@ -855,6 +855,20 @@
+       "when": 1794201807523,
+       "tag": "0565_suite_review_fixes",
+       "breakpoints": true
++    },
++    {
++      "idx": 122,
++      "version": "7",
++      "when": 1794201807524,
++      "tag": "0570_platform_mail",
++      "breakpoints": true
++    },
++    {
++      "idx": 123,
++      "version": "7",
++      "when": 1794201807525,
++      "tag": "0571_platform_mail_security",
++      "breakpoints": true
+     }
+   ]
+ }
+diff --git a/packages/database/package.json b/packages/database/package.json
+index 1b142b5a..3497854b 100644
+--- a/packages/database/package.json
++++ b/packages/database/package.json
+@@ -20,7 +20,8 @@
+     "./payment-routing": "./src/payment-routing.ts",
+     "./operator": "./src/operator.ts",
+     "./support": "./src/support.ts",
+-    "./eraser": "./src/eraser.ts"
++    "./eraser": "./src/eraser.ts",
++    "./mailer": "./src/mailer.ts"
+   },
+   "scripts": {
+     "typecheck": "tsc --noEmit",
+diff --git a/packages/database/src/auth.ts b/packages/database/src/auth.ts
+index 4df320d2..a9b9e4fb 100644
+--- a/packages/database/src/auth.ts
++++ b/packages/database/src/auth.ts
+@@ -16,6 +16,13 @@ export {
+ } from './restore-authority';
+ export { invalidateRestoredAuthentication, type AuthRestoreInvalidation } from './auth-restore';
+ export { createVerifiedInteractiveIdentity } from './interactive-identity';
++export {
++  clearMailSuppression,
++  queueAccountMail,
++  reserveReauthentication,
++  type AccountMailKind,
++} from './auth-mail';
++export type { SealedLink } from './mailer';
+ export {
+   prepareNativeSamlLinkSource,
+   storeNativeSamlBrowserIntent,
+diff --git a/packages/database/src/index.ts b/packages/database/src/index.ts
+index 1c765c70..9867adad 100644
+--- a/packages/database/src/index.ts
++++ b/packages/database/src/index.ts
+@@ -35,6 +35,7 @@ export {
+   type WebhookEndpointRow,
+ } from './tenant';
+ export type { VerifiedInteractiveIdentity } from './interactive-identity';
++export { withMailUnsubscribeTx } from './mail-tenant';
+ export {
+   RestoreAdmissionDenied,
+   assertRestoreAdmission,
+@@ -69,3 +70,4 @@ export * from './schema-artifact-provenance';
+ export * from './schema-client-access';
+ export * from './schema-sovereign';
+ export * from './schema-saas';
++export * from './schema-mail';
+diff --git a/packages/database/src/tenant.ts b/packages/database/src/tenant.ts
+index 50a142a3..b1d3c258 100644
+--- a/packages/database/src/tenant.ts
++++ b/packages/database/src/tenant.ts
+@@ -108,6 +108,7 @@ export class AppDatabase {
+         'app.process_step_run_id': '',
+         'app.process_step_key': '',
+         'app.payment_customer_hash': '',
++        'app.mail_unsubscribe_token': '',
+         'lifecycle.erasure_count_org': '',
+         'lifecycle.standing_org': '',
+         'billing.entitlement_org': '',
+diff --git a/packages/domain/package.json b/packages/domain/package.json
+index 274f6177..1d440f43 100644
+--- a/packages/domain/package.json
++++ b/packages/domain/package.json
+@@ -35,7 +35,10 @@
+     "./portability": "./src/portability.ts",
+     "./portable-definition": "./src/portable-definition.ts",
+     "./sovereign-events": "./src/sovereign-events.ts",
+-    "./workspace-suites": "./src/workspace-suites.ts"
++    "./workspace-suites": "./src/workspace-suites.ts",
++    "./mail": "./src/mail.ts",
++    "./mail-templates": "./src/mail-templates.ts",
++    "./notification-copy": "./src/notification-copy.ts"
+   },
+   "scripts": {
+     "typecheck": "tsc --noEmit"
+diff --git a/packages/domain/src/portability.ts b/packages/domain/src/portability.ts
+index 5c2426a6..43a3aca9 100644
+--- a/packages/domain/src/portability.ts
++++ b/packages/domain/src/portability.ts
+@@ -337,6 +337,14 @@ export const PORTABILITY_INVENTORY = [
+   // is never exported or replayed. Which capabilities members may connect is set again by an admin.
+   inventory('integrations.suite_reads', 'agents', 'private_excluded'),
+   inventory('integrations.suite_settings', 'connections', 'operational_excluded'),
++  // 0570 (platform email). The queues hold links with live tokens, sealed, and an unsubscribe token is a
++  // permission: none is ever exported or replayed. A bounce belongs to the address, not to a company, and
++  // a person chooses what they are emailed again after an import.
++  inventory('platform.account_mail_outbox', 'people', 'credentials_excluded'),
++  inventory('platform.mail_outbox', 'people', 'credentials_excluded'),
++  inventory('platform.mail_suppressions', 'people', 'operational_excluded'),
++  inventory('platform.mail_unsubscribe_tokens', 'people', 'credentials_excluded'),
++  inventory('org.notification_preferences', 'people', 'operational_excluded'),
+ ] as const;
+ 
+ export const PORTABILITY_INVENTORY_PROFILES = {
+diff --git a/tests/helpers/stack.ts b/tests/helpers/stack.ts
+index 3f10d9af..7c7a306e 100644
+--- a/tests/helpers/stack.ts
++++ b/tests/helpers/stack.ts
+@@ -25,6 +25,7 @@ export const urls = {
+   app: () => dbUrl('ensemus_app', 'db_app_password'),
+   auth: () => dbUrl('ensemus_auth', 'db_auth_password'),
+   dispatcher: () => dbUrl('ensemus_dispatcher', 'db_dispatcher_password'),
++  mailer: () => dbUrl('ensemus_mailer', 'db_mailer_password'),
+   secrets: () => dbUrl('ensemus_secrets', 'db_secrets_password'),
+   // Needs the provisioning step recorded in ADR-028 under "Role provisioning".
+   agent: () => dbUrl('ensemus_agent', 'db_agent_password'),
+diff --git a/workers/workflow/scripts/build.mjs b/workers/workflow/scripts/build.mjs
+index 097f2cc7..cfe2b3b1 100644
+--- a/workers/workflow/scripts/build.mjs
++++ b/workers/workflow/scripts/build.mjs
+@@ -25,6 +25,8 @@ await build({
+     'src/reapply-ledger.ts',
+     'src/connector-worker.ts',
+     'src/egress-gateway.ts',
++    // Platform email (0571): queues only in the web tier, sent from here alone.
++    'src/mail-worker.ts',
+     'src/agent-main.ts',
+     'src/halt-global.ts',
+     'src/knowledge-worker.ts',

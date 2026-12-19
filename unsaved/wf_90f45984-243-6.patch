@@ -1,0 +1,209 @@
+diff --git a/packages/application/src/portability-import.ts b/packages/application/src/portability-import.ts
+index da87d9c6..14824ea4 100644
+--- a/packages/application/src/portability-import.ts
++++ b/packages/application/src/portability-import.ts
+@@ -82,7 +82,14 @@ import type { LedgerReader } from './tombstone-ledger';
+ 
+ export { parentsFirst } from './portability-sections-import';
+ 
+-import { assertActiveMember, auditAction, loadChangeable, loadReadable, notify, setOwner } from './work';
++import {
++  assertActiveMember,
++  auditAction,
++  loadChangeable,
++  loadReadable,
++  notify,
++  setOwner,
++} from './work';
+ 
+ export type OrganizationImportView = {
+   id: string;
+@@ -1383,7 +1390,10 @@ async function joinTeam(
+   holding: ImportHolding,
+   membershipId: string,
+ ) {
+-  const [team] = await tx.select({ id: teams.id }).from(teams).where(eq(teams.id, holding.target_id));
++  const [team] = await tx
++    .select({ id: teams.id })
++    .from(teams)
++    .where(eq(teams.id, holding.target_id));
+   if (!team) return;
+   await tx
+     .insert(teamMemberships)
+diff --git a/packages/application/src/portability-sections-import.ts b/packages/application/src/portability-sections-import.ts
+index 27e72f3e..b717c4a9 100644
+--- a/packages/application/src/portability-sections-import.ts
++++ b/packages/application/src/portability-sections-import.ts
+@@ -449,7 +449,8 @@ const WRITERS: {
+       let parentId = record.parent_id;
+       if (
+         parentId &&
+-        (broken.has(record.id) || !(inserted.has(parentId) || (await workExists(page.tx, parentId))))
++        (broken.has(record.id) ||
++          !(inserted.has(parentId) || (await workExists(page.tx, parentId))))
+       ) {
+         page.warn('RELATION_DANGLING');
+         parentId = null;
+diff --git a/tests/integration/fixtures/archive-builder.ts b/tests/integration/fixtures/archive-builder.ts
+index 5fd73f0b..fb9c3b8b 100644
+--- a/tests/integration/fixtures/archive-builder.ts
++++ b/tests/integration/fixtures/archive-builder.ts
+@@ -110,7 +110,11 @@ export function manifestFor(
+     initiated_by_membership_id: randomUUID(),
+     source_release: 'test',
+     scope: 'standard',
+-    excluded: spec.excluded ?? { restricted_work: 0, restricted_artifacts: 0, restricted_clients: 0 },
++    excluded: spec.excluded ?? {
++      restricted_work: 0,
++      restricted_artifacts: 0,
++      restricted_clients: 0,
++    },
+     sections,
+     parts: [...parts],
+     encryption: { scheme: 'ensemus.sealed/v1', recipient_key_id: recipient.keyId },
+@@ -215,7 +219,12 @@ export function sourceTenant(names = 'Source') {
+         section: 'organizations',
+         recordKind: 'organizations',
+         records: [
+-          { kind: 'organization', name: `${names} Ltd`, commercial_mode: 'sovereign', created_at: at },
++          {
++            kind: 'organization',
++            name: `${names} Ltd`,
++            commercial_mode: 'sovereign',
++            created_at: at,
++          },
+         ],
+       },
+       {
+@@ -319,7 +328,11 @@ export function sourceTenant(names = 'Source') {
+         section: 'relations',
+         recordKind: 'work_dependencies',
+         records: [
+-          { kind: 'work_dependency', prerequisite_id: ids.parentWork, dependent_id: ids.movingWork },
++          {
++            kind: 'work_dependency',
++            prerequisite_id: ids.parentWork,
++            dependent_id: ids.movingWork,
++          },
+         ],
+       },
+       {
+@@ -382,7 +395,12 @@ export function sourceTenant(names = 'Source') {
+         section: 'tombstones',
+         recordKind: 'tombstones',
+         records: [
+-          { kind: 'tombstone', target_type: 'artifact', target_id: ids.deletedFile, deleted_at: at },
++          {
++            kind: 'tombstone',
++            target_type: 'artifact',
++            target_id: ids.deletedFile,
++            deleted_at: at,
++          },
+         ],
+       },
+       {
+diff --git a/tests/integration/organization-import.test.ts b/tests/integration/organization-import.test.ts
+index 17fbfad8..c4b93529 100644
+--- a/tests/integration/organization-import.test.ts
++++ b/tests/integration/organization-import.test.ts
+@@ -110,7 +110,11 @@ describe('importing an organization archive', () => {
+   const joinAs = async (owner: TenantContext, role: 'admin' | 'member') => {
+     const user = await makeUser(role);
+     const invitation = await createInvitation(db(), owner, { email: user.email, role });
+-    await acceptInvitation(db(), { userId: user.id, email: user.email, emailVerified: true }, invitation.token);
++    await acceptInvitation(
++      db(),
++      { userId: user.id, email: user.email, emailVerified: true },
++      invitation.token,
++    );
+     return resolveTenantContext(db(), user.id, owner.organizationId);
+   };
+ 
+@@ -281,7 +285,9 @@ describe('importing an organization archive', () => {
+       expect(await rows(owner, (tx) => tx.select().from(externalActions))).toEqual([]);
+       expect(await rows(owner, (tx) => tx.select().from(workTransitions))).toEqual([]);
+       // Those three of the history came through as history.
+-      expect((await rows(owner, (tx) => tx.select().from(importedRecords))).length).toBeGreaterThanOrEqual(3);
++      expect(
++        (await rows(owner, (tx) => tx.select().from(importedRecords))).length,
++      ).toBeGreaterThanOrEqual(3);
+ 
+       const work = await rows(owner, (tx) => tx.select().from(workUnits));
+       const statusOf = (id: string) => work.find((unit) => unit.id === id)?.status;
+diff --git a/tests/unit/hostile-archive.test.ts b/tests/unit/hostile-archive.test.ts
+index 1ae97423..8971c911 100644
+--- a/tests/unit/hostile-archive.test.ts
++++ b/tests/unit/hostile-archive.test.ts
+@@ -251,10 +251,7 @@ describe('a hostile archive is a named failure', () => {
+     const path = recordPartPath('clients', 'clients', 1);
+     const { file, part } = sealPart(other, 'clients', path, lines, 1);
+     const honest = buildArchive(recipient, clientsOnly([]));
+-    const bytes = buildTar([
+-      sealManifest(recipient, { ...honest.manifest, parts: [part] }),
+-      file,
+-    ]);
++    const bytes = buildTar([sealManifest(recipient, { ...honest.manifest, parts: [part] }), file]);
+     expect(await inspect(bytes)).toEqual({
+       ok: false,
+       code: 'WRONG_KEY',
+@@ -370,9 +367,9 @@ describe('a hostile archive is a named failure', () => {
+ 
+   it('a record over MAX_RECORD_BYTES', async () => {
+     const line = JSON.stringify({ ...goodClient(), display_name: 'x'.repeat(MAX_RECORD_BYTES) });
+-    expect(await inspect(withReplacedRecords('clients', Buffer.from(`${line}\n`), 1))).toMatchObject(
+-      { ok: false, code: 'RECORD_REFUSED' },
+-    );
++    expect(
++      await inspect(withReplacedRecords('clients', Buffer.from(`${line}\n`), 1)),
++    ).toMatchObject({ ok: false, code: 'RECORD_REFUSED' });
+   });
+ 
+   it.each([
+@@ -436,7 +433,7 @@ function fakeDatabase(row: Record<string, unknown>) {
+   const writes: { table: string; values: Record<string, unknown> }[] = [];
+   const updates: { table: string; set: Record<string, unknown> }[] = [];
+   const nameOf = getTableConfigName;
+-  const chain =(result: () => unknown[]): unknown =>
++  const chain = (result: () => unknown[]): unknown =>
+     new Proxy(
+       {},
+       {
+@@ -757,7 +754,8 @@ describe('the runner', () => {
+     ).toEqual([]);
+     expect(
+       fake.writes.filter(
+-        ({ table, values }) => table === 'platform.tombstones' && values.targetId === ids.deletedFile,
++        ({ table, values }) =>
++          table === 'platform.tombstones' && values.targetId === ids.deletedFile,
+       ),
+     ).toHaveLength(1);
+   });
+diff --git a/workers/workflow/src/organization-import-command.test.ts b/workers/workflow/src/organization-import-command.test.ts
+index 311ad5c4..15312c6e 100644
+--- a/workers/workflow/src/organization-import-command.test.ts
++++ b/workers/workflow/src/organization-import-command.test.ts
+@@ -6,7 +6,11 @@ import { join } from 'node:path';
+ import { AppError, type ImportRunResult } from '@ensemus/application';
+ import type { AppDatabase } from '@ensemus/database';
+ import { afterAll, describe, expect, it } from 'vitest';
+-import { exitCodeFor, organizationImportCommand, type ImportCommandDeps } from './organization-import-command';
++import {
++  exitCodeFor,
++  organizationImportCommand,
++  type ImportCommandDeps,
++} from './organization-import-command';
+ 
+ const folder = mkdtempSync(join(tmpdir(), 'organization-import-'));
+ afterAll(() => rmSync(folder, { recursive: true, force: true }));
+@@ -91,10 +95,7 @@ describe('refusing to start', () => {
+     ['no archive', () => ['--organization', organization, '--import', importId, '--key-file', 'k']],
+     ['no key file', () => ['--organization', organization, '--import', importId, '--archive', 'a']],
+     ['a key on the command line', () => [...goodArguments('a', 'k'), '--key', 'PEM']],
+-    [
+-      'files with --interrupted',
+-      () => [...goodArguments('a', 'k'), '--interrupted'],
+-    ],
++    ['files with --interrupted', () => [...goodArguments('a', 'k'), '--interrupted']],
+     ['a key file that is not there', () => goodArguments(fileWith('archive'), missing())],
+     ['a key file that is a folder', () => goodArguments(fileWith('archive'), folder)],
+     ['an archive that is not there', () => goodArguments(missing(), fileWith('key'))],

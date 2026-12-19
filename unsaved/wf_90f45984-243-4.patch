@@ -1,0 +1,674 @@
+diff --git a/infrastructure/compose/sovereign/README.md b/infrastructure/compose/sovereign/README.md
+index 701325c1..93fc4b07 100644
+--- a/infrastructure/compose/sovereign/README.md
++++ b/infrastructure/compose/sovereign/README.md
+@@ -16,16 +16,16 @@ docker compose -p <project> [--env-file <file>] -f compose/compose.yaml -f compo
+ 
+ `install-bundle` loads each archive, checks its image ID against the signed manifest, and only then names it `ensemus-sovereign/<name>:<version>`. So each service uses that name, sets `pull_policy: never`, and removes `build:` with `!reset null`. `ENSEMUS_RELEASE` is set by the tool.
+ 
+-| Service | Image |
+-|---|---|
+-| `web` | `ensemus-sovereign/web:${ENSEMUS_RELEASE}` |
+-| `worker`, `dispatcher`, `migrate` | `ensemus-sovereign/worker:${ENSEMUS_RELEASE}` |
+-| `proxy` | `ensemus-sovereign/proxy:${ENSEMUS_RELEASE}` |
+-| `postgres` | `ensemus-sovereign/postgres:${ENSEMUS_RELEASE}` |
++| Service                                 | Image                                                       |
++| --------------------------------------- | ----------------------------------------------------------- |
++| `web`                                   | `ensemus-sovereign/web:${ENSEMUS_RELEASE}`                  |
++| `worker`, `dispatcher`, `migrate`       | `ensemus-sovereign/worker:${ENSEMUS_RELEASE}`               |
++| `proxy`                                 | `ensemus-sovereign/proxy:${ENSEMUS_RELEASE}`                |
++| `postgres`                              | `ensemus-sovereign/postgres:${ENSEMUS_RELEASE}`             |
+ | `temporal-schema`, `temporal-namespace` | `ensemus-sovereign/temporal-admin-tools:${ENSEMUS_RELEASE}` |
+-| `temporal` | `ensemus-sovereign/temporal:${ENSEMUS_RELEASE}` |
+-| `valkey` | `ensemus-sovereign/valkey:${ENSEMUS_RELEASE}` |
+-| `objects` | `ensemus-sovereign/objects:${ENSEMUS_RELEASE}` |
++| `temporal`                              | `ensemus-sovereign/temporal:${ENSEMUS_RELEASE}`             |
++| `valkey`                                | `ensemus-sovereign/valkey:${ENSEMUS_RELEASE}`               |
++| `objects`                               | `ensemus-sovereign/objects:${ENSEMUS_RELEASE}`              |
+ 
+ The digest pins in `compose.yaml` cannot stay. An image saved and loaded by its ID has no repository digest to match, so a pinned name would not find it, and Compose would try to fetch it. The digest check moves to the install tool, which also confirms at the smoke test that each running container is the signed image.
+ 
+diff --git a/infrastructure/scripts/build-bundle.mjs b/infrastructure/scripts/build-bundle.mjs
+index d650c49f..571ac63b 100644
+--- a/infrastructure/scripts/build-bundle.mjs
++++ b/infrastructure/scripts/build-bundle.mjs
+@@ -131,7 +131,8 @@ function checkRequest(options) {
+     ['major', 'minor', 'patch'].includes(options.kind),
+     DAY.test(options.publishedOn ?? ''),
+     /^[0-9a-f]{40}$/.test(options.gitCommit ?? ''),
+-    typeof options.workflowCompatibility === 'string' && options.workflowCompatibility.trim() !== '',
++    typeof options.workflowCompatibility === 'string' &&
++      options.workflowCompatibility.trim() !== '',
+     typeof options.keyId === 'string' && /^[a-z0-9][a-z0-9_.-]{0,63}$/.test(options.keyId),
+     options.images.length > 0,
+     options.images.every(({ name, ref }) => IMAGE_NAME.test(name) && Boolean(ref)),
+@@ -333,7 +334,9 @@ export async function buildBundle(options, io) {
+ /** `name=reference`, where a reference may itself hold no equals sign worth keeping apart. */
+ function parseImage(text) {
+   const at = text.indexOf('=');
+-  return at < 1 ? refuse('BAD_RELEASE_FACTS', text) : { name: text.slice(0, at), ref: text.slice(at + 1) };
++  return at < 1
++    ? refuse('BAD_RELEASE_FACTS', text)
++    : { name: text.slice(0, at), ref: text.slice(at + 1) };
+ }
+ 
+ function parseModel(text) {
+diff --git a/infrastructure/scripts/bundle-rehearsal.mjs b/infrastructure/scripts/bundle-rehearsal.mjs
+index 401f04f9..cb24c3ed 100644
+--- a/infrastructure/scripts/bundle-rehearsal.mjs
++++ b/infrastructure/scripts/bundle-rehearsal.mjs
+@@ -129,9 +129,13 @@ const recordedVersions = () =>
+ 
+ /** Whatever Compose has running for this project, with no compose files needed to ask. */
+ const runningServices = () =>
+-  execFileSync('docker', ['ps', '--filter', `label=com.docker.compose.project=${PROJECT}`, '--format', '{{.Image}}'], {
+-    encoding: 'utf8',
+-  })
++  execFileSync(
++    'docker',
++    ['ps', '--filter', `label=com.docker.compose.project=${PROJECT}`, '--format', '{{.Image}}'],
++    {
++      encoding: 'utf8',
++    },
++  )
+     .trim()
+     .split('\n')
+     .filter(Boolean);
+@@ -144,7 +148,9 @@ function requireThings() {
+     [join(root, '.local', 'secrets'), 'generated test secrets (pnpm stack:secrets)'],
+   ].filter(([path]) => !existsSync(path));
+   if (missing.length > 0) {
+-    throw new RehearsalFailed(`Not ready to run. Missing: ${missing.map(([, what]) => what).join(', ')}`);
++    throw new RehearsalFailed(
++      `Not ready to run. Missing: ${missing.map(([, what]) => what).join(', ')}`,
++    );
+   }
+ }
+ 
+@@ -220,9 +226,13 @@ const buildOne = async (version, images, compatibility) => {
+ async function rehearse() {
+   requireThings();
+   mkdirSync(work, { recursive: true });
+-  execFileSync(process.execPath, [join(root, 'workers/workflow/scripts/build-sovereign-tools.mjs')], {
+-    stdio: 'inherit',
+-  });
++  execFileSync(
++    process.execPath,
++    [join(root, 'workers/workflow/scripts/build-sovereign-tools.mjs')],
++    {
++      stdio: 'inherit',
++    },
++  );
+   const privateKey = generateThrowawayKey();
+   writeFileSync(
+     envFile,
+@@ -259,8 +269,18 @@ async function rehearse() {
+   note('built two bundles', `${values.from} and ${values.to}`);
+ 
+   // Refusals that need no stack.
+-  tool('verify the older bundle', 'verify-bundle.mjs', [older.outDir, '--trust-root', trustRoot], {});
+-  tool('verify the newer bundle', 'verify-bundle.mjs', [newer.outDir, '--trust-root', trustRoot], {});
++  tool(
++    'verify the older bundle',
++    'verify-bundle.mjs',
++    [older.outDir, '--trust-root', trustRoot],
++    {},
++  );
++  tool(
++    'verify the newer bundle',
++    'verify-bundle.mjs',
++    [newer.outDir, '--trust-root', trustRoot],
++    {},
++  );
+   const planted = join(newer.outDir, 'planted.txt');
+   writeFileSync(planted, 'not signed');
+   tool('an added file', 'verify-bundle.mjs', [newer.outDir, '--trust-root', trustRoot], {
+@@ -276,9 +296,14 @@ async function rehearse() {
+   writeFileSync(composeInBundle, composeText);
+   const rootInside = join(newer.outDir, 'trust-root.json');
+   writeFileSync(rootInside, readFileSync(trustRoot));
+-  tool('a trust root inside the bundle', 'verify-bundle.mjs', [newer.outDir, '--trust-root', rootInside], {
+-    code: 'TRUST_ROOT_INSIDE_BUNDLE',
+-  });
++  tool(
++    'a trust root inside the bundle',
++    'verify-bundle.mjs',
++    [newer.outDir, '--trust-root', rootInside],
++    {
++      code: 'TRUST_ROOT_INSIDE_BUNDLE',
++    },
++  );
+   rmSync(rootInside);
+ 
+   // A first install, on a stack with nothing behind it.
+@@ -299,9 +324,14 @@ async function rehearse() {
+   wrong.images[0].digest = `sha256:${'0'.repeat(64)}`;
+   writeFileSync(manifestPath, signManifest(wrong, privateKey, KEY_ID));
+   const before = runningServices().sort().join();
+-  install('a loaded image that differs from the manifest', newer.outDir, ['--backup-reference', 'none'], {
+-    code: 'IMAGE_DIGEST_DIFFERS',
+-  });
++  install(
++    'a loaded image that differs from the manifest',
++    newer.outDir,
++    ['--backup-reference', 'none'],
++    {
++      code: 'IMAGE_DIGEST_DIFFERS',
++    },
++  );
+   writeFileSync(manifestPath, goodManifest);
+   if (runningServices().sort().join() !== before) {
+     fail('a loaded image that differs from the manifest', 'the running stack changed');
+@@ -310,17 +340,26 @@ async function rehearse() {
+ 
+   // Back up first. The restore slice owns these scripts, and the backup is the only way back.
+   const backupFolder = join(work, 'backup');
+-  const backup = spawnSync(process.execPath, [backupScript, '--project', PROJECT, '--out', backupFolder], {
+-    stdio: 'inherit',
+-  });
++  const backup = spawnSync(
++    process.execPath,
++    [backupScript, '--project', PROJECT, '--out', backupFolder],
++    {
++      stdio: 'inherit',
++    },
++  );
+   if (backup.status !== 0) fail('back up', `exit ${backup.status}`);
+   note('back up', backupFolder);
+ 
+   install('upgrade to the newer bundle', newer.outDir, ['--backup-reference', backupFolder]);
+ 
+-  install('the older bundle replayed as an upgrade', older.outDir, ['--backup-reference', backupFolder], {
+-    code: 'ROLLBACK_NOT_REQUESTED',
+-  });
++  install(
++    'the older bundle replayed as an upgrade',
++    older.outDir,
++    ['--backup-reference', backupFolder],
++    {
++      code: 'ROLLBACK_NOT_REQUESTED',
++    },
++  );
+   if (recordedVersions().at(-1).version !== values.to) {
+     fail('the older bundle replayed as an upgrade', 'the record moved');
+   }
+@@ -328,9 +367,13 @@ async function rehearse() {
+   // Going back. The tool stops at the restore, a person restores, and it carries on.
+   const back = ['--rollback', '--backup-reference', backupFolder];
+   install('a rollback with no restore yet', older.outDir, back, { code: 'RESTORE_REQUIRED' });
+-  const restore = spawnSync(process.execPath, [restoreScript, '--project', PROJECT, '--from', backupFolder], {
+-    stdio: 'inherit',
+-  });
++  const restore = spawnSync(
++    process.execPath,
++    [restoreScript, '--project', PROJECT, '--from', backupFolder],
++    {
++      stdio: 'inherit',
++    },
++  );
+   if (restore.status !== 0) fail('restore', `exit ${restore.status}`);
+   note('restore', backupFolder);
+   install('finish the rollback', older.outDir, [...back, '--backup-restored']);
+@@ -383,7 +426,9 @@ async function main() {
+       }
+     }
+   }
+-  console.log(`Rehearsal ${evidence.result}. This was one run on this machine, with a throwaway key.`);
++  console.log(
++    `Rehearsal ${evidence.result}. This was one run on this machine, with a throwaway key.`,
++  );
+   process.exit(status);
+ }
+ 
+diff --git a/packages/sovereign/src/bundle.test.ts b/packages/sovereign/src/bundle.test.ts
+index 44a103c1..95d69274 100644
+--- a/packages/sovereign/src/bundle.test.ts
++++ b/packages/sovereign/src/bundle.test.ts
+@@ -1,6 +1,13 @@
+ // QA-022, DEP-TS-02, SEC-012: every way a bundle can be wrong, in a temp folder, with generated keys.
+ import { createHash } from 'node:crypto';
+-import { appendFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
++import {
++  appendFileSync,
++  mkdirSync,
++  mkdtempSync,
++  rmSync,
++  symlinkSync,
++  writeFileSync,
++} from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { dirname, join } from 'node:path';
+ import { afterEach, describe, expect, it, type TestContext } from 'vitest';
+@@ -177,7 +184,10 @@ describe('the files', () => {
+   it('refuses a name that differs only by case, on any file system', async () => {
+     const folder = makeBundle();
+     rmSync(join(folder, 'notices/third-party.txt'));
+-    writeFileSync(join(folder, 'notices/Third-Party.txt'), CONTENT['notices/third-party.txt']!.text);
++    writeFileSync(
++      join(folder, 'notices/Third-Party.txt'),
++      CONTENT['notices/third-party.txt']!.text,
++    );
+     expect(await verifyBundleDirectory(folder, root)).toMatchObject({
+       ok: false,
+       code: 'FILE_NOT_LISTED',
+diff --git a/packages/sovereign/src/bundle.ts b/packages/sovereign/src/bundle.ts
+index b9be6756..a2895d20 100644
+--- a/packages/sovereign/src/bundle.ts
++++ b/packages/sovereign/src/bundle.ts
+@@ -253,8 +253,7 @@ export async function loadOperatorTrustRoot(
+ export const KNOWN_ROLLBACK_CONSTRAINTS = {
+   MIGRATIONS_NOT_REVERSIBLE:
+     'This release changes the database in a way no rollback undoes. Going back means restoring the backup taken before upgrading.',
+-  RESTORE_LOSES_LATER_WORK:
+-    'Restoring that backup loses everything written after it was taken.',
++  RESTORE_LOSES_LATER_WORK: 'Restoring that backup loses everything written after it was taken.',
+   WORKFLOW_HISTORY_NOT_COMPATIBLE:
+     'Workflows started on this release may not replay on the older one. Let them finish, or stop them, before going back.',
+   PLAN_RUNS_MUST_DRAIN:
+diff --git a/tests/stack/bundle-upgrade.test.ts b/tests/stack/bundle-upgrade.test.ts
+index 5fff47b8..f42299d8 100644
+--- a/tests/stack/bundle-upgrade.test.ts
++++ b/tests/stack/bundle-upgrade.test.ts
+@@ -80,7 +80,10 @@ beforeAll(async () => {
+   expect(built.stderr).toBe('');
+   expect(built.status).toBe(0);
+ 
+-  const verdict = await verifyBundleDirectory(bundle, parseTrustRoot(readFileSync(trustRoot, 'utf8')));
++  const verdict = await verifyBundleDirectory(
++    bundle,
++    parseTrustRoot(readFileSync(trustRoot, 'utf8')),
++  );
+   if (!verdict.ok) throw new Error(`The bundle was refused: ${verdict.code}`);
+   manifest = verdict.manifest;
+ }, BUILD_TIMEOUT);
+@@ -124,20 +127,24 @@ describe('a bundle with real image archives', () => {
+     );
+   });
+ 
+-  it('loads, from each archive, exactly the image its digest says', { timeout: BUILD_TIMEOUT }, () => {
+-    for (const image of manifest.images) {
+-      const loaded = docker('load', '-i', join(bundle, ...image.file.split('/')));
+-      expect(loaded.status).toBe(0);
+-      const references = [...loaded.stdout.matchAll(/^Loaded image(?: ID)?: (\S+)\s*$/gm)].map(
+-        (match) => match[1] as string,
+-      );
+-      expect(references.length).toBeGreaterThan(0);
+-      for (const reference of references) {
+-        const id = docker('image', 'inspect', '--format', '{{.Id}}', reference).stdout.trim();
+-        expect(id).toBe(image.digest);
++  it(
++    'loads, from each archive, exactly the image its digest says',
++    { timeout: BUILD_TIMEOUT },
++    () => {
++      for (const image of manifest.images) {
++        const loaded = docker('load', '-i', join(bundle, ...image.file.split('/')));
++        expect(loaded.status).toBe(0);
++        const references = [...loaded.stdout.matchAll(/^Loaded image(?: ID)?: (\S+)\s*$/gm)].map(
++          (match) => match[1] as string,
++        );
++        expect(references.length).toBeGreaterThan(0);
++        for (const reference of references) {
++          const id = docker('image', 'inspect', '--format', '{{.Id}}', reference).stdout.trim();
++          expect(id).toBe(image.digest);
++        }
+       }
+-    }
+-  });
++    },
++  );
+ 
+   it('dry-runs with no Docker on the path at all', { timeout: BUILD_TIMEOUT }, () => {
+     const result = node(tool('install-bundle.mjs'), installArgs(['--dry-run']), {
+@@ -151,34 +158,38 @@ describe('a bundle with real image archives', () => {
+     expect(existsSync(join(work, 'state'))).toBe(false);
+   });
+ 
+-  it('stops on a digest that differs, with nothing started and nothing recorded', { timeout: BUILD_TIMEOUT }, () => {
+-    const manifestPath = join(bundle, BUNDLE_MANIFEST_FILE);
+-    const good = readFileSync(manifestPath);
+-    const wrong = structuredClone(manifest) as BundleManifest;
+-    const [first] = wrong.images;
+-    if (!first) throw new Error('A bundle has at least one image');
+-    first.digest = `sha256:${'0'.repeat(64)}`;
+-    writeFileSync(manifestPath, signForTest('bundle', wrong, [key]));
+-    try {
+-      const result = node(
+-        tool('install-bundle.mjs'),
+-        installArgs(['--operator', 'stack test', '--backup-reference', 'none']),
+-      );
+-      expect(result.status).toBe(1);
+-      expect(result.stderr).toContain('IMAGE_DIGEST_DIFFERS');
+-      expect(result.stderr).toMatch(/running version was not touched/i);
+-      const containers = docker(
+-        'ps',
+-        '-aq',
+-        '--filter',
+-        `label=com.docker.compose.project=${PROJECT}`,
+-      );
+-      expect(containers.stdout.trim()).toBe('');
+-      expect(existsSync(join(work, 'state', 'installation-record.jsonl'))).toBe(false);
+-    } finally {
+-      writeFileSync(manifestPath, good);
+-    }
+-  });
++  it(
++    'stops on a digest that differs, with nothing started and nothing recorded',
++    { timeout: BUILD_TIMEOUT },
++    () => {
++      const manifestPath = join(bundle, BUNDLE_MANIFEST_FILE);
++      const good = readFileSync(manifestPath);
++      const wrong = structuredClone(manifest) as BundleManifest;
++      const [first] = wrong.images;
++      if (!first) throw new Error('A bundle has at least one image');
++      first.digest = `sha256:${'0'.repeat(64)}`;
++      writeFileSync(manifestPath, signForTest('bundle', wrong, [key]));
++      try {
++        const result = node(
++          tool('install-bundle.mjs'),
++          installArgs(['--operator', 'stack test', '--backup-reference', 'none']),
++        );
++        expect(result.status).toBe(1);
++        expect(result.stderr).toContain('IMAGE_DIGEST_DIFFERS');
++        expect(result.stderr).toMatch(/running version was not touched/i);
++        const containers = docker(
++          'ps',
++          '-aq',
++          '--filter',
++          `label=com.docker.compose.project=${PROJECT}`,
++        );
++        expect(containers.stdout.trim()).toBe('');
++        expect(existsSync(join(work, 'state', 'installation-record.jsonl'))).toBe(false);
++      } finally {
++        writeFileSync(manifestPath, good);
++      }
++    },
++  );
+ 
+   it('refuses a real archive changed by one byte', { timeout: BUILD_TIMEOUT }, async () => {
+     const [image] = manifest.images;
+diff --git a/tests/unit/bundle-install-plan.test.ts b/tests/unit/bundle-install-plan.test.ts
+index 12f7f4ca..4341178a 100644
+--- a/tests/unit/bundle-install-plan.test.ts
++++ b/tests/unit/bundle-install-plan.test.ts
+@@ -224,9 +224,9 @@ describe('planInstall', () => {
+   });
+ 
+   it('says what is wrong with the version before anything about rights', () => {
+-    expect(plan({ version: '2.0.1' }, { version: '2.0.1', rollback_to: [] }, false, 'refuse')).toEqual(
+-      { ok: false, code: 'SAME_VERSION' },
+-    );
++    expect(
++      plan({ version: '2.0.1' }, { version: '2.0.1', rollback_to: [] }, false, 'refuse'),
++    ).toEqual({ ok: false, code: 'SAME_VERSION' });
+   });
+ 
+   it.each([
+@@ -237,7 +237,12 @@ describe('planInstall', () => {
+     'on %s, backs up before migrating, and checks images before stopping anything',
+     (_direction, bundle, installed, back, onInstall) => {
+       const steps = kinds(
+-        plan(bundle, installed && { ...installed, rollback_to: [...installed.rollback_to] }, back, onInstall),
++        plan(
++          bundle,
++          installed && { ...installed, rollback_to: [...installed.rollback_to] },
++          back,
++          onInstall,
++        ),
+       );
+       expect(steps.indexOf('require_backup')).toBeGreaterThan(-1);
+       expect(steps.indexOf('require_backup')).toBeLessThan(steps.indexOf('run_migrations'));
+@@ -544,7 +549,9 @@ describe('carrying out an install', () => {
+       expect(['load', 'image', 'tag', 'inspect', 'compose']).toContain(args[0]);
+       if (args[0] === 'image') expect(args[1]).toBe('inspect');
+     }
+-    const starts = docker.composeCalls().filter((args) => args.includes('up') || args.includes('run'));
++    const starts = docker
++      .composeCalls()
++      .filter((args) => args.includes('up') || args.includes('run'));
+     expect(starts.length).toBe(2);
+     for (const args of starts) {
+       expect(args.slice(args.indexOf('--pull'), args.indexOf('--pull') + 2)).toEqual([
+@@ -690,7 +697,10 @@ describe('carrying out an install', () => {
+         { Service: 'worker', ID: 'cworker', State: 'running', Health: '', Image: 'WORKER' },
+       ],
+     ],
+-    ['a missing web', [{ Service: 'worker', ID: 'cworker', State: 'running', Health: '', Image: 'WORKER' }]],
++    [
++      'a missing web',
++      [{ Service: 'worker', ID: 'cworker', State: 'running', Health: '', Image: 'WORKER' }],
++    ],
+     ['nothing running', []],
+     [
+       'a container whose image is not the signed one under the same name',
+@@ -705,7 +715,10 @@ describe('carrying out an install', () => {
+       running: (release) =>
+         rows.map((row) => ({
+           ...row,
+-          Image: row.Image === 'WEB' ? `ensemus-sovereign/web:${release}` : `ensemus-sovereign/worker:${release}`,
++          Image:
++            row.Image === 'WEB'
++              ? `ensemus-sovereign/web:${release}`
++              : `ensemus-sovereign/worker:${release}`,
+         })),
+     });
+     const { status, output } = await install(writeBundle(), env, undefined, docker);
+@@ -720,9 +733,7 @@ describe('carrying out an install', () => {
+     writeFileSync(join(folder, 'images/web.tar'), 'web');
+     const manifest = {
+       ...manifestFor(),
+-      files: [
+-        { path: 'images/web.tar', sha256: sha256('web'), bytes: 3, role: 'image' },
+-      ],
++      files: [{ path: 'images/web.tar', sha256: sha256('web'), bytes: 3, role: 'image' }],
+       images: [{ name: 'web', digest: WEB, file: 'images/web.tar' }],
+     };
+     writeFileSync(join(folder, BUNDLE_MANIFEST_FILE), signForTest('bundle', manifest, [signer]));
+@@ -1106,7 +1117,9 @@ describe('build-bundle', () => {
+       ID_WORKER,
+       ID_OTHER,
+     ]);
+-    const envelope = JSON.parse(readFileSync(join(options.outDir, BUNDLE_MANIFEST_FILE), 'utf8')) as {
++    const envelope = JSON.parse(
++      readFileSync(join(options.outDir, BUNDLE_MANIFEST_FILE), 'utf8'),
++    ) as {
+       payload: string;
+     };
+     expect(Buffer.from(envelope.payload, 'base64').toString()).toContain(
+@@ -1132,19 +1145,35 @@ describe('build-bundle', () => {
+   });
+ 
+   it.each([
+-    ['a models entry with no license reference', { models: [{ name: 'model-a', file: 'x' }] }, 'MODEL_WITHOUT_LICENSE_REFERENCE'],
+-    ['a blank license reference', { models: [{ name: 'model-a', file: 'x', licenseReference: '  ' }] }, 'MODEL_WITHOUT_LICENSE_REFERENCE'],
++    [
++      'a models entry with no license reference',
++      { models: [{ name: 'model-a', file: 'x' }] },
++      'MODEL_WITHOUT_LICENSE_REFERENCE',
++    ],
++    [
++      'a blank license reference',
++      { models: [{ name: 'model-a', file: 'x', licenseReference: '  ' }] },
++      'MODEL_WITHOUT_LICENSE_REFERENCE',
++    ],
+     ['a version that is not one', { version: '2.0' }, 'BAD_RELEASE_FACTS'],
+     ['a commit that is not one', { gitCommit: 'main' }, 'BAD_RELEASE_FACTS'],
+-    ['an unknown rollback constraint', { rollbackConstraints: ['NOT_A_KNOWN_CODE'] }, 'UNKNOWN_ROLLBACK_CONSTRAINT'],
++    [
++      'an unknown rollback constraint',
++      { rollbackConstraints: ['NOT_A_KNOWN_CODE'] },
++      'UNKNOWN_ROLLBACK_CONSTRAINT',
++    ],
+     ['no images', { images: [] }, 'BAD_RELEASE_FACTS'],
+-    ['a bad image name', { images: [{ name: '../web', ref: 'ensemus/web:local' }] }, 'BAD_RELEASE_FACTS'],
++    [
++      'a bad image name',
++      { images: [{ name: '../web', ref: 'ensemus/web:local' }] },
++      'BAD_RELEASE_FACTS',
++    ],
+   ])('refuses %s, with no Docker call', async (_label, overrides, code) => {
+     const paths = buildSetup();
+     const docker = dockerForBuild();
+-    await expect(
+-      buildBundle(optionsFor(paths, overrides), quiet(docker)),
+-    ).rejects.toMatchObject({ code });
++    await expect(buildBundle(optionsFor(paths, overrides), quiet(docker))).rejects.toMatchObject({
++      code,
++    });
+     expect(docker.calls).toEqual([]);
+   });
+ 
+@@ -1159,7 +1188,9 @@ describe('build-bundle', () => {
+     expect(manifest.models).toEqual([
+       { name: 'model-a', file: 'models/weights.bin', license_reference: 'LICENSE-REF-1' },
+     ]);
+-    expect(manifest.files.find((file: { path: string }) => file.path === 'models/weights.bin')).toMatchObject({
++    expect(
++      manifest.files.find((file: { path: string }) => file.path === 'models/weights.bin'),
++    ).toMatchObject({
+       role: 'model',
+     });
+   });
+@@ -1169,9 +1200,9 @@ describe('build-bundle', () => {
+     const out = join(paths.home, 'bundle');
+     mkdirSync(out);
+     writeFileSync(join(out, 'old.txt'), 'x');
+-    await expect(
+-      buildBundle(optionsFor(paths), quiet(dockerForBuild())),
+-    ).rejects.toMatchObject({ code: 'OUT_NOT_EMPTY' });
++    await expect(buildBundle(optionsFor(paths), quiet(dockerForBuild()))).rejects.toMatchObject({
++      code: 'OUT_NOT_EMPTY',
++    });
+   });
+ 
+   it('refuses a signer inside the bundle, which would ship the key', async () => {
+@@ -1187,23 +1218,23 @@ describe('build-bundle', () => {
+   it('refuses a signer that is not an Ed25519 private key', async () => {
+     const paths = buildSetup();
+     writeFileSync(paths.signerFile, 'not a key');
+-    await expect(
+-      buildBundle(optionsFor(paths), quiet(dockerForBuild())),
+-    ).rejects.toBeInstanceOf(BundleBuildError);
++    await expect(buildBundle(optionsFor(paths), quiet(dockerForBuild()))).rejects.toBeInstanceOf(
++      BundleBuildError,
++    );
+   });
+ 
+   it('refuses to go on without the overlay, the tools or an image', async () => {
+     const paths = buildSetup();
+     rmSync(join(paths.compose, 'sovereign', 'compose.sovereign.yaml'));
+-    await expect(
+-      buildBundle(optionsFor(paths), quiet(dockerForBuild())),
+-    ).rejects.toMatchObject({ code: 'OVERLAY_MISSING' });
++    await expect(buildBundle(optionsFor(paths), quiet(dockerForBuild()))).rejects.toMatchObject({
++      code: 'OVERLAY_MISSING',
++    });
+ 
+     const noTools = buildSetup();
+     rmSync(join(noTools.tools, 'verify-bundle.mjs'));
+-    await expect(
+-      buildBundle(optionsFor(noTools), quiet(dockerForBuild())),
+-    ).rejects.toMatchObject({ code: 'TOOLS_NOT_BUILT' });
++    await expect(buildBundle(optionsFor(noTools), quiet(dockerForBuild()))).rejects.toMatchObject({
++      code: 'TOOLS_NOT_BUILT',
++    });
+ 
+     const noImage = buildSetup();
+     await expect(
+@@ -1229,9 +1260,9 @@ describe('build-bundle', () => {
+   });
+ 
+   it('refuses a pinned image it has no name for, so nothing is left out of a bundle', () => {
+-    expect(() =>
+-      thirdPartyImages(`image: someone/new@sha256:${'5'.repeat(64)}\n`),
+-    ).toThrowError(BundleBuildError);
++    expect(() => thirdPartyImages(`image: someone/new@sha256:${'5'.repeat(64)}\n`)).toThrowError(
++      BundleBuildError,
++    );
+   });
+ 
+   it('accepts exactly the rollback codes the tools can explain', () => {
+diff --git a/tests/unit/bundle-tools-offline.test.ts b/tests/unit/bundle-tools-offline.test.ts
+index 48d1ed78..1e280072 100644
+--- a/tests/unit/bundle-tools-offline.test.ts
++++ b/tests/unit/bundle-tools-offline.test.ts
+@@ -10,11 +10,7 @@ import { dirname, join, resolve } from 'node:path';
+ import ts from 'typescript';
+ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+ import { BUNDLE_MANIFEST_FILE, KNOWN_ROLLBACK_CONSTRAINTS } from '@ensemus/sovereign/bundle';
+-import {
+-  generateTestSigningKey,
+-  signForTest,
+-  testTrustRootText,
+-} from '@ensemus/sovereign/testing';
++import { generateTestSigningKey, signForTest, testTrustRootText } from '@ensemus/sovereign/testing';
+ import {
+   buildSovereignTools,
+   NETWORK_BUILTINS,
+@@ -118,10 +114,7 @@ const isNodeModule = (specifier: string) =>
+   specifier === 'child_process';
+ 
+ /** Whether one import is allowed from this file, and if it is ours, where to go next. */
+-function judgeImport(
+-  fileName: string,
+-  specifier: string,
+-): { problem?: string; follow?: string } {
++function judgeImport(fileName: string, specifier: string): { problem?: string; follow?: string } {
+   if (specifier.startsWith('.')) {
+     const base = resolve(dirname(fileName), specifier);
+     const found = [`${base}.ts`, join(base, 'index.ts'), base].find((file) => existsSync(file));
+@@ -251,14 +244,22 @@ describe('the check itself can fail', () => {
+ 
+   it('gives the install tool only Docker to start', () => {
+     const text = readFileSync(join(TOOLS, 'install-bundle.ts'), 'utf8');
+-    const spawned = [...text.matchAll(/\b(?:spawn|spawnSync|exec|execSync|execFile|execFileSync)\(\s*'?([^',\s]+)/g)];
++    const spawned = [
++      ...text.matchAll(
++        /\b(?:spawn|spawnSync|exec|execSync|execFile|execFileSync)\(\s*'?([^',\s]+)/g,
++      ),
++    ];
+     expect(spawned.map((match) => match[1])).toEqual(['docker']);
+     expect(text).not.toMatch(/shell:\s*true/);
+   });
+ });
+ 
+ describe('the build refuses what must not ship', () => {
+-  const meta = (inputs: string[], imports: { path: string; external: boolean }[], output = 'x.mjs') => ({
++  const meta = (
++    inputs: string[],
++    imports: { path: string; external: boolean }[],
++    output = 'x.mjs',
++  ) => ({
+     inputs: Object.fromEntries(inputs.map((input) => [input, {}])),
+     outputs: { [`dist/tools/${output}`]: { imports } },
+   });
+diff --git a/workers/workflow/src/tools/install-bundle.ts b/workers/workflow/src/tools/install-bundle.ts
+index ce6c8d64..7b2d53e2 100644
+--- a/workers/workflow/src/tools/install-bundle.ts
++++ b/workers/workflow/src/tools/install-bundle.ts
+@@ -506,10 +506,7 @@ export async function runInstallBundle(argv: readonly string[], io: InstallIo):
+   };
+ 
+   // Before anything else, so a real run never gets part way and then asks who is doing this.
+-  if (
+-    !options.dryRun &&
+-    (!options.operator || options.operator.length > MAX_OPERATOR_TEXT)
+-  ) {
++  if (!options.dryRun && (!options.operator || options.operator.length > MAX_OPERATOR_TEXT)) {
+     io.err('A real run needs --operator, naming who is doing this, in up to 200 characters.');
+     return 2;
+   }
+diff --git a/workers/workflow/src/tools/verify-bundle.ts b/workers/workflow/src/tools/verify-bundle.ts
+index 69d2a272..430b9af5 100644
+--- a/workers/workflow/src/tools/verify-bundle.ts
++++ b/workers/workflow/src/tools/verify-bundle.ts
+@@ -51,7 +51,9 @@ export async function runVerifyBundle(argv: readonly string[], io: VerifyIo): Pr
+   const { manifest } = verdict;
+   io.out(`accepted bundle=${manifest.bundle_id} version=${manifest.release.version}`);
+   io.out(`signed by: ${verdict.keyIds.join(', ')}`);
+-  io.out(`files checked: ${String(manifest.files.length)}, images: ${String(manifest.images.length)}`);
++  io.out(
++    `files checked: ${String(manifest.files.length)}, images: ${String(manifest.images.length)}`,
++  );
+   if (verdict.testKey) {
+     io.out('Signed with a generated test key. This bundle is for rehearsal, and nothing else.');
+   }
