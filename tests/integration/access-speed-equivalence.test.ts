@@ -394,8 +394,18 @@ describe('the quicker access rules give the answers the old ones gave', () => {
     await run(`set local session_replication_role=replica`, []);
     await run(`create temp table numbered_work as select id,classification,owner_membership_id owner,row_number() over(order by created_at desc,id)::int n
       from work.work_units where organization_id=$1`);
-    await run(`create temp table numbered_record as select record_kind kind,record_id id,row_number() over(partition by record_kind order by record_id)::int n
-      from knowledge.structured_record_catalog where organization_id=$1`);
+    const people = await list(
+      `select id::text v from org.memberships where organization_id=$1 order by created_at,id limit 4`,
+      [orgA],
+    );
+    // Which records these fall on changes with their ids. Restricted work of the member whose schedule and rule
+    // are asked about below is left out, so they always have something those two may not read.
+    await run(
+      `create temp table numbered_record as select record_kind kind,record_id id,row_number() over(partition by record_kind order by record_id)::int n
+      from knowledge.structured_record_catalog where organization_id=$1
+        and record_id not in (select id from numbered_work where owner=$2 and classification='restricted')`,
+      [orgA, people[3]],
+    );
     // Deleted, with and without the catalog having caught up.
     await run(`insert into platform.tombstones (organization_id,target_type,target_id,reason_code)
       select $1,kind,id,'GENERATED' from numbered_record where (kind='work_unit' and n in (5,50)) or (kind in ('client','project') and n=4)`);
@@ -448,10 +458,6 @@ describe('the quicker access rules give the answers the old ones gave', () => {
       runRow(
         `select $1,gen_random_uuid(),id,gen_random_uuid(),gen_random_uuid(),owner,gen_random_uuid(),'completed',${limits},now() from numbered_work where n=17`,
       ),
-    );
-    const people = await list(
-      `select id::text v from org.memberships where organization_id=$1 order by created_at,id limit 4`,
-      [orgA],
     );
     await su.query(
       runRow(`select $1,gen_random_uuid(),w.id,gen_random_uuid(),null,case when mod(w.n,2)=0 then $2::uuid else $3::uuid end,gen_random_uuid(),

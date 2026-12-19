@@ -840,6 +840,8 @@ describe('SAML admission, company isolation and SCIM on actual roles', () => {
         { ...by, action: 'shared_inbox.paused', safe_reason: 'PERSON_LEFT' },
         { ...by, action: 'sso.member_deprovisioned', safe_reason: 'SCIM_DEPROVISIONED' },
         { ...by, action: 'sso.member_reactivated', safe_reason: 'SCIM_REACTIVATED' },
+        // From before, when they signed in.
+        { ...by, action: 'sso.member_signed_in', safe_reason: 'SAML_ACCEPTED' },
         { ...by, action: 'work_schedule.paused', safe_reason: 'PERSON_LEFT' },
       ]);
       // Sent again, as these services do, it changes nothing and signs nobody out.

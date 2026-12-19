@@ -43,7 +43,9 @@ describe('an invoice an operator settles by hand', () => {
   const auth = new pg.Client({ connectionString: urls.auth() });
   // The operator role cannot log in until someone allows it, so this session becomes it.
   const operatorClient = new pg.Client({ connectionString: urls.superuser() });
-  const statements = createInvoiceStatements(drizzle(operatorClient) as never);
+  const statements = createInvoiceStatements(
+    drizzle(operatorClient, { casing: 'snake_case' }) as never,
+  );
   const clock = () => new Date(Date.now() + 1000);
 
   type Fixture = Awaited<ReturnType<typeof paymentFixture>>;
