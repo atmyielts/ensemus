@@ -1709,6 +1709,34 @@
       "when": 1796534351000,
       "tag": "0919_public_doors",
       "breakpoints": true
+    },
+    {
+      "idx": 244,
+      "version": "7",
+      "when": 1796534351001,
+      "tag": "0850_access_plan_reuse_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 245,
+      "version": "7",
+      "when": 1796534351002,
+      "tag": "0851_access_tenant_once_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1796534351003,
+      "tag": "0852_access_fact_subject_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 247,
+      "version": "7",
+      "when": 1796534351004,
+      "tag": "0853_access_work_rows_security",
+      "breakpoints": true
     }
   ]
 }

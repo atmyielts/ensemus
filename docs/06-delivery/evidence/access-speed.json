@@ -1,0 +1,680 @@
+{
+  "note": "One developer machine, PostgreSQL in Docker Desktop, limited to 2 GB and 2 CPUs. Compare the labels; do not read the numbers as capacity. A connection error is PostgreSQL killed for running past that memory, and the read that did it is the one reported as failed.",
+  "company": {
+    "people": 60,
+    "teams": 8,
+    "clients": 40,
+    "projects": 80,
+    "work": 1000,
+    "sources": 60,
+    "facts": 60
+  },
+  "before": {
+    "mostSamples": 3,
+    "warmup": 0,
+    "cpus": 16,
+    "freeMemoryGb": 2.6,
+    "totalMemoryGb": 15.7,
+    "owner": {
+      "navigation": {
+        "page": {
+          "failedAfterMs": 17145,
+          "why": "Client has encountered a connection error and is not queryable"
+        },
+        "reads": {
+          "getWorkspaceFollowState": {
+            "failedAfterMs": 13705.3,
+            "why": "Client has encountered a connection error and is not queryable"
+          }
+        }
+      },
+      "workList": {
+        "page": {
+          "p50Ms": 6465,
+          "p95Ms": 6465,
+          "samples": 2
+        },
+        "reads": {
+          "listDirectory": {
+            "p50Ms": 75.3,
+            "p95Ms": 162.9,
+            "samples": 3
+          },
+          "listClients": {
+            "p50Ms": 58.3,
+            "p95Ms": 76.3,
+            "samples": 3
+          },
+          "listProjects": {
+            "p50Ms": 64.2,
+            "p95Ms": 97.6,
+            "samples": 3
+          },
+          "listWorkOverview": {
+            "p50Ms": 6854.3,
+            "p95Ms": 6854.3,
+            "samples": 2
+          }
+        }
+      },
+      "home": {
+        "page": {
+          "failedAfterMs": 5756.8,
+          "why": "Client has encountered a connection error and is not queryable"
+        },
+        "reads": {
+          "listWaitingOnMe": {
+            "failedAfterMs": 11934.8,
+            "why": "Client has encountered a connection error and is not queryable"
+          },
+          "listMyWork": {
+            "p50Ms": 6156.6,
+            "p95Ms": 6156.6,
+            "samples": 2
+          },
+          "getHomeNews": {
+            "p50Ms": 3814.4,
+            "p95Ms": 4026.7,
+            "samples": 3
+          },
+          "getCompanyPulse": {
+            "p50Ms": 7666.1,
+            "p95Ms": 7666.1,
+            "samples": 2
+          }
+        }
+      },
+      "clientPage": {
+        "page": {
+          "failedAfterMs": 34776.7,
+          "why": "Client has encountered a connection error and is not queryable"
+        },
+        "reads": {
+          "getClientPage": {
+            "failedAfterMs": 40134.3,
+            "why": "Client has encountered a connection error and is not queryable"
+          },
+          "listDirectory": {
+            "p50Ms": 47,
+            "p95Ms": 90.1,
+            "samples": 3
+          }
+        }
+      },
+      "workPage": {
+        "page": {
+          "p50Ms": 4823.9,
+          "p95Ms": 4823.9,
+          "samples": 2
+        },
+        "reads": {
+          "getWorkTitle": {
+            "p50Ms": 56.1,
+            "p95Ms": 143.9,
+            "samples": 3
+          },
+          "getWorkDetail": {
+            "p50Ms": 133.7,
+            "p95Ms": 229.3,
+            "samples": 3
+          },
+          "listWorkComments": {
+            "p50Ms": 61.3,
+            "p95Ms": 69.3,
+            "samples": 3
+          },
+          "listDirectory": {
+            "p50Ms": 44.6,
+            "p95Ms": 47.1,
+            "samples": 3
+          },
+          "listProjects": {
+            "p50Ms": 50.5,
+            "p95Ms": 54.2,
+            "samples": 3
+          },
+          "listWorkUnits": {
+            "p50Ms": 4668.9,
+            "p95Ms": 4668.9,
+            "samples": 2
+          },
+          "listExternalActions": {
+            "p50Ms": 42.3,
+            "p95Ms": 44.9,
+            "samples": 3
+          },
+          "listActionConnections": {
+            "p50Ms": 38.2,
+            "p95Ms": 44,
+            "samples": 3
+          }
+        }
+      },
+      "otherReads": {
+        "reads": {
+          "getWorkBoard": {
+            "p50Ms": 6105.6,
+            "p95Ms": 6105.6,
+            "samples": 2
+          },
+          "listWorkDueBetween": {
+            "p50Ms": 1815.9,
+            "p95Ms": 2058.4,
+            "samples": 3
+          },
+          "listMyNotifications": {
+            "p50Ms": 1635.7,
+            "p95Ms": 1820.7,
+            "samples": 3
+          },
+          "countWaiting": {
+            "failedAfterMs": 8926.1,
+            "why": "Client has encountered a connection error and is not queryable"
+          }
+        }
+      }
+    },
+    "member": {
+      "navigation": {
+        "page": {
+          "p50Ms": 3587,
+          "p95Ms": 3591.3,
+          "samples": 3
+        },
+        "reads": {
+          "getWorkspaceFollowState": {
+            "p50Ms": 3530.2,
+            "p95Ms": 3654.8,
+            "samples": 3
+          }
+        }
+      },
+      "workList": {
+        "page": {
+          "p50Ms": 3884.8,
+          "p95Ms": 4068.7,
+          "samples": 3
+        },
+        "reads": {
+          "listDirectory": {
+            "p50Ms": 43.8,
+            "p95Ms": 50.1,
+            "samples": 3
+          },
+          "listClients": {
+            "p50Ms": 42,
+            "p95Ms": 46.7,
+            "samples": 3
+          },
+          "listProjects": {
+            "p50Ms": 47.3,
+            "p95Ms": 47.4,
+            "samples": 3
+          },
+          "listWorkOverview": {
+            "p50Ms": 3866.6,
+            "p95Ms": 3964.9,
+            "samples": 3
+          }
+        }
+      },
+      "home": {
+        "page": {
+          "failedAfterMs": 4502.4,
+          "why": "Client has encountered a connection error and is not queryable"
+        },
+        "reads": {
+          "listWaitingOnMe": {
+            "p50Ms": 58.8,
+            "p95Ms": 66.7,
+            "samples": 3
+          },
+          "listMyWork": {
+            "p50Ms": 2995,
+            "p95Ms": 3044.2,
+            "samples": 3
+          },
+          "getHomeNews": {
+            "p50Ms": 2533.5,
+            "p95Ms": 2725.6,
+            "samples": 3
+          },
+          "getCompanyPulse": {
+            "p50Ms": 5391,
+            "p95Ms": 5391,
+            "samples": 2
+          }
+        }
+      },
+      "clientPage": {
+        "page": {
+          "failedAfterMs": 33793.4,
+          "why": "Client has encountered a connection error and is not queryable"
+        },
+        "reads": {
+          "getClientPage": {
+            "failedAfterMs": 33577,
+            "why": "Client has encountered a connection error and is not queryable"
+          },
+          "listDirectory": {
+            "p50Ms": 48.3,
+            "p95Ms": 88.2,
+            "samples": 3
+          }
+        }
+      },
+      "workPage": {
+        "page": {
+          "p50Ms": 15788.4,
+          "p95Ms": 15788.4,
+          "samples": 2
+        },
+        "reads": {
+          "getWorkTitle": {
+            "p50Ms": 51.5,
+            "p95Ms": 135.8,
+            "samples": 3
+          },
+          "getWorkDetail": {
+            "p50Ms": 139.6,
+            "p95Ms": 213.1,
+            "samples": 3
+          },
+          "listWorkComments": {
+            "p50Ms": 65.5,
+            "p95Ms": 69.1,
+            "samples": 3
+          },
+          "listDirectory": {
+            "p50Ms": 50,
+            "p95Ms": 52.9,
+            "samples": 3
+          },
+          "listProjects": {
+            "p50Ms": 49.6,
+            "p95Ms": 51.1,
+            "samples": 3
+          },
+          "listWorkUnits": {
+            "p50Ms": 3466.4,
+            "p95Ms": 3519.5,
+            "samples": 3
+          },
+          "listExternalActions": {
+            "p50Ms": 44.8,
+            "p95Ms": 47.2,
+            "samples": 3
+          },
+          "listActionConnections": {
+            "p50Ms": 47.5,
+            "p95Ms": 47.8,
+            "samples": 3
+          }
+        }
+      },
+      "otherReads": {
+        "reads": {
+          "getWorkBoard": {
+            "p50Ms": 13469.2,
+            "p95Ms": 13469.2,
+            "samples": 1
+          },
+          "listWorkDueBetween": {
+            "p50Ms": 1891.6,
+            "p95Ms": 2633.1,
+            "samples": 3
+          },
+          "listMyNotifications": {
+            "p50Ms": 1928.2,
+            "p95Ms": 1990.3,
+            "samples": 3
+          },
+          "countWaiting": {
+            "p50Ms": 97,
+            "p95Ms": 104.1,
+            "samples": 3
+          }
+        }
+      }
+    }
+  },
+  "after": {
+    "mostSamples": 10,
+    "warmup": 0,
+    "cpus": 16,
+    "freeMemoryGb": 1.3,
+    "totalMemoryGb": 15.7,
+    "owner": {
+      "navigation": {
+        "page": {
+          "p50Ms": 161.9,
+          "p95Ms": 166.4,
+          "samples": 10
+        },
+        "reads": {
+          "getWorkspaceFollowState": {
+            "p50Ms": 168.5,
+            "p95Ms": 223.4,
+            "samples": 10
+          }
+        }
+      },
+      "workList": {
+        "page": {
+          "p50Ms": 200.9,
+          "p95Ms": 268.1,
+          "samples": 10
+        },
+        "reads": {
+          "listDirectory": {
+            "p50Ms": 6.6,
+            "p95Ms": 10.1,
+            "samples": 10
+          },
+          "listClients": {
+            "p50Ms": 4.6,
+            "p95Ms": 5.6,
+            "samples": 10
+          },
+          "listProjects": {
+            "p50Ms": 8.2,
+            "p95Ms": 8.7,
+            "samples": 10
+          },
+          "listWorkOverview": {
+            "p50Ms": 206.9,
+            "p95Ms": 276.1,
+            "samples": 10
+          }
+        }
+      },
+      "home": {
+        "page": {
+          "p50Ms": 463.7,
+          "p95Ms": 491.9,
+          "samples": 10
+        },
+        "reads": {
+          "listWaitingOnMe": {
+            "p50Ms": 80.3,
+            "p95Ms": 88.5,
+            "samples": 10
+          },
+          "listMyWork": {
+            "p50Ms": 65.4,
+            "p95Ms": 77.7,
+            "samples": 10
+          },
+          "getHomeNews": {
+            "p50Ms": 65.1,
+            "p95Ms": 76.1,
+            "samples": 10
+          },
+          "getCompanyPulse": {
+            "p50Ms": 387.4,
+            "p95Ms": 426.5,
+            "samples": 10
+          }
+        }
+      },
+      "clientPage": {
+        "page": {
+          "p50Ms": 204.4,
+          "p95Ms": 228.7,
+          "samples": 10
+        },
+        "reads": {
+          "getClientPage": {
+            "p50Ms": 214,
+            "p95Ms": 234.6,
+            "samples": 10
+          },
+          "listDirectory": {
+            "p50Ms": 6.6,
+            "p95Ms": 7.5,
+            "samples": 10
+          }
+        }
+      },
+      "workPage": {
+        "page": {
+          "p50Ms": 142.9,
+          "p95Ms": 174.6,
+          "samples": 10
+        },
+        "reads": {
+          "getWorkTitle": {
+            "p50Ms": 11.4,
+            "p95Ms": 13.5,
+            "samples": 10
+          },
+          "getWorkDetail": {
+            "p50Ms": 96.9,
+            "p95Ms": 115.8,
+            "samples": 10
+          },
+          "listWorkComments": {
+            "p50Ms": 19.3,
+            "p95Ms": 21.8,
+            "samples": 10
+          },
+          "listDirectory": {
+            "p50Ms": 5.9,
+            "p95Ms": 7.4,
+            "samples": 10
+          },
+          "listProjects": {
+            "p50Ms": 6.6,
+            "p95Ms": 6.7,
+            "samples": 10
+          },
+          "listWorkUnits": {
+            "p50Ms": 15.2,
+            "p95Ms": 17.1,
+            "samples": 10
+          },
+          "listExternalActions": {
+            "p50Ms": 8.3,
+            "p95Ms": 9.9,
+            "samples": 10
+          },
+          "listActionConnections": {
+            "p50Ms": 3.4,
+            "p95Ms": 4.2,
+            "samples": 10
+          }
+        }
+      },
+      "otherReads": {
+        "reads": {
+          "getWorkBoard": {
+            "p50Ms": 669.5,
+            "p95Ms": 715.9,
+            "samples": 10
+          },
+          "listWorkDueBetween": {
+            "p50Ms": 31.6,
+            "p95Ms": 33.6,
+            "samples": 10
+          },
+          "listMyNotifications": {
+            "p50Ms": 73,
+            "p95Ms": 76.4,
+            "samples": 10
+          },
+          "countWaiting": {
+            "p50Ms": 71.1,
+            "p95Ms": 82.6,
+            "samples": 10
+          }
+        }
+      }
+    },
+    "member": {
+      "navigation": {
+        "page": {
+          "p50Ms": 91.7,
+          "p95Ms": 100.3,
+          "samples": 10
+        },
+        "reads": {
+          "getWorkspaceFollowState": {
+            "p50Ms": 94.4,
+            "p95Ms": 98.9,
+            "samples": 10
+          }
+        }
+      },
+      "workList": {
+        "page": {
+          "p50Ms": 244.8,
+          "p95Ms": 273.4,
+          "samples": 10
+        },
+        "reads": {
+          "listDirectory": {
+            "p50Ms": 6.1,
+            "p95Ms": 6.8,
+            "samples": 10
+          },
+          "listClients": {
+            "p50Ms": 4.4,
+            "p95Ms": 5.1,
+            "samples": 10
+          },
+          "listProjects": {
+            "p50Ms": 6.8,
+            "p95Ms": 7.3,
+            "samples": 10
+          },
+          "listWorkOverview": {
+            "p50Ms": 225.3,
+            "p95Ms": 241.4,
+            "samples": 10
+          }
+        }
+      },
+      "home": {
+        "page": {
+          "p50Ms": 372.4,
+          "p95Ms": 414.2,
+          "samples": 10
+        },
+        "reads": {
+          "listWaitingOnMe": {
+            "p50Ms": 18.5,
+            "p95Ms": 22.3,
+            "samples": 10
+          },
+          "listMyWork": {
+            "p50Ms": 59.6,
+            "p95Ms": 65.4,
+            "samples": 10
+          },
+          "getHomeNews": {
+            "p50Ms": 60.9,
+            "p95Ms": 65.6,
+            "samples": 10
+          },
+          "getCompanyPulse": {
+            "p50Ms": 342.4,
+            "p95Ms": 362.9,
+            "samples": 10
+          }
+        }
+      },
+      "clientPage": {
+        "page": {
+          "p50Ms": 183.5,
+          "p95Ms": 191.4,
+          "samples": 10
+        },
+        "reads": {
+          "getClientPage": {
+            "p50Ms": 183.3,
+            "p95Ms": 203.2,
+            "samples": 10
+          },
+          "listDirectory": {
+            "p50Ms": 5.5,
+            "p95Ms": 7.1,
+            "samples": 10
+          }
+        }
+      },
+      "workPage": {
+        "page": {
+          "p50Ms": 145.1,
+          "p95Ms": 158.5,
+          "samples": 10
+        },
+        "reads": {
+          "getWorkTitle": {
+            "p50Ms": 11.4,
+            "p95Ms": 12.2,
+            "samples": 10
+          },
+          "getWorkDetail": {
+            "p50Ms": 98.3,
+            "p95Ms": 113.4,
+            "samples": 10
+          },
+          "listWorkComments": {
+            "p50Ms": 18.5,
+            "p95Ms": 20.4,
+            "samples": 10
+          },
+          "listDirectory": {
+            "p50Ms": 6.1,
+            "p95Ms": 7,
+            "samples": 10
+          },
+          "listProjects": {
+            "p50Ms": 6.3,
+            "p95Ms": 7.2,
+            "samples": 10
+          },
+          "listWorkUnits": {
+            "p50Ms": 15.9,
+            "p95Ms": 17.7,
+            "samples": 10
+          },
+          "listExternalActions": {
+            "p50Ms": 8.9,
+            "p95Ms": 10,
+            "samples": 10
+          },
+          "listActionConnections": {
+            "p50Ms": 3.6,
+            "p95Ms": 4.2,
+            "samples": 10
+          }
+        }
+      },
+      "otherReads": {
+        "reads": {
+          "getWorkBoard": {
+            "p50Ms": 695.1,
+            "p95Ms": 764.9,
+            "samples": 10
+          },
+          "listWorkDueBetween": {
+            "p50Ms": 32.4,
+            "p95Ms": 38.5,
+            "samples": 10
+          },
+          "listMyNotifications": {
+            "p50Ms": 47.3,
+            "p95Ms": 49.3,
+            "samples": 10
+          },
+          "countWaiting": {
+            "p50Ms": 16.2,
+            "p95Ms": 17.2,
+            "samples": 10
+          }
+        }
+      }
+    }
+  }
+}
