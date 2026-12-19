@@ -28,7 +28,7 @@ Kirganingizdan keyin qaysi sahifa oçilişi hisobingizga boǵliq:
 
 Hisob qanday yaratilişi şakl ostidagi qatorda kórinadi. Qaysi usul işlatilişini Ensemus’ni boşqaradigan mutaxassis tanlaydi.
 
-- **Hali hisobingiz yóqmi? Hisob yaratiş** qatori **Hisob yarating** sahifasini oçadi. **Ism**, **Elektron poçta** va **Parol** maydonlarini tóldiring, keyin **Hisob yaratiş** tugmasini bosing.
+- **Hali hisobingiz yóqmi? Hisob yaratiş** qatori **Hisob yaratiş** sahifasini oçadi. **Ism**, **Elektron poçta** va **Parol** maydonlarini tóldiring, keyin **Hisob yaratiş** tugmasini bosing.
 - **Sizga faollaştiriş kodi berilganmi? Kodni kiritiş** qatori **Hisob yaratiş** sahifasini oçadi. Ensemus’ni boşqaradigan mutaxassis bergan kodni **Faollaştiriş kodi** maydoniga, keyin óz ma’lumotlaringizni kiriting, sóngra **Hisob yaratiş** tugmasini bosing. Kod bir marta, bitta hisob uçun işlaydi.
 
 Parol kamida 12 ta va kópi bilan 128 ta belgidan iborat bóladi. Hisob yaratilişi bilan siz tizimga kirgan bólasiz.

@@ -56,32 +56,32 @@ export const GUIDE_SECTIONS: readonly GuideSection[] = [
     "id": "work",
     "title": "Work and approvals",
     "titles": {
-      "uz": "Işlar va tasdiqlaşlar",
-      "ru": "Работа и согласования"
+      "uz": "Vazifalar va tasdiqlaş",
+      "ru": "Задачи и согласования"
     }
   },
   {
     "id": "connections",
     "title": "Connections and external actions",
     "titles": {
-      "uz": "Ulanişlar va taşqi amallar",
-      "ru": "Подключения и внешние действия"
+      "uz": "Ulanişlar va taşqi tizimlardagi amallar",
+      "ru": "Подключения и действия во внешних системах"
     }
   },
   {
     "id": "knowledge",
     "title": "Search and knowledge",
     "titles": {
-      "uz": "Qidiruv va bilimlar",
-      "ru": "Поиск и знания"
+      "uz": "Qidiruv va bilimlar bazasi",
+      "ru": "Поиск и база знаний"
     }
   },
   {
     "id": "agents",
     "title": "Models and agents",
     "titles": {
-      "uz": "Modellar va agentlar",
-      "ru": "Модели и агенты"
+      "uz": "AI modellari va yordamçilar",
+      "ru": "Модели ИИ и ассистенты"
     }
   },
   {
@@ -106913,7 +106913,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Hisob yarating"
+                  "v": "Hisob yaratiş"
                 },
                 {
                   "t": "text",
@@ -107669,7 +107669,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Создайте аккаунт"
+                  "v": "Создание аккаунта"
                 },
                 {
                   "t": "text",

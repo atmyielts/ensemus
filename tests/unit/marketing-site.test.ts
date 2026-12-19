@@ -262,7 +262,6 @@ describe('the website in three languages', () => {
       for (const [, phrase = ''] of code.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)) {
         if (!/^[A-Z0-9—]/.test(phrase) || !/\p{L}/u.test(phrase) || UNTRANSLATED.has(phrase))
           continue;
-        if (phrase === 'Not found | Ensemus') continue;
         if (!SITE_PHRASES[phrase]) missing.push(`${path}: ${phrase}`);
       }
     }

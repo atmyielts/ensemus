@@ -2,7 +2,10 @@ import Link from 'next/link';
 import { Arrow } from '@/components/marketing/shell';
 import { siteLanguage } from '@/server/marketing';
 
-export const metadata = { title: 'Not found | Ensemus' };
+export async function generateMetadata() {
+  const { t } = await siteLanguage();
+  return { title: `${t('Not found')} | Ensemus` };
+}
 
 // The website's not-found page, inside its frame, for an address that leads nowhere. The product and Help keep
 // their own small one (app/not-found.tsx), which Next.js sends inside every one of their pages.

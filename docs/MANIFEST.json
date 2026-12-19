@@ -1342,8 +1342,8 @@
     },
     {
       "path": "guides/index.json",
-      "size_bytes": 6250,
-      "sha256": "a9271728fea8d2635502686c1851ca11d843ee643f93576e66cde13853c4c992"
+      "size_bytes": 6322,
+      "sha256": "d94c8d98a554377bbe5b538a15d42ac7923a9885848c2243bcc94bd1bf1167fa"
     },
     {
       "path": "guides/operator/advisories-and-branches.md",
@@ -1847,8 +1847,8 @@
     },
     {
       "path": "guides/ru/sign-in.md",
-      "size_bytes": 11771,
-      "sha256": "023acf098068b477bc1169e09bf11654ed15e621c93f8363f1120b97d88375f7"
+      "size_bytes": 11773,
+      "sha256": "45dbf32e49f503fc7c261286658141713f02a5e92d4602c24cf1a6026cba2cee"
     },
     {
       "path": "guides/ru/source-records.md",
@@ -2678,7 +2678,7 @@
     {
       "path": "guides/uz/sign-in.md",
       "size_bytes": 7390,
-      "sha256": "1f5fe262fc0d57cd070084c9708d6f78822860c5361a35681d506ab7cf266f26"
+      "sha256": "60168ae951707d2f54b837affbf09cc71ff2fa27db9094bbb2ba34b99693e1f6"
     },
     {
       "path": "guides/uz/source-records.md",

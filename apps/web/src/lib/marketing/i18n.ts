@@ -60,8 +60,8 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
   },
   'Every task has an owner, consequential actions wait for a person’s approval, and your organization’s data stays its own.':
     {
-      uz: 'Har bir vazifaning egasi bor, muhim amallar inson tasdiǵini kutadi, taşkilotingiz ma’lumotlari esa faqat óziniki bólib qoladi.',
-      ru: 'У каждой задачи есть владелец, важные действия ждут одобрения человека, а данные вашей организации остаются только вашими.',
+      uz: 'Har bir vazifaning mas’uli bor, muhim amallar inson tasdiǵini kutadi, taşkilotingiz ma’lumotlari esa faqat óziniki bólib qoladi.',
+      ru: 'У каждой задачи есть ответственный, важные действия ждут согласования, а данные вашей организации остаются только вашими.',
     },
 
   // The landing page.
@@ -268,7 +268,7 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
   'In progress': { uz: 'Jarayonda', ru: 'В работе' },
   Done: { uz: 'Bajarildi', ru: 'Готово' },
   '3 people can see this': { uz: '3 kişi kóra oladi', ru: 'Видят 3 человека' },
-  'Waiting for your approval': { uz: 'Tasdiǵingizni kutmoqda', ru: 'Ждёт вашего одобрения' },
+  'Waiting for your approval': { uz: 'Tasdiǵingizni kutmoqda', ru: 'Ждёт вашего согласования' },
   'Send the spring campaign email': {
     uz: 'Bahorgi kampaniya xatini yuboriş',
     ru: 'Отправить письмо весенней кампании',
@@ -278,11 +278,11 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     ru: 'Запрос от ассистента «Планировщик»',
   },
   'Turn down': { uz: 'Rad etiş', ru: 'Отклонить' },
-  'button:Approve': { uz: 'Tasdiqlaş', ru: 'Одобрить' },
-  'Approved by you': { uz: 'Siz tasdiqladingiz', ru: 'Одобрено вами' },
+  'button:Approve': { uz: 'Tasdiqlaş', ru: 'Согласовать' },
+  'Approved by you': { uz: 'Siz tasdiqladingiz', ru: 'Согласовано вами' },
   'Read the work': { uz: 'Işni óqidi', ru: 'Изучил работу' },
   'Drafted the brief': { uz: 'Brifni tayyorladi', ru: 'Подготовил бриф' },
-  'Waited for approval': { uz: 'Tasdiqni kutdi', ru: 'Дождался одобрения' },
+  'Waited for approval': { uz: 'Tasdiqni kutdi', ru: 'Дождался согласования' },
   'Saved to files': { uz: 'Fayllarga saqladi', ru: 'Сохранил в файлы' },
   'Assistant run': { uz: 'Yordamçi işi', ru: 'Запуск ассистента' },
   Finished: { uz: 'Yakunlandi', ru: 'Завершено' },

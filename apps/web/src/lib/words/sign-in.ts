@@ -197,7 +197,7 @@ export const SIGN_IN: Phrases = {
     uz: 'Korporativ hisob orqali kiriş',
     ru: 'Войти через корпоративный аккаунт',
   },
-  'Create your account': { uz: 'Hisob yarating', ru: 'Создайте аккаунт' },
+  'Create your account': { uz: 'Hisob yaratiş', ru: 'Создание аккаунта' },
   'Your account is how you sign in. Next, you set up your organization or accept an invitation to join one.':
     {
       uz: 'Ensemus’ga şu hisob bilan kirasiz. Keyin taşkilotingizni yaratasiz yoki mavjud taşkilotga taklifni qabul qilasiz.',
