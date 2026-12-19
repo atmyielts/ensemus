@@ -16,7 +16,7 @@
     {
       "id": "work",
       "title": "Work and approvals",
-      "titles": { "uz": "Işlar va tasdiqlaşlar", "ru": "Работа и согласования" },
+      "titles": { "uz": "Vazifalar va tasdiqlaş", "ru": "Задачи и согласования" },
       "audience": "user",
       "slice": "docs-user-work",
       "pages": [
@@ -56,7 +56,7 @@
     {
       "id": "connections",
       "title": "Connections and external actions",
-      "titles": { "uz": "Ulanişlar va taşqi amallar", "ru": "Подключения и внешние действия" },
+      "titles": { "uz": "Ulanişlar va taşqi tizimlardagi amallar", "ru": "Подключения и действия во внешних системах" },
       "audience": "user",
       "slice": "docs-user-data",
       "pages": [
@@ -73,7 +73,7 @@
     {
       "id": "knowledge",
       "title": "Search and knowledge",
-      "titles": { "uz": "Qidiruv va bilimlar", "ru": "Поиск и знания" },
+      "titles": { "uz": "Qidiruv va bilimlar bazasi", "ru": "Поиск и база знаний" },
       "audience": "user",
       "slice": "docs-user-data",
       "pages": [
@@ -90,7 +90,7 @@
     {
       "id": "agents",
       "title": "Models and agents",
-      "titles": { "uz": "Modellar va agentlar", "ru": "Модели и агенты" },
+      "titles": { "uz": "AI modellari va yordamçilar", "ru": "Модели ИИ и ассистенты" },
       "audience": "user",
       "slice": "docs-user-agents",
       "pages": [

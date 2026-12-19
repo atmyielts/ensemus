@@ -1,20 +1,20 @@
 ---
-title: Qayta urinilgan işga tuşirişlar
+title: Qayta işga tuşirişlar
 ---
 
-# Qayta urinilgan işga tuşirişlar
+# Qayta işga tuşirişlar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Modelga ulanib bólmagani, bóş işçi jarayon topilmagani yoki iş çala qolgani uçun yordamçining işga tuşirilişi tóxtab qolsa, Ensemus siz uçun qayta urinib kóradi.
+AI modeliga ulanib bólmagani, vazifani bajaradigan xizmat band bólgani yoki iş yarmida qolgani uçun yordamçi tóxtab qolsa, Ensemus uni ózi qayta işga tuşiradi.
 
 ## Bu qanday işlaydi
 
-- Beş daqiqadan keyin qayta urinadi, yana xuddi şunday tóxtasa, yigirma daqiqadan keyin yana bir marta urinadi.
-- U sizning nomingizdan, sizning kiriş huquqlaringiz bilan va kompaniyangiz byudjeti doirasida işlaydi. Óşa tasdiqlaşlar talab qilinaveradi.
-- Rad etilgan, odam tóxtatgan yoki byudjeti tugagan işga tuşirişga heç qaçon qayta urinilmaydi.
-- Işga tuşiriş tugaganda yoki Ensemus urinişni tóxtatganda sizga bitta bildirişnoma keladi.
+- Beş daqiqadan keyin qayta urinadi. Yana şunday tóxtasa, yigirma daqiqadan keyin yana bir marta urinadi.
+- Yordamçi sizning nomingizdan, kiriş huquqlaringiz va kompaniyangiz byudjeti doirasida işlaydi. Óşa tasdiqlar bu safar ham talab qilinadi.
+- Rad etilgan, inson tóxtatgan yoki byudjeti tugagan işga tuşiriş heç qaçon takrorlanmaydi.
+- Işga tuşiriş yakunlanganda yoki Ensemus boşqa urinmaydigan bólganda sizga bitta bildirişnoma keladi.
 
-## Nimalarga qayta urinilganini kóriş
+## Nimalar qayta işga tuşirilganini kóriş
 
-**Işlar** sahifasining pastidagi **Automation** (avtomatlaştiriş), keyin **Open retried runs** (qayta urinilgan işga tuşirişlarni oçiş) havolasini bosing.
+**Vazifalar** sahifasi pastidagi **Avtomatlaştiriş** havolasini, keyin **Qayta işga tuşirişlarni oçiş** havolasini bosing.

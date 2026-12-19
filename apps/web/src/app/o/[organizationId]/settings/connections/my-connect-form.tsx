@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { useActionState } from 'react';
 import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice } from '@/components/ui';
+import { useText } from '@/components/words';
 import { startMyConnectionAction, type MyConnectionFormState } from './actions';
 
 const INITIAL: MyConnectionFormState = {};
@@ -33,18 +34,19 @@ export function MyConnectForm({
   providerName: string;
   capabilities: readonly MyCapabilityChoice[];
 }) {
+  const t = useText('my-connection');
   const [state, action] = useActionState(startMyConnectionAction, INITIAL);
   const values = state.values?.connectorType === connectorType ? state.values : undefined;
   const chosen = new Set(values?.capabilities ?? capabilities.map((capability) => capability.id));
   return (
     <>
-      {values && <ErrorNotice code={state.code} />}
+      {values && <ErrorNotice code={state.code} message={state.message} />}
       <form className="fields" action={action}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <input type="hidden" name="connectorType" value={connectorType} />
         <Label>
-          Name
-          <small>Only you see it. For example, the account you are connecting.</small>
+          {t('Name')}
+          <small>{t('Only you see it. For example, the account you are connecting.')}</small>
           <Input
             name="displayName"
             required
@@ -54,7 +56,7 @@ export function MyConnectForm({
           />
         </Label>
         <fieldset className="group">
-          <legend>What assistants you start may do with it</legend>
+          <legend>{t('What assistants you start may do with it')}</legend>
           <div className="choice-list">
             {capabilities.map((capability) => (
               <Label key={capability.id} className="choice">
@@ -71,7 +73,9 @@ export function MyConnectForm({
           </div>
         </fieldset>
         <details>
-          <summary>Exactly what {providerName} will ask you to allow</summary>
+          <summary>
+            {t('Exactly what {service} will ask you to allow', { service: providerName })}
+          </summary>
           <ul className="list gap-above-small">
             {capabilities.map((capability) => (
               <li key={capability.id} className="block">
@@ -82,12 +86,14 @@ export function MyConnectForm({
           </ul>
         </details>
         <p className="muted">
-          Next you go to {providerName}&apos;s own page to agree. You have ten minutes, and nothing
-          is connected unless you agree there.
+          {t(
+            "Next you go to {service}'s own page to agree. You have ten minutes, and nothing is connected unless you agree there.",
+            { service: providerName },
+          )}
         </p>
         <div>
-          <SubmitButton working={`Opening ${providerName}`}>
-            Continue to {providerName}
+          <SubmitButton working={t('Opening {service}', { service: providerName })}>
+            {t('Continue to {service}', { service: providerName })}
           </SubmitButton>
         </div>
       </form>

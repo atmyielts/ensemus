@@ -2,24 +2,29 @@ import { getObjectType, listObjectTypes } from '@ensemus/application/custom-obje
 import { canProduct } from '@ensemus/domain/product-policy';
 import { ObjectTypeForm } from '@/components/objects/type-form';
 import { PageHead, Empty, BackLink } from '@/components/ui';
+import { ClientWords } from '@/components/client-words';
+import { getText, titled } from '@/server/language';
 import { requireTenant, orNotFound } from '@/server/tenant';
-export const metadata = { title: 'Edit custom type | Ensemus' };
+export const generateMetadata = titled('Edit custom type');
 export default async function EditObjectType({
   params,
 }: {
   params: Promise<{ organizationId: string; typeId: string }>;
 }) {
+  const t = await getText();
   const { organizationId, typeId } = await params,
     { database, context } = await requireTenant(organizationId),
     type = await orNotFound(getObjectType(database, context, typeId));
   return (
-    <>
+    <ClientWords t={t} areas={['records']}>
       <BackLink href={`/o/${organizationId}/objects/types/${type.id}`}>
-        Back to {type.displayName}
+        {t('Back to {name}', { name: type.displayName }, 'type')}
       </BackLink>
       <PageHead
-        title={`Edit ${type.displayName}`}
-        description="Saving creates a new version of the fields. Existing records keep what they hold while they are updated in the background."
+        title={t('Edit {name}', { name: type.displayName })}
+        description={t(
+          'Saving creates a new version of the fields. Existing records keep what they hold while they are updated in the background.',
+        )}
       />
       {canProduct(context.role, 'object_type.manage') ? (
         <ObjectTypeForm
@@ -28,10 +33,10 @@ export default async function EditObjectType({
           types={await listObjectTypes(database, context)}
         />
       ) : (
-        <Empty title="Changing record types is not part of your role">
-          Ask an administrator in your organization to change these fields.
+        <Empty title={t('Changing record types is not part of your role')}>
+          {t('Ask an administrator in your organization to change these fields.')}
         </Empty>
       )}
-    </>
+    </ClientWords>
   );
 }

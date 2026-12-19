@@ -1,5 +1,6 @@
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
+import { UNNAMED_SIGN_IN_PROVIDER } from '@ensemus/config';
 import Link from 'next/link';
 import { KeptInput } from '@/components/kept-field';
 import { SubmitButton } from '@/components/submit-button';
@@ -24,6 +25,7 @@ export default async function SignInPage({
     config: { allowSignup },
     signInProvider,
   } = getRuntime();
+  const unnamed = signInProvider?.name === UNNAMED_SIGN_IN_PROVIDER;
   return (
     <main className="centered">
       <Wordmark t={t} />
@@ -38,7 +40,11 @@ export default async function SignInPage({
           <p className="notice error" role="alert">
             {t.parts(
               'Sign-in with {name} did not finish. Try again, or ask your administrator for help.',
-              { name: signInProvider.name },
+              {
+                name: unnamed
+                  ? t('your company account', undefined, 'sign-in')
+                  : signInProvider.name,
+              },
             )}
           </p>
         )}
@@ -68,7 +74,9 @@ export default async function SignInPage({
             {next && <input type="hidden" name="next" value={next} />}
             <div>
               <SubmitButton className="secondary" working={t('Continuing')}>
-                {t.parts('Continue with {name}', { name: signInProvider.name })}
+                {unnamed
+                  ? t('Continue with your company account')
+                  : t.parts('Continue with {name}', { name: signInProvider.name })}
               </SubmitButton>
             </div>
           </form>

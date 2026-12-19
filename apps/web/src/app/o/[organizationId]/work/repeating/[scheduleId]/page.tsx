@@ -16,9 +16,10 @@ import {
 } from '@/components/ui';
 import { describeRule, scheduleRunStopText, scheduleStopText } from '@/lib/schedule-words';
 import { changeScheduleAction } from '@/server/work-schedule-actions';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Repeating work | Ensemus' };
+export const generateMetadata = titled('Repeating work');
 
 export default async function RepeatingWorkItemPage({
   params,
@@ -27,6 +28,7 @@ export default async function RepeatingWorkItemPage({
   params: Promise<{ organizationId: string; scheduleId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId, scheduleId } = await params;
   const { error } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -52,77 +54,82 @@ export default async function RepeatingWorkItemPage({
       : [];
   return (
     <>
-      <BackLink href={`${base}/repeating`}>Repeating work</BackLink>
-      <PageHead title={schedule.title} description={describeRule(schedule.rule)} />
-      <ErrorNotice code={error} />
+      <BackLink href={`${base}/repeating`}>{t('Repeating work')}</BackLink>
+      <PageHead title={schedule.title} description={describeRule(schedule.rule, t)} />
+      <ErrorNotice code={error} t={t} />
       <div className="stack">
         <section className="card fields">
           <div className="row">
-            <StatusBadge status={schedule.status} />
-            <ClassificationBadge value={schedule.classification} />
+            <StatusBadge status={schedule.status} t={t} />
+            <ClassificationBadge value={schedule.classification} t={t} />
           </div>
           <p>
             {schedule.isMine
-              ? 'It creates work for you, as you.'
-              : `It creates work for ${schedule.personName}, as them.`}
+              ? t('It creates work for you, as you.')
+              : t('It creates work for {name}, as them.', { name: schedule.personName })}
           </p>
           {schedule.objective && (
             <p className="whitespace-pre-wrap wrap-anywhere">{schedule.objective}</p>
           )}
           {schedule.agentVersionId && (
-            <p>An assistant starts on each piece it creates, as its person.</p>
+            <p>{t('An assistant starts on each piece it creates, as its person.')}</p>
           )}
           {schedule.stopCode && (
             <p className="notice">
               {occurrences[0]?.runStopCode === schedule.stopCode
-                ? `The work was created, but its assistant could not start. ${scheduleRunStopText(schedule.stopCode)}`
-                : scheduleStopText(schedule.stopCode)}
+                ? `${t('The work was created, but its assistant could not start.')} ${t(scheduleRunStopText(schedule.stopCode))}`
+                : t(scheduleStopText(schedule.stopCode))}
             </p>
           )}
           {next.length > 0 && (
             <>
-              <h2>Next dates</h2>
+              <h2>{t('Next dates')}</h2>
               <ul>
                 {next.map((at) => (
-                  <li key={at.toISOString()}>{formatDateTime(at)}</li>
+                  <li key={at.toISOString()}>{formatDateTime(at, t.language)}</li>
                 ))}
               </ul>
             </>
           )}
         </section>
         <section className="card fields">
-          <h2>What it has created</h2>
+          <h2>{t('What it has created')}</h2>
           {occurrences.length === 0 ? (
-            <p className="muted">Nothing yet.</p>
+            <p className="muted">{t('Nothing yet.')}</p>
           ) : (
             <ul>
               {occurrences.map((item) => (
                 <li key={item.dueAt.toISOString()}>
-                  {formatDateTime(item.dueAt)}:{' '}
+                  {formatDateTime(item.dueAt, t.language)}:{' '}
                   {item.workUnitId ? (
                     <>
-                      <Link href={`${base}/${item.workUnitId}`}>Open the work</Link>
+                      <Link href={`${base}/${item.workUnitId}`}>{t('Open the work')}</Link>
                       {item.agentRunId && (
                         <>
                           {' · '}
-                          <Link href={`${base}/${item.workUnitId}/run`}>Its assistant</Link>
+                          <Link href={`${base}/${item.workUnitId}/run`}>{t('Its assistant')}</Link>
                         </>
                       )}
                       {item.runStopCode && (
                         <small>
                           {' '}
-                          Its assistant did not start. {scheduleRunStopText(item.runStopCode)}
+                          {t('Its assistant did not start.')}{' '}
+                          {t(scheduleRunStopText(item.runStopCode))}
                         </small>
                       )}
                     </>
                   ) : (
-                    <>Nothing was created. {scheduleStopText(item.stopCode ?? '')}</>
+                    <>
+                      {t('Nothing was created.')} {t(scheduleStopText(item.stopCode ?? ''))}
+                    </>
                   )}
                   {item.missed > 0 && (
                     <small>
-                      {item.missed === 1
-                        ? ' One earlier date passed while nothing could be created, and was not made up.'
-                        : ` ${item.missed} earlier dates passed while nothing could be created, and were not made up.`}
+                      {` ${t.count(
+                        item.missed,
+                        'One earlier date passed while nothing could be created, and was not made up.',
+                        '{count} earlier dates passed while nothing could be created, and were not made up.',
+                      )}`}
                     </small>
                   )}
                 </li>
@@ -132,47 +139,54 @@ export default async function RepeatingWorkItemPage({
         </section>
         {schedule.status !== 'ended' && canCreate && (
           <section className="card fields">
-            <h2>Change it</h2>
+            <h2>{t('Change it')}</h2>
             <p className="muted">
-              What was saved stays as it is. Copy it, change the copy, and the copy takes its place.
+              {t(
+                'What was saved stays as it is. Copy it, change the copy, and the copy takes its place.',
+              )}
             </p>
             <div>
               <ActionLink href={`${base}/repeating/${schedule.id}/change`} variant="secondary">
-                Copy and change
+                {t('Copy and change')}
               </ActionLink>
             </div>
           </section>
         )}
         {schedule.status !== 'ended' && (
           <section className="card fields">
-            <h2>Pause or end</h2>
+            <h2>{t('Pause or end')}</h2>
             {schedule.status === 'active' && (
               <form action={changeScheduleAction}>
                 {fields('paused')}
-                <SubmitButton className="secondary">Pause</SubmitButton>
+                <SubmitButton className="secondary">{t('Pause')}</SubmitButton>
               </form>
             )}
             {schedule.status === 'paused' && schedule.isMine && (
               <form className="fields" action={changeScheduleAction}>
                 {fields('active')}
                 <p className="muted">
-                  It carries on from its next date. Dates that passed while it was paused are not
-                  made up.
+                  {t(
+                    'It carries on from its next date. Dates that passed while it was paused are not made up.',
+                  )}
                 </p>
                 <div>
-                  <SubmitButton>Start again</SubmitButton>
+                  <SubmitButton>{t('Start again')}</SubmitButton>
                 </div>
               </form>
             )}
             {schedule.status === 'paused' && !schedule.isMine && (
-              <p className="muted">Only {schedule.personName} can start it again.</p>
+              <p className="muted">
+                {t('Only {name} can start it again.', { name: schedule.personName })}
+              </p>
             )}
             <ConfirmForm
               action={changeScheduleAction}
               fields={fields('ended')}
-              summary="End it for good"
-              consequence="It creates nothing more and cannot be started again. Work it already created stays."
-              confirmLabel="End it"
+              summary={t('End it for good')}
+              consequence={t(
+                'It creates nothing more and cannot be started again. Work it already created stays.',
+              )}
+              confirmLabel={t('End it')}
             />
           </section>
         )}

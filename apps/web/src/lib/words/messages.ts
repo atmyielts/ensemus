@@ -1,854 +1,855 @@
 // Every sentence of lib/messages.ts: what went wrong and what to do next.
-// Uzbek and Russian are a first pass, and a native speaker still has to check them (ADR-075).
+// Uzbek and Russian follow docs/00-foundation/05-terms-in-three-languages.md, and a native speaker still has to
+// check them (ADR-075).
 import type { Phrases } from '../text';
 
 export const MESSAGES: Phrases = {
   'This AI model is turned off, so it cannot be used. An administrator can turn it on in the AI model settings.':
     {
-      uz: 'Bu AI model óçirilgan, şuning uçun undan foydalanib bólmaydi. Administrator uni AI model sozlamalarida yoqişi mumkin.',
-      ru: 'Эта модель ИИ выключена, поэтому использовать её нельзя. Администратор может включить её в настройках моделей ИИ.',
+      uz: 'Bu AI modeli óçirilgan, undan foydalanib bólmaydi. Administrator uni AI modellari sozlamalarida yoqişi mumkin.',
+      ru: 'Эта модель ИИ отключена, пользоваться ею нельзя. Администратор может включить её в настройках моделей ИИ.',
     },
   'This AI model has to pass a quick connection test before anyone can use it. Run the test from its settings page.':
     {
-      uz: 'Bu AI modeldan foydalanişdan oldin u qisqa ulaniş sinovidan ótişi kerak. Sinovni uning sozlamalar sahifasida boşlang.',
-      ru: 'Прежде чем этой моделью ИИ можно будет пользоваться, она должна пройти короткую проверку соединения. Запустите её на странице настроек модели.',
+      uz: 'Bu AI modelidan foydalanişdan oldin ulanişni tekşiriş kerak. Qisqa tekşiruvni model sozlamalari sahifasida işga tuşiring.',
+      ru: 'Прежде чем пользоваться этой моделью ИИ, нужно проверить подключение. Запустите короткую проверку на странице её настроек.',
     },
   'That address cannot be used for a model here. Use an address that whoever runs Ensemus for you has allowed.':
     {
-      uz: 'Bu yerda model uçun bu manzildan foydalanib bólmaydi. Ensemus’ni siz uçun yuritadigan odam ruxsat bergan manzildan foydalaning.',
-      ru: 'Этот адрес нельзя использовать для модели здесь. Укажите адрес, который разрешил тот, кто управляет Ensemus для вас.',
+      uz: 'Bu manzilni AI modeli uçun işlatib bólmaydi. Ensemus’ni boşqaradigan mutaxassis ruxsat bergan manzilni kiriting.',
+      ru: 'Этот адрес нельзя использовать для модели ИИ. Укажите адрес, который разрешил специалист, обслуживающий Ensemus.',
     },
   'Your own keys for hosted AI models cannot be used here yet. Whoever runs Ensemus for you can turn this on.':
     {
-      uz: 'Bulutdagi AI modellar uçun óz kalitlaringizdan bu yerda hali foydalanib bólmaydi. Buni Ensemus’ni siz uçun yuritadigan odam yoqişi mumkin.',
-      ru: 'Свои ключи для облачных моделей ИИ здесь пока использовать нельзя. Включить это может тот, кто управляет Ensemus для вас.',
+      uz: 'Bulutdagi AI modellarini hozirça óz kalitingiz bilan ulab bólmaydi. Bu imkoniyatni Ensemus’ni boşqaradigan mutaxassis yoqişi mumkin.',
+      ru: 'Подключать облачные модели ИИ со своими ключами пока нельзя. Эту возможность может включить специалист, который обслуживает Ensemus.',
     },
   'The approved AI model is not available right now, so nothing was sent. Your work is unchanged. Try again later.':
     {
-      uz: 'Tasdiqlangan AI model hozir mavjud emas, şuning uçun heç narsa yuborilmadi. Işingiz ózgarmagan. Keyinroq qayta urining.',
-      ru: 'Одобренная модель ИИ сейчас недоступна, поэтому ничего не отправлено. Ваша работа не изменилась. Попробуйте позже.',
+      uz: 'Tasdiqlangan AI modeli hozir işlamayapti, heç narsa yuborilmadi. Işingizda heç narsa ózgarmadi. Keyinroq qayta urinib kóring.',
+      ru: 'Одобренная модель ИИ сейчас недоступна, поэтому ничего не отправлено. В вашей работе ничего не изменилось. Попробуйте позже.',
     },
   'This AI model has no prices set, so its cost cannot be tracked. Add its prices in the AI model settings first.':
     {
-      uz: 'Bu AI model uçun narxlar belgilanmagan, şuning uçun uning xarajatini kuzatib bólmaydi. Avval AI model sozlamalarida narxlarini qóşing.',
-      ru: 'Для этой модели ИИ не заданы цены, поэтому её стоимость нельзя отследить. Сначала добавьте цены в настройках моделей ИИ.',
+      uz: 'Bu AI modelining narxlari kiritilmagan, şuning uçun xarajatini hisoblab bólmaydi. Avval AI modellari sozlamalarida narxlarni kiriting.',
+      ru: 'Для этой модели ИИ не указаны цены, поэтому учитывать расходы невозможно. Сначала добавьте цены в настройках моделей ИИ.',
     },
   'No spending limit is set yet, so assistants cannot start. An administrator can set one in the budget settings.':
     {
-      uz: 'Xarajat çegarasi hali belgilanmagan, şuning uçun yordamçilar boşlay olmaydi. Administrator uni byudjet sozlamalarida belgilaşi mumkin.',
-      ru: 'Лимит расходов ещё не задан, поэтому ассистенты не могут начать. Администратор может задать его в настройках бюджета.',
+      uz: 'Xarajat çegarasi hali belgilanmagan, şuning uçun yordamçilar iş boşlay olmaydi. Administrator uni byudjet sozlamalarida belgilaşi mumkin.',
+      ru: 'Лимит расходов ещё не задан, поэтому ассистенты не могут начать работу. Администратор может задать его в настройках бюджета.',
     },
   'The spending limit for this has been reached, so nothing more will run. An administrator can raise it.':
     {
-      uz: 'Bu uçun xarajat çegarasiga yetildi, şuning uçun boşqa heç narsa işlamaydi. Administrator uni oşirişi mumkin.',
-      ru: 'Лимит расходов на это исчерпан, поэтому больше ничего не запустится. Администратор может его увеличить.',
+      uz: 'Xarajat çegarasiga yetildi, yangi işlar boşlanmaydi. Administrator çegarani oşirişi mumkin.',
+      ru: 'Лимит расходов исчерпан, поэтому новые запуски невозможны. Администратор может увеличить лимит.',
     },
   'Your plan does not include this. An owner of your organization can tell you about changing it.':
     {
-      uz: 'Tarifingizga bu kirmaydi. Uni ózgartiriş haqida taşkilotingiz egasi ayta oladi.',
-      ru: 'Ваш тариф этого не включает. О его смене расскажет владелец вашей организации.',
+      uz: 'Bu imkoniyat tarifingizga kirmaydi. Tarifni ózgartiriş haqida taşkilot egasidan sórang.',
+      ru: 'Эта возможность не входит в ваш тариф. О смене тарифа спросите владельца организации.',
     },
   'Your organization’s rules do not allow this. Ask an administrator if you think they should.': {
-    uz: 'Taşkilotingiz qoidalari bunga ruxsat bermaydi. Ruxsat berilişi kerak deb óylasangiz, administratordan sórang.',
-    ru: 'Правила вашей организации этого не разрешают. Если считаете, что должны, обратитесь к администратору.',
+    uz: 'Taşkilotingiz qoidalari bunga ruxsat bermaydi. Ruxsat kerak deb hisoblasangiz, administratorga murojaat qiling.',
+    ru: 'Правила вашей организации этого не разрешают. Если считаете, что разрешение нужно, обратитесь к администратору.',
   },
   'This agent definition is not valid.': {
-    uz: 'Bu agent tavsifi yaroqsiz.',
-    ru: 'Это описание агента недействительно.',
+    uz: 'Yordamçi sozlamalarida xato bor.',
+    ru: 'В настройках ассистента есть ошибка.',
   },
   'This assistant has to pass its checks before it can be published. Run the checks on its review page, then publish again.':
     {
-      uz: 'Naşr qilişdan oldin bu yordamçi tekşiruvlardan ótişi kerak. Tekşiruvlarni uning kórib çiqiş sahifasida boşlang, keyin qayta naşr qiling.',
-      ru: 'Прежде чем опубликовать этого ассистента, он должен пройти проверки. Запустите их на его странице проверки и опубликуйте снова.',
+      uz: 'Yordamçini e’lon qilişdan oldin u tekşiruvlardan ótişi kerak. Yordamçining tekşiruv sahifasida tekşiruvlarni işga tuşiring, keyin uni qayta e’lon qiling.',
+      ru: 'Перед публикацией ассистент должен пройти проверки. Запустите их на странице проверки ассистента и опубликуйте его ещё раз.',
     },
   'That result could not be confirmed as genuine, so nothing was published. Run the checks again on the review page.':
     {
-      uz: 'Bu natijaning haqiqiyligini tasdiqlab bólmadi, şuning uçun heç narsa naşr qilinmadi. Kórib çiqiş sahifasida tekşiruvlarni qayta boşlang.',
-      ru: 'Подлинность этого результата не подтвердилась, поэтому ничего не опубликовано. Запустите проверки снова на странице проверки.',
+      uz: 'Tekşiruv natijasining haqiqiyligini tasdiqlab bólmadi, şuning uçun heç narsa e’lon qilinmadi. Tekşiruv sahifasida tekşiruvlarni qayta işga tuşiring.',
+      ru: 'Не удалось подтвердить подлинность результата, поэтому ничего не опубликовано. Запустите проверки ещё раз на странице проверки.',
     },
   'Those checks are too old to publish on. Run them again, then publish.': {
-    uz: 'Bu tekşiruvlar naşr uçun juda eski. Ularni qayta boşlang, keyin naşr qiling.',
-    ru: 'Эти проверки слишком старые для публикации. Запустите их снова, затем опубликуйте.',
+    uz: 'Tekşiruv natijalari eskirgan. Tekşiruvlarni qayta işga tuşiring, keyin e’lon qiling.',
+    ru: 'Результаты проверок устарели. Запустите проверки ещё раз, а затем опубликуйте.',
   },
   'The checks were answered by a practice model, so this cannot be published for real use. Turn on a real AI model and run the checks again.':
     {
-      uz: 'Tekşiruvlarga maşq modeli javob bergan, şuning uçun buni haqiqiy foydalaniş uçun naşr qilib bólmaydi. Haqiqiy AI modelni yoqing va tekşiruvlarni qayta boşlang.',
-      ru: 'На проверки отвечала учебная модель, поэтому опубликовать это для реальной работы нельзя. Включите настоящую модель ИИ и запустите проверки снова.',
+      uz: 'Tekşiruvlar sinov modelida ótkazilgan, şuning uçun yordamçini amalda foydalaniş uçun e’lon qilib bólmaydi. Haqiqiy AI modelini yoqing va tekşiruvlarni qayta işga tuşiring.',
+      ru: 'Проверки выполнены на учебной модели, поэтому опубликовать ассистента для реальной работы нельзя. Включите настоящую модель ИИ и запустите проверки ещё раз.',
     },
   'The AI model has changed since this assistant was checked. Run the checks again, then publish.':
     {
-      uz: 'Bu yordamçi tekşirilganidan beri AI model ózgargan. Tekşiruvlarni qayta boşlang, keyin naşr qiling.',
-      ru: 'После проверки этого ассистента модель ИИ изменилась. Запустите проверки снова, затем опубликуйте.',
+      uz: 'Yordamçi tekşirilganidan keyin AI modeli ózgargan. Tekşiruvlarni qayta işga tuşiring, keyin e’lon qiling.',
+      ru: 'После проверки ассистента модель ИИ изменилась. Запустите проверки ещё раз, а затем опубликуйте.',
     },
   'An assistant is already working on this. Wait for it to finish, or stop it first.': {
-    uz: 'Bu ustida yordamçi allaqaçon işlamoqda. Tugaşini kuting yoki avval uni tóxtating.',
-    ru: 'Над этим уже работает ассистент. Дождитесь, пока он закончит, или сначала остановите его.',
+    uz: 'Bu vazifa ustida yordamçi işlamoqda. U tugatişini kuting yoki avval uni tóxtating.',
+    ru: 'Над этой задачей уже работает ассистент. Дождитесь, пока он закончит, или сначала остановите его.',
   },
   'This assistant has already finished, so it can no longer be paused or stopped.': {
-    uz: 'Bu yordamçi işini tugatgan, şuning uçun uni endi pauza qilib yoki tóxtatib bólmaydi.',
-    ru: 'Этот ассистент уже закончил, поэтому приостановить или остановить его нельзя.',
+    uz: 'Yordamçi işini tugatgan, uni endi tóxtatib turiş yoki tóxtatiş mumkin emas.',
+    ru: 'Ассистент уже закончил работу, приостановить или остановить его нельзя.',
   },
   'Assistants are paused for everyone right now, so nothing new can start. Try again once they are back on.':
     {
-      uz: 'Hozir yordamçilar hamma uçun pauzada, şuning uçun yangi narsa boşlab bólmaydi. Ular qayta yoqilgaç, yana urining.',
-      ru: 'Сейчас ассистенты приостановлены для всех, поэтому начать новое нельзя. Попробуйте, когда их снова включат.',
+      uz: 'Hozir barça yordamçilar işi vaqtinça tóxtatilgan, yangi iş boşlab bólmaydi. Ular qayta yoqilgaç, urinib kóring.',
+      ru: 'Сейчас работа ассистентов приостановлена для всех, поэтому начать новое нельзя. Попробуйте, когда их снова включат.',
     },
   'Assistants were paused by whoever runs Ensemus for you, so only they can turn them back on.': {
-    uz: 'Yordamçilarni Ensemus’ni siz uçun yuritadigan odam pauzaga qóygan, şuning uçun faqat u qayta yoqa oladi.',
-    ru: 'Ассистентов приостановил тот, кто управляет Ensemus для вас, поэтому включить их может только он.',
+    uz: 'Yordamçilar işini Ensemus’ni boşqaradigan mutaxassis tóxtatgan, ularni faqat u qayta yoqa oladi.',
+    ru: 'Работу ассистентов приостановил специалист, который обслуживает Ensemus. Включить их снова может только он.',
   },
   'This assistant is not allowed to do that, so it was not done.': {
-    uz: 'Bu yordamçiga bunday qiliş mumkin emas, şuning uçun bu bajarilmadi.',
-    ru: 'Этому ассистенту такое не разрешено, поэтому это не сделано.',
+    uz: 'Yordamçiga bu amalni bajarişga ruxsat berilmagan, şuning uçun u bajarilmadi.',
+    ru: 'Этому ассистенту такое действие не разрешено, поэтому оно не выполнено.',
   },
   'Nobody else can approve this, so it was not sent. Ask an administrator to add someone who can.':
     {
-      uz: 'Buni boşqa heç kim tasdiqlay olmaydi, şuning uçun u yuborilmadi. Administratordan tasdiqlay oladigan odamni qóşişni sórang.',
-      ru: 'Согласовать это больше некому, поэтому оно не отправлено. Попросите администратора добавить того, кто может.',
+      uz: 'Buni tasdiqlay oladigan boşqa xodim yóq, şuning uçun sórov yuborilmadi. Administratordan tasdiqlovçi qóşişni sórang.',
+      ru: 'Кроме вас, согласовать это некому, поэтому ничего не отправлено. Попросите администратора добавить согласующего.',
     },
   'An assistant cannot hand another assistant more access than it has itself.': {
-    uz: 'Yordamçi boşqa yordamçiga ózida boridan kóproq huquq bera olmaydi.',
-    ru: 'Ассистент не может дать другому ассистенту больше доступа, чем есть у него самого.',
+    uz: 'Yordamçi boşqa yordamçiga ózida bóriga qaraganda kóproq huquq bera olmaydi.',
+    ru: 'Ассистент не может передать другому ассистенту больше прав, чем есть у него самого.',
   },
   'This was already sent once with different details. Reload the page before you try again.': {
-    uz: 'Bu boşqa tafsilotlar bilan allaqaçon bir marta yuborilgan. Qayta urinişdan oldin sahifani yangilang.',
-    ru: 'Это уже отправляли с другими данными. Обновите страницу, прежде чем пробовать снова.',
+    uz: 'Bu sórov avval boşqa ma’lumotlar bilan yuborilgan. Sahifani yangilang va qayta urinib kóring.',
+    ru: 'Этот запрос уже отправляли с другими данными. Обновите страницу и попробуйте ещё раз.',
   },
   'We could not find that. It may have been removed, or it is not shared with you.': {
-    uz: 'Buni topa olmadik. U olib taşlangan yoki sizga oçilmagan bólişi mumkin.',
-    ru: 'Найти это не удалось. Возможно, оно удалено или вам не открыто.',
+    uz: 'Topilmadi. Óçirilgan yoki sizga oçilmagan bólişi mumkin.',
+    ru: 'Не удалось ничего найти. Возможно, это удалили или вам не открыли доступ.',
   },
   'You do not have permission to do that.': {
-    uz: 'Buni qilişga huquqingiz yóq.',
+    uz: 'Bu amal uçun ruxsatingiz yóq.',
     ru: 'У вас нет прав на это действие.',
   },
   'You have as much repeating work as one person can have. End some you no longer need.': {
-    uz: 'Sizda bir odam uçun mumkin bólgan eng kóp takrorlanadigan iş bor. Keraksizlarini tugating.',
-    ru: 'У вас уже максимум повторяющейся работы на одного человека. Завершите ту, что больше не нужна.',
+    uz: 'Takrorlanuvçi vazifalaringiz soni eng kóp miqdorga yetdi. Keraksizlarini yakunlang.',
+    ru: 'У вас уже максимальное число регулярных задач. Завершите те, что больше не нужны.',
   },
   'You already have as many alert channels as one person can. Remove one you no longer use.': {
-    uz: 'Sizda bir odam uçun mumkin bólgan eng kóp ogohlantiriş kanali bor. Işlatmayotganingizni olib taşlang.',
-    ru: 'У вас уже максимум каналов оповещений на одного человека. Уберите тот, которым не пользуетесь.',
+    uz: 'Bildirişnoma kanallaringiz soni eng kóp miqdorga yetdi. Işlatmayotganingizni olib taşlang.',
+    ru: 'У вас уже максимальное число каналов уведомлений. Удалите тот, которым не пользуетесь.',
   },
   'This step has to be decided in Ensemus itself.': {
-    uz: 'Bu qadam Ensemus’ning ózida hal qilinişi kerak.',
-    ru: 'Этот шаг нужно решить в самом Ensemus.',
+    uz: 'Bu qadam bóyiça qaror faqat Ensemus’ning ózida qabul qilinadi.',
+    ru: 'Решение по этому шагу можно принять только в самом Ensemus.',
   },
   'That range holds too many entries for one file. Choose fewer days.': {
-    uz: 'Bu oraliqda bitta fayl uçun yozuvlar juda kóp. Kamroq kun tanlang.',
-    ru: 'В этом диапазоне слишком много записей для одного файла. Выберите меньше дней.',
+    uz: 'Tanlangan davrda bitta faylga siǵmaydigan darajada kóp yozuv bor. Qisqaroq davrni tanlang.',
+    ru: 'За этот период слишком много записей для одного файла. Выберите меньше дней.',
   },
   'Your company asks a second person to agree to this step first. Ask someone to co-sign it.': {
-    uz: 'Kompaniyangiz bu qadamga avval ikkinçi odam rozi bólişini talab qiladi. Kimdandir uni birga imzolaşni sórang.',
-    ru: 'В вашей компании на этот шаг сначала должен согласиться второй человек. Попросите кого-нибудь подписать вместе с вами.',
+    uz: 'Kompaniyangiz qoidasiga kóra, bu qadamga avval yana bir xodim rozilik berişi kerak. Hamkasbingizdan rozilik sórang.',
+    ru: 'По правилам вашей компании на этот шаг сначала должен дать согласие второй сотрудник. Попросите об этом коллегу.',
   },
   'This has already been asked for, and is waiting.': {
-    uz: 'Bu allaqaçon sóralgan va kutilmoqda.',
-    ru: 'Это уже запрошено и ждёт.',
+    uz: 'Sórov avval yuborilgan, javob kutilmoqda.',
+    ru: 'Запрос уже отправлен и ожидает ответа.',
   },
   'Your company already has as many API keys as it can. Revoke one first.': {
-    uz: 'Kompaniyangizda mumkin bólgan eng kóp API kalit bor. Avval birini bekor qiling.',
-    ru: 'У вашей компании уже максимум ключей API. Сначала отзовите один.',
+    uz: 'Kompaniyangizdagi API kalitlari soni eng kóp miqdorga yetdi. Avval birini bekor qiling.',
+    ru: 'У вашей компании уже максимальное число ключей API. Сначала отзовите один из них.',
   },
   'Your company already has as many webhooks as it can. Remove one first.': {
-    uz: 'Kompaniyangizda mumkin bólgan eng kóp vebhuk bor. Avval birini olib taşlang.',
-    ru: 'У вашей компании уже максимум вебхуков. Сначала уберите один.',
+    uz: 'Kompaniyangizdagi vebhuklar soni eng kóp miqdorga yetdi. Avval birini olib taşlang.',
+    ru: 'У вашей компании уже максимальное число вебхуков. Сначала удалите один из них.',
   },
   'This assistant already has as many examples as it can. Remove one first.': {
-    uz: 'Bu yordamçida mumkin bólgan eng kóp namuna bor. Avval birini olib taşlang.',
-    ru: 'У этого ассистента уже максимум примеров. Сначала уберите один.',
+    uz: 'Bu yordamçidagi namunalar soni eng kóp miqdorga yetdi. Avval birini olib taşlang.',
+    ru: 'У этого ассистента уже максимальное число примеров. Сначала удалите один из них.',
   },
   'This is already installed. Remove it first to install it again.': {
     uz: 'Bu allaqaçon órnatilgan. Qayta órnatiş uçun avval uni olib taşlang.',
-    ru: 'Это уже установлено. Чтобы установить снова, сначала удалите.',
+    ru: 'Это уже установлено. Чтобы установить заново, сначала удалите прежнюю установку.',
   },
   'Your company already has as many shared inboxes as it can. Remove one it no longer uses.': {
-    uz: 'Kompaniyangizda mumkin bólgan eng kóp umumiy poçta qutisi bor. Işlatilmayotganini olib taşlang.',
-    ru: 'У вашей компании уже максимум общих ящиков. Уберите тот, которым она не пользуется.',
+    uz: 'Kompaniyangizdagi umumiy poçta qutilari soni eng kóp miqdorga yetdi. Işlatilmayotganini olib taşlang.',
+    ru: 'У вашей компании уже максимальное число общих почтовых ящиков. Удалите тот, которым не пользуются.',
   },
   'Your company already has as many rules as it can. Remove one it no longer uses.': {
-    uz: 'Kompaniyangizda mumkin bólgan eng kóp qoida bor. Işlatilmayotganini olib taşlang.',
-    ru: 'У вашей компании уже максимум правил. Уберите то, которым она не пользуется.',
+    uz: 'Kompaniyangizdagi qoidalar soni eng kóp miqdorga yetdi. Işlatilmayotganini olib taşlang.',
+    ru: 'У вашей компании уже максимальное число правил. Удалите то, которое больше не нужно.',
   },
   'This chat already takes commands for another company. Turn that off there first.': {
-    uz: 'Bu suhbat allaqaçon boşqa kompaniya uçun buyruq qabul qilmoqda. Avval buni óşa yerda óçiring.',
-    ru: 'Этот чат уже принимает команды для другой компании. Сначала выключите это там.',
+    uz: 'Bu suhbatda boşqa kompaniya buyruqlari qabul qilinadi. Avval buni óşa kompaniyada óçirib qóying.',
+    ru: 'Этот чат уже принимает команды для другой компании. Сначала отключите это в той компании.',
   },
   'You already have as many saved filters as one person can. Remove one you no longer use.': {
-    uz: 'Sizda bir odam uçun mumkin bólgan eng kóp saqlangan filtr bor. Işlatmayotganingizni olib taşlang.',
-    ru: 'У вас уже максимум сохранённых фильтров на одного человека. Уберите тот, которым не пользуетесь.',
+    uz: 'Saqlangan filtrlaringiz soni eng kóp miqdorga yetdi. Işlatmayotganingizni olib taşlang.',
+    ru: 'У вас уже максимальное число сохранённых фильтров. Удалите тот, которым не пользуетесь.',
   },
   'This example company is already in your organization. Remove it first to add it again.': {
-    uz: 'Bu namuna kompaniya taşkilotingizda allaqaçon bor. Qayta qóşiş uçun avval uni olib taşlang.',
-    ru: 'Этот пример компании уже есть в вашей организации. Чтобы добавить его снова, сначала удалите.',
+    uz: 'Bu namunaviy kompaniya taşkilotingizga avval qóşilgan. Qayta qóşiş uçun avval uni olib taşlang.',
+    ru: 'Эта компания-пример уже есть в вашей организации. Чтобы добавить её заново, сначала удалите прежнюю.',
   },
   'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.':
     {
-      uz: 'Siz eslab ótgan kimdir bu işni kóra olmaydi, şuning uçun heç narsa joylanmadi. Uning ismini olib taşlang yoki avval uni işga qóşişlarini sórang.',
-      ru: 'Кому-то из упомянутых эта работа не видна, поэтому ничего не опубликовано. Уберите имя или сначала попросите добавить человека в работу.',
+      uz: 'Izohda eslatilgan xodimlardan biri bu vazifani kóra olmaydi, şuning uçun izoh qóşilmadi. Uning ismini olib taşlang yoki avval uni vazifaga qóşişni sórang.',
+      ru: 'Кому-то из упомянутых эта задача недоступна, поэтому комментарий не опубликован. Уберите имя или сначала попросите добавить этого сотрудника в задачу.',
     },
   'Someone else changed this first. Check the latest version and try again.': {
-    uz: 'Buni avval boşqa odam ózgartirdi. Eng songgi versiyani kórib, qayta urining.',
-    ru: 'Кто-то изменил это раньше вас. Посмотрите последнюю версию и попробуйте снова.',
+    uz: 'Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring.',
+    ru: 'Кто-то внёс изменения раньше вас. Посмотрите последнюю версию и попробуйте ещё раз.',
   },
   'That status change is not allowed from where this work is now. Reload to see its current status.':
     {
-      uz: 'Işning hozirgi holatidan bunday ótiş mumkin emas. Joriy holatni kóriş uçun sahifani yangilang.',
-      ru: 'Из нынешнего статуса работы такой переход невозможен. Обновите страницу, чтобы увидеть текущий.',
+      uz: 'Vazifani hozirgi holatidan bu holatga ótkazib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang.',
+      ru: 'Из текущего статуса задачи такой переход невозможен. Обновите страницу, чтобы увидеть текущий статус.',
     },
   'This work waits for other work that is not done yet. Finish that first, then try again.': {
-    uz: 'Bu iş hali bajarilmagan boşqa işni kutmoqda. Avval uni tugating, keyin qayta urining.',
-    ru: 'Эта работа ждёт другую, ещё не выполненную. Сначала закончите ту, затем попробуйте снова.',
+    uz: 'Avval boşqa vazifa bajarilişi kerak. Óşani yakunlang, keyin qayta urinib kóring.',
+    ru: 'Сначала нужно завершить другую задачу. Завершите её и попробуйте ещё раз.',
   },
   'This work cannot be marked done yet. Add what “Done when” asks for, then try again.': {
-    uz: 'Bu işni hali bajarilgan deb belgilab bólmaydi. “Qaçon bajarilgan hisoblanadi” bólimida sóralgan narsani qóşing, keyin qayta urining.',
-    ru: 'Эту работу пока нельзя отметить выполненной. Добавьте то, что требуется в разделе «Готово, когда», и попробуйте снова.',
+    uz: 'Vazifani hozirça “Bajarildi” deb belgilab bólmaydi. “Qaçon bajarilgan hisoblanadi” bólimida talab qilingan ma’lumotlarni qóşing va qayta urinib kóring.',
+    ru: 'Отметить задачу выполненной пока нельзя. Добавьте то, что требуется в разделе «Готово, когда», и попробуйте ещё раз.',
   },
   'This work is set to “Owner confirms”, so only its owner can say it is done.': {
-    uz: 'Bu işda “Ega tasdiqlaydi” tanlangan, şuning uçun bajarilganini faqat egasi ayta oladi.',
-    ru: 'Для этой работы выбрано «Подтверждает владелец», поэтому сказать, что она выполнена, может только владелец.',
+    uz: 'Vazifada “Mas’ul tasdiqlaydi” tanlangan, şuning uçun bajarilganini faqat mas’ul xodim tasdiqlay oladi.',
+    ru: 'Для этой задачи выбрано «Подтверждает ответственный», поэтому отметить выполнение может только ответственный.',
   },
   'Someone already asked for this plan to run. That request still stands, so there is nothing more to do.':
     {
-      uz: 'Bu rejani bajariş allaqaçon sóralgan. Óşa sórov hali kuçda, boşqa heç narsa qiliş şart emas.',
-      ru: 'Этот план уже просили запустить. Тот запрос действует, больше ничего делать не нужно.',
+      uz: 'Rejani işga tuşiriş avval sóralgan, sórov kuçda. Boşqa heç narsa qiliş şart emas.',
+      ru: 'Запустить этот план уже попросили, и запрос действует. Больше ничего делать не нужно.',
     },
   'Please give a reason, so others know why.': {
-    uz: 'Sababini yozing, şunda boşqalar nega ekanini biladi.',
-    ru: 'Укажите причину, чтобы другие понимали почему.',
+    uz: 'Sababini yozing, bu boşqalarga tuşunarli bóladi.',
+    ru: 'Укажите причину, чтобы она была понятна остальным.',
   },
   'That would make these pieces of work wait for each other forever, so it was not added.': {
-    uz: 'Bunda bu işlar bir-birini abadiy kutib qolardi, şuning uçun bu qóşilmadi.',
-    ru: 'Тогда эти работы вечно ждали бы друг друга, поэтому это не добавлено.',
+    uz: 'Bunda vazifalar bir-birini kutib, heç biri boşlanmay qolardi. Şuning uçun boǵlaniş qóşilmadi.',
+    ru: 'Тогда задачи бесконечно ждали бы друг друга, поэтому связь не добавлена.',
   },
   'A team cannot sit inside itself or inside one of its own teams. Choose a different parent.': {
-    uz: 'Jamoa ózining yoki óz içidagi jamoaning içida bóla olmaydi. Boşqa yuqori jamoani tanlang.',
-    ru: 'Команда не может входить в саму себя или в одну из своих команд. Выберите другую вышестоящую.',
+    uz: 'Jamoani óziga yoki óz tarkibidagi jamoaga qóşib bólmaydi. Boşqa yuqori jamoani tanlang.',
+    ru: 'Команда не может входить в саму себя или в одну из своих команд. Выберите другую вышестоящую команду.',
   },
   'That cannot be done while the work has this status. Reload to see where it stands.': {
-    uz: 'Iş şu holatda turganda buni qilib bólmaydi. Holatini kóriş uçun sahifani yangilang.',
-    ru: 'Пока у работы такой статус, это невозможно. Обновите страницу, чтобы увидеть, что с ней.',
+    uz: 'Vazifaning hozirgi holatida bu amalni bajarib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang.',
+    ru: 'При текущем статусе задачи это действие недоступно. Обновите страницу, чтобы увидеть её статус.',
   },
   'Please check the details and try again.': {
-    uz: 'Tafsilotlarni tekşirib, qayta urining.',
-    ru: 'Проверьте данные и попробуйте снова.',
+    uz: 'Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring.',
+    ru: 'Проверьте введённые данные и попробуйте ещё раз.',
   },
   'That file is larger than 25 MB, so it was not added. Attach a smaller one.': {
-    uz: 'Bu fayl 25 MB dan katta, şuning uçun u qóşilmadi. Kiçikroǵini biriktiring.',
-    ru: 'Этот файл больше 25 МБ, поэтому он не добавлен. Приложите файл поменьше.',
+    uz: 'Fayl hajmi 25 MB dan katta, u qóşilmadi. Kiçikroq fayl biriktiring.',
+    ru: 'Файл больше 25 МБ, поэтому он не добавлен. Прикрепите файл поменьше.',
   },
   'This approval has already been decided or closed, so there is nothing left to do.': {
-    uz: 'Bu tasdiqlaş bóyiça allaqaçon qaror qilingan yoki u yopilgan, şuning uçun qiladigan iş qolmagan.',
-    ru: 'Это согласование уже решено или закрыто, поэтому делать больше нечего.',
+    uz: 'Bu sórov bóyiça qaror qilingan yoki sórov yopilgan. Sizdan boşqa heç narsa talab qilinmaydi.',
+    ru: 'По этому запросу решение уже принято, или он закрыт. От вас больше ничего не требуется.',
   },
   'The time to decide this approval has passed. Ask for a new one if it is still needed.': {
-    uz: 'Bu tasdiqlaş bóyiça qaror qiliş vaqti ótib ketdi. Hali ham kerak bólsa, yangisini sórang.',
-    ru: 'Время на решение по этому согласованию вышло. Если оно ещё нужно, запросите новое.',
+    uz: 'Bu sórov bóyiça qaror qiliş muddati ótgan. Tasdiq hali ham kerak bólsa, yangi sórov yuboring.',
+    ru: 'Срок для решения по этому запросу истёк. Если согласование ещё нужно, отправьте новый запрос.',
   },
   'This approval is waiting for someone else to decide.': {
-    uz: 'Bu tasdiqlaş boşqa odamning qarorini kutmoqda.',
-    ru: 'Это согласование ждёт решения другого человека.',
+    uz: 'Bu sórov bóyiça qarorni boşqa xodim qabul qiladi.',
+    ru: 'Решение по этому запросу принимает другой сотрудник.',
   },
   'The action changed after you reviewed it. Please review it again before you decide.': {
-    uz: 'Siz kórib çiqqaningizdan keyin amal ózgardi. Qaror qilişdan oldin uni yana kórib çiqing.',
-    ru: 'После вашей проверки действие изменилось. Просмотрите его снова, прежде чем решать.',
+    uz: 'Siz kórib çiqqaningizdan keyin amal ózgardi. Qaror qilişdan oldin uni yana bir bor tekşiring.',
+    ru: 'После вашей проверки действие изменилось. Прежде чем принять решение, проверьте его ещё раз.',
   },
   'You cannot approve your own request. Someone else needs to decide it.': {
-    uz: 'Óz sórovingizni tasdiqlay olmaysiz. Buni boşqa odam hal qilişi kerak.',
-    ru: 'Нельзя согласовать собственный запрос. Решить должен кто-то другой.',
+    uz: 'Óz sórovingizni ózingiz tasdiqlay olmaysiz. Qarorni boşqa xodim qabul qilişi kerak.',
+    ru: 'Нельзя согласовать собственный запрос. Решение должен принять другой сотрудник.',
   },
   'This work changed after the review was requested. Ask for a new review.': {
-    uz: 'Kórib çiqiş sóralganidan keyin bu iş ózgardi. Yangi kórib çiqiş sórang.',
-    ru: 'После запроса проверки эта работа изменилась. Запросите новую проверку.',
+    uz: 'Tekşiruv sóralganidan keyin vazifa ózgargan. Yangi tekşiruv sórang.',
+    ru: 'После запроса на проверку задача изменилась. Запросите новую проверку.',
   },
   'A review of this work is already waiting. It needs a decision before you ask for another.': {
-    uz: 'Bu işni kórib çiqiş allaqaçon kutilmoqda. Boşqasini sóraşdan oldin u bóyiça qaror kerak.',
-    ru: 'Проверка этой работы уже ждёт. Прежде чем просить другую, нужно решение по ней.',
+    uz: 'Bu vazifa uçun tekşiruv avval sóralgan. Yangisini sóraşdan oldin óşa sórov bóyiça qaror qilinişi kerak.',
+    ru: 'Проверка этой задачи уже запрошена. Новую можно запросить, когда по ней примут решение.',
   },
   'This invitation is not valid. It may have been used already, run out, or been sent to a different email address. Ask the person who invited you for a new one.':
     {
-      uz: 'Bu taklif yaroqsiz. U allaqaçon işlatilgan, muddati tugagan yoki boşqa elektron poçta manziliga yuborilgan bólişi mumkin. Sizni taklif qilgan odamdan yangisini sórang.',
-      ru: 'Это приглашение недействительно. Возможно, его уже использовали, срок вышел или оно отправлено на другой адрес. Попросите новое у того, кто вас пригласил.',
+      uz: 'Taklif amal qilmaydi. U avval işlatilgan, muddati tugagan yoki boşqa elektron poçta manziliga yuborilgan bólişi mumkin. Sizni taklif qilgan xodimdan yangi taklif sórang.',
+      ru: 'Приглашение не действует. Возможно, его уже использовали, срок истёк или его отправили на другой адрес электронной почты. Попросите новое у того, кто вас пригласил.',
     },
   'An organization must keep at least one owner. Make someone else an owner first.': {
-    uz: 'Taşkilotda kamida bitta ega qolişi kerak. Avval boşqa odamni ega qiling.',
-    ru: 'В организации должен остаться хотя бы один владелец. Сначала сделайте владельцем кого-то другого.',
+    uz: 'Taşkilotning kamida bitta egasi bólişi kerak. Avval boşqa xodimga egalik huquqini bering.',
+    ru: 'В организации должен оставаться хотя бы один владелец. Сначала назначьте владельцем другого сотрудника.',
   },
   'This organization is being restored from a backup. Try again in a little while.': {
-    uz: 'Bu taşkilot zaxira nusxadan tiklanmoqda. Birozdan keyin qayta urining.',
-    ru: 'Эта организация восстанавливается из резервной копии. Попробуйте немного позже.',
+    uz: 'Taşkilot ma’lumotlari zaxira nusxadan tiklanmoqda. Birozdan keyin qayta urinib kóring.',
+    ru: 'Данные организации восстанавливаются из резервной копии. Попробуйте немного позже.',
   },
   'This organization is busy with another change right now, so nothing was changed. Try again in a moment.':
     {
-      uz: 'Taşkilot hozir boşqa ózgariş bilan band, şuning uçun heç narsa ózgartirilmadi. Birozdan keyin qayta urining.',
-      ru: 'Организация сейчас занята другим изменением, поэтому ничего не изменено. Попробуйте через минуту.',
+      uz: 'Hozir taşkilotda boşqa ózgariş bajarilmoqda, şuning uçun heç narsa ózgartirilmadi. Birozdan keyin qayta urinib kóring.',
+      ru: 'Сейчас в организации выполняется другое изменение, поэтому ваше не внесено. Попробуйте через минуту.',
     },
   'This can no longer be changed, because Ensemus has already tried to send it.': {
-    uz: 'Buni endi ózgartirib bólmaydi, çunki Ensemus uni yuborişga urinib kórgan.',
-    ru: 'Это уже нельзя изменить: Ensemus пытался это отправить.',
+    uz: 'Buni endi ózgartirib bólmaydi: Ensemus uni yuborişga urinib bólgan.',
+    ru: 'Изменить это уже нельзя: Ensemus уже пытался выполнить отправку.',
   },
   'Only an action in an unknown state can be resolved.': {
-    uz: 'Faqat holati noma’lum amalni hal qiliş mumkin.',
-    ru: 'Уточнить можно только действие с неизвестным исходом.',
+    uz: 'Natijani faqat holati noma’lum amal uçun belgilaş mumkin.',
+    ru: 'Указать результат можно только для действия, исход которого неизвестен.',
   },
   'Only something that was not sent can be tried again.': {
     uz: 'Faqat yuborilmagan narsani qayta yuboriş mumkin.',
     ru: 'Повторить можно только то, что не отправилось.',
   },
   'This connection is not working right now. Reconnect it, then try again.': {
-    uz: 'Bu ulaniş hozir işlamayapti. Uni qayta ulab, yana urining.',
-    ru: 'Это подключение сейчас не работает. Подключите его заново и попробуйте снова.',
+    uz: 'Bu ulaniş hozir işlamayapti. Uni qaytadan ulang va yana urinib kóring.',
+    ru: 'Это подключение сейчас не работает. Подключитесь заново и попробуйте ещё раз.',
   },
   'That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on.': {
-    uz: 'Bu xizmatni bu yerda ulab bólmaydi. Ensemus’ni siz uçun yuritadigan odamdan uni yoqişni sórang.',
-    ru: 'Эту службу здесь подключить нельзя. Попросите того, кто управляет Ensemus для вас, включить её.',
+    uz: 'Bu xizmatni ulaş imkoniyati yoqilmagan. Ensemus’ni boşqaradigan mutaxassisdan uni yoqişni sórang.',
+    ru: 'Подключение этого сервиса не включено. Попросите специалиста, который обслуживает Ensemus, включить его.',
   },
   'Restricted work cannot be sent outside Ensemus, so nothing was sent.': {
-    uz: 'Çeklangan işni Ensemus’dan taşqariga yuborib bólmaydi, şuning uçun heç narsa yuborilmadi.',
-    ru: 'Ограниченную работу нельзя отправлять за пределы Ensemus, поэтому ничего не отправлено.',
+    uz: '“Qat’iy maxfiy” darajasidagi vazifani Ensemus’dan taşqariga yuborib bólmaydi, şuning uçun heç narsa yuborilmadi.',
+    ru: 'Задачи с уровнем «Строго конфиденциально» нельзя отправлять за пределы Ensemus, поэтому ничего не отправлено.',
   },
   'This source has been removed, so it cannot be used again.': {
-    uz: 'Bu manba olib taşlangan, şuning uçun undan qayta foydalanib bólmaydi.',
-    ru: 'Этот источник удалён, поэтому использовать его снова нельзя.',
+    uz: 'Bu manba óçirilgan, undan endi foydalanib bólmaydi.',
+    ru: 'Этот источник удалён, использовать его больше нельзя.',
   },
   'The virus check found something unsafe in this file, so it cannot be downloaded.': {
-    uz: 'Virus tekşiruvi bu faylda xavfli narsa topdi, şuning uçun uni yuklab bólmaydi.',
-    ru: 'Проверка на вирусы нашла в этом файле опасное, поэтому скачать его нельзя.',
+    uz: 'Virusga tekşiruv bu faylda xavf aniqladi, şuning uçun uni yuklab olib bólmaydi.',
+    ru: 'Проверка на вирусы нашла в файле угрозу, поэтому скачать его нельзя.',
   },
   'That kind of file cannot be added to company knowledge. Choose a PDF, Word, PowerPoint, Excel, text, Markdown, CSV, HTML or JSON file.':
     {
-      uz: 'Bunday faylni kompaniya bilimlariga qóşib bólmaydi. PDF, Word, PowerPoint, Excel, matn, Markdown, CSV, HTML yoki JSON faylini tanlang.',
-      ru: 'Такой файл нельзя добавить в знания компании. Выберите файл PDF, Word, PowerPoint, Excel, текстовый, Markdown, CSV, HTML или JSON.',
+      uz: 'Bu turdagi faylni bilimlar bazasiga qóşib bólmaydi. PDF, Word, PowerPoint, Excel, matn, Markdown, CSV, HTML yoki JSON faylini tanlang.',
+      ru: 'Файл этого типа нельзя добавить в базу знаний. Выберите файл PDF, Word, PowerPoint, Excel, текстовый, Markdown, CSV, HTML или JSON.',
     },
   'This source is too sensitive to share that widely. Choose fewer people.': {
-    uz: 'Bu manba bunça kóp odamga oçiş uçun juda maxfiy. Kamroq odam tanlang.',
-    ru: 'Этот источник слишком конфиденциален для такого круга. Выберите меньше людей.',
+    uz: 'Manbaning maxfiylik darajasi uni bunça kóp xodimga oçişga imkon bermaydi. Kamroq xodim tanlang.',
+    ru: 'Уровень конфиденциальности источника не позволяет открыть его такому широкому кругу. Выберите меньше сотрудников.',
   },
   'Who can see this comes from where it is stored. Change it there.': {
-    uz: 'Buni kim kórişi u saqlanadigan joyda belgilanadi. Uni óşa yerda ózgartiring.',
-    ru: 'Кто это видит, определяется там, где оно хранится. Измените это там.',
+    uz: 'Kimlar kóra olişi hujjat saqlanadigan tizimda belgilanadi. Uni óşa yerda ózgartiring.',
+    ru: 'Кому это видно, определяется в системе, где это хранится. Измените доступ там.',
   },
   'No AI model is approved to answer a question this private, so it was not saved or sent. If nothing in it is that private, choose a lower level. Otherwise, ask an owner or admin to approve a model for answers.':
     {
-      uz: 'Bu darajada maxfiy savolga javob beriş uçun heç qaysi AI model tasdiqlanmagan, şuning uçun savol saqlanmadi va yuborilmadi. Unda bunça maxfiy narsa bólmasa, pastroq darajani tanlang. Aks holda ega yoki administratordan javoblar uçun model tasdiqlaşni sórang.',
-      ru: 'Для ответа на столь конфиденциальный вопрос не одобрена ни одна модель ИИ, поэтому он не сохранён и не отправлен. Если в нём нет ничего настолько конфиденциального, выберите уровень ниже. Иначе попросите владельца или администратора одобрить модель для ответов.',
+      uz: 'Bunday maxfiylik darajasidagi savolga javob beriş uçun tasdiqlangan AI modeli yóq, şuning uçun savol saqlanmadi va yuborilmadi. Savolda bunday maxfiy ma’lumot bólmasa, pastroq darajani tanlang. Aks holda taşkilot egasi yoki administratordan javoblar uçun model tasdiqlaşni sórang.',
+      ru: 'Ни одна модель ИИ не одобрена для вопросов такого уровня конфиденциальности, поэтому вопрос не сохранён и не отправлен. Если в нём нет настолько конфиденциальных сведений, выберите уровень ниже. Если есть, попросите владельца или администратора одобрить модель для ответов.',
     },
   'Choose an AI model that is approved for a question this private, then ask again. If you see no models to choose from, reload the page first.':
     {
-      uz: 'Bu darajada maxfiy savol uçun tasdiqlangan AI modelni tanlang, keyin qayta sórang. Tanlaş uçun model kórinmasa, avval sahifani yangilang.',
-      ru: 'Выберите модель ИИ, одобренную для столь конфиденциального вопроса, и спросите снова. Если моделей для выбора не видно, сначала обновите страницу.',
+      uz: 'Bunday maxfiylik darajasi uçun tasdiqlangan AI modelini tanlang va savolni qayta yuboring. Modellar kórinmasa, avval sahifani yangilang.',
+      ru: 'Выберите модель ИИ, одобренную для такого уровня конфиденциальности, и задайте вопрос ещё раз. Если моделей для выбора нет, сначала обновите страницу.',
     },
   'A fact needs a supporting passage from a source that is still available.': {
-    uz: 'Faktga hali mavjud bólgan manbadan tasdiqlovçi parça kerak.',
-    ru: 'Факту нужен подтверждающий отрывок из источника, который ещё доступен.',
+    uz: 'Faktni tasdiqlaydigan parça kerak, uning manbasi hozir ham mavjud bólişi lozim.',
+    ru: 'Факт нужно подкрепить фрагментом из источника, который всё ещё доступен.',
   },
   'Someone other than the person who suggested this fact has to verify it, signed in as themselves.':
     {
-      uz: 'Bu faktni taklif qilgan odamdan boşqa kimdir óz hisobi bilan kirib, uni tekşirişi kerak.',
-      ru: 'Проверить этот факт должен не тот, кто его предложил, а другой человек, вошедший под своим именем.',
+      uz: 'Faktni uni taklif qilgan xodim emas, óz hisobi bilan kirgan boşqa xodim tasdiqlaşi kerak.',
+      ru: 'Подтвердить факт должен не тот, кто его предложил, а другой сотрудник, вошедший под своим именем.',
     },
   'This cannot be accepted yet, because its sources have not all been checked.': {
-    uz: 'Buni hali qabul qilib bólmaydi, çunki manbalarining hammasi tekşirilmagan.',
-    ru: 'Это пока нельзя принять: проверены не все источники.',
+    uz: 'Buni hozirça qabul qilib bólmaydi: manbalarning hammasi hali tekşirilmagan.',
+    ru: 'Принять это пока нельзя: проверены ещё не все источники.',
   },
   'An administrator has not approved this tool yet.': {
     uz: 'Administrator bu vositani hali tasdiqlamagan.',
     ru: 'Администратор ещё не одобрил этот инструмент.',
   },
   'This deal already has an onboarding. Open that one instead.': {
-    uz: 'Bu bitim uçun yangi mijozni ulaş allaqaçon boşlangan. Óşani oçing.',
-    ru: 'По этой сделке подключение клиента уже есть. Откройте его.',
+    uz: 'Bu bitim bóyiça yangi mijoz bilan iş allaqaçon boşlangan. Óşani oçing.',
+    ru: 'По этой сделке работа с новым клиентом уже начата. Откройте её.',
   },
   'This is not available here yet.': {
-    uz: 'Bu yerda bu hali mavjud emas.',
-    ru: 'Здесь это пока недоступно.',
+    uz: 'Bu imkoniyat hozirça mavjud emas.',
+    ru: 'Эта возможность пока недоступна.',
   },
   'Confirm it is you with your authenticator app, then try again.': {
-    uz: 'Autentifikator ilovangiz bilan bu siz ekaningizni tasdiqlang, keyin qayta urining.',
-    ru: 'Подтвердите, что это вы, в приложении-аутентификаторе и попробуйте снова.',
+    uz: 'Autentifikator ilovasi orqali şaxsingizni tasdiqlang va qayta urinib kóring.',
+    ru: 'Подтвердите, что это вы, с помощью приложения-аутентификатора и попробуйте ещё раз.',
   },
   'This organization asks you to sign in with your company account. On the sign-in page, choose “Sign in through your company”.':
     {
-      uz: 'Bu taşkilot kompaniya hisobingiz bilan kirişni talab qiladi. Kiriş sahifasida “Kompaniyangiz orqali kiriş”ni tanlang.',
-      ru: 'Эта организация просит входить с аккаунтом компании. На странице входа выберите «Войти через свою компанию».',
+      uz: 'Bu taşkilotga korporativ hisob orqali kiriladi. Kiriş sahifasida “Korporativ hisob orqali kiriş”ni tanlang.',
+      ru: 'В эту организацию нужно входить через корпоративный аккаунт. На странице входа выберите «Войти через корпоративный аккаунт».',
     },
   'Company sign-in is not ready for this email address yet. Whoever runs Ensemus for you needs to confirm the domain first.':
     {
-      uz: 'Bu elektron poçta manzili uçun kompaniya orqali kiriş hali tayyor emas. Avval Ensemus’ni siz uçun yuritadigan odam domenni tasdiqlaşi kerak.',
-      ru: 'Вход через компанию для этого адреса ещё не готов. Сначала тот, кто управляет Ensemus для вас, должен подтвердить домен.',
+      uz: 'Bu elektron poçta manzili uçun korporativ hisob orqali kiriş hali sozlanmagan. Avval Ensemus’ni boşqaradigan mutaxassis domenni tasdiqlaşi kerak.',
+      ru: 'Вход через корпоративный аккаунт для этого адреса электронной почты ещё не настроен. Сначала специалист, который обслуживает Ensemus, должен подтвердить домен.',
     },
   'Run a simulation first. Nothing is published without one.': {
-    uz: 'Avval simulyatsiya ótkazing. Usiz heç narsa naşr qilinmaydi.',
-    ru: 'Сначала запустите симуляцию. Без неё ничего не публикуется.',
+    uz: 'Avval sinab kóring. Sinovsiz heç narsa e’lon qilinmaydi.',
+    ru: 'Сначала выполните пробный запуск. Без него публикация невозможна.',
   },
   'This changed after it was simulated. Run the simulation again.': {
-    uz: 'Bu simulyatsiyadan keyin ózgargan. Simulyatsiyani qayta ótkazing.',
-    ru: 'После симуляции это изменилось. Запустите её снова.',
+    uz: 'Sinovdan keyin ózgarişlar kiritilgan. Yana bir bor sinab kóring.',
+    ru: 'После пробного запуска были изменения. Выполните его ещё раз.',
   },
   'This can do something risky, so someone other than you has to review it.': {
-    uz: 'Bu xavfli narsa qila oladi, şuning uçun uni sizdan boşqa odam kórib çiqişi kerak.',
-    ru: 'Это может сделать что-то рискованное, поэтому проверить должен кто-то, кроме вас.',
+    uz: 'Bu yerda xavfli amallar bólişi mumkin, şuning uçun uni boşqa xodim tekşirişi kerak.',
+    ru: 'Здесь возможны рискованные действия, поэтому проверить это должен другой сотрудник.',
   },
   'This has not been approved for publishing yet.': {
-    uz: 'Buni naşr qiliş hali tasdiqlanmagan.',
-    ru: 'Публикация этого ещё не согласована.',
+    uz: 'Uni e’lon qilişga hali ruxsat berilmagan.',
+    ru: 'Публикация ещё не согласована.',
   },
   'This workflow cannot be run as drawn. Fix what is marked and try again.': {
-    uz: 'Bu jarayonni çizilganiday işga tuşirib bólmaydi. Belgilangan joylarni tuzatib, qayta urining.',
-    ru: 'Этот процесс нельзя запустить в таком виде. Исправьте отмеченное и попробуйте снова.',
+    uz: 'Jarayonni hozirgi kórinişida işga tuşirib bólmaydi. Belgilangan joylarni tuzating va qayta urinib kóring.',
+    ru: 'Процесс в таком виде запустить нельзя. Исправьте отмеченное и попробуйте ещё раз.',
   },
   'This agent cannot be published as set up. Fix what is marked and try again.': {
-    uz: 'Bu agentni hozirgi sozlamalar bilan naşr qilib bólmaydi. Belgilangan joylarni tuzatib, qayta urining.',
-    ru: 'Этого агента нельзя опубликовать с такими настройками. Исправьте отмеченное и попробуйте снова.',
+    uz: 'Yordamçini hozirgi sozlamalari bilan e’lon qilib bólmaydi. Belgilangan joylarni tuzating va qayta urinib kóring.',
+    ru: 'Ассистента с такими настройками опубликовать нельзя. Исправьте отмеченное и попробуйте ещё раз.',
   },
   'That set of fields is not allowed. Fix what is marked and try again.': {
-    uz: 'Bunday maydonlar tóplamiga ruxsat yóq. Belgilangan joylarni tuzatib, qayta urining.',
-    ru: 'Такой набор полей не разрешён. Исправьте отмеченное и попробуйте снова.',
+    uz: 'Maydonlar notóǵri tuzilgan. Belgilangan joylarni tuzating va qayta urinib kóring.',
+    ru: 'Такой набор полей не подходит. Исправьте отмеченное и попробуйте ещё раз.',
   },
   'That does not fit this kind of record. Fix what is marked and try again.': {
-    uz: 'Bu yozuvning bu turiga mos kelmaydi. Belgilangan joylarni tuzatib, qayta urining.',
-    ru: 'Это не подходит к такому виду записи. Исправьте отмеченное и попробуйте снова.',
+    uz: 'Kiritilgan ma’lumotlar bu reyestrga mos kelmaydi. Belgilangan joylarni tuzating va qayta urinib kóring.',
+    ru: 'Введённые данные не подходят для этого реестра. Исправьте отмеченное и попробуйте ещё раз.',
   },
   'This pack cannot be installed, so nothing was changed.': {
-    uz: 'Bu tóplamni órnatib bólmaydi, şuning uçun heç narsa ózgarmadi.',
-    ru: 'Этот пакет нельзя установить, поэтому ничего не изменено.',
+    uz: 'Bu tayyor yeçimni órnatib bólmadi, heç narsa ózgarmadi.',
+    ru: 'Не удалось установить это готовое решение, ничего не изменено.',
   },
   'Decide on everything this pack asks for first, then install it.': {
-    uz: 'Avval bu tóplam sóragan hamma narsa bóyiça qaror qiling, keyin uni órnating.',
-    ru: 'Сначала решите по всему, что запрашивает этот пакет, затем установите его.',
+    uz: 'Avval tayyor yeçim sóragan barça ruxsatlar bóyiça qaror qiling, keyin uni órnating.',
+    ru: 'Сначала примите решение по всем запросам этого готового решения, а затем установите его.',
   },
   'There is no earlier version of this pack to go back to.': {
-    uz: 'Bu tóplamning qaytadigan oldingi versiyasi yóq.',
-    ru: 'У этого пакета нет прежней версии, к которой можно вернуться.',
+    uz: 'Bu tayyor yeçimning qaytiş mumkin bólgan oldingi versiyasi yóq.',
+    ru: 'У этого готового решения нет предыдущей версии, к которой можно вернуться.',
   },
   'This preview changed after you read it. Read it again.': {
-    uz: 'Siz óqiganingizdan keyin bu oldindan kóriniş ózgardi. Uni yana óqing.',
-    ru: 'После того как вы это прочитали, предпросмотр изменился. Прочитайте его снова.',
+    uz: 'Siz óqiganingizdan keyin matn ózgardi. Uni yana bir bor óqib çiqing.',
+    ru: 'После того как вы это прочитали, содержание изменилось. Прочитайте его ещё раз.',
   },
   'That file could not be verified, so nothing was changed. Everything already installed stays as it was.':
     {
-      uz: 'Bu faylni tekşirib bólmadi, şuning uçun heç narsa ózgarmadi. Oldin órnatilganlar óz holiça qoldi.',
-      ru: 'Подлинность файла не подтвердилась, поэтому ничего не изменено. Всё уже установленное осталось как было.',
+      uz: 'Faylning haqiqiyligini tasdiqlab bólmadi, şuning uçun heç narsa ózgarmadi. Avval órnatilganlari óz holiça qoldi.',
+      ru: 'Не удалось подтвердить подлинность файла, поэтому ничего не изменено. Всё, что было установлено раньше, осталось как есть.',
     },
   'An export of this organization is already running. Wait for it to finish.': {
-    uz: 'Bu taşkilotning eksporti allaqaçon boşlangan. Tugaşini kuting.',
-    ru: 'Экспорт этой организации уже идёт. Дождитесь его окончания.',
+    uz: 'Taşkilot ma’lumotlari hozir eksport qilinmoqda. Tugaşini kuting.',
+    ru: 'Экспорт данных организации уже идёт. Дождитесь его окончания.',
   },
   'This export is not ready to download yet. Check back shortly.': {
-    uz: 'Bu eksport hali yuklab olişga tayyor emas. Birozdan keyin qarang.',
-    ru: 'Этот экспорт ещё не готов к скачиванию. Загляните чуть позже.',
+    uz: 'Eksport fayli hali tayyor emas. Birozdan keyin qayta kiring.',
+    ru: 'Файл экспорта ещё не готов. Зайдите чуть позже.',
   },
   'Data or access changed after this export started, so this copy can no longer be downloaded. Make a new export.':
     {
-      uz: 'Bu eksport boşlanganidan keyin ma’lumotlar yoki kiriş huquqlari ózgargan, şuning uçun bu nusxani endi yuklab bólmaydi. Yangi eksport qiling.',
-      ru: 'После начала этого экспорта изменились данные или доступ, поэтому скачать эту копию уже нельзя. Сделайте новый экспорт.',
+      uz: 'Eksport boşlanganidan keyin ma’lumotlar yoki ruxsatlar ózgargan, şuning uçun bu nusxani yuklab olib bólmaydi. Yangi eksport qiling.',
+      ru: 'После начала экспорта изменились данные или права доступа, поэтому скачать эту копию уже нельзя. Сделайте новый экспорт.',
     },
   'An archive can only be imported into a new, empty organization.': {
     uz: 'Arxivni faqat yangi, bóş taşkilotga import qiliş mumkin.',
     ru: 'Архив можно импортировать только в новую, пустую организацию.',
   },
   'This organization has already taken an archive.': {
-    uz: 'Bu taşkilot allaqaçon arxiv qabul qilgan.',
-    ru: 'Эта организация уже приняла архив.',
+    uz: 'Bu taşkilotga arxiv avval import qilingan.',
+    ru: 'В эту организацию уже импортировали архив.',
   },
   'This person has already been linked to a member.': {
-    uz: 'Bu odam allaqaçon a’zo bilan boǵlangan.',
-    ru: 'Этот человек уже связан с участником.',
+    uz: 'Bu şaxs avval xodimga boǵlangan.',
+    ru: 'Этот человек уже связан с сотрудником.',
   },
   'Billing is not available here.': {
     uz: 'Bu yerda tólovlar bólimi mavjud emas.',
-    ru: 'Оплата здесь недоступна.',
+    ru: 'Раздел оплаты здесь недоступен.',
   },
   'Nothing can be billed until approved prices are in place.': {
-    uz: 'Tasdiqlangan narxlar kiritilmaguniça heç narsa uçun hisob çiqarib bólmaydi.',
-    ru: 'Пока нет утверждённых цен, выставлять счета нельзя.',
+    uz: 'Tasdiqlangan narxlar kiritilmaguniça, hisob-faktura çiqarib bólmaydi.',
+    ru: 'Выставлять счета можно будет, когда появятся утверждённые цены.',
   },
   'That plan is not available. Choose another one.': {
     uz: 'Bu tarif mavjud emas. Boşqasini tanlang.',
     ru: 'Этот тариф недоступен. Выберите другой.',
   },
   'This organization already has a subscription.': {
-    uz: 'Bu taşkilotda obuna allaqaçon bor.',
-    ru: 'У этой организации уже есть подписка.',
+    uz: 'Taşkilotda obuna allaqaçon bor.',
+    ru: 'У организации уже есть подписка.',
   },
   'This organization has no subscription yet.': {
-    uz: 'Bu taşkilotda hali obuna yóq.',
-    ru: 'У этой организации пока нет подписки.',
+    uz: 'Taşkilotda hali obuna yóq.',
+    ru: 'У организации пока нет подписки.',
   },
   'The price changed after you saw it, so nothing was bought. Check it and try again.': {
-    uz: 'Siz kórganingizdan keyin narx ózgardi, şuning uçun heç narsa sotib olinmadi. Uni tekşirib, qayta urining.',
-    ru: 'После того как вы увидели цену, она изменилась, поэтому ничего не куплено. Проверьте её и попробуйте снова.',
+    uz: 'Siz kórganingizdan keyin narx ózgardi, şuning uçun heç narsa sotib olinmadi. Yangi narxni tekşiring va qayta urinib kóring.',
+    ru: 'Пока вы смотрели, цена изменилась, поэтому покупка не совершена. Проверьте новую цену и попробуйте ещё раз.',
   },
   'This plan does not allow buying extra usage.': {
-    uz: 'Bu tarifda qóşimça foydalanişni sotib olib bólmaydi.',
-    ru: 'Этот тариф не позволяет покупать дополнительное использование.',
+    uz: 'Bu tarifda qóşimça foydalaniş hajmini sotib olib bólmaydi.',
+    ru: 'На этом тарифе нельзя докупить дополнительный объём использования.',
   },
   'Tax for this place has not been set up, so no invoice can be issued yet.': {
-    uz: 'Bu joy uçun soliq sozlanmagan, şuning uçun hali hisob-faktura çiqarib bólmaydi.',
-    ru: 'Налог для этого места не настроен, поэтому выставить счёт пока нельзя.',
+    uz: 'Bu hudud uçun soliq sozlanmagan, şuning uçun hozirça hisob-faktura çiqarib bólmaydi.',
+    ru: 'Налог для этого региона не настроен, поэтому выставить счёт пока нельзя.',
   },
   'Tax could not be worked out just now, so nothing was charged. Try again in a moment.': {
-    uz: 'Hozir soliqni hisoblab bólmadi, şuning uçun heç narsa yeçilmadi. Birozdan keyin qayta urining.',
-    ru: 'Сейчас не удалось рассчитать налог, поэтому ничего не списано. Попробуйте через минуту.',
+    uz: 'Soliqni hisoblab bólmadi, pul yeçilmadi. Birozdan keyin qayta urinib kóring.',
+    ru: 'Не удалось рассчитать налог, деньги не списаны. Попробуйте через минуту.',
   },
   'This invoice cannot be paid as it stands. It may already be paid or closed.': {
-    uz: 'Bu hisob-fakturani hozirgi holida tólab bólmaydi. U allaqaçon tólangan yoki yopilgan bólişi mumkin.',
-    ru: 'Этот счёт нельзя оплатить в нынешнем виде. Возможно, он уже оплачен или закрыт.',
+    uz: 'Bu hisob-fakturani tólab bólmaydi. U avval tólangan yoki yopilgan bólişi mumkin.',
+    ru: 'Этот счёт нельзя оплатить. Возможно, он уже оплачен или закрыт.',
   },
   'Only a payment whose result is unknown can be settled here.': {
-    uz: 'Bu yerda faqat natijasi noma’lum tólovni hal qiliş mumkin.',
-    ru: 'Здесь можно уточнить только платёж с неизвестным исходом.',
+    uz: 'Bu yerda faqat natijasi noma’lum tólovga aniqlik kiritiş mumkin.',
+    ru: 'Здесь можно уточнить только платёж, исход которого неизвестен.',
   },
   'The amount or the currency is not what this invoice asks for.': {
-    uz: 'Summa yoki valyuta bu hisob-fakturada sóralganiga mos emas.',
-    ru: 'Сумма или валюта не та, что указана в этом счёте.',
+    uz: 'Summa yoki valyuta hisob-fakturadagiga mos kelmaydi.',
+    ru: 'Сумма или валюта не совпадает с указанной в счёте.',
   },
   'This payment reference has already settled an invoice.': {
-    uz: 'Bu tólov raqami bilan hisob-faktura allaqaçon yopilgan.',
-    ru: 'По этому номеру платежа уже закрыт счёт.',
+    uz: 'Bu raqamli tólov bilan boşqa hisob-faktura yopilgan.',
+    ru: 'Платежом с этим номером уже закрыт счёт.',
   },
   'A payment for this invoice is under way. Wait until it ends.': {
-    uz: 'Bu hisob-faktura uçun tólov ketmoqda. U tugaguniça kuting.',
-    ru: 'Платёж по этому счёту уже идёт. Дождитесь, пока он закончится.',
+    uz: 'Bu hisob-faktura bóyiça tólov bajarilmoqda. Tugaşini kuting.',
+    ru: 'Платёж по этому счёту уже обрабатывается. Дождитесь его завершения.',
   },
   'Payments are not set up here yet.': {
-    uz: 'Bu yerda tólovlar hali sozlanmagan.',
-    ru: 'Платежи здесь пока не настроены.',
+    uz: 'Tólovlar hali sozlanmagan.',
+    ru: 'Приём платежей ещё не настроен.',
   },
   'This organization is read-only, so nothing can be changed. Billing and support still work.': {
-    uz: 'Bu taşkilot faqat óqiş rejimida, şuning uçun heç narsani ózgartirib bólmaydi. Tólovlar va yordam işlayveradi.',
-    ru: 'Эта организация доступна только для чтения, поэтому ничего нельзя изменить. Оплата и поддержка работают.',
+    uz: 'Taşkilot ma’lumotlarini hozir faqat kóriş mumkin, ózgartirib bólmaydi. Tólovlar va yordam xizmati işlayapti.',
+    ru: 'Данные организации сейчас можно только просматривать, вносить изменения нельзя. Оплата и поддержка работают.',
   },
   'This organization is suspended. Its data is kept, and billing, export and support still work.': {
-    uz: 'Bu taşkilot tóxtatib qóyilgan. Ma’lumotlari saqlanadi, tólovlar, eksport va yordam işlayveradi.',
-    ru: 'Эта организация приостановлена. Её данные сохранены, а оплата, экспорт и поддержка работают.',
+    uz: 'Taşkilot işi vaqtinça tóxtatilgan. Ma’lumotlar saqlanadi, tólovlar, eksport va yordam xizmati işlayapti.',
+    ru: 'Работа организации приостановлена. Данные сохранены, оплата, экспорт и поддержка работают.',
   },
   'This is under a legal hold, so it cannot be deleted.': {
-    uz: 'Bu huquqiy saqlaş ostida, şuning uçun uni óçirib bólmaydi.',
-    ru: 'На это действует юридический запрет на удаление, поэтому удалить его нельзя.',
+    uz: 'Bu ma’lumotlarni óçirişga huquqiy taqiq qóyilgan, şuning uçun ularni óçirib bólmaydi.',
+    ru: 'На эти данные действует юридический запрет на удаление, поэтому удалить их нельзя.',
   },
   'A retention period needs to say who approved it.': {
-    uz: 'Saqlaş muddatini kim tasdiqlagani kórsatilişi kerak.',
-    ru: 'Для срока хранения нужно указать, кто его утвердил.',
+    uz: 'Saqlaş muddatini kim tasdiqlaganini kórsating.',
+    ru: 'Укажите, кто утвердил этот срок хранения.',
   },
   'This organization is already being closed down.': {
-    uz: 'Bu taşkilot allaqaçon yopilmoqda.',
-    ru: 'Эта организация уже закрывается.',
+    uz: 'Taşkilotni yopiş jarayoni allaqaçon boşlangan.',
+    ru: 'Закрытие этой организации уже началось.',
   },
   'Erasing the data has started, so closing down can no longer be cancelled.': {
-    uz: 'Ma’lumotlarni óçiriş boşlangan, şuning uçun yopişni endi bekor qilib bólmaydi.',
-    ru: 'Удаление данных началось, поэтому отменить закрытие уже нельзя.',
+    uz: 'Ma’lumotlarni óçiriş boşlangan, taşkilotni yopişni endi bekor qilib bólmaydi.',
+    ru: 'Удаление данных уже началось, отменить закрытие организации нельзя.',
   },
   'That does not match this organization’s name. Type the name exactly as shown.': {
-    uz: 'Bu taşkilot nomiga mos kelmadi. Nomini aynan kórsatilganiday yozing.',
-    ru: 'Это не совпадает с названием организации. Введите название ровно так, как показано.',
+    uz: 'Kiritilgan nom taşkilot nomiga mos kelmadi. Uni aynan kórsatilganidek yozing.',
+    ru: 'Введённое название не совпадает с названием организации. Введите его точно так, как показано.',
   },
   'Support access to your content is turned off here.': {
-    uz: 'Bu yerda yordam xizmatining mazmuningizga kirişi óçirilgan.',
-    ru: 'Доступ поддержки к вашему содержимому здесь выключен.',
+    uz: 'Yordam xizmatining ma’lumotlaringizga kirişi óçirilgan.',
+    ru: 'Доступ службы поддержки к вашим данным отключён.',
   },
   'This request can no longer be decided.': {
     uz: 'Bu sórov bóyiça endi qaror qilib bólmaydi.',
-    ru: 'Решить по этому запросу уже нельзя.',
+    ru: 'Принять решение по этому запросу уже нельзя.',
   },
   'This sign-in link is not valid or has already been used. Start connecting again from the connections page.':
     {
-      uz: 'Bu kiriş havolasi yaroqsiz yoki allaqaçon işlatilgan. Ulanişlar sahifasidan qaytadan boşlang.',
-      ru: 'Эта ссылка для входа недействительна или уже использована. Начните подключение снова на странице подключений.',
+      uz: 'Kiriş havolasi amal qilmaydi yoki avval işlatilgan. Ulanişni ulanişlar sahifasidan qaytadan boşlang.',
+      ru: 'Ссылка для входа не действует или уже использована. Начните подключение заново на странице подключений.',
     },
   'Access was not granted, so nothing was connected.': {
-    uz: 'Ruxsat berilmadi, şuning uçun heç narsa ulanmadi.',
-    ru: 'Доступ не выдан, поэтому ничего не подключено.',
+    uz: 'Ruxsat berilmadi, şuning uçun ulaniş órnatilmadi.',
+    ru: 'Доступ не предоставлен, подключение не выполнено.',
   },
   'That account needs an administrator to agree first, so nothing was connected. Ask one of its administrators to connect it.':
     {
-      uz: 'Bu hisob uçun avval administrator roziligi kerak, şuning uçun heç narsa ulanmadi. Uning administratorlaridan biridan ulaşni sórang.',
-      ru: 'Для этого аккаунта сначала нужно согласие администратора, поэтому ничего не подключено. Попросите одного из его администраторов подключить.',
+      uz: 'Bu hisobni ulaş uçun administrator roziligi kerak, şuning uçun ulaniş órnatilmadi. Óşa hisob administratoridan uni ulaşni sórang.',
+      ru: 'Для этого аккаунта нужно согласие администратора, поэтому подключение не выполнено. Попросите администратора этого аккаунта подключить его.',
     },
   'The service would not grant the access you chose, so nothing was connected. Choose less access, or ask an administrator of that account to allow it.':
     {
-      uz: 'Xizmat siz tanlagan ruxsatni bermadi, şuning uçun heç narsa ulanmadi. Kamroq ruxsat tanlang yoki óşa hisob administratoridan ruxsat berişni sórang.',
-      ru: 'Служба не выдала выбранный доступ, поэтому ничего не подключено. Выберите меньше прав или попросите администратора того аккаунта их разрешить.',
+      uz: 'Xizmat siz tanlagan ruxsatlarni bermadi, şuning uçun ulaniş órnatilmadi. Kamroq ruxsat tanlang yoki óşa hisob administratoridan ruxsat berişni sórang.',
+      ru: 'Сервис не предоставил выбранный доступ, поэтому подключение не выполнено. Выберите меньше прав или попросите администратора этого аккаунта их разрешить.',
     },
   'The service did not accept the app you connected through, so nothing was connected. If it is your own app, check its client ID, secret and redirect address.':
     {
-      uz: 'Xizmat siz ulaşda foydalangan ilovani qabul qilmadi, şuning uçun heç narsa ulanmadi. Bu óz ilovangiz bólsa, uning mijoz IDsi, maxfiy kaliti va qaytiş manzilini tekşiring.',
-      ru: 'Служба не приняла приложение, через которое вы подключались, поэтому ничего не подключено. Если это ваше приложение, проверьте его идентификатор клиента, секрет и адрес возврата.',
+      uz: 'Xizmat ulaniş uçun tanlangan ilovani qabul qilmadi, şuning uçun ulaniş órnatilmadi. Bu óz ilovangiz bólsa, uning identifikatori (client ID), maxfiy kaliti (client secret) va qaytiş manzilini (redirect URI) tekşiring.',
+      ru: 'Сервис не принял приложение, через которое вы подключались, поэтому подключение не выполнено. Если это ваше приложение, проверьте его идентификатор (client ID), секретный ключ (client secret) и адрес возврата (redirect URI).',
     },
   'The service stopped the sign-in with an error, so nothing was connected. Start again.': {
-    uz: 'Xizmat kirişni xato bilan tóxtatdi, şuning uçun heç narsa ulanmadi. Qaytadan boşlang.',
-    ru: 'Служба прервала вход с ошибкой, поэтому ничего не подключено. Начните снова.',
+    uz: 'Xizmatga kirişda xatolik yuz berdi, ulaniş órnatilmadi. Qaytadan boşlang.',
+    ru: 'При входе в сервис произошла ошибка, подключение не выполнено. Начните заново.',
   },
   'The service did not say which account was connected, so nothing was connected. Start again, signed in with a work account. If it was Microsoft 365, an administrator of that directory can remove the app’s consent under Enterprise applications in Microsoft Entra.':
     {
-      uz: 'Xizmat qaysi hisob ulanganini aytmadi, şuning uçun heç narsa ulanmadi. Iş hisobingiz bilan kirib, qaytadan boşlang. Bu Microsoft 365 bólsa, óşa katalog administratori ilovaga berilgan rozilikni Microsoft Entra’dagi Enterprise applications bólimida olib taşlaşi mumkin.',
-      ru: 'Служба не сообщила, какой аккаунт подключён, поэтому ничего не подключено. Начните снова, войдя с рабочим аккаунтом. Если это был Microsoft 365, администратор того каталога может удалить согласие для приложения в разделе Enterprise applications в Microsoft Entra.',
+      uz: 'Xizmat qaysi hisob ulanganini bildirmadi, şuning uçun ulaniş órnatilmadi. Işçi hisobingiz bilan kirib, qaytadan boşlang. Microsoft 365’ga ulangan bólsangiz, uning administratori ilovaga berilgan ruxsatni Microsoft Entra’ning Enterprise applications bólimida bekor qilişi mumkin.',
+      ru: 'Сервис не сообщил, какой аккаунт подключён, поэтому подключение не выполнено. Войдите с рабочим аккаунтом и начните заново. Если вы подключали Microsoft 365, его администратор может отозвать разрешение приложения в Microsoft Entra, в разделе «Корпоративные приложения» (Enterprise applications).',
     },
   'This took longer than ten minutes, so nothing was connected. Start again.': {
-    uz: 'Bu ón daqiqadan kóp davom etdi, şuning uçun heç narsa ulanmadi. Qaytadan boşlang.',
-    ru: 'Прошло больше десяти минут, поэтому ничего не подключено. Начните снова.',
+    uz: 'Ulaniş ón daqiqadan kóp vaqt oldi, şuning uçun u órnatilmadi. Qaytadan boşlang.',
+    ru: 'Прошло больше десяти минут, поэтому подключение не выполнено. Начните заново.',
   },
   'The provider did not finish connecting, so nothing was connected. Start again. If it was Microsoft 365, an administrator of that directory can remove the app’s consent under Enterprise applications in Microsoft Entra.':
     {
-      uz: 'Provayder ulaşni tugatmadi, şuning uçun heç narsa ulanmadi. Qaytadan boşlang. Bu Microsoft 365 bólsa, óşa katalog administratori ilovaga berilgan rozilikni Microsoft Entra’dagi Enterprise applications bólimida olib taşlaşi mumkin.',
-      ru: 'Поставщик не завершил подключение, поэтому ничего не подключено. Начните снова. Если это был Microsoft 365, администратор того каталога может удалить согласие для приложения в разделе Enterprise applications в Microsoft Entra.',
+      uz: 'Xizmat ulanişni oxiriga yetkazmadi, ulaniş órnatilmadi. Qaytadan boşlang. Microsoft 365’ga ulangan bólsangiz, uning administratori ilovaga berilgan ruxsatni Microsoft Entra’ning Enterprise applications bólimida bekor qilişi mumkin.',
+      ru: 'Сервис не завершил подключение, поэтому оно не выполнено. Начните заново. Если вы подключали Microsoft 365, его администратор может отозвать разрешение приложения в Microsoft Entra, в разделе «Корпоративные приложения» (Enterprise applications).',
     },
   'Some of the access you chose was not granted, so nothing was connected. Start again and allow all of it. If it was Microsoft 365, an administrator of that directory can remove the app’s consent under Enterprise applications in Microsoft Entra.':
     {
-      uz: 'Siz tanlagan ruxsatlarning bir qismi berilmadi, şuning uçun heç narsa ulanmadi. Qaytadan boşlang va hammasiga ruxsat bering. Bu Microsoft 365 bólsa, óşa katalog administratori ilovaga berilgan rozilikni Microsoft Entra’dagi Enterprise applications bólimida olib taşlaşi mumkin.',
-      ru: 'Часть выбранного доступа не выдана, поэтому ничего не подключено. Начните снова и разрешите всё. Если это был Microsoft 365, администратор того каталога может удалить согласие для приложения в разделе Enterprise applications в Microsoft Entra.',
+      uz: 'Siz tanlagan ruxsatlarning bir qismi berilmadi, şuning uçun ulaniş órnatilmadi. Qaytadan boşlang va barça ruxsatlarni bering. Microsoft 365’ga ulangan bólsangiz, uning administratori ilovaga berilgan ruxsatni Microsoft Entra’ning Enterprise applications bólimida bekor qilişi mumkin.',
+      ru: 'Часть выбранных прав не предоставлена, поэтому подключение не выполнено. Начните заново и разрешите все права. Если вы подключали Microsoft 365, его администратор может отозвать разрешение приложения в Microsoft Entra, в разделе «Корпоративные приложения» (Enterprise applications).',
     },
   'The app chosen to connect through is not set up here, so nothing was connected. Start again with your own app’s details, or ask whoever runs Ensemus for you to set up its app.':
     {
-      uz: 'Ulaş uçun tanlangan ilova bu yerda sozlanmagan, şuning uçun heç narsa ulanmadi. Óz ilovangiz ma’lumotlari bilan qaytadan boşlang yoki Ensemus’ni siz uçun yuritadigan odamdan uning ilovasini sozlaşni sórang.',
-      ru: 'Выбранное для подключения приложение здесь не настроено, поэтому ничего не подключено. Начните снова с данными своего приложения или попросите того, кто управляет Ensemus для вас, настроить его приложение.',
+      uz: 'Ulaniş uçun tanlangan ilova sozlanmagan, şuning uçun ulaniş órnatilmadi. Óz ilovangiz ma’lumotlari bilan qaytadan boşlang yoki Ensemus’ni boşqaradigan mutaxassisdan Ensemus ilovasini sozlaşni sórang.',
+      ru: 'Приложение, выбранное для подключения, не настроено, поэтому подключение не выполнено. Начните заново с данными своего приложения или попросите специалиста, который обслуживает Ensemus, настроить приложение Ensemus.',
     },
   'That kind of access cannot be connected yet.': {
-    uz: 'Bunday ruxsatni hali ulab bólmaydi.',
-    ru: 'Такой доступ пока нельзя подключить.',
+    uz: 'Bu turdagi ruxsatni hozirça ulab bólmaydi.',
+    ru: 'Подключить такой вид доступа пока нельзя.',
   },
   'Your organization does not let members connect that kind of access, so nothing was connected. Ask an administrator to allow it.':
     {
-      uz: 'Taşkilotingiz a’zolarga bunday ruxsatni ulaşga yól qóymaydi, şuning uçun heç narsa ulanmadi. Administratordan bunga ruxsat berişni sórang.',
-      ru: 'Ваша организация не разрешает участникам подключать такой доступ, поэтому ничего не подключено. Попросите администратора разрешить.',
+      uz: 'Taşkilotingizda xodimlarga bu turdagi ruxsatni ulaşga ijozat berilmagan, şuning uçun ulaniş órnatilmadi. Administratordan ijozat sórang.',
+      ru: 'В вашей организации сотрудникам не разрешено подключать такой вид доступа, поэтому подключение не выполнено. Попросите администратора разрешить его.',
     },
   'This team comes from your directory, so it changes only there. Change the group at the provider.':
     {
-      uz: 'Bu jamoa katalogingizdan keladi, şuning uçun u faqat óşa yerda ózgaradi. Guruhni provayderda ózgartiring.',
-      ru: 'Эта команда приходит из вашего каталога, поэтому меняется только там. Измените группу у поставщика.',
+      uz: 'Bu jamoa kompaniyaning xodimlar katalogidan olingan, uni faqat óşa yerda ózgartiriş mumkin. Katalogdagi guruhga ózgariş kiriting.',
+      ru: 'Эта команда загружена из корпоративного каталога сотрудников, изменить её можно только там. Измените соответствующую группу в каталоге.',
     },
   'The source did not provide a record version, so changes cannot be safely proposed here. Make the change in the source system.':
     {
-      uz: 'Manba yozuv versiyasini bermadi, şuning uçun bu yerda ózgarişlarni xavfsiz taklif qilib bólmaydi. Ózgarişni manba tizimida qiling.',
-      ru: 'Источник не передал версию записи, поэтому безопасно предложить изменение здесь нельзя. Измените запись в исходной системе.',
+      uz: 'Taşqi tizim yozuv versiyasini bildirmadi, şuning uçun bu yerdan ózgariş taklif qiliş xavfli. Ózgarişni óşa tizimning ózida kiriting.',
+      ru: 'Внешняя система не сообщила версию записи, поэтому безопасно предложить изменение отсюда нельзя. Внесите его в самой внешней системе.',
     },
   'This record changed at its source. Check the latest version first.': {
-    uz: 'Bu yozuv manbasida ózgargan. Avval eng songgi versiyani tekşiring.',
-    ru: 'Эта запись изменилась в источнике. Сначала посмотрите последнюю версию.',
+    uz: 'Yozuv taşqi tizimda ózgargan. Avval uning eng sónggi versiyasini kórib çiqing.',
+    ru: 'Запись изменилась во внешней системе. Сначала посмотрите последнюю версию.',
   },
   'This connection was not given permission to change records.': {
-    uz: 'Bu ulanişga yozuvlarni ózgartiriş huquqi berilmagan.',
-    ru: 'Этому подключению не разрешено менять записи.',
+    uz: 'Bu ulanişga yozuvlarni ózgartirişga ruxsat berilmagan.',
+    ru: 'Этому подключению не разрешено изменять записи.',
   },
   'Meetings are not turned on for this organization.': {
-    uz: 'Bu taşkilotda uçraşuvlar yoqilmagan.',
-    ru: 'Встречи в этой организации не включены.',
+    uz: 'Taşkilotingizda “Uçraşuvlar” bólimi yoqilmagan.',
+    ru: 'В вашей организации не включён раздел «Встречи».',
   },
   'Everyone listed has to agree before this can go ahead.': {
-    uz: 'Bu davom etişi uçun róyxatdagi hamma rozi bólişi kerak.',
-    ru: 'Чтобы продолжить, должны согласиться все из списка.',
+    uz: 'Davom etiş uçun róyxatdagi hamma rozilik berişi kerak.',
+    ru: 'Чтобы продолжить, нужно согласие всех, кто указан в списке.',
   },
   'Only that person can record this, or the organizer for someone outside.': {
-    uz: 'Buni faqat óşa odam yozib qóya oladi, taşqaridagi odam uçun esa taşkilotçi.',
-    ru: 'Записать это может только сам человек, а за внешнего участника — организатор.',
+    uz: 'Rozilikni faqat iştirokçining ózi belgilay oladi, taşkilotdan taşqaridagi iştirokçi uçun esa uçraşuv taşkilotçisi.',
+    ru: 'Отметить согласие может только сам участник встречи, а за внешнего участника — её организатор.',
   },
   'The notice changed. Read the current one and answer again.': {
-    uz: 'Xabarnoma ózgardi. Hozirgisini óqib, qayta javob bering.',
-    ru: 'Уведомление изменилось. Прочитайте текущее и ответьте снова.',
+    uz: 'Rozilik matni ózgargan. Yangi matnni óqing va qayta javob bering.',
+    ru: 'Текст, на который вы даёте согласие, изменился. Прочитайте новый и ответьте ещё раз.',
   },
   'An administrator has not approved this provider for this use.': {
-    uz: 'Administrator bu provayderni bu maqsad uçun tasdiqlamagan.',
-    ru: 'Администратор не одобрил этого поставщика для такой цели.',
+    uz: 'Administrator bu xizmatdan şu maqsadda foydalanişni tasdiqlamagan.',
+    ru: 'Администратор не одобрил этот сервис для такой цели.',
   },
   'This meeting was removed when someone withdrew their consent.': {
-    uz: 'Kimdir roziligini qaytarib olgaç, bu uçraşuv olib taşlandi.',
-    ru: 'Эта встреча удалена: кто-то отозвал своё согласие.',
+    uz: 'Iştirokçilardan biri roziligini qaytarib olgani uçun uçraşuv óçirilgan.',
+    ru: 'Встреча удалена, потому что один из участников отозвал согласие.',
   },
   'Notes exist, so who was there can no longer change.': {
-    uz: 'Qaydlar mavjud, şuning uçun kim qatnaşganini endi ózgartirib bólmaydi.',
-    ru: 'Заметки уже есть, поэтому изменить список присутствовавших нельзя.',
+    uz: 'Uçraşuv qaydlari tayyor, şuning uçun iştirokçilar róyxatini endi ózgartirib bólmaydi.',
+    ru: 'Заметки о встрече уже есть, поэтому изменить список участников нельзя.',
   },
   'Someone has already decided this.': {
-    uz: 'Bu bóyiça kimdir allaqaçon qaror qilgan.',
-    ru: 'Это уже кто-то решил.',
+    uz: 'Bu bóyiça qaror allaqaçon qabul qilingan.',
+    ru: 'Решение уже принято.',
   },
   'This is not turned on here. Whoever runs Ensemus for you can turn it on.': {
-    uz: 'Bu yerda bu yoqilmagan. Uni Ensemus’ni siz uçun yuritadigan odam yoqişi mumkin.',
-    ru: 'Здесь это не включено. Включить может тот, кто управляет Ensemus для вас.',
+    uz: 'Bu imkoniyat yoqilmagan. Uni Ensemus’ni boşqaradigan mutaxassis yoqişi mumkin.',
+    ru: 'Эта возможность не включена. Включить её может специалист, который обслуживает Ensemus.',
   },
   'A skill with that name already exists here. Choose another.': {
-    uz: 'Bu yerda bunday nomli kónikma allaqaçon bor. Boşqa nom tanlang.',
-    ru: 'Навык с таким названием здесь уже есть. Выберите другое.',
+    uz: 'Bunday nomli kónikma allaqaçon bor. Boşqa nom tanlang.',
+    ru: 'Навык с таким названием уже есть. Выберите другое название.',
   },
   'That is not a valid Ed25519 public key.': {
-    uz: 'Bu yaroqli Ed25519 oçiq kaliti emas.',
-    ru: 'Это недействительный открытый ключ Ed25519.',
+    uz: 'Bu oçiq kalit tóǵri kelmadi. Ed25519 oçiq kalitini kiriting.',
+    ru: 'Этот ключ не подходит. Укажите открытый ключ Ed25519.',
   },
   'That key is already on file. A key that was revoked cannot be trusted again.': {
-    uz: 'Bu kalit allaqaçon róyxatda bor. Bekor qilingan kalitga qayta işonç berib bólmaydi.',
-    ru: 'Этот ключ уже есть в списке. Отозванному ключу нельзя доверять снова.',
+    uz: 'Bu kalit róyxatda bor. Bekor qilingan kalitni qayta işonçli deb belgilab bólmaydi.',
+    ru: 'Этот ключ уже есть в списке. Отозванный ключ нельзя снова сделать доверенным.',
   },
   'That bundle is larger than 8 MiB, so it was not stored.': {
-    uz: 'Bu tóplam 8 MiB dan katta, şuning uçun u saqlanmadi.',
-    ru: 'Этот набор больше 8 МиБ, поэтому он не сохранён.',
+    uz: 'Kónikma fayli 8 MB dan katta, şuning uçun u saqlanmadi.',
+    ru: 'Файл навыка больше 8 МБ, поэтому он не сохранён.',
   },
   'This upload is still being checked. Wait a moment, then select the same file and retry.': {
-    uz: 'Bu yuklama hali tekşirilmoqda. Biroz kuting, keyin óşa faylni tanlab, qayta urining.',
-    ru: 'Эта загрузка ещё проверяется. Немного подождите, затем выберите тот же файл и повторите.',
+    uz: 'Yuklangan fayl hali tekşirilmoqda. Biroz kuting, keyin óşa faylni tanlab, qayta urinib kóring.',
+    ru: 'Загруженный файл ещё проверяется. Подождите немного, выберите тот же файл и попробуйте ещё раз.',
   },
   'This version cannot be published. It has to be verified, and its signer still trusted.': {
-    uz: 'Bu versiyani naşr qilib bólmaydi. U tekşirilgan va uni imzolaganga işonç saqlangan bólişi kerak.',
-    ru: 'Эту версию нельзя опубликовать. Она должна быть проверена, а её подписавшему по-прежнему должны доверять.',
+    uz: 'Bu versiyani e’lon qilib bólmaydi. U tekşirilgan, imzo kaliti esa hali ham işonçli bólişi kerak.',
+    ru: 'Эту версию нельзя опубликовать. Она должна пройти проверку, а ключ подписи — оставаться доверенным.',
   },
   'Someone other than whoever uploaded this version has to publish it.': {
-    uz: 'Bu versiyani uni yuklagan odamdan boşqa kimdir naşr qilişi kerak.',
-    ru: 'Опубликовать эту версию должен не тот, кто её загрузил.',
+    uz: 'Bu versiyani uni yuklagan xodim emas, boşqa xodim e’lon qilişi kerak.',
+    ru: 'Опубликовать эту версию должен не тот, кто её загрузил, а другой сотрудник.',
   },
   'This skill version cannot be used right now.': {
-    uz: 'Bu kónikma versiyasidan hozir foydalanib bólmaydi.',
+    uz: 'Kónikmaning bu versiyasidan hozir foydalanib bólmaydi.',
     ru: 'Эту версию навыка сейчас использовать нельзя.',
   },
   'That input is larger than 1 MiB, so it was not accepted.': {
-    uz: 'Bu kirituv 1 MiB dan katta, şuning uçun u qabul qilinmadi.',
-    ru: 'Эти входные данные больше 1 МиБ, поэтому они не приняты.',
+    uz: 'Kiritilgan ma’lumot 1 MB dan katta, şuning uçun qabul qilinmadi.',
+    ru: 'Введённые данные больше 1 МБ, поэтому они не приняты.',
   },
   'This skill cannot be given data of that classification.': {
-    uz: 'Bu kónikmaga bunday maxfiylik darajasidagi ma’lumotni berib bólmaydi.',
-    ru: 'Этому навыку нельзя передавать данные такого уровня.',
+    uz: 'Bu kónikmaga bunday maxfiylik darajasidagi ma’lumotlarni berib bólmaydi.',
+    ru: 'Этому навыку нельзя передавать данные такого уровня конфиденциальности.',
   },
   'This run has already finished.': {
-    uz: 'Bu işga tuşiş allaqaçon tugagan.',
+    uz: 'Bu işga tuşiriş allaqaçon yakunlangan.',
     ru: 'Этот запуск уже завершён.',
   },
   'This organization has to become a publisher first.': {
-    uz: 'Bu taşkilot avval naşr qiluvçi bólişi kerak.',
-    ru: 'Сначала эта организация должна стать издателем.',
+    uz: 'Avval taşkilotingizni yeçimlar katalogida yeçim e’lon qiluvçi sifatida róyxatdan ótkazing.',
+    ru: 'Сначала зарегистрируйте организацию как издателя в каталоге решений.',
   },
   'This organization is already a publisher.': {
-    uz: 'Bu taşkilot allaqaçon naşr qiluvçi.',
-    ru: 'Эта организация уже издатель.',
+    uz: 'Taşkilotingiz yeçimlar katalogida allaqaçon róyxatdan ótgan.',
+    ru: 'Организация уже зарегистрирована как издатель.',
   },
   'Only a package marked public can be submitted, because other organizations would see it.': {
-    uz: 'Faqat ommaviy deb belgilangan paketni topşiriş mumkin, çunki uni boşqa taşkilotlar kóradi.',
-    ru: 'Отправить можно только пакет с пометкой «общедоступный», потому что его увидят другие организации.',
+    uz: 'Katalogga faqat “Oçiq” deb belgilangan yeçimni yuboriş mumkin, çunki uni boşqa taşkilotlar ham kóradi.',
+    ru: 'В каталог можно отправить только решение с отметкой «Открыто»: его увидят другие организации.',
   },
   'Only a verified version of your own package, signed by a key you still trust, can be submitted.':
     {
-      uz: 'Faqat óz paketingizning tekşirilgan, siz hali işonadigan kalit bilan imzolangan versiyasini topşiriş mumkin.',
-      ru: 'Отправить можно только проверенную версию своего пакета, подписанную ключом, которому вы ещё доверяете.',
+      uz: 'Katalogga faqat óz yeçimingizning tekşirilgan va işonçli kalit bilan imzolangan versiyasini yuboriş mumkin.',
+      ru: 'В каталог можно отправить только проверенную версию собственного решения, подписанную доверенным ключом.',
     },
   'This can no longer be withdrawn. If it is listed, ask for it to be delisted.': {
-    uz: 'Buni endi qaytarib olib bólmaydi. U katalogda bólsa, undan olib taşlaşni sórang.',
-    ru: 'Это уже нельзя отозвать. Если оно есть в каталоге, попросите убрать его оттуда.',
+    uz: 'Buni endi qaytarib olib bólmaydi. Yeçim katalogda bólsa, uni katalogdan olib taşlaşni sórang.',
+    ru: 'Отозвать это уже нельзя. Если решение есть в каталоге, попросите убрать его оттуда.',
   },
   'That listing is not available.': {
-    uz: 'Katalogdagi bu yozuv mavjud emas.',
-    ru: 'Эта позиция каталога недоступна.',
+    uz: 'Katalogda bu yeçim mavjud emas.',
+    ru: 'Это решение недоступно в каталоге.',
   },
   'This organization already has this listing.': {
-    uz: 'Bu taşkilotda katalogdagi bu narsa allaqaçon bor.',
-    ru: 'У этой организации уже есть эта позиция каталога.',
+    uz: 'Bu yeçim taşkilotingizda allaqaçon bor.',
+    ru: 'Это решение уже есть в вашей организации.',
   },
   'Working with other organizations is not available here.': {
-    uz: 'Bu yerda boşqa taşkilotlar bilan işlaş mavjud emas.',
-    ru: 'Работа с другими организациями здесь недоступна.',
+    uz: 'Boşqa taşkilotlar bilan hamkorlik imkoniyati mavjud emas.',
+    ru: 'Совместная работа с другими организациями недоступна.',
   },
   'Your organization has not turned on working with other organizations.': {
-    uz: 'Taşkilotingiz boşqa taşkilotlar bilan işlaşni yoqmagan.',
-    ru: 'Ваша организация не включила работу с другими организациями.',
+    uz: 'Taşkilotingizda boşqa taşkilotlar bilan hamkorlik yoqilmagan.',
+    ru: 'В вашей организации не включена совместная работа с другими организациями.',
   },
   'End what is shared with other organizations before turning this off.': {
-    uz: 'Buni óçirişdan oldin boşqa taşkilotlar bilan ulaşilgan narsalarni tugating.',
-    ru: 'Прежде чем выключить это, прекратите обмен с другими организациями.',
+    uz: 'Buni óçirişdan oldin boşqa taşkilotlar bilan almaşinuvni yakunlang.',
+    ru: 'Прежде чем отключить это, прекратите обмен с другими организациями.',
   },
   'This invitation is not valid. Ask for a new one.': {
-    uz: 'Bu taklif yaroqsiz. Yangisini sórang.',
-    ru: 'Это приглашение недействительно. Запросите новое.',
+    uz: 'Taklif amal qilmaydi. Yangisini sórang.',
+    ru: 'Приглашение не действует. Попросите новое.',
   },
   'What was shared for review changed. Read it again before agreeing.': {
-    uz: 'Kórib çiqiş uçun ulaşilgan narsa ózgardi. Rozi bólişdan oldin uni yana óqing.',
-    ru: 'То, чем поделились для проверки, изменилось. Прочитайте это снова, прежде чем соглашаться.',
+    uz: 'Kórib çiqiş uçun yuborilgan şartlar ózgargan. Rozi bólişdan oldin ularni qayta óqing.',
+    ru: 'Условия, присланные вам на рассмотрение, изменились. Прочитайте их ещё раз, прежде чем соглашаться.',
   },
   'This arrangement with the other organization is not open.': {
-    uz: 'Boşqa taşkilot bilan bu kelişuv oçiq emas.',
+    uz: 'Boşqa taşkilot bilan bu kelişuv amal qilmayapti.',
     ru: 'Эта договорённость с другой организацией не действует.',
   },
   'This arrangement does not cover sending that.': {
-    uz: 'Bu kelişuv buni yuborişni qamrab olmaydi.',
-    ru: 'Эта договорённость не позволяет это отправить.',
+    uz: 'Kelişuv bunday narsani yuborişni kózda tutmaydi.',
+    ru: 'Договорённость не предусматривает такую отправку.',
   },
   'This is more sensitive than this arrangement allows, so it was not sent.': {
-    uz: 'Bu kelişuvda ruxsat etilganidan kóra maxfiyroq, şuning uçun u yuborilmadi.',
-    ru: 'Это конфиденциальнее, чем допускает договорённость, поэтому не отправлено.',
+    uz: 'Maxfiylik darajasi kelişuvda ruxsat etilganidan yuqori, şuning uçun heç narsa yuborilmadi.',
+    ru: 'Уровень конфиденциальности выше, чем допускает договорённость, поэтому ничего не отправлено.',
   },
   'This can no longer be withdrawn.': {
     uz: 'Buni endi qaytarib olib bólmaydi.',
-    ru: 'Это уже нельзя отозвать.',
+    ru: 'Отозвать это уже нельзя.',
   },
   'Ensemus does not run in that region here, so it was not saved.': {
-    uz: 'Bu yerda Ensemus bu mintaqada işlamaydi, şuning uçun bu saqlanmadi.',
-    ru: 'Здесь Ensemus не работает в этом регионе, поэтому это не сохранено.',
+    uz: 'Ensemus bu hududda işlamaydi, şuning uçun tanlov saqlanmadi.',
+    ru: 'Ensemus не работает в этом регионе, поэтому выбор не сохранён.',
   },
   'Your organization requires its data to stay in a region this would leave.': {
-    uz: 'Taşkilotingiz ma’lumotlari ma’lum mintaqada qolişini talab qiladi, bu esa ularni undan taşqariga çiqargan bólardi.',
-    ru: 'Ваша организация требует хранить данные в определённом регионе, а это вывело бы их за его пределы.',
+    uz: 'Taşkilotingiz qoidasiga kóra ma’lumotlar belgilangan hududda saqlanişi kerak, bu amal esa ularni boşqa hududga çiqaradi.',
+    ru: 'По правилам вашей организации данные должны оставаться в определённом регионе, а это действие вывело бы их за его пределы.',
   },
   'Some of this client’s work is still open, so it was not archived. Finish or stop the work listed here, then try again.':
     {
-      uz: 'Bu mijozning ba’zi işlari hali oçiq, şuning uçun u arxivlanmadi. Bu yerda kórsatilgan işlarni tugating yoki tóxtating, keyin qayta urining.',
-      ru: 'Часть работы этого клиента ещё открыта, поэтому он не перенесён в архив. Завершите или остановите перечисленную здесь работу и попробуйте снова.',
+      uz: 'Mijozning tugallanmagan vazifalari bor, şuning uçun u arxivga ótkazilmadi. Quyidagi vazifalarni yakunlang yoki tóxtating, keyin qayta urinib kóring.',
+      ru: 'У клиента есть незавершённые задачи, поэтому он не перенесён в архив. Завершите или остановите перечисленные задачи и попробуйте ещё раз.',
     },
   'Some of this project’s work is still open, so it was not archived. Finish or stop the work listed here, then try again.':
     {
-      uz: 'Bu loyihaning ba’zi işlari hali oçiq, şuning uçun u arxivlanmadi. Bu yerda kórsatilgan işlarni tugating yoki tóxtating, keyin qayta urining.',
-      ru: 'Часть работы этого проекта ещё открыта, поэтому он не перенесён в архив. Завершите или остановите перечисленную здесь работу и попробуйте снова.',
+      uz: 'Loyihaning tugallanmagan vazifalari bor, şuning uçun u arxivga ótkazilmadi. Quyidagi vazifalarni yakunlang yoki tóxtating, keyin qayta urinib kóring.',
+      ru: 'В проекте есть незавершённые задачи, поэтому он не перенесён в архив. Завершите или остановите перечисленные задачи и попробуйте ещё раз.',
     },
   'That client is archived, so nothing was changed. Bring the client back first.': {
-    uz: 'Bu mijoz arxivda, şuning uçun heç narsa ózgarmadi. Avval mijozni qaytaring.',
-    ru: 'Этот клиент в архиве, поэтому ничего не изменено. Сначала верните клиента.',
+    uz: 'Mijoz arxivda, şuning uçun heç narsa ózgarmadi. Avval mijozni arxivdan qaytaring.',
+    ru: 'Клиент в архиве, поэтому ничего не изменено. Сначала верните клиента из архива.',
   },
   'That project is archived, so nothing was changed. Bring the project back first, or choose another.':
     {
-      uz: 'Bu loyiha arxivda, şuning uçun heç narsa ózgarmadi. Avval loyihani qaytaring yoki boşqasini tanlang.',
-      ru: 'Этот проект в архиве, поэтому ничего не изменено. Сначала верните проект или выберите другой.',
+      uz: 'Loyiha arxivda, şuning uçun heç narsa ózgarmadi. Avval loyihani arxivdan qaytaring yoki boşqasini tanlang.',
+      ru: 'Проект в архиве, поэтому ничего не изменено. Сначала верните проект из архива или выберите другой.',
     },
   'That would change who can see this, so nothing was changed. Check who gains or loses sight of it, then confirm.':
     {
-      uz: 'Bu kim kóra olişini ózgartirardi, şuning uçun heç narsa ózgarmadi. Kim kóra boşlaşi va kim kóra olmay qolişini tekşiring, keyin tasdiqlang.',
-      ru: 'Это изменило бы круг тех, кто это видит, поэтому ничего не изменено. Проверьте, кто начнёт это видеть, а кто перестанет, и подтвердите.',
+      uz: 'Bu amal kóra oladiganlar róyxatini ózgartiradi, şuning uçun hozirça heç narsa ózgarmadi. Kimlar kóra boşlaşi va kimlar kóra olmay qolişini tekşiring, keyin tasdiqlang.',
+      ru: 'Это изменит список тех, кому это видно, поэтому пока ничего не изменено. Проверьте, кто получит доступ, а кто его потеряет, и подтвердите.',
     },
   'Someone cannot report to themselves, or to anyone who reports to them. Choose a different manager.':
     {
-      uz: 'Odam óziga yoki óziga bóysunadigan kişiga bóysuna olmaydi. Boşqa rahbarni tanlang.',
-      ru: 'Человек не может подчиняться самому себе или тому, кто подчиняется ему. Выберите другого руководителя.',
+      uz: 'Xodim óziga yoki óz qól ostidagi xodimga bóysuna olmaydi. Boşqa rahbarni tanlang.',
+      ru: 'Сотрудник не может подчиняться самому себе или своему подчинённому. Выберите другого руководителя.',
     },
   'Your company directory turned this person’s access off, so nothing was changed here. Turn them on again in the directory.':
     {
-      uz: 'Kompaniyangiz katalogi bu odamning kiriş huquqini óçirgan, şuning uçun bu yerda heç narsa ózgarmadi. Uni katalogda qayta yoqing.',
-      ru: 'Каталог вашей компании отключил доступ этого человека, поэтому здесь ничего не изменено. Включите его снова в каталоге.',
+      uz: 'Bu xodimning kirişi kompaniyaning xodimlar katalogida óçirilgan, şuning uçun bu yerda heç narsa ózgarmadi. Uni óşa katalogda qayta yoqing.',
+      ru: 'Доступ этого сотрудника отключён в корпоративном каталоге, поэтому здесь ничего не изменено. Включите его снова в каталоге.',
     },
   'Your plan has no room for another active person, so nobody was brought back. Disable someone else first, or ask an owner about a larger plan.':
     {
-      uz: 'Tarifingizda yana bir faol odam uçun órin yóq, şuning uçun heç kim qaytarilmadi. Avval boşqa birovni óçiring yoki egadan kattaroq tarif haqida sórang.',
-      ru: 'В вашем тарифе нет места для ещё одного активного человека, поэтому никто не возвращён. Сначала отключите кого-то другого или спросите владельца о тарифе побольше.',
+      uz: 'Tarifingizdagi faol xodimlar soni çegaraga yetgan, şuning uçun xodimning kirişi tiklanmadi. Avval boşqa xodimning kirişini yoping yoki taşkilot egasidan kattaroq tarif haqida sórang.',
+      ru: 'На вашем тарифе больше нет мест для активных сотрудников, поэтому доступ не восстановлен. Сначала закройте доступ другому сотруднику или спросите владельца организации о более крупном тарифе.',
     },
   'This Ensemus is set aside for one organization, so another cannot be added.': {
-    uz: 'Bu Ensemus bitta taşkilot uçun ajratilgan, şuning uçun boşqasini qóşib bólmaydi.',
-    ru: 'Этот Ensemus выделен для одной организации, поэтому добавить другую нельзя.',
+    uz: 'Bu Ensemus bitta taşkilot uçun ajratilgan, ikkinçisini qóşib bólmaydi.',
+    ru: 'Этот Ensemus выделен для одной организации, добавить другую нельзя.',
   },
   'That is not a date and time. Check it and try again.': {
-    uz: 'Bu sana va vaqt emas. Tekşirib, qayta urining.',
-    ru: 'Это не дата и время. Проверьте и попробуйте снова.',
+    uz: 'Sana va vaqtni aniqlab bólmadi. Ularni tekşiring va qayta urinib kóring.',
+    ru: 'Не удалось распознать дату и время. Проверьте их и попробуйте ещё раз.',
   },
   'Choose the time zone that time is in, then try again.': {
-    uz: 'Bu vaqt qaysi vaqt mintaqasida ekanini tanlang, keyin qayta urining.',
-    ru: 'Выберите часовой пояс для этого времени и попробуйте снова.',
+    uz: 'Kiritilgan vaqt uçun vaqt mintaqasini tanlang va qayta urinib kóring.',
+    ru: 'Выберите часовой пояс для указанного времени и попробуйте ещё раз.',
   },
   'The clocks go forward that day, so that time never happens in the time zone you chose. Choose an earlier or later time.':
     {
-      uz: 'Óşa kuni soatlar oldinga suriladi, şuning uçun siz tanlagan vaqt mintaqasida bunday vaqt bólmaydi. Ertaroq yoki keçroq vaqtni tanlang.',
-      ru: 'В тот день часы переводят вперёд, поэтому в выбранном часовом поясе такого времени не будет. Выберите время раньше или позже.',
+      uz: 'Óşa kuni soatlar oldinga suriladi va tanlangan vaqt mintaqasida bunday vaqt bólmaydi. Ertaroq yoki keçroq vaqtni tanlang.',
+      ru: 'В этот день часы переводят вперёд, и такого времени в выбранном часовом поясе не будет. Выберите время раньше или позже.',
     },
   'The clocks go back that day, so that time happens twice. Choose which one you mean below.': {
-    uz: 'Óşa kuni soatlar orqaga suriladi, şuning uçun bu vaqt ikki marta keladi. Quyida qaysi birini nazarda tutganingizni tanlang.',
-    ru: 'В тот день часы переводят назад, поэтому это время наступит дважды. Выберите ниже, какое вы имеете в виду.',
+    uz: 'Óşa kuni soatlar orqaga suriladi va bu vaqt ikki marta keladi. Quyida ulardan birini tanlang.',
+    ru: 'В этот день часы переводят назад, и это время наступит дважды. Выберите ниже, какое из них вы имеете в виду.',
   },
   'Something went wrong on our side. Please try again.': {
-    uz: 'Nosozlik biz tomonda yuz berdi. Qayta urining.',
-    ru: 'Что-то пошло не так у нас. Попробуйте снова.',
+    uz: 'Xatolik biz tomonda yuz berdi. Qayta urinib kóring.',
+    ru: 'Ошибка произошла на нашей стороне. Попробуйте ещё раз.',
   },
   'Something went wrong. Please try again.': {
-    uz: 'Nimadir notóǵri ketdi. Qayta urining.',
-    ru: 'Что-то пошло не так. Попробуйте снова.',
+    uz: 'Xatolik yuz berdi. Qayta urinib kóring.',
+    ru: 'Произошла ошибка. Попробуйте ещё раз.',
   },
 };

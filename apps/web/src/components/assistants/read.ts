@@ -9,6 +9,7 @@ import {
 } from '@ensemus/application/assistants';
 import type { ProductPorts } from '@ensemus/application/product-ports';
 import type { TenantContext } from '@ensemus/database';
+import { ENGLISH, type Text } from '../../lib/text';
 import { presentRun, type PresentedRun, type StopAttempt } from './present';
 
 type Ports = Pick<ProductPorts, 'agentRuns'>;
@@ -38,6 +39,7 @@ export async function readAssistantsPage(
   context: TenantContext,
   ports: Ports,
   input: { after?: string } = {},
+  t: Text = ENGLISH,
 ): Promise<AssistantsPageState> {
   try {
     let brokenLink = false;
@@ -48,8 +50,8 @@ export async function readAssistantsPage(
     });
     return {
       kind: 'ready',
-      running: view.running.map(presentRun),
-      finished: view.finished.map(presentRun),
+      running: view.running.map((run) => presentRun(run, t)),
+      finished: view.finished.map((run) => presentRun(run, t)),
       next: view.next,
       brokenLink,
     };
@@ -66,9 +68,10 @@ export async function readRunPage(
   context: TenantContext,
   ports: Ports,
   runId: string,
+  t: Text = ENGLISH,
 ): Promise<RunPageState> {
   try {
-    return { kind: 'ready', run: presentRun(await getDelegatedRun(context, ports, runId)) };
+    return { kind: 'ready', run: presentRun(await getDelegatedRun(context, ports, runId), t) };
   } catch (error) {
     if (isUnavailable(error)) return { kind: 'unavailable' };
     throw error;

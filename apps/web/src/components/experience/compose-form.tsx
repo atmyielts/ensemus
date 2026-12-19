@@ -7,6 +7,7 @@ import { useActionState, useEffect, useId, useRef } from 'react';
 import { composeOutcomeAction } from '@/server/experience-actions';
 import { SubmitButton } from '../submit-button';
 import { ErrorNotice } from '../ui';
+import { useText } from '@/components/words';
 export function ComposeForm({
   organizationId,
   requestKey,
@@ -16,6 +17,7 @@ export function ComposeForm({
   requestKey: string;
   today: string;
 }) {
+  const t = useText('outcome');
   const [state, action] = useActionState(composeOutcomeAction, {}),
     prefix = useId(),
     notice = useRef<HTMLDivElement>(null);
@@ -27,11 +29,11 @@ export function ComposeForm({
   return (
     <form action={action} className="card fields form-width" key={state.revision ?? 0}>
       <div tabIndex={-1} ref={notice}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
       </div>
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="requestKey" value={text('requestKey', requestKey)} />
-      <Label htmlFor={`${prefix}-objective`}>What outcome do you want?</Label>
+      <Label htmlFor={`${prefix}-objective`}>{t('What outcome do you want?')}</Label>
       <Textarea
         id={`${prefix}-objective`}
         name="objective"
@@ -43,10 +45,11 @@ export function ComposeForm({
         aria-describedby={`${prefix}-objective-help`}
       />
       <p id={`${prefix}-objective-help`} className="muted">
-        Write it in your own words. This saves a private preview. Nothing runs and no message is
-        sent.
+        {t(
+          'Write it in your own words. This saves a private preview. Nothing runs and no message is sent.',
+        )}
       </p>
-      <Label htmlFor={`${prefix}-today`}>Today where you are</Label>
+      <Label htmlFor={`${prefix}-today`}>{t('Today where you are')}</Label>
       <Input
         id={`${prefix}-today`}
         type="date"
@@ -56,10 +59,12 @@ export function ComposeForm({
         aria-describedby={`${prefix}-today-help`}
       />
       <p id={`${prefix}-today-help`} className="muted">
-        Check this date. Words such as tomorrow and Friday use this value.
+        {t('Check this date. Words such as tomorrow and Friday use this value.')}
       </p>
       <div>
-        <SubmitButton working="Preparing the preview">Review a private preview</SubmitButton>
+        <SubmitButton working={t('Preparing the preview')}>
+          {t('Review a private preview')}
+        </SubmitButton>
       </div>
     </form>
   );

@@ -1,69 +1,69 @@
 ---
-title: Dalillar va işni yakunlaş
+title: Tasdiqlovçi ma’lumotlar va vazifani yakunlaş
 ---
 
-# Dalillar va işni yakunlaş
+# Tasdiqlovçi ma’lumotlar va vazifani yakunlaş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Siz sóragan narsa amalga oşmaguniça, işni bajarilgan deb belgilab bólmaydi. Bu nima bólişini iş yaratayotganda **Done when** (qaçon bajarilgan hisoblanadi) ostida ózingiz belgilaysiz va keyin uni ózgartirib bólmaydi.
+Siz qóygan talablar bajarilmaguniça vazifani bajarilgan deb belgilab bólmaydi. Talablarni vazifa yaratayotganda **Qaçon bajarilgan hisoblanadi** bólimida ózingiz belgilaysiz, keyin ularni ózgartirib bólmaydi.
 
-## Nimani sóraş mumkin
+## Nimalarni talab qiliş mumkin
 
 | Siz belgilaysiz | Nima hisobga olinadi |
 |---|---|
-| **Someone attaches a file** (kimdir fayl biriktiradi) | Odam biriktirgan fayl yoki yordamçi yangi mijozni ulaş uçun yozgan va odam qabul qilgan qisqaça hujjat. Reja qóşadigan tekşiruv róyxati hisobga olinmaydi |
-| **A reviewer approves** (kórib çiquvçi tasdiqlaydi) | Işning hozirgi holatini hali ham qamrab turgan tasdiqlangan kórib çiqiş. [Tasdiqlaşlar](approvals.md) sahifasiga qarang |
-| Heç narsa | Dalil yóq. Mas’ul ega buni ózi tasdiqlaşi kerak |
+| **Fayl biriktirilgan** | Xodim biriktirgan fayl yoki yordamçi yangi mijoz haqida yozgan va xodim qabul qilgan ma’lumotnoma. Reja qóşadigan tekşiruv róyxati hisobga olinmaydi |
+| **Tekşiruvçi tasdiqlagan** | Vazifaning hozirgi holatiga tegişli bólgan tasdiqlangan tekşiruv. [Tasdiqlaş](approvals.md) sahifasiga qarang |
+| Heç narsa | Tasdiqlovçi ma’lumot kerak emas. Vazifa bajarilganini mas’ul xodimning ózi tasdiqlaydi |
 
-Ensemus fayl yoki tasdiq mavjudligini tekşiradi. U faylni óqimaydi va uning sifatiga baho bermaydi.
+Ensemus fayl yoki tasdiq borligini tekşiradi. U faylni óqimaydi va sifatini baholamaydi.
 
-## Iş qay ahvoldaligini kóriş
+## Nima yetişmayotganini kóriş
 
-Iş sahifasidagi **Checks and reviews** (tekşiruvlar va kórib çiqişlar) bólimida sóralgan narsalar kórsatiladi, har biri **Still needed** (hali kerak) yoki **In place** (mavjud) deb belgilanadi. **Reviews** (kórib çiqişlar) bólimida har bir kórib çiqiş va uning holati kórsatiladi.
+Vazifa sahifasidagi **Tasdiqlovçi ma’lumotlar va tekşiruvlar** bólimida barça talablar kórsatiladi, har biri yonida **Hali yóq** yoki **Bor** deb yoziladi. **Tekşiruvlar** bólimida har bir tekşiruv va uning holati kórinadi.
 
-**Işlar** róyxatidagi **Done when** ustunida **Owner confirms** (ega tasdiqlaydi), **In place**, **Met when done** (bajarilgan paytda talab qondirilgan) yoki yana neçtasi kerakligi yoziladi, masalan **1 of 2 still needed** (2 tadan 1 tasi hali kerak).
+**Vazifalar** róyxatidagi **Qaçon bajarilgan hisoblanadi** ustunida **Mas’ul tasdiqlaydi**, **Bor**, **Bajarilganda talabga javob bergan** yoki neçtasi yetişmayotgani yoziladi, masalan **2 tadan 1 tasi yetişmaydi**.
 
 ## Fayl biriktiriş
 
-**Files** (fayllar) bólimida **Attach a file** (fayl biriktiriş) orqali faylni tanlang va **Upload** (yuklaş) tugmasini bosing. Fayl hajmi 25 MB gaça bólişi mumkin, uning maxfiylik darajasi işniki bilan bir xil bóladi. Işni kóra oladigan har kim uni yuklab ola oladi. Yuklab olingan narsa doim fayl sifatida saqlanadi va heç qaçon sahifaning ózida oçilmaydi.
+**Fayllar** bólimida **Fayl biriktiriş** orqali faylni tanlang va **Yuklaş** tugmasini bosing. Fayl hajmi kópi bilan 25 MB bólişi mumkin, maxfiylik darajasi vazifaniki bilan bir xil bóladi. Vazifani kóra oladigan har kim uni yuklab ola oladi. Fayl har doim qurilmaga saqlanadi va heç qaçon sahifaning ózida oçilmaydi.
 
-Fayl biriktiriş yoki óçiriş kórib çiqiş nimani qamrab olişini ózgartiradi, şuning uçun avvalgi fayllar bóyiça tasdiqlangan kórib çiqiş endi hisobga olinmaydi. Iş kórib çiqiş uçun tóxtatib turilganda yoki **Done** (bajarildi) holatiga ótgaç, fayllarni ózgartira olmaysiz. **Files on finished work are its record. Reopen it to change them.** (Tugagan işdagi fayllar uning qaydidir. Ularni ózgartiriş uçun işni qayta oçing.)
+Fayl biriktirilsa yoki óçirilsa, tekşirilgan narsa ózgaradi, şuning uçun avvalgi fayllar bóyiça tasdiqlangan tekşiruv endi hisobga olinmaydi. Vazifa tekşiruv uçun tóxtatib turilganda yoki **Bajarildi** holatiga ótgaç, fayllarni ózgartirib bólmaydi. **Vazifa tugagan, fayllari uning tarixi sifatida saqlanadi. Ularni ózgartiriş uçun vazifani qayta oçing.**
 
-## Bajarilgan deb belgilaş
+## Bajarildi deb belgilaş
 
-1. **In progress** (bajarilmoqda) holatida **Send for checking** (tekşiruvga yuboriş) tugmasini bosing. Iş **Checking** (tekşirilmoqda) holatiga ótadi.
-2. Dalillar joyida bólgaç, **Mark done** (bajarilgan deb belgilaş) tugmasini bosing.
+1. Vazifa **Bajarilmoqda** holatida bólganda **Tekşiruvga yuboriş** tugmasini bosing. U **Tekşirilmoqda** holatiga ótadi.
+2. Barça tasdiqlovçi ma’lumotlar yiǵilgaç, **Bajarildi deb belgilaş** tugmasini bosing.
 
-Agar heç qanday dalil sóralmagan bólsa, tugmada **Confirm this is done** (bajarilganini tasdiqlaş) deb yoziladi va uni faqat mas’ul ega kóradi. Ega **Your word as owner is the only check on this work, and its history will say so.** (Bu iş uçun yagona tekşiruv ega sifatida aytgan sózingizdir va iş tarixida şunday deb yoziladi.) degan matnni kóradi. Keyin tarixda **Confirmed by** (tasdiqladi:), uning ismi va **as owner. No file or review was asked for.** (ega sifatida. Fayl ham, kórib çiqiş ham sóralmagan.) deb yoziladi.
+Heç narsa talab qilinmagan bólsa, tugmada **Bajarilganini tasdiqlaş** deb yoziladi va uni faqat mas’ul xodim kóradi. Unga **Bu vazifada boşqa tekşiruv yóq: mas’ul sifatida sizning tasdiǵingiz kifoya. Vazifa tarixida şunday deb yoziladi.** degan matn kórsatiladi. Keyin tarixda **Mas’ul sifatida tasdiqladi:** sózlari, uning ismi va **Fayl ham, tekşiruv ham talab qilinmagan edi.** deb yoziladi.
 
 ## Qayta oçiş yoki qayta uriniş
 
-- **Done** holatidagi iş: **Reopen this work** (bu işni qayta oçiş) bólimini oçing, **Why does this need reopening?** (Nega buni qayta oçiş kerak?) ostida sababini yozing va **Reopen** (qayta oçiş) tugmasini bosing.
-- **Failed** (bajarilmadi) holatidagi iş: **Why is it worth trying again?** (Nega yana urinib kórişga arziydi?) ostida sababini yozing va **Try again** (qayta uriniş) tugmasini bosing.
+- Vazifa **Bajarildi** holatida bólsa: **Vazifani qayta oçiş** bólimini oçing, **Nega vazifani qayta oçiş kerak?** maydoniga sababini yozing va **Qayta oçiş** tugmasini bosing.
+- Vazifa **Bajarilmadi** holatida bólsa: **Nega yana urinib kóriş kerak?** maydoniga sababini yozing va **Qayta uriniş** tugmasini bosing.
 
-Iş **Ready** (tayyor) holatiga qaytadi. Sabab tarixda saqlanadi. Avvalgi har qanday kórib çiqiş endi hisobga olinmaydi, şuning uçun bu işga yangisi kerak bóladi.
+Vazifa **Boşlaşga tayyor** holatiga qaytadi. Sabab tarixda saqlanadi. Avvalgi tekşiruvlar endi hisobga olinmaydi, şuning uçun yangi tekşiruv kerak bóladi.
 
-## Nima qilmaydi
+## Nimalarni qilib bólmaydi
 
-- Dalil hali kerak ekan, heç bir odam, reja yoki tugma işni bajarilgan deb belgilay olmaydi.
-- Reja heç qaçon işni bajarilgan deb belgilamaydi va uning óz tekşiruv róyxati fayli heç narsani isbotlamaydi.
-- Avvalgi versiyaning kórib çiqilişi hisobga olinmaydi. Muddati tugagani ham hisobga olinmaydi.
-- Taşkilotingizda faol **Email through your mail server** (poçta serveringiz orqali elektron xat) ulanişi bólmasa, iş yaratayotganingizda **The outside system confirms it happened** (taşqi tizim bu bólganini tasdiqlaydi) bandini taklif qilmaydi.
+- Tasdiqlovçi ma’lumot yetişmasa, vazifani heç bir xodim, reja yoki tugma bajarilgan deb belgilay olmaydi.
+- Reja vazifani heç qaçon bajarilgan deb belgilamaydi, u qóşgan tekşiruv róyxati fayli ham heç narsani tasdiqlamaydi.
+- Avvalgi versiyaning tekşiruvi hisobga olinmaydi. Muddati tugagan tekşiruv ham.
+- Taşkilotingizda faol **Óz poçta serveringiz orqali xat yuboriş** ulanişi bólmasa, vazifa yaratayotganda **Taşqi tizim bajarilganini tasdiqlagan** varianti kórinmaydi.
 
-## Rad etganda
+## Rad etilsa
 
-| Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
+| Ekranda | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| This work cannot be marked done yet. Add what “Done when” asks for, then try again. (Bu işni hali bajarilgan deb belgilab bólmaydi. “Done when” bólimida sóralgan narsani qóşing, keyin yana urinib kóring.) | **Checks and reviews** bólimida nimadir **Still needed** deb turibdi. Holat ózgarmadi | Faylni biriktiring yoki kórib çiqişdan ótkazing |
-| This work is set to “Owner confirms”, so only its owner can say it is done. (Bu işda “Owner confirms” tanlangan, şuning uçun uning bajarilganini faqat egasi ayta oladi.) | Siz mas’ul ega emassiz | Undan sórang yoki iş sizga topşirilişini sórang |
-| That status change is not allowed from where this work is now. Reload to see its current status. (Işning hozirgi holatidan bunday holatga ótişga ruxsat yóq. Joriy holatini kóriş uçun sahifani qayta yuklang.) | Iş **Done** bólişidan oldin **Checking** holatida bólişi kerak | Avval **Send for checking** tugmasini bosing |
-| Please give a reason, so others know why. (Boşqalar sababini bilişi uçun sabab yozing.) | Qayta oçiş va qayta urinişning har biri uçun sabab kerak | Sababini yozing |
-| That file is larger than 25 MB, so it was not added. Attach a smaller one. (Bu fayl 25 MB dan katta, şuning uçun qóşilmadi. Kiçikroǵini biriktiring.) | Fayl çegaradan katta | Kiçikroq fayl biriktiring |
-| Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Masalan, fayl bóş | Boşqa fayl tanlang |
-| That cannot be done while the work has this status. Reload to see where it stands. (Iş şu holatda turganda buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani qayta yuklang.) | Iş tóxtatib turilgan yoki tugagan, şuning uçun uning fayllarini ózgartirib bólmaydi | Qarorni kuting yoki işni qayta oçing |
-| Not found (Topilmadi) | Óçirilgan fayl yoki siz kóra olmaydigan fayl uçun yuklab oliş havolasi. Ikkala holatda ham javob bir xil | Işni kóra oladigan kişidan sórang |
+| Vazifani hozirça “Bajarildi” deb belgilab bólmaydi. “Qaçon bajarilgan hisoblanadi” bólimida talab qilingan ma’lumotlarni qóşing va qayta urinib kóring. | **Tasdiqlovçi ma’lumotlar va tekşiruvlar** bólimida nimadir yonida **Hali yóq** deb turibdi. Holat ózgarmadi | Faylni biriktiring yoki tekşiruvdan ótkazing |
+| Vazifada “Mas’ul tasdiqlaydi” tanlangan, şuning uçun bajarilganini faqat mas’ul xodim tasdiqlay oladi. | Bu vazifaga siz mas’ul emassiz | Mas’ul xodimga ayting yoki vazifani sizga topşirişlarini sórang |
+| Vazifani hozirgi holatidan bu holatga ótkazib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang. | Vazifa **Bajarildi** bólişidan oldin **Tekşirilmoqda** holatida bólişi kerak | Avval **Tekşiruvga yuboriş** tugmasini bosing |
+| Sababini yozing, bu boşqalarga tuşunarli bóladi. | Qayta oçiş uçun ham, qayta uriniş uçun ham sabab kerak | Sababini yozing |
+| Fayl hajmi 25 MB dan katta, u qóşilmadi. Kiçikroq fayl biriktiring. | Fayl belgilangan hajmdan katta | Kiçikroq fayl biriktiring |
+| Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring. | Masalan, fayl bóş | Boşqa fayl tanlang |
+| Vazifaning hozirgi holatida bu amalni bajarib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang. | Vazifa tóxtatib turilgan yoki tugagan, şuning uçun fayllarini ózgartirib bólmaydi | Qarorni kuting yoki vazifani qayta oçing |
+| Topilmadi | Yuklab oliş havolasi óçirilgan faylga yoki siz kóra olmaydigan faylga tegişli. Ikkala holatda ham javob bir xil | Vazifani kóra oladigan xodimdan sórang |
 
 ## Boşqa taşkilot nimani kóradi
 
-Heç narsani. Fayllar va dalillarga faqat ularning óz işi orqali, óşa işni kóra oladigan kişi yetib bora oladi. Boşqa taşkilotdagi fayl havolasi mavjud bólmagan havola kabi **Not found** javobini beradi.
+Heç narsani. Fayllar va tasdiqlovçi ma’lumotlarni faqat óz vazifasi orqali, óşa vazifani kóra oladigan xodim oçadi. Boşqa taşkilotdagi fayl havolasi oçilsa, mavjud bólmagan havoladagi kabi **Topilmadi** deb yoziladi.

@@ -17,6 +17,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getRuntime } from './runtime';
 import { requireAccountTenant } from './tenant';
 import type { SupportFormState } from '@/app/o/[organizationId]/account/support/message-form';
+import { inWords } from './language';
 const text = (form: FormData, key: string) => {
   const value = form.get(key);
   return typeof value === 'string' ? value : '';
@@ -59,7 +60,7 @@ export async function openTicketFormAction(
     if (!parsed.success) throw new AppError('INVALID_INPUT');
     ticketId = (await openTicket(tenant.database, tenant.context, parsed.data)).ticketId;
   } catch (error) {
-    return { values, code: await codeFor(error, tenant) };
+    return inWords({ values, code: await codeFor(error, tenant) });
   }
   redirect(`/o/${organizationId}/account/support/${ticketId}`);
 }
@@ -80,7 +81,7 @@ export async function replyTicketFormAction(
     revalidatePath(`/o/${organizationId}/account/support/${ticketId}`);
     return { values: { ...values, body: '' }, version: result.version, sent: true };
   } catch (error) {
-    return { values, version: _previous.version, code: await codeFor(error, tenant) };
+    return inWords({ values, version: _previous.version, code: await codeFor(error, tenant) });
   }
 }
 export async function closeTicketAction(form: FormData): Promise<never> {

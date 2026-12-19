@@ -75,7 +75,7 @@ export default async function InvitationPage({
                   </p>
                 )}
                 <Label>
-                  {t('Name')}
+                  {t('Name', undefined, 'person')}
                   <Input name="name" autoComplete="name" required maxLength={200} />
                 </Label>
                 <Label>

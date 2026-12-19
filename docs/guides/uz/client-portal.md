@@ -1,27 +1,27 @@
 ---
-title: Mijoz portali
+title: Mijoz sahifasi
 ---
 
-# Mijoz portali
+# Mijoz sahifasi
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Siz mijozni a’zo qilmasdan, unga ózingiz ulaşgan işlarni kórsatişingiz va ular haqida yozişişingiz mumkin.
+Mijozga taşkilotingiz xodimi qilib qóşmasdan, ózingiz tanlagan vazifalarni kórsatişingiz va ular haqida yozişişingiz mumkin.
 
-## Işni mijoz bilan ulaşiş
+## Vazifani mijozga oçiş
 
-1. **Işlar** sahifasining pastidagi **Automation** (avtomatlaştiriş), keyin **Open client portal** (mijoz portalini oçiş) havolasini bosing.
-2. **Shared work** (ulaşilgan işlar) ostida işning identifikatorini yozing va **Share with its client** (mijozi bilan ulaşiş) tugmasini bosing. Iş şu mijozning loyihalaridan birida bólişi, darajasi esa ommaviy yoki içki bólişi kerak.
+1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Mijoz sahifasini oçiş** havolasini bosing.
+2. **Mijozga oçilgan vazifalar** bólimida vazifa kodini (ID) yozing va **Mijozga oçiş** tugmasini bosing. Vazifa şu mijozning loyihalaridan birida, maxfiylik darajasi esa “Oçiq” yoki “Içki” bólişi kerak.
 
-Mijoz işning nomi, holati va muddatini kóradi va ular yangilanib turadi. Içki izohlar, fayllar yoki maxfiy işlar unga heç qaçon kórsatilmaydi.
+Mijoz vazifaning nomi, holati va muddatini kóradi, ular yangilanib turadi. Içki izohlar, fayllar yoki maxfiy vazifalar unga heç qaçon kórsatilmaydi.
 
-## Kontaktga havola beriş
+## Mijoz vakiliga havola beriş
 
-1. **New link** (yangi havola) ostida mijozni tanlang va kontaktning ismini yozing.
-2. **Make link** (havola yaratiş) tugmasini bosing va havolani kontaktga yuboring. U faqat bir marta kórsatiladi va 90 kun işlaydi.
+1. **Yangi havola** bólimida mijozni tanlang va uning vakili ismini yozing.
+2. **Havola yaratiş** tugmasini bosing va havolani mijoz vakiliga yuboring. U faqat bir marta kórsatiladi va 90 kun amal qiladi.
 
-Havolani darhol tóxtatiş uçun **Revoke** (bekor qiliş) tugmasini bosing. Ensemus zaxira nusxadan tiklansa, barça havolalar bekor qilinadi, şuning uçun yangilarini yarating.
+Havolani darhol tóxtatiş uçun **Bekor qiliş** tugmasini bosing. Ensemus zaxira nusxadan tiklansa, barça havolalar bekor qilinadi, şunda yangilarini yarating.
 
 ## Mijoz bilan yozişiş
 
-Mijoz óz sahifasida izoh yozadi. Işning egasiga bildirişnoma keladi. **Shared work** ostida óşa işning tagida javob yozing.
+Mijoz óz sahifasida izoh yozadi. Vazifaning mas’ul xodimiga bildirişnoma keladi. Javobni **Mijozga oçilgan vazifalar** bólimida óşa vazifaning tagida yozing.

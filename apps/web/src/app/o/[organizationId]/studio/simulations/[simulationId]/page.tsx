@@ -16,17 +16,38 @@ import {
 } from '@/components/ui';
 import { ResourceRefresh } from '@/components/resource-refresh';
 import { SkillList } from '@/components/studio/skill-list';
+import { getText, titled } from '@/server/language';
 import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
 import { rehearsalReason } from '@/lib/reason-words';
+import { phrases } from '@/lib/text';
 import { studioScenarioName, studioToolName } from '@/lib/studio-present';
 
-export const metadata = { title: 'Rehearsal report | Ensemus' };
+export const generateMetadata = titled('Rehearsal report');
+/** Where the report leads back to, as a link at the top and as one at the side. */
+const PARENTS = phrases({
+  studio: ['Automation Studio', 'Return to automation studio'],
+  assistant: ['Assistant draft', 'Return to assistant draft'],
+  workflow: ['Workflow draft', 'Return to workflow draft'],
+  setup: ['Company setup', 'Return to company setup'],
+  catalog: [
+    'Company setup and the current catalog',
+    'Return to company setup and the current catalog',
+  ],
+} as const);
+const DECISIONS = phrases({
+  allowed: 'Allowed',
+  needs_approval: 'Would wait for a person to approve',
+  denied: 'Stopped by a rule',
+  would_write_outside: 'Would propose a change outside Ensemus',
+});
+
 export default async function SimulationPage({
   params,
 }: {
   params: Promise<{ organizationId: string; simulationId: string }>;
 }) {
+  const t = await getText();
   const { organizationId, simulationId } = await params;
   const { database, context } = await requireStudio(organizationId);
   const run = await studioRead(getSimulation(database, context, simulationId));
@@ -40,14 +61,14 @@ export default async function SimulationPage({
       : null;
   const base = `/o/${organizationId}/studio`;
   let parent = base,
-    parentLabel = 'Automation Studio',
+    parentKind: keyof typeof PARENTS = 'studio',
     currentHash: string | null = null,
     currentUnavailable = false;
   const stepLabels: Record<string, string> = {};
   if (run.subjectKind === 'agent_draft' && run.subjectId) {
     const current = await studioRead(getAgentDraft(database, context, run.subjectId));
     parent = `${base}/agents/${current.id}`;
-    parentLabel = 'Assistant draft';
+    parentKind = 'assistant';
     currentHash = current.specSha256;
   } else if (run.subjectKind === 'process_draft' && run.subjectId) {
     try {
@@ -55,7 +76,7 @@ export default async function SimulationPage({
         getProcessDraft(database, context, webProductPorts(), run.subjectId),
       );
       parent = `${base}/workflows/${current.id}`;
-      parentLabel = 'Workflow draft';
+      parentKind = 'workflow';
       currentHash = current.specSha256;
       if (current.issues.length) currentUnavailable = true;
       else if (currentHash === run.subjectSha256)
@@ -70,11 +91,11 @@ export default async function SimulationPage({
     }
   } else if (run.subjectKind === 'bundled_workflow') {
     parent = `/o/${organizationId}/get-started`;
-    parentLabel = 'Company setup';
+    parentKind = 'setup';
     const bundle = run.subjectKey ? findBundledWorkflow(run.subjectKey) : undefined;
     // Catalog labels can change; use the saved report's generic step numbering instead of inventing a
     // historical name from today's module. The setup DAL separately validates the current exact hash.
-    if (bundle) parentLabel = 'Company setup and the current catalog';
+    if (bundle) parentKind = 'catalog';
   }
   const report = run.report;
   const reportMatches =
@@ -90,30 +111,31 @@ export default async function SimulationPage({
     run.subjectKind !== 'bundled_workflow' &&
     currentHash !== run.subjectSha256;
   const waiting = run.status === 'queued' || run.status === 'running';
-  const decisionLabel = {
-    allowed: 'Allowed',
-    needs_approval: 'Would wait for a person to approve',
-    denied: 'Stopped by a rule',
-    would_write_outside: 'Would propose a change outside Ensemus',
-  };
+  const [parentLabel, returnLabel] = PARENTS[parentKind];
   return (
     <>
-      <BackLink href={parent}>{parentLabel}</BackLink>
-      <PageHead title="Rehearsal report" description={studioScenarioName(run.scenarioKey)} />
+      <BackLink href={parent}>{t(parentLabel)}</BackLink>
+      <PageHead
+        title={t('Rehearsal report')}
+        description={t(studioScenarioName(run.scenarioKey))}
+      />
       <p className="notice">
-        This was a practice run with made-up examples. No AI model was called, nothing was sent and
-        nothing outside Ensemus changed.
+        {t(
+          'This was a practice run with made-up examples. No AI model was called, nothing was sent and nothing outside Ensemus changed.',
+        )}
       </p>
       {stale && (
         <p className="notice warn">
-          The draft has changed since this rehearsal, so it says nothing about the current version.
-          Go back to the draft and rehearse it again.
+          {t(
+            'The draft has changed since this rehearsal, so it says nothing about the current version. Go back to the draft and rehearse it again.',
+          )}
         </p>
       )}
       {currentUnavailable && (
         <p className="notice warn">
-          The current workflow could not be checked here. This report is history only and does not
-          make the workflow ready to publish.
+          {t(
+            'The current workflow could not be checked here. This report is history only and does not make the workflow ready to publish.',
+          )}
         </p>
       )}
       <div className="detail-layout">
@@ -122,15 +144,16 @@ export default async function SimulationPage({
             <Card asChild>
               <section className="card" aria-labelledby="rehearsal-waiting">
                 <h2 id="rehearsal-waiting">
-                  {run.status === 'queued' ? 'Waiting to start' : 'The rehearsal is running'}
+                  {t(run.status === 'queued' ? 'Waiting to start' : 'The rehearsal is running')}
                 </h2>
                 <p className="muted">
-                  There is no result yet, and a rehearsal that has not finished never counts as
-                  passed.
+                  {t(
+                    'There is no result yet, and a rehearsal that has not finished never counts as passed.',
+                  )}
                 </p>
                 <ResourceRefresh active />
                 <p className="link-line gap-above">
-                  <Link href={`${base}/simulations/${run.id}`}>Refresh this report</Link>
+                  <Link href={`${base}/simulations/${run.id}`}>{t('Refresh this report')}</Link>
                 </p>
               </section>
             </Card>
@@ -138,52 +161,62 @@ export default async function SimulationPage({
             <Card asChild>
               <section className="card" aria-labelledby="rehearsal-outcome">
                 <h2 id="rehearsal-outcome">
-                  {report.outcome === 'passed'
-                    ? 'The rehearsal passed'
-                    : 'The rehearsal found problems'}
+                  {t(
+                    report.outcome === 'passed'
+                      ? 'The rehearsal passed'
+                      : 'The rehearsal found problems',
+                  )}
                 </h2>
                 <p className="muted">
-                  {report.outcome === 'passed'
-                    ? 'Every step behaved as your rules say it should. Some steps are meant to be stopped, such as a hostile instruction hidden in a document.'
-                    : 'At least one step did not behave as your rules say it should. Look at the draft again before you rehearse it once more.'}
+                  {t(
+                    report.outcome === 'passed'
+                      ? 'Every step behaved as your rules say it should. Some steps are meant to be stopped, such as a hostile instruction hidden in a document.'
+                      : 'At least one step did not behave as your rules say it should. Look at the draft again before you rehearse it once more.',
+                  )}
                 </p>
                 <dl className="facts gap-above">
                   <div>
-                    <dt>Approvals it would need</dt>
+                    <dt>{t('Approvals it would need')}</dt>
                     <dd>{report.approvalsNeeded}</dd>
                   </div>
                   <div>
-                    <dt>Model replies</dt>
+                    <dt>{t('Model replies')}</dt>
                     <dd>
-                      {report.limits.turnsUsed} of {report.limits.turnsAllowed}
+                      {t('{used} of {allowed}', {
+                        used: report.limits.turnsUsed,
+                        allowed: report.limits.turnsAllowed,
+                      })}
                     </dd>
                   </div>
                   <div>
-                    <dt>Ability uses</dt>
+                    <dt>{t('Ability uses')}</dt>
                     <dd>
-                      {report.limits.toolCallsUsed} of {report.limits.toolCallsAllowed}
+                      {t('{used} of {allowed}', {
+                        used: report.limits.toolCallsUsed,
+                        allowed: report.limits.toolCallsAllowed,
+                      })}
                     </dd>
                   </div>
                 </dl>
-                <h3 className="gap-above-large">Step by step</h3>
-                <ol className="list" aria-label="Synthetic rehearsal steps">
+                <h3 className="gap-above-large">{t('Step by step')}</h3>
+                <ol className="list" aria-label={t('Synthetic rehearsal steps')}>
                   {report.steps.map((step) => (
                     <li key={step.index}>
                       <span>
                         <strong>
                           {step.subject === 'model'
-                            ? 'The AI model answers'
+                            ? t('The AI model answers')
                             : step.subject === 'finish'
-                              ? 'Finish, with what shows it is done'
+                              ? t('Finish, with what shows it is done')
                               : (stepLabels[step.subject] ??
                                 (studioToolName(step.subject) !== step.subject
-                                  ? studioToolName(step.subject)
-                                  : `Step ${step.index + 1}`))}
+                                  ? t(studioToolName(step.subject))
+                                  : t('Step {number}', { number: step.index + 1 })))}
                         </strong>
                         <br />
                         <small>
-                          {step.subject !== 'model' && `${decisionLabel[step.decision]}. `}
-                          {rehearsalReason(step.reasonCode)}
+                          {step.subject !== 'model' && `${t(DECISIONS[step.decision])}. `}
+                          {t(rehearsalReason(step.reasonCode))}
                         </small>
                       </span>
                     </li>
@@ -191,70 +224,72 @@ export default async function SimulationPage({
                 </ol>
                 {report.failureCodes.length > 0 && (
                   <>
-                    <h3 className="gap-above-large">What went wrong</h3>
+                    <h3 className="gap-above-large">{t('What went wrong')}</h3>
                     <ul>
                       {report.failureCodes.map((code, index) => (
-                        <li key={`${index}-${code}`}>{rehearsalReason(code)}</li>
+                        <li key={`${index}-${code}`}>{t(rehearsalReason(code))}</li>
                       ))}
                     </ul>
                   </>
                 )}
-                <h3 className="gap-above-large">Changes outside Ensemus</h3>
+                <h3 className="gap-above-large">{t('Changes outside Ensemus')}</h3>
                 {report.wouldWriteOutside.length ? (
                   <>
-                    <p className="muted">These were only described; none was carried out.</p>
+                    <p className="muted">{t('These were only described; none was carried out.')}</p>
                     <ul>
                       {report.wouldWriteOutside.map((tool, index) => (
-                        <li key={`${index}-${tool}`}>{studioToolName(tool)}</li>
+                        <li key={`${index}-${tool}`}>{t(studioToolName(tool))}</li>
                       ))}
                     </ul>
                   </>
                 ) : (
-                  <p className="muted">None.</p>
+                  <p className="muted">{t('None.')}</p>
                 )}
               </section>
             </Card>
           ) : (
             <Empty
-              title="No usable result"
+              title={t('No usable result')}
               action={
                 <ActionLink href={parent} variant="secondary">
-                  Back to the draft
+                  {t('Back to the draft')}
                 </ActionLink>
               }
             >
-              The result is missing, incomplete or does not match this version, so it does not count
-              as passed. Rehearse the draft again.
+              {t(
+                'The result is missing, incomplete or does not match this version, so it does not count as passed. Rehearse the draft again.',
+              )}
             </Empty>
           )}
         </div>
 
         <aside className="card" aria-labelledby="rehearsal-summary">
           <div className="spread">
-            <h2 id="rehearsal-summary">Summary</h2>
-            <StatusBadge status={status} />
+            <h2 id="rehearsal-summary">{t('Summary')}</h2>
+            <StatusBadge status={status} t={t} />
           </div>
           <dl className="details gap-above-small">
             <div>
-              <dt>Requested</dt>
-              <dd>{formatDateTime(run.createdAt)}</dd>
+              <dt>{t('Requested')}</dt>
+              <dd>{formatDateTime(run.createdAt, t.language)}</dd>
             </div>
             {run.finishedAt && (
               <div>
-                <dt>Finished</dt>
-                <dd>{formatDateTime(run.finishedAt)}</dd>
+                <dt>{t('Finished')}</dt>
+                <dd>{formatDateTime(run.finishedAt, t.language)}</dd>
               </div>
             )}
           </dl>
           {skills && (
             <div className="divided">
-              <h3>Skills this assistant will have</h3>
-              <SkillList skills={skills} />
+              <h3>{t('Skills this assistant will have')}</h3>
+              <SkillList t={t} skills={skills} />
               {skills.length > 0 && (
                 <p className="muted">
                   <small>
-                    The rehearsal did not read them, because no AI model was called. The checks on a
-                    real model, before it is published, do include them.
+                    {t(
+                      'The rehearsal did not read them, because no AI model was called. The checks on a real model, before it is published, do include them.',
+                    )}
                   </small>
                 </p>
               )}
@@ -262,23 +297,23 @@ export default async function SimulationPage({
           )}
           <ul className="studio-links divided">
             <li className="link-line">
-              <Link href={`${base}/simulations/${run.id}`}>Refresh the report</Link>
+              <Link href={`${base}/simulations/${run.id}`}>{t('Refresh the report')}</Link>
             </li>
             <li className="link-line">
-              <Link href={parent}>Return to {parentLabel.toLowerCase()}</Link>
+              <Link href={parent}>{t(returnLabel)}</Link>
             </li>
           </ul>
           <details className="divided">
-            <summary>Technical details</summary>
+            <summary>{t('Technical details')}</summary>
             <dl className="details gap-above-small">
               <div>
-                <dt>Version fingerprint</dt>
+                <dt>{t('Version fingerprint')}</dt>
                 <dd>
                   <code>{run.subjectSha256}</code>
                 </dd>
               </div>
               <div>
-                <dt>Example</dt>
+                <dt>{t('Example')}</dt>
                 <dd>
                   <code>{run.scenarioKey}</code>
                 </dd>

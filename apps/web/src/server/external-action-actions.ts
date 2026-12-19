@@ -256,6 +256,8 @@ export async function retryExternalActionAction(form: FormData) {
 
 export type ConnectionFormState = {
   code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
   /** Only ever a credential's absence: what was typed into that box never comes back. */
   values?: ConnectionDraft;
   created?: boolean;
@@ -277,11 +279,11 @@ export async function createConnectionFormAction(
       config: connectionSettings(values),
       ...(credential ? { credential } : {}),
     });
-    if (!body.success) return { code: 'INVALID_INPUT', values };
+    if (!body.success) return inWords({ code: 'INVALID_INPUT', values });
     const outcome = await addConnection(database, context, body.data, text(form, 'requestKey'));
-    if (outcome.kind === 'conflict') return { code: 'INVALID_INPUT', values };
+    if (outcome.kind === 'conflict') return inWords({ code: 'INVALID_INPUT', values });
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values };
+    return inWords({ code: await codeOf({ context, database }, error), values });
   }
   revalidatePath(`/o/${org}/connections`);
   return { created: true };
@@ -304,6 +306,8 @@ export async function revokeConnectionAction(form: FormData) {
 
 export type WebhookFormState = {
   code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
   /** Goes back in this one response and nowhere else, so it is never in a URL or a log. */
   created?: { url: string; signingSecret: string; scheme: string };
 };
@@ -325,6 +329,6 @@ export async function createWebhookEndpointFormAction(
       },
     };
   } catch (error) {
-    return { code: await codeOf({ context, database }, error) };
+    return inWords({ code: await codeOf({ context, database }, error) });
   }
 }

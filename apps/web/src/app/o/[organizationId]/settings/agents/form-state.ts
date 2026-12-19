@@ -4,6 +4,7 @@ import type { SpecLintCode } from '@ensemus/policy/agent-spec-lint';
 
 export type PublishFormState = {
   code?: string;
+  message?: string;
   lintCodes?: readonly SpecLintCode[];
   fields?: readonly string[];
   values?: { manifest: string; report: string };

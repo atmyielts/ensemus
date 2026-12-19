@@ -23,10 +23,14 @@ export const meaningSearchWords = (
 ): string =>
   state === 'denied'
     ? reason === 'NO_APPROVED_MODEL'
-      ? 'Search by meaning is off for this document, because no AI model is approved to prepare it. An owner or admin can approve one in the AI model settings. Word search still works.'
-      : 'Search by meaning is turned off for documents at this level of privacy; word search still works.'
+      ? phrase(
+          'Search by meaning is off for this document, because no AI model is approved to prepare it. An owner or admin can approve one in the AI model settings. Word search still works.',
+        )
+      : phrase(
+          'Search by meaning is turned off for documents at this level of privacy; word search still works.',
+        )
     : state === 'failed'
-      ? 'Search by meaning could not be set up; word search still works.'
+      ? phrase('Search by meaning could not be set up; word search still works.')
       : state === 'pending' || state === 'embedding'
-        ? 'Search by meaning is still being set up.'
+        ? phrase('Search by meaning is still being set up.')
         : '';

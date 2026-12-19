@@ -8,6 +8,7 @@ import {
   type NotificationDelivery,
   type NotificationTopic,
 } from './mail';
+import { messageText, type MessageLanguage } from './mail-words';
 
 export const ALERT_CHANNEL_KINDS = ['telegram', 'web_push'] as const;
 export type AlertChannelKind = (typeof ALERT_CHANNEL_KINDS)[number];
@@ -36,10 +37,13 @@ const SENTENCES: Readonly<Record<NotificationTopic, string>> = {
 const ESSENTIAL_SENTENCE = 'Something about your company’s access to Ensemus has changed.';
 
 /** The whole of what an alert says, besides its link. */
-export function alertSentence(kind: string): string {
-  return ESSENTIAL_NOTIFICATION_KINDS.has(kind)
-    ? ESSENTIAL_SENTENCE
-    : SENTENCES[notificationTopicOf(kind)];
+export function alertSentence(kind: string, language: MessageLanguage = 'en'): string {
+  return messageText(
+    language,
+    ESSENTIAL_NOTIFICATION_KINDS.has(kind)
+      ? ESSENTIAL_SENTENCE
+      : SENTENCES[notificationTopicOf(kind)],
+  );
 }
 
 /** Where an alert points: the person's inbox in that company. Never the item itself. */

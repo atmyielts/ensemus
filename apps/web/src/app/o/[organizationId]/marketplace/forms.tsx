@@ -5,16 +5,18 @@ import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice } from '@/components/ui';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useText } from '@/components/words';
 import { marketplaceAction, type MarketplaceFormState, type MarketplaceOperation } from './actions';
 
 const INITIAL: MarketplaceFormState = {};
 
 function Refusal({ state, href }: { state: MarketplaceFormState; href: string }) {
+  const t = useText('marketplace');
   return (
     <>
-      <ErrorNotice code={state.code} />
-      {state.stepUp && <a href={state.stepUp}>Verify your identity</a>}
-      {state.code === 'VERSION_CONFLICT' && <a href={href}>Reload this page</a>}
+      <ErrorNotice code={state.code} message={state.message} />
+      {state.stepUp && <a href={state.stepUp}>{t('Verify your identity')}</a>}
+      {state.code === 'VERSION_CONFLICT' && <a href={href}>{t('Reload this page')}</a>}
     </>
   );
 }
@@ -26,17 +28,18 @@ export function PublisherRegistrationForm({
   organizationId: string;
   href: string;
 }) {
+  const t = useText('marketplace');
   const [state, action] = useActionState(marketplaceAction.bind(null, 'register'), INITIAL, href);
   return (
     <form className="fields" action={action}>
       <input type="hidden" name="organizationId" value={organizationId} />
       <Refusal state={state} href={href} />
       <Label>
-        Publisher name
+        {t('Publisher name')}
         <Input name="displayName" defaultValue={state.displayName} maxLength={120} required />
       </Label>
       <div>
-        <SubmitButton working="Registering publisher">Become a publisher</SubmitButton>
+        <SubmitButton working={t('Registering publisher')}>{t('Become a publisher')}</SubmitButton>
       </div>
     </form>
   );

@@ -16,8 +16,7 @@ export type Asked = {
 };
 
 /** Uses the same words for something else: the public website has its own dictionary and test. */
-const ELSEWHERE =
-  /\/(?:\(marketing\)|marketing|help|words)\/|\/app\/(?:error|not-found|global-error)\.tsx$/;
+const ELSEWHERE = /\/(?:\(marketing\)|marketing|words)\/|\/app\/(?:error|global-error)\.tsx$/;
 const ASKS =
   /\b(?:getText|useText|titled|phrases?|Text)\b[^;]*from '[^']*(?:server\/language|lib\/text|\.\/language|\.\/text|components\/words|\.\/words)'/;
 /** Beside words in a marked list, and never words themselves. */
@@ -137,6 +136,7 @@ export const appPhrases = (repoRoot: string) =>
 const THROUGH_A_HELPER: Readonly<Record<string, readonly string[]>> = {
   shell: ['lib/live-news.ts', 'components/navigation-model.ts'],
   security: ['components/security/code-fields.tsx'],
+  workflow: ['lib/process-studio-present.ts', 'components/studio/workflow-overview.tsx'],
 };
 
 /** What each client area has to be handed: everything its components say. */

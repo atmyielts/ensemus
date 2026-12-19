@@ -27,12 +27,14 @@ export default function ErrorPage({
   // the failure.
   const router = useRouter();
   // The page's language is already on <html>, set from the visitor's choice; English until it is read.
-  const language = useSyncExternalStore(
-    noChanges,
-    () => document.documentElement.lang,
-    () => 'en',
+  const language = parseLanguage(
+    useSyncExternalStore(
+      noChanges,
+      () => document.documentElement.lang,
+      () => 'en',
+    ),
   );
-  const t = siteTranslator(parseLanguage(language));
+  const t = siteTranslator(language);
   const [, startTransition] = useTransition();
   const tryAgain = () =>
     startTransition(() => {
@@ -45,7 +47,12 @@ export default function ErrorPage({
       <section className="mk-stage-panel mk-error-panel">
         <div className="mk-wrap mk-error-top">
           <Brand />
-          <ThemeToggle />
+          <ThemeToggle
+            {...(language !== 'en' && {
+              toLight: t('Switch to light theme'),
+              toDark: t('Switch to dark theme'),
+            })}
+          />
         </div>
         <main className="mk-wrap mk-lost">
           <span className="mk-eyebrow">

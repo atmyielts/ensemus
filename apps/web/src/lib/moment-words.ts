@@ -1,7 +1,7 @@
 // Dates and times the way each language writes them (ADR-075). English is en-GB, as it always was. Uzbek and Russian
 // are written out here: browsers carry different language data from the server, some have no Uzbek at all, and what
 // they have is in the older alphabet. Pure and small, so the browser can load it.
-import type { Language } from './i18n';
+import type { Language } from './languages';
 
 type Other = Exclude<Language, 'en'>;
 

@@ -89,7 +89,7 @@ export function WorkFilters({
         />
       </Label>
       <Label className="w-40">
-        {t('Owner')}
+        {t('Owner', undefined, 'responsible')}
         <NativeSelect name="owner" defaultValue={address.owner ?? ''}>
           <option value="me">{t('Mine')}</option>
           <option value="">{t('Everyone')}</option>
@@ -151,7 +151,7 @@ export function WorkFilters({
           <NativeSelect name="sort" defaultValue={address.sort}>
             {Object.entries(SORT_WORDS).map(([value, words]) => (
               <option key={value} value={value}>
-                {words}
+                {t(words)}
               </option>
             ))}
           </NativeSelect>

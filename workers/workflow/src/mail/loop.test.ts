@@ -130,6 +130,7 @@ const resetMail = (): ClaimedAccountMail => {
     address: 'ada@example.com',
     addressSha256: SHA,
     recipientName: 'Ada',
+    language: null,
     link: seal(JSON.stringify({ link: `${URL}/reset-password/secret-token` }), {
       organizationId: ACCOUNT_MAIL_SCOPE,
       secretId: id,
@@ -238,6 +239,7 @@ describe('a pass', () => {
       attempts: 0,
       sendBefore: new Date('2026-11-15T00:00:00Z'),
       organization: { name: 'Northwind', lifecycle: 'active' },
+      language: null,
       member,
       invitation: null,
       notification: { kind, targetRef: 'approval:x', reminderNumber: null, read: false },
@@ -273,5 +275,27 @@ describe('a pass', () => {
     });
     await runMailPass(value);
     expect(store.outcomes.map(([, , outcome]) => outcome.status)).toEqual(['bounced', 'sent']);
+  });
+});
+
+describe('the language of a message', () => {
+  it('writes to each person in the language they chose, and in English when they chose none', async () => {
+    const store = fakeStore({
+      account: [
+        { ...resetMail(), language: 'ru' },
+        { ...resetMail(), language: 'uz' },
+        resetMail(),
+      ],
+    });
+    const { value, sent } = deps(store, async () => accepted);
+    await runMailPass(value);
+    // The HTML part, whichever way its letters were packed for the relay.
+    const language = (data: string) => {
+      const [, encoding, body = ''] =
+        /text\/html[^\r]*\r\nContent-Transfer-Encoding: (\S+)\r\n\r\n([\s\S]*)/.exec(data) ?? [];
+      const html = encoding === 'base64' ? Buffer.from(body, 'base64').toString() : body;
+      return /<html lang=(?:3D)?"(\w+)">/.exec(html)?.[1];
+    };
+    expect(sent.map(({ data }) => language(data))).toEqual(['ru', 'uz', 'en']);
   });
 });

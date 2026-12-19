@@ -8,6 +8,7 @@ import { proposeWorkflowEmailAction } from '@/server/process-run-actions';
 import type { ProcessRunFormState } from '@/lib/process-run-input';
 import { ErrorNotice } from '../ui';
 import { SubmitButton } from '../submit-button';
+import { useText } from '../words';
 export function ProcessEmailForm({
   organizationId,
   runId,
@@ -19,6 +20,7 @@ export function ProcessEmailForm({
   stepKey: string;
   requestKey: string;
 }) {
+  const t = useText('workflow-email');
   const [state, action] = useActionState<ProcessRunFormState, FormData>(
       proposeWorkflowEmailAction,
       {},
@@ -33,17 +35,17 @@ export function ProcessEmailForm({
     <form
       action={action}
       className="fields"
-      aria-label="Propose this step email for approval"
+      aria-label={t('Propose this step email for approval')}
       key={state.revision ?? 0}
     >
       <div ref={error} tabIndex={-1}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
       </div>
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="runId" value={runId} />
       <input type="hidden" name="stepKey" value={stepKey} />
       <input type="hidden" name="requestKey" value={values?.requestKey ?? requestKey} />
-      <Label htmlFor={`${prefix}-to`}>Recipients</Label>
+      <Label htmlFor={`${prefix}-to`}>{t('Recipients')}</Label>
       <Textarea
         id={`${prefix}-to`}
         name="to"
@@ -54,10 +56,11 @@ export function ProcessEmailForm({
         aria-describedby={`${prefix}-to-help`}
       />
       <p className="muted" id={`${prefix}-to-help`}>
-        Enter up to 50 email addresses, separated by commas or new lines. These exact recipients are
-        shown to the approver.
+        {t(
+          'Enter up to 50 email addresses, separated by commas or new lines. These exact recipients are shown to the approver.',
+        )}
       </p>
-      <Label htmlFor={`${prefix}-subject`}>Email subject</Label>
+      <Label htmlFor={`${prefix}-subject`}>{t('Email subject')}</Label>
       <Input
         id={`${prefix}-subject`}
         name="subject"
@@ -65,7 +68,7 @@ export function ProcessEmailForm({
         required
         defaultValue={values?.subject ?? ''}
       />
-      <Label htmlFor={`${prefix}-body`}>Email message</Label>
+      <Label htmlFor={`${prefix}-body`}>{t('Email message')}</Label>
       <Textarea
         id={`${prefix}-body`}
         name="textBody"
@@ -75,11 +78,14 @@ export function ProcessEmailForm({
         defaultValue={values?.textBody ?? ''}
       />
       <p className="notice">
-        This saves the exact email for someone else to approve. Nothing is sent yet. Afterwards,
-        follow its approval and delivery from the step’s outside action.
+        {t(
+          'This saves the exact email for someone else to approve. Nothing is sent yet. Afterwards, follow its approval and delivery from the step’s outside action.',
+        )}
       </p>
       <div>
-        <SubmitButton working="Saving the proposal">Propose email for approval</SubmitButton>
+        <SubmitButton working={t('Saving the proposal')}>
+          {t('Propose email for approval')}
+        </SubmitButton>
       </div>
     </form>
   );

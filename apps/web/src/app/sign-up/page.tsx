@@ -43,7 +43,7 @@ export default async function SignUpPage({
         <form className="fields" action={signUpAction}>
           {next && <input type="hidden" name="next" value={next} />}
           <Label>
-            {t('Name')}
+            {t('Name', undefined, 'person')}
             <KeptInput keep="name" name="name" autoComplete="name" required />
           </Label>
           <Label>

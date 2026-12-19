@@ -1,76 +1,76 @@
 ---
-title: Natijani tasvirlaş
+title: Kerakli natijani yozib, vazifa yaratiş
 ---
 
-# Natijani tasvirlaş
+# Kerakli natijani yozib, vazifa yaratiş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Nima xohlayotganingizni bir jumlada ayting, Ensemus uni iş qoralamasiga aylantiradi. Siz qoralamani tekşirasiz, xohlaganingizni ózgartirasiz va işni yaratiş-yaratmaslikni hal qilasiz. Undan taşkilotdagi hamma foydalana oladi.
+Sizga nima kerakligini bir jumlada yozing, Ensemus undan vazifa qoralamasini tuzadi. Siz qoralamani tekşirasiz, kerakli joyini ózgartirasiz va vazifani yaratiş-yaratmaslikni hal qilasiz. Bundan taşkilotdagi hamma foydalana oladi.
 
-Menyuda **Işlar** bólimini, keyin **Natija qoralamalari** sahifasini oçing. **Boş sahifa** yoki **Işlar** sahifangiz bóş bólsa, **Describe an outcome** (natijani tasvirlaş) tugmasini bosişingiz ham mumkin.
+Menyuda **Vazifalar** bólimini, keyin **Vazifa qoralamalari** sahifasini oçing. **Boş sahifa** yoki **Vazifalar** sahifangiz bóş bólsa, **Kerakli natijani yoziş** tugmasini bosişingiz ham mumkin.
 
-Qoralama AI modeli bilan emas, oddiy qat’iy qoidalar asosida tuziladi. Taşkilotingizdagi boşqa heç kim, jumladan taşkilot egalari va administratorlari ham, qoralamalaringizni óqiy olmaydi.
+Qoralamani AI modeli emas, oddiy, ózgarmas qoidalar tuzadi. Qoralamalaringizni taşkilotingizdagi boşqa heç kim, hatto taşkilot egalari va administratorlari ham óqiy olmaydi.
 
-## Tasvirlaş
+## Natijani yoziş
 
-1. **What outcome do you want?** (Qanday natija xohlaysiz?) ostida xohlaganingizni yozing, kópi bilan 2 000 belgi.
-2. **Today where you are** (siz turgan joydagi bugungi sana) tóǵriligini tekşiring. "tomorrow" (ertaga) kabi sózlar şu sanadan hisoblanadi.
-3. **Review a private preview** (şaxsiy kórinişni tekşiriş) tugmasini bosing.
+1. **Sizga qanday natija kerak?** maydoniga nima kerakligini yozing, kópi bilan 2 000 belgi.
+2. **Sizda bugun qaysi sana** tóǵri kórsatilganini tekşiring. “tomorrow” (ertaga) kabi sózlar şu sanadan hisoblanadi.
+3. **Qoralamani kóriş** tugmasini bosing.
 
-Bu qoralamani saqlaydi. Heç narsa boşlanmaydi va heç qanday xabar yuborilmaydi.
+Şunda qoralama saqlanadi. Heç narsa işga tuşmaydi va heç qanday xabar yuborilmaydi.
 
-## Sózlaringizdan nimalarni oladi
+## Matningizdan nimalar olinadi
 
-Qoidalar faqat inglizça sózlarni biladi. Boşqa tilda yozsangiz, qoralamada matningiz baribir saqlanadi, qolganini esa ózingiz tóldirasiz.
+Qoidalar faqat inglizça sózlarni biladi. Boşqa tilda yozsangiz ham, matningiz qoralamada saqlanadi, qolganini ózingiz tóldirasiz.
 
-| Matningizda | Qoralama nimani oladi |
+| Matningizda | Qoralamaga nima qóşiladi |
 |---|---|
-| "today" (bugun), "tomorrow", "by Friday" (jumagaça), "on Friday" (juma kuni), "next Friday" (keyingi juma) yoki `2026-03-31` kabi sana | Muddat. "Friday" (juma) bugun emas, har doim keyingi kelayotgan juma. Ikki xil sana bólsa, muddat bóş qoladi |
-| "proposal" (taklif), "report" (hisobot), "brief" (qisqa bayon), "summary" (xulosa), "document" (hujjat) yoki "draft" (qoralama) | Fayl biriktirilişi talabi |
-| "review" (kórib çiqiş), "approve" (tasdiqlamoq) yoki "approval" (tasdiq) | Kórib çiquvçi tasdiqlaşi talabi |
-| Bitta tayyor iş jarayoniga mos keladigan sózlar | Iş jarayoni taklifi |
+| “today” (bugun), “tomorrow”, “by Friday” (jumagaça), “on Friday” (juma kuni), “next Friday” (keyingi juma) yoki `2026-03-31` kabi sana | Muddat. “Friday” (juma) bugunni emas, har doim eng yaqin keladigan jumani bildiradi. Ikki xil sana bólsa, muddat bóş qoladi |
+| “proposal” (taklif), “report” (hisobot), “brief” (qisqa ma’lumot), “summary” (xulosa), “document” (hujjat) yoki “draft” (qoralama) | Fayl biriktirilişi kerak degan talab |
+| “review” (tekşiruv), “approve” (tasdiqlaş) yoki “approval” (tasdiq) | Tekşiruvçi tasdiqlaşi kerak degan talab |
+| Bitta tayyor jarayonga mos keladigan sózlar | Jarayon bóyiça taklif |
 
-Matningizning birinçi satri sarlavha bóladi. Boşida işning egasi sizsiz. **Who can see this** (buni kim kóra oladi) boşida **Restricted** (çeklangan) bóladi, ya’ni uni faqat işda qatnaşayotganlar kóradi.
+Matningizning birinçi qatori vazifa nomi bóladi. Boşida mas’ul xodim ózingiz bólasiz. **Kimga kórinadi** maydonida avvaliga **Qat’iy maxfiy** turadi, ya’ni vazifani faqat uning iştirokçilari kóradi.
 
 ## Tekşiriş va ózgartiriş
 
-**Saved preview** (saqlangan kóriniş) qoralamani qanday saqlangan bólsa, şunday kórsatadi va nimani yana tekşiriş kerakligini, masalan, sana yóqligini aytadi. Uni **Edit the preview** (kórinişni tahrirlaş) ostida ózgartiring:
+**Saqlangan qoralama** qoralamaning saqlangan holatini kórsatadi va nimaga yana qaraş kerakligini aytadi, masalan, muddat yóqligini. Uni **Qoralamani tahrirlaş** ostida ózgartiring:
 
-- **Work title** (iş nomi), **Outcome** (natija) va **Due date (optional)** (muddati, ixtiyoriy).
-- **Accountable owner** (mas’ul ega), istalgan faol odam bólişi mumkin.
-- **Who can see this**. Iş yaratilgaç, buni ózgartira olmaysiz. Har bir darajani [Işlar (Work Units)](work-units.md) sahifasi tuşuntiradi.
-- **Success requirements** (natijaga talablar), kópi bilan 20 ta. Har biri uçun **A person checks it** (uni odam tekşiradi), **A file is attached; a person checks it** (fayl biriktiriladi, uni odam tekşiradi) yoki **A reviewer approves the work** (işni kórib çiquvçi tasdiqlaydi) variantini tanlang. Birini olib taşlaş uçun uning **Keep requirement** (talabni qoldiriş) katakçasidagi belgini olib taşlang.
-- **Work that must finish first** (avval tugaşi kerak bólgan işlar), kópi bilan 20 ta. Tóxtatilgan işni tanlamang, çunki u heç qaçon tugay olmaydi. [Işlar órtasidagi boǵliqliklar](dependencies.md) sahifasiga qarang.
-- **Related workflow suggestion (optional)** (tegişli iş jarayoni taklifi, ixtiyoriy). Bu qoralamadagi qayd, xolos. U iş jarayonini boşlamaydi va uni işga boǵlamaydi.
+- **Vazifa nomi**, **Kutilayotgan natija** va **Muddat (ixtiyoriy)**.
+- **Mas’ul xodim** — istalgan faol xodim bólişi mumkin.
+- **Kimga kórinadi**. Vazifa yaratilgandan keyin buni ózgartirib bólmaydi. Har bir daraja [Vazifalar](work-units.md) sahifasida tuşuntirilgan.
+- **Natijaga qóyiladigan talablar**, kópi bilan 20 ta. Har biri uçun **Xodim tekşiradi**, **Fayl biriktiriladi, uni xodim tekşiradi** yoki **Vazifani tekşiruvçi tasdiqlaydi** variantini tanlang. Talabni olib taşlaş uçun uning katakçasidagi belgini olib taşlang, masalan, **1-talabni qoldiriş**.
+- **Avval yakunlanişi kerak bólgan vazifalar**, kópi bilan 20 ta. Tóxtatilgan vazifani tanlamang, çunki u heç qaçon yakunlanmaydi. [Avval bajarilişi kerak bólgan vazifalar](dependencies.md) sahifasiga qarang.
+- **Mos keladigan jarayon (ixtiyoriy)**. Bu faqat qoralamadagi qayd. U jarayonni işga tuşirmaydi va vazifaga boǵlamaydi.
 
-**Save changes and review again** (ózgarişlarni saqlab, yana tekşiriş) tugmasini bosing. Tanlanadigan işlarning boşqa sahifasiga ótişdan oldin saqlang, aks holda yozganlaringiz yóqoladi.
+**Ózgarişlarni saqlab, qayta tekşiriş** tugmasini bosing. Tanlanadigan vazifalar róyxatining boşqa sahifasiga ótişdan oldin saqlang, aks holda yozganlaringiz yóqoladi.
 
-## Işni yaratiş
+## Vazifani yaratiş
 
-**Saved preview** bólimini yana bir marta óqing. Saqlanmagan ózgarişlar işga kirmaydi. Katakçani belgilang va **Confirm and create Work** (tasdiqlaş va iş yaratiş) tugmasini bosing. Yangi iş oçiladi.
+**Saqlangan qoralama** bólimini yana bir marta óqing. Saqlanmagan ózgarişlar vazifaga kirmaydi. Katakçani belgilang va **Tasdiqlaş va vazifa yaratiş** tugmasini bosing. Yangi vazifa oçiladi.
 
-U **Waiting to start** (boşlanişini kutmoqda) holatida boşlanadi. Heç qanday yordamçi, iş jarayoni yoki AI modeli işga tuşmaydi va heç narsa yuborilmaydi. Natijaga talablaringiz işning tafsilotlariga qóşiladi. Ensemus’ning ózi faqat fayl biriktirilganini va kórib çiquvçi tasdiqlaganini tekşiradi. Qolganini odam tekşiradi. [Dalillar va işni yakunlaş](evidence-and-completion.md) sahifasiga qarang.
+U **Navbatda** holatida turadi. Heç qanday yordamçi, jarayon yoki AI modeli işga tuşmaydi va heç narsa yuborilmaydi. Natijaga qóygan talablaringiz vazifa tafsilotlariga qóşiladi. Ensemus’ning ózi faqat fayl biriktirilganini va tekşiruvçi tasdiqlaganini tekşiradi. Qolganini xodim tekşiradi. [Tasdiqlovçi ma’lumotlar va vazifani yakunlaş](evidence-and-completion.md) sahifasiga qarang.
 
-Boşqa odamni ega qilgan bólsangiz ham, siz işda qolasiz va uni kóra olasiz.
+Boşqa xodimni mas’ul qilib belgilagan bólsangiz ham, vazifa iştirokçisi bólib qolasiz va uni kóra olasiz.
 
-Iş kerak bólmasa, **Discard this draft** (bu qoralamani bekor qiliş) tugmasini bosing. Heç narsa yaratilmaydi.
+Vazifa kerak bólmasa, **Qoralamadan voz keçiş** tugmasini bosing. Heç narsa yaratilmaydi.
 
 ## Qoralamani qayta topiş
 
-**Your recent drafts** (sónggi qoralamalaringiz) eng oxirgi 100 ta qoralamangizni **Needs your review** (kórib çiqişingiz kerak), **Work created** (iş yaratildi) yoki **Discarded** (bekor qilindi) belgisi bilan kórsatadi. Qoralama işga aylangandan yoki bekor qilingandan keyin uni ózgartira olmaysiz.
+**Sónggi qoralamalaringiz** bólimida oxirgi 100 ta qoralamangiz **Tekşirişingiz kerak**, **Vazifa yaratildi** yoki **Voz keçilgan** belgisi bilan kórsatiladi. Vazifaga aylangan yoki voz keçilgan qoralamani ózgartirib bólmaydi.
 
-## Nima qila olmaydi
+## Nimalarni qilib bólmaydi
 
-- U işni loyihaga qóşmaydi va unga reja bermaydi. Buning uçun **New work** (yangi iş) tugmasidan foydalaning.
-- U siz uçun yordamçi tanlamaydi va matningizni yaxşiroq qilib yozib bermaydi.
-- U qoralamani ulaşa olmaydi yoki bekor qilinganini qaytara olmaydi.
+- Vazifa bu yerda loyihaga qóşilmaydi va unga reja biriktirilmaydi. Buning uçun **Yangi vazifa** tugmasidan foydalaning.
+- Ensemus siz uçun yordamçi tanlamaydi va matningizni yaxşilab bermaydi.
+- Qoralamani boşqalarga kórsatib yoki voz keçilganini qaytarib bólmaydi.
 
-## Rad etganda
+## Rad etilsa
 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Maydon bóş yoki juda uzun yoxud bunday sana yóq | Şaklni tekşiring. Yozganlaringiz óz joyida turibdi |
-| This preview changed after you read it. Read it again. (Bu kóriniş siz óqiganingizdan keyin ózgardi. Uni yana óqing.) | Qoralama yoki u tayanadigan biror narsa ózgargan. Tanlangan egasi endi faol bólmagan qoralamani bekor qilsangiz ham şuni kórasiz | Sahifani qayta yuklang va yana óqing. Ega endi faol bólmasa, avval boşqasini tanlab, saqlang |
-| Someone else changed this first. Check the latest version and try again. (Buni sizdan oldin boşqa odam ózgartirdi. Eng sónggi versiyani tekşirib, qayta urinib kóring.) | Siz qoralamani boşqa varaqda saqlagansiz | Uni qayta yuklang |
-| We could not find that. It may have been removed, or it is not shared with you. (Buni topa olmadik. U óçirib taşlangan bólişi yoki siz bilan ulaşilmagan bólişi mumkin.) | Tanlangan ega endi faol emas yoki avval tugaşi kerak bólgan işni endi kóra olmaysiz | Boşqa egani tanlang yoki óşa işning belgisini olib taşlang, keyin saqlang |
+| Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring. | Maydon bóş yoki juda uzun yoxud bunday sana yóq | Şaklni tekşiring. Yozganlaringiz óz joyida turibdi |
+| Siz óqiganingizdan keyin matn ózgardi. Uni yana bir bor óqib çiqing. | Qoralama yoki u tayanadigan biror narsa ózgargan. Tanlangan mas’ul xodim endi faol bólmasa, qoralamadan voz keçişda ham şu xabar çiqadi | Sahifani yangilang va yana óqing. Mas’ul xodim endi faol bólmasa, avval boşqasini tanlab, saqlang |
+| Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring. | Siz qoralamani brauzerning boşqa oynasida saqlagansiz | Sahifani yangilang |
+| Topilmadi. Óçirilgan yoki sizga oçilmagan bólişi mumkin. | Tanlangan mas’ul xodim endi faol emas yoki avval yakunlanişi kerak bólgan vazifani endi kóra olmaysiz | Boşqa mas’ul xodimni tanlang yoki óşa vazifaning belgisini olib taşlang, keyin saqlang |

@@ -6,9 +6,10 @@ import { AppError, listBusinessRecords, type BusinessRecordList } from '@ensemus
 import { PageHead, Empty, ClassificationBadge, ErrorNotice } from '@/components/ui';
 import { LocalTime } from '@/components/local-time';
 import { sourceStreamLabels } from '@/components/source-record-fields';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { businessRecordQuery } from '@/server/business-record-api';
-export const metadata = { title: 'Source records | Ensemus' };
+export const generateMetadata = titled('Source records');
 export default async function SourceRecordsPage({
   params,
   searchParams,
@@ -16,6 +17,7 @@ export default async function SourceRecordsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireTenant(organizationId),
     raw = await searchParams;
@@ -48,16 +50,18 @@ export default async function SourceRecordsPage({
   return (
     <div className="stack">
       <PageHead
-        title="Source records"
-        description="Selected fields last read from your connected systems. Your source's permissions decide what you can see here."
+        title={t('Source records')}
+        description={t(
+          "Selected fields last read from your connected systems. Your source's permissions decide what you can see here.",
+        )}
       />
       <form method="get" className="card stack" action={base}>
-        <Label htmlFor="record-stream">Record kind</Label>
+        <Label htmlFor="record-stream">{t('Record kind')}</Label>
         <NativeSelect id="record-stream" name="stream" defaultValue={q.stream ?? ''}>
-          <option value="">All record kinds</option>
+          <option value="">{t('All record kinds')}</option>
           {Object.entries(sourceStreamLabels).map(([value, label]) => (
             <option key={value} value={value}>
-              {label}
+              {t(label)}
             </option>
           ))}
         </NativeSelect>
@@ -65,45 +69,48 @@ export default async function SourceRecordsPage({
           <input type="hidden" name="connection_id" value={q.connection_id} />
         ) : null}
         <div className="row">
-          <button type="submit">Apply filter</button>
-          <Link href={base}>Clear filters</Link>
+          <button type="submit">{t('Apply filter')}</button>
+          <Link href={base}>{t('Clear filters')}</Link>
         </div>
       </form>
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       {result?.items.length ? (
         <Card asChild>
           <section className="card" aria-labelledby="source-records-heading">
-            <h2 id="source-records-heading">Records you can read</h2>
+            <h2 id="source-records-heading">{t('Records you can read')}</h2>
             <ul className="list">
               {result.items.map((row) => (
                 <li key={row.id}>
                   <div>
                     <Link href={`${base}/${row.id}`}>
-                      {row.displayName ?? 'Untitled source record'}
+                      {row.displayName ?? t('Untitled source record')}
                     </Link>
                     <p>
-                      {row.connectionDisplayName} · {sourceStreamLabels[row.stream] ?? row.stream}
+                      {row.connectionDisplayName} ·{' '}
+                      {t(sourceStreamLabels[row.stream] ?? row.stream)}
                     </p>
                     <small>
-                      Last read <LocalTime iso={row.updatedAt.toISOString()} />
+                      {t.parts('Last read {date}', {
+                        date: <LocalTime iso={row.updatedAt.toISOString()} language={t.language} />,
+                      })}
                     </small>
                   </div>
-                  <ClassificationBadge value={row.classification} />
+                  <ClassificationBadge value={row.classification} t={t} />
                 </li>
               ))}
             </ul>
           </section>
         </Card>
       ) : result ? (
-        <Empty title="No source records to show">
-          This view includes only selected records with a current source grant for you or your team.
-          An administrator's role does not add access. Connector setup and sync must be available
-          before records can appear.
+        <Empty title={t('No source records to show')}>
+          {t(
+            "This view includes only selected records with a current source grant for you or your team. An administrator's role does not add access. Connector setup and sync must be available before records can appear.",
+          )}
         </Empty>
       ) : null}
       {result?.nextCursor ? (
         <Link className="button secondary" href={`${base}?${next}`}>
-          Next records
+          {t('Next records')}
         </Link>
       ) : null}
     </div>

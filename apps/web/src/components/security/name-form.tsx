@@ -5,10 +5,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { NameState } from './security-types';
 import { useText } from '@/components/words';
-import { phrases } from '@/lib/text';
+import { phrase, phrases } from '@/lib/text';
 
 const ERRORS: Record<NonNullable<NameState['error']>, string> = phrases({
-  name: 'Type a name of up to 100 characters, with at least one letter or number.',
+  name: phrase('Type a name of up to 100 characters, with at least one letter or number.'),
   rate: 'Too many changes. Wait a minute, then try again.',
   failed: 'We could not save your name. Try again in a few minutes.',
 });
@@ -25,7 +25,7 @@ export function NameForm({
   return (
     <form className="card fields form-width" action={submit}>
       <Label>
-        {t('Name')}
+        {t('Name', undefined, 'person')}
         <Input
           name="name"
           autoComplete="name"
@@ -43,7 +43,7 @@ export function NameForm({
       )}
       <p className="muted">{t('Past records show your new name too.')}</p>
       <div>
-        <SubmitButton working={t('Saving')}>{t('Save name')}</SubmitButton>
+        <SubmitButton working={t('Saving')}>{t('Save name', undefined, 'person')}</SubmitButton>
       </div>
     </form>
   );

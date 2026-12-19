@@ -263,7 +263,7 @@ export default async function HomePage({
               <dd>
                 <StatusBadge status={detail.work.status} t={t} />
               </dd>
-              <dt>{t('Owner')}</dt>
+              <dt>{t('Owner', undefined, 'responsible')}</dt>
               <dd>
                 {detail.work.ownerMembershipId === context.membershipId
                   ? t('You')

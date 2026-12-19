@@ -247,7 +247,7 @@ describe('the website in three languages', () => {
   it('has Uzbek and Russian for every phrase a visitor reads', () => {
     const files = [
       ...websiteSources(),
-      ...['app/error.tsx'].map((path) => ({
+      ...['app/error.tsx', 'app/global-error.tsx'].map((path) => ({
         path,
         text: readFileSync(join(WEB_SRC, path), 'utf8'),
       })),
@@ -262,7 +262,6 @@ describe('the website in three languages', () => {
       for (const [, phrase = ''] of code.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)) {
         if (!/^[A-Z0-9—]/.test(phrase) || !/\p{L}/u.test(phrase) || UNTRANSLATED.has(phrase))
           continue;
-        if (phrase === 'Not found | Ensemus') continue;
         if (!SITE_PHRASES[phrase]) missing.push(`${path}: ${phrase}`);
       }
     }

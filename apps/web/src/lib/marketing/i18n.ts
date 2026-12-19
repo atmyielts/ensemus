@@ -60,8 +60,8 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
   },
   'Every task has an owner, consequential actions wait for a person’s approval, and your organization’s data stays its own.':
     {
-      uz: 'Har bir vazifaning egasi bor, muhim amallar inson tasdiǵini kutadi, taşkilotingiz ma’lumotlari esa faqat óziniki bólib qoladi.',
-      ru: 'У каждой задачи есть владелец, важные действия ждут одобрения человека, а данные вашей организации остаются только вашими.',
+      uz: 'Har bir vazifaning mas’uli bor, muhim amallar inson tasdiǵini kutadi, taşkilotingiz ma’lumotlari esa faqat óziniki bólib qoladi.',
+      ru: 'У каждой задачи есть ответственный, важные действия ждут согласования, а данные вашей организации остаются только вашими.',
     },
 
   // The landing page.
@@ -268,7 +268,7 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
   'In progress': { uz: 'Jarayonda', ru: 'В работе' },
   Done: { uz: 'Bajarildi', ru: 'Готово' },
   '3 people can see this': { uz: '3 kişi kóra oladi', ru: 'Видят 3 человека' },
-  'Waiting for your approval': { uz: 'Tasdiǵingizni kutmoqda', ru: 'Ждёт вашего одобрения' },
+  'Waiting for your approval': { uz: 'Tasdiǵingizni kutmoqda', ru: 'Ждёт вашего согласования' },
   'Send the spring campaign email': {
     uz: 'Bahorgi kampaniya xatini yuboriş',
     ru: 'Отправить письмо весенней кампании',
@@ -278,11 +278,11 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     ru: 'Запрос от ассистента «Планировщик»',
   },
   'Turn down': { uz: 'Rad etiş', ru: 'Отклонить' },
-  'button:Approve': { uz: 'Tasdiqlaş', ru: 'Одобрить' },
-  'Approved by you': { uz: 'Siz tasdiqladingiz', ru: 'Одобрено вами' },
+  'button:Approve': { uz: 'Tasdiqlaş', ru: 'Согласовать' },
+  'Approved by you': { uz: 'Siz tasdiqladingiz', ru: 'Согласовано вами' },
   'Read the work': { uz: 'Işni óqidi', ru: 'Изучил работу' },
   'Drafted the brief': { uz: 'Brifni tayyorladi', ru: 'Подготовил бриф' },
-  'Waited for approval': { uz: 'Tasdiqni kutdi', ru: 'Дождался одобрения' },
+  'Waited for approval': { uz: 'Tasdiqni kutdi', ru: 'Дождался согласования' },
   'Saved to files': { uz: 'Fayllarga saqladi', ru: 'Сохранил в файлы' },
   'Assistant run': { uz: 'Yordamçi işi', ru: 'Запуск ассистента' },
   Finished: { uz: 'Yakunlandi', ru: 'Завершено' },
@@ -1114,33 +1114,35 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
   // Not found, and the error page.
   'Page not found': { uz: 'Sahifa topilmadi', ru: 'Страница не найдена' },
   'This page does not exist, or you do not have access to it.': {
-    uz: 'Bu sahifa mavjud emas yoki unga kiriş huquqingiz yóq.',
-    ru: 'Этой страницы не существует, или у вас нет к ней доступа.',
+    uz: 'Bunday sahifa yóq yoki uni kórişga ruxsatingiz yóq.',
+    ru: 'Такой страницы нет, или у вас нет к ней доступа.',
   },
   'If someone sent you this link, check that it is complete, or ask them to share it with you again.':
     {
-      uz: 'Agar bu havolani sizga kimdir yuborgan bólsa, u tóliqligini tekşiring yoki qaytadan ulaşişini sórang.',
-      ru: 'Если кто-то прислал вам эту ссылку, проверьте, что она полная, или попросите поделиться ею ещё раз.',
+      uz: 'Agar havolani kimdir yuborgan bólsa, u tóliq ekanini tekşiring yoki qayta yuborişni sórang.',
+      ru: 'Если ссылку вам прислали, проверьте, что она скопирована целиком, или попросите прислать её ещё раз.',
     },
-  'Go to your home page': { uz: 'Boş sahifangizga ótiş', ru: 'Перейти на главную' },
+  'Go to your home page': { uz: 'Boş sahifaga ótiş', ru: 'Перейти на главную' },
   'Something interrupted this page': {
-    uz: 'Bu sahifada uziliş yuz berdi',
-    ru: 'Работа страницы прервалась',
+    uz: 'Sahifa oçilmay qoldi',
+    ru: 'Страница не открылась',
   },
-  'Something went wrong': { uz: 'Nimadir notóǵri ketdi', ru: 'Что-то пошло не так' },
+  'Something went wrong': { uz: 'Xatolik yuz berdi', ru: 'Что-то пошло не так' },
   'This page could not be shown. Nothing you saved has been lost.': {
-    uz: 'Bu sahifani kórsatib bólmadi. Saqlagan heç narsangiz yóqolmadi.',
-    ru: 'Не удалось показать эту страницу. Ничего из сохранённого не потеряно.',
+    uz: 'Sahifani kórsatib bólmadi. Saqlangan ma’lumotlaringiz joyida.',
+    ru: 'Не удалось показать страницу. Всё, что вы сохранили, на месте.',
   },
   'Try again in a moment, or start again from your home page.': {
-    uz: 'Birozdan keyin qayta urinib kóring yoki boş sahifangizdan qaytadan boşlang.',
-    ru: 'Попробуйте ещё раз чуть позже или начните заново с главной.',
+    uz: 'Birozdan keyin qayta urinib kóring yoki boş sahifaga óting.',
+    ru: 'Попробуйте ещё раз чуть позже или перейдите на главную.',
   },
   'Try again': { uz: 'Qayta uriniş', ru: 'Повторить' },
-  'If this keeps happening': { uz: 'Agar bu takrorlanaversa', ru: 'Если это повторяется' },
+  'Switch to light theme': { uz: 'Yoruǵ rejimga ótiş', ru: 'Включить светлую тему' },
+  'Switch to dark theme': { uz: 'Qoronǵi rejimga ótiş', ru: 'Включить тёмную тему' },
+  'If this keeps happening': { uz: 'Xatolik takrorlansa', ru: 'Если ошибка повторяется' },
   'Give your administrator this reference, so they can find what went wrong:': {
-    uz: 'Nima notóǵri ketganini topişi uçun administratoringizga uşbu ma’lumotnomani bering:',
-    ru: 'Передайте администратору этот код, чтобы он мог найти причину:',
+    uz: 'Sababini topişi uçun administratoringizga şu murojaat kodini bering:',
+    ru: 'Сообщите администратору этот код обращения, чтобы он нашёл причину:',
   },
 };
 

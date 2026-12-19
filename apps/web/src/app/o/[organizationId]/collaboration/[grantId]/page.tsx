@@ -23,28 +23,30 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
+import { phrases, type Text } from '@/lib/text';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { updateSharedItem } from '../actions';
+import { ITEM_KINDS, storedClass, storedWords } from '../words';
 import { ShareFileForm } from './share-file-form';
 
-export const metadata = { title: 'Shared items | Ensemus' };
+export const generateMetadata = titled('Shared items');
 
-const kinds = { work_summary: 'Work summary', status_update: 'Status update', artifact: 'File' };
-const states = {
+const states = phrases({
   received: 'Received',
   in_progress: 'In progress',
   blocked: 'Blocked',
   completed: 'Completed',
   declined: 'Declined',
-};
-const confirmations: Record<string, string> = {
+});
+const confirmations: Record<string, string> = phrases({
   send: 'Queued for delivery.',
   withdraw: 'Withdrawal queued.',
   accepted: 'Accepted.',
   rejected: 'Declined.',
-};
+});
 
-function Summary({ body }: { body: unknown }) {
+function Summary({ body, t }: { body: unknown; t: Text }) {
   const summary = workSummaryBodySchema.safeParse(body);
   if (!summary.success) return null;
   return (
@@ -57,19 +59,21 @@ function Summary({ body }: { body: unknown }) {
       )}
       {summary.data.due_at && (
         <p className="m-0 text-sm text-muted-foreground">
-          Due {formatDateTime(new Date(summary.data.due_at))}
+          {t.parts('Due {date}', {
+            date: formatDateTime(new Date(summary.data.due_at), t.language),
+          })}
         </p>
       )}
     </>
   );
 }
 
-function Status({ body }: { body: unknown }) {
+function Status({ body, t }: { body: unknown; t: Text }) {
   const update = statusUpdateBodySchema.safeParse(body);
   if (!update.success) return null;
   return (
     <>
-      <div className="text-sm font-medium">{states[update.data.state]}</div>
+      <div className="text-sm font-medium">{t(states[update.data.state])}</div>
       {update.data.note && (
         <p className="m-0 whitespace-pre-wrap wrap-anywhere">{update.data.note}</p>
       )}
@@ -77,7 +81,7 @@ function Status({ body }: { body: unknown }) {
   );
 }
 
-const refusals: Record<string, string> = {
+const refusals: Record<string, string> = phrases({
   FILE_INFECTED:
     'This file was not sent. The malware check found something harmful in it. Remove the file from where you keep it, and share a clean copy.',
   FILE_TOO_LARGE: 'This file was not sent, because it is larger than 25 MB. Share a smaller one.',
@@ -85,7 +89,7 @@ const refusals: Record<string, string> = {
     'This file was not sent, because the original could not be read. Add it again, then share it.',
   FILE_HASH_MISMATCH:
     'This file was not sent, because the original changed after you shared it. Share it again.',
-};
+});
 
 export default async function SharedItemsPage({
   params,
@@ -94,6 +98,7 @@ export default async function SharedItemsPage({
   params: Promise<{ organizationId: string; grantId: string }>;
   searchParams: Promise<{ error?: string; saved?: string }>;
 }) {
+  const t = await getText();
   const { organizationId, grantId } = await params;
   // The collaboration page says why it is off.
   if (!loadTenancyConfig().crossOrgEnabled) redirect(`/o/${organizationId}/collaboration`);
@@ -142,38 +147,40 @@ export default async function SharedItemsPage({
   return (
     <>
       <PageHead
-        title={grant.counterpartyName ?? 'Shared items'}
-        description="Shared items"
+        title={grant.counterpartyName ?? t('Shared items')}
+        description={t('Shared items')}
         actions={
           <Button asChild variant="outline" size="sm">
-            <Link href={base}>All grants</Link>
+            <Link href={base}>{t('All grants')}</Link>
           </Button>
         }
       />
-      <ErrorNotice code={feedback.error} />
+      <ErrorNotice code={feedback.error} t={t} />
       {feedbackMessage && !feedback.error && (
         <p className="notice good" role="status">
-          {feedbackMessage}
+          {t(feedbackMessage)}
         </p>
       )}
       {canSendText && summary && eligible.length === 0 && (
         <p className="m-0 text-sm text-muted-foreground">
-          None of your recent work is within the classification limit for this grant.
+          {t('None of your recent work is within the classification limit for this grant.')}
         </p>
       )}
       {canSendText && (!summary || eligible.length > 0) && (
         <section className="card min-w-0" aria-labelledby="send-shared-item">
-          <h2 id="send-shared-item">Send {summary ? 'a work summary' : 'a status update'}</h2>
+          <h2 id="send-shared-item">
+            {summary ? t('Send a work summary') : t('Send a status update')}
+          </h2>
           <form action={action} className="grid max-w-xl min-w-0 gap-3">
             <input type="hidden" name="operation" value="send" />
             <input type="hidden" name="kind" value={sendKind} />
             <input type="hidden" name="requestKey" value={randomUUID()} />
             {summary ? (
               <div className="grid min-w-0 gap-2">
-                <Label htmlFor="share-source">Work</Label>
+                <Label htmlFor="share-source">{t('Work', undefined, 'one')}</Label>
                 <NativeSelect id="share-source" name="workId" required defaultValue="">
                   <option value="" disabled>
-                    Choose work
+                    {t('Choose work')}
                   </option>
                   {eligible.map((row) => (
                     <option key={row.id} value={row.id}>
@@ -185,17 +192,17 @@ export default async function SharedItemsPage({
             ) : (
               <div className="grid min-w-0 gap-3 sm:grid-cols-2">
                 <div className="grid gap-2">
-                  <Label htmlFor="share-state">Status</Label>
+                  <Label htmlFor="share-state">{t('Status')}</Label>
                   <NativeSelect id="share-state" name="state">
                     {Object.entries(states).map(([value, label]) => (
                       <option key={value} value={value}>
-                        {label}
+                        {t(label)}
                       </option>
                     ))}
                   </NativeSelect>
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="share-classification">Classification</Label>
+                  <Label htmlFor="share-classification">{t('Classification')}</Label>
                   <NativeSelect
                     id="share-classification"
                     name="classification"
@@ -204,8 +211,8 @@ export default async function SharedItemsPage({
                     {FEDERATION_CLASSIFICATIONS.filter((value) =>
                       classificationAllowed(grant.maxClassification, value),
                     ).map((value) => (
-                      <option key={value} value={value} className="capitalize">
-                        {value}
+                      <option key={value} value={value} className={storedClass(t)}>
+                        {storedWords(value, t)}
                       </option>
                     ))}
                   </NativeSelect>
@@ -213,7 +220,7 @@ export default async function SharedItemsPage({
               </div>
             )}
             <div className="grid gap-2">
-              <Label htmlFor="share-title">Title to share</Label>
+              <Label htmlFor="share-title">{t('Title to share')}</Label>
               <KeptInput
                 keep={'share-title-' + grant.id}
                 name="title"
@@ -223,7 +230,7 @@ export default async function SharedItemsPage({
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="share-note">{summary ? 'Summary' : 'Note'}</Label>
+              <Label htmlFor="share-note">{summary ? t('Summary') : t('Note')}</Label>
               <KeptTextarea
                 keep={'share-note-' + grant.id}
                 name="note"
@@ -233,17 +240,17 @@ export default async function SharedItemsPage({
               />
             </div>
             <div>
-              <SubmitButton working="Queuing delivery">Queue delivery</SubmitButton>
+              <SubmitButton working={t('Queuing delivery')}>{t('Queue delivery')}</SubmitButton>
             </div>
           </form>
         </section>
       )}
-      {canSendFile && <ShareFileForm action={action} grantId={grant.id} files={files} />}
+      {canSendFile && <ShareFileForm action={action} grantId={grant.id} files={files} t={t} />}
       <section className="card min-w-0" aria-labelledby="received-shared-items">
-        <h2 id="received-shared-items">Received</h2>
+        <h2 id="received-shared-items">{t('Received', undefined, 'list')}</h2>
         {received.length === 0 && (
           <p className="m-0 text-sm text-muted-foreground">
-            No items are available under this grant.
+            {t('No items are available under this grant.')}
           </p>
         )}
         <ul className="m-0 divide-y p-0">
@@ -251,24 +258,27 @@ export default async function SharedItemsPage({
             <li key={item.id} id={'received-' + item.id} className="grid min-w-0 gap-2 py-3">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <h3 className="m-0 text-sm wrap-anywhere">{item.title}</h3>
-                <Badge variant="outline" className="capitalize">
-                  {item.disposition}
+                <Badge variant="outline" className={storedClass(t)}>
+                  {storedWords(item.disposition, t)}
                 </Badge>
               </div>
               <p className="m-0 text-xs wrap-anywhere text-muted-foreground">
-                {kinds[item.kind]} · {item.senderName} · {formatDateTime(item.receivedAt)}
+                {t(ITEM_KINDS[item.kind])} · {item.senderName} ·{' '}
+                {formatDateTime(item.receivedAt, t.language)}
               </p>
-              {item.kind === 'work_summary' && <Summary body={item.body} />}
-              {item.kind === 'status_update' && <Status body={item.body} />}
+              {item.kind === 'work_summary' && <Summary body={item.body} t={t} />}
+              {item.kind === 'status_update' && <Status body={item.body} t={t} />}
               {item.fileScan === 'not_scanned' && (
                 <p className="notice m-0">
-                  Nobody checked this file for malware before it reached you. Open it only if you
-                  expected it from {item.senderName}.
+                  {t(
+                    'Nobody checked this file for malware before it reached you. Open it only if you expected it from {name}.',
+                    { name: item.senderName },
+                  )}
                 </p>
               )}
               {item.fileScan === 'clean' && (
                 <p className="m-0 text-xs text-muted-foreground">
-                  Checked before it was sent: no malware detected.
+                  {t('Checked before it was sent: no malware detected.')}
                 </p>
               )}
               <div className="flex min-w-0 flex-wrap items-start gap-2">
@@ -283,7 +293,7 @@ export default async function SharedItemsPage({
                         '/file'
                       }
                     >
-                      Download file
+                      {t('Download file')}
                     </a>
                   </Button>
                 )}
@@ -298,7 +308,7 @@ export default async function SharedItemsPage({
                       name="operation"
                       value="accepted"
                     >
-                      Accept
+                      {t('Accept')}
                     </Button>
                     <Button
                       variant="ghost"
@@ -307,7 +317,7 @@ export default async function SharedItemsPage({
                       name="operation"
                       value="rejected"
                     >
-                      Decline
+                      {t('Decline', undefined, 'item')}
                     </Button>
                   </form>
                 )}
@@ -317,10 +327,10 @@ export default async function SharedItemsPage({
         </ul>
       </section>
       <section className="card min-w-0" aria-labelledby="sent-shared-items">
-        <h2 id="sent-shared-items">Sent</h2>
+        <h2 id="sent-shared-items">{t('Sent', undefined, 'list')}</h2>
         {sent.length === 0 && (
           <p className="m-0 text-sm text-muted-foreground">
-            No items are queued or recorded as sent.
+            {t('No items are queued or recorded as sent.')}
           </p>
         )}
         <ul className="m-0 divide-y p-0">
@@ -328,16 +338,16 @@ export default async function SharedItemsPage({
             <li key={item.id} className="grid min-w-0 gap-2 py-3">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <h3 className="m-0 text-sm wrap-anywhere">{item.title}</h3>
-                <Badge variant="outline" className="capitalize">
-                  {item.state}
+                <Badge variant="outline" className={storedClass(t)}>
+                  {storedWords(item.state, t)}
                 </Badge>
               </div>
               <p className="m-0 text-xs text-muted-foreground">
-                {kinds[item.kind]} · {formatDateTime(item.createdAt)}
+                {t(ITEM_KINDS[item.kind])} · {formatDateTime(item.createdAt, t.language)}
               </p>
               {item.state === 'refused' && (
                 <p className="notice error m-0">
-                  {refusals[item.refuseCode ?? ''] ?? 'This was not sent. Share it again.'}
+                  {t(refusals[item.refuseCode ?? ''] ?? 'This was not sent. Share it again.')}
                 </p>
               )}
               {canSend && (item.state === 'queued' || item.state === 'delivered') && (
@@ -350,10 +360,12 @@ export default async function SharedItemsPage({
                       <input type="hidden" name="version" value={item.version} />
                     </>
                   }
-                  summary="Withdraw"
-                  summaryLabel={'Withdraw ' + item.title}
-                  confirmLabel="Withdraw item"
-                  consequence="The other organization may already have read or downloaded this copy."
+                  summary={t('Withdraw')}
+                  summaryLabel={t('Withdraw {title}', { title: item.title })}
+                  confirmLabel={t('Withdraw item')}
+                  consequence={t(
+                    'The other organization may already have read or downloaded this copy.',
+                  )}
                 />
               )}
             </li>

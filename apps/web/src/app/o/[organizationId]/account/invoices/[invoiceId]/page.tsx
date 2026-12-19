@@ -17,14 +17,26 @@ import { InvoicePayment } from '@/components/invoice-payment';
 import { BackLink, ErrorNotice, PageHead, formatDateTime } from '@/components/ui';
 import { checkoutSettings } from '@/server/checkout-settings';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
-export const metadata = { title: 'Invoice | Ensemus' };
-const kinds: Record<string, string> = {
+import { getText, titled } from '@/server/language';
+import { phrase, phrases } from '@/lib/text';
+export const generateMetadata = titled('Invoice');
+const kinds: Record<string, string> = phrases({
   platform_fee: 'Platform subscription',
   usage: 'Prepaid usage statement',
   top_up: 'Approved top-up',
   tax: 'Tax',
   rounding: 'Currency rounding',
+});
+// What was counted. English shows the name on record, the other languages say it in words.
+const meters: Record<string, string> = {
+  model_input_tokens: phrase('model_input_tokens'),
+  model_output_tokens: phrase('model_output_tokens'),
 };
+const statuses: Record<string, string> = phrases({
+  open: 'Awaiting payment',
+  void: 'Void',
+  paid: 'Paid',
+});
 export default async function InvoicePage({
   params,
   searchParams,
@@ -32,6 +44,7 @@ export default async function InvoicePage({
   params: Promise<{ organizationId: string; invoiceId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId, invoiceId } = await params;
   const { database, context } = await requireAccountTenant(organizationId);
   const [invoice, options, payments] = await Promise.all([
@@ -42,69 +55,75 @@ export default async function InvoicePage({
   const base = `/o/${organizationId}/account/invoices`;
   return (
     <div className="stack">
-      <BackLink href={base}>All invoices</BackLink>
+      <BackLink href={base}>{t('All invoices')}</BackLink>
       <PageHead
         title={
-          invoice.invoiceNumber === null ? 'Draft invoice' : `Invoice ${invoice.invoiceNumber}`
+          invoice.invoiceNumber === null
+            ? t('Draft invoice')
+            : t('Invoice {number}', { number: invoice.invoiceNumber })
         }
         description={
           invoice.kind === 'top_up'
-            ? 'A top-up of AI model use that you ordered.'
-            : 'Your plan’s terms and what was used in this period.'
+            ? t('A top-up of AI model use that you ordered.')
+            : t('Your plan’s terms and what was used in this period.')
         }
       />
-      <ErrorNotice code={(await searchParams).error} />
+      <ErrorNotice code={(await searchParams).error} t={t} />
       {invoice.status === 'draft' ? (
         <p className="notice">
-          This invoice is a draft. Tax and its final payable total are still being checked. Nothing
-          has been charged.
+          {t(
+            'This invoice is a draft. Tax and its final payable total are still being checked. Nothing has been charged.',
+          )}
         </p>
       ) : (
         <p className="notice">
-          Status:{' '}
-          {invoice.status === 'open'
-            ? 'Awaiting payment'
-            : invoice.status === 'void'
-              ? 'Void'
-              : invoice.status === 'paid'
-                ? 'Paid'
-                : 'Uncollectible'}
-          . {invoice.paidAt && <>Paid {formatDateTime(invoice.paidAt)}.</>}
+          {t('Status: {status}.', { status: t(statuses[invoice.status] ?? 'Uncollectible') })}{' '}
+          {invoice.paidAt &&
+            t.parts('Paid {when}.', { when: formatDateTime(invoice.paidAt, t.language) })}
         </p>
       )}
       <dl className="facts">
-        <dt>Issued</dt>
-        <dd>{invoice.issuedAt ? formatDateTime(invoice.issuedAt) : 'Not issued'}</dd>
-        <dt>Due</dt>
-        <dd>{invoice.dueAt ? formatDateTime(invoice.dueAt) : 'Not issued'}</dd>
+        <dt>{t('Issued')}</dt>
+        <dd>{invoice.issuedAt ? formatDateTime(invoice.issuedAt, t.language) : t('Not issued')}</dd>
+        <dt>{t('Due', undefined, 'invoice')}</dt>
+        <dd>{invoice.dueAt ? formatDateTime(invoice.dueAt, t.language) : t('Not issued')}</dd>
         {invoice.source.startsAt && invoice.source.endsAt && (
           <>
-            <dt>Service period</dt>
+            <dt>{t('Service period')}</dt>
             <dd>
-              {formatDateTime(invoice.source.startsAt)} – {formatDateTime(invoice.source.endsAt)}
+              {formatDateTime(invoice.source.startsAt, t.language)} –{' '}
+              {formatDateTime(invoice.source.endsAt, t.language)}
             </dd>
           </>
         )}
       </dl>
       <div className="table-wrap">
         <Table>
-          <TableCaption>Every invoice line in {invoice.currency}</TableCaption>
+          <TableCaption>
+            {t('Every invoice line in {currency}', { currency: invoice.currency })}
+          </TableCaption>
           <TableHeader>
             <TableRow>
-              <TableHead scope="col">Description</TableHead>
-              <TableHead scope="col">Quantity</TableHead>
-              <TableHead scope="col">Amount</TableHead>
+              <TableHead scope="col">{t('Description', undefined, 'invoice')}</TableHead>
+              <TableHead scope="col">{t('Quantity')}</TableHead>
+              <TableHead scope="col">{t('Amount')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {invoice.lines.map((line) => (
               <TableRow key={line.lineNo}>
                 <TableHead scope="row">
-                  {kinds[line.kind] ?? 'Other charge'}
-                  {line.meter && <p className="muted">{line.meter}</p>}
+                  {t(kinds[line.kind] ?? 'Other charge')}
+                  {line.meter && <p className="muted">{t(meters[line.meter] ?? line.meter)}</p>}
                 </TableHead>
                 <TableCell>
-                  {line.quantity === null ? '—' : `${line.quantity.toString()} ${line.unit ?? ''}`}
+                  {line.quantity === null
+                    ? '—'
+                    : line.unit === 'token'
+                      ? t.count(Number(line.quantity), '{quantity} token', '{quantity} token', {
+                          quantity: line.quantity.toString(),
+                        })
+                      : `${line.quantity.toString()} ${line.unit ?? ''}`}
                 </TableCell>
                 <TableCell>
                   <BillingMoney amount={line.amountMicros} currency={invoice.currency} />
@@ -115,15 +134,15 @@ export default async function InvoicePage({
         </Table>
       </div>
       <dl className="facts">
-        <dt>Subtotal including rounding</dt>
+        <dt>{t('Subtotal including rounding')}</dt>
         <dd>
           <BillingMoney amount={invoice.subtotalMicros} currency={invoice.currency} />
         </dd>
-        <dt>Tax</dt>
+        <dt>{t('Tax')}</dt>
         <dd>
           <BillingMoney amount={invoice.taxMicros} currency={invoice.currency} />
         </dd>
-        <dt>{invoice.status === 'draft' ? 'Draft total' : 'Total'}</dt>
+        <dt>{invoice.status === 'draft' ? t('Draft total') : t('Total')}</dt>
         <dd>
           <strong>
             <BillingMoney
@@ -136,13 +155,19 @@ export default async function InvoicePage({
       </dl>
       {invoice.lines.some((line) => line.kind === 'usage') && (
         <p className="muted">
-          Prepaid usage is informational and is not charged again here. This statement reflects
-          entries recorded when the invoice was drafted. Late entries and corrections appear in{' '}
-          <Link href={`/o/${organizationId}/account/credits`}>credit activity</Link>.
+          {t.parts(
+            'Prepaid usage is informational and is not charged again here. This statement reflects entries recorded when the invoice was drafted. Late entries and corrections appear in {link}.',
+            {
+              link: (
+                <Link href={`/o/${organizationId}/account/credits`}>{t('credit activity')}</Link>
+              ),
+            },
+          )}
         </p>
       )}
       {invoice.status !== 'draft' && (
         <InvoicePayment
+          t={t}
           base={`${base}/${invoice.id}`}
           supportHref={`/o/${organizationId}/account/support`}
           organizationId={organizationId}
@@ -152,14 +177,14 @@ export default async function InvoicePage({
         />
       )}
       <details>
-        <summary>Pricing record</summary>
+        <summary>{t('Pricing record')}</summary>
         <dl className="facts">
-          <dt>Plan version</dt>
-          <dd>{invoice.source.planVersionId ?? 'Not applicable'}</dd>
-          <dt>Rate card</dt>
-          <dd>{invoice.source.rateCardId ?? 'No inference billed by Ensemus'}</dd>
-          <dt>Billing period</dt>
-          <dd>{invoice.source.billingPeriodId ?? 'Explicit top-up order'}</dd>
+          <dt>{t('Plan version')}</dt>
+          <dd>{invoice.source.planVersionId ?? t('Not applicable')}</dd>
+          <dt>{t('Rate card')}</dt>
+          <dd>{invoice.source.rateCardId ?? t('No inference billed by Ensemus')}</dd>
+          <dt>{t('Billing period')}</dt>
+          <dd>{invoice.source.billingPeriodId ?? t('Explicit top-up order')}</dd>
         </dl>
       </details>
     </div>

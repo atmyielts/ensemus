@@ -9,6 +9,8 @@ import { NativeSelect } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
 import { SubmitButton } from '@/components/submit-button';
 import { ConfirmForm } from '@/components/confirm-form';
+import { useText } from '@/components/words';
+import { phrases } from '@/lib/text';
 import type { GrantTerms } from '@ensemus/domain/federation';
 import {
   previewAction,
@@ -17,34 +19,49 @@ import {
   type InvitationState,
   type ProposalState,
 } from './actions';
+import { storedClass } from './words';
 
-const kinds = { work_summary: 'Work summary', artifact: 'File', status_update: 'Status update' };
+// Written here and not shared with the server's pages, because a form in the browser is handed only the words in it.
+const kinds = phrases({
+  work_summary: 'Work summary',
+  artifact: 'File',
+  status_update: 'Status update',
+} as const);
+const levels = phrases({
+  public: 'Public',
+  internal: 'Internal',
+  confidential: 'Confidential',
+} as const);
+
 export function GrantScope({ terms }: { terms: GrantTerms }) {
+  const t = useText('collaboration');
   return (
     <dl className="grid gap-2 text-sm">
       <div>
-        <dt className="text-muted-foreground">Purpose</dt>
-        <dd>{terms.purpose === 'delegated_work' ? 'Delegated work' : 'Document review'}</dd>
+        <dt className="text-muted-foreground">{t('Purpose')}</dt>
+        <dd>{terms.purpose === 'delegated_work' ? t('Delegated work') : t('Document review')}</dd>
       </div>
       <div>
-        <dt className="text-muted-foreground">Highest classification</dt>
-        <dd className="capitalize">{terms.max_classification}</dd>
+        <dt className="text-muted-foreground">{t('Highest classification')}</dt>
+        <dd className={storedClass(t)}>
+          {t.language === 'en' ? terms.max_classification : t(levels[terms.max_classification])}
+        </dd>
       </div>
       <div>
-        <dt className="text-muted-foreground">Sharing side may send</dt>
-        <dd>{terms.forward_kinds.map((kind) => kinds[kind]).join(', ')}</dd>
+        <dt className="text-muted-foreground">{t('Sharing side may send')}</dt>
+        <dd>{terms.forward_kinds.map((kind) => t(kinds[kind])).join(', ')}</dd>
       </div>
       <div>
-        <dt className="text-muted-foreground">Receiving side may send</dt>
-        <dd>{terms.return_kinds.map((kind) => kinds[kind]).join(', ')}</dd>
+        <dt className="text-muted-foreground">{t('Receiving side may send')}</dt>
+        <dd>{terms.return_kinds.map((kind) => t(kinds[kind])).join(', ')}</dd>
       </div>
       <div>
-        <dt className="text-muted-foreground">Grant expires</dt>
-        <dd>{formatDateTime(new Date(terms.expires_at))}</dd>
+        <dt className="text-muted-foreground">{t('Grant expires')}</dt>
+        <dd>{formatDateTime(new Date(terms.expires_at), t.language)}</dd>
       </div>
       {terms.note && (
         <div className="min-w-0">
-          <dt className="text-muted-foreground">Note</dt>
+          <dt className="text-muted-foreground">{t('Note')}</dt>
           <dd className="wrap-anywhere">{terms.note}</dd>
         </div>
       )}
@@ -61,17 +78,18 @@ export function InvitationForms({
   requestKey: string;
   acceptanceKey: string;
 }) {
+  const t = useText('collaboration');
   const [offer, propose] = useActionState<ProposalState, FormData>(proposeAction, {});
   const [invitation, preview] = useActionState<InvitationState, FormData>(previewAction, {});
   return (
     <div className="grid min-w-0 gap-4 xl:grid-cols-2">
       <Card asChild>
         <section className="card min-w-0" aria-labelledby="propose-grant">
-          <h2 id="propose-grant">Create invitation</h2>
-          <ErrorNotice code={offer.error} />
+          <h2 id="propose-grant">{t('Create invitation')}</h2>
+          <ErrorNotice code={offer.error} message={offer.message} />
           {offer.token ? (
             <div className="grid min-w-0 gap-2" role="status">
-              <Label htmlFor="new-invitation">Invitation token</Label>
+              <Label htmlFor="new-invitation">{t('Invitation token')}</Label>
               <Input
                 id="new-invitation"
                 value={offer.token}
@@ -80,8 +98,9 @@ export function InvitationForms({
                 className="font-mono"
               />
               <p className="m-0 text-sm text-muted-foreground">
-                Copy this token now and give it directly to the other organization. You can retrieve
-                it only from this screen.
+                {t(
+                  'Copy this token now and give it directly to the other organization. You can retrieve it only from this screen.',
+                )}
               </p>
             </div>
           ) : (
@@ -89,23 +108,23 @@ export function InvitationForms({
               <input type="hidden" name="organizationId" value={org} />
               <input type="hidden" name="requestKey" value={requestKey} />
               <Label>
-                Purpose
+                {t('Purpose')}
                 <NativeSelect name="purpose">
-                  <option value="delegated_work">Delegated work</option>
-                  <option value="document_review">Document review</option>
+                  <option value="delegated_work">{t('Delegated work')}</option>
+                  <option value="document_review">{t('Document review')}</option>
                 </NativeSelect>
               </Label>
               <Label>
-                Highest classification
+                {t('Highest classification')}
                 <NativeSelect name="classification" defaultValue="internal">
-                  <option value="public">Public</option>
-                  <option value="internal">Internal</option>
-                  <option value="confidential">Confidential</option>
+                  <option value="public">{t('Public')}</option>
+                  <option value="internal">{t('Internal')}</option>
+                  <option value="confidential">{t('Confidential')}</option>
                 </NativeSelect>
               </Label>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Label>
-                  Grant days
+                  {t('Grant days')}
                   <Input
                     name="grantDays"
                     type="number"
@@ -116,7 +135,7 @@ export function InvitationForms({
                   />
                 </Label>
                 <Label>
-                  Invitation days
+                  {t('Invitation days')}
                   <Input
                     name="invitationDays"
                     type="number"
@@ -128,11 +147,13 @@ export function InvitationForms({
                 </Label>
               </div>
               <Label>
-                Note (optional)
+                {t('Note (optional)')}
                 <Textarea name="note" maxLength={2000} />
               </Label>
               <div>
-                <SubmitButton working="Creating invitation">Create invitation</SubmitButton>
+                <SubmitButton working={t('Creating invitation')}>
+                  {t('Create invitation')}
+                </SubmitButton>
               </div>
             </form>
           )}
@@ -140,12 +161,12 @@ export function InvitationForms({
       </Card>
       <Card asChild>
         <section className="card min-w-0" aria-labelledby="redeem-grant">
-          <h2 id="redeem-grant">Review invitation</h2>
-          <ErrorNotice code={invitation.error} />
+          <h2 id="redeem-grant">{t('Review invitation')}</h2>
+          <ErrorNotice code={invitation.error} message={invitation.message} />
           <form action={preview} className="grid min-w-0 gap-3">
             <input type="hidden" name="organizationId" value={org} />
             <Label>
-              Token from the other organization
+              {t('Token from the other organization')}
               <Input
                 name="invitation"
                 type="password"
@@ -156,8 +177,8 @@ export function InvitationForms({
               />
             </Label>
             <div>
-              <SubmitButton className="secondary" working="Opening invitation">
-                Review invitation
+              <SubmitButton className="secondary" working={t('Opening invitation')}>
+                {t('Review invitation')}
               </SubmitButton>
             </div>
           </form>
@@ -166,7 +187,7 @@ export function InvitationForms({
               <div className="grid min-w-0 gap-1">
                 <h3 className="m-0 wrap-anywhere">{invitation.preview.sharing_display_name}</h3>
                 <p className="m-0 text-sm text-muted-foreground">
-                  Compare this fingerprint with the other organization.
+                  {t('Compare this fingerprint with the other organization.')}
                 </p>
                 <code className="wrap-anywhere text-sm">
                   {invitation.preview.sharing_fingerprint}
@@ -174,8 +195,12 @@ export function InvitationForms({
               </div>
               <GrantScope terms={invitation.preview.terms} />
               <p className="m-0 text-sm text-muted-foreground">
-                Invitation expires{' '}
-                {formatDateTime(new Date(invitation.preview.invitation_expires_at))}
+                {t.parts('Invitation expires {date}', {
+                  date: formatDateTime(
+                    new Date(invitation.preview.invitation_expires_at),
+                    t.language,
+                  ),
+                })}
               </p>
               <ConfirmForm
                 action={updateCollaboration.bind(null, org)}
@@ -187,9 +212,11 @@ export function InvitationForms({
                     <input type="hidden" name="termsHash" value={invitation.preview.terms_hash} />
                   </>
                 }
-                summary="Accept invitation"
-                confirmLabel="Accept invitation"
-                consequence="I have reviewed this scope. The sharing owner must still confirm the recipient."
+                summary={t('Accept invitation')}
+                confirmLabel={t('Accept invitation')}
+                consequence={t(
+                  'I have reviewed this scope. The sharing owner must still confirm the recipient.',
+                )}
               />
             </div>
           )}

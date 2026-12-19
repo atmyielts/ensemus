@@ -6,19 +6,19 @@ title: Namunaviy kompaniyalar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Bóş taşkilotni tasavvur qiliş qiyin. Namunaviy kompaniya uni óylab topilgan mijozlar, loyiha va işlar bilan tóldiradi. Şunda óz ma’lumotlaringizni qóşişdan oldin róyxatlar, muddatlar va kórib çiqişlar qanday kórinişini kóra olasiz.
+Bóş taşkilot qanday işlaşini tasavvur qiliş qiyin. Namunaviy kompaniya uni óylab topilgan mijozlar, loyiha va vazifalar bilan tóldiradi. Óz ma’lumotlaringizni qóşişdan oldin róyxatlar, muddatlar va tekşiruvlar qanday kórinişini bilib olasiz.
 
 ## Qóşiş
 
-1. **Boşqaruv** bólimini, keyin **Company setup** (kompaniyani sozlaş) sahifasini oçing. Pastda **Add an example company to see how it looks** (Qanday kórinişini biliş uçun namunaviy kompaniya qóşing) havolasini tanlang. Havolani taşkilot egalari va administratorlari kóradi.
-2. **Marketing agency** (marketing agentligi), **Clinic** (klinika) yoki **Online shop** (onlayn dókon) variantini tanlang va **Add this example** (bu namunani qóşiş) tugmasini bosing.
+1. **Boşqaruv** bólimini, keyin **Kompaniyani işga tayyorlaş** sahifasini oçing. Pastdagi **Qanday kórinişini bilmoqçi bólsangiz, namunaviy kompaniya qóşing** havolasini bosing. Havola taşkilot egalari va administratorlarga kórinadi.
+2. **Marketing agentligi**, **Klinika** yoki **Onlayn dókon** variantini tanlang va **Bu namunani qóşiş** tugmasini bosing.
 
-Har biri bitta yoki ikkita mijoz, bitta loyiha va muddati keyingi ikki haftaga taqsimlangan tórtta iş qóşadi. Har bir nom "Example" (namuna) sózi bilan boşlanadi. Klinika namunasida bemorlar haqida ma’lumot yóq. Heç kimga heç narsa yuborilmaydi, heç qanday yordamçi işga tuşmaydi va heç kim yangi kiriş huquqini olmaydi.
+Har bir namuna bilan bitta yoki ikkita mijoz, bitta loyiha va muddati keyingi ikki haftaga taqsimlangan tórtta vazifa qóşiladi. Hammasining nomi “Example” sózi bilan boşlanadi. Klinika namunasida bemorlarning ma’lumotlari yóq. Heç kimga heç narsa yuborilmaydi, heç qaysi yordamçi işga tuşmaydi va heç kim yangi ruxsat olmaydi.
 
-Bir vaqtning ózida har bir turdan faqat bittadan qóşişingiz mumkin.
+Har bir turdan bir vaqtda faqat bittasini qóşiş mumkin.
 
 ## Olib taşlaş
 
-Qóşgan namunangiz yonidagi **Remove** (olib taşlaş) tugmasini bosing, katakçani belgilang va tasdiqlang. Uning oçiq işlari bekor qilinadi, loyihasi va mijozlari esa arxivlanadi; bunda buni ózingiz qilgandagi qoidalarning ózi qóllanadi. Heç narsa óçirilmaydi, kimdir yakunlagan iş esa yakunlanganiça qoladi.
+Qóşgan namunangiz yonidagi **Olib taşlaş** tugmasini bosing, katakçani belgilang va tasdiqlang. Namunadagi oçiq vazifalar bekor qilinadi, loyiha va mijozlar arxivlanadi. Bunda siz ózingiz qilgandagi qoidalar amal qiladi. Heç narsa óçirilmaydi, kimdir bajarib bólgan vazifa bajarilganiça qoladi.
 
-Odatdagi qoidalar biror ózgarişni rad etsa (masalan, **Checking** (tekşirilmoqda) yoki **Failed** (bajarilmadi) holatidagi işni tóǵridan-tóǵri tóxtatib bólmaydi), bu narsa qanday bólsa, şundayligiça qoldiriladi va sahifa bundaylar neçta ekanini aytadi. Ularni hal qiling, keyin namunani yana olib taşlang.
+Odatdagi qoidalar biror ózgarişga yól qóymasa (masalan, **Tekşirilmoqda** yoki **Bajarilmadi** holatidagi vazifani birdan tóxtatib bólmaydi), óşa vazifa yoki yozuv ózgarmay qoladi va sahifada bundaylar neçtaligi yoziladi. Avval ularni hal qiling, keyin namunani qayta olib taşlang.

@@ -3,7 +3,7 @@
 // holds no dictionary, so the browser can load it: pages get theirs from server/language.ts, and a client component
 // is handed only its own words (components/words.tsx).
 import { createElement, Fragment, type ReactNode } from 'react';
-import type { Language } from './i18n';
+import type { Language } from './languages';
 
 /** A phrase that follows a count. Russian has three forms, and Uzbek has one. */
 export type CountedRussian = { one: string; few: string; many: string };

@@ -20,6 +20,7 @@ import {
   previewFromForm,
   type ExperienceFormState,
 } from '@/lib/experience-input';
+import { inWords } from './language';
 import { requireTenant } from './tenant';
 import { getRuntime } from './runtime';
 import { composeOnce } from './experience-api';
@@ -45,11 +46,11 @@ async function run(
       }).catch((e) => getRuntime().log.error('audit.refusal_failed', { errorCode: errorCode(e) }));
     if (error instanceof AppError && error.code === 'SSO_REQUIRED') redirect('/sign-in/sso');
     if (!(error instanceof AppError)) throw error;
-    return {
+    return inWords({
       code: error.code,
       values: experienceValues(form),
       revision: (state.revision ?? 0) + 1,
-    };
+    });
   }
   redirect(path);
 }

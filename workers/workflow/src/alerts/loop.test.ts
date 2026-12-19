@@ -14,6 +14,7 @@ const due = (overrides: Partial<DueAlert> = {}): DueAlert => ({
   telegramChatId: '42',
   push: null,
   recipientActive: true,
+  language: null,
   read: false,
   deliveries: {},
   sentThisHour: 0,

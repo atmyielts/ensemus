@@ -1,24 +1,24 @@
 ---
-title: Yordamçi xotirasi
+title: Yordamçilar xotirasi
 ---
 
-# Yordamçi xotirasi
+# Yordamçilar xotirasi
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Yordamçilar kompaniyangizning tasdiqlangan faktlarini eslab qoladi, boşqa heç narsani emas. Faktlarni odamlar **Bilimlar** bólimida taklif qiladi va kórib çiqadi. Egalar va administratorlar bu xotirani bitta joyda kórişi va faktni unuttirişi mumkin.
+Yordamçilar faqat kompaniyangizning tasdiqlangan faktlarini eslab qoladi. Faktlarni xodimlar **Bilimlar bazasi** bólimida taklif qiladi va tekşiradi. Taşkilot egalari va administratorlari bu xotirani bitta sahifada kórişi va faktni undan óçirişi mumkin.
 
 ## Yordamçilarga nima berilişini kóriş
 
-**Işlar** sahifasining pastidagi **Automation** (avtomatlaştiriş), keyin **Open assistant memory** (yordamçi xotirasini oçiş) havolasini bosing.
+**Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Yordamçilar xotirasini oçiş** havolasini bosing.
 
-## Faktni unuttiriş
+## Faktni xotiradan óçiriş
 
-1. Faktni toping va **Forget** (unutiş) tugmasini bosing.
+1. Faktni toping va **Xotiradan óçiriş** tugmasini bosing.
 2. Sababini yozing va tasdiqlang.
 
-Taxminan bir daqiqa içida fakt óçiriladi va endi yordamçilarga berilmaydi. Buni ortga qaytarib bólmaydi.
+Taxminan bir daqiqa içida fakt óçiriladi va yordamçilarga boşqa berilmaydi. Uni qaytarib bólmaydi.
 
-## Fakt unutilmasa
+## Fakt óçirilmasa
 
-Sahifada sababi aytiladi. Huquqiy saqlaş talabi qóyilgan fakt óşa talab bekor qilinmaguniça saqlanadi. Órniga yangiroq fakt kelgan eski fakt ham yangisi unga havola qilib turgunça qoladi.
+Sahifada sababi yoziladi. Óçirişga huquqiy taqiq qóyilgan fakt taqiq bekor qilinguniça saqlanadi. Órniga yangisi kelgan eski fakt ham yangi fakt unga havola qilib turgunça qoladi.

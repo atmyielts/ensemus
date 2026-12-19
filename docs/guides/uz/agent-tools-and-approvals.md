@@ -1,33 +1,33 @@
 ---
-title: Agentlar nima qila oladi va tasdiqlaşlar
+title: Yordamçi nima qila oladi va tasdiqlaş
 ---
 
-# Agentlar nima qila oladi va tasdiqlaşlar
+# Yordamçi nima qila oladi va tasdiqlaş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Yordamçi faqat uni Avtomatlaştiriş studiyasida sozlaş paytida belgilab qóyilgan imkoniyatlardan foydalana oladi va faqat uni işga tuşirgan odamning kiriş huquqlari doirasida işlaydi. U óziga bundan ortiq huquq bera olmaydi.
+Yordamçi faqat Avtomatlaştiriş studiyasida sozlaş paytida belgilangan imkoniyatlardan foydalanadi va faqat uni işga tuşirgan xodimning kiriş huquqlari doirasida işlaydi. U óziga bundan ortiq huquq bera olmaydi.
 
 ## Imkoniyatlar
 
 | Imkoniyat | Nima qiladi |
 |---|---|
-| **Can read the work it is given** (berilgan işni óqiy oladi) | Óşa işning nomi, tafsilotlari va boriş holatini óqiydi |
-| **Can read attached files** (biriktirilgan fayllarni óqiy oladi) | Óşa işga biriktirilgan fayllarning matnini óqiydi |
-| **Can prepare draft files** (qoralama fayllar tayyorlay oladi) | Işga qoralama fayl saqlaydi. Yangi yordamçilarda bu boşidan belgilangan bóladi, çunki işga tuşirişning óz javobi u tugaganda óçiriladi |
-| **Can propose emails** (elektron xat taklif qila oladi) | Odam tasdiqlaşi uçun xatning aniq matnini yozadi. Xatni heç qaçon ózi yubormaydi |
+| **Berilgan vazifani óqiş** | Óşa vazifaning nomi, tafsilotlari va borişini óqiydi |
+| **Biriktirilgan fayllarni óqiş** | Óşa vazifaga biriktirilgan fayllarning matnini óqiydi |
+| **Qoralama fayllar tayyorlaş** | Vazifaga qoralama fayl saqlaydi. Yangi yordamçilarda bu boşidan belgilangan bóladi, çunki işga tuşiriş tugagaç, yordamçining javobi óçiriladi |
+| **Xat yuborişni taklif qiliş** | Xodim tasdiqlaşi uçun xatning aniq matnini yozadi. Xatni heç qaçon ózi yubormaydi |
 
-Bu tóliq róyxat emas. Şaklda boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Boşqa yordamçidan yordam sóray oladigan yordamçini faqat taşkilot egasi ruxsat bergandan keyin naşr qiliş mumkin, işni topşirişning ózi esa hali óçirilgan; [Agentlar işni boşqa agentlarga topşirişi](delegation.md) sahifasiga qarang. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi.
+Bu tóliq róyxat emas. Formada boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Boşqa yordamçidan yordam sóray oladigan yordamçini faqat taşkilot egasi ruxsat bergandan keyin e’lon qiliş mumkin, vazifani topşirişning ózi esa hali óçirilgan. Bu haqda [Yordamçi işni boşqa yordamçiga topşirişi](delegation.md) sahifasini óqing. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan xat yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi.
 
-## Tasdiqlaşlar
+## Tasdiqlaş
 
-Yordamçi xat taklif qilganda, uning işga tuşirilişi kutib turadi. Işga tuşiriş sahifasida **Waiting for approval** (tasdiq kutilmoqda) yozuvi va tasdiqqa havola çiqadi.
+Yordamçi xat taklif qilganda, işi tóxtab, tasdiqni kutadi. Işga tuşiriş sahifasida **Tasdiq kutilmoqda** yozuvi va tasdiq sóroviga havola çiqadi.
 
-Tasdiq işning mas’ul egasidan sóraladi. Agar işga tuşirgan odamning ózi mas’ul ega bólsa yoki mas’ul ega buni qila olmasa, tasdiq taşkilotingizning şu işni kóra oladigan boşqa bir egasi yoki administratoridan sóraladi. Heç kim ózi işga tuşirgan agentning amalini tasdiqlamaydi. Uni boşqa heç kim tasdiqlay olmasa, heç narsa yuborilmaydi va işga tuşiriş tóxtaydi.
+Tasdiq vazifaning mas’ul xodimidan sóraladi. Yordamçini mas’ul xodimning ózi işga tuşirgan bólsa yoki u tasdiqlay olmasa, sórov şu vazifani kóra oladigan boşqa taşkilot egasi yoki administratorga boradi. Heç kim ózi işga tuşirgan yordamçining amalini tasdiqlamaydi. Uni boşqa heç kim tasdiqlay olmasa, heç narsa yuborilmaydi va yordamçi işi tóxtaydi.
 
-Tasdiqda aynan nima yuborilişi kórsatiladi. Óşa odam tasdiqlamaguniça heç narsa yuborilmaydi. Xat yuborilgaç, işga tuşiriş davom etadi.
+Tasdiq sórovida aynan nima yuborilişi kórsatiladi. Óşa xodim tasdiqlamaguniça heç narsa yuborilmaydi. Xat yuborilgaç, yordamçi işini davom ettiradi.
 
 ## Nima qila olmaydi
 
-- U odamning tasdiǵisiz xabar yubora olmaydi va Ensemus’dan taşqarida biror narsani ózgartira olmaydi. Ikki narsa tasdiqni kutmaydi: u óqiy oladigan ulangan tizimga yuborilgan savol va ulangan Gmail yoki Outlook hisobida saqlangan qoralama.
-- Agar u qilmoqçi bólgan biror narsa rad etilgan bólsa, işga tuşiriş **Finished** (tugadi) holati bilan yakunlanmaydi. [Agent natijasini tekşiriş va qabul qiliş](agent-output.md) sahifasiga qarang.
+- U inson tasdiǵisiz xabar yubora olmaydi va Ensemus’dan taşqarida biror narsani ózgartira olmaydi. Ikki narsa tasdiqni kutmaydi: u óqiy oladigan ulangan tizimga yuborilgan savol va ulangan Gmail yoki Outlook hisobida saqlangan qoralama.
+- Yordamçi qilmoqçi bólgan biror narsa rad etilgan bólsa, işga tuşiriş **Tugadi** holati bilan yakunlanmaydi. [Yordamçi natijasini tekşiriş va qabul qiliş](agent-output.md) sahifasini óqing.

@@ -1,81 +1,81 @@
 ---
-title: Muhim amallar uçun kóp bosqiçli kiriş
+title: Ikki bosqiçli kiriş
 ---
 
-# Muhim amallar uçun kóp bosqiçli kiriş
+# Ikki bosqiçli kiriş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Hisobingizga autentifikator ilovasini qóşişingiz mumkin, şunda kirişda telefoningizdagi kod ham sóraladi. Mahsulot buni **Two-step sign-in** (ikki bosqiçli kiriş) deb ataydi.
+Hisobingizga autentifikator ilovasini ulaşingiz mumkin. Şunda kirişda telefoningizdagi kod ham sóraladi. Ekranda bu **Ikki bosqiçli kiriş** deb ataladi.
 
-Uni har kim sozlay oladi. Egalar va administratorlarga u kerak, çunki faqat ular qila oladigan ba’zi ózgarişlar har doim yaqinda kiritilgan kodni sóraydi.
+Uni har kim sozlay oladi. Taşkilot egalari va administratorlarga u zarur, çunki faqat ular qila oladigan ayrim ózgarişlar uçun har doim yaqinda kiritilgan kod sóraladi.
 
 ## Sozlaş
 
-Sizga vaqtga asoslangan kodlar yaratadigan autentifikator ilovasi kerak.
+Buning uçun vaqt asosida kod yaratadigan autentifikator ilovasi kerak.
 
-1. Menyuda ismingizni tanlang. Bu **Security** (xavfsizlik) sahifasini oçadi.
-2. **Set up authenticator app** (autentifikator ilovasini sozlaş) tugmasini bosing.
-3. Hisobingizda parol bólsa, uni kiriting va **Set up authenticator app** tugmasini yana bosing.
-4. Ilovangizda sozlaş kalitini kiritişni tanlang va kórinib turgan kalitni yozing. Skanerlanadigan rasm yóq. Telefonda buning órniga **Open in an authenticator app on this device** (şu qurilmadagi autentifikator ilovasida oçiş) havolasidan foydalanişingiz mumkin.
-5. 10 ta tiklaş kodini boşqalar kóra olmaydigan joyda saqlang. Ular qayta kórsatilmaydi va har biri bir marta işlaydi.
-6. Ilovangiz kórsatgan kodni kiriting va **Confirm and turn on** (tasdiqlaş va yoqiş) tugmasini bosing.
+1. Menyuda ismingizni bosing. **Xavfsizlik** sahifasi oçiladi.
+2. **Autentifikator ilovasini sozlaş** tugmasini bosing.
+3. Hisobingizda parol bólsa, uni kiriting va **Autentifikator ilovasini sozlaş** tugmasini yana bosing.
+4. Ilovangizda sozlaş kalitini kiritiş bandini tanlang va ekrandagi kalitni yozing. Skanerlaş uçun rasm yóq. Telefonda buning órniga **Şu qurilmadagi autentifikator ilovasida oçiş** havolasini bossangiz bóladi.
+5. 10 ta tiklaş kodini boşqalar kórmaydigan joyda saqlang. Ular qayta kórsatilmaydi, har biri bir marta işlaydi.
+6. Ilovada kóringan kodni kiriting va **Tasdiqlaş va yoqiş** tugmasini bosing.
 
-Şundan keyin **Security** sahifasida **Two-step sign-in is on** (ikki bosqiçli kiriş yoqilgan) deb yoziladi. 6-qadamni tugatmaguningizça heç narsa ózgarmaydi. Undan oldin çiqib ketsangiz, **Already saved a setup key?** (sozlaş kalitini allaqaçon saqlaganmisiz?) bólimini oçing va ilovangizdagi kodni kiriting.
+Şundan keyin **Xavfsizlik** sahifasida **Ikki bosqiçli kiriş yoqilgan** deb yoziladi. 6-qadamni tugatmaguningizça heç narsa ózgarmaydi. Undan oldin çiqib ketgan bólsangiz, **Sozlaş kalitini allaqaçon saqlab qóyganmisiz?** bólimini oçing va ilovadagi kodni kiriting.
 
-U hisobingizni siz a’zo bólgan har bir taşkilotda himoya qiladi.
+Ikki bosqiçli kiriş hisobingizni siz işlaydigan barça taşkilotlarda himoya qiladi.
 
 ## Kod bilan kiriş
 
-Paroldan keyin **Confirm your sign-in** (kirişingizni tasdiqlang) sahifasi kod sóraydi. **Code type** (kod turi) ostida **Authenticator app** (autentifikator ilovasi) yoki **Recovery code** (tiklaş kodi) ni tanlang, kodni kiriting va **Confirm sign-in** (kirişni tasdiqlaş) tugmasini bosing. [Kompaniya orqali kiriş](sso.md) ham uni sóraydi.
+Paroldan keyin **Kirişingizni tasdiqlang** sahifasida kod sóraladi. **Kod turi** maydonida **Autentifikator ilovasi** yoki **Tiklaş kodi** variantini tanlang, kodni kiriting va **Kirişni tasdiqlaş** tugmasini bosing. [Korporativ hisob orqali kirganda](sso.md) ham kod sóraladi.
 
-## Qaçon ózgariş kod sóraydi
+## Qaysi ózgarişlar uçun kod sóraladi
 
-Yaqinda kod kiritmagan bólsangiz, muhim ózgariş **Confirm it is you** (bu siz ekaningizni tasdiqlang) sahifasini oçadi. Kodni kiriting va **Confirm and continue** (tasdiqlaş va davom etiş) tugmasini bosing. Siz oldin turgan joyingizga qaytasiz. Keyin ózgarişni yana bajaring.
+Yaqinda kod kiritmagan bólsangiz, muhim ózgarişdan oldin **Şaxsingizni tasdiqlang** sahifasi oçiladi. Kodni kiriting va **Tasdiqlaş va davom etiş** tugmasini bosing. Siz avvalgi sahifaga qaytasiz. Keyin ózgarişni qaytadan kiriting.
 
-Kompaniyangiz boşqa vaqt tanlamagan bólsa, kod 15 daqiqa hisobga olinadi. U faqat siz uni kiritgan brauzerda hisobga olinadi. Tizimga kirişda kiritgan kodingiz ham hisobga olinadi.
+Kompaniyangiz boşqa muddat tanlamagan bólsa, kod 15 daqiqa amal qiladi. U faqat kiritilgan brauzerda hisobga olinadi. Hisobga kirişda kiritgan kodingiz ham hisobga olinadi.
 
-| Qaçon | Nima kod sóraydi |
+| Qaçon | Nima uçun kod sóraladi |
 |---|---|
-| Har doim | Yordamçi yoki iş jarayonini naşr qiliş, naşr kórib çiqilişi bóyiça qaror qiliş va tayyor iş jarayonini órnatiş |
-| Har doim | Tóplamni órnatiş |
-| Har doim | Yordamçi yoki tóplamning avvalgi versiyasiga qaytiş |
-| Har doim | Modelni sinaş, uni yoqiş va unga kompaniya ma’lumotlari bilan işlaşga ruxsat beriş |
-| Har doim | Maxsus yozuvni oçiqroq qiliş |
-| Har doim | Kompaniya orqali kirişni, provisioning tokenlarini, şu xavfsizlik qoidalarini hamda butun kompaniya bilan ulaşilgan fayllar bu yerdagi odamlarga yetib borişini ózgartiriş |
-| Ega uni yoqqan bólsa | Odamlar va jamoalarni, umumiy ulanişlarni, kónikmalarni, uçraşuv sozlamalarini va kompaniya sozlamalarini boşqariş, ma’lumotlarni import qiliş va [hisobingizni yopiş](closing-your-account.md) |
+| Har doim | Yordamçi yoki jarayonni e’lon qiliş, e’lon qilişdan oldingi tekşiruv bóyiça qaror qiliş va tayyor jarayonni órnatiş |
+| Har doim | Tayyor yeçimni órnatiş |
+| Har doim | Yordamçi yoki tayyor yeçimning avvalgi versiyasiga qaytiş |
+| Har doim | AI modelini sinaş, uni yoqiş va unga kompaniya ma’lumotlari bilan işlaşga ruxsat beriş |
+| Har doim | Reyestr yozuvining maxfiylik darajasini pasaytiriş |
+| Har doim | Korporativ kirişni, xodimlarga avtomatik hisob oçiş kalitlarini, şu xavfsizlik qoidalarini va butun kompaniyaga oçiq fayllar bu yerdagi xodimlarga kórinişini ózgartiriş |
+| Taşkilot egasi yoqqan bólsa | Xodimlar va jamoalarni, umumiy ulanişlarni, kónikmalarni, uçraşuv va kompaniya sozlamalarini boşqariş, ma’lumotlarni import qiliş va [taşkilot hisobini yopiş](closing-your-account.md) |
 
-[Saqlaş muddatlari](retention.md) qoidasini belgilaş va [huquqiy saqlaş talabini](legal-hold.md) qóyiş yoki bekor qiliş kod sóramaydi.
+[Saqlaş muddati](retention.md) qoidasini belgilaşda va [óçirişga huquqiy taqiq](legal-hold.md) qóyiş yoki uni bekor qilişda kod sóralmaydi.
 
-## Kompaniyangiz uçun qoidalarni tanlaş
+## Kompaniya uçun qoidalarni tanlaş
 
-Ularni faqat ega ózgartira oladi. Ular **Security** sahifasida, **Company confirmation rules** (kompaniyaning tasdiqlaş qoidalari) ostida turadi va ularni hamma óqiy oladi.
+Ularni faqat taşkilot egasi ózgartira oladi. Qoidalar **Xavfsizlik** sahifasidagi **Kompaniyada kod sóraş qoidalari** bólimida turadi va ularni hamma óqiy oladi.
 
-- **Also require a recent code for administration** (boşqaruv uçun ham yaqinda kiritilgan kodni talab qiliş) jadvalning oxirgi qatorini qóşadi. Ega uni yoqmaguniça u óçirilgan bóladi.
-- **Ask for another code after** (şundan keyin yana kod sóraş) kod qança vaqt hisobga olinişini belgilaydi: 1 daqiqadan 60 daqiqagaça.
+- **Boşqaruv işlarida ham yaqinda kiritilgan kodni talab qiliş** yoqilsa, jadvalning oxirgi qatoridagi amallar uçun ham kod sóraladi. Taşkilot egasi yoqmaguniça bu qoida óçirilgan bóladi.
+- **Kiritilgan kodning amal qiliş muddati** kod qança vaqt hisobga olinişini belgilaydi: 1 daqiqadan 60 daqiqagaça.
 
-**Save security settings** (xavfsizlik sozlamalarini saqlaş) tugmasini bosing. Saqlaşda yaqinda kiritilgan kod sóraladi.
+**Xavfsizlik sozlamalarini saqlaş** tugmasini bosing. Saqlaş uçun yaqinda kiritilgan kod sóraladi.
 
-Birinçi qoidani yoqişdan oldin **Who has set up an authenticator app** (autentifikator ilovasini kimlar sozlagan) bólimiga qarang. Bu róyxatni faqat egalar va administratorlar kóradi. **Not set up** (sozlanmagan) deb belgilangan har kim bu ózgarişlarni qilişdan oldin ilovani sozlaşi kerak.
+Birinçi qoidani yoqişdan oldin **Kimlar autentifikator ilovasini sozlagan** róyxatiga qarang. Uni faqat taşkilot egalari va administratorlar kóradi. Yonida **Sozlanmagan** deb yozilgan xodim bunday ózgarişlarni qiliş uçun avval ilovani sozlaşi kerak bóladi.
 
 ## Telefoningizni yóqotsangiz
 
-- **Sizda tiklaş kodi bor.** Kirişda undan foydalaning. Keyin **Security**, sóngra **Manage authenticator app** (autentifikator ilovasini boşqariş) ni oçing. Yangi telefonga ótiş uçun ikki bosqiçli kirişni boşqa tiklaş kodi bilan óçiring va uni qaytadan sozlang.
-- **Sizda ikkalasi ham yóq.** Kompaniyangiz uçun Ensemus’ni yurituvçi odamga murojaat qiling. U bu siz ekaningizni tekşirgaç, eski sozlamani bekor qilib beradi. Taşkilotingizda heç kimda buning uçun tugma yóq.
+- **Tiklaş kodingiz bor.** Hisobga şu kod bilan kiring. Keyin **Xavfsizlik** sahifasini, undan **Autentifikator ilovasini boşqariş** bólimini oçing. Yangi telefonga ótiş uçun ikki bosqiçli kirişni boşqa tiklaş kodi bilan óçirib qóying va uni qaytadan sozlang.
+- **Telefon ham, kod ham yóq.** Kompaniyangizda Ensemus’ni boşqaradigan mutaxassisga murojaat qiling. U bu haqiqatan siz ekaningizni tekşirgandan keyin ikki bosqiçli kirişni bekor qilib bera oladi. Taşkilotingizda heç kimda buning uçun tugma yóq.
 
-Óşa sahifada **Replace recovery codes** (tiklaş kodlarini almaştiriş) sizga yangi kodlar beradi va eskilarini bekor qiladi. **Turn off two-step sign-in** (ikki bosqiçli kirişni óçiriş) ilovani va har bir tiklaş kodini olib taşlaydi. Ikkalasi ham parolingizni, agar u bólsa, va kodni sóraydi.
+Óşa sahifadagi **Tiklaş kodlarini yangilaş** tugmasi sizga yangi kodlar beradi va eskilarini bekor qiladi. **Ikki bosqiçli kirişni óçirib qóyiş** tugmasi ilovani va barça tiklaş kodlarini hisobingizdan olib taşlaydi. Ikkalasi uçun ham kod va, agar bor bólsa, parolingiz sóraladi.
 
-## Nima qila olmaydi
+## Nimalarni qilib bólmaydi
 
-- **U hammani ikki bosqiçli kirişdan foydalanişga majburlay olmaydi.** Qoidalar kirişga emas, muhim ózgarişlarga tegişli.
-- **U SMS yoki elektron poçta orqali kod yubormaydi.**
+- **Hammani ikki bosqiçli kirişdan foydalanişga majbur qilib bólmaydi.** Qoidalar kirişga emas, muhim ózgarişlarga tegişli.
+- **SMS yoki elektron poçta orqali kod yuborilmaydi.**
 
-## Rad etganda
+## Rad etilsa
 
-| Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
+| Ekranda | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| Those details could not be used. Check them, or wait for the next app code. (Bu ma’lumotlardan foydalanib bólmadi. Ularni tekşiring yoki ilovadagi keyingi kodni kuting.) | Parol yoki kod notóǵri yoxud kod allaqaçon işlatilgan | Yangi kodni kuting. Telefoningiz soatini tekşiring |
-| Too many attempts. Wait before trying a new code. (Juda kóp urinildi. Yangi kodni sinaşdan oldin kuting.) | Juda kóp uriniş bólgan. Ketma-ket 10 ta notóǵri koddan keyin 15 daqiqa davomida heç qanday kod işlamaydi | Kuting, keyin bir marta urinib kóring |
-| Set up an authenticator app first. (Avval autentifikator ilovasini sozlang.) | Bu ózgarişga kod kerak, sizda esa ilova sozlanmagan | Uni sozlang, keyin ózgarişni yana bajaring |
-| An authenticator setup is already waiting. (Autentifikatorni sozlaş allaqaçon kutib turibdi.) | Siz avval boşlagansiz va tugatmagansiz | Saqlab qóygan kalitingizdan olingan kodni kiriting. Kalitni yóqotgan bólsangiz, Ensemus’ni yurituvçi odamdan boşlangan sozlaşni bekor qilib berişni sórang |
-| Sign in again, then restart setup. (Qaytadan kiring, keyin sozlaşni boşidan boşlang.) | Tizimga ançadan beri kirgansiz yoki kiriş sozlaş paytida ózgargan | Qaytadan kiring. Kompaniyangiz orqali kirsangiz, óşa yerda kiring |
+| Kiritilgan ma’lumotlar mos kelmadi. Ularni tekşiring yoki ilovada keyingi kod çiqişini kuting. | Parol yoki kod notóǵri yoxud kod allaqaçon işlatilgan | Yangi kodni kuting. Telefoningiz soatini tekşiring |
+| Juda kóp urinildi. Biroz kutib, yangi kodni kiriting. | Juda kóp urinilgan. Ketma-ket 10 ta notóǵri koddan keyin 15 daqiqa davomida heç qanday kod işlamaydi | Kuting, keyin bir marta urinib kóring |
+| Avval autentifikator ilovasini sozlang. | Bu ózgariş uçun kod kerak, sizda esa ilova sozlanmagan | Ilovani sozlang, keyin ózgarişni qaytadan kiriting |
+| Autentifikator ilovasini sozlaş allaqaçon boşlangan. | Siz avval sozlaşni boşlab, oxiriga yetkazmagansiz | Saqlab qóygan kalitingiz asosidagi kodni kiriting. Kalitni yóqotgan bólsangiz, Ensemus’ni boşqaradigan mutaxassisdan boşlangan sozlaşni bekor qilib berişni sórang |
+| Hisobingizga qaytadan kiring, keyin sozlaşni boşidan boşlang. | Hisobingizga ança oldin kirgansiz yoki kiriş sozlaş paytida ózgargan | Qaytadan kiring. Korporativ hisob orqali kirsangiz, óşa yerda kiring |

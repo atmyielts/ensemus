@@ -8,6 +8,7 @@ import { startWorkflowRunAction } from '@/server/process-run-actions';
 import type { ProcessRunFormState } from '@/lib/process-run-input';
 import { ErrorNotice } from '../ui';
 import { SubmitButton } from '../submit-button';
+import { useText } from '../words';
 export function ProcessStartForm({
   organizationId,
   specs,
@@ -19,6 +20,7 @@ export function ProcessStartForm({
   requestKey: string;
   selectedSpecId?: string;
 }) {
+  const t = useText('start-workflow');
   const [state, action] = useActionState<ProcessRunFormState, FormData>(startWorkflowRunAction, {}),
     prefix = useId(),
     error = useRef<HTMLDivElement>(null),
@@ -32,15 +34,15 @@ export function ProcessStartForm({
     <form
       action={action}
       className="card fields"
-      aria-label="Start an approved workflow"
+      aria-label={t('Start an approved workflow')}
       key={state.revision ?? 0}
     >
       <div ref={error} tabIndex={-1}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
       </div>
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="requestKey" value={values?.requestKey ?? requestKey} />
-      <Label htmlFor={`${prefix}-spec`}>Workflow</Label>
+      <Label htmlFor={`${prefix}-spec`}>{t('Workflow')}</Label>
       <NativeSelect
         id={`${prefix}-spec`}
         name="specId"
@@ -48,28 +50,36 @@ export function ProcessStartForm({
         required
         aria-describedby={`${prefix}-definition-help`}
       >
-        <option value="">Choose a saved workflow</option>
+        <option value="">{t('Choose a saved workflow')}</option>
         {missing && (
-          <option value={selected}>Previously selected workflow is not currently available</option>
+          <option value={selected}>
+            {t('Previously selected workflow is not currently available')}
+          </option>
         )}
         {specs.map((spec) => (
           <option key={spec.id} value={spec.id}>
-            {spec.name} · Version {spec.versionNumber} ·{' '}
-            {spec.classification === 'restricted'
-              ? 'Restricted'
-              : spec.classification === 'confidential'
-                ? 'Confidential'
-                : spec.classification === 'public'
-                  ? 'Public'
-                  : 'Internal'}
+            {t('{name} · Version {version} · {visibility}', {
+              name: spec.name,
+              version: spec.versionNumber,
+              visibility: t(
+                spec.classification === 'restricted'
+                  ? 'Restricted'
+                  : spec.classification === 'confidential'
+                    ? 'Confidential'
+                    : spec.classification === 'public'
+                      ? 'Public'
+                      : 'Internal',
+              ),
+            })}
           </option>
         ))}
       </NativeSelect>
       <small id={`${prefix}-definition-help`}>
-        The work keeps this version even if the workflow changes later. Access, connections and
-        budget are checked again at each step.
+        {t(
+          'The work keeps this version even if the workflow changes later. Access, connections and budget are checked again at each step.',
+        )}
       </small>
-      <Label htmlFor={`${prefix}-title`}>Name this work</Label>
+      <Label htmlFor={`${prefix}-title`}>{t('Name this work')}</Label>
       <Input
         id={`${prefix}-title`}
         name="title"
@@ -78,14 +88,17 @@ export function ProcessStartForm({
         defaultValue={values?.title ?? ''}
         autoComplete="off"
       />
-      <Label htmlFor={`${prefix}-due`}>Due date (optional)</Label>
+      <Label htmlFor={`${prefix}-due`}>{t('Due date (optional)')}</Label>
       <Input id={`${prefix}-due`} name="dueAt" type="date" defaultValue={values?.dueAt ?? ''} />
       <p className="notice">
-        Starting creates real work for the people in this workflow. They still confirm their own
-        steps, and any email waits for someone to approve the exact message before it is sent.
+        {t(
+          'Starting creates real work for the people in this workflow. They still confirm their own steps, and any email waits for someone to approve the exact message before it is sent.',
+        )}
       </p>
       <div>
-        <SubmitButton working="Requesting the workflow">Start this workflow</SubmitButton>
+        <SubmitButton working={t('Requesting the workflow')}>
+          {t('Start this workflow')}
+        </SubmitButton>
       </div>
     </form>
   );

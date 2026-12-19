@@ -26,6 +26,7 @@ import { stepUpPath } from '@/lib/step-up';
 import { objectEditorRows, withGeneratedObjectKeys } from '@/lib/object-editor';
 import { OBJECT_LIMITS } from '@ensemus/domain/custom-object';
 import { canProduct } from '@ensemus/domain/product-policy';
+import { inWords } from './language';
 import { requireTenantForAction } from './tenant';
 import { getRuntime } from './runtime';
 import { createObjectOnce } from './object-api';
@@ -64,7 +65,7 @@ async function run(
       (error.code === 'MFA_REQUIRED' || error.code === 'SSO_REQUIRED')
     ) {
       const record = objectText(form, 'recordId');
-      return {
+      return inWords({
         code: error.code,
         values: objectFormValues(form),
         revision: (state.revision ?? 0) + 1,
@@ -77,14 +78,14 @@ async function run(
                   ? `/o/${org}/objects/records/${record}`
                   : `/o/${org}/objects`,
               ),
-      };
+      });
     }
     if (!(error instanceof AppError)) throw error;
-    return {
+    return inWords({
       code: error.code,
       values: objectFormValues(form),
       revision: (state.revision ?? 0) + 1,
-    };
+    });
   }
   redirect(path);
 }

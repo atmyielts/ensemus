@@ -48,7 +48,11 @@ describe('the company limits form', () => {
   });
 
   it('says every limit, set or not, in words', () => {
-    expect([0, 1, 2].map(handOnWords)).toEqual(['Not allowed', '1 level', '2 levels']);
+    expect([0, 1, 2].map((levels) => handOnWords(levels))).toEqual([
+      'Not allowed',
+      '1 level',
+      '2 levels',
+    ]);
     expect(MOST_LEVELS).toBe(5);
     const lines = limitLines({
       maxDelegationDepth: 0,

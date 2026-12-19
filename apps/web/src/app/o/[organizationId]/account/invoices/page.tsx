@@ -13,14 +13,16 @@ import Link from 'next/link';
 import { BillingMoney } from '@/components/billing-money';
 import { BackLink, Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
-export const metadata = { title: 'Invoices | Ensemus' };
-const statusWords: Record<string, string> = {
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
+export const generateMetadata = titled('Invoices');
+const statusWords: Record<string, string> = phrases({
   draft: 'Draft',
   open: 'Awaiting payment',
   paid: 'Paid',
   void: 'Void',
   uncollectible: 'Uncollectible',
-};
+});
 export default async function InvoicesPage({
   params,
   searchParams,
@@ -28,6 +30,7 @@ export default async function InvoicesPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ cursor?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { cursor } = await searchParams;
   const { database, context } = await requireAccountTenant(organizationId);
@@ -38,33 +41,33 @@ export default async function InvoicesPage({
     if (!(error instanceof AppError) || error.code !== 'INVALID_INPUT') throw error;
     return (
       <div className="stack">
-        <PageHead title="Invoices" />
-        <ErrorNotice code="INVALID_INPUT" />
-        <Link href={`/o/${organizationId}/account/invoices`}>Latest invoices</Link>
+        <PageHead title={t('Invoices')} />
+        <ErrorNotice code="INVALID_INPUT" t={t} />
+        <Link href={`/o/${organizationId}/account/invoices`}>{t('Latest invoices')}</Link>
       </div>
     );
   }
   return (
     <div className="stack">
-      <BackLink href={`/o/${organizationId}/account/billing`}>Billing</BackLink>
+      <BackLink href={`/o/${organizationId}/account/billing`}>{t('Billing')}</BackLink>
       <PageHead
-        title="Invoices"
-        description="Bills for your plan and for any top-ups you ordered."
+        title={t('Invoices')}
+        description={t('Bills for your plan and for any top-ups you ordered.')}
       />
       {page.items.length === 0 ? (
-        <Empty title="No invoices yet">
-          No invoices have been created. Bills for your plan and top-ups appear here.
+        <Empty title={t('No invoices yet')}>
+          {t('No invoices have been created. Bills for your plan and top-ups appear here.')}
         </Empty>
       ) : (
         <div className="table-wrap row-titled">
           <Table>
-            <TableCaption>Invoices, most recent first</TableCaption>
+            <TableCaption>{t('Invoices, most recent first')}</TableCaption>
             <TableHeader>
               <TableRow>
-                <TableHead scope="col">Invoice</TableHead>
-                <TableHead scope="col">Status</TableHead>
-                <TableHead scope="col">Total</TableHead>
-                <TableHead scope="col">Due</TableHead>
+                <TableHead scope="col">{t('Invoice')}</TableHead>
+                <TableHead scope="col">{t('Status')}</TableHead>
+                <TableHead scope="col">{t('Total')}</TableHead>
+                <TableHead scope="col">{t('Due', undefined, 'invoice')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -73,17 +76,21 @@ export default async function InvoicesPage({
                   <TableHead scope="row">
                     <Link href={`/o/${organizationId}/account/invoices/${row.id}`}>
                       {row.invoiceNumber === null
-                        ? 'Draft invoice'
-                        : `Invoice ${row.invoiceNumber}`}
+                        ? t('Draft invoice')
+                        : t('Invoice {number}', { number: row.invoiceNumber })}
                     </Link>
-                    <p className="muted">{row.kind === 'top_up' ? 'Top-up' : 'Subscription'}</p>
+                    <p className="muted">
+                      {row.kind === 'top_up' ? t('Top-up') : t('Subscription')}
+                    </p>
                   </TableHead>
-                  <TableCell>{statusWords[row.status] ?? row.status}</TableCell>
+                  <TableCell>{t(statusWords[row.status] ?? row.status)}</TableCell>
                   <TableCell>
                     <BillingMoney amount={row.totalMicros} currency={row.currency} />
-                    {row.status === 'draft' && <p className="muted">Before final tax</p>}
+                    {row.status === 'draft' && <p className="muted">{t('Before final tax')}</p>}
                   </TableCell>
-                  <TableCell>{row.dueAt ? formatDateTime(row.dueAt) : 'Not issued'}</TableCell>
+                  <TableCell>
+                    {row.dueAt ? formatDateTime(row.dueAt, t.language) : t('Not issued')}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -94,7 +101,7 @@ export default async function InvoicesPage({
         <Link
           href={`/o/${organizationId}/account/invoices?cursor=${encodeURIComponent(page.nextCursor)}`}
         >
-          Older invoices
+          {t('Older invoices')}
         </Link>
       )}
     </div>

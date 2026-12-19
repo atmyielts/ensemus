@@ -1,35 +1,35 @@
 ---
-title: MCP orqali taşqi vositalar
+title: Boşqa tizim vositalari (MCP)
 ---
 
-# MCP orqali taşqi vositalar
+# Boşqa tizim vositalari (MCP)
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Boşqa tizim óz vositalarini Model Context Protocol, ya’ni MCP orqali taklif qilişi mumkin. Yordamçi ulardan biridan foydalana oladi, lekin faqat administrator aynan şu vositani kórib çiqqandan keyin.
+Boşqa tizim óz vositalaridan foydalanişga imkon berişi mumkin. Buning uçun Model Context Protocol, qisqaça MCP işlatiladi. Yordamçi bunday vositadan faqat administrator aynan óşa vositani tekşirgandan keyin foydalana oladi.
 
 ## Tizimni ulaş
 
-Bu qaysi tizim bólişini kompaniyangiz uçun Ensemus’ni yurituvçi odam tanlaydi. Agar **Connections** (ulanişlar) sahifasidagi turlar orasida **Tools from another system (MCP)** (boşqa tizim vositalari) bólmasa, undan buni sozlaşni sórang. Keyin administrator şu turdagi ulanişni qóşadi. Ensemus tizimga parol ham, kalit ham yubormaydi, şuning uçun ulardan birini talab qiladigan tizimdan hozirça foydalanib bólmaydi.
+Qaysi tizim ulanişini kompaniyangizda Ensemus’ni boşqaradigan mutaxassis tanlaydi. **Ulanişlar** sahifasidagi turlar orasida **Boşqa tizim vositalari (MCP)** bólmasa, undan şuni sozlaşni sórang. Keyin administrator şu turdagi ulanişni qóşadi. Ensemus tizimga parol ham, kalit ham yubormaydi. Şuning uçun ulardan birini talab qiladigan tizimni hozirça ulab bólmaydi.
 
-Ensemus har 15 daqiqada tizimdan uning vositalari róyxatini sóraydi.
+Ensemus har 15 daqiqada tizimdan vositalari róyxatini sóraydi.
 
-## Har bir vositani kórib çiqiş
+## Har bir vositani tekşiriş
 
-**Connections** sahifasida **Review its tools** (vositalarini kórib çiqiş) bandini oçing. Har bir vosita siz qaror qilguningizça şu yerda kutib turadi. Uning nomi va tavsifi boşqa tizimdan keladi va işonçli hisoblanmaydi, şuning uçun ózingiz tanlang:
+**Ulanişlar** sahifasida **Vositalarini tekşiriş** bandini oçing. Siz qaror qilmaguningizça har bir vosita şu yerda kutib turadi. Vositaning nomi va tavsifi boşqa tizimdan keladi va işonçli hisoblanmaydi, şuning uçun quyidagilarni ózingiz tanlang:
 
-- u nima qilişi mumkin: faqat ma’lumot óqiydimi yoki nimanidir ózgartiradimi
-- yordamçi bu vositadan foydalanayotganda kórgan bólişi mumkin bólgan eng maxfiy ma’lumot. Çeklangan ma’lumot heç qaçon yuborilmaydi.
+- vosita nima qilişi mumkin: faqat ma’lumot óqiydimi yoki biror narsani ózgartiradimi
+- bu vositadan foydalanayotganda yordamçi kórgan bólişi mumkin bólgan eng maxfiy ma’lumot darajasi. Qat’iy maxfiy ma’lumotlar heç qaçon yuborilmaydi.
 
-Boşqa tizim vositani biror tarzda ózgartirsa, uning tasdiǵi darhol tugaydi va u yangi kórib çiqişni kutadi.
+Boşqa tizim vositani biror jihatdan ózgartirsa, unga berilgan tasdiq darhol bekor bóladi va vosita yangi tekşiruvni kutadi.
 
-## Uni yordamçiga beriş
+## Vositani yordamçiga beriş
 
-**Avtomatlaştiriş studiyasi** sahifasida tasdiqlangan vositalar **In other connected systems** (boşqa ulangan tizimlarda) ostida turadi. Yordamçiga keraklilarini belgilang. Nimanidir ózgartiradigan vosita bólsa, yordamçini kórib çiqişda har doim ikkinçi odam kerak bóladi.
+**Avtomatlaştiriş studiyasi** sahifasida tasdiqlangan vositalar **Boşqa ulangan tizimlarda** ostida turadi. Yordamçiga keraklilarini belgilang. Ular orasida biror narsani ózgartiradigan vosita bólsa, yordamçini tekşirişda har doim ikkinçi xodim ham kerak bóladi.
 
 Yordamçi işga tuşganda:
 
-- Óqiydigan vosita darhol işlatiladi. Javobga heç qaçon kórsatma sifatida emas, faqat ma’lumot sifatida qaraladi, juda katta javob esa rad etiladi.
-- Nimanidir ózgartiradigan vosita odamni kutadi. Odam tizimni, vositani va yuboriladigan hamma narsani kóradi. Tasdiq aynan şularga tegişli bóladi. Vosita işlatilişidan oldin ózgarsa, heç narsa yuborilmaydi.
+- Faqat óqiydigan vosita darhol işlatiladi. Uning javobi ma’lumot sifatida qabul qilinadi, heç qaçon kórsatma hisoblanmaydi. Juda katta javob rad etiladi.
+- Biror narsani ózgartiradigan vosita inson qarorini kutadi. Qaror qiluvçi xodim tizimni, vositani va yuboriladigan hamma narsani kóradi. Tasdiq faqat şularga tegişli bóladi. Vosita işlatilişidan oldin ózgarsa, heç narsa yuborilmaydi.
 
-Boşqa tizim ózgariş bajarilganini aniq aytmasa, Ensemus uni noma’lum deb qayd etadi, uni heç qaçon óz-ózidan takrorlamaydi va odamdan tekşirib kórişni sóraydi. [Yuborilgan, yuborilmagan va noma’lum](sent-failed-unknown.md) sahifasiga qarang.
+Boşqa tizim ózgariş bajarilganini aniq aytmasa, Ensemus natijani noma’lum deb qayd etadi, uni óziça heç qaçon takrorlamaydi va xodimdan tekşirib kórişni sóraydi. [Yuborilgan, yuborilmagan va noma’lum](sent-failed-unknown.md) sahifasiga qarang.

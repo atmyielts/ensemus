@@ -51,6 +51,7 @@ function build() {
     submitCredentials,
     readInteractiveSession,
     endSessions,
+    language,
     account,
   } = createAuth({
     databaseUrl: readSecret('DATABASE_URL_AUTH'),
@@ -77,6 +78,8 @@ function build() {
     submitCredentials,
     readInteractiveSession,
     endSessions,
+    /** The language a person chose, kept with them for their emails and their next browser (ADR-075). */
+    language,
     /** The one provider set up for the whole deployment, for its button on the sign-in page. */
     signInProvider: provider ? { id: provider.oidc.providerId, name: provider.name } : null,
     /** Password reset, email verification and change, through Better Auth's router (0571). */

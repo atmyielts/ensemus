@@ -1,32 +1,32 @@
 ---
-title: Kompaniyangiz bóylab qidiruv
+title: Kompaniya bóyiça qidiruv
 ---
 
-# Kompaniyangiz bóylab qidiruv
+# Kompaniya bóyiça qidiruv
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-**Search** (qidiruv) taşkilotingizdagi narsalarni nomi bóyiça, hujjatlar içidagi sózlarni esa matni bóyiça topadi.
+**Qidiruv** taşkilotingizdagi narsalarni nomi bóyiça, hujjatlarni esa içidagi sózlar bóyiça topadi.
 
 ## Qidiriş
 
-Istalgan sahifaning yuqorisidagi **Search** tugmasini bosing, nom, sóz yoki ibora yozing va **Search** tugmasini bosing. Har bir natijada uning nima ekani yozilgan bóladi va u óz sahifasiga olib boradi.
+Istalgan sahifa yuqorisidagi **Qidiruv** tugmasini bosing, nom, sóz yoki ibora yozing va yana **Qidiruv** tugmasini bosing. Har bir natijada uning nima ekani yozilgan. Natijani bossangiz, uning óz sahifasi oçiladi.
 
-U işlar, mijozlar, loyihalar, odamlar, jamoalar, maxsus yozuvlar, faktlar va hujjatlardagi parçalarni topadi. Arxivlangan mijoz yoki loyiha ham topiladi va **Archived** (arxivlangan) deb belgilanadi.
+Vazifalar, mijozlar, loyihalar, xodimlar, jamoalar, reyestr yozuvlari, faktlar va hujjatlardagi parçalarni topiş mumkin. Arxivlangan mijoz yoki loyiha ham topiladi va **Arxivda** deb belgilanadi.
 
-## Siz nimani kórasiz
+## Nimalar kórinadi
 
-Faqat şusiz ham oça oladigan narsalaringizni. Siz bilan ulaşilmagan mijoz, iş, yozuv yoki hujjat kórinmaydi va nimadir tuşirib qoldirilgani haqida heç narsa aytilmaydi. Fakt faqat u nima haqida ekanini va uning ortidagi har bir manbani kóra olsangiz paydo bóladi.
+Faqat ózingizga oçiq narsalar. Sizga oçilmagan mijoz, vazifa, yozuv yoki hujjat natijalarda çiqmaydi va nimadir kórsatilmagani haqida heç narsa aytilmaydi. Fakt faqat u nima haqida ekanini va unga asos bólgan barça manbalarni kóra olsangiz çiqadi.
 
-## Nima qilmaydi
+## Nimalarni qilib bólmaydi
 
-- Elektron poçta manzillari, izohlar yoki tasdiqdagi xabarlar bóyiça qidirmaydi.
-- Eng mos natijalarning çeklangan sonini kórsatadi. Kerakli narsa çiqmasa, aniqroq sóz yozing.
+- Elektron poçta manzillari, qaydlar va tasdiq sórovlaridagi xabarlar bóyiça qidirilmaydi.
+- Eng mos natijalarning çeklangan soni kórsatiladi. Keraklisi çiqmasa, aniqroq sóz yozing.
 
-## Heç narsa topilmaganda
+## Heç narsa topilmasa
 
-**Nothing matches that search** (bu qidiruvga heç narsa mos kelmadi) siz kóra oladigan narsalar orasida mos keladigani yóqligini bildiradi. Qisqaroq sózni yoki nomning butun sózdan iborat qismini yozib kóring.
+**Heç narsa topilmadi** yozuvi siz kóra oladigan narsalar orasida mosi yóqligini bildiradi. Qisqaroq sózni yoki nomdagi bitta tóliq sózni yozib kóring.
 
 ## Boşqa taşkilot nimani kóradi
 
-Heç narsani. Ikki taşkilot bir xil nomlardan foydalanişi mumkin va har biri faqat óziniki bólgan narsani topadi.
+Heç narsani. Ikki taşkilotda bir xil nomlar bólişi mumkin, lekin har biri faqat óziniki bólgan narsalarni topadi.

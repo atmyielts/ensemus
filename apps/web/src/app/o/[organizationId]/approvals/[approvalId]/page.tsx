@@ -152,7 +152,7 @@ export default async function ApprovalPage({
 
   // One sentence: who asked, whom, and by when (or how it ended).
   const asker = requestedByMe
-    ? t('You')
+    ? t('You', undefined, 'asker')
     : agent
       ? t('The assistant {agentName}', { agentName: agent.agentName })
       : (requesterName ?? t('Ensemus'));
@@ -405,7 +405,7 @@ export default async function ApprovalPage({
             <Card asChild>
               <section className="card" aria-labelledby="email-heading">
                 <h2 id="email-heading">{t('The exact email')}</h2>
-                <ExactEmail payload={(approval.action as { payload?: unknown }).payload} />
+                <ExactEmail t={t} payload={(approval.action as { payload?: unknown }).payload} />
               </section>
             </Card>
           )}

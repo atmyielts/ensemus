@@ -1,68 +1,68 @@
 ---
-title: Xotira va faktlar
+title: Kompaniya xotirasi va faktlar
 ---
 
-# Xotira va faktlar
+# Kompaniya xotirasi va faktlar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Fakt — kompaniyangiz tayanmoqçi bólgan bitta qisqa fikr, masalan muddat yoki aloqa ma’lumoti. Har bir fakt ortida hujjatdagi parça turadi va unga faqat ikkinçi odam tekşirganidan keyin işoniladi. Faktlar kompaniyaning Ensemus’da kóriş va tekşiriş mumkin bólgan xotirasidir.
+Fakt — kompaniyangiz tayanadigan bitta qisqa ma’lumot, masalan muddat yoki aloqa ma’lumoti. Har bir fakt hujjatdagi parçaga asoslanadi va unga faqat ikkinçi xodim tekşirganidan keyin işonsa bóladi. Faktlar kompaniyaning Ensemus’da kóriş va tekşiriş mumkin bólgan xotirasidir.
 
 ## Fakt taklif qiliş
 
-A’zolar, administratorlar va egalar fakt taklif qila oladi.
+Faktni xodimlar, administratorlar va taşkilot egalari taklif qila oladi.
 
-1. **Bilimlar** bólimini, keyin **Find a passage** (parçani topiş) sahifasini oçing va kerakli sózlarni qidiring.
-2. Parça yonidagi **Propose a fact from this passage** (şu parçadan fakt taklif qiliş) havolasini tanlang.
-3. **The fact, in your own words** (fakt, óz sózlaringiz bilan) maydonini tóldiring. Faqat bitta fikr yozing.
-4. **What it is about** (u nima haqida) ostida hujjatning ózini, işni, odamni yoki jamoani tanlang.
-5. **Kind of fact** (fakt turi) ni tanlang: **Summary** (xulosa), **Deadline** (muddat), **Contact** (aloqa ma’lumoti), **Requirement** (talab) yoki **Status** (holat).
-6. **Propose fact** (faktni taklif qiliş) tugmasini bosing.
+1. **Bilimlar bazasi** bólimini, keyin **Hujjatlardan parça topiş** sahifasini oçing va kerakli sózlarni qidiring.
+2. Parça yonidagi **Şu parça asosida fakt taklif qiliş** havolasini bosing.
+3. **Fakt, óz sózlaringiz bilan** maydonini tóldiring. Faqat bitta fikr yozing.
+4. **Nimaga tegişli** maydonida hujjatning ózini, vazifani, xodimni yoki jamoani tanlang.
+5. **Fakt turi** maydonida **Qisqaça mazmuni**, **Muddat**, **Aloqa ma’lumoti**, **Talab** yoki **Holat** variantini tanlang.
+6. **Faktni taklif qiliş** tugmasini bosing.
 
-Şundan keyin u **Needs review** (kórib çiqiş kerak) deb kórinadi. Tugmani bosişdan oldin faktni yana bir marta óqing, çunki keyin uni tahrirlab ham, qaytarib olib ham bólmaydi.
+Şundan keyin fakt **Tekşiriş kerak** holatida kórinadi. Tugmani bosişdan oldin faktni yana bir marta óqing: keyin uni tahrirlab ham, qaytarib olib ham bólmaydi.
 
 ## Faktni kim kóra oladi
 
-Faqat uning ortidagi hujjatni ham, u nima haqida bólsa, óşa narsani ham óqiy oladigan odamlar. Fakt şu ikkisidan maxfiyroǵi qançalik maxfiy bólsa, şunçalik maxfiy. Kimdir hujjatga kiriş huquqini yóqotsa, faktni ham yóqotadi.
+Uni faqat asosidagi hujjatni ham, fakt tegişli bólgan narsani ham óqiy oladigan xodimlar kóradi. Faktning maxfiylik darajasi şu ikkisidan yuqoriroǵiga teng bóladi. Xodimning hujjatni kóriş huquqi olib qóyilsa, u faktni ham kóra olmaydi.
 
 ## Faktni tekşiriş
 
-Faktni faqat ega yoki administrator tekşira oladi, lekin ózi taklif qilganini heç qaçon tekşira olmaydi. Uni óqiy oladigan egalar va administratorlarga xabar beriladi, fakt **Tasdiqlaşlar** sahifasida ham kutib turadi.
+Faktni faqat taşkilot egasi yoki administrator tekşira oladi, lekin ózi taklif qilganini heç qaçon tekşira olmaydi. Faktni óqiy oladigan taşkilot egalari va administratorlarga xabar beriladi, fakt **Tasdiqlaş** sahifasida ham kutib turadi.
 
-1. Faktni oçing va **Supporting passages** (tasdiqlovçi parçalar) bólimini óqing.
-2. **Review the claim** (fikrni kórib çiqiş) ostida **Decision** (qaror) ni tanlang: **Verify this claim** (bu fikrni tasdiqlaş) yoki **Reject this claim** (bu fikrni rad etiş).
-3. **Reason** (sabab) ni yozing va **Save review** (kórib çiqişni saqlaş) tugmasini bosing.
+1. Faktni oçing va **Asos bólgan parçalar** bólimini óqing.
+2. **Faktni tekşiring** bólimida **Qaror** maydonida **Faktni tasdiqlaş** yoki **Faktni rad etiş** variantini tanlang.
+3. **Sababi** maydonini tóldiring va **Qarorni saqlaş** tugmasini bosing.
 
-Keyin faktda **Verified** (tasdiqlangan) yoki **Rejected** (rad etilgan) yozuvi, uni kim va qaçon tekşirgani kórinadi. Sahifa sababni qayta kórsatmaydi.
+Keyin fakt **Tasdiqlangan** yoki **Rad etilgan** holatida kórinadi, uni kim va qaçon tekşirgani ham yoziladi. Sabab sahifada qayta kórsatilmaydi.
 
-Taşkilotingizda ega yoki administrator bitta bólsa, uning óz faktlari şunday rolga ega boşqa odam tekşira olmaguniça **Needs review** holatida qoladi.
+Taşkilotingizda faqat bitta taşkilot egasi yoki administrator bólsa, uning óz faktlari şu rolga ega boşqa xodim tekşirguniça **Tekşiriş kerak** holatida qoladi.
 
 ## Holatlar nimani anglatadi
 
 | Holat | Ma’nosi |
 |---|---|
-| **Needs review** | Uni heç kim tekşirmagan. Unga tayanmang |
-| **Verified** | Ikkinçi odam parça uni tasdiqlaşiga rozi bólgan |
-| **Rejected** | Ikkinçi odam uni rad etgan. U róyxatda qoladi |
-| **Needs another review** (yana kórib çiqiş kerak) | Uning ortidagi hujjatlardan biri olib taşlangan. Qolganlari uni hali ham tasdiqlaydimi, tekşiring |
+| **Tekşiriş kerak** | Faktni hali heç kim tekşirmagan. Unga tayanmang |
+| **Tasdiqlangan** | Ikkinçi xodim parça bu faktni tasdiqlaşiga rozi bólgan |
+| **Rad etilgan** | Ikkinçi xodim faktni rad etgan. U róyxatda qoladi |
+| **Qayta tekşiriş kerak** | Faktga asos bólgan hujjatlardan biri óçirilgan. Qolganlari uni hali ham tasdiqlaydimi, şuni tekşiring |
 
-Hujjatning yangiroq versiyasi paydo bólsa, uning faktlarida **A document has a newer version. Check the passage again.** (Hujjatning yangiroq versiyasi bor. Parçani qayta tekşiring.) deb yoziladi. Faktning holati ózgarmaydi, lekin u endi yordamçilarga berilmaydi. Unga tayanişdan oldin yangi versiyani kóring. Fikr ózgargan bólsa, yangi versiyadan yangi fakt taklif qiling.
+Hujjatning yangiroq versiyasi paydo bólsa, unga asoslangan faktlarda **Hujjatning yangiroq versiyasi bor. Parçani qayta tekşiring.** deb yoziladi. Faktning holati ózgarmaydi, lekin u endi yordamçilarga berilmaydi. Faktga tayanişdan oldin yangi versiyani kóring. Ma’lumot ózgargan bólsa, yangi versiyadan yangi fakt taklif qiling.
 
 ## Yordamçilar faktlardan qanday foydalanadi
 
-Işga tuşiriş paytida yordamçiga **Verified** holatidagi fakt berilişi mumkin. Bu faqat fakt ortidagi har bir hujjat yordamçining sozlamalarida tanlangan va yangiroq versiyasi bólmasa, uning parçalari ham foydalanilayotgan bólsa va yordamçi kim uçun işlayotgan bólsa, óşa odam faktni kóra olsa, sodir bóladi. Tasdiqlanmagan faktlar unga berilmaydi. [Agent studiyasi](agent-studio.md) sahifasiga qarang.
+Işga tuşiriş paytida yordamçiga **Tasdiqlangan** fakt berilişi mumkin. Buning uçun faktga asos bólgan har bir hujjat yordamçining sozlamalarida tanlangan va yangiroq versiyasi yóq bólişi, uning parçalari ham işlatilayotgan bólişi va yordamçi kim uçun işlayotgan bólsa, óşa xodim faktni kóra olişi kerak. Tasdiqlanmagan faktlar yordamçiga berilmaydi. [Avtomatlaştiriş studiyasi](agent-studio.md) sahifasiga qarang.
 
-## Nima qila olmaydi
+## Nimalarni qilib bólmaydi
 
-- **Yordamçilar fakt qóşmaydi.** Yordamçining sozlamalarida **Company memory** (kompaniya xotirasi) bandi va undagi **Suggest facts for a person to check** (odam tekşirişi uçun fakt taklif qiliş) tanlovi bor. Hozirça u heç narsani ózgartirmaydi.
+- **Yordamçilar fakt qóşmaydi.** Yordamçining sozlamalarida **Kompaniya xotirasi** maydoni va undagi **Xodim tekşirişi uçun faktlar taklif qiliş** varianti bor. Hozirça u heç narsaga ta’sir qilmaydi.
 - **Yordamçilarda bir işga tuşirişdan keyingisiga óz-ózidan yiǵilib boradigan alohida kompaniya xotirasi yóq.**
-- Fakt sahifasida tasdiqlangan faktga e’tiroz bildirib, kórib çiqişni bekor qilib yoki faktni boşqasiga almaştirib bólmaydi. Tasdiqlangan fakt notóǵri bólsa, taşkilot egasiga yoki administratoriga ayting. Hujjatni olib taşlaş faqat unga tayangan faktlarni ham olib taşlaydi. [Manbaga kiriş huquqini olib taşlaş](removing-access.md) sahifasiga qarang.
+- Fakt sahifasida tasdiqlangan faktga e’tiroz bildirib, tekşiruvni bekor qilib yoki faktni boşqasiga almaştirib bólmaydi. Tasdiqlangan fakt notóǵri bólsa, taşkilot egasiga yoki administratorga ayting. Hujjat óçirilsa, faqat unga asoslangan faktlar ham óçadi. [Manbaga kiriş huquqini olib taşlaş](removing-access.md) sahifasiga qarang.
 
-## Rad etganda
+## Rad etilsa
 
-| Siz kórasiz | Bu nimani anglatadi |
+| Ekranda | Bu nimani anglatadi |
 |---|---|
-| A fact needs a supporting passage from a source that is still available. (Fakt uçun hali ham mavjud manbadan tasdiqlovçi parça kerak.) | Hujjat olib taşlangan yoki siz uni endi óqiy olmaysiz. Boşqa parçadan boşlang |
-| Someone other than the person who suggested this fact has to verify it, signed in as themselves. (Uni bu faktni taklif qilgan odam emas, boşqa odam óz hisobi bilan kirib tasdiqlaşi kerak.) | Buni siz taklif qilgansiz. Boşqa ega yoki administratordan sórang |
-| Please give a reason, so others know why. (Boşqalar nima uçunligini bilişi uçun sababini yozing.) | **Reason** maydonini tóldiring |
-| Someone else changed this first. Check the latest version and try again. (Buni sizdan oldin boşqa odam ózgartirdi. Eng sónggi versiyani tekşirib, qayta urinib kóring.) | Kimdir uni sizdan oldin kórib çiqqan. Sahifani qayta yuklang |
+| Faktni tasdiqlaydigan parça kerak, uning manbasi hozir ham mavjud bólişi lozim. | Hujjat óçirilgan yoki siz uni endi óqiy olmaysiz. Boşqa parçadan boşlang |
+| Faktni uni taklif qilgan xodim emas, óz hisobi bilan kirgan boşqa xodim tasdiqlaşi kerak. | Bu faktni ózingiz taklif qilgansiz. Boşqa taşkilot egasi yoki administratordan sórang |
+| Sababini yozing, bu boşqalarga tuşunarli bóladi. | **Sababi** maydonini tóldiring |
+| Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring. | Faktni kimdir sizdan oldin tekşirgan. Sahifani yangilang |

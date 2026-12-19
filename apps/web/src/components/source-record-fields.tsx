@@ -1,5 +1,7 @@
 import type { RecordFields } from '@ensemus/domain/business-connector';
-export const sourceStreamLabels: Readonly<Record<string, string>> = {
+import { ENGLISH, phrase, phrases, type Text } from '@/lib/text';
+/** In English: whoever shows one asks for it in the reader's language. */
+export const sourceStreamLabels: Readonly<Record<string, string>> = phrases({
   'crm.accounts': 'CRM accounts',
   'crm.contacts': 'CRM contacts',
   'crm.deals': 'CRM deals',
@@ -8,10 +10,10 @@ export const sourceStreamLabels: Readonly<Record<string, string>> = {
   'accounting.invoices': 'Accounting invoices',
   'accounting.bills': 'Accounting bills',
   'accounting.payments': 'Accounting payments',
-};
-const fieldLabels: Readonly<Record<string, string>> = {
+});
+const fieldLabels: Readonly<Record<string, string>> = phrases({
   name: 'Name',
-  status: 'Status',
+  status: phrase('Status'),
   owner_ref: 'Owner reference',
   next_step: 'Next step',
   email: 'Email',
@@ -40,20 +42,28 @@ const fieldLabels: Readonly<Record<string, string>> = {
   vendor_ref: 'Vendor reference',
   direction: 'Direction',
   paid_on: 'Payment date',
-};
-export function SourceRecordFields({ fields }: { fields: RecordFields }) {
+});
+export function SourceRecordFields({ fields, t = ENGLISH }: { fields: RecordFields; t?: Text }) {
+  // The same field holds a person's name in one kind of record and a company's in another, and a number here is
+  // a document's. The same words mean something else on other pages.
+  const labelOf = (name: string) =>
+    name === 'name'
+      ? t('Name', undefined, 'record')
+      : name === 'number'
+        ? t('Number', undefined, 'record')
+        : t(fieldLabels[name] ?? name.replaceAll('_', ' '));
   return (
     <dl className="details source-record-fields">
       {Object.entries(fields).map(([name, value]) => (
         <div key={name}>
-          <dt>{fieldLabels[name] ?? name.replaceAll('_', ' ')}</dt>
+          <dt>{labelOf(name)}</dt>
           <dd>
             {value === null
-              ? 'Not provided'
+              ? t('Not provided')
               : typeof value === 'boolean'
                 ? value
-                  ? 'Yes'
-                  : 'No'
+                  ? t('Yes')
+                  : t('No')
                 : String(value)}
           </dd>
         </div>

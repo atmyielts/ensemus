@@ -55,6 +55,8 @@
     "./document-templates": "./src/document-templates.ts",
     "./audit-pack": "./src/audit-pack.ts",
     "./mail-templates": "./src/mail-templates.ts",
+    "./mail-words": "./src/mail-words.ts",
+    "./notification-words": "./src/notification-words.ts",
     "./notification-copy": "./src/notification-copy.ts",
     "./business-connector": "./src/business-connector.ts",
     "./meeting": "./src/meeting.ts",

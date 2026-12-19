@@ -10,6 +10,14 @@ import Link from 'next/link';
 import { reviseOutcomeAction } from '@/server/experience-actions';
 import { SubmitButton } from '../submit-button';
 import { ErrorNotice } from '../ui';
+import { useText } from '@/components/words';
+import { phrases } from '@/lib/text';
+const LEVELS = phrases({
+  public: 'Public',
+  internal: 'Internal',
+  confidential: 'Confidential',
+  restricted: 'Restricted',
+});
 export function PreviewForm({
   organizationId,
   draft,
@@ -25,6 +33,7 @@ export function PreviewForm({
   processes: { key: string; name: string }[];
   nextDependenciesHref: string | null;
 }) {
+  const t = useText('outcome');
   const [state, action] = useActionState(reviseOutcomeAction, {}),
     prefix = useId(),
     notice = useRef<HTMLDivElement>(null),
@@ -43,14 +52,14 @@ export function PreviewForm({
   ];
   return (
     <form action={action} className="card fields" key={state.revision ?? 0}>
-      <h2>Edit the preview</h2>
+      <h2>{t('Edit the preview')}</h2>
       <div ref={notice} tabIndex={-1}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
       </div>
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="draftId" value={draft.id} />
       <input type="hidden" name="version" value={draft.version} />
-      <Label htmlFor={`${prefix}-title`}>Work title</Label>
+      <Label htmlFor={`${prefix}-title`}>{t('Work title')}</Label>
       <Input
         id={`${prefix}-title`}
         name="title"
@@ -58,7 +67,7 @@ export function PreviewForm({
         maxLength={200}
         defaultValue={value('title', p.title)}
       />
-      <Label htmlFor={`${prefix}-objective`}>Outcome</Label>
+      <Label htmlFor={`${prefix}-objective`}>{t('Outcome')}</Label>
       <Textarea
         id={`${prefix}-objective`}
         name="objective"
@@ -67,7 +76,7 @@ export function PreviewForm({
         rows={4}
         defaultValue={value('objective', p.objective)}
       />
-      <Label htmlFor={`${prefix}-due`}>Due date (optional)</Label>
+      <Label htmlFor={`${prefix}-due`}>{t('Due date (optional)')}</Label>
       <Input
         id={`${prefix}-due`}
         name="dueAt"
@@ -76,9 +85,9 @@ export function PreviewForm({
         aria-describedby={`${prefix}-due-help`}
       />
       <p id={`${prefix}-due-help`} className="muted">
-        A date without a time. Unclear dates stay empty until you choose one.
+        {t('A date without a time. Unclear dates stay empty until you choose one.')}
       </p>
-      <Label htmlFor={`${prefix}-owner`}>Accountable owner</Label>
+      <Label htmlFor={`${prefix}-owner`}>{t('Accountable owner')}</Label>
       <NativeSelect
         id={`${prefix}-owner`}
         name="ownerMembershipId"
@@ -87,7 +96,7 @@ export function PreviewForm({
       >
         {!people.some((person) => person.id === p.ownerMembershipId) && (
           <option value={p.ownerMembershipId}>
-            Previously selected person is no longer active
+            {t('Previously selected person is no longer active')}
           </option>
         )}
         {people.map((person) => (
@@ -96,26 +105,26 @@ export function PreviewForm({
           </option>
         ))}
       </NativeSelect>
-      <Label htmlFor={`${prefix}-class`}>Who can see this</Label>
+      <Label htmlFor={`${prefix}-class`}>{t('Who can see this')}</Label>
       <NativeSelect
         id={`${prefix}-class`}
         name="classification"
         defaultValue={value('classification', p.classification)}
       >
-        {['public', 'internal', 'confidential', 'restricted'].map((c) => (
+        {Object.entries(LEVELS).map(([c, label]) => (
           <option key={c} value={c}>
-            {c.charAt(0).toUpperCase() + c.slice(1)}
+            {t(label)}
           </option>
         ))}
       </NativeSelect>
-      <Label htmlFor={`${prefix}-process`}>Related workflow suggestion (optional)</Label>
+      <Label htmlFor={`${prefix}-process`}>{t('Related workflow suggestion (optional)')}</Label>
       <NativeSelect
         id={`${prefix}-process`}
         name="suggestedProcessKey"
         defaultValue={value('suggestedProcessKey', p.suggestedProcessKey ?? '')}
         aria-describedby={`${prefix}-process-help`}
       >
-        <option value="">No workflow suggestion</option>
+        <option value="">{t('No workflow suggestion')}</option>
         {processes.map((process) => (
           <option value={process.key} key={process.key}>
             {process.name}
@@ -123,21 +132,23 @@ export function PreviewForm({
         ))}
       </NativeSelect>
       <p id={`${prefix}-process-help`} className="muted">
-        A suggestion for later. Confirming this preview creates ordinary Work and does not start
-        this workflow.
+        {t(
+          'A suggestion for later. Confirming this preview creates ordinary Work and does not start this workflow.',
+        )}
       </p>
       <fieldset className="group">
-        <legend>Success requirements</legend>
+        <legend>{t('Success requirements')}</legend>
         <p className="muted">
-          File attached; a person checks the requested name and content. Approval is required only
-          if you select reviewer approval. A manual check adds no automatic completion test.
+          {t(
+            'File attached; a person checks the requested name and content. Approval is required only if you select reviewer approval. A manual check adds no automatic completion test.',
+          )}
         </p>
         {criteria.map((c, i) => (
           <div key={i} className="fields">
             <Label htmlFor={`${prefix}-criterion-${i}`}>
               {i < p.successCriteria.length
-                ? `Requirement ${i + 1}`
-                : 'Add a requirement (optional)'}
+                ? t('Requirement {number}', { number: i + 1 })
+                : t('Add a requirement (optional)')}
             </Label>
             <Input
               id={`${prefix}-criterion-${i}`}
@@ -145,15 +156,17 @@ export function PreviewForm({
               maxLength={200}
               defaultValue={value(`criterion_${i}_label`, c.label)}
             />
-            <Label htmlFor={`${prefix}-kind-${i}`}>How requirement {i + 1} is checked</Label>
+            <Label htmlFor={`${prefix}-kind-${i}`}>
+              {t('How requirement {number} is checked', { number: i + 1 })}
+            </Label>
             <NativeSelect
               id={`${prefix}-kind-${i}`}
               name={`criterion_${i}_kind`}
               defaultValue={value(`criterion_${i}_kind`, c.kind)}
             >
-              <option value="none">A person checks it</option>
-              <option value="artifact_named">A file is attached; a person checks it</option>
-              <option value="reviewer_approved">A reviewer approves the work</option>
+              <option value="none">{t('A person checks it')}</option>
+              <option value="artifact_named">{t('A file is attached; a person checks it')}</option>
+              <option value="reviewer_approved">{t('A reviewer approves the work')}</option>
             </NativeSelect>
             {i < p.successCriteria.length && (
               <Label className="check">
@@ -163,17 +176,18 @@ export function PreviewForm({
                   value="yes"
                   defaultChecked={state.values ? value(`criterion_${i}_keep`) === 'yes' : true}
                 />
-                Keep requirement {i + 1}
+                {t('Keep requirement {number}', { number: i + 1 })}
               </Label>
             )}
           </div>
         ))}
       </fieldset>
       <fieldset className="group">
-        <legend>Work that must finish first</legend>
+        <legend>{t('Work that must finish first')}</legend>
         <p className="muted">
-          Browse 50 readable items at a time. Saved selections remain shown on every page. Save
-          changes before browsing; access is checked again when you save and confirm.
+          {t(
+            'Browse 50 readable items at a time. Saved selections remain shown on every page. Save changes before browsing; access is checked again when you save and confirm.',
+          )}
         </p>
         {dependencies.length ? (
           dependencies.map((work) => (
@@ -188,16 +202,18 @@ export function PreviewForm({
             </Label>
           ))
         ) : (
-          <p>No readable Work is available to select.</p>
+          <p>{t('No readable Work is available to select.')}</p>
         )}
         {nextDependenciesHref && (
           <Link href={nextDependenciesHref}>
-            Browse the next prerequisites (save changes first)
+            {t('Browse the next prerequisites (save changes first)')}
           </Link>
         )}
       </fieldset>
       <div>
-        <SubmitButton working="Saving the preview">Save changes and review again</SubmitButton>
+        <SubmitButton working={t('Saving the preview')}>
+          {t('Save changes and review again')}
+        </SubmitButton>
       </div>
     </form>
   );

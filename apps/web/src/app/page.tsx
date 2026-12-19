@@ -15,7 +15,7 @@ import { hasSession, signUpHref, siteLanguage } from '@/server/marketing';
 import { organizationsWithAccess } from '@/server/organizations';
 import { getRuntime } from '@/server/runtime';
 import { getText } from '@/server/language';
-import { phrases, type Text } from '@/lib/text';
+import { phrase, phrases, type Text } from '@/lib/text';
 
 // Signed-out visitors get the public landing page; anyone signed in gets exactly what they always did.
 export async function generateMetadata() {
@@ -39,7 +39,7 @@ const RESPONSIBILITY: Record<CommercialMode, { name: string; points: string[] }>
     ],
   },
   byom: {
-    name: 'Ensemus with your own models',
+    name: phrase('Ensemus with your own models'),
     points: [
       'Ensemus hosts this service and stores your organization’s data. The data stays yours.',
       'For third-party providers, you connect models with your own keys and pay those providers directly.',

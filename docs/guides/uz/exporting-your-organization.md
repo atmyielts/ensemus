@@ -1,74 +1,74 @@
 ---
-title: Taşkilotingizni eksport qiliş
+title: Taşkilot ma’lumotlarini eksport qiliş
 ---
 
-# Taşkilotingizni eksport qiliş
+# Taşkilot ma’lumotlarini eksport qiliş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Eksport — bu arxiv deb ataladigan bitta şifrlangan fayl bólib, unda taşkilotingizdagi narsalar kópçiligining nusxasi bóladi. Uni saqlab qóyişingiz yoki yangi, bóş Ensemus taşkilotiga kiritişingiz mumkin. Eksport qiliş heç narsani óçirmaydi.
+Eksport — arxiv deb ataladigan bitta şifrlangan fayl. Unda taşkilotingizdagi ma’lumotlarning kóp qismi nusxalanadi. Uni saqlab qóyişingiz yoki Ensemus’dagi yangi, bóş taşkilotga import qilişingiz mumkin. Eksport qilinganda heç narsa óçmaydi.
 
 ## Kim foydalana oladi
 
-Eksportni faqat ega sóray oladi va yuklab ola oladi. Unga ikki yól bilan kiriladi va ikkalasida ham bir xil eksportlar kórinadi:
+Eksportni faqat taşkilot egasi sóraşi va yuklab olişi mumkin. Unga ikki yól bilan kiriladi, ikkalasida ham bir xil eksportlar kórinadi:
 
-- **Hisob va yordam**, keyin **Export your data** (ma’lumotlaringizni eksport qiliş). Bu yól taşkilotingiz vaqtinça tóxtatilgan yoki tark etayotgan paytda ham işlaydi.
-- **Boşqaruv**, keyin **Export and import** (eksport va import). Import ham şu yerda.
+- **Hisob va yordam**, keyin **Ma’lumotlarni eksport qiliş**. Bu yól taşkilotingiz faoliyati tóxtatib turilganda yoki u Ensemus’dan ketayotganda ham işlaydi.
+- **Boşqaruv**, keyin **Eksport va import**. Import ham şu yerda.
 
 ## Avval kalit oling
 
-Arxiv sizdagi kalit bilan muhrlanadi. Kalit ikki qismdan iborat. Oçiq qismini Ensemus’ga qóyasiz. Maxfiy qismi sizda qoladi va arxivni faqat u oça oladi.
+Arxiv sizdagi kalit bilan himoyalanadi. Kalit ikki qismdan iborat. Oçiq kalitni Ensemus’ga kiritasiz. Yopiq kalit ózingizda qoladi, arxivni faqat óşa kalit bilan oçiş mumkin.
 
-Ensemus bilan ikkita kiçik vosita birga keladi: recipient-key kalitlarni yaratadi, open-archive esa arxivni oçadi. Ular buyruqlar oynasida işlaydi va ularga Node degan bepul dastur kerak. Ikkala vositani Ensemus’ni siz uçun yurituvçi odamdan sórang, texnik biladigan hamkasbingizdan esa yordam oling.
+Ensemus bilan birga ikkita kiçik dastur beriladi: recipient-key kalitlarni yaratadi, open-archive esa arxivni oçadi. Ular buyruqlar oynasida işlaydi va bepul Node dasturini talab qiladi. Ikkala dasturni Ensemus’ni boşqaradigan mutaxassisdan sórang, texnikani yaxşi biladigan hamkasbingizdan esa yordam oling.
 
-**Maxfiy kalitni işonçli joyda saqlang.** Uni yóqotsangiz, arxivni heç kim oça olmaydi, Ensemus’da esa uning nusxasi yóq.
+**Yopiq kalitni işonçli joyda saqlang.** Uni yóqotsangiz, arxivni heç kim oça olmaydi, Ensemus’da uning nusxasi yóq.
 
 ## Eksport sóraş
 
-1. Kalitingizni **Public key** (oçiq kalit) maydoniga qóying va **Ask for an export** (eksport sóraş) tugmasini bosing.
-2. Kuting. U fonda, bir vaqtda faqat bittadan bajariladi. Tayyor bólgaç, sizga bildirişnoma keladi.
-3. Sahifani yangilang. **Your exports** (eksportlaringiz) ostida **Ready** (tayyor) deb yozilişi kerak.
-4. Keçiktirmay **Download archive** (arxivni yuklab oliş) tugmasini bosing.
+1. Kalitingizni **Oçiq kalit** maydoniga qóying va **Eksport sóraş** tugmasini bosing.
+2. Kuting. Eksport ózi tayyorlanadi, siz işlayverişingiz mumkin. Bir vaqtda faqat bittasi tayyorlanadi. Tayyor bólgaç, sizga bildirişnoma keladi.
+3. Sahifani yangilang. **Eksportlaringiz** bólimida **Tayyor** deb yozilgan bólişi kerak.
+4. Keçiktirmasdan **Arxivni yuklab oliş** tugmasini bosing.
 
-**Uni tez va tinç paytda yuklab oling.** Ensemus’ni yurituvçi odam boşqa muddat tanlamagan bólsa, arxiv 24 soatdan keyin ombordan olib taşlanadi. Ma’lum narsalar ózgarişi bilan ham uni yuklab olib bólmay qoladi: yangi iş yoki fayllar, óçiriş yoki a’zolar, jamoalar, ulanişlar yoxud kim nimani kóra olişidagi ózgariş. Bunda yangisini sórang.
+**Arxivni darhol va taşkilotda iş kam paytda yuklab oling.** Ensemus’ni boşqaradigan mutaxassis boşqa muddat belgilamagan bólsa, arxiv 24 soatdan keyin ombordan óçiriladi. Ayrim ózgarişlardan keyin ham uni yuklab olib bólmaydi: yangi vazifa yoki fayl qóşilsa, nimadir óçirilsa yoki xodimlar, jamoalar, ulanişlar yoxud kóriş huquqlari ózgarsa. Bunda yangi eksport sórang.
 
 | Holat | Bu nimani anglatadi |
 |---|---|
-| **Waiting to start** (boşlanişi kutilmoqda) yoki **In progress** (bajarilmoqda) | Hali tayyor emas |
-| **Ready** | Tayyorlandi. Yuklab oliş tugmasi bólmasa, sababi pastdagi qatorda yozilgan |
-| **Failed** (bajarilmadi) | U tóxtab qoldi. Sababi pastdagi qatorda yozilgan |
-| **Removed** (olib taşlangan) | Fayl omborda endi yóq. Uning yozuvi saqlanib qoladi |
+| **Navbatda** yoki **Bajarilmoqda** | Hali tayyor emas |
+| **Tayyor** | Arxiv yaratildi. Yuklab oliş tugmasi bólmasa, sababi pastdagi qatorda yoziladi |
+| **Bajarilmadi** | Eksport tóxtab qoldi. Sababi pastdagi qatorda yoziladi |
+| **Óçirilgan** | Fayl omborda endi yóq. U haqidagi yozuv saqlanadi |
 
-## Içida nima bor
+## Içida nimalar bor
 
-Arxivda işlar, izohlar, fayllar, mijozlar, loyihalar, odamlarning ismlari va elektron poçta manzillari, jamoalar, yuklangan bilim hujjatlari, maxsus yozuvlar, yordamçilarning sozlamalari, qarorlar tarixi va audit jurnalining qisqartirilgan kórinişi bóladi.
+Arxivda vazifalar, izohlar, fayllar, mijozlar, loyihalar, xodimlarning ismi va elektron poçta manzili, jamoalar, bilimlar bazasiga yuklangan hujjatlar, reyestrlar, yordamçilarning sozlamalari, qarorlar tarixi va amallar tarixining qisqartirilgan kórinişi bóladi.
 
-Ba’zi narsalar ataylab qoldiriladi:
+Ayrim narsalar ataylab qóşilmaydi:
 
-- **Çeklangan işlar, fayllar va mijozlar.** Har bir eksportda ularning soni **Left out** (kiritilmagan) ostida kórsatiladi. Kerakli narsalardan nusxa olişni óşa işdagi odamlardan sórang.
-- **Parollar, kalitlar va boşqa kiriş ma’lumotlari.** Ulanişlar róyxati bóladi, lekin ularga kiriş uçun kerak bóladigan narsalar bólmaydi.
-- **Yordamçilarga oid şaxsiy materiallar**, masalan yordamçiga yozilgan xabarlar va odamlar kompaniya bilimlaridan olgan javoblar.
-- **Hisob-fakturalar, kreditlar va yordam murojaatlari.** Óşa sahifalardan kerakli narsalarni ózingiz yozib oling.
-- **Qidiruv indekslari**, bildirişnomalar va takliflar.
+- **Qat’iy maxfiy vazifalar, fayllar va mijozlar.** Ularning soni har bir eksportning **Kiritilmagan** qatorida kórsatiladi. Kerakli ma’lumotlarni nusxalab berişni óşa vazifalarda qatnaşayotgan xodimlardan sórang.
+- **Parollar, kalitlar va kiriş uçun boşqa ma’lumotlar.** Ulanişlar róyxati bóladi, lekin ularga kiriş ma’lumotlari bólmaydi.
+- **Yordamçilar bilan boǵliq şaxsiy ma’lumotlar**, masalan yordamçiga yozilgan xabarlar va xodimlar kompaniya bilimlar bazasidan olgan javoblar.
+- **Hisob-fakturalar, kreditlar va yordam xizmatiga murojaatlar.** Kerakli ma’lumotlarni óşa sahifalardan ózingiz yozib oling.
+- **Qidiruv ma’lumotlari**, bildirişnomalar va takliflar.
 
-Uning kóp qismi odam kózdan keçirişi uçun emas, kompyuter óqişi uçun tayyorlangan. Texnik yordam kerak bólişini hisobga oling.
+Arxivning kóp qismi odam óqişi uçun emas, kompyuter óqişi uçun tayyorlangan. Texnik yordam kerak bólişini hisobga oling.
 
-## Arxivni yangi taşkilotga kiritiş
+## Arxivni yangi taşkilotga import qiliş
 
-1. Yangi taşkilot yarating. Unda iş, mijoz, loyiha, jamoa, fayl yoki boşqa a’zolar bólmasligi kerak va u faqat bitta arxiv qabul qila oladi.
-2. **Boşqaruv** bólimini, keyin **Export and import** sahifasini oçing. **Take an archive into this organization** (bu taşkilotga arxiv qabul qiliş) bólimini oçing, katakçani belgilang va **Get this organization ready** (bu taşkilotni tayyorlaş) tugmasini bosing.
-3. Sahifadagi ikkita identifikatorni Ensemus’ni yurituvçi odamga bering. U arxivni maxfiy kalit bor kompyuterda buyruq yordamida kiritadi. Bu sahifa orqali arxiv yuklab bólmaydi.
-4. Tugagaç, **Warnings** (ogohlantirişlar) bólimini óqing.
-5. Odamlaringizni odatdagidek taklif qiling. Keyin **People from the archive** (arxivdagi odamlar) ostida har birining yonidagi **Link** (boǵlaş) tugmasini bosing, şunda ular ózlariga tegişli narsalarni qaytarib oladi.
+1. Yangi taşkilot yarating. Unda vazifa, mijoz, loyiha, jamoa, fayl yoki boşqa xodimlar bólmasligi kerak. Unga faqat bitta arxiv import qiliş mumkin.
+2. **Boşqaruv** bólimini, keyin **Eksport va import** sahifasini oçing. **Arxivni şu taşkilotga import qiliş** bólimini oçing, katakçani belgilang va **Taşkilotni importga tayyorlaş** tugmasini bosing.
+3. Sahifadagi ikkita kodni Ensemus’ni boşqaradigan mutaxassisga bering. U yopiq kalit turgan kompyuterda buyruq yordamida arxivni import qiladi. Arxivni bu sahifa orqali yuklab bólmaydi.
+4. Import tugagaç, **Ogohlantirişlar** bólimini óqing.
+5. Xodimlarni odatdagidek taklif qiling. Keyin **Arxivdagi xodimlar** bólimida har birining yonidagi **Boǵlaş** tugmasini bosing. Şunda ularga avval mas’ul bólgan narsalari qaytadi.
 
-Heç narsa óz-ózidan boşlanmaydi. Bajarilayotgan işlar tósilgan holda keladi, ulanişlarni qaytadan sozlaş kerak, tasdiqlaşlar esa faqat tarix sifatida keladi. Kiritilgan sozlamalar kórib çiqişni kutadi, ba’zi fayllar esa **Files awaiting review** (kórib çiqişni kutayotgan fayllar) ostida turadi.
+Heç narsa óz-ózidan boşlanmaydi. Bajarilayotgan vazifalar “Tósiq bor” holatida keladi, ulanişlarni qaytadan sozlaş kerak, tasdiqlar esa faqat tarix sifatida kóçadi. Import qilingan sozlamalar tekşiruvni kutadi, ayrim fayllar esa **Tekşiruvni kutayotgan fayllar** bólimida turadi.
 
-## Rad etganda
+## Rad etilsa
 
-| Siz kórasiz | Nima qiliş kerak |
+| Ekranda | Nima qiliş kerak |
 |---|---|
-| **Only an owner can do this** (buni faqat ega qila oladi) | Siz administratorsiz. Egadan sórang |
-| **An export of this organization is already running. Wait for it to finish.** (Bu taşkilot eksporti allaqaçon bajarilmoqda. Tugaşini kuting.) | Kuting, keyin qayta urinib kóring |
-| **That looks like a private key, so it was not used or kept.** (Bu maxfiy kalitga óxşaydi, şuning uçun u işlatilmadi va saqlanmadi.) | Oçiq qismini qóying. Maxfiy qismi boşqa biror joyga tuşgan bólsa, yangi juftlik yarating |
-| **Please check the details and try again.** (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Kalit turi mos emas. Oçiq kalitni tóliq qayta nusxalang |
-| **Data or access changed after this export started, so this copy can no longer be downloaded.** (Bu eksport boşlangandan keyin ma’lumotlar yoki kiriş huquqlari ózgardi, şuning uçun bu nusxani endi yuklab olib bólmaydi.) | Yangi eksport sórang |
+| **Buni faqat taşkilot egasi qila oladi** | Siz administratorsiz. Taşkilot egasiga murojaat qiling |
+| **Taşkilot ma’lumotlari hozir eksport qilinmoqda. Tugaşini kuting.** | Kuting, keyin qayta urinib kóring |
+| **Bu yopiq kalitga óxşaydi, şuning uçun u işlatilmadi va saqlanmadi.** | Oçiq kalitni kiriting. Yopiq kalit boşqa joyga tuşgan bólsa, yangi kalitlar juftini yarating |
+| **Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring.** | Kalit turi mos emas. Oçiq kalitni boşidan oxirigaça qayta nusxalang |
+| **Eksport boşlangandan keyin ma’lumotlar yoki ruxsatlar ózgargan, şuning uçun bu nusxani endi yuklab bólmaydi.** | Yangi eksport sórang |

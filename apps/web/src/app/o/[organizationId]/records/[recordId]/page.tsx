@@ -2,6 +2,7 @@ import { Card } from '@/components/ui/card';
 import { randomUUID } from 'node:crypto';
 import { streamRuleFor } from '@ensemus/domain/business-connector';
 import { BusinessProposalForm } from '@/components/business-proposal-form';
+import { ClientWords } from '@/components/client-words';
 import { getRuntime } from '@/server/runtime';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -9,14 +10,15 @@ import { getBusinessRecord, idSchema, listBusinessRecordReviewers } from '@ensem
 import { PageHead, ClassificationBadge } from '@/components/ui';
 import { LocalTime } from '@/components/local-time';
 import { sourceStreamLabels, SourceRecordFields } from '@/components/source-record-fields';
-import { featureOffWords } from '@/lib/feature-off';
+import { getText, titled } from '@/server/language';
 import { requireTenant, orNotFound } from '@/server/tenant';
-export const metadata = { title: 'Source record | Ensemus' };
+export const generateMetadata = titled('Source record');
 export default async function SourceRecordPage({
   params,
 }: {
   params: Promise<{ organizationId: string; recordId: string }>;
 }) {
+  const t = await getText();
   const { organizationId, recordId } = await params,
     { database, context } = await requireTenant(organizationId),
     parsed = idSchema.safeParse(recordId);
@@ -36,59 +38,65 @@ export default async function SourceRecordPage({
     sourceVersion: row.externalVersion,
     fields,
     reviewers,
-    title: 'Review a source change',
+    title: t('Review a source change'),
   };
   return (
     <div className="stack">
       <PageHead
-        title={row.displayName ?? 'Untitled source record'}
-        description={`${row.connectionDisplayName} · ${sourceStreamLabels[row.stream] ?? row.stream}`}
-        actions={<Link href={`/o/${organizationId}/records`}>Source records</Link>}
+        title={row.displayName ?? t('Untitled source record')}
+        description={`${row.connectionDisplayName} · ${t(sourceStreamLabels[row.stream] ?? row.stream)}`}
+        actions={<Link href={`/o/${organizationId}/records`}>{t('Source records')}</Link>}
       />
       <Card asChild>
         <section className="card stack" aria-labelledby="source-snapshot-heading">
-          <h2 id="source-snapshot-heading">Last read from the source</h2>
+          <h2 id="source-snapshot-heading">{t('Last read from the source')}</h2>
           <div>
-            <ClassificationBadge value={row.classification} />
+            <ClassificationBadge value={row.classification} t={t} />
           </div>
           <p>
-            Last read <LocalTime iso={row.updatedAt.toISOString()} />. This is a stored copy; check
-            the connected system for its latest state.
+            {t.parts(
+              'Last read {date}. This is a stored copy; check the connected system for its latest state.',
+              { date: <LocalTime iso={row.updatedAt.toISOString()} language={t.language} /> },
+            )}
           </p>
           <dl className="details source-record-fields">
             <div>
-              <dt>Source reference</dt>
+              <dt>{t('Source reference', undefined, 'record')}</dt>
               <dd>{row.externalId}</dd>
             </div>
             <div>
-              <dt>Source version</dt>
-              <dd>{row.externalVersion ?? 'Not provided by the source'}</dd>
+              <dt>{t('Source version')}</dt>
+              <dd>{row.externalVersion ?? t('Not provided by the source')}</dd>
             </div>
           </dl>
-          <SourceRecordFields fields={row.fields} />
+          <SourceRecordFields fields={row.fields} t={t} />
         </section>
       </Card>
       {row.classification === 'restricted' ? (
-        <p>Restricted source records cannot be proposed as external changes.</p>
+        <p>{t('Restricted source records cannot be proposed as external changes.')}</p>
       ) : !enabled ? (
         <p>
-          You can read this record here, but not propose a change.{' '}
-          {featureOffWords('Connecting outside services', 'not_turned_on')}
+          {t('You can read this record here, but not propose a change.')}{' '}
+          {t(
+            'Connecting outside services isn’t turned on here. Whoever runs Ensemus for you can turn it on.',
+          )}
         </p>
       ) : reviewers.length === 0 ? (
         <p>
-          No independent reviewer with source access is available. Ask an administrator to arrange
-          source access for a reviewer before proposing a change.
+          {t(
+            'No independent reviewer with source access is available. Ask an administrator to arrange source access for a reviewer before proposing a change.',
+          )}
         </p>
       ) : (
-        <>
+        <ClientWords t={t} areas={['source-change']}>
           {fields.length > 0 && row.externalVersion !== null && (
             <BusinessProposalForm {...proposal} requestKey={randomUUID()} kind="update" />
           )}
           {fields.length > 0 && row.externalVersion === null && (
             <p>
-              The source did not provide a record version, so field changes must be made in the
-              source system.
+              {t(
+                'The source did not provide a record version, so field changes must be made in the source system.',
+              )}
             </p>
           )}
           {row.stream === 'ticketing.tickets' && (
@@ -100,9 +108,9 @@ export default async function SourceRecordPage({
           {fields.length === 0 &&
             !row.stream.startsWith('accounting.') &&
             row.stream !== 'ticketing.tickets' && (
-              <p>This source record has no fields that can be changed here.</p>
+              <p>{t('This source record has no fields that can be changed here.')}</p>
             )}
-        </>
+        </ClientWords>
       )}
     </div>
   );

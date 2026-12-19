@@ -10,6 +10,7 @@ import {
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ClientWords } from '@/components/client-words';
 import { ConfirmForm } from '@/components/confirm-form';
 import { ExportList } from '@/components/export-list';
 import { ExportRequestForm } from '@/components/export-request-form';
@@ -19,9 +20,10 @@ import { ImportedArchiveFiles } from '@/components/imported-archive-files';
 import { ErrorNotice, PageHead } from '@/components/ui';
 import { requestImportAction } from '@/server/sovereign-actions';
 import { findOrganizationImportId } from '@/server/sovereign-runtime';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Export and import | Ensemus' };
+export const generateMetadata = titled('Export and import');
 
 const FINISHED = new Set(['completed', 'completed_with_warnings']);
 
@@ -35,6 +37,7 @@ export default async function DataPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string | string[]; files_after?: string | string[] }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { error, files_after } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -42,25 +45,25 @@ export default async function DataPage({
   if (!can(context.role, 'license.view')) notFound();
 
   const historyLink = (
-    <Link href={`/o/${organizationId}/data/work`}>History that came with imported work</Link>
+    <Link href={`/o/${organizationId}/data/work`}>{t('History that came with imported work')}</Link>
   );
 
   if (!can(context.role, 'organization.export')) {
     return (
       <>
-        <PageHead title="Export and import" />
+        <PageHead title={t('Export and import')} />
         <Card asChild>
           <section className="card" data-denied="data">
-            <h2>Only an owner can do this</h2>
+            <h2>{t('Only an owner can do this')}</h2>
             <p>
-              An archive holds nearly everything in an organization, so only an owner can export
-              one, import one or link the people in it. Ask an owner of this organization if you
-              need one.
+              {t(
+                'An archive holds nearly everything in an organization, so only an owner can export one, import one or link the people in it. Ask an owner of this organization if you need one.',
+              )}
             </p>
             <p>{historyLink}</p>
             <p>
               <Link href={`/o/${organizationId}/data/definitions`}>
-                Review imported definitions
+                {t('Review imported definitions')}
               </Link>
             </p>
           </section>
@@ -92,47 +95,52 @@ export default async function DataPage({
   return (
     <>
       <PageHead
-        title="Export and import"
-        description="Take a copy of this organization with you, or bring one in."
+        title={t('Export and import')}
+        description={t('Take a copy of this organization with you, or bring one in.')}
       />
-      <ErrorNotice code={typeof error === 'string' ? error : undefined} />
+      <ErrorNotice code={typeof error === 'string' ? error : undefined} t={t} />
       <div className="stack">
         <Card asChild>
           <section className="card" aria-labelledby="data-export">
-            <h2 id="data-export">Export this organization</h2>
+            <h2 id="data-export">{t('Export this organization')}</h2>
             <p>
-              An archive is sealed to a key you hold, so not even whoever runs Ensemus for your
-              company can read it. Restricted work is left out, because it is limited to the people
-              on it, and each export says how much was left out.
+              {t(
+                'An archive is sealed to a key you hold, so not even whoever runs Ensemus for your company can read it. Restricted work is left out, because it is limited to the people on it, and each export says how much was left out.',
+              )}
             </p>
-            <ExportRequestForm organizationId={organizationId} />
-            <h3 className="gap-above-large">Your exports</h3>
-            <ExportList organizationId={organizationId} exports={exports} />
+            <ClientWords t={t} areas={['export-request']}>
+              <ExportRequestForm organizationId={organizationId} />
+            </ClientWords>
+            <h3 className="gap-above-large">{t('Your exports')}</h3>
+            <ExportList organizationId={organizationId} exports={exports} t={t} />
           </section>
         </Card>
 
         <Card asChild>
           <section className="card" aria-labelledby="data-import">
-            <h2 id="data-import">Import an archive</h2>
+            <h2 id="data-import">{t('Import an archive')}</h2>
             {importView ? (
-              <ImportSummary organizationId={organizationId} view={importView} />
+              <ImportSummary organizationId={organizationId} view={importView} t={t} />
             ) : (
               <>
                 <p>
-                  An archive goes into a new, empty organization, and an organization takes only
-                  one. If this one already holds work, clients, projects, teams, files or other
-                  members, create a new organization for it.
+                  {t(
+                    'An archive goes into a new, empty organization, and an organization takes only one. If this one already holds work, clients, projects, teams, files or other members, create a new organization for it.',
+                  )}
                 </p>
                 <p>
-                  Bringing one in starts nothing: no work runs, nothing is sent, and approvals come
-                  across as history. Nobody gets an account from it.
+                  {t(
+                    'Bringing one in starts nothing: no work runs, nothing is sent, and approvals come across as history. Nobody gets an account from it.',
+                  )}
                 </p>
                 <ConfirmForm
                   action={requestImportAction}
                   fields={<input type="hidden" name="organizationId" value={organizationId} />}
-                  summary="Take an archive into this organization"
-                  consequence="This organization will take one archive, and it cannot take a second."
-                  confirmLabel="Get this organization ready"
+                  summary={t('Take an archive into this organization')}
+                  consequence={t(
+                    'This organization will take one archive, and it cannot take a second.',
+                  )}
+                  confirmLabel={t('Get this organization ready')}
                 />
               </>
             )}
@@ -141,12 +149,13 @@ export default async function DataPage({
 
         <Card asChild>
           <section className="card" aria-labelledby="data-people">
-            <h2 id="data-people">People from the archive</h2>
+            <h2 id="data-people">{t('People from the archive')}</h2>
             <ImportPeople
               organizationId={organizationId}
               people={people}
               candidates={candidates}
               everyone={directory}
+              t={t}
             />
           </section>
         </Card>
@@ -154,11 +163,12 @@ export default async function DataPage({
         {importId && (
           <Card asChild>
             <section className="card" id="data-files" aria-labelledby="data-file-heading">
-              <h2 id="data-file-heading">Files awaiting review</h2>
+              <h2 id="data-file-heading">{t('Files awaiting review')}</h2>
               <ImportedArchiveFiles
                 organizationId={organizationId}
                 importId={importId}
                 files={archivedFiles}
+                t={t}
                 {...(cursor?.success ? { after: cursor.data } : {})}
               />
             </section>
@@ -168,15 +178,17 @@ export default async function DataPage({
         {importView && FINISHED.has(importView.status) && (
           <Card asChild>
             <section className="card" aria-labelledby="data-history">
-              <h2 id="data-history">History</h2>
+              <h2 id="data-history">{t('History')}</h2>
               <p>
                 <Link href={`/o/${organizationId}/data/definitions`}>
-                  Review imported definitions and settings
+                  {t('Review imported definitions and settings')}
                 </Link>
               </p>
               <p>
-                Approvals, decisions and status changes from the archive are kept as a record, by
-                work. {historyLink}.
+                {t.parts(
+                  'Approvals, decisions and status changes from the archive are kept as a record, by work. {link}.',
+                  { link: historyLink },
+                )}
               </p>
             </section>
           </Card>

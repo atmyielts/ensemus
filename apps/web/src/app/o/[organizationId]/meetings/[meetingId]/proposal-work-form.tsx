@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
 import { SubmitButton } from '@/components/submit-button';
+import { useText } from '@/components/words';
 import { createWorkFromProposal } from './proposal-actions';
 
 export function ProposalWorkForm({
@@ -20,29 +21,30 @@ export function ProposalWorkForm({
   people: readonly { id: string; name: string }[];
   requestKey: string;
 }) {
+  const t = useText('meeting-work');
   const [state, action, pending] = useActionState(createWorkFromProposal.bind(null, target), {});
   const ownerId = useId();
   const draft = state.draft ?? initial;
   return (
     <details className="group" open={state.code ? true : undefined}>
-      <summary>Create work from suggestion</summary>
+      <summary>{t('Create work from suggestion')}</summary>
       <form action={action} key={state.revision ?? 0} className="form-width">
         <input type="hidden" name="requestKey" value={requestKey} />
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
         <fieldset className="fields min-w-0" disabled={pending}>
           <Label>
-            Title
+            {t('Title')}
             <Input name="title" maxLength={300} defaultValue={draft.title} required />
           </Label>
           <Label>
-            Objective
+            {t('Objective')}
             <Textarea name="objective" maxLength={10000} defaultValue={draft.objective} />
           </Label>
           <div className="grid gap-2">
-            <Label htmlFor={ownerId}>Owner</Label>
+            <Label htmlFor={ownerId}>{t('Owner', undefined, 'responsible')}</Label>
             <NativeSelect id={ownerId} name="owner" defaultValue={draft.owner} required>
               <option value="" disabled>
-                Choose an owner
+                {t('Choose an owner')}
               </option>
               {people.map((person) => (
                 <option key={person.id} value={person.id}>
@@ -52,12 +54,12 @@ export function ProposalWorkForm({
             </NativeSelect>
           </div>
           <Label>
-            Due date
-            <small>Optional. The work is late once this day is over.</small>
+            {t('Due date')}
+            <small>{t('Optional. The work is late once this day is over.')}</small>
             <Input name="due" type="date" defaultValue={draft.due} />
           </Label>
           <div>
-            <SubmitButton working="Creating work">Create work</SubmitButton>
+            <SubmitButton working={t('Creating work')}>{t('Create work')}</SubmitButton>
           </div>
         </fieldset>
       </form>

@@ -54,7 +54,7 @@ export default async function SetupPage({
             <small>{t('From the person who runs Ensemus for your company.')}</small>
           </Label>
           <Label>
-            {t('Name')}
+            {t('Name', undefined, 'person')}
             <KeptInput keep="name" name="name" autoComplete="name" required />
           </Label>
           <Label>

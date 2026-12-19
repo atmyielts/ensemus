@@ -5,6 +5,7 @@ import {
   MAX_DOCUMENT_BYTES,
   type IngestibleMediaType,
 } from '@ensemus/domain/knowledge';
+import { ENGLISH, type Text } from './text';
 
 /** A new format does not compile until it is named here. The order is the order people read. */
 const NAMES: Record<IngestibleMediaType, string> = {
@@ -28,4 +29,19 @@ export const KNOWLEDGE_FILE_KINDS = new Intl.ListFormat('en-GB', { type: 'disjun
   Object.values(NAMES),
 );
 
-export const KNOWLEDGE_FILE_HELP = `${KNOWLEDGE_FILE_KINDS}, up to ${MAX_DOCUMENT_BYTES / 1_048_576} MB. Save older Word, PowerPoint and Excel files in the current format first. A scanned PDF needs selectable text.`;
+/** What to say beside a file picker. Only plain text is named in words; every other format keeps its own name. */
+export function knowledgeFileHelp(t: Text = ENGLISH): string {
+  const kinds = Object.values(NAMES).map((name) =>
+    name === NAMES['text/plain'] ? t('text', undefined, 'file format') : name,
+  );
+  return t(
+    '{kinds} or {last}, up to {size} MB. Save older Word, PowerPoint and Excel files in the current format first. A scanned PDF needs selectable text.',
+    {
+      kinds: kinds.slice(0, -1).join(', '),
+      last: kinds.at(-1)!,
+      size: MAX_DOCUMENT_BYTES / 1_048_576,
+    },
+  );
+}
+
+export const KNOWLEDGE_FILE_HELP = knowledgeFileHelp();

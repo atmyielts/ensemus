@@ -10,6 +10,7 @@ import type { ObjectField } from '@ensemus/domain/custom-object';
 import type { ObjectFormState } from '@/lib/object-input';
 import { saveObjectRecordAction } from '@/server/object-actions';
 import { SubmitButton } from '../submit-button';
+import { useText } from '@/components/words';
 import { ActionLink, ErrorNotice, ReloadLink } from '../ui';
 import {
   objectRecordEditorScope,
@@ -17,7 +18,7 @@ import {
   type ObjectEditorScope,
 } from '@/lib/object-editor';
 import { DescribedChoices } from '../knowledge-view';
-import { levelName, recordLevelChoices } from './record-levels';
+import { useRecordLevels } from './record-levels';
 import { ObjectSignInHold } from './sign-in-hold';
 
 type RecordFormProps = { organizationId: string } & (
@@ -36,6 +37,8 @@ export function ObjectRecordForm(props: RecordFormProps) {
   const { organizationId } = props,
     scope = props.admission === 'sso-required' ? props.scope : objectRecordEditorScope(props),
     record = props.admission === 'sso-required' ? undefined : props.record;
+  const t = useText('records'),
+    levels = useRecordLevels();
   const [state, action] = useActionState<ObjectFormState, FormData>(
       saveObjectRecordAction,
       {},
@@ -68,21 +71,23 @@ export function ObjectRecordForm(props: RecordFormProps) {
   const contents = (
     <>
       <div tabIndex={-1} ref={notice}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
         {state.code === 'VERSION_CONFLICT' && record && (
           <p className="notice">
-            Your unsaved values are still below. Reload to discard them and open the current record.{' '}
+            {t(
+              'Your unsaved values are still below. Reload to discard them and open the current record.',
+            )}{' '}
             <ReloadLink href={`/o/${organizationId}/objects/records/${record.id}`}>
-              Reload current version
+              {t('Reload current version')}
             </ReloadLink>
           </p>
         )}
         {state.reauthHref && (
           <p className="notice">
             <ActionLink variant="secondary" href={state.reauthHref} target="_blank">
-              Verify identity in another tab
+              {t('Verify identity in another tab')}
             </ActionLink>{' '}
-            Then return here and save. Your typed values stay on this page.
+            {t('Then return here and save. Your typed values stay on this page.')}
           </p>
         )}
       </div>
@@ -98,7 +103,7 @@ export function ObjectRecordForm(props: RecordFormProps) {
           <input type="hidden" name="requestKey" value={value('requestKey', requestKey)} />
         )}
         <Label htmlFor={`${prefix}-name`}>
-          Record name
+          {t('Record name')}
           <Input
             id={`${prefix}-name`}
             name="displayName"
@@ -110,17 +115,24 @@ export function ObjectRecordForm(props: RecordFormProps) {
         <DescribedChoices
           id={`${prefix}-class`}
           name="classification"
-          legend="Who can see this"
+          legend={t('Who can see this')}
           help={
             belowFloor
-              ? `This record is less private than its type now asks for, so saving it raises it to at least ${levelName(allowedLevels[0] ?? floor)}.`
+              ? t(
+                  'This record is less private than its type now asks for, so saving it raises it to at least {level}.',
+                  { level: levels.name(allowedLevels[0] ?? floor) },
+                )
               : !record
-                ? 'It can be more private than this type asks for, but not less.'
+                ? t('It can be more private than this type asks for, but not less.')
                 : !canLowerSensitivity
-                  ? 'You can make it more private. Only an administrator who can see it can make it less private.'
-                  : 'Making it less private asks you to confirm it is you, and it cannot go below what this type asks for.'
+                  ? t(
+                      'You can make it more private. Only an administrator who can see it can make it less private.',
+                    )
+                  : t(
+                      'Making it less private asks you to confirm it is you, and it cannot go below what this type asks for.',
+                    )
           }
-          options={recordLevelChoices(allowedLevels)}
+          options={levels.choices(allowedLevels)}
           defaultValue={chosenLevel}
         />
         {fields.length > 0 && (
@@ -137,12 +149,11 @@ export function ObjectRecordForm(props: RecordFormProps) {
               return (
                 <Label key={f.key} htmlFor={fieldId}>
                   <span id={`${fieldId}-label`}>
-                    {f.label}
-                    {f.required ? ' (required)' : ''}
+                    {f.required ? t('{label} (required)', { label: f.label }) : f.label}
                   </span>
                   {f.kind === 'date' && (
                     <small id={`${fieldId}-help`}>
-                      For example 2026-03-31, or a date and time with its time zone.
+                      {t('For example 2026-03-31, or a date and time with its time zone.')}
                     </small>
                   )}
                   {f.kind === 'boolean' ? (
@@ -153,9 +164,9 @@ export function ObjectRecordForm(props: RecordFormProps) {
                       required={f.required}
                       defaultValue={current}
                     >
-                      <option value="">Not specified</option>
-                      <option value="true">Yes</option>
-                      <option value="false">No</option>
+                      <option value="">{t('Not specified')}</option>
+                      <option value="true">{t('Yes')}</option>
+                      <option value="false">{t('No')}</option>
                     </NativeSelect>
                   ) : f.kind === 'enum' ? (
                     <NativeSelect
@@ -165,7 +176,7 @@ export function ObjectRecordForm(props: RecordFormProps) {
                       required={f.required}
                       defaultValue={current}
                     >
-                      <option value="">Choose a value</option>
+                      <option value="">{t('Choose a value')}</option>
                       {f.options?.map((o) => (
                         <option key={o} value={o}>
                           {o}
@@ -209,7 +220,9 @@ export function ObjectRecordForm(props: RecordFormProps) {
           </div>
         )}
         <div className="row">
-          <SubmitButton working="Saving">{record ? 'Save record' : 'Create record'}</SubmitButton>
+          <SubmitButton working={t('Saving')}>
+            {record ? t('Save record') : t('Create record')}
+          </SubmitButton>
         </div>
       </form>
     </>
@@ -218,7 +231,7 @@ export function ObjectRecordForm(props: RecordFormProps) {
   // visible. Keeping this disclosure with its action state also avoids a client-only recovery path.
   return record ? (
     <details open={Boolean(state.code)}>
-      <summary>Edit record</summary>
+      <summary>{t('Edit record')}</summary>
       {contents}
     </details>
   ) : (

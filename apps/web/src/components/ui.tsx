@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { BrandIdentity } from '@/components/brand-identity';
+import { LanguageSwitch } from '@/components/language-switch';
 import { ThemeToggle } from '@/components/theme-toggle';
 // Shared display pieces (UX-11). Copy follows the spec's employee-facing terms: "work", "approval"
 // and plain status words, never internal names.
@@ -135,12 +136,20 @@ export function Wordmark({ t = ENGLISH }: { t?: Text }) {
       <Link className="inline-flex items-center gap-2.5 text-foreground no-underline" href="/">
         <BrandIdentity />
       </Link>
-      <ThemeToggle
-        {...(t.language !== 'en' && {
-          toLight: t('Switch to light theme'),
-          toDark: t('Switch to dark theme'),
-        })}
-      />
+      <span className="flex items-center gap-1">
+        {/* The frame around the sign-in pages already holds the website's own language menu. */}
+        <LanguageSwitch
+          current={t.language}
+          label={t('Language')}
+          className="[.mk-auth_&]:hidden"
+        />
+        <ThemeToggle
+          {...(t.language !== 'en' && {
+            toLight: t('Switch to light theme'),
+            toDark: t('Switch to dark theme'),
+          })}
+        />
+      </span>
     </div>
   );
 }

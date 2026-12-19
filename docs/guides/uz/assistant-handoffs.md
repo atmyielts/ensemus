@@ -1,21 +1,21 @@
 ---
-title: Işni yordamçidan yordamçiga ótkaziş
+title: Vazifani yordamçidan yordamçiga topşiriş
 ---
 
-# Işni yordamçidan yordamçiga ótkaziş
+# Vazifani yordamçidan yordamçiga topşiriş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Bir yordamçi işni tugatganda, uni işga tuşirgan odam işni keyingi yordamçiga topşirişi mumkin.
+Bir yordamçi işini tugatgaç, uni işga tuşirgan xodim vazifani keyingi yordamçiga topşirişi mumkin.
 
-## Ótkazişni rejalaştiriş (egalar va administratorlar)
+## Topşirişni rejalaştiriş (taşkilot egalari va administratorlari)
 
-1. **Işlar** sahifasining pastidagi **Automation** (avtomatlaştiriş), keyin **Open handoffs between assistants** (yordamçilar órtasidagi ótkazişlarni oçiş) havolasini bosing.
-2. **New handoff** (yangi ótkaziş) ostida avval tugatadigan yordamçini va undan keyin davom ettiradigan yordamçini tanlang.
-3. **Save handoff** (ótkazişni saqlaş) tugmasini bosing.
+1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Topşirişlarni oçiş** havolasini bosing.
+2. **Yangi topşiriş** bólimida avval işlaydigan yordamçini va undan keyin davom ettiradigan yordamçini tanlang.
+3. **Topşirişni saqlaş** tugmasini bosing.
 
-## Iş sizga taklif qilinganda
+## Vazifani topşiriş taklif qilinganda
 
-Ózingiz işga tuşirgan yordamçi tugatib, keyingisi tayyor bólganda sizga bildirişnoma keladi. Ótkazişlar sahifasida işni topşiriş uçun **Start** (boşlaş) yoki kutib turiş uçun **Not now** (hozir emas) tugmasini bosing.
+Siz işga tuşirgan yordamçi işini tugatib, keyingisi tayyor bólganda sizga bildirişnoma keladi. Topşirişlar sahifasida vazifani topşiriş uçun **Boşlaş** tugmasini, hozir topşirmaslik uçun **Hozir emas** tugmasini bosing.
 
-Buni boşlaş istalgan yordamçini işga tuşiriş bilan bir xil: yordamçi naşr qilingan bólişi, sizda uni işga tuşiriş huquqi bólişi kerak va uning har bir qadami odatdagi tasdiqlaşlardan ótadi.
+Bu istalgan yordamçini işga tuşiriş bilan bir xil: yordamçi e’lon qilingan bólişi, sizda uni işga tuşiriş huquqi bólişi kerak, uning har bir qadami uçun esa odatdagi tasdiqlar talab qilinadi.

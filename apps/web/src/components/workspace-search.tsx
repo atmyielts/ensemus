@@ -1,10 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { SearchIcon } from 'lucide-react';
+import { SearchIcon, XIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -65,6 +66,7 @@ export function WorkspaceSearch({ base }: { base: string }) {
       </Button>
       <DialogContent
         className="sm:max-w-xl"
+        showCloseButton={false}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           trigger.current?.focus();
@@ -91,6 +93,13 @@ export function WorkspaceSearch({ base }: { base: string }) {
             <Button type="submit">{t('Search')}</Button>
           </div>
         </form>
+        {/* The dialog's own close button, in the same place and look, said in the chosen language. */}
+        <DialogClose asChild>
+          <Button variant="ghost" className="absolute top-2 right-2" size="icon-sm">
+            <XIcon />
+            <span className="sr-only">{t('Close')}</span>
+          </Button>
+        </DialogClose>
       </DialogContent>
     </Dialog>
   );

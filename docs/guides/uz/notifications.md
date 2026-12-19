@@ -6,61 +6,61 @@ title: Bildirişnomalar va eslatmalar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-**Xabarlar** sahifasi sizning e’tiboringizni kutayotgan narsalarni kórsatadi. Avval eslatmalar, keyin hali oçmagan boşqa xabarlaringiz, undan keyin esa oçib bólganlaringiz keladi. Menyudagi **Xabarlar** yonida neçtasini hali oçmaganingiz kórinadi.
+**Xabarlar** sahifasida sizning e’tiboringizni kutayotgan narsalar kórinadi. Avval eslatmalar, keyin hali oçilmagan boşqa xabarlar, undan keyin oçilganlari turadi. Menyudagi **Xabarlar** yonida neçta xabar oçilmagani kórsatiladi.
 
-## Siz nimani kórasiz
+## Sahifada nimalar kórinadi
 
-Qator nima haqida bólsa, óşani oçiş uçun qatorni tanlang. Şunda u oçilgan deb belgilanadi. Qatorda voqea qaçon bólgani, hali oçmagan bólsangiz **New** (yangi), qayta eslatilgan bólsa **Reminder** (eslatma) belgisi kórinadi.
+Xabar nima haqida ekanini kóriş uçun uning qatorini bosing. Şunda u oçilgan deb belgilanadi. Qatorda voqea vaqti kórsatiladi. Hali oçilmagan bólsa, **Yangi**, qayta eslatilgan bólsa, **Eslatma** belgisi ham turadi.
 
-| Qator | Nima haqida |
+| Xabar | Nima haqida |
 |---|---|
-| An approval needs your decision (Tasdiq sizning qaroringizni kutmoqda) | Sizdan sóralgan kórib çiqiş. U kutib turganda işning nomi kórsatiladi |
-| A review of your work was decided (Işingizning kórib çiqilişi bóyiça qaror qilindi) | Kimdir uni tasdiqladi yoki rad etdi |
-| A review of your work ran out of time (Işingizni kórib çiqiş vaqti tugadi) | Heç kim vaqtida qaror qilmadi |
-| A review of your work was closed, because the reviewer lost access (Işingizning kórib çiqilişi yopildi, çunki kórib çiquvçi kiriş huquqini yóqotdi) | Boşqa odamdan sórang |
-| A review of your work was closed, because the work changed (Işingizning kórib çiqilişi yopildi, çunki iş ózgardi) | Yangi kórib çiqişni sórang |
-| A review you asked for was closed, because a plan started and asks its own reviewer (Siz sóragan kórib çiqiş yopildi, çunki reja boşlandi va u óz kórib çiquvçisidan sóraydi) | Rejaning óz kórib çiqilişi bor |
-| A review you asked for was closed, because the work finished (Siz sóragan kórib çiqiş yopildi, çunki iş tugadi) | Hal qilinadigan heç narsa qolmadi |
-| A review you asked for was closed, because the work was reopened (Siz sóragan kórib çiqiş yopildi, çunki iş qayta oçildi) | Yangi kórib çiqişni sórang |
-| A plan you asked to run was withdrawn, because someone moved the work (Siz bajarişni sóragan reja qaytarib olindi, çunki kimdir işni boşqa holatga ótkazdi) | Işga qarang va hali ham kerak bólsa, qayta sórang |
-| Work you own was stopped (Siz egasi bólgan iş tóxtatildi) | Sababini uning **History** (tarix) bólimida óqing |
-| Work you own did not finish (Siz egasi bólgan iş tugamadi) | U **Failed** (bajarilmadi) holatida. [Dalillar va işni yakunlaş](evidence-and-completion.md) sahifasiga qarang |
-| You were put on some work (Siz biror işga biriktirildingiz) | Siz işga qóşildingiz yoki u sizga topşirildi |
-| Another owner chose a new owner for restricted work whose owner was disabled (Egasi óçirib qóyilgan çeklangan iş uçun taşkilotning boşqa egasi yangi ega tanladi) | Taşkilot egalari uçun. U heç qanday işni oçmaydi. [Odamlar va jamoalar](people-and-teams.md) sahifasiga qarang |
-| Someone is asking to join, and needs confirming (Kimdir qóşilişni sórayapti va uni tasdiqlaş kerak) | [Odamlarni taklif qiliş](members-and-invitations.md) sahifasiga qarang |
+| Tasdiq sórovi qaroringizni kutmoqda | Sizdan tasdiq yoki tekşiruv sóralgan. Qaror kutilayotganda vazifa nomi kórsatiladi |
+| Vazifangiz tekşiruvi bóyiça qaror qabul qilindi | Kimdir uni tasdiqladi yoki rad etdi |
+| Vazifangizni tekşiriş muddati tugadi | Heç kim vaqtida qaror qabul qilmadi |
+| Vazifangiz tekşiruvi yopildi: tekşiruvçining kirişi yopilgan | Boşqa xodimdan sórang |
+| Vazifangiz tekşiruvi yopildi: vazifa ózgargan | Yangi tekşiruv sórang |
+| Siz sóragan tekşiruv yopildi: reja işga tuşdi, uning óz tekşiruvçisi bor | Rejaning óz tekşiruvi bor |
+| Siz sóragan tekşiruv yopildi: vazifa yakunlangan | Qaror qiladigan narsa qolmadi |
+| Siz sóragan tekşiruv yopildi: vazifa qayta oçilgan | Yangi tekşiruv sórang |
+| Siz işga tuşirişni sóragan reja qaytarib olindi: kimdir vazifa holatini ózgartirgan | Vazifani kóring va reja hali ham kerak bólsa, qayta sórang |
+| Siz mas’ul bólgan vazifa tóxtatildi | Sababini vazifaning **Tarix** bólimida óqing |
+| Siz mas’ul bólgan vazifa bajarilmadi | U **Bajarilmadi** holatida. [Tasdiqlovçi ma’lumotlar va vazifani yakunlaş](evidence-and-completion.md) sahifasiga qarang |
+| Siz vazifaga qóşildingiz | Sizni vazifaga qóşişdi yoki uni sizga topşirişdi |
+| Taşkilotning boşqa egasi qat’iy maxfiy vazifaga yangi mas’ul tayinladi: avvalgi mas’ulning kirişi yopilgan | Taşkilot egalari uçun. Bu xabar orqali vazifani oçib bólmaydi. [Xodimlar va jamoalar](people-and-teams.md) sahifasiga qarang |
+| Taşkilotga qóşiliş uçun sórov keldi, uni tasdiqlaş kerak | [Xodimlarni taklif qiliş](members-and-invitations.md) sahifasiga qarang |
 
-Ózingiz qilgan işlar haqida sizga xabar berilmaydi.
+Ózingiz qilgan işlar haqida sizga xabar kelmaydi.
 
 ## Eslatmalar
 
-Faqat qaror kutayotgan tasdiq uçun eslatmalar keladi. Birinçisi sizdan sóralgandan keyin taxminan 4 soat ótgaç, keyin kuniga taxminan bir marta keladi, jami 3 tagaça. Ensemus vaqti kelgan eslatmalarni taxminan har 15 daqiqada tekşiradi.
+Eslatma faqat qaror kutayotgan tasdiq sórovi uçun keladi. Birinçisi sórov kelgandan taxminan 4 soat ótgaç, keyingilari kuniga taxminan bir martadan, jami 3 tagaça keladi. Ensemus eslatma yuboriş vaqti kelganini taxminan har 15 daqiqada tekşiradi.
 
-Eslatma qatorni yana yuqoriga, oçilmagan holatga qaytaradi va unga **Reminder** belgisini qóyadi. Sórovni oçiş unga javob beriş emas, şuning uçun uni oçganingiz eslatmalarni tóxtatmaydi. Qaror qilsangiz, eslatmalar tóxtaydi. Tasdiq yopilsa yoki muddati tugasa ham tóxtaydi.
+Eslatma kelganda xabar yana yuqoriga çiqadi, oçilmagan deb turadi va **Eslatma** belgisini oladi. Sórovni oçiş hali javob bergan degani emas, şuning uçun uni oçganingizdan keyin ham eslatmalar kelaveradi. Qaror qabul qilsangiz, ular tóxtaydi. Sórov yopilsa yoki muddati tugasa ham tóxtaydi.
 
-## Elektron poçta bildirişnomalari
+## Elektron poçtaga keladigan bildirişnomalar
 
-Qaysi mavzular sizga elektron poçta orqali kelişini tanlaş uçun **Xabarlar** sahifasidan **Email settings** (elektron poçta sozlamalari) bólimini oçing. Xatlar yetib borişi uçun órnatmangizda elektron poçta sozlangan va elektron poçta manzilingiz tasdiqlangan bólişi kerak. Tanlovingiz şu iş maydoniga taalluqli, bildirişnomalaringiz esa baribir **Xabarlar** sahifasida kórinadi.
+Qaysi mavzular bóyiça xat olişni tanlaş uçun **Xabarlar** sahifasidan **Elektron poçta sozlamalari** sahifasini oçing. Xatlar kelişi uçun Ensemus’da elektron poçta sozlangan va manzilingiz tasdiqlangan bólişi kerak. Tanlovingiz faqat şu taşkilotga tegişli. Bildirişnomalar baribir **Xabarlar** sahifasida ham kórinadi.
 
 ## Xabarlar kóp bólganda
 
-Sahifa eng kópi bilan 50 qatorni kórsatadi. Agar oçilmaganlari bundan kóp bólsa, unda **You have** (sizda), soni va keyin **unopened items, and this shows 50 of them. Each one you open brings the next one up.** (ta oçilmagan xabar bor, bu yerda ulardan 50 tasi kórsatilgan. Har birini oçganingizda navbatdagisi çiqadi.) deb yoziladi.
+Sahifada eng kópi 50 ta qator kórsatiladi. Oçilmaganlari bundan kóp bólsa, ularning soni ham yoziladi: **Óqilmagan xabarlar:**, soni va **şundan 50 tasi kórsatilgan. Birini oçsangiz, keyingisi çiqadi.**
 
-## Nima qilmaydi
+## Nimalarni qilib bólmaydi
 
-- **Xabarlar** sahifasidagi qatorlarni bittalab oçasiz.
-- Unda qatorni óçiriş imkoni yóq.
-- Qatorning óz mazmuni bólmaydi. U tegişli sahifaga, masalan, ózi haqida bólgan iş, tasdiq yoki mijoz sahifasiga olib boradi va uni hali ham kóra olişingizni óşa sahifa hal qiladi.
-- Xabarlar bitta taşkilotga tegişli. Boşqasining xabarlarini kóriş uçun taşkilotni almaştiring.
+- Xabarlarni faqat bittalab oçiş mumkin.
+- Xabarni óçirib bólmaydi.
+- Xabarning ózida tafsilotlar yóq. U tegişli sahifaga, masalan, vazifa, tasdiq sórovi yoki mijoz sahifasiga olib boradi. Siz uni hali ham kóra olişingiz óşa yerda tekşiriladi.
+- Xabarlar bitta taşkilotga tegişli. Boşqa taşkilotdagi xabarlarni kóriş uçun óşa taşkilotga óting.
 
-## Rad etganda
+## Rad etilsa
 
 | Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
 |---|---|---|
-| Page not found. This page does not exist, or you do not have access to it. (Sahifa topilmadi. Bu sahifa mavjud emas yoki sizda unga kiriş huquqi yóq.) | Siz endi kóra olmaydigan iş haqidagi qatorni oçdingiz. U haqda bir marta xabar olganingiz sizga kiriş huquqini bermaydi | Işning mas’ul egasiga, taşkilot egasiga yoki administratoriga murojaat qiling |
-| Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.) | Qatorni oçadigan şaklni işlatib bólmadi | **Xabarlar** sahifasini qayta yuklang |
+| Sahifa topilmadi. Bunday sahifa yóq yoki uni kórişga ruxsatingiz yóq. | Siz endi kóra olmaydigan vazifa haqidagi xabarni oçdingiz. U haqda avval xabar olganingiz vazifani kóriş huquqini bermaydi | Vazifaga mas’ul xodimga, taşkilot egasiga yoki administratoriga murojaat qiling |
+| Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring. | Xabarni oçib bólmadi | **Xabarlar** sahifasini yangilang |
 
-Agar eslatma kelmasa, **Xabarlar** sahifasini qayta yuklang. Tasdiq hali kutayotgan bólsa, uni har qanday holatda **Tasdiqlaşlar** sahifasida topasiz, bu róyxat eslatmalarga boǵliq emas.
+Eslatma kelmasa, **Xabarlar** sahifasini yangilang. Sórov hali qaror kutayotgan bólsa, uni har qanday holatda **Tasdiqlaş** sahifasida topasiz: u yerdagi róyxat eslatmalarga boǵliq emas.
 
 ## Boşqa taşkilot nimani kóradi
 
-Heç narsani. Xabarlaringiz bitta taşkilot içida faqat sizniki. Taşkilotingizdagi boşqa heç kim ularni óqiy olmaydi, boşqa taşkilotdagilar ham.
+Heç narsani. Xabarlaringiz bitta taşkilot içida va faqat sizga kórinadi. Ularni na taşkilotingizdagi, na boşqa taşkilotdagi biror kişi óqiy oladi.

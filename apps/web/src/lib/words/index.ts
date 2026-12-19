@@ -16,6 +16,18 @@ import { KNOWLEDGE } from './knowledge';
 import { ACCOUNT } from './account';
 import { MESSAGES } from './messages';
 import { NOTIFICATION_TITLES } from './notification-titles';
+import { PEOPLE } from './people';
+import { COMPANY_ACCOUNT } from './company-account';
+import { COMPANY_DATA } from './company-data';
+import { AUTOMATION } from './automation';
+import { CONNECTIONS } from './connections';
+import { STUDIO } from './studio';
+import { PROCESSES } from './processes';
+import { ASSISTANTS } from './assistants';
+import { MODELS } from './models';
+import { INFORMATION } from './information';
+import { MEETINGS } from './meetings';
+import { OUTSIDE } from './outside';
 import { CLIENT_WORDS, type ClientArea } from './client';
 
 export const DICTIONARIES: Readonly<Record<string, Phrases>> = {
@@ -32,6 +44,18 @@ export const DICTIONARIES: Readonly<Record<string, Phrases>> = {
   account: ACCOUNT,
   messages: MESSAGES,
   'notification-titles': NOTIFICATION_TITLES,
+  people: PEOPLE,
+  'company-account': COMPANY_ACCOUNT,
+  'company-data': COMPANY_DATA,
+  automation: AUTOMATION,
+  connections: CONNECTIONS,
+  studio: STUDIO,
+  processes: PROCESSES,
+  assistants: ASSISTANTS,
+  models: MODELS,
+  information: INFORMATION,
+  meetings: MEETINGS,
+  outside: OUTSIDE,
 };
 
 type Other = Exclude<Language, 'en'>;

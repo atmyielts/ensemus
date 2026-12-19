@@ -5,12 +5,13 @@ import { can } from '@ensemus/domain/policy';
 import { errorCode } from '@ensemus/telemetry';
 import { revalidatePath } from 'next/cache';
 import { notFound, redirect } from 'next/navigation';
+import { inWords } from '@/server/language';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
 import { queueSandboxTrial, trialDraft, type SandboxTrialFormState } from './trial-submission';
 
-export type SandboxCancelFormState = { code?: string; requested?: true };
+export type SandboxCancelFormState = { code?: string; message?: string; requested?: true };
 
 function routeId(value: string) {
   const id = idSchema.safeParse(value);
@@ -46,7 +47,7 @@ export async function startSandboxTrial(
     requestToken,
     form,
   ).catch((error: unknown) => ({ state: { ...trialDraft(form), ...actionError(error) } }));
-  if ('state' in result) return result.state;
+  if ('state' in result) return inWords(result.state);
   redirect(`/o/${organizationId}/sandbox/runs/${result.runId}`);
 }
 
@@ -63,7 +64,7 @@ export async function stopSandboxTrial(
   try {
     await cancelSandboxRun(database, context, sandboxRunId);
   } catch (error) {
-    return actionError(error);
+    return inWords(actionError(error));
   }
   revalidatePath(`/o/${organizationId}/sandbox/runs/${sandboxRunId}`);
   return { requested: true };

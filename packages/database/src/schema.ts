@@ -38,6 +38,8 @@ export const users = identitySchema.table('users', {
   image: text(),
   /** Set by Better Auth once TOTP is confirmed (ADR-031 D8). Nothing else about MFA is on this row. */
   twoFactorEnabled: boolean().notNull().default(false),
+  /** The language they chose, for messages sent outside the app (0935). Null until they choose one. */
+  language: text({ enum: ['en', 'uz', 'ru'] }),
   createdAt: createdAt(),
   updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });

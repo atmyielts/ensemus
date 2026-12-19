@@ -7,6 +7,7 @@ import {
 } from '@ensemus/application/approval-policies';
 import Link from 'next/link';
 import { SubmitButton } from '@/components/submit-button';
+import { stepName } from '@/components/automation/step-words';
 import { BackLink, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
 import { Label } from '@/components/ui/label';
 import {
@@ -15,9 +16,10 @@ import {
   endAllowanceAction,
   setTwoPersonToolsAction,
 } from '@/server/approval-policy-actions';
+import { getText, titled } from '@/server/language';
 import { orNotFound, requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Approval rules | Ensemus' };
+export const generateMetadata = titled('Approval rules');
 
 const preview = (value: unknown) => {
   const text = JSON.stringify(value, null, 2);
@@ -31,6 +33,7 @@ export default async function ApprovalRulesPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const query = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -48,36 +51,43 @@ export default async function ApprovalRulesPage({
   const base = `/o/${organizationId}`;
   return (
     <>
-      <BackLink href={`${base}/automation`}>Automation</BackLink>
+      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
       <PageHead
-        title="Approval rules"
-        description="A step still needs its own approver. Your company can also ask a second person to agree first, and an approver can approve steps like one they just approved, for a day."
+        title={t('Approval rules')}
+        description={t(
+          'A step still needs its own approver. Your company can also ask a second person to agree first, and an approver can approve steps like one they just approved, for a day.',
+        )}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       {query.notice === 'saved' && (
         <p className="notice good" role="status">
-          Saved.
+          {t('Saved.')}
         </p>
       )}
       <div className="stack">
         <section className="card fields" aria-labelledby="cosign-heading">
-          <h2 id="cosign-heading">Steps waiting for a second person</h2>
-          {shown.length === 0 && <p className="muted">Nothing for you to co-sign.</p>}
+          <h2 id="cosign-heading">{t('Steps waiting for a second person')}</h2>
+          {shown.length === 0 && <p className="muted">{t('Nothing for you to co-sign.')}</p>}
           {shown.map(({ step, detail }) => (
             <div key={step.approvalId} className="form-section fields">
               <p>
                 <Link href={`${base}/work/${step.workUnitId}`}>{step.workTitle}</Link>:{' '}
-                {step.toolName}, until {formatDateTime(step.expiresAt)}.
+                {t.parts('{step}, until {time}.', {
+                  step: stepName(step.toolName, t, true),
+                  time: formatDateTime(step.expiresAt, t.language),
+                })}
               </p>
               {detail && <pre className="muted">{preview(detail.approval.action)}</pre>}
               {step.cosignedByMe ? (
-                <p className="muted">You agreed to this.</p>
+                <p className="muted">{t('You agreed to this.')}</p>
               ) : (
                 detail && (
                   <form action={cosignAction.bind(null, organizationId)}>
                     <input type="hidden" name="approvalId" value={step.approvalId} />
                     <input type="hidden" name="shownHash" value={detail.approval.actionHash} />
-                    <SubmitButton working="Agreeing">Agree to exactly this</SubmitButton>
+                    <SubmitButton working={t('Agreeing')}>
+                      {t('Agree to exactly this')}
+                    </SubmitButton>
                   </form>
                 )
               )}
@@ -85,13 +95,15 @@ export default async function ApprovalRulesPage({
           ))}
         </section>
         <section className="card fields" aria-labelledby="similar-heading">
-          <h2 id="similar-heading">Approve similar steps for a day</h2>
+          <h2 id="similar-heading">{t('Approve similar steps for a day')}</h2>
           <p className="muted">
-            For a step you approved: approve up to 20 more of the same kind, through the same
-            connection, on public or internal work, for the next day. Steps that need a second
-            person are never approved this way.
+            {t(
+              'For a step you approved: approve up to 20 more of the same kind, through the same connection, on public or internal work, for the next day. Steps that need a second person are never approved this way.',
+            )}
           </p>
-          {recent.length === 0 && <p className="muted">You have not approved anything today.</p>}
+          {recent.length === 0 && (
+            <p className="muted">{t('You have not approved anything today.')}</p>
+          )}
           {recent.map((approval) => (
             <form
               key={approval.id}
@@ -100,10 +112,10 @@ export default async function ApprovalRulesPage({
             >
               <input type="hidden" name="approvalId" value={approval.id} />
               <p>
-                {approval.workTitle}: {approval.toolName}.
+                {approval.workTitle}: {stepName(approval.toolName, t, true)}.
               </p>
-              <SubmitButton className="secondary" working="Saving">
-                Approve similar for a day
+              <SubmitButton className="secondary" working={t('Saving')}>
+                {t('Approve similar for a day')}
               </SubmitButton>
             </form>
           ))}
@@ -111,13 +123,23 @@ export default async function ApprovalRulesPage({
             <ul>
               {allowances.map((allowance) => (
                 <li key={allowance.id}>
-                  {allowance.toolName}: {allowance.uses} of {allowance.maxUses} used,{' '}
-                  {allowance.endedAt ? 'ended.' : <>until {formatDateTime(allowance.expiresAt)}.</>}
+                  {allowance.endedAt
+                    ? t('{step}: {used} of {most} used, ended.', {
+                        step: stepName(allowance.toolName, t, true),
+                        used: allowance.uses,
+                        most: allowance.maxUses,
+                      })
+                    : t.parts('{step}: {used} of {most} used, until {time}.', {
+                        step: stepName(allowance.toolName, t, true),
+                        used: allowance.uses,
+                        most: allowance.maxUses,
+                        time: formatDateTime(allowance.expiresAt, t.language),
+                      })}
                   {!allowance.endedAt && (
                     <form action={endAllowanceAction.bind(null, organizationId)}>
                       <input type="hidden" name="id" value={allowance.id} />
-                      <SubmitButton className="secondary" working="Ending">
-                        End now
+                      <SubmitButton className="secondary" working={t('Ending')}>
+                        {t('End now')}
                       </SubmitButton>
                     </form>
                   )}
@@ -128,7 +150,7 @@ export default async function ApprovalRulesPage({
         </section>
         {admin && (
           <section className="card fields" aria-labelledby="two-person-heading">
-            <h2 id="two-person-heading">Steps that need a second person</h2>
+            <h2 id="two-person-heading">{t('Steps that need a second person')}</h2>
             <form action={setTwoPersonToolsAction.bind(null, organizationId)} className="fields">
               <Label className="choice">
                 <input
@@ -137,9 +159,9 @@ export default async function ApprovalRulesPage({
                   value="yes"
                   defaultChecked={tools.includes('outside')}
                 />
-                Everything sent or changed outside Ensemus
+                {t('Everything sent or changed outside Ensemus')}
               </Label>
-              <Label htmlFor="two-person-tools">Also these steps, by name</Label>
+              <Label htmlFor="two-person-tools">{t('Also these steps, by name')}</Label>
               <input
                 id="two-person-tools"
                 name="tools"
@@ -147,7 +169,7 @@ export default async function ApprovalRulesPage({
                 placeholder="email.send"
               />
               <div>
-                <SubmitButton working="Saving">Save</SubmitButton>
+                <SubmitButton working={t('Saving')}>{t('Save')}</SubmitButton>
               </div>
             </form>
           </section>

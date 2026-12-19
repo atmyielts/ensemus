@@ -32,6 +32,7 @@ import {
   proposeGrantOnce,
 } from '@/server/federation-api';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
+import { inWords } from '@/server/language';
 import { getRuntime, getStore } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
 
@@ -48,6 +49,11 @@ function errorFor(error: unknown): string {
   getRuntime().log.error('federation.action_failed', { errorCode: errorCode(error) });
   return 'UNEXPECTED';
 }
+/** A refusal for a form in the browser, with its sentence when the person reads another language than English. */
+async function refused(error: unknown): Promise<{ error: string; message?: string }> {
+  const { code, message } = await inWords({ code: errorFor(error) });
+  return { error: code, ...(message && { message }) };
+}
 const text = (form: FormData, key: string) => String(form.get(key) ?? '');
 const idOf = (form: FormData, key: string) => canonicalId(text(form, key));
 const integer = (form: FormData, key: string) => {
@@ -55,7 +61,7 @@ const integer = (form: FormData, key: string) => {
   return /^\d+$/.test(raw) ? Number(raw) : undefined;
 };
 
-export type ProposalState = { error?: string; token?: string };
+export type ProposalState = { error?: string; message?: string; token?: string };
 export async function proposeAction(_state: ProposalState, form: FormData): Promise<ProposalState> {
   const { database, context } = await scope(idOf(form, 'organizationId'));
   try {
@@ -76,12 +82,13 @@ export async function proposeAction(_state: ProposalState, form: FormData): Prom
     });
     return { token };
   } catch (error) {
-    return { error: errorFor(error) };
+    return refused(error);
   }
 }
 
 export type InvitationState = {
   error?: string;
+  message?: string;
   token?: string;
   preview?: ReturnType<typeof invitationDto>;
 };
@@ -96,7 +103,7 @@ export async function previewAction(
     const preview = await previewGrantInvitation(database, context, body.data);
     return { token: body.data.token, preview: invitationDto(preview) };
   } catch (error) {
-    return { error: errorFor(error) };
+    return refused(error);
   }
 }
 

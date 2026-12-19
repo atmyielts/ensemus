@@ -17,6 +17,7 @@ import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { errorCode } from '@ensemus/telemetry';
+import { inWords } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { getRuntime } from '@/server/runtime';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
@@ -132,11 +133,11 @@ export async function saveMeetingAction(
     revalidatePath(`/o/${org}/meetings`, 'layout');
   } catch (error) {
     const code = await fail(t, error);
-    return {
+    return inWords({
       code,
       revision: (previous.revision ?? 0) + 1,
       ...(['NOT_FOUND', 'FORBIDDEN', 'MEETING_PURGED'].includes(code) ? {} : { values }),
-    };
+    });
   }
   if (destination) redirect(destination);
   return { saved: true, revision: (previous.revision ?? 0) + 1 };

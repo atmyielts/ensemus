@@ -14,6 +14,7 @@ import { getSandboxCeilings, getSkillFeatureGate } from '@/server/skill-runtime'
 
 export type SandboxTrialFormState = {
   code?: string;
+  message?: string;
   invalidJson?: true;
   input?: string;
   classification?: 'public' | 'internal' | 'confidential';

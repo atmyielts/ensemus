@@ -427,7 +427,10 @@ export async function inviteAction(
     // The link is still handed back when it was emailed, for anyone whose mail does not arrive.
     return { link: `${config.publicUrl}/invite/${encodeURIComponent(token)}`, emailed };
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values: { email, role } };
+    return inWords({
+      code: await codeOf({ context, database }, error),
+      values: { email, role },
+    });
   }
 }
 

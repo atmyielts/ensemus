@@ -110,7 +110,7 @@ describe('what the page says about the checks', () => {
   });
 
   it('gives time in words', () => {
-    expect([0, 1_000, 12_400, 89_000, 150_000].map(durationWords)).toEqual([
+    expect([0, 1_000, 12_400, 89_000, 150_000].map((ms) => durationWords(ms))).toEqual([
       '1 second',
       '1 second',
       '12 seconds',

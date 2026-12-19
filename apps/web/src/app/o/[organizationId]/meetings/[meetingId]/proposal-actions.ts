@@ -7,10 +7,11 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { acceptProposedWorkOnce } from '@/server/meeting-api';
 import { getRuntime } from '@/server/runtime';
+import { inWords } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 
 type Draft = { title: string; objective: string; owner: string; due: string };
-type WorkState = { code?: string; draft?: Draft; revision?: number };
+type WorkState = { code?: string; message?: string; draft?: Draft; revision?: number };
 type ProposalTarget = {
   organizationId: string;
   meetingId: string;
@@ -62,7 +63,7 @@ export async function createWorkFromProposal(
   } catch (error) {
     const code = refusal(error);
     const blocked = ['NOT_FOUND', 'FORBIDDEN', 'MEETING_PURGED'].includes(code);
-    return {
+    return inWords({
       code,
       revision: (state.revision ?? 0) + 1,
       ...(!blocked
@@ -75,7 +76,7 @@ export async function createWorkFromProposal(
             },
           }
         : {}),
-    };
+    });
   }
   revalidatePath(meetingPath(target));
   redirect('/o/' + target.organizationId + '/work/' + workId);
