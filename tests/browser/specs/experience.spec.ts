@@ -101,6 +101,11 @@ test.describe('private outcome and company setup native forms', () => {
       .getByLabel('What outcome do you want?', { exact: true })
       .fill('Prepare a private report');
     await page.getByRole('button', { name: 'Review a private preview', exact: true }).click();
+    // The scan is of the preview, so wait for it. Between the two pages the document has no title for a moment.
+    await expect(
+      page.getByRole('heading', { name: 'Review your outcome', exact: true }),
+    ).toBeVisible();
+    await expect(page).toHaveTitle('Review an outcome | Ensemus');
     expect(await axeFindings(page)).toEqual([]);
   });
   test('does not confirm a stale saved preview through the public API', async ({ open, world }) => {

@@ -22,6 +22,7 @@ import {
 import { isOverdue, isTerminal, type WorkState } from '@ensemus/domain/work-unit';
 import { and, asc, eq, inArray, notInArray, or, sql } from 'drizzle-orm';
 import { AppError, pgCode } from '../errors';
+import { readableWork } from '../work-access';
 import { auditAction, loadReadable, visibleTo } from '../work';
 import {
   PULSE_METADATA_LIMIT,
@@ -101,13 +102,7 @@ async function workForTarget(tx: Tx, context: TenantContext, target: Target): Pr
         workUnits,
         and(eq(workUnits.organizationId, table.organizationId), eq(workUnits.id, linkedWork)),
       )
-      .where(
-        and(
-          eq(table.id, target.id),
-          visibleTo(context),
-          sql`knowledge.can_read_work(${workUnits.id},${context.membershipId}::uuid)`,
-        ),
-      )
+      .where(and(eq(table.id, target.id), visibleTo(context)))
       .limit(1);
   } catch (error) {
     if (
@@ -170,13 +165,12 @@ async function readProjection(
       blockedByPrerequisite: sql<boolean>`exists(select 1 from work.work_dependencies d join work.work_units prerequisite
       on prerequisite.organization_id=d.organization_id and prerequisite.id=d.prerequisite_id
       where d.organization_id="work"."work_units"."organization_id" and d.dependent_id="work"."work_units"."id"
-        and prerequisite.status<>'completed' and knowledge.can_read_work(prerequisite.id,${context.membershipId}::uuid))`,
+        and prerequisite.status<>'completed' and ${readableWork(sql`prerequisite.id`, sql`${context.membershipId}::uuid`)})`,
     })
     .from(workUnits)
     .where(
       and(
         visibleTo(context),
-        sql`knowledge.can_read_work(${workUnits.id},${context.membershipId}::uuid)`,
         target
           ? eq(workUnits.id, target.workId)
           : or(

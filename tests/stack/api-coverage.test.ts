@@ -422,6 +422,7 @@ describe('operations a running test had not reached (API-12)', () => {
     });
     let artifactId: string;
     try {
+      // Saved below the API, so a refusal as TENANT_BUSY is sent again here, as the API asks a caller to.
       artifactId = (
         await whileBusy(() =>
           addArtifact(app.db, objects, ownerContext, {

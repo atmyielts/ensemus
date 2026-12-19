@@ -1723,6 +1723,34 @@
       "when": 1796707151000,
       "tag": "0921_restore_open_sessions",
       "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1796793551000,
+      "tag": "0922_access_plan_reuse_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 247,
+      "version": "7",
+      "when": 1796879951000,
+      "tag": "0923_access_tenant_once_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 248,
+      "version": "7",
+      "when": 1796966351000,
+      "tag": "0924_access_fact_subject_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 249,
+      "version": "7",
+      "when": 1797052751000,
+      "tag": "0925_access_work_rows_security",
+      "breakpoints": true
     }
   ]
 }
