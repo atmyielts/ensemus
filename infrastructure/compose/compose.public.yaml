@@ -13,6 +13,8 @@ services:
       ENSEMUS_TRUSTED_PROXIES: ''
   web:
     environment: *public-origin
+  worker:
+    environment: *public-origin
   connector-worker:
     environment: *public-origin
   mail-worker:

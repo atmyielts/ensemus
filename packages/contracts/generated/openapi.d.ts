@@ -97,6 +97,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/key/organizations/{organization_id}/work-units/{work_unit_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+                work_unit_id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Read one Work Unit with an API key
+         * @description ADR-057. Takes no session: the API key in the Authorization header (Bearer ens_...) is the only authority, and it reads as the member the key was made for, under their access now. Only the title, status and dates come back. A missing, revoked or expired key, another company, a suspended one, and work the member cannot read all answer 404 alike (ADR-071).
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                    work_unit_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The Work Unit, as the key's member may read it */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["KeyWorkUnit"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/organizations/{organization_id}/work-units/{work_unit_id}": {
         parameters: {
             query?: never;
@@ -14226,7 +14276,49 @@ export interface paths {
         trace?: never;
     };
 }
-export type webhooks = Record<string, never>;
+export interface webhooks {
+    workEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Something changed in a company (ADR-057)
+         * @description Sent by Ensemus to a subscription's https address when the operator has turned outgoing webhooks on. Tried up to five times, further apart, until a 2xx.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["WebhookDelivery"];
+                };
+            };
+            responses: {
+                /** @description Received */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+}
 export interface components {
     schemas: {
         RelationshipPerson: {
@@ -14844,6 +14936,32 @@ export interface components {
                 [key: string]: number;
             };
         };
+        KeyWorkUnit: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            status: string;
+            /** Format: date-time */
+            due_at: string | null;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /** @description ADR-057. What an outgoing webhook sends: IDs only, never a title or any content. Signed in the X-Ensemus-Signature header as t=<unix seconds>,v1=<hex HMAC-SHA256 of t.body> with the subscription's signing secret; reject one more than five minutes old. Read the details with an API key. */
+        WebhookDelivery: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            type: "work.created" | "work.transitioned" | "work.owner_changed" | "approval.resolved";
+            /** Format: uuid */
+            organization_id: string;
+            /** Format: uuid */
+            subject_id: string;
+            /** Format: date-time */
+            occurred_at: string;
+            data: {
+                [key: string]: string;
+            };
+        };
         Error: {
             code: string;
             message: string;
@@ -15297,6 +15415,7 @@ export interface components {
                 boundaries: string[];
                 knowledgeSourceIds: string[];
                 toolIds: string[];
+                skillVersionIds?: string[];
                 /** @constant */
                 triggerKind: "manual";
                 maxCostMicros: number | null;
@@ -15327,6 +15446,7 @@ export interface components {
                 boundaries: string[];
                 knowledgeSourceIds: string[];
                 toolIds: string[];
+                skillVersionIds?: string[];
                 /** @constant */
                 triggerKind: "manual";
                 maxCostMicros: number | null;

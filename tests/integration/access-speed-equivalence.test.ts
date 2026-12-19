@@ -59,6 +59,10 @@ type Actor = {
   actor?: string;
   run?: string;
   onboarding?: string;
+  /** The schedule a worker is making work for, which reads only work made in the same transaction. */
+  schedule?: string;
+  /** The person's own rule a worker is carrying out. */
+  rule?: string;
   /** Compares every viewer with every record, not only what this actor is shown. */
   everyPair?: boolean;
 };
@@ -268,6 +272,14 @@ describe('the quicker access rules give the answers the old ones gave', () => {
       `select id::text v from work.client_onboardings where organization_id=$1`,
       [orgA],
     );
+    const schedules = await list(
+      `select id::text v from work.work_schedules where organization_id=$1 order by status`,
+      [orgA],
+    );
+    const rules = await list(
+      `select id::text v from work.automation_rules where organization_id=$1 order by status`,
+      [orgA],
+    );
     const web = { login: 'ensemus_app', actor: 'user' };
     actors = [
       { name: 'owner', ...web, ...owner, everyPair: true },
@@ -315,6 +327,32 @@ describe('the quicker access rules give the answers the old ones gave', () => {
         ...owner,
         actor: 'delegated',
         onboarding: onboarding[0]!,
+      },
+      ...[
+        { name: 'delegated for a schedule', schedule: schedules[0]! },
+        { name: 'delegated for a paused schedule', schedule: schedules[1]! },
+        { name: 'delegated for a rule', rule: rules[0]! },
+        { name: 'delegated for a paused rule', rule: rules[1]! },
+      ].map((purpose) => ({
+        login: 'ensemus_worker',
+        ...members[0]!,
+        actor: 'delegated',
+        ...purpose,
+      })),
+      {
+        name: "delegated for someone else's schedule and rule",
+        login: 'ensemus_worker',
+        ...owner,
+        actor: 'delegated',
+        schedule: schedules[0]!,
+        rule: rules[0]!,
+      },
+      {
+        name: 'web naming a schedule and a rule',
+        ...web,
+        ...left,
+        schedule: schedules[0]!,
+        rule: rules[0]!,
       },
       ...runs.map((run, i) => ({
         name: `agent on run ${i + 1}`,
@@ -441,6 +479,22 @@ describe('the quicker access rules give the answers the old ones gave', () => {
     );
     await run(`insert into platform.domain_events (organization_id,event_type,aggregate_type,aggregate_id,aggregate_version,actor_type,actor_id,classification,payload)
       select $1,'client_onboarding.requested','client_onboarding',id,1,'membership',requested_by_membership_id,'internal','{}'::jsonb from work.client_onboardings where organization_id=$1`);
+    // One member's schedule that starts an assistant, and a rule of theirs that has just fired on every Work
+    // Unit, each live and paused.
+    for (const status of ['active', 'paused']) {
+      await su.query(
+        `insert into work.work_schedules (organization_id,created_by_membership_id,title,classification,rule,next_due_at,status,agent_version_id)
+         values ($1,$2,'Generated schedule','internal','{}'::jsonb,now(),$3,gen_random_uuid())`,
+        [orgA, people[3], status],
+      );
+      await su.query(
+        `with rule as (insert into work.automation_rules (organization_id,name,created_by_membership_id,status,definition)
+           values ($1,'Generated rule',$2,$3,'{}'::jsonb) returning id)
+         insert into work.automation_firings (organization_id,rule_id,fire_key,work_unit_id)
+         select $1,rule.id,w.id::text,w.id from rule,numbered_work w`,
+        [orgA, people[3], status],
+      );
+    }
     await run('drop table numbered_work,numbered_record,record_type,child', []);
     await run(`set local session_replication_role=origin`, []);
   }
@@ -461,6 +515,14 @@ describe('the quicker access rules give the answers the old ones gave', () => {
     const found: Answers = new Map();
     for (const who of order) {
       await su.query('savepoint actor');
+      if (who.schedule) {
+        // Work made in this very transaction, as a schedule's is. Every class, and odd states with it.
+        await su.query('set local session_replication_role=replica');
+        await su.query('update work.work_units set created_at=now() where organization_id=$1', [
+          orgA,
+        ]);
+        await su.query('set local session_replication_role=origin');
+      }
       await su.query(`set local session authorization ${who.login}`);
       if (who.role) await su.query(`set local role ${who.role}`);
       for (const [name, value] of Object.entries({
@@ -473,6 +535,9 @@ describe('the quicker access rules give the answers the old ones gave', () => {
         'app.agent_scope_protocol': who.run ? `scoped-v1:${who.run}` : '',
         'app.agent_authority_protocol': who.run ? `authority-v1:${who.run}` : '',
         'app.client_onboarding_id': who.onboarding ?? '',
+        'app.work_schedule_id': who.schedule ?? '',
+        'app.standing_instruction_kind': who.rule ? 'rule' : '',
+        'app.standing_instruction_ref': who.rule ?? '',
       }))
         await su.query('select set_config($1,$2,true)', [name, value]);
       const keep = async (question: string, text: string, values: unknown[] = []) =>
@@ -635,10 +700,19 @@ describe('the quicker access rules give the answers the old ones gave', () => {
       "worker with a person's bindings",
       'knowledge service',
       'delegated with no purpose',
+      'delegated for a paused schedule',
+      'delegated for a paused rule',
+      "delegated for someone else's schedule and rule",
+      'web naming a schedule and a rule',
     ])
       expect.soft(rows(who), who).toBe(0);
     expect.soft(rows('worker service')).toBeGreaterThan(0);
     expect.soft(rows('delegated for an onboarding')).toBeGreaterThan(0);
+    // Those two readers let through some of the person's work and not all of it.
+    expect.soft(rows('delegated for a schedule')).toBeGreaterThan(0);
+    expect.soft(rows('delegated for a schedule')).toBeLessThan(rows('member 1'));
+    expect.soft(rows('delegated for a rule')).toBeGreaterThan(0);
+    expect.soft(rows('delegated for a rule')).toBeLessThan(rows('member 1'));
     expect.soft(rows('agent on run 2')).toBeGreaterThan(0);
     expect.soft(rows('agent on run 3')).toBeGreaterThan(0);
   }, 1_200_000);

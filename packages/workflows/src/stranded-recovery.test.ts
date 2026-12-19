@@ -22,6 +22,7 @@ import type { AppDatabase, Tx } from '@ensemus/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createActivities, type WorkflowProbe } from './activities';
 
+vi.mock('@ensemus/application/work-schedule-due', () => ({ fireDueWorkSchedules: vi.fn() }));
 vi.mock('@ensemus/application', async (original) => ({
   ...(await original<typeof import('@ensemus/application')>()),
   closeReviewsOfDepartedMembers: vi.fn(),

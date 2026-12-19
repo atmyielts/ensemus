@@ -1531,28 +1531,210 @@
     {
       "idx": 218,
       "version": "7",
-      "when": 1794201867690,
-      "tag": "0850_access_plan_reuse_security",
+      "when": 1794201807750,
+      "tag": "0860_work_schedules",
       "breakpoints": true
     },
     {
       "idx": 219,
       "version": "7",
-      "when": 1794201927690,
-      "tag": "0851_access_tenant_once_security",
+      "when": 1794287951000,
+      "tag": "0861_scheduled_assistant_runs",
       "breakpoints": true
     },
     {
       "idx": 220,
       "version": "7",
-      "when": 1794201987690,
-      "tag": "0852_access_fact_subject_security",
+      "when": 1794374351000,
+      "tag": "0862_alert_channels",
       "breakpoints": true
     },
     {
       "idx": 221,
       "version": "7",
-      "when": 1794202047690,
+      "when": 1794460751000,
+      "tag": "0863_scheduled_work_reader",
+      "breakpoints": true
+    },
+    {
+      "idx": 222,
+      "version": "7",
+      "when": 1794547151000,
+      "tag": "0864_saved_work_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 223,
+      "version": "7",
+      "when": 1794633551000,
+      "tag": "0865_run_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 224,
+      "version": "7",
+      "when": 1794719951000,
+      "tag": "0866_starter_sets",
+      "breakpoints": true
+    },
+    {
+      "idx": 225,
+      "version": "7",
+      "when": 1794806351000,
+      "tag": "0867_prepaid_credit_holds",
+      "breakpoints": true
+    },
+    {
+      "idx": 226,
+      "version": "7",
+      "when": 1794892751000,
+      "tag": "0900_telegram_commands",
+      "breakpoints": true
+    },
+    {
+      "idx": 227,
+      "version": "7",
+      "when": 1794979151000,
+      "tag": "0901_automation_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 228,
+      "version": "7",
+      "when": 1795065551000,
+      "tag": "0902_shared_inboxes",
+      "breakpoints": true
+    },
+    {
+      "idx": 229,
+      "version": "7",
+      "when": 1795151951000,
+      "tag": "0903_assistant_installs",
+      "breakpoints": true
+    },
+    {
+      "idx": 230,
+      "version": "7",
+      "when": 1795238351000,
+      "tag": "0904_assistant_examples",
+      "breakpoints": true
+    },
+    {
+      "idx": 231,
+      "version": "7",
+      "when": 1795324751000,
+      "tag": "0905_api_keys_and_webhooks",
+      "breakpoints": true
+    },
+    {
+      "idx": 232,
+      "version": "7",
+      "when": 1795411151000,
+      "tag": "0906_memory_forget_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 233,
+      "version": "7",
+      "when": 1795497551000,
+      "tag": "0907_assistant_handoffs",
+      "breakpoints": true
+    },
+    {
+      "idx": 234,
+      "version": "7",
+      "when": 1795583951000,
+      "tag": "0908_approval_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 235,
+      "version": "7",
+      "when": 1795670351000,
+      "tag": "0909_digest_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 236,
+      "version": "7",
+      "when": 1795756751000,
+      "tag": "0910_run_retries",
+      "breakpoints": true
+    },
+    {
+      "idx": 237,
+      "version": "7",
+      "when": 1795843151000,
+      "tag": "0911_client_portal",
+      "breakpoints": true
+    },
+    {
+      "idx": 238,
+      "version": "7",
+      "when": 1795929551000,
+      "tag": "0912_invoice_payment_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 239,
+      "version": "7",
+      "when": 1796015951000,
+      "tag": "0913_intake_caps_as_triggers",
+      "breakpoints": true
+    },
+    {
+      "idx": 240,
+      "version": "7",
+      "when": 1796102351000,
+      "tag": "0914_standing_instruction_reader",
+      "breakpoints": true
+    },
+    {
+      "idx": 241,
+      "version": "7",
+      "when": 1796188751000,
+      "tag": "0915_payment_return_address",
+      "breakpoints": true
+    },
+    {
+      "idx": 242,
+      "version": "7",
+      "when": 1796275151000,
+      "tag": "0916_telegram_chat_live",
+      "breakpoints": true
+    },
+    {
+      "idx": 243,
+      "version": "7",
+      "when": 1796534351000,
+      "tag": "0919_public_doors",
+      "breakpoints": true
+    },
+    {
+      "idx": 244,
+      "version": "7",
+      "when": 1796534351001,
+      "tag": "0850_access_plan_reuse_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 245,
+      "version": "7",
+      "when": 1796534351002,
+      "tag": "0851_access_tenant_once_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1796534351003,
+      "tag": "0852_access_fact_subject_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 247,
+      "version": "7",
+      "when": 1796534351004,
       "tag": "0853_access_work_rows_security",
       "breakpoints": true
     }

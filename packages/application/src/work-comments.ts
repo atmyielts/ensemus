@@ -147,6 +147,46 @@ export function addWorkComment(
   });
 }
 
+/**
+ * A comment written by the platform worker acting for its person: one they sent from their own linked chat
+ * (ADR-052 D5), or one their rule adds (ADR-053). Plain text and nobody named, so it notifies no one. The
+ * request key, the command's or the firing's, makes it safe to repeat.
+ */
+export function addDelegatedWorkComment(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { workUnitId: string; requestKey: string; body: string },
+): Promise<{ id: string }> {
+  if (context.actorType !== 'delegated') throw new AppError('FORBIDDEN');
+  const content = parseContent({ body: input.body });
+  return withTenantTx(database, context, async (tx) => {
+    const work = await loadReadable(tx, context, input.workUnitId);
+    const id = idFromRequest('work_comment', context.membershipId, input.requestKey, [
+      work.id,
+      content.body,
+    ]);
+    const [gone] = await tx
+      .select({ id: tombstones.targetId })
+      .from(tombstones)
+      .where(and(eq(tombstones.targetType, TOMBSTONE_WORK_COMMENT), eq(tombstones.targetId, id)));
+    if (gone) return { id };
+    const inserted = await tx
+      .insert(workComments)
+      .values({
+        organizationId: context.organizationId,
+        id,
+        workUnitId: work.id,
+        authorMembershipId: context.membershipId,
+        body: content.body,
+        mentionedMembershipIds: [],
+      })
+      .onConflictDoNothing()
+      .returning({ id: workComments.id });
+    if (inserted.length > 0) await recordChange(tx, context, work, id, WORK_COMMENT_ADDED);
+    return { id };
+  });
+}
+
 /** Their own comment, on work they can still read, whose record is still open. */
 async function loadOwn(
   tx: Tx,

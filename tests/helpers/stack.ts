@@ -25,6 +25,9 @@ export function dbUrl(
   return `postgres://${role}:${secret(passwordFile)}@127.0.0.1:${port}/${encodeURIComponent(database)}`;
 }
 
+/** A restore lock that is open, for a test of something else. */
+export const unlocked = async (): Promise<void> => undefined;
+
 export const urls = {
   migrator: () => dbUrl('ensemus_migrator', 'db_migrator_password'),
   app: () => dbUrl('ensemus_app', 'db_app_password'),

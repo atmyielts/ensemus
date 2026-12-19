@@ -925,3 +925,29 @@ export const killSwitches = governanceSchema.table(
     codeCheck('kill_switches_reason_format', t.reasonCode),
   ],
 );
+
+/**
+ * What a person said to an assistant, one message per run it started (ADR-046). Kept with the run, never
+ * changed, read only by its sender and by that person's later top-level runs on the same work (0865).
+ */
+export const runMessages = aiSchema.table(
+  'run_messages',
+  {
+    organizationId: tenantId(),
+    agentRunId: uuid().notNull(),
+    workUnitId: uuid().notNull(),
+    membershipId: uuid().notNull(),
+    body: text().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ name: 'run_messages_pk', columns: [t.organizationId, t.agentRunId] }),
+    foreignKey({
+      name: 'run_messages_person_fk',
+      columns: [t.organizationId, t.membershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    index('run_messages_work_idx').on(t.organizationId, t.workUnitId, t.membershipId, t.createdAt),
+    check('run_messages_body_check', sql`char_length(${t.body}) between 1 and 4000`),
+  ],
+);

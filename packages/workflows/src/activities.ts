@@ -26,6 +26,8 @@ import {
   type ObjectStore,
 } from '@ensemus/application';
 import { closeStrandedRunInTx } from '@ensemus/application/ai-runs';
+import { fireDueWorkSchedules } from '@ensemus/application/work-schedule-due';
+import { runAutomationPass } from '@ensemus/application/automation-pass';
 import { produceCompletionChecklist } from '@ensemus/application/knowledge/checklist-template';
 import { approvals, withTenantTx, type AppDatabase } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
@@ -289,6 +291,7 @@ export function createActivities(deps: {
           reissueStaleRunRequests(database, ctx, new Date(now.getTime() - UNCLAIMED_REQUEST_MS)),
         0,
       );
+      await attempt(() => fireDueWorkSchedules(database, ctx, now), 0);
       const reminders = await attempt(() => sendDueReminders(database, ctx, now), 0);
       // Last, because a store that hangs is the slowest way any of this can fail.
       const blobs = await attempt(() => purgeDueBlobs(database, store, ctx, now), {
@@ -310,6 +313,18 @@ export function createActivities(deps: {
       }
       if (failures.length > 0) throw failures[0];
       return reminders;
+    },
+
+    /**
+     * One tenant's minute-by-minute automation (ADR-052 on): Telegram commands, and what later ADRs add to
+     * the same pass. Each job is its own; one failing is logged and fails the Activity, so it is retried.
+     */
+    async runAutomationPass(input: TenantInput): Promise<number> {
+      const { done, failures } = await runAutomationPass(database, context(input), new Date());
+      for (const failure of failures)
+        log.error('automation.failed', { job: failure.job, errorCode: errorCode(failure.error) });
+      if (failures.length > 0) throw failures[0]!.error;
+      return done;
     },
   };
 }

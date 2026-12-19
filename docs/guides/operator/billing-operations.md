@@ -2,15 +2,335 @@
 title: Billing operations
 audience: operator
 area: op-run
-tickets: []
+tickets: [COMM-01, BILL-01, BILL-02, BILL-03, BILL-04, BILL-05]
 modes: [cloud, byom]
-status: not_in_product
-sources: []
+status: written_untested
+sources: [workers/workflow/src/ops.ts, workers/workflow/src/ops-catalog.ts, workers/workflow/src/agent-composition.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/checkout-composition.ts, workers/workflow/src/payment-composition.ts, workers/workflow/src/dispatcher.ts, packages/application/src/saas/operator-catalog.ts, packages/application/src/saas/catalog.ts, packages/application/src/saas/subscriptions.ts, packages/application/src/saas/credits.ts, packages/application/src/saas/invoices.ts, packages/application/src/saas/collections.ts, packages/application/src/saas/payments.ts, packages/application/src/saas/checkout.ts, packages/application/src/saas/checkout-callbacks.ts, packages/application/src/saas/entitlements.ts, packages/application/src/saas/entitlement-metadata.ts, packages/application/src/connections.ts, packages/application/src/webhooks.ts, packages/application/src/ai/usage.ts, packages/commercial/src/index.ts, packages/contracts/src/saas.ts, packages/saas/src/entitlements.ts, packages/saas/src/checkout.ts, packages/domain/src/ai.ts, packages/domain/src/connector.ts, packages/domain/src/webhook.ts, packages/workflows/src/billing-cycle-step.ts, packages/workflows/src/billing-cycle-workflow.ts, packages/workflows/src/billing-activities.ts, packages/workflows/src/tax-activities.ts, packages/workflows/src/saas-schemas.ts, packages/config/src/index.ts, packages/config/src/checkout.ts, packages/database/migrations/0500_saas_tables.sql, packages/database/migrations/0501_saas_security.sql, infrastructure/compose/postgres/provision.sql, infrastructure/compose/compose.yaml, infrastructure/scripts/air-gap-gate.mjs, tests/integration/saas-catalog.test.ts, tests/integration/saas-checkout.test.ts]
 tests: []
 ---
 
 # Billing operations
 
-This is not in the product yet.
+> **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-The operator's commands for prices, and the services for invoices, payments and collections, are stubs that refuse to run. No payment processor or tax provider is chosen, so nothing can be billed or charged.
+You publish prices and plans with commands on the host. A background cycle then counts use, makes invoices and follows your rules for late ones. No page in the product publishes a price.
+
+**No real money has ever moved through it, as far as the code shows.** The automated checks use made-up prices and a stand-in for the payment company.
+
+**A new installation cannot take a payment online.** The code for Paddle, Payme and Click is there, but one part of connecting them has no command and no page. See [Payment companies](#payment-companies).
+
+## What is off until you turn it on
+
+In the commands below, `compose` is the helper from [Installing with Docker Compose](install-compose.md).
+
+| Setting | Default | What it does |
+|---|---|---|
+| `ENSEMUS_MODE` | `sovereign` | Billing needs `cloud` or `byom` |
+| `ENSEMUS_BILLING_ENABLED` | `false` | Turns on subscriptions, the billing cycle and top-ups. With `sovereign`, `worker`, `agent-worker` and `connector-worker` stop at start with `ConfigError`, and billing pages fail |
+| `ENSEMUS_CHECKOUT_PROVIDERS` | Empty | The payment companies offered to customers. Leave it empty |
+| `ENSEMUS_PREPAID_HOLD_MICROCREDITS` | Not set | The credit set aside before each AI model call on a `cloud` plan. Without it, every such call is refused |
+
+Put the first two in `.local/ensemus.env`, then run `compose up -d --wait`. Compose gives both to `web`, `worker`, `agent-worker` and, where you run it, `connector-worker`.
+
+**The hold is not passed by any Compose file.** Only `agent-worker` reads it, so it needs an override file of your own that sets it there. It is a whole number from 1 to 1000000000000. A larger one with 13 digits lets the service start, but every call then fails. The service stops at start if billing is off. Leave it unset until your prices are published and someone has reviewed them. Until then, `cloud` organizations cannot use an AI model, even with their own key.
+
+Without billing turned on, an organization in `cloud` or `byom` mode cannot use an AI model either.
+
+## Step 1: Let the operator role log in
+
+The catalog commands use their own database role, `ensemus_operator`. It is created with no login, no Compose service is given its address, and no script makes its password. Do this once:
+
+```sh
+compose exec postgres psql -U postgres -d postgres
+```
+
+```text
+ALTER ROLE ensemus_operator LOGIN;
+\password ensemus_operator
+\q
+```
+
+`\password` prompts for the value. Use a long one made only of letters and digits, such as the output of `openssl rand -hex 24`.
+
+Make a private folder, and put one line in `.local/operator/db_operator_url`:
+
+```sh
+mkdir -p .local/operator
+chmod 700 .local/operator
+```
+
+```text
+postgres://ensemus_operator:REPLACE_WITH_THE_PASSWORD@postgres:5432/ensemus
+```
+
+Set that file, and each input file you put beside it, to mode `644`, so the container can read it. The folder keeps other people on the host out. Whoever holds this file can change prices for every customer, so keep it with one or two people.
+
+## Step 2: Define a helper
+
+```sh
+catalog() {
+  compose run --rm --no-deps -T \
+    -v "$PWD/.local/operator/db_operator_url:/operator/db_operator_url:ro" \
+    -v "$PWD/.local/operator/$2:/operator/input.json:ro" \
+    -e DATABASE_URL_OPERATOR_FILE=/operator/db_operator_url \
+    worker node dist/ops.js catalog "$1" --file /operator/input.json
+}
+```
+
+Run it from the repository folder, with a command and the name of a file in `.local/operator`. For example, `catalog draft-rate-card rate-card.json`.
+
+**Success looks like this:** a line holding `catalog.completed`, with `tableRef` naming what was made, such as `rate_card:` and its ID, and exit status 0. Keep the ID: no command lists them. The output never shows an amount.
+
+## Step 3: Publish the catalog
+
+Run the commands in this order.
+
+| Order | Command | What it does |
+|---|---|---|
+| 1 | `draft-rate-card` | Writes what AI use costs in credits, and the top-ups on offer. For `cloud` plans only |
+| 2 | `approve-rate-card` | Publishes it from a date you give |
+| 3 | `publish-tax-treatment` | Says how tax is handled in one country or region. It publishes at once |
+| 4 | `publish-collection-policy` | Says what happens to a late invoice. It publishes at once |
+| 5 | `draft-plan` | Writes a plan |
+| 6 | `approve-plan` | Publishes it. Customers of that mode can then see it and start it |
+
+**Publish the collection rules before the first subscription.** Each subscription keeps the rules that were current when it started. Rules you publish later do not reach it, and one that started with none has none.
+
+**Who approves.** The code does not check that a second person approves. Each file carries an `operatorRef`, which is any reference you choose, and it is recorded with the action. If you want two people, make that your own rule.
+
+**Published rows never change.** A correction is a new draft, then a new approval. Approving it retires the version before it.
+
+### Amounts in the files
+
+Every amount is a whole number in quotes. Money is in millionths of the currency's main unit, and credits are in millionths of a credit. The examples hold words where an amount belongs, and the command refuses them until you replace them. An unknown field is refused, and so is a missing one.
+
+### The rate card
+
+```json
+{
+  "operatorRef": "change-1042",
+  "code": "standard",
+  "currency": "USD",
+  "minorUnitExponent": 2,
+  "lines": [
+    { "meter": "model_input_tokens", "unit": "token", "microcreditsPerUnit": "REPLACE_WITH_MICROCREDITS" },
+    { "meter": "model_output_tokens", "unit": "token", "microcreditsPerUnit": "REPLACE_WITH_MICROCREDITS" }
+  ],
+  "topUpOffers": [
+    { "code": "small", "microcredits": "REPLACE_WITH_MICROCREDITS", "priceMicros": "REPLACE_WITH_MICROS" }
+  ]
+}
+```
+
+- `minorUnitExponent` is the number of digits after the decimal point in that currency, from 0 to 4.
+- Keep both lines, with these exact names. They are what the product records for billable use. If one is missing, use cannot be priced, and that customer's billing cycle fails again and again and makes no invoice. A period keeps the card it started with, so a new card does not repair it.
+- `topUpOffers` can be an empty list, but it has to be there.
+
+To approve it, put the ID from the first command in this file:
+
+```json
+{
+  "operatorRef": "change-1042",
+  "rateCardId": "00000000-0000-4000-8000-000000000001",
+  "effectiveFrom": "2026-01-01T00:00:00Z"
+}
+```
+
+**Approving a new version of a card stops new subscriptions on every plan that uses the old one.** The old card is retired at once, even if the new date is in the future. Choose a date that has passed, then draft and approve new plan versions straight away. Customers who already subscribe keep the old card.
+
+### Tax for a place
+
+```json
+{
+  "operatorRef": "change-1042",
+  "countryCode": "UZ",
+  "regionCode": "",
+  "treatment": "not_collected",
+  "adviserRef": "adviser-note-7"
+}
+```
+
+- `treatment` is `not_collected` or `provider_computed`. The second asks Paddle for the tax, through `connector-worker`. Without Paddle, those invoices stay drafts. If `connector-worker` is not running, the whole billing cycle of each such customer waits until it is. Use `not_collected` only where your adviser says so.
+- `regionCode` is empty for a whole country. A region's own entry wins over its country's.
+- `adviserRef` names the advice you rely on. The product makes no tax decision of its own.
+
+Publish one for every place you have a customer. Without it, no invoice can be issued there.
+
+### Late invoices
+
+```json
+{
+  "operatorRef": "change-1042",
+  "termsRef": "terms-version-1",
+  "steps": [
+    { "afterDays": 1, "action": "notify" },
+    { "afterDays": 14, "action": "read_only" }
+  ]
+}
+```
+
+The days are only an example, and they count from the due date. There can be 1 to 32 steps. They are taken in the order you write them, so write them in order of days.
+
+| Action | What it does |
+|---|---|
+| `notify` | Tells the organization's owners |
+| `read_only` | Nobody can change anything, and assistants stop |
+| `suspend` | Closes the workspace, apart from billing, support and export |
+| `retry` | Asks a connected payment company to charge again |
+
+**Do not use `retry`.** Nothing in this release connects a company that can charge a saved card. The case stops at that step, and no later step is ever taken.
+
+### The plan
+
+```json
+{
+  "operatorRef": "change-1042",
+  "planCode": "team",
+  "displayName": "Team",
+  "commercialMode": "cloud",
+  "currency": "USD",
+  "billingInterval": "month",
+  "paymentTermsDays": 14,
+  "minorUnitExponent": 2,
+  "platformFeeMicros": "REPLACE_WITH_MICROS",
+  "includedMicrocredits": "REPLACE_WITH_MICROCREDITS",
+  "rateCardId": "00000000-0000-4000-8000-000000000001",
+  "overagePolicy": "explicit_top_up",
+  "features": ["agent.run", "model.call"],
+  "maxActiveMembers": 25
+}
+```
+
+- `billingInterval` is `month` or `year`.
+- `overagePolicy` is `pause` or `explicit_top_up`. Only the second lets a customer buy credits.
+- `maxActiveMembers` is a whole number, or `null` for no limit.
+- A `cloud` plan needs an approved rate card with the same currency and `minorUnitExponent`.
+- A `byom` plan has `null` for `includedMicrocredits`, `rateCardId` and `overagePolicy`.
+- `displayName` and `commercialMode` belong to the `planCode` for good. To change either, use a new code.
+
+The code checks four names in `features`: `skill_catalog`, `marketplace`, `sandbox` and `federation.cross_org`. Each also has to be switched on for the server. `agent.run` and `model.call` are only shown to the customer. A name with a spelling mistake is accepted and does nothing.
+
+To approve it, send `operatorRef` and `planVersionId`. The same ID opens a customer's workspace: see [Opening a customer workspace, and suspension](provisioning-and-suspension.md).
+
+## What happens by itself
+
+Starting a subscription starts a cycle for that organization, about once an hour. Each time, in this order, it:
+
+1. Counts new AI use and takes it from the credits, on a `cloud` plan.
+2. Closes each period that has ended, drafts its invoice, and starts the next period or ends the subscription.
+3. Works out the tax and issues the drafts. An invoice gets its number and due date, and owners are told. One with nothing to pay is marked paid at once.
+4. Follows the collection rules for plan invoices that are late. An unpaid top-up is never followed up.
+
+**A refusal stops the cycle for that organization until the next hour.** Steps after it do not run. So one invoice that cannot be issued also holds back its later invoices and its collection steps.
+
+Collection waits while a payment is under way or unclear. When every late plan invoice is paid, a restriction that came from these rules is lifted. One you made yourself stays.
+
+Nothing stops a customer from adding more people than the plan allows. The count is checked each time a new period starts, and an organization over its limit becomes read-only then. Only `tenant resume` opens it again, and the next period closes it again if it is still over.
+
+## What to check
+
+These only read, and they show no names. Run them each day at first.
+
+```sh
+compose exec postgres psql -U postgres -d ensemus -c \
+  "select p.code, v.version, v.status, v.id, v.rate_card_id from billing.plan_versions v join billing.plans p on p.id = v.plan_id order by p.code, v.version"
+compose exec postgres psql -U postgres -d ensemus -c \
+  "select organization_id, starts_at, ends_at from billing.billing_periods where status = 'open' and ends_at < now() - interval '2 hours'"
+compose exec postgres psql -U postgres -d ensemus -c \
+  "select status, kind, count(*) from billing.invoices group by status, kind"
+compose exec postgres psql -U postgres -d ensemus -c \
+  "select organization_id, safe_reason, occurred_at from governance.audit_events where action in ('billing.invoice_refused', 'billing.collection_blocked', 'payment.flagged') order by occurred_at desc limit 20"
+compose exec postgres psql -U postgres -d ensemus -c \
+  "select action, target_ref, operator_ref, occurred_at from billing.operator_actions order by occurred_at desc limit 20"
+```
+
+**The second one should show no rows.** A row is a period that ended more than two hours ago and has no invoice. A draft plan invoice that stays a draft needs you too. The fourth gives the reason for a period. For a draft, look for `billing.invoice_refused` in the `worker` log and `billing.tax_refused` in the `connector-worker` log.
+
+| Reason | What to do |
+|---|---|
+| `PREREQUISITES_INCOMPLETE` | The customer has not filled in their billing details. Ask them to |
+| `TAX_TREATMENT_MISSING` | Publish the tax treatment for that place |
+| `TAX_PROVIDER_NOT_CONFIGURED` | The place is set to `provider_computed`, and Paddle is not connected |
+| `PROCESSOR_NOT_CONFIGURED` | The collection rules hold a `retry` step. Follow this invoice up yourself |
+
+The period or the draft stays and is tried again. If there is a row or a lasting draft and no reason anywhere, the cycle is failing before it gets that far, or waiting. There are three known causes:
+
+- The rate card lacks one of its two lines. No command repairs that.
+- A `cloud` customer used a model that Ensemus supplies after the period ended and before the next cycle ran. That use belongs to no period yet, so the cycle fails before it can start one. No command repairs that.
+- The place is set to `provider_computed` and `connector-worker` is not running. Start it, and the cycle goes on.
+
+## Check a model provider's bill
+
+`enter-provider-bill` records a bill you received. `reconcile-provider-bill` sets it against what the product recorded for billable use of that provider in the same dates.
+
+```json
+{
+  "operatorRef": "change-1042",
+  "providerKind": "REPLACE_WITH_PROVIDER_KIND",
+  "periodStart": "2026-01-01T00:00:00Z",
+  "periodEnd": "2026-02-01T00:00:00Z",
+  "currency": "USD",
+  "amountMicros": "REPLACE_WITH_MICROS",
+  "sourceRef": "bill-reference"
+}
+```
+
+`providerKind` is the product's own name for the provider: `openai_hosted`, `anthropic_hosted`, `openai_compatible`, `local_openai_compatible`, `gemini_hosted`, `azure_openai`, `bedrock_hosted`, `cohere_hosted` or `voyage_hosted`. A wrong name is accepted and compared with zero.
+
+**Enter only bills in US dollars.** The product records cost in US dollars, and it neither converts nor checks the bill's currency.
+
+For the second command, send `operatorRef`, `providerBillId` and `decision`, which is `null`, `reconciled` or `disputed`. Start with `null`. It logs `catalog.compared` and does not print the difference, so read it from the database:
+
+```sh
+compose exec postgres psql -U postgres -d ensemus -c \
+  "select id, status, amount_micros, ledger_cost_micros, difference_micros from billing.provider_bills order by created_at"
+```
+
+It exits with 0 only for `reconciled`. With `null` or `disputed` it exits with 1, which here means there is still something to settle.
+
+## Payment companies
+
+| Company | Invoices it can take | How it is meant to work |
+|---|---|---|
+| Payme | Uzbek so'm | The customer pays on its page, and it calls this server |
+| Click | Uzbek so'm | The customer pays on its page, and it calls this server |
+| Paddle | US dollars and euros | The same. It also works out the tax |
+
+**You cannot finish connecting any of them today.** Each needs a connection and a receiving address, held by an organization of your own, so the server can tell a real message from a false one. The product's own page for connections refuses these types, and no operator command makes them.
+
+**So leave `ENSEMUS_CHECKOUT_PROVIDERS` empty.** If you name Payme or Click, customers are offered a button and could send money, but the server cannot confirm the payment and the invoice stays unpaid. While that checkout is open, collection for the invoice waits as well. Do not put a real merchant account behind any of the three.
+
+These settings belong to the same unfinished part, so leave them unset too:
+
+- `ENSEMUS_BILLING_ORGANIZATION_ID`, the organization that would hold the receiving addresses.
+- `ENSEMUS_PAYMENT_PROCESSOR`, a name for charging without the customer present. No real company stands behind it.
+- The settings that start with `ENSEMUS_PAYME_`, `ENSEMUS_CLICK_` and `ENSEMUS_PADDLE_`.
+
+Until this is finished, customers see that an invoice cannot be paid online, and they ask you how to pay.
+
+## When a command refuses
+
+| What you see | Exit | What it means |
+|---|---|---|
+| `ops.refused` with `NOT_AN_AREA` | 2 | The first word after `ops.js` is not a known area |
+| `catalog.refused` with `INVALID_COMMAND_OR_CONFIGURATION` | 2 | The command, the file or an amount is not valid, or the database address is missing. Nothing was opened |
+| `catalog.refused` with `28P01` or `28000` | 2 | Wrong password, or the role still cannot log in |
+| `catalog.refused` with `42501` | 2 | The address is for another role. Use `ensemus_operator` |
+| `catalog.refused` with `NOT_FOUND` | 2 | No row has that ID |
+| `catalog.refused` with `INVALID_STATE` | 2 | It is already approved or retired |
+| `catalog.refused` with `RATE_CARD_NOT_APPROVED` | 2 | The card has no lines, is not the approved version, or differs from the plan in currency or digits. A `cloud` plan with no card, credits or overage rule gets this too |
+| `catalog.refused` with `PLAN_NOT_AVAILABLE` | 2 | A `byom` plan has credits, a card or an overage rule |
+| `catalog.refused` with `INVALID_INPUT` | 2 | The plan code exists with another name or mode, no rate card has that `rateCardId`, or a value is out of range |
+| `catalog.refused` with `VERSION_CONFLICT` | 2 | The row exists already |
+| `catalog.failed` | 1 | Something else, such as no database. Check before you run it again |
+
+## What is not there
+
+- No command or page records a payment made another way, such as a bank transfer, or marks an invoice as paid.
+- No command or page withdraws an invoice, writes one off or refunds a payment.
+- No command withdraws a plan. You can only replace it with a new version.
+- No command moves an existing subscription to new collection rules.
+- No card is saved, and no invoice is charged by itself.
+- The product does not give tax advice, and no tax rate is built in.
+
+**So if a customer pays you directly, the invoice stays open and the collection rules still run.** If they restrict that customer, use `tenant resume`. A later step can restrict them again, so keep the steps few until payments can be recorded.

@@ -86,8 +86,14 @@ function assertAgentSpecV1(spec: Record<string, unknown> | null) {
   expect((value.objective as string).length).toBeLessThanOrEqual(1000);
   expect((value.instructions as string).length).toBeGreaterThanOrEqual(1);
   expect((value.instructions as string).length).toBeLessThanOrEqual(8000);
-  // M4: `skills` is empty, and a guided agent leaves it out.
-  expect(value).not.toHaveProperty('skills');
+  // ADR-042: up to five unique skill version IDs, and left out when there are none.
+  if ('skills' in value) {
+    expect(Array.isArray(value.skills)).toBe(true);
+    const skills = value.skills as string[];
+    expect(skills.length).toBeGreaterThan(0);
+    expect(skills.length).toBeLessThanOrEqual(5);
+    expect(new Set(skills).size).toBe(skills.length);
+  }
 
   const model = value.model as Record<string, unknown>;
   onlyKeys(model, ['required_capabilities', 'quality_tier', 'fallback']);
@@ -156,6 +162,47 @@ describe('assessDraft', () => {
     expect(spec.model?.quality_tier).toBe('balanced');
     expect(spec.context?.memory_write_policy).toBe('none');
     expect(spec.tools?.allow).toEqual(['artifact.draft.create', 'work.read']);
+  });
+
+  it.each(['markdown_brief', 'structured_report'] as const)(
+    'asks %s only for checks a text answer can meet',
+    (outputFormat) => {
+      const { spec } = assessDraft(answers({ outputFormat }), tools, limits, sha256);
+      expect((spec as { output: { verification: string[] } }).output.verification).toEqual([
+        'source_citation_check',
+        'organization_policy_check',
+      ]);
+    },
+  );
+
+  describe('skills (ADR-042)', () => {
+    const skill = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+
+    it('leaves skills out, and the hash as it was, when none are chosen', () => {
+      const without = assessDraft(answers(), tools, limits, sha256);
+      const empty = assessDraft(answers({ skillVersionIds: [] }), tools, limits, sha256);
+      expect(without.spec).not.toHaveProperty('skills');
+      expect(empty.specSha256).toBe(without.specSha256);
+    });
+
+    it('names each chosen skill once, in a stable order', () => {
+      const { spec, issues } = assessDraft(
+        answers({ skillVersionIds: [skill(2), skill(1).toUpperCase(), skill(2)] }),
+        tools,
+        limits,
+        sha256,
+      );
+      expect(issues).toEqual([]);
+      assertAgentSpecV1(spec);
+      expect((spec as { skills: string[] }).skills).toEqual([skill(1), skill(2)]);
+    });
+
+    it('refuses more than five', () => {
+      const chosen = [1, 2, 3, 4, 5, 6].map(skill);
+      expect(
+        codes(assessDraft(answers({ skillVersionIds: chosen }), tools, limits, sha256)),
+      ).toEqual(['LIMIT_TOO_HIGH']);
+    });
   });
 
   it('uses only the text model capability for an agent with no tools', () => {

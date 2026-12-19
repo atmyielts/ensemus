@@ -6,6 +6,7 @@ import { NativeSelect } from '@/components/ui/native-select';
 
 import { useActionState, useEffect, useId, useRef } from 'react';
 import type { AgentDraftView } from '@ensemus/application/agent-drafts';
+import type { SkillChoice } from '@ensemus/application/ai-agent-skills';
 import type { ToolFacts } from '@ensemus/domain/agent-draft';
 import { usdTextFromMicros } from '@ensemus/domain/agent-draft';
 import type { StudioFormState } from '@/lib/studio-input';
@@ -14,6 +15,9 @@ import { ErrorNotice } from '../ui';
 import { SubmitButton } from '../submit-button';
 import { toolGroups, toolWords } from './tool-words';
 
+/** A new assistant starts able to leave its result somewhere (ADR-041 D4). Anyone can untick it. */
+const KEEPS_RESULT = ['artifact.draft.create'];
+
 export function AgentForm({
   organizationId,
   draft,
@@ -21,6 +25,7 @@ export function AgentForm({
   people,
   sources,
   tools,
+  skills = [],
   requestKey,
 }: {
   organizationId: string;
@@ -29,6 +34,8 @@ export function AgentForm({
   people: readonly { id: string; name: string }[];
   sources: readonly { id: string; title: string; classification: string }[];
   tools: readonly ToolFacts[];
+  /** Published skills it may follow (ADR-042). The section is left out when there are none. */
+  skills?: readonly SkillChoice[];
   requestKey: string;
 }) {
   const [state, action] = useActionState<StudioFormState, FormData>(saveAgentDraftAction, {}),
@@ -46,6 +53,9 @@ export function AgentForm({
   );
   const missingTools = (state.values?.toolIds ?? a?.toolIds ?? []).filter(
     (id) => !tools.some((tool) => tool.id === id),
+  );
+  const missingSkills = (state.values?.skillVersionIds ?? a?.skillVersionIds ?? []).filter(
+    (id) => !skills.some((skill) => skill.skillVersionId === id),
   );
   const ceiling = a?.dataClasses.includes('confidential')
     ? 'confidential'
@@ -262,7 +272,10 @@ export function AgentForm({
         <h2>What it may do</h2>
         <fieldset className="group">
           <legend>Extra abilities</legend>
-          <small>Leave these unticked for an assistant that only reads and answers.</small>
+          <small>
+            A run’s answer is deleted when the run ends. “Can prepare draft files” keeps the result
+            with the work.
+          </small>
           {missingTools.length > 0 && (
             <div className="choice-list">
               {missingTools.map((id) => (
@@ -285,7 +298,7 @@ export function AgentForm({
                         type="checkbox"
                         name="toolIds"
                         value={tool.id}
-                        defaultChecked={chosen('toolIds', tool.id, a?.toolIds ?? [])}
+                        defaultChecked={chosen('toolIds', tool.id, a?.toolIds ?? KEEPS_RESULT)}
                       />
                       <strong>{name}</strong>
                       <small>
@@ -330,6 +343,49 @@ export function AgentForm({
             </details>
           )}
         </fieldset>
+        {(skills.length > 0 || missingSkills.length > 0) && (
+          <fieldset className="group">
+            <legend>Skills it follows</legend>
+            <small>
+              A skill adds reviewed instructions for how to do the work. It gives no extra ability
+              or access. Up to five.
+            </small>
+            <div className="choice-list">
+              {missingSkills.map((id) => (
+                <Label className="choice" key={id}>
+                  <input type="checkbox" name="skillVersionIds" value={id} defaultChecked />
+                  <strong>A skill version that can no longer be used</strong>
+                  <small>Untick it to remove it before saving.</small>
+                </Label>
+              ))}
+              {skills.map((skill) => (
+                <Label className="choice" key={skill.skillVersionId}>
+                  <input
+                    type="checkbox"
+                    name="skillVersionIds"
+                    value={skill.skillVersionId}
+                    defaultChecked={chosen(
+                      'skillVersionIds',
+                      skill.skillVersionId,
+                      a?.skillVersionIds ?? [],
+                    )}
+                  />
+                  <strong>
+                    {skill.displayName} {skill.semver}
+                  </strong>
+                  <small>
+                    {skill.summary ? `${skill.summary} ` : ''}
+                    {skill.maxClassification === 'confidential'
+                      ? 'May be used with confidential information.'
+                      : skill.maxClassification === 'internal'
+                        ? 'A run stops if it reads confidential information.'
+                        : 'A run stops if it reads anything but public information.'}
+                  </small>
+                </Label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         <fieldset className="group">
           <legend>How should it work?</legend>
           <div className="choice-list">

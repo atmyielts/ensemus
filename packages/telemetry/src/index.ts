@@ -76,6 +76,8 @@ const SAFE_FIELDS = new Set([
   // Names from our own code, never from a request. They say which span or activity this is (ADR-037 D3).
   'eventType',
   'activityType',
+  // One of the every-minute jobs in application/automation-pass.ts.
+  'job',
 ]);
 
 // Safe values are short and machine-shaped. Free text is refused even under a safe field name.

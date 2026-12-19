@@ -282,8 +282,11 @@ export function stopForFailure(code: string | null): RunStop {
       return stop('cancelled', 'INITIATOR_INACTIVE');
     case 'AI_HALTED':
       return stop('cancelled', 'HALTED');
+    // SKILL_VERSION_NOT_USABLE: a skill the version names was withdrawn, or the run's data is above what
+    // it allows (ADR-042).
     case 'NOT_FOUND':
     case 'FORBIDDEN':
+    case 'SKILL_VERSION_NOT_USABLE':
       return stop('policy_denied', 'POLICY_DENIED');
     case 'WORK_STOPPED':
       return stop('cancelled', 'WORK_STOPPED');

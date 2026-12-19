@@ -48,6 +48,7 @@ const mailIs = (mailEnabled: boolean) =>
     allowSignup: false,
     connectorsEnabled: false,
     mailEnabled,
+    alerts: { telegramBot: null, pushPublicKey: null },
   });
 const sending = {
   tx: {},

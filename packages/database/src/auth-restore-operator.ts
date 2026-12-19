@@ -157,16 +157,17 @@ export async function beginAuthenticationRestore(
   requireUuid(input.backupId);
   requireSha(input.manifestSha256);
   return withOperator(url, async (db) => {
-    const result = await db.execute<{ generation: string }>(
-      sql`select identity.begin_auth_restore(${input.backupId}::uuid,${input.manifestSha256}) as generation`,
-    );
-    if (
-      result.rows.length !== 1 ||
-      !result.rows[0]?.generation ||
-      !uuid.test(result.rows[0].generation)
-    )
-      throw new Error('AUTH_RESTORE_BEGIN_UNAVAILABLE');
-    return result.rows[0].generation;
+    // One transaction, so the install is never fenced with a link, key or address from the backup still open.
+    return db.transaction(async (tx) => {
+      const result = await tx.execute<{ generation: string }>(
+        sql`select identity.begin_auth_restore(${input.backupId}::uuid,${input.manifestSha256}) as generation`,
+      );
+      const generation = result.rows[0]?.generation;
+      if (result.rows.length !== 1 || !generation || !uuid.test(generation))
+        throw new Error('AUTH_RESTORE_BEGIN_UNAVAILABLE');
+      await tx.execute(sql`select work.close_restored_doors(${generation}::uuid)`);
+      return generation;
+    });
   });
 }
 export async function inspectAuthenticationRestore(

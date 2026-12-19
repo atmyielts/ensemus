@@ -415,7 +415,8 @@ describe('ADR-028 delegated child offboarding (L6, L8b)', () => {
         ).rows[0]?.n,
         table,
       ).toBe(0);
-  });
+    // Three whole erasures of a company. CI's slower machines need most of a minute for them.
+  }, 120_000);
 
   it('[ADR028-Q12-L8b] an active legal hold refuses the closure: no record tombstone and no seal', async () => {
     const { tenant, f } = await tenantWithEndedChild(),

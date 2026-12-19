@@ -17,12 +17,27 @@ export type ErrorCode =
   | 'INVALID_INPUT'
   | 'FILE_TOO_LARGE'
   | 'MENTION_NO_ACCESS'
+  | 'TOO_MANY_SCHEDULES'
+  | 'TOO_MANY_ALERT_CHANNELS'
+  | 'TOO_MANY_SAVED_VIEWS'
+  | 'STARTER_ALREADY_ADDED'
   | 'APPROVAL_NOT_PENDING'
   | 'APPROVAL_EXPIRED'
   | 'APPROVAL_WRONG_APPROVER'
   | 'APPROVAL_HASH_MISMATCH'
   | 'APPROVAL_SELF_APPROVAL'
   | 'APPROVAL_STALE'
+  | 'DECIDE_IN_APP'
+  | 'TELEGRAM_CHAT_IN_USE'
+  | 'TOO_MANY_RULES'
+  | 'TOO_MANY_INBOXES'
+  | 'ALREADY_INSTALLED'
+  | 'TOO_MANY_EXAMPLES'
+  | 'TOO_MANY_KEYS'
+  | 'ALREADY_REQUESTED'
+  | 'SECOND_PERSON_REQUIRED'
+  | 'AUDIT_RANGE_TOO_BIG'
+  | 'TOO_MANY_WEBHOOKS'
   | 'REVIEW_ALREADY_OPEN'
   | 'INVITATION_INVALID'
   | 'LAST_OWNER'
@@ -195,6 +210,14 @@ const MESSAGES: Record<ErrorCode, string> = {
   INVALID_STATE: 'That cannot be done in the current state.',
   INVALID_INPUT: 'Please check the details and try again.',
   FILE_TOO_LARGE: 'That file is larger than 25 MB, so it was not added. Attach a smaller one.',
+  TOO_MANY_SCHEDULES:
+    'You have as much repeating work as one person can have. End some you no longer need.',
+  TOO_MANY_ALERT_CHANNELS:
+    'You already have as many alert channels as one person can. Remove one you no longer use.',
+  TOO_MANY_SAVED_VIEWS:
+    'You already have as many saved filters as one person can. Remove one you no longer use.',
+  STARTER_ALREADY_ADDED:
+    'This example company is already in your organization. Remove it first to add it again.',
   MENTION_NO_ACCESS:
     'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.',
   APPROVAL_NOT_PENDING: 'This approval has already been decided.',
@@ -203,6 +226,20 @@ const MESSAGES: Record<ErrorCode, string> = {
   APPROVAL_HASH_MISMATCH: 'The action changed after you reviewed it. Review it again.',
   APPROVAL_SELF_APPROVAL: 'You cannot approve your own request.',
   APPROVAL_STALE: 'This work changed after the review was requested. Ask for a new review.',
+  DECIDE_IN_APP: 'This step has to be decided in Ensemus itself.',
+  TELEGRAM_CHAT_IN_USE:
+    'This chat already takes commands for another company. Turn that off there first.',
+  TOO_MANY_RULES: 'Your company already has as many rules as it can. Remove one it no longer uses.',
+  ALREADY_INSTALLED: 'This is already installed. Remove it first to install it again.',
+  TOO_MANY_EXAMPLES: 'This assistant already has as many examples as it can. Remove one first.',
+  TOO_MANY_KEYS: 'Your company already has as many API keys as it can. Revoke one first.',
+  ALREADY_REQUESTED: 'This has already been asked for, and is waiting.',
+  AUDIT_RANGE_TOO_BIG: 'That range holds too many entries for one file. Choose fewer days.',
+  SECOND_PERSON_REQUIRED:
+    'Your company asks a second person to agree to this step first. Ask someone to co-sign it.',
+  TOO_MANY_WEBHOOKS: 'Your company already has as many webhooks as it can. Remove one first.',
+  TOO_MANY_INBOXES:
+    'Your company already has as many shared inboxes as it can. Remove one it no longer uses.',
   REVIEW_ALREADY_OPEN: 'A review of this work is already open. It has to be decided first.',
   INVITATION_INVALID: 'This invitation is not valid. Ask for a new one.',
   LAST_OWNER: 'An organization must keep at least one owner.',
@@ -355,7 +392,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   SKILL_VERSION_NOT_PUBLISHABLE:
     'This version cannot be published. It has to be verified, and its signer still trusted.',
   SKILL_PUBLISH_SAME_PERSON: 'Someone other than whoever uploaded this version has to publish it.',
-  SKILL_VERSION_NOT_USABLE: 'This version cannot be used right now.',
+  SKILL_VERSION_NOT_USABLE: 'This skill version cannot be used right now.',
   AGENT_LINK_UNAVAILABLE: 'This agent cannot request a sandbox on this deployment.',
   SANDBOX_INPUT_TOO_LARGE: 'That input is larger than 1 MiB, so it was not accepted.',
   SANDBOX_CLASSIFICATION_NOT_ALLOWED: 'This skill cannot be given data of that classification.',
@@ -431,12 +468,27 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   INVALID_INPUT: 400,
   FILE_TOO_LARGE: 413,
   MENTION_NO_ACCESS: 400,
+  TOO_MANY_SCHEDULES: 409,
+  TOO_MANY_ALERT_CHANNELS: 409,
+  TOO_MANY_SAVED_VIEWS: 409,
+  STARTER_ALREADY_ADDED: 409,
   APPROVAL_NOT_PENDING: 409,
   APPROVAL_EXPIRED: 409,
   APPROVAL_WRONG_APPROVER: 403,
   APPROVAL_HASH_MISMATCH: 409,
   APPROVAL_SELF_APPROVAL: 403,
   APPROVAL_STALE: 409,
+  DECIDE_IN_APP: 403,
+  TELEGRAM_CHAT_IN_USE: 409,
+  TOO_MANY_RULES: 409,
+  TOO_MANY_INBOXES: 409,
+  ALREADY_INSTALLED: 409,
+  TOO_MANY_EXAMPLES: 409,
+  TOO_MANY_KEYS: 409,
+  ALREADY_REQUESTED: 409,
+  SECOND_PERSON_REQUIRED: 409,
+  AUDIT_RANGE_TOO_BIG: 422,
+  TOO_MANY_WEBHOOKS: 409,
   REVIEW_ALREADY_OPEN: 409,
   INVITATION_INVALID: 400,
   LAST_OWNER: 409,

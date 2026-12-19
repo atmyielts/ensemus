@@ -3,12 +3,14 @@
 // role that could read a row still gets nothing its initiator could not.
 //
 // Role separation is what keeps a poisoned document as data. Only the fixed rules and a published agent's
-// `instructions` become role `policy`. Everything else stays in its own role, fenced, whatever it says.
+// `instructions`, with the reviewed instructions of the skills it names (ADR-042), become role `policy`.
+// Everything else stays in its own role, fenced, whatever it says.
 import type { AgentContext } from '@ensemus/application/ai-ports';
-import type {
-  ArtifactRefusal,
-  RunContextSource,
-  TranscriptPart,
+import {
+  assertSkillsAllowClass,
+  type ArtifactRefusal,
+  type RunContextSource,
+  type TranscriptPart,
 } from '@ensemus/application/ai-context-source';
 import {
   AGENT_TURN_PURPOSE,
@@ -170,8 +172,9 @@ export function createMinimalContextCompiler(deps: {
           title: work.title,
           objective: work.objective,
           coverage: connections ? `${coverage}\n\n${connections}` : coverage,
+          messages: brief.messages,
         });
-      const policy = policyText(brief.instructions);
+      const policy = policyText(brief.instructions, brief.skills);
       // Room for the counts at their largest, since they are only known once the files have been read.
       const most = artifactIds.length + transcript.length;
       const largestCoverage = coverageText(most, {
@@ -253,6 +256,9 @@ export function createMinimalContextCompiler(deps: {
         sources.push({ type: 'artifact', id: loaded.id, sha256: loaded.sha256 });
         classification = strongestClassification(classification, loaded.classification);
       }
+
+      // Nothing is sent with data more sensitive than a skill in use allows.
+      assertSkillsAllowClass(brief.skills, classification);
 
       const messages: readonly ContextMessage[] = [
         // Carries the run's class, so it neither raises the class nor claims to be less than the rest.

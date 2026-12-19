@@ -18,6 +18,16 @@ const brand: unique symbol = Symbol('TenantContext');
  */
 export type TenantServing = 'full' | 'read_only' | 'suspended' | 'offboarding';
 
+/**
+ * Which live instruction of a person's own the platform worker is carrying out for them (ADR-070): their
+ * rule, the command they sent, their day-long approval, the retry of their run, or the mail filed as them.
+ */
+export type StandingInstruction = Readonly<{
+  kind: 'rule' | 'telegram' | 'allowance' | 'retry' | 'inbox';
+  /** The instruction's own ID. */
+  ref: string;
+}>;
+
 /** Proof that a user's active membership was checked. Only this module can create one. */
 export type TenantContext = Readonly<{
   organizationId: string;
@@ -27,6 +37,8 @@ export type TenantContext = Readonly<{
   actorType: 'user' | 'service' | 'agent' | 'delegated';
   /** Which run this is acting for. Set only on an agent's context. */
   agentRunId?: string;
+  /** The person's own standing instruction a delegated worker is carrying out. See withStandingInstruction. */
+  standingInstruction?: StandingInstruction;
   /** An opaque native-verifier handoff. JSON/Temporal cannot carry this symbol; no worker mints it. */
   [interactiveIdentity]?: VerifiedInteractiveIdentity;
   /** Missing means full for a worker acting on a prior durable intent. */
@@ -112,6 +124,8 @@ export class AppDatabase {
         'app.process_step_run_id': '',
         'app.process_step_key': '',
         'app.client_onboarding_id': '',
+        'app.standing_instruction_kind': '',
+        'app.standing_instruction_ref': '',
         'app.payment_customer_hash': '',
         'app.mail_unsubscribe_token': '',
         'lifecycle.erasure_count_org': '',
@@ -207,6 +221,10 @@ function tenantBindings(context: TenantContext): Record<string, string> {
     'app.agent_run_id': context.actorType === 'agent' ? (context.agentRunId ?? '') : '',
     'app.agent_input_protocol': context.actorType === 'agent' ? 'v1' : '',
     'app.interactive_session_id': interactiveSessionOf(context)?.sessionId ?? '',
+    'app.standing_instruction_kind':
+      context.actorType === 'delegated' ? (context.standingInstruction?.kind ?? '') : '',
+    'app.standing_instruction_ref':
+      context.actorType === 'delegated' ? (context.standingInstruction?.ref ?? '') : '',
   };
 }
 
@@ -562,4 +580,18 @@ export async function createDelegatedContext(
     actorType: 'delegated',
     [brand]: true,
   };
+}
+
+/**
+ * The same delegated person, naming the one instruction of theirs being carried out (ADR-070). The name
+ * grants nothing: the database looks it up, checks it is theirs, live and about this exact piece of work,
+ * and only then lets the worker read that work as them (0914).
+ */
+export function withStandingInstruction(
+  context: TenantContext,
+  instruction: StandingInstruction,
+): TenantContext {
+  if (context[brand] !== true || context.actorType !== 'delegated' || !UUID.test(instruction.ref))
+    throw new TenantAccessDenied();
+  return { ...context, standingInstruction: { kind: instruction.kind, ref: instruction.ref } };
 }

@@ -19,7 +19,7 @@ export type SpecLintCode =
   | 'FORBIDDEN_TOOL'
   | 'TOOL_BOTH_ALLOWED_AND_DENIED'
   | 'LIMIT_ABOVE_POLICY'
-  | 'SKILLS_NOT_SUPPORTED'
+  | 'SKILLS_INVALID'
   | 'SANDBOX_GRANT_TOO_WIDE'
   | 'NOT_LINTED';
 
@@ -88,10 +88,22 @@ function lintTools(tools: unknown, codes: Set<SpecLintCode>) {
   if (tools.allow.some((tool) => denied.has(tool))) codes.add('TOOL_BOTH_ALLOWED_AND_DENIED');
 }
 
+const SKILL_VERSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** The most skills a version may name (ADR-042). Whether each is usable is checked against the database. */
+export const MAX_SPEC_SKILLS = 5;
+
 function lintSkills(skills: unknown, codes: Set<SpecLintCode>) {
   if (skills === undefined) return;
-  if (!Array.isArray(skills)) codes.add('NOT_LINTED');
-  else if (skills.length > 0) codes.add('SKILLS_NOT_SUPPORTED');
+  if (!isStringList(skills)) {
+    codes.add('NOT_LINTED');
+    return;
+  }
+  if (
+    skills.length > MAX_SPEC_SKILLS ||
+    skills.some((id) => !SKILL_VERSION_ID.test(id)) ||
+    new Set(skills.map((id) => id.toLowerCase())).size !== skills.length
+  )
+    codes.add('SKILLS_INVALID');
 }
 
 /**

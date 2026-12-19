@@ -187,6 +187,13 @@ export default async function CompanySetupPage({
       <p className="gap-above-large">
         <ActionLink href={`${base}/work`}>Go to your work</ActionLink>
       </p>
+      {(context.role === 'owner' || context.role === 'admin') && (
+        <p className="gap-above">
+          <Link href={`${base}/get-started/examples`}>
+            Add an example company to see how it looks
+          </Link>
+        </p>
+      )}
     </OneActionAtATime>
   );
 }

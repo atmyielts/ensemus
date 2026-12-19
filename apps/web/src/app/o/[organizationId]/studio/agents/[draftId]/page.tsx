@@ -8,10 +8,12 @@ import {
   assessAgentDraft,
   getAgentDraftChoices,
 } from '@ensemus/application/agent-drafts';
+import { getRunReadiness } from '@ensemus/application/ai-run-control';
 import { listSimulations } from '@ensemus/application/simulations';
 import { listPublishReviews } from '@ensemus/application/publish-reviews';
 import { applicableAgentScenarios, requiredAgentScenarioKey } from '@ensemus/domain/simulation';
 import { usdTextFromMicros } from '@ensemus/domain/agent-draft';
+import { can } from '@ensemus/domain/policy';
 import { canProduct } from '@ensemus/domain/product-policy';
 import Link from 'next/link';
 import {
@@ -28,6 +30,7 @@ import { OneActionAtATime } from '@/components/one-action-at-a-time';
 import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
 import { simulateAgentAction, requestStudioReviewAction } from '@/server/studio-actions';
+import { messageFor } from '@/lib/messages';
 import { studioRiskText, studioScenarioName } from '@/lib/studio-present';
 import { DraftArchive } from '@/components/studio/draft-archive';
 import { toolName } from '@/components/studio/tool-words';
@@ -108,6 +111,14 @@ export default async function AgentDraftPage({
         )
       : [];
   const elevated = assessment?.riskLevel === 'elevated';
+  // ADR-041 D4: a result is kept as a draft file, or as what it proposed outside.
+  const savesResult =
+    draft.answers.toolIds.some(
+      (id) => id === 'artifact.draft.create' || id.endsWith('.create_draft'),
+    ) || Boolean(assessment?.risk.some((risk) => risk.code === 'WRITES_OUTSIDE'));
+  const readiness = can(context.role, 'agent.run')
+    ? await studioRead(getRunReadiness(database, context))
+    : null;
   const reviewers = choices.people.filter(
     (person) =>
       canProduct(person.role, 'studio.review') && (!elevated || person.id !== context.membershipId),
@@ -234,6 +245,18 @@ export default async function AgentDraftPage({
                   </ul>
                 </>
               ) : null}
+              {assessment && !savesResult && (
+                <p className="notice gap-above">
+                  Nobody will be able to read what this assistant writes. Its answer is deleted when
+                  a run ends, and it may not save a draft file. To keep the result, edit the draft
+                  and tick “Can prepare draft files”.
+                </p>
+              )}
+              {readiness && (
+                <p className="notice gap-above">
+                  Before it can run once published: {messageFor(readiness)}
+                </p>
+              )}
               {elevated && (
                 <p className="notice gap-above">
                   Because of what it may do, someone other than you has to review it.

@@ -282,6 +282,8 @@ export async function createProcessDraftInTx(
     classification: ProcessSpec['classification'];
     graph: ProcessGraph;
   },
+  /** Where the graph came from, for the audit record: a pack, or a draft an assistant wrote (ADR-048). */
+  source: 'PACK' | 'DESCRIBED' = 'PACK',
 ): Promise<{ id: string }> {
   assertCanAuthor(context);
   const parsed = createProcessDraftSchema.safeParse({
@@ -304,7 +306,7 @@ export async function createProcessDraftInTx(
     })
     .returning({ id: processDrafts.id });
   if (!row) throw new Error('Insert returned no row');
-  await auditAction(tx, context, 'process_draft.created', `process_draft:${row.id}`, 'PACK');
+  await auditAction(tx, context, 'process_draft.created', `process_draft:${row.id}`, source);
   return { id: row.id };
 }
 

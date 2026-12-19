@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./recurrence": "./src/recurrence.ts",
     "./work-comment": "./src/work-comment.ts",
     "./work-unit": "./src/work-unit.ts",
     "./approval": "./src/approval.ts",
@@ -42,6 +43,17 @@
     "./sovereign-events": "./src/sovereign-events.ts",
     "./workspace-suites": "./src/workspace-suites.ts",
     "./mail": "./src/mail.ts",
+    "./alerts": "./src/alerts.ts",
+    "./telegram-commands": "./src/telegram-commands.ts",
+    "./automation-rules": "./src/automation-rules.ts",
+    "./inbox-triage": "./src/inbox-triage.ts",
+    "./assistant-templates": "./src/assistant-templates.ts",
+    "./assistant-examples": "./src/assistant-examples.ts",
+    "./outgoing-webhooks": "./src/outgoing-webhooks.ts",
+    "./assistant-scorecard": "./src/assistant-scorecard.ts",
+    "./digests": "./src/digests.ts",
+    "./document-templates": "./src/document-templates.ts",
+    "./audit-pack": "./src/audit-pack.ts",
     "./mail-templates": "./src/mail-templates.ts",
     "./notification-copy": "./src/notification-copy.ts",
     "./business-connector": "./src/business-connector.ts",
@@ -55,7 +67,8 @@
     "./federation": "./src/federation.ts",
     "./federation-events": "./src/federation-events.ts",
     "./tenancy": "./src/tenancy.ts",
-    "./residency": "./src/residency.ts"
+    "./residency": "./src/residency.ts",
+    "./starters": "./src/starters.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

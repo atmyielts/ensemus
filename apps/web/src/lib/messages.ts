@@ -100,6 +100,45 @@ const MESSAGE_FOR = new Map<string, string>([
   ['NOT_FOUND', 'We could not find that. It may have been removed, or it is not shared with you.'],
   ['FORBIDDEN', 'You do not have permission to do that.'],
   [
+    'TOO_MANY_SCHEDULES',
+    'You have as much repeating work as one person can have. End some you no longer need.',
+  ],
+  [
+    'TOO_MANY_ALERT_CHANNELS',
+    'You already have as many alert channels as one person can. Remove one you no longer use.',
+  ],
+  ['DECIDE_IN_APP', 'This step has to be decided in Ensemus itself.'],
+  ['AUDIT_RANGE_TOO_BIG', 'That range holds too many entries for one file. Choose fewer days.'],
+  [
+    'SECOND_PERSON_REQUIRED',
+    'Your company asks a second person to agree to this step first. Ask someone to co-sign it.',
+  ],
+  ['ALREADY_REQUESTED', 'This has already been asked for, and is waiting.'],
+  ['TOO_MANY_KEYS', 'Your company already has as many API keys as it can. Revoke one first.'],
+  ['TOO_MANY_WEBHOOKS', 'Your company already has as many webhooks as it can. Remove one first.'],
+  ['TOO_MANY_EXAMPLES', 'This assistant already has as many examples as it can. Remove one first.'],
+  ['ALREADY_INSTALLED', 'This is already installed. Remove it first to install it again.'],
+  [
+    'TOO_MANY_INBOXES',
+    'Your company already has as many shared inboxes as it can. Remove one it no longer uses.',
+  ],
+  [
+    'TOO_MANY_RULES',
+    'Your company already has as many rules as it can. Remove one it no longer uses.',
+  ],
+  [
+    'TELEGRAM_CHAT_IN_USE',
+    'This chat already takes commands for another company. Turn that off there first.',
+  ],
+  [
+    'TOO_MANY_SAVED_VIEWS',
+    'You already have as many saved filters as one person can. Remove one you no longer use.',
+  ],
+  [
+    'STARTER_ALREADY_ADDED',
+    'This example company is already in your organization. Remove it first to add it again.',
+  ],
+  [
     'MENTION_NO_ACCESS',
     'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.',
   ],
@@ -400,7 +439,7 @@ const MESSAGE_FOR = new Map<string, string>([
     'SKILL_PUBLISH_SAME_PERSON',
     'Someone other than whoever uploaded this version has to publish it.',
   ],
-  ['SKILL_VERSION_NOT_USABLE', 'This version cannot be used right now.'],
+  ['SKILL_VERSION_NOT_USABLE', 'This skill version cannot be used right now.'],
   ['SANDBOX_INPUT_TOO_LARGE', 'That input is larger than 1 MiB, so it was not accepted.'],
   ['SANDBOX_CLASSIFICATION_NOT_ALLOWED', 'This skill cannot be given data of that classification.'],
   ['SANDBOX_RUN_NOT_CANCELLABLE', 'This run has already finished.'],

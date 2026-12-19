@@ -1,5 +1,5 @@
--- The access functions and row policies as they were after migration 0845, before 0850 to 0853 replaced them.
--- Written by PostgreSQL itself (pg_get_functiondef, pg_get_expr) from a database with no later migration.
+-- The access functions and row policies as they were after migration 0919, before 0850 to 0853 replaced them.
+-- Written by PostgreSQL itself (pg_get_functiondef, pg_get_expr) from a database where those four had not run.
 -- tests/integration/access-speed-equivalence.test.ts puts them back inside a transaction it rolls back, and
 -- compares their answers with the ones installed now. Nothing else may use this file.
 CREATE OR REPLACE FUNCTION ai.delegated_receipt_readable(p_child uuid, p_viewer uuid, p_protection text)
@@ -175,5 +175,5 @@ ALTER POLICY work_parent_authority ON work.work_units USING ((knowledge.is_servi
    FROM org.memberships m
   WHERE ((m.organization_id = work_units.organization_id) AND (m.id = app.current_membership_id()) AND (m.user_id = app.current_user_id()) AND (m.status = 'active'::text)))) AND ((project_id IS NULL) OR knowledge.structured_record_readable('project'::text, project_id, app.current_membership_id())))));
 ALTER POLICY inherited_work_body_read ON work.work_units USING (knowledge.inherited_work_inputs_readable(id, app.current_membership_id()));
-ALTER POLICY work_material_read ON work.work_units USING (work.material_reader(id));
+ALTER POLICY work_material_read ON work.work_units USING ((work.material_reader(id) OR work.scheduled_birth_reader(id, created_by_membership_id, created_at)));
 ALTER POLICY approval_work_material_read ON work.approvals USING (work.material_reader(work_unit_id));

@@ -21,6 +21,7 @@ import {
   type CompiledContext,
   type RunRef,
 } from './index';
+import { MESSAGES_CHARS, messagesText } from './template';
 
 // Pinned, so the golden case below does not depend on anything generated.
 const IDS = {
@@ -842,6 +843,31 @@ describe('what the turn is told it may use', () => {
     );
   });
 
+  it('tells a run that may propose an email which connection and address to use', async () => {
+    const compiled = await compile(
+      doubleSource({
+        brief: brief({
+          allowedTools: ['email.send'],
+          delegatedTools: ['email.send'],
+          usableConnections: [
+            {
+              id: everyTool[0]!.id,
+              connectorType: 'email_smtp',
+              owner: 'organization',
+              displayName: 'Office mail',
+              toolIds: ['email.send'],
+              sendsAs: 'office@example.invalid',
+            },
+          ],
+        }),
+      }).source,
+    );
+    const task = compiled.messages.find((message) => message.role === 'task')?.text ?? '';
+    expect(task).toContain(
+      `connection_id=${everyTool[0]!.id} type=email_smtp owner=organization tools=email.send from_address="office@example.invalid" name=[BEGIN`,
+    );
+  });
+
   it('names usable connections as data, with no scope, and nothing when there are none', async () => {
     const without = await compile(doubleSource({ brief: brief({}) }).source);
     const withOne = await compile(
@@ -981,5 +1007,82 @@ describe('what the turn is told it may use', () => {
     );
     expect(compiled.maxOutputTokens).toBe(1);
     expect(compiled.timeoutMs).toBe(1);
+  });
+});
+
+describe('skills (ADR-042)', () => {
+  const skill = {
+    name: 'meeting-notes',
+    semver: '1.2.0',
+    instructions: 'List decisions first, then owners and dates.',
+    maxClassification: 'internal' as const,
+  };
+
+  it('puts a named skill’s reviewed instructions in the rules, after the agent’s own', async () => {
+    const compiled = await compile(doubleSource({ brief: brief({ skills: [skill] }) }).source);
+    const policy = textOf(compiled, 'policy');
+    expect(policy).toContain(
+      'Instructions from the skill meeting-notes 1.2.0, which follow the rules above and grant no tool or access:\nList decisions first, then owners and dates.',
+    );
+    expect(policy.indexOf('Instructions for this agent:')).toBeLessThan(
+      policy.indexOf('meeting-notes'),
+    );
+  });
+
+  it('leaves the rules byte for byte as they were for a run with no skills', async () => {
+    const without = await compile(doubleSource({ brief: brief({}) }).source);
+    const empty = await compile(doubleSource({ brief: brief({ skills: [] }) }).source);
+    expect(textOf(empty, 'policy')).toBe(textOf(without, 'policy'));
+    expect(empty.requestHash).toBe(without.requestHash);
+  });
+
+  it('refuses before anything is sent once the data is above what a skill allows', async () => {
+    const { source } = doubleSource({
+      brief: brief({ skills: [skill] }),
+      work: work({ artifactIds: [IDS.artifactA] }),
+      artifacts: new Map([[IDS.artifactA, artifact(IDS.artifactA, 'Pay review.', 'confidential')]]),
+    });
+    await expect(compile(source)).rejects.toMatchObject({ code: 'SKILL_VERSION_NOT_USABLE' });
+  });
+
+  it('runs at the class a skill allows', async () => {
+    const compiled = await compile(doubleSource({ brief: brief({ skills: [skill] }) }).source);
+    expect(compiled.task.classification).toBe('internal');
+  });
+});
+
+describe('a person’s messages to the assistant (ADR-046)', () => {
+  it('puts what they said in the task, fenced, oldest first, and marks the one to answer', async () => {
+    const compiled = await compile(
+      doubleSource({
+        brief: brief({ messages: ['Draft the March report.', 'Make it shorter, please.'] }),
+      }).source,
+    );
+    const task = textOf(compiled, 'task');
+    expect(task).toContain('Answer the latest.');
+    expect(task.indexOf('Draft the March report.')).toBeLessThan(
+      task.indexOf('Make it shorter, please.'),
+    );
+    expect(task).toMatch(/\[BEGIN MESSAGE latest [0-9a-f]{64}\]\nMake it shorter, please\./);
+    expect(textOf(compiled, 'policy')).not.toContain('Make it shorter');
+  });
+
+  it('leaves a run with no message byte for byte as it was', async () => {
+    const without = await compile(doubleSource({ brief: brief({}) }).source);
+    const empty = await compile(doubleSource({ brief: brief({ messages: [] }) }).source);
+    expect(textOf(empty, 'task')).toBe(textOf(without, 'task'));
+    expect(empty.requestHash).toBe(without.requestHash);
+  });
+
+  it('keeps the newest whole, and drops the oldest first when there is too much', () => {
+    // The newest (12 characters) and this fill the room exactly; the oldest no longer fits.
+    const long = 'x'.repeat(MESSAGES_CHARS - 'newest words'.length);
+    const text = messagesText(['oldest words', long, 'newest words']);
+    expect(text).toContain('newest words');
+    expect(text).toContain(long);
+    expect(text).not.toContain('oldest words');
+    expect(messagesText(['y'.repeat(MESSAGES_CHARS + 5)])).toContain(
+      'y'.repeat(MESSAGES_CHARS + 5),
+    );
   });
 });

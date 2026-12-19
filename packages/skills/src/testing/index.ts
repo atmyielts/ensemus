@@ -27,6 +27,8 @@ export type TestBundleOptions = {
   source?: string;
   fixtures?: ReadonlyArray<{ input: unknown; expectedOutput: unknown }>;
   license?: string;
+  /** The text of instructions.md. Generated words if left out. */
+  instructions?: string | Buffer;
   /** Changes the manifest after signing, to prove the signature notices. */
   tamper?: (manifest: SkillManifest) => SkillManifest;
 };
@@ -38,7 +40,10 @@ export function buildTestBundle(options: TestBundleOptions): {
   digest: string;
 } {
   const files = new Map<string, Buffer>([
-    ['instructions.md', Buffer.from('Generated test instructions. No real data.')],
+    [
+      'instructions.md',
+      Buffer.from(options.instructions ?? 'Generated test instructions. No real data.'),
+    ],
   ]);
   const fixtures = options.fixtures ?? [
     { input: { sample: true }, expectedOutput: { sample: true } },

@@ -128,8 +128,15 @@ export const agentSpecV1Schema = z.strictObject({
     memory_write_policy: z.enum(['none', 'propose_only']),
     max_input_tokens: z.int().min(128).optional(),
   }),
-  /** Empty in M4. Skills arrive with Studio. */
-  skills: z.array(z.string()).max(0).optional(),
+  /**
+   * Published declarative skill versions, by ID, whose reviewed instructions this agent follows (ADR-042).
+   * Checked when the version is published and before every turn. A skill grants no tool.
+   */
+  skills: z
+    .array(uuid)
+    .max(5)
+    .refine((ids) => new Set(ids).size === ids.length, { message: 'SKILL_DUPLICATED' })
+    .optional(),
   tools: z.strictObject({
     allow: z.array(toolName),
     deny: z.array(toolName).optional(),

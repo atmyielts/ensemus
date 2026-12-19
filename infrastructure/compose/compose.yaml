@@ -105,6 +105,10 @@ services:
       # reset by email is not offered and an invitation is a link to copy. Mail queued either way waits
       # in PostgreSQL and expires unsent if no worker comes.
       ENSEMUS_MAIL_ENABLED: ${ENSEMUS_MAIL_ENABLED:-false}
+      # Alerts (ADR-044), by their public halves only: each is offered when it is set and the `alerts`
+      # profile is running. The bot token and the VAPID private key go to the alert worker alone.
+      ENSEMUS_TELEGRAM_BOT_USERNAME: ${ENSEMUS_TELEGRAM_BOT_USERNAME:-}
+      ENSEMUS_WEB_PUSH_PUBLIC_KEY: ${ENSEMUS_WEB_PUSH_PUBLIC_KEY:-}
       # The operator's own Google and Microsoft apps, by public client ID only, to build the consent URL
       # (ADR-038 D2). Unset offers only an admin's own app. The secrets go to the connector worker alone.
       # Providers send the admin back to ENSEMUS_PUBLIC_URL/api/v1/oauth/callback, which must be registered.
@@ -188,6 +192,10 @@ services:
       # The same mode and billing setting as web, so loadSaasConfig refuses billing on Sovereign here too.
       ENSEMUS_MODE: ${ENSEMUS_MODE:-sovereign}
       ENSEMUS_BILLING_ENABLED: ${ENSEMUS_BILLING_ENABLED:-false}
+      # The address in front of the link in a Telegram digest.
+      ENSEMUS_PUBLIC_URL: ${ENSEMUS_PUBLIC_URL:-https://localhost:8443}
+      # Only the exact value `on` lets this worker send webhooks to the addresses a company adds (ADR-057).
+      ENSEMUS_OUTGOING_WEBHOOKS: ${ENSEMUS_OUTGOING_WEBHOOKS:-off}
     secrets:
       - temporal_codec_key
       - db_worker_url
@@ -741,6 +749,120 @@ services:
     deploy:
       resources: { limits: { memory: 128M } }
 
+  # Telegram and phone alerts (ADR-044). Off unless the `alerts` profile is on and an operator has set up a
+  # bot or VAPID keys. The worker stays on the internal mail network, and each outside host has its own
+  # one-target gateway, as the suites' routes do: TLS runs end to end, so a gateway sees only ciphertext.
+  alert-worker:
+    <<: *restart
+    profiles: ['alerts']
+    build:
+      context: ../..
+      dockerfile: infrastructure/containers/Dockerfile.worker
+    image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
+    command: ['node', 'dist/alert-worker.js']
+    read_only: true
+    tmpfs: ['/tmp']
+    networks: [mail]
+    extra_hosts:
+      - postgres:${ENSEMUS_NETWORK_PREFIX:-172.30}.8.10
+      - egress-telegram:${ENSEMUS_NETWORK_PREFIX:-172.30}.8.13
+      - egress-push-fcm:${ENSEMUS_NETWORK_PREFIX:-172.30}.8.14
+      - egress-push-apple:${ENSEMUS_NETWORK_PREFIX:-172.30}.8.15
+      - egress-push-mozilla:${ENSEMUS_NETWORK_PREFIX:-172.30}.8.16
+    environment:
+      DATABASE_URL_MAILER_FILE: /run/secrets/db_mailer_url
+      ENSEMUS_PUBLIC_URL: ${ENSEMUS_PUBLIC_URL:-https://localhost:8443}
+      ENSEMUS_ALERT_ROUTES: api.telegram.org=egress-telegram:2525,fcm.googleapis.com=egress-push-fcm:2525,web.push.apple.com=egress-push-apple:2525,updates.push.services.mozilla.com=egress-push-mozilla:2525
+      # A channel an operator does not use has `off` in its file.
+      ENSEMUS_TELEGRAM_BOT_TOKEN_FILE: /run/secrets/telegram_bot_token
+      ENSEMUS_WEB_PUSH_PRIVATE_KEY_FILE: /run/secrets/web_push_private_key
+      ENSEMUS_WEB_PUSH_PUBLIC_KEY: ${ENSEMUS_WEB_PUSH_PUBLIC_KEY:-}
+      ENSEMUS_WEB_PUSH_SUBJECT: ${ENSEMUS_WEB_PUSH_SUBJECT:-}
+    secrets:
+      - db_mailer_url
+      - telegram_bot_token
+      - web_push_private_key
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    deploy:
+      resources: { limits: { memory: 256M } }
+
+  # api.telegram.org:443, or a site's relay to it. Same image, same rules as every gateway.
+  egress-telegram:
+    <<: *restart
+    profiles: ['alerts']
+    build:
+      context: ../..
+      dockerfile: infrastructure/containers/Dockerfile.worker
+    image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
+    command: ['node', 'dist/egress-gateway.js']
+    read_only: true
+    tmpfs: ['/tmp']
+    networks:
+      mail: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.8.13' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_TELEGRAM_TARGET:-}
+    deploy:
+      resources: { limits: { memory: 128M } }
+
+  # fcm.googleapis.com:443: Chrome and Android phones.
+  egress-push-fcm:
+    <<: *restart
+    profiles: ['alerts']
+    build:
+      context: ../..
+      dockerfile: infrastructure/containers/Dockerfile.worker
+    image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
+    command: ['node', 'dist/egress-gateway.js']
+    read_only: true
+    tmpfs: ['/tmp']
+    networks:
+      mail: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.8.14' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_PUSH_FCM_TARGET:-}
+    deploy:
+      resources: { limits: { memory: 128M } }
+
+  # web.push.apple.com:443: iPhones, from the Home Screen, and Safari.
+  egress-push-apple:
+    <<: *restart
+    profiles: ['alerts']
+    build:
+      context: ../..
+      dockerfile: infrastructure/containers/Dockerfile.worker
+    image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
+    command: ['node', 'dist/egress-gateway.js']
+    read_only: true
+    tmpfs: ['/tmp']
+    networks:
+      mail: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.8.15' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_PUSH_APPLE_TARGET:-}
+    deploy:
+      resources: { limits: { memory: 128M } }
+
+  # updates.push.services.mozilla.com:443: Firefox.
+  egress-push-mozilla:
+    <<: *restart
+    profiles: ['alerts']
+    build:
+      context: ../..
+      dockerfile: infrastructure/containers/Dockerfile.worker
+    image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
+    command: ['node', 'dist/egress-gateway.js']
+    read_only: true
+    tmpfs: ['/tmp']
+    networks:
+      mail: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.8.16' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_PUSH_MOZILLA_TARGET:-}
+    deploy:
+      resources: { limits: { memory: 128M } }
+
   provision-roles:
     image: pgvector/pgvector:pg17@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8
     user: postgres
@@ -974,6 +1096,10 @@ services:
       POSTGRES_USER: temporal
       # On two networks, so bind to all of them. Otherwise it listens on only one address.
       BIND_ON_IP: 0.0.0.0
+      # The address it announces to its own services, which is the fixed one above on `temporal`. Unset,
+      # the image announces whichever of its networks is listed first, and that can change on a restart.
+      # The server then spends up to 30 seconds trying to join its own old address before work runs again.
+      TEMPORAL_BROADCAST_ADDRESS: ${ENSEMUS_NETWORK_PREFIX:-172.30}.3.10
       # Stops the server calling version-info.temporal.io. See temporal/dynamicconfig.yaml.
       TEMPORAL_VERSION_CHECK_DISABLED: '1'
       # Leave headroom for stacks, native allocations and the other all-in-one services.
@@ -1116,7 +1242,8 @@ networks:
             subnet: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.0/24',
             ip_range: '${ENSEMUS_NETWORK_PREFIX:-172.30}.7.128/25',
           }
-  # No gateway, so nothing on it has a route out. Only the mail worker, PostgreSQL and the mail gateway.
+  # No gateway, so nothing on it has a route out. Only the mail and alert workers, PostgreSQL and their
+  # gateways.
   mail:
     internal: true
     ipam:
@@ -1175,6 +1302,13 @@ secrets:
   # The relay's password, which an operator mounts. Only the mail worker reads it.
   mail_relay_password:
     { file: '${ENSEMUS_MAIL_PASSWORD_FILE:-../../.local/secrets/mail_relay_password}' }
+  # Alerts (ADR-044), which an operator mounts. Only the alert worker reads them.
+  telegram_bot_token:
+    { file: '${ENSEMUS_TELEGRAM_BOT_TOKEN_SECRET_FILE:-../../.local/secrets/telegram_bot_token}' }
+  web_push_private_key:
+    {
+      file: '${ENSEMUS_WEB_PUSH_PRIVATE_KEY_SECRET_FILE:-../../.local/secrets/web_push_private_key}',
+    }
   objects_access_key: { file: ../../.local/secrets/objects_access_key }
   objects_secret_key: { file: ../../.local/secrets/objects_secret_key }
   objects_ledger_access_key: { file: ../../.local/secrets/objects_ledger_access_key }

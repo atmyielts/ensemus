@@ -19,6 +19,13 @@ const TITLES: Readonly<Record<string, string>> = {
   'work.mentioned': 'Someone mentioned you in a comment',
   'work.owner_recovered':
     'Another owner chose a new owner for restricted work whose owner was disabled',
+  'work_schedule.paused': 'Some repeating work was paused, and needs you to look',
+  'automation.rule_fired': 'A rule your company set up points you to some work',
+  'run_retry.summary':
+    'An assistant run that stopped on a passing problem was tried again: see how it ended',
+  'portal.client_commented': 'A client commented on work shared with them',
+  'digest.ready': 'Your digest is ready: see what waits for you',
+  'handoff.offered': 'An assistant finished, and the next one is ready to take the work on',
   'client.assigned': 'You were made the owner of a client',
   'member.join_requested': 'Someone is asking to join, and needs confirming',
   'external_action.unknown': "We don't know whether something was sent, and it needs you to look",
@@ -86,6 +93,8 @@ export function notificationPath(base: string, targetRef: string): string {
         return withId('/approvals');
       case 'work_unit':
         return withId('/work');
+      case 'work_schedule':
+        return withId('/work/repeating');
       case 'client':
         return withId('/clients');
       case 'external_action':

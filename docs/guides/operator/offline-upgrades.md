@@ -5,7 +5,7 @@ area: op-sovereign
 tickets: [OPS-11]
 modes: [sovereign]
 status: written_untested
-sources: [docs/05-operations/sovereign/upgrade-and-rollback.md, docs/05-operations/sovereign/offline-bundle.md, workers/workflow/src/tools/install-bundle.ts, packages/sovereign/src/bundle.ts, infrastructure/scripts/bundle-rehearsal.mjs, packages/domain/src/license.ts, packages/application/src/licensing.ts, workers/workflow/src/sovereign-license-command.ts, docs/05-operations/sovereign/license-and-maintenance.md, tests/unit/no-license-gate.test.ts, docs/00-foundation/adr/ADR-030-sovereign-license-and-bundle.md]
+sources: [docs/05-operations/sovereign/upgrade-and-rollback.md, docs/05-operations/sovereign/offline-bundle.md, workers/workflow/src/tools/install-bundle.ts, packages/sovereign/src/bundle.ts, infrastructure/scripts/bundle-rehearsal.mjs, infrastructure/scripts/build-bundle.mjs, infrastructure/scripts/sovereign-backup.mjs, infrastructure/scripts/sovereign-restore.mjs, infrastructure/compose/sovereign/compose.sovereign.yaml, workers/workflow/scripts/build-sovereign-tools.mjs, tests/unit/bundle-install-plan.test.ts, tests/stack/bundle-upgrade.test.ts, packages/domain/src/license.ts, packages/application/src/licensing.ts, workers/workflow/src/sovereign-license-command.ts, docs/05-operations/sovereign/license-and-maintenance.md, tests/unit/no-license-gate.test.ts, docs/00-foundation/adr/ADR-030-sovereign-license-and-bundle.md]
 tests: []
 ---
 
@@ -13,11 +13,11 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-**A real upgrade has not been run,** and cannot be yet, because no bundle can be built until the Compose overlay exists. See [Installing from an offline bundle](offline-install.md). The rules below have unit tests, with a stand-in for Docker. Nothing here states how long any of this takes, or how much data you could lose, because those depend on your backups and your site. Measure them with your own drill.
+**A real upgrade from one bundle to the next has not been run.** See [Installing from an offline bundle](offline-install.md). The rules below have unit tests, with a stand-in for Docker. One more test builds a bundle from real images, checks it and loads its images, and stops there. Nothing here states how long any of this takes, or how much data you could lose, because those depend on your backups and your site. Measure them with your own drill.
 
 ## What a lapse changes
 
-**A lapse changes what an administrator reads, and nothing else.** No code path refuses a request because of a license, and the same holds for a stopped clock, a missing trust root and a damaged file. Software already running keeps running, including agents, workflows and sign-ins. There is no heartbeat, and no check over the network. `tests/unit/no-license-gate.test.ts` on the `m6-license` branch fails if anything starts to use a license as a gate.
+**A lapse changes what an administrator reads, and nothing else.** No code path refuses a request because of a license, and the same holds for a stopped clock, a missing trust root and a damaged file. Software already running keeps running, including agents, workflows and sign-ins. There is no heartbeat, and no check over the network. `tests/unit/no-license-gate.test.ts` fails if anything starts to use a license as a gate.
 
 The offline acceptance test's advanced-date round is what would show this on built binaries, and it has not been run.
 
@@ -35,12 +35,14 @@ Renewing adds one small signed file, and never touches the license. Attach it as
 
 ## Before you upgrade
 
-- **Back up first.** Every install asks you to name a backup, and the tool cannot check that it exists or that it restores. See [Backup and restore](backup-and-restore.md).
+- **Back up first.** Every install asks you to name a backup, and the tool cannot check that it exists or that it restores. See [Backup and restore](backup-and-restore.md). **A bundle does not carry the backup and restore scripts.** They need a copy of the repository at the version you run.
 - **Migrations are not undone by a rollback.** No release ships a way to reverse its database changes.
 - **A rollback means restoring that backup,** and everything written since that backup is lost.
 - **What ran elsewhere does not unhappen.** A message sent, or a file someone downloaded, stays that way.
 
 ## Upgrade
+
+**Pass the same `--env-file` you installed with.** The stack needs `ENSEMUS_SECRETS_DIR` and `ENSEMUS_LICENSE_TRUST_ROOT_PATH` from it. Without them the tool stops with `STOP_FAILED`. If your project is not named `ensemus`, pass `--project` too.
 
 First, check the bundle with the copy of `verify-bundle.mjs` you already trust, not the one inside the new bundle.
 
@@ -62,6 +64,7 @@ Take a backup, and note exactly what it is called. Then run it.
 ```sh
 node install-bundle.mjs ./bundle-new --trust-root /secure/trust-root.json \
   --state-dir /srv/ensemus-state \
+  --env-file /srv/ensemus.env \
   --operator "A. Example" --backup-reference "backup-before-2.1.0" \
   --license /secure/license.dsse.json --maintenance /secure/maintenance.dsse.json
 ```
@@ -87,17 +90,23 @@ Which releases are covered depends on values in your license, and those are set 
 
 A rollback needs three things: you asked for it, the version going away lists the target in its own `rollback_to`, and you hold the backup from before the upgrade.
 
-Read the limits first, with `--dry-run --rollback`, using the older bundle. Then take a new backup of where you are now, in case you want any of it back. Then start the rollback.
+Read the limits first, with `--dry-run --rollback`, using the older bundle. Then take a new backup of where you are now, in case you want any of it back. **Check both backups with the private key, and stop if either one fails.** Then start the rollback.
 
 ```sh
 node install-bundle.mjs ./bundle-old --trust-root /secure/trust-root.json \
-  --state-dir /srv/ensemus-state --rollback \
+  --state-dir /srv/ensemus-state --rollback --env-file /srv/ensemus.env \
   --operator "A. Example" --backup-reference "backup-before-2.1.0"
 ```
 
-It checks images, stops the services, and **stops with `RESTORE_REQUIRED`**, with nothing migrated or started. Now restore that backup, as in [Backup and restore](backup-and-restore.md), including the steps in [After a restore](after-a-restore.md), so deleted content stays deleted. Then run the same command again, with `--backup-restored` added.
+It checks images, stops the services, and **stops with `RESTORE_REQUIRED`**, with nothing migrated or started. Now restore that backup into empty databases. Before you run any command from another page, do these:
 
-**The tool takes `--backup-restored` on your word.** Passing it without having restored starts an older version on a newer database, which is what this procedure exists to prevent.
+- **Define the `compose` helper for the older bundle,** as in Step 5 of [Installing from an offline bundle](offline-install.md), with the older folder and version. The one for the newer bundle would run the newer migrations.
+- **Use a copy of the repository at the older version,** for the restore script and its tools.
+- **Give the restore script both Compose files of the older bundle,** each with `--compose-file`, and set `COMPOSE_ENV_FILES` to your `--env-file`. Its keys are in your own secrets folder.
+
+Then go to part 3 of [Rolling back a release](rollback.md), which says why and how to empty the databases. Skip its parts 1 and 2. Then follow [Backup and restore](backup-and-restore.md) from its Step 2, and [After a restore](after-a-restore.md) up to its Step 6, so deleted content stays deleted. In place of that Step 6, run the same command again, with `--backup-restored` added. **Nobody has run this.**
+
+**The tool takes `--backup-restored` on your word.** Passing it without having restored starts an older version on a newer database, which is what this procedure exists to prevent. It also starts `web` and the workers at once, so finish the review in [After a restore](after-a-restore.md) first.
 
 ## Rollback limits
 
@@ -131,10 +140,10 @@ The rest of the list, for backups, state and images, is in [Installing from an o
 
 ## Rehearse it
 
-In a Compose project of its own, with a throwaway key, `bundle-rehearsal.mjs` builds two bundles and goes through an upgrade and a rollback. It fails if any expected refusal does not happen. It writes what happened, with who ran it, under `.local/bundle-rehearsal/`.
+In a Compose project of its own, with a throwaway key, `bundle-rehearsal.mjs` builds two bundles and installs the older one. It is meant to go on through an upgrade and a rollback. It fails if any expected refusal does not happen. It writes what happened, with who ran it, under `.local/bundle-rehearsal/`.
 
 ```sh
 node infrastructure/scripts/bundle-rehearsal.mjs --operator "A. Example"
 ```
 
-**It has not been run,** and it will not start until the overlay exists. It needs Docker and several GB of disk. One rehearsal on one machine says nothing about your site.
+**It has not been run, and it cannot finish today.** It starts the backup script without the options that script now needs, so it stops at `back up`, before the upgrade. Until that is fixed, it can show only the first install and the refusals around it. It needs Docker, the images, test secrets in `.local/secrets` and several GB of disk. Run it in a separate copy of the repository. One rehearsal on one machine says nothing about your site.
