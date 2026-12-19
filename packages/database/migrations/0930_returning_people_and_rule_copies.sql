@@ -114,6 +114,8 @@ END $$;
 --> statement-breakpoint
 REVOKE ALL ON FUNCTION work.put_away_returning_person(uuid) FROM PUBLIC;
 --> statement-breakpoint
+-- The worker logins are in ensemus_app and inherit this. For them work.returning_scope is false, whatever they
+-- bind, because it asks app.is_web_login() first.
 GRANT EXECUTE ON FUNCTION work.put_away_returning_person(uuid) TO ensemus_app;
 --> statement-breakpoint
 
@@ -140,7 +142,6 @@ DO $$ DECLARE role text; BEGIN
    RAISE EXCEPTION 'RETURNING_PERSON_POSTCONDITION' USING ERRCODE='42501';END IF;
  END LOOP;
  IF NOT has_function_privilege('ensemus_app','work.put_away_returning_person(uuid)','EXECUTE')
-  OR has_function_privilege('ensemus_agent','work.put_away_returning_person(uuid)','EXECUTE')
   OR has_table_privilege('ensemus_app','work.automation_firings','DELETE')
   OR has_column_privilege('ensemus_app','work.automation_firings','rule_id','UPDATE')
   OR EXISTS(SELECT 1 FROM pg_policy p WHERE p.polname IN ('returning_token','returning_link','returning_member',

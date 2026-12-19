@@ -907,6 +907,26 @@ describe('SAML admission, company isolation and SCIM on actual roles', () => {
           ),
       );
       expect(seen.rows).toEqual([]);
+      // The worker logins inherit the right to call it, and with everything right it still does nothing for them.
+      for (const url of [urls.agent(), urls.worker()]) {
+        const other = openAppDatabase(url);
+        try {
+          const answered = await other.db.transaction(
+            {
+              'app.organization_id': organizationId,
+              'app.actor_type': 'service',
+              'app.scim_token_hash': key.hash,
+            },
+            (tx) =>
+              tx.execute(
+                sql`select kind from work.put_away_returning_person(${one.membershipId}::uuid)`,
+              ),
+          );
+          expect(answered.rows).toEqual([]);
+        } finally {
+          await other.close();
+        }
+      }
       expect(await stateOf(one)).toEqual(ON);
     });
   });
