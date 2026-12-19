@@ -261,7 +261,7 @@ export default async function ClientPage({
               <h2 id="about-heading">{t('About this client')}</h2>
               <dl className="details gap-above-small">
                 <div>
-                  <dt>{t('Owner')}</dt>
+                  <dt>{t('Owner', undefined, 'responsible')}</dt>
                   <dd>
                     <PersonLink
                       base={base}

@@ -317,7 +317,7 @@ export default async function WorkDetailPage({
               </dd>
             </div>
             <div>
-              <dt>{t('Owner')}</dt>
+              <dt>{t('Owner', undefined, 'responsible')}</dt>
               <dd>
                 <PersonLink
                   base={base}

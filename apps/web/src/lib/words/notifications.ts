@@ -1,5 +1,6 @@
 // The inbox, and how a person hears about what is in it.
-// Uzbek and Russian are a first pass, and a native speaker still has to check them (ADR-075).
+// Uzbek and Russian follow docs/00-foundation/05-terms-in-three-languages.md, and a native speaker still has to
+// check them (ADR-075).
 import type { Phrases } from '../text';
 
 export const NOTIFICATIONS: Phrases = {
