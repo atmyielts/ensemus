@@ -14,7 +14,15 @@ export function LanguageMenu({ current, label }: { current: Language; label: str
     if (menu.current) menu.current.open = false;
   }, [pathname, current]);
   return (
-    <details className="mk-lang" ref={menu}>
+    <details
+      className="mk-lang"
+      ref={menu}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !event.currentTarget.open) return;
+        event.currentTarget.querySelector('summary')?.focus();
+        event.currentTarget.open = false;
+      }}
+    >
       {/* Its name holds the letters it shows, so someone can ask for it by what they see. */}
       <summary
         aria-label={`${label}: ${current.toUpperCase()}, ${SITE_LANGUAGE_NAMES[current]}`}

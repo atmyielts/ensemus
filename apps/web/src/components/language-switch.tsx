@@ -23,35 +23,39 @@ export function LanguageSwitch({
   const here = query ? `${pathname}?${query}` : pathname;
   const menu = useRef<HTMLDetailsElement>(null);
 
-  useEffect(() => {
-    if (menu.current) menu.current.open = false;
-  }, [here, current]);
+  const shown = `${current} ${here}`;
+  const shownBefore = useRef(shown);
 
-  // Escape or a press anywhere else closes it, as any menu does. Without JavaScript its own button does.
+  // A choice or a new page closes it. Starting up does not: someone may have opened it before the scripts came.
+  useEffect(() => {
+    if (shownBefore.current === shown) return;
+    shownBefore.current = shown;
+    if (menu.current) menu.current.open = false;
+  }, [shown]);
+
+  // Escape or a press anywhere else closes it, as any menu does. Without JavaScript its own button does. Moving on by
+  // keyboard leaves it open, so Escape works from wherever the focus has gone.
   useEffect(() => {
     const away = (event: PointerEvent) => {
       const panel = menu.current;
       if (panel?.open && !panel.contains(event.target as Node)) panel.open = false;
     };
+    const escape = (event: KeyboardEvent) => {
+      const panel = menu.current;
+      if (event.key !== 'Escape' || !panel?.open) return;
+      if (panel.contains(document.activeElement)) panel.querySelector('summary')?.focus();
+      panel.open = false;
+    };
     document.addEventListener('pointerdown', away);
-    return () => document.removeEventListener('pointerdown', away);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('keydown', escape);
+    };
   }, []);
 
   return (
-    <details
-      ref={menu}
-      className={cn('relative', className)}
-      onKeyDown={(event) => {
-        if (event.key !== 'Escape' || !menu.current?.open) return;
-        menu.current.open = false;
-        menu.current.querySelector('summary')?.focus();
-      }}
-      onBlur={(event) => {
-        // Leaving it by keyboard closes it. A press on something that takes no focus is handled above.
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))
-          event.currentTarget.open = false;
-      }}
-    >
+    <details ref={menu} className={cn('relative', className)}>
       {/* Its name holds the letters it shows, so someone can ask for it by what they see. */}
       <summary
         aria-label={`${label}: ${current.toUpperCase()}, ${LANGUAGE_NAMES[current]}`}

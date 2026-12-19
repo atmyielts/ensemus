@@ -237,6 +237,8 @@ describe('the website in three languages', () => {
     ...FOUNDERS.map((founder) => founder.name),
     ...PAYMENT_PROVIDERS.map((provider) => provider.name),
     ...RELEASES.map((release) => release.date),
+    // The name of a key on the keyboard, as the browser reports it. Nobody reads it.
+    'Escape',
   ]);
 
   it('keeps the website and the session out of the not-found page Next.js sends inside every product page', () => {
