@@ -3,6 +3,10 @@
 	admin off
 	skip_install_trust
 
+	# A browser names no site when the address is an IP address, and the one this container sees is its own. Then
+	# the certificate for the one site here is the right one.
+	default_sni {$ENSEMUS_HOSTNAME:localhost}
+
 	# Who may state a client's address. The list is empty unless the operator sets one, so nobody may,
 	# and whatever a client claims in X-Forwarded-For is discarded. Read from the right, because a proxy
 	# adds to the right and everything further left came from the client.
