@@ -154,7 +154,7 @@ export const RELEASES: readonly Release[] = [
       'Meeting notes become summaries and suggested work, with everyone’s consent.',
       'Teach assistants your team’s way of working with skills you review first.',
       'Share chosen work between workspaces.',
-      'Choose where your workspace’s data is kept.',
+      'Choose where your workspace’s data is kept, where there is more than one region.',
       'Easier to get around on a phone.',
     ],
   },
@@ -181,9 +181,9 @@ export const RELEASES: readonly Release[] = [
     title: 'More models, and documents',
     items: [
       'More AI providers to choose from, including Gemini, Azure OpenAI and Amazon Bedrock.',
-      'Assistants can read PDF and Office documents, checked for malware first.',
+      'Assistants can read PDF and Office documents. Files can be checked for malware first.',
       'Every assistant is tested before it is published.',
-      'Your data is backed up on a schedule.',
+      'Backups can run on a schedule.',
     ],
   },
 ];

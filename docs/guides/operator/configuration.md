@@ -36,6 +36,9 @@ These are the ones you are expected to set. None is a secret.
 | `ENSEMUS_MODE` | `web`, `worker`, `agent-worker`, `connector-worker`, `sandbox-worker`, `ops.js tenant provision` | **Yes.** The code has no default, so outside Compose it must be set | `sovereign` | `cloud`, `byom` or `sovereign`. Any other value is a `ConfigError` |
 | `ENSEMUS_PUBLIC_URL` | `web`, `worker`, `connector-worker`, `mail-worker`, `alert-worker`, `ops.js tenant provision` | **Yes**, in the same way | `https://localhost:8443` | The address people use. It has to be a URL with no slash at the end. Sign-in trusts this origin and no other, and it decides whether cookies are marked `Secure` |
 | `ENSEMUS_ALLOW_SIGNUP` | `web` | No | `false` | `true` lets anyone who can reach this deployment create an account and an organization of their own. Joining yours still takes an invitation |
+| `ENSEMUS_FRONT_PAGE` | `web` | No | `website` | What someone who is not signed in sees at the first address. `sign-in` opens the sign-in form there, which suits a company that runs Ensemus for itself. The other public pages stay where they are |
+| `ENSEMUS_PUBLIC_CONTACT_EMAIL` | `web` | No | Empty | An address shown to anyone on the Contact page. Empty, the page offers none |
+| `ENSEMUS_SECURITY_CONTACT_EMAIL` | `web` | No | Empty | An address shown to anyone on the Security page, for someone who cannot sign in. Empty, the page says none has been published |
 | `ENSEMUS_HOSTNAME` | `proxy` | For anything but `localhost` | `localhost` | The one name the proxy answers to. The name alone, with no scheme or port. It has to match `ENSEMUS_PUBLIC_URL`. Any other name fails at the TLS handshake |
 | `ENSEMUS_BIND_ADDRESS` | Compose | No | `127.0.0.1` | The host address the proxy's port is published on. The default reaches nothing beyond this host |
 | `ENSEMUS_HTTPS_PORT` | Compose | No | `8443` | The host port for HTTPS |
@@ -453,5 +456,6 @@ A deployment does not need these. They belong to the people who build, sign and 
 | `next_server_actions_key` missing | `web` exits with `Refusing to start: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY_FILE is not set.` |
 | `ENSEMUS_TRUSTED_PROXIES` unreadable | `proxy` will not start, and who is trusted does not widen |
 | `ENSEMUS_ALLOW_SIGNUP` anything but `true` or `false` | `ConfigError`, as above. It does not fall back to on or off |
+| `ENSEMUS_FRONT_PAGE` anything but `website` or `sign-in`, or a contact setting that is not an email address | `ConfigError`, as above |
 
 A config error names the setting and never its value, so a secret cannot reach a log this way.

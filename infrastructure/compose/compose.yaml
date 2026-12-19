@@ -75,6 +75,11 @@ services:
       ENSEMUS_HOME_REGION:
       ENSEMUS_CROSS_ORG_ENABLED: ${ENSEMUS_CROSS_ORG_ENABLED:-false}
       ENSEMUS_ALLOW_SIGNUP: ${ENSEMUS_ALLOW_SIGNUP:-false}
+      # What a signed-out visitor sees first: website, or sign-in for a company's own installation. The two
+      # addresses are shown to anyone on the public pages; empty, the pages say none has been published.
+      ENSEMUS_FRONT_PAGE: ${ENSEMUS_FRONT_PAGE:-website}
+      ENSEMUS_PUBLIC_CONTACT_EMAIL: ${ENSEMUS_PUBLIC_CONTACT_EMAIL:-}
+      ENSEMUS_SECURITY_CONTACT_EMAIL: ${ENSEMUS_SECURITY_CONTACT_EMAIL:-}
       ENSEMUS_CONNECTORS_ENABLED: ${ENSEMUS_CONNECTORS_ENABLED:-false}
       # Business adapter metadata only in web; sockets remain confined to the connector worker.
       ENSEMUS_EGRESS_GATEWAY_CRM: ${ENSEMUS_EGRESS_GATEWAY_CRM:-}

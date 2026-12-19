@@ -9,8 +9,10 @@
 //
 // The rules are in pg-backup-rules.mjs: the newest backup is always kept, a backup is kept when it is one of the
 // newest --keep-count or finished within --keep-days, and WAL goes only when it orders before the start of the
-// oldest kept backup of the same database, or when every backup of that database goes. One unreadable metadata file stops the whole run before anything is deleted. A backup goes
-// metadata first, so a half-removed backup is never taken for a whole one.
+// oldest kept backup of the same database, or when every backup of that database goes. One unreadable metadata file stops the whole run before anything is deleted.
+// WAL goes before the backups, because a folder with no backup listed is kept: interrupted the other way round,
+// the WAL of a database whose last backup had just gone would stay for good. A backup goes metadata first, so a
+// half-removed one is never taken for a whole one.
 //
 // The credential given here is an operator's, and needs delete on the backup bucket; the sidecar's does not.
 // Deletion uses the storage adapter's own checked delete, which refuses a versioned bucket: where versioning or
@@ -97,17 +99,17 @@ async function main(args) {
       unknown: plan.unknown,
     });
     if (!command.apply) return 0;
-    for (const id of plan.drop) {
-      await store.delete(`${OFFSITE_BASE_PREFIX}${id}.json`);
-      await store.delete(`${OFFSITE_BASE_PREFIX}${id}.tar.gz`);
-      say({ event: 'pg_backup_prune.backup_removed', id });
-    }
     let removed = 0;
     for (const name of plan.dropWal) {
       await store.delete(`${OFFSITE_WAL_PREFIX}${name}`);
       removed += 1;
     }
     say({ event: 'pg_backup_prune.wal_removed', count: removed });
+    for (const id of plan.drop) {
+      await store.delete(`${OFFSITE_BASE_PREFIX}${id}.json`);
+      await store.delete(`${OFFSITE_BASE_PREFIX}${id}.tar.gz`);
+      say({ event: 'pg_backup_prune.backup_removed', id });
+    }
     return 0;
   } finally {
     store.close();

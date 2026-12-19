@@ -262,7 +262,8 @@ Each refusal is also in the logs each hour: `billing.period_refused`, `billing.i
 | `TAX_PROVIDER_UNAVAILABLE` | Paddle did not answer, or the billing details changed meanwhile. It is asked again each hour |
 | `CONNECTOR_WORKER_UNAVAILABLE` | The place is set to `provider_computed` and `connector-worker` is not running. Start it |
 | `METER_NOT_PRICED`, `UNIT_MISMATCH` | The rate card lacks one of its two lines, or has another unit in it. That use is not taken from the credits. `approve-rate-card` refuses such a card now, so this one was published before that. No command repairs it |
-| `RATE_CARD_NOT_APPROVED` | On a period, the same fault. It gets no invoice, and no command repairs that |
+| `RATE_CARD_NOT_APPROVED` | On a period, the same fault, or a card dated to start after the period did. It gets no invoice, and no command repairs that. Both are refused now: the first when the card is approved, the second when a customer moves to the plan |
+| `RATE_CARD_NOT_EFFECTIVE` | On use, the card was dated to start after the period did. That use is not taken from the credits |
 | `BILLING_PERIOD_MISSING` | Use from a time no period covers. Usually the period before it is stuck, so settle that one, and the use is counted in the next cycle |
 | `CORRECTED_USAGE_UNPRICED` | A correction of use that was never taken from the credits. Settle the reason for that use |
 | `PROCESSOR_NOT_CONFIGURED` | The collection rules hold a `retry` step. Follow this invoice up yourself |

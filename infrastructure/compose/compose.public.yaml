@@ -19,3 +19,5 @@ services:
     environment: *public-origin
   mail-worker:
     environment: *public-origin
+  alert-worker:
+    environment: *public-origin

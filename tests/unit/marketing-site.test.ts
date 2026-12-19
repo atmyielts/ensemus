@@ -311,7 +311,18 @@ describe('the website in three languages', () => {
   it('only ever sends a visitor back to a page on this site', () => {
     expect(languageReturnPath('/pricing')).toBe('/pricing');
     expect(languageReturnPath('/docs/getting-started')).toBe('/docs/getting-started');
+    expect(languageReturnPath('/verify-email/ab.cd_e-f')).toBe('/verify-email/ab.cd_e-f');
+    // Choosing a language on the way to an invitation still leads to it.
+    expect(languageReturnPath('/sign-in?next=%2Finvite%2Fab.c')).toBe(
+      '/sign-in?next=%2Finvite%2Fab.c',
+    );
+    expect(languageReturnPath('/sign-in?next=%2Fo%2Fab%2Fwork%3Fview%3Dboard')).toBe(
+      '/sign-in?next=%2Fo%2Fab%2Fwork%3Fview%3Dboard',
+    );
+    for (const elsewhere of ['%2F%2Fevil.example', 'https%3A%2F%2Fevil.example', '%2F%5Cevil'])
+      expect(languageReturnPath(`/sign-in?next=${elsewhere}`)).toBe('/sign-in');
     for (const unsafe of [
+      '/sign-in?next=%2Finvite&next=%2Fother',
       '//evil.example',
       '/\\evil.example',
       'https://evil.example',

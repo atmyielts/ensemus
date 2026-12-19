@@ -1322,18 +1322,18 @@
     },
     {
       "path": "guides/operator/backup-and-restore.md",
-      "size_bytes": 23809,
-      "sha256": "c96a813da8153a45089261f2a4d03a4d60bed1efb8d698a603bf1958e645973e"
+      "size_bytes": 23835,
+      "sha256": "20b05c9f007b887893e68598df506c0cc7fcd7bc4e76dd637238e13c3027cf51"
     },
     {
       "path": "guides/operator/billing-operations.md",
-      "size_bytes": 23496,
-      "sha256": "09b3735d60f265e64806c382e7d9089be6b347aaf10ae4394b954bdbbe9c400b"
+      "size_bytes": 23777,
+      "sha256": "d80f867d4500d332eab3f2d2f8eb94d470e808473fb5eddce70b099d62f5e7a1"
     },
     {
       "path": "guides/operator/configuration.md",
-      "size_bytes": 52156,
-      "sha256": "616b8634a01a5a9dd3243df916df59e4b80542d9b3c53eb2832efc343ee1ef40"
+      "size_bytes": 52862,
+      "sha256": "ba564d683d33937e495d349fc60cd3bd4a691eb0afde5ab97dbad53dad5d6f4e"
     },
     {
       "path": "guides/operator/connector-worker.md",

@@ -78,6 +78,8 @@ describe('loadWebConfig', () => {
       connectorsEnabled: false,
       mailEnabled: false,
       alerts: { telegramBot: null, pushPublicKey: null },
+      frontPage: 'website',
+      contacts: { general: null, security: null },
     });
   });
 
@@ -102,6 +104,26 @@ describe('loadWebConfig', () => {
     );
     expect(() => loadWebConfig({ ...valid, ENSEMUS_WEB_PUSH_PUBLIC_KEY: 'short' })).toThrow(
       'ENSEMUS_WEB_PUSH_PUBLIC_KEY',
+    );
+  });
+
+  it('shows the website first and no contact address unless told otherwise', () => {
+    const unset = loadWebConfig({ ...valid, ENSEMUS_PUBLIC_CONTACT_EMAIL: '' });
+    expect(unset.frontPage).toBe('website');
+    expect(unset.contacts).toEqual({ general: null, security: null });
+    const set = loadWebConfig({
+      ...valid,
+      ENSEMUS_FRONT_PAGE: 'sign-in',
+      ENSEMUS_PUBLIC_CONTACT_EMAIL: 'hello@e.example',
+      ENSEMUS_SECURITY_CONTACT_EMAIL: 'security@e.example',
+    });
+    expect(set.frontPage).toBe('sign-in');
+    expect(set.contacts).toEqual({ general: 'hello@e.example', security: 'security@e.example' });
+    expect(() => loadWebConfig({ ...valid, ENSEMUS_FRONT_PAGE: 'none' })).toThrow(
+      'ENSEMUS_FRONT_PAGE',
+    );
+    expect(() => loadWebConfig({ ...valid, ENSEMUS_SECURITY_CONTACT_EMAIL: 'x y' })).toThrow(
+      'ENSEMUS_SECURITY_CONTACT_EMAIL',
     );
   });
 

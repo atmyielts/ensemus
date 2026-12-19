@@ -79,7 +79,7 @@ export default async function PricingPage() {
         <div className="mk-wrap">
           <SectionHead
             kicker={t('Every plan')}
-            title={t('The whole product, whichever way you run it')}
+            title={t('Included whichever way you run it')}
             center
           />
           <ul className="mk-checks">

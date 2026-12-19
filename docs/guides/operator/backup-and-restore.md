@@ -103,7 +103,7 @@ node infrastructure/scripts/sovereign-backup.mjs \
   --out /backups/2026-12-18 \
   --recipient backup-public.txt \
   --release "$(git rev-parse --short=12 HEAD)" \
-  --schema-version "$(basename "$(ls packages/database/migrations/*.sql | tail -n 1)")" \
+  --schema-version "$(node -p 'require("./packages/database/migrations/meta/_journal.json").entries.at(-1).tag')" \
   --project ensemus \
   --object-endpoint http://127.0.0.1:58333 \
   --object-access-key-file .local/secrets/objects_access_key \

@@ -83,7 +83,7 @@ const FEATURES: {
     body: 'Once everyone in the meeting has agreed, an approved AI model summarizes the notes and suggests work and decisions. A person reviews each one before it becomes work.',
     points: [
       'Only the organizer and the people listed can read the notes.',
-      'If someone withdraws consent, the notes and everything made from them are removed.',
+      'If someone withdraws consent, the notes, their summary and the suggestions are removed. Work already created stays.',
       'Notes marked restricted never go to an AI model.',
     ],
   },

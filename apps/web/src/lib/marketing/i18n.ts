@@ -406,10 +406,11 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     uz: 'Qaydlarni faqat taşkilotçi va róyxatdagi odamlar óqiy oladi.',
     ru: 'Заметки могут читать только организатор и указанные участники.',
   },
-  'If someone withdraws consent, the notes and everything made from them are removed.': {
-    uz: 'Kimdir roziligini qaytarib olsa, qaydlar va ulardan yaratilgan hamma narsa óçiriladi.',
-    ru: 'Если кто-то отзывает согласие, заметки и всё, что из них создано, удаляются.',
-  },
+  'If someone withdraws consent, the notes, their summary and the suggestions are removed. Work already created stays.':
+    {
+      uz: 'Kimdir roziligini qaytarib olsa, qaydlar, ularning xulosasi va takliflar óçiriladi. Yaratib bólingan işlar qoladi.',
+      ru: 'Если кто-то отзывает согласие, заметки, их краткое изложение и предложения удаляются. Уже созданная работа остаётся.',
+    },
   'Notes marked restricted never go to an AI model.': {
     uz: 'Çeklangan deb belgilangan qaydlar heç qaçon AI modelga yuborilmaydi.',
     ru: 'Заметки с пометкой «ограничено» никогда не передаются ИИ-модели.',
@@ -490,9 +491,9 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
   'Price to be announced': { uz: 'Narxi keyinroq e’lon qilinadi', ru: 'Цена будет объявлена' },
   'Talk to us': { uz: 'Biz bilan boǵlaning', ru: 'Свяжитесь с нами' },
   'Every plan': { uz: 'Har bir tarif', ru: 'Каждый тариф' },
-  'The whole product, whichever way you run it': {
-    uz: 'Qaysi usulni tanlamang, mahsulot tóliq',
-    ru: 'Весь продукт — каким бы способом вы его ни запускали',
+  'Included whichever way you run it': {
+    uz: 'Qaysi usulni tanlamang, bular kiradi',
+    ru: 'Входит в любой вариант запуска',
   },
   'A named owner for every piece of work': {
     uz: 'Har bir iş uçun aniq ega',
@@ -768,6 +769,11 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     uz: 'Kerakli inson bilan eng tez boǵlaniş yóli Ensemus bilan qay bosqiçda ekaningizga boǵliq.',
     ru: 'Самый быстрый способ связаться с нужным человеком зависит от того, на каком вы этапе с Ensemus.',
   },
+  'Write to us': { uz: 'Bizga yozing', ru: 'Напишите нам' },
+  'Ask about running Ensemus yourself, prices, or anything these pages do not answer.': {
+    uz: 'Ensemus’ni óz serveringizda işga tuşiriş, narxlar yoki bu sahifalarda javobi yóq savollar bóyiça yozing.',
+    ru: 'Спросите о запуске Ensemus у себя, о ценах или о том, на что здесь нет ответа.',
+  },
   'Your organization uses Ensemus': {
     uz: 'Taşkilotingiz Ensemus’dan foydalanadi',
     ru: 'Ваша организация пользуется Ensemus',
@@ -909,9 +915,9 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     uz: 'Tanlangan işlarni iş maydonlari órtasida ulaşing.',
     ru: 'Делитесь выбранной работой между рабочими пространствами.',
   },
-  'Choose where your workspace’s data is kept.': {
-    uz: 'Iş maydoningiz ma’lumotlari qayerda saqlanişini tanlang.',
-    ru: 'Выбирайте, где хранятся данные рабочего пространства.',
+  'Choose where your workspace’s data is kept, where there is more than one region.': {
+    uz: 'Bir neça mintaqa bólsa, iş maydoningiz ma’lumotlari qayerda saqlanişini tanlang.',
+    ru: 'Выбирайте, где хранятся данные рабочего пространства, если доступно несколько регионов.',
   },
   'Easier to get around on a phone.': {
     uz: 'Telefonda foydalaniş qulayroq.',
@@ -947,17 +953,17 @@ export const SITE_PHRASES: Readonly<Record<string, Phrase>> = {
     uz: 'Tanlaş uçun kóproq AI provayderlar, jumladan Gemini, Azure OpenAI va Amazon Bedrock.',
     ru: 'Больше ИИ-провайдеров на выбор, включая Gemini, Azure OpenAI и Amazon Bedrock.',
   },
-  'Assistants can read PDF and Office documents, checked for malware first.': {
-    uz: 'Yordamçilar PDF va Office hujjatlarini óqiy oladi — avval ular zararli dasturlarga tekşiriladi.',
-    ru: 'Ассистенты читают PDF и документы Office, предварительно проверенные на вредоносное ПО.',
+  'Assistants can read PDF and Office documents. Files can be checked for malware first.': {
+    uz: 'Yordamçilar PDF va Office hujjatlarini óqiy oladi. Fayllarni avval zararli dasturlarga tekşiriş mumkin.',
+    ru: 'Ассистенты читают PDF и документы Office. Файлы можно сначала проверять на вредоносное ПО.',
   },
   'Every assistant is tested before it is published.': {
     uz: 'Har bir yordamçi e’lon qilinişidan oldin sinovdan ótkaziladi.',
     ru: 'Каждый ассистент проходит проверку перед публикацией.',
   },
-  'Your data is backed up on a schedule.': {
-    uz: 'Ma’lumotlaringizning zaxira nusxasi jadval asosida olinadi.',
-    ru: 'Ваши данные резервируются по расписанию.',
+  'Backups can run on a schedule.': {
+    uz: 'Zaxira nusxalarni jadval bóyiça oliş mumkin.',
+    ru: 'Резервное копирование можно запускать по расписанию.',
   },
 
   // Privacy and terms.
@@ -1221,11 +1227,27 @@ export function siteGuideCount(count: number, language: Language) {
   return count === 1 ? '1 guide' : `${count} guides`;
 }
 
-/** Where to go back to after choosing a language: a path on this site, or home. Never another site. */
+const plainPath = (value: string) =>
+  value.length <= 600 &&
+  /^\/(?![/\\])[A-Za-z0-9._~/-]*$/.test(value) &&
+  !value.split('/').some((part) => /^\.+$/.test(part));
+
+/**
+ * Where to go back to after choosing a language: a path on this site, or home. Never another site. The one
+ * thing kept from the address is `next`, where signing in leads, and only when it is on this site too.
+ */
 export function languageReturnPath(value: unknown): string {
-  return typeof value === 'string' && /^\/(?![/\\])[A-Za-z0-9/_-]{0,200}$/.test(value)
-    ? value
-    : '/';
+  if (typeof value !== 'string') return '/';
+  const at = value.indexOf('?');
+  const path = at < 0 ? value : value.slice(0, at);
+  if (!plainPath(path)) return '/';
+  if (at < 0) return path;
+  const asked = [...new URLSearchParams(value.slice(at + 1))];
+  const [only] = asked;
+  if (asked.length !== 1 || only?.[0] !== 'next') return '/';
+  const [going = '', ...rest] = only[1].split('?');
+  const safe = plainPath(going) && rest.every((part) => /^[\w.~=&%:/-]{0,600}$/.test(part));
+  return safe ? `${path}?next=${encodeURIComponent(only[1])}` : path;
 }
 
 /** The short code shown on the language button. */

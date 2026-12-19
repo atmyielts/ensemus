@@ -53,6 +53,12 @@ const webSchema = z.object({
     .regex(/^B[A-Za-z0-9_-]{86}$/)
     .or(z.literal(''))
     .optional(),
+  // What someone who is not signed in sees at the first address: the public website, or the sign-in form. A
+  // company that runs Ensemus for itself has no use for a page that sells it.
+  ENSEMUS_FRONT_PAGE: z.enum(['website', 'sign-in']).default('website'),
+  // Addresses shown to anyone on the public pages. Unset, those pages say that none has been published.
+  ENSEMUS_PUBLIC_CONTACT_EMAIL: z.email().max(254).or(z.literal('')).optional(),
+  ENSEMUS_SECURITY_CONTACT_EMAIL: z.email().max(254).or(z.literal('')).optional(),
 });
 
 const uuidValue = z.uuid();
@@ -140,6 +146,11 @@ export function loadWebConfig(env: NodeJS.ProcessEnv = process.env) {
     alerts: {
       telegramBot: parsed.data.ENSEMUS_TELEGRAM_BOT_USERNAME || null,
       pushPublicKey: parsed.data.ENSEMUS_WEB_PUSH_PUBLIC_KEY || null,
+    },
+    frontPage: parsed.data.ENSEMUS_FRONT_PAGE,
+    contacts: {
+      general: parsed.data.ENSEMUS_PUBLIC_CONTACT_EMAIL || null,
+      security: parsed.data.ENSEMUS_SECURITY_CONTACT_EMAIL || null,
     },
   };
 }

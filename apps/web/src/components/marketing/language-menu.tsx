@@ -9,6 +9,7 @@ import { setSiteLanguageAction } from '@/server/site-language-actions';
 export function LanguageMenu({ current, label }: { current: Language; label: string }) {
   const pathname = usePathname() ?? '/';
   const menu = useRef<HTMLDetailsElement>(null);
+  const returnTo = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (menu.current) menu.current.open = false;
   }, [pathname, current]);
@@ -30,8 +31,17 @@ export function LanguageMenu({ current, label }: { current: Language; label: str
         </svg>
         <span>{current.toUpperCase()}</span>
       </summary>
-      <form className="mk-lang-panel" action={setSiteLanguageAction}>
-        <input type="hidden" name="next" value={pathname} />
+      <form
+        className="mk-lang-panel"
+        action={setSiteLanguageAction}
+        onSubmit={() => {
+          // Someone signing in to open an invitation is still on the way to it in another language.
+          const going = new URLSearchParams(window.location.search).get('next');
+          if (going && returnTo.current)
+            returnTo.current.value = `${pathname}?next=${encodeURIComponent(going)}`;
+        }}
+      >
+        <input type="hidden" name="next" defaultValue={pathname} key={pathname} ref={returnTo} />
         {LANGUAGES.map((language) => (
           <button
             key={language}

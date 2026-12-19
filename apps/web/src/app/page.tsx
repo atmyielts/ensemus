@@ -97,6 +97,7 @@ export default async function HomePage({
   searchParams: Promise<{ error?: string }>;
 }) {
   if (!(await hasSession())) {
+    if (getRuntime().config.frontPage === 'sign-in') redirect('/sign-in');
     const href = signUpHref();
     return (
       <MarketingFrame signUpHref={href}>

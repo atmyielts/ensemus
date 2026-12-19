@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { Building2, ShieldAlert, Sparkles } from 'lucide-react';
+import { Building2, Mail, ShieldAlert, Sparkles } from 'lucide-react';
 import { Arrow, PageHero } from '@/components/marketing/shell';
 import { signUpHref, siteLanguage } from '@/server/marketing';
+import { getRuntime } from '@/server/runtime';
 
 export async function generateMetadata() {
   const { t } = await siteLanguage();
@@ -10,6 +11,7 @@ export async function generateMetadata() {
 
 export default async function ContactPage() {
   const { t } = await siteLanguage();
+  const address = getRuntime().config.contacts.general;
   return (
     <>
       <PageHero eyebrow={t('Contact')} title={t('Talk to us')}>
@@ -20,6 +22,22 @@ export default async function ContactPage() {
       <section className="mk-section">
         <div className="mk-wrap">
           <div className="mk-grid">
+            {address && (
+              <div className="mk-tile">
+                <span className="mk-icon" aria-hidden="true">
+                  <Mail />
+                </span>
+                <h3>{t('Write to us')}</h3>
+                <p>
+                  {t(
+                    'Ask about running Ensemus yourself, prices, or anything these pages do not answer.',
+                  )}
+                </p>
+                <a className="mk-tile-link" href={`mailto:${address}`}>
+                  {address}
+                </a>
+              </div>
+            )}
             <div className="mk-tile">
               <span className="mk-icon" aria-hidden="true">
                 <Building2 />

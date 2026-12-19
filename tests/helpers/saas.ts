@@ -54,7 +54,7 @@ export type SeededRateCard = {
 
 /** A rate card with one line and one offer. Pass `approve: false` for a draft, which nothing can bill from. */
 export async function seedRateCard(
-  options: { approve?: boolean; currency?: string; meter?: string } = {},
+  options: { approve?: boolean; currency?: string; meter?: string; effectiveFrom?: Date } = {},
 ): Promise<SeededRateCard> {
   const currency = options.currency ?? 'XTS';
   const meter = options.meter ?? 'test.units';
@@ -82,9 +82,9 @@ export async function seedRateCard(
       await client.query(
         `update billing.rate_cards
             set status = 'approved', approved_by = $2, approved_at = now(),
-                effective_from = now() - interval '1 day'
+                effective_from = coalesce($3::timestamptz, now() - interval '1 day')
           where id = $1`,
-        [rateCardId, TEST_OPERATOR],
+        [rateCardId, TEST_OPERATOR, options.effectiveFrom ?? null],
       );
     }
     return {
