@@ -4,7 +4,13 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkPage } from './guide-rules.mjs';
+import {
+  checkPage,
+  checkTranslation,
+  parseFrontMatter,
+  TRANSLATIONS,
+  VISIBLE_STATUSES,
+} from './guide-rules.mjs';
 
 export const suite = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const repo = path.resolve(suite, '..');
@@ -68,6 +74,26 @@ function sourceExists(entry) {
   }
 }
 
+/** A user guide's translations, by language: docs/guides/uz/approvals.md is user/approvals.md in Uzbek. */
+function translationsOf(file, text, { fields, blocks, problems }) {
+  const translations = {};
+  if (!file.startsWith('user/')) return translations;
+  for (const language of TRANSLATIONS) {
+    const translated = file.replace(/^user\//, `${language}/`);
+    const full = path.join(guides, translated);
+    if (!fs.existsSync(full)) {
+      // Only what the product shows has readers. A page nobody can open has nothing to translate yet.
+      if (VISIBLE_STATUSES.includes(fields?.status)) problems.push(`${translated} is missing`);
+      continue;
+    }
+    const english = { fields: fields ?? {}, body: parseFrontMatter(text).body, blocks };
+    const checked = checkTranslation(language, fs.readFileSync(full, 'utf8'), english);
+    problems.push(...checked.problems.map((problem) => `${translated}: ${problem}`));
+    translations[language] = checked;
+  }
+  return translations;
+}
+
 export function loadGuides() {
   const index = JSON.parse(fs.readFileSync(path.join(guides, 'index.json'), 'utf8'));
   const tickets = parseCsv(
@@ -86,13 +112,16 @@ export function loadGuides() {
       .map(relative),
   );
   const exists = (target) => fs.existsSync(path.join(guides, target));
-  const pages = files.map((file) => ({
-    path: file,
-    ...checkPage(file, fs.readFileSync(path.join(guides, file), 'utf8'), {
-      exists,
-      sourceExists,
-      knownTickets,
-    }),
-  }));
-  return { index, tickets, exempt, files, pages };
+  const pages = files.map((file) => {
+    const text = fs.readFileSync(path.join(guides, file), 'utf8');
+    const page = checkPage(file, text, { exists, sourceExists, knownTickets });
+    return { path: file, ...page, translations: translationsOf(file, text, page) };
+  });
+  // A translation of a guide that was renamed or removed would otherwise stay behind unread.
+  const orphans = TRANSLATIONS.flatMap((language) =>
+    walk(path.join(guides, language))
+      .map(relative)
+      .filter((file) => !files.includes(file.replace(`${language}/`, 'user/'))),
+  );
+  return { index, tickets, exempt, files, pages, orphans };
 }

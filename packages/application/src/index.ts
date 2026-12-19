@@ -42,6 +42,7 @@ export * from './meetings';
 export * from './marketplace';
 export * from './marketplace-install';
 export * from './marketplace-review';
+export * from './organization-name';
 export * from './people';
 export * from './person-pages';
 export * from './project-pages';

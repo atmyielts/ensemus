@@ -1,6 +1,7 @@
 import { Card } from '@/components/ui/card';
 import { AppError } from '@ensemus/application';
-import { getSimulation } from '@ensemus/application/simulations';
+import { describeAgentSkills } from '@ensemus/application/ai-agent-skills';
+import { getRehearsedSkillIds, getSimulation } from '@ensemus/application/simulations';
 import { getAgentDraft } from '@ensemus/application/agent-drafts';
 import { getProcessDraft } from '@ensemus/application/process-specs';
 import { findBundledWorkflow } from '@ensemus/packs/bundled';
@@ -14,6 +15,7 @@ import {
   formatDateTime,
 } from '@/components/ui';
 import { ResourceRefresh } from '@/components/resource-refresh';
+import { SkillList } from '@/components/studio/skill-list';
 import { requireStudio, studioRead } from '@/server/studio-pages';
 import { webProductPorts } from '@/server/product-ports';
 import { rehearsalReason } from '@/lib/reason-words';
@@ -28,6 +30,14 @@ export default async function SimulationPage({
   const { organizationId, simulationId } = await params;
   const { database, context } = await requireStudio(organizationId);
   const run = await studioRead(getSimulation(database, context, simulationId));
+  const skills =
+    run.subjectKind === 'agent_draft'
+      ? await studioRead(
+          getRehearsedSkillIds(database, context, run.id).then((ids) =>
+            describeAgentSkills(database, context, ids),
+          ),
+        )
+      : null;
   const base = `/o/${organizationId}/studio`;
   let parent = base,
     parentLabel = 'Automation Studio',
@@ -236,6 +246,20 @@ export default async function SimulationPage({
               </div>
             )}
           </dl>
+          {skills && (
+            <div className="divided">
+              <h3>Skills this assistant will have</h3>
+              <SkillList skills={skills} />
+              {skills.length > 0 && (
+                <p className="muted">
+                  <small>
+                    The rehearsal did not read them, because no AI model was called. The checks on a
+                    real model, before it is published, do include them.
+                  </small>
+                </p>
+              )}
+            </div>
+          )}
           <ul className="studio-links divided">
             <li className="link-line">
               <Link href={`${base}/simulations/${run.id}`}>Refresh the report</Link>

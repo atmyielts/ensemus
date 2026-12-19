@@ -4,36 +4,18 @@
 // wording, which is also what a page without JavaScript keeps; the browser then swaps in local time
 // without a hydration mismatch. The exact UTC moment stays in the title and the datetime attribute.
 import { useSyncExternalStore } from 'react';
+import type { Language } from '@/lib/i18n';
+import { localText, utcText } from '@/lib/moment-words';
 
-const utcFormat = new Intl.DateTimeFormat('en-GB', {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-});
+export { utcText };
 
 const subscribe = () => () => {};
 
-function localText(iso: string) {
-  const value = new Date(iso);
-  const now = new Date();
-  const sameYear = value.getFullYear() === now.getFullYear();
-  return new Intl.DateTimeFormat('en-GB', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    ...(sameYear ? {} : { year: 'numeric' }),
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(value);
-}
-
-export const utcText = (value: Date) => `${utcFormat.format(value)} UTC`;
-
-export function LocalTime({ iso }: { iso: string }) {
-  const utc = utcText(new Date(iso));
+export function LocalTime({ iso, language = 'en' }: { iso: string; language?: Language }) {
+  const utc = utcText(new Date(iso), language);
   const text = useSyncExternalStore(
     subscribe,
-    () => localText(iso),
+    () => localText(iso, language),
     () => utc,
   );
   return (

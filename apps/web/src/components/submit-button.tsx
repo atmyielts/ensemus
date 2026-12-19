@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
+import { useText } from '@/components/words';
 import { useFormStatus } from 'react-dom';
 import { useActionGate } from './one-action-at-a-time';
 
@@ -15,7 +16,7 @@ export function SubmitButton({
   className,
   label,
   title,
-  working = 'Working on it',
+  working,
   name,
   value,
   formNoValidate,
@@ -29,6 +30,7 @@ export function SubmitButton({
   value?: string | undefined;
   formNoValidate?: boolean | undefined;
 }) {
+  const t = useText('button');
   const { pending, data } = useFormStatus();
   const submitting = pending && (!name || data?.get(name) === value);
   const held = useActionGate(pending);
@@ -59,7 +61,7 @@ export function SubmitButton({
         {children}
       </Button>
       <span className="pending" role="status">
-        {submitting ? working : ''}
+        {submitting ? (working ?? t('Working on it')) : ''}
       </span>
     </>
   );

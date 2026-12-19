@@ -97,6 +97,100 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/key/organizations/{organization_id}/work-units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+            };
+            cookie?: never;
+        };
+        /**
+         * List Work Units with an API key
+         * @description ADR-076. The same list, filter and pages as the signed-in operation, of the work the key's member may read now. A key someone else made shows only what its maker may read too. The key is the only authority, and everything it cannot reach answers 404 alike (ADR-071).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    status?: components["schemas"]["WorkStatus"];
+                };
+                header?: never;
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A page of work, as the key's member may read it */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: components["schemas"]["KeyWorkUnit"][];
+                            next_cursor: string | null;
+                        };
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        put?: never;
+        /**
+         * Create a Work Unit with an API key
+         * @description ADR-076. Only for a key that was made to write, which acts as the owner or admin who made it. They create it and own it, with their rights now, and the audit log names the key. A key that only reads answers 404, like a key that does not exist.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateWorkUnit"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["KeyWorkUnit"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+                413: components["responses"]["PayloadTooLarge"];
+                415: components["responses"]["UnsupportedMediaType"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/key/organizations/{organization_id}/work-units/{work_unit_id}": {
         parameters: {
             query?: never;
@@ -110,7 +204,7 @@ export interface paths {
         };
         /**
          * Read one Work Unit with an API key
-         * @description ADR-057. Takes no session: the API key in the Authorization header (Bearer ens_...) is the only authority, and it reads as the member the key was made for, under their access now. Only the title, status and dates come back. A missing, revoked or expired key, another company, a suspended one, and work the member cannot read all answer 404 alike (ADR-071).
+         * @description ADR-057. Takes no session: the API key in the Authorization header (Bearer ens_...) is the only authority, and it reads as the member the key was made for, under their access now, and shows only what the person who made it may read too. Only the title, status and dates come back. A missing, revoked or expired key, one whose member or maker has left, another company, a suspended one, and work either of them cannot read all answer 404 alike (ADR-071).
          */
         get: {
             parameters: {
@@ -141,6 +235,71 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/key/organizations/{organization_id}/work-units/{work_unit_id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+                work_unit_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Comment on a Work Unit with an API key
+         * @description ADR-076. Only for a key that was made to write. The comment is the key's maker's, who has to be able to read the work now, and the audit log names the key.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                    work_unit_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        body: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Added */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                        };
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+                413: components["responses"]["PayloadTooLarge"];
+                415: components["responses"]["UnsupportedMediaType"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -400,6 +559,330 @@ export interface paths {
                 409: components["responses"]["Conflict"];
                 413: components["responses"]["PayloadTooLarge"];
                 415: components["responses"]["UnsupportedMediaType"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizations/{organization_id}/work-schedules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+            };
+            cookie?: never;
+        };
+        /**
+         * List the repeating work you may see
+         * @description Your own, and for an owner or admin everyone's except restricted ones. Paused ones come first, then active ones by next date, then ended ones. At most 200 come back, and is_cut says whether there are more.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Repeating work */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: components["schemas"]["WorkSchedule"][];
+                            is_cut: boolean;
+                        };
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        put?: never;
+        /**
+         * Save repeating work
+         * @description It belongs to you and creates work as you, with what you may do on the day. What it creates is fixed once saved. One person may have at most 100 that have not ended.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateWorkSchedule"];
+                };
+            };
+            responses: {
+                /** @description Saved */
+                201: {
+                    headers: {
+                        ETag: components["headers"]["ETag"];
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WorkSchedule"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+                413: components["responses"]["PayloadTooLarge"];
+                415: components["responses"]["UnsupportedMediaType"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizations/{organization_id}/work-schedules/{schedule_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+                schedule_id: string;
+            };
+            cookie?: never;
+        };
+        /** Read one, and what its latest 20 dates came to */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                    schedule_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Repeating work */
+                200: {
+                    headers: {
+                        ETag: components["headers"]["ETag"];
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WorkSchedule"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizations/{organization_id}/work-schedules/{schedule_id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+                schedule_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pause repeating work
+         * @description Its person, an owner or an admin may. Nothing is created until its person resumes it.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description The version last read, as sent in the ETag response header. Weak tags, lists and * are refused. */
+                    "If-Match": components["parameters"]["IfMatch"];
+                };
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                    schedule_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description As it is now */
+                200: {
+                    headers: {
+                        ETag: components["headers"]["ETag"];
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WorkSchedule"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+                428: components["responses"]["PreconditionRequired"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizations/{organization_id}/work-schedules/{schedule_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+                schedule_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resume paused repeating work
+         * @description Only its person may. It carries on from its next date, and dates that passed while it was paused are not made up.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description The version last read, as sent in the ETag response header. Weak tags, lists and * are refused. */
+                    "If-Match": components["parameters"]["IfMatch"];
+                };
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                    schedule_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description As it is now */
+                200: {
+                    headers: {
+                        ETag: components["headers"]["ETag"];
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WorkSchedule"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+                428: components["responses"]["PreconditionRequired"];
+                500: components["responses"]["InternalError"];
+                503: components["responses"]["RestorePending"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organizations/{organization_id}/work-schedules/{schedule_id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                organization_id: components["parameters"]["OrganizationID"];
+                schedule_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * End repeating work for good
+         * @description Its person, an owner or an admin may. It cannot be started again. Work it already created stays.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description The version last read, as sent in the ETag response header. Weak tags, lists and * are refused. */
+                    "If-Match": components["parameters"]["IfMatch"];
+                };
+                path: {
+                    /** @description Requires authenticated organization membership; UUID alone is never authorization. */
+                    organization_id: components["parameters"]["OrganizationID"];
+                    schedule_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description As it is now */
+                200: {
+                    headers: {
+                        ETag: components["headers"]["ETag"];
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WorkSchedule"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+                428: components["responses"]["PreconditionRequired"];
                 500: components["responses"]["InternalError"];
                 503: components["responses"]["RestorePending"];
             };
@@ -3337,7 +3820,10 @@ export interface paths {
             };
             cookie?: never;
         };
-        /** The original bytes, as a citation's way back to its source */
+        /**
+         * The original bytes, as a citation's way back to its source
+         * @description A file whose `scan_state` is `infected` is refused with 403 and the code `KNOWLEDGE_FILE_INFECTED`. Any other scan state is served, `scan_failed` and `not_scanned` included, so check `scan_state` first.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -14538,6 +15024,118 @@ export interface components {
             /** Format: date-time */
             confirmed_at: string;
         };
+        /** @description When it falls due. Dates and the time are read on the clock of time_zone. */
+        WorkScheduleRule: {
+            /** @constant */
+            frequency: "daily";
+            /** @description 1 is every day, 2 is every second day. */
+            every: number;
+            /** Format: date */
+            starts_on: string;
+            at: string;
+            /** @description An IANA name, such as Asia/Tashkent. */
+            time_zone: string;
+        } | {
+            /** @constant */
+            frequency: "weekly";
+            every: number;
+            /** @description 1 is Monday and 7 is Sunday. */
+            weekdays: number[];
+            /** Format: date */
+            starts_on: string;
+            at: string;
+            time_zone: string;
+        } | {
+            /** @constant */
+            frequency: "monthly";
+            every: number;
+            /** @description A shorter month uses its last day. */
+            month_day: number;
+            /** Format: date */
+            starts_on: string;
+            at: string;
+            time_zone: string;
+        };
+        CreateWorkSchedule: {
+            title: string;
+            objective?: string;
+            /** Format: uuid */
+            project_id?: string | null;
+            /**
+             * @default internal
+             * @enum {string}
+             */
+            classification: "public" | "internal" | "confidential" | "restricted";
+            /** @description Which evidence each piece needs before it can be completed. */
+            completion_criteria?: {
+                artifact_exists?: boolean;
+                reviewer_approved?: boolean;
+            };
+            /** @description Whole days from the date it appears to the date it is due. */
+            due_in_days?: number | null;
+            /**
+             * Format: uuid
+             * @description A published assistant to start on each piece, as you.
+             */
+            agent_version_id?: string | null;
+            rule: components["schemas"]["WorkScheduleRule"];
+        };
+        WorkSchedule: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            organization_id: string;
+            /**
+             * Format: uuid
+             * @description Who it belongs to and creates work as.
+             */
+            person_membership_id: string;
+            person_name: string;
+            title: string;
+            objective: string | null;
+            /** Format: uuid */
+            project_id: string | null;
+            /** @enum {string} */
+            classification: "public" | "internal" | "confidential" | "restricted";
+            completion_criteria: {
+                artifact_exists: boolean;
+                reviewer_approved: boolean;
+            };
+            due_in_days: number | null;
+            /** Format: uuid */
+            agent_version_id: string | null;
+            rule: components["schemas"]["WorkScheduleRule"];
+            /** @enum {string} */
+            status: "active" | "paused" | "ended";
+            /** @description Why Ensemus paused it. Null when a person did. */
+            stop_code: string | null;
+            /**
+             * Format: date-time
+             * @description Null unless it is active.
+             */
+            next_due_at: string | null;
+            version: number;
+            /** Format: date-time */
+            created_at: string;
+            /** @description On reading one, what its latest dates came to, newest first. */
+            occurrences?: components["schemas"]["WorkScheduleOccurrence"][];
+        };
+        WorkScheduleOccurrence: {
+            /** Format: date-time */
+            due_at: string;
+            /** @enum {string} */
+            outcome: "created" | "skipped";
+            /** Format: uuid */
+            work_unit_id: string | null;
+            /** @description Why nothing was created, when outcome is skipped. */
+            stop_code: string | null;
+            /** @description Earlier dates that passed while nothing could be created. */
+            missed: number;
+            /** Format: uuid */
+            agent_run_id: string | null;
+            /** @description Why its assistant did not start, when one was named. */
+            run_stop_code: string | null;
+        };
         /** @description Plain text, with no attachments. The sender comes from the connection. */
         EmailContent: {
             to: string[];
@@ -14951,7 +15549,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             /** @enum {string} */
-            type: "work.created" | "work.transitioned" | "work.owner_changed" | "approval.resolved";
+            type: "work.created" | "work.transitioned" | "work.owner_changed" | "approval.resolved" | "approval.requested" | "work.assigned" | "work.comment_added" | "work.artifact_added";
             /** Format: uuid */
             organization_id: string;
             /** Format: uuid */
@@ -15022,7 +15620,7 @@ export interface components {
             /** Format: date-time */
             source_modified_at: string | null;
             /**
-             * @description The malware check of the original file. `not_scanned` means no scanner is configured; `infected` means it is quarantined and never searchable; `scan_failed` means a scanner was asked and could not answer.
+             * @description The malware check of the original file. `not_scanned` means no scanner is configured; `infected` means it is quarantined, never searchable and never downloadable; `scan_failed` means a scanner was asked and could not answer.
              * @enum {string|null}
              */
             scan_state?: "not_scanned" | "clean" | "infected" | "scan_failed" | null;
@@ -15532,7 +16130,7 @@ export interface components {
              * @description Why a result that passed can no longer publish.
              * @enum {string|null}
              */
-            outdated: "expired" | "model_changed" | null;
+            outdated: "expired" | "model_changed" | "skills_not_checked" | "limits_changed" | null;
             /** Format: date-time */
             requested_at: string;
             /** Format: date-time */
@@ -17226,10 +17824,10 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
-        /** @description The organization cannot take this request right now, and the request did nothing. RESTORE_PENDING means its database was restored from a backup and is behind the tombstone ledger, so nothing is served until an operator has re-applied the ledger. TENANT_BUSY means a background job in the organization, such as the purge of a deleted record, held a row this request needed; send the same request again, with the same Idempotency-Key and If-Match, after the seconds in Retry-After. Both are retryable. Only members of the organization see this. */
+        /** @description The organization cannot take this request right now, and the request did nothing. RESTORE_PENDING means its database was restored from a backup and is behind the tombstone ledger, so nothing is served until an operator has re-applied the ledger. TENANT_BUSY means a background job in the organization, such as the purge of a deleted record, held a row this request needed. Both are retryable; send the same request again, with the same Idempotency-Key and If-Match, after the seconds in Retry-After. Only members of the organization, and whoever holds a live key of theirs, see this. */
         RestorePending: {
             headers: {
-                /** @description Seconds to wait before sending the same request again. Sent with TENANT_BUSY. */
+                /** @description Seconds to wait before sending the same request again. Sent with TENANT_BUSY and RESTORE_PENDING. */
                 "Retry-After"?: string;
                 [name: string]: unknown;
             };

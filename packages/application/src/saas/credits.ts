@@ -12,7 +12,7 @@ import {
 } from '@ensemus/database';
 import { withAccountTx } from '@ensemus/database/account';
 import { can } from '@ensemus/domain/policy';
-import { priceUsage } from '@ensemus/saas/catalog';
+import { priceUsage, type RateCardFacts } from '@ensemus/saas/catalog';
 import { creditKeys } from '@ensemus/saas/credits';
 import {
   AGGREGATE_ORGANIZATION,
@@ -20,6 +20,7 @@ import {
   NOTIFY_CREDITS_EXHAUSTED,
   organizationTargetRef,
 } from '@ensemus/saas/events';
+import type { UsageEntry } from '@ensemus/saas/usage';
 import { and, desc, eq, gt, lte } from 'drizzle-orm';
 import { loadEntitlementMetadataInTx } from './entitlement-metadata';
 import { AppError } from '../errors';
@@ -28,6 +29,7 @@ import { emit } from '../events';
 import { notify } from '../work';
 import { loadPlanTerms, requirePublishedRateCard } from './catalog';
 import type { UsageLedgerPort } from './ports';
+import { recordBillingStuckInTx } from './stuck';
 
 export type CreditSummary = {
   /** Null for BYOM, whose provider bills its customer, so Ensemus shows no balance at all. */
@@ -130,20 +132,112 @@ export async function allocatePeriodCreditsInTx(
     .onConflictDoNothing();
 }
 
+type PricedEntry =
+  | {
+      kind: 'priced';
+      amount: bigint;
+      period: typeof billingPeriods.$inferSelect;
+      originalId: string | null;
+    }
+  /** `waiting` has no price only because the next period is not open yet, which the sweep may put right. */
+  | { kind: 'waiting' | 'stuck'; reasonCode: string; targetRef: string };
+
+/** Prices one entry, or says why it has no price. It never guesses one (ADR-032 D2). */
+async function priceEntryInTx(
+  tx: Tx,
+  context: TenantContext,
+  entry: UsageEntry,
+): Promise<PricedEntry> {
+  const [original] =
+    entry.status === 'correction' && entry.correctsUsageId
+      ? await tx.select().from(creditLedger).where(eq(creditLedger.usageRef, entry.correctsUsageId))
+      : [];
+  const waiting = (reasonCode: string) =>
+    ({
+      kind: 'waiting',
+      reasonCode,
+      targetRef: `organization:${context.organizationId}`,
+    }) as const;
+  // What it corrects has not been charged, so there is nothing to give back yet.
+  if (entry.status === 'correction' && !original) return waiting('CORRECTED_USAGE_UNPRICED');
+  const [period] = original?.billingPeriodId
+    ? await tx.select().from(billingPeriods).where(eq(billingPeriods.id, original.billingPeriodId))
+    : await tx
+        .select()
+        .from(billingPeriods)
+        .where(
+          and(
+            eq(billingPeriods.organizationId, context.organizationId),
+            lte(billingPeriods.startsAt, entry.occurredAt),
+            gt(billingPeriods.endsAt, entry.occurredAt),
+          ),
+        )
+        .orderBy(desc(billingPeriods.startsAt))
+        .limit(1);
+  if (!period) return waiting('BILLING_PERIOD_MISSING');
+  const stuck = (reasonCode: string) =>
+    ({ kind: 'stuck', reasonCode, targetRef: `billing_period:${period.id}` }) as const;
+  if (!period.rateCardId) return stuck('RATE_CARD_MISSING');
+  let card: RateCardFacts;
+  try {
+    card = await requirePublishedRateCard(tx, period.rateCardId);
+  } catch (error) {
+    if (!(error instanceof AppError)) throw error;
+    return stuck(error.code);
+  }
+  const priced = priceUsage(
+    card,
+    [{ meter: entry.meter, unit: entry.unit, quantity: entry.quantity }],
+    original ? period.startsAt : entry.occurredAt,
+  );
+  if (!priced.ok) return stuck(priced.code);
+  const amount = -priced.meters[0]!.microcredits;
+  if (
+    amount < -9223372036854775808n ||
+    amount > 9223372036854775807n ||
+    (entry.status !== 'correction' && amount > 0n)
+  )
+    return stuck('USAGE_AMOUNT_INVALID');
+  return { kind: 'priced', amount, period, originalId: original?.id ?? null };
+}
+
+export type ConsumedPage = {
+  entries: number;
+  microcredits: bigint;
+  exhausted: boolean;
+  more: boolean;
+  /** Where the next page of this cycle starts: the last entry seen, priced or not. */
+  lastEntryId: string | null;
+  /** Entries the next period may give a price. */
+  waiting: number;
+  /** Why entries on this page could not be priced, each code once. They are recorded, and stay unconsumed. */
+  stuckCodes: readonly string[];
+};
+
 /**
  * Service only. Reads new ledger entries through the port and writes one consumption row per billable entry,
- * keyed by the entry's own ID, so it can run any number of times. Priced by the period's card, and refuses
- * without one. A non-billable entry is skipped, so BYOM is never charged (QA-027). Emits CREDITS_LOW and
- * CREDITS_EXHAUSTED once each, on crossing.
+ * keyed by the entry's own ID, so it can run any number of times. Priced by the period's card. One with no
+ * price is recorded for an operator and left unconsumed, and the entries after it are still priced. A
+ * non-billable entry is skipped, so BYOM is never charged (QA-027). Emits CREDITS_LOW and CREDITS_EXHAUSTED
+ * once each, on crossing.
+ *
+ * `pastEntryId` pages one cycle, and is null for its first page. A caller that leaves it out is told of more
+ * only while pages still get something done, since it would see the same unpriced entries again for ever.
+ * `settled` says the periods have moved on, so use that still has none is recorded too.
  */
 export async function consumeUsage(
   database: AppDatabase,
   context: TenantContext,
   usage: UsageLedgerPort,
-  input: { limit: number },
-): Promise<{ entries: number; microcredits: bigint; exhausted: boolean; more: boolean }> {
+  input: { limit: number; pastEntryId?: string | null; settled?: boolean },
+): Promise<ConsumedPage> {
   if (context.actorType !== 'service') throw new AppError('NOT_FOUND');
-  if (!Number.isSafeInteger(input.limit) || input.limit < 1 || input.limit > 1000)
+  if (
+    !Number.isSafeInteger(input.limit) ||
+    input.limit < 1 ||
+    input.limit > 1000 ||
+    (input.pastEntryId != null && !idSchema.safeParse(input.pastEntryId).success)
+  )
     throw new AppError('INVALID_INPUT');
   return withAccountTx(database, context, async (tx) => {
     const [org] = await tx
@@ -153,7 +247,15 @@ export async function consumeUsage(
       .for('no key update');
     if (!org || org.lifecycle === 'deleted') throw new AppError('NOT_FOUND');
     if (org.commercialMode !== 'cloud')
-      return { entries: 0, microcredits: 0n, exhausted: false, more: false };
+      return {
+        entries: 0,
+        microcredits: 0n,
+        exhausted: false,
+        more: false,
+        lastEntryId: null,
+        waiting: 0,
+        stuckCodes: [],
+      };
     await tx
       .insert(creditAccounts)
       .values({ organizationId: context.organizationId })
@@ -166,9 +268,12 @@ export async function consumeUsage(
     const page = await usage.listSince(tx, context, {
       after: account!.usageCursor,
       limit: input.limit,
+      pastEntryId: input.pastEntryId ?? null,
     });
     let entries = 0;
     let microcredits = 0n;
+    let waiting = 0;
+    const stuck = new Map<string, { reasonCode: string; targetRef: string }>();
     for (const entry of page.entries) {
       if (!entry.billable) continue;
       if (!idSchema.safeParse(entry.id).success || !Number.isFinite(entry.occurredAt.getTime()))
@@ -178,64 +283,40 @@ export async function consumeUsage(
         .from(creditLedger)
         .where(eq(creditLedger.idempotencyKey, creditKeys.consumption(entry.id)));
       if (existing) continue;
-      const [original] =
-        entry.status === 'correction' && entry.correctsUsageId
-          ? await tx
-              .select()
-              .from(creditLedger)
-              .where(eq(creditLedger.usageRef, entry.correctsUsageId))
-          : [];
-      if (entry.status === 'correction' && !original)
-        throw new AppError('PREREQUISITES_INCOMPLETE');
-      const [period] = original?.billingPeriodId
-        ? await tx
-            .select()
-            .from(billingPeriods)
-            .where(eq(billingPeriods.id, original.billingPeriodId))
-        : await tx
-            .select()
-            .from(billingPeriods)
-            .where(
-              and(
-                eq(billingPeriods.organizationId, context.organizationId),
-                lte(billingPeriods.startsAt, entry.occurredAt),
-                gt(billingPeriods.endsAt, entry.occurredAt),
-              ),
-            )
-            .orderBy(desc(billingPeriods.startsAt))
-            .limit(1);
-      if (!period?.rateCardId) throw new AppError('RATE_CARD_NOT_APPROVED');
-      const card = await requirePublishedRateCard(tx, period.rateCardId);
-      const priced = priceUsage(
-        card,
-        [{ meter: entry.meter, unit: entry.unit, quantity: entry.quantity }],
-        original ? period.startsAt : entry.occurredAt,
-      );
-      if (!priced.ok) throw new AppError('RATE_CARD_NOT_APPROVED');
-      const amount = -priced.meters[0]!.microcredits;
-      if (amount < -9223372036854775808n || amount > 9223372036854775807n)
-        throw new AppError('INVALID_INPUT');
-      if (entry.status !== 'correction' && amount > 0n) throw new AppError('INVALID_INPUT');
+      const result = await priceEntryInTx(tx, context, entry);
+      if (result.kind !== 'priced') {
+        if (result.kind === 'waiting') waiting += 1;
+        if (result.kind === 'stuck' || input.settled)
+          stuck.set(`${result.targetRef}:${result.reasonCode}`, result);
+        continue;
+      }
       const written = await tx
         .insert(creditLedger)
         .values({
           organizationId: context.organizationId,
           idempotencyKey: creditKeys.consumption(entry.id),
-          kind: original ? 'correction' : 'consumption',
-          amountMicrocredits: amount,
-          billingPeriodId: period.id,
-          rateCardId: period.rateCardId,
+          kind: result.originalId ? 'correction' : 'consumption',
+          amountMicrocredits: result.amount,
+          billingPeriodId: result.period.id,
+          rateCardId: result.period.rateCardId,
           usageRef: entry.id,
-          correctsId: original?.id ?? null,
+          correctsId: result.originalId,
         })
         .onConflictDoNothing()
         .returning({ id: creditLedger.id });
       if (written.length) {
         entries += 1;
-        microcredits -= amount;
+        microcredits -= result.amount;
       }
     }
-    if (page.nextCursor !== null && page.nextCursor !== account!.usageCursor)
+    for (const { reasonCode, targetRef } of stuck.values())
+      await recordBillingStuckInTx(tx, context, {
+        action: 'billing.usage_unpriced',
+        targetRef,
+        reasonCode,
+      });
+    const cursorMoved = page.nextCursor !== null && page.nextCursor !== account!.usageCursor;
+    if (cursorMoved)
       await tx
         .update(creditAccounts)
         .set({ usageCursor: page.nextCursor, updatedAt: new Date() })
@@ -262,11 +343,15 @@ export async function consumeUsage(
         organizationTargetRef(context.organizationId),
       );
     }
+    const more = page.more ?? page.nextCursor !== null;
     return {
       entries,
       microcredits,
       exhausted: balance <= 0n,
-      more: page.more ?? page.nextCursor !== null,
+      more: more && (input.pastEntryId !== undefined || entries > 0 || cursorMoved),
+      lastEntryId: page.entries.at(-1)?.id ?? null,
+      waiting,
+      stuckCodes: [...new Set([...stuck.values()].map((item) => item.reasonCode))],
     };
   });
 }

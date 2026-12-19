@@ -25,7 +25,8 @@ import { DomainSharing } from '@/components/security/domain-sharing';
 import { updateSecurityPolicyAction } from '@/server/security-actions';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant, orNotFound } from '@/server/tenant';
-export const metadata = { title: 'Security | Ensemus' };
+import { getText, titled } from '@/server/language';
+export const generateMetadata = titled('Security');
 export default async function SecurityPage({
   params,
   searchParams,
@@ -33,6 +34,7 @@ export default async function SecurityPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { actor, context, database } = await requireTenant(organizationId),
     query = await searchParams;
@@ -52,25 +54,29 @@ export default async function SecurityPage({
     : null;
   const notice =
     query.notice === 'name'
-      ? 'Your name is saved.'
+      ? t('Your name is saved.')
       : query.notice === 'saved'
-        ? 'Security settings saved.'
+        ? t('Security settings saved.')
         : query.notice === 'enrolled'
-          ? 'Two-step sign-in is on.'
+          ? t('Two-step sign-in is on.')
           : query.notice === 'disabled'
-            ? 'Two-step sign-in is off.'
+            ? t('Two-step sign-in is off.')
             : query.notice === 'sharing_on'
-              ? 'Files shared with your whole company now reach the people listed below.'
+              ? t('Files shared with your whole company now reach the people listed below.')
               : query.notice === 'sharing_off'
-                ? 'Files shared with your whole company no longer reach anyone here by themselves.'
+                ? t(
+                    'Files shared with your whole company no longer reach anyone here by themselves.',
+                  )
                 : null;
   return (
     <>
       <PageHead
-        title="Security"
-        description="Keep your own account safe, and choose when your company asks people to confirm it’s really them."
+        title={t('Security')}
+        description={t(
+          'Keep your own account safe, and choose when your company asks people to confirm it’s really them.',
+        )}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       {notice && (
         <p className="notice good" role="status">
           {notice}
@@ -80,54 +86,61 @@ export default async function SecurityPage({
         <Card asChild>
           <section className="card" aria-labelledby="your-sign-in">
             <div className="spread">
-              <h2 id="your-sign-in">Your sign-in</h2>
+              <h2 id="your-sign-in">{t('Your sign-in')}</h2>
               <span className={`badge ${enrolled ? 'done' : 'attention'}`}>
-                {enrolled ? 'Two-step sign-in is on' : 'Two-step sign-in is off'}
+                {enrolled ? t('Two-step sign-in is on') : t('Two-step sign-in is off')}
               </span>
             </div>
             <p className="gap-above-small">
               {enrolled
-                ? 'Signing in asks for a code from your authenticator app, and you have recovery codes for when your phone is not with you.'
-                : 'Add an authenticator app, so signing in needs a code from your phone as well. It also lets you make sensitive changes. It takes about two minutes.'}
+                ? t(
+                    'Signing in asks for a code from your authenticator app, and you have recovery codes for when your phone is not with you.',
+                  )
+                : t(
+                    'Add an authenticator app, so signing in needs a code from your phone as well. It also lets you make sensitive changes. It takes about two minutes.',
+                  )}
             </p>
             <div className="gap-above">
               <ActionLink
                 variant={enrolled ? 'secondary' : 'primary'}
                 href={`/o/${organizationId}/security/two-factor`}
               >
-                {enrolled ? 'Manage authenticator app' : 'Set up authenticator app'}
+                {enrolled ? t('Manage authenticator app') : t('Set up authenticator app')}
               </ActionLink>
             </div>
           </section>
         </Card>
         <Card asChild>
           <section className="card" aria-labelledby="your-details">
-            <h2 id="your-details">Your details</h2>
+            <h2 id="your-details">{t('Your details')}</h2>
             <dl className="facts gap-above-small">
-              <dt>Name</dt>
+              <dt>{t('Name')}</dt>
               <dd>
                 {actor.name}{' '}
-                <Link href={`/o/${organizationId}/security/name`} aria-label="Change your name">
-                  Change
+                <Link
+                  href={`/o/${organizationId}/security/name`}
+                  aria-label={t('Change your name')}
+                >
+                  {t('Change')}
                 </Link>
               </dd>
-              <dt>Email address</dt>
+              <dt>{t('Email address')}</dt>
               <dd>
                 {actor.email}{' '}
                 <Link
                   href={`/o/${organizationId}/security/email`}
-                  aria-label="Change your email address"
+                  aria-label={t('Change your email address')}
                 >
-                  Change
+                  {t('Change')}
                 </Link>
               </dd>
-              <dt>Password</dt>
+              <dt>{t('Password')}</dt>
               <dd>
                 <Link
                   href={`/o/${organizationId}/security/password`}
-                  aria-label="Change your password"
+                  aria-label={t('Change your password')}
                 >
-                  Change
+                  {t('Change')}
                 </Link>
               </dd>
             </dl>
@@ -136,14 +149,15 @@ export default async function SecurityPage({
         {canProduct(context.role, 'sso.manage') && (
           <Card asChild>
             <section className="card" aria-labelledby="company-sign-in">
-              <h2 id="company-sign-in">Company sign-in</h2>
+              <h2 id="company-sign-in">{t('Company sign-in')}</h2>
               <p>
-                Let people sign in through your company’s own sign-in service, and let it add and
-                remove people for you.
+                {t(
+                  'Let people sign in through your company’s own sign-in service, and let it add and remove people for you.',
+                )}
               </p>
               <div className="gap-above">
                 <ActionLink variant="secondary" href={`/o/${organizationId}/security/sso`}>
-                  Manage company sign-in
+                  {t('Manage company sign-in')}
                 </ActionLink>
               </div>
             </section>
@@ -151,15 +165,24 @@ export default async function SecurityPage({
         )}
         <Card asChild>
           <section className="card" aria-labelledby="confirmation-rules">
-            <h2 id="confirmation-rules">Company confirmation rules</h2>
+            <h2 id="confirmation-rules">{t('Company confirmation rules')}</h2>
             <p>
-              Sensitive changes always ask for a recent code. Your company{' '}
-              {policy.mfaForAdministration ? 'also asks' : 'does not yet ask'} when someone manages
-              people, connections and company settings. A confirmation lasts{' '}
-              {policy.mfaMaxAgeSeconds % 60 === 0
-                ? `${policy.mfaMaxAgeSeconds / 60} minutes`
-                : `${policy.mfaMaxAgeSeconds} seconds`}
-              .
+              {t.parts(
+                'Sensitive changes always ask for a recent code. {administration} A confirmation lasts {time}.',
+                {
+                  administration: policy.mfaForAdministration
+                    ? t(
+                        'Your company also asks when someone manages people, connections and company settings.',
+                      )
+                    : t(
+                        'Your company does not yet ask when someone manages people, connections and company settings.',
+                      ),
+                  time:
+                    policy.mfaMaxAgeSeconds % 60 === 0
+                      ? t.count(policy.mfaMaxAgeSeconds / 60, '{count} minutes', '{count} minutes')
+                      : t.count(policy.mfaMaxAgeSeconds, '{count} seconds', '{count} seconds'),
+                },
+              )}
             </p>
             {canProduct(context.role, 'security_policy.manage') ? (
               <form
@@ -173,37 +196,48 @@ export default async function SecurityPage({
                     type="checkbox"
                     defaultChecked={policy.mfaForAdministration}
                   />
-                  <strong>Also require a recent code for administration</strong>
-                  <small>When someone manages people, connections or company settings.</small>
+                  <strong>{t('Also require a recent code for administration')}</strong>
+                  <small>
+                    {t('When someone manages people, connections or company settings.')}
+                  </small>
                 </Label>
                 <Label>
-                  Ask for another code after
+                  {t('Ask for another code after')}
                   <NativeSelect name="mfaMaxAgeSeconds" defaultValue={policy.mfaMaxAgeSeconds}>
                     {![60, 300, 600, 900, 1800, 3600].includes(policy.mfaMaxAgeSeconds) && (
                       <option value={policy.mfaMaxAgeSeconds}>
-                        Current: {policy.mfaMaxAgeSeconds} seconds
+                        {t('Current: {time}', {
+                          time: t.count(
+                            policy.mfaMaxAgeSeconds,
+                            '{count} seconds',
+                            '{count} seconds',
+                          ),
+                        })}
                       </option>
                     )}
                     {[60, 300, 600, 900, 1800, 3600].map((seconds) => (
                       <option key={seconds} value={seconds}>
-                        {seconds / 60} {seconds === 60 ? 'minute' : 'minutes'}
+                        {t.count(seconds / 60, '{count} minute', '{count} minutes')}
                       </option>
                     ))}
                   </NativeSelect>
                 </Label>
-                <p className="muted">A shorter time asks for codes more often.</p>
+                <p className="muted">{t('A shorter time asks for codes more often.')}</p>
                 <input type="hidden" name="ssoEnforcement" value={policy.ssoEnforcement} />
                 <div>
-                  <SubmitButton working="Saving">Save security settings</SubmitButton>
+                  <SubmitButton working={t('Saving')}>{t('Save security settings')}</SubmitButton>
                 </div>
               </form>
             ) : (
-              <p className="muted gap-above-small">A company owner can change these rules.</p>
+              <p className="muted gap-above-small">
+                {t('A company owner can change these rules.')}
+              </p>
             )}
           </section>
         </Card>
         {sharing && (
           <DomainSharing
+            t={t}
             organizationId={organizationId}
             setting={sharing[0]}
             audience={sharing[1]}
@@ -212,20 +246,21 @@ export default async function SecurityPage({
         {people && (
           <Card asChild>
             <section className="card" aria-labelledby="people-setup">
-              <h2 id="people-setup">Who has set up an authenticator app</h2>
+              <h2 id="people-setup">{t('Who has set up an authenticator app')}</h2>
               <p className="muted">
-                Only whether each person has set one up is shown here. Their keys and recovery codes
-                stay private.
+                {t(
+                  'Only whether each person has set one up is shown here. Their keys and recovery codes stay private.',
+                )}
               </p>
               <div className="table-wrap row-titled gap-above">
                 <Table>
                   <TableCaption className="visually-hidden">
-                    Active members’ authenticator app status
+                    {t('Active members’ authenticator app status')}
                   </TableCaption>
                   <TableHeader>
                     <TableRow>
-                      <TableHead scope="col">Person</TableHead>
-                      <TableHead scope="col">Authenticator app</TableHead>
+                      <TableHead scope="col">{t('Person')}</TableHead>
+                      <TableHead scope="col">{t('Authenticator app')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -234,7 +269,7 @@ export default async function SecurityPage({
                         <TableHead scope="row">{person.name}</TableHead>
                         <TableCell>
                           <span className={`badge ${person.enrolled ? 'done' : ''}`}>
-                            {person.enrolled ? 'Set up' : 'Not set up'}
+                            {person.enrolled ? t('Set up') : t('Not set up')}
                           </span>
                         </TableCell>
                       </TableRow>

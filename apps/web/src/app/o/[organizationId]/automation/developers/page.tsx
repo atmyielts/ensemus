@@ -51,7 +51,7 @@ export default async function DevelopersPage({
       <BackLink href={`/o/${organizationId}/automation`}>Automation</BackLink>
       <PageHead
         title="API keys and webhooks"
-        description="An API key lets another system read work, as the member you choose, and nothing else. A webhook tells another system when work changes; it sends IDs only, never titles or content."
+        description="An API key lets another system read work as the member you choose. Only if you say so, it can also make work and comments, and then it acts as you. A webhook tells another system when work changes; it sends IDs only, never titles or content."
       />
       <ErrorNotice code={query.error} />
       {query.notice === 'saved' && (
@@ -64,18 +64,26 @@ export default async function DevelopersPage({
           <h2 id="keys-heading">API keys</h2>
           <p className="muted">
             Send it as <code>Authorization: Bearer ens_…</code> to{' '}
-            <code>/api/v1/key/organizations/{organizationId}/work-units/&lt;id&gt;</code>.
+            <code>/api/v1/key/organizations/{organizationId}/work-units</code> for a list, and add{' '}
+            <code>/&lt;id&gt;</code> for one piece of work. What a key may do is fixed when it is
+            made. To change it, make another key and revoke the old one.
           </p>
           {keys.length === 0 && <p className="muted">No API keys yet.</p>}
           <ul>
             {keys.map((key) => (
               <li key={key.id}>
-                {key.name}, reads as {nameOf(key.membershipId)}.{' '}
-                {key.revokedAt
-                  ? `Revoked ${formatDateTime(key.revokedAt)}.`
-                  : key.expiresAt
-                    ? `Works until ${formatDateTime(key.expiresAt)}.`
-                    : 'Works until revoked.'}
+                {key.name}:{' '}
+                {key.canWrite ? 'reads work, and makes work and comments,' : 'only reads work,'} as{' '}
+                {nameOf(key.membershipId)}.{' '}
+                {key.revokedAt ? (
+                  <>Revoked {formatDateTime(key.revokedAt)}.</>
+                ) : key.personLeft ? (
+                  'Does not work, because the person it reads as or the person who made it is no longer active here.'
+                ) : key.expiresAt ? (
+                  <>Works until {formatDateTime(key.expiresAt)}.</>
+                ) : (
+                  'Works until revoked.'
+                )}
                 {!key.revokedAt && (
                   <ConfirmForm
                     action={revokeApiKeyAction.bind(null, organizationId)}

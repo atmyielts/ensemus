@@ -3,8 +3,10 @@
 import { MenuIcon, XIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { useText } from '@/components/words';
 
 export function MobileWorkspaceMenu({ children }: { children: ReactNode }) {
+  const t = useText('shell');
   const menu = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
   const pathname = usePathname();
@@ -50,10 +52,14 @@ export function MobileWorkspaceMenu({ children }: { children: ReactNode }) {
         trigger.current?.focus();
       }}
     >
-      <summary ref={trigger} className="mobile-destination" aria-label="More workspace options">
+      <summary
+        ref={trigger}
+        className="mobile-destination"
+        aria-label={t('More workspace options')}
+      >
         <MenuIcon aria-hidden="true" />
         <XIcon aria-hidden="true" />
-        <span>More</span>
+        <span>{t('More')}</span>
       </summary>
       {/* Always as tall as its limit, so a short menu still covers the page. */}
       <div className="mobile-navigation-panel h-dvh">{children}</div>

@@ -1,0 +1,3999 @@
+/* The public website's look. Every rule is scoped under .mk (the marketing pages) or .mk-auth (the frame around
+   the sign-in pages), so nothing here can reach the product. It reads the product's own fonts and builds on its
+   copper; it never redefines a product token. Light and dark follow the product's theme switch (html.dark). */
+
+/* The extended Latin letters of the same fonts (ş and ǵ for Uzbek, and more), for the website only.
+   The product loads only their basic Latin cut; these fill in the rest. Fontsource, SIL Open Font License. */
+@font-face {
+  font-family: 'Mk Display Ext';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('./fonts/space-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Mk Sans Ext';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('./fonts/ibm-plex-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+/* Russian. Space Grotesk has no Cyrillic, so headings take IBM Plex Sans for it too. */
+@font-face {
+  font-family: 'Mk Sans Ext';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('./fonts/ibm-plex-sans-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* The same weight range as the Latin face above: with two ranges, a browser uses only one of the faces. */
+@font-face {
+  font-family: 'Mk Display Ext';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('./fonts/ibm-plex-sans-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Mk Mono Ext';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+.mk,
+.mk-auth {
+  --mk-page: #f4f3f1;
+  --mk-surface: #ffffff;
+  --mk-surface-2: #efedea;
+  --mk-ink: #141317;
+  --mk-muted: #5f5d66;
+  --mk-line: rgb(20 18 24 / 0.09);
+  --mk-copper: #94624c;
+  --mk-copper-soft: #f1e6df;
+  --mk-stage: #09090b;
+  --mk-stage-ink: #f5f3f0;
+  --mk-stage-muted: #a19ea8;
+  --mk-gold: #e9c4a8;
+  --mk-metal: linear-gradient(
+    100deg,
+    #f7e7da 0%,
+    #d9a184 30%,
+    #f4d8c4 52%,
+    #b97a5c 74%,
+    #f2dccb 100%
+  );
+  --mk-radius: 28px;
+  --mk-shadow: 0 1px 2px rgb(15 12 10 / 0.04), 0 22px 50px -26px rgb(15 12 10 / 0.22);
+  --mk-max: 1240px;
+  --mk-display: 'Mk Display Ext', var(--font-tech-display), 'Space Grotesk', Arial, sans-serif;
+  --mk-mono: 'Mk Mono Ext', var(--font-tech-mono), ui-monospace, monospace;
+  --mk-sans: 'Mk Sans Ext', var(--font-tech-sans), 'IBM Plex Sans', Arial, sans-serif;
+  --mk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  color-scheme: light;
+  background: var(--mk-page);
+  color: var(--mk-ink);
+  font-family: var(--mk-sans);
+}
+:where(.dark) .mk,
+:where(.dark) .mk-auth {
+  --mk-page: #070708;
+  --mk-surface: #111114;
+  --mk-surface-2: #18181c;
+  --mk-ink: #efedea;
+  --mk-muted: #a09ea7;
+  --mk-line: rgb(255 255 255 / 0.08);
+  --mk-copper: #d9a98e;
+  --mk-copper-soft: #231a16;
+  --mk-stage: #0d0d10;
+  --mk-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 26px 60px -30px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+
+.mk {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+.mk *,
+.mk-auth * {
+  box-sizing: border-box;
+}
+.mk a {
+  color: inherit;
+}
+.mk :focus-visible,
+.mk-auth :focus-visible {
+  outline: 2px solid var(--mk-gold);
+  outline-offset: 3px;
+}
+.mk-main {
+  flex: 1;
+}
+.mk-wrap {
+  width: min(var(--mk-max), 100% - 2.5rem);
+  margin-inline: auto;
+}
+.mk-skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--mk-ink);
+}
+.mk-skip:focus {
+  top: 1rem;
+}
+.mk-metal {
+  background: var(--mk-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Header: a pill of links on the dark stage ---- */
+.mk-header {
+  position: absolute;
+  inset: 0.75rem 0.75rem auto;
+  z-index: 20;
+  color: var(--mk-stage-ink);
+}
+.mk-header-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  width: min(var(--mk-max), 100% - 2.5rem);
+  margin: 0 auto;
+  padding: 1.35rem 0;
+}
+.mk-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mk-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  color: var(--mk-stage-ink);
+}
+.mk-pill-nav {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(16px);
+}
+.mk-pill-nav a {
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  color: var(--mk-stage-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mk-pill-nav a:hover {
+  color: var(--mk-stage-ink);
+}
+.mk-pill-nav a[aria-current='page'] {
+  color: var(--mk-stage-ink);
+  background: rgb(255 255 255 / 0.09);
+}
+.mk-header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+}
+.mk-header-actions .theme-control {
+  color: var(--mk-stage-ink);
+}
+.mk-header-actions .mk-link {
+  padding: 0.5rem 0.8rem;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--mk-stage-ink);
+}
+.mk-menu {
+  display: none;
+  position: relative;
+}
+.mk-menu summary {
+  color: var(--mk-stage-ink);
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+.mk-menu summary::-webkit-details-marker {
+  display: none;
+}
+.mk-menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.6rem);
+  width: min(18rem, calc(100vw - 2.5rem));
+  padding: 0.6rem;
+  border-radius: 22px;
+  background: #141417;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+  display: grid;
+  gap: 0.15rem;
+}
+.mk-menu-panel a {
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  text-decoration: none;
+  /* The panel is dark in both themes, so its ink does not follow the page's. */
+  color: #f5f3f0;
+}
+.mk-menu-panel a:hover,
+.mk-menu-panel a[aria-current='page'] {
+  background: rgb(255 255 255 / 0.07);
+}
+
+/* ---- Buttons ---- */
+.mk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 550;
+  font-size: 0.98rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.mk .mk-button,
+.mk-auth .mk-button {
+  color: #141317;
+  background: #f7f5f2;
+  box-shadow:
+    inset 0 -1px 0 rgb(0 0 0 / 0.08),
+    0 12px 32px -14px rgb(233 196 168 / 0.45);
+}
+.mk-button-plain {
+  padding: 0.35rem 1.3rem;
+}
+.mk-button .mk-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, #e9c4a8, #b47552);
+  color: #1a0f0a;
+}
+.mk-button:hover {
+  transform: translateY(-1px);
+}
+.mk .mk-button-ghost {
+  background: transparent;
+  color: var(--mk-stage-ink);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+.mk .mk-button-ink {
+  background: var(--mk-ink);
+  color: var(--mk-page);
+  box-shadow: none;
+}
+.mk .mk-button-compact {
+  min-height: 2.5rem;
+  padding: 0.3rem 1.1rem;
+  font-size: 0.92rem;
+}
+
+/* ---- The dark stage each page opens with ---- */
+.mk-stage-panel {
+  position: relative;
+  margin: 0.75rem;
+  border-radius: var(--mk-radius);
+  background:
+    radial-gradient(70rem 32rem at 50% -14%, rgb(201 138 102 / 0.22), transparent 62%),
+    radial-gradient(36rem 24rem at 100% 85%, rgb(75 58 168 / 0.16), transparent 62%),
+    radial-gradient(36rem 24rem at 0% 90%, rgb(35 115 90 / 0.12), transparent 62%), var(--mk-stage);
+  color: var(--mk-stage-ink);
+  overflow: clip;
+  isolation: isolate;
+}
+.mk-stage-panel::before {
+  /* Fine film grain and a hairline grid that fades out, drawn, not loaded. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--mk-grain),
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 64px 64px;
+  opacity: 0.5;
+  mask-image: radial-gradient(80% 60% at 50% 20%, #000 20%, transparent 80%);
+}
+.mk-stage-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  pointer-events: none;
+}
+.mk-page-hero {
+  padding: 9.5rem 0 5rem;
+  text-align: center;
+}
+.mk-page-hero h1 {
+  margin: 0 auto;
+  max-width: 18ch;
+  font-family: var(--mk-display);
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  color: var(--mk-stage-ink);
+  text-wrap: balance;
+}
+.mk-page-hero p {
+  margin: 1.25rem auto 0;
+  max-width: 40rem;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--mk-stage-muted);
+}
+.mk-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.4rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.04);
+  font-size: 0.86rem;
+  color: var(--mk-stage-muted);
+}
+.mk-eyebrow strong {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 550;
+  color: #1a0f0a;
+  background: linear-gradient(140deg, #f3d6c2, #c98a66);
+}
+
+/* ---- Landing hero ---- */
+.mk-hero {
+  padding: clamp(6.5rem, 13vh, 8.5rem) 0 0;
+  text-align: center;
+}
+.mk-hero h1 {
+  margin: 0 auto;
+  font-family: var(--mk-display);
+  font-size: clamp(2.7rem, min(6.2vw, 8.4vh), 5.4rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.mk-hero h1 span {
+  display: block;
+}
+.mk-hero-lead {
+  margin: 1.3rem auto 0;
+  max-width: 47rem;
+  font-size: clamp(1.02rem, 1.6vw, 1.16rem);
+  line-height: 1.65;
+  color: var(--mk-stage-muted);
+}
+.mk-hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.8rem;
+}
+.mk-cursor {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.2rem;
+  font-size: 0.86rem;
+  pointer-events: none;
+}
+.mk-cursor svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.mk-cursor span {
+  margin-top: 1.05rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: 0 10px 26px -12px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(8px);
+}
+.mk-cursor-owner {
+  left: 5%;
+  top: 24%;
+}
+.mk-cursor-owner span {
+  background: rgb(35 115 90 / 0.75);
+}
+.mk-cursor-owner svg {
+  color: #5fc7a3;
+}
+.mk-cursor-approver {
+  right: 5%;
+  top: 46%;
+}
+@media (max-width: 1100px) {
+  .mk-cursor {
+    display: none;
+  }
+}
+.mk-cursor-approver span {
+  background: rgb(180 117 82 / 0.8);
+}
+.mk-cursor-approver svg {
+  color: #e9c4a8;
+}
+/* The two cursors work like people in the same workspace: each glides somewhere, clicks, and moves on. */
+.mk-cursor-click {
+  position: absolute;
+  left: 0.1rem;
+  top: 0.1rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.8rem 0 0 -0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.mk-cursor-owner .mk-cursor-click {
+  color: #5fc7a3;
+}
+.mk-cursor-approver .mk-cursor-click {
+  color: #e9c4a8;
+}
+.mk-cursor svg {
+  transform-origin: 15% 15%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mk-cursor,
+  .mk-cursor svg,
+  .mk-cursor-click {
+    animation-duration: 13s;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .mk-cursor-owner {
+    animation-name: mk-cursor-owner;
+  }
+  .mk-cursor-approver {
+    animation-name: mk-cursor-approver;
+  }
+  .mk-cursor svg {
+    animation-name: mk-cursor-press;
+  }
+  .mk-cursor-click {
+    animation-name: mk-cursor-ripple;
+  }
+  .mk-cursor-approver,
+  .mk-cursor-approver svg,
+  .mk-cursor-approver .mk-cursor-click {
+    animation-delay: -6.5s;
+  }
+}
+@keyframes mk-cursor-owner {
+  0%,
+  6% {
+    translate: 0 0;
+  }
+  22%,
+  32% {
+    translate: 1.5rem 6rem;
+  }
+  52%,
+  62% {
+    translate: -1rem 2.5rem;
+  }
+  84% {
+    translate: 0.8rem -1rem;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes mk-cursor-approver {
+  0%,
+  6% {
+    translate: 0 0;
+  }
+  22%,
+  32% {
+    translate: 0.5rem -4rem;
+  }
+  52%,
+  62% {
+    translate: -1.5rem 4.5rem;
+  }
+  84% {
+    translate: -0.6rem 1rem;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+/* A press at each stop: the arrow dips, then a ring opens out from its tip. */
+@keyframes mk-cursor-press {
+  0%,
+  24%,
+  28%,
+  54%,
+  58%,
+  100% {
+    scale: 1;
+  }
+  26%,
+  56% {
+    scale: 0.82;
+  }
+}
+@keyframes mk-cursor-ripple {
+  0%,
+  25.5%,
+  55.5%,
+  100% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  26%,
+  56% {
+    opacity: 0.9;
+    scale: 0.3;
+  }
+  32%,
+  62% {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
+/* ---- The fan of showcase cards ---- */
+.mk-fan > [role='listitem'] {
+  display: contents;
+}
+.mk-fan {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: clamp(24rem, min(40vw, 52vh), 33rem);
+  margin-top: 2.5rem;
+}
+.mk-card {
+  --tilt: 0deg;
+  --drop: 0rem;
+  --lift: 0rem;
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: clamp(12rem, 19vw, 16.5rem);
+  /* Each card runs 2rem past the stage's bottom edge, so lifting one never shows its bottom. */
+  height: calc(clamp(20rem, min(34vw, 44vh), 28rem) + 2rem);
+  margin-inline: clamp(-2.2rem, -2.4vw, -1rem);
+  margin-bottom: -2rem;
+  padding-bottom: 2rem;
+  border-radius: 28px 28px 0 0;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgb(255 255 255 / 0.18), transparent 55%),
+    linear-gradient(165deg, var(--card-b) 0%, var(--card-a) 78%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 -16px 50px -18px rgb(0 0 0 / 0.9);
+  transform: translateY(calc(var(--drop) - var(--lift))) rotate(var(--tilt));
+  transform-origin: 50% 120%;
+  transition: transform 500ms cubic-bezier(0.2, 0.9, 0.2, 1.05);
+  overflow: hidden;
+  isolation: isolate;
+  color: #ffffff;
+}
+.mk-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mk-grain);
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+}
+.mk-card:hover,
+.mk-card:focus-within {
+  --lift: 0.9rem;
+}
+.mk-fan > :nth-child(1) .mk-card {
+  --tilt: -12deg;
+  --drop: 3.2rem;
+  z-index: 1;
+}
+.mk-fan > :nth-child(2) .mk-card {
+  --tilt: -5.5deg;
+  --drop: 1rem;
+  z-index: 2;
+}
+.mk-fan > :nth-child(3) .mk-card {
+  width: clamp(14rem, 23vw, 20rem);
+  height: calc(clamp(22rem, min(38vw, 49vh), 31rem) + 2rem);
+  z-index: 4;
+}
+.mk-fan > :nth-child(4) .mk-card {
+  --tilt: 5.5deg;
+  --drop: 1rem;
+  z-index: 3;
+}
+.mk-fan > :nth-child(5) .mk-card {
+  --tilt: 12deg;
+  --drop: 3.2rem;
+  z-index: 1;
+}
+.mk-card-title {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem 1.5rem 0;
+}
+.mk .mk-card-title h3 {
+  margin: 0;
+  font-family: var(--mk-display);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: #fff;
+}
+.mk-card-title span {
+  display: block;
+  margin-top: 0.45rem;
+  max-width: 15rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.72);
+}
+.mk-card-cta {
+  margin-top: 1rem;
+}
+.mk-card-cta .mk-button {
+  min-height: 2.5rem;
+  padding: 0.25rem 0.3rem 0.25rem 1rem;
+  font-size: 0.88rem;
+}
+.mk-card-cta .mk-button .mk-arrow {
+  margin: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+/* Side cards tuck under their neighbours, so their words and scenes lean away from the overlap. */
+.mk-fan .mk-v {
+  font-size: 0.7rem;
+}
+.mk-fan > :nth-child(-n + 2) .mk-v-stage {
+  padding-right: 2.8rem;
+}
+.mk-fan > :nth-child(n + 4) .mk-v-stage,
+.mk-fan > :nth-child(n + 4) .mk-card-title {
+  padding-left: 2.8rem;
+}
+.mk-fan > :nth-child(-n + 2) .mk-card-title {
+  padding-right: 2.4rem;
+}
+
+/* ---- Vignettes: frosted-glass scenes of the product, inside the cards ---- */
+.mk-v-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.1rem 2.2rem;
+}
+.mk-v {
+  --t: 9s;
+  position: relative;
+  width: 100%;
+  max-width: 17rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #fff;
+}
+.mk-v b {
+  font-weight: 600;
+}
+.mk-v small {
+  font-size: 0.68rem;
+  color: rgb(255 255 255 / 0.62);
+}
+.mk-v-sheet,
+.mk-v-bubble,
+.mk-v-reply,
+.mk-v-composer,
+.mk-v-suggest {
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.07));
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 18px 40px -20px rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(14px);
+}
+.mk-v-sheet {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.95rem;
+}
+.mk-v-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.mk-v-label {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mk-v-spark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  color: #1a0f0a;
+  background: linear-gradient(140deg, #f7e2d2, #c98a66);
+  box-shadow: 0 0 18px rgb(233 196 168 / 0.5);
+}
+
+/* Ask: a request, the assistant thinking, then a file saved to the work. */
+.mk-v-ask {
+  display: grid;
+  gap: 0.6rem;
+}
+.mk-v-bubble {
+  justify-self: end;
+  max-width: 85%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 16px 16px 4px 16px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.82));
+  color: #18151f;
+}
+.mk-v-reply {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.3rem;
+  padding: 0.6rem;
+}
+.mk-v-typing {
+  position: absolute;
+  left: 2.8rem;
+  display: flex;
+  gap: 0.25rem;
+  opacity: 0;
+}
+.mk-v-typing i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.8);
+}
+.mk-v-file {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.mk-v-file span:last-child {
+  display: grid;
+}
+.mk-v-doc {
+  position: relative;
+  width: 1.5rem;
+  height: 1.9rem;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fff, #e8e4f5);
+  box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.6);
+}
+.mk-v-doc::after {
+  content: '';
+  position: absolute;
+  inset: 0.5rem 0.3rem auto;
+  height: 0.7rem;
+  background: repeating-linear-gradient(#b9b2d6 0 2px, transparent 2px 4px);
+}
+.mk-v-composer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.45rem 0.45rem 0.8rem;
+  border-radius: 999px;
+  color: rgb(255 255 255 / 0.55);
+}
+.mk-v-send {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, #f7e2d2, #c98a66);
+}
+
+/* Own: a piece of work moving through its states, with its owner. */
+.mk-v-head b {
+  font-size: 0.86rem;
+}
+.mk-v-status {
+  position: relative;
+  display: inline-grid;
+}
+.mk-v-status em {
+  grid-area: 1 / 1;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 0.66rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+  opacity: 0;
+}
+.mk-v-status em:nth-child(1) {
+  background: rgb(255 255 255 / 0.16);
+}
+.mk-v-status em:nth-child(2) {
+  background: #f3d6c2;
+  color: #3a1f14;
+}
+.mk-v-status em:nth-child(3) {
+  background: #bdf0d8;
+  color: #08281f;
+  opacity: 1;
+}
+.mk-v-owner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.mk-v-owner > span:last-child {
+  display: grid;
+}
+.mk-v-avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #2e0d16;
+  background: linear-gradient(140deg, #ffe1d6, #e79a86);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.35);
+}
+.mk-v-bar {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  overflow: hidden;
+}
+.mk-v-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f3d6c2, #fff);
+  transform-origin: left;
+}
+.mk-v-faces {
+  display: flex;
+}
+.mk-v-faces i {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: -0.35rem;
+  border-radius: 999px;
+  border: 1.5px solid rgb(60 20 30);
+  background: linear-gradient(140deg, #fff, #d9c9cf);
+}
+.mk-v-faces i:nth-child(2) {
+  background: linear-gradient(140deg, #f3d6c2, #b47552);
+}
+.mk-v-faces i:nth-child(3) {
+  background: linear-gradient(140deg, #c9d6ff, #6b7fd0);
+}
+
+/* Approve: the request, a pointer that approves it, and the decision stamped. */
+.mk-v-approve .mk-v-sheet {
+  position: relative;
+  gap: 0.55rem;
+}
+.mk-v-title {
+  font-family: var(--mk-display);
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.mk-v-asker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgb(255 255 255 / 0.75);
+}
+.mk-v-asker .mk-v-spark {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.mk-v-decide {
+  display: grid;
+  margin-top: 0.2rem;
+}
+.mk-v-actions,
+.mk-v-stamp {
+  grid-area: 1 / 1;
+}
+.mk-v-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  opacity: 0;
+}
+.mk-v-btn {
+  padding: 0.5rem;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.16);
+}
+.mk-v-btn-go {
+  color: #1a0f0a;
+  background: linear-gradient(140deg, #fbeadf, #d9a184);
+  border-color: transparent;
+}
+.mk-v-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  font-weight: 650;
+  color: #08281f;
+  background: linear-gradient(140deg, #d8fbe9, #8fdcb8);
+  box-shadow: 0 0 0 4px rgb(143 220 184 / 0.18);
+}
+.mk-v-stamp svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.mk-v-pointer {
+  position: absolute;
+  right: 12%;
+  bottom: -0.4rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  opacity: 0;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.45));
+}
+
+/* A scene's own lists never take the bullets and grey text of the page around them. */
+.mk .mk-v ul,
+.mk .mk-v ol,
+.mk-auth .mk-v ol {
+  margin: 0;
+  padding: 0;
+}
+.mk .mk-v li,
+.mk-auth .mk-v li {
+  padding-left: 0;
+  color: #fff;
+}
+.mk .mk-v li::before,
+.mk-auth .mk-v li::before {
+  content: none;
+}
+
+/* Record: the steps of a run, ticked off one after another. */
+.mk-v-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-v-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #fff;
+}
+.mk-v-dot {
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  color: #08281f;
+  background: #bdf0d8;
+  box-shadow: 0 0 0 3px rgb(189 240 216 / 0.16);
+}
+
+/* Meet: a line of the notes is picked out, and becomes suggested work. */
+.mk-v-meet {
+  display: grid;
+}
+.mk-v-notes {
+  gap: 0.55rem;
+  padding-bottom: 1.4rem;
+}
+.mk-v-line {
+  height: 0.42rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.2);
+}
+.mk-v-short {
+  width: 60%;
+}
+.mk-v-mark {
+  background:
+    linear-gradient(90deg, #f3d6c2, #fff) 0 0 / 100% 100% no-repeat,
+    rgb(255 255 255 / 0.2);
+}
+.mk-v-suggest {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: -0.9rem 0.4rem 0 1.2rem;
+  padding: 0.65rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.88));
+  color: #121a3a;
+}
+.mk-v-suggest small {
+  color: #5b6488;
+}
+.mk-v-suggest > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+}
+.mk-v-mini {
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.64rem;
+  font-weight: 650;
+  color: #fff;
+  background: #2f4ea6;
+  white-space: nowrap;
+}
+
+/* The scenes move only for people who have not asked for less motion. Without motion, each shows its end. */
+@media (prefers-reduced-motion: no-preference) {
+  .mk-v * {
+    animation-duration: var(--t);
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+  }
+  .mk-v-bubble,
+  .mk-v-reply {
+    animation-name: mk-v-in;
+  }
+  .mk-v-typing {
+    animation-name: mk-v-typing;
+  }
+  .mk-v-typing i {
+    animation: mk-v-bounce 1s ease-in-out infinite;
+  }
+  .mk-v-typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .mk-v-typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .mk-v-file {
+    animation-name: mk-v-file;
+  }
+  .mk-v-status em:nth-child(1) {
+    animation-name: mk-v-state-1;
+  }
+  .mk-v-status em:nth-child(2) {
+    animation-name: mk-v-state-2;
+  }
+  .mk-v-status em:nth-child(3) {
+    animation-name: mk-v-state-3;
+  }
+  .mk-v-bar span {
+    animation-name: mk-v-progress;
+  }
+  .mk-v-actions {
+    animation-name: mk-v-actions;
+  }
+  .mk-v-btn-go {
+    animation-name: mk-v-press;
+  }
+  .mk-v-stamp {
+    animation-name: mk-v-stamp;
+  }
+  .mk-v-pointer {
+    animation-name: mk-v-pointer;
+  }
+  .mk-v-steps li:nth-child(1) .mk-v-dot {
+    animation-name: mk-v-step-1;
+  }
+  .mk-v-steps li:nth-child(2) .mk-v-dot {
+    animation-name: mk-v-step-2;
+  }
+  .mk-v-steps li:nth-child(3) .mk-v-dot {
+    animation-name: mk-v-step-3;
+  }
+  .mk-v-steps li:nth-child(4) .mk-v-dot {
+    animation-name: mk-v-step-4;
+  }
+  .mk-v-mark {
+    animation-name: mk-v-mark;
+  }
+  .mk-v-suggest {
+    animation-name: mk-v-suggest;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-v-pointer,
+  .mk-v-typing {
+    display: none;
+  }
+}
+@keyframes mk-v-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  6%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mk-v-typing {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  14%,
+  42% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mk-v-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@keyframes mk-v-file {
+  0%,
+  46% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  52%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mk-v-state-1 {
+  0%,
+  28% {
+    opacity: 1;
+  }
+  32%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mk-v-state-2 {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  32%,
+  62% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mk-v-state-3 {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  66%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes mk-v-progress {
+  0%,
+  10% {
+    transform: scaleX(0.06);
+  }
+  32%,
+  45% {
+    transform: scaleX(0.5);
+  }
+  66%,
+  94% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.06);
+  }
+}
+@keyframes mk-v-actions {
+  0%,
+  46% {
+    opacity: 1;
+    transform: none;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes mk-v-press {
+  0%,
+  40% {
+    transform: none;
+    filter: none;
+  }
+  43% {
+    transform: scale(0.93);
+    filter: brightness(1.15);
+  }
+  47%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes mk-v-stamp {
+  0%,
+  47% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  53% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  57%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mk-v-pointer {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translate(2.5rem, 2rem);
+  }
+  14% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+    transform: translate(-0.6rem, -0.7rem);
+  }
+  43% {
+    transform: translate(-0.6rem, -0.7rem) scale(0.85);
+  }
+  47% {
+    opacity: 1;
+    transform: translate(-0.6rem, -0.7rem);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: translate(1.5rem, 1.2rem);
+  }
+}
+@keyframes mk-v-step-1 {
+  0%,
+  10% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+  14%,
+  94% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+}
+@keyframes mk-v-step-2 {
+  0%,
+  24% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+  28%,
+  94% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+}
+@keyframes mk-v-step-3 {
+  0%,
+  38% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+  42%,
+  94% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+}
+@keyframes mk-v-step-4 {
+  0%,
+  52% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+  56%,
+  94% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+}
+@keyframes mk-v-mark {
+  0%,
+  12% {
+    background-size:
+      0% 100%,
+      auto;
+  }
+  34%,
+  94% {
+    background-size:
+      100% 100%,
+      auto;
+  }
+  100% {
+    background-size:
+      0% 100%,
+      auto;
+  }
+}
+@keyframes mk-v-suggest {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  46%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---- Sections below the stage ---- */
+.mk-section {
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+}
+.mk-section + .mk-section {
+  padding-top: 0;
+}
+.mk-section-head {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+.mk-section-head.mk-center {
+  margin-inline: auto;
+  text-align: center;
+}
+.mk-kicker {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mk-copper);
+}
+.mk h2 {
+  margin: 0;
+  font-family: var(--mk-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--mk-ink);
+  text-wrap: balance;
+}
+.mk-section-head p {
+  margin: 1.1rem 0 0;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--mk-muted);
+}
+.mk h3 {
+  margin: 0;
+  font-family: var(--mk-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--mk-ink);
+}
+.mk p {
+  text-wrap: pretty;
+}
+.mk-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.mk-tile {
+  position: relative;
+  padding: 1.9rem;
+  border-radius: 24px;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  box-shadow: var(--mk-shadow);
+}
+.mk-tile p {
+  margin: 0.65rem 0 0;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-tile ul,
+.mk-feature h2 + p {
+  margin-top: 1.1rem;
+  color: var(--mk-muted);
+  line-height: 1.6;
+}
+.mk-feature ul {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+.mk-tile li,
+.mk-feature li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.55;
+  color: var(--mk-muted);
+}
+.mk-tile li::before,
+.mk-feature li::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.58rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, #e9c4a8, #b47552);
+}
+.mk-icon {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin-bottom: 1.3rem;
+  border-radius: 14px;
+  color: #f7e2d2;
+  background: linear-gradient(150deg, #2a2a30, #0d0d10);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 10px 24px -12px rgb(0 0 0 / 0.5);
+}
+.mk-icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.mk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 550;
+  background: var(--mk-surface-2);
+  color: var(--mk-muted);
+}
+.mk-tag-warm {
+  background: var(--mk-copper-soft);
+  color: var(--mk-copper);
+}
+
+/* A feature told with its scene beside it, alternating sides. */
+.mk-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-top: 1px solid var(--mk-line);
+}
+.mk-feature:nth-child(even) .mk-feature-art {
+  min-height: 22rem;
+}
+
+/* Steps: numbered. */
+.mk-steps {
+  counter-reset: step;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-steps li {
+  counter-increment: step;
+  padding: 1.7rem;
+  border-radius: 24px;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+}
+.mk-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  margin-bottom: 1.5rem;
+  font-family: var(--mk-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--mk-copper);
+}
+.mk-steps strong {
+  display: block;
+  font-family: var(--mk-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.mk-steps p {
+  margin: 0.55rem 0 0;
+  color: var(--mk-muted);
+  line-height: 1.55;
+}
+
+/* A dark band inside the page: the closing call to action. */
+.mk-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem);
+  border-radius: var(--mk-radius);
+  background:
+    radial-gradient(40rem 22rem at 90% 0%, rgb(201 138 102 / 0.3), transparent 60%),
+    radial-gradient(30rem 18rem at 0% 100%, rgb(75 58 168 / 0.2), transparent 60%), var(--mk-stage);
+  color: var(--mk-stage-ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+.mk-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mk-grain);
+  opacity: 0.12;
+}
+.mk-band h2 {
+  color: var(--mk-stage-ink);
+  max-width: 16ch;
+}
+.mk-band p {
+  max-width: 34rem;
+  margin: 1rem 0 2rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--mk-stage-muted);
+}
+.mk-band-art {
+  min-height: 19rem;
+}
+
+/* Scene cards: a product scene on its own card, beside a title, a feature or a call to action. */
+.mk-scene {
+  position: relative;
+  display: flex;
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgb(255 255 255 / 0.18), transparent 55%),
+    linear-gradient(165deg, var(--card-b), var(--card-a) 80%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  overflow: hidden;
+  isolation: isolate;
+}
+.mk-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mk-grain);
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+}
+.mk-scene .mk-v-stage {
+  padding: 2rem;
+}
+.mk-scene .mk-v {
+  max-width: 19rem;
+  font-size: 0.86rem;
+}
+
+/* A page's opening with a scene beside its title. */
+.mk-eyebrow-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, #f3d6c2, #c98a66);
+  box-shadow: 0 0 10px rgb(233 196 168 / 0.7);
+}
+.mk-page-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: 8.5rem 0 4.5rem;
+  text-align: left;
+}
+.mk-page-hero-split h1 {
+  margin: 0;
+}
+.mk-page-hero-split p {
+  margin-left: 0;
+}
+.mk-page-hero-split .mk-chips {
+  justify-content: flex-start;
+}
+.mk-hero-scene {
+  min-height: 21rem;
+  transform: rotate(2.5deg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 40px 80px -40px rgb(0 0 0 / 0.9),
+    0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+/* Links that jump within a page, as pills on the dark stage. */
+.mk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.mk-chips a {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--mk-stage-ink);
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  transition: background-color 160ms ease;
+}
+.mk-chips a:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.mk-section-tight {
+  padding-bottom: 0;
+}
+.mk-section.mk-section-tight + .mk-section {
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+.mk .mk-label {
+  margin: 0 0 1.25rem;
+  font-family: var(--mk-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mk-copper);
+}
+
+/* Docs: the guides to start with, then every guide by topic. */
+.mk-featured {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.mk .mk-featured-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 15rem;
+  padding: 1.75rem;
+  border-radius: 26px;
+  text-decoration: none;
+  color: #fff;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgb(255 255 255 / 0.2), transparent 55%),
+    linear-gradient(165deg, var(--card-b), var(--card-a) 80%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    var(--mk-shadow);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.mk-featured-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mk-grain);
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+}
+.mk-featured-card:hover {
+  transform: translateY(-4px);
+}
+.mk-featured-step {
+  font-family: var(--mk-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgb(255 255 255 / 0.6);
+}
+.mk-featured-card strong {
+  margin-top: auto;
+  font-family: var(--mk-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.mk-featured-card > span:not(.mk-featured-step):not(.mk-arrow) {
+  max-width: 22rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.75);
+}
+.mk-featured-card .mk-arrow {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  color: #141317;
+  background: #f7f5f2;
+}
+.mk-docs-row {
+  display: grid;
+  grid-template-columns: minmax(14rem, 20rem) 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--mk-line);
+  scroll-margin-top: 1.5rem;
+}
+.mk-docs-head .mk-icon {
+  margin-bottom: 1rem;
+}
+.mk-docs-head p {
+  margin: 0.5rem 0 0;
+  line-height: 1.55;
+  color: var(--mk-muted);
+}
+.mk-docs-count {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--mk-muted);
+}
+.mk-docs-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0.5rem;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk .mk-docs-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  padding: 0.95rem 1.1rem;
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--mk-ink);
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+.mk-docs-links a::after {
+  content: '→';
+  color: var(--mk-copper);
+  opacity: 0.5;
+  transition: opacity 160ms ease;
+}
+.mk .mk-docs-links a:hover {
+  border-color: color-mix(in srgb, var(--mk-copper) 45%, transparent);
+  transform: translateY(-1px);
+}
+.mk-docs-links a:hover::after {
+  opacity: 1;
+}
+
+/* Pricing: three ways to run Ensemus, the quickest dark and lifted. */
+.mk-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+.mk-plan {
+  display: flex;
+  flex-direction: column;
+  padding: 2.2rem;
+  border-radius: 28px;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  box-shadow: var(--mk-shadow);
+}
+.mk-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.mk .mk-plan h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+.mk-plan > p {
+  margin: 0.75rem 0 0;
+  line-height: 1.55;
+  color: var(--mk-muted);
+}
+.mk .mk-plan .mk-price {
+  margin: 2rem 0 0;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--mk-line);
+  font-family: var(--mk-display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--mk-ink);
+}
+.mk-plan ul {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.6rem 0 2.2rem;
+  padding: 0;
+  list-style: none;
+}
+.mk-plan li {
+  display: flex;
+  gap: 0.65rem;
+  line-height: 1.5;
+}
+.mk-plan li svg,
+.mk-checks svg {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  color: var(--mk-copper);
+}
+.mk-plan .mk-button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.mk-plan-flag {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1a0f0a;
+  background: linear-gradient(140deg, #f3d6c2, #c98a66);
+}
+.mk .mk-plan-dark {
+  color: var(--mk-stage-ink);
+  background:
+    radial-gradient(30rem 16rem at 100% 0%, rgb(201 138 102 / 0.32), transparent 60%),
+    radial-gradient(24rem 14rem at 0% 100%, rgb(75 58 168 / 0.22), transparent 60%), var(--mk-stage);
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow: 0 30px 70px -35px rgb(0 0 0 / 0.75);
+}
+.mk .mk-plan-dark h2,
+.mk .mk-plan-dark .mk-price {
+  color: var(--mk-stage-ink);
+}
+.mk-plan-dark > p {
+  color: var(--mk-stage-muted);
+}
+.mk-plan-dark .mk-price {
+  border-color: rgb(255 255 255 / 0.1);
+}
+.mk-plan-dark li svg {
+  color: var(--mk-gold);
+}
+.mk .mk-button-line {
+  background: transparent;
+  color: var(--mk-ink);
+  box-shadow: inset 0 0 0 1px var(--mk-line);
+}
+.mk-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem 2rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.mk-checks li {
+  display: flex;
+  gap: 0.65rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--mk-line);
+  line-height: 1.5;
+}
+.mk-pay-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-pay-list li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.4rem;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+.mk-pay-list strong {
+  font-family: var(--mk-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.mk-pay-list span {
+  font-size: 0.9rem;
+  color: var(--mk-stage-muted);
+}
+.mk-band .mk-kicker {
+  color: var(--mk-gold);
+}
+
+/* Trust: one principle leads, the rest follow. */
+.mk-bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.mk-bento-lead {
+  grid-column: span 2;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 22rem;
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: 28px;
+  color: var(--mk-stage-ink);
+  background:
+    radial-gradient(34rem 20rem at 100% 0%, rgb(201 138 102 / 0.32), transparent 60%),
+    radial-gradient(26rem 16rem at 0% 100%, rgb(35 115 90 / 0.25), transparent 60%), var(--mk-stage);
+}
+.mk-bento-lead .mk-icon {
+  margin-bottom: auto;
+  color: #1a0f0a;
+  background: linear-gradient(140deg, #f3d6c2, #c98a66);
+}
+.mk .mk-bento-lead h2 {
+  margin-top: 2rem;
+  max-width: 18ch;
+  color: var(--mk-stage-ink);
+}
+.mk-bento-lead p {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--mk-stage-muted);
+}
+
+/* A short dark band with a heading and its actions side by side. */
+.mk-band-slim {
+  grid-template-columns: 1fr auto;
+  padding: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem);
+}
+.mk-band-slim .mk-section-head {
+  margin: 0;
+}
+.mk-band-slim .mk-section-head p {
+  margin: 0.75rem 0 0;
+}
+.mk-band-slim h2 {
+  max-width: 24ch;
+}
+.mk-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* About: a statement, set large. */
+.mk .mk-statement {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--mk-display);
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--mk-ink);
+  text-wrap: balance;
+}
+.mk-metal-ink {
+  background: linear-gradient(100deg, #b47552, #d9a184 45%, #94624c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.mk-founders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+}
+.mk-founder {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.6rem;
+  border-radius: 28px;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  box-shadow: var(--mk-shadow);
+}
+.mk-founder p {
+  margin: 0.3rem 0 0;
+  color: var(--mk-muted);
+}
+.mk-monogram {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 22px;
+  font-family: var(--mk-display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #1a0f0a;
+  background:
+    radial-gradient(100% 80% at 0% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+    linear-gradient(150deg, #f7e2d2, #c98a66 70%, #94624c);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+.mk-monogram-alt {
+  color: #f7e2d2;
+  background:
+    radial-gradient(100% 80% at 0% 0%, rgb(255 255 255 / 0.12), transparent 60%),
+    linear-gradient(150deg, #2a2a30, #0d0d10);
+}
+
+/* What's new: a timeline. */
+.mk-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 3rem;
+  padding: 0 0 3.5rem;
+}
+.mk-timeline > li::before {
+  content: '';
+  position: absolute;
+  left: calc(12rem + 1.5rem);
+  top: 0.55rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--mk-line);
+}
+.mk-timeline > li::after {
+  content: '';
+  position: absolute;
+  left: calc(12rem + 1.5rem - 0.35rem);
+  top: 0.3rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, #f3d6c2, #b47552);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--mk-copper) 15%, transparent);
+}
+.mk-timeline time {
+  padding-top: 0.15rem;
+  font-family: var(--mk-display);
+  font-weight: 600;
+  text-align: right;
+  color: var(--mk-copper);
+}
+.mk-timeline article {
+  padding-left: 1rem;
+}
+.mk .mk-timeline h2 {
+  font-size: 1.6rem;
+}
+.mk-timeline article ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-timeline article li {
+  position: relative;
+  padding-left: 1.2rem;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-timeline article li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7rem;
+  width: 0.4rem;
+  height: 1px;
+  background: var(--mk-copper);
+}
+
+/* Legal pages: their sections listed beside the text. */
+.mk-legal {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 46rem);
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.mk-legal-toc {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
+.mk-legal-toc > span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mk-muted);
+}
+.mk-legal-toc ol {
+  display: grid;
+  gap: 0.2rem;
+  margin: 1rem 0 0;
+  padding: 0 0 0 1rem;
+  border-left: 1px solid var(--mk-line);
+  list-style: none;
+}
+.mk .mk-legal-toc a {
+  display: block;
+  padding: 0.35rem 0;
+  text-decoration: none;
+  color: var(--mk-muted);
+}
+.mk .mk-legal-toc a:hover {
+  color: var(--mk-copper);
+}
+.mk-prose {
+  max-width: 46rem;
+}
+.mk .mk-prose h2 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  scroll-margin-top: 1.5rem;
+}
+.mk-prose section + section {
+  margin-top: 2.8rem;
+  padding-top: 2.8rem;
+  border-top: 1px solid var(--mk-line);
+}
+.mk-prose p,
+.mk-prose li {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mk-muted);
+}
+.mk-prose p {
+  margin: 0 0 1rem;
+}
+.mk-prose ul {
+  padding-left: 1.2rem;
+}
+.mk-prose a,
+.mk-tile a:not(.mk-button) {
+  color: var(--mk-copper);
+}
+
+@media (max-width: 900px) {
+  .mk-page-hero-split,
+  .mk-plans,
+  .mk-docs-row,
+  .mk-legal,
+  .mk-band-slim {
+    grid-template-columns: 1fr;
+  }
+  .mk-page-hero-split {
+    padding-top: 7.5rem;
+  }
+  .mk-hero-scene {
+    transform: none;
+  }
+  .mk-bento {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mk-bento > :last-child {
+    grid-column: span 2;
+  }
+  .mk-legal-toc {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .mk-bento,
+  .mk-pay-list {
+    grid-template-columns: 1fr;
+  }
+  .mk-bento-lead {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .mk-timeline > li {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-left: 1.75rem;
+  }
+  .mk-timeline > li::before {
+    left: 0.35rem;
+  }
+  .mk-timeline > li::after {
+    left: 0;
+  }
+  .mk-timeline time {
+    text-align: left;
+  }
+  .mk-timeline article {
+    padding-left: 0;
+  }
+}
+
+/* ---- Docs reader: topics on the left, the guide, and its outline on the right ---- */
+.mk-doc-hero {
+  padding: 8rem 0 3.5rem;
+}
+.mk-doc-hero h1 {
+  margin: 1rem 0 0;
+  max-width: 22ch;
+  font-family: var(--mk-display);
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--mk-stage-ink);
+}
+.mk-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--mk-stage-muted);
+}
+.mk .mk-crumbs a {
+  text-decoration: none;
+  color: var(--mk-stage-muted);
+}
+.mk .mk-crumbs a:hover {
+  color: var(--mk-stage-ink);
+}
+.mk-doc {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 44rem) 13rem;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 3.5rem 0 6rem;
+}
+.mk-doc-nav,
+.mk-doc-outline {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.mk-doc-nav > div + div {
+  margin-top: 1.6rem;
+}
+.mk-doc-nav span,
+.mk-doc-outline > span {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mk-muted);
+}
+.mk-doc-nav ul,
+.mk-doc-outline ul {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk .mk-doc-nav a {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--mk-muted);
+}
+.mk .mk-doc-nav a:hover {
+  color: var(--mk-ink);
+  background: var(--mk-surface-2);
+}
+.mk .mk-doc-nav a[aria-current='page'] {
+  font-weight: 600;
+  color: var(--mk-ink);
+  background: var(--mk-surface);
+  box-shadow:
+    inset 2px 0 0 var(--mk-copper),
+    0 1px 2px rgb(0 0 0 / 0.04);
+}
+.mk-doc-outline ul {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--mk-line);
+}
+.mk .mk-doc-outline a {
+  display: block;
+  padding: 0.3rem 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--mk-muted);
+}
+.mk .mk-doc-outline a:hover {
+  color: var(--mk-copper);
+}
+.mk-doc-body {
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: var(--mk-ink);
+}
+.mk-doc-body > :first-child {
+  margin-top: 0;
+}
+.mk-doc-body p,
+.mk-doc-body li {
+  color: color-mix(in srgb, var(--mk-ink) 82%, transparent);
+}
+.mk-doc-body p {
+  margin: 0 0 1.1rem;
+}
+.mk .mk-doc-body h2 {
+  margin: 3rem 0 0.9rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--mk-line);
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+  scroll-margin-top: 1.5rem;
+}
+.mk .mk-doc-body h3 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.2rem;
+  scroll-margin-top: 1.5rem;
+}
+.mk-doc-body ul,
+.mk-doc-body ol {
+  margin: 0 0 1.2rem;
+  padding-left: 1.3rem;
+  list-style: disc;
+}
+.mk-doc-body ol {
+  list-style: decimal;
+}
+.mk-doc-body li + li {
+  margin-top: 0.4rem;
+}
+.mk-doc-body li::marker {
+  color: var(--mk-copper);
+}
+.mk-doc-body strong {
+  font-weight: 600;
+  color: var(--mk-ink);
+}
+.mk .mk-doc-body a {
+  color: var(--mk-copper);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.mk-doc-body code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.88em;
+  background: var(--mk-surface-2);
+}
+.mk-doc-body pre {
+  margin: 0 0 1.2rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  overflow-x: auto;
+  color: var(--mk-stage-ink);
+  background: var(--mk-stage);
+}
+.mk-doc-body pre code {
+  padding: 0;
+  background: none;
+}
+.mk-doc-callout {
+  margin: 0 0 1.3rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: var(--mk-copper-soft);
+  color: var(--mk-ink);
+}
+.mk-doc-table {
+  margin: 0 0 1.3rem;
+  overflow-x: auto;
+  border: 1px solid var(--mk-line);
+  border-radius: 16px;
+  background: var(--mk-surface);
+}
+.mk-doc-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.mk-doc-table th,
+.mk-doc-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--mk-line);
+}
+.mk-doc-table th {
+  font-weight: 600;
+  background: var(--mk-surface-2);
+}
+.mk-doc-table tr:last-child td {
+  border-bottom: 0;
+}
+.mk-doc-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+.mk .mk-doc-pager a {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 18px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--mk-ink);
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  transition: border-color 160ms ease;
+}
+.mk .mk-doc-pager a:hover {
+  border-color: color-mix(in srgb, var(--mk-copper) 45%, transparent);
+}
+.mk-doc-pager span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--mk-muted);
+}
+.mk .mk-doc-pager .mk-doc-next {
+  text-align: right;
+}
+@media (max-width: 1180px) {
+  .mk-doc {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+  .mk-doc-outline {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .mk-doc {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 2.5rem;
+  }
+  .mk-doc-nav {
+    display: none;
+  }
+  .mk-doc-hero {
+    padding-top: 7rem;
+  }
+}
+
+/* ---- Footer ---- */
+.mk-footer {
+  margin: 0 0.75rem 0.75rem;
+  padding: 4rem 0 2rem;
+  border-radius: var(--mk-radius);
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+}
+.mk-footer-grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+}
+.mk-footer .mk-brand {
+  color: var(--mk-ink);
+}
+.mk-footer-about p {
+  margin: 1rem 0 0;
+  max-width: 20rem;
+  color: var(--mk-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+.mk .mk-footer h2 {
+  margin: 0 0 0.9rem;
+  font-family: var(--mk-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mk-muted);
+}
+.mk-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+.mk-footer ul a {
+  text-decoration: none;
+  color: var(--mk-ink);
+  font-size: 0.95rem;
+}
+.mk-footer ul a:hover {
+  color: var(--mk-copper);
+}
+.mk-footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--mk-line);
+  font-size: 0.86rem;
+  color: var(--mk-muted);
+}
+
+/* ---- Not found ---- */
+.mk-lost {
+  padding: 10rem 0 5rem;
+  text-align: center;
+}
+.mk-lost-code {
+  display: block;
+  font-family: var(--mk-display);
+  font-size: clamp(6rem, 20vw, 13rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.mk-lost h1 {
+  margin: 1.5rem 0 0;
+  font-family: var(--mk-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.mk-lost p {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: var(--mk-stage-muted);
+  line-height: 1.6;
+}
+
+/* ---- Something went wrong: the same words and actions, on the dark stage ---- */
+.mk-error-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 1.5rem);
+}
+.mk-error-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+}
+.mk-error-top .theme-control {
+  color: var(--mk-stage-ink);
+}
+.mk-error .mk-lost {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0 6rem;
+}
+.mk-error .mk-lost h1 {
+  margin-top: 0;
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  letter-spacing: -0.045em;
+  color: var(--mk-stage-ink);
+}
+.mk-error .mk-lost p + p {
+  margin-top: 0.4rem;
+}
+button.mk-button {
+  border: 0;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+.mk-error-reference {
+  margin-top: 2.5rem;
+  max-width: 34rem;
+  color: var(--mk-stage-muted);
+}
+.mk-error-reference summary {
+  cursor: pointer;
+  font-weight: 550;
+  color: var(--mk-stage-ink);
+}
+.mk-error-reference code {
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.08);
+  color: var(--mk-gold);
+}
+
+/* ---- Sign-in, sign-up, two-step and invitation pages: the product's own forms, in a marketing frame ---- */
+.mk-auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: 100dvh;
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+.mk-auth-art {
+  position: sticky;
+  top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  height: calc(100dvh - 1.5rem);
+  min-height: 34rem;
+  padding: 2rem 2.2rem 2.4rem;
+  border-radius: var(--mk-radius);
+  background:
+    radial-gradient(44rem 26rem at 30% -10%, rgb(201 138 102 / 0.26), transparent 60%),
+    radial-gradient(30rem 20rem at 100% 100%, rgb(75 58 168 / 0.22), transparent 60%),
+    var(--mk-stage);
+  color: var(--mk-stage-ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+.mk-auth-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mk-grain);
+  opacity: 0.12;
+}
+.mk-auth-scene {
+  --card-a: #3a1f14;
+  --card-b: #b47552;
+  display: flex;
+  align-self: center;
+  width: min(100%, 24rem);
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgb(255 255 255 / 0.18), transparent 55%),
+    linear-gradient(165deg, var(--card-b), var(--card-a) 80%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 30px 60px -30px rgb(0 0 0 / 0.9);
+  transform: rotate(-3deg);
+}
+.mk-auth-scene .mk-v-stage {
+  padding: 2rem 1.6rem 2.6rem;
+}
+.mk-auth-art blockquote {
+  margin: 0;
+  max-width: 28rem;
+  font-family: var(--mk-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+.mk-auth-art blockquote span {
+  display: block;
+  margin-top: 0.8rem;
+  font-family: var(--mk-sans);
+  font-size: 0.98rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.55;
+  color: var(--mk-stage-muted);
+}
+.mk-auth-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.mk-auth-top a {
+  color: var(--mk-stage-muted);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.mk-auth-top a:hover {
+  color: var(--mk-stage-ink);
+}
+.mk-auth-top .mk-brand {
+  color: var(--mk-stage-ink);
+}
+.mk-auth-links {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.mk-auth-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.mk-auth-form > .centered {
+  width: 100%;
+  padding-block: clamp(1.5rem, 6vh, 4rem);
+}
+.mk-auth-form .sheet {
+  border-radius: 24px;
+}
+
+@media (max-width: 1080px) {
+  .mk-footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .mk-footer-about {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 900px) {
+  .mk-pill-nav,
+  .mk-header-actions .mk-hide-small {
+    display: none;
+  }
+  .mk-header-row {
+    grid-template-columns: 1fr auto;
+  }
+  .mk-menu {
+    display: block;
+  }
+  .mk-cursor {
+    display: none;
+  }
+  .mk-feature,
+  .mk-band {
+    grid-template-columns: 1fr;
+  }
+  .mk-feature:nth-child(even) .mk-feature-art {
+    order: 0;
+  }
+  .mk-auth {
+    grid-template-columns: 1fr;
+  }
+  .mk-auth-art {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+  }
+  .mk-auth-scene,
+  .mk-auth-art blockquote span {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .mk-fan {
+    height: auto;
+    margin-top: 2.75rem;
+    padding: 0 1.25rem;
+    gap: 0.75rem;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    align-items: stretch;
+    scrollbar-width: none;
+  }
+  .mk-fan > :nth-child(n) .mk-v-stage,
+  .mk-fan > :nth-child(n) .mk-card-title {
+    padding-inline: 1.5rem;
+  }
+  .mk-card,
+  .mk-fan > :nth-child(n) .mk-card {
+    --tilt: 0deg;
+    --drop: 0rem;
+    --lift: 0rem;
+    width: 78vw;
+    height: 27rem;
+    margin: 0;
+    padding-bottom: 0;
+    scroll-snap-align: center;
+  }
+  .mk-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-card,
+  .mk-button {
+    transition: none;
+  }
+}
+
+/* ---- Scene cards: a white product screen on a soft glow of the feature's own colours; the accents carry its
+   colour. Every part of a scene reads the variables below; the landing page's cards share them. ---- */
+:is(.mk-scene, .mk-card) {
+  --ink: #15131a;
+  --ink-2: #5d5a66;
+  --ink-3: #8a8792;
+  --panel: #fff;
+  --panel-edge: rgb(20 16 30 / 0.08);
+  --panel-blur: none;
+  --tick: var(--c2);
+  --tick-ink: #fff;
+  --chip: color-mix(in oklab, var(--c2) 12%, #fff);
+  --chip-ink: var(--c2);
+  --go: var(--c2);
+  --go-ink: #fff;
+  --rail: color-mix(in oklab, var(--c2) 30%, transparent);
+  --track: #efedf2;
+  --bubble: var(--c2);
+  --bubble-ink: #fff;
+  --mark: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--c3) 60%, #fff),
+    color-mix(in oklab, var(--c4) 50%, #fff)
+  );
+}
+.mk-scene {
+  background:
+    radial-gradient(
+      55% 65% at 10% 5%,
+      color-mix(in oklab, var(--c3) 45%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 60% at 95% 100%,
+      color-mix(in oklab, var(--c4) 40%, transparent),
+      transparent 70%
+    ),
+    #fbfaf8;
+  box-shadow:
+    inset 0 0 0 1px rgb(20 16 30 / 0.06),
+    0 40px 80px -44px color-mix(in oklab, var(--c2) 60%, transparent);
+  border: 0;
+}
+.mk-scene .mk-v-stage {
+  padding: 2.4rem;
+}
+.mk-scene .mk-v {
+  max-width: 21rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+  isolation: isolate;
+}
+:is(.mk-scene, .mk-card) .mk-v small {
+  color: var(--ink-2);
+}
+:is(.mk-scene, .mk-card) :is(.mk-v-sheet, .mk-v-reply, .mk-v-composer, .mk-v-suggest) {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  backdrop-filter: var(--panel-blur);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 2px 6px rgb(0 0 0 / 0.12),
+    0 34px 60px -30px rgb(0 0 0 / 0.55);
+}
+.mk-scene .mk-v-sheet {
+  gap: 0.85rem;
+  padding: 1.2rem 1.25rem;
+  border-radius: 18px;
+}
+:is(.mk-scene, .mk-card) .mk-v-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+}
+:is(.mk-scene, .mk-card) .mk-v-title {
+  color: var(--ink);
+}
+:is(.mk-scene, .mk-card) .mk-v-meta {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--panel-edge);
+}
+:is(.mk-scene, .mk-card) .mk-v-asker,
+:is(.mk-scene, .mk-card) .mk-v-composer {
+  color: var(--ink-2);
+}
+:is(.mk-scene, .mk-card)
+  :is(.mk-v-spark, .mk-v-send, .mk-v-mini, .mk-v-btn-go, .mk-v-stamp, .mk-v-avatar) {
+  color: var(--go-ink);
+  background: var(--go);
+  border-color: transparent;
+}
+:is(.mk-scene, .mk-card) .mk-v-spark,
+:is(.mk-scene, .mk-card) .mk-v-avatar {
+  box-shadow: none;
+}
+:is(.mk-scene, .mk-card) .mk-v-btn:not(.mk-v-btn-go) {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--panel-edge);
+}
+:is(.mk-scene, .mk-card) .mk-v-stamp {
+  box-shadow: 0 12px 30px -12px var(--c3);
+}
+:is(.mk-scene, .mk-card) .mk-v-bubble {
+  border: 0;
+  color: var(--bubble-ink);
+  background: var(--bubble);
+  box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.6);
+}
+:is(.mk-scene, .mk-card) .mk-v-typing i {
+  background: var(--ink-2);
+}
+:is(.mk-scene, .mk-card) .mk-v-status em:nth-child(1) {
+  color: var(--ink-2);
+  background: var(--track);
+}
+:is(.mk-scene, .mk-card) .mk-v-status em:nth-child(2) {
+  color: var(--chip-ink);
+  background: var(--chip);
+}
+:is(.mk-scene, .mk-card) .mk-v-status em:nth-child(3) {
+  color: var(--go-ink);
+  background: var(--go);
+}
+:is(.mk-scene, .mk-card) .mk-v-bar {
+  background: var(--track);
+}
+:is(.mk-scene, .mk-card) .mk-v-bar span,
+:is(.mk-scene, .mk-card) .mk-v-mark {
+  background: var(--mark);
+}
+:is(.mk-scene, .mk-card) .mk-v-line {
+  background: var(--track);
+}
+:is(.mk-scene, .mk-card) .mk-v-faces i {
+  border-color: var(--c1);
+}
+.mk :is(.mk-scene, .mk-card) .mk-v li {
+  color: var(--ink);
+}
+.mk .mk-scene .mk-v-steps {
+  gap: 0.7rem;
+}
+.mk :is(.mk-scene, .mk-card) .mk-v-steps li {
+  position: relative;
+  gap: 0.75rem;
+  font-weight: 500;
+}
+.mk :is(.mk-scene, .mk-card) .mk-v-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(0.6rem - 0.5px);
+  top: 1.3rem;
+  height: calc(100% - 0.6rem);
+  width: 1px;
+  background: var(--rail);
+}
+:is(.mk-scene, .mk-card) .mk-v-dot {
+  color: var(--tick-ink);
+  background: var(--tick);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--tick) 22%, transparent);
+}
+:is(.mk-scene, .mk-card) .mk-v-record .mk-v-meta small:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.16rem 0.6rem 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--chip-ink);
+  background: var(--chip);
+}
+:is(.mk-scene, .mk-card) .mk-v-record .mk-v-meta small:first-child::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+/* The landing page's cards: the same white screens, at the fan's smaller size. */
+.mk-card .mk-v {
+  color: var(--ink);
+}
+.mk-card :is(.mk-v-sheet, .mk-v-reply, .mk-v-composer, .mk-v-suggest) {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 22px 40px -18px rgb(0 0 0 / 0.55);
+}
+
+/* ---- The language menu: a small pill in the header, a list of three languages ---- */
+.mk-lang {
+  position: relative;
+}
+.mk-lang summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.5rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  color: var(--mk-stage-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  transition: background 160ms ease;
+}
+.mk-lang summary:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.mk-lang summary::-webkit-details-marker {
+  display: none;
+}
+.mk-lang summary::before,
+.mk-lang summary::after {
+  content: none;
+  display: none;
+}
+.mk-lang-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.6rem);
+  z-index: 30;
+  display: grid;
+  gap: 0.1rem;
+  min-width: 11.5rem;
+  padding: 0.4rem;
+  border-radius: 18px;
+  background: #141417;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+}
+.mk-lang-panel button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #f5f3f0;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+.mk-lang-panel button:hover {
+  background: rgb(255 255 255 / 0.07);
+}
+.mk-lang-panel button[aria-current='true'] {
+  background: rgb(255 255 255 / 0.09);
+}
+.mk-lang-panel button[aria-current='true']::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--mk-gold);
+}
+
+/* ---- Inner pages open on the paper: a large title, the introduction beside it, a hairline below ---- */
+.mk-page-head {
+  position: relative;
+  padding: clamp(8.5rem, 16vh, 10.5rem) 0 0;
+  isolation: isolate;
+}
+.mk-page-head::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -6rem;
+  z-index: -1;
+  background:
+    radial-gradient(42rem 22rem at 12% 0%, rgb(201 138 102 / 0.16), transparent 70%),
+    radial-gradient(30rem 18rem at 92% 10%, rgb(75 58 168 / 0.07), transparent 70%);
+  pointer-events: none;
+}
+.mk-page-head-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem 4.5rem;
+  padding-bottom: clamp(2.75rem, 6vh, 4rem);
+  border-bottom: 1px solid var(--mk-line);
+}
+.mk-page-head .mk-kicker {
+  margin: 0 0 1.4rem;
+}
+.mk-page-head h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--mk-display);
+  font-size: clamp(2.7rem, 5.8vw, 5.1rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--mk-ink);
+  text-wrap: balance;
+}
+.mk-page-head-intro {
+  padding-bottom: 0.35rem;
+}
+.mk-page-head-intro > p {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-page-head .mk-chips {
+  justify-content: flex-start;
+  margin-top: 1.6rem;
+}
+.mk-page-head .mk-chips a {
+  color: var(--mk-ink);
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  box-shadow: 0 1px 2px rgb(15 12 10 / 0.04);
+}
+.mk-page-head .mk-chips a:hover {
+  border-color: var(--mk-copper);
+  color: var(--mk-copper);
+}
+.mk-page-head + .mk-section {
+  padding-top: clamp(3.5rem, 7vh, 5rem);
+}
+.mk-page-head + .mk-section-tight + .mk-section,
+.mk-page-head + .mk-section.mk-section-tight {
+  padding-top: clamp(3rem, 6vh, 4rem);
+}
+
+.mk-page-head .mk-crumbs {
+  margin-bottom: 1.4rem;
+  color: var(--mk-muted);
+}
+.mk .mk-page-head .mk-crumbs a {
+  color: var(--mk-muted);
+}
+.mk .mk-page-head .mk-crumbs a:hover {
+  color: var(--mk-ink);
+}
+.mk-doc-head .mk-page-head-inner {
+  grid-template-columns: 1fr;
+}
+.mk-doc-head h1 {
+  max-width: 22ch;
+  font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+}
+.mk-page-head + .mk-doc {
+  padding-top: clamp(2.5rem, 5vh, 3.5rem);
+}
+.mk-tile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--mk-ink);
+}
+.mk-tile-link .mk-arrow {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--mk-copper);
+  background: var(--mk-copper-soft);
+  width: 1.9rem;
+  height: 1.9rem;
+}
+.mk-tile-link:hover {
+  color: var(--mk-copper);
+}
+.mk-legal-note {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--mk-line);
+  font-size: 0.92rem;
+  color: var(--mk-muted);
+}
+
+/* ---- The stage in the light theme: warm paper, a copper glow, ink type. The dark theme keeps the dark stage. ---- */
+:root:not(.dark) .mk-stage-panel {
+  --mk-stage: #f6f2ee;
+  --mk-stage-ink: #141317;
+  --mk-stage-muted: #5f5d66;
+  background:
+    radial-gradient(70rem 32rem at 50% -14%, rgb(201 138 102 / 0.3), transparent 62%),
+    radial-gradient(36rem 24rem at 100% 85%, rgb(75 58 168 / 0.12), transparent 62%),
+    radial-gradient(36rem 24rem at 0% 90%, rgb(35 115 90 / 0.1), transparent 62%), var(--mk-stage);
+  box-shadow: inset 0 0 0 1px rgb(20 18 24 / 0.05);
+}
+:root:not(.dark) .mk-stage-panel::before {
+  background:
+    var(--mk-grain),
+    linear-gradient(rgb(20 18 24 / 0.05) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgb(20 18 24 / 0.05) 1px, transparent 1px) 0 0 / 64px 64px;
+}
+:root:not(.dark) .mk-stage-panel::after {
+  box-shadow: none;
+}
+:root:not(.dark) .mk-stage-panel .mk-metal {
+  background-image: linear-gradient(
+    100deg,
+    #b97a5c 0%,
+    #7a4630 32%,
+    #c98a66 58%,
+    #8a5338 82%,
+    #b47552 100%
+  );
+}
+:root:not(.dark) .mk-stage-panel .mk-eyebrow {
+  border-color: rgb(20 18 24 / 0.1);
+  background: rgb(255 255 255 / 0.65);
+}
+:root:not(.dark) .mk-stage-panel .mk-button:not(.mk-button-ghost):not(.mk-card-cta .mk-button) {
+  color: #f7f5f2;
+  background: #141317;
+  box-shadow: 0 12px 30px -14px rgb(20 18 24 / 0.5);
+}
+:root:not(.dark) .mk-stage-panel .mk-button-ghost {
+  box-shadow: inset 0 0 0 1px rgb(20 18 24 / 0.18);
+}
+:root:not(.dark) .mk-stage-panel .mk-cursor-owner :is(svg, .mk-cursor-click) {
+  color: #23735a;
+}
+:root:not(.dark) .mk-stage-panel .mk-cursor-approver :is(svg, .mk-cursor-click) {
+  color: #b47552;
+}
+:root:not(.dark) .mk-stage-panel .mk-cursor span {
+  border-color: transparent;
+  box-shadow: 0 10px 24px -12px rgb(20 18 24 / 0.45);
+}
+
+/* The header over a page that opens on the paper, or on the stage in the light theme: ink instead of white. */
+:is(
+    .mk:has(> .mk-main > .mk-page-head:first-child),
+    :root:not(.dark) .mk:has(> .mk-main > .mk-stage-panel:first-child)
+  )
+  .mk-header {
+  --mk-stage-ink: var(--mk-ink);
+  --mk-stage-muted: var(--mk-muted);
+}
+:is(
+    .mk:has(> .mk-main > .mk-page-head:first-child),
+    :root:not(.dark) .mk:has(> .mk-main > .mk-stage-panel:first-child)
+  )
+  .mk-pill-nav {
+  background: color-mix(in srgb, var(--mk-ink) 4%, transparent);
+  border-color: var(--mk-line);
+  box-shadow: none;
+}
+:is(
+    .mk:has(> .mk-main > .mk-page-head:first-child),
+    :root:not(.dark) .mk:has(> .mk-main > .mk-stage-panel:first-child)
+  )
+  .mk-pill-nav
+  a[aria-current='page'] {
+  background: var(--mk-surface);
+  box-shadow:
+    0 1px 2px rgb(15 12 10 / 0.06),
+    0 6px 16px -10px rgb(15 12 10 / 0.3);
+}
+:is(
+    .mk:has(> .mk-main > .mk-page-head:first-child),
+    :root:not(.dark) .mk:has(> .mk-main > .mk-stage-panel:first-child)
+  )
+  .mk-lang
+  summary,
+:is(
+    .mk:has(> .mk-main > .mk-page-head:first-child),
+    :root:not(.dark) .mk:has(> .mk-main > .mk-stage-panel:first-child)
+  )
+  .mk-menu
+  summary {
+  background: color-mix(in srgb, var(--mk-ink) 5%, transparent);
+  border-color: var(--mk-line);
+}
+:is(
+    .mk:has(> .mk-main > .mk-page-head:first-child),
+    :root:not(.dark) .mk:has(> .mk-main > .mk-stage-panel:first-child)
+  )
+  .mk-header
+  .mk-button-compact {
+  background: var(--mk-ink);
+  color: var(--mk-page);
+}
+
+@media (max-width: 900px) {
+  .mk-page-head-inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.25rem;
+  }
+}
+@media (max-width: 720px) {
+  .mk-page-head {
+    padding-top: 7rem;
+  }
+  .mk-page-head h1 {
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+  .mk-page-head-intro > p {
+    font-size: 1rem;
+  }
+  .mk-lang summary {
+    height: 2.5rem;
+    padding: 0 0.7rem;
+  }
+  .mk-header-actions {
+    gap: 0.35rem;
+  }
+}
+
+/* Tablets: the fan narrows so all five cards stay inside the stage. */
+@media (min-width: 721px) and (max-width: 1080px) {
+  .mk-card {
+    width: 19.5vw;
+    margin-inline: -2.2vw;
+  }
+  .mk-fan > :nth-child(3) .mk-card {
+    width: 25vw;
+  }
+  .mk-fan > :nth-child(1) .mk-card {
+    --tilt: -9deg;
+  }
+  .mk-fan > :nth-child(5) .mk-card {
+    --tilt: 9deg;
+  }
+  .mk-card-title {
+    padding: 1.1rem 1.1rem 0;
+  }
+  .mk-fan .mk-v {
+    font-size: 0.62rem;
+  }
+  .mk-fan > :nth-child(-n + 2) .mk-v-stage {
+    padding-right: 1.6rem;
+  }
+  .mk-fan > :nth-child(n + 4) .mk-v-stage,
+  .mk-fan > :nth-child(n + 4) .mk-card-title {
+    padding-left: 1.6rem;
+  }
+}
+
+/* ---- Phones and small tablets: tighter frames, smaller type, one column, nothing crowded ---- */
+.mk-menu summary::after,
+.mk-menu summary::before {
+  content: none;
+  display: none;
+}
+@media (max-width: 720px) {
+  .mk-stage-panel,
+  .mk-footer {
+    margin: 0.5rem;
+    border-radius: 22px;
+  }
+  .mk-header {
+    inset: 0.5rem 0.5rem auto;
+  }
+  .mk-header-row {
+    width: calc(100% - 2rem);
+    padding: 0.9rem 0;
+  }
+  .mk-brand {
+    font-size: 1.1rem;
+  }
+  .mk-header-actions {
+    gap: 0.25rem;
+  }
+  .mk-header-actions .mk-link {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .mk-menu summary {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .mk-wrap {
+    width: calc(100% - 2.5rem);
+  }
+
+  .mk-hero {
+    padding-top: 6.25rem;
+  }
+  .mk-hero h1 {
+    font-size: clamp(2.1rem, 9.6vw, 2.9rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .mk-hero h1 span {
+    display: inline;
+  }
+  .mk-hero-lead {
+    margin-top: 1.1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .mk-hero-actions {
+    margin-top: 1.6rem;
+    gap: 0.6rem;
+  }
+  .mk-eyebrow {
+    margin-bottom: 1.1rem;
+    font-size: 0.82rem;
+  }
+
+  .mk-page-hero,
+  .mk-page-hero-split {
+    padding: 6.5rem 0 3rem;
+  }
+  .mk-page-hero h1 {
+    font-size: clamp(2.1rem, 9.4vw, 2.8rem);
+  }
+  .mk-page-hero p {
+    font-size: 1rem;
+  }
+  .mk-page-hero-split {
+    gap: 2rem;
+  }
+  .mk-hero-scene {
+    min-height: 17rem;
+  }
+  .mk-chips {
+    margin-top: 1.5rem;
+    gap: 0.4rem;
+  }
+  .mk-chips a {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.84rem;
+  }
+
+  .mk-section {
+    padding: 3.5rem 0;
+  }
+  .mk-section.mk-section-tight + .mk-section {
+    padding-top: 3rem;
+  }
+  .mk-section-head {
+    margin-bottom: 2rem;
+  }
+  .mk h2 {
+    font-size: clamp(1.75rem, 7.6vw, 2.3rem);
+  }
+  .mk-section-head p {
+    font-size: 1rem;
+  }
+  .mk-tile,
+  .mk-steps li,
+  .mk-plan {
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+  .mk-feature {
+    gap: 1.5rem;
+    padding: 2.25rem 0;
+  }
+  .mk-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+  }
+  .mk-steps li::before {
+    margin-bottom: 0.75rem;
+  }
+  .mk-grid,
+  .mk-steps {
+    gap: 0.75rem;
+  }
+  .mk-feature-art,
+  .mk-band-art {
+    min-height: 17rem;
+  }
+  .mk-scene .mk-v-stage {
+    padding: 1.4rem;
+  }
+  .mk-band {
+    padding: 2rem 1.4rem;
+    border-radius: 22px;
+  }
+  .mk-band p {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+  }
+  .mk-band-actions,
+  .mk-band-actions .mk-button {
+    width: 100%;
+  }
+  /* A full-width button: the words stay in the middle and the arrow sits at the end, as far from it as from the top. */
+  .mk-band-actions .mk-button:has(> .mk-arrow) {
+    position: relative;
+    padding-inline: 3rem;
+  }
+  .mk-band-actions .mk-button > .mk-arrow {
+    position: absolute;
+    right: 0.35rem;
+  }
+  .mk-bento-lead {
+    min-height: 0;
+    padding: 1.75rem;
+  }
+  .mk-statement {
+    font-size: clamp(1.7rem, 7.6vw, 2.2rem);
+  }
+  .mk-founder {
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+  .mk-monogram {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 1.5rem;
+    border-radius: 18px;
+  }
+  .mk-featured-card {
+    min-height: 11rem;
+    padding: 1.4rem;
+  }
+  .mk-docs-row {
+    gap: 1.25rem;
+    padding: 2rem 0;
+  }
+  .mk-doc-hero {
+    padding: 6.5rem 0 2.5rem;
+  }
+  .mk-doc {
+    padding-bottom: 4rem;
+  }
+  .mk-doc-pager {
+    grid-template-columns: 1fr;
+  }
+  .mk-pay-list strong {
+    font-size: 1.3rem;
+  }
+
+  .mk-footer {
+    padding: 2.75rem 0 1.5rem;
+  }
+  .mk-footer-grid {
+    gap: 2rem 1.25rem;
+  }
+  .mk-footer-base {
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 2rem;
+  }
+
+  .mk-auth {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .mk-auth-art {
+    gap: 1.25rem;
+    padding: 1.25rem 1.4rem 1.5rem;
+    border-radius: 22px;
+  }
+  .mk-auth-art blockquote {
+    font-size: 1.35rem;
+  }
+
+  .mk-lost {
+    padding: 7rem 0 3.5rem;
+  }
+  .mk-error .mk-lost h1 {
+    font-size: clamp(2.1rem, 9.4vw, 2.8rem);
+  }
+}
+@media (max-width: 480px) {
+  .mk-eyebrow-more {
+    display: none;
+  }
+  .mk-eyebrow {
+    padding-right: 0.4rem;
+  }
+  .mk-hero-actions .mk-button {
+    flex: 1 1 100%;
+  }
+  .mk-hero-actions .mk-button:has(> .mk-arrow) {
+    position: relative;
+    padding-inline: 3rem;
+  }
+  .mk-hero-actions .mk-button > .mk-arrow {
+    position: absolute;
+    right: 0.35rem;
+  }
+  .mk-fan > :nth-child(n) .mk-card {
+    width: 84vw;
+  }
+}
+
+/* The panel beside the sign-in forms follows the theme too, as the stage does. */
+:root:not(.dark) .mk-auth-art {
+  --mk-stage: #f6f2ee;
+  --mk-stage-ink: #141317;
+  --mk-stage-muted: #5f5d66;
+  background:
+    radial-gradient(44rem 26rem at 30% -10%, rgb(201 138 102 / 0.34), transparent 60%),
+    radial-gradient(30rem 20rem at 100% 100%, rgb(75 58 168 / 0.14), transparent 60%),
+    var(--mk-stage);
+  box-shadow: inset 0 0 0 1px rgb(20 18 24 / 0.05);
+}
+:root:not(.dark) .mk-auth-art .mk-auth-scene {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 30px 60px -30px rgb(58 31 20 / 0.55);
+}
+:root:not(.dark) .mk-auth-art .mk-lang summary {
+  background: color-mix(in srgb, var(--mk-ink) 5%, transparent);
+  border-color: var(--mk-line);
+}
+
+/* About: why we build it, an example told in scenes, what we believe, and where we stop. */
+.mk-why {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2.5rem 4.5rem;
+}
+/* Quieter than the page's title right above it. */
+.mk .mk-why .mk-statement {
+  font-size: clamp(1.85rem, 3.3vw, 2.8rem);
+  line-height: 1.12;
+}
+.mk-why-text {
+  display: grid;
+  gap: 1.1rem;
+}
+.mk-why-text p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--mk-muted);
+}
+.mk-why-text p:last-child {
+  font-weight: 600;
+  color: var(--mk-ink);
+}
+.mk-story {
+  counter-reset: story;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-story > li {
+  counter-increment: story;
+  display: flex;
+  flex-direction: column;
+}
+.mk-story .mk-scene {
+  min-height: 19rem;
+}
+.mk-story .mk-scene .mk-v-stage {
+  padding: 1.5rem 1.1rem;
+}
+.mk-story > li > div:last-child {
+  position: relative;
+  margin-top: 1.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--mk-line);
+}
+/* A bead on the line marks each step, so the four read as one thread. */
+.mk-story > li > div:last-child::before {
+  content: '';
+  position: absolute;
+  top: -0.3rem;
+  left: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, #e9c4a8, #b47552);
+}
+:is(.mk-story, .mk-limits) h3 {
+  line-height: 1.25;
+}
+.mk-story h3::before {
+  content: counter(story) '. ';
+  color: var(--mk-copper);
+}
+.mk-story p {
+  margin: 0.6rem 0 0;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-beliefs {
+  counter-reset: belief;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--mk-line);
+}
+.mk-beliefs > li {
+  counter-increment: belief;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 0.75rem 2rem;
+  padding: clamp(1.8rem, 3.5vw, 2.6rem) 0;
+  border-top: 1px solid var(--mk-line);
+}
+.mk-beliefs > li::before {
+  content: counter(belief, decimal-leading-zero);
+  padding-top: 0.55rem;
+  font-family: var(--mk-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--mk-copper);
+}
+.mk .mk-beliefs h3 {
+  font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.mk-beliefs p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-limits {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 2.5rem 4rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--mk-radius);
+  background:
+    radial-gradient(34rem 20rem at 0% 0%, rgb(201 138 102 / 0.14), transparent 65%),
+    var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  box-shadow: var(--mk-shadow);
+}
+.mk-limits .mk-section-head {
+  margin: 0;
+}
+.mk-limits ul {
+  display: grid;
+  gap: 1.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-limits li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.1rem;
+}
+.mk-limits svg {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  fill: none;
+  stroke: var(--mk-copper);
+  stroke-width: 2;
+  stroke-linecap: round;
+  background: var(--mk-copper-soft);
+}
+.mk-limits h3 {
+  padding-top: 0.2rem;
+}
+.mk-limits li p {
+  margin: 0.45rem 0 0;
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-voices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--mk-line);
+}
+.mk-voices li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  padding: clamp(1.1rem, 2.4vw, 1.7rem) 0;
+  border-top: 1px solid var(--mk-line);
+}
+.mk-voices span {
+  font-family: var(--mk-display);
+  font-size: clamp(1.9rem, 5.4vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.mk-voices li:nth-child(2) span {
+  padding-bottom: 0.08em;
+  background: linear-gradient(100deg, #b47552, #d9a184 45%, #94624c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.mk-voices small {
+  font-size: 0.95rem;
+  color: var(--mk-muted);
+}
+@media (max-width: 1080px) {
+  .mk-story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .mk-why,
+  .mk-limits {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .mk-story {
+    grid-template-columns: 1fr;
+  }
+  .mk-beliefs > li {
+    grid-template-columns: 1fr;
+  }
+  .mk-beliefs > li::before {
+    padding: 0;
+  }
+}
+
+/* While the theme switches, nothing fades: see instant-theme.tsx. */
+:root[data-mk-switching] :is(.mk, .mk-auth),
+:root[data-mk-switching] :is(.mk, .mk-auth) *,
+:root[data-mk-switching] :is(.mk, .mk-auth) *::before,
+:root[data-mk-switching] :is(.mk, .mk-auth) *::after {
+  transition: none !important;
+}

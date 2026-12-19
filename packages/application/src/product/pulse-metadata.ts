@@ -61,7 +61,6 @@ export function createPulseMetadataReaders(): PulseMetadataReaders {
           and(
             viewer(context),
             visibleTo(context),
-            sql`knowledge.can_read_work(${workUnits.id},${context.membershipId}::uuid)`,
             inArray(workUnits.id, [...input.workIds]),
             input.recordId ? eq(agentRuns.id, input.recordId) : undefined,
             inArray(agentRuns.status, [
@@ -103,7 +102,6 @@ export function createPulseMetadataReaders(): PulseMetadataReaders {
           and(
             viewer(context),
             visibleTo(context),
-            sql`knowledge.can_read_work(${workUnits.id},${context.membershipId}::uuid)`,
             inArray(workUnits.id, [...input.workIds]),
             eq(processRuns.status, 'failed'),
             input.recordId ? eq(processRuns.id, input.recordId) : undefined,

@@ -12,6 +12,7 @@ import {
   decisionTitle,
   outcomeStatus,
 } from '@/lib/decision-view';
+import type { Text } from '@/lib/text';
 
 function Rows({ id, heading, children }: { id: string; heading: ReactNode; children: ReactNode }) {
   return (
@@ -28,13 +29,21 @@ function Rows({ id, heading, children }: { id: string; heading: ReactNode; child
   );
 }
 
-export function WaitingRows({ base, items }: { base: string; items: readonly WaitingDecision[] }) {
+export function WaitingRows({
+  t,
+  base,
+  items,
+}: {
+  t: Text;
+  base: string;
+  items: readonly WaitingDecision[];
+}) {
   return (
     <Rows
       id="waiting-heading"
       heading={
         <>
-          Waiting for you <span className="count">{items.length}</span>
+          {t('Waiting for you')} <span className="count">{items.length}</span>
         </>
       }
     >
@@ -42,20 +51,28 @@ export function WaitingRows({ base, items }: { base: string; items: readonly Wai
         <li key={`${item.kind}-${item.id}`}>
           <Link className="activity-row" href={decisionHref(base, item)}>
             <span className="activity-subject">
-              <span className="activity-title">{decisionTitle(item)}</span>
+              <span className="activity-title">{decisionTitle(item, t)}</span>
               <small>
-                {decisionAsk(item)} · {askedBy(item)}
+                {decisionAsk(item, t)} · {askedBy(item, t)}
               </small>
             </span>
             <span className="activity-meta">
               <small>
                 {item.decideBy ? (
-                  <>Decide by {formatDateTime(item.decideBy)}</>
+                  <>
+                    {t.parts('Decide by {when}', {
+                      when: formatDateTime(item.decideBy, t.language),
+                    })}
+                  </>
                 ) : (
-                  <>Since {formatDateTime(item.waitingSince)}</>
+                  <>
+                    {t.parts('Since {when}', {
+                      when: formatDateTime(item.waitingSince, t.language),
+                    })}
+                  </>
                 )}
               </small>
-              <StatusBadge status="pending" />
+              <StatusBadge status="pending" t={t} />
             </span>
             <ChevronRightIcon className="activity-chevron" aria-hidden="true" />
           </Link>
@@ -66,29 +83,35 @@ export function WaitingRows({ base, items }: { base: string; items: readonly Wai
 }
 
 export function DecidedRows({
+  t,
   base,
   items,
   me,
 }: {
+  t: Text;
   base: string;
   items: readonly DecidedItem[];
   me: string;
 }) {
   return (
-    <Rows id="decided-heading" heading="Newest first">
+    <Rows id="decided-heading" heading={t('Newest first')}>
       {items.map((item) => (
         <li key={`${item.kind}-${item.id}`}>
           <Link className="activity-row" href={decisionHref(base, item)}>
             <span className="activity-subject">
-              <span className="activity-title">{decisionTitle(item)}</span>
+              <span className="activity-title">{decisionTitle(item, t)}</span>
               <small>
-                {decisionAsk(item)} · {decidedLine(item, me)}
+                {decisionAsk(item, t)} · {decidedLine(item, me, t)}
               </small>
-              {item.reason && <small className="wrap-anywhere">Reason: {item.reason}</small>}
+              {item.reason && (
+                <small className="wrap-anywhere">
+                  {t.parts('Reason: {reason}', { reason: item.reason })}
+                </small>
+              )}
             </span>
             <span className="activity-meta">
-              <small>{formatDateTime(item.decidedAt)}</small>
-              <StatusBadge status={outcomeStatus(item.outcome)} />
+              <small>{formatDateTime(item.decidedAt, t.language)}</small>
+              <StatusBadge status={outcomeStatus(item.outcome)} t={t} />
             </span>
             <ChevronRightIcon className="activity-chevron" aria-hidden="true" />
           </Link>

@@ -260,6 +260,8 @@ export const auditEvents = governanceSchema.table(
     correlationId: uuid(),
     /** Only on refusals: repeats of the same one in the same hour become no new row. */
     dedupeKey: text(),
+    /** The API key that did it. The database fills it from the key's own transaction (0933), never a caller. */
+    apiKeyId: uuid().default(sql`nullif(current_setting('app.api_key_id', true), '')::uuid`),
     occurredAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

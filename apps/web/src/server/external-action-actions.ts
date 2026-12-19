@@ -34,6 +34,7 @@ import {
   reviseEmail,
 } from './api';
 import { getRuntime } from './runtime';
+import { inWords } from './language';
 import { requireTenant } from './tenant';
 
 const text = (form: FormData, name: string) => {
@@ -97,6 +98,8 @@ export type EmailDraft = {
 
 export type EmailFormState = {
   code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
   field?: keyof EmailDraft;
   values?: EmailDraft;
 };
@@ -169,7 +172,7 @@ export async function proposeEmailFormAction(
     approver_membership_id: values.approverMembershipId,
     email: emailOf(values),
   });
-  if (!parsed.success) return refused(parsed.error.issues, values);
+  if (!parsed.success) return inWords(refused(parsed.error.issues, values));
   let id: string;
   try {
     const workUnitId = idSchema.safeParse(idOf(form, 'workUnitId'));
@@ -182,10 +185,10 @@ export async function proposeEmailFormAction(
       parsed.data,
       text(form, 'requestKey'),
     );
-    if (outcome.kind === 'conflict') return { code: 'INVALID_INPUT', values };
+    if (outcome.kind === 'conflict') return inWords({ code: 'INVALID_INPUT', values });
     id = (outcome.body as { id: string }).id;
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values };
+    return inWords({ code: await codeOf({ context, database }, error), values });
   }
   redirect(actionPage(org, id));
 }
@@ -201,7 +204,7 @@ export async function reviseEmailFormAction(
     approver_membership_id: values.approverMembershipId,
     email: emailOf(values),
   });
-  if (!parsed.success) return refused(parsed.error.issues, values);
+  if (!parsed.success) return inWords(refused(parsed.error.issues, values));
   let id: string;
   try {
     const revised = await reviseEmail(
@@ -213,7 +216,7 @@ export async function reviseEmailFormAction(
     );
     id = revised.externalActionId;
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values };
+    return inWords({ code: await codeOf({ context, database }, error), values });
   }
   redirect(actionPage(org, id));
 }

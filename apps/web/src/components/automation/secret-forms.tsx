@@ -16,6 +16,10 @@ const EVENTS = [
   ['work.transitioned', 'Work changes status'],
   ['work.owner_changed', 'Work gets a new owner'],
   ['approval.resolved', 'An approval is decided'],
+  ['approval.requested', 'An approval is asked for'],
+  ['work.assigned', 'Someone is put on work'],
+  ['work.comment_added', 'Someone comments on work'],
+  ['work.artifact_added', 'A file is added to work'],
 ] as const;
 
 function Shown({ secret, what }: { secret: string; what: string }) {
@@ -42,18 +46,31 @@ export function ApiKeyForm({
   );
   if (state.secret) return <Shown secret={state.secret} what="API key" />;
   return (
-    <form action={action} className="fields">
+    <form action={action} className="fields group/key">
       <ErrorNotice code={state.code} />
       <Label htmlFor="key-name">Name</Label>
       <input id="key-name" name="name" maxLength={80} required placeholder="Order system" />
-      <Label htmlFor="key-person">Reads work as</Label>
-      <select id="key-person" name="membershipId" required>
-        {members.map((member) => (
-          <option key={member.id} value={member.id}>
-            {member.name}
-          </option>
-        ))}
-      </select>
+      {/* A key that writes is yours, so the list goes away, by CSS alone. The server decides either way. */}
+      <div className="contents group-has-[[name=canWrite]:checked]/key:hidden">
+        <Label htmlFor="key-person">Reads work as</Label>
+        <select id="key-person" name="membershipId" required aria-describedby="key-shows">
+          {members.map((member) => (
+            <option key={member.id} value={member.id}>
+              {member.name}
+            </option>
+          ))}
+        </select>
+        <p id="key-shows" className="muted">
+          For someone else, the key shows only work that both of you can open.
+        </p>
+      </div>
+      <Label className="choice">
+        <input type="checkbox" name="canWrite" value="yes" aria-describedby="key-writes" />
+        It may also make work and comments, as me
+      </Label>
+      <p id="key-writes" className="muted">
+        A key that does this always acts as you, never as anyone else.
+      </p>
       <Label htmlFor="key-days">Stops working after (days, leave empty for never)</Label>
       <input id="key-days" name="expiresInDays" inputMode="numeric" pattern="[0-9]*" />
       <div>

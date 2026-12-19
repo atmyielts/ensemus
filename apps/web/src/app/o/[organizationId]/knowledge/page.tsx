@@ -13,7 +13,8 @@ import {
   formatDateTime,
 } from '@/components/ui';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Knowledge | Ensemus' };
+import { getText, titled } from '@/server/language';
+export const generateMetadata = titled('Knowledge');
 export default async function KnowledgePage({
   params,
   searchParams,
@@ -21,6 +22,7 @@ export default async function KnowledgePage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ cursor?: string; error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { context, database } = await requireTenant(organizationId),
     query = await searchParams;
@@ -38,52 +40,68 @@ export default async function KnowledgePage({
   return (
     <>
       <PageHead
-        title="Company knowledge"
-        description="The documents your team relies on. Find a passage in them, or ask a question and see exactly where the answer came from."
+        title={t('Company knowledge')}
+        description={t(
+          'The documents your team relies on. Find a passage in them, or ask a question and see exactly where the answer came from.',
+        )}
         actions={
-          canAdd && !empty ? <ActionLink href={`${base}/new`}>Add a source</ActionLink> : undefined
+          canAdd && !empty ? (
+            <ActionLink href={`${base}/new`}>{t('Add a source')}</ActionLink>
+          ) : undefined
         }
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       {empty ? (
         <Empty
-          title="Your company library is empty"
-          action={canAdd ? <ActionLink href={`${base}/new`}>Add a source</ActionLink> : undefined}
+          title={t('Your company library is empty')}
+          action={
+            canAdd ? <ActionLink href={`${base}/new`}>{t('Add a source')}</ActionLink> : undefined
+          }
         >
           {canAdd
-            ? 'Add documents your team relies on, and you can search them and ask questions about them here.'
-            : 'When someone shares documents with you, you can search them and ask questions about them here.'}
+            ? t(
+                'Add documents your team relies on, and you can search them and ask questions about them here.',
+              )
+            : t(
+                'When someone shares documents with you, you can search them and ask questions about them here.',
+              )}
         </Empty>
       ) : (
         <Card asChild>
           <section className="card" aria-labelledby="sources-heading">
             <h2 id="sources-heading" className="visually-hidden">
-              Knowledge sources
+              {t('Knowledge sources')}
             </h2>
             <ul className="list">
               {page.items.map((source) => (
                 <li key={source.id}>
                   <div>
                     <Link href={`${base}/sources/${source.id}`}>
-                      {source.title ?? 'Source with limited access'}
+                      {source.title ?? t('Source with limited access')}
                     </Link>
                     <br />
                     <small>
-                      {source.kind === 'connector' ? 'Connected source' : 'Uploaded file'}
+                      {source.kind === 'connector' ? t('Connected source') : t('Uploaded file')}
                       {source.searchableAt && (
-                        <> · searchable since {formatDateTime(source.searchableAt)}</>
+                        <>
+                          {' '}
+                          {t.parts('· searchable since {when}', {
+                            when: formatDateTime(source.searchableAt, t.language),
+                          })}
+                        </>
                       )}
-                      {!source.canRead && <> · Its contents are not shared with you.</>}
+                      {!source.canRead && <> {t('· Its contents are not shared with you.')}</>}
                     </small>
                   </div>
                   <div className="row">
-                    <ClassificationBadge value={source.classification} />
+                    <ClassificationBadge value={source.classification} t={t} />
                     <StatusBadge
                       status={
                         source.state === 'active'
                           ? (source.documentState ?? 'unavailable')
                           : source.state
                       }
+                      t={t}
                     />
                   </div>
                 </li>
@@ -98,7 +116,7 @@ export default async function KnowledgePage({
             className="button secondary"
             href={`${base}?cursor=${encodeURIComponent(page.next)}`}
           >
-            More sources
+            {t('More sources')}
           </Link>
         </p>
       )}

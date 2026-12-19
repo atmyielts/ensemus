@@ -8,11 +8,21 @@ import { fileRefusal } from '@/lib/work-view';
  * never sees such a request, so it could not say why. With JavaScript off the service still refuses a
  * file over the limit, as long as the request reaches it.
  */
-export function FileField({ name, hint }: { name: string; hint: string }) {
+export function FileField({
+  name,
+  hint,
+  tooLarge,
+}: {
+  name: string;
+  hint: string;
+  /** Said in place of the English when the person reads another language. */
+  tooLarge?: string;
+}) {
   const [problem, setProblem] = useState<string | null>(null);
   function choose(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
-    const refusal = file ? fileRefusal(file.size) : null;
+    const refused = file ? fileRefusal(file.size) : null;
+    const refusal = refused && (tooLarge ?? refused);
     event.target.setCustomValidity(refusal ?? '');
     setProblem(refusal);
   }

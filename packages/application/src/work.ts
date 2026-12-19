@@ -33,6 +33,7 @@ import {
   workReviewActionFromContentHash,
 } from '@ensemus/domain/approval';
 import { isTerminalWorkControl, type TerminalWorkControl } from './ai/terminal-work-control';
+import { readableWork } from './work-access';
 import { workTitleInput } from './work-title';
 import {
   can,
@@ -407,7 +408,7 @@ function onTheWork(me: string) {
 /** The visibility rule from the policy, expressed in SQL so that filtering happens in the query. */
 export function visibleTo(context: TenantContext) {
   if (context.actorType !== 'service')
-    return sql`knowledge.can_read_work(${workUnits.id},${context.membershipId}::uuid)`;
+    return readableWork(workUnits.id, sql`${context.membershipId}::uuid`);
   const elevated = context.role === 'owner' || context.role === 'admin';
   return or(
     inArray(workUnits.classification, ['public', 'internal']),
@@ -427,6 +428,8 @@ export type WorkFilter = {
   due?: 'overdue' | 'week';
   /** Words in the title, in any case. */
   text?: string;
+  /** Only work that this member can read as well, by the same rule (ADR-076). */
+  alsoReadableBy?: string;
 };
 
 /** Work still moving comes before work that has ended, and what needs a person comes first of all. */
@@ -484,6 +487,9 @@ function matching(context: TenantContext, filter: WorkFilter, now: Date) {
         ? and(unfinished, gte(workUnits.dueAt, week.from), lt(workUnits.dueAt, week.to))
         : undefined,
     filter.text?.trim() ? ilike(workUnits.title, likePattern(filter.text)) : undefined,
+    filter.alsoReadableBy
+      ? readableWork(workUnits.id, sql`${filter.alsoReadableBy}::uuid`)
+      : undefined,
   );
 }
 
@@ -1246,7 +1252,7 @@ export function noticeIsHidden(reader: SQL | typeof notifications.recipientMembe
     select 1 from knowledge.structured_record_catalog about
     where about.organization_id = ${notifications.organizationId} and about.record_kind = 'work_unit'
       and about.record_id = ${noticeWorkId}
-      and not knowledge.can_read_work(about.record_id, ${reader}))`;
+      and not ${readableWork(sql`about.record_id`, reader)})`;
 }
 
 /**

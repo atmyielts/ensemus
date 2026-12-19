@@ -13,10 +13,12 @@ import {
 } from '@/server/external-action-actions';
 import { SubmitButton } from './submit-button';
 import { ErrorNotice } from './ui';
+import { useText } from '@/components/words';
+import { phrases } from '@/lib/text';
 
 const INITIAL: EmailFormState = {};
 
-const FIELD_HELP: Partial<Record<keyof EmailDraft, string>> = {
+const FIELD_HELP: Partial<Record<keyof EmailDraft, string>> = phrases({
   connectionId: 'Choose which mail server this goes through.',
   approverMembershipId: 'Choose who approves this.',
   to: 'Check these addresses. Each one needs to be a whole email address.',
@@ -25,7 +27,7 @@ const FIELD_HELP: Partial<Record<keyof EmailDraft, string>> = {
   replyTo: 'That is not a whole email address.',
   subject: 'Write a subject of up to 200 characters, on one line.',
   textBody: 'Write the message.',
-};
+});
 
 /**
  * Proposes an email, or changes one that has not been tried yet. A refused form comes back with what was
@@ -49,6 +51,7 @@ export function NewEmailForm({
   defaults?: Partial<EmailDraft>;
   requestKey: string;
 }) {
+  const t = useText('email');
   const [state, action] = useActionState(
     target.kind === 'propose' ? proposeEmailFormAction : reviseEmailFormAction,
     INITIAL,
@@ -56,11 +59,11 @@ export function NewEmailForm({
   const value = (name: keyof EmailDraft) => state.values?.[name] ?? defaults?.[name] ?? '';
   const invalid = (name: keyof EmailDraft) => state.field === name;
   const help = (name: keyof EmailDraft) =>
-    invalid(name) ? <small className="field-error">{FIELD_HELP[name]}</small> : null;
+    invalid(name) ? <small className="field-error">{t(FIELD_HELP[name] ?? '')}</small> : null;
 
   return (
     <>
-      <ErrorNotice code={state.code} />
+      <ErrorNotice code={state.code} message={state.message} />
       <form className="fields" action={action}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <input type="hidden" name="requestKey" value={requestKey} />
@@ -68,7 +71,7 @@ export function NewEmailForm({
           <>
             <input type="hidden" name="workUnitId" value={target.workUnitId} />
             <Label>
-              Send through
+              {t('Send through')}
               {help('connectionId')}
               {/* The key brings a refused choice back: React only reads defaultValue on a new select. */}
               <NativeSelect
@@ -79,7 +82,7 @@ export function NewEmailForm({
                 aria-invalid={invalid('connectionId')}
               >
                 <option value="" disabled>
-                  Choose a connection
+                  {t('Choose a connection')}
                 </option>
                 {connections.map((connection) => (
                   <option key={connection.id} value={connection.id}>
@@ -96,8 +99,8 @@ export function NewEmailForm({
           </>
         )}
         <Label>
-          To
-          <small>One or more addresses, separated by commas.</small>
+          {t('To')}
+          <small>{t('One or more addresses, separated by commas.')}</small>
           {help('to')}
           <Textarea
             name="to"
@@ -108,20 +111,22 @@ export function NewEmailForm({
           />
         </Label>
         <Label>
-          Copy to
-          <small>Optional.</small>
+          {t('Copy to')}
+          <small>{t('Optional.')}</small>
           {help('cc')}
           <Input name="cc" defaultValue={value('cc')} aria-invalid={invalid('cc')} />
         </Label>
         <Label>
-          Blind copy to
-          <small>Optional. The other recipients do not see these, and your approver does.</small>
+          {t('Blind copy to')}
+          <small>
+            {t('Optional. The other recipients do not see these, and your approver does.')}
+          </small>
           {help('bcc')}
           <Input name="bcc" defaultValue={value('bcc')} aria-invalid={invalid('bcc')} />
         </Label>
         <Label>
-          Replies go to
-          <small>Optional.</small>
+          {t('Replies go to')}
+          <small>{t('Optional.')}</small>
           {help('replyTo')}
           <Input
             name="replyTo"
@@ -131,7 +136,7 @@ export function NewEmailForm({
           />
         </Label>
         <Label>
-          Subject
+          {t('Subject')}
           {help('subject')}
           <Input
             name="subject"
@@ -143,8 +148,8 @@ export function NewEmailForm({
           />
         </Label>
         <Label>
-          Message
-          <small>Plain text. It is sent exactly as written.</small>
+          {t('Message')}
+          <small>{t('Plain text. It is sent exactly as written.')}</small>
           {help('textBody')}
           <Textarea
             name="textBody"
@@ -156,8 +161,10 @@ export function NewEmailForm({
           />
         </Label>
         <Label>
-          Who approves it?
-          <small>Someone other than you, who can see this work. They see exactly this.</small>
+          {t('Who approves it?')}
+          <small>
+            {t('Someone other than you, who can see this work. They see exactly this.')}
+          </small>
           {help('approverMembershipId')}
           <NativeSelect
             key={`approver-${value('approverMembershipId')}`}
@@ -167,7 +174,7 @@ export function NewEmailForm({
             aria-invalid={invalid('approverMembershipId')}
           >
             <option value="" disabled>
-              Choose a person
+              {t('Choose a person')}
             </option>
             {approvers.map((approver) => (
               <option key={approver.id} value={approver.id}>
@@ -178,12 +185,14 @@ export function NewEmailForm({
         </Label>
         <small>
           {target.kind === 'propose'
-            ? 'Nothing is sent until they approve. Once it goes it cannot be taken back.'
-            : 'This closes the current version and its approval, even if it was already approved, and asks for a new one.'}
+            ? t('Nothing is sent until they approve. Once it goes it cannot be taken back.')
+            : t(
+                'This closes the current version and its approval, even if it was already approved, and asks for a new one.',
+              )}
         </small>
         <div>
           <SubmitButton>
-            {target.kind === 'propose' ? 'Ask for approval' : 'Replace it and ask again'}
+            {target.kind === 'propose' ? t('Ask for approval') : t('Replace it and ask again')}
           </SubmitButton>
         </div>
       </form>

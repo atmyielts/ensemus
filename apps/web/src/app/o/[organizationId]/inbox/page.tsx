@@ -19,17 +19,19 @@ import { inboxTarget, inboxTitle } from '@/lib/notification-view';
 import { decisionTitle } from '@/lib/decision-view';
 import { requireTenant } from '@/server/tenant';
 import { openNotificationAction } from '@/server/work-actions';
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
 
-export const metadata = { title: 'Inbox | Ensemus' };
+export const generateMetadata = titled('Inbox');
 
 /** Said a little more personally here than in an email. Everything else uses the words email uses. */
-const KIND_WORDS: Record<string, string> = {
+const KIND_WORDS: Record<string, string> = phrases({
   [NOTIFY_SKILL_VERSION_VERIFIED]: 'Your skill bundle passed verification',
   [NOTIFY_SKILL_VERSION_REJECTED]: 'Your skill bundle did not pass verification',
   [NOTIFY_SKILL_VERSION_YANKED]: 'Your skill version was withdrawn',
   [NOTIFY_FEDERATION_GRANT_ACCEPTED]: 'A collaboration invitation was accepted',
   [NOTIFY_FEDERATION_ITEM_RECEIVED]: 'An organization shared an item with you',
-};
+});
 
 /** How a notice names each kind of decision that has a title of its own. */
 const NOTICE_TARGET: Partial<Record<DecisionKind, string>> = {
@@ -47,6 +49,7 @@ export default async function InboxPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { error } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -62,39 +65,47 @@ export default async function InboxPage({
   const titleOf = new Map<string, string>(
     pending.items.flatMap((item) => {
       const target = NOTICE_TARGET[item.kind];
-      return target && item.title ? [[`${target}:${item.id}`, decisionTitle(item)] as const] : [];
+      return target && item.title
+        ? [[`${target}:${item.id}`, decisionTitle(item, t)] as const]
+        : [];
     }),
   );
 
   return (
     <>
       <PageHead
-        title="Inbox"
-        description="Review requests and work updates. Reminders come first, followed by unread items."
+        title={t('Inbox')}
+        description={t(
+          'Review requests and work updates. Reminders come first, followed by unread items.',
+        )}
         actions={
           <ActionLink href={`${base}/notifications`} variant="secondary">
-            Email settings
+            {t('Email settings')}
           </ActionLink>
         }
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       <RefreshOnNews />
       {unread > INBOX_SIZE && (
         <p className="notice" role="status">
-          You have {unread} unopened items, and this shows {INBOX_SIZE} of them. Each one you open
-          brings the next one up.
+          {t.parts(
+            'You have {unread} unopened items, and this shows {shown} of them. Each one you open brings the next one up.',
+            { unread, shown: INBOX_SIZE },
+          )}
         </p>
       )}
       {ordered.length === 0 ? (
         <Empty
-          title="You are all caught up"
+          title={t('You are all caught up')}
           action={
             <ActionLink href={`${base}/work`} variant="secondary">
-              Go to your work
+              {t('Go to your work')}
             </ActionLink>
           }
         >
-          Nothing here. When a decision needs you, or something you own changes, it appears here.
+          {t(
+            'Nothing here. When a decision needs you, or something you own changes, it appears here.',
+          )}
         </Empty>
       ) : (
         <Card asChild className="block bg-transparent">
@@ -102,7 +113,7 @@ export default async function InboxPage({
             <ul className="activity-rows" role="list">
               {ordered.map((notification) => {
                 const workTitle = titleOf.get(notification.targetRef);
-                const message = KIND_WORDS[notification.kind] ?? inboxTitle(notification.kind);
+                const message = t(KIND_WORDS[notification.kind] ?? inboxTitle(notification.kind));
                 return (
                   <li key={notification.id}>
                     <form action={openNotificationAction}>
@@ -115,7 +126,7 @@ export default async function InboxPage({
                       />
                       <SubmitButton
                         className="quiet activity-row grid h-auto w-full grid-cols-[var(--activity-columns)] gap-x-3 gap-y-1 rounded-none border-0 px-3 py-2.5 text-start whitespace-normal hover:bg-accent dark:hover:bg-accent"
-                        working="Opening notification"
+                        working={t('Opening notification')}
                       >
                         <span className="activity-subject">
                           <span className="activity-title">{workTitle ?? message}</span>
@@ -123,16 +134,19 @@ export default async function InboxPage({
                         </span>
                         <span className="activity-meta">
                           <small>
-                            {formatDateTime(notification.lastRemindedAt ?? notification.createdAt)}
+                            {formatDateTime(
+                              notification.lastRemindedAt ?? notification.createdAt,
+                              t.language,
+                            )}
                           </small>
                           {notification.remindersSent > 0 && !notification.readAt && (
                             <Badge variant="outline" className="badge attention border-transparent">
-                              Reminder
+                              {t('Reminder')}
                             </Badge>
                           )}
                           {!notification.readAt && (
                             <Badge variant="outline" className="badge active border-transparent">
-                              New
+                              {t('New')}
                             </Badge>
                           )}
                         </span>

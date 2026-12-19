@@ -885,6 +885,27 @@ export async function controlAgentRun(
   await withTenantTx(database, context, (tx) => controlRunInTx(tx, context, agentRunId, kind));
 }
 
+/** Stops one run inside a larger change, for someone who may stop any run. Already stopping is no error. */
+export function stopRunInTx(tx: Tx, context: TenantContext, agentRunId: string) {
+  return controlRunInTx(tx, context, agentRunId, 'stop');
+}
+
+/**
+ * Stops a run where no person is behind the change, as when a directory turns its starter on again. The work
+ * is not read, since a service at the web tier reads none. The stop is kept under the run's own starter,
+ * because a stop must name a member, and the audit entry names the service.
+ */
+export async function stopRunForServiceInTx(tx: Tx, context: TenantContext, agentRunId: string) {
+  if (context.actorType !== 'service') throw new AppError('FORBIDDEN');
+  const run = await lockRun(tx, agentRunId);
+  await recordControlInTx(tx, context, run, {
+    kind: 'stop',
+    byMembershipId: run.initiatorMembershipId,
+    // The event only wakes the run's workflow, which reads the stop itself. No work version is known here.
+    workVersion: 1,
+  });
+}
+
 async function controlRunInTx(
   tx: Tx,
   context: TenantContext,
@@ -906,24 +927,51 @@ async function controlRunInTx(
   const actor = { ...context, role: member.role };
   const { run, work } = await loadReadableRun(tx, actor, agentRunId);
   if (!mayControlRun(actor, run, kind)) throw new AppError('FORBIDDEN');
+  await recordControlInTx(tx, actor, await lockRun(tx, agentRunId), {
+    kind,
+    byMembershipId: context.membershipId,
+    workVersion: work.version,
+  });
+}
+
+async function lockRun(tx: Tx, agentRunId: string) {
   const [locked] = await tx
-    .select({ status: agentRuns.status })
+    .select({
+      id: agentRuns.id,
+      status: agentRuns.status,
+      workUnitId: agentRuns.workUnitId,
+      effectiveClassification: agentRuns.effectiveClassification,
+      initiatorMembershipId: agentRuns.initiatorMembershipId,
+    })
     .from(agentRuns)
     .where(eq(agentRuns.id, agentRunId))
     .for('update');
   if (!locked) throw new AppError('NOT_FOUND');
+  return locked;
+}
+
+async function recordControlInTx(
+  tx: Tx,
+  actor: TenantContext,
+  run: Awaited<ReturnType<typeof lockRun>>,
+  {
+    kind,
+    byMembershipId,
+    workVersion,
+  }: { kind: RunControlKind; byMembershipId: string; workVersion: number },
+) {
   const decision = decideControl(
-    locked.status as AgentRunStatus,
-    await latestControlOf(tx, agentRunId),
+    run.status as AgentRunStatus,
+    await latestControlOf(tx, run.id),
     kind,
   );
   if (decision === 'already') return;
   if (decision !== 'record') throw new AppError(decision);
   await tx.insert(runControls).values({
-    organizationId: context.organizationId,
-    runId: agentRunId,
+    organizationId: actor.organizationId,
+    runId: run.id,
     kind,
-    byMembershipId: context.membershipId,
+    byMembershipId,
     // The time now, under the lock. A transaction's own start time could be earlier than the control
     // it waited for, and then a stop would read as older than the pause it came after.
     createdAt: sql`clock_timestamp()`,
@@ -932,15 +980,15 @@ async function controlRunInTx(
     eventType: AGENT_RUN_CONTROL_REQUESTED,
     aggregateType: AGGREGATE_WORK_UNIT,
     aggregateId: run.workUnitId,
-    aggregateVersion: work.version,
+    aggregateVersion: workVersion,
     classification: run.effectiveClassification,
-    payload: { agent_run_id: agentRunId, kind },
+    payload: { agent_run_id: run.id, kind },
   });
   await auditAction(
     tx,
     actor,
     'agent_run.control_requested',
-    `agent_run:${agentRunId}`,
+    `agent_run:${run.id}`,
     kind.toUpperCase(),
   );
 }

@@ -1,3 +1,5 @@
+import { ENGLISH, type Text } from './text';
+
 /** A source URL is an explicit human navigation, never a server fetch. Reject executable schemes,
  * embedded credentials and control characters before rendering it, and suppress the referrer. */
 export function safeKnowledgeSourceUrl(raw: string | null): string | null {
@@ -13,8 +15,8 @@ export function safeKnowledgeSourceUrl(raw: string | null): string | null {
     return null;
   }
 }
-export function knowledgeCostLabel(micros: number | null): string {
+export function knowledgeCostLabel(micros: number | null, t: Text = ENGLISH): string {
   return micros === null || !Number.isSafeInteger(micros) || micros < 0
-    ? 'Not available'
-    : `$${(micros / 1_000_000).toFixed(4)} estimated`;
+    ? t('Not available')
+    : t('{amount} estimated', { amount: `$${(micros / 1_000_000).toFixed(4)}` });
 }

@@ -6,13 +6,16 @@ import { ThemeToggle } from '@/components/theme-toggle';
 // Shared display pieces (UX-11). Copy follows the spec's employee-facing terms: "work", "approval"
 // and plain status words, never internal names.
 import Link from 'next/link';
+import type { Language } from '@/lib/i18n';
 import { messageFor } from '@/lib/messages';
+import { bytesText, dayText } from '@/lib/moment-words';
+import { ENGLISH, phrases, type Text } from '@/lib/text';
 import type { ReactNode } from 'react';
 import { LocalTime } from './local-time';
 import { NavigationIcon } from './navigation-icon';
 import type { NavigationIcon as NavigationIconName } from './navigation-model';
 
-const STATUS: Record<string, { label: string; tone: string }> = {
+const STATUS: Record<string, { label: string; tone: string }> = phrases({
   deleted: { label: 'Removed', tone: '' },
   received: { label: 'Saved, waiting to process', tone: 'attention' },
   parsing: { label: 'Processing document', tone: 'active' },
@@ -79,14 +82,14 @@ const STATUS: Record<string, { label: string; tone: string }> = {
   retired: { label: 'Retired', tone: '' },
   ended: { label: 'Ended', tone: '' },
   revoked: { label: 'Revoked', tone: '' },
-};
+});
 
 /** How to name someone in a list of choices. Their address appears only if this viewer may see it. */
 export function personLabel(person: { name: string; email: string | null }) {
   return person.email ? `${person.name} (${person.email})` : person.name;
 }
 
-export function StatusBadge({ status }: { status: string }) {
+export function StatusBadge({ status, t = ENGLISH }: { status: string; t?: Text }) {
   const known = STATUS[status] ?? { label: status, tone: '' };
   const tone: Record<string, string> = {
     active: 'bg-[var(--active-soft)] text-[var(--active)]',
@@ -100,39 +103,44 @@ export function StatusBadge({ status }: { status: string }) {
       variant="outline"
       className={`badge ${known.tone} border-transparent max-w-full whitespace-normal ${tone[known.tone] ?? 'bg-secondary text-muted-foreground'}`}
     >
-      {known.label}
+      {t(known.label)}
     </Badge>
   );
 }
 
-const CLASSIFICATION: Record<string, string> = {
+const CLASSIFICATION: Record<string, string> = phrases({
   public: 'Public',
   internal: 'Internal',
   confidential: 'Confidential',
   restricted: 'Restricted',
-};
+});
 
 /** Who can see something. A label, not a status, so it is drawn as an outline without a dot. */
-export function ClassificationBadge({ value }: { value: string }) {
+export function ClassificationBadge({ value, t = ENGLISH }: { value: string; t?: Text }) {
   const tone = value === 'restricted' || value === 'confidential' ? ' attention' : '';
   return (
     <Badge
       variant="outline"
       className={`badge tag${tone} max-w-full whitespace-normal ${tone ? 'text-[var(--warn)]' : 'text-muted-foreground'}`}
     >
-      {CLASSIFICATION[value] ?? value}
+      {t(CLASSIFICATION[value] ?? value)}
     </Badge>
   );
 }
 
 /** The product's name, above the pages shown outside an organization. */
-export function Wordmark() {
+export function Wordmark({ t = ENGLISH }: { t?: Text }) {
   return (
     <div className="wordmark">
       <Link className="inline-flex items-center gap-2.5 text-foreground no-underline" href="/">
         <BrandIdentity />
       </Link>
-      <ThemeToggle />
+      <ThemeToggle
+        {...(t.language !== 'en' && {
+          toLight: t('Switch to light theme'),
+          toDark: t('Switch to dark theme'),
+        })}
+      />
     </div>
   );
 }
@@ -157,12 +165,25 @@ export function PageHead({
   );
 }
 
-/** Shows one known error. Unknown codes get a generic line, so URLs cannot inject text. */
-export function ErrorNotice({ code }: { code?: string | undefined }) {
+/**
+ * Shows one known error. Unknown codes get a generic line, so URLs cannot inject text. A form in the browser has
+ * only the English, so the server sends the sentence with the code when the person reads another language.
+ */
+export function ErrorNotice({
+  code,
+  message,
+  t = ENGLISH,
+}: {
+  code?: string | undefined;
+  message?: string | undefined;
+  t?: Text;
+}) {
   if (!code) return null;
   return (
     <Alert variant="destructive" className="border-destructive/35 bg-destructive/5">
-      <AlertDescription className="text-destructive">{messageFor(code)}</AlertDescription>
+      <AlertDescription className="text-destructive">
+        {message ?? t(messageFor(code))}
+      </AlertDescription>
     </Alert>
   );
 }
@@ -266,17 +287,13 @@ export function ReloadLink({ href, children }: { href: string; children: ReactNo
   );
 }
 
-const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
-
 /** A calendar day, such as a due date. Days are stored as whole UTC days, so they are shown as that day. */
-export const formatDate = (value: Date) => dateFormat.format(value);
+export const formatDate = (value: Date, language: Language = 'en') => dayText(value, language);
 /** A moment, shown in the reader's own time zone once the page is in the browser (UTC without JavaScript). */
-export const formatDateTime = (value: Date) => <LocalTime iso={value.toISOString()} />;
+export const formatDateTime = (value: Date, language: Language = 'en') => (
+  <LocalTime iso={value.toISOString()} {...(language !== 'en' && { language })} />
+);
 
-export function formatBytes(size: number) {
-  if (size < 1024) return `${size} B`;
-  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
-  return `${(size / (1024 * 1024)).toFixed(1)} MB`;
-}
+export const formatBytes = (size: number, language: Language = 'en') => bytesText(size, language);
 
 export const toDateInput = (value: Date | null) => (value ? value.toISOString().slice(0, 10) : '');

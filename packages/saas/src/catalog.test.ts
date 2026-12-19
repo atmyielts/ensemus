@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { canStartOn, periodEnd, priceUsage, type PlanTerms, type RateCardFacts } from './catalog';
+import {
+  canStartOn,
+  periodEnd,
+  pricesEvery,
+  priceUsage,
+  type PlanTerms,
+  type RateCardFacts,
+} from './catalog';
 
 const at = new Date('2032-06-17T09:14:37.123Z');
 const card: RateCardFacts = {
@@ -58,6 +65,18 @@ describe('pricing only from a published card', () => {
       ok: false,
       code: 'UNIT_MISMATCH',
     });
+  });
+
+  it('says whether a card prices every use, by the rule it charges by', () => {
+    const [line] = card.lines;
+    const output = { meter: 'test.output', unit: 'token' };
+    expect(pricesEvery(card.lines, usage)).toBe(true);
+    expect(pricesEvery([], usage)).toBe(false);
+    expect(pricesEvery(card.lines, [...usage, output])).toBe(false);
+    expect(pricesEvery([line!, { ...output, microcreditsPerUnit: 0n }], [...usage, output])).toBe(
+      true,
+    );
+    expect(pricesEvery([{ ...line!, unit: 'call' }], usage)).toBe(false);
   });
 
   it('prices exact bigint quantities without changing either input', () => {

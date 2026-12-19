@@ -5,6 +5,7 @@ import {
   claimSetupToken,
   openAuthDatabase,
   recordSessionAssurance,
+  endSessions,
   revokeSessionAssurances,
   reserveMfaAttempt,
   readMfaEnrollmentState,
@@ -531,6 +532,8 @@ export function createAuth(options: AuthOptions) {
     sso,
     submitCredentials,
     readInteractiveSession,
+    /** Signs a person out everywhere, before access that was turned off is given back (ADR-072). */
+    endSessions: (userId: string) => endSessions(db, userId),
     /** Account recovery and verification. Each fails closed where `mail` was not given. */
     account,
     mailEnabled: mail !== null,

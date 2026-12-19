@@ -5,7 +5,7 @@ area: work
 tickets: [WORK-01]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/work/page.tsx, apps/web/src/app/o/[organizationId]/work/bulk/page.tsx, apps/web/src/components/work/saved-views.tsx, apps/web/src/lib/saved-view-query.ts, apps/web/src/server/saved-view-actions.ts, apps/web/src/server/bulk-work-actions.ts, packages/application/src/saved-views.ts, packages/application/src/work-bulk.ts, packages/database/migrations/0864_saved_work_views.sql]
+sources: [apps/web/src/app/o/[organizationId]/work/page.tsx, apps/web/src/app/o/[organizationId]/work/bulk/page.tsx, apps/web/src/components/work/saved-views.tsx, apps/web/src/lib/saved-view-query.ts, apps/web/src/server/saved-view-actions.ts, apps/web/src/server/bulk-work-actions.ts, packages/application/src/saved-views.ts, packages/application/src/work-bulk.ts, packages/database/migrations/0864_saved_work_views.sql, apps/web/src/components/work/board.tsx, apps/web/src/components/work/filters.tsx]
 tests: []
 ---
 
@@ -34,4 +34,4 @@ Your saved filters are yours alone. Nobody else in your company sees them.
 
 Each piece is changed on its own, with the same checks as on its own page. The page then says how many changed and how many were left as they were, and why the first was left. A piece is left as it was when, for example, someone changed it while you were choosing.
 
-You can change up to 50 at a time. A status is still changed one piece at a time, on the work's own page, because finishing work needs its evidence.
+You can change up to 50 at a time. A status is still changed one piece at a time, on the work's own page or in the **Board** view, because finishing work needs its evidence.

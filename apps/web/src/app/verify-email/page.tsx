@@ -1,8 +1,10 @@
 import { ActionLink, Wordmark } from '@/components/ui';
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
 
-export const metadata = { title: 'Email address | Ensemus' };
+export const generateMetadata = titled('Email address');
 
-const STATES: Record<string, { title: string; lede: string }> = {
+const STATES: Record<string, { title: string; lede: string }> = phrases({
   verified: {
     title: 'Your email address is confirmed',
     lede: 'Thank you. We’ll use it to tell you when something needs you.',
@@ -27,26 +29,27 @@ const STATES: Record<string, { title: string; lede: string }> = {
     title: 'That link doesn’t work',
     lede: 'It may have been used already, or copied only in part. Ask for a new one from your account’s security page.',
   },
-};
+});
 
 export default async function VerifyEmailStatePage({
   searchParams,
 }: {
   searchParams: Promise<{ state?: string }>;
 }) {
+  const t = await getText();
   const { state } = await searchParams;
   const words = STATES[state ?? ''] ?? STATES.invalid!;
   return (
     <main className="centered">
-      <Wordmark />
+      <Wordmark t={t} />
       <div className="sheet">
-        <h1>{words.title}</h1>
-        <p className="lede">{words.lede}</p>
+        <h1>{t(words.title)}</h1>
+        <p className="lede">{t(words.lede)}</p>
         <div className="row">
           {state === 'claimed' ? (
-            <ActionLink href="/sign-in">Sign in</ActionLink>
+            <ActionLink href="/sign-in">{t('Sign in')}</ActionLink>
           ) : (
-            <ActionLink href="/">Go to Ensemus</ActionLink>
+            <ActionLink href="/">{t('Go to Ensemus')}</ActionLink>
           )}
         </div>
       </div>

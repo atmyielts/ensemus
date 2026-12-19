@@ -5,7 +5,7 @@ area: connections
 tickets: [WORK-08]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/components/new-email-form.tsx, apps/web/src/components/new-work-form.tsx, apps/web/src/components/receipt-email.tsx, apps/web/src/components/receipt-words.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/page.tsx, apps/web/src/app/o/[organizationId]/external-actions/[externalActionId]/page.tsx, apps/web/src/app/o/[organizationId]/approvals/[approvalId]/page.tsx, apps/web/src/server/external-action-actions.ts, apps/web/src/lib/messages.ts, packages/application/src/external-actions.ts, packages/application/src/approvals.ts, packages/domain/src/external-action.ts, packages/contracts/src/external-actions.ts, packages/connectors/src/email/index.ts]
+sources: [apps/web/src/components/new-email-form.tsx, apps/web/src/components/new-work-form.tsx, apps/web/src/components/receipt-email.tsx, apps/web/src/components/receipt-words.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/page.tsx, apps/web/src/app/o/[organizationId]/external-actions/[externalActionId]/page.tsx, apps/web/src/app/o/[organizationId]/approvals/[approvalId]/page.tsx, apps/web/src/server/external-action-actions.ts, apps/web/src/lib/messages.ts, packages/application/src/external-actions.ts, packages/application/src/approvals.ts, packages/domain/src/external-action.ts, packages/contracts/src/external-actions.ts, packages/connectors/src/email/index.ts, workers/workflow/src/mail/plan.ts, packages/domain/src/mail.ts, apps/web/src/components/navigation-model.ts, apps/web/src/components/main-nav.tsx, packages/domain/src/suite-tools.ts, packages/domain/src/ai-tools.ts]
 tests: []
 ---
 
@@ -13,19 +13,19 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-An email from Ensemus always belongs to a piece of work, and it always needs someone else to approve exactly what it says. Nothing goes until they do. Once it goes, it cannot be taken back.
+An email you propose in Ensemus always belongs to a piece of work, and it always needs someone else to approve exactly what it says. Nothing goes until they do. Once it goes, it cannot be taken back.
 
 ## Propose an email
 
 You need to be involved in the work, or be an organization owner or admin who can see it. Your organization needs an email connection. See [Connecting other systems](connections.md).
 
-1. Open the piece of work, and go to **Emails from this work**.
+1. Open the piece of work, and go to **Changes outside Ensemus**.
 2. Choose **Propose an email**.
 3. Fill in the form.
 4. Under **Who approves it?**, choose someone other than you who can see this work.
 5. Choose **Ask for approval**.
 
-The action's own page opens, showing **Waiting for approval**. You can reach it again from **External actions** in the main navigation.
+The action's own page opens, showing **Waiting for approval**. You can reach it again from **Approvals**, then **External actions**, in the main navigation.
 
 | Field | What to put |
 |---|---|
@@ -41,10 +41,10 @@ To, copy and blind copy can hold 50 addresses between them. An email cannot carr
 
 ## What the approver sees
 
-The person you chose finds it under **Approvals** and in their inbox. No approval request or reminder goes by email. They see **The exact email**, blind copies included.
+The person you chose finds it under **Approvals** and in their inbox. If email is set up for your deployment and they have confirmed their email address, the request and its reminders can also reach them by email, depending on their **Email settings**. They see **The exact email**, blind copies included.
 
-- **Approve:** "Ensemus then sends exactly this, once, through your mail server."
-- **Deny:** "It is not sent, and it will not be without a new approval."
+- **Approve:** "If you approve, Ensemus sends exactly this, once, through your mail server."
+- **Deny:** "If you deny it, it is not sent, and it will not be without a new approval."
 
 The approval stays open for 72 hours. If nobody decides by then, it closes and the email will not go. An approval also runs out on one that has been approved and has not gone yet, and the email ends with "Nobody sent it before its approval ran out, so it will not go late."
 
@@ -89,19 +89,19 @@ When you create work, you can tick **The outside system confirms it happened** a
 
 | What you see | What it means | What to do |
 |---|---|---|
-| "Sending email is not turned on for this deployment." | Your operator has not turned connectors on | Ask your operator |
-| "Restricted work cannot be sent outside this deployment." | Nothing leaves from restricted work, and no role changes that | Nothing here will send it. Whether the message belongs on other work is for your organization to decide |
+| "Sending email is not turned on here." | Your operator has not turned connectors on | Ask your operator |
+| "Restricted work cannot be emailed outside Ensemus." | Nothing leaves from restricted work, and no role changes that | Nothing here will send it. Whether the message belongs on other work is for your organization to decide |
 | "This organization has no connection that can send email." | There is no active email connection | An owner or admin adds one under **Connections** |
 | "An email needs someone else to approve it, and nobody else who can see this work is able to." | You are the only person who could see it, and you cannot approve your own | Add someone to the work |
-| "You cannot approve your own request." | You chose yourself | Choose someone else |
-| "A review of this work is already open. It has to be decided first." | This work already has an open approval | Wait for that decision, or ask the person to make it |
+| "You cannot approve your own request. Someone else needs to decide it." | You chose yourself | Choose someone else |
+| "A review of this work is already waiting. It needs a decision before you ask for another." | This work already has an open approval | Wait for that decision, or ask the person to make it |
 | "Check these addresses. Each one needs to be a whole email address." | An address could not be read, or there are more than 50 | Fix the field. What you typed is kept |
 | "Please check the details and try again." | Something else in the form did not fit | Check each field |
-| "This connection is not active." | The connection was revoked | Choose another, or ask an owner or admin |
+| "This connection is not working right now. Reconnect it, then try again." | The connection was revoked | Choose another, or ask an owner or admin |
 | "This can no longer be changed, because Ensemus has already tried to send it." | The change came too late | See where it ended up, on [Sent, failed and unknown](sent-failed-unknown.md) |
-| "That cannot be done while the work is in this status." | The work has finished or stopped | Nothing more can go from it |
-| "This approval is assigned to someone else." | Only the person named can decide it | Ask them |
-| "Not found, or you do not have access." | You cannot see this work | Ask its owner |
+| "That cannot be done while the work has this status. Reload to see where it stands." | The work has finished or stopped | Nothing more can go from it |
+| A person's name, then "decides this one." | Only the person named can decide it | Ask them |
+| **Page not found**, or "We could not find that. It may have been removed, or it is not shared with you." | You cannot see this work | Ask its owner |
 
 ## What others can see
 
@@ -112,4 +112,4 @@ When you create work, you can tick **The outside system confirms it happened** a
 
 ## Where the email goes
 
-Ensemus hands every email to the one mail server your operator has set for this deployment, and nobody in an organization can name another. On a Sovereign deployment, your operator makes that a mail server on your site. What your mail server does next is up to it.
+Ensemus hands every email you propose this way to the one mail server your operator has set for this deployment, and nobody in an organization can name another. On a Sovereign deployment, your operator makes that a mail server on your site. What your mail server does next is up to it.

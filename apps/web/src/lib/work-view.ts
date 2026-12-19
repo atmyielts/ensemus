@@ -9,9 +9,10 @@ import {
   type WorkState,
 } from '@ensemus/domain/work-unit';
 import { FILE_TOO_LARGE } from './messages';
+import { ENGLISH, phrase, phrases, type Text } from './text';
 
 /** What each status is called in a list or a filter. The same words as its badge. */
-export const WORK_STATUS_LABEL: Record<WorkState, string> = {
+export const WORK_STATUS_LABEL: Record<WorkState, string> = phrases({
   queued: 'Waiting to start',
   ready: 'Ready',
   running: 'In progress',
@@ -21,21 +22,21 @@ export const WORK_STATUS_LABEL: Record<WorkState, string> = {
   completed: 'Done',
   failed: 'Failed',
   cancelled: 'Stopped',
-};
+});
 
-const MOVE_LABEL: Partial<Record<WorkState, string>> = {
+const MOVE_LABEL: Partial<Record<WorkState, string>> = phrases({
   ready: 'Mark ready',
   running: 'Start',
   blocked: 'Mark blocked',
   verifying: 'Send for checking',
   completed: 'Mark done',
   failed: 'Mark failed',
-};
+});
 
 /** What pressing the button for a move is called, from where the work stands now. */
 export function moveLabel(from: WorkState, to: WorkState, noEvidenceAsked: boolean) {
-  if (to === 'running' && from === 'verifying') return 'Back to in progress';
-  if (to === 'completed' && noEvidenceAsked) return 'Confirm this is done';
+  if (to === 'running' && from === 'verifying') return phrase('Back to in progress');
+  if (to === 'completed' && noEvidenceAsked) return phrase('Confirm this is done');
   return MOVE_LABEL[to];
 }
 
@@ -70,23 +71,29 @@ export function planNote(
   status: WorkState,
   plan: { hasPlan: boolean; planHolds: boolean; runRequested: boolean },
 ): string | null {
-  if (!plan.hasPlan) return 'People do this work and update its status.';
+  if (!plan.hasPlan) return phrase('People do this work and update its status.');
   if (plan.planHolds) {
-    return 'The plan is running. It does not mark this work done: a person does that once the evidence is in place.';
+    return phrase(
+      'The plan is running. It does not mark this work done: a person does that once the evidence is in place.',
+    );
   }
   switch (status) {
     case 'queued':
-      return 'A plan is attached. It only starts when someone presses Run the plan.';
+      return phrase('A plan is attached. It only starts when someone presses Run the plan.');
     case 'ready':
       return plan.runRequested
         ? null
-        : 'A plan is attached. It only starts when someone presses Run the plan.';
+        : phrase('A plan is attached. It only starts when someone presses Run the plan.');
     case 'blocked':
-      return 'A plan is attached. It can only start once this is ready again.';
+      return phrase('A plan is attached. It can only start once this is ready again.');
     case 'running':
-      return 'A plan is attached, but this was started by hand, so people do this work and update its status.';
+      return phrase(
+        'A plan is attached, but this was started by hand, so people do this work and update its status.',
+      );
     default:
-      return 'A plan is attached, and it does not mark work done. A person does that once the evidence is in place.';
+      return phrase(
+        'A plan is attached, and it does not mark work done. A person does that once the evidence is in place.',
+      );
   }
 }
 
@@ -125,35 +132,38 @@ export function homeListNotes(facts: {
 }
 
 /** What "done" means for a piece of work, as one plain sentence. */
-export function doneWhenSentence(criteria: readonly CompletionCriterion[]): string {
-  if (criteria.length === 0) return 'Owner confirms';
-  const parts = criteria.map((criterion) => DONE_WHEN[criterion.kind]);
-  const joined =
-    parts.length === 1
-      ? (parts[0] ?? '')
-      : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+export function doneWhenSentence(
+  criteria: readonly CompletionCriterion[],
+  t: Text = ENGLISH,
+): string {
+  if (criteria.length === 0) return t('Owner confirms');
+  const joined = t.list(criteria.map((criterion) => t(DONE_WHEN[criterion.kind])));
   return joined.charAt(0).toUpperCase() + joined.slice(1);
 }
 
-const DONE_WHEN: Record<CompletionCriterion['kind'], string> = {
+const DONE_WHEN: Record<CompletionCriterion['kind'], string> = phrases({
   artifact_exists: 'a file is attached',
   reviewer_approved: 'a reviewer approves',
   external_receipt: 'the outside system confirms it',
-};
+});
 
 /** How a work list says where its "done when" checks stand, by the same rule the work's page uses. */
 export function evidenceSummary(
   status: WorkState,
   criteria: readonly CompletionCriterion[],
   evidence: CompletionEvidence,
+  t: Text = ENGLISH,
 ): { text: string; tone: 'attention' | 'done' | null } {
-  if (criteria.length === 0) return { text: 'Owner confirms', tone: null };
+  if (criteria.length === 0) return { text: t('Owner confirms'), tone: null };
   // A review can run out after the work is done. Finishing needed the evidence, so it was there then.
-  if (status === 'completed') return { text: 'Met when done', tone: 'done' };
+  if (status === 'completed') return { text: t('Met when done'), tone: 'done' };
   const missing = unmetCriteria(criteria, evidence).length;
   return missing === 0
-    ? { text: 'In place', tone: 'done' }
-    : { text: `${missing} of ${criteria.length} still needed`, tone: 'attention' };
+    ? { text: t('In place'), tone: 'done' }
+    : {
+        text: t('{missing} of {total} still needed', { missing, total: criteria.length }),
+        tone: 'attention',
+      };
 }
 
 /**

@@ -42,6 +42,7 @@ export async function buildAuditPack(
         decision: auditEvents.decision,
         safeReason: auditEvents.safeReason,
         correlationId: auditEvents.correlationId,
+        apiKeyId: auditEvents.apiKeyId,
       })
       .from(auditEvents)
       .where(and(gte(auditEvents.occurredAt, range.from), lt(auditEvents.occurredAt, range.to)))

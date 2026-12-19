@@ -3,11 +3,19 @@
 // here, inside the publish's own transaction: the row the worker wrote, its signature, every binding in it, and
 // the model as it stands now.
 import {
+  agentSpecV1Schema,
   ASSISTANT_CHECKS_SUITE,
   signedWorkerReportSchema,
   type EvaluationReportV3,
 } from '@ensemus/contracts/ai';
-import { domainEvents, modelEvaluations, modelProfiles, type Tx } from '@ensemus/database';
+import {
+  domainEvents,
+  modelEvaluations,
+  modelProfiles,
+  policyBundles,
+  type Tx,
+} from '@ensemus/database';
+import { simulationInputs } from '@ensemus/database/product';
 import {
   AGENT_EVALUATION_REQUESTED,
   AGENT_EVALUATION_STARTED,
@@ -16,6 +24,7 @@ import {
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { AppError } from '../errors';
 import {
+  reportCoversSkills,
   verifyWorkerReport,
   type EvaluationTrust,
   type WorkerReportBinding,
@@ -49,8 +58,32 @@ export type AgentEvaluationView = {
   /** The name people know the model by, while it is still listed. */
   modelName: string | null;
   /** Why a passing result can no longer publish, so the page can say to run it again. */
-  outdated: 'expired' | 'model_changed' | null;
+  outdated: 'expired' | 'model_changed' | 'skills_not_checked' | 'limits_changed' | null;
 };
+
+/** The skills the checked definition names, from the rehearsal input its request named. None if it is gone. */
+async function skillsOf(tx: Tx, organizationId: string, simulationRunId: string) {
+  const [input] = await tx
+    .select({ canonical: simulationInputs.specCanonical })
+    .from(simulationInputs)
+    .where(
+      and(
+        eq(simulationInputs.organizationId, organizationId),
+        eq(simulationInputs.simulationRunId, simulationRunId),
+      ),
+    );
+  const spec = input ? agentSpecV1Schema.safeParse(JSON.parse(input.canonical)) : null;
+  return spec?.success ? (spec.data.skills ?? []) : [];
+}
+
+/** The company limits a publish would compare the report with (ADR-074). */
+async function policyVersionNow(tx: Tx, organizationId: string) {
+  const [bundle] = await tx
+    .select({ version: policyBundles.version })
+    .from(policyBundles)
+    .where(and(eq(policyBundles.organizationId, organizationId), eq(policyBundles.active, true)));
+  return bundle ? String(bundle.version) : 'default';
+}
 
 /** The latest check anyone asked for on this review. RLS confines every row to the bound organization. */
 export async function readLatestEvaluationInTx(
@@ -64,6 +97,7 @@ export async function readLatestEvaluationInTx(
       id: domainEvents.aggregateId,
       requestedAt: domainEvents.occurredAt,
       specSha256: sql<string>`${domainEvents.payload} ->> 'spec_sha256'`,
+      simulationRunId: sql<string>`${domainEvents.payload} ->> 'simulation_run_id'`,
     })
     .from(domainEvents)
     .where(
@@ -141,14 +175,36 @@ export async function readLatestEvaluationInTx(
     finishedAt: row.createdAt,
     report,
     modelName: profile?.alias ?? report?.model.model_id ?? null,
-    outdated: !report
-      ? null
-      : Date.parse(report.expires_at) <= now.getTime()
-        ? 'expired'
-        : profile?.status !== 'active' || profile.version !== report.model.profile_version
-          ? 'model_changed'
-          : null,
+    outdated: report
+      ? await whyOutdated(tx, organizationId, report, {
+          now,
+          profile,
+          simulationRunId: request.simulationRunId,
+        })
+      : null,
   };
+}
+
+/** The first reason a publish would refuse this report now, so the page never offers one that it would. */
+async function whyOutdated(
+  tx: Tx,
+  organizationId: string,
+  report: EvaluationReportV3,
+  facts: {
+    now: Date;
+    profile: { status: string; version: number } | undefined;
+    simulationRunId: string;
+  },
+): Promise<AgentEvaluationView['outdated']> {
+  const { now, profile } = facts;
+  if (Date.parse(report.expires_at) <= now.getTime()) return 'expired';
+  if (profile?.status !== 'active' || profile.version !== report.model.profile_version)
+    return 'model_changed';
+  if (!reportCoversSkills(report, await skillsOf(tx, organizationId, facts.simulationRunId)))
+    return 'skills_not_checked';
+  if (report.policy_version !== (await policyVersionNow(tx, organizationId)))
+    return 'limits_changed';
+  return null;
 }
 
 /** Whether another request would only repeat one that is still being answered. */

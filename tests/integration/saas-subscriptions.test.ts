@@ -21,7 +21,7 @@ import {
 import { sql } from 'drizzle-orm';
 import pg from 'pg';
 import { beforeAll, afterAll, describe, expect, it } from 'vitest';
-import { seedPlan } from '../helpers/saas';
+import { seedPlan, seedRateCard } from '../helpers/saas';
 import { urls } from '../helpers/stack';
 
 describe('subscriptions in the application role', () => {
@@ -156,6 +156,27 @@ describe('subscriptions in the application role', () => {
         advanceSubscriptionInTx(tx, service, { subscriptionId: sub.id, now: sub.currentPeriodEnd }),
       ),
     ).resolves.toBe('not_due');
+  });
+  it('refuses a move to a plan whose card starts after the next period does', async () => {
+    const who = await tenant('cloud');
+    const now = await seedPlan({ mode: 'cloud', rateCard: await seedRateCard() });
+    await startSubscription(db.db, who, now);
+    const { subscription } = await getBillingOverview(db.db, who, { billingEnabled: true });
+    const after = (days: number) =>
+      new Date(subscription!.currentPeriodEnd.getTime() + days * 86_400_000);
+    const on = async (effectiveFrom: Date) =>
+      (await seedPlan({ mode: 'cloud', rateCard: await seedRateCard({ effectiveFrom }) }))
+        .planVersionId;
+    await expect(
+      changePlan(db.db, who, { toPlanVersionId: await on(after(30)), expectedVersion: 1 }),
+    ).rejects.toMatchObject({ code: 'RATE_CARD_NOT_APPROVED' });
+    const unchanged = await getBillingOverview(db.db, who, { billingEnabled: true });
+    expect(unchanged.subscription!.version).toBe(1);
+    expect(unchanged.scheduledPlanChange).toBeFalsy();
+    // A card that will be in force by then is fine, though it is not in force today.
+    await expect(
+      changePlan(db.db, who, { toPlanVersionId: await on(after(-1)), expectedVersion: 1 }),
+    ).resolves.toMatchObject({ excess: {} });
   });
   it('records deferred downgrade and keeps every membership', async () => {
     const who = await tenant();

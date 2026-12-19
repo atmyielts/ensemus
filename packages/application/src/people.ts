@@ -19,11 +19,13 @@ import {
   type TenantContext,
   type Tx,
 } from '@ensemus/database';
+import { ssoMemberLinks } from '@ensemus/database/product';
 import { can, type Capability } from '@ensemus/domain/policy';
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError, foreignReference, pgCode } from './errors';
 import { emit } from './events';
+import { putAwayFormerAuthority } from './former-authority';
 import { idSchema } from './ids';
 import { clientsFilter, projectsFilter, type ArchivedFilter } from './project-pages';
 import { idFromRequest } from './request-id';
@@ -31,6 +33,8 @@ import { assertActiveMember, closeReviewsForLostAccess } from './work';
 import { assertInteractivePrivilege, withPrivilegeTx as withTenantTx } from './product/privileged';
 import { queueInvitationMail, type InvitationMail } from './platform-mail';
 import { rowLockTarget } from './row-lock';
+import { loadPlanTerms } from './saas/catalog';
+import { loadEntitlementMetadataInTx } from './saas/entitlement-metadata';
 
 const FOREIGN_KEY_VIOLATION = '23503';
 const name = z.string().trim().min(1).max(200);
@@ -372,6 +376,83 @@ export async function disableMember(
     });
     await revokeInvitationsBy(tx, context, input.membershipId, 'INVITER_DISABLED');
     await closeReviewsForLostAccess(tx, context, { approverMembershipId: input.membershipId });
+  });
+}
+
+/** Refuses a person whom the caller may not bring back, or whom a directory or the plan keeps out. */
+async function loadRestorable(tx: Tx, context: TenantContext, membershipId: string) {
+  const [target] = await tx
+    .select({ role: memberships.role, status: memberships.status, userId: memberships.userId })
+    .from(memberships)
+    .where(eq(memberships.id, membershipId))
+    .for('no key update');
+  if (!target) throw new AppError('NOT_FOUND');
+  if (target.role === 'owner' && context.role !== 'owner') throw new AppError('FORBIDDEN');
+  if (target.status !== 'disabled') throw new AppError('INVALID_STATE');
+  // Stands even when an administrator disabled them too: only the directory undoes what it did.
+  const [directory] = await tx
+    .select({ membershipId: ssoMemberLinks.membershipId })
+    .from(ssoMemberLinks)
+    .where(
+      and(eq(ssoMemberLinks.membershipId, membershipId), eq(ssoMemberLinks.state, 'deprovisioned')),
+    );
+  if (directory) throw new AppError('DIRECTORY_TURNED_OFF');
+  await assertPlanTakesAnother(tx, context);
+  return target;
+}
+
+/** The plan's number of active people is checked at renewal too. No plan, or no number on it, is no limit. */
+async function assertPlanTakesAnother(tx: Tx, context: TenantContext) {
+  const [organization] = await tx
+    .select({ commercialMode: organizations.commercialMode })
+    .from(organizations)
+    .where(eq(organizations.id, context.organizationId));
+  if (!organization) throw new AppError('NOT_FOUND');
+  if (organization.commercialMode === 'sovereign') return;
+  const { planVersionId } = await loadEntitlementMetadataInTx(tx, context);
+  const plan = planVersionId ? await loadPlanTerms(tx, planVersionId) : null;
+  if (plan?.maxActiveMembers == null) return;
+  const [active] = await tx
+    .select({ n: sql<number>`count(*)::int` })
+    .from(memberships)
+    .where(eq(memberships.status, 'active'));
+  if ((active?.n ?? 0) >= plan.maxActiveMembers) throw new AppError('PLAN_MEMBER_LIMIT');
+}
+
+/**
+ * Brings back somebody whose access was turned off, with the role, teams and work they had (ADR-072). What
+ * they could act through before stays gone: every session is ended first, so if that fails nothing is
+ * restored, and their keys, rules and repeating work are put away in the same change as their return.
+ */
+export async function restoreMember(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { membershipId: string },
+  deps: { endSessions: (userId: string) => Promise<void> },
+) {
+  requireCapability(context, 'member.manage');
+  const { membershipId } = parse(z.strictObject({ membershipId: identifier }), input);
+  const { userId } = await withTenantTx(database, context, async (tx) => {
+    await serializeMemberChanges(tx, context.organizationId);
+    await assertInteractivePrivilege(tx, context, 'member.manage');
+    return loadRestorable(tx, context, membershipId);
+  });
+  await deps.endSessions(userId);
+  return withTenantTx(database, context, async (tx) => {
+    await serializeMemberChanges(tx, context.organizationId);
+    await assertInteractivePrivilege(tx, context, 'member.manage');
+    // Before the membership row is locked: a worker holding a run's row may be waiting to read it.
+    await putAwayFormerAuthority(tx, context, membershipId);
+    await loadRestorable(tx, context, membershipId);
+    await tx.update(memberships).set({ status: 'active' }).where(eq(memberships.id, membershipId));
+    await appendAudit(tx, {
+      organizationId: context.organizationId,
+      actorType: 'user',
+      actorId: context.membershipId,
+      action: 'member.restored',
+      targetRef: `membership:${membershipId}`,
+      decision: 'allow',
+    });
   });
 }
 

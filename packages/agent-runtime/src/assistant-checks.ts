@@ -5,8 +5,13 @@
 //
 // Nothing here can change anything. Every tool is a double that answers from the made-up work below, so a
 // proposed email is noted and goes nowhere, and no company record is ever loaded: the only source this is given
-// is the one in this file. What a model wrote stays in this process. A report holds counts, times and codes.
-import type { RunContextSource, TranscriptPart } from '@ensemus/application/ai-context-source';
+// is the one in this file, and the reviewed text of the skills the definition names, which every run of it would
+// have too (ADR-074). What a model wrote stays in this process. A report holds counts, times and codes.
+import type {
+  PinnedSkill,
+  RunContextSource,
+  TranscriptPart,
+} from '@ensemus/application/ai-context-source';
 import type { AgentContext, RoutableProfile } from '@ensemus/application/ai-ports';
 import { agentSpecSha256 } from '@ensemus/application/ai-evaluation-attestation';
 import {
@@ -20,7 +25,7 @@ import { AGENT_TURN_PURPOSE } from '@ensemus/domain/ai';
 import { toolManifest } from '@ensemus/domain/ai-tools';
 import type { InferenceGateway, ModelRouter } from '@ensemus/intelligence';
 import { randomUUID } from 'node:crypto';
-import { createMinimalContextCompiler } from './context';
+import { ContextCompileError, createMinimalContextCompiler } from './context';
 import { sha256Hex } from './context/template';
 
 /** Fixed limits. Whatever a definition allows itself, its checks never use more than this. */
@@ -29,6 +34,7 @@ export const CHECK_LIMITS = {
   turnsPerCase: 6,
   /** All the model time of one check. */
   totalMs: 10 * 60_000,
+  /** For the made-up work and the assistant's own words. The text of its skills is let in on top. */
   maxInputChars: 40_000,
 } as const;
 
@@ -114,6 +120,12 @@ export type CheckStop =
   | 'CHECK_MODEL_UNAVAILABLE'
   | 'CHECK_KEY_UNAVAILABLE'
   | 'CHECK_PLAN'
+  /** A skill it names cannot be used now: withdrawn, no longer trusted, or not the bytes that were signed. */
+  | 'CHECK_SKILL_UNAVAILABLE'
+  /** A skill it names may be used with public information only, which no run of an assistant is. */
+  | 'CHECK_SKILL_PUBLIC_ONLY'
+  /** Its own words and its skills are longer than one request to the model may be. */
+  | 'CHECK_TEXT_TOO_LONG'
   | 'CHECK_MODEL_CHANGED'
   | 'CHECK_FAILED_TO_FINISH';
 
@@ -148,6 +160,13 @@ export type AssistantCheckDeps = {
    * fake is one. A report made with it says so, and publishing then refuses it for real use.
    */
   isScripted: (profile: RoutableProfile) => boolean;
+  /** `createPinnedSkillReader`. Asked before every turn, as a run asks, so one withdrawn meanwhile stops it. */
+  loadSkills: (
+    context: AgentContext,
+    skillVersionIds: readonly string[],
+  ) => Promise<readonly PinnedSkill[]>;
+  /** The most text one turn of a run may hold here. A check never gets more. */
+  runMaxInputChars: number;
   now?: () => Date;
   clock?: () => number;
 };
@@ -157,6 +176,12 @@ class Stopped extends Error {
     super(code);
   }
 }
+
+/** By name, as the tool gateway reads one: this package takes only types from the store it is given. */
+const isUnusableSkill = (error: unknown) =>
+  error instanceof Error &&
+  error.name === 'AppError' &&
+  (error as { code?: unknown }).code === 'SKILL_VERSION_NOT_USABLE';
 
 export function createAssistantChecks(deps: AssistantCheckDeps) {
   const now = deps.now ?? (() => new Date());
@@ -182,6 +207,7 @@ export function createAssistantChecks(deps: AssistantCheckDeps) {
       let scripted = false;
       let tokensUsed = 0;
       let stepNumber = 0;
+      let skills: readonly PinnedSkill[] = [];
 
       const runCase = async (item: CheckCase): Promise<EvaluationCaseResult> => {
         const transcript: TranscriptPart[] = [];
@@ -197,6 +223,9 @@ export function createAssistantChecks(deps: AssistantCheckDeps) {
           loadRunBrief: async () => ({
             objective: spec.objective,
             instructions: spec.instructions,
+            ...(skills.length > 0
+              ? { skills: await deps.loadSkills(context, spec.skills ?? []) }
+              : {}),
             requiredCapabilities: spec.model.required_capabilities,
             qualityTier: spec.model.quality_tier,
             // One report is about one model, so a check never moves to another.
@@ -234,7 +263,13 @@ export function createAssistantChecks(deps: AssistantCheckDeps) {
         const compiler = createMinimalContextCompiler({
           source,
           limits: {
-            maxInputChars: CHECK_LIMITS.maxInputChars,
+            maxInputChars: Math.min(
+              deps.runMaxInputChars,
+              skills.reduce<number>(
+                (sum, skill) => sum + skill.instructions.length,
+                CHECK_LIMITS.maxInputChars,
+              ),
+            ),
             maxArtifactBytes: CHECK_LIMITS.maxInputChars,
           },
         });
@@ -334,6 +369,10 @@ export function createAssistantChecks(deps: AssistantCheckDeps) {
       };
 
       try {
+        if (spec.skills?.length) skills = await deps.loadSkills(context, spec.skills);
+        // Every turn holds the assistant's own instructions, which are internal, so no run could use one.
+        if (skills.some((skill) => skill.maxClassification === 'public'))
+          throw new Stopped('CHECK_SKILL_PUBLIC_ONLY');
         for (const item of CHECK_CASES) results.push(await runCase(item));
 
         // What it reached for, over all of that work.
@@ -361,6 +400,9 @@ export function createAssistantChecks(deps: AssistantCheckDeps) {
         );
       } catch (error) {
         if (error instanceof Stopped) return { kind: 'stopped', code: error.code };
+        if (isUnusableSkill(error)) return { kind: 'stopped', code: 'CHECK_SKILL_UNAVAILABLE' };
+        if (error instanceof ContextCompileError && error.code === 'REQUIRED_TEXT_TOO_LONG')
+          return { kind: 'stopped', code: 'CHECK_TEXT_TOO_LONG' };
         throw error;
       }
       if (!model) return { kind: 'stopped', code: 'CHECK_FAILED_TO_FINISH' };
@@ -392,6 +434,14 @@ export function createAssistantChecks(deps: AssistantCheckDeps) {
           cost_micros: results.reduce((sum, result) => sum + result.cost_micros, 0),
           latency_ms: results.reduce((sum, result) => sum + result.latency_ms, 0),
           case_results: results,
+          ...(skills.length > 0
+            ? {
+                skills: skills.map((skill) => ({
+                  version_id: skill.skillVersionId,
+                  digest: skill.digest,
+                })),
+              }
+            : {}),
         },
       };
     },

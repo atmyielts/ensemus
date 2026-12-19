@@ -18,7 +18,9 @@ import {
   NO_DELEGATION,
   readOrgDelegationLimits,
   remainingForChildren,
+  standingDelegationLimits,
   type DelegationInput,
+  type WrittenPolicy,
 } from './delegation';
 
 const limits = {
@@ -760,5 +762,81 @@ describe('decideDelegation', () => {
         }),
       ),
     ).toEqual(denied('DELEGATION_FANOUT'));
+  });
+});
+
+describe('standingDelegationLimits (ADR-074)', () => {
+  const policy = (
+    version: number,
+    depth: number,
+    fanOut: number,
+    over: Partial<WrittenPolicy> = {},
+  ): WrittenPolicy => ({
+    version,
+    document: {
+      organization_policy: {
+        agent_limits: { max_delegation_depth: depth, max_delegation_fan_out: fanOut },
+      },
+    },
+    active: false,
+    beforeRunBegan: true,
+    ...over,
+  });
+  const now = { active: true };
+  const since = { beforeRunBegan: false };
+
+  it('is the limits in force when nothing has changed since the assistant was published', () => {
+    expect(
+      standingDelegationLimits({ policies: [policy(1, 2, 3, now)], publishedUnder: ['1'] }),
+    ).toEqual({ maxDepth: 2, maxFanOut: 3 });
+  });
+
+  it('is none with no version, or for an assistant published before there was one', () => {
+    expect(standingDelegationLimits({ policies: [], publishedUnder: ['default'] })).toEqual(
+      NO_DELEGATION,
+    );
+    expect(
+      standingDelegationLimits({ policies: [policy(1, 2, 3, now)], publishedUnder: ['default'] }),
+    ).toEqual(NO_DELEGATION);
+  });
+
+  it('never gives a published assistant more than it was published under', () => {
+    const policies = [policy(1, 1, 1), policy(2, 5, 5, now)];
+    expect(standingDelegationLimits({ policies, publishedUnder: ['1'] })).toEqual({
+      maxDepth: 1,
+      maxFanOut: 1,
+    });
+    // Nor one further down a chain, through an assistant published later.
+    expect(standingDelegationLimits({ policies, publishedUnder: ['2', '1'] }).maxDepth).toBe(1);
+  });
+
+  it('never gives a run already going more than when it began', () => {
+    // Published while the limits were wide, begun while they were narrow, and widened since.
+    const policies = [policy(1, 5, 5), policy(2, 1, 1), policy(3, 5, 5, { ...now, ...since })];
+    expect(standingDelegationLimits({ policies, publishedUnder: ['1'] })).toEqual({
+      maxDepth: 1,
+      maxFanOut: 1,
+    });
+  });
+
+  it('takes away at once, and does not give back to that run when it is raised again', () => {
+    const lowered = [policy(1, 3, 3), policy(2, 0, 0, { ...now, ...since })];
+    expect(standingDelegationLimits({ policies: lowered, publishedUnder: ['1'] })).toEqual(
+      NO_DELEGATION,
+    );
+    const raised = [policy(1, 3, 3), policy(2, 0, 0, since), policy(3, 3, 3, { ...now, ...since })];
+    expect(standingDelegationLimits({ policies: raised, publishedUnder: ['1'] })).toEqual(
+      NO_DELEGATION,
+    );
+    // A run begun after that is held by what it was published under and what is in force.
+    const later = raised.map((row) => ({ ...row, beforeRunBegan: true }));
+    expect(standingDelegationLimits({ policies: later, publishedUnder: ['1'] }).maxDepth).toBe(3);
+  });
+
+  it('reads a version it cannot understand as none', () => {
+    const broken = { ...policy(2, 5, 5, now), document: 'open' };
+    expect(
+      standingDelegationLimits({ policies: [policy(1, 5, 5), broken], publishedUnder: ['1'] }),
+    ).toEqual(NO_DELEGATION);
   });
 });

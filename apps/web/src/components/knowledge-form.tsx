@@ -22,6 +22,7 @@ import { sharingReason } from '@/lib/reason-words';
 import { DescribedChoices, type DescribedChoice } from './knowledge-view';
 import { SubmitButton } from './submit-button';
 import { ClassificationBadge, Empty, ErrorNotice } from './ui';
+import { useText } from '@/components/words';
 
 /** A field, or a set of described choices that submits like a select under the same name. */
 type FormField =
@@ -52,6 +53,7 @@ export function KnowledgeForm({
   /** Secondary, ghost or danger, when this form is not the one primary action in its area. */
   submitClassName?: string;
 }) {
+  const t = useText('knowledge');
   const [state, dispatch] = useActionState(action, {}),
     notice = useRef<HTMLDivElement>(null),
     resultHeading = useRef<HTMLHeadingElement>(null),
@@ -64,7 +66,7 @@ export function KnowledgeForm({
   return (
     <>
       <div className="form-notice" ref={notice} tabIndex={-1}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={t.language === 'en' ? undefined : state.message} />
       </div>
       <form className={className} action={dispatch}>
         {description && <p className="muted">{description}</p>}
@@ -92,7 +94,7 @@ export function KnowledgeForm({
             <Label key={field.name} htmlFor={id}>
               <span id={id + '-label'}>
                 {field.label}
-                {field.required ? '' : ' (optional)'}
+                {field.required ? '' : ` ${t('(optional)')}`}
               </span>
               {field.help && <small id={help}>{field.help}</small>}
               {field.kind === 'select' ? (
@@ -155,20 +157,26 @@ export function KnowledgeForm({
         </div>
       </form>
       {state.searched && (
-        <section aria-label="Source passages" className="stack">
+        <section aria-label={t('Source passages')} className="stack">
           <div className="section-heading">
             <h2 tabIndex={-1} ref={resultHeading}>
-              Source passages
+              {t('Source passages')}
             </h2>
             {found > 0 && (
               <p>
-                {found} {found === 1 ? 'passage' : 'passages'} found in documents you can read
+                {t.count(
+                  found,
+                  '1 passage found in documents you can read',
+                  '{count} passages found in documents you can read',
+                )}
               </p>
             )}
           </div>
           {!found ? (
-            <Empty title="No matching passages">
-              Nothing in the documents you can read uses those words. Try fewer or different words.
+            <Empty title={t('No matching passages')}>
+              {t(
+                'Nothing in the documents you can read uses those words. Try fewer or different words.',
+              )}
             </Empty>
           ) : (
             <Card asChild>
@@ -179,19 +187,22 @@ export function KnowledgeForm({
                       <p className="pre-wrap result-snippet">{p.text}</p>
                       <div className="row result-meta">
                         <span>
-                          From{' '}
-                          <Link
-                            href={`/o/${hidden.organizationId}/knowledge/sources/${p.sourceId}`}
-                          >
-                            {p.title}
-                          </Link>
+                          {t.parts('From {link}', {
+                            link: (
+                              <Link
+                                href={`/o/${hidden.organizationId}/knowledge/sources/${p.sourceId}`}
+                              >
+                                {p.title}
+                              </Link>
+                            ),
+                          })}
                         </span>
-                        <ClassificationBadge value={p.classification} />
+                        <ClassificationBadge value={p.classification} t={t} />
                         <Link
                           className="result-action"
                           href={`/o/${hidden.organizationId}/knowledge/facts/new?chunk=${p.chunkId}`}
                         >
-                          Propose a fact from this passage
+                          {t('Propose a fact from this passage')}
                         </Link>
                       </div>
                     </li>

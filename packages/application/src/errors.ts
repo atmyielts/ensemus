@@ -73,10 +73,12 @@ export type ErrorCode =
   | 'NO_ELIGIBLE_APPROVER'
   | 'DELEGATION_DENIED'
   | 'KNOWLEDGE_SOURCE_CLOSED'
+  | 'KNOWLEDGE_FILE_INFECTED'
   | 'KNOWLEDGE_FORMAT_UNSUPPORTED'
   | 'KNOWLEDGE_GRANT_TOO_WIDE'
   | 'KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE'
   | 'KNOWLEDGE_NO_MODEL'
+  | 'KNOWLEDGE_MODEL_NOT_CHOSEN'
   | 'KNOWLEDGE_FACT_NEEDS_EVIDENCE'
   | 'KNOWLEDGE_FACT_NEEDS_PERSON'
   | 'KNOWLEDGE_ARTIFACT_NOT_GROUNDED'
@@ -117,6 +119,9 @@ export type ErrorCode =
   | 'TAX_PROVIDER_UNAVAILABLE'
   | 'INVOICE_NOT_PAYABLE'
   | 'PAYMENT_NOT_RESOLVABLE'
+  | 'PAYMENT_DOES_NOT_MATCH'
+  | 'PAYMENT_REFERENCE_USED'
+  | 'PAYMENT_UNDER_WAY'
   | 'PAYMENT_PROCESSOR_NOT_CONFIGURED'
   | 'TENANT_READ_ONLY'
   | 'TENANT_SUSPENDED'
@@ -191,7 +196,9 @@ export type ErrorCode =
   | 'CLIENT_ARCHIVED'
   | 'PROJECT_ARCHIVED'
   | 'ACCESS_CHANGE_UNCONFIRMED'
-  | 'MANAGER_CYCLE';
+  | 'MANAGER_CYCLE'
+  | 'DIRECTORY_TURNED_OFF'
+  | 'PLAN_MEMBER_LIMIT';
 
 const MESSAGES: Record<ErrorCode, string> = {
   IDEMPOTENCY_KEY_REUSED: 'This request key was already used with different details.',
@@ -284,11 +291,14 @@ const MESSAGES: Record<ErrorCode, string> = {
   NO_ELIGIBLE_APPROVER: 'Nobody else can approve this, so it was not sent.',
   DELEGATION_DENIED: 'An agent cannot give another agent more than it has itself.',
   KNOWLEDGE_SOURCE_CLOSED: 'This source has been removed, and cannot be used again.',
+  KNOWLEDGE_FILE_INFECTED:
+    'The virus check found something unsafe in this file, so it cannot be downloaded.',
   KNOWLEDGE_FORMAT_UNSUPPORTED: 'That kind of file cannot be added to company knowledge yet.',
   KNOWLEDGE_GRANT_TOO_WIDE: 'A source this sensitive cannot be shared that widely.',
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE:
     'Who can see this comes from where it is stored. Change it there.',
   KNOWLEDGE_NO_MODEL: 'No approved model can answer this. Your documents were not sent anywhere.',
+  KNOWLEDGE_MODEL_NOT_CHOSEN: 'Choose a model that is approved for a question this private.',
   KNOWLEDGE_FACT_NEEDS_EVIDENCE:
     'A fact has to rest on a passage from a source that is still open.',
   KNOWLEDGE_FACT_NEEDS_PERSON:
@@ -334,6 +344,9 @@ const MESSAGES: Record<ErrorCode, string> = {
   TAX_PROVIDER_UNAVAILABLE: 'Tax could not be worked out just now. Nothing was charged.',
   INVOICE_NOT_PAYABLE: 'This invoice cannot be paid in its current state.',
   PAYMENT_NOT_RESOLVABLE: 'Only a payment in an unknown state can be resolved.',
+  PAYMENT_DOES_NOT_MATCH: 'The amount or the currency is not what this invoice asks for.',
+  PAYMENT_REFERENCE_USED: 'This payment reference has already settled an invoice.',
+  PAYMENT_UNDER_WAY: 'A payment for this invoice is under way. Wait until it ends.',
   PAYMENT_PROCESSOR_NOT_CONFIGURED: 'Payments are not set up on this deployment.',
   TENANT_READ_ONLY:
     'This organization is read-only, so nothing can be changed. Billing and support still work.',
@@ -430,6 +443,10 @@ const MESSAGES: Record<ErrorCode, string> = {
   ACCESS_CHANGE_UNCONFIRMED:
     'That would change who can see this. Check who gains or loses sight of it, then confirm.',
   MANAGER_CYCLE: 'Someone cannot report to themselves, or to anyone who reports to them.',
+  DIRECTORY_TURNED_OFF:
+    'Your company directory turned this person’s access off, so it can only be turned on again there.',
+  PLAN_MEMBER_LIMIT:
+    'Your plan has no room for another active person. Disable someone else or change the plan first.',
 };
 
 export class AppError extends Error {
@@ -524,10 +541,12 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   NO_ELIGIBLE_APPROVER: 409,
   DELEGATION_DENIED: 403,
   KNOWLEDGE_SOURCE_CLOSED: 409,
+  KNOWLEDGE_FILE_INFECTED: 403,
   KNOWLEDGE_FORMAT_UNSUPPORTED: 415,
   KNOWLEDGE_GRANT_TOO_WIDE: 403,
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE: 409,
   KNOWLEDGE_NO_MODEL: 409,
+  KNOWLEDGE_MODEL_NOT_CHOSEN: 409,
   KNOWLEDGE_FACT_NEEDS_EVIDENCE: 409,
   KNOWLEDGE_FACT_NEEDS_PERSON: 403,
   KNOWLEDGE_ARTIFACT_NOT_GROUNDED: 409,
@@ -567,6 +586,9 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   TAX_PROVIDER_UNAVAILABLE: 503,
   INVOICE_NOT_PAYABLE: 409,
   PAYMENT_NOT_RESOLVABLE: 409,
+  PAYMENT_DOES_NOT_MATCH: 409,
+  PAYMENT_REFERENCE_USED: 409,
+  PAYMENT_UNDER_WAY: 409,
   PAYMENT_PROCESSOR_NOT_CONFIGURED: 409,
   TENANT_READ_ONLY: 403,
   TENANT_SUSPENDED: 403,
@@ -641,6 +663,8 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   PROJECT_ARCHIVED: 409,
   ACCESS_CHANGE_UNCONFIRMED: 409,
   MANAGER_CYCLE: 409,
+  DIRECTORY_TURNED_OFF: 409,
+  PLAN_MEMBER_LIMIT: 409,
 };
 
 /**
@@ -686,6 +710,9 @@ export const LOCK_NOT_AVAILABLE = '55P03';
 
 /** How long a caller refused as TENANT_BUSY is asked to wait before it sends the same request again. */
 export const TENANT_BUSY_RETRY_AFTER_SECONDS = 1;
+
+/** The same for RESTORE_PENDING: as long as the addresses of rules and webhooks ask a sender to wait. */
+export const RESTORE_PENDING_RETRY_AFTER_SECONDS = 30;
 
 /**
  * Refusals after which the identical request can be sent again: it did nothing, and what stood in its

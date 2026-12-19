@@ -3,6 +3,7 @@
 import { withTenantTx, type AppDatabase, type TenantContext } from '@ensemus/database';
 import { sql } from 'drizzle-orm';
 import { AppError } from '../errors';
+import { readableWork } from '../work-access';
 import { requireSearchPerson, searchLimit, searchQuery } from './retrieval';
 
 export const COMPANY_SEARCH_KINDS = [
@@ -60,7 +61,7 @@ export async function searchCompany(
                ts_rank_cd(to_tsvector('simple', w.title), websearch_to_tsquery('simple', ${query})) as score
           from work.work_units w
          where ${kinds.includes('work_unit')} and w.organization_id = ${org}::uuid
-           and knowledge.can_read_work(w.id, app.current_membership_id())
+           and ${readableWork(sql`w.id`, sql`app.current_membership_id()`)}
            and to_tsvector('simple', w.title) @@ websearch_to_tsquery('simple', ${query})
         union all
         select 'client', c.id, c.display_name, case when c.archived_at is null then null::text else 'Archived' end,

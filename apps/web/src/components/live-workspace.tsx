@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import { Button } from '@/components/ui/button';
+import { useText } from '@/components/words';
 import { followLive } from '@/lib/live-connection';
 import {
   isInTheMiddle,
@@ -45,6 +46,7 @@ export function LiveWorkspace({
   initial: LiveWorkspaceState;
   children: ReactNode;
 }) {
+  const t = useText('shell');
   const router = useRouter();
   const [state, setState] = useState(initial);
   const [seen, setSeen] = useState(initial.stamp);
@@ -80,7 +82,7 @@ export function LiveWorkspace({
         workspace(data) {
           const next = readWorkspaceState(data);
           if (!next || next.stamp === latest.current.stamp) return;
-          const sentence = newsSentence(latest.current, next);
+          const sentence = newsSentence(latest.current, next, t);
           if (sentence) setSaid(sentence);
           latest.current = next;
           setState(next);
@@ -91,7 +93,7 @@ export function LiveWorkspace({
       clearTimeout(start);
       unfollow?.();
     };
-  }, [url, isClaimed, router]);
+  }, [url, isClaimed, router, t]);
 
   const live = useMemo(() => ({ state, claim }), [state, claim]);
   return (
@@ -122,6 +124,7 @@ export function useLiveCount(icon: string, rendered: number | undefined) {
  * is told instead, and the page changes when they ask or when they have finished.
  */
 export function RefreshOnNews() {
+  const t = useText('shell');
   const router = useRouter();
   const stamp = useContext(LiveWorkspaceContext)?.state.stamp;
   const shown = useRef(stamp);
@@ -163,9 +166,9 @@ export function RefreshOnNews() {
     <div role="status">
       {held && (
         <p className="notice">
-          There is something new here. It waits until you have finished.{' '}
+          {t('There is something new here. It waits until you have finished.')}{' '}
           <Button type="button" variant="outline" size="sm" onClick={show}>
-            Show it now
+            {t('Show it now')}
           </Button>
         </p>
       )}

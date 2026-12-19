@@ -9,6 +9,7 @@ import {
   createRestoreGate,
   createWorkUnit,
   readArtifact,
+  inspectTombstoneLedger,
   reapplyTombstoneLedger,
   requalifyGeneratedRestoreDebt,
   requestExecution,
@@ -147,6 +148,8 @@ describe('knowledge source ledger reapply', () => {
     expect(await countUnappliedTombstones(database.db, store, owner)).toBe(1);
     const gate = createRestoreGate({ database: database.db, store });
     await expect(gate.assertServing(owner)).rejects.toEqual(new AppError('RESTORE_PENDING'));
+    const reported = await inspectTombstoneLedger(worker.db, store, createServiceContext);
+    expect(reported).toMatchObject({ unconfirmed: 1, toApply: 0, failed: 0 });
     const waiting = await reapply();
     expect(waiting.unconfirmed).toBe(1);
     expect(waiting.tombstonesAdded).toBe(0);

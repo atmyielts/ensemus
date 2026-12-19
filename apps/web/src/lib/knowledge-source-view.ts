@@ -1,5 +1,13 @@
-import { grantAllowedFor } from '@ensemus/domain/knowledge';
+import { grantAllowedFor, type ScanState } from '@ensemus/domain/knowledge';
 import type { Classification } from '@ensemus/domain/policy';
+
+/** What the malware check of a file found, beside its name on the source page. */
+export const MALWARE_CHECK: Readonly<Record<ScanState, string>> = {
+  not_scanned: 'Not scanned',
+  clean: 'Checked: no malware detected',
+  infected: 'Unsafe: malware found',
+  scan_failed: 'The check did not finish',
+};
 
 export type SharingPerson = { membershipId: string; name: string };
 export type SharingTeam = { id: string; name: string };

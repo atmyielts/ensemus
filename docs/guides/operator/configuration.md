@@ -36,6 +36,9 @@ These are the ones you are expected to set. None is a secret.
 | `ENSEMUS_MODE` | `web`, `worker`, `agent-worker`, `connector-worker`, `sandbox-worker`, `ops.js tenant provision` | **Yes.** The code has no default, so outside Compose it must be set | `sovereign` | `cloud`, `byom` or `sovereign`. Any other value is a `ConfigError` |
 | `ENSEMUS_PUBLIC_URL` | `web`, `worker`, `connector-worker`, `mail-worker`, `alert-worker`, `ops.js tenant provision` | **Yes**, in the same way | `https://localhost:8443` | The address people use. It has to be a URL with no slash at the end. Sign-in trusts this origin and no other, and it decides whether cookies are marked `Secure` |
 | `ENSEMUS_ALLOW_SIGNUP` | `web` | No | `false` | `true` lets anyone who can reach this deployment create an account and an organization of their own. Joining yours still takes an invitation |
+| `ENSEMUS_FRONT_PAGE` | `web` | No | `website` | What someone who is not signed in sees at the first address. `sign-in` opens the sign-in form there, which suits a company that runs Ensemus for itself. The other public pages stay where they are |
+| `ENSEMUS_PUBLIC_CONTACT_EMAIL` | `web` | No | Empty | An address shown to anyone on the Contact page. Empty, the page offers none |
+| `ENSEMUS_SECURITY_CONTACT_EMAIL` | `web` | No | Empty | An address shown to anyone on the Security page, for someone who cannot sign in. Empty, the page says none has been published |
 | `ENSEMUS_HOSTNAME` | `proxy` | For anything but `localhost` | `localhost` | The one name the proxy answers to. The name alone, with no scheme or port. It has to match `ENSEMUS_PUBLIC_URL`. Any other name fails at the TLS handshake |
 | `ENSEMUS_BIND_ADDRESS` | Compose | No | `127.0.0.1` | The host address the proxy's port is published on. The default reaches nothing beyond this host |
 | `ENSEMUS_HTTPS_PORT` | Compose | No | `8443` | The host port for HTTPS |
@@ -81,7 +84,8 @@ Each is a file under `.local/secrets`, mounted at `/run/secrets`, unless the las
 | `OBJECT_STORAGE_LEDGER_ACCESS_KEY` | `dispatcher`, the diagnostics command | **Yes** | `objects_ledger_access_key` |
 | `OBJECT_STORAGE_LEDGER_SECRET_KEY` | The same | **Yes** | `objects_ledger_secret_key` |
 | `SECRET_SEALING_PUBLIC_KEY` | `web`, when someone submits a credential or adds a webhook to another system, and at its first request if `ENSEMUS_MAIL_ENABLED` is `true`. Also `ops.js tenant provision` with mail on | With connections, model keys or mail | `sealing_public_key.pem` |
-| `SECRET_SEALING_PRIVATE_KEY` | `agent-worker`, `connector-worker`, `mail-worker`, and `worker` when `ENSEMUS_OUTGOING_WEBHOOKS` is `on` | **Yes** | `sealing_private_key.pem` |
+| `SECRET_SEALING_PRIVATE_KEY` | `agent-worker`, `connector-worker`, `mail-worker`, and `worker` when `ENSEMUS_OUTGOING_WEBHOOKS` is `on`. Also `ops.js sealing` | **Yes** | `sealing_private_key.pem` |
+| `SECRET_SEALING_PREVIOUS_PRIVATE_KEY` | The same | Only while you change the sealing key. It opens what the old key sealed, and never seals | None. `compose.sealing-rotation.yaml` mounts `sealing_previous_private_key.pem`. See [Secrets](secrets.md) |
 | `ENSEMUS_EVALUATION_SIGNING_KEY` | `agent-worker` | **Yes** | `evaluation_signing_key.pem` |
 | `ENSEMUS_MAIL_PASSWORD` | `mail-worker` | With the `mail` profile | `mail_relay_password` |
 | `ENSEMUS_TELEGRAM_BOT_TOKEN` | `alert-worker` | With the `alerts` profile | `telegram_bot_token`. A file holding `off` turns Telegram off |
@@ -89,12 +93,12 @@ Each is a file under `.local/secrets`, mounted at `/run/secrets`, unless the las
 | `SANDBOX_RUNNER_TOKEN` | `sandbox-worker`, and the sandbox runner outside Compose | With `compose.sandbox.yaml` | `sandbox_runner_token` |
 | `ENSEMUS_OAUTH_GOOGLE_CLIENT_SECRET`, `ENSEMUS_OAUTH_MICROSOFT_CLIENT_SECRET` | `connector-worker` | With that provider's client ID | You mount it with an override, and give the path in the `_FILE` setting |
 | `ENSEMUS_PADDLE_API_KEY` | `connector-worker` | If `paddle` is a checkout provider | The same |
-| `ENSEMUS_OIDC_CLIENT_ID` | `web`, only if a discovery URL is set | With OIDC | Not in `compose.yaml` |
-| `ENSEMUS_OIDC_CLIENT_SECRET` | The same | With OIDC | Not in `compose.yaml` |
+| `ENSEMUS_OIDC_CLIENT_ID` | `web`, only if a discovery URL is set | With OIDC | A setting, not a file. It is not secret |
+| `ENSEMUS_OIDC_CLIENT_SECRET` | The same | With OIDC | None. `compose.sign-in.yaml` mounts `oidc_client_secret` |
 | `DATABASE_URL_OPERATOR`, `DATABASE_URL_SUPPORT`, `DATABASE_URL_ERASER` | The `ops.js` commands | For those commands | Not in `compose.yaml`. See "Settings for operator commands" |
 | `DATABASE_URL_MARKETPLACE` | `marketplace-operator.js` | For that command | Not in `compose.yaml`. The same |
 
-`ENSEMUS_OIDC_DISCOVERY_URL` is not a secret. `web` reads it, and `compose.yaml` does not pass it. Single sign-on from this setting is off until an override sets it.
+`ENSEMUS_OIDC_DISCOVERY_URL` and `ENSEMUS_OIDC_NAME` are not secrets. `web` reads both, and both are empty until you set them. With no discovery address this sign-in is off and has no button. The name is what the button says after `Continue with`, up to 60 characters, and an empty one says `your company account`. See [Connecting an identity provider](identity-providers.md).
 
 These secret files are read by the containers themselves, not through the code's settings:
 
@@ -233,7 +237,8 @@ The gateways are in `compose.business.yaml`. The code refuses these routes with 
 | `ENSEMUS_MAIL_RELAY_TARGET` | `mail-gateway` | Empty | Your relay, as one `host:port`. The gateway refuses to start without it |
 | `ENSEMUS_MAIL_TLS` | `mail-worker` | `required` | `required` or `none`. Anything else stops the worker |
 | `ENSEMUS_MAIL_TLS_SERVER_NAME` | `mail-worker` | Empty | The name on the relay's certificate. Required unless TLS is `none` |
-| `ENSEMUS_MAIL_CA_FILE` | `mail-worker` | None. **Not passed** | A site certificate authority for the relay, as a mounted PEM file |
+| `ENSEMUS_MAIL_CA_FILE` | `mail-worker` | None | A site certificate authority for the relay, as a mounted PEM file. It replaces the public ones. `compose.mail-ca.yaml` mounts it and sets this |
+| `ENSEMUS_MAIL_CA_HOST_FILE` | `compose.mail-ca.yaml` | None. Required there | Where that file is on the host |
 | `ENSEMUS_MAIL_FROM_ADDRESS` | `mail-worker` | Empty | The address mail comes from. Required |
 | `ENSEMUS_MAIL_FROM_NAME` | `mail-worker` | `Ensemus` | The name beside it |
 | `ENSEMUS_MAIL_USERNAME` | `mail-worker` | The from address | The login at the relay |
@@ -260,8 +265,9 @@ The gateways are in `compose.business.yaml`. The code refuses these routes with 
 | `ENSEMUS_EVALUATION_PUBLIC_KEYS` | `web` | Empty | Other keys whose signed checks you accept, as `key-id:public-key` separated by commas. This deployment's own `agent-worker` is trusted without being listed |
 | `ENSEMUS_EVALUATION_PUBLIC_KEYS_FILE` | `web` | None. **Not passed** | The same list from a file. It wins over the one above |
 | `ENSEMUS_EVALUATION_REPORT_MAX_AGE_HOURS` | `web` | `168` | How old a signed check may be when an assistant is published. From 1 to 8784 |
-| `ENSEMUS_AGENT_CONTEXT_MAX_CHARS`, `ENSEMUS_AGENT_ARTIFACT_MAX_BYTES` | `agent-worker` | `1048576` each. **Not passed** | The most text one step may be given, and the largest file it may read |
-| `ENSEMUS_SECRET_CANARIES_FILE` | `agent-worker` | None. **Not passed** | A JSON list of marker values that must not appear in what is sent to a model |
+| `ENSEMUS_AGENT_CONTEXT_MAX_CHARS`, `ENSEMUS_AGENT_ARTIFACT_MAX_BYTES` | `agent-worker` | `1048576` each | The most text one step may be given, and the largest file it may read |
+| `ENSEMUS_SECRET_CANARIES_FILE` | `agent-worker`, `knowledge-worker` | None | A JSON list of made-up marker values. They must not appear in what is sent to a model, and a document that holds one is stopped. `compose.secret-canaries.yaml` mounts it and sets this |
+| `ENSEMUS_SECRET_CANARIES_HOST_FILE` | `compose.secret-canaries.yaml` | None. Required there | Where that file is on the host |
 | `ENSEMUS_CLAMD_ADDRESS` | `knowledge-worker`, `federation-worker` | None. **Not passed** by `compose.yaml` | The malware scanner, as `host:port`. `compose.malware-scan.yaml` sets it to its own `clamav` |
 | `ENSEMUS_KNOWLEDGE_SCAN_POLICY` | The same | `required` when a scanner is set. **Not passed** by `compose.yaml` | `required` or `optional`. `required` with no scanner stops the worker |
 
@@ -332,7 +338,7 @@ Do not set an ID to an empty value. An empty string is not a UUID, and it stops 
 | `ENSEMUS_OTEL_SAMPLE_RATIO` | The same | `1` | From 0 to 1. Setting it with no endpoint stops the process |
 | `ENSEMUS_OTEL_METRIC_INTERVAL_SECONDS` | The same | `60` | A whole number from 5 to 3600. Setting it with no endpoint stops the process |
 | `ENSEMUS_RELEASE` | `web`, `isolation-report`. `worker`, `dispatcher` and the diagnostics command read it too, and `compose.yaml` does not pass it to them | `unreleased` where a name has to be recorded | The release name, up to 64 characters |
-| `ENSEMUS_EXPORT_RETENTION_HOURS` | `worker` | `24`. **Not passed** | How long an export archive stays in the store. A whole number from 1 to 8760. It is the operator's to set, and is no promise to anyone |
+| `ENSEMUS_EXPORT_RETENTION_HOURS` | `worker` | `24` | How long an export archive stays in the store. A whole number from 1 to 8760. It is the operator's to set, and is no promise to anyone |
 
 ## Settings for Sovereign and signed licenses
 
@@ -392,12 +398,12 @@ These commands are in the worker image and no service runs them. `compose.yaml` 
 
 | Setting | Read by | The role behind it |
 |---|---|---|
-| `DATABASE_URL_OPERATOR` | `ops.js` `catalog`, `tenant provision`, `incident`, and the `authorize` and `coverage-*` commands of `desk` | `ensemus_operator`. It is created with no login and no password |
+| `DATABASE_URL_OPERATOR` | `ops.js` `catalog`, `invoice`, `tenant provision`, `incident`, and the `authorize` and `coverage-*` commands of `desk` | `ensemus_operator`. It is created with no login and no password |
 | `DATABASE_URL_SUPPORT` | `ops.js` `desk queue`, `show`, `reply` and `request` | `ensemus_support`. The same |
 | `DATABASE_URL_ERASER` | `ops.js` `erase run` | `ensemus_eraser`. The same |
 | `DATABASE_URL_MARKETPLACE` | `marketplace-operator.js` | `ensemus_marketplace`. Nothing creates it until you run `postgres/provision-marketplace.sql` yourself |
 
-A command is `node dist/ops.js <area> <command> --file <json>`, and the areas are `catalog`, `tenant`, `erase`, `desk` and `incident`. It exits 0 when done, 1 when something is left to do, and 2 when it refused. `tenant` and `erase` also need `DATABASE_URL_APP`. For `tenant` that has to be the `ensemus_app` login, and for `erase` the `ensemus_worker` login. `erase run` and `marketplace-operator.js` need the store keys as well, and `erase run` can need `TEMPORAL_CODEC_KEY`. The `worker` service already holds the `ensemus_worker` login and those keys. See [Provisioning and suspension](provisioning-and-suspension.md) and [Support access](support-access.md).
+A command is `node dist/ops.js <area> <command> --file <json>`, and the areas are `catalog`, `tenant`, `erase`, `desk`, `incident` and `invoice`. It exits 0 when done, 1 when something is left to do, and 2 when it refused. `tenant`, `invoice` and `erase` also need `DATABASE_URL_APP`. For `tenant` and `invoice` that has to be the `ensemus_app` login, and for `erase` the `ensemus_worker` login. `erase run` and `marketplace-operator.js` need the store keys as well, and `erase run` can need `TEMPORAL_CODEC_KEY`. The `worker` service already holds the `ensemus_worker` login and those keys. See [Provisioning and suspension](provisioning-and-suspension.md) and [Support access](support-access.md).
 
 ## Settings for the project's own scripts
 
@@ -453,5 +459,6 @@ A deployment does not need these. They belong to the people who build, sign and 
 | `next_server_actions_key` missing | `web` exits with `Refusing to start: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY_FILE is not set.` |
 | `ENSEMUS_TRUSTED_PROXIES` unreadable | `proxy` will not start, and who is trusted does not widen |
 | `ENSEMUS_ALLOW_SIGNUP` anything but `true` or `false` | `ConfigError`, as above. It does not fall back to on or off |
+| `ENSEMUS_FRONT_PAGE` anything but `website` or `sign-in`, or a contact setting that is not an email address | `ConfigError`, as above |
 
 A config error names the setting and never its value, so a secret cannot reach a log this way.

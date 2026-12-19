@@ -5,7 +5,7 @@ area: agents
 tickets: [UX-19]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/assistants/page.tsx, apps/web/src/app/o/[organizationId]/assistants/[runId]/page.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/run/page.tsx, packages/application/src/product/assistants.ts, packages/application/src/ai/run-control.ts]
+sources: [apps/web/src/app/o/[organizationId]/assistants/page.tsx, apps/web/src/app/o/[organizationId]/assistants/[runId]/page.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/run/page.tsx, packages/application/src/product/assistants.ts, packages/application/src/ai/run-control.ts, packages/domain/src/policy.ts, apps/web/src/components/navigation-model.ts]
 tests: []
 ---
 
@@ -17,7 +17,7 @@ tests: []
 
 ## Starting one
 
-Open a piece of work, then its assistant activity, choose a published assistant and press **Start a run**. It works with your access and no more.
+Owners and admins can start one. Open a piece of work, then its assistant activity, choose a published assistant and press **Start a run**. It works with your access and no more.
 
 Before you start, the page says if nothing can run yet: when no AI model is turned on, or no spending limit is set for this month. A spending limit is set per month, so a new month needs one too.
 

@@ -13,7 +13,6 @@ import {
 import { getRunTimeline, type RunSummary } from '@ensemus/application/ai-timeline';
 import { RUN_CONTROL_KINDS, type RunControlKind } from '@ensemus/domain/ai';
 import { can } from '@ensemus/domain/policy';
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SubmitButton } from '@/components/submit-button';
@@ -40,30 +39,35 @@ import {
   stopReason,
 } from './run-view';
 import { RunWatcher } from './run-watcher';
+import { getText, titled } from '@/server/language';
+import { phrases, type Text } from '@/lib/text';
+import { ClientWords } from '@/components/client-words';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export const metadata: Metadata = { title: 'Assistant activity | Ensemus' };
+export const generateMetadata = titled('Assistant activity');
 
-const CONTROL_LABEL: Record<RunControlKind, string> = {
+const CONTROL_LABEL: Record<RunControlKind, string> = phrases({
   stop: 'Stop this run',
   pause: 'Pause',
   resume: 'Resume',
-};
+});
 
-const when = (iso: string) => formatDateTime(new Date(iso));
+const when = (iso: string, t: Text) => formatDateTime(new Date(iso), t.language);
 
-function RunBadge({ status }: { status: string }) {
+function RunBadge({ t, status }: { t: Text; status: string }) {
   const { label, tone } = runStatusWords(status);
-  return <span className={`badge ${tone}`}>{label}</span>;
+  return <span className={`badge ${tone}`}>{t(label)}</span>;
 }
 
 function StartForm({
+  t,
   organizationId,
   workUnitId,
   agents,
   again,
 }: {
+  t: Text;
   organizationId: string;
   workUnitId: string;
   agents: readonly { versionId: string; name: string; versionNumber: number }[];
@@ -75,68 +79,77 @@ function StartForm({
       <input type="hidden" name="workUnitId" value={workUnitId} />
       <input type="hidden" name="requestKey" value={randomUUID()} />
       <Label>
-        Assistant
+        {t('Assistant')}
         <NativeSelect name="agentVersionId" required>
           {agents.map((agent) => (
             <option key={agent.versionId} value={agent.versionId}>
-              {agent.name} (version {agent.versionNumber})
+              {t('{name} (version {versionNumber})', {
+                name: agent.name,
+                versionNumber: agent.versionNumber,
+              })}
             </option>
           ))}
         </NativeSelect>
       </Label>
       <p className="muted">
-        It works with your access and no more, within the limits set when it was published. Anything
-        it wants to send outside Ensemus needs someone’s approval first.
+        {t(
+          'It works with your access and no more, within the limits set when it was published. Anything it wants to send outside Ensemus needs someone’s approval first.',
+        )}
       </p>
       <div>
-        <SubmitButton working="Starting">{again ? 'Start a new run' : 'Start a run'}</SubmitButton>
+        <SubmitButton working={t('Starting')}>
+          {again ? t('Start a new run') : t('Start a run')}
+        </SubmitButton>
       </div>
     </form>
   );
 }
 
-function RunFacts({ run, startedBy }: { run: RunSummary; startedBy: string }) {
+function RunFacts({ t, run, startedBy }: { t: Text; run: RunSummary; startedBy: string }) {
   const { view } = run;
   const cost = costLine(view.cost_micros, view.cost_is_estimate);
   return (
     <dl className="facts">
       <div>
-        <dt>Status</dt>
+        <dt>{t('Status')}</dt>
         <dd>
-          <RunBadge status={view.status} />
+          <RunBadge t={t} status={view.status} />
         </dd>
       </div>
       <div>
-        <dt>Assistant</dt>
+        <dt>{t('Assistant')}</dt>
         <dd>
-          {run.agentName} (version {run.versionNumber})
+          {t('{name} (version {versionNumber})', {
+            name: run.agentName,
+            versionNumber: run.versionNumber,
+          })}
         </dd>
       </div>
       <div>
-        <dt>Started by</dt>
+        <dt>{t('Started by')}</dt>
         <dd>{startedBy}</dd>
       </div>
       <div>
-        <dt>Who can see what it has read</dt>
+        <dt>{t('Who can see what it has read')}</dt>
         <dd>
-          <ClassificationBadge value={view.effective_classification} />
+          <ClassificationBadge value={view.effective_classification} t={t} />
         </dd>
       </div>
       <div>
-        <dt>{cost.label}</dt>
+        <dt>{t(cost.label)}</dt>
         <dd>
           {cost.amount}
-          {cost.note && <span className="muted"> {cost.note}</span>}
+          {cost.note && <span className="muted"> {t(cost.note)}</span>}
         </dd>
       </div>
       <div>
-        <dt>Requested</dt>
-        <dd>{when(view.created_at)}</dd>
+        <dt>{t('Requested')}</dt>
+        <dd>{when(view.created_at, t)}</dd>
       </div>
       {view.ended_at && (
         <div>
-          <dt>Ended</dt>
-          <dd>{when(view.ended_at)}</dd>
+          <dt>{t('Ended')}</dt>
+          <dd>{when(view.ended_at, t)}</dd>
         </div>
       )}
     </dl>
@@ -144,24 +157,27 @@ function RunFacts({ run, startedBy }: { run: RunSummary; startedBy: string }) {
 }
 
 /** Counts a builder looks for, kept out of the way of everyone else. */
-function RunCounts({ run }: { run: RunSummary }) {
+function RunCounts({ t, run }: { t: Text; run: RunSummary }) {
   const { view } = run;
   return (
     <details className="gap-above">
-      <summary>Technical details</summary>
+      <summary>{t('Technical details')}</summary>
       <dl className="facts gap-above">
         <div>
-          <dt>Model steps</dt>
+          <dt>{t('Model steps')}</dt>
           <dd>{view.model_turns}</dd>
         </div>
         <div>
-          <dt>Tool uses</dt>
+          <dt>{t('Tool uses')}</dt>
           <dd>{view.tool_calls}</dd>
         </div>
         <div>
-          <dt>Tokens in and out</dt>
+          <dt>{t('Tokens in and out')}</dt>
           <dd>
-            {view.input_tokens} in, {view.output_tokens} out
+            {t('{input} in, {output} out', {
+              input: view.input_tokens,
+              output: view.output_tokens,
+            })}
           </dd>
         </div>
       </dl>
@@ -176,6 +192,7 @@ export default async function AgentRunPage({
   params: Promise<{ organizationId: string; workUnitId: string }>;
   searchParams: Promise<{ error?: string; run?: string }>;
 }) {
+  const t = await getText();
   const { organizationId, workUnitId } = await params;
   const { error, run: askedFor } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -199,7 +216,7 @@ export default async function AgentRunPage({
   ]);
   const startedBy = selected
     ? (members.find((member) => member.membershipId === selected.initiatorMembershipId)?.name ??
-      'Someone no longer here')
+      t('Someone no longer here'))
     : '';
 
   const live = selected ? isLiveStatus(selected.view.status) : false;
@@ -218,8 +235,9 @@ export default async function AgentRunPage({
   const start = mayStart ? (
     agents.length > 0 ? (
       <>
-        {readiness && <p className="notice warn">{messageFor(readiness)}</p>}
+        {readiness && <p className="notice warn">{t(messageFor(readiness))}</p>}
         <StartForm
+          t={t}
           organizationId={organizationId}
           workUnitId={work.id}
           agents={agents}
@@ -228,59 +246,69 @@ export default async function AgentRunPage({
       </>
     ) : (
       <p className="muted">
-        No assistant has been published yet, so there is nothing to start. Someone who manages
-        assistants has to publish one first.
+        {t(
+          'No assistant has been published yet, so there is nothing to start. Someone who manages assistants has to publish one first.',
+        )}
       </p>
     )
   ) : null;
 
   return (
     <>
-      <BackLink href={`/o/${organizationId}/work/${work.id}`}>Back to the work</BackLink>
+      <BackLink href={`/o/${organizationId}/work/${work.id}`}>{t('Back to the work')}</BackLink>
       <PageHead
-        title="Assistant activity"
-        description={`What assistants have done on “${work.title}”, and starting a new run.`}
+        title={t('Assistant activity')}
+        description={t('What assistants have done on “{title}”, and starting a new run.', {
+          title: work.title,
+        })}
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       <div className="stack">
         {selected && words ? (
           <Card asChild>
             <section className="card" aria-labelledby="run-heading">
               <h2 id="run-heading">
-                {live ? 'This run' : selected === latest ? 'Last run' : 'An earlier run'}
+                {live ? t('This run') : selected === latest ? t('Last run') : t('An earlier run')}
               </h2>
               {live && (
-                <RunWatcher
-                  runUrl={`/api/v1/organizations/${organizationId}/agent-runs/${selected.view.id}`}
-                  stepsUrl={`/api/v1/organizations/${organizationId}/agent-runs/${selected.view.id}/steps`}
-                  signature={runSignature(selected.view, steps)}
-                />
+                <ClientWords t={t} areas={['run']}>
+                  <RunWatcher
+                    runUrl={`/api/v1/organizations/${organizationId}/agent-runs/${selected.view.id}`}
+                    stepsUrl={`/api/v1/organizations/${organizationId}/agent-runs/${selected.view.id}/steps`}
+                    signature={runSignature(selected.view, steps)}
+                  />
+                </ClientWords>
               )}
-              <p>{words.note}</p>
-              {selected.view.stop_code && <p>{stopReason(selected.view.stop_code)}</p>}
+              <p>{t(words.note)}</p>
+              {selected.view.stop_code && <p>{t(stopReason(selected.view.stop_code))}</p>}
               {pendingApprovalId && (
                 <p>
                   <Link href={`/o/${organizationId}/approvals/${pendingApprovalId}`}>
-                    Open the approval it is waiting for
+                    {t('Open the approval it is waiting for')}
                   </Link>
                 </p>
               )}
               {!live && (
                 <p>
-                  Anything it saved is with{' '}
-                  <Link href={`/o/${organizationId}/work/${work.id}`}>the work’s files</Link>.
-                  {couldStart && !mayStart
-                    ? ' Another run can start once someone has checked the result and moved the work back to in progress.'
-                    : ''}
+                  {t.parts('Anything it saved is with {link}.', {
+                    link: (
+                      <Link href={`/o/${organizationId}/work/${work.id}`}>
+                        {t('the work’s files')}
+                      </Link>
+                    ),
+                  })}
+                  {couldStart &&
+                    !mayStart &&
+                    ` ${t('Another run can start once someone has checked the result and moved the work back to in progress.')}`}
                 </p>
               )}
               {pending && (
                 <p className="notice warn" role="status">
-                  {pending}
+                  {t(pending)}
                 </p>
               )}
-              <RunFacts run={selected} startedBy={startedBy} />
-              <RunCounts run={selected} />
+              <RunFacts t={t} run={selected} startedBy={startedBy} />
+              <RunCounts t={t} run={selected} />
               {controls.length > 0 && (
                 <div className="row gap-above">
                   {controls.map((kind) => (
@@ -291,9 +319,9 @@ export default async function AgentRunPage({
                       <input type="hidden" name="kind" value={kind} />
                       <SubmitButton
                         className={kind === 'stop' ? 'danger' : 'secondary'}
-                        working="Recording that"
+                        working={t('Recording that')}
                       >
-                        {CONTROL_LABEL[kind]}
+                        {t(CONTROL_LABEL[kind])}
                       </SubmitButton>
                     </form>
                   ))}
@@ -301,28 +329,31 @@ export default async function AgentRunPage({
               )}
               {live && (
                 <p className="muted gap-above">
-                  This page keeps itself up to date. <Link href={page}>Check again</Link>
+                  {t.parts('This page keeps itself up to date. {link}', {
+                    link: <Link href={page}>{t('Check again')}</Link>,
+                  })}
                 </p>
               )}
             </section>
           </Card>
         ) : (
-          <Empty title="Nothing has run yet">
-            No assistant has run on this work yet.
-            {start ? ' You can start one below.' : ''}
+          <Empty title={t('Nothing has run yet')}>
+            {t('No assistant has run on this work yet.')}
+            {start && ` ${t('You can start one below.')}`}
           </Empty>
         )}
 
         {selected && (
           <Card asChild>
             <section className="card" aria-labelledby="steps-heading">
-              <h2 id="steps-heading">What it did</h2>
+              <h2 id="steps-heading">{t('What it did')}</h2>
               <p className="muted">
-                This shows what kind of step each one was. What the model read and wrote is not kept
-                here, and it is deleted when the run ends.
+                {t(
+                  'This shows what kind of step each one was. What the model read and wrote is not kept here, and it is deleted when the run ends.',
+                )}
               </p>
               {steps.length === 0 ? (
-                <Empty>No steps yet.</Empty>
+                <Empty>{t('No steps yet.')}</Empty>
               ) : (
                 <ol className="list">
                   {steps.map((step) => {
@@ -330,11 +361,11 @@ export default async function AgentRunPage({
                     return (
                       <li key={step.step_number} className="block">
                         <div className="row">
-                          <span>{stepLabel(step.label_code)}</span>
-                          <span className="muted">{stepStateWords(step.state, live)}</span>
-                          <span className="muted">{when(step.started_at)}</span>
+                          <span>{t(stepLabel(step.label_code))}</span>
+                          <span className="muted">{t(stepStateWords(step.state, live))}</span>
+                          <span className="muted">{when(step.started_at, t)}</span>
                         </div>
-                        {note && <p className="muted">{note}</p>}
+                        {note && <p className="muted">{t(note)}</p>}
                       </li>
                     );
                   })}
@@ -347,7 +378,7 @@ export default async function AgentRunPage({
         {start && (
           <Card asChild>
             <section className="card" aria-labelledby="start-heading">
-              <h2 id="start-heading">{runs.length > 0 ? 'Try again' : 'Start'}</h2>
+              <h2 id="start-heading">{runs.length > 0 ? t('Try again') : t('Start')}</h2>
               {start}
             </section>
           </Card>
@@ -356,14 +387,17 @@ export default async function AgentRunPage({
         {earlier.length > 0 && (
           <Card asChild>
             <section className="card" aria-labelledby="earlier-heading">
-              <h2 id="earlier-heading">Other runs on this work</h2>
+              <h2 id="earlier-heading">{t('Other runs on this work')}</h2>
               <ul className="list">
                 {earlier.map((run) => (
                   <li key={run.view.id}>
                     <Link href={`${page}?run=${run.view.id}`}>
-                      {run.agentName}, requested {when(run.view.created_at)}
+                      {t.parts('{name}, requested {when}', {
+                        name: run.agentName,
+                        when: when(run.view.created_at, t),
+                      })}
                     </Link>
-                    <RunBadge status={run.view.status} />
+                    <RunBadge t={t} status={run.view.status} />
                   </li>
                 ))}
               </ul>
@@ -375,10 +409,10 @@ export default async function AgentRunPage({
           {/* Not labelled by its heading: a region named "Ask an assistant" would also answer to the
               start form's "Assistant" label. */}
           <section className="card">
-            <h2>Ask an assistant</h2>
+            <h2>{t('Ask an assistant')}</h2>
             <p>
               <Link href={`/o/${organizationId}/work/${work.id}/chat`}>
-                Tell an assistant what you need, in your own words
+                {t('Tell an assistant what you need, in your own words')}
               </Link>
             </p>
           </section>

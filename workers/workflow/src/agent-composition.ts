@@ -10,7 +10,10 @@ import {
   type ClaimedEvaluation,
 } from '@ensemus/application/ai-agent-evaluation-store';
 import { evaluationSigner } from '@ensemus/application/ai-evaluation-attestation';
-import { createContextSource } from '@ensemus/application/ai-context-source';
+import {
+  createContextSource,
+  createPinnedSkillReader,
+} from '@ensemus/application/ai-context-source';
 import { readDeclarativeInstructions } from '@ensemus/skills/instructions';
 import {
   checkRunInputDispatch,
@@ -167,6 +170,12 @@ export function createAgentServices(deps: {
     // A skill's text is used only once its bytes match what was signed and published (ADR-042).
     readSkillInstructions: readDeclarativeInstructions,
   });
+  // The same reader, so a check is told exactly what a run would be.
+  const loadSkills = createPinnedSkillReader({
+    database,
+    readObject: (key, maxBytes) => objects.get(key, maxBytes),
+    readSkillInstructions: readDeclarativeInstructions,
+  });
   const contextLimits = loadAgentContextLimits(env);
   const context = createKnowledgeContextCompiler({
     database,
@@ -220,6 +229,8 @@ export function createAgentServices(deps: {
       router: evaluationRouter,
       getProfile: (profileId) => profiles.getProfile(context, profileId),
       isScripted,
+      loadSkills,
+      runMaxInputChars: contextLimits.maxInputChars,
       gateway: createInferenceGateway({
         residency,
         entitlements,

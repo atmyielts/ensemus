@@ -1709,6 +1709,83 @@
       "when": 1796534351000,
       "tag": "0919_public_doors",
       "breakpoints": true
+    },
+    {
+      "idx": 244,
+      "version": "7",
+      "when": 1796620751000,
+      "tag": "0920_model_job_record_names",
+      "breakpoints": true
+    },
+    {
+      "idx": 245,
+      "version": "7",
+      "when": 1796707151000,
+      "tag": "0921_restore_open_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1796793551000,
+      "tag": "0922_access_plan_reuse_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 247,
+      "version": "7",
+      "when": 1796879951000,
+      "tag": "0923_access_tenant_once_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 248,
+      "version": "7",
+      "when": 1796966351000,
+      "tag": "0924_access_fact_subject_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 249,
+      "version": "7",
+      "when": 1797052751000,
+      "tag": "0925_access_work_rows_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 250,
+      "version": "7",
+      "when": 1797139151000,
+      "tag": "0930_returning_people_and_rule_copies",
+      "breakpoints": true
+    },
+    {
+      "idx": 251,
+      "version": "7",
+      "when": 1797225551000,
+      "tag": "0931_sealing_key_rotation",
+      "breakpoints": true
+    },
+    {
+      "idx": 252,
+      "version": "7",
+      "when": 1797311951000,
+      "tag": "0932_assistant_limits_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 253,
+      "version": "7",
+      "when": 1797398351000,
+      "tag": "0933_api_key_writes",
+      "breakpoints": true
+    },
+    {
+      "idx": 254,
+      "version": "7",
+      "when": 1797484751000,
+      "tag": "0934_outside_payments",
+      "breakpoints": true
     }
   ]
 }

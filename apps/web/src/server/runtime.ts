@@ -6,24 +6,13 @@ import {
   completeSsoSignIn,
   isSsoPrimaryCurrent,
 } from '@ensemus/application/sso';
-import { createAuth, type OidcProvider } from '@ensemus/auth';
-import { loadWebConfig, readSecret } from '@ensemus/config';
+import { createAuth } from '@ensemus/auth';
+import { loadSignInProvider, loadWebConfig, readSecret } from '@ensemus/config';
 import { openAppDatabase } from '@ensemus/database';
 import { sealSecret } from '@ensemus/secrets/seal';
 import { S3ObjectStore } from '@ensemus/storage';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { nextCookies } from 'better-auth/next-js';
-
-function loadOidc(): OidcProvider | undefined {
-  const discoveryUrl = process.env.ENSEMUS_OIDC_DISCOVERY_URL;
-  if (!discoveryUrl) return undefined;
-  return {
-    providerId: 'company-sso',
-    discoveryUrl,
-    clientId: readSecret('ENSEMUS_OIDC_CLIENT_ID'),
-    clientSecret: readSecret('ENSEMUS_OIDC_CLIENT_SECRET'),
-  };
-}
 
 /**
  * Seals a link in an email to the mail worker's key (0571). Only where the mail worker runs: without it,
@@ -50,7 +39,7 @@ export const sealSigningSecret = (input: {
 
 function build() {
   const config = loadWebConfig();
-  const oidc = loadOidc();
+  const provider = loadSignInProvider();
   const app = openAppDatabase(readSecret('DATABASE_URL_APP')).db;
   const sealMailLink = loadMailSealer(config.mailEnabled);
   const {
@@ -61,6 +50,7 @@ function build() {
     registerInvitedAccount,
     submitCredentials,
     readInteractiveSession,
+    endSessions,
     account,
   } = createAuth({
     databaseUrl: readSecret('DATABASE_URL_AUTH'),
@@ -68,7 +58,7 @@ function build() {
     baseURL: config.publicUrl,
     allowSignup: config.allowSignup,
     withInvitationRegistration: (input, create) => withInvitationRegistration(app, input, create),
-    ...(oidc ? { oidc } : {}),
+    ...(provider ? { oidc: provider.oidc } : {}),
     sso: {
       authorizeIdentity: (input) => authorizeSsoIdentity(app, input),
       completeIdentity: async (input) => (await completeSsoSignIn(app, input)).outcome,
@@ -86,6 +76,9 @@ function build() {
     registerInvitedAccount,
     submitCredentials,
     readInteractiveSession,
+    endSessions,
+    /** The one provider set up for the whole deployment, for its button on the sign-in page. */
+    signInProvider: provider ? { id: provider.oidc.providerId, name: provider.name } : null,
     /** Password reset, email verification and change, through Better Auth's router (0571). */
     account,
     /** For an invitation's email. Null where the mail worker does not run. */

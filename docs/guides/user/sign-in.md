@@ -5,7 +5,7 @@ area: admin
 tickets: [ID-03, FOUND-02]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/sign-in/page.tsx, apps/web/src/app/sign-up/page.tsx, apps/web/src/app/setup/page.tsx, apps/web/src/app/page.tsx, apps/web/src/app/not-found.tsx, apps/web/src/app/restoring/route.ts, apps/web/src/server/actions.ts, apps/web/src/server/actor.ts, apps/web/src/server/organizations.ts, apps/web/src/server/tenant.ts, apps/web/src/server/runtime.ts, apps/web/src/lib/return-path.ts, packages/auth/src/index.ts, tests/stack/first-owner.test.ts, tests/stack/server-actions.test.ts, tests/integration/auth.test.ts]
+sources: [apps/web/src/app/sign-in/page.tsx, apps/web/src/app/sign-up/page.tsx, apps/web/src/app/setup/page.tsx, apps/web/src/app/page.tsx, apps/web/src/app/not-found.tsx, apps/web/src/app/restoring/route.ts, apps/web/src/server/actions.ts, apps/web/src/server/actor.ts, apps/web/src/server/organizations.ts, apps/web/src/server/tenant.ts, apps/web/src/server/runtime.ts, apps/web/src/lib/return-path.ts, packages/auth/src/index.ts, tests/stack/first-owner.test.ts, tests/stack/server-actions.test.ts, tests/integration/auth.test.ts, apps/web/src/app/sign-in/sso/page.tsx, packages/auth/src/account-mail.ts, apps/web/src/app/o/[organizationId]/security/password/page.tsx, apps/web/src/app/o/[organizationId]/security/page.tsx, apps/web/src/app/o/[organizationId]/layout.tsx, apps/web/src/app/forgot-password/page.tsx, packages/config/src/index.ts, apps/web/src/lib/messages.ts, apps/web/src/app/sign-in/two-factor/page.tsx]
 tests: []
 ---
 
@@ -13,12 +13,14 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-You sign in with an email and a password, on the page headed **Sign in to Ensemus**. If you open a page that needs an account while signed out, you are taken there.
+You sign in on the page headed **Sign in to Ensemus**, with an email and a password or through your company's own sign-in. If you open a page that needs an account while signed out, you are taken there.
 
 ## Sign in
 
 1. Enter your **Email** and **Password**.
 2. Select **Sign in**.
+
+If the page also has a button that starts with **Continue with**, whoever runs your deployment has connected a sign-in service for everyone. Select it to sign in there, with no Ensemus password.
 
 Where you land depends on your account:
 
@@ -42,22 +44,23 @@ A password has at least 12 characters and at most 128. You are signed in as soon
 
 You stay signed in for seven days from when your session was last renewed, and using Ensemus renews it. When a session ends, the next page you open takes you to the sign-in page.
 
-Select **Sign out** to end your session in this browser. You go back to the sign-in page. A session in another browser stays until it ends by itself.
+Select **Sign out** to end your session in this browser. You go back to the sign-in page. A session in another browser stays until it ends by itself, or until you change or reset your password.
 
 ## What it cannot do
 
-- **It cannot recover a lost password.** There is no reset link, and no page for changing a password. Ask whoever runs your deployment. A setup code makes a new account, and does not recover an old one.
-- **It offers only email and password.** The page has no button for a company identity provider, even where your deployment has one connected. See [Single sign-on](sso.md).
-- **It asks for no second factor.** See [Multi-factor sign-in for privileged actions](mfa.md).
+- **It has no link for a lost password.** Where email is set up, add `/forgot-password` to your deployment's address, enter your email, and select **Send me a link**. The link works once, for 30 minutes. Where it is not, ask whoever runs your deployment. To change a password you know, select your name in the menu, then **Change** next to **Password**. A setup code makes a new account, and does not recover an old one.
+- **It cannot tell whether your company has its own sign-in.** **Sign in through your company** is always on the page, and it works only if your company has connected its sign-in service. If it has not, use your email and password.
+- **It cannot skip the second step once you turn it on.** If you set up an authenticator app under **Security**, then after your password you also enter its code, or a recovery code, on **Confirm your sign-in**. Without one, you are not asked.
 - **It does not say whether an address has an account.** A wrong password and an unknown address get the same answer, so nobody can use this page to find out who has an account.
 
 ## When it refuses
 
 | What you see | What it means | What to do |
 |---|---|---|
-| That email and password did not match. | The email or the password is wrong, or no account uses that address. It does not say which. | Check both, and try again. If you have lost the password, ask whoever runs your deployment. |
+| That email and password did not match. | The email or the password is wrong, or no account uses that address. It does not say which. | Check both, and try again. If you have lost the password, see **What it cannot do** above. |
 | Too many attempts from here. Wait a minute, then try again. | Too many tries came from your network address in a short time. Your password may be right. | Wait a minute, then try once, carefully. |
-| That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one. | The code has been used, has run out, or was mistyped. | Check it for typing mistakes, then ask for a new one. |
+| Sign-in with your service did not finish. Try again, or ask your administrator for help. | You went back, or the service behind **Continue with** refused you or did not answer. | Try once more. If it happens again, ask whoever runs your deployment. |
+| That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. | The code has been used, has run out, or was mistyped. | Check it for typing mistakes, then ask for a new one. |
 | We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters. | The details were refused. The code was not used up. | Fix the details and send the form again. If that address already has an account, sign in instead. |
 | We could not create that account. Check your details, and use a password of at least 12 characters. | The details were refused, or that address already has an account. | Fix the details, or sign in instead. |
 | **Page not found** when you open the sign-up page | Sign-up is off on this deployment. | Ask whoever runs your deployment for a setup code. |

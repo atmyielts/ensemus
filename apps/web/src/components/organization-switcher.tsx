@@ -11,17 +11,20 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useText } from '@/components/words';
+import { phrases } from '@/lib/text';
 type Choices =
   | { state: 'loading' | 'failed' }
   | { state: 'ready'; organizations: Awaited<ReturnType<typeof loadOrganizationChoices>> };
 
-const notice = {
+const notice = phrases({
   loading: 'Loading workspaces…',
   failed: 'Could not load workspaces.',
   ready: 'No workspaces available.',
-};
+});
 
 export function OrganizationSwitcher({ current }: { current: string }) {
+  const t = useText('shell');
   const [enhanced, setEnhanced] = useState(false);
   const [choices, setChoices] = useState<Choices>({ state: 'loading' });
   const request = useRef(0);
@@ -45,8 +48,8 @@ export function OrganizationSwitcher({ current }: { current: string }) {
   if (!enhanced)
     return (
       <Button asChild variant="ghost" size="sm" className="workspace-switch justify-start">
-        <Link href="/" prefetch={false} title="Switch organization">
-          <span className="workspace-switch-label">Switch organization</span>
+        <Link href="/" prefetch={false} title={t('Switch organization')}>
+          <span className="workspace-switch-label">{t('Switch organization')}</span>
           <ChevronsUpDownIcon aria-hidden="true" />
         </Link>
       </Button>
@@ -58,14 +61,14 @@ export function OrganizationSwitcher({ current }: { current: string }) {
           variant="ghost"
           size="sm"
           className="workspace-switch justify-start"
-          title="Switch organization"
+          title={t('Switch organization')}
         >
-          <span className="workspace-switch-label">Switch organization</span>
+          <span className="workspace-switch-label">{t('Switch organization')}</span>
           <ChevronsUpDownIcon aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64" loop>
-        <DropdownMenuLabel>Your workspaces</DropdownMenuLabel>
+        <DropdownMenuLabel>{t('Your workspaces')}</DropdownMenuLabel>
         {choices.state === 'ready' && choices.organizations.length > 0 ? (
           choices.organizations.map((organization) => (
             <DropdownMenuItem key={organization.id} asChild>
@@ -84,12 +87,12 @@ export function OrganizationSwitcher({ current }: { current: string }) {
           ))
         ) : (
           <div className="px-1.5 py-1 text-xs text-muted-foreground" role="status">
-            {notice[choices.state]}
+            {t(notice[choices.state])}
           </div>
         )}
         <DropdownMenuItem asChild>
           <Link href="/" prefetch={false}>
-            Open workspace list
+            {t('Open workspace list')}
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -9,8 +9,8 @@
 # defaults come from legal sign-off, not code, and how often to back up is a recovery-point decision for the
 # owner. The docs give examples, and they are only examples.
 #
-# Written and checked by unit tests on a machine without Docker. Nothing here has run in a container yet:
-# tests/stack/pg-backup.test.ts is the first run, and it is skipped unless ENSEMUS_TEST_BACKUP_OVERLAY=1.
+# tests/stack/pg-backup.test.ts runs it for real, and is skipped unless ENSEMUS_TEST_BACKUP_OVERLAY=1, so CI does not.
+# The page above says what has been run so far.
 
 x-postgres-image: &postgres-image pgvector/pgvector:pg17@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8
 

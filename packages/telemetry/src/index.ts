@@ -40,6 +40,7 @@ const SAFE_FIELDS = new Set([
   'organizationsMissing',
   'invalid',
   'unconfirmed',
+  'toApply',
   'failed',
   // IDs and a type, which an operator needs in order to decide about one entry (ADR-026).
   'ledgerEntry',
@@ -73,6 +74,8 @@ const SAFE_FIELDS = new Set([
   'examined',
   'removed',
   'held',
+  // How long until the last of something that ends by itself has ended.
+  'waitSeconds',
   // Names from our own code, never from a request. They say which span or activity this is (ADR-037 D3).
   'eventType',
   'activityType',

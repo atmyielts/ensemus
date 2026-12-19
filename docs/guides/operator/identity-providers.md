@@ -5,7 +5,7 @@ area: op-install
 tickets: [ID-03, ID-04, ID-05]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/server/runtime.ts, packages/auth/src/index.ts, apps/web/src/app/sign-in/page.tsx, infrastructure/compose/compose.yaml, infrastructure/compose/compose.test.yaml, tests/integration/auth.test.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/05-operations/05-container-deployment-runbook.md, packages/auth/src/sso.ts, packages/auth/src/endpoints.ts, packages/auth/src/idp-challenge.ts, packages/application/src/product/sso.ts, packages/database/src/auth.ts, packages/database/src/sso-operator.ts, packages/database/src/sso-fingerprint.ts, packages/database/migrations/0401_product_depth_security.sql, workers/workflow/src/identity-operator.ts, apps/web/src/app/sign-in/sso/page.tsx, apps/web/src/app/o/[organizationId]/security/sso/page.tsx, apps/web/src/server/scim.ts, tests/integration/sso.test.ts, tests/integration/oidc-primary.test.ts]
+sources: [apps/web/src/server/runtime.ts, apps/web/src/server/provider-sign-in.ts, packages/config/src/index.ts, infrastructure/compose/compose.sign-in.yaml, packages/auth/src/index.ts, apps/web/src/app/sign-in/page.tsx, infrastructure/compose/compose.yaml, infrastructure/compose/compose.test.yaml, tests/integration/auth.test.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/05-operations/05-container-deployment-runbook.md, packages/auth/src/sso.ts, packages/auth/src/endpoints.ts, packages/auth/src/idp-challenge.ts, packages/application/src/product/sso.ts, packages/database/src/auth.ts, packages/database/src/sso-operator.ts, packages/database/src/sso-fingerprint.ts, packages/database/migrations/0401_product_depth_security.sql, workers/workflow/src/identity-operator.ts, apps/web/src/app/sign-in/sso/page.tsx, apps/web/src/app/o/[organizationId]/security/sso/page.tsx, apps/web/src/server/scim.ts, tests/integration/sso.test.ts, tests/integration/oidc-primary.test.ts]
 tests: []
 ---
 
@@ -16,7 +16,7 @@ tests: []
 Ensemus has its own accounts, with email and password, built into the web tier. No identity provider is needed. There are two ways to add one, and they share nothing:
 
 - **An organization's own provider, over SAML.** An owner or admin sets it up in the product, and you check it before it can be turned on. This works from the sign-in page. See [An organization's own provider](#an-organizations-own-provider) below.
-- **One provider for the whole deployment, over OIDC.** You set it up here, in Steps 1 to 4. **That is only partly finished today, so read the next section before you plan around it.**
+- **One provider for the whole deployment, over OIDC.** You set it up here, in Steps 1 to 4. People then see a button for it on the sign-in page.
 
 ## What works and what does not
 
@@ -27,11 +27,8 @@ Ensemus has its own accounts, with email and password, built into the web tier. 
 | Removing someone when their provider removes them | Works for people who sign in through an organization's SAML provider, with a provisioning token (SCIM). It can switch a person's access off and on again. It cannot create people or change roles |
 | Two-step sign-in | Works, for local accounts and company accounts. Each person turns it on for themselves |
 | The deployment-wide OIDC sign-in flow, with PKCE | The code is there. A test does a full round trip against a mock provider, through the library, without going through the deployed stack |
-| A button for OIDC on the sign-in page | **Not there.** `Sign in through your company` leads to the SAML sign-in of an organization, and not to this. Nothing a person can click starts OIDC |
-| Compose passing the OIDC settings to `web` | **Not there.** `compose.yaml` does not name them, so setting them in your settings file does nothing. Step 3 adds them |
+| A button for OIDC on the sign-in page | There when the discovery address is set, and not otherwise. It says `Continue with` and the name you give. `Sign in through your company` is something else: the SAML sign-in of one organization |
 | More than one OIDC provider | Not possible. The code has one, named `company-sso` |
-
-So you can connect an OIDC provider today and check the flow, but people cannot use it from the page until a button exists. This has been reported to the project.
 
 ## An organization's own provider
 
@@ -132,46 +129,36 @@ Have your provider send an email claim. Note the client ID, the client secret an
 
 While the review in [Secrets and key rotation](secrets.md) is outstanding, use a test client on a test provider, and not a real one.
 
-## Step 2: Put the client details in files
+## Step 2: Put the client secret in a file
+
+Write the client secret, and nothing else, to `.local/secrets/oidc_client_secret` with an editor, so that it stays out of your shell history. Then make it readable by the container:
 
 ```sh
-printf '%s' 'the client id' > .local/secrets/oidc_client_id
-printf '%s' 'the client secret' > .local/secrets/oidc_client_secret
-chmod 644 .local/secrets/oidc_client_id .local/secrets/oidc_client_secret
+chmod 644 .local/secrets/oidc_client_secret
 ```
-
-The first two commands leave the values in your shell history if your shell keeps one, so clear that afterwards, or write the files with an editor.
 
 ## Step 3: Pass them to the web tier
 
-`compose.yaml` does not carry these, so add a small file of your own at `.local/compose.oidc.yaml`. Paths in it are relative to `infrastructure/compose`, not to this file:
+Add these to your settings file, `.local/ensemus.env`. The name is what people read on the button, after `Continue with`. Keep it to 60 characters:
 
-```yaml
-services:
-  web:
-    environment:
-      ENSEMUS_OIDC_DISCOVERY_URL: https://idp.example.invalid/.well-known/openid-configuration
-      ENSEMUS_OIDC_CLIENT_ID_FILE: /run/secrets/oidc_client_id
-      ENSEMUS_OIDC_CLIENT_SECRET_FILE: /run/secrets/oidc_client_secret
-    secrets:
-      - oidc_client_id
-      - oidc_client_secret
-
-secrets:
-  oidc_client_id: { file: ../../.local/secrets/oidc_client_id }
-  oidc_client_secret: { file: ../../.local/secrets/oidc_client_secret }
+```text
+ENSEMUS_OIDC_DISCOVERY_URL=https://idp.example.invalid/.well-known/openid-configuration
+ENSEMUS_OIDC_CLIENT_ID=the client id
+ENSEMUS_OIDC_NAME=Example ID
 ```
 
-Then change your `compose` helper so that **every** command from now on uses it. Otherwise the next `up` removes the settings again:
+`compose.sign-in.yaml` mounts the secret for `web` alone. Change your `compose` helper so that **every** command from now on uses it. Otherwise the next `up` takes the secret away, and `web` then refuses every request:
 
 ```sh
-compose() { docker compose --env-file .local/ensemus.env -f infrastructure/compose/compose.yaml -f .local/compose.oidc.yaml "$@"; }
+compose() { docker compose --env-file .local/ensemus.env -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.sign-in.yaml "$@"; }
 compose up -d --no-deps --force-recreate --wait web
 ```
 
 ## Step 4: Check the flow starts
 
-There is no button, so ask the sign-in route directly. Use your own public address for both the URL and the `origin`:
+Open the sign-in page. **Success:** it shows `Continue with` and your provider's name. Choosing it takes you to your provider's sign-in, and after that back to Ensemus, signed in.
+
+If it comes back saying that the sign-in did not finish, ask the sign-in route directly, which says more. Use your own public address for both the URL and the `origin`:
 
 ```sh
 curl --cacert ensemus-root.crt -s -X POST https://localhost:8443/api/auth/sign-in/social \
@@ -179,7 +166,7 @@ curl --cacert ensemus-root.crt -s -X POST https://localhost:8443/api/auth/sign-i
   -d '{"provider":"company-sso","callbackURL":"/"}'
 ```
 
-**Success:** a JSON answer with a `url` at your provider, holding `code_challenge=`. Opening that address should take you to your provider's sign-in, and after that back to the path in Step 1.
+A working setup answers with JSON that has a `url` at your provider, holding `code_challenge=`.
 
 This reads the provider's discovery address, so `web` has to be able to reach it.
 
@@ -187,7 +174,8 @@ This reads the provider's discovery address, so `web` has to be able to reach it
 
 | What you see | What it means | What to do |
 |---|---|---|
-| Every page fails, and the `web` log has `errorCode` `ConfigError` | `ENSEMUS_OIDC_DISCOVERY_URL` is set, and a client ID or secret is missing or empty. The web tier builds everything together, so this stops all of it, **including password sign-in** | Fix the files, or remove the override |
+| Every page fails, and the `web` log has `errorCode` `ConfigError` | `ENSEMUS_OIDC_DISCOVERY_URL` is set, and a client ID or secret is missing or empty. The web tier builds everything together, so this stops all of it, **including password sign-in** | Fix them, or empty `ENSEMUS_OIDC_DISCOVERY_URL` |
+| The sign-in page says `Sign-in with` your provider `did not finish` | The provider refused, the person went back, or `web` could not reach it | Follow the rows below |
 | Status 403 from Step 4 | `callbackURL` is a full address outside your `ENSEMUS_PUBLIC_URL`. If the request carries a cookie, the `origin` has to match too | Use a path such as `/`, and your own `origin` |
 | Status 404 with `PROVIDER_NOT_FOUND` from Step 4 | `web` did not get the settings, or could not read the discovery address | Check Step 3, and run `compose exec -T web ls /run/secrets`. Then check that `web` can reach your provider |
 | Your provider says the redirect address is wrong | The address registered in Step 1 is not exact | Compare them, including the port |
@@ -199,7 +187,7 @@ An OIDC provider means the web tier connects to something outside the stack. An 
 
 ## Turning it off
 
-Go back to the helper with no override, then recreate `web`. People who signed in through the provider keep their accounts and organizations, and have no password, so they cannot sign in until it is connected again or you give them another way in.
+Empty `ENSEMUS_OIDC_DISCOVERY_URL` in your settings file, go back to the helper with no `compose.sign-in.yaml`, then recreate `web`. The button goes too. People who signed in through the provider keep their accounts and organizations, and have no password, so they cannot sign in until it is connected again or you give them another way in.
 
 ```sh
 compose() { docker compose --env-file .local/ensemus.env -f infrastructure/compose/compose.yaml "$@"; }

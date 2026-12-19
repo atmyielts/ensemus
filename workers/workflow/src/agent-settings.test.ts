@@ -18,7 +18,7 @@ describe('agent process limits', () => {
     ).toEqual({ maxInputChars: 42, maxArtifactBytes: 17 });
   });
 
-  it.each(['0', '-1', '1.2', 'Infinity', '9007199254740992', ' 5', ''])(
+  it.each(['0', '-1', '1.2', 'Infinity', '9007199254740992', ' 5', ' '])(
     'refuses invalid cap %s',
     (value) => {
       expect(() => loadAgentContextLimits({ ENSEMUS_AGENT_CONTEXT_MAX_CHARS: value })).toThrow(
@@ -27,8 +27,18 @@ describe('agent process limits', () => {
     },
   );
 
+  it('reads an empty cap, which is how Compose passes an unset one, as unset', () => {
+    expect(
+      loadAgentContextLimits({
+        ENSEMUS_AGENT_CONTEXT_MAX_CHARS: '',
+        ENSEMUS_AGENT_ARTIFACT_MAX_BYTES: '',
+      }),
+    ).toEqual(loadAgentContextLimits({}));
+  });
+
   it('has no canary value unless an operator supplies it', () => {
     expect(loadAgentCanaries({})).toEqual([]);
+    expect(loadAgentCanaries({ ENSEMUS_SECRET_CANARIES_FILE: '' })).toEqual([]);
   });
 
   it('loads only a bounded list of literal deployment markers', () => {

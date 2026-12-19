@@ -22,3 +22,10 @@ export async function passesRestoreLock(
   await lock(createServiceContext(organizationId));
   return true;
 }
+
+/** For work that waits instead of failing: false while the lock is closed, and when it cannot say. */
+export const isUnlocked = (lock: RestoreLock, context: TenantContext): Promise<boolean> =>
+  lock(context).then(
+    () => true,
+    () => false,
+  );

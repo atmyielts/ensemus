@@ -395,6 +395,40 @@ describe('preparePublication', () => {
       });
     });
 
+    describe('has to cover the skills the spec names (ADR-074)', () => {
+      const FIRST = '11111111-1111-4111-8111-111111111111';
+      const SECOND = '22222222-2222-4222-8222-222222222222';
+      const digest = 'd'.repeat(64);
+      const checked = (...ids: string[]) => ids.map((version_id) => ({ version_id, digest }));
+      const withSkills = testSpec({ skills: [FIRST, SECOND] });
+
+      it('accepts one made with exactly those versions, and hands on what it was made with', () => {
+        expect(
+          prepare(withSkills, reportFor(withSkills, { skills: checked(FIRST, SECOND) }))
+            .checkedSkills,
+        ).toEqual(checked(FIRST, SECOND));
+      });
+
+      it.each<[string, readonly string[] | null]>([
+        ['without any skill', null],
+        ['with one of them missing', [FIRST]],
+        ['with another version', [FIRST, '33333333-3333-4333-8333-333333333333']],
+        ['in another order', [SECOND, FIRST]],
+      ])('refuses one made %s', (_name, ids) => {
+        expect(() =>
+          prepare(withSkills, reportFor(withSkills, ids ? { skills: checked(...ids) } : {})),
+        ).toThrow(expect.objectContaining({ code: 'AGENT_EVALUATION_REQUIRED' }));
+      });
+
+      it('refuses one made with a skill for an agent that names none, and needs nothing new from the rest', () => {
+        const plain = testSpec();
+        expect(() => prepare(plain, reportFor(plain, { skills: checked(FIRST) }))).toThrow(
+          expect.objectContaining({ code: 'AGENT_EVALUATION_REQUIRED' }),
+        );
+        expect(prepare(plain, reportFor(plain)).checkedSkills).toEqual([]);
+      });
+    });
+
     describe('from a scripted model', () => {
       const sandbox = { ...testSpec(), sandbox: true as const };
 

@@ -8,6 +8,8 @@ export type KnowledgePassageResult = {
 };
 export type KnowledgeFormState = {
   code?: string;
+  /** What the code means, when the page is not in English. */
+  message?: string;
   values?: Record<string, string>;
   passages?: readonly KnowledgePassageResult[];
   searched?: boolean;

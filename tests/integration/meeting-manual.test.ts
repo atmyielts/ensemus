@@ -34,6 +34,7 @@ import {
   reassignMeetingOrganizer,
   removeMeetingParticipant,
   countUnappliedTombstones,
+  inspectTombstoneLedger,
   reapplyTombstoneLedger,
   updateMeetingSettings,
 } from '@ensemus/application';
@@ -636,6 +637,15 @@ describe('manual meeting registration, consent and notes', () => {
       },
     };
     expect(await countUnappliedTombstones(app.db, store, owner)).toBe(1);
+    // A report names it, and leaves the notes where they are.
+    const named: string[] = [];
+    const inspect = () =>
+      inspectTombstoneLedger(worker.db, store, createServiceContext, undefined, {
+        onToApply: (found) => named.push(found.targetId),
+      });
+    expect(await inspect()).toMatchObject({ tombstonesAdded: 1, toApply: 1, failed: 0 });
+    expect(named).toEqual([m.id]);
+    expect((await getMeeting(app.db, owner, m.id)).currentNotes?.text).toContain('disappear');
     const result = await reapplyTombstoneLedger(worker.db, store, createServiceContext);
     expect(result).toMatchObject({
       entries: 1,
@@ -650,6 +660,7 @@ describe('manual meeting registration, consent and notes', () => {
       tombstonesAdded: 0,
       failed: 0,
     });
+    expect(await inspect()).toMatchObject({ toApply: 0, failed: 0 });
   });
 
   it('applies the current company MFA policy to meeting administration for an admin', async () => {

@@ -38,8 +38,9 @@ import { z } from 'zod';
 // That file is pure and imports only pure vocabulary, so this brings nothing else with it.
 import {
   decideDelegation,
-  readOrgDelegationLimits,
+  standingDelegationLimits,
   type DelegationCode,
+  type OrgDelegationLimits,
 } from '../../../agent-runtime/src/delegation';
 import { AppError, pgCode } from '../errors';
 import { emit } from '../events';
@@ -277,6 +278,46 @@ async function stopFromRunUpward(tx: Tx, startRunId: string | null): Promise<boo
   return false;
 }
 
+/**
+ * What this run may still hand on, with every version of the company's limits that bears on it: the one now,
+ * those since the run a person started began, and those its assistants were published under (ADR-074). Read
+ * inside the decision's own transaction. `standingDelegationLimits` says why each of them counts.
+ */
+async function delegationLimitsOver(tx: Tx, runId: string): Promise<OrgDelegationLimits> {
+  const publishedUnder: string[] = [];
+  const seen = new Set<string>();
+  let top = runId;
+  for (let next: string | null = runId; next !== null && !seen.has(next);) {
+    seen.add(next);
+    const [run] = await tx
+      .select({ parentRunId: agentRuns.parentRunId, policyVersion: agentVersions.policyVersion })
+      .from(agentRuns)
+      .innerJoin(
+        agentVersions,
+        and(
+          eq(agentVersions.organizationId, agentRuns.organizationId),
+          eq(agentVersions.id, agentRuns.agentVersionId),
+        ),
+      )
+      .where(eq(agentRuns.id, next));
+    // A run it cannot find may have had any limit, so it counts as having had none to give.
+    if (!run) return { maxDepth: 0, maxFanOut: 0 };
+    publishedUnder.push(run.policyVersion);
+    top = next;
+    next = run.parentRunId;
+  }
+  const policies = await tx
+    .select({
+      version: policyBundles.version,
+      document: policyBundles.document,
+      active: policyBundles.active,
+      // Compared by the database, whose clock wrote both and keeps more of each than a Date does.
+      beforeRunBegan: sql<boolean>`${policyBundles.createdAt} <= (select began.created_at from ${agentRuns} began where began.id = ${top}::uuid)`,
+    })
+    .from(policyBundles);
+  return standingDelegationLimits({ policies, publishedUnder });
+}
+
 const toolsIn = (scopes: unknown): readonly string[] => {
   const tools = (scopes as { tools?: unknown } | null)?.tools;
   // Scopes it cannot read hold nothing, so everything asked for is refused.
@@ -434,10 +475,7 @@ export async function createChildRun(
       if (!spec.success) return refuse('DELEGATION_WIDENED', 'AGENT_SPEC_INVALID');
       await halt.assertRunning(tx, context, { agentVersionId: args.data.agent_version_id });
 
-      const [bundle] = await tx
-        .select({ document: policyBundles.document })
-        .from(policyBundles)
-        .where(eq(policyBundles.active, true));
+      const org = await delegationLimitsOver(tx, parent.id);
 
       const decision = decideDelegation({
         parent: {
@@ -461,7 +499,7 @@ export async function createChildRun(
         workClassification: parentWork.classification as AiClassification,
         liveChildren: settlement.liveChildren,
         childHolds: settlement.holds,
-        org: readOrgDelegationLimits(bundle?.document ?? null),
+        org,
         asked: { tools: args.data.tools, maxCostMicros: args.data.max_cost_micros },
         childManifest: {
           allow: spec.data.tools.allow,

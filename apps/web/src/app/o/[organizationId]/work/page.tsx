@@ -40,8 +40,10 @@ import {
 } from '@/lib/work-list-address';
 import { evidenceSummary } from '@/lib/work-view';
 import { requireTenant } from '@/server/tenant';
+import { getText, titled } from '@/server/language';
+import { type Text } from '@/lib/text';
 
-export const metadata = { title: 'Work | Ensemus' };
+export const generateMetadata = titled('Work');
 
 type Overview = Awaited<ReturnType<typeof listWorkOverview>>;
 
@@ -53,6 +55,7 @@ export default async function WorkPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const raw = await searchParams;
   const address = readWorkListAddress(raw);
@@ -116,30 +119,35 @@ export default async function WorkPage({
   return (
     <>
       <PageHead
-        title="Work"
-        actions={<ActionLink href={`${base}/work/new`}>New work</ActionLink>}
+        title={t('Work')}
+        actions={<ActionLink href={`${base}/work/new`}>{t('New work')}</ActionLink>}
       />
-      <ErrorNotice code={notice} />
+      <ErrorNotice code={notice} t={t} />
       {raw.saved === '1' && (
         <p className="notice good" role="status">
-          Saved. It is in your saved filters below the list.
+          {t('Saved. It is in your saved filters below the list.')}
         </p>
       )}
       {address.project && (
         <p className="notice">
-          Showing work in {projectName ?? 'this project'}.{' '}
-          {projectName && (
-            <>
-              <Link href={`${base}/projects/${address.project}`}>Open the project</Link> or{' '}
-            </>
-          )}
-          <Link href={`${base}/work`}>{projectName ? 'show all work' : 'Show all work'}</Link>
+          {projectName
+            ? t.parts('Showing work in {project}. {open} or {all}', {
+                project: projectName,
+                open: (
+                  <Link href={`${base}/projects/${address.project}`}>{t('Open the project')}</Link>
+                ),
+                all: <Link href={`${base}/work`}>{t('show all work')}</Link>,
+              })
+            : t.parts('Showing work in this project. {all}', {
+                all: <Link href={`${base}/work`}>{t('Show all work')}</Link>,
+              })}
         </p>
       )}
       {!bare && (
         <>
-          <WorkViewTabs base={base} address={address} />
+          <WorkViewTabs t={t} base={base} address={address} />
           <WorkFilters
+            t={t}
             base={base}
             address={address}
             // Someone who has left can still own work, and that is when finding it matters most.
@@ -148,7 +156,9 @@ export default async function WorkPage({
               .map((person) => ({
                 id: person.membershipId,
                 name:
-                  person.status === 'active' ? person.name : `${person.name} (no longer active)`,
+                  person.status === 'active'
+                    ? person.name
+                    : t('{name} (no longer active)', { name: person.name }),
               }))}
             clients={clients.map((client) => ({ id: client.id, name: client.displayName }))}
             projects={offered.map((project) => ({
@@ -160,28 +170,31 @@ export default async function WorkPage({
       )}
       {bare ? (
         <Empty
-          title="Work starts with an outcome"
+          title={t('Work starts with an outcome')}
           action={
             <ActionLink href={`${base}/compose`} variant="secondary">
-              Describe an outcome
+              {t('Describe an outcome')}
             </ActionLink>
           }
         >
-          No work yet. Describe the outcome you want, and you can hand it out and follow it here.
+          {t(
+            'No work yet. Describe the outcome you want, and you can hand it out and follow it here.',
+          )}
         </Empty>
       ) : nothing ? (
         <Empty
-          title="Nothing matches"
+          title={t('Nothing matches')}
           action={
             <ActionLink href={`${base}/work`} variant="secondary">
-              Show all work
+              {t('Show all work')}
             </ActionLink>
           }
         >
-          No work matches this filter. Change it, or show everything.
+          {t('No work matches this filter. Change it, or show everything.')}
         </Empty>
       ) : columns ? (
         <WorkBoard
+          t={t}
           organizationId={organizationId}
           columns={columns}
           address={address}
@@ -190,6 +203,7 @@ export default async function WorkPage({
         />
       ) : due ? (
         <WorkCalendar
+          t={t}
           organizationId={organizationId}
           month={month}
           due={due}
@@ -197,7 +211,7 @@ export default async function WorkPage({
           now={now}
         />
       ) : page ? (
-        <WorkTable base={base} items={page.items} />
+        <WorkTable t={t} base={base} items={page.items} />
       ) : null}
       {page?.nextCursor && (
         <p className="gap-above-large">
@@ -205,12 +219,13 @@ export default async function WorkPage({
             variant="secondary"
             href={workListHref(base, address, { cursor: page.nextCursor })}
           >
-            Next page
+            {t('Next page')}
           </ActionLink>
         </p>
       )}
       {!bare && (
         <SavedViews
+          t={t}
           organizationId={organizationId}
           address={address}
           views={views}
@@ -219,31 +234,32 @@ export default async function WorkPage({
       )}
       {!bare && (
         <p className="muted gap-above-small">
-          <Link href={`/o/${organizationId}/automation`}>Automation</Link>: rules, shared inboxes
-          and more that work by themselves.
+          {t.parts('{link}: rules, shared inboxes and more that work by themselves.', {
+            link: <Link href={`/o/${organizationId}/automation`}>{t('Automation')}</Link>,
+          })}
         </p>
       )}
     </>
   );
 }
 
-function WorkTable({ base, items }: { base: string; items: Overview['items'] }) {
+function WorkTable({ t, base, items }: { t: Text; base: string; items: Overview['items'] }) {
   return (
     // The explicit roles preserve table semantics when small screens stack the rows.
     <Table className="work-table [&_td]:p-[var(--work-cell-padding)]" role="table">
       <TableHeader role="rowgroup">
         <TableRow role="row">
           <TableHead role="columnheader" scope="col">
-            Work
+            {t('Work')}
           </TableHead>
           <TableHead role="columnheader" scope="col">
-            Status
+            {t('Status')}
           </TableHead>
           <TableHead role="columnheader" scope="col">
-            Done when
+            {t('Done when')}
           </TableHead>
           <TableHead role="columnheader" scope="col">
-            Due
+            {t('Due')}
           </TableHead>
         </TableRow>
       </TableHeader>
@@ -253,6 +269,7 @@ function WorkTable({ base, items }: { base: string; items: Overview['items'] }) 
             work.status as WorkState,
             work.completionCriteria as CompletionCriterion[],
             work.evidence,
+            t,
           );
           return (
             <TableRow key={work.id} role="row">
@@ -262,28 +279,28 @@ function WorkTable({ base, items }: { base: string; items: Overview['items'] }) 
                 </Link>
                 <div className="work-row-meta">
                   <small>
-                    <span className="visually-hidden">Owner: </span>
+                    <span className="visually-hidden">{t('Owner:')} </span>
                     <PersonLink
                       base={base}
                       membershipId={work.ownerMembershipId}
                       name={work.ownerName}
-                      fallback="Owner unknown"
+                      fallback={t('Owner unknown')}
                       className="-my-1 inline-block py-1"
                     />
                   </small>
                   {work.classification !== 'internal' && (
                     <span>
-                      <span className="visually-hidden">Who can see this: </span>
-                      <ClassificationBadge value={work.classification} />
+                      <span className="visually-hidden">{t('Who can see this:')} </span>
+                      <ClassificationBadge value={work.classification} t={t} />
                     </span>
                   )}
                 </div>
               </TableCell>
               <TableCell role="cell">
-                <StatusBadge status={work.status} />
+                <StatusBadge status={work.status} t={t} />
               </TableCell>
               <TableCell role="cell" className="whitespace-normal">
-                <span className="due-word">Done when: </span>
+                <span className="due-word">{t('Done when:')} </span>
                 {evidence.tone ? (
                   <span className={`badge ${evidence.tone}`}>{evidence.text}</span>
                 ) : (
@@ -292,12 +309,12 @@ function WorkTable({ base, items }: { base: string; items: Overview['items'] }) 
               </TableCell>
               {work.dueAt ? (
                 <TableCell role="cell" className="whitespace-normal">
-                  <span className="due-word">Due </span>
-                  {formatDate(work.dueAt)}
+                  <span className="due-word">{t('Due')} </span>
+                  {formatDate(work.dueAt, t.language)}
                 </TableCell>
               ) : (
                 <TableCell role="cell" className="no-date">
-                  <small>None</small>
+                  <small>{t('None')}</small>
                 </TableCell>
               )}
             </TableRow>

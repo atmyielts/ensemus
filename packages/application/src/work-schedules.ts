@@ -1,5 +1,6 @@
 // Work that repeats (ADR-040). A schedule belongs to the person who saved it and acts only as them. What it
-// will make is fixed when it is saved, so stopping one is the only thing anybody else can do to it.
+// will make is fixed when it is saved, so stopping one is the only thing anybody else can do to it. Changing
+// one saves another and ends the first, in one step (ADR-072).
 import {
   memberships,
   users,
@@ -41,6 +42,8 @@ export const createWorkScheduleInput = z.strictObject({
   agentVersionId: idSchema.optional(),
   requestKey: idSchema.optional(),
 });
+
+type ScheduleContent = z.output<typeof createWorkScheduleInput>;
 
 const changeInput = z.strictObject({
   id: idSchema,
@@ -94,59 +97,129 @@ export async function createWorkSchedule(
   raw: z.input<typeof createWorkScheduleInput>,
   now = new Date(),
 ): Promise<WorkScheduleView> {
+  const content = readContent(context, raw);
+  return withTenantTx(database, context, async (tx) => {
+    await lockOwnSchedules(tx, context);
+    return saveInTx(tx, context, content, nextOccurrence(content.rule, now));
+  });
+}
+
+/**
+ * "Copy and change": saves a new one from what the old one held and ends the old, in one transaction, so
+ * there is never a gap and never two. It needs everything that saving one and ending one need, and the new
+ * one belongs to whoever saves it. A date that had come due and not been handled yet is kept for the new one.
+ */
+export async function replaceWorkSchedule(
+  database: AppDatabase,
+  context: TenantContext,
+  raw: z.input<typeof createWorkScheduleInput> & { id: string },
+  now = new Date(),
+): Promise<WorkScheduleView> {
+  const { id: rawId, ...rest } = raw;
+  const content = readContent(context, rest);
+  const replaced = idSchema.safeParse(rawId);
+  if (!replaced.success) throw new AppError('NOT_FOUND');
+  const oldId = replaced.data;
+  return withTenantTx(database, context, async (tx) => {
+    await lockOwnSchedules(tx, context);
+    // The worker holds this row while it makes what is due, so this waits and then sees the outcome.
+    const [old] = await tx
+      .select({
+        status: workSchedules.status,
+        version: workSchedules.version,
+        nextDueAt: workSchedules.nextDueAt,
+      })
+      .from(workSchedules)
+      .where(eq(workSchedules.id, oldId))
+      .for('no key update');
+    if (!old) throw new AppError('NOT_FOUND');
+    if (old.status === 'ended') {
+      // The same form sent twice: the first already did all of this.
+      const [sent] = await tx
+        .select({ id: workSchedules.id })
+        .from(workSchedules)
+        .where(eq(workSchedules.id, newScheduleId(context, content)));
+      if (content.requestKey && sent) return load(tx, context, sent.id);
+      throw new AppError('INVALID_STATE');
+    }
+    const waiting = old.status === 'active' && old.nextDueAt <= now;
+    const from = waiting ? new Date(old.nextDueAt.getTime() - 1) : now;
+    // Ended first, so it does not count towards how many one person may have.
+    await tx
+      .update(workSchedules)
+      .set({ status: 'ended', stopCode: null, version: old.version + 1, updatedAt: sql`now()` })
+      .where(eq(workSchedules.id, oldId));
+    await auditAction(tx, context, 'work_schedule.ended', workScheduleRef(oldId), 'REPLACED');
+    return saveInTx(tx, context, content, nextOccurrence(content.rule, from));
+  });
+}
+
+/** What anyone saving one must pass, whether it is new or takes another's place. */
+function readContent(context: TenantContext, raw: unknown): ScheduleContent {
   assertPerson(context);
   if (!can(context.role, 'work.create')) throw new AppError('FORBIDDEN');
   const parsed = createWorkScheduleInput.safeParse(raw);
   if (!parsed.success) throw new AppError('INVALID_INPUT');
-  const { requestKey, ...content } = parsed.data;
   // Evidence from a connection is checked against what is connected when work is made, which is later.
-  if (content.completionCriteria.some((criterion) => criterion.kind === 'external_receipt'))
+  if (parsed.data.completionCriteria.some((criterion) => criterion.kind === 'external_receipt'))
     throw new AppError('INVALID_INPUT');
-  const id = requestKey
+  return parsed.data;
+}
+
+function newScheduleId(context: TenantContext, { requestKey, ...content }: ScheduleContent) {
+  return requestKey
     ? idFromRequest('work_schedule', context.membershipId, requestKey, content)
     : randomUUID();
-  const nextDueAt = nextOccurrence(content.rule, now);
-  return withTenantTx(database, context, async (tx) => {
-    // One person's saves queue here, so the count below cannot be passed by sending several at once.
-    await tx.execute(
-      sql`select pg_advisory_xact_lock(hashtextextended(${`work_schedules:${context.organizationId}:${context.membershipId}`},0))`,
+}
+
+/** One person's saves queue here, so the count cannot be passed by sending several at once. */
+async function lockOwnSchedules(tx: Tx, context: TenantContext) {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`work_schedules:${context.organizationId}:${context.membershipId}`},0))`,
+  );
+}
+
+async function saveInTx(
+  tx: Tx,
+  context: TenantContext,
+  content: ScheduleContent,
+  nextDueAt: Date,
+): Promise<WorkScheduleView> {
+  const id = newScheduleId(context, content);
+  const [live] = await tx
+    .select({ count: sql<number>`count(*)::int` })
+    .from(workSchedules)
+    .where(
+      and(
+        eq(workSchedules.createdByMembershipId, context.membershipId),
+        ne(workSchedules.status, 'ended'),
+        ne(workSchedules.id, id),
+      ),
     );
-    const [live] = await tx
-      .select({ count: sql<number>`count(*)::int` })
-      .from(workSchedules)
-      .where(
-        and(
-          eq(workSchedules.createdByMembershipId, context.membershipId),
-          ne(workSchedules.status, 'ended'),
-          ne(workSchedules.id, id),
-        ),
-      );
-    if ((live?.count ?? 0) >= MAX_LIVE_SCHEDULES) throw new AppError('TOO_MANY_SCHEDULES');
-    if (content.projectId && !(await assertProjectTakesWork(tx, content.projectId)))
-      throw new AppError('INVALID_INPUT');
-    if (content.agentVersionId)
-      await assertSchedulableAgentInTx(tx, context, content.agentVersionId);
-    const inserted = await tx
-      .insert(workSchedules)
-      .values({
-        organizationId: context.organizationId,
-        id,
-        createdByMembershipId: context.membershipId,
-        title: content.title,
-        objective: content.objective || null,
-        projectId: content.projectId ?? null,
-        classification: content.classification,
-        completionCriteria: content.completionCriteria,
-        dueInDays: content.dueInDays ?? null,
-        rule: content.rule,
-        nextDueAt,
-        agentVersionId: content.agentVersionId?.toLowerCase() ?? null,
-      })
-      .onConflictDoNothing();
-    if (inserted.rowCount === 1)
-      await auditAction(tx, context, 'work_schedule.created', workScheduleRef(id));
-    return load(tx, context, id);
-  });
+  if ((live?.count ?? 0) >= MAX_LIVE_SCHEDULES) throw new AppError('TOO_MANY_SCHEDULES');
+  if (content.projectId && !(await assertProjectTakesWork(tx, content.projectId)))
+    throw new AppError('INVALID_INPUT');
+  if (content.agentVersionId) await assertSchedulableAgentInTx(tx, context, content.agentVersionId);
+  const inserted = await tx
+    .insert(workSchedules)
+    .values({
+      organizationId: context.organizationId,
+      id,
+      createdByMembershipId: context.membershipId,
+      title: content.title,
+      objective: content.objective || null,
+      projectId: content.projectId ?? null,
+      classification: content.classification,
+      completionCriteria: content.completionCriteria,
+      dueInDays: content.dueInDays ?? null,
+      rule: content.rule,
+      nextDueAt,
+      agentVersionId: content.agentVersionId?.toLowerCase() ?? null,
+    })
+    .onConflictDoNothing();
+  if (inserted.rowCount === 1)
+    await auditAction(tx, context, 'work_schedule.created', workScheduleRef(id));
+  return load(tx, context, id);
 }
 
 export function listWorkSchedules(

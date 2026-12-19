@@ -5,8 +5,10 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { AppError, createClient, createWorkUnit } from '@ensemus/application';
 import {
+  commentOnWorkWithKey,
   createApiKey,
   createWebhookSubscription,
+  createWorkWithKey,
   listWebhookSubscriptions,
   readWorkWithKey,
   setWebhookSubscriptionActive,
@@ -14,6 +16,7 @@ import {
 import { AUTOMATION_JOBS, runAutomationPass } from '@ensemus/application/automation-pass';
 import { createRule, recordRuleHookCall } from '@ensemus/application/automation-rules';
 import { commentAsClient, createPortalLink, readPortal } from '@ensemus/application/client-portal';
+import type { RestoreLock } from '@ensemus/application/public-doors';
 import { setTenantStandingInTx } from '@ensemus/application/saas/standing';
 import { createSharedInbox, receiveSharedInboxMessage } from '@ensemus/application/shared-inboxes';
 import { openAppDatabase, type TenantContext } from '@ensemus/database';
@@ -117,6 +120,43 @@ describe('links, keys and addresses that need no sign-in', () => {
     expect(await doors()).toEqual({ portal: true, key: true, hook: true, inbox: true });
   });
 
+  it('let a key write only for a company in good standing, and never past the restore lock', async () => {
+    const { key } = await createApiKey(web.db, owner, {
+      name: 'Writer',
+      membershipId: owner.membershipId,
+      canWrite: true,
+    });
+    const asked = (lock: RestoreLock) => ({ rawKey: key, organizationId: org, lock });
+    const make = (lock: RestoreLock = unlocked) =>
+      createWorkWithKey(web.db, asked(lock), async () => ({
+        idempotencyKey: randomUUID(),
+        work: { title: 'Made with a key', objective: 'Generated', completionCriteria: [] },
+      }));
+    const comment = (lock: RestoreLock = unlocked) =>
+      commentOnWorkWithKey(web.db, asked(lock), keys.work, async () => ({
+        idempotencyKey: randomUUID(),
+        body: 'Made with a key',
+      }));
+    const locked = async () => {
+      throw new AppError('RESTORE_PENDING');
+    };
+    try {
+      for (const standing of ['read_only', 'suspended'] as const) {
+        await move(standing);
+        expect(await make()).toBeNull();
+        expect(await comment()).toBeNull();
+        // It is turned away before the lock is asked, like a key that does not exist.
+        expect(await make(locked)).toBeNull();
+      }
+    } finally {
+      await move('active');
+    }
+    for (const work of [make(locked), comment(locked)])
+      await expect(work).rejects.toMatchObject({ code: 'RESTORE_PENDING' });
+    expect(await make()).toMatchObject({ kind: 'fresh' });
+    expect(await comment()).toMatchObject({ kind: 'fresh' });
+  });
+
   it('stop at the restore lock, which hears about a live one only', async () => {
     const asked: string[] = [];
     const lock = async (context: TenantContext) => {
@@ -146,8 +186,15 @@ describe('links, keys and addresses that need no sign-in', () => {
     const worker = openAppDatabase(urls.worker());
     let ran = 0;
     const jobs = [{ name: 'count', run: async () => ((ran += 1), 1) }] as typeof AUTOMATION_JOBS;
-    const pass = () => runAutomationPass(worker.db, createServiceContext(org), new Date(), jobs);
+    const pass = (lock: RestoreLock = unlocked) =>
+      runAutomationPass(worker.db, createServiceContext(org), new Date(), lock, jobs);
+    const locked = async () => {
+      throw new AppError('RESTORE_PENDING');
+    };
     try {
+      // Locked after a restore (ADR-073 D1): in good standing, and its jobs wait all the same.
+      expect(await pass(locked)).toEqual({ done: 0, failures: [] });
+      expect(ran).toBe(0);
       await move('suspended');
       expect(await pass()).toEqual({ done: 0, failures: [] });
       expect(ran).toBe(0);

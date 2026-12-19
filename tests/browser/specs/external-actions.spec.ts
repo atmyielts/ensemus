@@ -5,7 +5,14 @@
 import { createHash, randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
-import { axeFindings, openPanels, sidewaysOverflow, THEMES, WIDTHS } from '../support/look';
+import {
+  axeFindings,
+  openPanels,
+  sidewaysOverflow,
+  switchTheme,
+  THEMES,
+  WIDTHS,
+} from '../support/look';
 import { createWork, superuser } from '../support/world';
 import type { Person } from '../../helpers/forms';
 
@@ -318,7 +325,7 @@ for (const status of ['unknown', 'sent', 'failed', 'awaiting_approval'] as const
     for (const path of paths) {
       await page.goto(path);
       for (const theme of THEMES) {
-        await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+        await switchTheme(page, theme);
         for (const width of WIDTHS) {
           await page.setViewportSize({ width, height: width === 375 ? 812 : 800 });
           await openPanels(page);

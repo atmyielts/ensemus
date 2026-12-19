@@ -23,7 +23,16 @@ import {
   assertTenantSignIn,
 } from '@ensemus/application/sso';
 import { getSecurityPolicy, updateSecurityPolicy } from '@ensemus/application/security-policy';
-import { createTeam } from '@ensemus/application';
+import {
+  createTeam,
+  createWorkSchedule,
+  createWorkUnit,
+  disableMember,
+  restoreMember,
+} from '@ensemus/application';
+import { createApiKey } from '@ensemus/application/api-keys-and-webhooks';
+import { createRule } from '@ensemus/application/automation-rules';
+import { createSharedInbox } from '@ensemus/application/shared-inboxes';
 import { assertInteractivePrivilege, withPrivilegeTx } from '@ensemus/application/privileged';
 import {
   memberships,
@@ -41,6 +50,7 @@ import { fixtureCookies, privateFactorRouter } from '../../packages/auth/test-su
 import { createMfaOperations, MFA_ACCOUNT_LOCKOUT } from '../../packages/auth/src/mfa';
 import { createMfaAdmission } from '../../packages/auth/src/mfa-admission';
 import {
+  endSessions,
   recordSessionAssurance,
   recordSsoAssurance,
   reserveMfaAttempt,
@@ -48,6 +58,7 @@ import {
   readMfaEnrollmentState,
 } from '@ensemus/database/auth';
 import { sessionAssurances, ssoProviders } from '@ensemus/database/product';
+import { seedAgentVersion, seedQueuedRun } from '../helpers/ai/fixtures';
 import { totpFromUri } from '../helpers/totp';
 import { generatedSamlIdp, tamperSaml } from '../helpers/saml-idp';
 import { makePerson, makeTwoTenants, proveSecondFactor } from '../helpers/product';
@@ -108,6 +119,7 @@ describe('SAML admission, company isolation and SCIM on actual roles', () => {
     await driver.end();
   });
   const proof = (person = tenants.a.owner) => ({ sessionId: person.sessionId });
+  const signOut = { endSessions: (userId: string) => endSessions(authority.db, userId) };
   async function verify(providerId: string) {
     const reviewed = await inspectSsoProvider(urls.migrator(), providerId);
     expect(reviewed).not.toBeNull();
@@ -607,7 +619,12 @@ describe('SAML admission, company isolation and SCIM on actual roles', () => {
     );
     expect(Number(events.rows[0].count)).toBe(1);
     expect(
-      await scimReactivateUser(database.db, key.hash, { membershipId: p.context!.membershipId }),
+      await scimReactivateUser(
+        database.db,
+        key.hash,
+        { membershipId: p.context!.membershipId },
+        signOut,
+      ),
     ).toBe('done');
   });
   it('never revives a membership disabled by a human administrator', async () => {
@@ -625,7 +642,12 @@ describe('SAML admission, company isolation and SCIM on actual roles', () => {
       await scimDeprovisionUser(database.db, key.hash, { membershipId: p.context!.membershipId }),
     ).toBe('done');
     expect(
-      await scimReactivateUser(database.db, key.hash, { membershipId: p.context!.membershipId }),
+      await scimReactivateUser(
+        database.db,
+        key.hash,
+        { membershipId: p.context!.membershipId },
+        signOut,
+      ),
     ).toBe('refused');
   });
   it('invalidates the SCIM reactivation receipt when a human explicitly re-disables the same person', async () => {
@@ -643,8 +665,272 @@ describe('SAML admission, company isolation and SCIM on actual roles', () => {
         .where(eq(memberships.id, p.context!.membershipId)),
     );
     expect(
-      await scimReactivateUser(database.db, key.hash, { membershipId: p.context!.membershipId }),
+      await scimReactivateUser(
+        database.db,
+        key.hash,
+        { membershipId: p.context!.membershipId },
+        signOut,
+      ),
     ).toBe('refused');
+  });
+  it('lets nobody bring back by hand a person the directory turned off, until the directory does', async () => {
+    const f = await connection(),
+      p = await person(f);
+    await link(f, p);
+    const key = await token(f),
+      membershipId = p.context!.membershipId;
+    const restore = () =>
+      restoreMember(
+        database.db,
+        f.owner.context,
+        { membershipId },
+        { endSessions: (userId) => endSessions(authority.db, userId) },
+      );
+    expect(await scimDeprovisionUser(database.db, key.hash, { membershipId })).toBe('done');
+    await expect(restore()).rejects.toMatchObject({ code: 'DIRECTORY_TURNED_OFF' });
+    // Disabling them by hand as well does not turn it into a person's decision to undo.
+    await disableMember(database.db, f.owner.context, { membershipId });
+    await expect(restore()).rejects.toMatchObject({ code: 'DIRECTORY_TURNED_OFF' });
+    await expect(
+      resolveTenantContext(database.db, p.userId, f.owner.context.organizationId),
+    ).rejects.toThrow();
+
+    // Someone the directory still has, whom only a person disabled, is a person's to bring back.
+    const q = await person(f);
+    await link(f, q);
+    await disableMember(database.db, f.owner.context, { membershipId: q.context!.membershipId });
+    await restoreMember(
+      database.db,
+      f.owner.context,
+      { membershipId: q.context!.membershipId },
+      { endSessions: (userId) => endSessions(authority.db, userId) },
+    );
+    expect(
+      (await resolveTenantContext(database.db, q.userId, f.owner.context.organizationId))
+        .membershipId,
+    ).toBe(q.context!.membershipId);
+  });
+  describe('what could act for someone the directory turns on again', () => {
+    /** An administrator with one of everything that acts as them, restricted repeating work included. */
+    async function acting(f: Awaited<ReturnType<typeof connection>>) {
+      const p = await person(f, true, 'admin');
+      const context = await link(f, p);
+      const { membershipId } = context;
+      const owner = f.owner.context;
+      const rule = await createRule(database.db, context, {
+        name: 'Generated rule',
+        definition: {
+          trigger: { kind: 'overdue', days: 1 },
+          actions: [{ kind: 'alert', to: 'owner' }],
+        },
+      });
+      const key = await createApiKey(database.db, owner, { name: 'Generated key', membershipId });
+      const inbox = await createSharedInbox(database.db, owner, {
+        name: 'Generated inbox',
+        addressLabel: `${randomUUID()}@example.invalid`,
+        ownerMembershipId: membershipId,
+      });
+      const schedule = await createWorkSchedule(database.db, context, {
+        title: 'Generated restricted repeating work',
+        classification: 'restricted',
+        rule: {
+          frequency: 'daily',
+          every: 1,
+          startsOn: '2026-01-05',
+          at: '09:00',
+          timeZone: 'UTC',
+        },
+      });
+      const work = await createWorkUnit(database.db, context, {
+        title: 'Generated restricted work',
+        classification: 'restricted',
+      });
+      const run = await seedQueuedRun(database.db, context, {
+        workUnitId: work.id,
+        version: await seedAgentVersion(database.db, owner),
+        classification: 'restricted',
+      });
+      return {
+        p,
+        membershipId,
+        ids: {
+          key: key.id,
+          rule: rule.id,
+          inbox: inbox.id,
+          schedule: schedule.id,
+          run,
+        },
+      };
+    }
+    const stateOf = async ({ ids }: Awaited<ReturnType<typeof acting>>) =>
+      (
+        await driver.query(
+          `select (select revoked_at is not null from work.api_keys where id = $1) as key_revoked,
+             (select status || coalesce(':' || stop_code, '') from work.automation_rules where id = $2) as rule,
+             (select status || coalesce(':' || stop_code, '') from work.shared_inboxes where id = $3) as inbox,
+             (select status from work.work_schedules where id = $4) as schedule,
+             (select count(*)::int from ai.run_controls where run_id = $5 and kind = 'stop') as stops`,
+          [ids.key, ids.rule, ids.inbox, ids.schedule, ids.run],
+        )
+      ).rows[0];
+    const ON = {
+      key_revoked: false,
+      rule: 'active',
+      inbox: 'active',
+      schedule: 'active',
+      stops: 0,
+    };
+    const OFF = {
+      key_revoked: true,
+      rule: 'paused:PERSON_LEFT',
+      inbox: 'paused:PERSON_LEFT',
+      schedule: 'paused',
+      stops: 1,
+    };
+    const sessionsOf = async (userId: string) =>
+      (await driver.query('select 1 from identity.sessions where user_id = $1', [userId])).rowCount;
+    const statusOf = async (membershipId: string) =>
+      (await driver.query('select status from org.memberships where id = $1', [membershipId]))
+        .rows[0].status;
+
+    it('stays off, another person’s is untouched, and each is written down', async () => {
+      const f = await connection();
+      const one = await acting(f);
+      const other = await acting(f);
+      const key = await token(f);
+      await scimDeprovisionUser(database.db, key.hash, { membershipId: one.membershipId });
+      expect(await stateOf(one)).toEqual(ON);
+      expect(await sessionsOf(one.p.userId)).toBeGreaterThan(0);
+
+      expect(
+        await scimReactivateUser(
+          database.db,
+          key.hash,
+          { membershipId: one.membershipId },
+          signOut,
+        ),
+      ).toBe('done');
+
+      expect(await statusOf(one.membershipId)).toBe('active');
+      expect(await sessionsOf(one.p.userId)).toBe(0);
+      expect(await stateOf(one)).toEqual(OFF);
+      expect(await stateOf(other)).toEqual(ON);
+      expect(await sessionsOf(other.p.userId)).toBeGreaterThan(0);
+      const { rows } = await driver.query(
+        `select action, actor_type, actor_id, safe_reason from governance.audit_events
+          where organization_id = $1 and target_ref = any($2) and action <> 'shared_inbox.created'
+            and actor_type = 'service' order by action`,
+        [
+          f.owner.context.organizationId,
+          [
+            `api_key:${one.ids.key}`,
+            `automation_rule:${one.ids.rule}`,
+            `shared_inbox:${one.ids.inbox}`,
+            `work_schedule:${one.ids.schedule}`,
+            `agent_run:${one.ids.run}`,
+            `membership:${one.membershipId}`,
+          ],
+        ],
+      );
+      const by = { actor_type: 'service', actor_id: null };
+      expect(rows).toEqual([
+        { ...by, action: 'agent_run.control_requested', safe_reason: 'STOP' },
+        { ...by, action: 'api_key.revoked', safe_reason: 'PERSON_LEFT' },
+        { ...by, action: 'automation_rule.paused', safe_reason: 'PERSON_LEFT' },
+        { ...by, action: 'shared_inbox.paused', safe_reason: 'PERSON_LEFT' },
+        { ...by, action: 'sso.member_deprovisioned', safe_reason: 'SCIM_DEPROVISIONED' },
+        { ...by, action: 'sso.member_reactivated', safe_reason: 'SCIM_REACTIVATED' },
+        // From before, when they signed in.
+        { ...by, action: 'sso.member_signed_in', safe_reason: 'SAML_ACCEPTED' },
+        { ...by, action: 'work_schedule.paused', safe_reason: 'PERSON_LEFT' },
+      ]);
+      // Sent again, as these services do, it changes nothing and signs nobody out.
+      const never = { endSessions: () => Promise.reject(new Error('generated')) };
+      expect(
+        await scimReactivateUser(database.db, key.hash, { membershipId: one.membershipId }, never),
+      ).toBe('done');
+    });
+
+    it('is left alone with someone the directory may not turn on', async () => {
+      const f = await connection();
+      const one = await acting(f);
+      const mine = await token(f);
+      const theirs = await token(await connection(true, tenants.b.owner));
+      const never = { endSessions: () => Promise.reject(new Error('generated')) };
+      const turnOn = (hash: string, deps = never) =>
+        scimReactivateUser(database.db, hash, { membershipId: one.membershipId }, deps);
+
+      await scimDeprovisionUser(database.db, mine.hash, { membershipId: one.membershipId });
+      expect(await turnOn(theirs.hash)).toBe('not_found');
+      // They could not be signed out, so they do not come back.
+      await expect(turnOn(mine.hash)).rejects.toThrow('generated');
+      expect(await statusOf(one.membershipId)).toBe('disabled');
+      // Turned off by a person as well, so only a person could bring them back.
+      await disableMember(database.db, f.owner.context, { membershipId: one.membershipId });
+      expect(await turnOn(mine.hash)).toBe('refused');
+      expect(await statusOf(one.membershipId)).toBe('disabled');
+      expect(await stateOf(one)).toEqual(ON);
+      expect(await sessionsOf(one.p.userId)).toBeGreaterThan(0);
+    });
+
+    it('is out of reach of a web login without that directory’s token', async () => {
+      const f = await connection();
+      const one = await acting(f);
+      const key = await token(f);
+      const { organizationId } = f.owner.context;
+      const putAway = async (settings: Record<string, string>) =>
+        (
+          await database.db.transaction(
+            { 'app.organization_id': organizationId, 'app.actor_type': 'service', ...settings },
+            (tx) =>
+              tx.execute(
+                sql`select kind from work.put_away_returning_person(${one.membershipId}::uuid)`,
+              ),
+          )
+        ).rows;
+      // Still active, so even the right token finds nobody to put away.
+      expect(await putAway({ 'app.scim_token_hash': key.hash })).toEqual([]);
+      await scimDeprovisionUser(database.db, key.hash, { membershipId: one.membershipId });
+      expect(await putAway({})).toEqual([]);
+      expect(await putAway({ 'app.scim_token_hash': '0'.repeat(64) })).toEqual([]);
+      const theirs = await token(await connection(true, tenants.b.owner));
+      expect(await putAway({ 'app.scim_token_hash': theirs.hash })).toEqual([]);
+      // Setting the function's own marker by hand opens no row to the web login.
+      const seen = await database.db.transaction(
+        {
+          'app.organization_id': organizationId,
+          'app.actor_type': 'service',
+          'app.scim_token_hash': key.hash,
+          'work.returning_person': one.membershipId,
+        },
+        (tx) =>
+          tx.execute(
+            sql`select id from work.api_keys union all select id from work.work_schedules`,
+          ),
+      );
+      expect(seen.rows).toEqual([]);
+      // The worker logins inherit the right to call it, and with everything right it still does nothing for them.
+      for (const url of [urls.agent(), urls.worker()]) {
+        const other = openAppDatabase(url);
+        try {
+          const answered = await other.db.transaction(
+            {
+              'app.organization_id': organizationId,
+              'app.actor_type': 'service',
+              'app.scim_token_hash': key.hash,
+            },
+            (tx) =>
+              tx.execute(
+                sql`select kind from work.put_away_returning_person(${one.membershipId}::uuid)`,
+              ),
+          );
+          expect(answered.rows).toEqual([]);
+        } finally {
+          await other.close();
+        }
+      }
+      expect(await stateOf(one)).toEqual(ON);
+    });
   });
   it('serializes a human re-disable ahead of concurrent SCIM reactivation and preserves other people’s receipts', async () => {
     const f = await connection(),
@@ -664,16 +950,26 @@ describe('SAML admission, company isolation and SCIM on actual roles', () => {
       await control.query("update org.memberships set status='disabled' where id=$1", [
         p.context!.membershipId,
       ]);
-      activation = scimReactivateUser(database.db, key.hash, {
-        membershipId: p.context!.membershipId,
-      });
+      activation = scimReactivateUser(
+        database.db,
+        key.hash,
+        {
+          membershipId: p.context!.membershipId,
+        },
+        signOut,
+      );
       await blockedBy(pid);
       await control.query('commit');
       expect(await activation).toBe('refused');
       expect(
-        await scimReactivateUser(database.db, key.hash, {
-          membershipId: other.context!.membershipId,
-        }),
+        await scimReactivateUser(
+          database.db,
+          key.hash,
+          {
+            membershipId: other.context!.membershipId,
+          },
+          signOut,
+        ),
       ).toBe('done');
     } finally {
       await control.query('rollback');
@@ -719,7 +1015,12 @@ describe('SAML admission, company isolation and SCIM on actual roles', () => {
         expect(receipt.rows[0].deprovisioned_at).not.toBeNull();
       }
       expect(
-        await scimReactivateUser(database.db, key.hash, { membershipId: p.context!.membershipId }),
+        await scimReactivateUser(
+          database.db,
+          key.hash,
+          { membershipId: p.context!.membershipId },
+          signOut,
+        ),
       ).toBe('done');
     } finally {
       await control.query('rollback');
@@ -764,13 +1065,15 @@ describe('SAML admission, company isolation and SCIM on actual roles', () => {
       await disableAs(actor);
       expect(await receipt()).toEqual({ deprovisioned_at: deprovisioned, state: 'deprovisioned' });
     }
-    expect(await scimReactivateUser(database.db, key.hash, { membershipId })).toBe('done');
+    expect(await scimReactivateUser(database.db, key.hash, { membershipId }, signOut)).toBe('done');
     // The same committed path with the human owner bound does invalidate the receipt.
     expect(await scimDeprovisionUser(database.db, key.hash, { membershipId })).toBe('done');
     expect((await receipt())!.deprovisioned_at).not.toBeNull();
     await disableAs('user');
     expect((await receipt())!.deprovisioned_at).toBeNull();
-    expect(await scimReactivateUser(database.db, key.hash, { membershipId })).toBe('refused');
+    expect(await scimReactivateUser(database.db, key.hash, { membershipId }, signOut)).toBe(
+      'refused',
+    );
   });
   it('keeps and audits the last owner under the same membership-change serialization', async () => {
     const f = await connection();

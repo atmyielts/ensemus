@@ -10,6 +10,7 @@ const owed = [
   'billing-cycle-tax-port',
   'billing-cycle-usage-refused',
   'billing-cycle-tax-refused',
+  'billing-cycle-usage-unpriced',
 ];
 describe('billing cycle replay histories, owed until captured on Temporal', () => {
   for (const name of owed) {

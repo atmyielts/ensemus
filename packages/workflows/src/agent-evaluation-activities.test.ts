@@ -23,6 +23,7 @@ const claim = {
   evaluationId: report.evaluation_id,
   agentDraftId: report.agent_draft_id,
   specSha256: report.spec_sha256,
+  spec: {},
 } as ClaimedEvaluation;
 
 function world(overrides: Partial<AgentEvaluationDeps> = {}) {
@@ -124,5 +125,28 @@ describe('runAgentEvaluation', () => {
     });
     await expect(run()).resolves.toBe('stopped');
     expect(recorded).toEqual([{ stopCode: 'CHECK_FAILED_TO_FINISH' }]);
+  });
+
+  it('never signs a report that leaves out a skill the definition follows', async () => {
+    const skill = { version_id: '66666666-6666-4666-8666-666666666666', digest: 'd'.repeat(64) };
+    const withSkill = { ...claim, spec: { skills: [skill.version_id] } } as ClaimedEvaluation;
+    const answers = async (made: typeof report) => {
+      const recorded: unknown[] = [];
+      const { run } = world({
+        store: {
+          claim: async () => ({ kind: 'run', claim: withSkill }),
+          record: async (_organization, _evaluation, result) => {
+            recorded.push(result);
+          },
+        },
+        evaluate: async () => ({ kind: 'report', report: made }),
+      });
+      return { said: await run(), recorded };
+    };
+    expect(await answers(report)).toEqual({
+      said: 'stopped',
+      recorded: [{ stopCode: 'CHECK_FAILED_TO_FINISH' }],
+    });
+    expect((await answers({ ...report, skills: [skill] })).said).toBe('passed');
   });
 });

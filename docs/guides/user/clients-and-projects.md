@@ -5,7 +5,7 @@ area: work
 tickets: [UX-16]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/clients/page.tsx, apps/web/src/app/o/[organizationId]/clients/[clientId]/page.tsx, apps/web/src/app/o/[organizationId]/clients/[clientId]/access/page.tsx, apps/web/src/app/o/[organizationId]/projects/[projectId]/page.tsx, packages/application/src/client-pages.ts, packages/application/src/project-pages.ts, apps/web/src/app/o/[organizationId]/work/page.tsx, apps/web/src/components/new-work-form.tsx, apps/web/src/server/work-actions.ts, packages/application/src/people.ts, packages/application/src/work.ts, packages/domain/src/policy.ts, tests/stack/product-flows.test.ts]
+sources: [apps/web/src/app/o/[organizationId]/clients/page.tsx, apps/web/src/app/o/[organizationId]/clients/[clientId]/page.tsx, apps/web/src/app/o/[organizationId]/clients/[clientId]/access/page.tsx, apps/web/src/app/o/[organizationId]/projects/[projectId]/page.tsx, packages/application/src/client-pages.ts, packages/application/src/project-pages.ts, apps/web/src/app/o/[organizationId]/work/page.tsx, apps/web/src/components/new-work-form.tsx, apps/web/src/server/work-actions.ts, packages/application/src/people.ts, packages/application/src/work.ts, packages/domain/src/policy.ts, tests/stack/product-flows.test.ts, apps/web/src/lib/messages.ts]
 tests: []
 ---
 
@@ -60,13 +60,13 @@ Press **See archived** on **Clients and projects** to find it again, open it, an
 
 - It has no way to delete a client or a project. Archive it instead.
 - You cannot move work into or out of a project after creating it.
-- A project gives nobody access to its work. Who can see work depends on its sensitivity, and on who is on it. Restricted work in a project stays hidden from those not on it. If open work you cannot see is in a project, archiving goes ahead and does not tell you about it.
+- A project gives nobody access to its work. Who can see work depends on its sensitivity, and on who is on it. If the project is for a client, anyone who cannot see that client cannot see the work either. Restricted work in a project stays hidden from those not on it. If open work you cannot see is in a project, archiving goes ahead and does not tell you about it.
 
 ## When it refuses
 
 | You see | What it means | What to do |
 |---|---|---|
-| Please check the details and try again. | The name is empty or too long, or the form named a client or project this organization does not have | Check the name, and reload the page |
+| Please check the details and try again. | The name is empty or too long, or the form for new work named a project this organization does not have | Check the name, and reload the page |
 | Some of this client’s work is still open, so it was not archived. | Someone added or reopened work since you opened the page | Finish or stop the work listed there |
 | That project is archived, so nothing was changed. | The project, or its client, was put away | Bring it back, or choose another |
 | Someone else changed this first. | It changed after you opened the page, or the people affected did | Read the page again, then decide |
@@ -75,4 +75,4 @@ Press **See archived** on **Clients and projects** to find it again, open it, an
 
 ## What another organization can see
 
-Nothing. Each organization has its own clients and projects, and two organizations can each have a client of the same name without seeing the other. A form that names a client or project from another organization gets the same answer as a typing mistake.
+Nothing. Each organization has its own clients and projects, and two organizations can each have a client of the same name without seeing the other. A form that names a client or project from another organization gets the same answer as for one that does not exist.

@@ -7,14 +7,27 @@ import {
   yankSkillVersion,
   type ObjectStore,
 } from '@ensemus/application';
-import { listSkillsForAgents, readAgentSkillsInTx } from '@ensemus/application/ai-agent-skills';
+import {
+  describeAgentSkills,
+  listSkillsForAgents,
+  readAgentSkillsInTx,
+} from '@ensemus/application/ai-agent-skills';
+import { agentSpecSha256, publishAgentVersion } from '@ensemus/application/ai-agents';
+import { createPinnedSkillReader } from '@ensemus/application/ai-context-source';
 import { openAppDatabase, withTenantTx } from '@ensemus/database';
+import { createAgentContext, openAgentDatabase } from '@ensemus/database/agent';
 import { SANDBOX_DEFAULT_CEILINGS } from '@ensemus/domain/sandbox';
 import { readDeclarativeInstructions } from '@ensemus/skills/instructions';
 import { buildTestBundle, generateTestKey } from '@ensemus/skills/testing';
 import { createSkillVerificationActivities } from '@ensemus/workflows/skill-verification-activities';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { makeTwoTenants } from '../helpers/product';
+import {
+  reportV2,
+  signedReport,
+  TEST_TRUST,
+} from '../../packages/application/src/ai/evaluation-attestation.test-support';
+import { testAgentSpec } from '../helpers/ai/fixtures';
+import { makeTwoTenants, proveSecondFactor } from '../helpers/product';
 import { seedPackage } from '../helpers/skills';
 import { urls } from '../helpers/stack';
 
@@ -148,6 +161,91 @@ describe('skills an assistant may follow', () => {
     expect(
       (await listSkillsForAgents(app.db, other)).some((c) => c.skillVersionId === skill.id),
     ).toBe(false);
+  });
+
+  it('gives the checks before publishing the same words, with exactly which version they were', async () => {
+    const skill = await publishedSkill();
+    const agent = openAgentDatabase(urls.agent());
+    try {
+      const [facts] = await read([skill.id]);
+      const reader = createPinnedSkillReader({
+        database: agent.db,
+        readObject: async (key) => files.get(key)!,
+        readSkillInstructions: readDeclarativeInstructions,
+      });
+      // As a check asks: the agent login, acting for who asked, with no run of its own.
+      const contextFor = (context: typeof tenants.a.owner.context) =>
+        createAgentContext(agent.db, {
+          organizationId: context.organizationId,
+          initiatorMembershipId: context.membershipId,
+          agentRunId: randomUUID(),
+        });
+      const mine = await contextFor(owner());
+      expect(await reader(mine, [skill.id])).toEqual([
+        {
+          skillVersionId: skill.id,
+          name: skill.name,
+          semver: '1.0.0',
+          digest: facts!.digest,
+          instructions: WORDS,
+          maxClassification: 'internal',
+        },
+      ]);
+      await expect(
+        reader(await contextFor(tenants.b.owner.context), [skill.id]),
+      ).rejects.toMatchObject({ code: 'SKILL_VERSION_NOT_USABLE' });
+      // Bytes that are not the ones that were signed are no skill at all.
+      const key = facts!.bundleObjectKey;
+      const good = files.get(key)!;
+      files.set(key, Buffer.concat([good, Buffer.from('x')]));
+      await expect(reader(mine, [skill.id])).rejects.toMatchObject({
+        code: 'SKILL_VERSION_NOT_USABLE',
+      });
+      files.set(key, good);
+    } finally {
+      await agent.close();
+    }
+  });
+
+  it('publishes an assistant that follows a skill only on checks made with that exact version', async () => {
+    await proveSecondFactor(tenants.a.owner);
+    const skill = await publishedSkill();
+    const [facts] = await read([skill.id]);
+    const spec = testAgentSpec({ id: `skilled-${randomUUID().slice(0, 8)}`, skills: [skill.id] });
+    const publish = (skills?: { version_id: string; digest: string }[]) =>
+      publishAgentVersion(app.db, owner(), {
+        spec,
+        evaluationReport: signedReport(
+          reportV2(agentSpecSha256(spec), 'default', skills ? { skills } : {}),
+        ),
+        policyVersion: 'default',
+        evaluationTrust: TEST_TRUST,
+      });
+    const refusal = { code: 'AGENT_EVALUATION_REQUIRED' };
+    await expect(publish()).rejects.toMatchObject(refusal);
+    await expect(
+      publish([{ version_id: randomUUID(), digest: facts!.digest }]),
+    ).rejects.toMatchObject(refusal);
+    await expect(publish([{ version_id: skill.id, digest: 'f'.repeat(64) }])).rejects.toMatchObject(
+      refusal,
+    );
+    expect(await publish([{ version_id: skill.id, digest: facts!.digest }])).toMatchObject({
+      version_number: 1,
+    });
+  });
+
+  it('names the skills of a draft for a person, and says when one cannot be used', async () => {
+    const skill = await publishedSkill();
+    const gone = randomUUID();
+    const named = await describeAgentSkills(app.db, owner(), [skill.id, gone]);
+    expect(named).toMatchObject([
+      { skillVersionId: skill.id, semver: '1.0.0', usable: true },
+      { skillVersionId: gone, displayName: null, usable: false },
+    ]);
+    expect(named[0]?.displayName).toBeTruthy();
+    expect(await describeAgentSkills(app.db, tenants.b.owner.context, [skill.id])).toMatchObject([
+      { displayName: null, usable: false },
+    ]);
   });
 
   it('refuses more than five, or the same one twice', async () => {

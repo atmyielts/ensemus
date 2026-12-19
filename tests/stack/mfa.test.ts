@@ -15,7 +15,7 @@ import {
   visit,
   type Jar,
 } from '../helpers/forms';
-import { totpFromUri } from '../helpers/totp';
+import { previousTotpFromUri, totpFromUri } from '../helpers/totp';
 
 const setupUri = (html: string) => {
   const uri = /href="(otpauth:\/\/[^"]+)"/.exec(html)?.[1]?.replaceAll('&amp;', '&');
@@ -41,7 +41,7 @@ async function enrolled() {
   expect(confirmation).toHaveLength(1);
   const confirmed = await post(path, person.jar, confirmation[0]!, {
     kind: 'totp',
-    code: totpFromUri(uri, Date.now() - 30000),
+    code: await previousTotpFromUri(uri),
   });
   expect(confirmed.status).toBe(303);
   expect(confirmed.headers.get('location')).toBe(`/o/${organization}/security?notice=enrolled`);

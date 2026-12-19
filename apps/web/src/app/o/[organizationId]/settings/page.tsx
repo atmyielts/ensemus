@@ -1,9 +1,12 @@
 import { getFederationSettings } from '@ensemus/application';
 import { loadTenancyConfig } from '@ensemus/config';
+import { getOrganization } from '@ensemus/database';
 import { can } from '@ensemus/domain/policy';
 import { notFound } from 'next/navigation';
 import { visibleSettings } from '@/components/navigation-model';
+import { RenameForm } from '@/components/rename-form';
 import { DestinationList, PageHead } from '@/components/ui';
+import { renameOrganizationAction } from '@/server/relationship-actions';
 import { hiddenAreas } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
 
@@ -22,6 +25,8 @@ export default async function AdministrationPage({
     loadTenancyConfig().crossOrgEnabled &&
     can(context.role, 'federation.view') &&
     (await getFederationSettings(database, context)).available;
+  const organization = await getOrganization(database, context);
+  const canRename = can(context.role, 'organization.manage');
   const base = `/o/${organizationId}`;
   return (
     <>
@@ -56,6 +61,29 @@ export default async function AdministrationPage({
           ]}
         />
       </section>
+      {organization && (
+        <section className="settings-section" aria-labelledby="company-name">
+          <div className="section-intro">
+            <h2 id="company-name">Company name</h2>
+            <p>{canRename ? 'Everyone here sees this name.' : 'Only an owner can change it.'}</p>
+          </div>
+          <p>
+            <strong>{organization.name}</strong>
+          </p>
+          {canRename && (
+            <RenameForm
+              key={organization.name}
+              action={renameOrganizationAction}
+              organizationId={organizationId}
+              id={organization.id}
+              version={organization.name}
+              name={organization.name}
+              label="Company name"
+              maxLength={120}
+            />
+          )}
+        </section>
+      )}
     </>
   );
 }

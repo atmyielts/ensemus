@@ -1473,6 +1473,67 @@ describe('public API', () => {
         await app.close();
       }
     });
+
+    it('lists, makes and comments on work with a key made to write (ADR-076)', async () => {
+      const app = openAppDatabase(urls.app());
+      try {
+        const { rows } = await su.query('select id from identity.users where email = $1', [
+          owner.email,
+        ]);
+        const admin = await resolveTenantContext(app.db, rows[0].id as string, org);
+        const keyFor = async (canWrite: boolean) =>
+          (
+            await createApiKey(app.db, admin, {
+              name: `Writer ${randomUUID()}`.slice(0, 80),
+              // Only its maker's own key writes. A key that reads may be for someone else.
+              membershipId: canWrite ? admin.membershipId : await membershipOf(member),
+              canWrite,
+            })
+          ).key;
+        const [writer, reader] = [await keyFor(true), await keyFor(false)];
+        const root = `/api/v1/key/organizations/${org}/work-units`;
+        const send = (key: string, method: string, path: string, body?: unknown, once?: string) =>
+          call(undefined, method, path, {
+            headers: {
+              authorization: `Bearer ${key}`,
+              ...(once ? { 'idempotency-key': once } : {}),
+            },
+            ...(body ? { body } : {}),
+          });
+        const wanted = { title: `Key ${randomUUID().slice(0, 8)}`, objective: 'Generated' };
+        const once = randomUUID();
+        const made = await send(writer, 'POST', root, wanted, once);
+        expect(made.status, made.text).toBe(201);
+        expect(made.json).toMatchObject({ title: wanted.title, due_at: null });
+        const work = made.json as { id: string; status: string };
+        const again = await send(writer, 'POST', root, wanted, once);
+        expect(again.json).toEqual(made.json);
+        expectError(
+          await send(writer, 'POST', root, { ...wanted, title: 'Other' }, once),
+          409,
+          'IDEMPOTENCY_KEY_REUSED',
+        );
+        const comments = `${root}/${work.id}/comments`;
+        const said = await send(writer, 'POST', comments, { body: 'Hello' }, randomUUID());
+        expect(said.status, said.text).toBe(201);
+        expect(Object.keys(said.json as object)).toEqual(['id']);
+        const page = await send(reader, 'GET', `${root}?status=${work.status}`);
+        expect(page.status, page.text).toBe(200);
+        expect((page.json as { items: unknown[] }).items).toContainEqual(made.json);
+        expectError(await send(reader, 'GET', `${root}?status=nearly`), 400, 'INVALID_INPUT');
+
+        // A key that only reads is answered like no key at all, whatever it sends.
+        expectError(await send(reader, 'POST', root, wanted, randomUUID()), 404, 'NOT_FOUND');
+        expectError(await send(reader, 'POST', root, { nonsense: 1 }), 404, 'NOT_FOUND');
+        expectError(
+          await send(reader, 'POST', comments, { body: 'x' }, randomUUID()),
+          404,
+          'NOT_FOUND',
+        );
+      } finally {
+        await app.close();
+      }
+    });
   });
 
   describe('what the contract promises (API-12)', () => {

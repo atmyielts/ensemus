@@ -206,6 +206,8 @@ export const automationCursors = workSchema.table(
   {
     organizationId: tenantId(),
     eventsAfter: when().notNull(),
+    /** The event it stopped at, among those of that same moment. Null: every one of them is behind it. */
+    eventsAfterId: uuid(),
     updatedAt: createdAt(),
   },
   (t) => [primaryKey({ name: 'automation_cursors_pk', columns: [t.organizationId] })],
@@ -327,7 +329,10 @@ export const exampleTrials = workSchema.table(
 
 // --- 0905: API keys and outgoing webhooks (ADR-057)
 
-/** A key that reads work as its person. Only its secret's SHA-256 is kept. */
+/**
+ * A key that reads work as its person, and with `work.write` also makes work and comments. Nothing but when it
+ * was revoked ever changes (0905). Only its secret's SHA-256 is kept.
+ */
 export const apiKeys = workSchema.table(
   'api_keys',
   {
@@ -365,6 +370,8 @@ export const webhookSubscriptions = workSchema.table(
     status: text().notNull().default('active'),
     stopCode: text(),
     eventsAfter: createdAt(),
+    /** The event it stopped at, among those of that same moment. Null: every one of them is behind it. */
+    eventsAfterId: uuid(),
     version: integer().notNull().default(1),
     createdByMembershipId: uuid().notNull(),
     createdAt: createdAt(),

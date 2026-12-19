@@ -10,9 +10,11 @@ import type { NewWorkFormState } from '@/lib/form-state';
 import { createWorkFormAction } from '@/server/work-actions';
 import { SubmitButton } from './submit-button';
 import { ErrorNotice } from './ui';
+import { useText } from '@/components/words';
+import { phrases } from '@/lib/text';
 
 // Each sentence states what the permission rules in @ensemus/domain/policy actually do.
-export const WHO_CAN_SEE = [
+export const WHO_CAN_SEE = phrases([
   {
     value: 'public',
     label: 'Public',
@@ -29,7 +31,7 @@ export const WHO_CAN_SEE = [
     label: 'Restricted',
     who: 'Only the people on this work. Owners and admins cannot see it unless they are on it.',
   },
-];
+]);
 
 const INITIAL: NewWorkFormState = {};
 
@@ -50,6 +52,7 @@ export function NewWorkForm({
   /** The project someone came from, as a starting choice they can change. */
   chosenProjectId?: string;
 }) {
+  const t = useText('new-work');
   const [state, action] = useActionState(createWorkFormAction, INITIAL);
   const form = useRef<HTMLFormElement>(null);
   const notice = useRef<HTMLDivElement>(null);
@@ -66,17 +69,17 @@ export function NewWorkForm({
   return (
     <>
       <div className="form-width" ref={notice}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
       </div>
       <form ref={form} className="card fields" action={action}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <input type="hidden" name="requestKey" value={requestKey} />
         <Label>
-          What should be true when this is done?
-          <small>A short title, such as “The spring brochure is printed”.</small>
+          {t('What should be true when this is done?')}
+          <small>{t('A short title, such as “The spring brochure is printed”.')}</small>
           {state.field === 'title' && (
             <small className="field-error" id="title-error">
-              Write what should be true when this is done. It cannot be only spaces.
+              {t('Write what should be true when this is done. It cannot be only spaces.')}
             </small>
           )}
           <Input
@@ -90,16 +93,16 @@ export function NewWorkForm({
           />
         </Label>
         <Label>
-          Details
-          <small>Optional. Anything someone needs to know to do this well.</small>
+          {t('Details')}
+          <small>{t('Optional. Anything someone needs to know to do this well.')}</small>
           <Textarea name="objective" maxLength={10000} defaultValue={values?.objective ?? ''} />
         </Label>
         <Label>
-          Due date
-          <small>Optional.</small>
+          {t('Due date')}
+          <small>{t('Optional.')}</small>
           {state.field === 'dueAt' && (
             <small className="field-error" id="due-error">
-              That is not a date.
+              {t('That is not a date.')}
             </small>
           )}
           <Input
@@ -112,15 +115,15 @@ export function NewWorkForm({
         </Label>
         {projects.length > 0 && (
           <Label>
-            Project
-            <small>Optional.</small>
+            {t('Project')}
+            <small>{t('Optional.')}</small>
             {/* The key brings a refused choice back: React only reads defaultValue on a new select. */}
             <NativeSelect
               key={values?.projectId ?? chosenProjectId}
               name="projectId"
               defaultValue={values?.projectId ?? chosenProjectId}
             >
-              <option value="">No project</option>
+              <option value="">{t('No project')}</option>
               {projects.map((project) => (
                 <option key={project.id} value={project.id}>
                   {project.clientName ? `${project.name} (${project.clientName})` : project.name}
@@ -130,14 +133,14 @@ export function NewWorkForm({
           </Label>
         )}
         <div className="form-section">
-          <h2 id="who-can-see-heading">Who can see this</h2>
+          <h2 id="who-can-see-heading">{t('Who can see this')}</h2>
           <fieldset
             className="group"
             aria-labelledby="who-can-see-heading"
             aria-describedby="who-can-see-help"
           >
             <small id="who-can-see-help">
-              This covers the work and its files, and it cannot be changed afterwards.
+              {t('This covers the work and its files, and it cannot be changed afterwards.')}
             </small>
             <div className="choice-list">
               {WHO_CAN_SEE.map((option) => (
@@ -149,23 +152,24 @@ export function NewWorkForm({
                     required
                     defaultChecked={(values?.classification ?? 'internal') === option.value}
                   />
-                  <strong>{option.label}</strong>
-                  <small>{option.who}</small>
+                  <strong>{t(option.label)}</strong>
+                  <small>{t(option.who)}</small>
                 </Label>
               ))}
             </div>
           </fieldset>
         </div>
         <div className="form-section">
-          <h2 id="done-when-heading">Done when</h2>
+          <h2 id="done-when-heading">{t('Done when')}</h2>
           <fieldset
             className="group"
             aria-labelledby="done-when-heading"
             aria-describedby="done-when-help"
           >
             <small id="done-when-help">
-              It cannot be marked done until what you tick is true. Tick nothing, and its owner
-              confirms it themselves.
+              {t(
+                'It cannot be marked done until what you tick is true. Tick nothing, and its owner confirms it themselves.',
+              )}
             </small>
             <Label className="check">
               <input
@@ -174,7 +178,7 @@ export function NewWorkForm({
                 value="artifact_exists"
                 defaultChecked={ticked('artifact_exists')}
               />
-              Someone attaches a file
+              {t('Someone attaches a file')}
             </Label>
             <Label className="check">
               <input
@@ -183,7 +187,7 @@ export function NewWorkForm({
                 value="reviewer_approved"
                 defaultChecked={ticked('reviewer_approved')}
               />
-              A reviewer approves
+              {t('A reviewer approves')}
             </Label>
             {/* Only with a connection that can act. With none, nothing could ever satisfy it. */}
             {canAskForReceipt && (
@@ -194,13 +198,13 @@ export function NewWorkForm({
                   value="external_receipt"
                   defaultChecked={ticked('external_receipt')}
                 />
-                The outside system confirms it happened
+                {t('The outside system confirms it happened')}
               </Label>
             )}
           </fieldset>
         </div>
         <div className="form-section">
-          <h2 id="plan-heading">How it gets done</h2>
+          <h2 id="plan-heading">{t('How it gets done')}</h2>
           <fieldset className="group" aria-labelledby="plan-heading" aria-describedby="plan-help">
             <Label className="check">
               <input
@@ -209,19 +213,19 @@ export function NewWorkForm({
                 value="checklist"
                 defaultChecked={values?.executionPlan ?? false}
               />
-              Ensemus runs the checklist plan
+              {t('Ensemus runs the checklist plan')}
             </Label>
             <small id="plan-help">
-              Leave this off and people do the work and update it. Turn it on and, once someone
-              presses Run the plan, Ensemus adds a checklist, asks for any review and sends the work
-              for checking. A person still marks it done.
+              {t(
+                'Leave this off and people do the work and update it. Turn it on and, once someone presses Run the plan, Ensemus adds a checklist, asks for any review and sends the work for checking. A person still marks it done.',
+              )}
             </small>
           </fieldset>
         </div>
         <div className="row">
-          <SubmitButton>Create work</SubmitButton>
+          <SubmitButton>{t('Create work')}</SubmitButton>
           <Link className="button secondary" href={`/o/${organizationId}/work`}>
-            Cancel
+            {t('Cancel')}
           </Link>
         </div>
       </form>

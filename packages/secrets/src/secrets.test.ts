@@ -1,6 +1,13 @@
 import { createHash, generateKeyPairSync, randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { FileKeyProvider, openSealed, resealIfCurrent, SecretUnavailable } from './broker';
+import {
+  FileKeyProvider,
+  openSealed,
+  resealIfCurrent,
+  rewrapForActiveKey,
+  SecretUnavailable,
+  type KeyProvider,
+} from './broker';
 import { sealSecret } from './seal';
 
 const makeKeys = () =>
@@ -128,5 +135,43 @@ describe('resealing a rotated connector credential', () => {
     expect(() =>
       resealIfCurrent(provider, row, credential, sha256(BEFORE), Buffer.from(AFTER)),
     ).toThrow(SecretUnavailable);
+  });
+});
+
+describe('putting a secret under a new key (ADR-073 D2)', () => {
+  const next = makeKeys();
+  const both = new FileKeyProvider([next.privateKey, keys.privateKey]);
+  const after = new FileKeyProvider([next.privateKey]);
+
+  it('answers with a data key only the new key opens, and the value is the same', () => {
+    const sealed = seal();
+    const rewrapped = { ...sealed, ...rewrapForActiveKey(both, sealed, binding)! };
+    expect(openSealed(after, rewrapped, binding).toString()).toBe(PLAINTEXT);
+    expect(() => openSealed(provider, rewrapped, binding)).toThrow(SecretUnavailable);
+    expect(rewrapped.ciphertext).toBe(sealed.ciphertext);
+  });
+
+  it('has nothing to do for a secret that is under the new key already', () => {
+    const sealed = sealSecret({ publicKeyPem: next.publicKey, plaintext: PLAINTEXT, ...binding });
+    expect(rewrapForActiveKey(both, sealed, binding)).toBeNull();
+  });
+
+  it('answers nothing for a secret that does not open, or whose key is not there', () => {
+    const broken = seal();
+    broken.authTag[0]! ^= 0xff;
+    expect(() => rewrapForActiveKey(both, broken, binding)).toThrow(SecretUnavailable);
+    expect(() => rewrapForActiveKey(after, seal(), binding)).toThrow(SecretUnavailable);
+    expect(() => rewrapForActiveKey(both, seal(), { ...binding, purpose: 'other' })).toThrow(
+      SecretUnavailable,
+    );
+  });
+
+  it('answers nothing when the new seal would not open', () => {
+    const faulty: KeyProvider = {
+      activeKeyId: both.activeKeyId,
+      unwrap: (keyId, wrapped) => both.unwrap(keyId, wrapped),
+      wrapWithActiveKey: () => both.wrapWithActiveKey(Buffer.alloc(32)),
+    };
+    expect(() => rewrapForActiveKey(faulty, seal(), binding)).toThrow(SecretUnavailable);
   });
 });

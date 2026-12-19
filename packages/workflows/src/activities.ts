@@ -28,6 +28,7 @@ import {
 import { closeStrandedRunInTx } from '@ensemus/application/ai-runs';
 import { fireDueWorkSchedules } from '@ensemus/application/work-schedule-due';
 import { runAutomationPass } from '@ensemus/application/automation-pass';
+import { isUnlocked, type RestoreLock } from '@ensemus/application/public-doors';
 import { produceCompletionChecklist } from '@ensemus/application/knowledge/checklist-template';
 import { approvals, withTenantTx, type AppDatabase } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
@@ -76,8 +77,11 @@ export function createActivities(deps: {
   skillCleanupStore?: ObjectStore;
   /** Asks Temporal whether a run is still open. Without one, stranded work is left for later. */
   probeWorkflow?: WorkflowProbe;
+  /** Closed for a company a restore left locked (ADR-073 D1). The worker always passes it; a test may not. */
+  restoreLock?: RestoreLock;
 }) {
   const { database, store, probeWorkflow } = deps;
+  const restoreLock: RestoreLock = deps.restoreLock ?? (async () => undefined);
   const context = (input: { organizationId: string }) => createServiceContext(input.organizationId);
 
   const load = (input: RunInput) =>
@@ -269,6 +273,7 @@ export function createActivities(deps: {
      * One tenant's periodic upkeep, which is why this one Activity does several jobs. Adding Activities
      * to a scheduled workflow would need a patch for no gain: nothing here depends on their order. One
      * job failing does not stop the others. It is logged, and fails the Activity so that it is retried.
+     * While a restore keeps the company locked, only what erases or expires goes on (ADR-073 D1).
      */
     async sendReminders(input: TenantInput): Promise<number> {
       const ctx = context(input);
@@ -283,16 +288,19 @@ export function createActivities(deps: {
           return otherwise;
         }
       };
-      await attempt(() => expireOverdueApprovals(database, ctx, now), 0);
-      await attempt(() => closeReviewsOfDepartedMembers(database, ctx), 0);
-      await attempt(() => reconcileStrandedRuns(input, now), 0);
-      await attempt(
-        () =>
-          reissueStaleRunRequests(database, ctx, new Date(now.getTime() - UNCLAIMED_REQUEST_MS)),
-        0,
-      );
-      await attempt(() => fireDueWorkSchedules(database, ctx, now), 0);
-      const reminders = await attempt(() => sendDueReminders(database, ctx, now), 0);
+      let reminders = 0;
+      if (await isUnlocked(restoreLock, ctx)) {
+        await attempt(() => expireOverdueApprovals(database, ctx, now), 0);
+        await attempt(() => closeReviewsOfDepartedMembers(database, ctx), 0);
+        await attempt(() => reconcileStrandedRuns(input, now), 0);
+        await attempt(
+          () =>
+            reissueStaleRunRequests(database, ctx, new Date(now.getTime() - UNCLAIMED_REQUEST_MS)),
+          0,
+        );
+        await attempt(() => fireDueWorkSchedules(database, ctx, now), 0);
+        reminders = await attempt(() => sendDueReminders(database, ctx, now), 0);
+      }
       // Last, because a store that hangs is the slowest way any of this can fail.
       const blobs = await attempt(() => purgeDueBlobs(database, store, ctx, now), {
         purged: 0,
@@ -320,7 +328,12 @@ export function createActivities(deps: {
      * the same pass. Each job is its own; one failing is logged and fails the Activity, so it is retried.
      */
     async runAutomationPass(input: TenantInput): Promise<number> {
-      const { done, failures } = await runAutomationPass(database, context(input), new Date());
+      const { done, failures } = await runAutomationPass(
+        database,
+        context(input),
+        new Date(),
+        restoreLock,
+      );
       for (const failure of failures)
         log.error('automation.failed', { job: failure.job, errorCode: errorCode(failure.error) });
       if (failures.length > 0) throw failures[0]!.error;

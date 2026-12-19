@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { useText } from '@/components/words';
 import { runSignature } from './run-view';
 
 const CHECK_EVERY_MS = 4_000;
@@ -23,6 +24,7 @@ export function RunWatcher({
   stepsUrl: string;
   signature: string;
 }) {
+  const t = useText('run');
   const router = useRouter();
   const [lostContact, setLostContact] = useState(false);
   const latest = useRef(signature);
@@ -77,7 +79,9 @@ export function RunWatcher({
   return (
     <p className={lostContact ? 'notice warn' : 'visually-hidden'} role="status">
       {lostContact
-        ? 'We have lost contact with Ensemus, so what you see here may be out of date. The run itself is not affected. Trying again.'
+        ? t(
+            'We have lost contact with Ensemus, so what you see here may be out of date. The run itself is not affected. Trying again.',
+          )
         : ''}
     </p>
   );

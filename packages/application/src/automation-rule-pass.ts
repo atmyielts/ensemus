@@ -29,7 +29,7 @@ import {
   type RuleDefinition,
 } from '@ensemus/domain/automation-rules';
 import { TERMINAL_STATES } from '@ensemus/domain/work-unit';
-import { and, asc, eq, gt, inArray, lte, notInArray, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray, lte, notInArray, or, sql } from 'drizzle-orm';
 import { AppError } from './errors';
 import {
   createScheduledWorkInTx,
@@ -309,9 +309,13 @@ async function timeCandidates(
   }));
 }
 
-type WorkEvent = { id: string; type: string; workUnitId: string; to: string | null; at: Date };
+type WorkEvent = { id: string; type: string; workUnitId: string; to: string | null; at: string };
 
-/** The company's work events since the worker last looked. The first pass starts from now. */
+/**
+ * The company's work events since the worker last looked. The first pass starts from now. Everything one
+ * transaction wrote has one time, so a place is a time and an event's ID. It is compared and kept in SQL: a
+ * Date drops the microseconds, and then the same page would come back for ever.
+ */
 async function newWorkEvents(database: AppDatabase, service: TenantContext, now: Date) {
   return withTenantTx(database, service, async (tx) => {
     const [cursor] = await tx.select().from(automationCursors);
@@ -320,7 +324,10 @@ async function newWorkEvents(database: AppDatabase, service: TenantContext, now:
         .insert(automationCursors)
         .values({ organizationId: service.organizationId, eventsAfter: now })
         .onConflictDoNothing();
-      return { events: [] as WorkEvent[], advance: async () => undefined };
+      return {
+        events: [] as WorkEvent[],
+        advance: async (_last: WorkEvent | undefined) => undefined,
+      };
     }
     const rows = await tx
       .select({
@@ -328,12 +335,22 @@ async function newWorkEvents(database: AppDatabase, service: TenantContext, now:
         type: domainEvents.eventType,
         aggregateId: domainEvents.aggregateId,
         payload: domainEvents.payload,
-        at: domainEvents.occurredAt,
+        at: sql<string>`${domainEvents.occurredAt}::text`,
       })
       .from(domainEvents)
+      .innerJoin(
+        automationCursors,
+        eq(automationCursors.organizationId, domainEvents.organizationId),
+      )
       .where(
         and(
-          gt(domainEvents.occurredAt, cursor.eventsAfter),
+          or(
+            gt(domainEvents.occurredAt, automationCursors.eventsAfter),
+            and(
+              eq(domainEvents.occurredAt, automationCursors.eventsAfter),
+              gt(domainEvents.id, automationCursors.eventsAfterId),
+            ),
+          ),
           lte(domainEvents.occurredAt, now),
           inArray(domainEvents.eventType, ['work.transitioned', 'work.owner_changed']),
           // What a rule changed sets off no rule, so two rules can never pass work back and forth.
@@ -342,7 +359,7 @@ async function newWorkEvents(database: AppDatabase, service: TenantContext, now:
               and f.outcome <> 'claimed' and ${domainEvents.occurredAt} between f.fired_at and f.settled_at)`,
         ),
       )
-      .orderBy(asc(domainEvents.occurredAt))
+      .orderBy(asc(domainEvents.occurredAt), asc(domainEvents.id))
       .limit(EVENTS_PER_PASS);
     const events = rows.map((row) => ({
       id: row.id,
@@ -354,15 +371,18 @@ async function newWorkEvents(database: AppDatabase, service: TenantContext, now:
           : null,
       at: row.at,
     }));
-    const last = events.at(-1)?.at;
     return {
       events,
-      advance: async () => {
+      advance: async (last: WorkEvent | undefined) => {
         if (!last) return;
         await withTenantTx(database, service, (inner) =>
           inner
             .update(automationCursors)
-            .set({ eventsAfter: last, updatedAt: new Date() })
+            .set({
+              eventsAfter: sql`${last.at}::timestamptz`,
+              eventsAfterId: last.id,
+              updatedAt: new Date(),
+            })
             .where(eq(automationCursors.organizationId, service.organizationId)),
         );
       },
@@ -406,6 +426,8 @@ export async function runAutomationRules(
       .limit(EVENTS_PER_PASS),
   );
   let settled = 0;
+  // What a rule had no room for this time. It stays waiting, and the claims keep the others from acting twice.
+  const left = new Set<string>();
   for (const rule of rules) {
     const definition = parseRuleDefinition(rule.definition);
     if (!definition) {
@@ -447,6 +469,7 @@ export async function runAutomationRules(
           });
       }
     }
+    for (const fire of fires.slice(FIRINGS_PER_PASS)) left.add(fire.key);
     const acting = withStandingInstruction(person, { kind: 'rule', ref: rule.id });
     for (const fire of fires.slice(0, FIRINGS_PER_PASS)) {
       if (!(await claim(database, service, rule, fire))) continue;
@@ -463,9 +486,11 @@ export async function runAutomationRules(
       settled += 1;
     }
   }
-  await advance();
-  // Every arrival has now been offered to every rule that wanted it; nothing waits on it any more.
-  if (arrivals.length > 0)
+  const stop = events.findIndex((event) => left.has(eventFireKey(event.id)));
+  await advance(stop === -1 ? events.at(-1) : events[stop - 1]);
+  // Each of these has now been offered to every rule that wanted it; nothing waits on it any more.
+  const offered = arrivals.filter((arrival) => !left.has(eventFireKey(arrival.id)));
+  if (offered.length > 0)
     await withTenantTx(database, service, (tx) =>
       tx
         .update(automationEvents)
@@ -475,7 +500,7 @@ export async function runAutomationRules(
             eq(automationEvents.status, 'pending'),
             inArray(
               automationEvents.id,
-              arrivals.map((arrival) => arrival.id),
+              offered.map((arrival) => arrival.id),
             ),
           ),
         ),

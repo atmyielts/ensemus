@@ -4,7 +4,14 @@ import { generateKeyPairSync } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { createOrganization, join, signUp, submit } from '../../helpers/forms';
 import { expect, test } from '../support/fixtures';
-import { axeFindings, openPanels, sidewaysOverflow, THEMES, WIDTHS } from '../support/look';
+import {
+  axeFindings,
+  openPanels,
+  sidewaysOverflow,
+  switchTheme,
+  themesOf,
+  WIDTHS,
+} from '../support/look';
 import { alertIn } from '../support/notices';
 import { makeAdmin } from '../support/people';
 
@@ -27,8 +34,8 @@ async function expectNoProblems(page: Page) {
     const overflow = await sidewaysOverflow(page);
     if (overflow > 0) problems[`${label} overflow`] = `${overflow}px sideways`;
   };
-  for (const theme of THEMES) {
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+  for (const theme of await themesOf(page)) {
+    await switchTheme(page, theme);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: width === 375 ? 812 : 800 });
       await scan(`${theme}-${width}`);

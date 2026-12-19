@@ -10,13 +10,16 @@ import {
   checkRecordChange,
   connectorTypeOfStream,
 } from '@ensemus/domain/business-connector';
-const words: Record<string, string> = {
+import { phrases } from './text';
+
+const words: Record<string, string> = phrases({
   'crm.record.update': 'Update selected CRM fields',
   'ticketing.record.update': 'Update selected ticket fields',
   'ticketing.comment.add': 'Add an internal ticket note',
   'accounting.record.update': 'Update accounting annotations',
   'accounting.invoice_draft.create': 'Create an invoice draft',
-};
+});
+/** In English: the page asks for it in the reader's language. */
 export const businessActionWords = (tool: string) => words[tool] ?? null;
 export function businessPayload(tool: string, payload: unknown) {
   const type = businessConnectorTypeForTool(tool);

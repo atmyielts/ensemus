@@ -134,7 +134,8 @@ export const documentReason = words(
     ENCRYPTED_DOCUMENT: 'It is protected by a password. Remove the password and add it again.',
     NEEDS_OCR: 'It is a picture of text, such as a scan. Add a copy with text you can select.',
     MALFORMED_DOCUMENT: 'The file is damaged. Save it again from the program that made it.',
-    SCAN_FLAGGED: 'The virus check found something unsafe in it, so it was not kept.',
+    SCAN_FLAGGED:
+      'The virus check found something unsafe in it. It is still stored, but nobody can search it or download it here. Add a clean copy, or remove the source.',
     SCAN_FAILED: 'The virus check could not finish, so it was not used. Try adding it again.',
     STORE_UNAVAILABLE: 'File storage was not available. Try adding it again later.',
   },

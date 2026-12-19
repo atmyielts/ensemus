@@ -145,7 +145,12 @@ async function paymentNotice(
     status === 'succeeded' ? invoiceTargetRef(payment.invoiceId) : paymentTargetRef(payment.id),
   );
 }
-async function settle(
+
+/**
+ * Marks a payment succeeded and its invoice paid, with everything that follows from it. The database still
+ * asks for the proof. `settledAt` is when the money came, where that is known to be another day.
+ */
+export async function settle(
   tx: Tx,
   context: TenantContext,
   payment: typeof payments.$inferSelect,
@@ -153,6 +158,7 @@ async function settle(
   code: PaymentCode,
   reference: string,
   agents?: AgentHaltPort,
+  settledAt = new Date(),
 ) {
   if (payment.status === 'succeeded') return;
   await tx
@@ -161,7 +167,7 @@ async function settle(
       status: 'succeeded',
       statusReason: code,
       processorPaymentRef: reference,
-      settledAt: new Date(),
+      settledAt,
       version: payment.version + 1,
       updatedAt: new Date(),
     })
