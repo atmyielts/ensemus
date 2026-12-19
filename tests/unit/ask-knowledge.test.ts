@@ -52,6 +52,21 @@ vi.mock('../../apps/web/src/server/runtime', () => ({
   getRuntime: () => ({ log: { error: () => undefined } }),
 }));
 vi.mock('../../apps/web/src/server/tenant', () => ({ requireTenant: async () => tenant() }));
+// Nobody chose another language here, so the words come out in the English they are written in (ADR-075).
+const english = vi.hoisted(() => async () => {
+  const { ENGLISH } = await import('../../apps/web/src/lib/text');
+  return {
+    getText: async () => ENGLISH,
+    titled: (title: string) => async () => ({ title: `${title} | Ensemus` }),
+    inWords: async (state: unknown) => state,
+  };
+});
+vi.mock('../../apps/web/src/server/language', english);
+vi.mock('@/server/language', english);
+vi.mock('@/lib/text', () => import('../../apps/web/src/lib/text'));
+vi.mock('@/components/client-words', () => ({
+  ClientWords: ({ children }: { children: unknown }) => children,
+}));
 vi.mock('../../apps/web/src/server/knowledge-api', () => ({ grantInput: () => ({}) }));
 vi.mock('../../apps/web/src/server/knowledge-ports', () => ({ getKnowledgeReadPorts: () => ({}) }));
 vi.mock('@/lib/knowledge-input', () => ({ uploadMediaType: () => 'text/plain' }));

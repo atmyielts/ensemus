@@ -70,11 +70,15 @@ describe('the API answer to a busy tenant', () => {
     expect(unknown.status).toBe(500);
     expect(unknown.body).toMatchObject({ code: 'INTERNAL_ERROR', retryable: false });
     expect(unknown.headers.get('retry-after')).toBeNull();
+  });
 
+  // ADR-071 D2 promises it on the key routes, and they answer through the same function.
+  it('tells a caller how long to wait for a restore', async () => {
     const restoring = await answer(new AppError('RESTORE_PENDING'));
     expect(restoring.status).toBe(503);
     expect(restoring.body).toMatchObject({ code: 'RESTORE_PENDING', retryable: true });
-    expect(restoring.headers.get('retry-after')).toBeNull();
+    expect(restoring.headers.get('retry-after')).toBe('30');
+    expect(checked(restoring)).toEqual([]);
   });
 });
 

@@ -42,6 +42,8 @@ describe('what the page says about the checks', () => {
       view({ state: 'failed' }),
       view({ outdated: 'expired' }),
       view({ outdated: 'model_changed' }),
+      view({ outdated: 'skills_not_checked' }),
+      view({ outdated: 'limits_changed' }),
       view({ report: scripted }),
     ])
       expect(summariseChecks(other).usable).toBe(false);
@@ -93,6 +95,8 @@ describe('what the page says about the checks', () => {
       view({ report: scripted }),
       view({ outdated: 'expired' }),
       view({ outdated: 'model_changed' }),
+      view({ outdated: 'skills_not_checked' }),
+      view({ outdated: 'limits_changed' }),
       ...Object.keys(STOPPED).map((outcomeCode) =>
         view({ state: 'stopped', report: null, outcomeCode }),
       ),

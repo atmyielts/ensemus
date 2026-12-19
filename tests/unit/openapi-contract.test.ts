@@ -220,18 +220,26 @@ describe('how the API says you sign in', () => {
     });
   });
 
-  it('lets only a read under /key/ ask for an API key, and nothing else for anything', () => {
+  it('lets an API key do exactly these four things, and nothing else for anything', () => {
+    const withKey: string[] = [];
     for (const [path, item] of Object.entries(spec.paths)) {
       for (const [method, operation] of Object.entries(item)) {
-        if (operation && typeof operation === 'object' && 'security' in operation) {
-          if (path.startsWith('/key/') && method === 'get')
-            expect(operation.security).toEqual([{ apiKey: [] }]);
-          else expect(operation.security).toEqual([{ sessionCookie: [] }]);
+        if (method === 'parameters') continue;
+        if (path.startsWith('/key/')) {
+          withKey.push(`${method} ${path}`);
+          expect(operation).toMatchObject({ security: [{ apiKey: [] }] });
+        } else if (operation && typeof operation === 'object' && 'security' in operation) {
+          expect(operation.security).toEqual([{ sessionCookie: [] }]);
         }
       }
-      if (path.startsWith('/key/'))
-        expect(Object.keys(item).filter((key) => key !== 'parameters')).toEqual(['get']);
     }
+    // Anything more a key may do is a decision of its own (ADR-057, ADR-076).
+    expect(withKey.toSorted()).toEqual([
+      'get /key/organizations/{organization_id}/work-units',
+      'get /key/organizations/{organization_id}/work-units/{work_unit_id}',
+      'post /key/organizations/{organization_id}/work-units',
+      'post /key/organizations/{organization_id}/work-units/{work_unit_id}/comments',
+    ]);
   });
 });
 

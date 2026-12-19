@@ -121,7 +121,11 @@ describe('secret broker', () => {
       secretsDb.db,
       new FileKeyProvider([next.privateKey, secret('sealing_private_key.pem')]),
     );
-    expect(await rotating.rotateTenant(ctxB.organizationId)).toBeGreaterThan(0);
+    const counts = await rotating.rotateTenant(ctxB.organizationId);
+    expect(counts.resealed).toBeGreaterThan(0);
+    expect(counts.failed).toBe(0);
+    // Again: nothing is left to do.
+    expect(await rotating.rotateTenant(ctxB.organizationId)).toEqual({ resealed: 0, failed: 0 });
     const binding = {
       organizationId: ctxB.organizationId,
       secretId: stored.secretRef,

@@ -13,6 +13,8 @@ import {
   createEvaluationHaltCheck,
   evaluationTurnStore,
 } from '@ensemus/application/ai-agent-evaluation-store';
+import { NO_COMPANY_LIMITS, setAssistantLimits } from '@ensemus/application/ai-assistant-limits';
+import { createPinnedSkillReader } from '@ensemus/application/ai-context-source';
 import { engageKillSwitch } from '@ensemus/application/ai-halt';
 import { createProfileStore } from '@ensemus/application/ai-model-profiles';
 import { createRuntimeProductPorts } from '@ensemus/application/product-runtime';
@@ -47,6 +49,7 @@ import {
   ScriptedModelAdapter,
   type ScriptStep,
 } from '@ensemus/intelligence/testing';
+import { readDeclarativeInstructions } from '@ensemus/skills/instructions';
 import {
   createAgentEvaluationActivities,
   evaluationStoreOver,
@@ -150,6 +153,13 @@ describe('an assistant’s checks before it is published', () => {
           router,
           getProfile: (id) => profiles.getProfile(context, id),
           isScripted: () => options.scripted ?? false,
+          // None of these drafts names a skill. tests/integration/agent-skills.test.ts has the ones that do.
+          loadSkills: createPinnedSkillReader({
+            database: agent.db,
+            readObject: () => Promise.reject(new Error('No object store')),
+            readSkillInstructions: readDeclarativeInstructions,
+          }),
+          runMaxInputChars: 1_048_576,
           gateway: createInferenceGateway({
             residency: { check: async () => ({ allowed: true, requiredRegion: null }) },
             entitlements: {
@@ -304,6 +314,24 @@ describe('an assistant’s checks before it is published', () => {
     );
     expect(await f.view()).toMatchObject({ state: 'failed', outcomeCode: 'CHECKS_FAILED' });
     await expect(f.publish()).rejects.toMatchObject({ code: 'AGENT_EVALUATION_REQUIRED' });
+  });
+
+  it('asks for the checks again once an owner sets new company limits, and then publishes under them', async () => {
+    const f = await fixture();
+    await agentWorker(GOOD).run(f.a.organizationId, await f.ask());
+    const { version } = await setAssistantLimits(app.db, f.context, {
+      expectedVersion: 0,
+      limits: { ...NO_COMPANY_LIMITS, maxModelTurns: 100 },
+    });
+    expect(await f.view()).toMatchObject({ state: 'passed', outdated: 'limits_changed' });
+    await expect(f.publish()).rejects.toMatchObject({ code: 'AGENT_EVALUATION_REQUIRED' });
+    await agentWorker(GOOD).run(f.a.organizationId, await f.ask());
+    expect(await f.view()).toMatchObject({ state: 'passed', outdated: null });
+    const published = await f.publish();
+    const [row] = await withTenantTx(app.db, f.context, (tx) =>
+      tx.select().from(agentVersions).where(eq(agentVersions.id, published.publishedRef)),
+    );
+    expect(row?.policyVersion).toBe(String(version));
   });
 
   it('refuses checks a script answered, whatever they say', async () => {

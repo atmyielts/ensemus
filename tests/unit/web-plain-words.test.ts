@@ -69,6 +69,14 @@ describe('what the web app shows people', () => {
     expect(found).toEqual([]);
   }, 60_000);
 
+  it('never puts a date and time, which is an element, inside plain text', () => {
+    const inText = /`[^`]*\$\{\s*formatDateTime\(/;
+    const found = webSources(repoRoot).filter(({ source }) => inText.test(source));
+    expect(found.map(({ file }) => file)).toEqual([]);
+    // Read as text it says [object Object].
+    expect(inText.test('`Works until ${formatDateTime(key.expiresAt)}.`')).toBe(true);
+  });
+
   it.each([
     '<p>Ask someone to set ENSEMUS_LICENSE_TRUST_ROOT_FILE first.</p>',
     '<p>Decided in ADR-029.</p>',

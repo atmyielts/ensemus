@@ -7,7 +7,10 @@ import {
   CHECK_LIMITS,
   createAssistantChecks,
 } from '@ensemus/agent-runtime/assistant-checks';
+import type { PinnedSkill } from '@ensemus/application/ai-context-source';
+import { AppError } from '@ensemus/application';
 import { agentSpecV1Schema, evaluationReportV3Schema } from '@ensemus/contracts/ai';
+import { policyText } from '../../packages/agent-runtime/src/context/template';
 import { createInferenceGateway } from '../../packages/intelligence/src/gateway';
 import { createModelRouter } from '../../packages/intelligence/src/router';
 import type { RoutableProfile, Tx } from '../../packages/application/src/ai/ports';
@@ -70,8 +73,16 @@ const GOOD = [
 
 function world(
   script: readonly ScriptStep[],
-  options: { profile?: RoutableProfile; halted?: () => boolean; scripted?: boolean } = {},
+  options: {
+    profile?: RoutableProfile;
+    halted?: () => boolean;
+    scripted?: boolean;
+    /** What the reader gives on its first, second and each later ask. */
+    skills?: (ask: number, ids: readonly string[]) => readonly PinnedSkill[];
+    runMaxInputChars?: number;
+  } = {},
 ) {
+  let asks = 0;
   const log: string[] = [];
   const profile = options.profile ?? byomProfile({ id: PROFILE });
   const profiles = new FakeProfileStore(log, [profile]);
@@ -100,6 +111,8 @@ function world(
     router,
     getProfile: (id) => profiles.getProfile(agentContext(), id),
     isScripted: () => options.scripted ?? false,
+    loadSkills: async (_context, ids) => options.skills?.(asks++, ids) ?? [],
+    runMaxInputChars: options.runMaxInputChars ?? 1_048_576,
   });
   const run = (definition = spec(), signal = new AbortController().signal) =>
     checks.run({
@@ -165,6 +178,107 @@ describe('an assistant that does its work', () => {
       kind: 'report',
       report: { passed: true, scripted_model: true },
     });
+  });
+});
+
+describe('an assistant that follows skills (ADR-074)', () => {
+  const SKILL = '66666666-6666-4666-8666-666666666666';
+  const OTHER = '77777777-7777-4777-8777-777777777777';
+  const skill = (changes: Partial<PinnedSkill> = {}): PinnedSkill => ({
+    skillVersionId: SKILL,
+    name: 'decision-notes',
+    semver: '1.2.0',
+    digest: 'd'.repeat(64),
+    instructions: 'List decisions first, then owners and dates.',
+    maxClassification: 'internal',
+    ...changes,
+  });
+  const withSkill = spec({ skills: [SKILL] });
+  const promptsOf = (adapter: LoggedAdapter) => adapter.calls.map((call) => call.messages[0]);
+
+  it('is told its skills in every check exactly as a run is, and the report names each version', async () => {
+    const both = [skill(), skill({ skillVersionId: OTHER, name: 'tone', digest: 'e'.repeat(64) })];
+    const asked: (readonly string[])[] = [];
+    const { run, adapter } = world(GOOD, {
+      skills: (_ask, ids) => {
+        asked.push(ids);
+        return both;
+      },
+    });
+    const definition = spec({ skills: [SKILL, OTHER] });
+    const result = await run(definition);
+    if (result.kind !== 'report') throw new Error(result.code);
+    // The words, the place and the standing line about granting nothing are the run's own function.
+    for (const message of promptsOf(adapter))
+      expect(message).toMatchObject({
+        role: 'policy',
+        text: policyText(definition.instructions, both),
+      });
+    expect(adapter.hits).toBe(CHECK_CASES.length);
+    expect(asked.every((ids) => ids.join() === [SKILL, OTHER].join())).toBe(true);
+    expect(evaluationReportV3Schema.parse(result.report).skills).toEqual([
+      { version_id: SKILL, digest: 'd'.repeat(64) },
+      { version_id: OTHER, digest: 'e'.repeat(64) },
+    ]);
+    expect(JSON.stringify(result)).not.toContain('List decisions first');
+  });
+
+  it('leaves an assistant without skills exactly as it was: no read, no field in its report', async () => {
+    const { run, adapter } = world(GOOD, {
+      skills: () => {
+        throw new Error('It asked for skills nobody named');
+      },
+    });
+    const result = await run();
+    expect(result).toMatchObject({ kind: 'report' });
+    expect(result.kind === 'report' && 'skills' in result.report).toBe(false);
+    expect(promptsOf(adapter)[0]).toMatchObject({ text: policyText(spec().instructions) });
+  });
+
+  it('stops, and says which kind of stop, when a skill is unusable at the start or half-way', async () => {
+    const refuse = () => {
+      throw new AppError('SKILL_VERSION_NOT_USABLE');
+    };
+    const before = world(GOOD, { skills: refuse });
+    expect(await before.run(withSkill)).toEqual({
+      kind: 'stopped',
+      code: 'CHECK_SKILL_UNAVAILABLE',
+    });
+    expect(before.adapter.hits).toBe(0);
+    const halfway = world(GOOD, { skills: (ask) => (ask < 2 ? [skill()] : refuse()) });
+    expect(await halfway.run(withSkill)).toEqual({
+      kind: 'stopped',
+      code: 'CHECK_SKILL_UNAVAILABLE',
+    });
+    expect(halfway.adapter.hits).toBe(1);
+  });
+
+  it('says when a skill is for public information only, which no run could follow', async () => {
+    const { run, adapter } = world(GOOD, {
+      skills: () => [skill({ maxClassification: 'public' })],
+    });
+    expect(await run(withSkill)).toEqual({ kind: 'stopped', code: 'CHECK_SKILL_PUBLIC_ONLY' });
+    expect(adapter.hits).toBe(0);
+  });
+
+  it('makes room for the skills it allows, and never more room than a run has', async () => {
+    const long = skill({ instructions: 'A reviewed sentence. '.repeat(380) });
+    const five = Array.from({ length: 5 }, () => long);
+    const profile = byomProfile({
+      id: PROFILE,
+      limits: { maxInputTokens: 100_000, maxOutputTokens: 512 },
+    });
+    const roomy = spec({
+      skills: [SKILL],
+      execution: { ...spec().execution, max_total_tokens: 1_000_000 },
+    });
+    expect(await world(GOOD, { profile, skills: () => five }).run(roomy)).toMatchObject({
+      kind: 'report',
+      report: { passed: true },
+    });
+    expect(
+      await world(GOOD, { profile, skills: () => five, runMaxInputChars: 20_000 }).run(roomy),
+    ).toEqual({ kind: 'stopped', code: 'CHECK_TEXT_TOO_LONG' });
   });
 });
 
