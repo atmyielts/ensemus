@@ -1,5 +1,7 @@
 import type { getPublishReviewSnapshot } from '@ensemus/application/publish-reviews';
+import type { NamedSkill } from '@ensemus/application/ai-agent-skills';
 import { ClassificationBadge } from '@/components/ui';
+import { SkillList } from './skill-list';
 import { toolName } from './tool-words';
 
 type FrozenSpec = Awaited<ReturnType<typeof getPublishReviewSnapshot>>;
@@ -9,10 +11,12 @@ export function SpecSummary({
   snapshot,
   sourceNames = {},
   toolNames = {},
+  skills = [],
 }: {
   snapshot: FrozenSpec;
   sourceNames?: Readonly<Record<string, string>>;
   toolNames?: Readonly<Record<string, string>>;
+  skills?: readonly NamedSkill[];
 }) {
   if (snapshot.kind === 'process_draft') {
     const spec = snapshot.spec;
@@ -180,6 +184,8 @@ export function SpecSummary({
           </ul>
         </>
       )}
+      <h3 className="gap-above">Skills it follows</h3>
+      <SkillList skills={skills} />
       <details>
         <summary>Full instructions</summary>
         <pre>{spec.instructions}</pre>

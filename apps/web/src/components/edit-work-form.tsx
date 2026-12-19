@@ -9,6 +9,7 @@ import { updateWorkFormAction } from '@/server/work-actions';
 import { useKept } from './kept-field';
 import { SubmitButton } from './submit-button';
 import { ErrorNotice } from './ui';
+import { useText } from '@/components/words';
 
 const INITIAL: WorkFormState = {};
 
@@ -39,6 +40,7 @@ export function EditWorkForm({
   workId: string;
   current: Latest;
 }) {
+  const t = useText('edit-work');
   const [state, action] = useActionState(updateWorkFormAction, INITIAL);
   const kept = useKept<{ draft: WorkDraft; base: Latest }>('edit-details');
   const [returned] = useState(() => kept.read());
@@ -97,33 +99,36 @@ export function EditWorkForm({
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="id" value={workId} />
       <input type="hidden" name="version" value={base.version} />
-      {state.code !== 'VERSION_CONFLICT' && <ErrorNotice code={state.code} />}
+      {state.code !== 'VERSION_CONFLICT' && (
+        <ErrorNotice code={state.code} message={state.message} />
+      )}
       {conflict && (
         <div className="notice warn" role="status">
           <p>
-            This changed while you were editing. Your text is still below. Saving replaces what is
-            there now:
+            {t(
+              'This changed while you were editing. Your text is still below. Saving replaces what is there now:',
+            )}
           </p>
           <dl>
-            <dt>Title</dt>
+            <dt>{t('Title')}</dt>
             <dd>{conflict.title}</dd>
-            <dt>Details</dt>
-            <dd className="pre-wrap">{conflict.objective || 'None'}</dd>
-            <dt>Due date</dt>
-            <dd>{conflict.dueAt || 'None'}</dd>
+            <dt>{t('Details')}</dt>
+            <dd className="pre-wrap">{conflict.objective || t('None')}</dd>
+            <dt>{t('Due date')}</dt>
+            <dd>{conflict.dueAt || t('None')}</dd>
           </dl>
           {changedUnderneath && (
             <button className="secondary" type="button" onClick={() => setBase(current)}>
-              Keep my text
+              {t('Keep my text')}
             </button>
           )}
         </div>
       )}
       <Label>
-        Title
+        {t('Title')}
         {state.field === 'title' && (
           <small className="field-error" id="edit-title-error">
-            Write what should be true when this is done.
+            {t('Write what should be true when this is done.')}
           </small>
         )}
         <Input
@@ -137,7 +142,7 @@ export function EditWorkForm({
         />
       </Label>
       <Label>
-        Details
+        {t('Details')}
         <Textarea
           name="objective"
           maxLength={10000}
@@ -146,11 +151,11 @@ export function EditWorkForm({
         />
       </Label>
       <Label>
-        Due date
-        <small>Optional.</small>
+        {t('Due date')}
+        <small>{t('Optional.')}</small>
         {state.field === 'dueAt' && (
           <small className="field-error" id="edit-due-error">
-            That is not a date.
+            {t('That is not a date.')}
           </small>
         )}
         <Input
@@ -163,7 +168,7 @@ export function EditWorkForm({
         />
       </Label>
       <div>
-        <SubmitButton>Save changes</SubmitButton>
+        <SubmitButton>{t('Save changes')}</SubmitButton>
       </div>
     </form>
   );

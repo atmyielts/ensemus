@@ -37,6 +37,7 @@ import {
   retryExternalAction,
   RETRYABLE_CODES,
   runIdempotent,
+  RESTORE_PENDING_RETRY_AFTER_SECONDS,
   TENANT_BUSY_RETRY_AFTER_SECONDS,
   type ConnectionView,
   type ExternalActionDetail,
@@ -155,6 +156,11 @@ function invalidInput(issues: readonly { path: readonly PropertyKey[] }[] = []) 
   );
 }
 
+const RETRY_AFTER_SECONDS: Readonly<Record<string, number>> = {
+  TENANT_BUSY: TENANT_BUSY_RETRY_AFTER_SECONDS,
+  RESTORE_PENDING: RESTORE_PENDING_RETRY_AFTER_SECONDS,
+};
+
 function errorResponse(
   status: number,
   requestId: string,
@@ -172,9 +178,9 @@ function errorResponse(
     retryable: RETRYABLE_CODES.has(code),
     ...(details ? { details } : {}),
   };
-  // A busy tenant is a matter of a moment, so the caller is told when to send the same request again.
-  const headers: Record<string, string> =
-    code === 'TENANT_BUSY' ? { 'Retry-After': String(TENANT_BUSY_RETRY_AFTER_SECONDS) } : {};
+  // A busy tenant and a restore end by themselves, so the caller is told when to send the same request again.
+  const wait = RETRY_AFTER_SECONDS[code];
+  const headers: Record<string, string> = wait ? { 'Retry-After': String(wait) } : {};
   return Response.json(body, { status, headers });
 }
 

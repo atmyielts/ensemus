@@ -12,12 +12,18 @@ import { AppError, canonicalId } from '@ensemus/application';
 import { errorCode } from '@ensemus/telemetry';
 import { redirect } from 'next/navigation';
 import { getRuntime } from './runtime';
+import { inWords } from './language';
 import { requireTenant } from './tenant';
 
 const page = (organizationId: string) => `/o/${organizationId}/notifications/alerts`;
 const codeOf = (error: unknown) => (error instanceof AppError ? error.code : 'INVALID_INPUT');
 
-export type TelegramLinkState = { link?: string; expiresAt?: string; code?: string };
+export type TelegramLinkState = {
+  link?: string;
+  expiresAt?: string;
+  code?: string;
+  message?: string;
+};
 
 /** Makes a one-time link to the bot. It is shown once, on the page that asked for it. */
 export async function startTelegramLinkAction(
@@ -25,7 +31,7 @@ export async function startTelegramLinkAction(
   _previous: TelegramLinkState,
 ): Promise<TelegramLinkState> {
   const bot = getRuntime().config.alerts.telegramBot;
-  if (!bot) return { code: 'NOT_FOUND' };
+  if (!bot) return inWords({ code: 'NOT_FOUND' });
   const { context, database } = await requireTenant(organizationId);
   try {
     const { channel, code } = await startTelegramLink(database, context);
@@ -35,7 +41,7 @@ export async function startTelegramLinkAction(
     };
   } catch (error) {
     getRuntime().log.info('alerts.telegram_link_refused', { errorCode: errorCode(error) });
-    return { code: codeOf(error) };
+    return inWords({ code: codeOf(error) });
   }
 }
 
@@ -43,15 +49,15 @@ export async function startTelegramLinkAction(
 export async function addPushChannelAction(
   organizationId: string,
   subscription: unknown,
-): Promise<{ code?: string }> {
-  if (!getRuntime().config.alerts.pushPublicKey) return { code: 'NOT_FOUND' };
+): Promise<{ code?: string; message?: string }> {
+  if (!getRuntime().config.alerts.pushPublicKey) return inWords({ code: 'NOT_FOUND' });
   const { context, database } = await requireTenant(organizationId);
   try {
     await addPushChannel(database, context, subscription);
     return {};
   } catch (error) {
     getRuntime().log.info('alerts.push_add_refused', { errorCode: errorCode(error) });
-    return { code: codeOf(error) };
+    return inWords({ code: codeOf(error) });
   }
 }
 

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { pulseWords } from '@/components/pulse/view';
 import { formatDate, formatDateTime, StatusBadge } from '@/components/ui';
+import { phrase, type Text } from '@/lib/text';
 
 type News = Awaited<ReturnType<typeof getHomeNews>>;
 
@@ -42,10 +43,12 @@ const Row = ({ href, title, meta }: { href: string; title: string; meta: ReactNo
 
 /** What is new, shortest first and never more than a screenful. Nothing new is one line, not four boxes. */
 export function HomeNews({
+  t,
   base,
   news,
   signals,
 }: {
+  t: Text;
   base: string;
   news: News;
   signals: readonly PulseSignalView[];
@@ -53,16 +56,20 @@ export function HomeNews({
   const nothing = !news.handed.length && !news.assistants.length && !signals.length;
   return (
     <section className="gap-above-large" aria-labelledby="news-heading">
-      <h2 id="news-heading">Since you were last here</h2>
+      <h2 id="news-heading">{t('Since you were last here')}</h2>
       <p className="muted">
-        {nothing ? 'Nothing new since ' : 'What is new since '}
-        {formatDateTime(news.since)}.
+        {t.parts(
+          nothing ? phrase('Nothing new since {when}.') : phrase('What is new since {when}.'),
+          {
+            when: formatDateTime(news.since, t.language),
+          },
+        )}
       </p>
       {news.assistants.length > 0 && (
         <Group
           id="news-assistants"
-          title="Assistants"
-          more={{ href: `${base}/assistants`, words: 'See all assistants' }}
+          title={t('Assistants')}
+          more={{ href: `${base}/assistants`, words: t('See all assistants') }}
         >
           {news.assistants.map((run) => (
             <Row
@@ -71,8 +78,8 @@ export function HomeNews({
               title={run.workTitle}
               meta={
                 <>
-                  <small>{run.needsYou ? 'Waiting for you' : 'Finished'}</small>
-                  <StatusBadge status={run.status} />
+                  <small>{run.needsYou ? t('Waiting for you') : t('Finished')}</small>
+                  <StatusBadge status={run.status} t={t} />
                 </>
               }
             />
@@ -82,8 +89,8 @@ export function HomeNews({
       {news.handed.length > 0 && (
         <Group
           id="news-handed"
-          title="Handed to you"
-          more={{ href: `${base}/work?owner=me`, words: 'See all your work' }}
+          title={t('Handed to you')}
+          more={{ href: `${base}/work?owner=me`, words: t('See all your work') }}
         >
           {news.handed.map((work) => (
             <Row
@@ -93,10 +100,11 @@ export function HomeNews({
               meta={
                 <>
                   <small>
-                    {work.isOwner ? 'You own this' : 'You are on this'}
-                    {work.dueAt && `, due ${formatDate(work.dueAt)}`}
+                    {work.isOwner ? t('You own this') : t('You are on this')}
+                    {work.dueAt &&
+                      `, ${t('due {date}', { date: formatDate(work.dueAt, t.language) })}`}
                   </small>
-                  <StatusBadge status={work.status} />
+                  <StatusBadge status={work.status} t={t} />
                 </>
               }
             />
@@ -106,15 +114,15 @@ export function HomeNews({
       {signals.length > 0 && (
         <Group
           id="news-pulse"
-          title="Across the company"
-          more={{ href: `${base}/pulse`, words: 'Open Company Pulse' }}
+          title={t('Across the company')}
+          more={{ href: `${base}/pulse`, words: t('Open Company Pulse') }}
         >
           {signals.map((signal) => (
             <Row
               key={signal.key}
               href={`${base}/work/${signal.work.id}`}
               title={signal.work.title}
-              meta={<small>{pulseWords[signal.kind]}</small>}
+              meta={<small>{t(pulseWords[signal.kind])}</small>}
             />
           ))}
         </Group>

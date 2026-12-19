@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
 import { zoneLabel } from '@/lib/local-moment';
-import { WEEKDAY_NAMES, type ScheduleFormState } from '@/lib/schedule-words';
+import { WEEKDAY_NAMES, type ScheduleDraft, type ScheduleFormState } from '@/lib/schedule-words';
 import { createScheduleFormAction } from '@/server/work-schedule-actions';
 import { WHO_CAN_SEE } from '../new-work-form';
 import { SubmitButton } from '../submit-button';
@@ -22,7 +22,8 @@ const onServer = () => false;
 
 /**
  * New repeating work. Without JavaScript every box shows, each saying when it counts. With it, only the
- * ones for the chosen pattern do. A refused save comes back with everything typed.
+ * ones for the chosen pattern do. A refused save comes back with everything typed. With `copied`, it starts
+ * filled in from a saved one, and saving ends that one.
  */
 export function ScheduleForm({
   organizationId,
@@ -31,6 +32,7 @@ export function ScheduleForm({
   zones,
   today,
   requestKey,
+  copied,
 }: {
   organizationId: string;
   projects: Array<{ id: string; name: string; clientName: string | null }>;
@@ -41,6 +43,7 @@ export function ScheduleForm({
   today: string;
   /** One rendered form makes one schedule, however many times it is sent. */
   requestKey: string;
+  copied?: { id: string; draft: ScheduleDraft };
 }) {
   const [state, action] = useActionState(createScheduleFormAction, INITIAL);
   const form = useRef<HTMLFormElement>(null);
@@ -48,7 +51,11 @@ export function ScheduleForm({
   const detected = useSyncExternalStore(subscribe, readersZone, unknownZone);
   const scripted = useSyncExternalStore(subscribe, inBrowser, onServer);
   const [chosen, setChosen] = useState<string | null>(null);
-  const values = state.values;
+  const values = state.values ?? copied?.draft;
+  // Something it has that can no longer be chosen is still shown, so it is never dropped without a word.
+  const lostProject = values?.projectId && !projects.some((one) => one.id === values.projectId);
+  const lostAssistant =
+    values?.agentVersionId && !assistants.some((one) => one.versionId === values.agentVersionId);
   const frequency = chosen ?? (values?.frequency || 'weekly');
   const shows = (pattern: string) => !scripted || frequency === pattern;
   const zone = values?.timeZone || detected;
@@ -68,6 +75,7 @@ export function ScheduleForm({
       <form key={state.revision ?? 0} ref={form} className="card fields" action={action}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <input type="hidden" name="requestKey" value={requestKey} />
+        {copied && <input type="hidden" name="replaces" value={copied.id} />}
         <Label>
           What should be true each time?
           <small>Every piece of work it creates gets this title.</small>
@@ -91,12 +99,17 @@ export function ScheduleForm({
           <small>Optional. Anything someone needs to know to do this well.</small>
           <Textarea name="objective" maxLength={10000} defaultValue={values?.objective ?? ''} />
         </Label>
-        {projects.length > 0 && (
+        {(projects.length > 0 || lostProject) && (
           <Label>
             Project
             <small>Optional.</small>
             <NativeSelect name="projectId" defaultValue={values?.projectId ?? ''}>
               <option value="">No project</option>
+              {lostProject && (
+                <option value={values?.projectId}>
+                  The project it had, which takes no new work from you
+                </option>
+              )}
               {projects.map((project) => (
                 <option key={project.id} value={project.id}>
                   {project.clientName ? `${project.name} (${project.clientName})` : project.name}
@@ -105,7 +118,7 @@ export function ScheduleForm({
             </NativeSelect>
           </Label>
         )}
-        {assistants.length > 0 && (
+        {(assistants.length > 0 || lostAssistant) && (
           <Label>
             Assistant to start on it
             <small>
@@ -114,6 +127,11 @@ export function ScheduleForm({
             </small>
             <NativeSelect name="agentVersionId" defaultValue={values?.agentVersionId ?? ''}>
               <option value="">No assistant</option>
+              {lostAssistant && (
+                <option value={values?.agentVersionId}>
+                  The assistant it had, which cannot be started now
+                </option>
+              )}
               {assistants.map((agent) => (
                 <option key={agent.versionId} value={agent.versionId}>
                   {agent.name} (version {agent.versionNumber})
@@ -290,8 +308,11 @@ export function ScheduleForm({
           </fieldset>
         </div>
         <div className="row">
-          <SubmitButton>Save repeating work</SubmitButton>
-          <Link className="button secondary" href={`/o/${organizationId}/work/repeating`}>
+          <SubmitButton>{copied ? 'Save and end the old one' : 'Save repeating work'}</SubmitButton>
+          <Link
+            className="button secondary"
+            href={`/o/${organizationId}/work/repeating${copied ? `/${copied.id}` : ''}`}
+          >
             Cancel
           </Link>
         </div>

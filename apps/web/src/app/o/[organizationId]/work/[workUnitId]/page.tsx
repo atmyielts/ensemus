@@ -75,6 +75,10 @@ import {
   unassignAction,
   uploadArtifactAction,
 } from '@/server/work-actions';
+import { FILE_TOO_LARGE } from '@/lib/messages';
+import { getText } from '@/server/language';
+import { phrases } from '@/lib/text';
+import { ClientWords } from '@/components/client-words';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -84,14 +88,16 @@ export async function generateMetadata({
 }: {
   params: Promise<{ organizationId: string; workUnitId: string }>;
 }): Promise<Metadata> {
+  const t = await getText();
   const { organizationId, workUnitId } = await params;
-  if (!UUID.test(workUnitId)) return { title: 'Work | Ensemus' };
+  const unnamed = { title: `${t('Work')} | Ensemus` };
+  if (!UUID.test(workUnitId)) return unnamed;
   const { context, database } = await requireTenant(organizationId);
   const title = await getWorkTitle(database, context, workUnitId).catch(() => null);
-  return { title: title ? `${title} | Ensemus` : 'Work | Ensemus' };
+  return title ? { title: `${title} | Ensemus` } : unnamed;
 }
 
-const STATE_NOTE: Record<WorkState, string> = {
+const STATE_NOTE: Record<WorkState, string> = phrases({
   queued: 'This has not started, and nothing runs until someone starts it.',
   ready: 'This is ready, and nothing runs until someone starts it.',
   running: 'This is in progress.',
@@ -101,25 +107,28 @@ const STATE_NOTE: Record<WorkState, string> = {
   completed: 'This is done.',
   failed: 'This did not finish. It can be tried again.',
   cancelled: 'This was stopped and cannot be restarted.',
-};
+});
 
-const EVIDENCE: Record<CompletionCriterion['kind'], string> = {
+const EVIDENCE: Record<CompletionCriterion['kind'], string> = phrases({
   artifact_exists: 'Someone attaches a file',
   reviewer_approved: 'A reviewer approves this version',
   external_receipt: 'The outside system confirms it happened',
-};
+});
 
 const PRIMARY_ORDER: readonly WorkState[] = ['completed', 'verifying', 'running', 'ready'];
 
-const ROLE_ON_WORK: Record<string, string> = { contributor: 'Contributor', reviewer: 'Reviewer' };
+const ROLE_ON_WORK: Record<string, string> = phrases({
+  contributor: 'Contributor',
+  reviewer: 'Reviewer',
+});
 
 // Each sentence states what the permission rules in @ensemus/domain/policy actually do.
-const WHO_CAN_SEE: Record<string, string> = {
+const WHO_CAN_SEE: Record<string, string> = phrases({
   public: 'Everyone in this organization. Nothing in it is secret.',
   internal: 'Everyone in this organization.',
   confidential: 'Only the people on this work, plus organization owners and admins.',
   restricted: 'Only the people on this work. Owners and admins cannot see it.',
-};
+});
 
 export default async function WorkDetailPage({
   params,
@@ -128,6 +137,7 @@ export default async function WorkDetailPage({
   params: Promise<{ organizationId: string; workUnitId: string }>;
   searchParams: Promise<{ error?: string; comments?: string | string[] }>;
 }) {
+  const t = await getText();
   const { organizationId, workUnitId } = await params;
   const { error, comments } = await searchParams;
   const { actor, context, database } = await requireTenant(organizationId);
@@ -217,7 +227,8 @@ export default async function WorkDetailPage({
   const runRequested = Boolean(work.runRequestedAt);
   const canRunPlan = canChange && hasPlan && status === 'ready' && !runRequested;
   const needsReview = criteria.some((criterion) => criterion.kind === 'reviewer_approved');
-  const whoDoesIt = planNote(status, { hasPlan, planHolds, runRequested });
+  const planWords = planNote(status, { hasPlan, planHolds, runRequested });
+  const whoDoesIt = planWords && t(planWords);
 
   const openReview = reviews.find(
     (review) => review.status === 'pending' && review.expiresAt.getTime() > now,
@@ -241,7 +252,9 @@ export default async function WorkDetailPage({
   const needsReason = status === 'completed' || status === 'failed';
   const primary = canRunPlan ? undefined : PRIMARY_ORDER.find((to) => buttons.includes(to));
   const labelFor = (to: WorkState) =>
-    to === 'running' && canRunPlan ? 'Start by hand' : moveLabel(status, to, noEvidenceAsked);
+    to === 'running' && canRunPlan
+      ? t('Start by hand')
+      : t(moveLabel(status, to, noEvidenceAsked) ?? '');
 
   const ids = (
     <>
@@ -257,8 +270,8 @@ export default async function WorkDetailPage({
   );
 
   // Where the "done when" checks stand, said once in the summary and in full under Checks and reviews.
-  const doneWhen = doneWhenSentence(criteria);
-  const doneWhenState = evidenceSummary(status, criteria, detail.evidence);
+  const doneWhen = doneWhenSentence(criteria, t);
+  const doneWhenState = evidenceSummary(status, criteria, detail.evidence, t);
 
   // Done or failed work goes round again only with a reason, kept in its history.
   const reasonForm = (
@@ -266,7 +279,9 @@ export default async function WorkDetailPage({
       {versioned}
       <input type="hidden" name="to" value="ready" />
       <Label>
-        {status === 'completed' ? 'Why does this need reopening?' : 'Why is it worth trying again?'}
+        {status === 'completed'
+          ? t('Why does this need reopening?')
+          : t('Why is it worth trying again?')}
         <KeptTextarea
           keep={reopenDraftName(status, history, work.version)}
           name="reason"
@@ -275,11 +290,13 @@ export default async function WorkDetailPage({
         />
       </Label>
       <small>
-        This is kept in its history. Any earlier review stops counting, so it will need a new one.
+        {t(
+          'This is kept in its history. Any earlier review stops counting, so it will need a new one.',
+        )}
       </small>
       <div>
         <SubmitButton className={status === 'completed' ? 'secondary' : undefined}>
-          {status === 'completed' ? 'Reopen' : 'Try again'}
+          {status === 'completed' ? t('Reopen') : t('Try again')}
         </SubmitButton>
       </div>
     </form>
@@ -290,44 +307,54 @@ export default async function WorkDetailPage({
       <Card asChild>
         <div className="card work-summary">
           <h2 id="state-heading" className="visually-hidden">
-            Summary
+            {t('Summary')}
           </h2>
           <dl className="work-key-facts">
             <div>
-              <dt>Status</dt>
+              <dt>{t('Status')}</dt>
               <dd>
-                <StatusBadge status={status} />
+                <StatusBadge status={status} t={t} />
               </dd>
             </div>
             <div>
-              <dt>Owner</dt>
+              <dt>{t('Owner')}</dt>
               <dd>
-                <PersonLink base={base} membershipId={work.ownerMembershipId} name={ownerName} />
+                <PersonLink
+                  base={base}
+                  membershipId={work.ownerMembershipId}
+                  name={ownerName}
+                  fallback={t('Unknown')}
+                />
               </dd>
             </div>
             <div>
-              <dt>Due</dt>
+              <dt>{t('Due')}</dt>
               <dd>
-                {work.dueAt ? formatDate(work.dueAt) : 'No due date'}
+                {work.dueAt ? formatDate(work.dueAt, t.language) : t('No due date')}
                 {isOverdue(work.dueAt, today) && !finished && (
                   <>
                     {' '}
-                    <span className="badge attention">Overdue</span>
+                    <span className="badge attention">{t('Overdue')}</span>
                   </>
                 )}
               </dd>
             </div>
             <div>
-              <dt>Comments</dt>
+              <dt>{t('Comments')}</dt>
               <dd>
                 <a href="#comments">
                   {thread.total === 0
-                    ? 'None yet. Add one'
-                    : thread.total === 1
-                      ? '1 comment'
-                      : `${thread.total} comments`}
+                    ? t('None yet. Add one')
+                    : t.count(thread.total, '1 comment', '{count} comments')}
                 </a>
-                {thread.newestAt && <small> Newest {formatDateTime(thread.newestAt)}</small>}
+                {thread.newestAt && (
+                  <small>
+                    {' '}
+                    {t.parts('Newest {when}', {
+                      when: formatDateTime(thread.newestAt, t.language),
+                    })}
+                  </small>
+                )}
               </dd>
             </div>
           </dl>
@@ -336,7 +363,9 @@ export default async function WorkDetailPage({
           {iReview && openReview && (
             <div className="divided">
               <p>
-                You are asked to review this. You have until {formatDateTime(openReview.expiresAt)}.
+                {t.parts('You are asked to review this. You have until {when}.', {
+                  when: formatDateTime(openReview.expiresAt, t.language),
+                })}
               </p>
               <ActionLink
                 href={`${base}/approvals/${openReview.id}`}
@@ -344,43 +373,53 @@ export default async function WorkDetailPage({
                   canChange && ((primary && !needsReason) || canRunPlan) ? 'secondary' : 'primary'
                 }
               >
-                Review and decide
+                {t('Review and decide')}
               </ActionLink>
             </div>
           )}
 
           {canChange && (
             <section className="divided" aria-labelledby="actions-heading">
-              <h2 id="actions-heading">Next step</h2>
+              <h2 id="actions-heading">{t('Next step')}</h2>
               {isHeldUp && transitions.includes('ready') && (
                 <p className="notice warn">
-                  This cannot be marked ready until what it depends on is done.
+                  {t('This cannot be marked ready until what it depends on is done.')}
                 </p>
               )}
               {unmet.length > 0 && transitions.includes('completed') && (
                 <p className="notice warn">
-                  This cannot be marked done until everything under Checks and reviews is in place.
+                  {t(
+                    'This cannot be marked done until everything under Checks and reviews is in place.',
+                  )}
                 </p>
               )}
               {noEvidenceAsked && transitions.includes('completed') && (
                 <p className="muted">
                   {isOwner
-                    ? 'Your word as owner is the only check on this work, and its history will say so.'
-                    : `Only ${ownerName ?? 'its owner'}, as owner, can confirm this is done.`}
+                    ? t(
+                        'Your word as owner is the only check on this work, and its history will say so.',
+                      )
+                    : t('Only {ownerName}, as owner, can confirm this is done.', {
+                        ownerName: ownerName ?? t('its owner'),
+                      })}
                 </p>
               )}
               {canRunPlan && (
                 <form className="fields" action={runPlanAction}>
                   {ids}
                   <p className="muted">
-                    Running the plan adds a checklist file
-                    {needsReview ? ', asks the person you choose for a review,' : ''} and sends the
-                    work for checking. It does not do the work, and it does not mark it done.
+                    {needsReview
+                      ? t(
+                          'Running the plan adds a checklist file, asks the person you choose for a review, and sends the work for checking. It does not do the work, and it does not mark it done.',
+                        )
+                      : t(
+                          'Running the plan adds a checklist file and sends the work for checking. It does not do the work, and it does not mark it done.',
+                        )}
                   </p>
                   {needsReview && approvers.length > 0 && (
                     <Label>
-                      Who should review it?
-                      <small>Someone other than you. They have 3 days to decide.</small>
+                      {t('Who should review it?')}
+                      <small>{t('Someone other than you. They have 3 days to decide.')}</small>
                       <NativeSelect
                         name="reviewerMembershipId"
                         required
@@ -391,7 +430,7 @@ export default async function WorkDetailPage({
                         }
                       >
                         <option value="" disabled>
-                          Choose a person
+                          {t('Choose a person')}
                         </option>
                         {approvers.map((member) => (
                           <option key={member.membershipId} value={member.membershipId}>
@@ -403,14 +442,18 @@ export default async function WorkDetailPage({
                   )}
                   {needsReview && approvers.length === 0 ? (
                     <p className="notice warn flush">
-                      This plan needs a review, and nobody else who can see this work can give one.
+                      {t(
+                        'This plan needs a review, and nobody else who can see this work can give one.',
+                      )}{' '}
                       {canManage
-                        ? ' Add someone to this work first.'
-                        : ` Ask ${ownerName ?? 'its owner'} to add someone first.`}
+                        ? t('Add someone to this work first.')
+                        : ownerName
+                          ? t('Ask {ownerName} to add someone first.', { ownerName })
+                          : t('Ask its owner to add someone first.')}
                     </p>
                   ) : (
                     <div>
-                      <SubmitButton>Run the plan</SubmitButton>
+                      <SubmitButton>{t('Run the plan')}</SubmitButton>
                     </div>
                   )}
                 </form>
@@ -420,7 +463,7 @@ export default async function WorkDetailPage({
                 (status === 'completed' ? (
                   // Finished work needs nothing more, so going round again is offered, not urged.
                   <details>
-                    <summary>Reopen this work</summary>
+                    <summary>{t('Reopen this work')}</summary>
                     {reasonForm}
                   </details>
                 ) : (
@@ -443,14 +486,15 @@ export default async function WorkDetailPage({
                 </div>
               ) : status === 'cancelled' ? (
                 <p className="muted">
-                  Stopped work cannot be edited or restarted. Its files can still be deleted, people
-                  can still be taken off it, and it can be handed to a new owner.
+                  {t(
+                    'Stopped work cannot be edited or restarted. Its files can still be deleted, people can still be taken off it, and it can be handed to a new owner.',
+                  )}
                 </p>
               ) : status === 'awaiting_approval' ? (
                 <p className="muted">
                   {iReview
-                    ? 'Your decision lets this carry on, or stops it for good.'
-                    : 'Only the reviewer’s decision lets this carry on.'}
+                    ? t('Your decision lets this carry on, or stops it for good.')
+                    : t('Only the reviewer’s decision lets this carry on.')}
                 </p>
               ) : null}
             </section>
@@ -466,10 +510,12 @@ export default async function WorkDetailPage({
                     <input type="hidden" name="to" value="cancelled" />
                   </>
                 }
-                summary="Stop this work"
-                reasonLabel="Why is this being stopped?"
-                consequence="Stop this work for good. It cannot be restarted, and any running plan and open review end too."
-                confirmLabel="Stop this work"
+                summary={t('Stop this work')}
+                reasonLabel={t('Why is this being stopped?')}
+                consequence={t(
+                  'Stop this work for good. It cannot be restarted, and any running plan and open review end too.',
+                )}
+                confirmLabel={t('Stop this work')}
               />
             </div>
           )}
@@ -482,11 +528,11 @@ export default async function WorkDetailPage({
     <div className="stack work-story">
       <Card asChild>
         <section className="card work-purpose" aria-labelledby="purpose-heading">
-          <h2 id="purpose-heading">Purpose</h2>
-          <p className="pre-wrap">{work.objective || 'No details were written.'}</p>
+          <h2 id="purpose-heading">{t('Purpose')}</h2>
+          <p className="pre-wrap">{work.objective || t('No details were written.')}</p>
           <dl className="work-purpose-facts">
             <div className="work-done-when">
-              <dt>Done when</dt>
+              <dt>{t('Done when')}</dt>
               <dd>
                 {doneWhen}
                 {criteria.length > 0 && status !== 'completed' && (
@@ -495,15 +541,17 @@ export default async function WorkDetailPage({
               </dd>
             </div>
             <div>
-              <dt>Who can see this</dt>
+              <dt>{t('Who can see this')}</dt>
               <dd>
-                <ClassificationBadge value={work.classification} />
-                <small className="work-summary-note">{WHO_CAN_SEE[work.classification]}</small>
+                <ClassificationBadge value={work.classification} t={t} />
+                <small className="work-summary-note">
+                  {t(WHO_CAN_SEE[work.classification] ?? '')}
+                </small>
               </dd>
             </div>
             {project && (
               <div>
-                <dt>Project</dt>
+                <dt>{t('Project')}</dt>
                 <dd>
                   <Link href={`${base}/projects/${project.id}`}>{project.name}</Link>
                   {project.clientName && ` (${project.clientName})`}
@@ -513,24 +561,27 @@ export default async function WorkDetailPage({
           </dl>
           {canChange && canChangeContent(status) && (
             <details>
-              <summary>Edit the details</summary>
+              <summary>{t('Edit the details')}</summary>
               {/* Stays mounted through live updates, so nothing typed is lost. */}
-              <EditWorkForm
-                organizationId={organizationId}
-                workId={work.id}
-                current={{
-                  version: work.version,
-                  title: work.title,
-                  objective: work.objective ?? '',
-                  dueAt: toDateInput(work.dueAt),
-                }}
-              />
+              <ClientWords t={t} areas={['edit-work']}>
+                <EditWorkForm
+                  organizationId={organizationId}
+                  workId={work.id}
+                  current={{
+                    version: work.version,
+                    title: work.title,
+                    objective: work.objective ?? '',
+                    dueAt: toDateInput(work.dueAt),
+                  }}
+                />
+              </ClientWords>
             </details>
           )}
           {canChange && status === 'awaiting_approval' && (
             <p className="muted">
-              The details cannot change while this is paused, because they are what is being
-              reviewed.
+              {t(
+                'The details cannot change while this is paused, because they are what is being reviewed.',
+              )}
             </p>
           )}
         </section>
@@ -540,10 +591,10 @@ export default async function WorkDetailPage({
         <div className="card">
           <section aria-labelledby="progress-heading">
             <header className="work-progress-heading">
-              <h2 id="progress-heading">Progress</h2>
-              <Link href={`${base}/work/${work.id}/run`}>Assistant activity</Link>
+              <h2 id="progress-heading">{t('Progress')}</h2>
+              <Link href={`${base}/work/${work.id}/run`}>{t('Assistant activity')}</Link>
             </header>
-            <p>{STATE_NOTE[status]}</p>
+            <p>{t(STATE_NOTE[status])}</p>
             {status === 'awaiting_approval' &&
               (openReview ? (
                 <p>
@@ -551,51 +602,75 @@ export default async function WorkDetailPage({
                     base={base}
                     membershipId={openReview.approverMembershipId}
                     name={nameOf.get(openReview.approverMembershipId)}
-                    fallback="The reviewer"
+                    fallback={t('The reviewer')}
                   />{' '}
-                  has until {formatDateTime(openReview.expiresAt)} to decide. Approving lets it
-                  carry on. If they deny it, or nobody decides in time, it stops for good.
+                  {t.parts(
+                    'has until {when} to decide. Approving lets it carry on. If they deny it, or nobody decides in time, it stops for good.',
+                    { when: formatDateTime(openReview.expiresAt, t.language) },
+                  )}
                 </p>
               ) : (
                 <p>
                   {planHolds
-                    ? 'The time for its review has run out, so it stops at the next periodic check, usually within 15 minutes.'
+                    ? t(
+                        'The time for its review has run out, so it stops at the next periodic check, usually within 15 minutes.',
+                      )
                     : overdueHold
-                      ? `The time for its review has run out, so it stops at the next periodic check, usually within 15 minutes.${canAskForReview ? ' To keep it going, ask someone else under Checks and reviews before then.' : ''}`
-                      : `The person asked to review it can no longer decide. It stays paused until someone decides.${canAskForReview ? ' Ask someone else under Checks and reviews.' : ''}`}
+                      ? t(
+                          'The time for its review has run out, so it stops at the next periodic check, usually within 15 minutes.',
+                        )
+                      : t(
+                          'The person asked to review it can no longer decide. It stays paused until someone decides.',
+                        )}
+                  {!planHolds && canAskForReview && (
+                    <>
+                      {' '}
+                      {overdueHold
+                        ? t(
+                            'To keep it going, ask someone else under Checks and reviews before then.',
+                          )
+                        : t('Ask someone else under Checks and reviews.')}
+                    </>
+                  )}
                 </p>
               ))}
             {status === 'verifying' &&
               (noEvidenceAsked ? (
                 <p>
-                  Nothing beyond the owner’s word was asked for, so {ownerName ?? 'its owner'}{' '}
-                  confirms when it is done.
+                  {t.parts(
+                    'Nothing beyond the owner’s word was asked for, so {ownerName} confirms when it is done.',
+                    { ownerName: ownerName ?? t('its owner') },
+                  )}
                 </p>
               ) : unmet.length === 0 ? (
-                <p>Everything it needs is in place, so it can now be marked done.</p>
+                <p>{t('Everything it needs is in place, so it can now be marked done.')}</p>
               ) : (
-                <p>It can be marked done once everything under Checks and reviews is in place.</p>
+                <p>
+                  {t('It can be marked done once everything under Checks and reviews is in place.')}
+                </p>
               ))}
             {!finished && status !== 'awaiting_approval' && whoDoesIt && (
               <p className="muted">{whoDoesIt}</p>
             )}
             {runRequested && status === 'ready' && (
               <p className="notice">
-                Someone asked the plan to run. The status changes here when it actually starts. If
-                nothing has picked it up after a few minutes, Ensemus asks again at its periodic
-                check, about every 15 minutes. Starting by hand instead cancels that request.
+                {t(
+                  'Someone asked the plan to run. The status changes here when it actually starts. If nothing has picked it up after a few minutes, Ensemus asks again at its periodic check, about every 15 minutes. Starting by hand instead cancels that request.',
+                )}
               </p>
             )}
           </section>
 
           <section className="divided" aria-labelledby="verification-heading">
-            <h2 id="verification-heading">Checks and reviews</h2>
+            <h2 id="verification-heading">{t('Checks and reviews')}</h2>
             {status === 'completed' && detail.evidence.artifactCount > 0 && (
-              <p>This is done. Its results are under Files.</p>
+              <p>{t('This is done. Its results are under Files.')}</p>
             )}
             {criteria.length === 0 ? (
               <p className="muted">
-                Owner confirms: no file or review was asked for, so its owner says when it is done.
+                {t(
+                  'Owner confirms: no file or review was asked for, so its owner says when it is done.',
+                )}
               </p>
             ) : (
               <ul className="list">
@@ -603,9 +678,9 @@ export default async function WorkDetailPage({
                   const missing = unmet.some((u) => u.kind === criterion.kind);
                   return (
                     <li key={criterion.kind}>
-                      <span>{EVIDENCE[criterion.kind]}</span>
+                      <span>{t(EVIDENCE[criterion.kind])}</span>
                       <span className={`badge ${missing ? 'attention' : 'done'}`}>
-                        {missing ? 'Still needed' : 'In place'}
+                        {missing ? t('Still needed') : t('In place')}
                       </span>
                     </li>
                   );
@@ -616,34 +691,46 @@ export default async function WorkDetailPage({
               files.length > 0 &&
               unmet.some((u) => u.kind === 'artifact_exists') && (
                 <p className="muted gap-above">
-                  The checklist the plan added does not count: someone has to attach the result.
+                  {t(
+                    'The checklist the plan added does not count: someone has to attach the result.',
+                  )}
                 </p>
               )}
             {unmet.some((u) => u.kind === 'external_receipt') && (
               <p className="muted gap-above">
                 {actionConnections.length === 0
-                  ? 'This asks for a receipt from an outside system, and this organization has no active connection that can give one. It stays unmet until an organization owner or admin connects one again.'
-                  : 'This counts an email below once your mail server has accepted it, or once someone who answers for this work has looked and said it went. That second case rests on their word, and the email shows it.'}
+                  ? t(
+                      'This asks for a receipt from an outside system, and this organization has no active connection that can give one. It stays unmet until an organization owner or admin connects one again.',
+                    )
+                  : t(
+                      'This counts an email below once your mail server has accepted it, or once someone who answers for this work has looked and said it went. That second case rests on their word, and the email shows it.',
+                    )}
               </p>
             )}
-            <h3 className="gap-above-large">Reviews</h3>
+            <h3 className="gap-above-large">{t('Reviews')}</h3>
             {reviews.length === 0 ? (
               <p className="muted">
                 {finished
-                  ? 'Nobody was asked to review this.'
-                  : 'Nobody has been asked to review this yet.'}
+                  ? t('Nobody was asked to review this.')
+                  : t('Nobody has been asked to review this yet.')}
               </p>
             ) : (
               <ul className="list">
                 {reviews.map((review) => (
                   <li key={review.id}>
                     <Link href={`${base}/approvals/${review.id}`}>
-                      Review by{' '}
-                      {nameOf.get(review.approverMembershipId) ?? 'someone no longer here'}
+                      {t.parts('Review by {name}', {
+                        name:
+                          nameOf.get(review.approverMembershipId) ?? t('someone no longer here'),
+                      })}
                     </Link>
                     <span className="row">
                       {review.status === 'pending' && review.expiresAt.getTime() > now && (
-                        <small>Until {formatDateTime(review.expiresAt)}</small>
+                        <small>
+                          {t.parts('Until {when}', {
+                            when: formatDateTime(review.expiresAt, t.language),
+                          })}
+                        </small>
                       )}
                       {/* A review past its time can no longer be decided, whatever its row says. */}
                       <StatusBadge
@@ -656,6 +743,7 @@ export default async function WorkDetailPage({
                                 ? 'outdated'
                                 : review.status
                         }
+                        t={t}
                       />
                     </span>
                   </li>
@@ -664,28 +752,29 @@ export default async function WorkDetailPage({
             )}
             {reviews.some((review) => review.outdated) && (
               <p className="muted gap-above">
-                An approval covers exactly what it was asked about. This work has changed since, or
-                the approval has run out, so it needs a new review.
+                {t(
+                  'An approval covers exactly what it was asked about. This work has changed since, or the approval has run out, so it needs a new review.',
+                )}
               </p>
             )}
             {openReview && !finished && (
               <p className="muted gap-above">
-                One review at a time. A new one can be asked for once this one is decided.
+                {t('One review at a time. A new one can be asked for once this one is decided.')}
               </p>
             )}
             {canAskForReview &&
               (approvers.length === 0 ? (
                 <p className="muted gap-above">
-                  Nobody else who can see this work is able to review it.
+                  {t('Nobody else who can see this work is able to review it.')}
                 </p>
               ) : (
                 <form className="inline-form gap-above" action={requestReviewAction}>
                   {versioned}
                   <Label>
-                    Ask for a review from
+                    {t('Ask for a review from')}
                     <NativeSelect name="approverMembershipId" required defaultValue="">
                       <option value="" disabled>
-                        Choose a person
+                        {t('Choose a person')}
                       </option>
                       {approvers.map((member) => (
                         <option key={member.membershipId} value={member.membershipId}>
@@ -694,12 +783,13 @@ export default async function WorkDetailPage({
                       ))}
                     </NativeSelect>
                   </Label>
-                  <SubmitButton className="secondary">Request review</SubmitButton>
+                  <SubmitButton className="secondary">{t('Request review')}</SubmitButton>
                   <small>
-                    They have 3 days to decide. The review covers this work as it stands now, so
-                    changing it afterwards needs a new one.
+                    {t(
+                      'They have 3 days to decide. The review covers this work as it stands now, so changing it afterwards needs a new one.',
+                    )}
                     {(status === 'running' || status === 'awaiting_approval') &&
-                      ' This work stays paused until they do. If they deny it or the time runs out, it stops for good.'}
+                      ` ${t('This work stays paused until they do. If they deny it or the time runs out, it stops for good.')}`}
                   </small>
                 </form>
               ))}
@@ -708,6 +798,7 @@ export default async function WorkDetailPage({
       </Card>
 
       <WorkComments
+        t={t}
         organizationId={organizationId}
         workId={work.id}
         thread={thread}
@@ -721,12 +812,12 @@ export default async function WorkDetailPage({
 
       <Card asChild>
         <section className="card" aria-labelledby="files-heading">
-          <h2 id="files-heading">Files</h2>
+          <h2 id="files-heading">{t('Files')}</h2>
           {files.length === 0 ? (
             <Empty>
               {canChange && canChangeContent(status)
-                ? 'No files yet. Attach briefs, source material or the finished result below.'
-                : 'No files yet.'}
+                ? t('No files yet. Attach briefs, source material or the finished result below.')
+                : t('No files yet.')}
             </Empty>
           ) : (
             <ul className="list">
@@ -736,7 +827,10 @@ export default async function WorkDetailPage({
                   <a href={`${base}/work/${work.id}/files/${file.id}`}>{file.name}</a>
                   <span className="row">
                     <small>
-                      {formatBytes(file.sizeBytes)}, added {formatDate(file.createdAt)}
+                      {t.parts('{size}, added {date}', {
+                        size: formatBytes(file.sizeBytes, t.language),
+                        date: formatDate(file.createdAt, t.language),
+                      })}
                     </small>
                     {canChange && canDeleteFile(status) && (
                       <ConfirmForm
@@ -747,10 +841,12 @@ export default async function WorkDetailPage({
                             <input type="hidden" name="artifactId" value={file.id} />
                           </>
                         }
-                        summary="Delete"
-                        summaryLabel={`Delete ${file.name}`}
-                        consequence={`Delete ${file.name} for good. It cannot be recovered.`}
-                        confirmLabel="Delete permanently"
+                        summary={t('Delete')}
+                        summaryLabel={t('Delete {name}', { name: file.name })}
+                        consequence={t('Delete {name} for good. It cannot be recovered.', {
+                          name: file.name,
+                        })}
+                        confirmLabel={t('Delete permanently')}
                       />
                     )}
                   </span>
@@ -760,7 +856,7 @@ export default async function WorkDetailPage({
           )}
           {status === 'completed' && canChange && files.length > 0 && (
             <p className="muted gap-above">
-              Files on finished work are its record. Reopen it to change them.
+              {t('Files on finished work are its record. Reopen it to change them.')}
             </p>
           )}
           {canChange && canChangeContent(status) && (
@@ -768,14 +864,17 @@ export default async function WorkDetailPage({
               {ids}
               <input type="hidden" name="requestKey" value={randomUUID()} />
               <Label>
-                Attach a file
+                {t('Attach a file')}
                 <FileField
+                  {...(t.language !== 'en' && { tooLarge: t(FILE_TOO_LARGE) })}
                   name="file"
-                  hint="Up to 25 MB. Anyone who can see this work can see it. Deleting a file later is permanent."
+                  hint={t(
+                    'Up to 25 MB. Anyone who can see this work can see it. Deleting a file later is permanent.',
+                  )}
                 />
               </Label>
-              <SubmitButton className="secondary" working="Uploading">
-                Upload
+              <SubmitButton className="secondary" working={t('Uploading')}>
+                {t('Upload')}
               </SubmitButton>
             </form>
           )}
@@ -784,18 +883,19 @@ export default async function WorkDetailPage({
 
       <Card asChild>
         <section className="card" aria-labelledby="external-heading">
-          <h2 id="external-heading">Changes outside Ensemus</h2>
+          <h2 id="external-heading">{t('Changes outside Ensemus')}</h2>
           {externalActions.items.length === 0 ? (
             <p className="muted">
-              Nothing has been proposed from this work. An external change goes out only after
-              someone else approves it.
+              {t(
+                'Nothing has been proposed from this work. An external change goes out only after someone else approves it.',
+              )}
             </p>
           ) : (
             <ul className="list">
               {externalActions.items.map((action) => (
                 <li key={action.id}>
                   <Link href={`${base}/external-actions/${action.id}`}>
-                    {action.subject ?? 'An action outside Ensemus'}
+                    {action.subject ?? t('An action outside Ensemus')}
                   </Link>
                   <ReceiptStatusBadge status={action.status} statusReason={action.statusReason} />
                 </li>
@@ -803,47 +903,55 @@ export default async function WorkDetailPage({
             </ul>
           )}
           {externalActions.next && (
-            <p className="muted gap-above">Showing only the 50 most recent.</p>
+            <p className="muted gap-above">{t('Showing only the 50 most recent.')}</p>
           )}
           {canChange &&
             !finished &&
             (!connectorsEnabled ? (
-              <p className="muted gap-above">Sending email is not turned on here.</p>
+              <p className="muted gap-above">{t('Sending email is not turned on here.')}</p>
             ) : work.classification === 'restricted' ? (
-              <p className="muted gap-above">Restricted work cannot be emailed outside Ensemus.</p>
+              <p className="muted gap-above">
+                {t('Restricted work cannot be emailed outside Ensemus.')}
+              </p>
             ) : senders.length === 0 ? (
               <p className="muted gap-above">
-                This organization has no connection that can send email.{' '}
+                {t('This organization has no connection that can send email.')}{' '}
                 {can(context.role, 'connection.manage') ? (
-                  <Link href={`${base}/connections`}>Add one under Connections.</Link>
+                  <Link href={`${base}/connections`}>{t('Add one under Connections.')}</Link>
                 ) : (
-                  'An organization owner or admin can add one.'
+                  t('An organization owner or admin can add one.')
                 )}
               </p>
             ) : approvers.length === 0 ? (
               <p className="muted gap-above">
-                An email needs someone else to approve it, and nobody else who can see this work is
-                able to.
+                {t(
+                  'An email needs someone else to approve it, and nobody else who can see this work is able to.',
+                )}
               </p>
             ) : (
               <details className="gap-above">
-                <summary>Propose an email</summary>
-                <NewEmailForm
-                  organizationId={organizationId}
-                  target={{ kind: 'propose', workUnitId: work.id }}
-                  requestKey={randomUUID()}
-                  connections={senders.map((connection) => ({
-                    id: connection.id,
-                    label: `${connection.displayName} (sends as ${connection.fromAddress})`,
-                  }))}
-                  approvers={approvers.map((member) => ({
-                    id: member.membershipId,
-                    label: personLabel(member),
-                  }))}
-                  {...(senders.length === 1 && senders[0]
-                    ? { defaults: { connectionId: senders[0].id } }
-                    : {})}
-                />
+                <summary>{t('Propose an email')}</summary>
+                <ClientWords t={t} areas={['email']}>
+                  <NewEmailForm
+                    organizationId={organizationId}
+                    target={{ kind: 'propose', workUnitId: work.id }}
+                    requestKey={randomUUID()}
+                    connections={senders.map((connection) => ({
+                      id: connection.id,
+                      label: t('{displayName} (sends as {fromAddress})', {
+                        displayName: connection.displayName,
+                        fromAddress: String(connection.fromAddress),
+                      }),
+                    }))}
+                    approvers={approvers.map((member) => ({
+                      id: member.membershipId,
+                      label: personLabel(member),
+                    }))}
+                    {...(senders.length === 1 && senders[0]
+                      ? { defaults: { connectionId: senders[0].id } }
+                      : {})}
+                  />
+                </ClientWords>
               </details>
             ))}
         </section>
@@ -852,24 +960,29 @@ export default async function WorkDetailPage({
       <Card asChild>
         <div className="card">
           <section aria-labelledby="owner-heading">
-            <h2 id="owner-heading">People</h2>
+            <h2 id="owner-heading">{t('People')}</h2>
             <dl>
-              <dt>Accountable owner</dt>
+              <dt>{t('Accountable owner')}</dt>
               <dd>
-                <PersonLink base={base} membershipId={work.ownerMembershipId} name={ownerName} />
+                <PersonLink
+                  base={base}
+                  membershipId={work.ownerMembershipId}
+                  name={ownerName}
+                  fallback={t('Unknown')}
+                />
               </dd>
             </dl>
             {canManage && newOwners.length > 0 && (
               <details className="divided">
-                <summary>Hand over to someone else</summary>
+                <summary>{t('Hand over to someone else')}</summary>
                 <form className="fields gap-above" action={setOwnerAction}>
                   {versioned}
                   <Label>
-                    Hand over to
-                    <small>They become its owner and answer for it from then on.</small>
+                    {t('Hand over to')}
+                    <small>{t('They become its owner and answer for it from then on.')}</small>
                     <NativeSelect name="membershipId" required defaultValue="">
                       <option value="" disabled>
-                        Choose a person
+                        {t('Choose a person')}
                       </option>
                       {newOwners.map((member) => (
                         <option key={member.membershipId} value={member.membershipId}>
@@ -879,14 +992,14 @@ export default async function WorkDetailPage({
                     </NativeSelect>
                   </Label>
                   <div>
-                    <SubmitButton className="secondary">Change owner</SubmitButton>
+                    <SubmitButton className="secondary">{t('Change owner')}</SubmitButton>
                   </div>
                 </form>
               </details>
             )}
-            <h3 className="gap-above-large">Also on this work</h3>
+            <h3 className="gap-above-large">{t('Also on this work')}</h3>
             {people.length === 0 ? (
-              <p className="muted">Nobody else yet.</p>
+              <p className="muted">{t('Nobody else yet.')}</p>
             ) : (
               <ul className="list">
                 {people.map((person) => (
@@ -897,22 +1010,27 @@ export default async function WorkDetailPage({
                         membershipId={person.membershipId}
                         name={person.name}
                       />{' '}
-                      <small>{ROLE_ON_WORK[person.responsibility] ?? person.responsibility}</small>
+                      <small>
+                        {t(ROLE_ON_WORK[person.responsibility] ?? person.responsibility)}
+                      </small>
                     </span>
                     {(canManage || person.membershipId === context.membershipId) && (
                       <form action={unassignAction}>
                         {ids}
                         <input type="hidden" name="membershipId" value={person.membershipId} />
                         {person.membershipId === context.membershipId ? (
-                          <SubmitButton className="secondary" label="Take yourself off this work">
-                            Take yourself off
+                          <SubmitButton
+                            className="secondary"
+                            label={t('Take yourself off this work')}
+                          >
+                            {t('Take yourself off')}
                           </SubmitButton>
                         ) : (
                           <SubmitButton
                             className="secondary"
-                            label={`Remove ${person.name} from this work`}
+                            label={t('Remove {name} from this work', { name: person.name })}
                           >
-                            Remove
+                            {t('Remove')}
                           </SubmitButton>
                         )}
                       </form>
@@ -923,19 +1041,20 @@ export default async function WorkDetailPage({
             )}
             {canChange && !canManage && (
               <p className="muted gap-above">
-                You are on this work, so you can work on it and move it along. Changing the owner,
-                adding or removing other people and stopping it are for {ownerName ?? 'its owner'}{' '}
-                or an organization admin.
+                {t.parts(
+                  'You are on this work, so you can work on it and move it along. Changing the owner, adding or removing other people and stopping it are for {ownerName} or an organization admin.',
+                  { ownerName: ownerName ?? t('its owner') },
+                )}
               </p>
             )}
             {canManage && !finished && newContributors.length > 0 && (
               <form className="inline-form gap-above" action={assignAction}>
                 {ids}
                 <Label>
-                  Add someone
+                  {t('Add someone')}
                   <NativeSelect name="membershipId" required defaultValue="">
                     <option value="" disabled>
-                      Choose a person
+                      {t('Choose a person')}
                     </option>
                     {newContributors.map((member) => (
                       <option key={member.membershipId} value={member.membershipId}>
@@ -944,31 +1063,33 @@ export default async function WorkDetailPage({
                     ))}
                   </NativeSelect>
                 </Label>
-                <SubmitButton className="secondary">Add</SubmitButton>
+                <SubmitButton className="secondary">{t('Add')}</SubmitButton>
               </form>
             )}
           </section>
 
           <section className="divided" aria-labelledby="dependencies-heading">
-            <h2 id="dependencies-heading">Waits for</h2>
+            <h2 id="dependencies-heading">{t('Waits for')}</h2>
             {prerequisites.length === 0 ? (
-              <p className="muted">{hidden.unfinished > 0 ? 'Nothing you can see.' : 'Nothing.'}</p>
+              <p className="muted">
+                {hidden.unfinished > 0 ? t('Nothing you can see.') : t('Nothing.')}
+              </p>
             ) : (
               <ul className="list">
                 {prerequisites.map((item) => (
                   <li key={item.id}>
                     <Link href={`${base}/work/${item.id}`}>{item.title}</Link>
                     <span className="row">
-                      <StatusBadge status={item.status} />
+                      <StatusBadge status={item.status} t={t} />
                       {canChange && !finished && (
                         <form action={removeDependencyAction}>
                           {ids}
                           <input type="hidden" name="prerequisiteId" value={item.id} />
                           <SubmitButton
                             className="secondary"
-                            label={`Stop waiting on ${item.title}`}
+                            label={t('Stop waiting on {title}', { title: item.title })}
                           >
-                            Stop waiting
+                            {t('Stop waiting')}
                           </SubmitButton>
                         </form>
                       )}
@@ -980,26 +1101,32 @@ export default async function WorkDetailPage({
             {hidden.unfinished > 0 && (
               <div className="notice warn flush gap-above">
                 <p>
-                  {hidden.unfinished === 1
-                    ? 'This is also waiting on one piece of work you do not have access to.'
-                    : `This is also waiting on ${hidden.unfinished} pieces of work you do not have access to.`}{' '}
-                  Someone who can see it can tell you more.
+                  {t.count(
+                    hidden.unfinished,
+                    'This is also waiting on one piece of work you do not have access to.',
+                    'This is also waiting on {count} pieces of work you do not have access to.',
+                  )}{' '}
+                  {t('Someone who can see it can tell you more.')}
                 </p>
                 {hidden.stopped > 0 && (
                   <>
                     <p>
-                      {hidden.stopped === 1
-                        ? 'One of these was stopped, so it can never finish.'
-                        : `${hidden.stopped} of these were stopped, so they can never finish.`}{' '}
+                      {t.count(
+                        hidden.stopped,
+                        'One of these was stopped, so it can never finish.',
+                        '{count} of these were stopped, so they can never finish.',
+                      )}{' '}
                       {canChange &&
                         !finished &&
-                        'You can stop waiting on what was stopped. This does not show you what it was, or change it.'}
+                        t(
+                          'You can stop waiting on what was stopped. This does not show you what it was, or change it.',
+                        )}
                     </p>
                     {canChange && !finished && (
                       <form action={removeStoppedHiddenPrerequisitesAction}>
                         {ids}
                         <SubmitButton className="secondary">
-                          Stop waiting on stopped work
+                          {t('Stop waiting on stopped work')}
                         </SubmitButton>
                       </form>
                     )}
@@ -1011,10 +1138,10 @@ export default async function WorkDetailPage({
               <form className="inline-form gap-above" action={addDependencyAction}>
                 {ids}
                 <Label>
-                  Add work it waits for
+                  {t('Add work it waits for')}
                   <NativeSelect name="prerequisiteId" required defaultValue="">
                     <option value="" disabled>
-                      Choose work
+                      {t('Choose work')}
                     </option>
                     {dependencyOptions.map((item) => (
                       <option key={item.id} value={item.id}>
@@ -1023,23 +1150,25 @@ export default async function WorkDetailPage({
                     ))}
                   </NativeSelect>
                 </Label>
-                <SubmitButton className="secondary">Add dependency</SubmitButton>
-                {candidates?.nextCursor && <small>Showing only your 50 most recent items.</small>}
+                <SubmitButton className="secondary">{t('Add dependency')}</SubmitButton>
+                {candidates?.nextCursor && (
+                  <small>{t('Showing only your 50 most recent items.')}</small>
+                )}
               </form>
             )}
             {canChange && !finished && !canAddDependency && (
               <p className="muted gap-above">
-                What it waits for can only change before it is ready, or while it is blocked.
+                {t('What it waits for can only change before it is ready, or while it is blocked.')}
               </p>
             )}
             {dependents.length > 0 && (
               <>
-                <h3 className="gap-above-large">Waiting on this</h3>
+                <h3 className="gap-above-large">{t('Waiting on this')}</h3>
                 <ul className="list">
                   {dependents.map((item) => (
                     <li key={item.id}>
                       <Link href={`${base}/work/${item.id}`}>{item.title}</Link>
-                      <StatusBadge status={item.status} />
+                      <StatusBadge status={item.status} t={t} />
                     </li>
                   ))}
                 </ul>
@@ -1051,26 +1180,28 @@ export default async function WorkDetailPage({
 
       <Card asChild>
         <section className="card" aria-labelledby="history-heading">
-          <h2 id="history-heading">History</h2>
+          <h2 id="history-heading">{t('History')}</h2>
           {history.length === 0 ? (
-            <p className="muted">The status has not changed since this was created.</p>
+            <p className="muted">{t('The status has not changed since this was created.')}</p>
           ) : (
             <ul className="list">
               {history.map((entry) => (
                 <li key={entry.id} className="block">
                   <span className="row">
-                    <StatusBadge status={entry.fromStatus} />
-                    <span aria-hidden="true">to</span>
-                    <span className="visually-hidden">changed to</span>
-                    <StatusBadge status={entry.toStatus} />
+                    <StatusBadge status={entry.fromStatus} t={t} />
+                    <span aria-hidden="true">{t('to')}</span>
+                    <span className="visually-hidden">{t('changed to')}</span>
+                    <StatusBadge status={entry.toStatus} t={t} />
                     <small>
-                      {entry.actorName ?? 'Ensemus'}, {formatDateTime(entry.occurredAt)}
+                      {entry.actorName ?? 'Ensemus'}, {formatDateTime(entry.occurredAt, t.language)}
                     </small>
                   </span>
                   {entry.completionBasis === 'owner_confirmed' && (
                     <p className="gap-above-small">
-                      Confirmed by {entry.actorName ?? 'its owner'} as owner. No file or review was
-                      asked for.
+                      {t.parts(
+                        'Confirmed by {actorName} as owner. No file or review was asked for.',
+                        { actorName: entry.actorName ?? t('its owner') },
+                      )}
                     </p>
                   )}
                   {entry.reason && <p className="gap-above-small">{entry.reason}</p>}
@@ -1078,7 +1209,9 @@ export default async function WorkDetailPage({
               ))}
             </ul>
           )}
-          <p className="muted gap-above">Last changed {formatDateTime(work.updatedAt)}.</p>
+          <p className="muted gap-above">
+            {t.parts('Last changed {when}.', { when: formatDateTime(work.updatedAt, t.language) })}
+          </p>
         </section>
       </Card>
     </div>
@@ -1086,9 +1219,9 @@ export default async function WorkDetailPage({
 
   const page = (
     <DraftScope account={actor.userId}>
-      <BackLink href={`${base}/work`}>Back to work</BackLink>
+      <BackLink href={`${base}/work`}>{t('Back to work')}</BackLink>
       <PageHead title={work.title} />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       <LiveStatus
         url={`/api/v1/organizations/${organizationId}/work-units/${work.id}/events?include=evidence`}
         version={work.version}

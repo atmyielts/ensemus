@@ -8,6 +8,7 @@ import {
   getPublishReview,
   getPublishReviewSnapshot,
 } from '@ensemus/application/publish-reviews';
+import { describeAgentSkills } from '@ensemus/application/ai-agent-skills';
 import { getAgentDraft, getAgentDraftChoices } from '@ensemus/application/agent-drafts';
 import { getProcessDraft } from '@ensemus/application/process-specs';
 import { canProduct } from '@ensemus/domain/product-policy';
@@ -97,6 +98,10 @@ export default async function PublishReviewPage({
     ? await studioRead(getAgentEvaluation(database, context, review.id))
     : null;
   const checked = summariseChecks(checks).usable;
+  const skills =
+    snapshot.kind === 'agent_draft'
+      ? await studioRead(describeAgentSkills(database, context, snapshot.spec.skills ?? []))
+      : [];
   const sourceNames: Record<string, string> = {};
   const toolNames =
     snapshot.kind === 'agent_draft' &&
@@ -169,7 +174,12 @@ export default async function PublishReviewPage({
                 draft do not change it.
               </p>
               <div className="gap-above">
-                <SpecSummary snapshot={snapshot} sourceNames={sourceNames} toolNames={toolNames} />
+                <SpecSummary
+                  snapshot={snapshot}
+                  sourceNames={sourceNames}
+                  toolNames={toolNames}
+                  skills={skills}
+                />
               </div>
               {review.riskSummary.length > 0 && (
                 <>

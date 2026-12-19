@@ -1,6 +1,7 @@
 import { Card } from '@/components/ui/card';
 import { getAgentPolicyVersion, listAgentRegistry } from '@ensemus/application/ai-agents';
 import { can } from '@ensemus/domain/policy';
+import { canProduct } from '@ensemus/domain/product-policy';
 import { ActionLink, BackLink, Empty, formatDateTime, PageHead } from '@/components/ui';
 import { requireTenant } from '@/server/tenant';
 import { PublishForm } from './publish-form';
@@ -79,6 +80,17 @@ export default async function AgentsPage({
           )}
         </section>
       </Card>
+      {canProduct(context.role, 'security_policy.manage') && (
+        <Card asChild>
+          <section className="card settings-section" aria-labelledby="limits-heading">
+            <h2 id="limits-heading">Company limits</h2>
+            <p className="muted">The most any assistant published in your company may be given.</p>
+            <ActionLink href={`/o/${organizationId}/settings/agents/limits`} variant="secondary">
+              See and set company limits
+            </ActionLink>
+          </section>
+        </Card>
+      )}
       {canPublish && (
         <Card asChild>
           <section className="card settings-section" aria-labelledby="publish-heading">

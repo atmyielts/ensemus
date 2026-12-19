@@ -5,10 +5,11 @@ import type { PulsePartial, PulseSignalView } from '@ensemus/application/pulse';
 import type { PulseEvidence, PulseSignalKind } from '@ensemus/domain/pulse';
 import { SubmitButton } from '../submit-button';
 import { formatDateTime } from '../ui';
+import { phrases } from '@/lib/text';
 import { labelInName } from '@/lib/label-in-name';
 import { setPulseSignalStateAction } from '@/server/pulse-actions';
 
-export const pulseWords: Record<PulseSignalKind, string> = {
+export const pulseWords: Record<PulseSignalKind, string> = phrases({
   work_overdue: 'The due date has passed',
   work_due_soon: 'Due within two days',
   work_blocked_by_prerequisite: 'Waiting for other work that is not finished',
@@ -18,7 +19,7 @@ export const pulseWords: Record<PulseSignalKind, string> = {
   external_action_failed: 'An email could not be sent',
   process_run_failed: 'An automation stopped before it finished',
   agent_run_stopped: 'An assistant stopped before it finished',
-};
+});
 const parts: Record<PulsePartial, string> = {
   work: 'work',
   approvals: 'approvals',

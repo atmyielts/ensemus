@@ -14,6 +14,8 @@ export const sameContent = (a: WorkDraft, b: WorkDraft) =>
 
 export type WorkFormState = {
   code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
   /** The one field at fault, when it can be named. */
   field?: 'title' | 'dueAt';
   values?: WorkDraft;
@@ -23,6 +25,7 @@ export type WorkFormState = {
 
 export type NewWorkFormState = {
   code?: string;
+  message?: string;
   field?: 'title' | 'dueAt';
   values?: WorkDraft & {
     projectId: string;
@@ -33,10 +36,11 @@ export type NewWorkFormState = {
 };
 
 /** A name that was refused, with what was typed still in it. */
-export type RenameFormState = { code?: string; value?: string };
+export type RenameFormState = { code?: string; message?: string; value?: string };
 
 export type CommentFormState = {
   code?: string;
+  message?: string;
   /** What is wrong with the text itself, when that is the reason. */
   field?: 'empty' | 'long';
   values?: { body: string; mentions: string[] };

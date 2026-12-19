@@ -67,6 +67,37 @@ export type ScheduleDraft = {
   dueInDays: string;
 };
 
+/** What a saved one held, as the form's own fields, for "Copy and change". */
+export function scheduleDraftOf(schedule: {
+  title: string;
+  objective: string | null;
+  projectId: string | null;
+  agentVersionId: string | null;
+  classification: string;
+  completionCriteria: unknown;
+  dueInDays: number | null;
+  rule: Recurrence;
+}): ScheduleDraft {
+  const { rule } = schedule;
+  const criteria = Array.isArray(schedule.completionCriteria) ? schedule.completionCriteria : [];
+  return {
+    title: schedule.title,
+    objective: schedule.objective ?? '',
+    projectId: schedule.projectId ?? '',
+    agentVersionId: schedule.agentVersionId ?? '',
+    classification: schedule.classification,
+    criteria: criteria.map((one: { kind?: unknown }) => String(one.kind)),
+    frequency: rule.frequency,
+    every: String(rule.every),
+    weekdays: rule.frequency === 'weekly' ? rule.weekdays.map(String) : [],
+    monthDay: rule.frequency === 'monthly' ? String(rule.monthDay) : '',
+    startsOn: rule.startsOn,
+    at: rule.at,
+    timeZone: rule.timeZone,
+    dueInDays: schedule.dueInDays === null ? '' : String(schedule.dueInDays),
+  };
+}
+
 export type ScheduleFormState = {
   code?: string;
   field?: 'title' | 'weekdays';

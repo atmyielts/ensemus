@@ -337,6 +337,9 @@ const MESSAGE_FOR = new Map<string, string>([
     'This invoice cannot be paid as it stands. It may already be paid or closed.',
   ],
   ['PAYMENT_NOT_RESOLVABLE', 'Only a payment whose result is unknown can be settled here.'],
+  ['PAYMENT_DOES_NOT_MATCH', 'The amount or the currency is not what this invoice asks for.'],
+  ['PAYMENT_REFERENCE_USED', 'This payment reference has already settled an invoice.'],
+  ['PAYMENT_UNDER_WAY', 'A payment for this invoice is under way. Wait until it ends.'],
   ['PAYMENT_PROCESSOR_NOT_CONFIGURED', 'Payments are not set up here yet.'],
   [
     'TENANT_READ_ONLY',
@@ -515,6 +518,14 @@ const MESSAGE_FOR = new Map<string, string>([
     'Someone cannot report to themselves, or to anyone who reports to them. Choose a different manager.',
   ],
   [
+    'DIRECTORY_TURNED_OFF',
+    'Your company directory turned this person’s access off, so nothing was changed here. Turn them on again in the directory.',
+  ],
+  [
+    'PLAN_MEMBER_LIMIT',
+    'Your plan has no room for another active person, so nobody was brought back. Disable someone else first, or ask an owner about a larger plan.',
+  ],
+  [
     'TENANCY_SINGLE_ORGANIZATION',
     'This Ensemus is set aside for one organization, so another cannot be added.',
   ],
@@ -540,3 +551,8 @@ const GENERIC = 'Something went wrong. Please try again.';
 export function messageFor(code: string): string {
   return MESSAGE_FOR.get(code) ?? GENERIC;
 }
+
+/** Every sentence this file can show, so the dictionaries can be held to it (ADR-075). */
+export const knownMessages = (): readonly string[] => [
+  ...new Set([...MESSAGE_FOR.values(), GENERIC, FILE_TOO_LARGE]),
+];

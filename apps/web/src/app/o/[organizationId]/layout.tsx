@@ -1,3 +1,4 @@
+import { ClientWords } from '@/components/client-words';
 import { BrandIdentity, BrandMark } from '@/components/brand-identity';
 import { OrganizationSwitcher } from '@/components/organization-switcher';
 import { LiveWorkspace } from '@/components/live-workspace';
@@ -22,7 +23,7 @@ import {
 import { MobileWorkspaceMenu } from '@/components/mobile-workspace-menu';
 import { workspaceNavigation } from '@/components/navigation-model';
 import { say, translateNavigation } from '@/lib/i18n';
-import { getLanguage } from '@/server/language';
+import { getText } from '@/server/language';
 import { SubmitButton } from '@/components/submit-button';
 import { signOutAction } from '@/server/actions';
 import { hiddenAreas } from '@/server/skill-runtime';
@@ -48,7 +49,8 @@ export default async function OrganizationLayout({
   ]);
   if (!organization) notFound();
   const base = `/o/${organizationId}`;
-  const language = await getLanguage();
+  const t = await getText();
+  const { language } = t;
   const navigation = translateNavigation(
     workspaceNavigation({
       base,
@@ -98,61 +100,63 @@ export default async function OrganizationLayout({
       defaultOpen={cookieStore.get(SIDEBAR_COOKIE_NAME)?.value !== 'false'}
       keyboardShortcut={false}
     >
-      <LiveWorkspace url={`/api/v1/organizations/${organizationId}/events`} initial={live}>
-        <NavigationPendingRegion>
-          <div className="shell">
-            <a className="skip" href="#main">
-              {say(language, 'Skip to content')}
-            </a>
-            <aside className="sidebar" id="workspace-sidebar" aria-label="Workspace sidebar">
-              <div className="sidebar-inner">
-                <div className="workspace-brand">
-                  <Link className="workspace-identity" href={base}>
-                    <BrandMark />
-                    <span className="workspace-name" title={organization.name}>
-                      {organization.name}
-                    </span>
-                  </Link>
-                  {workspaceSwitcher}
-                </div>
-                <div className="desktop-navigation">
-                  <MainNav groups={navigation} />
-                </div>
-                {account}
-              </div>
-            </aside>
-            <div className="content">
-              <WorkspaceContext
-                groups={navigation}
-                organizationName={organization.name}
-                base={base}
-              />
-              {/* On a phone the open menu covers the page, so nothing under it stays reachable. */}
-              <main
-                id="main"
-                tabIndex={0}
-                className="max-[28rem]:[.content:has(.mobile-navigation[open])_&]:invisible"
-              >
-                <DraftScope account={actor.userId}>{children}</DraftScope>
-              </main>
-              <MobileWorkspaceNavigation groups={navigation}>
-                <MobileWorkspaceMenu>
-                  <div className="mobile-navigation-brand">
-                    <Link className="brand" href={base}>
-                      <BrandIdentity />
+      <ClientWords t={t} areas={['shell']}>
+        <LiveWorkspace url={`/api/v1/organizations/${organizationId}/events`} initial={live}>
+          <NavigationPendingRegion>
+            <div className="shell">
+              <a className="skip" href="#main">
+                {say(language, 'Skip to content')}
+              </a>
+              <aside className="sidebar" id="workspace-sidebar" aria-label={t('Workspace sidebar')}>
+                <div className="sidebar-inner">
+                  <div className="workspace-brand">
+                    <Link className="workspace-identity" href={base}>
+                      <BrandMark />
+                      <span className="workspace-name" title={organization.name}>
+                        {organization.name}
+                      </span>
                     </Link>
                     {workspaceSwitcher}
                   </div>
-                  <div className="mobile-navigation-scroll">
-                    <MainNav groups={navigation} label="Mobile main" />
+                  <div className="desktop-navigation">
+                    <MainNav groups={navigation} label={t('Main')} />
                   </div>
                   {account}
-                </MobileWorkspaceMenu>
-              </MobileWorkspaceNavigation>
+                </div>
+              </aside>
+              <div className="content">
+                <WorkspaceContext
+                  groups={navigation}
+                  organizationName={organization.name}
+                  base={base}
+                />
+                {/* On a phone the open menu covers the page, so nothing under it stays reachable. */}
+                <main
+                  id="main"
+                  tabIndex={0}
+                  className="max-[28rem]:[.content:has(.mobile-navigation[open])_&]:invisible"
+                >
+                  <DraftScope account={actor.userId}>{children}</DraftScope>
+                </main>
+                <MobileWorkspaceNavigation groups={navigation}>
+                  <MobileWorkspaceMenu>
+                    <div className="mobile-navigation-brand">
+                      <Link className="brand" href={base}>
+                        <BrandIdentity />
+                      </Link>
+                      {workspaceSwitcher}
+                    </div>
+                    <div className="mobile-navigation-scroll">
+                      <MainNav groups={navigation} label={t('Mobile main')} />
+                    </div>
+                    {account}
+                  </MobileWorkspaceMenu>
+                </MobileWorkspaceNavigation>
+              </div>
             </div>
-          </div>
-        </NavigationPendingRegion>
-      </LiveWorkspace>
+          </NavigationPendingRegion>
+        </LiveWorkspace>
+      </ClientWords>
     </SidebarProvider>
   );
 }

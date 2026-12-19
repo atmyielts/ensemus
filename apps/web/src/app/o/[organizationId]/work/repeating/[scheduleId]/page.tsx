@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AppError, getWorkSchedule } from '@ensemus/application';
+import { can } from '@ensemus/domain/policy';
 import { upcomingOccurrences } from '@ensemus/domain/recurrence';
 import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
 import {
+  ActionLink,
   BackLink,
   ClassificationBadge,
   ErrorNotice,
@@ -35,6 +37,7 @@ export default async function RepeatingWorkItemPage({
     },
   );
   const base = `/o/${organizationId}/work`;
+  const canCreate = can(context.role, 'work.create');
   const fields = (to: string) => (
     <>
       <input type="hidden" name="organizationId" value={organizationId} />
@@ -127,6 +130,19 @@ export default async function RepeatingWorkItemPage({
             </ul>
           )}
         </section>
+        {schedule.status !== 'ended' && canCreate && (
+          <section className="card fields">
+            <h2>Change it</h2>
+            <p className="muted">
+              What was saved stays as it is. Copy it, change the copy, and the copy takes its place.
+            </p>
+            <div>
+              <ActionLink href={`${base}/repeating/${schedule.id}/change`} variant="secondary">
+                Copy and change
+              </ActionLink>
+            </div>
+          </section>
+        )}
         {schedule.status !== 'ended' && (
           <section className="card fields">
             <h2>Pause or end</h2>

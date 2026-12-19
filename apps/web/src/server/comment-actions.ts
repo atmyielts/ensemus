@@ -13,6 +13,7 @@ import { MAX_COMMENT_LENGTH } from '@ensemus/domain/work-comment';
 import { revalidatePath } from 'next/cache';
 import type { CommentFormState } from '@/lib/form-state';
 import { finishAction, formId, formInt, formText, refusalCodeFor } from './action-outcome';
+import { inWords } from './language';
 import { requireTenant } from './tenant';
 
 export async function saveCommentFormAction(
@@ -49,7 +50,7 @@ export async function saveCommentFormAction(
         ...(requestKey.success ? { requestKey: requestKey.data } : {}),
       });
   } catch (error) {
-    return { code: await refusalCodeFor(tenant, error, here), values };
+    return inWords({ code: await refusalCodeFor(tenant, error, here), values });
   }
   revalidatePath(here);
   return { saved: true };

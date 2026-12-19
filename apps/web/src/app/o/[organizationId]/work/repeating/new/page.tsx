@@ -24,7 +24,7 @@ export default async function NewRepeatingWorkPage({
       <BackLink href={`/o/${organizationId}/work/repeating`}>Repeating work</BackLink>
       <PageHead
         title="New repeating work"
-        description="Ensemus creates this work for you each time, with you as its owner. What you save here cannot be edited later. To change it, end it and save another."
+        description="Ensemus creates this work for you each time, with you as its owner. What you save here cannot be edited later. To change it later, copy it: the new one takes the old one’s place."
       />
       <ScheduleForm
         organizationId={organizationId}

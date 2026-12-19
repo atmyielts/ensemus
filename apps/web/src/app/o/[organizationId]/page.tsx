@@ -28,9 +28,11 @@ import {
 } from '@/components/ui';
 import { decisionAsk, decisionHref, decisionTitle } from '@/lib/decision-view';
 import { orNotFound, requireTenant } from '@/server/tenant';
-export const metadata = { title: 'My work | Ensemus' };
+import { getText, titled } from '@/server/language';
+import { phrase, phrases } from '@/lib/text';
+export const generateMetadata = titled('My work');
 const TOP_SIGNALS = 3;
-const GROUP: Record<string, string> = {
+const GROUP: Record<string, string> = phrases({
   queued: 'Waiting to start',
   ready: 'Ready to start',
   running: 'In progress',
@@ -38,7 +40,7 @@ const GROUP: Record<string, string> = {
   awaiting_approval: 'Waiting for approval',
   verifying: 'Being checked',
   failed: 'Needs another look',
-};
+});
 function StateIcon({ status }: { status: string }) {
   const Icon = ['running', 'verifying'].includes(status)
     ? CircleDotIcon
@@ -55,6 +57,7 @@ export default async function HomePage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ view?: string; selected?: string }>;
 }) {
+  const t = await getText();
   const [{ organizationId }, query] = await Promise.all([params, searchParams]);
   const { actor, context, database } = await requireTenant(organizationId),
     base = `/o/${organizationId}`,
@@ -90,17 +93,17 @@ export default async function HomePage({
   return (
     <>
       <PageHead
-        title="My work"
-        actions={<ActionLink href={`${base}/work/new`}>New work</ActionLink>}
+        title={t('My work')}
+        actions={<ActionLink href={`${base}/work/new`}>{t('New work')}</ActionLink>}
       />
       <RefreshOnNews />
-      <nav className="workbench-tabs" aria-label="My work views">
+      <nav className="workbench-tabs" aria-label={t('My work views')}>
         <Link
           className="workbench-tab"
           href={tab('assigned')}
           aria-current={view === 'assigned' ? 'page' : undefined}
         >
-          Assigned to you{' '}
+          {t('Assigned to you')}{' '}
           <span className="workbench-count">
             {mine.work.length}
             {mine.workHasMore ? '+' : ''}
@@ -111,7 +114,7 @@ export default async function HomePage({
           href={tab('attention')}
           aria-current={view === 'attention' ? 'page' : undefined}
         >
-          Needs attention{' '}
+          {t('Needs attention')}{' '}
           <span className="workbench-count">
             {mine.attention.length + pending.length}
             {mine.attentionHasMore ? '+' : ''}
@@ -122,7 +125,7 @@ export default async function HomePage({
           href={tab('reviews')}
           aria-current={view === 'reviews' ? 'page' : undefined}
         >
-          Reviews <span className="workbench-count">{pending.length}</span>
+          {t('Reviews')} <span className="workbench-count">{pending.length}</span>
         </Link>
       </nav>
       {/* With news below it, a short list leaves no empty space above the news. */}
@@ -134,43 +137,45 @@ export default async function HomePage({
             <Empty
               title={
                 view === 'reviews'
-                  ? 'No reviews waiting'
+                  ? t('No reviews waiting')
                   : view === 'attention'
-                    ? 'Nothing needs your attention'
-                    : 'No open work assigned'
+                    ? t('Nothing needs your attention')
+                    : t('No open work assigned')
               }
               action={
                 view === 'assigned' ? (
                   <ActionLink href={`${base}/compose`} variant="secondary">
-                    Describe an outcome
+                    {t('Describe an outcome')}
                   </ActionLink>
                 ) : undefined
               }
             >
               {view === 'assigned'
-                ? 'You are not on any open work. Start by describing the outcome you want.'
-                : 'This view shows the decisions and work that need you next.'}
+                ? t('You are not on any open work. Start by describing the outcome you want.')
+                : t('This view shows the decisions and work that need you next.')}
             </Empty>
           )}
           {showReviews && pending.length > 0 && (
             <section className="queue-group" aria-labelledby="review-queue-heading">
               <h2 className="queue-heading" id="review-queue-heading">
                 <CheckCheckIcon className="queue-icon" aria-hidden="true" />
-                Your decisions <span className="workbench-count">{pending.length}</span>
+                {t('Your decisions')} <span className="workbench-count">{pending.length}</span>
               </h2>
               <ul className="queue-list">
                 {pending.map((item) => (
                   <li className="queue-item" key={`${item.kind}-${item.id}`}>
                     <Link className="queue-row" href={decisionHref(base, item)}>
                       <CheckCheckIcon className="queue-icon" aria-hidden="true" />
-                      <span className="queue-title">{decisionTitle(item)}</span>
+                      <span className="queue-title">{decisionTitle(item, t)}</span>
                       <span className="queue-meta">
                         {item.decideBy ? (
                           <time className="queue-date" dateTime={item.decideBy.toISOString()}>
-                            Decide by {formatDate(item.decideBy)}
+                            {t.parts('Decide by {date}', {
+                              date: formatDate(item.decideBy, t.language),
+                            })}
                           </time>
                         ) : (
-                          <span className="queue-date">{decisionAsk(item)}</span>
+                          <span className="queue-date">{decisionAsk(item, t)}</span>
                         )}
                         <ArrowUpRightIcon className="queue-icon" aria-hidden="true" />
                       </span>
@@ -184,7 +189,7 @@ export default async function HomePage({
             <section className="queue-group" key={status} aria-labelledby={`queue-${status}`}>
               <h2 className="queue-heading" id={`queue-${status}`}>
                 <StateIcon status={status} />
-                {GROUP[status] ?? 'Your work'}
+                {t(GROUP[status] ?? phrase('Your work'))}
                 <span className="workbench-count">{items.length}</span>
               </h2>
               <ul className="queue-list">
@@ -201,18 +206,23 @@ export default async function HomePage({
                         {item.dueAt && (
                           <time
                             className={`queue-date${isOverdue(item.dueAt, now) ? ' overdue' : ''}`}
-                            aria-label={`${isOverdue(item.dueAt, now) ? 'Was due' : 'Due'} ${formatDate(item.dueAt)}`}
+                            aria-label={t(
+                              isOverdue(item.dueAt, now)
+                                ? phrase('Was due {date}')
+                                : phrase('Due {date}'),
+                              { date: formatDate(item.dueAt, t.language) },
+                            )}
                             dateTime={item.dueAt.toISOString()}
                           >
-                            {formatDate(item.dueAt)}
+                            {formatDate(item.dueAt, t.language)}
                           </time>
                         )}
                         <span
                           className="queue-owner"
                           title={
                             item.ownerMembershipId === context.membershipId
-                              ? 'You own this'
-                              : 'You contribute to this'
+                              ? t('You own this')
+                              : t('You contribute to this')
                           }
                         >
                           {Array.from(actor.name)[0]?.toUpperCase() ?? 'Y'}
@@ -228,15 +238,17 @@ export default async function HomePage({
             ? mine.workHasMore
             : view === 'attention' && mine.attentionHasMore) && (
             <p className="queue-more">
-              More work is available. <Link href={`${base}/work`}>Open all work</Link>
+              {t.parts('More work is available. {link}', {
+                link: <Link href={`${base}/work`}>{t('Open all work')}</Link>,
+              })}
             </p>
           )}
         </div>
         {detail && (
-          <aside className="work-context" aria-label="Selected work">
+          <aside className="work-context" aria-label={t('Selected work')}>
             <div className="work-context-header">
-              <span>Work details</span>
-              <Button asChild variant="ghost" size="icon" aria-label="Close work preview">
+              <span>{t('Work details')}</span>
+              <Button asChild variant="ghost" size="icon" aria-label={t('Close work preview')}>
                 <Link href={tab(view)}>
                   <XIcon aria-hidden="true" />
                 </Link>
@@ -247,39 +259,39 @@ export default async function HomePage({
               <p className="work-context-objective">{detail.work.objective}</p>
             )}
             <dl className="work-properties">
-              <dt>Status</dt>
+              <dt>{t('Status')}</dt>
               <dd>
-                <StatusBadge status={detail.work.status} />
+                <StatusBadge status={detail.work.status} t={t} />
               </dd>
-              <dt>Owner</dt>
+              <dt>{t('Owner')}</dt>
               <dd>
                 {detail.work.ownerMembershipId === context.membershipId
-                  ? 'You'
+                  ? t('You')
                   : (detail.people.find(
                       (person) => person.membershipId === detail.work.ownerMembershipId,
-                    )?.name ?? 'Assigned workspace member')}
+                    )?.name ?? t('Assigned workspace member'))}
               </dd>
-              <dt>Visibility</dt>
+              <dt>{t('Visibility')}</dt>
               <dd>
-                <ClassificationBadge value={detail.work.classification} />
+                <ClassificationBadge value={detail.work.classification} t={t} />
               </dd>
               {detail.work.dueAt && (
                 <>
-                  <dt>Due</dt>
-                  <dd>{formatDateTime(detail.work.dueAt)}</dd>
+                  <dt>{t('Due')}</dt>
+                  <dd>{formatDateTime(detail.work.dueAt, t.language)}</dd>
                 </>
               )}
             </dl>
             <Button asChild variant="outline" className="w-full">
               <Link href={`${base}/work/${detail.work.id}`}>
-                Open work details
+                {t('Open work details')}
                 <ArrowUpRightIcon aria-hidden="true" />
               </Link>
             </Button>
           </aside>
         )}
       </div>
-      {news && <HomeNews base={base} news={news} signals={signals} />}
+      {news && <HomeNews t={t} base={base} news={news} signals={signals} />}
     </>
   );
 }

@@ -5,8 +5,9 @@ import { SubmitButton } from '@/components/submit-button';
 import { BackLink, ClassificationBadge, Empty, ErrorNotice, PageHead } from '@/components/ui';
 import { orNotFound, requireTenant } from '@/server/tenant';
 import { setClientReadersAction } from '@/server/work-actions';
+import { getText, titled } from '@/server/language';
 
-export const metadata = { title: 'Client access | Ensemus' };
+export const generateMetadata = titled('Client access');
 export default async function ClientAccessPage({
   params,
   searchParams,
@@ -14,6 +15,7 @@ export default async function ClientAccessPage({
   params: Promise<{ organizationId: string; clientId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId, clientId } = await params;
   const { error } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -25,21 +27,25 @@ export default async function ClientAccessPage({
   return (
     <>
       <BackLink href={`/o/${organizationId}/clients/${clientId}`}>{sharing.name}</BackLink>
-      <PageHead title="Client access" description={sharing.name} />
-      <ErrorNotice code={error} />
+      <PageHead title={t('Client access')} description={sharing.name} />
+      <ErrorNotice code={error} t={t} />
       <Card asChild>
         <section className="card form-width" aria-labelledby="client-access-heading">
           <header className="section-heading">
             <div>
-              <h2 id="client-access-heading">People who can see this client</h2>
+              <h2 id="client-access-heading">{t('People who can see this client')}</h2>
               <p className="row">
-                <ClassificationBadge value={sharing.classification} />
+                <ClassificationBadge value={sharing.classification} t={t} />
                 <span>
                   {sharing.classification === 'restricted'
-                    ? 'Only you and the people you select can see this client and its projects.'
+                    ? t('Only you and the people you select can see this client and its projects.')
                     : sharing.classification === 'confidential'
-                      ? 'You, organization owners and administrators can see this client. You can name additional people below.'
-                      : 'Everyone in this workspace can see this client. Named access also remains if the client becomes more restricted.'}
+                      ? t(
+                          'You, organization owners and administrators can see this client. You can name additional people below.',
+                        )
+                      : t(
+                          'Everyone in this workspace can see this client. Named access also remains if the client becomes more restricted.',
+                        )}
                 </span>
               </p>
             </div>
@@ -49,7 +55,7 @@ export default async function ClientAccessPage({
             <input type="hidden" name="clientId" value={clientId} />
             <input type="hidden" name="expectedVersion" value={sharing.version} />
             <fieldset className="group">
-              <legend>Named people</legend>
+              <legend>{t('Named people')}</legend>
               {directory.length ? (
                 <div className="choice-list">
                   {directory.map((person) => (
@@ -65,23 +71,23 @@ export default async function ClientAccessPage({
                   ))}
                 </div>
               ) : (
-                <Empty title="Nobody else here yet">
-                  Invite someone to the workspace before sharing this client.
+                <Empty title={t('Nobody else here yet')}>
+                  {t('Invite someone to the workspace before sharing this client.')}
                 </Empty>
               )}
             </fieldset>
             <p className="muted">
-              Only you can change this named access. Removing someone also removes their access to
-              the client&apos;s projects, search results and facts. Access to source documents is
-              managed separately.
+              {t(
+                "Only you can change this named access. Removing someone also removes their access to the client's projects, search results and facts. Access to source documents is managed separately.",
+              )}
             </p>
             {sharing.readers.some((person) => person.status !== 'active') && (
               <p className="notice flush">
-                Inactive people have no access and are removed from this list when you save.
+                {t('Inactive people have no access and are removed from this list when you save.')}
               </p>
             )}
             <div>
-              <SubmitButton>Save access</SubmitButton>
+              <SubmitButton>{t('Save access')}</SubmitButton>
             </div>
           </form>
         </section>

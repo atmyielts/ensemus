@@ -3,6 +3,7 @@
 import { can, isRole, type Capability } from '@ensemus/domain/policy';
 import { canProduct, type ProductCapability } from '@ensemus/domain/product-policy';
 import type { HiddenArea } from '../lib/feature-off';
+import { ENGLISH, type Text } from '../lib/text';
 
 export type NavigationIcon =
   | 'home'
@@ -116,6 +117,14 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
     description: 'Pause model activity when something needs attention.',
     icon: 'safety',
     any: ['ai.halt'],
+  },
+  {
+    path: 'settings/agents/limits',
+    label: 'Company limits for assistants',
+    description: 'Set the most any assistant published here may be given.',
+    icon: 'safety',
+    any: [],
+    productAny: ['security_policy.manage'],
   },
   {
     path: 'settings/skills/signers',
@@ -343,7 +352,8 @@ export function pendingDestination(current: string | null, label: string, pendin
   return current === label ? null : current;
 }
 
-export const pendingDestinationText = (label: string | null) => (label ? `Loading ${label}` : '');
+export const pendingDestinationText = (label: string | null, t: Text = ENGLISH) =>
+  label ? t('Loading {label}', { label }) : '';
 
 export function currentNavigation(groups: readonly NavGroup[], pathname: string) {
   for (const group of groups)

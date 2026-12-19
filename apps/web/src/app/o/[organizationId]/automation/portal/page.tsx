@@ -102,7 +102,7 @@ export default async function ClientPortalPage({
             {view.links.map((link) => (
               <li key={link.id}>
                 {link.contactName}, {link.clientName}.{' '}
-                {link.revokedAt ? 'Revoked.' : `Works until ${formatDateTime(link.expiresAt)}.`}
+                {link.revokedAt ? 'Revoked.' : <>Works until {formatDateTime(link.expiresAt)}.</>}
                 {!link.revokedAt && (
                   <ConfirmForm
                     action={revokePortalLinkAction.bind(null, organizationId)}

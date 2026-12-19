@@ -152,9 +152,14 @@ export default async function SkillVersionPage({
             />
           )}
           <small className="text-muted-foreground">
-            {sandboxStatus.lastProbePassedAt
-              ? `Limits on this server were last checked at ${formatDateTime(sandboxStatus.lastProbePassedAt)}.`
-              : 'No run has checked the limits on this server yet.'}{' '}
+            {sandboxStatus.lastProbePassedAt ? (
+              <>
+                Limits on this server were last checked at{' '}
+                {formatDateTime(sandboxStatus.lastProbePassedAt)}.
+              </>
+            ) : (
+              'No run has checked the limits on this server yet.'
+            )}{' '}
             Independent review is pending.
           </small>
         </section>

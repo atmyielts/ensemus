@@ -385,6 +385,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         ]
       },
       {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An owner can change the name later. Open "
+          },
+          {
+            "t": "strong",
+            "v": "Administration"
+          },
+          {
+            "t": "text",
+            "v": ", find "
+          },
+          {
+            "t": "strong",
+            "v": "Company name"
+          },
+          {
+            "t": "text",
+            "v": ", open "
+          },
+          {
+            "t": "strong",
+            "v": "Rename"
+          },
+          {
+            "t": "text",
+            "v": ", and press "
+          },
+          {
+            "t": "strong",
+            "v": "Save name"
+          },
+          {
+            "t": "text",
+            "v": ". Everyone sees the new name at once, and the change goes in the audit log. A partner company you already work with may go on seeing the old one."
+          }
+        ]
+      },
+      {
         "b": "h",
         "level": 2,
         "inline": [
@@ -1300,6 +1341,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": " oçiladi. Tugmani ikki marta bossangiz ham, bitta taşkilot yaratiladi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Keyinçalik ega nomni ózgartirişi mumkin. "
+              },
+              {
+                "t": "strong",
+                "v": "Boşqaruv"
+              },
+              {
+                "t": "text",
+                "v": " sahifasini oçing, "
+              },
+              {
+                "t": "strong",
+                "v": "Company name"
+              },
+              {
+                "t": "text",
+                "v": " (kompaniya nomi) bólimini toping, "
+              },
+              {
+                "t": "strong",
+                "v": "Rename"
+              },
+              {
+                "t": "text",
+                "v": " (nomini ózgartiriş) bólimini oçing va "
+              },
+              {
+                "t": "strong",
+                "v": "Save name"
+              },
+              {
+                "t": "text",
+                "v": " (nomni saqlaş) tugmasini bosing. Yangi nomni hamma darhol kóradi va ózgariş audit jurnaliga yoziladi. Siz allaqaçon birga işlayotgan hamkor kompaniya eski nomni kórişda davom etişi mumkin."
               }
             ]
           },
@@ -2227,6 +2309,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": ". Даже если нажать кнопку дважды, будет создана только одна организация."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Позже владелец может изменить название. Откройте раздел "
+              },
+              {
+                "t": "strong",
+                "v": "Администрирование"
+              },
+              {
+                "t": "text",
+                "v": ", найдите "
+              },
+              {
+                "t": "strong",
+                "v": "Company name"
+              },
+              {
+                "t": "text",
+                "v": " (название компании), откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Rename"
+              },
+              {
+                "t": "text",
+                "v": " (переименовать) и нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Save name"
+              },
+              {
+                "t": "text",
+                "v": " (сохранить название). Новое название сразу видят все, а изменение записывается в журнал аудита. Компания-партнёр, с которой вы уже работаете, может и дальше видеть старое."
               }
             ]
           },
@@ -5066,7 +5189,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "It cannot bring a disabled member back. A disabled member stays disabled, and a new invitation does not change that."
+              "v": "It cannot bring a disabled member back. An owner or admin does that on "
+            },
+            {
+              "t": "link",
+              "v": "People and teams",
+              "href": "people-and-teams"
+            },
+            {
+              "t": "text",
+              "v": "."
             }
           ],
           [
@@ -5756,7 +5888,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "U óçirib qóyilgan a’zoni qaytara olmaydi. Óçirib qóyilgan a’zo şundayligiça qoladi va yangi taklif buni ózgartirmaydi."
+                  "v": "U óçirib qóyilgan a’zoni qaytara olmaydi. Buni ega yoki administrator "
+                },
+                {
+                  "t": "link",
+                  "v": "Odamlar va jamoalar",
+                  "href": "people-and-teams"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasida qiladi."
                 }
               ],
               [
@@ -6470,7 +6611,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Оно не может вернуть отключённого участника. Отключённый участник остаётся отключённым, и новое приглашение этого не меняет."
+                  "v": "Оно не может вернуть отключённого участника. Это делает владелец или администратор на странице "
+                },
+                {
+                  "t": "link",
+                  "v": "Люди и команды",
+                  "href": "people-and-teams"
+                },
+                {
+                  "t": "text",
+                  "v": "."
                 }
               ],
               [
@@ -6804,7 +6954,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Change access and disable people"
+                "v": "Change access, disable people and bring them back"
               }
             ],
             [
@@ -7168,7 +7318,101 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "It takes effect on their next click. There is no button to bring them back, and a new invitation does not do it."
+            "v": "It takes effect on their next click. A new invitation does not bring them back. Only the steps below do."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 3,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Bring someone back"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Bring back"
+            },
+            {
+              "t": "text",
+              "v": " next to their name. It appears only for someone who is disabled, and an admin does not see it for an owner."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Tick the box. It says what they get back and what stays off."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Bring back"
+            },
+            {
+              "t": "text",
+              "v": " again."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "They have the same access, teams and work as before. They are signed out everywhere first, in their other organizations too, and sign in again."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "What could act for them stays off. Their API keys are revoked for good. Their "
+          },
+          {
+            "t": "link",
+            "v": "rules",
+            "href": "rules"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "link",
+            "v": "shared inboxes",
+            "href": "shared-inboxes"
+          },
+          {
+            "t": "text",
+            "v": " and "
+          },
+          {
+            "t": "link",
+            "v": "repeating work",
+            "href": "repeating-work"
+          },
+          {
+            "t": "text",
+            "v": " are paused until someone turns them on. Invitations they made and reviews that closed do not come back. If you cannot see their restricted repeating work, it is not paused, so ask them to check it."
           }
         ]
       },
@@ -7634,6 +7878,46 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
+                "v": "Your company directory turned this person’s access off, so nothing was changed here. Turn them on again in the directory."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Directory sync removed them, and only it can undo that"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Turn them on in the directory"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Your plan has no room for another active person, so nobody was brought back. Disable someone else first, or ask an owner about a larger plan."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The plan counts active people, and it is full"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Make room, or ask an owner about the plan"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
                 "v": "Please check the details and try again."
               }
             ],
@@ -7883,7 +8167,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiriş huquqini ózgartiriş va odamlarni óçirib qóyiş"
+                    "v": "Kiriş huquqini ózgartiriş, odamlarni óçirib qóyiş va qaytariş"
                   }
                 ],
                 [
@@ -8247,7 +8531,101 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu uning keyingi bosişida kuçga kiradi. Uni qaytaradigan tugma yóq va yangi taklif ham buni qilmaydi."
+                "v": "Bu uning keyingi bosişida kuçga kiradi. Yangi taklif uni qaytarmaydi. Buni faqat quyidagi qadamlar qiladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 3,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Biror kişini qaytariş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Ismi yonidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Bring back"
+                },
+                {
+                  "t": "text",
+                  "v": " (qaytariş) tugmasini bosing. U faqat óçirib qóyilgan kişi yonida paydo bóladi, administrator esa uni ega yonida kórmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Katakçani belgilang. Unda nimalar qaytişi va nimalar óçiq qolişi aytilgan."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Yana "
+                },
+                {
+                  "t": "strong",
+                  "v": "Bring back"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Uning kiriş huquqi, jamoalari va işlari avvalgidek bóladi. Avval u hamma joyda, boşqa taşkilotlarida ham, tizimdan çiqariladi va qaytadan kiradi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Uning nomidan harakat qila oladigan narsalar óçiq qoladi. API kalitlari butunlay bekor qilinadi. "
+              },
+              {
+                "t": "link",
+                "v": "Qoidalari",
+                "href": "rules"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "link",
+                "v": "umumiy poçta qutilari",
+                "href": "shared-inboxes"
+              },
+              {
+                "t": "text",
+                "v": " va "
+              },
+              {
+                "t": "link",
+                "v": "takrorlanuvçi işlari",
+                "href": "repeating-work"
+              },
+              {
+                "t": "text",
+                "v": " kimdir ularni yoqmaguniça tóxtab turadi. U yaratgan takliflar va yopilgan kórib çiqişlar qaytmaydi. Agar uning çeklangan takrorlanuvçi işini kóra olmasangiz, u tóxtatilmaydi, şuning uçun uni tekşirişni óşa kişining ózidan sórang."
               }
             ]
           },
@@ -8721,6 +9099,46 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
+                    "v": "Your company directory turned this person’s access off, so nothing was changed here. Turn them on again in the directory. (Kompaniyangiz katalogi bu kişining kiriş huquqini óçirgan, şuning uçun bu yerda heç narsa ózgarmadi. Uni katalogda qayta yoqing.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Uni katalog bilan sinxronlaş olib taşlagan va buni faqat şu sinxronlaş qaytara oladi"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Uni katalogda yoqing"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Your plan has no room for another active person, so nobody was brought back. Disable someone else first, or ask an owner about a larger plan. (Tarifingizda yana bir faol kişi uçun joy yóq, şuning uçun heç kim qaytarilmadi. Avval boşqa kimnidir óçirib qóying yoki egadan kattaroq tarif haqida sórang.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Tarif faol kişilarni sanaydi va u tólgan"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Joy boşating yoki egadan tarif haqida sórang"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
                     "v": "Please check the details and try again. (Ma’lumotlarni tekşirib, qayta urinib kóring.)"
                   }
                 ],
@@ -8970,7 +9388,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Менять доступ и отключать людей"
+                    "v": "Менять доступ, отключать людей и возвращать их"
                   }
                 ],
                 [
@@ -9334,7 +9752,101 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Отключение вступает в силу при следующем нажатии этого человека. Кнопки, чтобы вернуть его, нет, и новое приглашение его тоже не вернёт."
+                "v": "Отключение вступает в силу при следующем нажатии этого человека. Новое приглашение его не вернёт. Это делают только шаги ниже."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 3,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Вернуть человека"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Bring back"
+                },
+                {
+                  "t": "text",
+                  "v": " (вернуть) рядом с именем. Кнопка есть только у отключённых людей, и администратор не видит её рядом с владельцем."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Поставьте галочку. Рядом с ней сказано, что человек получит обратно и что останется выключенным."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Ещё раз нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Bring back"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "У человека будут те же доступ, команды и работа, что и раньше. Сначала он выходит из системы везде, в том числе в других своих организациях, и входит заново."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "То, что могло действовать от его имени, остаётся выключенным. Его ключи API отзываются навсегда. Его "
+              },
+              {
+                "t": "link",
+                "v": "правила",
+                "href": "rules"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "link",
+                "v": "общие почтовые ящики",
+                "href": "shared-inboxes"
+              },
+              {
+                "t": "text",
+                "v": " и "
+              },
+              {
+                "t": "link",
+                "v": "повторяющаяся работа",
+                "href": "repeating-work"
+              },
+              {
+                "t": "text",
+                "v": " приостановлены, пока кто-нибудь их не включит. Созданные им приглашения и закрытые проверки не возвращаются. Если вы не видите его повторяющуюся работу с ограниченным доступом, она не приостанавливается, поэтому попросите его проверить её самому."
               }
             ]
           },
@@ -9797,6 +10309,46 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "text",
                     "v": "Измените группу у поставщика"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Your company directory turned this person’s access off, so nothing was changed here. Turn them on again in the directory. (Доступ этому человеку закрыл каталог вашей компании, поэтому здесь ничего не изменилось. Включите его снова в каталоге.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Человека отключила синхронизация с каталогом, и отменить это может только она"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Включите его в каталоге"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Your plan has no room for another active person, so nobody was brought back. Disable someone else first, or ask an owner about a larger plan. (В вашем тарифе нет места для ещё одного активного человека, поэтому никто не возвращён. Сначала отключите кого-то другого или спросите владельца о тарифе побольше.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Тариф считает активных людей, и мест больше нет"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Освободите место или спросите владельца о тарифе"
                   }
                 ]
               ],
@@ -14917,7 +15469,49 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "What you saved cannot be edited. To change it, end it and save another."
+            "v": "What you saved stays as it was. To change it, put a changed copy in its place."
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open its page and press "
+            },
+            {
+              "t": "strong",
+              "v": "Copy and change"
+            },
+            {
+              "t": "text",
+              "v": ". The form is filled in from the old one."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Change what you need, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save and end the old one"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The new one starts and the old one ends in the same step, so no date is missed or made twice. Work already created stays. The copy belongs to whoever saves it, and it starts even if the old one was paused. An owner or admin who copies someone else's gets the work from then on."
           }
         ]
       },
@@ -14998,7 +15592,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "It creates work, and can start an assistant on it. It cannot start a workflow."
+            "v": "It creates work, and can start an assistant on it. It cannot start a workflow. You can also set it up from your own code. See "
+          },
+          {
+            "t": "link",
+            "v": "The public API",
+            "href": "public-api"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       }
@@ -15358,7 +15961,49 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Saqlagan narsangizni tahrirlab bólmaydi. Uni ózgartiriş uçun avvalgisini tugating va yangisini saqlang."
+                "v": "Saqlagan narsangiz óz holiça qoladi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying."
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Uning sahifasini oçing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Copy and change"
+                },
+                {
+                  "t": "text",
+                  "v": " (nusxalab ózgartiriş) tugmasini bosing. Şakl avvalgisidan tóldirilgan bóladi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Kerakli joylarini ózgartiring va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save and end the old one"
+                },
+                {
+                  "t": "text",
+                  "v": " (saqlaş va avvalgisini tugatiş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Bitta qadamda yangisi boşlanadi va avvalgisi tugaydi, şuning uçun heç qaysi sana ótkazib yuborilmaydi ham, ikki marta bajarilmaydi ham. Yaratilgan işlar qoladi. Nusxa uni saqlagan kişiga tegişli bóladi va avvalgisi tóxtatib turilgan bólsa ham işlay boşlaydi. Boşqa birovnikidan nusxa olgan ega yoki administrator óşa paytdan boşlab işlarni ózi oladi."
               }
             ]
           },
@@ -15439,7 +16084,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "U iş yaratadi va uni boşlaş uçun yordamçini işga tuşira oladi. U iş jarayonini işga tuşira olmaydi."
+                "v": "U iş yaratadi va uni boşlaş uçun yordamçini işga tuşira oladi. U iş jarayonini işga tuşira olmaydi. Uni óz kodingizdan ham sozlaşingiz mumkin. "
+              },
+              {
+                "t": "link",
+                "v": "Oçiq API",
+                "href": "public-api"
+              },
+              {
+                "t": "text",
+                "v": " sahifasiga qarang."
               }
             ]
           }
@@ -15803,7 +16457,49 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "То, что вы сохранили, изменить нельзя. Чтобы внести изменения, завершите эту повторяющуюся работу и сохраните новую."
+                "v": "То, что вы сохранили, остаётся как есть. Чтобы внести изменения, замените её изменённой копией."
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте её страницу и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Copy and change"
+                },
+                {
+                  "t": "text",
+                  "v": " (скопировать и изменить). Форма уже заполнена по старой."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Измените что нужно и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save and end the old one"
+                },
+                {
+                  "t": "text",
+                  "v": " (сохранить и завершить старую)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Новая начинается и старая завершается одним шагом, поэтому ни одна дата не пропадает и не срабатывает дважды. Уже созданные работы остаются. Копия принадлежит тому, кто её сохранил, и запускается, даже если старая была приостановлена. Владелец или администратор, который скопировал чужую, дальше получает эту работу сам."
               }
             ]
           },
@@ -15884,7 +16580,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Она создаёт работу и может поручить ассистенту начать её. Запустить процесс она не может."
+                "v": "Она создаёт работу и может поручить ассистенту начать её. Запустить процесс она не может. Настроить её можно и из вашего кода. См. "
+              },
+              {
+                "t": "link",
+                "v": "Публичный API",
+                "href": "public-api"
+              },
+              {
+                "t": "text",
+                "v": "."
               }
             ]
           }
@@ -29937,6 +30642,67 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
+            "v": "Change a rule"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A saved rule stays as it was. To change it, put a changed copy in its place."
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "On the rules page, press "
+            },
+            {
+              "t": "strong",
+              "v": "Copy and change"
+            },
+            {
+              "t": "text",
+              "v": " on the rule. The form is filled in from the old one."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Change what you need, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save and end the old one"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The new rule starts and the old one is removed in the same step. From then on it acts as you, and it is on even if the old one was paused. A web address stays the same while a web address sets the rule off. It keeps the list of what the old one did, so it does not act again on work for the same due date or event. If you change what sets it off, it starts afresh."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
             "v": "Pause or remove a rule"
           }
         ]
@@ -30186,6 +30952,67 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": " maydonlari yangi işning nomini tóldiradi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qoidani ózgartiriş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Saqlangan qoida óz holiça qoladi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying."
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Qoidalar sahifasida qoida yonidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Copy and change"
+                },
+                {
+                  "t": "text",
+                  "v": " (nusxalab ózgartiriş) tugmasini bosing. Şakl avvalgisidan tóldirilgan bóladi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Kerakli joylarini ózgartiring va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save and end the old one"
+                },
+                {
+                  "t": "text",
+                  "v": " (saqlaş va avvalgisini tugatiş) tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Bitta qadamda yangi qoida boşlanadi va avvalgisi olib taşlanadi. Şundan keyin u sizning nomingizdan harakat qiladi va avvalgisi tóxtatib turilgan bólsa ham yoqilgan bóladi. Qoidani veb-manzil işga tuşirar ekan, manzil ózgarmaydi. U avvalgisi nima qilganining róyxatini saqlab qoladi, şuning uçun óşa muddat yoki voqea bóyiça iş ustida yana harakat qilmaydi. Uni nima işga tuşirişini ózgartirsangiz, u boşidan boşlaydi."
               }
             ]
           },
@@ -30456,6 +31283,67 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": " составляется название новой работы."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Изменить правило"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Сохранённое правило остаётся как есть. Чтобы изменить его, замените его изменённой копией."
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "На странице правил нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Copy and change"
+                },
+                {
+                  "t": "text",
+                  "v": " (скопировать и изменить) у нужного правила. Форма уже заполнена по старому."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Измените что нужно и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Save and end the old one"
+                },
+                {
+                  "t": "text",
+                  "v": " (сохранить и завершить старое)."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Новое правило начинает действовать, а старое убирается одним шагом. Дальше оно действует от вашего имени и включено, даже если старое было приостановлено. Веб-адрес остаётся прежним, пока правило срабатывает от веб-адреса. Оно сохраняет список того, что сделало старое, поэтому не срабатывает на работе ещё раз из-за того же срока или события. Если вы измените, от чего оно срабатывает, оно начнёт заново."
               }
             ]
           },
@@ -32238,7 +33126,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Owners and admins can let another system read work with an API key, and tell it when work changes with a webhook."
+            "v": "Owners and admins can let another system read work with an API key, and make work and comments too if they choose so. A webhook tells that system when work changes."
           }
         ]
       },
@@ -32296,7 +33184,35 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ", give it a name, choose the member it reads work as, and press "
+              "v": ", give it a name. Under "
+            },
+            {
+              "t": "strong",
+              "v": "Reads work as"
+            },
+            {
+              "t": "text",
+              "v": ", choose a member."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Tick "
+            },
+            {
+              "t": "strong",
+              "v": "It may also make work and comments, as me"
+            },
+            {
+              "t": "text",
+              "v": " only if the system needs that. The key then acts as you, and the member you chose does not count."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
             },
             {
               "t": "strong",
@@ -32304,13 +33220,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": "."
-            }
-          ],
-          [
-            {
-              "t": "text",
-              "v": "Copy the key. It is shown only once."
+              "v": " and copy the key. It is shown only once."
             }
           ]
         ]
@@ -32320,23 +33230,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The other system sends it as "
-          },
-          {
-            "t": "code",
-            "v": "Authorization: Bearer ens_…"
-          },
-          {
-            "t": "text",
-            "v": " to "
-          },
-          {
-            "t": "code",
-            "v": "/api/v1/key/organizations/<company>/work-units/<work>"
-          },
-          {
-            "t": "text",
-            "v": ". It gets the title, status and dates of work that member can read, and nothing else. Press "
+            "v": "A key can do only what the person it acts as can do now, and only what is in the table below. It never approves, decides, invites anyone, changes a setting or makes another key. Press "
           },
           {
             "t": "strong",
@@ -32346,6 +33240,256 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "t": "text",
             "v": " to stop a key at once."
           }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "A key made for someone else shows only work that both of you can open."
+          },
+          {
+            "t": "text",
+            "v": " It never shows you work that is closed to you, even if that member gets a higher role later. It stops working when either of you leaves. Your own key shows everything you can open."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "What a key may do never changes."
+          },
+          {
+            "t": "text",
+            "v": " The list shows it beside each key. To change it, make another key and revoke the old one. Keys made before this choice existed only read."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Work and comments made with a key look like your own."
+          },
+          {
+            "t": "text",
+            "v": " Nobody can make a key that writes in someone else's name, so the person whose name should be on them makes the key. They have to be an owner or admin. The audit log names the key."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Use an API key"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The other system sends the key as "
+          },
+          {
+            "t": "code",
+            "v": "Authorization: Bearer ens_…"
+          },
+          {
+            "t": "text",
+            "v": ". Every address starts with "
+          },
+          {
+            "t": "code",
+            "v": "/api/v1/key/organizations/<company>/work-units"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "What it does"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Request"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "text",
+                "v": "List work, newest first"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "GET"
+              },
+              {
+                "t": "text",
+                "v": " that address. Add "
+              },
+              {
+                "t": "code",
+                "v": "?status="
+              },
+              {
+                "t": "text",
+                "v": " for one status. "
+              },
+              {
+                "t": "code",
+                "v": "next_cursor"
+              },
+              {
+                "t": "text",
+                "v": " in the answer goes into "
+              },
+              {
+                "t": "code",
+                "v": "?cursor="
+              },
+              {
+                "t": "text",
+                "v": " for the next page"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Read one piece of work"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "GET …/<work>"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Make work"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "POST"
+              },
+              {
+                "t": "text",
+                "v": " that address, with a "
+              },
+              {
+                "t": "code",
+                "v": "title"
+              },
+              {
+                "t": "text",
+                "v": " and an "
+              },
+              {
+                "t": "code",
+                "v": "objective"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Comment on work"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "POST …/<work>/comments"
+              },
+              {
+                "t": "text",
+                "v": ", with a "
+              },
+              {
+                "t": "code",
+                "v": "body"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "It gets the title, status and dates of work, and nothing else. A comment is answered with its ID."
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "POST"
+            },
+            {
+              "t": "text",
+              "v": " needs a key that may make work and comments, and an "
+            },
+            {
+              "t": "code",
+              "v": "Idempotency-Key"
+            },
+            {
+              "t": "text",
+              "v": " header of 8 to 128 characters. If the system is not sure a request arrived, it sends the same one again with the same header, and nothing is made twice."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Work that the key does not show, a key that is revoked, and a key that may not do this all get the same answer, 404."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "While the company is being restored from a backup the answer is 503. The system waits the seconds in "
+            },
+            {
+              "t": "code",
+              "v": "Retry-After"
+            },
+            {
+              "t": "text",
+              "v": ", then sends the request again."
+            }
+          ]
         ]
       },
       {
@@ -32372,7 +33516,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ", give it a name and an https address, and tick what to send."
+              "v": ", give it a name and an https address, and tick what to send: work that is made, changes status, gets an owner, someone on it, a comment or a file, and approvals that are asked for or decided."
             }
           ],
           [
@@ -32468,7 +33612,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Egalar va administratorlar boşqa tizimga API kaliti orqali işni óqişga ruxsat berişi va iş ózgarganda unga webhook orqali xabar yuborişi mumkin."
+                "v": "Egalar va administratorlar boşqa tizimga API kaliti orqali işni óqişga, xohlasalar iş va izoh yaratişga ham ruxsat berişi mumkin. Iş ózgarganda óşa tizimga webhook xabar beradi."
               }
             ]
           },
@@ -32518,21 +33662,35 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (yangi API kaliti) ostida unga nom bering, u işlarni qaysi a’zo nomidan óqişini tanlang va "
+                  "v": " (yangi API kaliti) ostida unga nom bering. "
                 },
+                {
+                  "t": "strong",
+                  "v": "Reads work as"
+                },
+                {
+                  "t": "text",
+                  "v": " (işni kim nomidan óqiydi) róyxatidan a’zoni tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "It may also make work and comments, as me"
+                },
+                {
+                  "t": "text",
+                  "v": " (mening nomimdan iş va izoh ham yarata oladi) bandini faqat tizimga şu kerak bólsa belgilang. Şunda kalit sizning nomingizdan işlaydi, tanlangan a’zo esa hisobga olinmaydi."
+                }
+              ],
+              [
                 {
                   "t": "strong",
                   "v": "Make API key"
                 },
                 {
                   "t": "text",
-                  "v": " (API kalitini yaratiş) tugmasini bosing."
-                }
-              ],
-              [
-                {
-                  "t": "text",
-                  "v": "Kalitdan nusxa oling. U faqat bir marta kórsatiladi."
+                  "v": " (API kalitini yaratiş) tugmasini bosing va kalitdan nusxa oling. U faqat bir marta kórsatiladi."
                 }
               ]
             ]
@@ -32542,23 +33700,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Boşqa tizim uni "
-              },
-              {
-                "t": "code",
-                "v": "Authorization: Bearer ens_…"
-              },
-              {
-                "t": "text",
-                "v": " kórinişida "
-              },
-              {
-                "t": "code",
-                "v": "/api/v1/key/organizations/<company>/work-units/<work>"
-              },
-              {
-                "t": "text",
-                "v": " manziliga yuboradi. U óşa a’zo óqiy oladigan işning nomi, holati va sanalarini oladi, boşqa heç narsani emas. Kalitni darhol tóxtatiş uçun "
+                "v": "Kalit faqat u nomidan işlayotgan odam hozir qila oladigan işlarni va faqat quyidagi jadvalda borlarini qila oladi. U heç qaçon tasdiqlamaydi, qaror qabul qilmaydi, heç kimni taklif qilmaydi, sozlamani ózgartirmaydi va boşqa kalit yaratmaydi. Kalitni darhol tóxtatiş uçun "
               },
               {
                 "t": "strong",
@@ -32568,6 +33710,272 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 "t": "text",
                 "v": " (bekor qiliş) tugmasini bosing."
               }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Boşqa odam uçun yaratilgan kalit faqat ikkalangiz ham oça oladigan işlarni kórsatadi."
+              },
+              {
+                "t": "text",
+                "v": " U sizga yopiq işni heç qaçon kórsatmaydi, hatto óşa a’zoga keyin yuqoriroq rol berilsa ham. Ikkalangizdan biringiz ketsangiz, kalit işlamay qoladi. Óz kalitingiz siz oça oladigan hamma işni kórsatadi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Kalit nima qila olişi heç qaçon ózgarmaydi."
+              },
+              {
+                "t": "text",
+                "v": " Bu róyxatda har bir kalit yonida yozilgan. Uni ózgartiriş uçun boşqa kalit yarating va eskisini bekor qiling. Bu tanlov paydo bólişidan oldin yaratilgan kalitlar faqat óqiydi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Kalit bilan yaratilgan iş va izohlar ózingiz yaratgandek kórinadi."
+              },
+              {
+                "t": "text",
+                "v": " Heç kim boşqa odam nomidan yozadigan kalit yarata olmaydi, şuning uçun kalitni ismi turişi kerak bólgan odamning ózi yaratadi. U ega yoki administrator bólişi kerak. Audit jurnalida kalit kórsatiladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "API kalitidan foydalaniş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Boşqa tizim kalitni "
+              },
+              {
+                "t": "code",
+                "v": "Authorization: Bearer ens_…"
+              },
+              {
+                "t": "text",
+                "v": " kórinişida yuboradi. Har bir manzil "
+              },
+              {
+                "t": "code",
+                "v": "/api/v1/key/organizations/<company>/work-units"
+              },
+              {
+                "t": "text",
+                "v": " bilan boşlanadi."
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Nima qiladi"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Sórov"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Işlar róyxatini oladi, yangilari birinçi"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Şu manzilga "
+                  },
+                  {
+                    "t": "code",
+                    "v": "GET"
+                  },
+                  {
+                    "t": "text",
+                    "v": ". Bitta holat uçun "
+                  },
+                  {
+                    "t": "code",
+                    "v": "?status="
+                  },
+                  {
+                    "t": "text",
+                    "v": " qóşing. Keyingi sahifa uçun javobdagi "
+                  },
+                  {
+                    "t": "code",
+                    "v": "next_cursor"
+                  },
+                  {
+                    "t": "text",
+                    "v": " qiymatini "
+                  },
+                  {
+                    "t": "code",
+                    "v": "?cursor="
+                  },
+                  {
+                    "t": "text",
+                    "v": " ga yozing"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Bitta işni óqiydi"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "GET …/<work>"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Iş yaratadi"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Şu manzilga "
+                  },
+                  {
+                    "t": "code",
+                    "v": "POST"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "code",
+                    "v": "title"
+                  },
+                  {
+                    "t": "text",
+                    "v": " va "
+                  },
+                  {
+                    "t": "code",
+                    "v": "objective"
+                  },
+                  {
+                    "t": "text",
+                    "v": " bilan"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Işga izoh yozadi"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "POST …/<work>/comments"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "code",
+                    "v": "body"
+                  },
+                  {
+                    "t": "text",
+                    "v": " bilan"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "U işning nomi, holati va sanalarini oladi, boşqa heç narsani emas. Izohga javoban uning identifikatori keladi."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "POST"
+                },
+                {
+                  "t": "text",
+                  "v": " uçun iş va izoh yarata oladigan kalit hamda 8 tadan 128 tagaça belgili "
+                },
+                {
+                  "t": "code",
+                  "v": "Idempotency-Key"
+                },
+                {
+                  "t": "text",
+                  "v": " sarlavhasi kerak. Tizim sórov yetib borganiga işonçi bólmasa, óşa sórovni óşa sarlavha bilan qayta yuboradi va heç narsa ikki marta yaratilmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Kalit kórsatmaydigan iş, bekor qilingan kalit va bunga ruxsati yóq kalit bir xil javob oladi: 404."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Kompaniya zaxira nusxadan tiklanayotgan paytda javob 503 bóladi. Tizim "
+                },
+                {
+                  "t": "code",
+                  "v": "Retry-After"
+                },
+                {
+                  "t": "text",
+                  "v": " dagi soniyalarça kutadi va sórovni qayta yuboradi."
+                }
+              ]
             ]
           },
           {
@@ -32590,7 +33998,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (yangi webhook) ostida unga nom va https manzil bering, nimalar yuborilişini belgilang."
+                  "v": " (yangi webhook) ostida unga nom va https manzil bering, nimalar yuborilişini belgilang: iş yaratilgani, holati ózgargani, egasi ózgargani, unga odam, izoh yoki fayl qóşilgani, tasdiq sóralgani yoki hal qilingani."
                 }
               ],
               [
@@ -32682,7 +34090,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Владельцы и администраторы могут разрешить другой системе читать работу по ключу API и сообщать ей об изменениях работы через вебхук."
+                "v": "Владельцы и администраторы могут разрешить другой системе читать работу по ключу API, а если захотят, то и создавать работу и комментарии. Об изменениях работы этой системе сообщает вебхук."
               }
             ]
           },
@@ -32740,7 +34148,35 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (новый ключ API) дайте ключу имя, выберите участника, от имени которого он читает работу, и нажмите "
+                  "v": " (новый ключ API) дайте ключу имя. В списке "
+                },
+                {
+                  "t": "strong",
+                  "v": "Reads work as"
+                },
+                {
+                  "t": "text",
+                  "v": " (читает работу от имени) выберите участника."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Отмечайте "
+                },
+                {
+                  "t": "strong",
+                  "v": "It may also make work and comments, as me"
+                },
+                {
+                  "t": "text",
+                  "v": " (может также создавать работу и комментарии от моего имени), только если системе это нужно. Тогда ключ действует от вашего имени, а выбранный участник не учитывается."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
                 },
                 {
                   "t": "strong",
@@ -32748,13 +34184,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (создать ключ API)."
-                }
-              ],
-              [
-                {
-                  "t": "text",
-                  "v": "Скопируйте ключ. Он показывается только один раз."
+                  "v": " (создать ключ API) и скопируйте ключ. Он показывается только один раз."
                 }
               ]
             ]
@@ -32764,23 +34194,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Другая система отправляет его как "
-              },
-              {
-                "t": "code",
-                "v": "Authorization: Bearer ens_…"
-              },
-              {
-                "t": "text",
-                "v": " по адресу "
-              },
-              {
-                "t": "code",
-                "v": "/api/v1/key/organizations/<company>/work-units/<work>"
-              },
-              {
-                "t": "text",
-                "v": ". Она получает название, состояние и даты работы, которую может читать этот участник, и ничего больше. Чтобы сразу остановить ключ, нажмите "
+                "v": "Ключ может только то, что сейчас может человек, от имени которого он действует, и только то, что есть в таблице ниже. Он никогда не одобряет, не принимает решений, никого не приглашает, не меняет настройки и не создаёт другие ключи. Чтобы сразу остановить ключ, нажмите "
               },
               {
                 "t": "strong",
@@ -32790,6 +34204,256 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 "t": "text",
                 "v": " (отозвать)."
               }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ключ для другого человека показывает только ту работу, которую можете открыть вы оба."
+              },
+              {
+                "t": "text",
+                "v": " Он никогда не покажет вам закрытую от вас работу, даже если этот участник позже получит более высокую роль. Когда один из вас уходит, ключ перестаёт работать. Ваш собственный ключ показывает всё, что можете открыть вы."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "То, что может ключ, никогда не меняется."
+              },
+              {
+                "t": "text",
+                "v": " Это указано в списке рядом с каждым ключом. Чтобы изменить это, создайте другой ключ и отзовите старый. Ключи, созданные до появления этого выбора, только читают."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Работа и комментарии, созданные по ключу, выглядят как ваши собственные."
+              },
+              {
+                "t": "text",
+                "v": " Никто не может создать ключ, который пишет от чужого имени, поэтому ключ создаёт тот, чьё имя должно на них стоять. Это должен быть владелец или администратор. В журнале аудита указан ключ."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Использовать ключ API"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Другая система отправляет ключ как "
+              },
+              {
+                "t": "code",
+                "v": "Authorization: Bearer ens_…"
+              },
+              {
+                "t": "text",
+                "v": ". Каждый адрес начинается с "
+              },
+              {
+                "t": "code",
+                "v": "/api/v1/key/organizations/<company>/work-units"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Что делает"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Запрос"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Получает список работ, сначала новые"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "GET"
+                  },
+                  {
+                    "t": "text",
+                    "v": " по этому адресу. Для одного состояния добавьте "
+                  },
+                  {
+                    "t": "code",
+                    "v": "?status="
+                  },
+                  {
+                    "t": "text",
+                    "v": ". Чтобы получить следующую страницу, передайте "
+                  },
+                  {
+                    "t": "code",
+                    "v": "next_cursor"
+                  },
+                  {
+                    "t": "text",
+                    "v": " из ответа в "
+                  },
+                  {
+                    "t": "code",
+                    "v": "?cursor="
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Читает одну работу"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "GET …/<work>"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Создаёт работу"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "POST"
+                  },
+                  {
+                    "t": "text",
+                    "v": " по этому адресу, с "
+                  },
+                  {
+                    "t": "code",
+                    "v": "title"
+                  },
+                  {
+                    "t": "text",
+                    "v": " и "
+                  },
+                  {
+                    "t": "code",
+                    "v": "objective"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Комментирует работу"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "POST …/<work>/comments"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", с "
+                  },
+                  {
+                    "t": "code",
+                    "v": "body"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Она получает название, состояние и даты работы и ничего больше. В ответ на комментарий приходит его ID."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Для "
+                },
+                {
+                  "t": "code",
+                  "v": "POST"
+                },
+                {
+                  "t": "text",
+                  "v": " нужен ключ, который может создавать работу и комментарии, и заголовок "
+                },
+                {
+                  "t": "code",
+                  "v": "Idempotency-Key"
+                },
+                {
+                  "t": "text",
+                  "v": " длиной от 8 до 128 символов. Если система не уверена, что запрос дошёл, она отправляет его ещё раз с тем же заголовком, и ничего не создаётся дважды."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Работа, которую ключ не показывает, отозванный ключ и ключ, которому это не разрешено, получают один и тот же ответ: 404."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Пока компания восстанавливается из резервной копии, приходит ответ 503. Система ждёт столько секунд, сколько указано в "
+                },
+                {
+                  "t": "code",
+                  "v": "Retry-After"
+                },
+                {
+                  "t": "text",
+                  "v": ", и отправляет запрос снова."
+                }
+              ]
             ]
           },
           {
@@ -32816,7 +34480,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (новый вебхук) укажите имя и адрес https и отметьте, что отправлять."
+                  "v": " (новый вебхук) укажите имя и адрес https и отметьте, о чём сообщать: работа создана, сменила состояние или владельца, к ней добавлен человек, комментарий или файл, одобрение запрошено или решено."
                 }
               ],
               [
@@ -37436,7 +39100,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "The entries, as CSV: when, who, what they did or tried, to what, and whether it was allowed."
+              "v": "The entries, as CSV: when, who, what they did or tried, to what, and whether it was allowed. When an API key did it, the last column holds the ID of the key."
             }
           ],
           [
@@ -37556,7 +39220,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "CSV kórinişidagi yozuvlar: qaçon, kim, nima qilgani yoki qilişga uringani, nimaga nisbatan va bunga ruxsat berilgani yoki berilmagani."
+                  "v": "CSV kórinişidagi yozuvlar: qaçon, kim, nima qilgani yoki qilişga uringani, nimaga nisbatan va bunga ruxsat berilgani yoki berilmagani. Buni API kaliti qilgan bólsa, oxirgi ustunda kalit identifikatori turadi."
                 }
               ],
               [
@@ -37684,7 +39348,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Записи в формате CSV: когда, кто, что сделал или пытался сделать, с чем и было ли это разрешено."
+                  "v": "Записи в формате CSV: когда, кто, что сделал или пытался сделать, с чем и было ли это разрешено. Если это сделано по ключу API, в последнем столбце стоит ID ключа."
                 }
               ],
               [
@@ -41325,6 +42989,78 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
+                "v": "List repeating work"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "GET /organizations/{organization_id}/work-schedules"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Save repeating work"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "POST /organizations/{organization_id}/work-schedules"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Read one, and what it has done"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "GET /organizations/{organization_id}/work-schedules/{schedule_id}"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Pause, resume or end one"
+              }
+            ],
+            [
+              {
+                "t": "code",
+                "v": "POST /organizations/{organization_id}/work-schedules/{schedule_id}/pause"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "code",
+                "v": ".../resume"
+              },
+              {
+                "t": "text",
+                "v": " or "
+              },
+              {
+                "t": "code",
+                "v": ".../end"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
                 "v": "List approvals waiting for you"
               }
             ],
@@ -41526,11 +43262,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "strong",
-            "v": "API keys and tokens are not available yet."
+            "v": "An API key works only for a few requests about work."
           },
           {
             "t": "text",
-            "v": " The API accepts the session you get by signing in to Ensemus. On a deployment served over https, that is the cookie named "
+            "v": " They have addresses of their own: see "
+          },
+          {
+            "t": "link",
+            "v": "API keys and webhooks",
+            "href": "api-keys-and-webhooks"
+          },
+          {
+            "t": "text",
+            "v": ". Everything on this page accepts the session you get by signing in to Ensemus. On a deployment served over https, that is the cookie named "
           },
           {
             "t": "code",
@@ -42065,6 +43810,98 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "t": "link",
             "v": "Dependencies between work",
             "href": "dependencies"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Save repeating work"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Saving needs an "
+          },
+          {
+            "t": "code",
+            "v": "Idempotency-Key"
+          },
+          {
+            "t": "text",
+            "v": ", as for work. "
+          },
+          {
+            "t": "code",
+            "v": "rule"
+          },
+          {
+            "t": "text",
+            "v": " says when: for example "
+          },
+          {
+            "t": "code",
+            "v": "\"frequency\": \"weekly\""
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "code",
+            "v": "\"weekdays\": [1]"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "code",
+            "v": "\"at\": \"09:00\""
+          },
+          {
+            "t": "text",
+            "v": " and a "
+          },
+          {
+            "t": "code",
+            "v": "time_zone"
+          },
+          {
+            "t": "text",
+            "v": ". The work it makes is yours. To pause, resume or end one, send the version you last read in "
+          },
+          {
+            "t": "code",
+            "v": "If-Match"
+          },
+          {
+            "t": "text",
+            "v": ", and no body. Its content cannot be changed here, so end it and save another, or use "
+          },
+          {
+            "t": "strong",
+            "v": "Copy and change"
+          },
+          {
+            "t": "text",
+            "v": " on its page. See "
+          },
+          {
+            "t": "link",
+            "v": "Repeating work",
+            "href": "repeating-work"
           },
           {
             "t": "text",
@@ -42724,6 +44561,18 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "code",
                 "v": "true"
+              },
+              {
+                "t": "text",
+                "v": ". Wait the seconds in "
+              },
+              {
+                "t": "code",
+                "v": "Retry-After"
+              },
+              {
+                "t": "text",
+                "v": ", then send the same request again"
               }
             ]
           ]
@@ -42905,6 +44754,78 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "code",
                     "v": "POST /organizations/{organization_id}/work-units/{work_unit_id}/dependencies"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Takrorlanuvçi işlar róyxati"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "GET /organizations/{organization_id}/work-schedules"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Takrorlanuvçi iş saqlaş"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "POST /organizations/{organization_id}/work-schedules"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Bittasini va nima qilganini óqiş"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "GET /organizations/{organization_id}/work-schedules/{schedule_id}"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Bittasini tóxtatib turiş, davom ettiriş yoki tugatiş"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "POST /organizations/{organization_id}/work-schedules/{schedule_id}/pause"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "code",
+                    "v": ".../resume"
+                  },
+                  {
+                    "t": "text",
+                    "v": " yoki "
+                  },
+                  {
+                    "t": "code",
+                    "v": ".../end"
                   }
                 ]
               ],
@@ -43113,11 +45034,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "API kalitlari va tokenlar hali mavjud emas."
+                "v": "API kaliti faqat iş haqidagi bir neçta sórov uçun işlaydi."
               },
               {
                 "t": "text",
-                "v": " API Ensemus’ga kirganingizda oçiladigan seansni qabul qiladi. https orqali işlaydigan órnatmada bu "
+                "v": " Ularning óz manzillari bor: "
+              },
+              {
+                "t": "link",
+                "v": "API kalitlari va webhooklar",
+                "href": "api-keys-and-webhooks"
+              },
+              {
+                "t": "text",
+                "v": " sahifasiga qarang. Bu sahifadagi hamma narsa Ensemus’ga kirganingizda oçiladigan seansni qabul qiladi. https orqali işlaydigan órnatmada bu "
               },
               {
                 "t": "code",
@@ -43644,6 +45574,98 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 "t": "link",
                 "v": "Işlar órtasidagi boǵliqliklar",
                 "href": "dependencies"
+              },
+              {
+                "t": "text",
+                "v": " sahifasiga qarang."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Takrorlanuvçi iş saqlaş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Saqlaş uçun iş yaratişdagi kabi "
+              },
+              {
+                "t": "code",
+                "v": "Idempotency-Key"
+              },
+              {
+                "t": "text",
+                "v": " kerak. "
+              },
+              {
+                "t": "code",
+                "v": "rule"
+              },
+              {
+                "t": "text",
+                "v": " qaçonligini bildiradi: masalan, "
+              },
+              {
+                "t": "code",
+                "v": "\"frequency\": \"weekly\""
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "code",
+                "v": "\"weekdays\": [1]"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "code",
+                "v": "\"at\": \"09:00\""
+              },
+              {
+                "t": "text",
+                "v": " va "
+              },
+              {
+                "t": "code",
+                "v": "time_zone"
+              },
+              {
+                "t": "text",
+                "v": ". U yaratadigan iş sizniki bóladi. Bittasini tóxtatib turiş, davom ettiriş yoki tugatiş uçun oxirgi óqigan versiyangizni "
+              },
+              {
+                "t": "code",
+                "v": "If-Match"
+              },
+              {
+                "t": "text",
+                "v": " da, tanasiz yuboring. Uning mazmunini bu yerda ózgartirib bólmaydi, şuning uçun uni tugatib, yangisini saqlang yoki uning sahifasidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Copy and change"
+              },
+              {
+                "t": "text",
+                "v": " (nusxalab ózgartiriş) tugmasidan foydalaning. "
+              },
+              {
+                "t": "link",
+                "v": "Takrorlanuvçi işlar",
+                "href": "repeating-work"
               },
               {
                 "t": "text",
@@ -44314,7 +46336,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " bóladi"
+                    "v": " bóladi. "
+                  },
+                  {
+                    "t": "code",
+                    "v": "Retry-After"
+                  },
+                  {
+                    "t": "text",
+                    "v": " dagi soniyalarça kuting va óşa sórovni qayta yuboring"
                   }
                 ]
               ]
@@ -44496,6 +46526,78 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "code",
                     "v": "POST /organizations/{organization_id}/work-units/{work_unit_id}/dependencies"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Получить список повторяющейся работы"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "GET /organizations/{organization_id}/work-schedules"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Сохранить повторяющуюся работу"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "POST /organizations/{organization_id}/work-schedules"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Прочитать одну и узнать, что она сделала"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "GET /organizations/{organization_id}/work-schedules/{schedule_id}"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Приостановить, возобновить или завершить одну"
+                  }
+                ],
+                [
+                  {
+                    "t": "code",
+                    "v": "POST /organizations/{organization_id}/work-schedules/{schedule_id}/pause"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "code",
+                    "v": ".../resume"
+                  },
+                  {
+                    "t": "text",
+                    "v": " или "
+                  },
+                  {
+                    "t": "code",
+                    "v": ".../end"
                   }
                 ]
               ],
@@ -44704,11 +46806,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Ключи API и токены пока недоступны."
+                "v": "Ключ API подходит только для нескольких запросов о работе."
               },
               {
                 "t": "text",
-                "v": " API принимает сеанс, который вы получаете при входе в Ensemus. В развёртывании, работающем по https, это cookie с именем "
+                "v": " У них свои адреса: смотрите "
+              },
+              {
+                "t": "link",
+                "v": "Ключи API и вебхуки",
+                "href": "api-keys-and-webhooks"
+              },
+              {
+                "t": "text",
+                "v": ". Всё на этой странице принимает сеанс, который вы получаете при входе в Ensemus. В развёртывании, работающем по https, это cookie с именем "
               },
               {
                 "t": "code",
@@ -45247,6 +47358,98 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 "t": "link",
                 "v": "Зависимости между работами",
                 "href": "dependencies"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Сохранить повторяющуюся работу"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Для сохранения нужен "
+              },
+              {
+                "t": "code",
+                "v": "Idempotency-Key"
+              },
+              {
+                "t": "text",
+                "v": ", как и для работы. "
+              },
+              {
+                "t": "code",
+                "v": "rule"
+              },
+              {
+                "t": "text",
+                "v": " говорит, когда: например, "
+              },
+              {
+                "t": "code",
+                "v": "\"frequency\": \"weekly\""
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "code",
+                "v": "\"weekdays\": [1]"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "code",
+                "v": "\"at\": \"09:00\""
+              },
+              {
+                "t": "text",
+                "v": " и "
+              },
+              {
+                "t": "code",
+                "v": "time_zone"
+              },
+              {
+                "t": "text",
+                "v": ". Работа, которую она создаёт, ваша. Чтобы приостановить, возобновить или завершить её, отправьте в "
+              },
+              {
+                "t": "code",
+                "v": "If-Match"
+              },
+              {
+                "t": "text",
+                "v": " версию, которую вы прочитали последней, без тела. Содержание здесь изменить нельзя, поэтому завершите её и сохраните новую или нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Copy and change"
+              },
+              {
+                "t": "text",
+                "v": " (скопировать и изменить) на её странице. См. "
+              },
+              {
+                "t": "link",
+                "v": "Повторяющаяся работа",
+                "href": "repeating-work"
               },
               {
                 "t": "text",
@@ -45918,6 +48121,18 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "code",
                     "v": "true"
+                  },
+                  {
+                    "t": "text",
+                    "v": ". Подождите столько секунд, сколько указано в "
+                  },
+                  {
+                    "t": "code",
+                    "v": "Retry-After"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", и отправьте тот же запрос снова"
                   }
                 ]
               ]
@@ -88272,7 +90487,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " the passing report for exactly that manifest. It has to name the manifest's SHA-256 and the policy version the page shows you. Changing the manifest needs a new report."
+              "v": " the passing report for exactly that manifest. It has to name the manifest's SHA-256 and the policy version the page shows you. Changing the manifest needs a new report. If the manifest names skills, the report also has to list them under "
+            },
+            {
+              "t": "code",
+              "v": "skills"
+            },
+            {
+              "t": "text",
+              "v": ", in the same order, each with its "
+            },
+            {
+              "t": "code",
+              "v": "version_id"
+            },
+            {
+              "t": "text",
+              "v": " and "
+            },
+            {
+              "t": "code",
+              "v": "digest"
+            },
+            {
+              "t": "text",
+              "v": "."
             }
           ]
         ]
@@ -88637,7 +90876,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Lower the limit. With no policy, "
+                "v": "Lower the limit, or ask an owner to change the "
+              },
+              {
+                "t": "link",
+                "v": "company limits",
+                "href": "agent-studio"
+              },
+              {
+                "t": "text",
+                "v": ". With none set, "
               },
               {
                 "t": "code",
@@ -89111,7 +91359,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (baholaş hisoboti) aynan şu manifest uçun muvaffaqiyatli ótgan hisobot. Unda manifestning SHA-256 qiymati va sahifa sizga kórsatadigan qoidalar versiyasi kórsatilgan bólişi kerak. Manifest ózgarsa, yangi hisobot kerak."
+                  "v": " (baholaş hisoboti) aynan şu manifest uçun muvaffaqiyatli ótgan hisobot. Unda manifestning SHA-256 qiymati va sahifa sizga kórsatadigan qoidalar versiyasi kórsatilgan bólişi kerak. Manifest ózgarsa, yangi hisobot kerak. Manifestda kónikmalar kórsatilgan bólsa, hisobot ham ularni "
+                },
+                {
+                  "t": "code",
+                  "v": "skills"
+                },
+                {
+                  "t": "text",
+                  "v": " ostida, óşa tartibda, har birini "
+                },
+                {
+                  "t": "code",
+                  "v": "version_id"
+                },
+                {
+                  "t": "text",
+                  "v": " va "
+                },
+                {
+                  "t": "code",
+                  "v": "digest"
+                },
+                {
+                  "t": "text",
+                  "v": " bilan sanab berişi kerak."
                 }
               ]
             ]
@@ -89504,7 +91776,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Çegarani pasaytiring. Qoidalar bólmasa, "
+                    "v": "Çegarani pasaytiring yoki taşkilot egasidan "
+                  },
+                  {
+                    "t": "link",
+                    "v": "kompaniya limitlarini",
+                    "href": "agent-studio"
+                  },
+                  {
+                    "t": "text",
+                    "v": " ózgartirişni sórang. Limitlar belgilanmagan bólsa, "
                   },
                   {
                     "t": "code",
@@ -89986,7 +92267,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " (отчёт об оценке): отчёт об успешной оценке именно этого манифеста. В нём должны быть указаны SHA-256 манифеста и версия политики, которую показывает страница. Если изменить манифест, нужен новый отчёт."
+                  "v": " (отчёт об оценке): отчёт об успешной оценке именно этого манифеста. В нём должны быть указаны SHA-256 манифеста и версия политики, которую показывает страница. Если изменить манифест, нужен новый отчёт. Если в манифесте названы навыки, отчёт должен перечислить и их в "
+                },
+                {
+                  "t": "code",
+                  "v": "skills"
+                },
+                {
+                  "t": "text",
+                  "v": ", в том же порядке, каждый с "
+                },
+                {
+                  "t": "code",
+                  "v": "version_id"
+                },
+                {
+                  "t": "text",
+                  "v": " и "
+                },
+                {
+                  "t": "code",
+                  "v": "digest"
+                },
+                {
+                  "t": "text",
+                  "v": "."
                 }
               ]
             ]
@@ -90367,7 +92672,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Уменьшите лимит. Если политики нет, "
+                    "v": "Уменьшите лимит или попросите владельца изменить "
+                  },
+                  {
+                    "t": "link",
+                    "v": "лимиты компании",
+                    "href": "agent-studio"
+                  },
+                  {
+                    "t": "text",
+                    "v": ". Если они не заданы, "
                   },
                   {
                     "t": "code",
@@ -90700,7 +93014,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "This is not the full list. The form also offers asking another assistant for help, and abilities in Google Workspace, Microsoft 365 and other connected systems. An assistant that may ask another one for help cannot be published yet. Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key."
+            "v": "This is not the full list. The form also offers asking another assistant for help, and abilities in Google Workspace, Microsoft 365 and other connected systems. An assistant that may ask another one for help can be published only once an owner allows it, and handing work on is still off; see "
+          },
+          {
+            "t": "link",
+            "v": "Agents delegating to agents",
+            "href": "delegation"
+          },
+          {
+            "t": "text",
+            "v": ". Proposing an email needs one of your organization's email connections. The assistant is told which ones it may use and the address each sends from. It is never told a password or key."
           }
         ]
       },
@@ -90926,7 +93249,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu tóliq róyxat emas. Şaklda boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Boşqa yordamçidan yordam sóray oladigan yordamçini hozirça naşr qilib bólmaydi. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi."
+                "v": "Bu tóliq róyxat emas. Şaklda boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Boşqa yordamçidan yordam sóray oladigan yordamçini faqat taşkilot egasi ruxsat bergandan keyin naşr qiliş mumkin, işni topşirişning ózi esa hali óçirilgan; "
+              },
+              {
+                "t": "link",
+                "v": "Agentlar işni boşqa agentlarga topşirişi",
+                "href": "delegation"
+              },
+              {
+                "t": "text",
+                "v": " sahifasiga qarang. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi."
               }
             ]
           },
@@ -91160,7 +93492,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Это не полный список. В форме есть и другие возможности: попросить о помощи другого ассистента, а также работать с Google Workspace, Microsoft 365 и другими подключёнными системами. Ассистента, который может просить о помощи другого ассистента, пока нельзя опубликовать. Чтобы предложить письмо, нужно одно из почтовых подключений вашей организации. Ассистенту сообщают, какие из них он может использовать и с какого адреса каждое отправляет почту. Пароль или ключ ему никогда не сообщают."
+                "v": "Это не полный список. В форме есть и другие возможности: попросить о помощи другого ассистента, а также работать с Google Workspace, Microsoft 365 и другими подключёнными системами. Ассистента, который может просить о помощи другого ассистента, можно опубликовать только после того, как владелец это разрешит, а сама передача работы пока выключена; см. "
+              },
+              {
+                "t": "link",
+                "v": "Передача работы между агентами",
+                "href": "delegation"
+              },
+              {
+                "t": "text",
+                "v": ". Чтобы предложить письмо, нужно одно из почтовых подключений вашей организации. Ассистенту сообщают, какие из них он может использовать и с какого адреса каждое отправляет почту. Пароль или ключ ему никогда не сообщают."
               }
             ]
           },
@@ -91251,6 +93592,707 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   "v": "."
                 }
               ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "delegation",
+    "title": "Agents delegating to agents",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An assistant can be set up to ask another published assistant for help with part of its work. "
+          },
+          {
+            "t": "strong",
+            "v": "Handing work on is off in every installation of Ensemus today."
+          },
+          {
+            "t": "text",
+            "v": " You can allow it for your company and publish such an assistant, but if it tries to hand work on, it is refused and its run stops."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "It stays off until whoever runs your installation has had it reviewed and turned on. No page in the product does that. It has also not been tested with a real AI model."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Allow it for your company"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Only an owner can do this. Open "
+          },
+          {
+            "t": "strong",
+            "v": "Administration"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Company limits for assistants"
+          },
+          {
+            "t": "text",
+            "v": ", and choose a level under "
+          },
+          {
+            "t": "strong",
+            "v": "Handing work to another assistant"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "Level"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What it allows"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Not allowed"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "No assistant that may ask another one can be published. This is where every company starts"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "1 level"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "An assistant may ask another one, which may not ask a third"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "2 levels"
+              },
+              {
+                "t": "text",
+                "v": " to "
+              },
+              {
+                "t": "strong",
+                "v": "5 levels"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Each further level lets a helper ask one more. Five is the most Ensemus allows"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "After that, an assistant with "
+          },
+          {
+            "t": "strong",
+            "v": "Can ask another assistant for help"
+          },
+          {
+            "t": "text",
+            "v": " ticked can be published, if another owner or admin approves its review. An assistant made in Automation Studio may hand work on by 1 level at most."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What the limits hold once it is on"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "The helper gets only abilities that the assistant asking for help has itself, and a share of what it may still spend."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "It works with the access of the person who started the first run."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "An assistant asks one helper at a time, and waits for it."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choosing a higher level never gives more to an assistant already published, or to a run already going. Choosing a lower one applies at once, and choosing a higher one again does not give it back to that run."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An assistant is not told which other assistants there are."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Agentlar işni boşqa agentlarga topşirişi",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçini işining bir qismida naşr qilingan boşqa yordamçidan yordam sóraydigan qilib sozlaş mumkin. "
+              },
+              {
+                "t": "strong",
+                "v": "Bugun işni topşiriş Ensemus’ning barça órnatmalarida óçirilgan."
+              },
+              {
+                "t": "text",
+                "v": " Siz bunga kompaniyangizda ruxsat berişingiz va şunday yordamçini naşr qilişingiz mumkin, lekin u işni topşirmoqçi bólsa, rad etiladi va işga tuşirişi tóxtaydi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Órnatmangizni yuritadigan tomon buni kórib çiqişdan ótkazib yoqmaguniça, u óçirilgan holda qoladi. Mahsulotdagi heç bir sahifa buni qilmaydi. Bu haqiqiy AI model bilan ham sinalmagan."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kompaniyangizda ruxsat beriş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Buni faqat taşkilot egasi qila oladi. "
+              },
+              {
+                "t": "strong",
+                "v": "Boşqaruv"
+              },
+              {
+                "t": "text",
+                "v": " bólimini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Company limits for assistants"
+              },
+              {
+                "t": "text",
+                "v": " (yordamçilar uçun kompaniya limitlari) sahifasini oçing va "
+              },
+              {
+                "t": "strong",
+                "v": "Handing work to another assistant"
+              },
+              {
+                "t": "text",
+                "v": " (işni boşqa yordamçiga topşiriş) ostida darajani tanlang."
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Daraja"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Nimaga ruxsat beradi"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Not allowed"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (ruxsat etilmagan)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Boşqa yordamçidan sóray oladigan heç bir yordamçini naşr qilib bólmaydi. Har bir kompaniya şundan boşlaydi"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "1 level"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (1 daraja)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Yordamçi boşqasidan sóraşi mumkin, u esa uçinçisidan sóray olmaydi"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "2 levels"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (2 daraja) dan "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "5 levels"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (5 daraja) gaça"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Har bir keyingi daraja kómakçiga yana bittasidan sóraşga imkon beradi. Ensemus eng kópi bilan beştaga ruxsat beradi"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Şundan keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Can ask another assistant for help"
+              },
+              {
+                "t": "text",
+                "v": " (boşqa yordamçidan yordam sóray oladi) belgilangan yordamçini, agar uning kórib çiqilişini taşkilotning boşqa egasi yoki administratori tasdiqlasa, naşr qiliş mumkin. Avtomatlaştiriş studiyasida yaratilgan yordamçi işni kópi bilan 1 darajaga topşira oladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yoqilgandan keyin limitlar nimani uşlab turadi"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Kómakçi faqat yordam sóragan yordamçining ózida bor imkoniyatlarni va uning hali sarflaşi mumkin bólgan mablaǵining bir qismini oladi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "U birinçi işga tuşirişni boşlagan odamning kiriş huquqi bilan işlaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Yordamçi bir vaqtda bitta kómakçidan sóraydi va uni kutadi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Yuqoriroq darajani tanlaş allaqaçon naşr qilingan yordamçiga yoki davom etayotgan işga tuşirişga heç qaçon kóproq bermaydi. Pastroǵini tanlaş darhol kuçga kiradi va yana yuqorisini tanlaş uni óşa işga tuşirişga qaytarib bermaydi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçiga boşqa qanday yordamçilar borligi aytilmaydi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Передача работы между агентами",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ассистента можно настроить так, чтобы он просил другого опубликованного ассистента помочь с частью работы. "
+              },
+              {
+                "t": "strong",
+                "v": "Сегодня передача работы выключена во всех установках Ensemus."
+              },
+              {
+                "t": "text",
+                "v": " Вы можете разрешить её в своей компании и опубликовать такого ассистента, но если он попробует передать работу, ему будет отказано и его запуск остановится."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Она остаётся выключенной, пока тот, кто обслуживает вашу установку, не проведёт её проверку и не включит её. Ни одна страница продукта этого не делает. С настоящей моделью ИИ это тоже не проверялось."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Как разрешить в своей компании"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Это может сделать только владелец. Откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Администрирование"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Company limits for assistants"
+              },
+              {
+                "t": "text",
+                "v": " (лимиты компании для ассистентов) и выберите уровень в поле "
+              },
+              {
+                "t": "strong",
+                "v": "Handing work to another assistant"
+              },
+              {
+                "t": "text",
+                "v": " (передача работы другому ассистенту)."
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Уровень"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Что он разрешает"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Not allowed"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (не разрешено)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Ни одного ассистента, который может просить другого, нельзя опубликовать. С этого начинает каждая компания"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "1 level"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (1 уровень)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Ассистент может попросить другого, а тот уже не может попросить третьего"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "От "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "2 levels"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (2 уровня) до "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "5 levels"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (5 уровней)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Каждый следующий уровень позволяет помощнику попросить ещё одного. Больше пяти Ensemus не разрешает"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "После этого ассистента с отметкой "
+              },
+              {
+                "t": "strong",
+                "v": "Can ask another assistant for help"
+              },
+              {
+                "t": "text",
+                "v": " (может попросить о помощи другого ассистента) можно опубликовать, если его проверку одобрит другой владелец или администратор. Ассистент, созданный в Студии автоматизации, может передавать работу не более чем на 1 уровень."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что удерживают лимиты, когда передача включена"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Помощник получает только те возможности, которые есть у самого попросившего ассистента, и часть того, что тот ещё может потратить."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Он работает с доступом того, кто начал первый запуск."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Ассистент просит одного помощника за раз и ждёт его."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Выбор более высокого уровня никогда не даёт больше уже опубликованному ассистенту или уже идущему запуску. Более низкий действует сразу, и повторный выбор более высокого не возвращает этого тому запуску."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ассистенту не сообщают, какие ещё есть ассистенты."
+              }
             ]
           }
         ]
@@ -94225,15 +97267,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. If the assistant may propose emails or other changes outside Ensemus, ask another assistant for help, or work with confidential information, the person who asked cannot decide the review. Another owner or admin has to. An assistant that may ask another one for help cannot be published yet, so leave "
+            "v": "When the current revision has passed its required rehearsal, ask for a review. The review binds to that revision and its responsible person. If the assistant may propose emails or other changes outside Ensemus, ask another assistant for help, or work with confidential information, the person who asked cannot decide the review. Another owner or admin has to. An assistant that may ask another one for help can be published only once an owner allows it in the company limits; see "
           },
           {
-            "t": "strong",
-            "v": "Can ask another assistant for help"
+            "t": "link",
+            "v": "Agents delegating to agents",
+            "href": "delegation"
           },
           {
             "t": "text",
-            "v": " unticked. Changing the draft makes the older rehearsal or review stale."
+            "v": ". Changing the draft makes the older rehearsal or review stale."
           }
         ]
       },
@@ -94269,7 +97312,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Each says what information it may be used with. A run stops if it reads anything more sensitive, and it stops if a skill it uses is withdrawn or its signer is no longer trusted. Publishing refuses a skill that cannot be used. Rehearsals do not include skill instructions yet, so read the skills a draft names before you approve it."
+            "v": "Each says what information it may be used with. A run stops if it reads anything more sensitive, and it stops if a skill it uses is withdrawn or its signer is no longer trusted. Publishing refuses a skill that cannot be used. An assistant's own instructions count as internal, so a skill for public information only does not work with any assistant."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The draft, its rehearsals and its review list the skills it will have, with the version of each. A rehearsal does not read them, because no model takes part in one. The checks on a real model do: the assistant is told its skills just as it would be at work. Checks made without them, or with another version, do not count."
           }
         ]
       },
@@ -94305,7 +97357,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " first. It does a few small pieces of made-up work on the model it would really use. Its tools do nothing, and none of your company's information is used, but you pay your model provider for the calls. The page follows the checks and then says what passed, what did not, what it cost and how long the model took. If something did not pass, it says what usually helps. A rehearsal is not a substitute, because no model takes part in one."
+            "v": " first. It does a few small pieces of made-up work on the model it would really use. Its tools do nothing, and the only words of your company's it uses are its own instructions and its skills, but you pay your model provider for the calls. The page follows the checks and then says what passed, what did not, what it cost and how long the model took. If something did not pass, it says what usually helps. A rehearsal is not a substitute, because no model takes part in one."
           }
         ]
       },
@@ -94349,6 +97401,93 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "t": "text",
             "v": "A workflow review needs its own rehearsal, review and security check, but no model checks."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Company limits"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An owner can set the most any assistant may be given. Open "
+          },
+          {
+            "t": "strong",
+            "v": "Administration"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Company limits for assistants"
+          },
+          {
+            "t": "text",
+            "v": ". You can limit model replies, ability uses, tokens, working time and spending in one run, and how far work may be handed on. A field left empty means no company limit, and Ensemus still has limits of its own. Pressing "
+          },
+          {
+            "t": "strong",
+            "v": "Set these limits"
+          },
+          {
+            "t": "text",
+            "v": " asks for a recent authenticator or recovery code. Each change is a new version, and the page shows who set it and when."
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "New limits apply to every assistant published from then on."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Raising a limit never gives more to an assistant already published, or to a run already going."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Lowering how far work may be handed on applies at once. For any other limit, publish the assistant again to bring it under the new one."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Checks made before the change no longer count, so run them again before you publish."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "An older version of an assistant, published under other limits, cannot be put back in use."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An admin, an assistant, a rule or an API key cannot change these limits."
           }
         ]
       }
@@ -94425,15 +97564,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Agar yordamçi elektron xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, kórib çiqişni sóragan odamning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotingizning boşqa bir egasi yoki administratori qabul qilişi kerak. Boşqa yordamçidan yordam sóray oladigan yordamçini hozirça naşr qilib bólmaydi, şuning uçun "
+                "v": "Joriy tahrir talab qilingan maşqdan ótgaç, kórib çiqişni sórang. Kórib çiqiş aynan óşa tahrirga va uning mas’ul odamiga boǵlanadi. Agar yordamçi elektron xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, kórib çiqişni sóragan odamning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotingizning boşqa bir egasi yoki administratori qabul qilişi kerak. Boşqa yordamçidan yordam sóray oladigan yordamçini faqat taşkilot egasi kompaniya limitlarida bunga ruxsat bergandan keyin naşr qiliş mumkin; "
               },
               {
-                "t": "strong",
-                "v": "Can ask another assistant for help"
+                "t": "link",
+                "v": "Agentlar işni boşqa agentlarga topşirişi",
+                "href": "delegation"
               },
               {
                 "t": "text",
-                "v": " (boşqa yordamçidan yordam sóray oladi) katakçasini belgilamang. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi."
+                "v": " sahifasiga qarang. Qoralama ózgartirilsa, avvalgi maşq yoki kórib çiqiş eskirgan hisoblanadi."
               }
             ]
           },
@@ -94469,7 +97609,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har birida uni qanday ma’lumotlar bilan işlatiş mumkinligi aytilgan. Işga tuşiriş bundan maxfiyroq narsani óqisa, tóxtaydi; u foydalanayotgan kónikma qaytarib olinsa yoki uni imzolagan tomonga endi işonilmasa ham tóxtaydi. Foydalanib bólmaydigan kónikma bilan naşr qiliş rad etiladi. Maşqlarga hozirça kónikma kórsatmalari kirmaydi, şuning uçun tasdiqlaşdan oldin qoralamada kórsatilgan kónikmalarni óqib çiqing."
+                "v": "Har birida uni qanday ma’lumotlar bilan işlatiş mumkinligi aytilgan. Işga tuşiriş bundan maxfiyroq narsani óqisa, tóxtaydi; u foydalanayotgan kónikma qaytarib olinsa yoki uni imzolagan tomonga endi işonilmasa ham tóxtaydi. Foydalanib bólmaydigan kónikma bilan naşr qiliş rad etiladi. Yordamçining óz kórsatmalari içki ma’lumot hisoblanadi, şuning uçun faqat ommaviy ma’lumotlarga móljallangan kónikma heç bir yordamçi bilan işlamaydi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qoralama, uning maşqlari va kórib çiqilişi yordamçida qanday kónikmalar bólişini va har birining versiyasini sanab beradi. Maşq ularni óqimaydi, çunki unda heç qanday model qatnaşmaydi. Haqiqiy modeldagi tekşiruvlar esa óqiydi: yordamçiga kónikmalari iş vaqtidagidek aytiladi. Ularsiz yoki boşqa versiya bilan ótkazilgan tekşiruvlar hisobga olinmaydi."
               }
             ]
           },
@@ -94505,7 +97654,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (tekşiruvlarni boşlaş) tugmasini bosing. Bunda yordamçi haqiqatda foydalanadigan modelda bir neçta kiçik óylab topilgan iş bajariladi. Uning vositalari heç narsa qilmaydi va kompaniyangizning heç qanday ma’lumoti işlatilmaydi, lekin murojaatlar uçun model provayderingizga haq tólaysiz. Sahifa tekşiruvlarni kuzatib boradi, keyin nimalar ótgani, nimalar ótmagani, bu qança turgani va model qança vaqt sarflaganini aytadi. Biror narsa ótmagan bólsa, odatda nima yordam berişini aytadi. Maşq buning órnini bosmaydi, çunki unda heç qanday model qatnaşmaydi."
+                "v": " (tekşiruvlarni boşlaş) tugmasini bosing. Bunda yordamçi haqiqatda foydalanadigan modelda bir neçta kiçik óylab topilgan iş bajariladi. Uning vositalari heç narsa qilmaydi va kompaniyangiz matnlaridan faqat uning óz kórsatmalari va kónikmalari işlatiladi, lekin murojaatlar uçun model provayderingizga haq tólaysiz. Sahifa tekşiruvlarni kuzatib boradi, keyin nimalar ótgani, nimalar ótmagani, bu qança turgani va model qança vaqt sarflaganini aytadi. Biror narsa ótmagan bólsa, odatda nima yordam berişini aytadi. Maşq buning órnini bosmaydi, çunki unda heç qanday model qatnaşmaydi."
               }
             ]
           },
@@ -94545,6 +97694,93 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Iş jarayonini kórib çiqiş uçun uning óz maşqi, kórib çiqilişi va xavfsizlik tekşiruvi kerak, lekin model tekşiruvlari kerak emas."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kompaniya limitlari"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Taşkilot egasi har qanday yordamçiga beriladigan eng yuqori çegarani belgilaşi mumkin. "
+              },
+              {
+                "t": "strong",
+                "v": "Boşqaruv"
+              },
+              {
+                "t": "text",
+                "v": " bólimini, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Company limits for assistants"
+              },
+              {
+                "t": "text",
+                "v": " (yordamçilar uçun kompaniya limitlari) sahifasini oçing. Bitta işga tuşirişdagi model javoblari, imkoniyatlardan foydalanişlar, tokenlar, iş vaqti va xarajatni hamda iş qança uzoqqa topşirilişini çeklaşingiz mumkin. Bóş qoldirilgan maydon kompaniya limiti yóqligini bildiradi, Ensemus’ning óz limitlari esa baribir amal qiladi. "
+              },
+              {
+                "t": "strong",
+                "v": "Set these limits"
+              },
+              {
+                "t": "text",
+                "v": " (şu limitlarni belgilaş) tugmasi bosilganda yaqinda kiritilgan autentifikator yoki tiklaş kodi sóraladi. Har bir ózgariş yangi versiya bóladi va sahifa uni kim va qaçon belgilaganini kórsatadi."
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Yangi limitlar şundan keyin naşr qilingan har bir yordamçiga qóllanadi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Limitni oşiriş allaqaçon naşr qilingan yordamçiga yoki davom etayotgan işga tuşirişga heç qaçon kóproq bermaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Işni topşiriş çegarasini kamaytiriş darhol kuçga kiradi. Boşqa limitlar uçun yordamçini yangi limit ostiga olişga uni qayta naşr qiling."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Ózgarişdan oldin ótkazilgan tekşiruvlar endi hisobga olinmaydi, şuning uçun naşrdan oldin ularni qaytadan ótkazing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Yordamçining boşqa limitlar ostida naşr qilingan eski versiyasini yana işga qaytarib bólmaydi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Administrator, yordamçi, qoida yoki API kaliti bu limitlarni ózgartira olmaydi."
               }
             ]
           }
@@ -94641,15 +97877,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Когда текущая редакция прошла обязательную репетицию, запросите проверку. Проверка привязана к этой редакции и её ответственному человеку. Если ассистент может предлагать письма или другие изменения за пределами Ensemus, просить о помощи другого ассистента или работать с конфиденциальной информацией, тот, кто запросил проверку, не может принять по ней решение. Это должен сделать другой владелец или администратор. Ассистента, который может просить о помощи другого ассистента, пока нельзя опубликовать, поэтому не отмечайте "
+                "v": "Когда текущая редакция прошла обязательную репетицию, запросите проверку. Проверка привязана к этой редакции и её ответственному человеку. Если ассистент может предлагать письма или другие изменения за пределами Ensemus, просить о помощи другого ассистента или работать с конфиденциальной информацией, тот, кто запросил проверку, не может принять по ней решение. Это должен сделать другой владелец или администратор. Ассистента, который может просить о помощи другого ассистента, можно опубликовать только после того, как владелец разрешит это в лимитах компании; см. "
               },
               {
-                "t": "strong",
-                "v": "Can ask another assistant for help"
+                "t": "link",
+                "v": "Передача работы между агентами",
+                "href": "delegation"
               },
               {
                 "t": "text",
-                "v": " (может попросить о помощи другого ассистента). Если изменить черновик, прежняя репетиция или проверка устаревает."
+                "v": ". Если изменить черновик, прежняя репетиция или проверка устаревает."
               }
             ]
           },
@@ -94685,7 +97922,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Для каждого указано, с какой информацией его можно использовать. Запуск останавливается, если читает что-либо более конфиденциальное, а также если используемый навык отозван или тому, кто его подписал, больше не доверяют. Навык, который нельзя использовать, не даст опубликовать ассистента. Репетиции пока не включают указания навыков, поэтому прочитайте навыки, названные в черновике, прежде чем его согласовать."
+                "v": "Для каждого указано, с какой информацией его можно использовать. Запуск останавливается, если читает что-либо более конфиденциальное, а также если используемый навык отозван или тому, кто его подписал, больше не доверяют. Навык, который нельзя использовать, не даст опубликовать ассистента. Собственные указания ассистента считаются внутренней информацией, поэтому навык только для общедоступной информации не работает ни с одним ассистентом."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Черновик, его репетиции и его проверка перечисляют навыки, которые будут у ассистента, с версией каждого. Репетиция их не читает, потому что модель в ней не участвует. Проверки на настоящей модели читают: ассистент получает свои навыки так же, как получал бы в работе. Проверки, проведённые без них или с другой версией, не засчитываются."
               }
             ]
           },
@@ -94721,7 +97967,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " (запустить проверки). Он выполнит несколько небольших вымышленных заданий на той модели, которую действительно будет использовать. Его инструменты при этом ничего не делают, и информация вашей компании не используется, но вызовы вы оплачиваете поставщику модели. Страница следит за ходом проверок, а затем сообщает, что прошло, что не прошло, сколько это стоило и сколько времени работала модель. Если что-то не прошло, она подсказывает, что обычно помогает. Репетиция проверки не заменяет, потому что модель в ней не участвует."
+                "v": " (запустить проверки). Он выполнит несколько небольших вымышленных заданий на той модели, которую действительно будет использовать. Его инструменты при этом ничего не делают, и из текстов вашей компании используются только его собственные указания и его навыки, но вызовы вы оплачиваете поставщику модели. Страница следит за ходом проверок, а затем сообщает, что прошло, что не прошло, сколько это стоило и сколько времени работала модель. Если что-то не прошло, она подсказывает, что обычно помогает. Репетиция проверки не заменяет, потому что модель в ней не участвует."
               }
             ]
           },
@@ -94765,6 +98011,93 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Для проверки процесса нужны собственная репетиция, собственная проверка и проверка безопасности, но проверки на модели не нужны."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Лимиты компании"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Владелец может задать наибольшее, что вообще может получить ассистент. Откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Администрирование"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Company limits for assistants"
+              },
+              {
+                "t": "text",
+                "v": " (лимиты компании для ассистентов). Можно ограничить ответы модели, использование возможностей, токены, рабочее время и расходы за один запуск, а также то, как далеко можно передавать работу. Пустое поле означает, что лимита компании нет, но собственные лимиты Ensemus всё равно действуют. При нажатии "
+              },
+              {
+                "t": "strong",
+                "v": "Set these limits"
+              },
+              {
+                "t": "text",
+                "v": " (задать эти лимиты) нужен недавно введённый код из приложения-аутентификатора или код восстановления. Каждое изменение создаёт новую версию, и страница показывает, кто и когда её задал."
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Новые лимиты применяются к каждому ассистенту, опубликованному после этого."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Повышение лимита никогда не даёт больше уже опубликованному ассистенту или уже идущему запуску."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Снижение того, как далеко можно передавать работу, действует сразу. Чтобы подвести ассистента под любой другой новый лимит, опубликуйте его снова."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Проверки, проведённые до изменения, больше не засчитываются, поэтому запустите их снова перед публикацией."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Старую версию ассистента, опубликованную при других лимитах, нельзя снова ввести в действие."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Администратор, ассистент, правило или ключ API не могут изменить эти лимиты."
               }
             ]
           }
@@ -103799,6 +107132,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
+            "v": "If the page also has a button that starts with "
+          },
+          {
+            "t": "strong",
+            "v": "Continue with"
+          },
+          {
+            "t": "text",
+            "v": ", whoever runs your deployment has connected a sign-in service for everyone. Select it to sign in there, with no Ensemus password."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
             "v": "Where you land depends on your account:"
           }
         ]
@@ -104231,6 +107581,34 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
+                "v": "Sign-in with your service did not finish. Try again, or ask your administrator for help."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "You went back, or the service behind "
+              },
+              {
+                "t": "strong",
+                "v": "Continue with"
+              },
+              {
+                "t": "text",
+                "v": " refused you or did not answer."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Try once more. If it happens again, ask whoever runs your deployment."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
                 "v": "That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one."
               }
             ],
@@ -104495,6 +107873,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   "v": " (kiriş) tugmasini bosing."
                 }
               ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Agar sahifada "
+              },
+              {
+                "t": "strong",
+                "v": "Continue with"
+              },
+              {
+                "t": "text",
+                "v": " (… orqali davom etiş) bilan boşlanadigan tugma ham bólsa, tizimingizni yuritadigan odam hamma uçun kiriş xizmatini ulagan. Óşa yerda, Ensemus parolisiz kiriş uçun uni bosing."
+              }
             ]
           },
           {
@@ -104938,6 +108333,34 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
+                    "v": "Sign-in with your service did not finish. Try again, or ask your administrator for help. (Xizmatingiz orqali kiriş yakunlanmadi. Qayta urinib kóring yoki administratoringizdan yordam sórang.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Siz orqaga qaytgansiz yoki "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Continue with"
+                  },
+                  {
+                    "t": "text",
+                    "v": " ortidagi xizmat sizni rad etgan yoxud javob bermagan."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Yana bir marta urinib kóring. Takrorlansa, tizimingizni yuritadigan odamga murojaat qiling."
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
                     "v": "That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. (Bu sozlaş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Uni sizga bergan odamdan yangisini sórang.)"
                   }
                 ],
@@ -105218,6 +108641,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   "v": " (войти)."
                 }
               ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если на странице есть ещё и кнопка, которая начинается с "
+              },
+              {
+                "t": "strong",
+                "v": "Continue with"
+              },
+              {
+                "t": "text",
+                "v": " (продолжить через), значит тот, кто управляет вашей системой, подключил службу входа для всех. Нажмите её, чтобы войти там, без пароля Ensemus."
+              }
             ]
           },
           {
@@ -105654,6 +109094,34 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "text",
                     "v": "Подождите минуту и попробуйте один раз, внимательно."
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Sign-in with your service did not finish. Try again, or ask your administrator for help. (Вход через вашу службу не завершён. Попробуйте снова или обратитесь за помощью к администратору.)"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Вы вернулись назад, либо служба за кнопкой "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Continue with"
+                  },
+                  {
+                    "t": "text",
+                    "v": " отказала вам или не ответила."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Попробуйте ещё раз. Если это повторится, обратитесь к тому, кто управляет вашей системой."
                   }
                 ]
               ],
@@ -106509,7 +109977,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Someone who is switched off loses access on their next click, as if an admin had disabled them. The invitations they made stop working. Your service can do this to an owner too, but not to the only active one. It can switch back on only someone it switched off, not someone an owner or admin disabled in Ensemus."
+            "v": "Someone who is switched off loses access on their next click, as if an admin had disabled them. The invitations they made stop working. Your service can do this to an owner too, but not to the only active one. It can switch back on only someone it switched off, not someone an owner or admin disabled in Ensemus. Someone switched back on signs in again, and what could act for them stays off: their API keys are revoked, their assistants’ unfinished runs stop, and their rules, shared inboxes and repeating work are paused."
           }
         ]
       },
@@ -107335,7 +110803,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Óçirilgan odam keyingi bosişidayoq, administrator uni óçirib qóygandek, kiriş huquqini yóqotadi. U yaratgan takliflar işlamay qoladi. Xizmatingiz buni egaga nisbatan ham qila oladi, lekin yagona faol egaga nisbatan emas. U faqat ózi óçirgan odamni qayta yoqa oladi, ega yoki administrator Ensemus’da óçirib qóygan odamni emas."
+                "v": "Óçirilgan odam keyingi bosişidayoq, administrator uni óçirib qóygandek, kiriş huquqini yóqotadi. U yaratgan takliflar işlamay qoladi. Xizmatingiz buni egaga nisbatan ham qila oladi, lekin yagona faol egaga nisbatan emas. U faqat ózi óçirgan odamni qayta yoqa oladi, ega yoki administrator Ensemus’da óçirib qóygan odamni emas. Qayta yoqilgan odam tizimga qaytadan kiradi va uning nomidan harakat qila oladigan narsalar óçiq qoladi: API kalitlari bekor qilinadi, yordamçilarining tugamagan işlari tóxtaydi, qoidalari, umumiy poçta qutilari va takrorlanuvçi işlari tóxtatib turiladi."
               }
             ]
           },
@@ -108193,7 +111661,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Тот, кого выключили, теряет доступ при следующем нажатии, как если бы его отключил администратор. Созданные им приглашения перестают действовать. Ваша служба может сделать это и с владельцем, но не с единственным активным. Снова включить она может только того, кого сама выключила, но не того, кого владелец или администратор отключил в Ensemus."
+                "v": "Тот, кого выключили, теряет доступ при следующем нажатии, как если бы его отключил администратор. Созданные им приглашения перестают действовать. Ваша служба может сделать это и с владельцем, но не с единственным активным. Снова включить она может только того, кого сама выключила, но не того, кого владелец или администратор отключил в Ensemus. Тот, кого включили снова, входит в систему заново, а то, что могло действовать от его имени, остаётся выключенным: ключи API отзываются, незавершённая работа его помощников останавливается, а правила, общие почтовые ящики и повторяющаяся работа приостанавливаются."
               }
             ]
           },
@@ -125199,7 +128667,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "You can see the menus in English, Ózbekça or Русский."
+            "v": "You can see the menus and the pages people use most in English, Ózbekça or Русский."
           }
         ]
       },
@@ -125264,7 +128732,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "So far the menus and these guides are translated. Pages that are not translated yet stay in English."
+            "v": "So far these are translated: the menus, signing in, Home, work, approvals, the inbox, notifications, clients, projects, your account and security, and searching and asking in Knowledge. These guides are translated too. Other pages stay in English. What people write is never translated."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A native speaker still has to check the Uzbek and the Russian, so some words may be wrong."
           }
         ]
       }
@@ -125291,7 +128768,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Menyularni English (ingliz), Ózbekça (ózbek) yoki Русский (rus) tilida kórişingiz mumkin."
+                "v": "Menyularni va eng kóp işlatiladigan sahifalarni English (ingliz), Ózbekça (ózbek) yoki Русский (rus) tilida kórişingiz mumkin."
               }
             ]
           },
@@ -125315,21 +128792,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Language"
+                  "v": "Til"
                 },
                 {
                   "t": "text",
-                  "v": " (til) ostida tilingizni tanlang."
+                  "v": " ostida tilingizni tanlang."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Save language"
+                  "v": "Tilni saqlaş"
                 },
                 {
                   "t": "text",
-                  "v": " (tilni saqlaş) tugmasini bosing."
+                  "v": " tugmasini bosing."
                 }
               ]
             ]
@@ -125348,7 +128825,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hozirça menyular va şu qóllanmalar tarjima qilingan. Hali tarjima qilinmagan sahifalar ingliz tilida qoladi."
+                "v": "Hozirça quyidagilar tarjima qilingan: menyular, tizimga kiriş, Boş sahifa, işlar, tasdiqlar, Xabarlar, bildirişnomalar, mijozlar, loyihalar, hisobingiz va xavfsizlik, şuningdek, Bilimlar bólimida qidiriş va savol beriş. Şu qóllanmalar ham tarjima qilingan. Boşqa sahifalar ingliz tilida qoladi. Odamlar yozgan matn heç qaçon tarjima qilinmaydi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ózbekça va rusça matnni hali ona tili şu bólgan kişi tekşirişi kerak, şuning uçun ayrim sózlar notóǵri bólişi mumkin."
               }
             ]
           }
@@ -125375,7 +128861,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Меню доступно на трёх языках: English, Ózbekça и Русский."
+                "v": "Меню и самые нужные страницы доступны на трёх языках: English, Ózbekça и Русский."
               }
             ]
           },
@@ -125403,11 +128889,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Language"
+                  "v": "Язык"
                 },
                 {
                   "t": "text",
-                  "v": " (язык), выберите свой язык."
+                  "v": ", выберите свой язык."
                 }
               ],
               [
@@ -125417,11 +128903,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Save language"
+                  "v": "Сохранить язык"
                 },
                 {
                   "t": "text",
-                  "v": " (сохранить язык)."
+                  "v": "."
                 }
               ]
             ]
@@ -125440,7 +128926,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Пока переведены меню и эти руководства. Страницы, которые ещё не переведены, остаются на английском."
+                "v": "Пока переведены меню, вход, главная страница, работа, согласования, входящие, уведомления, клиенты, проекты, ваш аккаунт и безопасность, а также поиск и вопросы в разделе знаний. Эти руководства тоже переведены. Остальные страницы остаются на английском. То, что пишут люди, никогда не переводится."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Узбекский и русский тексты ещё должен проверить носитель языка, поэтому некоторые слова могут быть неточными."
               }
             ]
           }

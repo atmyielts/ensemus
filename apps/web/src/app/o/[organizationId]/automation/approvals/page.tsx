@@ -112,7 +112,7 @@ export default async function ApprovalRulesPage({
               {allowances.map((allowance) => (
                 <li key={allowance.id}>
                   {allowance.toolName}: {allowance.uses} of {allowance.maxUses} used,{' '}
-                  {allowance.endedAt ? 'ended.' : `until ${formatDateTime(allowance.expiresAt)}.`}
+                  {allowance.endedAt ? 'ended.' : <>until {formatDateTime(allowance.expiresAt)}.</>}
                   {!allowance.endedAt && (
                     <form action={endAllowanceAction.bind(null, organizationId)}>
                       <input type="hidden" name="id" value={allowance.id} />

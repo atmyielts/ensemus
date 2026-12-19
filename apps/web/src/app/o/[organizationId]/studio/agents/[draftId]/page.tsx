@@ -8,6 +8,7 @@ import {
   assessAgentDraft,
   getAgentDraftChoices,
 } from '@ensemus/application/agent-drafts';
+import { describeAgentSkills } from '@ensemus/application/ai-agent-skills';
 import { getRunReadiness } from '@ensemus/application/ai-run-control';
 import { listSimulations } from '@ensemus/application/simulations';
 import { listPublishReviews } from '@ensemus/application/publish-reviews';
@@ -33,6 +34,7 @@ import { simulateAgentAction, requestStudioReviewAction } from '@/server/studio-
 import { messageFor } from '@/lib/messages';
 import { studioRiskText, studioScenarioName } from '@/lib/studio-present';
 import { DraftArchive } from '@/components/studio/draft-archive';
+import { SkillList } from '@/components/studio/skill-list';
 import { toolName } from '@/components/studio/tool-words';
 
 export const metadata = { title: 'Assistant draft | Ensemus' };
@@ -59,6 +61,9 @@ export default async function AgentDraftPage({
   const draft = await studioRead(getAgentDraft(database, context, draftId));
   const ports = webProductPorts(),
     base = `/o/${organizationId}/studio`;
+  const skills = await studioRead(
+    describeAgentSkills(database, context, draft.answers.skillVersionIds ?? []),
+  );
   const [choices, runs, reviews] = await Promise.all([
     studioRead(
       getAgentDraftChoices(
@@ -292,6 +297,14 @@ export default async function AgentDraftPage({
                 A rehearsal plays a made-up example against your rules. No AI model is called, no
                 email is sent and nothing outside Ensemus changes.
               </p>
+              <h3 className="gap-above">Skills this assistant will have</h3>
+              <SkillList skills={skills} />
+              {skills.length > 0 && (
+                <p className="muted">
+                  A rehearsal does not read them, because no AI model is called. The checks on a
+                  real model, before it is published, do include them.
+                </p>
+              )}
               {ready && scenarios.length ? (
                 <form action={simulateAgentAction} className="inline-form gap-above">
                   <input type="hidden" name="organizationId" value={organizationId} />

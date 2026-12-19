@@ -1,8 +1,9 @@
 // What the approvals inbox says about each kind of decision, and where the decision is made. Pure, so the
 // words can be tested. It never decides anything: each link opens the page that already does.
 import type { DecidedItem, DecisionKind, WaitingDecision } from '@ensemus/application/decisions';
+import { ENGLISH, phrase, phrases, type Text } from './text';
 
-const TOOL_WORDS: Record<string, string> = {
+const TOOL_WORDS: Record<string, string> = phrases({
   'work.review': 'Review this work',
   'email.send': 'Send an email',
   'gmail.send': 'Send an email from Gmail',
@@ -17,16 +18,18 @@ const TOOL_WORDS: Record<string, string> = {
   'sheets.write_range': 'Write cells in a Google sheet',
   'excel.write_range': 'Write cells in an Excel workbook',
   'teams.post_message': 'Post a message in a Teams channel',
-};
+});
 
-const MODEL_USE_WORDS: Record<string, string> = {
+const MODEL_USE_WORDS: Record<string, string> = phrases({
   embed: 'search indexing',
   rerank: 'ordering search results',
   answer: 'answering questions',
   document_embed: 'indexing documents',
   query: 'searching by meaning',
   agent_context: 'finding evidence for assistants',
-};
+});
+const modelUse = (subject: string | null, t: Text) =>
+  t(MODEL_USE_WORDS[subject ?? ''] ?? phrase('company knowledge'));
 
 type Described = { kind: DecisionKind; title: string | null; subject: string | null };
 
@@ -49,56 +52,57 @@ export function decisionHref(base: string, item: { kind: DecisionKind; id: strin
 }
 
 /** What it is about. */
-export function decisionTitle(item: Described): string {
-  if (item.kind === 'support_access') return 'Support asks to look at something in your company';
+export function decisionTitle(item: Described, t: Text = ENGLISH): string {
+  if (item.kind === 'support_access') return t('Support asks to look at something in your company');
   if (item.kind === 'model_use')
-    return (
-      item.title ?? `A model for ${MODEL_USE_WORDS[item.subject ?? ''] ?? 'company knowledge'}`
-    );
+    return item.title ?? t('A model for {use}', { use: modelUse(item.subject, t) });
   if (item.title) return item.title;
   return item.kind === 'company_fact'
-    ? 'A company fact'
+    ? t('A company fact')
     : item.kind === 'publish_review'
-      ? 'An unnamed draft'
-      : 'A piece of work';
+      ? t('An unnamed draft')
+      : t('A piece of work');
 }
 
 /** What is being asked. */
-export function decisionAsk(item: Described): string {
+export function decisionAsk(item: Described, t: Text = ENGLISH): string {
   switch (item.kind) {
     case 'work_approval':
-      return TOOL_WORDS[item.subject ?? ''] ?? 'A proposed action';
+      return t(TOOL_WORDS[item.subject ?? ''] ?? phrase('A proposed action'));
     case 'publish_review':
       return item.subject === 'process_draft'
-        ? 'Review a workflow before it is published'
-        : 'Review an assistant before it is published';
+        ? t('Review a workflow before it is published')
+        : t('Review an assistant before it is published');
     case 'pack_permissions':
-      return 'Decide what a department pack may do';
+      return t('Decide what a department pack may do');
     case 'company_fact':
       return item.subject === 'disputed'
-        ? 'Check a fact someone questioned'
-        : 'Check a fact before it is trusted';
+        ? t('Check a fact someone questioned')
+        : t('Check a fact before it is trusted');
     case 'model_use':
-      return `Let this model be used for ${MODEL_USE_WORDS[item.subject ?? ''] ?? 'company knowledge'}`;
+      return t('Let this model be used for {use}', { use: modelUse(item.subject, t) });
     case 'support_access':
-      return `Agree or refuse. They asked for ${item.subject ?? 'a few'} minutes`;
+      return t('Agree or refuse. They asked for {minutes} minutes', {
+        minutes: item.subject ?? t('a few'),
+      });
   }
 }
 
 /** Who wants to know, as far as the record says. */
-export function askedBy(item: WaitingDecision): string {
-  if (item.kind === 'support_access') return 'Asked by Ensemus support';
-  if (item.kind === 'company_fact' && !item.askedByMembershipId) return 'Proposed by an assistant';
-  if (!item.askedByMembershipId) return 'Asked by Ensemus, as part of the plan';
-  const who = item.askedByName ?? 'someone no longer here';
-  if (item.kind === 'company_fact') return `Proposed by ${who}`;
-  if (item.kind === 'model_use') return `Tested by ${who}`;
+export function askedBy(item: WaitingDecision, t: Text = ENGLISH): string {
+  if (item.kind === 'support_access') return t('Asked by Ensemus support');
+  if (item.kind === 'company_fact' && !item.askedByMembershipId)
+    return t('Proposed by an assistant');
+  if (!item.askedByMembershipId) return t('Asked by Ensemus, as part of the plan');
+  const who = item.askedByName ?? t('someone no longer here');
+  if (item.kind === 'company_fact') return t('Proposed by {who}', { who });
+  if (item.kind === 'model_use') return t('Tested by {who}', { who });
   return item.kind === 'work_approval' && item.subject !== 'work.review'
-    ? `An assistant asked, for ${who}`
-    : `Asked by ${who}`;
+    ? t('An assistant asked, for {who}', { who })
+    : t('Asked by {who}', { who });
 }
 
-const OUTCOME: Record<string, { words: string; status: string }> = {
+const OUTCOME: Record<string, { words: string; status: string }> = phrases({
   approved: { words: 'Approved', status: 'approved' },
   published: { words: 'Approved and published', status: 'published' },
   partly_approved: { words: 'Partly allowed', status: 'approved' },
@@ -110,13 +114,19 @@ const OUTCOME: Record<string, { words: string; status: string }> = {
   revoked: { words: 'Approved, then ended', status: 'revoked' },
   expired: { words: 'Ran out of time', status: 'expired' },
   closed: { words: 'Closed without a decision', status: 'closed' },
-};
+});
 
 /** What happened, and who did it, in one line. Nobody is named when nobody decided. */
-export function decidedLine(item: DecidedItem, me: string): string {
-  const words = OUTCOME[item.outcome]?.words ?? 'Settled';
+export function decidedLine(item: DecidedItem, me: string, t: Text = ENGLISH): string {
+  const words = t(OUTCOME[item.outcome]?.words ?? phrase('Settled'));
   if (!item.decidedByMembershipId) return words;
-  return `${words} by ${item.decidedByMembershipId === me ? 'you' : (item.decidedByName ?? 'someone no longer here')}`;
+  return t('{words} by {who}', {
+    words,
+    who:
+      item.decidedByMembershipId === me
+        ? t('you', undefined, 'by')
+        : (item.decidedByName ?? t('someone no longer here')),
+  });
 }
 
 export const outcomeStatus = (outcome: string) => OUTCOME[outcome]?.status ?? 'closed';

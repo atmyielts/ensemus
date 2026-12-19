@@ -33,6 +33,7 @@ import { z } from 'zod';
 import type { KnowledgeFormState } from '@/lib/knowledge-form-state';
 import { uploadMediaType } from '@/lib/knowledge-input';
 import { assertConnectorsEnabled } from './api';
+import { inWords } from './language';
 import { getStore, getRuntime } from './runtime';
 import { requireTenant } from './tenant';
 import { grantInput } from './knowledge-api';
@@ -100,7 +101,7 @@ async function run(
     for (const [key, value] of form)
       if (typeof value === 'string' && !key.startsWith('$ACTION') && value.length <= 10000)
         values[key] = value;
-    return { code: error instanceof AppError ? error.code : 'UNEXPECTED', values };
+    return inWords({ code: error instanceof AppError ? error.code : 'UNEXPECTED', values });
   }
   redirect(target!);
 }

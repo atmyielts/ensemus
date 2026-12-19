@@ -33,7 +33,7 @@ export const checkedName = (id: string) => CHECKED[id]?.name ?? 'Another check';
 export const checkedAdvice = (id: string) =>
   CHECKED[id]?.failed ?? 'Read the draft again, change it and ask for a new review.';
 
-type Fix = 'models' | 'budgets' | 'wait' | 'again' | 'installer' | 'plan';
+type Fix = 'models' | 'budgets' | 'wait' | 'again' | 'installer' | 'plan' | 'draft';
 
 /** Why a check ended without a verdict, what to do, and where. Every code in `CheckStop` and the store. */
 export const STOPPED: Record<string, { text: string; fix: Fix }> = {
@@ -80,6 +80,18 @@ export const STOPPED: Record<string, { text: string; fix: Fix }> = {
   CHECK_PLAN: {
     text: 'This model isn’t available on your plan yet. Add your own model to use it.',
     fix: 'plan',
+  },
+  CHECK_SKILL_UNAVAILABLE: {
+    text: 'A skill it follows can no longer be used: it was withdrawn, or the one who signed it is no longer trusted. Take that skill out of the draft, or choose a newer version, then rehearse it and ask for a new review.',
+    fix: 'draft',
+  },
+  CHECK_SKILL_PUBLIC_ONLY: {
+    text: 'A skill it follows may be used with public information only. An assistant’s own instructions already count as internal, so it could never run with that skill. Take the skill out of the draft, then rehearse it and ask for a new review.',
+    fix: 'draft',
+  },
+  CHECK_TEXT_TOO_LONG: {
+    text: 'Its own words and the skills it follows are too long to send to a model together. Shorten the draft or take out a skill, then rehearse it and ask for a new review.',
+    fix: 'draft',
   },
   CHECK_TIMED_OUT: {
     text: 'The model was too slow, and the checks ran out of time. Try again, or choose a faster model.',
@@ -143,7 +155,7 @@ export function summariseChecks(view: AgentEvaluationView | null): ChecksSummary
     return {
       ...base,
       heading: 'Not checked yet',
-      text: 'Before this can be published, it does a few small pieces of made-up work on the model it would really use. Nothing is sent, saved or changed, and none of your company’s information is used. You pay your model provider for the calls.',
+      text: 'Before this can be published, it does a few small pieces of made-up work on the model it would really use, with its own instructions and those of any skill it follows. Nothing is sent, saved or changed, and no other information of your company’s is used. You pay your model provider for the calls.',
       tone: 'plain',
       runLabel: 'Run the checks',
     };
@@ -201,6 +213,20 @@ export function summariseChecks(view: AgentEvaluationView | null): ChecksSummary
       text: 'It passed on the model as it was then. The model has been changed or turned off, so run the checks again before you publish.',
       tone: 'warn',
       link: LINKS.models!,
+    };
+  if (view.outdated === 'skills_not_checked')
+    return {
+      ...base,
+      heading: 'Its skills were not part of these checks',
+      text: 'It passed, but without the text of the skills it follows, and that text can change what it does. Run the checks again before you publish.',
+      tone: 'warn',
+    };
+  if (view.outdated === 'limits_changed')
+    return {
+      ...base,
+      heading: 'Your company’s limits have changed',
+      text: 'It passed under the limits that were in force then. Run the checks again under the new ones before you publish.',
+      tone: 'warn',
     };
   return {
     ...base,

@@ -25,6 +25,7 @@ import {
   disableMemberAction,
   recoverWorkOwnerAction,
   removeTeamMemberAction,
+  restoreMemberAction,
   revokeInvitationAction,
   setRoleAction,
   setTeamParentAction,
@@ -266,10 +267,10 @@ export default async function PeoplePage({
   searchParams,
 }: {
   params: Promise<{ organizationId: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
   const { organizationId } = await params;
-  const { error } = await searchParams;
+  const { error, notice } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
   const canManage = can(context.role, 'member.manage');
   const canInvite = can(context.role, 'member.invite');
@@ -290,6 +291,9 @@ export default async function PeoplePage({
     member.status === 'active' &&
     (iAmOwner || member.role !== 'owner') &&
     !(member.role === 'owner' && activeOwners.length === 1);
+  // The same rank as disabling. A directory or a full plan is told by the service.
+  const canRestore = (member: (typeof members)[number]) =>
+    canManage && member.status === 'disabled' && (iAmOwner || member.role !== 'owner');
   const roleChoices = iAmOwner ? ['owner', 'admin', 'member'] : ['admin', 'member'];
   const org = <input type="hidden" name="organizationId" value={organizationId} />;
   const teamCandidates = members.filter((member) => member.status === 'active');
@@ -314,6 +318,13 @@ export default async function PeoplePage({
         }
       />
       <ErrorNotice code={error} />
+      {/* The same words every time. Saying it only when it is so would tell of work hidden from the reader. */}
+      {notice === 'restored' && (
+        <p className="notice good" role="status">
+          They are back and can sign in again. Repeating work that only they can see, if they have
+          any, was left as it was. Ask them to check it.
+        </p>
+      )}
       <div className="stack">
         <Card asChild>
           <section className="card" aria-labelledby="members-heading">
@@ -406,6 +417,26 @@ export default async function PeoplePage({
                             </small>
                           )}
                         </span>
+                      )}
+                      {canRestore(member) && (
+                        <ConfirmForm
+                          action={restoreMemberAction}
+                          fields={
+                            <>
+                              {org}
+                              <input
+                                type="hidden"
+                                name="membershipId"
+                                value={member.membershipId}
+                              />
+                            </>
+                          }
+                          summary="Bring back"
+                          summaryLabel={`Bring back ${member.name}`}
+                          consequence={`Give ${member.name} access again as ${ROLE_LABEL[member.role] ?? member.role}, with the teams and work they had. They are signed out everywhere and sign in again. Their API keys stay off, and their rules and repeating work wait until someone turns them on.`}
+                          confirmLabel="Bring back"
+                          confirmFullLabel={`Bring back ${member.name}`}
+                        />
                       )}
                     </div>
                   </div>

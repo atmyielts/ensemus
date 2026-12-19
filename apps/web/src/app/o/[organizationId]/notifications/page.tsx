@@ -6,10 +6,12 @@ import { ActionLink, ErrorNotice, PageHead } from '@/components/ui';
 import { saveNotificationPreferencesAction } from '@/server/notification-actions';
 import { getRuntime } from '@/server/runtime';
 import { orNotFound, requireTenant } from '@/server/tenant';
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
 
-export const metadata = { title: 'Email notifications | Ensemus' };
+export const generateMetadata = titled('Email notifications');
 
-const TOPICS: Record<NotificationTopic, { title: string; help: string }> = {
+const TOPICS: Record<NotificationTopic, { title: string; help: string }> = phrases({
   approvals: {
     title: 'Approvals and reviews',
     help: 'A decision waiting for you, reminders about one, and what was decided about your work.',
@@ -30,9 +32,9 @@ const TOPICS: Record<NotificationTopic, { title: string; help: string }> = {
     title: 'Everything else',
     help: 'Work you were put on, finished exports and imports, and other updates.',
   },
-};
+});
 
-const DELIVERIES: { value: NotificationDelivery; title: string; help: string }[] = [
+const DELIVERIES: { value: NotificationDelivery; title: string; help: string }[] = phrases([
   { value: 'immediate', title: 'As it happens', help: 'One email for each update.' },
   {
     value: 'daily',
@@ -40,7 +42,7 @@ const DELIVERIES: { value: NotificationDelivery; title: string; help: string }[]
     help: 'One summary in the morning, if anything happened.',
   },
   { value: 'off', title: 'Don’t email me', help: 'It still appears in your inbox.' },
-];
+]);
 
 export default async function NotificationSettingsPage({
   params,
@@ -49,6 +51,7 @@ export default async function NotificationSettingsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const query = await searchParams;
   const { actor, context, database } = await requireTenant(organizationId);
@@ -57,27 +60,32 @@ export default async function NotificationSettingsPage({
   return (
     <>
       <PageHead
-        title="Email notifications"
-        description="Choose what we email you about in this company. Everything still appears in your inbox, whatever you choose here."
+        title={t('Email notifications')}
+        description={t(
+          'Choose what we email you about in this company. Everything still appears in your inbox, whatever you choose here.',
+        )}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       {query.notice === 'saved' && (
         <p className="notice good" role="status">
-          Your email settings are saved.
+          {t('Your email settings are saved.')}
         </p>
       )}
       {!mailEnabled && (
         <p className="notice" role="status">
-          Email isn’t set up here yet, so for now everything comes to your inbox. Your choices are
-          kept for when it is.
+          {t(
+            'Email isn’t set up here yet, so for now everything comes to your inbox. Your choices are kept for when it is.',
+          )}
         </p>
       )}
       {mailEnabled && !actor.emailVerified && (
         <div className="notice" role="status">
-          <p>We only email addresses that have been confirmed, so nothing is sent to you yet.</p>
+          <p>
+            {t('We only email addresses that have been confirmed, so nothing is sent to you yet.')}
+          </p>
           <div className="gap-above-small">
             <ActionLink variant="secondary" href={`/o/${organizationId}/security/email`}>
-              Confirm your email address
+              {t('Confirm your email address')}
             </ActionLink>
           </div>
         </div>
@@ -92,11 +100,13 @@ export default async function NotificationSettingsPage({
             className="form-section"
             aria-labelledby={`topic-${preference.topic}`}
           >
-            <h2 id={`topic-${preference.topic}`}>{TOPICS[preference.topic].title}</h2>
-            <p className="muted">{TOPICS[preference.topic].help}</p>
+            <h2 id={`topic-${preference.topic}`}>{t(TOPICS[preference.topic].title)}</h2>
+            <p className="muted">{t(TOPICS[preference.topic].help)}</p>
             <fieldset className="group">
               <legend className="visually-hidden">
-                How to email you about {TOPICS[preference.topic].title.toLowerCase()}
+                {t('How to email you about {topic}', {
+                  topic: t(TOPICS[preference.topic].title).toLowerCase(),
+                })}
               </legend>
               <div className="choice-list">
                 {DELIVERIES.map((delivery) => (
@@ -107,8 +117,8 @@ export default async function NotificationSettingsPage({
                       value={delivery.value}
                       defaultChecked={preference.delivery === delivery.value}
                     />
-                    <strong>{delivery.title}</strong>
-                    <small>{delivery.help}</small>
+                    <strong>{t(delivery.title)}</strong>
+                    <small>{t(delivery.help)}</small>
                   </Label>
                 ))}
               </div>
@@ -116,17 +126,18 @@ export default async function NotificationSettingsPage({
           </section>
         ))}
         <p className="muted">
-          A few emails always come, because they are about your company’s access to Ensemus: when
-          someone from support asks to look at something, or your company’s account changes.
+          {t(
+            'A few emails always come, because they are about your company’s access to Ensemus: when someone from support asks to look at something, or your company’s account changes.',
+          )}
         </p>
         <div>
-          <SubmitButton working="Saving">Save email settings</SubmitButton>
+          <SubmitButton working={t('Saving')}>{t('Save email settings')}</SubmitButton>
         </div>
       </form>
       {(alerts.telegramBot || alerts.pushPublicKey) && (
         <p className="gap-above-small">
           <ActionLink variant="secondary" href={`/o/${organizationId}/notifications/alerts`}>
-            Telegram and phone alerts
+            {t('Telegram and phone alerts')}
           </ActionLink>
         </p>
       )}

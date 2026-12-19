@@ -137,7 +137,12 @@ export async function handleScim(
       active = parsed;
     }
     const result = active
-      ? await scimReactivateUser(app, hash, { membershipId: membershipId! })
+      ? await scimReactivateUser(
+          app,
+          hash,
+          { membershipId: membershipId! },
+          { endSessions: getRuntime().endSessions },
+        )
       : await scimDeprovisionUser(app, hash, { membershipId: membershipId! });
     if (result === 'unauthorized') return unauthorized();
     if (result === 'not_found') return failure(404, 'User not found.');

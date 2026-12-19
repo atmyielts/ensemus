@@ -12,6 +12,7 @@ import {
   isAuditedRefusal,
   refusalCode,
   refusalFromDatabase,
+  replaceWorkSchedule,
 } from '@ensemus/application';
 import type { AppDatabase, TenantContext } from '@ensemus/database';
 import { errorCode } from '@ensemus/telemetry';
@@ -71,6 +72,7 @@ function ruleOf(values: ScheduleDraft) {
   throw new AppError('INVALID_INPUT');
 }
 
+/** Saves a new one. With `replaces`, the one it was copied from ends in the same step (ADR-072). */
 export async function createScheduleFormAction(
   previous: ScheduleFormState,
   form: FormData,
@@ -99,9 +101,10 @@ export async function createScheduleFormAction(
   if (values.frequency === 'weekly' && values.weekdays.length === 0)
     return { code: 'INVALID_INPUT', field: 'weekdays', values, revision };
   const key = idSchema.safeParse(idOf(form, 'requestKey'));
+  const replaces = idOf(form, 'replaces');
   let id: string;
   try {
-    const schedule = await createWorkSchedule(tenant.database, tenant.context, {
+    const content = {
       title: values.title,
       classification: values.classification as 'internal',
       completionCriteria: values.criteria.map((kind) => ({ kind })) as Array<{
@@ -113,7 +116,10 @@ export async function createScheduleFormAction(
       ...(values.agentVersionId ? { agentVersionId: values.agentVersionId } : {}),
       ...(values.dueInDays ? { dueInDays: whole(values.dueInDays) } : {}),
       ...(key.success ? { requestKey: key.data } : {}),
-    });
+    };
+    const schedule = replaces
+      ? await replaceWorkSchedule(tenant.database, tenant.context, { ...content, id: replaces })
+      : await createWorkSchedule(tenant.database, tenant.context, content);
     id = schedule.id;
   } catch (error) {
     return { code: await codeOf(tenant, error), values, revision };

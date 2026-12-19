@@ -33,10 +33,13 @@ export async function createApiKeyAction(
   const { context, database } = await requireTenant(organizationId);
   try {
     const days = text(form, 'expiresInDays');
+    const canWrite = form.get('canWrite') === 'yes';
     const { key } = await createApiKey(database, context, {
       name: text(form, 'name'),
-      membershipId: idOf(form, 'membershipId'),
+      // A key that writes is its maker's own, whoever was picked in the list. The form says so.
+      membershipId: canWrite ? context.membershipId : idOf(form, 'membershipId'),
       ...(days ? { expiresInDays: days } : {}),
+      canWrite,
     });
     return { secret: key };
   } catch (error) {

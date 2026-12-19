@@ -1,4 +1,5 @@
 import { listRules } from '@ensemus/application/automation-rules';
+import Link from 'next/link';
 import { RuleDrafter } from '@/components/automation/rule-drafter';
 import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
@@ -12,6 +13,7 @@ const NOT_DONE: Readonly<Record<string, string>> = {
   NOT_ALLOWED: 'its person may not do that to this work',
   STALE: 'the work changed at the same moment',
   PERSON_LEFT: 'its person left',
+  REPLACED: 'the rule was changed while it was acting, so part of it may be done',
 };
 
 const STOPPED: Readonly<Record<string, string>> = {
@@ -44,6 +46,12 @@ export default async function RulesPage({
       {query.notice === 'saved' && (
         <p className="notice good" role="status">
           Saved.
+        </p>
+      )}
+      {query.notice === 'changed' && (
+        <p className="notice good" role="status">
+          Saved. The new rule took the old one’s place, and starts with the next check, within a
+          minute.
         </p>
       )}
       {query.notice === 'removed' && (
@@ -93,6 +101,16 @@ export default async function RulesPage({
                   {rule.status === 'active' ? 'Pause' : 'Turn on'}
                 </SubmitButton>
               </form>
+              {rule.canCopy && (
+                <p>
+                  <Link
+                    href={`/o/${organizationId}/automation/rules/${rule.id}`}
+                    aria-label={`Copy and change ${rule.name}`}
+                  >
+                    Copy and change
+                  </Link>
+                </p>
+              )}
               <ConfirmForm
                 action={removeRuleAction.bind(null, organizationId)}
                 fields={<input type="hidden" name="id" value={rule.id} />}

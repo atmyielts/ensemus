@@ -10,7 +10,13 @@ const read = () => {
     return null;
   }
 };
-export function ThemeToggle() {
+export function ThemeToggle({
+  toLight = 'Switch to light theme',
+  toDark = 'Switch to dark theme',
+}: {
+  toLight?: string;
+  toDark?: string;
+}) {
   const [dark, setDark] = useState(false);
   // The script in the root layout applies a saved theme before the first paint. Next.js answers a missing
   // page or a failed one with an empty document that only the browser fills in, and a script added that
@@ -20,7 +26,7 @@ export function ThemeToggle() {
     if (read() === 'dark') classList.add('dark');
     setDark(classList.contains('dark'));
   }, []);
-  const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  const label = dark ? toLight : toDark;
   return (
     <Button
       variant="ghost"

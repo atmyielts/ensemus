@@ -7,10 +7,12 @@ import {
   createRule,
   draftRule,
   removeRule,
+  replaceRule,
   setRuleActive,
 } from '@ensemus/application/automation-rules';
 import { errorCode } from '@ensemus/telemetry';
 import { redirect } from 'next/navigation';
+import { RULE_STEPS, ruleDefinitionOf, type RuleDraft } from '@/lib/rule-words';
 import { getRuntime } from './runtime';
 import { requireTenant } from './tenant';
 
@@ -59,6 +61,52 @@ export async function saveRuleAction(
     getRuntime().log.info('rules.save_refused', { errorCode: errorCode(error) });
     return { code: codeOf(error) };
   }
+}
+
+export type ReplaceRuleState = {
+  code?: string;
+  hookToken?: string;
+  values?: RuleDraft;
+  /** Changes with each refusal, so the form starts again from what came back. */
+  revision?: number;
+};
+
+/** "Copy and change": the new rule is saved and the old one removed in one step (ADR-072). */
+export async function replaceRuleAction(
+  organizationId: string,
+  previous: ReplaceRuleState,
+  form: FormData,
+): Promise<ReplaceRuleState> {
+  const { context, database } = await requireTenant(organizationId);
+  const field = (name: string) => text(form, name).slice(0, 1001);
+  const values: RuleDraft = {
+    name: field('name'),
+    trigger: field('trigger'),
+    days: field('days'),
+    to: field('to'),
+    emailCategory: field('emailCategory'),
+    projectId: field('projectId'),
+    classification: field('classification'),
+    steps: Array.from({ length: RULE_STEPS }, (_, index) => ({
+      kind: field(`kind${index}`),
+      who: field(`who${index}`),
+      text: field(`text${index}`),
+      days: field(`days${index}`),
+    })),
+  };
+  try {
+    const { hookToken } = await replaceRule(database, context, {
+      id: idOf(form, 'id'),
+      version: Number(text(form, 'version')),
+      name: values.name,
+      definition: ruleDefinitionOf(values),
+    });
+    if (hookToken) return { hookToken };
+  } catch (error) {
+    getRuntime().log.info('rules.replace_refused', { errorCode: errorCode(error) });
+    return { code: codeOf(error), values, revision: (previous.revision ?? 0) + 1 };
+  }
+  redirect(`${page(organizationId)}?notice=changed`);
 }
 
 export async function setRuleActiveAction(organizationId: string, form: FormData) {
