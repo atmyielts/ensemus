@@ -90,4 +90,5 @@ export const SHELL: Phrases = {
       uz: 'Sahifa kóçirilgan, óçirilgan yoki siz uçun oçilmagan bólişi mumkin. Havolani kimdir yuborgan bólsa, undan tekşirib berişni sórang.',
       ru: 'Возможно, страницу перенесли, удалили или не открыли для вас. Если ссылку вам прислали, попросите отправителя её проверить.',
     },
+  Close: { uz: 'Yopiş', ru: 'Закрыть' },
 };

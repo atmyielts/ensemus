@@ -1,21 +1,15 @@
 // Languages a person can choose (ADR-050). English is the source; anything without a translation stays in
 // English rather than being guessed. Translations are a first pass and need a native speaker's review.
-import type { NavGroup, NavItem } from '@/components/navigation-model';
+import type { NavGroup, NavItem } from '../components/navigation-model';
+import type { Language } from './languages';
 
-export const LANGUAGES = ['en', 'uz', 'ru'] as const;
-export type Language = (typeof LANGUAGES)[number];
-export const LANGUAGE_COOKIE = 'ensemus_lang';
-
-/** Each language named in itself, so a person can find their own. */
-export const LANGUAGE_NAMES: Record<Language, string> = {
-  en: 'English',
-  uz: 'Ózbekça',
-  ru: 'Русский',
-};
-
-export function parseLanguage(value: string | undefined | null): Language {
-  return (LANGUAGES as readonly string[]).includes(value ?? '') ? (value as Language) : 'en';
-}
+export {
+  LANGUAGES,
+  LANGUAGE_COOKIE,
+  LANGUAGE_NAMES,
+  parseLanguage,
+  type Language,
+} from './languages';
 
 type Dictionary = Readonly<Record<string, string>>;
 

@@ -11,6 +11,7 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
 } from '@/components/ui/sidebar';
+import { LanguageSwitch } from '@/components/language-switch';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
@@ -257,6 +258,7 @@ export function WorkspaceContext({
       </div>
       <div className="workspace-tools">
         <WorkspaceSearch base={base} />
+        <LanguageSwitch current={t.language} label={t('Language')} />
         <ThemeToggle
           {...(t.language !== 'en' && {
             toLight: t('Switch to light theme'),

@@ -12,6 +12,7 @@ import { redirect } from 'next/navigation';
 import { safeReturnPath, withReturnPath } from '@/lib/return-path';
 import { safeStepUpReturn, stepUpPath } from '@/lib/step-up';
 import type { SecretState } from '@/components/security/security-types';
+import { bringLanguageAlong } from './remember-language';
 import { getRuntime } from './runtime';
 import { requireTenant } from './tenant';
 
@@ -47,6 +48,7 @@ export async function completeTwoFactorSignInAction(form: FormData) {
       const result = await getRuntime().mfa.completeSignIn(input.data, await headers());
       if (result.outcome === 'verified') {
         await forwardCookies(result);
+        await bringLanguageAlong();
         redirect(next ?? '/');
       }
       error = factorError(result);
