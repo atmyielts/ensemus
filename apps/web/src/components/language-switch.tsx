@@ -4,6 +4,7 @@
 import { CheckIcon, GlobeIcon } from 'lucide-react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useRef } from 'react';
+import { closeOnEscape } from '@/lib/close-on-escape';
 import { LANGUAGE_NAMES, LANGUAGES, type Language } from '@/lib/languages';
 import { cn } from '@/lib/utils';
 import { setSiteLanguageAction } from '@/server/site-language-actions';
@@ -23,7 +24,11 @@ export function LanguageSwitch({
   const here = query ? `${pathname}?${query}` : pathname;
   const menu = useRef<HTMLDetailsElement>(null);
 
+  // Someone may have opened it before React took over, so it closes only once the page or the language changes.
+  const shown = useRef(`${current} ${here}`);
   useEffect(() => {
+    if (shown.current === `${current} ${here}`) return;
+    shown.current = `${current} ${here}`;
     if (menu.current) menu.current.open = false;
   }, [here, current]);
 
@@ -38,20 +43,7 @@ export function LanguageSwitch({
   }, []);
 
   return (
-    <details
-      ref={menu}
-      className={cn('relative', className)}
-      onKeyDown={(event) => {
-        if (event.key !== 'Escape' || !menu.current?.open) return;
-        menu.current.open = false;
-        menu.current.querySelector('summary')?.focus();
-      }}
-      onBlur={(event) => {
-        // Leaving it by keyboard closes it. A press on something that takes no focus is handled above.
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))
-          event.currentTarget.open = false;
-      }}
-    >
+    <details ref={menu} className={cn('relative', className)} onKeyDown={closeOnEscape}>
       {/* Its name holds the letters it shows, so someone can ask for it by what they see. */}
       <summary
         aria-label={`${label}: ${current.toUpperCase()}, ${LANGUAGE_NAMES[current]}`}

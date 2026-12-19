@@ -17,7 +17,8 @@ export const SHELL: Phrases = {
   'Expand sidebar': { uz: 'Yon panelni yoyiş', ru: 'Развернуть боковую панель' },
   'Switch to light theme': { uz: 'Yoruǵ rejimga ótiş', ru: 'Включить светлую тему' },
   'Switch to dark theme': { uz: 'Qoronǵi rejimga ótiş', ru: 'Включить тёмную тему' },
-  'More workspace options': { uz: 'Boşqa bólimlar', ru: 'Другие разделы' },
+  // Holds the word the button shows, so someone can ask for it by what they see.
+  'More workspace options': { uz: 'Yana boşqa bólimlar', ru: 'Ещё разделы' },
   More: { uz: 'Yana', ru: 'Ещё' },
   'Loading {label}': { uz: 'Yuklanmoqda: {label}', ru: 'Загрузка: {label}' },
   'Loading workspaces…': { uz: 'Taşkilotlar yuklanmoqda…', ru: 'Организации загружаются…' },

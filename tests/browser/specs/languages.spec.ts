@@ -71,8 +71,11 @@ test('the keyboard alone opens the choice, leaves it, and makes it', async ({ op
   await control.focus();
   await page.keyboard.press('Enter');
   await expect(russian).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(russian).toBeHidden();
+  // Escape is the script's, and the page may still be starting when the panel opens without it.
+  await expect(async () => {
+    await page.keyboard.press('Escape');
+    await expect(russian).toBeHidden({ timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
   await expect(control).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
