@@ -12,16 +12,23 @@ const row = {
   decision: 'allow',
   safeReason: null,
   correlationId: null,
+  apiKeyId: null,
 };
 
 describe('the audit pack', () => {
   it('writes rows in a fixed order, quoting what needs it', () => {
     const csv = auditCsv([row, { ...row, id: 'a2', safeReason: 'has, comma' }]);
     expect(csv.split('\r\n')[0]).toBe(
-      'id,occurred_at,actor_type,actor_id,action,target_ref,decision,safe_reason,correlation_id',
+      'id,occurred_at,actor_type,actor_id,action,target_ref,decision,safe_reason,correlation_id,api_key_id',
     );
-    expect(csv).toContain('a1,2026-12-18T10:00:00.000Z,user,m1,work.created,work_unit:w1,allow,,');
+    expect(csv).toContain('a1,2026-12-18T10:00:00.000Z,user,m1,work.created,work_unit:w1,allow,,,');
     expect(csv).toContain('"has, comma"');
+  });
+
+  it('names the API key that did it', () => {
+    expect(auditCsv([{ ...row, apiKeyId: 'k1' }]).split('\r\n')[1]).toBe(
+      'a1,2026-12-18T10:00:00.000Z,user,m1,work.created,work_unit:w1,allow,,,k1',
+    );
   });
 
   it('never lets a cell run as a spreadsheet formula', () => {

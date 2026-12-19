@@ -170,6 +170,14 @@ export async function revokeSessionAssurances(db: EnsemusDrizzle, userId: string
     );
 }
 
+/**
+ * Signs a person out everywhere. Each session's proofs go with it. Used before somebody whose access was
+ * turned off is brought back, so nothing they were signed in on then works again (ADR-072).
+ */
+export async function endSessions(db: EnsemusDrizzle, userId: string) {
+  await db.delete(sessions).where(eq(sessions.userId, userId));
+}
+
 /** The accepted SAML callback's exact configuration and account must still exist when the trusted
  * tenant proof commits. Metadata reset takes the provider UPDATE lock before deleting old proofs. */
 export async function recordSsoAssurance(

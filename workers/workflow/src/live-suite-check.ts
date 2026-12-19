@@ -25,7 +25,7 @@ import { createProviderHttpClient } from '@ensemus/connectors/provider-http';
 import { openAppDatabase } from '@ensemus/database';
 import { openSecretsDatabase } from '@ensemus/database/secrets';
 import { createServiceContext } from '@ensemus/database/service';
-import { FileKeyProvider, SecretBroker } from '@ensemus/secrets/broker';
+import { SecretBroker } from '@ensemus/secrets/broker';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import {
   connectorNetwork,
@@ -44,6 +44,7 @@ import {
   recordingHttp,
   runLiveSuiteCheck,
 } from './live-suite-check-core';
+import { loadSealingKeys } from './sealing-keys';
 
 const log = createLogger('live-suite-check', (line) => process.stderr.write(`${line}\n`));
 const REFUSED = 2;
@@ -77,10 +78,7 @@ async function main(): Promise<number> {
     if (refusal || !connection?.credentialSecretId) return refuse(refusal ?? 'CONNECTION_INVALID');
     const secretId = connection.credentialSecretId;
 
-    const secrets = new SecretBroker(
-      secretsDb.db,
-      new FileKeyProvider([readSecret('SECRET_SEALING_PRIVATE_KEY')]),
-    );
+    const secrets = new SecretBroker(secretsDb.db, loadSealingKeys());
     const recorder = recordingHttp(createProviderHttpClient({ routes: providerRoutes() }));
     const deps = suiteConnectorDeps({
       database: app.db,

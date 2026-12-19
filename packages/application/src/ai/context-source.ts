@@ -157,6 +157,64 @@ export function assertSkillsAllowClass(
     throw new AppError('SKILL_VERSION_NOT_USABLE');
 }
 
+/**
+ * Reads each skill's bundle and gives its reviewed text, in the order named. All of them or a refusal: a
+ * model is never told part of what a version was published with.
+ */
+async function readSkillTexts(
+  facts: readonly AgentSkillFacts[],
+  deps: {
+    readObject: (objectKey: string, maxBytes: number) => Promise<Buffer>;
+    readSkillInstructions?: SkillInstructionReader | undefined;
+  },
+): Promise<BriefSkill[]> {
+  const skills: BriefSkill[] = [];
+  for (const skill of facts) {
+    const instructions = deps.readSkillInstructions?.(
+      await deps.readObject(skill.bundleObjectKey, SKILL_BUNDLE_MAX_BYTES),
+      skill,
+    );
+    if (!instructions) throw new AppError('SKILL_VERSION_NOT_USABLE');
+    skills.push({
+      name: skill.name,
+      semver: skill.semver,
+      instructions,
+      maxClassification: skill.maxClassification,
+    });
+  }
+  return skills;
+}
+
+/** A skill as a check before publishing uses it: what a run would be told, and exactly which version. */
+export type PinnedSkill = BriefSkill & { skillVersionId: string; digest: string };
+
+/**
+ * The skills a definition names, for its checks before it is published (ADR-074). It reads them exactly as a
+ * run does each turn: usable now, in this organization, with every byte checked against what was signed.
+ */
+export function createPinnedSkillReader(deps: {
+  database: AppDatabase;
+  readObject: (objectKey: string, maxBytes: number) => Promise<Buffer>;
+  readSkillInstructions: SkillInstructionReader;
+}) {
+  return async (
+    context: AgentContext,
+    skillVersionIds: readonly string[],
+  ): Promise<readonly PinnedSkill[]> => {
+    assertAgent(context);
+    if (skillVersionIds.length === 0) return [];
+    const facts = await withTenantTx(deps.database, context, (tx) =>
+      readAgentSkillsInTx(tx, context.organizationId, skillVersionIds, { lockTrust: false }),
+    );
+    const texts = await readSkillTexts(facts, deps);
+    return texts.map((text, index) => ({
+      ...text,
+      skillVersionId: facts[index]!.skillVersionId,
+      digest: facts[index]!.digest,
+    }));
+  };
+}
+
 export interface ContextSource {
   /** Throws NOT_FOUND when the initiator cannot read this work, whatever the agent role could. */
   loadWork(context: AgentContext, workUnitId: string): Promise<LoadedWork>;
@@ -371,20 +429,7 @@ export function createContextSource(deps: {
       const scopes = delegatedScopesSchema.safeParse(row.run.delegatedScopes);
       if (!spec.success || !scopes.success) throw new AppError('INVALID_STATE');
       const { run: stored } = row;
-      const skills: BriefSkill[] = [];
-      for (const skill of skillFacts) {
-        const instructions = deps.readSkillInstructions?.(
-          await readObject(skill.bundleObjectKey, SKILL_BUNDLE_MAX_BYTES),
-          skill,
-        );
-        if (!instructions) throw new AppError('SKILL_VERSION_NOT_USABLE');
-        skills.push({
-          name: skill.name,
-          semver: skill.semver,
-          instructions,
-          maxClassification: skill.maxClassification,
-        });
-      }
+      const skills = await readSkillTexts(skillFacts, deps);
       return {
         objective: spec.data.objective,
         instructions:

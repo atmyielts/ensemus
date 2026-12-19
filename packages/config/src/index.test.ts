@@ -9,9 +9,11 @@ import {
   loadEvaluationSigningSettings,
   loadEvaluationTrustSettings,
   loadScriptedModelEndpoints,
+  loadSignInProvider,
   loadWebConfig,
   readSecret,
 } from './index';
+import { loadSovereignConfig } from './sovereign';
 
 describe('loadTracingConfig (ADR-037 D3)', () => {
   const ENDPOINT = 'http://collector.internal:4318/v1/traces';
@@ -350,5 +352,51 @@ describe('loadTelemetryConfig (ADR-037 D3)', () => {
     expect(error).toBeInstanceOf(ConfigError);
     expect((error as Error).message).toMatch(/ENSEMUS_OTEL_/);
     expect((error as Error).message).not.toMatch(/CANARY/);
+  });
+});
+
+describe('the settings Compose passes empty when an operator has not set them (ADR-073 D4)', () => {
+  it('keeps an archive for a day unless told otherwise', () => {
+    const hours = (value?: string) =>
+      loadSovereignConfig(value === undefined ? {} : { ENSEMUS_EXPORT_RETENTION_HOURS: value })
+        .exportRetentionHours;
+    expect([hours(), hours(''), hours('72')]).toEqual([24, 24, 72]);
+    for (const wrong of ['0', '1.5', '8761', 'a day']) expect(() => hours(wrong)).toThrow();
+  });
+
+  it('has one sign-in provider for everyone only when an address is given', () => {
+    const set = {
+      ENSEMUS_OIDC_DISCOVERY_URL: 'https://id.example.com/.well-known/openid-configuration',
+      ENSEMUS_OIDC_CLIENT_ID: 'client',
+      ENSEMUS_OIDC_CLIENT_SECRET: 'generated-test-value',
+    };
+    expect(loadSignInProvider({})).toBeNull();
+    expect(
+      loadSignInProvider({
+        ENSEMUS_OIDC_DISCOVERY_URL: '',
+        ENSEMUS_OIDC_CLIENT_ID: '',
+        ENSEMUS_OIDC_CLIENT_SECRET: '',
+        ENSEMUS_OIDC_CLIENT_SECRET_FILE: '',
+        ENSEMUS_OIDC_NAME: '',
+      }),
+    ).toBeNull();
+    expect(loadSignInProvider({ ...set, ENSEMUS_OIDC_NAME: ' Example ' })).toEqual({
+      name: 'Example',
+      oidc: {
+        providerId: 'company-sso',
+        discoveryUrl: set.ENSEMUS_OIDC_DISCOVERY_URL,
+        clientId: 'client',
+        clientSecret: 'generated-test-value',
+      },
+    });
+    expect(loadSignInProvider({ ...set, ENSEMUS_OIDC_NAME: '' })?.name).toBe(
+      'your company account',
+    );
+    expect(() => loadSignInProvider({ ...set, ENSEMUS_OIDC_CLIENT_SECRET: '' })).toThrow(
+      ConfigError,
+    );
+    expect(() => loadSignInProvider({ ...set, ENSEMUS_OIDC_NAME: 'x'.repeat(61) })).toThrow(
+      ConfigError,
+    );
   });
 });

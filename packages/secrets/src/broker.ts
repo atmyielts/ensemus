@@ -10,15 +10,22 @@ import {
   timingSafeEqual,
 } from 'node:crypto';
 import {
+  webhookSubscriptions,
+  withTenantTx,
+  type AppDatabase,
+  type TenantContext,
+} from '@ensemus/database';
+import {
   listLiveSecretsByPurpose,
-  listTenantSecrets,
+  listSecretsNotUnder,
   readSealedSecret,
-  replaceWrappedKey,
   resealSecret,
   revokeSecret,
+  rewrapSecret,
   type openSecretsDatabase,
   type ResealedFields,
 } from '@ensemus/database/secrets';
+import { and, eq, isNotNull, ne } from 'drizzle-orm';
 import { additionalData, encryptBound, keyIdOf } from './format';
 
 export class SecretUnavailable extends Error {
@@ -141,6 +148,104 @@ export function resealIfCurrent(
   }
 }
 
+/**
+ * The same value's data key under the active key, or null when it is there already. The value is opened with
+ * the key it has, then opened again as it would be stored, and the two compared, before anything is answered:
+ * a caller that only writes what this returns can never replace a seal that opens with one that does not.
+ */
+export function rewrapForActiveKey(
+  provider: KeyProvider,
+  sealed: SealedFields,
+  binding: { organizationId: string; secretId: string; purpose: string },
+): Pick<SealedFields, 'keyId' | 'wrappedKey'> | null {
+  if (sealed.keyId === provider.activeKeyId) return null;
+  const before = openSealed(provider, sealed, binding);
+  let dataKey: Buffer | undefined;
+  let after: Buffer | undefined;
+  try {
+    dataKey = provider.unwrap(sealed.keyId, sealed.wrappedKey);
+    const next = {
+      keyId: provider.activeKeyId,
+      wrappedKey: provider.wrapWithActiveKey(dataKey),
+    };
+    const { iv, ciphertext, authTag } = sealed;
+    after = openSealed(provider, { ...next, iv, ciphertext, authTag }, binding);
+    if (after.length !== before.length || !timingSafeEqual(after, before))
+      throw new SecretUnavailable();
+    return next;
+  } catch {
+    throw new SecretUnavailable();
+  } finally {
+    before.fill(0);
+    dataKey?.fill(0);
+    after?.fill(0);
+  }
+}
+
+/** How many were put under the active key, and how many would not open and were left as they are. */
+export type ResealCounts = { resealed: number; failed: number };
+
+/**
+ * The same for a company's webhook signing secrets, which are sealed in their own rows (0919) and belong to
+ * the platform worker's login. The database lets that login change these two columns and nothing with them
+ * (0931).
+ */
+export async function rotateWebhookSecrets(
+  database: AppDatabase,
+  provider: KeyProvider,
+  service: TenantContext,
+  purpose: string,
+): Promise<ResealCounts> {
+  const counts = { resealed: 0, failed: 0 };
+  const rows = await withTenantTx(database, service, (tx) =>
+    tx
+      .select({ id: webhookSubscriptions.id })
+      .from(webhookSubscriptions)
+      .where(
+        and(
+          isNotNull(webhookSubscriptions.signingKeyId),
+          ne(webhookSubscriptions.signingKeyId, provider.activeKeyId),
+        ),
+      ),
+  );
+  for (const { id } of rows) {
+    try {
+      const stored = await withTenantTx(database, service, async (tx) => {
+        const [row] = await tx
+          .select({
+            keyId: webhookSubscriptions.signingKeyId,
+            wrappedKey: webhookSubscriptions.signingWrappedKey,
+            iv: webhookSubscriptions.signingIv,
+            ciphertext: webhookSubscriptions.signingCiphertext,
+            authTag: webhookSubscriptions.signingAuthTag,
+          })
+          .from(webhookSubscriptions)
+          .where(eq(webhookSubscriptions.id, id))
+          .for('update');
+        if (!row) return false;
+        const { keyId, wrappedKey, iv, ciphertext, authTag } = row;
+        if (!keyId || !wrappedKey || !iv || !ciphertext || !authTag) return false;
+        const next = rewrapForActiveKey(
+          provider,
+          { keyId, wrappedKey, iv, ciphertext, authTag },
+          { organizationId: service.organizationId, secretId: id, purpose },
+        );
+        if (!next) return false;
+        await tx
+          .update(webhookSubscriptions)
+          .set({ signingKeyId: next.keyId, signingWrappedKey: next.wrappedKey })
+          .where(eq(webhookSubscriptions.id, id));
+        return true;
+      });
+      if (stored) counts.resealed += 1;
+    } catch (error) {
+      if (!(error instanceof SecretUnavailable)) throw error;
+      counts.failed += 1;
+    }
+  }
+  return counts;
+}
+
 type SecretsDb = ReturnType<typeof openSecretsDatabase>['db'];
 
 export class SecretBroker {
@@ -198,23 +303,29 @@ export class SecretBroker {
     return listLiveSecretsByPurpose(this.#db, organizationId, purposes);
   }
 
-  /** Rewraps a tenant's data keys under the active key. Ciphertext is untouched. */
-  async rotateTenant(organizationId: string): Promise<number> {
-    const rows = await listTenantSecrets(this.#db, organizationId);
-    let rotated = 0;
-    for (const row of rows) {
-      if (row.keyId === this.#provider.activeKeyId) continue;
-      const dataKey = this.#provider.unwrap(row.keyId, row.wrappedKey);
+  /**
+   * Puts every live secret of a tenant under the active key. Ciphertext is untouched. Each is its own short
+   * transaction, so an interruption leaves some done and the rest as they were, and a second run carries on.
+   * One that will not open is counted and left exactly as it is.
+   */
+  async rotateTenant(organizationId: string): Promise<ResealCounts> {
+    const counts = { resealed: 0, failed: 0 };
+    const ids = await listSecretsNotUnder(this.#db, organizationId, this.#provider.activeKeyId);
+    for (const secretId of ids) {
       try {
-        await replaceWrappedKey(this.#db, organizationId, row.id, {
-          keyId: this.#provider.activeKeyId,
-          wrappedKey: this.#provider.wrapWithActiveKey(dataKey),
-        });
-        rotated += 1;
-      } finally {
-        dataKey.fill(0);
+        const outcome = await rewrapSecret(this.#db, organizationId, secretId, (row) =>
+          rewrapForActiveKey(this.#provider, row, {
+            organizationId,
+            secretId,
+            purpose: row.purpose,
+          }),
+        );
+        if (outcome === 'stored') counts.resealed += 1;
+      } catch (error) {
+        if (!(error instanceof SecretUnavailable)) throw error;
+        counts.failed += 1;
       }
     }
-    return rotated;
+    return counts;
   }
 }

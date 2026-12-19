@@ -19,6 +19,7 @@ import {
   evaluationReportV3Schema,
   signedEvaluationReportSchema,
   signedWorkerReportSchema,
+  type EvaluatedSkill,
   type EvaluationReportV2,
   type EvaluationReportV3,
   type SignedEvaluationReport,
@@ -141,6 +142,21 @@ export function evaluationReportProblems(
       problems.push('EXPIRES_BEFORE_ISSUED');
   }
   return problems;
+}
+
+/**
+ * Whether a report was made with exactly the skills this spec names, in its order. A skill's text is part of
+ * what a model is told, so a check without it, or with another version of it, was of another assistant.
+ */
+export function reportCoversSkills(
+  report: { skills?: readonly EvaluatedSkill[] | undefined },
+  skillVersionIds: readonly string[],
+): boolean {
+  const checked = report.skills ?? [];
+  return (
+    checked.length === skillVersionIds.length &&
+    checked.every((skill, index) => skill.version_id === skillVersionIds[index]?.toLowerCase())
+  );
 }
 
 /**

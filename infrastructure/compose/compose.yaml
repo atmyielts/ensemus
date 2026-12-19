@@ -110,6 +110,12 @@ services:
       # reset by email is not offered and an invitation is a link to copy. Mail queued either way waits
       # in PostgreSQL and expires unsent if no worker comes.
       ENSEMUS_MAIL_ENABLED: ${ENSEMUS_MAIL_ENABLED:-false}
+      # One sign-in provider for everyone here, over OIDC. Its button shows only when the address is set, and
+      # says "Continue with" the name. The client secret is a file (compose.sign-in.yaml).
+      ENSEMUS_OIDC_DISCOVERY_URL: ${ENSEMUS_OIDC_DISCOVERY_URL:-}
+      ENSEMUS_OIDC_CLIENT_ID: ${ENSEMUS_OIDC_CLIENT_ID:-}
+      ENSEMUS_OIDC_CLIENT_SECRET_FILE: ${ENSEMUS_OIDC_CLIENT_SECRET_FILE:-}
+      ENSEMUS_OIDC_NAME: ${ENSEMUS_OIDC_NAME:-}
       # Alerts (ADR-044), by their public halves only: each is offered when it is set and the `alerts`
       # profile is running. The bot token and the VAPID private key go to the alert worker alone.
       ENSEMUS_TELEGRAM_BOT_USERNAME: ${ENSEMUS_TELEGRAM_BOT_USERNAME:-}
@@ -191,6 +197,9 @@ services:
       OBJECT_STORAGE_SECRET_KEY_FILE: /run/secrets/objects_secret_key
       DATABASE_URL_SECRETS_FILE: /run/secrets/db_secrets_url
       SECRET_SEALING_PRIVATE_KEY_FILE: /run/secrets/sealing_private_key.pem
+      # The key before this one, only while keys are being changed (compose.sealing-rotation.yaml). It opens
+      # and never seals. Empty means there is none.
+      SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE: ${SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE:-}
       ENSEMUS_MARKETPLACE_ENABLED: ${ENSEMUS_MARKETPLACE_ENABLED:-false}
       ENSEMUS_SANDBOX_ENABLED: ${ENSEMUS_SANDBOX_ENABLED:-false}
       ENSEMUS_MARKETPLACE_REVIEW_KEYS: ${ENSEMUS_MARKETPLACE_REVIEW_KEYS:-}
@@ -201,6 +210,8 @@ services:
       ENSEMUS_PUBLIC_URL: ${ENSEMUS_PUBLIC_URL:-https://localhost:8443}
       # Only the exact value `on` lets this worker send webhooks to the addresses a company adds (ADR-057).
       ENSEMUS_OUTGOING_WEBHOOKS: ${ENSEMUS_OUTGOING_WEBHOOKS:-off}
+      # Hours a company's export stays in the store. Empty means 24.
+      ENSEMUS_EXPORT_RETENTION_HOURS: ${ENSEMUS_EXPORT_RETENTION_HOURS:-}
     secrets:
       - temporal_codec_key
       - db_worker_url
@@ -286,6 +297,8 @@ services:
       OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-ensemus}
       OBJECT_STORAGE_ACCESS_KEY_FILE: /run/secrets/objects_access_key
       OBJECT_STORAGE_SECRET_KEY_FILE: /run/secrets/objects_secret_key
+      # A file of planted markers to look for in documents (compose.secret-canaries.yaml).
+      ENSEMUS_SECRET_CANARIES_FILE: ${ENSEMUS_SECRET_CANARIES_FILE:-}
     secrets:
       - temporal_codec_key
       - db_knowledge_url
@@ -329,6 +342,7 @@ services:
       DATABASE_URL_AGENT_FILE: /run/secrets/db_agent_url
       DATABASE_URL_SECRETS_FILE: /run/secrets/db_secrets_url
       SECRET_SEALING_PRIVATE_KEY_FILE: /run/secrets/sealing_private_key.pem
+      SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE: ${SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE:-}
       OBJECT_STORAGE_ENDPOINT: http://objects:8333
       OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-ensemus}
       OBJECT_STORAGE_ACCESS_KEY_FILE: /run/secrets/objects_access_key
@@ -352,6 +366,11 @@ services:
       # the worker ran hosted. The same defaults as web, so billing stays refused on Sovereign here too.
       ENSEMUS_MODE: ${ENSEMUS_MODE:-sovereign}
       ENSEMUS_BILLING_ENABLED: ${ENSEMUS_BILLING_ENABLED:-false}
+      # The most one run may be given and may write. Empty means 1048576 of each.
+      ENSEMUS_AGENT_CONTEXT_MAX_CHARS: ${ENSEMUS_AGENT_CONTEXT_MAX_CHARS:-}
+      ENSEMUS_AGENT_ARTIFACT_MAX_BYTES: ${ENSEMUS_AGENT_ARTIFACT_MAX_BYTES:-}
+      # A file of planted markers to look for in what goes to a model (compose.secret-canaries.yaml).
+      ENSEMUS_SECRET_CANARIES_FILE: ${ENSEMUS_SECRET_CANARIES_FILE:-}
     secrets:
       - temporal_codec_key
       - db_agent_url
@@ -444,6 +463,7 @@ services:
       DATABASE_URL_APP_FILE: /run/secrets/db_connector_url
       DATABASE_URL_SECRETS_FILE: /run/secrets/db_secrets_url
       SECRET_SEALING_PRIVATE_KEY_FILE: /run/secrets/sealing_private_key.pem
+      SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE: ${SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE:-}
       ENSEMUS_EGRESS_GATEWAY: egress-gateway:2525
       # Business adapter metadata only in web; sockets remain confined to the connector worker.
       ENSEMUS_EGRESS_GATEWAY_CRM: ${ENSEMUS_EGRESS_GATEWAY_CRM:-}
@@ -713,11 +733,14 @@ services:
     environment:
       DATABASE_URL_MAILER_FILE: /run/secrets/db_mailer_url
       SECRET_SEALING_PRIVATE_KEY_FILE: /run/secrets/sealing_private_key.pem
+      SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE: ${SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE:-}
       ENSEMUS_MAIL_GATEWAY: mail-gateway:2525
       ENSEMUS_PUBLIC_URL: ${ENSEMUS_PUBLIC_URL:-https://localhost:8443}
       # The relay's TLS certificate name. `none` is for a relay on a trusted site network only.
       ENSEMUS_MAIL_TLS: ${ENSEMUS_MAIL_TLS:-required}
       ENSEMUS_MAIL_TLS_SERVER_NAME: ${ENSEMUS_MAIL_TLS_SERVER_NAME:-}
+      # A private certificate authority for the relay (compose.mail-ca.yaml). Empty means the public ones.
+      ENSEMUS_MAIL_CA_FILE: ${ENSEMUS_MAIL_CA_FILE:-}
       ENSEMUS_MAIL_FROM_ADDRESS: ${ENSEMUS_MAIL_FROM_ADDRESS:-}
       ENSEMUS_MAIL_FROM_NAME: ${ENSEMUS_MAIL_FROM_NAME:-Ensemus}
       # Who to log in to the relay as, when that is not the sender.

@@ -18,7 +18,7 @@ import {
   signDelivery,
   type WebhookEventType,
 } from '@ensemus/domain/outgoing-webhooks';
-import { and, asc, eq, gt, inArray, lte } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray, lte, or, sql } from 'drizzle-orm';
 import { AppError } from './errors';
 
 export type WebhookSendOutcome =
@@ -131,19 +131,34 @@ export async function runOutgoingWebhooks(
   let done = 0;
   for (const subscription of subscriptions) {
     await withTenantTx(database, service, async (tx) => {
-      const events = await tx
-        .select()
+      // Everything one transaction wrote has one time, so a place is a time and an event's ID. It is compared
+      // and kept in SQL: a Date drops the microseconds, and then the same page would come back for ever.
+      const place = and(
+        eq(webhookSubscriptions.organizationId, domainEvents.organizationId),
+        eq(webhookSubscriptions.id, subscription.id),
+      );
+      const rows = await tx
+        .select({ event: domainEvents, at: sql<string>`${domainEvents.occurredAt}::text` })
         .from(domainEvents)
+        .innerJoin(webhookSubscriptions, place)
         .where(
           and(
-            gt(domainEvents.occurredAt, subscription.eventsAfter),
+            or(
+              gt(domainEvents.occurredAt, webhookSubscriptions.eventsAfter),
+              and(
+                eq(domainEvents.occurredAt, webhookSubscriptions.eventsAfter),
+                gt(domainEvents.id, webhookSubscriptions.eventsAfterId),
+              ),
+            ),
             lte(domainEvents.occurredAt, now),
             inArray(domainEvents.eventType, subscription.eventTypes),
           ),
         )
-        .orderBy(asc(domainEvents.occurredAt))
+        .orderBy(asc(domainEvents.occurredAt), asc(domainEvents.id))
         .limit(EVENTS_PER_PASS);
-      if (events.length === 0) return;
+      const last = rows.at(-1);
+      if (!last) return;
+      const events = rows.map((row) => row.event);
       await tx
         .insert(outgoingWebhookDeliveries)
         .values(
@@ -165,7 +180,7 @@ export async function runOutgoingWebhooks(
         .onConflictDoNothing();
       await tx
         .update(webhookSubscriptions)
-        .set({ eventsAfter: events.at(-1)!.occurredAt })
+        .set({ eventsAfter: sql`${last.at}::timestamptz`, eventsAfterId: last.event.id })
         .where(eq(webhookSubscriptions.id, subscription.id));
       done += events.length;
     });

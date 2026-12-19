@@ -156,6 +156,27 @@ export function loadWebConfig(env: NodeJS.ProcessEnv = process.env) {
 }
 
 /**
+ * The one sign-in provider an operator may set up for the whole deployment, over OIDC. A discovery address
+ * turns it on, and then the client's details have to be there. Compose passes an unset one as empty.
+ */
+export function loadSignInProvider(env: NodeJS.ProcessEnv = process.env) {
+  const discoveryUrl = env.ENSEMUS_OIDC_DISCOVERY_URL?.trim();
+  if (!discoveryUrl) return null;
+  // What its button says after "Continue with".
+  const name = env.ENSEMUS_OIDC_NAME?.trim() || 'your company account';
+  if (name.length > 60) throw new ConfigError('ENSEMUS_OIDC_NAME is longer than 60 characters');
+  return {
+    name,
+    oidc: {
+      providerId: 'company-sso',
+      discoveryUrl,
+      clientId: readSecret('ENSEMUS_OIDC_CLIENT_ID', env),
+      clientSecret: readSecret('ENSEMUS_OIDC_CLIENT_SECRET', env),
+    },
+  };
+}
+
+/**
  * The operator's settings for where a model may be reached (ADR-028 FD-10, FD-21). Tenants can set neither.
  * The review reference is what lets a key for a hosted provider be stored at all, and with none, it cannot.
  */

@@ -17,6 +17,7 @@ import { skillBundleObjectKey, skillUseDenial, type SkillUseFacts } from '@ensem
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from '../errors';
+import { canonicalId } from '../ids';
 import { requireSkillMember } from '../skill-access';
 
 /** The most skills one version may name, so a prompt's fixed part stays small. */
@@ -204,6 +205,60 @@ export async function listSkillsForAgents(
       });
     }
     return [...choices.values()].sort((a, b) => a.displayName.localeCompare(b.displayName));
+  });
+}
+
+/** A skill version an assistant names, for a person to read. */
+export type NamedSkill = {
+  skillVersionId: string;
+  /** Null when this organization has no such version. */
+  displayName: string | null;
+  semver: string | null;
+  /** Whether an assistant could follow it now. */
+  usable: boolean;
+};
+
+/** The skills a draft, a rehearsal or a review names, in its order, usable or not. */
+export async function describeAgentSkills(
+  database: AppDatabase,
+  context: TenantContext,
+  skillVersionIds: readonly string[],
+): Promise<readonly NamedSkill[]> {
+  if (skillVersionIds.length === 0) return [];
+  return withTenantTx(database, context, async (tx) => {
+    await requireSkillMember(tx, context);
+    const named: NamedSkill[] = [];
+    for (const given of skillVersionIds) {
+      const skillVersionId = canonicalId(given);
+      const [row] = await tx
+        .select({
+          name: skillPackages.name,
+          semver: skillVersions.semver,
+          manifest: skillVersions.manifest,
+        })
+        .from(skillVersions)
+        .innerJoin(
+          skillPackages,
+          and(
+            eq(skillPackages.organizationId, skillVersions.organizationId),
+            eq(skillPackages.id, skillVersions.packageId),
+          ),
+        )
+        .where(
+          and(
+            eq(skillVersions.organizationId, context.organizationId),
+            eq(skillVersions.id, skillVersionId),
+          ),
+        );
+      const manifest = listedManifest.safeParse(row?.manifest);
+      named.push({
+        skillVersionId,
+        displayName: manifest.success ? manifest.data.display_name : (row?.name ?? null),
+        semver: row?.semver ?? null,
+        usable: (await usableDeclarativeSkill(tx, context.organizationId, skillVersionId)) !== null,
+      });
+    }
+    return named;
   });
 }
 

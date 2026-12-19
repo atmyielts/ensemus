@@ -16,12 +16,13 @@ import {
   settleExpiredClaims,
 } from '@ensemus/database/mailer';
 import { notificationTopicOf } from '@ensemus/domain/mail';
-import { FileKeyProvider, openSealed } from '@ensemus/secrets/broker';
+import { openSealed } from '@ensemus/secrets/broker';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { loadMailConfig } from './mail/config';
 import { runMailPass, type MailStore } from './mail/loop';
 import { topicOfMail } from './mail/plan';
 import { createSmtpTransport } from './mail/transport';
+import { loadSealingKeys } from './sealing-keys';
 
 const log = createLogger('mail-worker');
 const PASS_INTERVAL_MS = 5_000;
@@ -31,7 +32,7 @@ const UNSUBSCRIBE_DAYS = 90;
 async function main() {
   const config = loadMailConfig();
   const { db, close } = openMailerDatabase(readSecret('DATABASE_URL_MAILER'));
-  const keys = new FileKeyProvider([readSecret('SECRET_SEALING_PRIVATE_KEY')]);
+  const keys = loadSealingKeys();
 
   const store: MailStore = {
     settleExpiredClaims: (leaseMs) => settleExpiredClaims(db, leaseMs),

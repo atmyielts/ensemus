@@ -68,6 +68,8 @@ export const PAYMENT_CODES = [
   'CHECKOUT_CANCELLED',
   /** Hosted checkout: the provider's attested word that it took the money. */
   'CHECKOUT_PAID',
+  /** An operator recorded money that came by another road, such as a bank transfer (ADR-076). */
+  'RECEIVED_OUTSIDE',
 ] as const;
 export type PaymentCode = (typeof PAYMENT_CODES)[number];
 

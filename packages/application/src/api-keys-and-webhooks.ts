@@ -1,9 +1,11 @@
 // API keys and outgoing webhooks (ADR-057), the web tier's half. Only an owner or admin makes or revokes a
-// key or a subscription. A key reads work as its person and nothing else; its secret is shown once and kept
-// as its SHA-256. A subscription's signing secret is shown once and sealed to the workers' key (0919), so the
+// key or a subscription. A key reads work as its person, and if that was chosen when it was made also makes
+// work and comments on it, through the services people use (ADR-076). It does nothing else. Its secret is shown
+// once and kept as its SHA-256. A subscription's signing secret is shown once and sealed to the workers' key (0919), so the
 // web tier can store one and never open it.
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import {
+  appendAudit,
   apiKeys,
   memberships,
   outgoingWebhookDeliveries,
@@ -12,8 +14,10 @@ import {
   workUnits,
   type AppDatabase,
   type TenantContext,
+  type Tx,
 } from '@ensemus/database';
-import { withApiKeyTx } from '@ensemus/database/api-keys';
+import { withApiKeyTx, type ApiKeyScope } from '@ensemus/database/api-keys';
+import type { DoorUse } from '@ensemus/database/public-doors';
 import {
   MAX_API_KEYS,
   MAX_SUBSCRIPTIONS,
@@ -23,12 +27,16 @@ import {
   parseApiKey,
 } from '@ensemus/domain/outgoing-webhooks';
 import { can } from '@ensemus/domain/policy';
+import type { WorkState } from '@ensemus/domain/work-unit';
 import { and, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from './errors';
+import { requestHash, runIdempotent, type IdempotentOutcome } from './idempotency';
 import { canonicalId, idSchema } from './ids';
 import type { MailSealer } from './platform-mail';
 import { passesRestoreLock, type RestoreLock } from './public-doors';
+import { createWorkUnit, listWorkUnits, type createWorkInput } from './work';
+import { addWorkComment } from './work-comments';
 
 function assertAdmin(context: TenantContext) {
   if (context.actorType !== 'user' || !can(context.role, 'member.manage'))
@@ -48,9 +56,13 @@ export type ApiKeyView = {
   id: string;
   name: string;
   membershipId: string;
+  /** Whether it also makes work and comments. Chosen when it was made, and never changed. */
+  canWrite: boolean;
   createdAt: Date;
   expiresAt: Date | null;
   revokedAt: Date | null;
+  /** Its person, or whoever made it, is no longer active here, so it is refused until they are back. */
+  personLeft: boolean;
 };
 
 export async function listApiKeys(
@@ -58,27 +70,37 @@ export async function listApiKeys(
   context: TenantContext,
 ): Promise<ApiKeyView[]> {
   assertAdmin(context);
-  return withTenantTx(database, context, (tx) =>
+  const rows = await withTenantTx(database, context, (tx) =>
     tx
       .select({
         id: apiKeys.id,
         name: apiKeys.name,
         membershipId: apiKeys.membershipId,
+        scopes: apiKeys.scopes,
         createdAt: apiKeys.createdAt,
         expiresAt: apiKeys.expiresAt,
         revokedAt: apiKeys.revokedAt,
+        // Named in full: drizzle drops the table from a column here, and inside this they would mean `m`.
+        personLeft: sql<boolean>`exists (select 1 from org.memberships m
+          where m.organization_id = work.api_keys.organization_id and m.status <> 'active'
+            and m.id in (work.api_keys.membership_id, work.api_keys.created_by_membership_id))`,
       })
       .from(apiKeys)
       .orderBy(desc(apiKeys.createdAt))
       .limit(50),
   );
+  return rows.map(({ scopes, ...row }) => ({ ...row, canWrite: scopes.includes('work.write') }));
 }
 
-/** Makes a key that reads work as `membershipId`. The whole key is returned once. */
+/**
+ * Makes a key that reads work as `membershipId`. Only when `canWrite` is exactly true it also makes work and
+ * comments, and then only as the person making it: a key is never a way to act as someone else (ADR-076). One
+ * for someone else shows only work that both can open. The whole key is returned once.
+ */
 export async function createApiKey(
   database: AppDatabase,
   context: TenantContext,
-  raw: { name: unknown; membershipId: unknown; expiresInDays?: unknown },
+  raw: { name: unknown; membershipId: unknown; expiresInDays?: unknown; canWrite?: unknown },
 ): Promise<{ id: string; key: string }> {
   assertAdmin(context);
   const parsed = z
@@ -86,9 +108,12 @@ export async function createApiKey(
       name,
       membershipId: idSchema,
       expiresInDays: z.coerce.number().int().min(1).max(365).optional(),
+      canWrite: z.boolean().default(false),
     })
     .safeParse(raw);
   if (!parsed.success) throw new AppError('INVALID_INPUT');
+  if (parsed.data.canWrite && parsed.data.membershipId !== context.membershipId)
+    throw new AppError('FORBIDDEN');
   const hex = randomBytes(16).toString('hex');
   const secret = randomBytes(32).toString('base64url');
   const id = keyIdOf(hex);
@@ -111,11 +136,21 @@ export async function createApiKey(
       id,
       name: parsed.data.name,
       membershipId: person.id,
+      scopes: parsed.data.canWrite ? ['work.read', 'work.write'] : ['work.read'],
       secretSha256: sha(secret),
       createdByMembershipId: context.membershipId,
       expiresAt: parsed.data.expiresInDays
         ? new Date(Date.now() + parsed.data.expiresInDays * 86_400_000)
         : null,
+    });
+    await appendAudit(tx, {
+      organizationId: context.organizationId,
+      actorType: 'user',
+      actorId: context.membershipId,
+      action: 'api_key.created',
+      targetRef: `api_key:${id}`,
+      decision: 'allow',
+      safeReason: parsed.data.canWrite ? 'READS_AND_WRITES' : 'READS_ONLY',
     });
     return { id, key: `ens_${hex}_${secret}` };
   });
@@ -129,7 +164,15 @@ export async function revokeApiKey(database: AppDatabase, context: TenantContext
       .set({ revokedAt: new Date() })
       .where(and(eq(apiKeys.id, canonicalId(id)), isNull(apiKeys.revokedAt)))
       .returning({ id: apiKeys.id });
-    if (done.length === 0) throw new AppError('NOT_FOUND');
+    if (!done[0]) throw new AppError('NOT_FOUND');
+    await appendAudit(tx, {
+      organizationId: context.organizationId,
+      actorType: 'user',
+      actorId: context.membershipId,
+      action: 'api_key.revoked',
+      targetRef: `api_key:${done[0].id}`,
+      decision: 'allow',
+    });
   });
 }
 
@@ -141,10 +184,50 @@ export type KeyWorkView = {
   updatedAt: string;
 };
 
+const keyWorkView = (
+  row: Pick<typeof workUnits.$inferSelect, 'id' | 'title' | 'status' | 'dueAt' | 'updatedAt'>,
+): KeyWorkView => ({
+  id: row.id,
+  title: row.title,
+  status: row.status,
+  dueAt: row.dueAt?.toISOString() ?? null,
+  updatedAt: row.updatedAt.toISOString(),
+});
+
+/** What a request with a key brings. `lock` throws while the company is being restored. */
+export type KeyRequest = { rawKey: string | null; organizationId: string; lock: RestoreLock };
+
 /**
- * One piece of work, read with a key as its person: only what they may read now, and only its title,
- * status and dates. Null for a key that is not live, a company that is suspended, or work the person cannot
- * read, alike. `lock` throws while the company is being restored, which only a live key can find out.
+ * Does one thing with a key, as its person. Null for a key that is not live or was not given this use, another
+ * company, and a company that does not serve it now, alike; only a live key hears the restore lock. `read` gets
+ * what was sent, after all of that and outside the transaction, so a stranger's bytes are never read and a slow
+ * sender never holds a connection. Then `act` runs in the transaction that checks the key again.
+ */
+async function withKey<I, T>(
+  database: AppDatabase,
+  request: KeyRequest,
+  use: DoorUse,
+  read: () => I | Promise<I>,
+  act: (tx: Tx, scope: ApiKeyScope, input: I) => Promise<T | null>,
+): Promise<T | null> {
+  const key = parseApiKey(request.rawKey);
+  if (!key) return null;
+  const bound = { id: keyIdOf(key.id), secretSha256: sha(key.secret) };
+  const organizationId = request.organizationId.toLowerCase();
+  const find = () =>
+    withApiKeyTx(database, bound, use, async (_tx, scope) =>
+      scope.organizationId === organizationId ? scope.organizationId : null,
+    );
+  if (!(await passesRestoreLock(find, request.lock))) return null;
+  const input = await read();
+  return withApiKeyTx(database, bound, use, async (tx, scope) =>
+    scope.organizationId === organizationId ? act(tx, scope, input) : null,
+  );
+}
+
+/**
+ * One piece of work, read with a key as its person: only what they, and whoever made the key, may read now, and
+ * only its title, status and dates. Null also for work either cannot read.
  */
 export async function readWorkWithKey(
   database: AppDatabase,
@@ -153,47 +236,125 @@ export async function readWorkWithKey(
   workUnitId: string,
   lock: RestoreLock,
 ): Promise<KeyWorkView | null> {
-  const key = parseApiKey(rawKey);
   const work = idSchema.safeParse(workUnitId);
-  if (!key || !work.success) return null;
-  const bound = { id: keyIdOf(key.id), secretSha256: sha(key.secret) };
-  const find = () =>
-    withApiKeyTx(database, bound, async (_tx, scope) =>
-      scope.organizationId === organizationId.toLowerCase() ? scope.organizationId : null,
-    );
-  if (!(await passesRestoreLock(find, lock))) return null;
-  const result = await withApiKeyTx(database, bound, async (tx, scope) => {
-    if (
-      scope.organizationId !== organizationId.toLowerCase() ||
-      !scope.scopes.includes('work.read')
-    )
-      return null;
-    const [row] = await tx
-      .select({
-        id: workUnits.id,
-        title: workUnits.title,
-        status: workUnits.status,
-        dueAt: workUnits.dueAt,
-        updatedAt: workUnits.updatedAt,
-      })
-      .from(workUnits)
-      .where(
-        and(
-          eq(workUnits.id, work.data),
-          sql`knowledge.can_read_work(${workUnits.id}, ${scope.membershipId}::uuid)`,
-        ),
-      );
-    return row
-      ? {
-          id: row.id,
-          title: row.title,
-          status: row.status,
-          dueAt: row.dueAt?.toISOString() ?? null,
-          updatedAt: row.updatedAt.toISOString(),
-        }
-      : null;
+  if (!work.success) return null;
+  return withKey(
+    database,
+    { rawKey, organizationId, lock },
+    'read',
+    () => work.data,
+    async (tx, scope, id) => {
+      const [row] = await tx
+        .select({
+          id: workUnits.id,
+          title: workUnits.title,
+          status: workUnits.status,
+          dueAt: workUnits.dueAt,
+          updatedAt: workUnits.updatedAt,
+        })
+        .from(workUnits)
+        .where(
+          and(
+            eq(workUnits.id, id),
+            sql`knowledge.can_read_work(${workUnits.id}, ${scope.membershipId}::uuid)`,
+            scope.alsoReadableBy
+              ? sql`knowledge.can_read_work(${workUnits.id}, ${scope.alsoReadableBy}::uuid)`
+              : undefined,
+          ),
+        );
+      return row ? keyWorkView(row) : null;
+    },
+  );
+}
+
+/**
+ * A page of the work the key's person may read now, newest first. The same list they get signed in, less what
+ * whoever made the key cannot read.
+ */
+export function listWorkWithKey(
+  database: AppDatabase,
+  request: KeyRequest,
+  read: () => { status?: WorkState; cursor?: string },
+): Promise<{ items: KeyWorkView[]; nextCursor: string | null } | null> {
+  return withKey(database, request, 'read', read, async (_tx, scope, options) => {
+    const page = await listWorkUnits(scope.database, scope.context, {
+      ...options,
+      ...(scope.alsoReadableBy ? { alsoReadableBy: scope.alsoReadableBy } : {}),
+    });
+    return { items: page.items.map(keyWorkView), nextCursor: page.nextCursor };
   });
-  return result ?? null;
+}
+
+const idempotencyKey = z.string().min(8).max(128);
+/** Each API key has its own, so a repeat is never answered with what its person, or another key, did. */
+const idempotencyKeyOf = (scope: ApiKeyScope, raw: string) => {
+  const parsed = idempotencyKey.safeParse(raw);
+  if (!parsed.success) throw new AppError('INVALID_INPUT');
+  return sha(`api_key:${scope.keyId}:${parsed.data}`);
+};
+
+/** What a key may say about new work. Its person owns it, and it is internal, as when the signed-in API makes it. */
+export type KeyWorkInput = {
+  title: string;
+  objective: string;
+  projectId?: string;
+  dueAt?: Date;
+  completionCriteria: NonNullable<z.input<typeof createWorkInput>['completionCriteria']>;
+};
+
+/** Makes one piece of work as the key's person. A stored answer's body is a KeyWorkView. */
+export function createWorkWithKey(
+  database: AppDatabase,
+  request: KeyRequest,
+  read: () => Promise<{ idempotencyKey: string; work: KeyWorkInput }>,
+): Promise<IdempotentOutcome | null> {
+  return withKey(database, request, 'write', read, async (_tx, scope, input) => {
+    const { title, objective, projectId, dueAt, completionCriteria } = input.work;
+    const work = {
+      title,
+      objective,
+      completionCriteria,
+      ...(projectId ? { projectId } : {}),
+      ...(dueAt ? { dueAt } : {}),
+    };
+    return runIdempotent(
+      scope.database,
+      scope.context,
+      {
+        key: idempotencyKeyOf(scope, input.idempotencyKey),
+        requestHash: requestHash(['POST', 'key/work-units', JSON.stringify(work)]),
+      },
+      (joined) => createWorkUnit(joined, scope.context, work),
+      (row) => ({ status: 201, body: keyWorkView(row) }),
+    );
+  });
+}
+
+/**
+ * Comments on work as the key's person, who has to be able to read it now. Someone named with @ is told, as they
+ * are when a person writes it. A stored answer's body is `{ id }`.
+ */
+export async function commentOnWorkWithKey(
+  database: AppDatabase,
+  request: KeyRequest,
+  workUnitId: string,
+  read: () => Promise<{ idempotencyKey: string; body: string }>,
+): Promise<IdempotentOutcome | null> {
+  const work = idSchema.safeParse(workUnitId);
+  if (!work.success) return null;
+  return withKey(database, request, 'write', read, async (_tx, scope, input) =>
+    runIdempotent(
+      scope.database,
+      scope.context,
+      {
+        key: idempotencyKeyOf(scope, input.idempotencyKey),
+        requestHash: requestHash(['POST', 'key/comments', work.data, input.body]),
+      },
+      (joined) =>
+        addWorkComment(joined, scope.context, { workUnitId: work.data, body: input.body }),
+      (comment) => ({ status: 201, body: { id: comment.id } }),
+    ),
+  );
 }
 
 export type SubscriptionView = {
@@ -266,7 +427,7 @@ export async function createWebhookSubscription(
     .object({
       name,
       url: z.string().trim().max(500),
-      eventTypes: z.array(z.enum(WEBHOOK_EVENT_TYPES)).min(1).max(4),
+      eventTypes: z.array(z.enum(WEBHOOK_EVENT_TYPES)).min(1).max(WEBHOOK_EVENT_TYPES.length),
     })
     .safeParse(raw);
   if (!parsed.success || !isAllowedWebhookUrl(parsed.data.url)) throw new AppError('INVALID_INPUT');
@@ -319,7 +480,7 @@ export async function setWebhookSubscriptionActive(
         stopCode: null,
         version: input.version + 1,
         // Starting again begins from now, so a pause never turns into a burst of old news.
-        ...(input.active ? { eventsAfter: new Date() } : {}),
+        ...(input.active ? { eventsAfter: new Date(), eventsAfterId: null } : {}),
       })
       .where(
         and(

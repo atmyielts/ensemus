@@ -1,6 +1,6 @@
 // For the secret broker in workers only (enforced by lint). This role can read sealed secrets for
 // the bound tenant and nothing else.
-import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
 import { openDatabase, type EnsemusDrizzle } from './connection';
 import { sealedSecrets } from './schema';
 
@@ -37,21 +37,73 @@ export async function readSealedSecret(
   return rows[0] ?? null;
 }
 
-export function listTenantSecrets(db: EnsemusDrizzle, organizationId: string) {
-  return bound(db, organizationId, (tx) =>
-    tx.select().from(sealedSecrets).where(isNull(sealedSecrets.revokedAt)),
+/** The tenant's live secrets that another key than this one sealed, by ID. */
+export async function listSecretsNotUnder(
+  db: EnsemusDrizzle,
+  organizationId: string,
+  keyId: string,
+): Promise<string[]> {
+  const rows = await bound(db, organizationId, (tx) =>
+    tx
+      .select({ id: sealedSecrets.id })
+      .from(sealedSecrets)
+      .where(and(ne(sealedSecrets.keyId, keyId), isNull(sealedSecrets.revokedAt))),
   );
+  return rows.map((row) => row.id);
 }
 
-export function replaceWrappedKey(
+/**
+ * Puts one live secret's data key under another key (ADR-073 D2). The row is locked before it is read, so a
+ * refresh that reseals the same secret meanwhile cannot have its new value paired with the old data key.
+ * `rewrap` runs inside the lock: it answers null when there is nothing to do, and throws to leave the row as
+ * it is.
+ */
+export function rewrapSecret(
   db: EnsemusDrizzle,
   organizationId: string,
   secretId: string,
-  wrapped: { keyId: string; wrappedKey: Buffer },
-) {
-  return bound(db, organizationId, (tx) =>
-    tx.update(sealedSecrets).set(wrapped).where(eq(sealedSecrets.id, secretId)),
-  );
+  rewrap: (row: SealedSecretRow) => { keyId: string; wrappedKey: Buffer } | null,
+): Promise<'stored' | 'nothing'> {
+  return bound(db, organizationId, async (tx) => {
+    const live = and(eq(sealedSecrets.id, secretId), isNull(sealedSecrets.revokedAt));
+    const [row] = await tx.select().from(sealedSecrets).where(live).for('update');
+    const next = row ? rewrap(row) : null;
+    if (!next) return 'nothing';
+    const { keyId, wrappedKey } = next;
+    await tx.update(sealedSecrets).set({ keyId, wrappedKey }).where(live);
+    return 'stored';
+  });
+}
+
+export type SealingKeyUse = {
+  /** Null for mail about someone's own account, which belongs to no company. */
+  organizationId: string | null;
+  place: 'secrets' | 'webhooks' | 'mail';
+  keyId: string;
+  count: number;
+  /** When the last of them stops being needed by itself. Only mail does. */
+  neededUntil: Date | null;
+};
+
+/**
+ * Which key sealed what is still in use, in every company: IDs, counts and a time, never a sealed value
+ * (0931). Mail counts while it may still be sent, because only its worker opens it and then erases it.
+ */
+export async function sealingKeyUse(db: EnsemusDrizzle): Promise<SealingKeyUse[]> {
+  const { rows } = await db.execute<{
+    organization_id: string | null;
+    place: SealingKeyUse['place'];
+    key_id: string;
+    held: number;
+    needed_until: Date | string | null;
+  }>(sql`select * from secrets.sealing_key_use()`);
+  return rows.map((row) => ({
+    organizationId: row.organization_id,
+    place: row.place,
+    keyId: row.key_id,
+    count: Number(row.held),
+    neededUntil: row.needed_until === null ? null : new Date(row.needed_until),
+  }));
 }
 
 /** A whole new seal for one secret: a fresh data key, wrapped, and the value under it. */

@@ -379,7 +379,8 @@ export async function resolveTenantContext(
   return withUserTx(database, userId, (tx) => readMembershipInTx(tx, userId, organizationId));
 }
 
-async function readMembershipInTx(
+/** For this package only: the index does not export it, so a context still comes from one of the helpers here. */
+export async function readMembershipInTx(
   tx: Tx,
   userId: string,
   organizationId: string,

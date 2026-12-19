@@ -428,6 +428,8 @@ export type WorkFilter = {
   due?: 'overdue' | 'week';
   /** Words in the title, in any case. */
   text?: string;
+  /** Only work that this member can read as well, by the same rule (ADR-076). */
+  alsoReadableBy?: string;
 };
 
 /** Work still moving comes before work that has ended, and what needs a person comes first of all. */
@@ -485,6 +487,9 @@ function matching(context: TenantContext, filter: WorkFilter, now: Date) {
         ? and(unfinished, gte(workUnits.dueAt, week.from), lt(workUnits.dueAt, week.to))
         : undefined,
     filter.text?.trim() ? ilike(workUnits.title, likePattern(filter.text)) : undefined,
+    filter.alsoReadableBy
+      ? readableWork(workUnits.id, sql`${filter.alsoReadableBy}::uuid`)
+      : undefined,
   );
 }
 
