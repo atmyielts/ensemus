@@ -5,7 +5,7 @@ area: op-run
 tickets: [COMM-06]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [docs/00-foundation/adr/ADR-036-release-readiness.md, infrastructure/scripts/parity-gate.mjs, infrastructure/scripts/run-all-gates.sh, infrastructure/scripts/generate-test-secrets.mjs, infrastructure/compose/compose.yaml, infrastructure/compose/compose.test.yaml, infrastructure/compose/compose.airgap.yaml, tests/parity/rules.ts, tests/parity/catalog.ts, tests/parity/contract.ts, tests/parity/seams.ts, tests/parity/harness.ts, tests/parity/wiring.ts, tests/unit/gates.test.ts, .github/workflows/ci.yml, vitest.config.ts]
+sources: [docs/00-foundation/adr/ADR-036-release-readiness.md, infrastructure/scripts/parity-gate.mjs, infrastructure/scripts/test-stack-settings.mjs, infrastructure/scripts/run-all-gates.sh, infrastructure/scripts/generate-test-secrets.mjs, infrastructure/compose/compose.yaml, infrastructure/compose/compose.test.yaml, infrastructure/compose/compose.airgap.yaml, tests/parity/rules.ts, tests/parity/catalog.ts, tests/parity/contract.ts, tests/parity/seams.ts, tests/parity/harness.ts, tests/parity/wiring.ts, tests/unit/gates.test.ts, .github/workflows/ci.yml, vitest.config.ts]
 tests: []
 ---
 
@@ -19,7 +19,7 @@ The gate runs one release in all three modes and compares what each one did. The
 
 ## Before you run it
 
-**Run it on a machine you can wipe, never on a deployment.** The gate uses the Compose project `ensemus`, unless `COMPOSE_PROJECT_NAME` names another. It runs `docker compose down -v --remove-orphans` before each round and at the end. That deletes the volumes of any stack of that name on the host, with its database and files.
+**Run it on a machine of its own, never on a deployment.** It builds images under the same names an install uses, and needs the same network addresses. It runs `docker compose down -v --remove-orphans` before each round and at the end, which deletes the volumes of its Compose project, with their database and files. So it makes a project of its own, named `ensemus-parity-` and a number. If `COMPOSE_PROJECT_NAME` is set, the name has to start with `ensemus-parity`, `ensemus-gates` or `ensemus-ci`. Any other name is refused before anything is deleted, and so is `ensemus`, the name of a real install.
 
 It needs Docker, a clean commit and the time for one build and three full stacks. CI gives the job up to an hour.
 
@@ -119,6 +119,7 @@ The gate removes `.local/parity` when it starts, so keep what you need. CI keeps
 
 | What you see | What it means | What to do |
 |---|---|---|
+| `Mode parity requires an explicitly disposable ... project. No cleanup was performed.` | `COMPOSE_PROJECT_NAME` names a project that could be a real one | Unset it, and let the gate choose |
 | `Set ENSEMUS_PARITY_MODE to cloud, byom or sovereign` | The test project ran without the gate | Run the gate |
 | `Told to test <mode>, but the deployment says it is ...` | The running stack is not the mode under test. The file stops, and the gate says the suite did not finish | Check for another stack, and for `ENSEMUS_MODE` set in your shell or in a Compose file |
 | `FAILED: the parity suite did not finish in <mode>.` | The suite broke before a scenario reported, and exit status is 1 | Read the suite's output above it |

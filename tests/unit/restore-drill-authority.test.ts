@@ -24,6 +24,7 @@ vi.mock('../../infrastructure/scripts/sovereign-backup.mjs', () => ({
   loadTool: vi.fn(),
   openStore: vi.fn(),
 }));
+import { compose as composeCall } from '../../infrastructure/scripts/sovereign-backup.mjs';
 import {
   AUTHORITY_SERVICE,
   COOLDOWN_MARGIN_MS,
@@ -33,7 +34,9 @@ import {
   authorityReview,
   checkReviewDirectory,
   cooldownWait,
+  crossOrgEnabled,
   operatorIdentity,
+  prepareCleanInstance,
   readInspection,
   refusedBeforeAcknowledgment,
 } from '../../infrastructure/scripts/restore-drill.mjs';
@@ -63,6 +66,63 @@ const answers = {
 
 const folder = mkdtempSync(join(tmpdir(), 'restore-drill-unit-'));
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
+
+describe('an emptied project gets what a restore expects before the restore runs', () => {
+  const configuration = (enabled?: string) =>
+    JSON.stringify({
+      services: {
+        'provision-federation': { environment: { ENSEMUS_CROSS_ORG_ENABLED: enabled } },
+      },
+    });
+  const steps = async (enabled?: string) => {
+    const order: string[] = [];
+    vi.mocked(composeCall).mockImplementation((_values: unknown, ...args: string[]) => {
+      order.push(args.join(' '));
+      return args.includes('config') ? configuration(enabled) : '';
+    });
+    await prepareCleanInstance(
+      { project: 'drill' },
+      {
+        ensureBucket: async () => {
+          order.push('bucket');
+        },
+      },
+    );
+    return order;
+  };
+
+  it('creates the logins the dump grants to, and the bucket, and never migrates first', async () => {
+    const order = await steps('false');
+    expect(order).toEqual([
+      'up --detach --wait postgres objects',
+      'run --rm --no-deps provision-roles',
+      '--profile federation config --format json',
+      'run --rm --no-deps temporal-schema',
+      'bucket',
+    ]);
+  });
+
+  it('adds the cross-organization login only where the settings turn that work on', async () => {
+    expect(await steps('true')).toContain(
+      '--profile federation run --rm --no-deps provision-federation',
+    );
+    expect(crossOrgEnabled(configuration('true'))).toBe(true);
+    expect(crossOrgEnabled(configuration('false'))).toBe(false);
+    expect(crossOrgEnabled(configuration())).toBe(false);
+    expect(crossOrgEnabled('{}')).toBe(false);
+  });
+
+  it('runs only services compose.yaml has, with the logins `migrate` waits for', () => {
+    const stack = parse(readFileSync(resolve('infrastructure/compose/compose.yaml'), 'utf8')) as {
+      services: Record<string, { depends_on?: Record<string, unknown>; profiles?: string[] }>;
+    };
+    expect(Object.keys(stack.services.migrate!.depends_on!)).toEqual(
+      expect.arrayContaining(['provision-roles', 'provision-federation']),
+    );
+    expect(stack.services['provision-federation']!.profiles).toEqual(['federation']);
+    expect(stack.services['temporal-schema']).toBeDefined();
+  });
+});
 
 describe('the authority steps run as the migrator one-shot, with every body in the review folder', () => {
   it('runs auth-restore.js in `migrate`, the service whose only database login is the migrator', () => {

@@ -1716,6 +1716,13 @@
       "when": 1796620751000,
       "tag": "0920_model_job_record_names",
       "breakpoints": true
+    },
+    {
+      "idx": 245,
+      "version": "7",
+      "when": 1796707151000,
+      "tag": "0921_restore_open_sessions",
+      "breakpoints": true
     }
   ]
 }

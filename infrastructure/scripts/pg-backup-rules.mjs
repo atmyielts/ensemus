@@ -12,6 +12,8 @@ export const BACKUP_ID = /^[0-9]{8}T[0-9]{6}Z$/;
 const WAL_SEGMENT = /^[0-9A-F]{24}$/;
 const WAL_BACKUP_HISTORY = /^[0-9A-F]{24}\.[0-9A-F]{8}\.backup$/;
 const WAL_PARTIAL = /^[0-9A-F]{24}\.partial$/;
+/** The folder archive-wal.sh gives each database: the identifier PostgreSQL made with its data folder. */
+const SYSTEM_ID = /^[0-9]{1,20}$/;
 const WAL_TIMELINE_HISTORY = /^[0-9A-F]{8}\.history$/;
 
 /** Where offsite.sh puts things in the backup bucket. pg-backup-prune.mjs reads and deletes only under these. */
@@ -62,7 +64,9 @@ export function parseBackupMetadata(text) {
     typeof value.finishedAt !== 'string' ||
     !Number.isFinite(Date.parse(value.finishedAt)) ||
     !Number.isSafeInteger(value.bytes) ||
-    value.bytes < 1
+    value.bytes < 1 ||
+    (value.systemId !== undefined &&
+      (typeof value.systemId !== 'string' || !SYSTEM_ID.test(value.systemId)))
   )
     throw new Error('BACKUP_METADATA_INVALID');
   return {
@@ -71,6 +75,8 @@ export function parseBackupMetadata(text) {
     sha256: value.sha256,
     finishedAt: value.finishedAt,
     bytes: value.bytes,
+    // Missing from a backup taken before the archive had a folder for each database.
+    ...(value.systemId === undefined ? {} : { systemId: value.systemId }),
   };
 }
 
@@ -86,9 +92,14 @@ export function walOrderKey(name) {
 
 /**
  * Which base backups and WAL files in the offsite copy may go. `backups` is every parsed metadata entry;
- * `walNames` every file name under the WAL prefix. Nothing is planned when there is no backup at all, and a
- * WAL file is kept unless it orders before the oldest kept backup's start, so every kept backup can still be
+ * `walNames` every file name under the WAL prefix, `<system identifier>/<file>` or, from before the archive had
+ * those folders, `<file>`. Nothing is planned when there is no backup at all, and a WAL file is kept unless it
+ * orders before the start of the oldest kept backup of its own database, so every kept backup can still be
  * brought forward to the end of the archive. A name that is not WAL is kept and counted, never deleted.
+ *
+ * When every backup of a database goes, its WAL goes with them. A folder with no backup listed at all is kept:
+ * it may be a new database whose first backup is still being copied. A backup without a systemId has WAL beside
+ * the folders and then inside one that it does not name, so while one is kept nothing in any folder goes.
  */
 export function planPrune(backups, walNames, policy, now) {
   if (!Array.isArray(backups) || !Array.isArray(walNames)) throw new Error('PRUNE_INPUT_INVALID');
@@ -110,19 +121,29 @@ export function planPrune(backups, walNames, policy, now) {
     if (index === 0 || index < policy.keepCount || recent) keep.push(backup);
     else drop.push(backup);
   });
-  const oldestKept = keep.reduce((a, b) =>
-    walOrderKey(a.startWal) <= walOrderKey(b.startWal) ? a : b,
-  );
-  const floor = walOrderKey(oldestKept.startWal);
+  const BESIDE = '';
+  const groupOf = (backup) => backup.systemId ?? BESIDE;
+  const listed = new Set(backups.map(groupOf));
+  const floors = new Map();
+  for (const backup of keep) {
+    const key = walOrderKey(backup.startWal);
+    const floor = floors.get(groupOf(backup));
+    if (floor === undefined || key < floor) floors.set(groupOf(backup), key);
+  }
   const dropWal = [];
   let unknown = 0;
-  for (const name of walNames) {
+  for (const path of walNames) {
+    const slash = path.indexOf('/');
+    const group = slash < 0 ? BESIDE : path.slice(0, slash);
+    const name = path.slice(slash + 1);
     const key = walOrderKey(name);
-    if (key === null) {
-      if (!WAL_TIMELINE_HISTORY.test(name)) unknown += 1;
+    if (key === null || (slash >= 0 && !SYSTEM_ID.test(group))) {
+      if (key !== null || !WAL_TIMELINE_HISTORY.test(name)) unknown += 1;
       continue;
     }
-    if (key < floor) dropWal.push(name);
+    if (!listed.has(group) || (group !== BESIDE && floors.has(BESIDE))) continue;
+    const floor = floors.get(group);
+    if (floor === undefined || key < floor) dropWal.push(path);
   }
   return {
     keep: keep.map((b) => b.id),

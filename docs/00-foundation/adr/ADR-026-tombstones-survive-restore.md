@@ -44,7 +44,7 @@ A Temporal outage does not stop the ledger either. Entries use no Temporal call,
 3. Records that the bytes must go, deletes them, checks they have gone, and marks that done.
 4. Writes one audit row (`artifact.deletion_reapplied`) if anything changed.
 
-Step 3 follows the first transaction, as in an ordinary deletion. If the store refuses, access is already blocked, the row says the bytes still have to go, and the upkeep sweep or another run finishes it. Running it twice changes nothing. It prints counts and IDs, no names, and exits non-zero if an entry failed, was not valid or is waiting for a decision.
+Step 3 follows the first transaction, as in an ordinary deletion. If the store refuses, access is already blocked, the row says the bytes still have to go, and the upkeep sweep or another run finishes it. Running it twice changes nothing. It prints counts and IDs, no names, and exits non-zero if an entry failed, was not valid or is waiting for a decision. With `--report` it changes nothing and names each entry it would act on, whatever its kind. An entry for a meeting or a comment waits for nobody, so that is where an operator sees one before it is applied.
 
 An entry for an organization the backup predates has its bytes removed and writes no rows: the foreign key would refuse them, and nobody can reach an organization that is not there.
 

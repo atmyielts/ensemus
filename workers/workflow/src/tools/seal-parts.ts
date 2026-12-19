@@ -21,6 +21,9 @@ import {
 } from '@ensemus/sovereign/backup';
 import { parseRecipientPublicKey, recipientKeyId, seal } from '@ensemus/sovereign/sealed';
 
+// The backup script asks this before it takes anything, from the same copy of the rules the manifest obeys.
+export { backupNamesRefusal } from '@ensemus/sovereign/backup';
+
 /** Refuses to replace a file, so a second backup into the same folder cannot damage the first. */
 async function writeNew(path: string, body: Buffer) {
   await mkdir(dirname(path), { recursive: true });

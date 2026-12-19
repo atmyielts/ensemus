@@ -96,7 +96,7 @@ on their own install.
    stops the restore. Every partial restore retry creates fresh generations before new object bytes.
    The real 15-minute cooldown is a minimum, not automatic admission.
 4. **Start Temporal, and nothing else.** The reconcile asks it about runs. **If Temporal is not restored, every run looks closed to it**, and applying would fail all of that work, so check this first.
-5. **Read the report.** This changes nothing, the ledger included:
+5. **Read the report.** This changes nothing, the ledger included. `entry_unconfirmed` names each entry that waits for step 6, and `entry_to_apply` each one step 7 applies without asking, a meeting's and a comment's included:
 
    ```sh
    node dist/restore-reconcile.js
@@ -132,7 +132,7 @@ on their own install.
 
    **Which migration check describes the database now.** Each of these migrations ends with a postcondition that runs once, when the migration is applied, and is never run again: no gate, script or later migration re-executes it. 0551 moved the revoke transition in `record_raw_native_birth` off 0550's write predicate, so 0550's own postcondition, which counts that predicate twice there, no longer holds on a database migrated past 0551 and refuses with `RAW_ACTIVE_RESTORE_POSTCONDITION` if run by hand. That is expected and is not a fault in the restored database. 0551's postcondition checks 0550's entry points, the write predicate's grants, the `admit_raw_put` rewrite and the birth trigger, plus 0551's own changes, and is the one that describes the database. It does not check 0550's requalification table. `tests/integration/raw-restore-active-source-closure.test.ts` (not yet run) records this. With only 0550's transition put back, in a rolled-back transaction, it shows that 0550's postcondition holds, including that table's forced RLS and the absence of grants on it. It also runs 0551's postcondition again with each of 0551's rewrites, wraps and grants undone in turn, checking that it refuses each one.
 
-   Anything not re-proven makes the command exit 1. `reapply-ledger.js` takes the same options.
+   Anything not re-proven makes the command exit 1. `reapply-ledger.js` takes the same options, and `--report`, which names what it would do and changes nothing.
 
 8. **Review what it lists**, below. Running it again is always safe, and changes nothing that has already been done.
 9. **Start the web tier and other workers only after exact-generation authority acknowledgment AND
