@@ -17,7 +17,7 @@ After a restore, one company stays locked until its deletions are applied again.
 
 **D3. What 0931 allows.** The platform worker's login may change the two columns that say which key wraps a webhook's secret, together and with nothing else in the row. The broker's login may ask one function which key seals how many things in each company. It answers with IDs, counts and a time, and no login can read more rows than before. Links in queued mail are not moved, because 0571 fixes a link until its message settles and then erases it. They are counted until they run out, which is 7 days at most.
 
-**D4. Settings reach their service, empty until set.** Compose now passes the export retention, the mail relay's own certificate authority, the canary list, the two assistant limits and the deployment-wide sign-in. Every reader takes empty as unset. A file is mounted only by an optional Compose file of its own.
+**D4. Settings reach their service, empty until set.** Compose now passes the export retention, the mail relay's own certificate authority, the canary list, the two assistant limits and the deployment-wide sign-in. Every reader takes empty as unset. A file is mounted only by an optional Compose file of its own. The sign-in client secret is named only there too, so the standard set-up gives the web tier no client secret setting at all.
 
 **D5. One button for the deployment's own sign-in.** The sign-in page shows "Continue with" and the operator's name for the provider, only when its address is set. It starts the route that was already there, on the server, with that route's own limits, origin check and cookies.
 

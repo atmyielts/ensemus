@@ -111,10 +111,10 @@ services:
       # in PostgreSQL and expires unsent if no worker comes.
       ENSEMUS_MAIL_ENABLED: ${ENSEMUS_MAIL_ENABLED:-false}
       # One sign-in provider for everyone here, over OIDC. Its button shows only when the address is set, and
-      # says "Continue with" the name. The client secret is a file (compose.sign-in.yaml).
+      # says "Continue with" the name. The client secret is a file only compose.sign-in.yaml mounts and names, so
+      # without that file nothing here holds one.
       ENSEMUS_OIDC_DISCOVERY_URL: ${ENSEMUS_OIDC_DISCOVERY_URL:-}
       ENSEMUS_OIDC_CLIENT_ID: ${ENSEMUS_OIDC_CLIENT_ID:-}
-      ENSEMUS_OIDC_CLIENT_SECRET_FILE: ${ENSEMUS_OIDC_CLIENT_SECRET_FILE:-}
       ENSEMUS_OIDC_NAME: ${ENSEMUS_OIDC_NAME:-}
       # Alerts (ADR-044), by their public halves only: each is offered when it is set and the `alerts`
       # profile is running. The bot token and the VAPID private key go to the alert worker alone.

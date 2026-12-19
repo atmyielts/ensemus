@@ -20,7 +20,6 @@ const SETTINGS: Record<string, string[]> = {
   ENSEMUS_AGENT_ARTIFACT_MAX_BYTES: ['agent-worker'],
   ENSEMUS_OIDC_DISCOVERY_URL: ['web'],
   ENSEMUS_OIDC_CLIENT_ID: ['web'],
-  ENSEMUS_OIDC_CLIENT_SECRET_FILE: ['web'],
   ENSEMUS_OIDC_NAME: ['web'],
   SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE: SEALED,
 };
@@ -34,6 +33,12 @@ describe('settings an operator may leave unset', () => {
     for (const service of to)
       expect(base.services[service]!.environment![name]).toBe(`\${${name}:-}`);
     expect(guide).toContain(name.replace(/_FILE$/, ''));
+  });
+
+  // tests/stack/platform.test.ts holds the assembled stack to the same: only the connector worker has one.
+  it('names no client secret for the web tier until the sign-in overlay is used', () => {
+    expect(Object.keys(base.services.web!.environment!).join()).not.toMatch(/CLIENT_SECRET/);
+    expect(guide).toContain('ENSEMUS_OIDC_CLIENT_SECRET');
   });
 
   it.each([

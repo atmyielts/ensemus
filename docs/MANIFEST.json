@@ -277,8 +277,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-073-restore-lock-and-sealing-key.md",
-      "size_bytes": 5265,
-      "sha256": "b085db2cad7e45fdfcbeffaca7b2bde8a0a0714ce0354fa15347ac0b4a695cf4"
+      "size_bytes": 5391,
+      "sha256": "12599095a91d295b7a35cada6a3ca2403a1eb58bf510d1a29132aa32064d3530"
     },
     {
       "path": "00-foundation/adr/ADR-074-checked-skills-and-company-limits.md",
