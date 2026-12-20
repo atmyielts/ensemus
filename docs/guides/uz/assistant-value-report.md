@@ -10,21 +10,21 @@ Yordamçilarni e’lon qiladigan xodimlar uçun oylik sahifa: har bir yordamçi 
 
 ## U qayerda
 
-**Yordamçilar** sahifasini oçing. Pastda **Yordamçilar bu oyda nimalar qildi** havolasini tanlang. Havolani taşkilot egalari va administratorlari kóradi. Oylar orasida ótiş uçun **Oldingi oy** va **Keyingi oy** tugmalaridan foydalaning.
+**Yordamçilar** sahifasini oçing. Pastda **Yordamçilar bu oyda nimalar qildi** havolasini bosing. Havolani taşkilot egalari va administratorlar kóradi. Boşqa oyni kóriş uçun **Oldingi oy** yoki **Keyingi oy** tugmasini bosing.
 
 ## Nimani hisoblaydi
 
-Óşa oyda (UTC vaqti bilan) siz kóra oladigan vazifalarda yordamçi neça marta işga tuşirilganini. Yordamçi ózi uçun boşlagan qóşimça işga tuşiriş asosiysining bir qismi sifatida hisoblanadi.
+Óşa oyda (UTC vaqti bilan) siz kóra oladigan vazifalarda yordamçi neça marta işga tuşirilganini. Yordamçi óziga kómakka çaqirgan yordamçining işi alohida sanalmaydi, asosiy işga qóşiladi.
 
-- **Tugadi**: tekşiruvlardan ótgan javob bilan tugagan.
-- **Tasdiqlanmagan**: tekşiruvlar tasdiqlay olmagan javob bilan yoki Ensemus’dan taşqarida bajarilgan, ammo tasdiqlab bólmagan amal bilan tugagan.
+- **Tugadi**: iş tugagan, javobi tekşiruvlardan ótgan.
+- **Tasdiqlanmagan**: javobi tekşiruvdan ótmagan yoki Ensemus’dan taşqarida qilgan işini tasdiqlab bólmagan.
 - **Xodim tóxtatgan**: kimdir tóxtatiş tugmasini bosgan.
-- **Boşqaça yakunlangan**: xato bilan tugagan, byudjeti yoki vaqti tugagan yoxud qoida ruxsat bermagan.
+- **Boşqaça yakunlangan**: xatolik yuz bergan, byudjeti yoki vaqti yetmagan yoki qoida ruxsat bermagan.
 - **Davom etmoqda**: hali tugamagan.
-- **Sóralgan tasdiqlar** va **Rad etilgan**: tasdiq kerak bólgan sórovlar va ulardan neçtasi rad etilgani.
-- **Keyinçalik bajarilgan vazifalar**: vazifasini keyinçalik xodim bajarilgan deb belgilagan işga tuşirişlar. Bu vazifaning hammasini yordamçi bajargan degani emas.
-- **Hisobga olingan xarajat**: işga tuşiriş davomida qayd etilgan summa. Bu hisob-faktura emas, taxminiy summa bólişi mumkin.
+- **Sóralgan tasdiqlar** va **Rad etilgan**: neçta tasdiq sóralgani va ulardan neçtasi rad etilgani.
+- **Keyinçalik bajarilgan vazifalar**: yordamçi işlagan va xodim keyinroq bajarilgan deb belgilagan vazifalar. Bu işning hammasini yordamçi qilgan degani emas.
+- **Hisobga olingan xarajat**: iş davomida yozib borilgan summa. Bu hisob-faktura emas, taxminiy bólişi mumkin.
 
 ## Nima qilmaydi
 
-Sahifa faqat yozuvlardagi faktlarni kórsatadi. U heç bir xodimga yoki yordamçiga baho qóymaydi va işga tuşiriş nega şunday tugaganini taxmin qilmaydi. Siz kóra olmaydigan vazifalardagi işga tuşirişlar hisobga olinmaydi, şuning uçun ikki xodim turli raqamlarni kórişi mumkin.
+Sahifada faqat yozuvlardagi faktlar kórinadi. Heç bir xodim yoki yordamçiga baho qóyilmaydi, iş nega şunday tugagani ham taxmin qilinmaydi. Siz kóra olmaydigan vazifalar hisobga kirmaydi, şuning uçun ikki xodimda raqamlar har xil bólişi mumkin.

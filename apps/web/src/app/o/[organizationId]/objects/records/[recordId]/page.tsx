@@ -55,7 +55,8 @@ export default async function RecordPage({
   const choices = [];
   for (const definition of type.relations) {
     const targetType = types.find((each) => each.slug === definition.toTypeSlug);
-    if (!targetType) continue;
+    // Nothing can be linked to or from an archived type, so it is not offered.
+    if (targetType?.state !== 'active' || type.state !== 'active') continue;
     const targets = await listObjectRecords(database, context, {
       typeId: targetType.id,
       limit: 100,
@@ -79,6 +80,13 @@ export default async function RecordPage({
         <ErrorNotice code={invalidCursor ? 'INVALID_INPUT' : undefined} t={t} />
         <div className="detail-layout">
           <div className="stack">
+            {type.state === 'archived' && (
+              <p className="notice">
+                {t(
+                  'The type of this record is archived, so the record can be read but not changed.',
+                )}
+              </p>
+            )}
             {record.typeVersionNumber < type.currentVersionNumber && (
               <p className="notice" role="status">
                 {t(

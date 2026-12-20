@@ -11,7 +11,7 @@ export const COMPANY_DATA: Phrases = {
   'Outside action receipt': { uz: 'Taşqi tizim tasdiǵi', ru: 'Подтверждение из внешней системы' },
   'Audit record': { uz: 'Amallar tarixidagi yozuv', ru: 'Запись в истории действий' },
   'No history came with this work.': {
-    uz: 'Bu vazifa bilan birga tarix kelmagan.',
+    uz: 'Bu vazifaga qóşilib tarix kelmagan.',
     ru: 'Вместе с этой задачей история не передавалась.',
   },
   'What was recorded': { uz: 'Qayd etilgan ma’lumotlar', ru: 'Записанные данные' },
@@ -46,28 +46,28 @@ export const COMPANY_DATA: Phrases = {
   },
   'Invite each person as usual, then link them here. Linking moves what they owned to them, and grants no role: they keep the access they joined with.':
     {
-      uz: 'Har bir xodimni odatdagidek taklif qiling, keyin şu yerda boǵlang. Şunda u avval mas’ul bólgan hamma narsa unga ótadi. Roli ózgarmaydi: taşkilotga qanday huquq bilan qóşilgan bólsa, óşa huquq qoladi.',
+      uz: 'Har bir xodimni odatdagidek taklif qiling, keyin şu yerda boǵlang. Şunda u avval mas’ul bólgan hamma narsa unga ótadi. Roli ózgarmaydi: taşkilotga qanday ruxsat bilan qóşilgan bólsa, şunday qoladi.',
       ru: 'Пригласите каждого сотрудника как обычно, затем свяжите его здесь с записью из архива. К нему перейдёт всё, за что он отвечал раньше. Роль при этом не меняется: у сотрудника остаётся тот доступ, с которым он присоединился.',
     },
   'Nobody here is free to link yet. Invite them first.': {
-    uz: 'Hozirça boǵlaş mumkin bólgan xodim yóq. Avval uni taklif qiling.',
+    uz: 'Hozirça boǵlasa bóladigan xodim yóq. Avval xodimlarni taklif qiling.',
     ru: 'Пока нет сотрудника, с которым можно связать эту запись. Сначала пригласите его.',
   },
   'Member here': { uz: 'Bu taşkilotdagi xodim', ru: 'Сотрудник этой организации' },
   'Link {name}': { uz: 'Boǵlaş: {name}', ru: 'Связать: {name}' },
   Linking: { uz: 'Boǵlanmoqda', ru: 'Связывание' },
   'action:Link': { uz: 'Boǵlaş', ru: 'Связать' },
-  'Waiting to be brought in': { uz: 'Import qilinişini kutmoqda', ru: 'Ожидает импорта' },
+  'Waiting to be brought in': { uz: 'Import qilinişi kutilmoqda', ru: 'Ожидает импорта' },
   'Done, with warnings': {
     uz: 'Bajarildi, ogohlantirişlar bor',
     ru: 'Выполнено, есть предупреждения',
   },
   '{count} restricted records were left out when the archive was made, so they are not here.': {
-    uz: 'Arxiv tayyorlanganda kiritilmagan qat’iy maxfiy yozuvlar: {count}. Şuning uçun ular bu yerda yóq.',
+    uz: 'Arxivga kiritilmagan qat’iy maxfiy yozuvlar: {count}. Şuning uçun ular bu yerda yóq.',
     ru: 'Строго конфиденциальных записей, не включённых в архив: {count}. Поэтому здесь их нет.',
   },
   '{count} Sandbox run receipts stayed private in the source workspace.': {
-    uz: 'Avvalgi taşkilotda qolgan sinov hisobotlari: {count}. Ular boşqalarga berilmaydi.',
+    uz: 'Avvalgi taşkilotda qolgan sinov hisobotlari: {count}. Ular faqat óşa yerda oçiq.',
     ru: 'Отчётов о пробных запусках, оставшихся в прежней организации: {count}. Они не передаются.',
   },
   '{count} files had been deleted at the source, so they were not brought back, and they stay deleted here.':
@@ -77,44 +77,44 @@ export const COMPANY_DATA: Phrases = {
     },
   '{count} people are not linked to a member here yet. What they owned is held by whoever asked for this import until you link them.':
     {
-      uz: 'Bu taşkilot xodimi bilan hali boǵlanmaganlar: {count}. Boǵlamaguningizça, ular mas’ul bólgan hamma narsa importni sóragan xodimda turadi.',
+      uz: 'Bu taşkilotdagi xodimga hali boǵlanmaganlar: {count}. Siz boǵlamaguningizça ular mas’ul bólgan hamma narsa importni sóragan xodimda turadi.',
       ru: 'Ещё не связаны с сотрудниками этой организации: {count}. Пока вы их не свяжете, за их задачи и материалы отвечает тот, кто запросил импорт.',
     },
   '{count} connections came with no credential, and stay off until someone here sets them up again.':
     {
-      uz: 'Kiriş ma’lumotlarisiz kelgan ulanişlar: {count}. Kimdir qayta sozlamaguniça, ular óçirilgan turadi.',
+      uz: 'Kiriş ma’lumotlarisiz kelgan ulanişlar: {count}. Kimdir qayta sozlamagunça ular óçiq turadi.',
       ru: 'Подключений, перенесённых без данных для входа: {count}. Они отключены, пока кто-нибудь не настроит их заново.',
     },
   '{count} sections of the archive are not something this release can read, so they were not imported.':
     {
-      uz: 'Bu versiya óqiy olmaydigan arxiv bólimlari: {count}. Ular import qilinmadi.',
+      uz: 'Bu versiya óqiy olmaydigan arxiv bólimlari: {count}. Şuning uçun ular import qilinmadi.',
       ru: 'Разделов архива, которые эта версия не умеет читать: {count}. Они не импортированы.',
     },
   '{count} files had no contents in the archive, so only their records could be noted.': {
-    uz: 'Arxivda mazmuni bólmagan fayllar: {count}. Ular haqidagi yozuvlargina saqlandi.',
+    uz: 'Arxivda mazmuni bólmagan fayllar: {count}. Faqat ular haqidagi yozuv saqlandi.',
     ru: 'Файлов, содержимого которых в архиве не оказалось: {count}. Сохранены только записи о них.',
   },
   '{count} links pointed at something the archive does not hold, so those links were left out.': {
-    uz: 'Arxivda yóq yozuvlarga olib boradigan boǵlanişlar: {count}. Ular kiritilmadi.',
+    uz: 'Arxivda yóq narsaga olib boradigan boǵlanişlar: {count}. Ular kiritilmadi.',
     ru: 'Связей с записями, которых нет в архиве: {count}. Они не перенесены.',
   },
   '{count} pieces of work were moving when the archive was made. Nothing restarted: each one waits here as blocked, for a person.':
     {
-      uz: 'Arxiv tayyorlanayotganda bajarilayotgan vazifalar: {count}. Ularning heç biri óz-ózidan davom etmadi: har biri “Tósiq bor” holatida xodimni kutmoqda.',
+      uz: 'Arxiv tayyorlanayotganda bajarilayotgan vazifalar: {count}. Heç biri ózi davom etmadi: har biri “Tósiq bor” holatida xodimni kutib turibdi.',
       ru: 'Задач, которые выполнялись, когда создавался архив: {count}. Ни одна не возобновилась сама: каждая ждёт сотрудника в статусе «Есть препятствие».',
     },
   '{count} definitions or historical records need review before they can be used here.': {
-    uz: 'Bu yerda işlatişdan oldin tekşiriş kerak bólgan sozlamalar va tarixiy yozuvlar: {count}.',
+    uz: 'Işlatişdan oldin tekşiriş kerak bólgan sozlamalar va tarixiy yozuvlar: {count}.',
     ru: 'Настроек и записей истории, которые нужно проверить перед использованием: {count}.',
   },
   '{count} uploaded originals need local processing before they can be searched. Their old search index was not copied.':
     {
-      uz: 'Qidiruvda çiqişi uçun şu yerda qayta işlanişi kerak bólgan asl fayllar: {count}. Ularning avvalgi qidiruv ma’lumotlari kóçirilmadi.',
+      uz: 'Şu yerda qayta işlanmagunça qidiruvda çiqmaydigan asl fayllar: {count}. Ularning avvalgi qidiruv ma’lumotlari kóçirilmadi.',
       ru: 'Исходных файлов, которые нужно обработать здесь, чтобы они находились в поиске: {count}. Прежние данные для поиска не скопированы.',
     },
   '{count} provider-backed documents remain reference material until the connection and its current permissions have been checked again.':
     {
-      uz: 'Taşqi xizmatdan olingan hujjatlar: {count}. Ulaniş va undagi ruxsatlar qayta tekşirilmaguniça, ulardan faqat ma’lumot uçun foydalaning.',
+      uz: 'Taşqi xizmatdan olingan hujjatlar: {count}. Ulaniş va undagi ruxsatlar qayta tekşirilmagunça ulardan faqat ma’lumot uçun foydalaning.',
       ru: 'Документов из внешних сервисов: {count}. Пока подключение и текущие права доступа не проверены заново, используйте их только как справочные.',
     },
   '{count} archive uses the older core-only format. It does not carry the complete agent and knowledge inventory.':
@@ -124,12 +124,12 @@ export const COMPANY_DATA: Phrases = {
     },
   '{count} files were placed in separate review storage. Their original input permissions could not be proven, so they were not added to work.':
     {
-      uz: 'Tekşiruv uçun alohida saqlanayotgan fayllar: {count}. Ularga avval kimlar ruxsat olganini tasdiqlab bólmadi, şuning uçun vazifalarga biriktirilmadi.',
+      uz: 'Tekşiriş uçun alohida saqlanayotgan fayllar: {count}. Ularni avval kimlar oça olgani aniq emas, şuning uçun vazifalarga biriktirilmadi.',
       ru: 'Файлов, отложенных для проверки: {count}. Подтвердить прежние права доступа к ним не удалось, поэтому к задачам они не прикреплены.',
     },
   '{count} file links were left inactive. Review the downloaded file and attach it yourself to the right work when appropriate.':
     {
-      uz: 'Faol bólmagan fayl boǵlanişlari: {count}. Faylni yuklab olib tekşiring va kerak bólsa, tegişli vazifaga ózingiz biriktiring.',
+      uz: 'Işlamaydigan fayl boǵlanişlari: {count}. Faylni yuklab olib tekşiring va kerak bólsa, tegişli vazifaga ózingiz biriktiring.',
       ru: 'Связей с файлами, которые не действуют: {count}. Скачайте файл, проверьте его и при необходимости сами прикрепите к нужной задаче.',
     },
   'The archive could not be read as an archive.': {
@@ -137,15 +137,15 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Не удалось прочитать архив.',
   },
   'The private key given does not open this archive. It was sealed to a different key.': {
-    uz: 'Berilgan yopiq kalit bu arxivni oçmaydi. Arxiv boşqa kalit bilan himoyalangan.',
+    uz: 'Bu yopiq kalit arxivni oçmaydi. Arxiv boşqa kalit bilan himoyalangan.',
     ru: 'Указанный закрытый ключ не открывает этот архив: он защищён другим ключом.',
   },
   'The list of contents inside the archive could not be trusted.': {
-    uz: 'Arxiv mundarijasining haqiqiyligini tasdiqlab bólmadi.',
+    uz: 'Arxiv mundarijasi haqiqiyligini tasdiqlab bólmadi.',
     ru: 'Не удалось подтвердить подлинность списка содержимого архива.',
   },
   'The archive does not hold exactly what its list of contents says it holds.': {
-    uz: 'Arxivdagi narsalar uning mundarijasiga tóliq mos kelmaydi.',
+    uz: 'Arxivdagi narsalar mundarijaga tóliq mos kelmaydi.',
     ru: 'Содержимое архива не совпадает с его списком содержимого.',
   },
   'A part of the archive does not match its recorded checksum.': {
@@ -153,7 +153,7 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Часть архива изменена или повреждена: контрольная сумма не совпадает.',
   },
   'The archive holds a path this format never makes, so it was refused.': {
-    uz: 'Arxivda bu formatda bólmaydigan fayl manzili bor, şuning uçun u qabul qilinmadi.',
+    uz: 'Arxivda bu formatda bólmaydigan fayl yóli bor, şuning uçun u qabul qilinmadi.',
     ru: 'В архиве есть путь к файлу, которого в этом формате быть не может, поэтому архив отклонён.',
   },
   'A record in the archive did not pass the checks it has to pass.': {
@@ -180,7 +180,7 @@ export const COMPANY_DATA: Phrases = {
     },
   'Whoever runs Ensemus for you brings the archive in from their own machine, so the private key that opens it never reaches this page. Give them the two references below.':
     {
-      uz: 'Arxivni Ensemus’ni boşqaradigan mutaxassis óz kompyuteridan import qiladi, şuning uçun uni oçadigan yopiq kalit bu sahifaga tuşmaydi. Mutaxassisga quyidagi ikkita kodni bering.',
+      uz: 'Arxivni Ensemus’ni boşqaradigan mutaxassis óz kompyuteridan import qiladi. Şuning uçun uni oçadigan yopiq kalit bu sahifaga tuşmaydi. Mutaxassisga quyidagi ikkita kodni bering.',
       ru: 'Архив импортирует со своего компьютера специалист, который обслуживает Ensemus, поэтому закрытый ключ от архива не попадает на эту страницу. Передайте ему два кода ниже.',
     },
   'Reference for this organization': { uz: 'Taşkilot kodi', ru: 'Код организации' },
@@ -196,18 +196,18 @@ export const COMPANY_DATA: Phrases = {
   Warnings: { uz: 'Ogohlantirişlar', ru: 'Предупреждения' },
   'These files are kept separately because their original input permissions could not be proven. They are not attached to work and are never used by an assistant automatically.':
     {
-      uz: 'Bu fayllar alohida saqlanadi, çunki ularga avval kimlar ruxsat olganini tasdiqlab bólmadi. Ular vazifalarga biriktirilmagan va yordamçilar ulardan óz-ózidan foydalanmaydi.',
+      uz: 'Bu fayllarni avval kimlar oça olgani aniq emas, şuning uçun ular alohida saqlanadi. Ular vazifalarga biriktirilmagan va yordamçilar ulardan óziça foydalanmaydi.',
       ru: 'Эти файлы хранятся отдельно, потому что подтвердить прежние права доступа к ним не удалось. Они не прикреплены к задачам, и ассистенты не используют их автоматически.',
     },
   "Download a ready file to review it. If appropriate, attach it yourself using Files on the {link}. This creates a new human upload; it does not approve the archive's original provenance.":
     {
-      uz: 'Tayyor faylni yuklab olib tekşiring. Kerak bólsa, {link} sahifasini oçib, “Fayllar” bólimida uni ózingiz biriktiring. Bunda fayl siz yuklagan yangi fayl hisoblanadi. Bu uning arxivdagi asl manbasini tasdiqlamaydi.',
+      uz: 'Tayyor faylni yuklab olib tekşiring. Kerak bólsa, {link} sahifasini oçib, “Fayllar” bólimida uni ózingiz biriktiring. Şunda u siz yuklagan yangi fayl hisoblanadi. Fayl arxivga aslida qayerdan kelgani bu bilan tasdiqlanmaydi.',
       ru: 'Скачайте готовый файл и проверьте его. При необходимости откройте {link} и прикрепите его сами в разделе «Файлы». Он будет считаться новым файлом, который загрузили вы. Исходное происхождение файла из архива это не подтверждает.',
     },
   'right piece of work': { uz: 'tegişli vazifa', ru: 'нужную задачу' },
   'No archived files are ready for this account. Files can also be blocked by current permissions or awaiting cleanup.':
     {
-      uz: 'Hozirça siz tekşira oladigan arxiv fayllari yóq. Ba’zi fayllarni joriy ruxsatlar tufayli oçib bólmasligi yoki ular óçirilişini kutayotgan bólişi mumkin.',
+      uz: 'Hozirça siz tekşira oladigan arxiv fayllari yóq. Ba’zi fayllar hozirgi ruxsatlar tufayli yopiq yoki óçirilişini kutayotgan bólişi mumkin.',
       ru: 'Пока нет файлов из архива, которые вы можете проверить. Некоторые могут быть закрыты текущими правами доступа или ожидать удаления.',
     },
   'Archived files held for review': {
@@ -220,7 +220,7 @@ export const COMPANY_DATA: Phrases = {
   'column:Review': { uz: 'Tekşiriş', ru: 'Проверка' },
   'Protected archived file': { uz: 'Himoyalangan arxiv fayli', ru: 'Защищённый файл из архива' },
   'Awaiting verified cleanup': {
-    uz: 'Óçirilişi tasdiqlanişini kutmoqda',
+    uz: 'Óçirilgani tasdiqlanişi kutilmoqda',
     ru: 'Ожидает подтверждённого удаления',
   },
   'Needs whoever runs Ensemus for you': {
@@ -229,7 +229,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'Awaiting your review': { uz: 'Tekşiruvingizni kutmoqda', ru: 'Ожидает вашей проверки' },
   'Blocked by current permissions': {
-    uz: 'Joriy ruxsatlar tufayli oçib bólmaydi',
+    uz: 'Hozirgi ruxsatlar tufayli yopiq',
     ru: 'Закрыт текущими правами доступа',
   },
   'Download to review': { uz: 'Tekşiriş uçun yuklab oliş', ru: 'Скачать для проверки' },
@@ -245,11 +245,11 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Неизвестно, какая версия здесь работает, поэтому сравните версии ниже самостоятельно.',
   },
   'This advisory names the release running here.': {
-    uz: 'Bu xabarnoma sizda işlayotgan versiyaga taalluqli.',
+    uz: 'Bu xabarnoma sizda işlayotgan versiyaga tegişli.',
     ru: 'Этот бюллетень касается версии, которая работает у вас.',
   },
   'This advisory does not name the release running here.': {
-    uz: 'Bu xabarnoma sizda işlayotgan versiyaga taalluqli emas.',
+    uz: 'Bu xabarnoma sizda işlayotgan versiyaga tegişli emas.',
     ru: 'В этом бюллетене ваша версия не указана.',
   },
   'Security advisories': { uz: 'Xavfsizlik xabarnomalari', ru: 'Бюллетени безопасности' },
@@ -260,7 +260,7 @@ export const COMPANY_DATA: Phrases = {
     },
   'Test key': { uz: 'Sinov kaliti', ru: 'Тестовый ключ' },
   Advisory: { uz: 'Xabarnoma raqami', ru: 'Номер бюллетеня' },
-  'Affected versions': { uz: 'Qaysi versiyalarga taalluqli', ru: 'Затронутые версии' },
+  'Affected versions': { uz: 'Qaysi versiyalarga tegişli', ru: 'Затронутые версии' },
   'None listed': { uz: 'Kórsatilmagan', ru: 'Не указаны' },
   'Fixed in': { uz: 'Tuzatilgan versiyalar', ru: 'Исправлено в версиях' },
   'The license was checked and installed.': {
@@ -332,7 +332,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'Maintenance has lapsed. This is a support status, and the software keeps running as it does today.':
     {
-      uz: 'Texnik xizmat kórsatiş muddati tugagan. Bu faqat qóllab-quvvatlaş holatiga taalluqli, dastur avvalgidek işlayveradi.',
+      uz: 'Texnik xizmat kórsatiş muddati tugagan. Bu faqat yordam xizmatiga tegişli, dastur avvalgidek işlayveradi.',
       ru: 'Срок обслуживания истёк. Это касается только поддержки, программа продолжает работать как прежде.',
     },
   'No license is installed for this organization. The software keeps running without one.': {
@@ -341,7 +341,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'A license is installed, and it could not be checked here. The software keeps running, and only what this page can tell you changes.':
     {
-      uz: 'Litsenziya órnatilgan, lekin uni bu yerda tekşirib bólmadi. Dastur işlayveradi, faqat bu sahifadagi ma’lumot tóliq bólmaydi.',
+      uz: 'Litsenziya órnatilgan, lekin uni bu yerda tekşirib bólmadi. Dastur işlayveradi, faqat bu sahifada hamma ma’lumot kórinmaydi.',
       ru: 'Лицензия установлена, но проверить её здесь не удалось. Программа продолжает работать, только сведения на этой странице неполные.',
     },
   'No maintenance agreement is installed. The license stands without one.': {
@@ -350,16 +350,16 @@ export const COMPANY_DATA: Phrases = {
   },
   'Maintenance has lapsed. This changes your support status, and the software keeps running as it does today.':
     {
-      uz: 'Texnik xizmat kórsatiş muddati tugagan. Qóllab-quvvatlaş holatingiz ózgardi, dastur esa avvalgidek işlayveradi.',
+      uz: 'Texnik xizmat kórsatiş muddati tugagan. Endi yordam xizmati şartlari boşqaça, dastur esa avvalgidek işlayveradi.',
       ru: 'Срок обслуживания истёк. Изменились условия поддержки, а программа продолжает работать как прежде.',
     },
   'Your maintenance agreement starts later. Until then this page shows no active maintenance.': {
-    uz: 'Texnik xizmat kórsatiş şartnomangiz keyinroq kuçga kiradi. Ungaça bu sahifada amaldagi xizmat kórsatilmaydi.',
+    uz: 'Texnik xizmat kórsatiş şartnomangiz keyinroq kuçga kiradi. Ungaça bu sahifada xizmat amalda deb kórsatilmaydi.',
     ru: 'Ваш договор на обслуживание начнёт действовать позже. До этого обслуживание на этой странице не отображается как действующее.',
   },
   'This is a pilot license, and its review date has arrived. That date is for people to talk, and nothing stops because of it.':
     {
-      uz: 'Bu sinov davri uçun berilgan litsenziya, uni qayta kórib çiqiş sanasi keldi. Bu sana muzokara uçun belgilangan, u tufayli heç narsa tóxtamaydi.',
+      uz: 'Bu sinov davri uçun berilgan litsenziya, uni qayta kórib çiqiş sanasi keldi. Bu sana gaplaşib oliş uçun belgilangan, şu sabab heç narsa tóxtamaydi.',
       ru: 'Это пилотная лицензия, и наступила дата её пересмотра. Эта дата нужна только для переговоров, из-за неё ничего не остановится.',
     },
   'Something shown on this page was signed with a generated test key. It is for rehearsal, and nobody was issued it.':
@@ -369,12 +369,12 @@ export const COMPANY_DATA: Phrases = {
     },
   'This document was signed with a key that has since been retired. It stays good, because it was issued while that key was in use.':
     {
-      uz: 'Hujjatni imzolagan kalit endi işlatilmaydi. Hujjat óz kuçida qoladi, çunki u kalit amalda bólgan paytda berilgan.',
+      uz: 'Hujjatni imzolagan kalit endi işlatilmaydi. Hujjat óz kuçida qoladi, çunki u şu kalit amalda bólgan paytda berilgan.',
       ru: 'Ключ, которым подписан документ, больше не используется. Документ остаётся в силе: он выпущен, когда ключ ещё действовал.',
     },
   "This machine's clock reads earlier than the license's issue date, so the dates on this page may be wrong. Nothing stops because of it.":
     {
-      uz: 'Serverdagi soat litsenziya berilgan sanadan oldingi vaqtni kórsatmoqda, şuning uçun bu sahifadagi sanalar notóǵri bólişi mumkin. Bu tufayli heç narsa tóxtamaydi.',
+      uz: 'Serverdagi soat litsenziya berilgan sanadan oldingi vaqtni kórsatyapti, şuning uçun bu sahifadagi sanalar notóǵri bólişi mumkin. Şu sabab heç narsa tóxtamaydi.',
       ru: 'Часы на сервере показывают время раньше даты выпуска лицензии, поэтому даты на этой странице могут быть неверными. Из-за этого ничего не остановится.',
     },
   'The release running here is outside the update rights in this license. It keeps running. This only matters when choosing what to install next.':
@@ -384,7 +384,7 @@ export const COMPANY_DATA: Phrases = {
     },
   'More people are using this organization than the seat count this license states. This is shown for your records, and nothing is limited because of it.':
     {
-      uz: 'Taşkilotdagi foydalanuvçilar soni litsenziyada kórsatilganidan kóp. Bu faqat ma’lumot uçun, u tufayli heç narsa çeklanmaydi.',
+      uz: 'Taşkilotdagi foydalanuvçilar soni litsenziyada kórsatilganidan kóp. Bu faqat ma’lumot uçun, heç narsa çeklanmaydi.',
       ru: 'В организации больше пользователей, чем указано в лицензии. Это только для сведения, ограничений из-за этого нет.',
     },
   'Test key.': { uz: 'Sinov kaliti.', ru: 'Тестовый ключ.' },
@@ -404,7 +404,7 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Обновления безопасности после окончания обслуживания',
   },
   'Included on the licensed line': {
-    uz: 'Litsenziyadagi versiyalar seriyasi uçun beriladi',
+    uz: 'Litsenziyadagi versiyalar seriyasiga beriladi',
     ru: 'Предоставляются для серии версий из лицензии',
   },
   'Not included': { uz: 'Kirmaydi', ru: 'Не входят' },
@@ -479,7 +479,7 @@ export const COMPANY_DATA: Phrases = {
   'What the license states': { uz: 'Litsenziyada nima kórsatilgan', ru: 'Что указано в лицензии' },
   'These come from the signed license. They are shown for your records, and nothing here is enforced.':
     {
-      uz: 'Bu ma’lumotlar imzolangan litsenziyadan olingan. Ular faqat ma’lumot uçun kórsatiladi va heç narsani çeklamaydi.',
+      uz: 'Bu ma’lumotlar imzolangan litsenziyadan olingan. Ular faqat ma’lumot uçun, heç narsani çeklamaydi.',
       ru: 'Эти сведения взяты из подписанной лицензии. Они показаны только для справки и ничего не ограничивают.',
     },
   Seats: { uz: 'Foydalanuvçilar soni', ru: 'Количество пользователей' },
@@ -496,7 +496,7 @@ export const COMPANY_DATA: Phrases = {
   'License and support': { uz: 'Litsenziya va qóllab-quvvatlaş', ru: 'Лицензия и поддержка' },
   'What your signed documents say. This is for you to read: a lapse, a missing file or a wrong clock changes what this page says, and the software keeps running.':
     {
-      uz: 'Imzolangan hujjatlaringizdagi ma’lumotlar. Sahifa faqat ma’lumot beradi: muddat tugasa, fayl yetişmasa yoki soat notóǵri bólsa, bu yerdagi yozuvlar ózgaradi, dastur esa işlayveradi.',
+      uz: 'Imzolangan hujjatlaringizda nima yozilgani. Sahifa faqat ma’lumot beradi: muddat tugasa, fayl yetişmasa yoki soat notóǵri bólsa, bu yerdagi yozuvlar ózgaradi, dastur esa işlayveradi.',
       ru: 'Сведения из ваших подписанных документов. Страница только информирует: если истёк срок, не хватает файла или неверно идут часы, изменится её текст, а программа продолжит работать.',
     },
   'Install a signed document': {
@@ -513,13 +513,16 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Вы можете просматривать эту страницу. Устанавливать подписанные документы может только владелец организации.',
   },
   'Team member': { uz: 'Jamoa xodimi', ru: 'Сотрудник команды' },
-  'Access to a client': { uz: 'Mijoz ma’lumotlariga ruxsat', ru: 'Доступ к клиенту' },
+  'Access to a client': { uz: 'Mijozga ruxsat', ru: 'Доступ к клиенту' },
   'Piece of work': { uz: 'Vazifa', ru: 'Задача' },
   'Person assigned to work': {
     uz: 'Vazifaga biriktirilgan xodim',
     ru: 'Сотрудник, назначенный на задачу',
   },
-  'Link between pieces of work': { uz: 'Vazifalar orasidagi boǵlaniş', ru: 'Связь между задачами' },
+  'Link between pieces of work': {
+    uz: 'Vazifalar orasidagi boǵlaniş',
+    ru: 'Связь между задачами',
+  },
   'File on a piece of work': {
     uz: 'Vazifaga biriktirilgan fayl',
     ru: 'Файл, прикреплённый к задаче',
@@ -631,7 +634,10 @@ export const COMPANY_DATA: Phrases = {
   },
   'Deleted meeting': { uz: 'Óçirilgan uçraşuv', ru: 'Удалённая встреча' },
   'Deleted meeting note': { uz: 'Óçirilgan uçraşuv qaydi', ru: 'Удалённая заметка о встрече' },
-  'Deleted meeting summary': { uz: 'Óçirilgan uçraşuv xulosasi', ru: 'Удалённые итоги встречи' },
+  'Deleted meeting summary': {
+    uz: 'Óçirilgan uçraşuv xulosasi',
+    ru: 'Удалённые итоги встречи',
+  },
   'Export and import': { uz: 'Eksport va import', ru: 'Экспорт и импорт' },
   'History that came with imported work': {
     uz: 'Import qilingan vazifalar tarixi',
@@ -643,7 +649,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'An archive holds nearly everything in an organization, so only an owner can export one, import one or link the people in it. Ask an owner of this organization if you need one.':
     {
-      uz: 'Arxivda taşkilotning deyarli barça ma’lumotlari bóladi, şuning uçun uni faqat taşkilot egasi eksport va import qila oladi hamda undagi kişilarni xodimlar bilan boǵlay oladi. Arxiv kerak bólsa, taşkilot egasiga murojaat qiling.',
+      uz: 'Arxivda taşkilotning deyarli barça ma’lumotlari bóladi. Şuning uçun uni faqat taşkilot egasi eksport va import qiladi, undagi odamlarni xodimlar bilan ham faqat u boǵlaydi. Arxiv kerak bólsa, taşkilot egasiga murojaat qiling.',
       ru: 'В архиве почти все данные организации, поэтому экспортировать и импортировать его, а также связывать людей из архива с сотрудниками может только владелец. Если нужен архив, обратитесь к владельцу организации.',
     },
   'Review imported definitions': {
@@ -651,7 +657,7 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Посмотреть импортированные настройки',
   },
   'Take a copy of this organization with you, or bring one in.': {
-    uz: 'Taşkilot ma’lumotlarining nusxasini oling yoki boşqa taşkilot arxivini kiriting.',
+    uz: 'Taşkilot ma’lumotlarining nusxasini oling yoki boşqa taşkilot arxivini import qiling.',
     ru: 'Получите копию данных организации или перенесите данные из другой.',
   },
   'Export this organization': {
@@ -660,18 +666,18 @@ export const COMPANY_DATA: Phrases = {
   },
   'An archive is sealed to a key you hold, so not even whoever runs Ensemus for your company can read it. Restricted work is left out, because it is limited to the people on it, and each export says how much was left out.':
     {
-      uz: 'Arxivni faqat sizdagi kalit bilan oçiş mumkin, hatto Ensemus’ni boşqaradigan mutaxassis ham uni óqiy olmaydi. Qat’iy maxfiy vazifalar arxivga kirmaydi, çunki ular faqat iştirokçilariga oçiq. Har bir eksportda nimalar kiritilmagani kórsatiladi.',
+      uz: 'Arxivni faqat sizdagi kalit bilan oçiş mumkin, hatto Ensemus’ni boşqaradigan mutaxassis ham uni óqiy olmaydi. Qat’iy maxfiy vazifalar faqat iştirokçilariga oçiq, şuning uçun arxivga kirmaydi. Har bir eksportda qança narsa kirmagani kórsatiladi.',
       ru: 'Открыть архив можно только вашим ключом: его не прочитает даже специалист, который обслуживает Ensemus. Строго конфиденциальные задачи в архив не входят, потому что они доступны только своим участникам. В каждом экспорте указано, сколько данных не включено.',
     },
   'Import an archive': { uz: 'Arxivni import qiliş', ru: 'Импорт архива' },
   'An archive goes into a new, empty organization, and an organization takes only one. If this one already holds work, clients, projects, teams, files or other members, create a new organization for it.':
     {
-      uz: 'Arxiv faqat yangi, bóş taşkilotga import qilinadi, har bir taşkilotga bittadan. Bu taşkilotda vazifa, mijoz, loyiha, jamoa, fayl yoki boşqa xodimlar bólsa, arxiv uçun yangi taşkilot yarating.',
+      uz: 'Arxiv faqat yangi, bóş taşkilotga import qilinadi. Bitta taşkilotga faqat bitta arxiv kiradi. Bu taşkilotda vazifa, mijoz, loyiha, jamoa, fayl yoki boşqa xodimlar bólsa, arxiv uçun yangi taşkilot yarating.',
       ru: 'Архив импортируется только в новую, пустую организацию, и только один раз. Если в этой уже есть задачи, клиенты, проекты, команды, файлы или другие сотрудники, создайте для архива новую организацию.',
     },
   'Bringing one in starts nothing: no work runs, nothing is sent, and approvals come across as history. Nobody gets an account from it.':
     {
-      uz: 'Import heç narsani işga tuşirmaydi: vazifalar boşlanmaydi, heç narsa yuborilmaydi, tasdiqlar esa tarix sifatida kóçadi. Arxivdagi kişilar uçun hisob yaratilmaydi.',
+      uz: 'Import heç narsani işga tuşirmaydi: vazifalar boşlanmaydi, heç narsa yuborilmaydi, tasdiqlar esa tarix sifatida kóçadi. Arxivdagi odamlarga hisob oçilmaydi.',
       ru: 'Импорт ничего не запускает: задачи не начинаются, ничего не отправляется, а согласования переносятся как история. Аккаунты для людей из архива не создаются.',
     },
   'Take an archive into this organization': {
@@ -679,7 +685,7 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Импортировать архив в эту организацию',
   },
   'This organization will take one archive, and it cannot take a second.': {
-    uz: 'Bu taşkilotga faqat bitta arxiv import qilinadi, ikkinçisini import qilib bólmaydi.',
+    uz: 'Bu taşkilotga faqat bitta arxiv import qilinadi, ikkinçisini qóşib bólmaydi.',
     ru: 'В эту организацию будет импортирован один архив, второй импортировать нельзя.',
   },
   'Get this organization ready': {
@@ -687,7 +693,10 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Подготовить организацию к импорту',
   },
   'People from the archive': { uz: 'Arxivdagi xodimlar', ru: 'Сотрудники из архива' },
-  'Files awaiting review': { uz: 'Tekşiruvni kutayotgan fayllar', ru: 'Файлы, ожидающие проверки' },
+  'Files awaiting review': {
+    uz: 'Tekşiruvni kutayotgan fayllar',
+    ru: 'Файлы, ожидающие проверки',
+  },
   'Review imported definitions and settings': {
     uz: 'Import qilingan sozlamalar va ma’lumotlarni kóriş',
     ru: 'Посмотреть импортированные настройки и справочные записи',
@@ -708,12 +717,12 @@ export const COMPANY_DATA: Phrases = {
   },
   'Nothing listed here is active. Agent publications, provider permissions and verified facts must be checked again here before use. Uploaded originals are processed locally; search indexes and private transcripts are not imported.':
     {
-      uz: 'Bu róyxatdagi heç narsa hozir amalda emas. Işlatişdan oldin e’lon qilingan yordamçilar, taşqi xizmatlarga berilgan ruxsatlar va tasdiqlangan faktlarni şu yerda qayta tekşiriş kerak. Yuklangan asl fayllar şu yerda qayta işlanadi. Qidiruv ma’lumotlari va şaxsiy suhbat yozuvlari import qilinmaydi.',
+      uz: 'Bu róyxatdagi heç narsa hozir işlamaydi. Işlatişdan oldin e’lon qilingan yordamçilar, taşqi xizmatlarga berilgan ruxsatlar va tasdiqlangan faktlarni şu yerda qayta tekşiriş kerak. Yuklangan asl fayllar şu yerda qayta işlanadi. Qidiruv ma’lumotlari va şaxsiy yozişmalar import qilinmaydi.',
       ru: 'Ничего из этого списка сейчас не действует. Перед использованием нужно заново проверить опубликованных ассистентов, разрешения внешних сервисов и подтверждённые факты. Загруженные исходные файлы обрабатываются здесь. Данные для поиска и личные расшифровки не импортируются.',
     },
   'Review each definition with its owner before entering it through the relevant setup screen. Connections need new credentials and a fresh permission check. Imported fact claims remain unverified reference material.':
     {
-      uz: 'Har bir sozlamani mas’ul xodim bilan kórib çiqing, keyin uni tegişli sozlamalar sahifasida kiriting. Ulanişlar uçun yangi kiriş ma’lumotlari va ruxsatlarni qayta tekşiriş kerak. Import qilingan faktlar tasdiqlanmagan hisoblanadi va faqat ma’lumot uçun turadi.',
+      uz: 'Har bir sozlamani mas’ul xodim bilan kórib çiqing, keyin uni tegişli sozlamalar sahifasida kiriting. Ulanişlarga yangi kiriş ma’lumotlari kerak, ruxsatlari ham qayta tekşiriladi. Import qilingan faktlar hali tasdiqlanmagan, ular faqat ma’lumot uçun.',
       ru: 'Проверьте каждую настройку вместе с ответственным, затем введите её на соответствующей странице настроек. Для подключений нужны новые данные для входа и повторная проверка прав. Импортированные факты считаются неподтверждёнными и служат только для справки.',
     },
   'No imported definitions are available on this page.': {
@@ -736,7 +745,7 @@ export const COMPANY_DATA: Phrases = {
   'All data': { uz: 'Barça ma’lumotlar', ru: 'Все данные' },
   'Imported history': { uz: 'Import qilingan tarix', ru: 'Импортированная история' },
   'Choose a piece of work to read what came with it from an archive. Work made here has none.': {
-    uz: 'Arxivdan birga kelgan tarixni kóriş uçun vazifani tanlang. Şu yerda yaratilgan vazifalarda bunday tarix yóq.',
+    uz: 'Vazifani tanlang: arxivdan u bilan birga kelgan tarix kórinadi. Şu yerda yaratilgan vazifalarda bunday tarix yóq.',
     ru: 'Выберите задачу, чтобы посмотреть историю, перенесённую из архива. У задач, созданных здесь, такой истории нет.',
   },
   'There is no work here that you can read.': {
@@ -745,7 +754,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'What came with this work from an archive. This is a record of what happened elsewhere, and nothing here can be acted on.':
     {
-      uz: 'Bu vazifa bilan birga arxivdan kelgan tarix. Bu boşqa taşkilotda bólib ótgan işlar qaydi, bu yerda ular ustida heç qanday amal bajarib bólmaydi.',
+      uz: 'Bu vazifa bilan birga arxivdan kelgan tarix. U boşqa taşkilotda nima bólganini kórsatadi, bu yerda uni ózgartirib yoki davom ettirib bólmaydi.',
       ru: 'История, перенесённая из архива вместе с задачей. Это записи о том, что происходило в другой организации, никаких действий с ними здесь выполнить нельзя.',
     },
   'Open this work': { uz: 'Vazifani oçiş', ru: 'Открыть задачу' },
@@ -755,7 +764,7 @@ export const COMPANY_DATA: Phrases = {
   },
   Database: { uz: 'Ma’lumotlar bazasi', ru: 'База данных' },
   Network: { uz: 'Tarmoq', ru: 'Сеть' },
-  'Background processing': { uz: 'Fon rejimida qayta işlaş', ru: 'Фоновая обработка' },
+  'Background processing': { uz: 'Fonda qayta işlaş', ru: 'Фоновая обработка' },
   'Workflow records': { uz: 'Jarayon yozuvlari', ru: 'Записи процессов' },
   'File storage': { uz: 'Fayllar saqlanadigan joy', ru: 'Хранилище файлов' },
   Backups: { uz: 'Zaxira nusxalar', ru: 'Резервные копии' },
@@ -767,7 +776,7 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Проверено для этой версии',
   },
   'Did not pass its check': { uz: 'Tekşiruvdan ótmadi', ru: 'Проверка не пройдена' },
-  'Stated, not checked': { uz: 'Ma’lum qilingan, tekşirilmagan', ru: 'Заявлено, не проверено' },
+  'Stated, not checked': { uz: 'Aytilgan, lekin tekşirilmagan', ru: 'Заявлено, не проверено' },
   'Not checked yet': { uz: 'Hali tekşirilmagan', ru: 'Ещё не проверено' },
   'Checked for another version': {
     uz: 'Boşqa versiya uçun tekşirilgan',
@@ -787,11 +796,11 @@ export const COMPANY_DATA: Phrases = {
   'Region not confirmed': { uz: 'Hudud tasdiqlanmagan', ru: 'Регион не подтверждён' },
   'Which regions handle your company’s data, and how it is kept apart from other companies’. The regions are as stated by whoever runs Ensemus for you.':
     {
-      uz: 'Kompaniyangiz ma’lumotlari qaysi hududlarda saqlanadi va qayta işlanadi hamda boşqa kompaniyalarnikidan qanday ajratilgan. Hududlarni Ensemus’ni boşqaradigan mutaxassis kórsatgan.',
+      uz: 'Kompaniyangiz ma’lumotlari qaysi hududlarda qayta işlanadi va boşqa kompaniyalarnikidan qanday ajratilgan. Hududlarni Ensemus’ni boşqaradigan mutaxassis kórsatgan.',
       ru: 'В каких регионах хранятся и обрабатываются данные вашей компании и как они отделены от данных других компаний. Регионы указал специалист, который обслуживает Ensemus.',
     },
   'Kept apart from others': {
-    uz: 'Ma’lumotlar boşqa kompaniyalardan qanday ajratilgan',
+    uz: 'Ma’lumotlar boşqalarnikidan qanday ajratilgan',
     ru: 'Как данные отделены от других компаний',
   },
   'This Ensemus is set aside for your company alone.': {
@@ -804,7 +813,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'Every part that can be checked passed for this version, and the rest are stated by whoever runs Ensemus for you.':
     {
-      uz: 'Tekşiriş mumkin bólgan barça qismlar bu versiya uçun tekşiruvdan ótgan. Qolganlarini Ensemus’ni boşqaradigan mutaxassis ma’lum qilgan.',
+      uz: 'Tekşirsa bóladigan barça qismlar bu versiya uçun tekşiruvdan ótgan. Qolganlarini Ensemus’ni boşqaradigan mutaxassis ma’lum qilgan.',
       ru: 'Всё, что можно проверить, для этой версии проверку прошло. Об остальном сообщил специалист, который обслуживает Ensemus.',
     },
   'What is kept apart': { uz: 'Nimalar ajratilgan', ru: 'Что отделено' },
@@ -830,7 +839,7 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Где это зафиксировано: {place}',
   },
   'Also found in use: {regions}': {
-    uz: 'Amalda foydalanilayotgan boşqa hududlar: {regions}',
+    uz: 'Amalda işlatilayotgan boşqa hududlar: {regions}',
     ru: 'Фактически используются и другие регионы: {regions}',
   },
   'Remove the all data requirement': {
@@ -865,7 +874,7 @@ export const COMPANY_DATA: Phrases = {
     },
   'Remove requirement': { uz: 'Talabni olib taşlaş', ru: 'Убрать требование' },
   'Your company has not said where its data must stay.': {
-    uz: 'Kompaniyangiz óz ma’lumotlari qaysi hududda qolişi kerakligini belgilamagan.',
+    uz: 'Kompaniyangiz ma’lumotlari qaysi hududda qolişi kerakligini hali belgilamagan.',
     ru: 'Ваша компания не указала, где должны оставаться её данные.',
   },
   'Confirm your identity to make changes': {
@@ -873,7 +882,7 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Подтвердите личность, чтобы внести изменения',
   },
   'Required region {region}': {
-    uz: 'Talab qilinadigan hudud: {region}',
+    uz: 'Majburiy hudud: {region}',
     ru: 'Обязательный регион: {region}',
   },
   'Which information': { uz: 'Qaysi ma’lumotlar', ru: 'Какая информация' },
@@ -881,7 +890,7 @@ export const COMPANY_DATA: Phrases = {
   'Save requirement': { uz: 'Talabni saqlaş', ru: 'Сохранить требование' },
   'This metadata could not be used. Paste the complete SAML metadata file from your sign-in service, with a current signing certificate and a secure (https) sign-in address.':
     {
-      uz: 'Bu metadata faylidan foydalanib bólmadi. Kiriş xizmatingiz bergan SAML metadata faylini tóliq qóying. Unda amaldagi imzo sertifikati va himoyalangan (https) kiriş manzili bólişi kerak.',
+      uz: 'Bu metadata fayli tóǵri kelmadi. Kiriş xizmatingiz bergan SAML metadata faylini tóliq qóying. Unda amaldagi imzo sertifikati va himoyalangan (https) kiriş manzili bólişi kerak.',
       ru: 'Использовать этот файл метаданных не удалось. Вставьте полный файл метаданных SAML из вашей службы входа. В нём должны быть действующий сертификат подписи и защищённый (https) адрес входа.',
     },
   'Confirm your identity before changing company sign-in.': {
@@ -890,7 +899,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'Before this can be turned on, whoever set up Ensemus for your company needs to check your domain and sign-in service.':
     {
-      uz: 'Yoqişdan oldin Ensemus’ni kompaniyangizda sozlagan mutaxassis domeningiz va kiriş xizmatingizni tekşirişi kerak.',
+      uz: 'Yoqişdan oldin kompaniyangizda Ensemus’ni sozlagan mutaxassis domeningiz va kiriş xizmatingizni tekşirişi kerak.',
       ru: 'Прежде чем включить вход, специалист, который настраивал Ensemus в вашей компании, должен проверить ваш домен и службу входа.',
     },
   'These settings changed. Refresh the page before saving again.': {
@@ -907,12 +916,12 @@ export const COMPANY_DATA: Phrases = {
   },
   'Connection saved. Next, whoever set up Ensemus for your company checks the domain and sign-in service, and then you can turn it on.':
     {
-      uz: 'Ulaniş saqlandi. Endi Ensemus’ni kompaniyangizda sozlagan mutaxassis domen va kiriş xizmatini tekşiradi, şundan keyin ulanişni yoqişingiz mumkin.',
+      uz: 'Ulaniş saqlandi. Endi kompaniyangizda Ensemus’ni sozlagan mutaxassis domen va kiriş xizmatini tekşiradi, şundan keyin ulanişni yoqasiz.',
       ru: 'Подключение сохранено. Теперь специалист, который настраивал Ensemus в вашей компании, проверит домен и службу входа, после чего подключение можно будет включить.',
     },
   'Metadata saved, and the connection is turned off. Changed settings need checking again by whoever set up Ensemus for your company.':
     {
-      uz: 'Metadata saqlandi, ulaniş óçirildi. Ózgargan sozlamalarni Ensemus’ni kompaniyangizda sozlagan mutaxassis qayta tekşirişi kerak.',
+      uz: 'Metadata saqlandi, ulaniş óçirildi. Ózgargan sozlamalarni kompaniyangizda Ensemus’ni sozlagan mutaxassis qayta tekşirişi kerak.',
       ru: 'Метаданные сохранены, подключение отключено. Изменённые настройки должен заново проверить специалист, который настраивал Ensemus в вашей компании.',
     },
   'Provisioning token revoked.': { uz: 'SCIM kaliti bekor qilindi.', ru: 'Ключ SCIM отозван.' },
@@ -922,7 +931,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'Let people sign in through your company’s own sign-in service (an identity provider, using SAML), and take away their access when they leave.':
     {
-      uz: 'Xodimlar Ensemus’ga kompaniyangizning óz kiriş xizmati (SAML asosidagi identity provider) orqali kiradi. Işdan ketganda esa ularning ruxsati óçiriladi.',
+      uz: 'Xodimlar Ensemus’ga kompaniyangizning óz kiriş xizmati (SAML asosidagi identity provider) orqali kiradi. Işdan ketsa, ularning ruxsati olib taşlanadi.',
       ru: 'Сотрудники входят через собственную службу входа вашей компании (поставщик удостоверений, SAML), а после увольнения их доступ отключается.',
     },
   'Who must use company sign-in': {
@@ -931,7 +940,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'Owners always keep a password or authenticator app as a way back in. If no sign-in service is turned on, people can still sign in as before.':
     {
-      uz: 'Taşkilot egalari har doim parol yoki autentifikator ilovasi orqali kira oladi. Yoqilgan kiriş xizmati bólmasa, hamma avvalgidek kiraveradi.',
+      uz: 'Taşkilot egalari har doim parol yoki autentifikator ilovasi bilan kira oladi. Kiriş xizmati yoqilmagan bólsa, hamma avvalgidek kiraveradi.',
       ru: 'Владельцы всегда могут войти по паролю или через приложение-аутентификатор. Если ни одна служба входа не включена, все входят как раньше.',
     },
   'Company sign-in requirement': {
@@ -951,11 +960,14 @@ export const COMPANY_DATA: Phrases = {
     uz: 'Bu talabni taşkilot egasi ózgartira oladi. Hozir korporativ kiriş ixtiyoriy.',
     ru: 'Изменить это требование может владелец организации. Сейчас корпоративный вход необязателен.',
   },
-  'Waiting for a domain check': { uz: 'Domen tekşiruvini kutmoqda', ru: 'Ожидает проверки домена' },
+  'Waiting for a domain check': {
+    uz: 'Domen tekşiruvini kutmoqda',
+    ru: 'Ожидает проверки домена',
+  },
   'Ready to activate': { uz: 'Yoqişga tayyor', ru: 'Можно включить' },
   'Whoever set up Ensemus for your company checks this domain and the current sign-in service. Until then, the connection can’t be turned on. Domains can’t be claimed or verified on this page.':
     {
-      uz: 'Bu domen va amaldagi kiriş xizmatini Ensemus’ni kompaniyangizda sozlagan mutaxassis tekşiradi. Ungaça ulanişni yoqib bólmaydi. Bu sahifada domenni óz nomingizga biriktirib yoki tasdiqlab bólmaydi.',
+      uz: 'Bu domen va amaldagi kiriş xizmatini kompaniyangizda Ensemus’ni sozlagan mutaxassis tekşiradi. Ungaça ulanişni yoqib bólmaydi. Domenni bu sahifada óz nomingizga olib yoki tasdiqlab bólmaydi.',
       ru: 'Домен и текущую службу входа проверяет специалист, который настраивал Ensemus в вашей компании. До этого включить подключение нельзя. Закрепить за собой или подтвердить домен на этой странице нельзя.',
     },
   'Provider setup details': {
@@ -991,7 +1003,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'New people join as members. The sign-in service can’t make anyone an administrator or owner, and people who were removed can’t rejoin by signing in.':
     {
-      uz: 'Yangi kelganlar “Xodim” roli bilan qóşiladi. Kiriş xizmati heç kimni administrator yoki egasi qila olmaydi. Taşkilotdan çiqarilganlar esa kiriş orqali qaytib qóşila olmaydi.',
+      uz: 'Yangi kelganlar “Xodim” roli bilan qóşiladi. Kiriş xizmati heç kimni administrator yoki taşkilot egasi qila olmaydi. Taşkilotdan çiqarilganlar şu yól bilan qaytib qóşila olmaydi.',
       ru: 'Новые сотрудники получают роль «Сотрудник». Служба входа никого не может сделать администратором или владельцем, а те, кого исключили из организации, не смогут вернуться, просто войдя снова.',
     },
   'Save connection': { uz: 'Ulanişni saqlaş', ru: 'Сохранить подключение' },
@@ -1001,7 +1013,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'This turns the connection off before changing its settings. Changed settings need checking again by whoever set up Ensemus for your company.':
     {
-      uz: 'Sozlamalar ózgarişidan oldin ulaniş óçiriladi. Ózgargan sozlamalarni Ensemus’ni kompaniyangizda sozlagan mutaxassis qayta tekşirişi kerak.',
+      uz: 'Sozlamalar ózgarişidan oldin ulaniş óçiriladi. Ózgargan sozlamalarni kompaniyangizda Ensemus’ni sozlagan mutaxassis qayta tekşirişi kerak.',
       ru: 'Перед изменением настроек подключение будет отключено. Изменённые настройки должен заново проверить специалист, который настраивал Ensemus в вашей компании.',
     },
   'New identity provider metadata (XML)': {
@@ -1014,7 +1026,7 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Отключить и заменить метаданные',
   },
   'Remove access through your sign-in service': {
-    uz: 'Ruxsatni kiriş xizmati orqali olib qóyiş',
+    uz: 'Ruxsatni kiriş xizmati orqali olib taşlaş',
     ru: 'Отключение доступа через службу входа',
   },
   'Provisioning (SCIM) lets your sign-in service list people and turn their access off or back on. It can’t create people or change roles or groups.':
@@ -1037,7 +1049,7 @@ export const COMPANY_DATA: Phrases = {
   'Add an identity provider': { uz: 'Kiriş xizmatini qóşiş', ru: 'Добавить службу входа' },
   'Paste the SAML metadata file your sign-in service gives you. Ensemus doesn’t download it or contact any server you name.':
     {
-      uz: 'Kiriş xizmatingiz bergan SAML metadata faylini qóying. Ensemus uni ózi yuklab olmaydi va faylda kórsatilgan serverlarga murojaat qilmaydi.',
+      uz: 'Kiriş xizmatingiz bergan SAML metadata faylini qóying. Ensemus uni ózi yuklab olmaydi va faylda kórsatilgan serverlarga ulanmaydi.',
       ru: 'Вставьте файл метаданных SAML из вашей службы входа. Ensemus не скачивает его сам и не обращается к указанным в нём серверам.',
     },
   'Company email domain': {
@@ -1050,7 +1062,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'Before it can be turned on, whoever set up Ensemus for your company checks that you own the domain and that the sign-in service is current.':
     {
-      uz: 'Yoqişdan oldin Ensemus’ni kompaniyangizda sozlagan mutaxassis domen sizga tegişli ekanini va kiriş xizmati ma’lumotlari eskirmaganini tekşiradi.',
+      uz: 'Yoqişdan oldin kompaniyangizda Ensemus’ni sozlagan mutaxassis domen sizniki ekanini va kiriş xizmati ma’lumotlari eskirmaganini tekşiradi.',
       ru: 'Перед включением специалист, который настраивал Ensemus в вашей компании, проверит, что домен принадлежит вам и данные службы входа актуальны.',
     },
   'Saving connection': { uz: 'Ulaniş saqlanmoqda', ru: 'Подключение сохраняется' },
@@ -1085,11 +1097,11 @@ export const COMPANY_DATA: Phrases = {
     ru: 'Максимальный уровень конфиденциальности',
   },
   'Sharing side may send': {
-    uz: 'Beruvçi taşkilot nima yuborişi mumkin',
+    uz: 'Beruvçi taşkilot nimalarni yuborişi mumkin',
     ru: 'Что может отправлять передающая организация',
   },
   'Receiving side may send': {
-    uz: 'Qabul qiluvçi taşkilot nima yuborişi mumkin',
+    uz: 'Qabul qiluvçi taşkilot nimalarni yuborişi mumkin',
     ru: 'Что может отправлять принимающая организация',
   },
   'Grant expires': { uz: 'Kelişuv tugaydigan vaqt', ru: 'Договорённость действует до' },
@@ -1100,7 +1112,7 @@ export const COMPANY_DATA: Phrases = {
   'Invitation token': { uz: 'Taklif kodi', ru: 'Код приглашения' },
   'Copy this token now and give it directly to the other organization. You can retrieve it only from this screen.':
     {
-      uz: 'Kodni hozir nusxalab oling va boşqa taşkilotga bevosita bering. Uni faqat şu sahifada kóriş mumkin.',
+      uz: 'Kodni hozir nusxalab oling va boşqa taşkilotga ózingiz bering. Uni faqat şu sahifada kóriş mumkin.',
       ru: 'Скопируйте код сейчас и передайте его другой организации напрямую. Увидеть его можно только на этом экране.',
     },
   'Grant days': { uz: 'Kelişuv muddati, kun', ru: 'Срок договорённости, дней' },
@@ -1123,7 +1135,7 @@ export const COMPANY_DATA: Phrases = {
     uz: 'Kelişuv şartlarini kórib çiqdim. Beruvçi taşkilot egasi hali qabul qiluvçini tasdiqlaşi kerak.',
     ru: 'Условия договорённости просмотрены. Владелец передающей организации ещё должен подтвердить получателя.',
   },
-  'Awaiting confirmation': { uz: 'Tasdiqlanişini kutmoqda', ru: 'Ожидает подтверждения' },
+  'Awaiting confirmation': { uz: 'Tasdiqlanişi kutilmoqda', ru: 'Ожидает подтверждения' },
   'Revoke grant': { uz: 'Kelişuvni bekor qiliş', ru: 'Прекратить договорённость' },
   'Cancel invitation': { uz: 'Taklifni bekor qiliş', ru: 'Отменить приглашение' },
   'Withdraw acceptance': { uz: 'Rozilikni qaytarib oliş', ru: 'Отозвать согласие' },
@@ -1144,7 +1156,7 @@ export const COMPANY_DATA: Phrases = {
   Enabled: { uz: 'Yoqilgan', ru: 'Включено' },
   'Turn off collaboration': { uz: 'Hamkorlikni óçiriş', ru: 'Отключить совместную работу' },
   'This ends every open grant. To collaborate again, both organizations will need a new grant.': {
-    uz: 'Amaldagi barça kelişuvlar tugatiladi. Yana hamkorlik qiliş uçun ikkala taşkilot yangi kelişuv tuzişi kerak bóladi.',
+    uz: 'Amaldagi barça kelişuvlar tugaydi. Yana hamkorlik qiliş uçun ikkala taşkilot yangi kelişuv tuzişi kerak.',
     ru: 'Все действующие договорённости будут прекращены. Чтобы снова работать вместе, организациям понадобится новая договорённость.',
   },
   'Enabling collaboration': { uz: 'Hamkorlik yoqilmoqda', ru: 'Совместная работа включается' },
@@ -1156,7 +1168,7 @@ export const COMPANY_DATA: Phrases = {
   'Expires {date}': { uz: 'Tugaydigan vaqti: {date}', ru: 'Действует до: {date}' },
   'Fingerprint {code}': { uz: 'Nazorat kodi: {code}', ru: 'Контрольный код: {code}' },
   'Shared items': { uz: 'Umumiy materiallar', ru: 'Общие материалы' },
-  'Review scope': { uz: 'Kelişuv şartlari', ru: 'Условия договорённости' },
+  'Review scope': { uz: 'Kelişuv şartlarini kóriş', ru: 'Условия договорённости' },
   'Confirm recipient': { uz: 'Qabul qiluvçini tasdiqlaş', ru: 'Подтвердить получателя' },
   'Activate grant': { uz: 'Kelişuvni kuçga kiritiş', ru: 'Ввести договорённость в действие' },
   'I have checked the other organization’s fingerprint and reviewed the scope.': {
@@ -1165,7 +1177,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'This ends the grant permanently. The other organization may already have read material shared under it.':
     {
-      uz: 'Kelişuv butunlay tugatiladi. Boşqa taşkilot şu kelişuv bóyiça yuborilgan materiallarni allaqaçon óqigan bólişi mumkin.',
+      uz: 'Kelişuv butunlay tugaydi. Boşqa taşkilot u bóyiça yuborilgan materiallarni allaqaçon óqigan bólişi mumkin.',
       ru: 'Договорённость будет прекращена навсегда. Другая организация могла уже прочитать переданные материалы.',
     },
   'No collaboration grants yet.': {
@@ -1174,20 +1186,23 @@ export const COMPANY_DATA: Phrases = {
   },
   'Work summary': { uz: 'Vazifaning qisqa tavsifi', ru: 'Краткое описание задачи' },
   'Status update': { uz: 'Holat haqida xabar', ru: 'Сообщение о статусе' },
-  'Waiting to be sent': { uz: 'Yuborilişini kutmoqda', ru: 'Ожидает отправки' },
+  'Waiting to be sent': { uz: 'Yuborilişi kutilmoqda', ru: 'Ожидает отправки' },
   Delivered: { uz: 'Yetkazilgan', ru: 'Доставлено' },
   'Not sent': { uz: 'Yuborilmadi', ru: 'Не отправлено' },
-  Received: { uz: 'Qabul qilib olindi', ru: 'Получено' },
+  Received: { uz: 'Qabul qilindi', ru: 'Получено' },
   'Queued for delivery.': {
     uz: 'Yuboriş navbatiga qóyildi.',
     ru: 'Поставлено в очередь на отправку.',
   },
-  'Withdrawal queued.': { uz: 'Qaytarib oliş navbatga qóyildi.', ru: 'Отзыв поставлен в очередь.' },
+  'Withdrawal queued.': {
+    uz: 'Qaytarib oliş navbatga qóyildi.',
+    ru: 'Отзыв поставлен в очередь.',
+  },
   'Accepted.': { uz: 'Qabul qilindi.', ru: 'Принято.' },
   'Declined.': { uz: 'Rad etildi.', ru: 'Отклонено.' },
   'This file was not sent. The malware check found something harmful in it. Remove the file from where you keep it, and share a clean copy.':
     {
-      uz: 'Fayl yuborilmadi. Tekşiruvda unda zararli dastur topildi. Faylni saqlanayotgan joyidan óçiring va toza nusxasini yuboring.',
+      uz: 'Fayl yuborilmadi. Tekşiruvda faylda zararli dastur topildi. Uni saqlab turgan joyingizdan óçiring va toza nusxasini yuboring.',
       ru: 'Файл не отправлен: проверка нашла в нём вредоносную программу. Удалите файл там, где он хранится, и отправьте чистую копию.',
     },
   'This file was not sent, because it is larger than 25 MB. Share a smaller one.': {
@@ -1208,26 +1223,32 @@ export const COMPANY_DATA: Phrases = {
   },
   'All grants': { uz: 'Barça kelişuvlar', ru: 'Все договорённости' },
   'None of your recent work is within the classification limit for this grant.': {
-    uz: 'Sónggi vazifalaringiz orasida maxfiylik darajasi bu kelişuvga mos keladigani yóq.',
+    uz: 'Sónggi vazifalaringiz orasida maxfiyligi bu kelişuvga tóǵri keladigani yóq.',
     ru: 'Среди ваших последних задач нет таких, уровень конфиденциальности которых разрешён этой договорённостью.',
   },
   'Send a work summary': {
     uz: 'Vazifaning qisqa tavsifini yuboriş',
     ru: 'Отправить краткое описание задачи',
   },
-  'Send a status update': { uz: 'Holat haqida xabar yuboriş', ru: 'Отправить сообщение о статусе' },
-  'Title to share': { uz: 'Boşqa taşkilot kóradigan nom', ru: 'Название для другой организации' },
+  'Send a status update': {
+    uz: 'Holat haqida xabar yuboriş',
+    ru: 'Отправить сообщение о статусе',
+  },
+  'Title to share': {
+    uz: 'Boşqa taşkilot kóradigan nom',
+    ru: 'Название для другой организации',
+  },
   'Queuing delivery': { uz: 'Navbatga qóyilmoqda', ru: 'Ставится в очередь' },
   'Queue delivery': { uz: 'Yuboriş', ru: 'Отправить' },
   'list:Received': { uz: 'Qabul qilinganlar', ru: 'Полученные' },
   'list:Sent': { uz: 'Yuborilganlar', ru: 'Отправленные' },
   'No items are available under this grant.': {
-    uz: 'Bu kelişuv bóyiça hali heç narsa kelmagan.',
+    uz: 'Bu kelişuv bóyiça hali heç narsa yóq.',
     ru: 'По этой договорённости пока ничего не получено.',
   },
   'Nobody checked this file for malware before it reached you. Open it only if you expected it from {name}.':
     {
-      uz: 'Bu fayl sizga yetib kelgunça zararli dasturga tekşirilmagan. Yuboruvçi: {name}. Faylni faqat undan kutgan bólsangiz oçing.',
+      uz: 'Bu fayl sizga kelgunça heç kim uni zararli dasturga tekşirmagan. Yuboruvçi: {name}. Faylni faqat şu taşkilotdan kutgan bólsangiz oçing.',
       ru: 'Этот файл не проверяли на вредоносные программы. Отправитель: {name}. Открывайте файл, только если ждали его от этого отправителя.',
     },
   'Checked before it was sent: no malware detected.': {
@@ -1248,7 +1269,7 @@ export const COMPANY_DATA: Phrases = {
   },
   'Send a file': { uz: 'Fayl yuboriş', ru: 'Отправить файл' },
   'No recent work files are available within this grant’s classification limit.': {
-    uz: 'Vazifalardagi sónggi fayllar orasida maxfiylik darajasi bu kelişuvga mos keladigani yóq.',
+    uz: 'Vazifalardagi sónggi fayllar orasida maxfiyligi bu kelişuvga tóǵri keladigani yóq.',
     ru: 'Среди последних файлов в задачах нет таких, уровень конфиденциальности которых разрешён этой договорённостью.',
   },
   'Work file': { uz: 'Vazifadagi fayl', ru: 'Файл из задачи' },

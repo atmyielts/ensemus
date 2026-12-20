@@ -38,25 +38,25 @@ export const ACCOUNT: Phrases = {
   },
   'Your organization is active': { uz: 'Taşkilotingiz faol', ru: 'Ваша организация активна' },
   'Everything is available. Your plan and each person’s access decide what they can do.': {
-    uz: 'Barça imkoniyatlar oçiq. Har bir xodim nimalar qila olişi tarifingiz va uning ruxsatlariga boǵliq.',
+    uz: 'Barça imkoniyatlar oçiq. Kim nima qila olişi tarifingizga va uning ruxsatlariga boǵliq.',
     ru: 'Все возможности доступны. Что может делать каждый сотрудник, зависит от вашего тарифа и его прав доступа.',
   },
   'Your organization is read-only': {
-    uz: 'Taşkilotda hozir faqat kóriş mumkin',
+    uz: 'Taşkilotingizda hozir faqat kóriş mumkin',
     ru: 'В организации сейчас доступен только просмотр',
   },
   'You can read existing work. Changes are paused while the account issue is resolved. Your data is kept.':
     {
-      uz: 'Mavjud vazifalarni kórişingiz mumkin. Hisobga oid masala hal bólguniça ózgartiriş kiritib bólmaydi. Ma’lumotlaringiz saqlanib turibdi.',
+      uz: 'Bor vazifalarni óqiy olasiz. Hisob bilan boǵliq masala hal bólgunça ózgartiriş kiritib bólmaydi. Ma’lumotlaringiz saqlanib turibdi.',
       ru: 'Вы можете просматривать существующие задачи. Вносить изменения нельзя, пока не решён вопрос с аккаунтом. Ваши данные сохранены.',
     },
   'Your organization is suspended': {
-    uz: 'Taşkilotga xizmat kórsatiş tóxtatib turilgan',
+    uz: 'Taşkilotingiz vaqtinça tóxtatilgan',
     ru: 'Обслуживание организации приостановлено',
   },
   'Work and agent activity are paused. Your data is kept. The account options below remain available according to your role.':
     {
-      uz: 'Iş va AI yordamçilar faoliyati tóxtatib turilgan. Ma’lumotlaringiz saqlanib turibdi. Quyidagi hisob bólimlaridan rolingizga qarab foydalanişingiz mumkin.',
+      uz: 'Iş ham, AI yordamçilar ham tóxtatib turilgan. Ma’lumotlaringiz saqlanib turibdi. Quyidagi hisob bólimlari rolingizga qarab oçiq.',
       ru: 'Работа и действия ИИ-ассистентов приостановлены. Ваши данные сохранены. Разделы аккаунта ниже по-прежнему доступны в соответствии с вашей ролью.',
     },
   'Your organization is leaving': {
@@ -65,7 +65,7 @@ export const ACCOUNT: Phrases = {
   },
   'Work is paused during the transition. The account options available to your role appear below.':
     {
-      uz: 'Bu jarayon davomida iş tóxtatib turiladi. Rolingiz uçun oçiq hisob bólimlari quyida.',
+      uz: 'Ótiş davrida iş tóxtatib turiladi. Rolingizga oçiq hisob bólimlari quyida.',
       ru: 'На это время работа приостановлена. Ниже показаны разделы аккаунта, доступные для вашей роли.',
     },
   'Your organization’s plan and standing, help from support, and your data.': {

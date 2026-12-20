@@ -27,7 +27,9 @@ export default async function NewObjectType({
       {canProduct(context.role, 'object_type.manage') ? (
         <ObjectTypeForm
           organizationId={organizationId}
-          types={await listObjectTypes(database, context)}
+          types={(await listObjectTypes(database, context)).filter(
+            (type) => type.state === 'active',
+          )}
           requestKey={randomUUID()}
         />
       ) : (

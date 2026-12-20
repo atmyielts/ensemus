@@ -102,7 +102,7 @@ export const WORK_LIST: Phrases = {
   Status: { uz: 'Holat', ru: 'Статус' },
   'All statuses': { uz: 'Barça holatlar', ru: 'Все статусы' },
   Due: { uz: 'Muddat', ru: 'Срок' },
-  'Any time': { uz: 'Istalgan', ru: 'Любой' },
+  'Any time': { uz: 'Istalgan vaqt', ru: 'Любой' },
   Overdue: { uz: 'Muddati ótgan', ru: 'Просрочено' },
   'This week': { uz: 'Şu hafta', ru: 'На этой неделе' },
   Client: { uz: 'Mijoz', ru: 'Клиент' },
@@ -118,10 +118,10 @@ export const WORK_LIST: Phrases = {
     ru: 'Убрать сохранённый фильтр: {name}',
   },
   'Only the saved filter goes. The work it found stays as it is.': {
-    uz: 'Faqat saqlangan filtr olib taşlansin. Vazifalar óz holiça qoladi.',
+    uz: 'Faqat saqlangan filtr olib taşlanadi. Vazifalar óz holiça qoladi.',
     ru: 'Убрать только сохранённый фильтр. С самими задачами ничего не случится.',
   },
-  'Remove it': { uz: 'Ha, olib taşlansin', ru: 'Да, убрать' },
+  'Remove it': { uz: 'Ha, olib taşlaş', ru: 'Да, убрать' },
   'Filter the list, then save it here under a name to come back to it in one step.': {
     uz: 'Róyxatni filtrlang va filtrga nom berib, şu yerda saqlang. Keyin uni bir bosişda oçasiz.',
     ru: 'Отфильтруйте список и сохраните фильтр здесь под своим названием. Потом его можно будет открыть одним нажатием.',
@@ -139,14 +139,14 @@ export const WORK_LIST: Phrases = {
   'New work': { uz: 'Yangi vazifa', ru: 'Новая задача' },
   'My work views': { uz: 'Vazifalarim bólimlari', ru: 'Разделы моих задач' },
   'Assigned to you': { uz: 'Sizga biriktirilgan', ru: 'Назначены вам' },
-  'Needs attention': { uz: 'E’tibor talab qiladi', ru: 'Требует внимания' },
+  'Needs attention': { uz: 'E’tibor kerak', ru: 'Требует внимания' },
   Reviews: { uz: 'Tekşiruvlar', ru: 'Проверки' },
   'No reviews waiting': {
     uz: 'Sizni kutayotgan tekşiruvlar yóq',
     ru: 'Нет проверок, которые ждут вас',
   },
   'Nothing needs your attention': {
-    uz: 'E’tiboringizni talab qiladigan narsa yóq',
+    uz: 'E’tiboringiz kerak bólgan narsa yóq',
     ru: 'Сейчас ничего не требует вашего внимания',
   },
   'No open work assigned': {
@@ -155,7 +155,7 @@ export const WORK_LIST: Phrases = {
   },
   'Describe an outcome': { uz: 'Kerakli natijani yoziş', ru: 'Описать нужный результат' },
   'You are not on any open work. Start by describing the outcome you want.': {
-    uz: 'Hozir heç qaysi oçiq vazifada qatnaşmayapsiz. Sizga qanday natija kerakligini yozişdan boşlang.',
+    uz: 'Hozir sizda oçiq vazifa yóq. Qanday natija kerakligini yozişdan boşlang.',
     ru: 'Сейчас вы не участвуете ни в одной открытой задаче. Начните с описания результата, который вам нужен.',
   },
   'This view shows the decisions and work that need you next.': {
@@ -167,7 +167,7 @@ export const WORK_LIST: Phrases = {
   'Your work': { uz: 'Vazifalaringiz', ru: 'Ваши задачи' },
   'You contribute to this': { uz: 'Siz iştirokçisiz', ru: 'Вы участник' },
   'More work is available. {link}': {
-    uz: 'Bu yerda vazifalarning hammasi kórsatilmagan. {link}',
+    uz: 'Yana vazifalar bor. {link}',
     ru: 'Здесь показаны не все задачи. {link}',
   },
   'Open all work': { uz: 'Barça vazifalarni oçiş', ru: 'Открыть все задачи' },
@@ -183,23 +183,23 @@ export const WORK_LIST: Phrases = {
     ru: 'Фильтр сохранён. Он под списком, в разделе «Сохранённые фильтры».',
   },
   'Showing work in {project}. {open} or {all}': {
-    uz: 'Faqat şu loyiha vazifalari kórsatilmoqda: {project}. {open} yoki {all}',
+    uz: 'Faqat şu loyiha vazifalari kórinmoqda: {project}. {open} yoki {all}',
     ru: 'Показаны задачи только этого проекта: {project}. {open} или {all}',
   },
   'Open the project': { uz: 'Loyihani oçiş', ru: 'Открыть проект' },
   'show all work': { uz: 'barça vazifalarni kórsatiş', ru: 'показать все задачи' },
   'Showing work in this project. {all}': {
-    uz: 'Faqat bitta loyiha vazifalari kórsatilmoqda. {all}',
+    uz: 'Faqat bitta loyihaning vazifalari kórinmoqda. {all}',
     ru: 'Показаны задачи только одного проекта. {all}',
   },
   'Show all work': { uz: 'Barça vazifalarni kórsatiş', ru: 'Показать все задачи' },
   '{name} (no longer active)': { uz: '{name} (kirişi yopilgan)', ru: '{name} (доступ закрыт)' },
   'Work starts with an outcome': {
-    uz: 'Işni kerakli natijadan boşlang',
+    uz: 'Iş kerakli natijani yozişdan boşlanadi',
     ru: 'Начните с нужного результата',
   },
   'No work yet. Describe the outcome you want, and you can hand it out and follow it here.': {
-    uz: 'Hozirça vazifa yóq. Sizga qanday natija kerakligini yozing, keyin vazifani xodimga topşirib, bajarilişini şu yerda kuzatasiz.',
+    uz: 'Hali vazifa yóq. Qanday natija kerakligini yozing. Keyin vazifani xodimga topşirib, qanday borayotganini şu yerda kuzatasiz.',
     ru: 'Задач пока нет. Опишите нужный результат, затем передайте задачу сотруднику и следите за её выполнением здесь.',
   },
   'Nothing matches': { uz: 'Heç narsa topilmadi', ru: 'Ничего не найдено' },
@@ -209,7 +209,7 @@ export const WORK_LIST: Phrases = {
   },
   'Next page': { uz: 'Keyingi sahifa', ru: 'Следующая страница' },
   '{link}: rules, shared inboxes and more that work by themselves.': {
-    uz: '{link}: qoidalar, umumiy poçta qutilari va óz-ózidan işlaydigan boşqa vositalar.',
+    uz: '{link}: qoidalar, umumiy poçta qutilari va ózi işlaydigan boşqa vositalar.',
     ru: '{link}: правила, общие почтовые ящики и другое, что работает само.',
   },
   Automation: { uz: 'Avtomatlaştiriş', ru: 'Автоматизация' },
@@ -220,7 +220,7 @@ export const WORK_LIST: Phrases = {
   },
   'Tick the work to change, then choose one change for all of it. Each piece is changed on its own, with the same checks as on its own page, so anything that can’t be changed is left as it was and counted below.':
     {
-      uz: 'Vazifalarni belgilang va ular uçun bitta ózgariş tanlang. Har bir vazifa alohida ózgaradi va óz sahifasidagi tekşiruvlardan ótadi. Ózgartirib bólmaydigan vazifalar óz holiça qoladi, ularning soni quyida kórsatiladi.',
+      uz: 'Vazifalarni belgilang va hammasi uçun bitta ózgariş tanlang. Har bir vazifa alohida ózgaradi va óz sahifasidagi kabi tekşiriladi. Ózgartirib bólmaydiganlari óz holiça qoladi, soni quyida yoziladi.',
       ru: 'Отметьте задачи и выберите для них одно изменение. Каждая задача меняется отдельно и проходит те же проверки, что и на своей странице. Если какую-то изменить нельзя, она останется прежней, а число таких задач будет показано ниже.',
     },
   'Changed {count} pieces of work.': {
@@ -246,12 +246,12 @@ export const WORK_LIST: Phrases = {
   'Back to the list': { uz: 'Róyxatga qaytiş', ru: 'Вернуться к списку' },
   'None of the work in this filter is yours to change. Change the filter on the work list and come back.':
     {
-      uz: 'Bu filtrdagi vazifalarning heç birini ózgartira olmaysiz. Vazifalar róyxatida boşqa filtr tanlang va qaytib keling.',
+      uz: 'Bu filtrda siz ózgartira oladigan vazifa yóq. Vazifalar róyxatida filtrni ózgartirib, qaytib keling.',
       ru: 'Вы не можете изменить ни одну задачу из этого фильтра. Выберите другой фильтр в списке задач и вернитесь сюда.',
     },
   'Change {title}': { uz: 'Ózgartiriş: {title}', ru: 'Изменить: {title}' },
   '{count} more in this filter are not yours to change, so they are not listed.': {
-    uz: 'Bu filtrda siz ózgartira olmaydigan yana {count} ta vazifa bor, ular róyxatda kórsatilmagan.',
+    uz: 'Bu filtrda yana {count} ta vazifa bor. Ularni siz ózgartira olmaysiz, şuning uçun róyxatda yóq.',
     ru: {
       one: 'В этом фильтре есть ещё {count} задача, которую вы не можете изменить. В списке её нет.',
       few: 'В этом фильтре есть ещё {count} задачи, которые вы не можете изменить. В списке их нет.',
@@ -259,7 +259,7 @@ export const WORK_LIST: Phrases = {
     },
   },
   'Change all the ticked work': {
-    uz: 'Belgilangan vazifalarda nimani ózgartiriş kerak',
+    uz: 'Belgilangan vazifalarda nima ózgaradi',
     ru: 'Что изменить в отмеченных задачах',
   },
   'Give it to': { uz: 'Xodimga topşiriş', ru: 'Передать сотруднику' },

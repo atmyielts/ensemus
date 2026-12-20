@@ -6,7 +6,7 @@ title: Yordamçilarning xarajati va sifati
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Taşkilot egalari va administratorlari har bir yordamçi qança sarflagani va işini qanday bajarganini kóra oladi.
+Taşkilot egalari va administratorlar har bir yordamçi qança sarflagani va işini qanday bajarganini kóra oladi.
 
 ## Kórsatkiçlarni oçiş
 
@@ -14,9 +14,9 @@ Taşkilot egalari va administratorlari har bir yordamçi qança sarflagani va i�
 
 ## Har bir yordamçi uçun nima kórsatiladi
 
-- **Işga tuşirişlar**: ularning soni, neçtasi muvaffaqiyatli tugagani, neçtasi muvaffaqiyatsiz tugagani va neçtasi tóxtatilgani.
-- **Muvaffaqiyat uluşi**: tugagan işga tuşirişlarning qança qismi muvaffaqiyatli bólgani.
-- **Sarflangan**: hisobga olingan xarajat va har bir muvaffaqiyatli işga tuşirişning narxi.
+- **Işga tuşirişlar**: neça marta işga tuşgani, şundan neçtasi muvaffaqiyatli tugagani, neçtasi bajarilmagani va neçtasi tóxtatilgani.
+- **Muvaffaqiyat uluşi**: tugaganlarining qança qismi muvaffaqiyatli bólgani.
+- **Sarflangan**: jami xarajat va bitta muvaffaqiyatli işga tuşiriş qançaga tuşgani.
 - **Xodimlardan ruxsat sóralgan qadamlar**: ularning soni va neçtasi rad etilgani.
 
-Hali hisoblaydigan narsa bólmasa, “hali ma’lumot yóq” deb yoziladi.
+Hali hisoblaş uçun heç narsa bólmasa, “hali ma’lumot yóq” deb yoziladi.

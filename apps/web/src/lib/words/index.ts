@@ -28,6 +28,9 @@ import { MODELS } from './models';
 import { INFORMATION } from './information';
 import { MEETINGS } from './meetings';
 import { OUTSIDE } from './outside';
+import { PAGES } from './pages';
+import { PERSONAL } from './personal';
+import { VIEWS } from './views';
 import { CLIENT_WORDS, type ClientArea } from './client';
 
 export const DICTIONARIES: Readonly<Record<string, Phrases>> = {
@@ -56,6 +59,9 @@ export const DICTIONARIES: Readonly<Record<string, Phrases>> = {
   information: INFORMATION,
   meetings: MEETINGS,
   outside: OUTSIDE,
+  pages: PAGES,
+  personal: PERSONAL,
+  views: VIEWS,
 };
 
 type Other = Exclude<Language, 'en'>;

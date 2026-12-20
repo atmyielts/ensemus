@@ -83,7 +83,7 @@ While nothing has been tried, you can change what would be sent, even if it is a
 
 When you create work, you can tick **The outside system confirms it happened** as what proves it done. It is offered only if your organization has an active email connection.
 
-"This counts an email below once your mail server has accepted it, or once someone who answers for this work has looked and said it went. That second case rests on their word, and the email shows it." An email with **We don't know whether this was sent** does not count. See [Evidence and completion](evidence-and-completion.md).
+"An email below counts once your mail server accepts it, or once someone who answers for this work says it went. The email shows whose word it rests on." An email with **We don't know whether this was sent** does not count. See [Evidence and completion](evidence-and-completion.md).
 
 ## When it refuses
 

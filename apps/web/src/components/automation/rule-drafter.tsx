@@ -98,7 +98,7 @@ export function RuleDrafter({ organizationId }: { organizationId: string }) {
               'Check the draft below. It acts as you, on work you can change, and only on public or internal work unless you narrow it.',
             )}
           </p>
-          <pre className="muted">{drafted.summary ?? drafted.draft}</pre>
+          <p className="whitespace-pre-line">{drafted.summary}</p>
           <div>
             <SubmitButton working={t('Saving')}>{t('Save rule')}</SubmitButton>
           </div>

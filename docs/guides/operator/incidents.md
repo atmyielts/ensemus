@@ -194,6 +194,7 @@ Only the sealing key has a command that moves what it protects to a new key, and
 | `next_server_actions_key` | `web` | Action encryption |
 | `mail_relay_password` | `mail-worker` | Sending mail as you, through your relay |
 | `telegram_bot_token`, `web_push_private_key` | `alert-worker` | Sending alerts as you |
+| `speech_key` | `alert-worker` | Using your speech service at your cost |
 | `db_operator_url`, `db_support_url` | No service. The files you made in `.local/operator`, if you did | Prices, customers' standing and published incidents for the first, and every support ticket for the second |
 
 1. Stop sends: `compose stop connector-worker`. Stop each service that holds the credential too, if you can do without it.

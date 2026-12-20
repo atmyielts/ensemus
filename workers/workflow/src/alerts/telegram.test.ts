@@ -44,6 +44,44 @@ describe('reading the bot’s updates', () => {
   });
 });
 
+describe('voice messages', () => {
+  const voice = (over: object = {}, chat: object = { id: 42, type: 'private' }) =>
+    parseUpdates([
+      {
+        update_id: 1,
+        message: { chat, voice: { file_id: 'AbC-1', duration: 4, file_size: 9, ...over } },
+      },
+    ])[0];
+
+  it('are read from private chats only, and an odd one counts as too large', () => {
+    expect(voice()?.voice).toEqual({ chatId: '42', fileId: 'AbC-1', seconds: 4, bytes: 9 });
+    expect(voice({}, { id: -1, type: 'group' })?.voice).toBeUndefined();
+    expect(voice({ file_id: '../x' })?.voice).toBeUndefined();
+    expect(voice({ file_size: undefined })?.voice?.bytes).toBe(Infinity);
+  });
+
+  it('are fetched only from a plain path, over the connection made for them', async () => {
+    const answer = (path: string) =>
+      (async () =>
+        new Response(
+          JSON.stringify({ ok: true, result: { file_path: path } }),
+        )) as unknown as typeof fetch;
+    const files = vi.fn(async () => new Response('sound'));
+    const read = (path: string) =>
+      createTelegramApi(TOKEN, answer(path), 'https://tg.test', files as unknown as typeof fetch)
+        .readVoice!('AbC-1');
+    expect((await read('voice/file_1.oga'))?.toString()).toBe('sound');
+    expect(files.mock.calls[0]).toEqual([
+      `https://tg.test/file/bot${TOKEN}/voice/file_1.oga`,
+      expect.anything(),
+    ]);
+    expect(await read('../../secret')).toBeNull();
+    expect(await read('https://elsewhere.test/x')).toBeNull();
+    expect(files).toHaveBeenCalledTimes(1);
+    expect(createTelegramApi(TOKEN, answer('x')).readVoice).toBeUndefined();
+  });
+});
+
 describe('the API client', () => {
   it('posts the message without a link preview, and never throws', async () => {
     const fetchImpl = vi.fn(

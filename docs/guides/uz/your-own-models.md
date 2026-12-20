@@ -6,36 +6,36 @@ title: Óz modellaringizdan foydalaniş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Ensemus’ni kompaniyangiz allaqaçon pul tólayotgan AI modeliga yoki óz tarmoǵida yuritayotgan modelga ulaşingiz mumkin. Buni taşkilot egalari va administratorlari **Boşqaruv** bólimida, **AI modellari** sahifasida qiladi. Model qóşişdan uni sinaşgaça bólgan qadamlar [Model provayderlari va yónaltiriş](model-providers.md) sahifasida yozilgan.
+Ensemus’ni kompaniyangiz allaqaçon pul tólayotgan AI modeliga yoki óz tarmoǵida yuritayotgan modelga ulaşingiz mumkin. Buni taşkilot egalari va administratorlar **Boşqaruv** bólimida, **AI modellari** sahifasida qiladi. Modelni qanday qóşiş va sinaş [AI modellarini qóşiş va tanlaş](model-providers.md) sahifasida yozilgan.
 
 ## Model ulaşning ikki yóli
 
 | | Provayderdagi hisobingiz | Óz tarmoǵingizdagi model |
 |---|---|---|
 | **Nimani tanlaysiz** | OpenAI, Anthropic, Google Gemini, Azure OpenAI, Amazon Bedrock yoki **Internetda işlaydigan boşqa provayder** | **Kompaniyangiz tarmoǵidagi model** |
-| **Kalit** | Har doim kerak | Faqat modelingiz sórasa |
+| **Kalit** | Har doim kerak | Modelingiz sórasagina |
 | **Matningiz qayerga boradi** | Óşa provayderga | Siz kórsatgan manzilga |
 | **Qat’iy maxfiy ma’lumot** | Rad etiladi | Mumkin, agar **Bu model óz serverlarimizda işlaydi** va **Qat’iy maxfiy** katakçalarini belgilasangiz |
 
-**Internetda işlaydigan boşqa provayder** va **Kompaniyangiz tarmoǵidagi model** OpenAI bilan bir xil sórov formatida işlaşi kerak. Ulaniş sinovi sizning modelingiz mos kelişini kórsatadi.
+**Internetda işlaydigan boşqa provayder** va **Kompaniyangiz tarmoǵidagi model** sórovlarni OpenAI bilan bir xil formatda qabul qilişi kerak. Modelingiz mos keladimi, buni ulaniş sinovi kórsatadi.
 
 ## Avval nimalar yoqilgan bólişi kerak
 
-Ba’zi sozlamalar Ensemus’ni boşqaradigan mutaxassis qólida, ularni sahifada ózingiz ózgartira olmaysiz:
+Ayrim sozlamalarni faqat Ensemus’ni boşqaradigan mutaxassis ózgartiradi, sahifada ular yóq:
 
-- **Taşqi provayderlar kalitlarini saqlaş.** Mutaxassis yoqmaguniça bu imkoniyat óçiq turadi. Ungaça sahifada **Bu model uçun hozirça kalit saqlab bólmaydi** deb yoziladi va kalit maydoni kórinmaydi. Kalitsiz modelni sinab ham, işlatib ham bólmaydi.
+- **Taşqi provayderlar kalitlarini saqlaş.** Mutaxassis yoqmagunça bu imkoniyat óçiq turadi. Ungaça sahifada **Bu model uçun hozirça kalit saqlab bólmaydi** deb yoziladi va kalit maydoni kórinmaydi. Kalitsiz modelni sinab ham, işlatib ham bólmaydi.
 - **Içki manzilingiz.** Óz tarmoǵingizdagi modelni faqat mutaxassis ruxsat bergan manzil bilan qóşiş mumkin.
-- **Taşqariga yól.** Ensemus provayderga ulana olişi kerak. Yól yóqligi ma’lum bólsa, bu sahifada yoziladi.
+- **Internetga çiqiş.** Ensemus provayderga ulana olişi kerak. Ulaniş yóli yóqligi ma’lum bólsa, sahifada şunday yoziladi.
 
 ## Kalitni saqlaş
 
 1. **Tasdiqlangan modellar** róyxatidan modelni oçing.
 2. **Kalit** maydoniga kalitni qóying va **Kalitni saqlaş** tugmasini bosing.
-3. **Modelni sinaş** tugmasini bosing. Autentifikator ilovangizdan yaqinda olingan kod kerak bóladi.
+3. **Modelni sinaş** tugmasini bosing. Autentifikator ilovangizdagi yangi kod kerak bóladi.
 
-Kalit saqlanganda şifrlanadi. Sahifada u boşqa kórsatilmaydi, faqat kalit borligi yoziladi. Ensemus undan faqat şu manzildagi şu modelga murojaat qiliş uçun foydalanadi. Ensemus uçun alohida kalit yarating, şunda uni provayderda bekor qilsangiz, boşqa heç narsa buzilmaydi.
+Kalit şifrlangan holda saqlanadi. U boşqa kórsatilmaydi, sahifada faqat kalit borligi yoziladi. Ensemus uni faqat şu manzildagi şu modelga murojaat qilganda işlatadi. Ensemus’ga alohida kalit oçing, şunda uni provayderda bekor qilsangiz, boşqa heç narsa buzilmaydi.
 
-Kalitni almaştiriş uçun yangisini saqlang. Model yangi sinovdan ótmaguniça undan foydalanib bólmaydi.
+Kalitni almaştiriş uçun yangisini saqlang. Model yangi sinovdan ótmagunça undan foydalanib bólmaydi.
 
 ## Biror narsani ózgartirsangiz, nima bóladi
 
@@ -43,25 +43,25 @@ Kalitni almaştiriş uçun yangisini saqlang. Model yangi sinovdan ótmaguniça 
 |---|---|
 | Manzilni | Saqlangan kalit olib taşlanadi. Uni qayta qóşing va modelni qayta sinang |
 | Kalitni yoki model nomini | Model **Hali sinalmagan** holatiga qaytadi |
-| Modelning imkoniyatlari, hududi, çegaralarini yoki unga nimalar yuborilişi va u nima uçun işlatilişi mumkinligini | Model faol qoladi, lekin undan foydalanayotgan işga tuşirişlar tóxtaydi. Bilimlar bazasi bóyiça sinovlari endi hisobga olinmaydi |
+| Modelning imkoniyatlari, hududi yoki çegaralarini, unga nima yuboriş yoki uni nima uçun işlatiş mumkinligini | Model faol qoladi, lekin u bilan işlayotgan yordamçilar tóxtaydi. Bilimlar bazasi uçun ótgan sinovlari hisobga olinmaydi |
 | Narxlarni | Yangi murojaatlar yangi narxda hisoblanadi |
 | Faqat xodimlarga kórinadigan nomni | Boşqa heç narsa ózgarmaydi |
 
 ## Kim tólaydi
 
-Provayderingiz óz modellari uçun hisobni tóǵridan-tóǵri kompaniyangizga, siz bilan kelişilgan narxlarda yuboradi. Ensemus bu hisobni kórmaydi.
+Provayder hisobni tóǵridan-tóǵri kompaniyangizga, siz bilan kelişgan narxlarda yuboradi. Ensemus bu hisobni kórmaydi.
 
-Narxlarni **Narxi** ostidagi **Sórovdagi 1 million token narxi, $ (masalan, 2.50)** va **Javobdagi 1 million token narxi, $ (masalan, 10.00)** maydonlariga kiriting. Ensemus ular asosida xarajatni taxminan hisoblaydi va byudjetingizga amal qiladi. Narxlar kiritilmasa, yordamçilar modeldan foydalana olmaydi. Provayderingiz narxlarini ózgartirsa, ularni bu yerda ózingiz yangilang.
+Narxlarni **Narxi** ostidagi **Sórovdagi 1 million token narxi, $ (masalan, 2.50)** va **Javobdagi 1 million token narxi, $ (masalan, 10.00)** maydonlariga kiriting. Ensemus şular asosida xarajatni taxminan hisoblaydi va byudjetdan çiqmaydi. Narxlar kiritilmasa, yordamçilar modeldan foydalana olmaydi. Provayderingiz narxlarini ózgartirsa, ularni bu yerda ózingiz yangilang.
 
-**Óz modelingiz tarif órnini bosmaydi.** Kompaniyangiz Ensemus’ni ózi yuritmasa, yordamçilar işlaşi uçun amaldagi tarif kerak. Usiz ular AI modelidan, hatto óz modelingizdan ham foydalana olmaydi. Kreditli tarifda óz kalitingiz bilan işlasangiz ham, har bir murojaatdan oldin bir miqdor boş kredit band qilinadi. [Tariflar va AI kreditlari](plans-and-credits.md) va [Foydalaniş va byudjetlar](usage-and-budgets.md) sahifalariga qarang.
+**Óz modelingiz tarif órnini bosmaydi.** Kompaniyangiz Ensemus’ni óz serverida yuritmasa, yordamçilar işlaşi uçun faol tarif kerak. Usiz ular AI modelidan, hatto óz modelingizdan ham foydalana olmaydi. Kreditli tarifda óz kalitingiz bilan işlasangiz ham, har bir murojaatdan oldin bóş kreditning bir qismi band qilib turiladi. [Tariflar va AI kreditlari](plans-and-credits.md) va [Foydalaniş va byudjetlar](usage-and-budgets.md) sahifalariga qarang.
 
-## Bu nimani qilmaydi
+## Bu nimalarni bermaydi
 
 - Bulutdagi Ensemus xizmatida óz modelingizdan foydalaniş ma’lumotlaringizni Ensemus’dan yaşirmaydi. Vazifalaringiz, fayllaringiz va xabarlaringiz baribir óşa yerda saqlanadi, modelga yuboriladigan matnni ham Ensemus tayyorlaydi.
-- Óz kalitingiz matningizni provayderdan yaşirmaydi. Modelga yuborilgan narsani provayder oladi va u bilan ózaro şartnomangizga muvofiq işlaydi.
-- Ensemus óz tarmoǵingizdagi modelni joylaştirmaydi, yangilamaydi va nazorat qilmaydi.
+- Óz kalitingiz ham matningizni provayderdan yaşirmaydi. Modelga yuborilgan narsa provayderga boradi va u siz bilan tuzgan şartnomaga qarab iş tutadi.
+- Ensemus óz tarmoǵingizdagi modelni órnatmaydi, yangilamaydi va kuzatib turmaydi.
 
-## Rad etilganda
+## Amal bajarilmasa
 
-- **“Bu manzilni AI modeli uçun işlatib bólmaydi. Ensemus’ni boşqaradigan mutaxassis ruxsat bergan manzilni kiriting.”** Nomi róyxatda bor provayder uçun uning óz manzilini kiriting. Boşqa provayder manzili internetda oçiq bólişi va https bilan boşlanişi kerak. Óz tarmoǵingizdagi manzilga ruxsat berilişini sórang. Kalitni heç qaçon manzilga yozmang.
-- **“Bulutdagi AI modellarini hozirça óz kalitingiz bilan ulab bólmaydi. Bu imkoniyatni Ensemus’ni boşqaradigan mutaxassis yoqişi mumkin.”** Óşa mutaxassisga murojaat qiling. Heç narsa saqlanmadi.
+- **“Bu manzilni AI modeli uçun işlatib bólmaydi. Ensemus’ni boşqaradigan mutaxassis ruxsat bergan manzilni kiriting.”** Provayder róyxatda nomi bilan bor bólsa, uning óz manzilini kiriting. Boşqa provayderning manzili internetda oçiq bólişi va https bilan boşlanişi kerak. Óz tarmoǵingizdagi manzilga ruxsat berilişini sórang. Kalitni heç qaçon manzilga yozmang.
+- **“Bulutdagi AI modellarini hozirça óz kalitingiz bilan ulab bólmaydi. Bu imkoniyatni Ensemus’ni boşqaradigan mutaxassis yoqişi mumkin.”** Óşa mutaxassisga murojaat qiling. Heç narsa saqlanmagan.

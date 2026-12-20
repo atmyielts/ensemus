@@ -50,6 +50,7 @@ Anyone who can run Docker on this host can read every one of these files, from t
 | `db_federation_password`, `db_federation_url` | `provision-federation`, `federation-worker` | Federation worker's separate database login | Hex, and a URL |
 | `mail_relay_password` | `mail-worker` | Relay password supplied by its operator | Provider-supplied text |
 | `telegram_bot_token` | `alert-worker` | Your Telegram bot's token | Provider-supplied text, or `off` |
+| `speech_key` | `alert-worker`, with `compose.speech.yaml` | Your speech service's key | Provider-supplied text |
 | `web_push_private_key` | `alert-worker` | Signs browser alerts. Its public half is the setting `ENSEMUS_WEB_PUSH_PUBLIC_KEY` | A VAPID private key, or `off` |
 | `sandbox_runner_token` | `sandbox-worker`, and your runner | Lets the worker hand jobs to the runner | At least 32 random bytes, as text |
 | `sandbox_objects_access_key`, `sandbox_objects_secret_key` | `sandbox-worker` | A store identity for reading skill files only, which you create | Text |
@@ -146,7 +147,7 @@ Nothing in this section has been run. No test in this project changes any of the
 | `temporal_codec_key` | **No safe way today** | See below |
 | Sealing key pair | Yes, with one command and the old key kept for a while | The workers and `web` restart. Links in mail already waiting keep the old key in use for up to 7 days. See below |
 | `evaluation_signing_key.pem` and `evaluation_public_key` | Yes, together | Checks signed with the old key stop counting, so an assistant has to pass its checks again before it can be published |
-| `mail_relay_password`, `telegram_bot_token` | Yes, with the provider first | `mail-worker` or `alert-worker` restarts |
+| `mail_relay_password`, `telegram_bot_token`, `speech_key` | Yes, with the provider first | `mail-worker` or `alert-worker` restarts |
 | `web_push_private_key` | Yes, with its public half | People have to turn browser alerts on again |
 
 ### Database passwords

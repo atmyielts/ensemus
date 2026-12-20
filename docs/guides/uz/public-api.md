@@ -6,7 +6,7 @@ title: Oçiq API
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-API orqali vazifalar, tasdiqlar, mijozlar, loyihalar, xodimlar va jamoalarni óqiş va ózgartiriş mumkin. Qoidalar sahifalardagi bilan bir xil. Quyidagi har bir yól Ensemus’ingiz manzilidan keyin `/api/v1` bilan boşlanadi. Misollarda bu manzil órnida `https://localhost:8443` işlatilgan.
+API orqali vazifalar, tasdiqlar, mijozlar, loyihalar, xodimlar va jamoalarni óqiş va ózgartiriş mumkin. Qoidalar sahifalardagi bilan bir xil. Quyidagi yóllar Ensemus manzilingizdan keyin `/api/v1` bilan boşlanadi. Misollarda manzil órnida `https://localhost:8443` yozilgan.
 
 | Amal | Metod va yól |
 |---|---|
@@ -15,14 +15,14 @@ API orqali vazifalar, tasdiqlar, mijozlar, loyihalar, xodimlar va jamoalarni óq
 | Bitta vazifani óqiş | `GET /organizations/{organization_id}/work-units/{work_unit_id}` |
 | Uning nomini, tafsilotlarini yoki muddatini ózgartiriş | `PATCH /organizations/{organization_id}/work-units/{work_unit_id}` |
 | Uning holatini jonli kuzatiş | `GET /organizations/{organization_id}/work-units/{work_unit_id}/events` |
-| Undan avval bajarilişi kerak bólgan vazifani qóşiş | `POST /organizations/{organization_id}/work-units/{work_unit_id}/dependencies` |
+| Avval bajarilişi kerak bólgan vazifani qóşiş | `POST /organizations/{organization_id}/work-units/{work_unit_id}/dependencies` |
 | Takrorlanuvçi vazifalar róyxati | `GET /organizations/{organization_id}/work-schedules` |
 | Takrorlanuvçi vazifani saqlaş | `POST /organizations/{organization_id}/work-schedules` |
-| Bittasini va u nimalar yaratganini óqiş | `GET /organizations/{organization_id}/work-schedules/{schedule_id}` |
-| Bittasini tóxtatib turiş, davom ettiriş yoki yakunlaş | `POST /organizations/{organization_id}/work-schedules/{schedule_id}/pause`, `.../resume` yoki `.../end` |
+| Bitta takrorlanuvçi vazifani va u yaratgan vazifalarni óqiş | `GET /organizations/{organization_id}/work-schedules/{schedule_id}` |
+| Uni tóxtatib turiş, davom ettiriş yoki yakunlaş | `POST /organizations/{organization_id}/work-schedules/{schedule_id}/pause`, `.../resume` yoki `.../end` |
 | Sizning qaroringizni kutayotgan tasdiq sórovlari róyxati | `GET /organizations/{organization_id}/approvals` |
 | Bitta tasdiq sórovini óqiş | `GET /organizations/{organization_id}/approvals/{approval_id}` |
-| Tasdiq sórovi bóyiça qaror qabul qiliş | `POST /organizations/{organization_id}/approvals/{approval_id}/decisions` |
+| Tasdiq sórovi bóyiça qaror qiliş | `POST /organizations/{organization_id}/approvals/{approval_id}/decisions` |
 | Mijozlar yoki loyihalar róyxati | `GET /organizations/{organization_id}/clients` yoki `.../projects` |
 | Mijoz yoki loyihani óqiş | `GET /organizations/{organization_id}/clients/{client_id}` yoki `.../projects/{project_id}` |
 | Nomini ózgartiriş, boşqa xodimga topşiriş, kóçiriş yoki arxivlaş | `PATCH /organizations/{organization_id}/clients/{client_id}` yoki `.../projects/{project_id}` |
@@ -33,15 +33,15 @@ API orqali vazifalar, tasdiqlar, mijozlar, loyihalar, xodimlar va jamoalarni óq
 
 ## Tizimga qanday kirasiz
 
-**API kaliti faqat vazifalarga oid bir neçta sórov uçun işlaydi.** Ularning óz manzillari bor: [API kalitlari va vebhuklar](api-keys-and-webhooks.md) sahifasiga qarang. Bu sahifadagi barça sórovlar uçun Ensemus’ga kirganingizda oçiladigan seans kerak. Ensemus https orqali işlasa, bu `__Secure-better-auth.session_token` nomli cookie.
+**API kaliti faqat vazifalarga oid bir neçta sórov uçun işlaydi.** Ularning óz manzillari bor: [API kalitlari va webhooklar](api-keys-and-webhooks.md) sahifasiga qarang. Bu sahifadagi sórovlar uçun esa Ensemus’ga kirganingizda oçiladigan seans kerak. Ensemus https orqali işlasa, bu `__Secure-better-auth.session_token` nomli cookie.
 
-Seans bitta xodimga tegişli, şuning uçun sórov şu xodimning óziga ruxsat etilgan amallarni bajara oladi. Xodim hisobidan çiqsa yoki seans muddati tugasa, seans işlamay qoladi. Xodimning kirişi yopilsa, API unga kóra olmaydigan har qanday narsadagi kabi javob beradi.
+Seans bitta xodimniki, şuning uçun sórov faqat şu xodimga ruxsat etilgan amallarni bajaradi. Xodim hisobidan çiqsa yoki muddati tugasa, seans işlamay qoladi. Xodimning kirişi yopilsa, API unga kóra olmaydigan narsasi sóralgandagi kabi javob beradi.
 
-`Authorization` sarlavhasida yuborilgan token 401 bilan rad etiladi. Ózgartiriş uçun, ya’ni óqişdan boşqa har qanday sórovda, Ensemus’ingiz manzili yozilgan `Origin` sarlavhasi ham bólişi kerak. Demak, hozirça bu usul Ensemus’ingizning óz sahifasida işlaydigan kod uçun mos.
+`Authorization` sarlavhasida yuborilgan token 401 bilan rad etiladi. Biror narsani ózgartiradigan har bir sórovda Ensemus manzilingiz yozilgan `Origin` sarlavhasi ham bólişi kerak. Demak, hozirça bu usul Ensemus sahifasining ózida işlaydigan kod uçun mos.
 
 ## Vazifa yaratiş
 
-Vazifa yaratiş uçun 8 tadan 128 tagaça belgidan iborat `Idempotency-Key` kerak. Óşa kalit bilan óşa sórovni yana yuborsangiz, birinçi javob qaytadi va heç narsa ikki marta bajarilmaydi. Bajarilmagan sórovdan heç narsa saqlanmaydi, şuning uçun uni takrorlaş mumkin.
+Vazifa yaratiş uçun 8 tadan 128 tagaça belgidan iborat `Idempotency-Key` kerak. Óşa kalit bilan óşa sórovni yana yuborsangiz, birinçi javob qaytadi va heç narsa ikki marta bajarilmaydi. Bajarilmagan sórovdan heç narsa saqlanmaydi, uni takrorlaş mumkin.
 
 ```bash
 curl -X POST "https://localhost:8443/api/v1/organizations/$ORG/work-units" \
@@ -52,9 +52,9 @@ curl -X POST "https://localhost:8443/api/v1/organizations/$ORG/work-units" \
   -d '{"title":"The report is sent","objective":"Written for the quarter","completion_criteria":{"artifact_exists":true}}'
 ```
 
-300 tagaça belgili `title` va 10 000 tagaça belgili `objective` majburiy. `project_id` va `due_at` ixtiyoriy. `completion_criteria` ham ixtiyoriy va `artifact_exists`, `reviewer_approved` hamda `external_receipt` qiymatlarini qabul qiladi. Oxirgisi faqat taşkilotingizda taşqi tizimga biror narsa yubora oladigan yoki u yerda ózgariş qila oladigan faol ulaniş bólsa qabul qilinadi, aks holda rad etiladi. Şu tarzda yaratilgan vazifa **Içki** darajasida bóladi va unga ózingiz mas’ul bólasiz.
+300 tagaça belgili `title` va 10 000 tagaça belgili `objective` majburiy. `project_id` va `due_at` ixtiyoriy. `completion_criteria` ham ixtiyoriy va `artifact_exists`, `reviewer_approved` hamda `external_receipt` qiymatlarini qabul qiladi. Oxirgisi faqat taşkilotingizda taşqi tizimga biror narsa yuboradigan yoki u yerda ózgariş qiladigan faol ulaniş bólsa qabul qilinadi, bólmasa rad etiladi. Yaratilgan vazifaning darajasi **Içki** bóladi, mas’uli esa ózingiz.
 
-Javob 201 bóladi: unda vazifa va uning versiyasi yozilgan `ETag` sarlavhasi keladi.
+Javob 201: vazifa va versiyasi yozilgan `ETag` sarlavhasi keladi.
 
 ## Vazifani óqiş
 
@@ -91,37 +91,37 @@ curl -X PATCH "https://localhost:8443/api/v1/organizations/$ORG/work-units/$WORK
 
 ## Avval bajarilişi kerak bólgan vazifani qóşiş
 
-`{ "prerequisite_id": "..." }` yuboring. Javob tanasiz 201 bóladi. Óşa vazifani yana qóşiş xato hisoblanmaydi. [Avval bajarilişi kerak bólgan vazifalar](dependencies.md) sahifasiga qarang.
+`{ "prerequisite_id": "..." }` yuboring. Javob 201, matni bólmaydi. Óşa vazifani yana qóşiş xato hisoblanmaydi. [Avval bajarilişi kerak bólgan vazifalar](dependencies.md) sahifasiga qarang.
 
 ## Takrorlanuvçi vazifani saqlaş
 
-Bunda ham vazifa yaratişdagi kabi `Idempotency-Key` kerak. `rule` vazifa qaçon yaratilişini bildiradi: masalan, `"frequency": "weekly"`, `"weekdays": [1]`, `"at": "09:00"` va `time_zone`. Yaratilgan vazifalarga ózingiz mas’ul bólasiz. Takrorlanişni tóxtatib turiş, davom ettiriş yoki yakunlaş uçun oxirgi óqigan versiyangizni `If-Match` sarlavhasida, tanasiz yuboring. Uning mazmunini bu yerda ózgartirib bólmaydi: uni yakunlab, yangisini saqlang yoki uning sahifasidagi **Nusxalab ózgartiriş** tugmasidan foydalaning. [Takrorlanuvçi vazifalar](repeating-work.md) sahifasiga qarang.
+Bunda ham vazifa yaratişdagi kabi `Idempotency-Key` kerak. `rule` vazifa qaçon yaratilişini bildiradi: masalan, `"frequency": "weekly"`, `"weekdays": [1]`, `"at": "09:00"` va `time_zone`. Yaratilgan vazifalarga ózingiz mas’ul bólasiz. Takrorlanişni tóxtatib turiş, davom ettiriş yoki yakunlaş uçun oxirgi óqigan versiyangizni `If-Match` sarlavhasida, matnsiz yuboring. Mazmunini bu yerda ózgartirib bólmaydi: yakunlab, yangisini saqlang yoki sahifasidagi **Nusxalab ózgartiriş** tugmasidan foydalaning. [Takrorlanuvçi vazifalar](repeating-work.md) sahifasiga qarang.
 
-## Tasdiq sórovi bóyiça qaror qabul qiliş
+## Tasdiq sórovi bóyiça qaror qiliş
 
-Avval sórovni óqing va `action` maydoniga qarang: siz aynan şu haqda qaror qabul qilasiz. Sórovdagi `action_hash` qiymatini qaroringiz bilan birga yuboring.
+Avval sórovni óqing va `action` maydoniga qarang: siz aynan şu amalga qaror qilasiz. Sórovdagi `action_hash` qiymatini qaroringiz bilan birga yuboring.
 
 ```json
 { "decision": "deny", "action_hash": "<the action_hash you read>", "reason": "The figures are from last year" }
 ```
 
-`reason` 2 000 tagaça belgidan iborat bólişi mumkin. Vazifa şu tasdiqni kutib tóxtab turgan bólsa, rad etişda sabab majburiy, çunki rad javobi vazifani butunlay tóxtatadi. Javob tanasiz 200 bóladi. [Tasdiqlaş](approvals.md) sahifasiga qarang.
+`reason` kópi bilan 2 000 belgi. Vazifa şu tasdiqni kutib turgan bólsa, rad etiş uçun sabab yoziş şart, çunki rad javobi vazifani butunlay tóxtatadi. Javob 200, matni bólmaydi. [Tasdiqlaş](approvals.md) sahifasiga qarang.
 
 ## Vazifa holatini jonli kuzatiş
 
-`GET .../events` — hodisalar oqimi (server-sent events). `status` nomli hodisada joriy versiya keladi, u ham ma’lumot, ham ID órnida turadi. Hodisalar orasida ulanişni oçiq saqlaş uçun izohlar yuboriladi. `?include=evidence` qóşsangiz, vazifaning fayllari yoki tekşiruvlari ózgarganda `evidence` nomli hodisa ham keladi. Undagi qiymat faqat soliştiriş uçun kerak, fayl va tekşiruvlarning ózi haqida heç narsa aytmaydi.
+`GET .../events` — hodisalar oqimi (server-sent events). `status` nomli hodisada joriy versiya keladi, u ham ma’lumot, ham ID. Hodisalar orasida ulaniş uzilmasligi uçun izohlar yuboriladi. `?include=evidence` qóşsangiz, vazifaning fayllari yoki tekşiruvlari ózgarganda `evidence` nomli hodisa ham keladi. Undagi qiymat faqat soliştiriş uçun kerak, fayl va tekşiruvlarning ózi haqida heç narsa aytmaydi.
 
-Ulanişlar taxminan 15 daqiqadan keyin yopiladi. Brauzerdagi `EventSource` ózi qayta ulanadi va `Last-Event-ID` yuboradi, şuning uçun oqim qolgan joyidan davom etadi. Kiriş huquqi yóqolsa yoki seans tugasa, oqim ham tugaydi. [Sahifaning óz-ózidan yangilanişi va qayta ulaniş](live-status.md) sahifasiga qarang.
+Ulanişlar taxminan 15 daqiqadan keyin yopiladi. Brauzerdagi `EventSource` ózi qayta ulanadi va `Last-Event-ID` yuboradi, şuning uçun oqim qolgan joyidan davom etadi. Kiriş huquqi olib qóyilsa yoki seans tugasa, oqim ham tugaydi. [Sahifaning óz-ózidan yangilanişi va qayta ulaniş](live-status.md) sahifasiga qarang.
 
 ## API orqali nimalarni qilib bólmaydi
 
 - Vazifa holatini ózgartiriş, uni tóxtatiş yoki qayta oçiş, fayl biriktiriş yoki óçiriş, avval bajarilişi kerak bólgan vazifani olib taşlaş. Buning uçun vazifaning sahifasidan foydalaning.
-- Jadvaldagi sórovlar bilan vazifaning maxfiylik darajasi yoki rejasini belgilab, mijoz, loyiha yoki jamoa yaratib, xodimlarni taklif qilib yoki rolini ózgartirib, xabarlarni boşqarib ham bólmaydi.
+- Jadvaldagi sórovlar bilan bularni ham qilib bólmaydi: vazifaning maxfiylik darajasi yoki rejasini belgilaş, mijoz, loyiha yoki jamoa yaratiş, xodim taklif qiliş yoki rolini ózgartiriş, xabarlarni boşqariş.
 - Bu sahifada faqat yuqoridagi jadvaldagi sórovlar tasvirlangan. API’da boşqalari ham bor, masalan, ulanişlar, taşqi tizimlardagi amallar va uçraşuvlar uçun.
 
-## Rad etilsa
+## Amal bajarilmasa
 
-Har bir rad javobi bir xil tuzilişda bóladi. Xabarlar matni ózgarmas va siz yuborgan ma’lumotni heç qaçon takrorlamaydi. `details.fields` faqat maydonlar nomini kórsatadi, qiymatini emas. Administratoringizga `request_id` qiymatini ayting, u `X-Request-Id` sarlavhasida ham bor.
+Har bir rad javobining tuzilişi bir xil. Xabarlar matni doimiy, siz yuborgan ma’lumot unda heç qaçon takrorlanmaydi. `details.fields` faqat maydonlar nomini kórsatadi, qiymatini emas. Administratoringizga `request_id` qiymatini ayting, u `X-Request-Id` sarlavhasida ham bor.
 
 ```json
 {
@@ -132,12 +132,12 @@ Har bir rad javobi bir xil tuzilişda bóladi. Xabarlar matni ózgarmas va siz y
 }
 ```
 
-| Holat kodi | `code` | Bu nimani anglatadi |
+| Holat kodi | `code` | Bu nima degani |
 |---|---|---|
-| 400 | `INVALID_INPUT` | Yól, parametr, sarlavha yoki sórov tanasi notóǵri tuzilgan yoxud `Idempotency-Key` yóq yoki juda qisqa |
+| 400 | `INVALID_INPUT` | Yól, parametr, sarlavha yoki sórov matni notóǵri tuzilgan. Yoki `Idempotency-Key` yóq yoki juda qisqa |
 | 400 | `REASON_REQUIRED` | Tóxtatib turilgan vazifani rad etiş uçun sabab kerak |
 | 401 | `UNAUTHENTICATED` | Amaldagi seans yóq |
-| 403 | `ORIGIN_NOT_ALLOWED` | Ózgartiriş sórovidagi `Origin` Ensemus’ingiz manzilini kórsatmagan |
+| 403 | `ORIGIN_NOT_ALLOWED` | Ózgartiriş sórovining `Origin` sarlavhasida Ensemus manzilingiz yozilmagan |
 | 403 | `FORBIDDEN` | Siz uni kóra olasiz, lekin ózgartira olmaysiz |
 | 403 | `APPROVAL_WRONG_APPROVER`, `APPROVAL_SELF_APPROVAL` | Bu qarorni siz qabul qila olmaysiz |
 | 404 | `NOT_FOUND` | Bunday narsa yóq yoki uni kórişga ruxsatingiz yóq. Ikkala holatda ham javob bir xil |
@@ -145,13 +145,13 @@ Har bir rad javobi bir xil tuzilişda bóladi. Xabarlar matni ózgarmas va siz y
 | 409 | `IDEMPOTENCY_KEY_REUSED` | Bu kalit boşqa sórovda işlatilgan. Heç narsa bajarilmadi |
 | 409 | `DEPENDENCY_CYCLE` | Aks holda vazifalar bir-birini kutib qoladi |
 | 409 | `INVALID_STATE` | Vazifaning hozirgi holatida buni qilib bólmaydi |
-| 409 | `APPROVAL_NOT_PENDING`, `APPROVAL_EXPIRED`, `APPROVAL_HASH_MISMATCH`, `APPROVAL_STALE` | Bu tasdiq sórovi bóyiça endi bunday qaror qabul qilib bólmaydi. Uni qayta óqing |
-| 413 | `PAYLOAD_TOO_LARGE` | Sórov tanasi 256 KB dan katta |
+| 409 | `APPROVAL_NOT_PENDING`, `APPROVAL_EXPIRED`, `APPROVAL_HASH_MISMATCH`, `APPROVAL_STALE` | Bu tasdiq sórovi bóyiça endi bunday qaror qilib bólmaydi. Uni qayta óqing |
+| 413 | `PAYLOAD_TOO_LARGE` | Sórov matni 256 KB dan katta |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | `application/json` yuboring |
 | 428 | `PRECONDITION_REQUIRED` | `If-Match` yóq |
 | 500 | `INTERNAL_ERROR` | Xatolik biz tomonda yuz berdi. Takrorlaş xavfsiz deb óylamang |
-| 503 | `RESTORE_PENDING`, `TENANT_BUSY` | Taşkilot ma’lumotlari tiklanmoqda yoki taşkilot boşqa ózgariş bilan band. Heç narsa bajarilmadi. Faqat şu kodlarda `retryable` qiymati `true` bóladi. `Retry-After` sarlavhasida kórsatilgan soniyalarça kuting va óşa sórovni qayta yuboring |
+| 503 | `RESTORE_PENDING`, `TENANT_BUSY` | Taşkilot ma’lumotlari tiklanmoqda yoki taşkilot boşqa ózgariş bilan band. Heç narsa bajarilmadi. Faqat şu kodlarda `retryable` qiymati `true` bóladi. `Retry-After` sarlavhasida yozilgan soniyaça kuting va óşa sórovni qayta yuboring |
 
 ## Boşqa taşkilot nimani kóradi
 
-Heç narsani. Boşqa taşkilotni yoki uning vazifalari va tasdiq sórovlarini sórasangiz, yóq narsani sóragandagi kabi 404 `NOT_FOUND` javobi keladi va heç narsa ózgarmaydi. `Idempotency-Key` kalitlari bitta taşkilotdagi bitta xodimga tegişli, şuning uçun ikki xodim bir xil kalitdan foydalana oladi. Siz iştirokçi bólmagan qat’iy maxfiy vazifa ham xuddi şunday 404 qaytaradi va róyxatda kórinmaydi.
+Heç narsani. Boşqa taşkilotni yoki uning vazifalari va tasdiq sórovlarini sórasangiz, yóq narsani sóragandagi kabi 404 `NOT_FOUND` javobi keladi va heç narsa ózgarmaydi. `Idempotency-Key` bitta taşkilotdagi bitta xodimga tegişli, şuning uçun ikki xodimning kaliti bir xil bólib qolsa ham muammo yóq. Siz iştirokçi bólmagan qat’iy maxfiy vazifa ham xuddi şunday 404 qaytaradi va róyxatda kórinmaydi.

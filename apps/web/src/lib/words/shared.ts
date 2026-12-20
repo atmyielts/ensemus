@@ -6,7 +6,7 @@ import type { Phrases } from '../text';
 export const SHARED: Phrases = {
   'This stored business proposal cannot be described safely. Ask for a new proposal before deciding.':
     {
-      uz: 'Saqlangan bu taklifni aniq kórsatib bólmayapti. Qaror qilişdan oldin yangi taklif sórang.',
+      uz: 'Bu taklifni aniq kórsatib bólmayapti. Qaror qilişdan oldin yangi taklif sórang.',
       ru: 'Это сохранённое предложение не удаётся показать точно. Прежде чем принять решение, запросите новое.',
     },
   'The exact proposed change': {
@@ -25,7 +25,7 @@ export const SHARED: Phrases = {
   'Clear this field': { uz: 'Bu maydonni tozalaş', ru: 'Очистить это поле' },
   'Empty text': { uz: 'Bóş matn', ru: 'Пустой текст' },
   'A draft in the accounting system. This does not post an invoice or move money.': {
-    uz: 'Buxgalteriya tizimidagi qoralama. Hisob-faktura ótkazilmaydi va pul kóçirilmaydi.',
+    uz: 'Bu buxgalteriya tizimidagi qoralama. Hisob-faktura rasmiylaştirilmaydi, pul ótkazilmaydi.',
     ru: 'Черновик в бухгалтерской системе. Счёт не проводится, деньги не списываются.',
   },
   'Customer reference': { uz: 'Mijoz kodi', ru: 'Код клиента' },
@@ -48,7 +48,7 @@ export const SHARED: Phrases = {
     ru: '{subject} — больше не увидят:',
   },
   'Everyone who gains sight of it': {
-    uz: 'Yangi kóra oladiganlarning hammasi',
+    uz: 'Endi kóra oladiganlarning hammasi',
     ru: 'Все, кому станет видно',
   },
   'Everyone who loses sight of it': {
@@ -68,7 +68,7 @@ export const SHARED: Phrases = {
     },
   },
   'I have checked who this affects': {
-    uz: 'Bu kimlarga taalluqli ekanini tekşirdim',
+    uz: 'Bu kimlarga ta’sir qilişini tekşirdim',
     ru: 'Проверено, кого это касается',
   },
   'Leave it as it is': { uz: 'Óz holiça qoldiriş', ru: 'Оставить как есть' },
@@ -77,7 +77,7 @@ export const SHARED: Phrases = {
   'Working on it': { uz: 'Bajarilmoqda', ru: 'Выполняется' },
   Removed: { uz: 'Óçirilgan', ru: 'Удалено' },
   'Saved, waiting to process': {
-    uz: 'Saqlandi, qayta işlaş navbatida',
+    uz: 'Saqlandi, navbatda turibdi',
     ru: 'Сохранено, ожидает обработки',
   },
   'Processing document': { uz: 'Hujjat qayta işlanmoqda', ru: 'Документ обрабатывается' },
@@ -98,7 +98,7 @@ export const SHARED: Phrases = {
   Replaced: { uz: 'Yangisi bilan almaştirilgan', ru: 'Заменено новым' },
   Answered: { uz: 'Javob berilgan', ru: 'Ответ дан' },
   'No supporting passages': {
-    uz: 'Mos parçalar topilmadi',
+    uz: 'Mos parça topilmadi',
     ru: 'Подходящих фрагментов не найдено',
   },
   'Could not answer': { uz: 'Javob berib bólmadi', ru: 'Не удалось ответить' },
@@ -110,7 +110,7 @@ export const SHARED: Phrases = {
     ru: 'Ожидает проверки сотрудником',
   },
   'Waiting for email confirmation': {
-    uz: 'Xat yuborilişi tasdiqlanişini kutmoqda',
+    uz: 'Xat yuborilgani tasdiqlanişi kutilmoqda',
     ru: 'Ожидает подтверждения отправки письма',
   },
   'Waiting to start': { uz: 'Navbatda', ru: 'В очереди' },
@@ -130,7 +130,7 @@ export const SHARED: Phrases = {
   Expired: { uz: 'Muddati tugagan', ru: 'Срок истёк' },
   Paused: { uz: 'Tóxtatib turilgan', ru: 'Приостановлено' },
   'Waiting for a delegated task': {
-    uz: 'Boşqa yordamçiga topşirilgan vazifa natijasini kutmoqda',
+    uz: 'Boşqa yordamçidan natija kutilmoqda',
     ru: 'Ожидает результата от другого ассистента',
   },
   Preparing: { uz: 'Tayyorlanmoqda', ru: 'Готовится' },
@@ -212,7 +212,7 @@ export const SHARED: Phrases = {
   Member: { uz: 'Xodim', ru: 'Сотрудник' },
   'Mark ready': { uz: 'Boşlaşga tayyor deb belgilaş', ru: 'Отметить готовой к работе' },
   Start: { uz: 'Boşlaş', ru: 'Начать' },
-  'Mark blocked': { uz: 'Tósiq borligini belgilaş', ru: 'Отметить препятствие' },
+  'Mark blocked': { uz: 'Tósiq bor deb belgilaş', ru: 'Отметить препятствие' },
   'Send for checking': { uz: 'Tekşiruvga yuboriş', ru: 'Отправить на проверку' },
   'Mark done': { uz: 'Bajarildi deb belgilaş', ru: 'Отметить выполненной' },
   'Mark failed': { uz: 'Bajarilmadi deb belgilaş', ru: 'Отметить невыполненной' },
@@ -253,7 +253,7 @@ export const SHARED: Phrases = {
     ru: 'внешняя система подтвердила',
   },
   'Met when done': {
-    uz: 'Bajarilganda talabga javob bergan',
+    uz: 'Vazifa bajarilganda şart bajarilgan edi',
     ru: 'Было выполнено на момент завершения',
   },
   'In place': { uz: 'Bor', ru: 'Есть' },

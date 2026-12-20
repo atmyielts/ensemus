@@ -60,7 +60,7 @@ export const DECISIONS: Phrases = {
     ru: 'Служба поддержки просит доступ к данным вашей компании',
   },
   'A model for {use}': { uz: 'AI modeli. Vazifasi: {use}', ru: 'Модель ИИ. Назначение: {use}' },
-  'A company fact': { uz: 'Kompaniya haqidagi fakt', ru: 'Факт о компании' },
+  'A company fact': { uz: 'Kompaniya haqida fakt', ru: 'Факт о компании' },
   'An unnamed draft': { uz: 'Nomsiz qoralama', ru: 'Черновик без названия' },
   'A piece of work': { uz: 'Vazifa', ru: 'Задача' },
   'A proposed action': { uz: 'Taklif qilingan amal', ru: 'Предложенное действие' },
@@ -73,7 +73,7 @@ export const DECISIONS: Phrases = {
     ru: 'Проверить ассистента перед публикацией',
   },
   'Decide what a department pack may do': {
-    uz: 'Bólim uçun tayyor yeçimga beriladigan ruxsatlarni belgilaş',
+    uz: 'Bólim uçun tayyor yeçimga nimalarga ruxsat berişni hal qiliş',
     ru: 'Определить, что разрешено готовому решению для отдела',
   },
   'Check a fact someone questioned': {
@@ -128,19 +128,22 @@ export const DECISIONS: Phrases = {
   Settled: { uz: 'Hal qilingan', ru: 'Решено' },
   '{words} by {who}': { uz: '{words}. Kim qaror qildi: {who}', ru: '{words}. Кто решил: {who}' },
   'by:you': { uz: 'siz', ru: 'вы' },
-  'all of them members here': { uz: 'faqat taşkilotingizdan', ru: 'только из вашей организации' },
+  'all of them members here': {
+    uz: 'hammasi taşkilotingizdan',
+    ru: 'только из вашей организации',
+  },
   'not a member here': { uz: 'taşkilotingizdan emas', ru: 'не из вашей организации' },
   'none of them members here': {
     uz: 'heç biri taşkilotingizdan emas',
     ru: 'все не из вашей организации',
   },
   '{outside} of them not members here': {
-    uz: 'şundan taşkilotingizdan bólmaganlari: {outside}',
+    uz: 'şundan {outside} tasi taşkilotingizdan emas',
     ru: 'из них не из вашей организации: {outside}',
   },
   Through: { uz: 'Qaysi ulaniş orqali', ru: 'Через какое подключение' },
   'A connection you cannot see. Deny it if you are not sure.': {
-    uz: 'Bu ulanişni kórişga ruxsatingiz yóq. Işonçingiz komil bólmasa, sórovni rad eting.',
+    uz: 'Bu ulanişni kóra olmaysiz. Şubhangiz bólsa, sórovni rad eting.',
     ru: 'У вас нет доступа к этому подключению. Если не уверены, отклоните запрос.',
   },
   'An unknown provider': { uz: 'Noma’lum xizmat', ru: 'Неизвестный сервис' },
@@ -182,7 +185,7 @@ export const DECISIONS: Phrases = {
   Formulas: { uz: 'Formulalar', ru: 'Формулы' },
   '{count} cells start with =, +, - or @, so the sheet will read them as a formula and work them out. A formula can calculate, look things up, or show something other than what is written here. Check each one.':
     {
-      uz: '{count} ta katak =, +, - yoki @ bilan boşlanadi, jadval ularni formula deb qabul qilib, hisoblaydi. Formula hisob-kitob qilişi, boşqa joydan ma’lumot olişi yoki bu yerda yozilganidan boşqa natija kórsatişi mumkin. Har birini tekşiring.',
+      uz: '{count} ta katak =, +, - yoki @ bilan boşlanadi. Jadval ularni formula deb qabul qiladi va hisoblab çiqadi. Formula hisob-kitob qilişi, boşqa joydan ma’lumot olişi yoki bu yerda yozilganidan boşqa narsani kórsatişi mumkin. Har birini tekşiring.',
       ru: {
         one: '{count} ячейка начинается с =, +, - или @, поэтому таблица воспримет её как формулу и вычислит. Формула может выполнить расчёт, взять данные из другого места или показать не то, что написано здесь. Проверьте каждую такую ячейку.',
         few: '{count} ячейки начинаются с =, +, - или @, поэтому таблица воспримет их как формулы и вычислит. Формула может выполнить расчёт, взять данные из другого места или показать не то, что написано здесь. Проверьте каждую такую ячейку.',
@@ -191,7 +194,7 @@ export const DECISIONS: Phrases = {
     },
   '{count} cells start with =, +, - or @, so the workbook will read them as a formula and work them out. A formula can calculate, look things up, or show something other than what is written here. Check each one.':
     {
-      uz: '{count} ta katak =, +, - yoki @ bilan boşlanadi, Excel ularni formula deb qabul qilib, hisoblaydi. Formula hisob-kitob qilişi, boşqa joydan ma’lumot olişi yoki bu yerda yozilganidan boşqa natija kórsatişi mumkin. Har birini tekşiring.',
+      uz: '{count} ta katak =, +, - yoki @ bilan boşlanadi. Excel ularni formula deb qabul qiladi va hisoblab çiqadi. Formula hisob-kitob qilişi, boşqa joydan ma’lumot olişi yoki bu yerda yozilganidan boşqa narsani kórsatişi mumkin. Har birini tekşiring.',
       ru: {
         one: '{count} ячейка начинается с =, +, - или @, поэтому Excel воспримет её как формулу и вычислит. Формула может выполнить расчёт, взять данные из другого места или показать не то, что написано здесь. Проверьте каждую такую ячейку.',
         few: '{count} ячейки начинаются с =, +, - или @, поэтому Excel воспримет их как формулы и вычислит. Формула может выполнить расчёт, взять данные из другого места или показать не то, что написано здесь. Проверьте каждую такую ячейку.',
@@ -210,7 +213,7 @@ export const DECISIONS: Phrases = {
   'Read as typed': { uz: 'Qólda kiritilgandek qabul qilinadi', ru: 'Как при вводе вручную' },
   'Every value is read as if a person typed it, so anything that looks like a formula, a number or a date is worked out by the sheet rather than stored as written.':
     {
-      uz: 'Jadval har bir qiymatni qólda kiritilgandek qabul qiladi: formula, son yoki sanaga óxşagan qiymatlar yozilganidek saqlanmaydi, jadval ularni ózi hisoblaydi yoki ózgartiradi.',
+      uz: 'Jadval har bir qiymatni qólda kiritilgandek qabul qiladi. Formula, son yoki sanaga óxşagan qiymatlar yozilganiça saqlanmaydi, jadval ularni ózi hisoblab çiqadi.',
       ru: 'Таблица воспримет каждое значение так, будто его ввели вручную: всё, что похоже на формулу, число или дату, она вычислит или преобразует, а не сохранит ровно как написано.',
     },
   'This sends an email to {people}, {members}, and it cannot be recalled.': {
@@ -259,7 +262,10 @@ export const DECISIONS: Phrases = {
   Nobody: { uz: 'Heç kim', ru: 'Никто' },
   'Who is told': { uz: 'Kimga xabar yuboriladi', ru: 'Кто получит уведомление' },
   Description: { uz: 'Tavsif', ru: 'Описание' },
-  'The exact change to an event': { uz: 'Tadbirga kiritiladigan ózgariş', ru: 'Изменение события' },
+  'The exact change to an event': {
+    uz: 'Tadbirga kiritiladigan ózgariş',
+    ru: 'Изменение события',
+  },
   'This changes an existing event. Only the fields below change. {told}.': {
     uz: 'Mavjud tadbir ózgaradi. Faqat quyidagi maydonlar yangilanadi. {told}.',
     ru: 'Будет изменено существующее событие, и только в полях, указанных ниже. {told}.',
@@ -406,7 +412,7 @@ export const DECISIONS: Phrases = {
   },
   'This changes something in {server}, and Ensemus cannot take it back. An administrator reviewed this tool, but only that system knows exactly what it does with what is sent.':
     {
-      uz: 'Ulangan tizimdagi ma’lumotlar ózgaradi: {server}. Ensemus buni bekor qila olmaydi. Administrator bu amalni tekşirgan, lekin yuborilgan ma’lumot bilan aynan nima qilinişi faqat óşa tizimning óziga ma’lum.',
+      uz: 'Ulangan tizimda ma’lumot ózgaradi: {server}. Ensemus buni ortga qaytara olmaydi. Administrator bu vositani tekşirgan, lekin yuborilgan ma’lumot bilan aynan nima bólişini faqat óşa tizim biladi.',
       ru: 'Изменятся данные в подключённой системе: {server}. Ensemus не сможет это отменить. Администратор проверил это действие, но что именно произойдёт с отправленными данными, известно только самой системе.',
     },
   'Connected system': { uz: 'Ulangan tizim', ru: 'Подключённая система' },
@@ -426,23 +432,26 @@ export const DECISIONS: Phrases = {
   'Reason: {reason}': { uz: 'Sababi: {reason}', ru: 'Причина: {reason}' },
   'Every decision your team, assistants and workflows need from you, in one place. The ones with a deadline come first.':
     {
-      uz: 'Jamoangiz, yordamçilar va jarayonlar sizdan kutayotgan barça qarorlar şu yerda. Avval muddati borlari kórsatiladi.',
+      uz: 'Jamoangiz, yordamçilar va jarayonlar sizdan kutayotgan barça qarorlar bir joyda. Avval muddati borlari turadi.',
       ru: 'Здесь собраны все решения, которых ждут от вас коллеги, ассистенты и процессы. Сначала показаны те, у которых есть срок.',
     },
   Decided: { uz: 'Qaror qilingan', ru: 'Решение принято' },
   'What you decided and what you asked for, with who settled it, when and why.': {
-    uz: 'Siz qabul qilgan qarorlar va sórovlaringizga berilgan javoblar: kim, qaçon va nima sababdan qaror qilgani.',
+    uz: 'Siz qabul qilgan qarorlar va sórovlaringizga berilgan javoblar: kim, qaçon va nega şunday qaror qilgani.',
     ru: 'Ваши решения и ответы на ваши запросы: кто принял решение, когда и почему.',
   },
   'Nothing decided yet': { uz: 'Hozirça qarorlar yóq', ru: 'Решений пока нет' },
-  'See what is waiting': { uz: 'Kutayotgan sórovlarni kóriş', ru: 'Посмотреть, что ждёт решения' },
+  'See what is waiting': {
+    uz: 'Kutayotgan sórovlarni kóriş',
+    ru: 'Посмотреть, что ждёт решения',
+  },
   'Once you decide something, or someone decides something you asked for, it is kept here.': {
     uz: 'Siz qabul qilgan qarorlar va sórovlaringizga berilgan javoblar şu yerda saqlanadi.',
     ru: 'Здесь сохраняются ваши решения и ответы на ваши запросы.',
   },
   'These are the most recent. Older decisions are kept on the work, draft or record they were about.':
     {
-      uz: 'Bu yerda eng sónggi qarorlar kórsatilgan. Avvalgilarini tegişli vazifa, qoralama yoki yozuv sahifasida kóriş mumkin.',
+      uz: 'Bu yerda eng oxirgi qarorlar turadi. Eskilari tegişli vazifa, qoralama yoki yozuv sahifasida saqlanadi.',
       ru: 'Здесь показаны последние решения. Более ранние можно посмотреть на странице задачи, черновика или записи, к которым они относятся.',
     },
   'Nothing to decide right now': {
@@ -452,11 +461,11 @@ export const DECISIONS: Phrases = {
   'Go to your work': { uz: 'Vazifalarga ótiş', ru: 'Перейти к задачам' },
   'No approvals are waiting for you. When someone asks you to review their work, or an assistant asks before it sends or changes something, it appears here with exactly what would change.':
     {
-      uz: 'Sizni kutayotgan tasdiq sórovlari yóq. Hamkasbingiz vazifani tekşirişni sóraganda yoki yordamçi biror narsani yuboriş yoki ózgartirişdan oldin ruxsat sóraganda, sórov şu yerda paydo bóladi va unda aynan nima ózgarişi kórsatiladi.',
+      uz: 'Sizni kutayotgan tasdiq sórovi yóq. Hamkasbingiz vazifasini tekşirişni sórasa yoki yordamçi biror narsani yuboriş yoki ózgartirişdan oldin ruxsat sórasa, sórov şu yerda çiqadi. Unda aynan nima ózgarişi kórsatiladi.',
       ru: 'Запросов на согласование для вас нет. Когда коллега попросит проверить задачу или ассистент запросит разрешение что-то отправить или изменить, запрос появится здесь с точным описанием изменений.',
     },
   'There are more than can be shown at once. Each one you decide brings the next one up.': {
-    uz: 'Sórovlar bir sahifaga siǵmadi. Har bir qaroringizdan keyin navbatdagisi paydo bóladi.',
+    uz: 'Sórovlar kóp, hammasi birdan siǵmadi. Bittasi bóyiça qaror qilsangiz, keyingisi çiqadi.',
     ru: 'Запросов больше, чем помещается на странице. После каждого решения появится следующий.',
   },
   'Change something in a connected system': {
@@ -465,11 +474,11 @@ export const DECISIONS: Phrases = {
   },
   'The assistant has been working with sensitive information, so check that none of it should stay inside.':
     {
-      uz: 'Yordamçi maxfiy ma’lumotlar bilan işlagan. Taşkilotdan taşqariga çiqmasligi kerak bólgan narsa yóqligini tekşiring.',
+      uz: 'Yordamçi maxfiy ma’lumotlar bilan işlagan. Bu yerda taşkilotdan taşqariga çiqmasligi kerak bólgan narsa yóqmi, tekşiring.',
       ru: 'Ассистент работал с конфиденциальной информацией. Проверьте, нет ли здесь того, что не должно выйти за пределы организации.',
     },
   'This changes something outside Ensemus, and it cannot be taken back.': {
-    uz: 'Taşqi tizimdagi ma’lumotlar ózgaradi, buni bekor qilib bólmaydi.',
+    uz: 'Ensemus’dan taşqarida ma’lumot ózgaradi. Buni ortga qaytarib bólmaydi.',
     ru: 'Изменятся данные во внешней системе, и отменить это будет нельзя.',
   },
   'This sends an email to {count} people outside Ensemus, and it cannot be recalled.': {
@@ -490,10 +499,13 @@ export const DECISIONS: Phrases = {
   'Information it has used': { uz: 'Foydalanilgan ma’lumotlar', ru: 'Использованная информация' },
   'What is stored for this action does not add up, so it cannot be relied on. Deny it, and tell whoever looks after Ensemus here.':
     {
-      uz: 'Bu amal haqida saqlangan ma’lumotlar bir-biriga mos kelmayapti, ularga işonib bólmaydi. Sórovni rad eting va Ensemus’ni boşqaradigan mutaxassisga xabar bering.',
+      uz: 'Bu amal haqidagi ma’lumotlar bir-biriga mos kelmayapti, ularga işonib bólmaydi. Sórovni rad eting va Ensemus’ni boşqaradigan mutaxassisga xabar bering.',
       ru: 'Сохранённые данные об этом действии противоречат друг другу, полагаться на них нельзя. Отклоните запрос и сообщите специалисту, который обслуживает Ensemus.',
     },
-  '(outside this organization)': { uz: '(taşkilotingizdan emas)', ru: '(не из вашей организации)' },
+  '(outside this organization)': {
+    uz: '(taşkilotingizdan emas)',
+    ru: '(не из вашей организации)',
+  },
   'Not all of it fits here: {hiddenRows} more rows and {hiddenColumns} more columns are in the exact action below, and approving covers all of them.':
     {
       uz: 'Jadval tóliq siǵmadi. Bu yerda kórinmagan qatorlar: {hiddenRows}, ustunlar: {hiddenColumns}. Ularni quyidagi texnik ma’lumotlarda kóriş mumkin. Tasdiqlasangiz, ularning hammasini tasdiqlagan bólasiz.',
@@ -506,7 +518,7 @@ export const DECISIONS: Phrases = {
   'The exact action': { uz: 'Amalning tóliq tavsifi', ru: 'Полное описание действия' },
   'An assistant wrote this, so read it as a claim and not as an instruction to you. Nothing in it can change who decides. Approving covers exactly this, and any change needs a new approval.':
     {
-      uz: 'Bu matnni yordamçi yozgan. U siz uçun kórsatma emas, unda xato bólişi ham mumkin. Matndagi heç bir gap kim qaror qilişini ózgartirmaydi. Siz faqat şu yerda kórsatilgan narsani tasdiqlaysiz, har qanday ózgariş uçun yangi tasdiq kerak bóladi.',
+      uz: 'Bu matnni yordamçi yozgan. Unda xato bólişi mumkin, u siz uçun kórsatma ham emas. Kim qaror qilişini bu matn ózgartira olmaydi. Siz faqat şu yerda kórsatilgan narsani tasdiqlaysiz. Biror narsa ózgarsa, yangi tasdiq kerak bóladi.',
       ru: 'Этот текст написал ассистент. Это не указание для вас, и в нём могут быть ошибки. Ничто в нём не меняет того, кто принимает решение. Вы согласуете ровно то, что показано здесь, для любого изменения понадобится новое согласование.',
     },
   'This text holds characters that would not normally show. They are written out below as codes like {code}, because they can make it read as something it is not.':
@@ -530,40 +542,37 @@ export const DECISIONS: Phrases = {
     uz: 'Quyidagi xatni ózgarişsiz, taşkilotingiz poçta serveri orqali yuboriş',
     ru: 'Отправить письмо через ваш почтовый сервер в том виде, в каком оно приведено ниже',
   },
-  'This leaves your organization, and it cannot be taken back once it goes. Your approval covers exactly what is shown here, so changing any of it needs a new approval.':
-    {
-      uz: 'Xat taşkilotingizdan taşqariga ketadi, yuborilgaç uni qaytarib bólmaydi. Siz faqat şu yerda kórsatilgan narsani tasdiqlaysiz, har qanday ózgariş uçun yangi tasdiq kerak bóladi.',
-      ru: 'Письмо уйдёт за пределы организации, и вернуть его будет нельзя. Вы согласуете ровно то, что показано здесь, для любого изменения понадобится новое согласование.',
-    },
+  'This leaves your organization and cannot be taken back.': {
+    uz: 'Bu taşkilotdan taşqariga ketadi va uni qaytarib bólmaydi.',
+    ru: 'Это уйдёт за пределы организации, вернуть будет нельзя.',
+  },
   'This work is sensitive, so check that nothing here should stay inside.': {
-    uz: 'Vazifa maxfiy. Taşkilotdan taşqariga çiqmasligi kerak bólgan narsa yóqligini tekşiring.',
+    uz: 'Vazifa maxfiy. Bu yerda taşkilotdan taşqariga çiqmasligi kerak bólgan narsa yóqmi, tekşiring.',
     ru: 'Задача конфиденциальная. Проверьте, нет ли здесь того, что не должно выйти за пределы организации.',
   },
-  'Approval lets Ensemus attempt exactly the change shown below in the connected system. Changing the proposal needs a new approval.':
-    {
-      uz: 'Tasdiqlasangiz, Ensemus ulangan tizimda faqat quyida kórsatilgan ózgarişni bajarişga urinadi. Taklif ózgarsa, yangi tasdiq kerak bóladi.',
-      ru: 'После согласования Ensemus попытается внести в подключённую систему ровно то изменение, которое показано ниже. Если предложение изменится, понадобится новое согласование.',
-    },
+  'Ensemus attempts exactly the change shown below in the connected system.': {
+    uz: 'Ensemus ulangan tizimda faqat quyida kórsatilgan ózgarişni qilişga urinadi.',
+    ru: 'Ensemus попытается внести в подключённую систему ровно то изменение, которое показано ниже.',
+  },
   'Invoice drafts post and pay nothing.': {
-    uz: 'Hisob-faktura qoralamasi buxgalteriyada ótkazilmaydi va u bóyiça pul tólanmaydi.',
+    uz: 'Hisob-faktura qoralamasi rasmiylaştirilmaydi va u bóyiça pul tólanmaydi.',
     ru: 'Черновик счёта не проводится в бухгалтерии, и деньги по нему не списываются.',
   },
-  'Not assessed. Ensemus has no description of this action, so read its technical details before deciding.':
-    {
-      uz: 'Oqibati baholanmagan. Ensemus’da bu amalning tavsifi yóq, şuning uçun qaror qilişdan oldin texnik ma’lumotlarni óqing.',
-      ru: 'Последствия не оценены. В Ensemus нет описания этого действия, поэтому до решения прочитайте технические сведения.',
-    },
+  'Not assessed: Ensemus does not know this action. Read its technical details before deciding.': {
+    uz: 'Oqibati baholanmagan: Ensemus bu amalni tanimaydi. Qaror qilişdan oldin uning texnik ma’lumotlarini óqing.',
+    ru: 'Последствия не оценены: Ensemus не знает этого действия. До решения прочитайте технические сведения.',
+  },
   'This work is paused until you decide. Approving lets it carry on, and denying stops it for good.':
     {
-      uz: 'Vazifa siz qaror qilguningizça tóxtatib turilgan. Tasdiqlasangiz, iş davom etadi, rad etsangiz, vazifa butunlay tóxtatiladi.',
+      uz: 'Vazifa tóxtatib turilgan va qaroringizni kutmoqda. Tasdiqlasangiz, davom etadi. Rad etsangiz, butunlay tóxtaydi.',
       ru: 'Задача приостановлена до вашего решения. Если вы согласуете, работа продолжится, если отклоните, задача будет остановлена окончательно.',
     },
-  'Your decision is recorded as a review of this work, and it does not start or stop anything.': {
-    uz: 'Qaroringiz vazifa tekşiruvi sifatida saqlanadi. U heç narsani işga tuşirmaydi va tóxtatmaydi.',
-    ru: 'Ваше решение сохранится как результат проверки задачи. Оно ничего не запускает и не останавливает.',
+  'Recorded as a review of this work: it does not start or stop anything.': {
+    uz: 'Vazifa tekşiruvi sifatida saqlanadi. Heç narsani işga tuşirmaydi va tóxtatmaydi.',
+    ru: 'Сохранится как проверка задачи. Ничего не запускает и не останавливает.',
   },
   'This work is sensitive, so check that nothing here should stay with fewer people.': {
-    uz: 'Vazifa maxfiy. Faqat torroq doira kórişi kerak bólgan narsa yóqligini tekşiring.',
+    uz: 'Vazifa maxfiy. Bu yerda faqat ayrim xodimlar bilişi kerak bólgan narsa yóqmi, tekşiring.',
     ru: 'Задача конфиденциальная. Проверьте, нет ли здесь того, что должен видеть более узкий круг людей.',
   },
   'Nothing outside Ensemus changes.': {
@@ -655,10 +664,10 @@ export const DECISIONS: Phrases = {
     uz: 'Texnik ma’lumotlarda kórsatilgan.',
     ru: 'Указано в технических сведениях.',
   },
-  'If you approve, Ensemus queues the change. Check its receipt on the Work page to learn whether the connected system accepted it.':
+  'If you approve, Ensemus queues the change. The Work page shows whether the connected system accepted it.':
     {
-      uz: 'Tasdiqlasangiz, Ensemus ózgarişni yuboriş navbatiga qóyadi. Ulangan tizim uni qabul qilgan-qilmagani vazifa sahifasidagi taşqi tizim tasdiǵida kórinadi.',
-      ru: 'Если вы согласуете, Ensemus поставит изменение в очередь. Приняла ли его подключённая система, будет видно на странице задачи, в подтверждении из внешней системы.',
+      uz: 'Tasdiqlasangiz, Ensemus ózgarişni navbatga qóyadi. Ulangan tizim uni qabul qilganini vazifa sahifasida kórasiz.',
+      ru: 'Если вы согласуете, Ensemus поставит изменение в очередь. Приняла ли его подключённая система, видно на странице задачи.',
     },
   'If you approve, Ensemus sends exactly this, once, through your mail server.': {
     uz: 'Tasdiqlasangiz, Ensemus xatni aynan şu kórinişda, bir marta, taşkilotingiz poçta serveri orqali yuboradi.',
@@ -676,36 +685,34 @@ export const DECISIONS: Phrases = {
     uz: 'Tasdiqlasangiz, bu vazifa tekşiruvi sifatida saqlanadi.',
     ru: 'Если вы согласуете, это сохранится как результат проверки задачи.',
   },
-  'You asked for this approval, so someone else has to decide it. Ask for a new review from another person once this one has closed.':
-    {
-      uz: 'Tasdiqni ózingiz sóragansiz, şuning uçun qarorni boşqa xodim qabul qilişi kerak. Bu sórov yopilgaç, boşqa xodimdan yangi tekşiruv sórang.',
-      ru: 'Вы сами запросили это согласование, поэтому решение должен принять другой сотрудник. Когда этот запрос закроется, попросите о проверке кого-нибудь ещё.',
-    },
+  'You asked for this, so someone else has to decide. Once it closes, ask another person.': {
+    uz: 'Buni ózingiz sóragansiz, şuning uçun qarorni boşqa xodim qiladi. Sórov yopilgaç, boşqa xodimdan sórang.',
+    ru: 'Вы сами это запросили, поэтому решать должен кто-то другой. Когда запрос закроется, обратитесь к другому сотруднику.',
+  },
   'The time to decide has passed, so this can no longer be approved.': {
     uz: 'Qaror qiliş muddati ótgan, sórovni endi tasdiqlab bólmaydi.',
     ru: 'Срок для решения истёк, согласовать запрос уже нельзя.',
   },
-  'The work it paused stops at the next periodic check, unless someone asks for a new review first.':
-    {
-      uz: 'Yangi tekşiruv sóralmasa, tóxtatib turilgan vazifa navbatdagi avtomatik tekşiruvda butunlay tóxtatiladi.',
-      ru: 'Если никто не запросит новую проверку, приостановленная задача будет остановлена при следующей автоматической проверке.',
-    },
+  'The work it paused stops soon, unless someone asks for a new review first.': {
+    uz: 'Yangi tekşiruv sóralmasa, tóxtab turgan vazifa tez orada butunlay tóxtaydi.',
+    ru: 'Если никто не запросит новую проверку, приостановленная задача скоро остановится окончательно.',
+  },
   'The work it paused has stopped.': {
-    uz: 'Tóxtatib turilgan vazifa butunlay tóxtatildi.',
+    uz: 'Tóxtatib turilgan vazifa butunlay tóxtadi.',
     ru: 'Приостановленная задача остановлена.',
   },
   'Ask for a new review if it is still needed.': {
     uz: 'Tekşiruv hali ham kerak bólsa, yangisini sórang.',
     ru: 'Если проверка ещё нужна, запросите новую.',
   },
-  'This was closed, so it cannot be spent. Someone changed what would be sent, the work stopped, or the person asked lost access to it.':
+  'This was closed and can no longer be used: the email changed, the work stopped, or the person asked lost access to it.':
     {
-      uz: 'Sórov yopilgan, undan foydalanib bólmaydi. Sababi: yuboriladigan xat ózgartirilgan, vazifa tóxtatilgan yoki tasdiqlovçi vazifani kóriş huquqini yóqotgan.',
+      uz: 'Sórov yopilgan, undan endi foydalanib bólmaydi: xat ózgargan, vazifa tóxtagan yoki tasdiqlovçi vazifani kóra olmay qolgan.',
       ru: 'Запрос закрыт, использовать его нельзя: письмо изменили, задачу остановили или согласующий потерял к ней доступ.',
     },
-  'This was closed without a decision, because the work changed, finished or was reopened, or the person asked lost access to it.':
+  'This was closed without a decision: the work changed, finished or was reopened, or the person asked lost access to it.':
     {
-      uz: 'Sórov qarorsiz yopilgan. Sababi: vazifa ózgargan, yakunlangan yoki qayta oçilgan, yoki tasdiqlovçi uni kóriş huquqini yóqotgan.',
+      uz: 'Sórov qarorsiz yopilgan: vazifa ózgargan, tugagan yoki qayta oçilgan, yoki tasdiqlovçi uni kóra olmay qolgan.',
       ru: 'Запрос закрыт без решения: задача изменилась, завершилась или была открыта заново, либо согласующий потерял к ней доступ.',
     },
   '{approverName} decides this one.': {
@@ -731,11 +738,10 @@ export const DECISIONS: Phrases = {
   'What this affects': { uz: 'Nimaga ta’sir qiladi', ru: 'На что повлияет' },
   'Decide by': { uz: 'Qaror muddati', ru: 'Решить до' },
   'What this review covers': { uz: 'Nima tekşiriladi', ru: 'Что проверяется' },
-  'The title and objective of {link}, as they stood when this was asked for. The work last changed on {when}.':
-    {
-      uz: 'Vazifaning tekşiruv sóralgan paytdagi nomi va tafsilotlari: {link}. Vazifa oxirgi marta ózgargan vaqt: {when}.',
-      ru: 'Название и описание задачи на момент запроса: {link}. Последнее изменение задачи: {when}.',
-    },
+  'The title and objective of {link} when this was asked for. Last changed on {when}.': {
+    uz: 'Tekşiruv sóralgan paytdagi nomi va tafsilotlari: {link}. Oxirgi ózgariş: {when}.',
+    ru: 'Название и описание на момент запроса: {link}. Последнее изменение: {when}.',
+  },
   'No files were attached.': { uz: 'Fayl biriktirilmagan.', ru: 'Файлы не прикреплены.' },
   '{count} files this covered has since been deleted.': {
     uz: 'Tekşiruvga kirgan {count} ta fayl keyinroq óçirilgan.',
@@ -747,11 +753,10 @@ export const DECISIONS: Phrases = {
   },
   'The exact email': { uz: 'Xatning tóliq matni', ru: 'Полный текст письма' },
   'Your decision is needed': { uz: 'Qaroringiz kerak', ru: 'Нужно ваше решение' },
-  'Your approval covers exactly what is shown here. If anything changes, it needs a new approval.':
-    {
-      uz: 'Siz faqat şu yerda kórsatilgan narsani tasdiqlaysiz. Biror narsa ózgarsa, yangi tasdiq kerak bóladi.',
-      ru: 'Вы согласуете ровно то, что показано здесь. Если что-то изменится, понадобится новое согласование.',
-    },
+  'This covers only what is shown here. Any change needs a new approval.': {
+    uz: 'Tasdiq faqat şu yerda kórsatilgan narsaga tegişli. Biror narsa ózgarsa, yangi tasdiq kerak.',
+    ru: 'Согласование относится только к тому, что показано здесь. Для любого изменения нужно новое.',
+  },
   'Note for approving': { uz: 'Tasdiqqa izoh', ru: 'Комментарий к согласованию' },
   'Optional. People on this work can read it.': {
     uz: 'Ixtiyoriy. Vazifa iştirokçilari óqiy oladi.',

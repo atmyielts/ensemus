@@ -52,6 +52,8 @@ import { connectionRef } from '@ensemus/domain/external-action';
 import { canChangeWork, canReadWork, type Classification } from '@ensemus/domain/policy';
 import { decideAction, resourceIdOf } from '@ensemus/policy';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { mayApproveOwn } from '@ensemus/domain/personal-assistant';
+import { needsSecondPerson } from '../approvals';
 import { AppError } from '../errors';
 import { onApprovalClosedInTx } from '../external-actions';
 import { canonicalId, idSchema } from '../ids';
@@ -62,6 +64,7 @@ import {
   loadReadable,
   notify,
 } from '../work';
+import { readSelfApprovalFacts, type SelfApprovalFacts } from './self-approval';
 import type {
   AgentActionRequest,
   ApprovalBinder,
@@ -266,6 +269,8 @@ type RecheckFacts = {
   assigned: readonly string[];
   decisions: readonly DecisionFacts[];
   grants: AgentGrants;
+  /** Read only when the approver is the person who asked, which is otherwise never valid. */
+  own: SelfApprovalFacts | null;
 };
 
 const refuse = (code: Extract<RecheckResult, { ok: false }>['code']): RecheckResult => ({
@@ -318,7 +323,17 @@ function evaluateRecheck(facts: RecheckFacts, now: Date): RecheckResult {
 
   if (
     approval.requestedByMembershipId !== run.initiatorMembershipId ||
-    approval.approverMembershipId === run.initiatorMembershipId
+    (approval.approverMembershipId === run.initiatorMembershipId &&
+      !(
+        facts.own &&
+        mayApproveOwn({
+          ...facts.own,
+          initiatorMembershipId: run.initiatorMembershipId,
+          approverMembershipId: approval.approverMembershipId,
+          toolName: proposal.toolId,
+          dataClass: dataClassOf(run.effectiveClassification, work.classification),
+        })
+      ))
   ) {
     return notValid;
   }
@@ -418,6 +433,9 @@ export interface ApprovalStore {
   listAssigned(tx: Tx, workUnitId: string): Promise<readonly string[]>;
   listDecisions(tx: Tx, approvalId: string): Promise<readonly DecisionFacts[]>;
   readGrants(tx: Tx, agentVersionId: string): Promise<AgentGrants>;
+  /** What decides whether this run's own initiator may approve its email (ADR-079 D4). */
+  readSelfApproval(tx: Tx, runId: string): Promise<SelfApprovalFacts>;
+  needsSecondPerson(tx: Tx, toolName: string): Promise<boolean>;
   readProviderKind(tx: Tx, profileId: string): Promise<ProviderKind | null>;
   bindProposal(tx: Tx, proposalId: string, ref: ApprovalRef): Promise<void>;
   /** A draft's intent, with no approval. The proposal waits on M3 as a send's does. */
@@ -584,6 +602,8 @@ const postgresStore: ApprovalStore = {
       .where(eq(agentVersions.id, agentVersionId));
     return grantsFromSpec(row?.spec);
   },
+  readSelfApproval: readSelfApprovalFacts,
+  needsSecondPerson,
   async readProviderKind(tx, profileId) {
     const [row] = await tx
       .select({ providerKind: modelProfiles.providerKind })
@@ -796,12 +816,27 @@ export function binderOver(
       const accountable = work.ownerMembershipId
         ? await store.lockMember(tx, work.ownerMembershipId)
         : null;
-      const approverMembershipId = selectApprover({
-        work,
-        initiatorMembershipId: run.initiatorMembershipId,
-        members: [...(accountable ? [accountable] : []), ...(await store.listElevatedMembers(tx))],
-        assigned: await store.listAssigned(tx, work.id),
-      });
+      // A person's own assistant, everyday email, and a company whose owner allows it: they are asked
+      // themselves. Where the company wants two people on email, it goes to somebody else as always.
+      const own =
+        mayApproveOwn({
+          ...(await store.readSelfApproval(tx, run.id)),
+          initiatorMembershipId: run.initiatorMembershipId,
+          approverMembershipId: run.initiatorMembershipId,
+          toolName: input.toolId,
+          dataClass: dataClassOf(run.effectiveClassification, work.classification),
+        }) && !(await store.needsSecondPerson(tx, input.toolId));
+      const approverMembershipId = own
+        ? run.initiatorMembershipId
+        : selectApprover({
+            work,
+            initiatorMembershipId: run.initiatorMembershipId,
+            members: [
+              ...(accountable ? [accountable] : []),
+              ...(await store.listElevatedMembers(tx)),
+            ],
+            assigned: await store.listAssigned(tx, work.id),
+          });
       if (!approverMembershipId) throw new AppError('NO_ELIGIBLE_APPROVER');
 
       // No expiry is named here: M3 decides how long a review lasts, the same for every approval.
@@ -812,6 +847,7 @@ export function binderOver(
         toolVersion: input.toolVersion,
         payload: input.payload,
         approverMembershipId,
+        ...(own ? { ownAssistant: true } : {}),
       });
       const ref: ApprovalRef = {
         approvalId: proposed.approvalId,
@@ -863,6 +899,10 @@ export function binderOver(
           assigned: await store.listAssigned(tx, run.workUnitId),
           decisions: approval ? await store.listDecisions(tx, approval.id) : [],
           grants: await store.readGrants(tx, run.agentVersionId),
+          own:
+            approval?.approverMembershipId === run.initiatorMembershipId
+              ? await store.readSelfApproval(tx, run.id)
+              : null,
         },
         new Date(),
       );

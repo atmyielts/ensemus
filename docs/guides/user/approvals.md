@@ -73,7 +73,7 @@ Then, under **Your decision is needed**:
 
 ## What it will not do
 
-- You cannot approve your own request, even if it was assigned to you. **You asked for this approval, so someone else has to decide it.**
+- You cannot approve your own request, even if it was assigned to you. **You asked for this, so someone else has to decide.**
 - Only the person named can decide. Others who can see the work read it, and see who decides.
 - Pressing **Start** or **Mark ready** cannot release paused work. Only the decision can.
 - A later review cannot overrule the one that paused the work.

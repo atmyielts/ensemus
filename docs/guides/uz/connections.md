@@ -6,32 +6,32 @@ title: Boşqa tizimlarni ulaş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-> **Haqiqiy kiriş ma’lumotlarini kiritişdan oldin.** Ensemus’ning bu qismi hali taşqi xavfsizlik tekşiruvidan ótmagan. Ensemus’ni boşqaradigan mutaxassis tekşiruv ótganini aytmaguniça, faqat óylab topilgan qiymatlar va sinov poçta serveridan foydalaning.
+> **Haqiqiy parol yoki kalitni kiritişdan oldin.** Ensemus’ning bu qismi hali taşqi xavfsizlik tekşiruvidan ótmagan. Ensemus’ni boşqaradigan mutaxassis tekşiruv ótganini aytmagunça, faqat óylab topilgan ma’lumotlar va sinov poçta serveridan foydalaning.
 
-Ulaniş — Ensemus’ni taşqi tizim bilan boǵlaydigan yól. U bitta taşkilotga tegişli, xodimlar uni nomiga qarab tanlaydi.
+Ulaniş Ensemus’ni taşqi tizim bilan boǵlaydi. U faqat bitta taşkilotniki, xodimlar uni nomiga qarab tanlaydi.
 
 ## Nimalarni ulaş mumkin
 
-| Turi | Nima qiliş imkonini beradi |
+| Turi | Nima uçun kerak |
 |---|---|
-| **Óz poçta serveringiz orqali xat yuboriş** | Kimdir tasdiqlagan xatni yuboriş. [Ensemus’dan elektron xat yuboriş](sending-email.md) sahifasini óqing |
-| **Óz tizimlaringizdan imzolangan xabarlar** | Tizimlaringizdan biri Ensemus’dan biror narsa sóraşi. [Vebhuklar](webhooks.md) sahifasini óqing |
+| **Óz poçta serveringiz orqali xat yuboriş** | Tasdiqlangan xatni yuboriş uçun. [Ensemus’dan xat yuboriş](sending-email.md) sahifasiga qarang |
+| **Óz tizimlaringizdan imzolangan xabarlar** | Tizimlaringizdan biri Ensemus’dan biror narsa sóraşi uçun. [Webhooklar](webhooks.md) sahifasiga qarang |
 
-Google Workspace va Microsoft 365 uçun alohida rozilik formalari bor. BYOM yoki Sovereign’da Ensemus’ni boşqaradigan mutaxassis CRM, murojaatlar tizimi va buxgalteriya adapterlarini, uçraşuv qaydlari xizmatini hamda [boşqa tizim vositalarini](mcp-tools.md) taklif qila oladi. Faqat u sozlagan adapterlar kórinadi. Cloud’da ular taklif qilinmaydi.
+Google Workspace va Microsoft 365 uçun alohida ruxsat beriş şakllari bor. BYOM yoki Sovereign’da Ensemus’ni boşqaradigan mutaxassis CRM, murojaatlar tizimi va buxgalteriya adapterlarini, uçraşuv qaydlari xizmatini hamda [boşqa tizim vositalarini](mcp-tools.md) sozlab berişi mumkin. Faqat u sozlaganlari kórinadi. Cloud’da bular yóq.
 
 ## Buni kim qila oladi
 
-Taşkilot egalari va administratorlari **Ulanişlar** sahifasini oçişi, ulaniş qóşişi va uni bekor qilişi mumkin. Unga ótiş uçun **Boşqaruv** bólimini, sóng **Ulangan xizmatlar** bandini oçing.
+**Ulanişlar** sahifasini taşkilot egalari va administratorlar oçadi, ulaniş qóşadi va bekor qiladi. Buning uçun **Boşqaruv** bólimini, keyin **Ulangan xizmatlar** sahifasini oçing.
 
-Xodimlar ózining Google yoki Microsoft hisobi uçun **Mening ulanişlarim** sahifasidan foydalanadi. Kompaniya ulanişlarini faqat taşkilot egalari va administratorlari boşqaradi. Xodimlar xat taklif qilganda elektron poçta ulanişini tanlay oladi, uning nomini va xat qaysi manzildan yuborilişini kóradi.
+Xodimlar óz Google yoki Microsoft hisobini **Mening ulanişlarim** sahifasida ulaydi. Kompaniya ulanişlarini faqat taşkilot egalari va administratorlar boşqaradi. Xat taklif qilganda xodim poçta ulanişini tanlaydi, uning nomini va xat qaysi manzildan ketişini kóradi.
 
 ## Ulaniş qóşiş
 
-Ensemus’ni boşqaradigan mutaxassis ulanişlarni yoqmagan bólsa, **Ulangan xizmatlar** bandi **Boşqaruv** bólimida kórinmaydi. Sahifani baribir **Taşqi tizimlardagi amallar** sahifasidagi **Ulanişlar** havolasi orqali oçişingiz mumkin. Unda şunday yozuv turadi: “Kompaniyangizda taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun bu yerdan heç narsa yuborilmaydi va qabul qilinmaydi. Yoqişni Ensemus’ni boşqaradigan mutaxassisdan sórang. Ungaça heç narsa yuborilmaydi va yuborilgandek kórsatilmaydi.” Ulanişlar yoqilmaguniça **Ulaniş qóşiş** bólimi kórinmaydi.
+Ensemus’ni boşqaradigan mutaxassis ulanişlarni yoqmagan bólsa, **Boşqaruv** bólimida **Ulangan xizmatlar** çiqmaydi. Sahifani baribir **Taşqi tizimlardagi amallar** sahifasidagi **Ulanişlar** havolasi orqali oçişingiz mumkin. Unda şunday yozuv turadi: “Kompaniyangizda taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun bu yerdan heç narsa yuborilmaydi va qabul qilinmaydi. Yoqişni Ensemus’ni boşqaradigan mutaxassisdan sórang. Ungaça heç narsa yuborilmaydi va yuborilgandek ham kórsatilmaydi.” Ulanişlar yoqilmagunça **Ulaniş qóşiş** bólimi çiqmaydi.
 
 1. **Ulanişlar** sahifasida **Ulaniş qóşiş** bólimiga óting.
 2. **Ulaniş turi** maydonida nimani ulayotganingizni tanlang.
-3. **Nomi** maydoniga xodimlarga tanişi oson nom yozing, masalan, jamoa yoki maqsad nomini.
+3. **Nomi** maydoniga xodimlar oson taniydigan nom yozing, masalan, jamoa nomini yoki nima uçun kerakligini.
 4. Elektron poçta uçun quyidagi jadvalga qarab **Elektron poçta uçun** va **Elektron poçta va uçraşuv qaydlari uçun** qismlarini tóldiring. Imzolangan xabarlar uçun ikkala qismni ham bóş qoldiring.
 5. **Ulaniş qóşiş** tugmasini bosing.
 
@@ -39,74 +39,74 @@ Ensemus’ni boşqaradigan mutaxassis ulanişlarni yoqmagan bólsa, **Ulangan xi
 
 | Maydon | Nima yoziş kerak | Kerakmi? |
 |---|---|---|
-| **Yuboruvçi manzili** | Bu ulaniş xat yubora oladigan yagona manzil, masalan, `billing@example.invalid`. Xat taklif qilayotgan heç kim uni ózgartira olmaydi | Ha, elektron poçta uçun |
-| **Yuboruvçi nomi** | Xatni olganlar şu manzil yonida kóradigan nom | Yóq |
-| **Server sertifikatidagi nom** | Poçta serveringiz sertifikatida yozilgan nom. Ensemus sertifikatni şu nom bilan soliştirib tekşiradi | Quyida óqing |
-| **Parol yoki kiriş kaliti** | Poçta serveringiz paroli. Ensemus serverga foydalanuvçi nomi sifatida **Yuboruvçi manzili** maydonidagi manzil bilan kiradi | Ha, elektron poçta uçun. Imzolangan xabarlarda u bólmasligi şart |
+| **Yuboruvçi manzili** | Xatlar qaysi manzildan ketişi, masalan, `billing@example.invalid`. Bu ulanişda manzil bitta, xat taklif qilayotgan xodim uni ózgartira olmaydi | Ha, elektron poçta uçun |
+| **Yuboruvçi nomi** | Xatni olgan odam manzil yonida kóradigan nom | Yóq |
+| **Server sertifikatidagi nom** | Poçta serveringiz sertifikatida yozilgan nom. Ensemus sertifikatni şu nom bilan soliştirib tekşiradi | Quyida yozilgan |
+| **Parol yoki kiriş kaliti** | Poçta serveringiz paroli. Ensemus serverga kirişda login sifatida **Yuboruvçi manzili** maydonidagi manzilni işlatadi | Ha, elektron poçta uçun. Imzolangan xabarlar uçun bóş qoldiring |
 
-**Sertifikat nomini tóldiring.** Forma ulanişni bu nomsiz ham qabul qiladi, lekin şifrlaş talab qilinadigan tizim bunday ulaniş orqali xat yubora olmaydi. Ensemus’ni boşqaradigan mutaxassis boşqaça aytmagan bólsa, tizimingiz şifrlaşni talab qiladi. Bunday ulaniş orqali yuborilmoqçi bólgan har bir xat **Yuborilmadi** holatida va şu izoh bilan tugaydi: “Buni yubora oladigan xizmat topilmadi.”
+**Sertifikat nomini albatta yozing.** Şakl ulanişni bu nomsiz ham qabul qiladi, lekin şifrlaş talab qilinsa, undan xat ketmaydi. Mutaxassis boşqaça aytmagan bólsa, sizda ham şifrlaş talab qilinadi. Unda har bir xat **Yuborilmadi** holatiga ótadi va “Buni yubora oladigan xizmat topilmadi.” deb yoziladi.
 
-Poçta serveringiz manzili uçun maydon yóq. Ensemus’ingiz ulana oladigan yagona serverni uni boşqaradigan mutaxassis belgilaydi, taşkilotdagi heç kim boşqasini kórsata olmaydi.
+Poçta serveri manzili uçun maydon yóq. Qaysi serverga ulanişni faqat Ensemus’ni boşqaradigan mutaxassis belgilaydi, taşkilotdagi heç kim boşqasini tanlay olmaydi.
 
 ## Biznes tizimi uçun ulaniş qóşiş
 
-Ensemus’ni boşqaradigan mutaxassis adapterni sozlagan bólsa, uning **Ulaş: CRM (adapter)**, **Ulaş: Murojaatlar tizimi (adapter)** yoki **Ulaş: Buxgalteriya (adapter)** bólimi paydo bóladi. Bu formalar Ensemus’ingizdagi adapterni sozlaydi. Ular yetkazib beruvçiga nomi bóyiça ulanmaydi va tarmoqdagi manzilni tanlamaydi.
+Ensemus’ni boşqaradigan mutaxassis adapterni sozlagan bólsa, uning **Ulaş: CRM (adapter)**, **Ulaş: Murojaatlar tizimi (adapter)** yoki **Ulaş: Buxgalteriya (adapter)** bólimi çiqadi. Bu şakllar faqat kompaniyangizda órnatilgan adapterni sozlaydi. Ular biror xizmatga nomi bóyiça ulanmaydi va tarmoq manzilini tanlamaydi.
 
-1. Sóralsa, **Bu ulanişni sozlaş uçun şaxsingizni tasdiqlang** tugmasini bosing. Administratorlardan ikki bosqiçli kiriş yoki yagona kiriş (SSO) talab qilinişi kompaniyangizning amaldagi xavfsizlik qoidalariga boǵliq.
+1. Sóralsa, **Bu ulanişni sozlaş uçun şaxsingizni tasdiqlang** tugmasini bosing. Administratorlardan ikki bosqiçli kiriş yoki yagona kiriş (SSO) talab qilinadimi, bu kompaniyangizning xavfsizlik qoidalariga boǵliq.
 2. **Ulanişni sozlaş** bólimini oçing va nom kiriting.
-3. **Import qilinadigan yozuvlar** qismida saqlanadigan yozuv guruhlarini tanlang. Heç biri tanlanmasa, heç narsa import qilinmaydi va manbadan heç narsa óqilmaydi.
-4. Faqat óqiş uçun ulaniş kerak bólsa, **Tekşiruvdan ótadigan ózgarişlarni taklif qilişga ruxsat beriş** bandini belgilamang. Uni belgilasangiz, xodimlar şu ulaniş orqali ózgariş taklif qila oladi. Manba tizimning ózi ham har bir sórovga ruxsat berişi kerak va har bir taklif qilingan ózgarişga baribir tasdiq kerak. Buxgalteriya ulanişi qoralama yaratişi va izohlarni tahrirlaşi mumkin, lekin tólov qilmaydi va pul ótkazmaydi.
-5. Ensemus’ni boşqaradigan mutaxassis bergan **Adapter sertifikatidagi nom** va **Parol yoki kiriş kaliti** maydonlarini tóldiring, sóng **Ulaniş qóşiş** tugmasini bosing.
+3. **Import qilinadigan yozuvlar** qismida Ensemus’da saqlanadigan yozuv guruhlarini tanlang. Heç birini tanlamasangiz, heç narsa óqilmaydi va import qilinmaydi.
+4. Ulaniş faqat óqiş uçun kerak bólsa, **Tekşiruvdan ótadigan ózgarişlarni taklif qilişga ruxsat** bandini belgilamang. Uni belgilasangiz, xodimlar şu ulaniş orqali ózgariş taklif qila oladi. Bunda ham har bir ózgarişga tasdiq kerak, manba tizimning ózi ham ruxsat berişi şart. Buxgalteriya ulanişi qoralama yaratadi va izohlarni tahrirlaydi, lekin tólov qilmaydi va pul ótkazmaydi.
+5. Ensemus’ni boşqaradigan mutaxassis bergan **Adapter sertifikatidagi nom** va **Parol yoki kiriş kaliti** maydonlarini tóldiring, keyin **Ulaniş qóşiş** tugmasini bosing.
 
-Kiriş ma’lumotlari şifrlanadi va heç qaçon qayta kórsatilmaydi. Forma rad etilsa, boşqa tanlovlaringiz saqlanib qoladi, kiriş ma’lumotlarini esa qayta kiritişingiz kerak bóladi. JavaScript yoqilgan bólsa, şaxsingizni tasdiqlaşga ótib, óşa oynaga qaytib kelganingizda ham bu tanlovlar qisqa vaqt saqlanib turişi mumkin. Kiriş ma’lumotlari heç qaçon saqlab qolinmaydi. Sahifani qayta yuklaş yoki hisobdan çiqiş bu tanlovlarni óçiradi.
+Parol yoki kalit şifrlanadi va qayta kórsatilmaydi. Şakl qabul qilinmasa, boşqa tanlovlaringiz joyida qoladi, parol yoki kalitni esa qayta yozasiz. Şaxsingizni tasdiqlab, óşa oynaga qaytganingizda ham tanlovlar qisqa vaqt saqlanib turişi mumkin (brauzerda JavaScript yoqilgan bólsa). Parol yoki kalit bunda saqlanmaydi. Sahifani yangilasangiz yoki hisobdan çiqsangiz, tanlovlar óçadi.
 
-Ulaniş qóşilganda tanlovlaringiz saqlanadi, keyin Ensemus tanlangan yozuvlarni fonda óqiydi. Ulaniş róyxatda turgani manba bilan aloqa borligini ham, manba importga ruxsat berişini ham kórsatmaydi. Tanlangan yozuvlar **Taşqi tizim yozuvlari** sahifasida faqat ma’lumotlar muvaffaqiyatli yuklangandan keyin va faqat manbaning ózida ruxsati bor xodimlarga kórinadi. Kompaniya administratori bólişning ózi ularning mazmunini kóriş huquqini bermaydi. **Faol** holati ulaniş yoqilganini bildiradi, xizmat bilan sinov muvaffaqiyatli ótganini emas.
+Ulaniş qóşilgaç, Ensemus tanlangan yozuvlarni fonda óqiydi. Ulaniş róyxatda turgani manba bilan aloqa bor yoki import ruxsat etilgan degani emas. Yozuvlar **Taşqi tizim yozuvlari** sahifasida faqat muvaffaqiyatli yuklangandan keyin va faqat manbaning ózida ruxsati bor xodimlarga kórinadi. Administrator bólişning ózi ularni kóriş huquqini bermaydi. **Faol** holati ulaniş yoqilganini bildiradi, xizmat bilan aloqa tekşirilganini emas.
 
 ## Róyxatda nima kórinadi
 
-Har bir ulanişning nomi, turi va holati kórsatiladi.
+Har bir ulanişning nomi, turi va holati turadi.
 
-| Ekranda | Bu nimani anglatadi |
+| Ekrandagi yozuv | Bu nima degani |
 |---|---|
 | **Faol** | Undan foydalaniş mumkin |
-| **Óçirilgan** | Undan foydalanib bólmaydi. Bu holatni şu sahifada yoqib ham, olib taşlab ham bólmaydi |
+| **Óçirilgan** | Undan foydalanib bólmaydi. Uni şu sahifada óçirib ham, qayta yoqib ham bólmaydi |
 | **Bekor qilingan** | U butunlay yopilgan |
-| “Kiriş ma’lumotlari saqlangan.” | Ensemus’da bu ulaniş uçun şifrlangan kiriş ma’lumotlari bor. Ularni heç kim, jumladan siz ham, qayta óqiy olmaydi |
-| “Kiriş ma’lumotlari saqlanmagan.” | Bu turga kiriş ma’lumotlari kerak, lekin ular yóq, şuning uçun u xat yubora olmaydi |
-| “Kiriş ma’lumotlari kerak emas.” | Bu turda kiriş ma’lumotlaridan foydalanilmaydi |
-| “Oxirgi foydalanişda xatolik yuz berdi.” va sababi | Undan oxirgi foydalanişda muammo çiqqan. Buni faqat şu sahifani oça oladigan xodimlar kóradi |
+| “Kiriş ma’lumotlari saqlangan.” | Bu ulanişning paroli yoki kaliti şifrlangan holda saqlanadi. Uni heç kim, siz ham, qayta óqiy olmaydi |
+| “Kiriş ma’lumotlari saqlanmagan.” | Bu turga parol yoki kalit kerak, lekin u yóq. Şuning uçun xat yuborib bólmaydi |
+| “Kiriş ma’lumotlari kerak emas.” | Bu tur parol yoki kalitsiz işlaydi |
+| “Oxirgi foydalanişda xatolik yuz berdi.” va sababi | Oxirgi marta işlatilganda muammo çiqqan. Buni faqat şu sahifani oça oladigan xodimlar kóradi |
 
-Ulanişni tahrirlab bólmaydi. Uning manzilini yoki kiriş ma’lumotlarini almaştiriş uçun yangi ulaniş qóşing va eskisini bekor qiling.
+Ulanişni tahrirlab bólmaydi. Manzili yoki paroli ózgarsa, yangi ulaniş qóşing va eskisini bekor qiling.
 
 ## Ulanişni bekor qiliş
 
 1. **Ulanişlar** sahifasida ulaniş yonidagi **Ulanişni bekor qiliş** tugmasini bosing.
-2. Yozuvni óqing: “Hali yuborilmagan narsalar u orqali yuborilmaydi, uning tasdiǵini talab qiladigan vazifalar uçun esa boşqa ulaniş kerak bóladi.”
+2. Yozuvni óqing: “Hali yuborilmagan narsalar u orqali ketmaydi. Bu ulanişdan tasdiq kutayotgan vazifalarga boşqa ulaniş kerak bóladi.”
 3. **Butunlay bekor qiliş** tugmasini bosing.
 
 Şu paytdan boşlab:
 
-- Hali yuborişga urinilmagan xat ketmaydi. U **Bekor qilingan, yuborilmagan** holatida va şu izoh bilan tugaydi: “Yuboriş uçun tanlangan ulaniş endi faol emas.”
-- Poçta serveringizga topşirib bólingan xat qaytarib olinmaydi. Ulaniş bekor qilingani óşa xat bilan nima bólganini bildirmaydi.
-- Şu ulanişdagi har bir kiruvçi xabarlar manzili yopiladi va góyo heç qaçon bólmagandek javob beradi.
-- Şundan keyin şifrlangan kiriş ma’lumotlari ham bekor qilinadi.
+- Ensemus hali yuborişga urinmagan xat ketmaydi. U **Bekor qilingan, yuborilmagan** holatiga ótadi, sababi ham yoziladi: “Yuboriş uçun tanlangan ulaniş endi faol emas.”
+- Poçta serveringizga topşirilgan xatni qaytarib olib bólmaydi. Ulanişni bekor qiliş óşa xat bilan nima bólganini kórsatmaydi.
+- Şu ulanişdagi barça kiruvçi xabar manzillari yopiladi va umuman bólmagan manzildek javob beradi.
+- Keyin şifrlangan parol yoki kalit ham yóq qilinadi.
 
-Buni ortga qaytarib bólmaydi. Ulaniş róyxatda **Bekor qilingan** holatida qoladi, şuning uçun u bólganini kórib turasiz.
+Buni qaytarib bólmaydi. Ulaniş róyxatda **Bekor qilingan** holatida qoladi, şunda u bólgani bilinib turadi.
 
-## Rad etilsa
+## Amal bajarilmasa
 
-| Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
+| Ekrandagi yozuv | Bu nima degani | Nima qiliş kerak |
 |---|---|---|
-| **Sahifa topilmadi** | Siz bu taşkilotning egasi yoki administratori emassiz yoki manzil uning sahifalaridan biri emas | Taşkilot egasiga yoki administratoriga murojaat qiling |
-| “Bu amal uçun ruxsatingiz yóq.” | Rolingiz ulanişlarni boşqarişga imkon bermaydi | Taşkilot egasiga yoki administratoriga murojaat qiling |
+| **Sahifa topilmadi** | Siz taşkilot egasi yoki administrator emassiz. Yoki bunday sahifa yóq | Taşkilot egasiga yoki administratorga murojaat qiling |
+| “Bu amal uçun ruxsatingiz yóq.” | Rolingiz ulanişlarni boşqarişga imkon bermaydi | Taşkilot egasiga yoki administratorga murojaat qiling |
 | “Bu xizmatni ulaş imkoniyati yoqilmagan. Ensemus’ni boşqaradigan mutaxassisdan uni yoqişni sórang.” | Ulanişlar óçirilgan, şuning uçun yangi ulaniş qóşib bólmaydi | Ensemus’ni boşqaradigan mutaxassisga murojaat qiling |
-| “Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring.” | Formadagi nimadir mos kelmadi. Elektron poçta uçun **Yuboruvçi manzili** va **Parol yoki kiriş kaliti** maydonlarining ikkalasi ham kerak. Imzolangan xabarlarda kiriş ma’lumotlari rad etiladi. Sertifikat nomi oddiy server nomi bólişi kerak | Maydonni tuzating va kiriş ma’lumotlarini qayta yozing, çunki ular formaga heç qaçon qaytarib qóyilmaydi |
+| “Ma’lumotlarni tekşirib, qayta urinib kóring.” | Şaklda nimadir xato. Elektron poçta uçun **Yuboruvçi manzili** ham, **Parol yoki kiriş kaliti** ham kerak. Imzolangan xabarlar uçun parol yoki kalit yozilmaydi. Sertifikat nomi oddiy server nomi bólişi kerak | Xatoni tuzating va parol yoki kalitni qayta yozing, çunki u şaklda saqlanmaydi |
 | “Bu ulaniş hozir işlamayapti. Uni qaytadan ulang va yana urinib kóring.” | U bekor qilingan | Yangisini qóşing |
-| “Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring.” | Sahifa sizda oçiq turganda kimdir ulanişni bekor qilgan | Sahifani qayta yuklang |
+| “Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring.” | Sahifa oçiq turganda kimdir ulanişni bekor qilgan | Sahifani yangilang |
 
 ## Boşqalar nimani kóradi
 
-- **Boşqa taşkilot** ulanişlaringizni, ularning nomlarini, kiriş ma’lumotlarini va kiruvçi xabarlar manzillarini kóra olmaydi. Ulardan birini sórasa, mavjud bólmagan narsani sóragandagi javobni oladi.
-- **Taşkilotingiz xodimlari** xat taklif qilganda elektron poçta ulanişining nomini va yuboruvçi manzilini kóradi. Ular kiriş ma’lumotlarini ham, oxirgi muammoni ham kórmaydi.
+- **Boşqa taşkilot** ulanişlaringizni, ularning nomini, parol va kalitlarini, kiruvçi xabarlar manzillarini kóra olmaydi. Oçmoqçi bólsa, umuman yóq narsadagi kabi javob oladi.
+- **Taşkilotingiz xodimlari** xat taklif qilganda poçta ulanişining nomini va yuboruvçi manzilini kóradi. Parol yoki kalitni ham, oxirgi muammoni ham kórmaydi.
 - **Xatni tasdiqlaydigan xodim** xat qaysi manzildan ketişini kóradi.
-- **Heç kim** kiriş ma’lumotlarini qayta óqiy olmaydi: na siz, na taşkilot egasi, na Ensemus’dan foydalanuvçi boşqa xodim.
+- **Heç kim** parol yoki kalitni qayta óqiy olmaydi: siz ham, taşkilot egasi ham, Ensemus’dan foydalanadigan boşqa xodim ham.

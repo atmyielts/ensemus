@@ -10,7 +10,12 @@ import { NativeSelect } from '@/components/ui/native-select';
 import { useText } from '@/components/words';
 import { phrases } from '@/lib/text';
 import { EMPTY_STEP, RULE_STEPS, type RuleDraft, type RuleStep } from '@/lib/rule-words';
-import { replaceRuleAction, type ReplaceRuleState } from '@/server/automation-rule-actions';
+import {
+  createRuleAction,
+  replaceRuleAction,
+  type NewRuleState,
+  type ReplaceRuleState,
+} from '@/server/automation-rule-actions';
 import { SubmitButton } from '../submit-button';
 import { ErrorNotice } from '../ui';
 
@@ -89,14 +94,78 @@ export function RuleForm({
   );
 }
 
+const BLANK: RuleDraft = {
+  name: '',
+  trigger: 'overdue',
+  days: '1',
+  to: '',
+  emailCategory: '',
+  projectId: '',
+  classification: '',
+  steps: [],
+};
+const NEW: NewRuleState = {};
+
+/** A new rule, read from top to bottom: when this happens, do this, and whether to ask first (ADR-078 D5). */
+export function NewRuleForm({ organizationId, ...choices }: { organizationId: string } & Choices) {
+  const t = useText('rule-form');
+  const [state, action] = useActionState(createRuleAction.bind(null, organizationId), NEW);
+  if (state.hookToken)
+    return (
+      <div className="fields" role="status">
+        <p>
+          {state.start === 'ask'
+            ? t(
+                'Saved, and paused until you turn it on below. Once it is on, a POST to this address sets it off. It is shown only now: keep it secret, like a password.',
+              )
+            : t(
+                'Saved. Send a POST to this address to set the rule off. It is shown only now: keep it secret, like a password.',
+              )}
+        </p>
+        <p>
+          <code className="break-all">/api/rules/{state.hookToken}</code>
+        </p>
+      </div>
+    );
+  const start = state.start ?? 'ask';
+  return (
+    <form className="fields" action={action}>
+      <ErrorNotice code={state.code} message={state.message} />
+      <div key={state.revision ?? 0} className="contents">
+        <RuleFields draft={state.values ?? BLANK} heading="h3" {...choices} />
+        <div className="form-section">
+          <h3 id="rule-start">{t('Ask me first')}</h3>
+          <fieldset className="group fields" aria-labelledby="rule-start">
+            <Label className="choice">
+              <input type="radio" name="start" value="ask" defaultChecked={start === 'ask'} />
+              <strong>{t('Yes, ask me first')}</strong>
+              <small>{t('It is saved paused, and does nothing until you turn it on.')}</small>
+            </Label>
+            <Label className="choice">
+              <input type="radio" name="start" value="now" defaultChecked={start === 'now'} />
+              <strong>{t('No, start it now')}</strong>
+              <small>{t('It starts within a minute.')}</small>
+            </Label>
+          </fieldset>
+          <p className="muted">{t('Once it is on, it acts as you, and does not ask each time.')}</p>
+        </div>
+      </div>
+      <div>
+        <SubmitButton working={t('Saving')}>{t('Save rule')}</SubmitButton>
+      </div>
+    </form>
+  );
+}
+
 function RuleFields({
   draft,
+  heading: Heading = 'h2',
   projects,
   members,
   triggers,
   does,
   statuses,
-}: { draft: RuleDraft } & Choices) {
+}: { draft: RuleDraft; heading?: 'h2' | 'h3' } & Choices) {
   const t = useText('rule-form');
   const scripted = useSyncExternalStore(subscribe, inBrowser, onServer);
   const [trigger, setTrigger] = useState(draft.trigger);
@@ -115,7 +184,7 @@ function RuleFields({
         <Input name="name" required maxLength={80} autoComplete="off" defaultValue={draft.name} />
       </Label>
       <div className="form-section">
-        <h2 id="rule-when">{t('When')}</h2>
+        <Heading id="rule-when">{t('When this happens')}</Heading>
         <fieldset className="group fields" aria-labelledby="rule-when">
           <Label>
             {t('What sets it off')}
@@ -217,12 +286,15 @@ function RuleFields({
         </fieldset>
       </div>
       <div className="form-section">
-        <h2 id="rule-then">{t('Then')}</h2>
-        <p className="muted">
-          {t(
-            'For an email or a web address, one step has to create work, and no step can give work away or move its due date. For the others, no step can create work.',
-          )}
-        </p>
+        <Heading id="rule-then">{t('Do this')}</Heading>
+        <details>
+          <summary>{t('Which steps fit together')}</summary>
+          <p className="muted">
+            {t(
+              'For an email or a web address, one step has to create work, and no step can give work away or move its due date. For the others, no step can create work.',
+            )}
+          </p>
+        </details>
         {Array.from({ length: steps }, (_, index) => (
           <StepFields
             key={index}

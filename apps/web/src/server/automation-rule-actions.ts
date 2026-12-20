@@ -30,7 +30,7 @@ export type RuleFormState = {
   code?: string;
   message?: string;
   draft?: string;
-  /** The draft in plain words, for a person who does not read English. */
+  /** The draft in plain words, for the person to check. */
   summary?: string;
   hookToken?: string;
   reason?: string;
@@ -48,7 +48,6 @@ export async function draftRuleAction(
     if (!result.ok) return { reason: result.reason };
     const draft = JSON.stringify({ name: result.name, ...result.definition });
     const t = await getText();
-    if (t.language === 'en') return { draft };
     const people = await listRuleMembers(database, context);
     const nameOf = (id: string) => people.find((one) => one.membershipId === id)?.name;
     return { draft, summary: ruleSummary(result.definition, nameOf, t, true) };
@@ -87,15 +86,10 @@ export type ReplaceRuleState = {
   revision?: number;
 };
 
-/** "Copy and change": the new rule is saved and the old one removed in one step (ADR-072). */
-export async function replaceRuleAction(
-  organizationId: string,
-  previous: ReplaceRuleState,
-  form: FormData,
-): Promise<ReplaceRuleState> {
-  const { context, database } = await requireTenant(organizationId);
+/** What the form said, kept whole so a refusal gives it back. The service decides what a rule may say. */
+function valuesOf(form: FormData): RuleDraft {
   const field = (name: string) => text(form, name).slice(0, 1001);
-  const values: RuleDraft = {
+  return {
     name: field('name'),
     trigger: field('trigger'),
     days: field('days'),
@@ -110,6 +104,44 @@ export async function replaceRuleAction(
       days: field(`days${index}`),
     })),
   };
+}
+
+export type NewRuleState = ReplaceRuleState & { start?: RuleStart };
+/** A rule waits for its person, unless they chose to start it now. */
+export type RuleStart = 'ask' | 'now';
+
+/** A new rule from the form. "Ask me first" saves it paused, and nothing happens until someone turns it on. */
+export async function createRuleAction(
+  organizationId: string,
+  previous: NewRuleState,
+  form: FormData,
+): Promise<NewRuleState> {
+  const { context, database } = await requireTenant(organizationId);
+  const values = valuesOf(form);
+  const start: RuleStart = text(form, 'start') === 'now' ? 'now' : 'ask';
+  try {
+    const { hookToken } = await createRule(
+      database,
+      context,
+      { name: values.name, definition: ruleDefinitionOf(values) },
+      { startPaused: start === 'ask' },
+    );
+    if (hookToken) return { hookToken, start };
+  } catch (error) {
+    getRuntime().log.info('rules.save_refused', { errorCode: errorCode(error) });
+    return inWords({ code: codeOf(error), values, start, revision: (previous.revision ?? 0) + 1 });
+  }
+  redirect(`${page(organizationId)}?notice=${start === 'ask' ? 'waiting' : 'started'}`);
+}
+
+/** "Copy and change": the new rule is saved and the old one removed in one step (ADR-072). */
+export async function replaceRuleAction(
+  organizationId: string,
+  previous: ReplaceRuleState,
+  form: FormData,
+): Promise<ReplaceRuleState> {
+  const { context, database } = await requireTenant(organizationId);
+  const values = valuesOf(form);
   try {
     const { hookToken } = await replaceRule(database, context, {
       id: idOf(form, 'id'),

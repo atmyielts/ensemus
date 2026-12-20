@@ -5,7 +5,7 @@ import type { Phrases } from '../text';
 
 export const SHELL: Phrases = {
   'There is something new here. It waits until you have finished.': {
-    uz: 'Bu sahifada yangilik bor. Işingizni tugatgaç, kóringiz mumkin.',
+    uz: 'Sahifada yangilik bor. Işingizni tugatib, keyin kórsangiz ham bóladi.',
     ru: 'На этой странице есть обновления. Их можно посмотреть, когда вы закончите.',
   },
   'Show it now': { uz: 'Hozir kórsatiş', ru: 'Показать сейчас' },
@@ -14,7 +14,7 @@ export const SHELL: Phrases = {
   'Workspace shortcuts': { uz: 'Tezkor havolalar', ru: 'Быстрые ссылки' },
   'Workspace header': { uz: 'Sahifaning yuqori qismi', ru: 'Верхняя панель' },
   'Collapse sidebar': { uz: 'Yon panelni yiǵiş', ru: 'Свернуть боковую панель' },
-  'Expand sidebar': { uz: 'Yon panelni yoyiş', ru: 'Развернуть боковую панель' },
+  'Expand sidebar': { uz: 'Yon panelni oçiş', ru: 'Развернуть боковую панель' },
   'Switch to light theme': { uz: 'Yoruǵ rejimga ótiş', ru: 'Включить светлую тему' },
   'Switch to dark theme': { uz: 'Qoronǵi rejimga ótiş', ru: 'Включить тёмную тему' },
   'More workspace options': { uz: 'Yana: boşqa bólimlar', ru: 'Ещё: другие разделы' },
@@ -22,11 +22,11 @@ export const SHELL: Phrases = {
   'Loading {label}': { uz: 'Yuklanmoqda: {label}', ru: 'Загрузка: {label}' },
   'Loading workspaces…': { uz: 'Taşkilotlar yuklanmoqda…', ru: 'Организации загружаются…' },
   'Could not load workspaces.': {
-    uz: 'Taşkilotlarni yuklab bólmadi.',
+    uz: 'Taşkilotlar yuklanmadi.',
     ru: 'Не удалось загрузить организации.',
   },
   'No workspaces available.': {
-    uz: 'Siz uçun oçiq taşkilotlar yóq.',
+    uz: 'Hozirça taşkilot yóq.',
     ru: 'Нет доступных организаций.',
   },
   'Switch organization': { uz: 'Boşqa taşkilotga ótiş', ru: 'Сменить организацию' },
@@ -35,13 +35,13 @@ export const SHELL: Phrases = {
   Search: { uz: 'Qidiruv', ru: 'Поиск' },
   'Search the company': { uz: 'Kompaniya bóyiça qidiruv', ru: 'Поиск по компании' },
   'Find work, people, clients and document passages you have access to.': {
-    uz: 'Ózingizga oçiq vazifalar, xodimlar, mijozlar va hujjatlar içidan qidiring.',
+    uz: 'Ózingiz kóra oladigan vazifalar, xodimlar, mijozlar va hujjatlar içidan qidiring.',
     ru: 'Ищите среди доступных вам задач, сотрудников, клиентов и документов.',
   },
   'A name, a word or a phrase': { uz: 'Ism, sóz yoki ibora', ru: 'Имя, слово или фраза' },
   'Esc to close': { uz: 'Yopiş — Esc', ru: 'Esc — закрыть' },
   '{count} decisions are waiting for you.': {
-    uz: '{count} ta masala sizning qaroringizni kutmoqda.',
+    uz: '{count} ta masala qaroringizni kutmoqda.',
     ru: {
       one: '{count} вопрос ждёт вашего решения.',
       few: '{count} вопроса ждут вашего решения.',
@@ -57,23 +57,23 @@ export const SHELL: Phrases = {
     },
   },
   'This page could not be shown': {
-    uz: 'Sahifani oçib bólmadi',
+    uz: 'Sahifa oçilmadi',
     ru: 'Не удалось открыть страницу',
   },
   'Something went wrong on our side, not because of anything you did.': {
-    uz: 'Xatolik biz tomonda yuz berdi, sizning aybingiz yóq.',
+    uz: 'Xatolik biz tomonda yuz berdi, sizda ayb yóq.',
     ru: 'Ошибка произошла на нашей стороне, вы ни при чём.',
   },
   'Nothing you saved has been lost, and the rest of Ensemus should still work. Try this page again, or go back to Home and carry on from there.':
     {
-      uz: 'Saqlangan ma’lumotlaringiz yóqolmadi, Ensemus’ning boşqa bólimlari işlayapti. Sahifani qayta oçib kóring yoki boş sahifaga qaytib, işni davom ettiring.',
+      uz: 'Saqlangan ma’lumotlaringiz joyida, Ensemus’ning boşqa bólimlari işlaşi kerak. Sahifani qayta oçib kóring yoki boş sahifaga qaytib, işni davom ettiring.',
       ru: 'Сохранённые данные не потеряны, остальные разделы Ensemus должны работать. Попробуйте открыть страницу ещё раз или вернитесь на главную и продолжите работу.',
     },
   'Try again': { uz: 'Qayta uriniş', ru: 'Попробовать ещё раз' },
   'Go to Home': { uz: 'Boş sahifaga ótiş', ru: 'На главную' },
   'If this keeps happening': { uz: 'Xatolik takrorlansa', ru: 'Если ошибка повторяется' },
   'Give your administrator this reference, so they can find what went wrong: {code}': {
-    uz: 'Administratoringizga şu murojaat kodini yuboring, u orqali sababini topiş mumkin: {code}',
+    uz: 'Administratorga şu murojaat kodini yuboring, u sababini topişga yordam beradi: {code}',
     ru: 'Передайте администратору этот код обращения, по нему можно найти причину: {code}',
   },
   'Workspace sidebar': { uz: 'Yon panel', ru: 'Боковая панель' },
@@ -87,7 +87,7 @@ export const SHELL: Phrases = {
   'Go to your home page': { uz: 'Boş sahifaga ótiş', ru: 'Перейти на главную' },
   'It may have been moved or removed, or it is not shared with you. If someone sent you this link, ask them to check it.':
     {
-      uz: 'Sahifa kóçirilgan, óçirilgan yoki siz uçun oçilmagan bólişi mumkin. Havolani kimdir yuborgan bólsa, undan tekşirib berişni sórang.',
+      uz: 'Sahifa kóçirilgan, óçirilgan yoki sizga oçilmagan bólişi mumkin. Havolani kimdir yuborgan bólsa, tóǵriligini undan sórang.',
       ru: 'Возможно, страницу перенесли, удалили или не открыли для вас. Если ссылку вам прислали, попросите отправителя её проверить.',
     },
   Close: { uz: 'Yopiş', ru: 'Закрыть' },

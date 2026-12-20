@@ -14,45 +14,48 @@ export const COMPANY_ACCOUNT: Phrases = {
       ru: 'Тариф сменится в конце текущего периода. До этого всё остаётся как есть. Данные не удаляются.',
     },
   'Your plan change is active. Your current billing period keeps its recorded terms.': {
-    uz: 'Yangi tarif kuçga kirdi. Joriy hisob-kitob davri uçun avvalgi şartlar saqlanadi.',
+    uz: 'Yangi tarif kuçga kirdi. Joriy hisob-kitob davrida avvalgi şartlar amal qiladi.',
     ru: 'Новый тариф действует. Для текущего расчётного периода сохраняются прежние условия.',
   },
   'Buying a plan online isn’t available for your company, so there is nothing to buy on this page. Your current plan and billing details are still here.':
     {
-      uz: 'Kompaniyangiz uçun tarifni onlayn sotib oliş imkoni yóq, şuning uçun bu sahifada xarid qilib bólmaydi. Joriy tarif va tólov ma’lumotlarini esa şu yerda kórasiz.',
+      uz: 'Kompaniyangiz tarifni onlayn sotib ololmaydi, şuning uçun bu sahifada sotib olinadigan narsa yóq. Joriy tarif va tólov ma’lumotlari şu yerda turadi.',
       ru: 'Для вашей компании покупка тарифа онлайн недоступна, поэтому купить что-либо на этой странице нельзя. Текущий тариф и платёжные данные по-прежнему здесь.',
     },
-  'Credits and top-ups': { uz: 'AI kreditlari va ularni tóldiriş', ru: 'Кредиты ИИ и пополнение' },
+  'Credits and top-ups': {
+    uz: 'AI kreditlari va ularni tóldiriş',
+    ru: 'Кредиты ИИ и пополнение',
+  },
   Subscription: { uz: 'Obuna', ru: 'Подписка' },
   'Current period': { uz: 'Joriy davr', ru: 'Текущий период' },
   'Keep subscription': { uz: 'Obunani qoldiriş', ru: 'Не отменять подписку' },
   'Cancel subscription': { uz: 'Obunani bekor qiliş', ru: 'Отменить подписку' },
   'I understand service continues until the current period ends and cancellation does not erase data.':
     {
-      uz: 'Tuşunaman: xizmat joriy davr oxirigaça davom etadi, obuna bekor qilingani bilan ma’lumotlar óçirilmaydi.',
+      uz: 'Tuşundim: xizmat joriy davr oxirigaça işlaydi, obuna bekor qilingani bilan ma’lumotlar óçmaydi.',
       ru: 'Я понимаю, что обслуживание продолжится до конца текущего периода, а отмена не удаляет данные.',
     },
   'Schedule cancellation': { uz: 'Davr oxirida bekor qiliş', ru: 'Отменить с конца периода' },
   'No plan yet': { uz: 'Hali tarif yóq', ru: 'Тарифа пока нет' },
   'No subscription has been started. Once your company is on a plan, its status and current billing period show here.':
     {
-      uz: 'Obuna hali rasmiylaştirilmagan. Kompaniyangiz tarif tanlagaç, uning holati va joriy hisob-kitob davri şu yerda kórinadi.',
+      uz: 'Obuna hali boşlanmagan. Kompaniyangiz tarif tanlagaç, uning holati va joriy hisob-kitob davri şu yerda kórinadi.',
       ru: 'Подписка ещё не оформлена. Когда у компании появится тариф, здесь будут его статус и текущий расчётный период.',
     },
-  'Available plans': { uz: 'Mavjud tariflar', ru: 'Доступные тарифы' },
+  'Available plans': { uz: 'Tariflar', ru: 'Доступные тарифы' },
   'No plans to choose from yet': {
-    uz: 'Hozirça tanlaş uçun tariflar yóq',
+    uz: 'Hozirça tanlaş uçun tarif yóq',
     ru: 'Пока нет тарифов на выбор',
   },
   'No plans are available to your company yet. Ask Support about the plans and terms that fit you.':
     {
-      uz: 'Kompaniyangiz uçun hozirça tariflar yóq. Sizga mos tarif va şartlar haqida yordam xizmatidan sórang.',
+      uz: 'Kompaniyangiz uçun hozirça tarif yóq. Sizga mos tarif va şartlarni yordam xizmatidan sórang.',
       ru: 'Для вашей компании пока нет доступных тарифов. Спросите поддержку, какие тарифы и условия вам подойдут.',
     },
   'Current plan': { uz: 'Joriy tarif', ru: 'Текущий тариф' },
   'Moving to a smaller plan happens at the end of your current billing period. Anything over the new plan’s limits becomes read-only, and your data stays.':
     {
-      uz: 'Kiçikroq tarifga joriy hisob-kitob davri oxirida ótiladi. Yangi tarif çegarasidan ortiǵini faqat kóriş mumkin bóladi, ma’lumotlaringiz saqlanib qoladi.',
+      uz: 'Kiçikroq tarifga joriy hisob-kitob davri oxirida ótasiz. Yangi tarif çegarasidan ortiǵini faqat kóriş mumkin bóladi, ma’lumotlaringiz saqlanib qoladi.',
       ru: 'Переход на меньший тариф происходит в конце текущего расчётного периода. Всё, что выходит за его лимиты, станет доступно только для просмотра, данные сохранятся.',
     },
   'Billing details': { uz: 'Tólov ma’lumotlari', ru: 'Платёжные данные' },
@@ -105,7 +108,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     },
   },
   'You pay your own AI model company for model use.': {
-    uz: 'AI modelidan foydalaniş haqini bevosita uni taqdim etuvçi kompaniyaga tólaysiz.',
+    uz: 'AI modeli uçun haqni óşa modelni beradigan kompaniyaga ózingiz tólaysiz.',
     ru: 'За использование модели ИИ вы платите напрямую её поставщику.',
   },
   'Includes {credits} each period.': {
@@ -137,7 +140,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Запросы поддержки на экстренный доступ',
   },
   'Support can ask an owner to agree to it looking at one named item for a set time.': {
-    uz: 'Yordam xizmati taşkilot egasidan bitta aniq yozuvni belgilangan vaqt davomida kórişga rozilik sóraşi mumkin.',
+    uz: 'Yordam xizmati bitta aniq yozuvni belgilangan vaqt davomida kóriş uçun taşkilot egasidan rozilik sóraşi mumkin.',
     ru: 'Поддержка может попросить у владельца организации согласие на просмотр одной конкретной записи в течение заданного времени.',
   },
   'Agreeing here does not let support see anything.': {
@@ -146,7 +149,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'Ensemus has no way for support to open your work, so this only keeps a record that you agreed. You never need to agree to get help: write what support needs to know in your ticket.':
     {
-      uz: 'Ensemus’da yordam xizmati sizning vazifalaringizni oça olmaydi, bu yerda faqat rozi bólganingiz qayd etiladi. Yordam oliş uçun rozilik beriş şart emas: yordam xizmati nimani bilişi kerak bólsa, murojaatingizda yozing.',
+      uz: 'Ensemus’da yordam xizmati vazifalaringizni oça olmaydi. Bu yerda faqat rozi bólganingiz yozib qóyiladi. Yordam oliş uçun rozilik şart emas: yordam xizmati nimani bilişi kerak bólsa, murojaatingizda yozing.',
       ru: 'В Ensemus поддержка не может открыть ваши задачи: здесь лишь сохраняется запись о том, что вы согласились. Чтобы получить помощь, соглашаться не обязательно: напишите всё, что нужно знать поддержке, в обращении.',
     },
   'Support access requests are turned off here, so nobody can agree to a new one. You can still refuse a request that is waiting, or withdraw one you agreed to before.':
@@ -160,7 +163,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     uz: 'Yordam xizmati heç narsani kórişni sóramagan.',
     ru: 'Поддержка ничего не просила посмотреть.',
   },
-  'Record no longer available': { uz: 'Yozuv endi mavjud emas', ru: 'Запись больше недоступна' },
+  'Record no longer available': { uz: 'Bu yozuv endi yóq', ru: 'Запись больше недоступна' },
   'Related ticket': { uz: 'Tegişli murojaat', ru: 'Связанное обращение' },
   'Why they asked': { uz: 'Sórov sababi', ru: 'Причина запроса' },
   'See the related ticket': {
@@ -176,13 +179,13 @@ export const COMPANY_ACCOUNT: Phrases = {
   Recorded: { uz: 'Qayd etilgan', ru: 'Зафиксировано' },
   'Not yet': { uz: 'Hali yóq', ru: 'Пока нет' },
   'Starts only after both sides agree': {
-    uz: 'Ikkala tomon rozi bólgandan keyingina boşlanadi',
+    uz: 'Faqat ikkala tomon rozi bólgaç boşlanadi',
     ru: 'Начнётся только после согласия обеих сторон',
   },
   'Record that you agree': { uz: 'Rozilikni qayd etiş', ru: 'Зафиксировать согласие' },
   'I agree to this item and length of time. I understand this is only a record, and support still cannot see the item.':
     {
-      uz: 'Şu yozuv va muddatga roziman. Bu faqat qayd ekanini, yordam xizmati yozuvni baribir kóra olmasligini tuşunaman.',
+      uz: 'Şu yozuv va muddatga roziman. Bu faqat qayd ekanini va yordam xizmati yozuvni baribir kóra olmasligini tuşundim.',
       ru: 'Я соглашаюсь на просмотр этой записи в течение указанного времени. Я понимаю, что это лишь отметка о согласии и поддержка всё равно не увидит запись.',
     },
   'Record my agreement': { uz: 'Roziligimni qayd etiş', ru: 'Зафиксировать моё согласие' },
@@ -193,12 +196,12 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Отозвать моё согласие сейчас.',
   },
   'Refuse this request. Support would have to ask again.': {
-    uz: 'Sórovni rad etaman. Kerak bólsa, yordam xizmati qaytadan sóraşi lozim.',
+    uz: 'Sórovni rad etaman. Kerak bólsa, yordam xizmati qaytadan sóraydi.',
     ru: 'Отклонить этот запрос. При необходимости поддержке придётся отправить новый.',
   },
   'Confirm your identity to continue with your account request, including while service is paused.':
     {
-      uz: 'Hisobga oid sórovni davom ettiriş uçun şaxsingizni tasdiqlang. Xizmat tóxtatib turilganda ham işlaydi.',
+      uz: 'Hisob bóyiça sórovni davom ettiriş uçun şaxsingizni tasdiqlang. Xizmat tóxtatib turilganda ham buni qila olasiz.',
       ru: 'Подтвердите личность, чтобы продолжить работу с запросом по аккаунту. Это доступно, даже когда обслуживание приостановлено.',
     },
   'If you opened this page from a form, leave that tab open. Enter the code your authenticator app shows now, then go back to that tab and send your request again.':
@@ -212,16 +215,16 @@ export const COMPANY_ACCOUNT: Phrases = {
       ru: 'Прежде чем вносить это изменение, добавьте приложение-аутентификатор. Его можно настроить, даже когда обслуживание приостановлено.',
     },
   'Back to your account request': {
-    uz: 'Hisobga oid sórovga qaytiş',
+    uz: 'Hisob bóyiça sórovga qaytiş',
     ru: 'Вернуться к запросу по аккаунту',
   },
   'Protect your account and continue your request while service is paused.': {
-    uz: 'Hisobingizni himoyalang va sórovni davom ettiring. Xizmat tóxtatib turilganda ham işlaydi.',
+    uz: 'Hisobingizni himoyalang va sórovni davom ettiring. Xizmat tóxtatib turilganda ham buni qila olasiz.',
     ru: 'Защитите аккаунт и продолжите работу с запросом. Это доступно, даже когда обслуживание приостановлено.',
   },
   'Keep your original request open in its tab. Setting up your app does not send that request or change your organization’s service standing.':
     {
-      uz: 'Sórov oçilgan oynani yopmang. Ilovani sozlaş sórovni yubormaydi va taşkilotingizga xizmat kórsatiş holatini ózgartirmaydi.',
+      uz: 'Sórov oçilgan oynani yopmang. Ilovani sozlaganingiz bilan sórov yuborilmaydi va taşkilotingizga xizmat kórsatiş holati ózgarmaydi.',
       ru: 'Не закрывайте вкладку с запросом. Настройка приложения не отправляет запрос и не меняет статус обслуживания вашей организации.',
     },
   'Your authenticator app is already set up.': {
@@ -231,7 +234,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   'Confirm your identity': { uz: 'Şaxsingizni tasdiqlaş', ru: 'Подтвердить личность' },
   'Enter its current code to finish. An existing setup is never replaced. If the key is lost, ask whoever set up Ensemus for your company to check it’s you and reset it.':
     {
-      uz: 'Yakunlaş uçun ilovadagi joriy kodni kiriting. Avval boşlangan sozlama heç qaçon almaştirilmaydi. Kalit yóqolgan bólsa, kompaniyangizda Ensemus’ni sozlagan mutaxassisdan şaxsingizni tekşirib, uni bekor qilib berişni sórang.',
+      uz: 'Yakunlaş uçun ilovadagi hozirgi kodni kiriting. Avval boşlangan sozlama heç qaçon almaştirilmaydi. Kalit yóqolgan bólsa, kompaniyangizda Ensemus’ni sozlagan mutaxassisdan şaxsingizni tekşirib, uni bekor qilib berişni sórang.',
       ru: 'Чтобы закончить, введите текущий код из приложения. Уже начатая настройка никогда не заменяется. Если ключ потерян, попросите специалиста, который настраивал Ensemus в вашей компании, удостовериться, что это вы, и сбросить его.',
     },
   Credits: { uz: 'AI kreditlari', ru: 'Кредиты ИИ' },
@@ -240,12 +243,12 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: { one: '{credits} кредит', few: '{credits} кредита', many: '{credits} кредитов' },
   },
   'How much AI model use your plan has left, and top-ups you can order when you need more.': {
-    uz: 'Tarifingiz bóyiça AI modelidan yana qança foydalaniş mumkinligi va yetmaganda buyurtma qilsa bóladigan qóşimça kreditlar.',
+    uz: 'Tarifingizda AI modelidan yana qança foydalaniş mumkinligi. Yetmasa, qóşimça kredit buyurtma qilasiz.',
     ru: 'Сколько использования модели ИИ осталось по тарифу и какие пополнения можно заказать, если не хватает.',
   },
   'Your company has no Ensemus credit balance. You bring your own AI model, so its company bills you for model use directly.':
     {
-      uz: 'Kompaniyangizda Ensemus kreditlari hisobi yuritilmaydi. Siz óz AI modelingizdan foydalanasiz, uning haqini taqdim etuvçi kompaniya bevosita sizdan oladi.',
+      uz: 'Kompaniyangizda Ensemus kreditlari yóq. Siz óz AI modelingizdan foydalanasiz va haqini óşa modelni beradigan kompaniyaga bevosita tólaysiz.',
       ru: 'У вашей компании нет баланса кредитов Ensemus. Вы используете собственную модель ИИ, и счета за неё выставляет напрямую её поставщик.',
     },
   'Credits left': { uz: 'Qolgan kreditlar', ru: 'Осталось кредитов' },
@@ -253,11 +256,11 @@ export const COMPANY_ACCOUNT: Phrases = {
   'No allowance published': { uz: 'Miqdori belgilanmagan', ru: 'Объём не указан' },
   'AI model use is paused because your credits have run out. No top-up is ever bought automatically.':
     {
-      uz: 'Kreditlaringiz tugagani uçun AI modelidan foydalaniş tóxtatib turilgan. Qóşimça kredit heç qaçon avtomatik sotib olinmaydi.',
+      uz: 'Kreditlaringiz tugadi, şuning uçun AI modelidan foydalaniş tóxtatib turilgan. Qóşimça kredit heç qaçon avtomatik sotib olinmaydi.',
       ru: 'Кредиты закончились, поэтому использование модели ИИ приостановлено. Пополнение никогда не покупается автоматически.',
     },
   'Review an available top-up below.': {
-    uz: 'Quyida mavjud tóldiriş variantini kórib çiqing.',
+    uz: 'Quyidagi tóldiriş variantini kórib çiqing.',
     ru: 'Посмотрите доступные пополнения ниже.',
   },
   'Ask Support about changing your plan.': {
@@ -266,7 +269,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'Available top-ups': { uz: 'Tóldiriş variantlari', ru: 'Доступные пополнения' },
   'Buying top-ups online isn’t available for your company.': {
-    uz: 'Kompaniyangiz uçun kreditlarni onlayn tóldiriş imkoni yóq.',
+    uz: 'Kompaniyangiz kreditlarni onlayn tóldira olmaydi.',
     ru: 'Для вашей компании покупка пополнений онлайн недоступна.',
   },
   'No top-ups available': { uz: 'Tóldiriş variantlari yóq', ru: 'Нет доступных пополнений' },
@@ -280,7 +283,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'Review top-up': { uz: 'Tóldirişni kórib çiqiş', ru: 'Посмотреть пополнение' },
   'I request this top-up at the price shown. Credits arrive only after its invoice is paid.': {
-    uz: 'Kreditlarni kórsatilgan narxda tóldirişni sórayman. Kreditlar faqat hisob-faktura tólangandan keyin qóşiladi.',
+    uz: 'Kreditlarni kórsatilgan narxda tóldirişni sórayman. Kreditlar hisob-faktura tólangandan keyin qóşiladi.',
     ru: 'Я заказываю это пополнение по указанной цене. Кредиты поступят только после оплаты счёта.',
   },
   'Create top-up invoice': { uz: 'Hisob-faktura yaratiş', ru: 'Выставить счёт на пополнение' },
@@ -297,18 +300,18 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Оплачено, кредиты зачисляются',
   },
   'Credits added': { uz: 'Kreditlar qóşildi', ru: 'Кредиты зачислены' },
-  'Not completed': { uz: 'Amalga oşmadi', ru: 'Не завершено' },
+  'Not completed': { uz: 'Yakunlanmadi', ru: 'Не завершено' },
   'Recent credit activity': {
     uz: 'Kreditlar bóyiça sónggi amallar',
     ru: 'Последние операции с кредитами',
   },
   'No activity yet': { uz: 'Hali amallar yóq', ru: 'Операций пока нет' },
   'No credit activity yet. Credits used and added show here, newest first.': {
-    uz: 'Kreditlar hali sarflanmagan va qóşilmagan. Bu yerda sarflangan va qóşilgan kreditlar kórinadi, yangilari birinçi turadi.',
+    uz: 'Kreditlar hali işlatilmagan va qóşilmagan. Sarflangan va qóşilgan kreditlar şu yerda kórinadi, yangilari yuqorida.',
     ru: 'Операций с кредитами пока не было. Здесь появятся списания и зачисления, сначала новые.',
   },
   'Credits used and added, most recent first': {
-    uz: 'Sarflangan va qóşilgan kreditlar, yangilari birinçi',
+    uz: 'Sarflangan va qóşilgan kreditlar, yangilari yuqorida',
     ru: 'Списания и зачисления кредитов, сначала новые',
   },
   'credits:Activity': { uz: 'Amal', ru: 'Операция' },
@@ -318,7 +321,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   Correction: { uz: 'Tuzatiş', ru: 'Корректировка' },
   'Other change': { uz: 'Boşqa ózgariş', ru: 'Другое изменение' },
   'Prepare an encrypted copy of this organization, including while service is paused.': {
-    uz: 'Taşkilot ma’lumotlarining şifrlangan nusxasini tayyorlang. Xizmat tóxtatib turilganda ham işlaydi.',
+    uz: 'Taşkilot ma’lumotlarining şifrlangan nusxasini tayyorlang. Xizmat tóxtatib turilganda ham buni qila olasiz.',
     ru: 'Подготовьте зашифрованную копию данных организации. Это доступно, даже когда обслуживание приостановлено.',
   },
   'Prepare an export': { uz: 'Eksport tayyorlaş', ru: 'Подготовить экспорт' },
@@ -329,27 +332,27 @@ export const COMPANY_ACCOUNT: Phrases = {
     },
   'Restricted records are left out. The archive records what was included and omitted. Preparing an export does not restore service, import data or begin deletion.':
     {
-      uz: 'Qat’iy maxfiy yozuvlar kiritilmaydi. Nimalar kiritilgani va nimalar qoldirilgani arxivda qayd etiladi. Eksport tayyorlaş xizmatni tiklamaydi, ma’lumotlarni import qilmaydi va óçirişni boşlamaydi.',
+      uz: 'Qat’iy maxfiy yozuvlar arxivga kirmaydi. Nimalar kirgani va nimalar kirmagani arxivda yoziladi. Eksport tayyorlaş xizmatni tiklamaydi, ma’lumotlarni import qilmaydi va óçirişni boşlamaydi.',
       ru: 'Строго конфиденциальные записи не включаются. В архиве указано, что в него вошло, а что нет. Подготовка экспорта не возобновляет обслуживание, не импортирует данные и не запускает удаление.',
     },
   'Your exports': { uz: 'Eksportlaringiz', ru: 'Ваши экспорты' },
   'Refresh this page to see progress. A download appears after the background export finishes its checks.':
     {
-      uz: 'Jarayonni kóriş uçun sahifani yangilang. Eksport tayyor bólib, tekşiruvdan ótgaç, yuklab oliş tugmasi paydo bóladi.',
+      uz: 'Holatini kóriş uçun sahifani yangilang. Eksport tayyor bólib, tekşiruvdan ótgaç, yuklab oliş tugmasi çiqadi.',
       ru: 'Обновите страницу, чтобы увидеть ход подготовки. Кнопка скачивания появится, когда экспорт будет готов и проверен.',
     },
   'Refresh exports': { uz: 'Róyxatni yangilaş', ru: 'Обновить список' },
   'File storage could not be reached. Ask for a new export once it is back.': {
-    uz: 'Fayllar saqlanadigan joyga ulanib bólmadi. Aloqa tiklangaç, yangi eksport sórang.',
+    uz: 'Fayllar omboriga ulanib bólmadi. Aloqa tiklangaç, yangi eksport sórang.',
     ru: 'Не удалось подключиться к хранилищу файлов. Запросите новый экспорт, когда оно снова заработает.',
   },
   'A file this export needed was missing from storage.': {
-    uz: 'Eksport uçun kerakli fayl saqlanadigan joyida topilmadi.',
+    uz: 'Eksport uçun kerakli fayl ombordan topilmadi.',
     ru: 'В хранилище не нашлось файла, нужного для экспорта.',
   },
   'A file in storage no longer matched what was recorded for it, so the export stopped rather than copying it. Ask whoever runs Ensemus for you to look at this.':
     {
-      uz: 'Saqlangan fayllardan biri u haqidagi qaydlarga mos kelmay qoldi, şuning uçun eksport uni nusxalamasdan tóxtadi. Ensemus’ni boşqaradigan mutaxassisdan buni tekşirişni sórang.',
+      uz: 'Saqlangan fayllardan biri u haqidagi qaydga mos kelmadi, şuning uçun eksport uni nusxalamasdan tóxtadi. Buni tekşirişni Ensemus’ni boşqaradigan mutaxassisdan sórang.',
       ru: 'Один из сохранённых файлов перестал соответствовать записи о нём, поэтому экспорт остановился и не стал его копировать. Попросите специалиста, который обслуживает Ensemus, это проверить.',
     },
   'A record did not pass the checks an archive holds to, so the export stopped rather than writing it.':
@@ -366,7 +369,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Часть данных организации не удалось прочитать, поэтому экспорт остановился.',
   },
   'The download appears here when it is ready.': {
-    uz: 'Tayyor bólgaç, yuklab oliş tugmasi şu yerda paydo bóladi.',
+    uz: 'Tayyor bólgaç, yuklab oliş tugmasi şu yerda çiqadi.',
     ru: 'Когда экспорт будет готов, здесь появится кнопка скачивания.',
   },
   'This export did not finish.': {
@@ -375,7 +378,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'The archive was removed from storage because it expired or data or access changed. This record stays. Ask for a new export if you need one.':
     {
-      uz: 'Arxiv óçirildi: saqlaş muddati tugagan yoki ma’lumotlar va ruxsatlar ózgargan. U haqidagi qayd saqlanadi. Kerak bólsa, yangi eksport sórang.',
+      uz: 'Arxiv óçirildi. Sababi: saqlaş muddati tugagan yoki keyin ma’lumotlar, ruxsatlar ózgargan. Bu qayd saqlanadi. Kerak bólsa, yangi eksport sórang.',
       ru: 'Архив удалён: истёк срок его хранения либо изменились данные или права доступа. Эта запись о нём остаётся. Если нужно, запросите новый экспорт.',
     },
   'Data or access changed after this export started, so this copy can no longer be downloaded. Ask for a new export.':
@@ -385,7 +388,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     },
   'No restricted work, files or clients were recorded in these counts. Other section omissions are recorded in the archive.':
     {
-      uz: 'Qat’iy maxfiy vazifalar, fayllar yoki mijozlar qayd etilmagan. Boşqa bólimlarda nimalar qoldirilgani arxivda yozilgan.',
+      uz: 'Bu hisobda qat’iy maxfiy vazifa, fayl yoki mijoz yóq. Boşqa bólimlardan nimalar kirmagani arxivda yozilgan.',
       ru: 'Строго конфиденциальных задач, файлов и клиентов не отмечено. Что не вошло из других разделов, указано в архиве.',
     },
   '{count} pieces of restricted work': {
@@ -413,11 +416,11 @@ export const COMPANY_ACCOUNT: Phrases = {
     },
   },
   'Other section omissions are recorded in the archive.': {
-    uz: 'Boşqa bólimlarda nimalar qoldirilgani arxivda yozilgan.',
+    uz: 'Boşqa bólimlardan nimalar kirmagani arxivda yozilgan.',
     ru: 'Что не вошло из других разделов, указано в архиве.',
   },
   'No exports yet. Your first one will appear here.': {
-    uz: 'Hali eksportlar yóq. Birinçisi şu yerda paydo bóladi.',
+    uz: 'Hali eksportlar yóq. Birinçisi şu yerda çiqadi.',
     ru: 'Экспортов пока нет. Первый появится здесь.',
   },
   'Asked for {when}': { uz: 'Sóralgan: {when}', ru: 'Запрошен: {when}' },
@@ -446,7 +449,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     },
   'Your export has been asked for. It runs in the background, and this page shows how it stands. You will get a notification when it is ready.':
     {
-      uz: 'Eksport sóraldi. Siz işlayverişingiz mumkin, uning holati şu sahifada kórinadi. Tayyor bólgaç, sizga bildirişnoma keladi.',
+      uz: 'Eksport sóraldi. U fonda tayyorlanadi, holati şu sahifada kórinadi. Tayyor bólgaç, sizga bildirişnoma keladi.',
       ru: 'Экспорт запрошен. Вы можете продолжать работу, его статус виден на этой странице. Когда он будет готов, вам придёт уведомление.',
     },
   'Make a key pair on your own machine with the recipient-key tool, and paste its public key here. The matching private key stays with you, and only that key can open the archive.':
@@ -463,7 +466,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Готовим страницу оплаты',
   },
   'This usually takes a few seconds. Check again in a moment to continue.': {
-    uz: 'Odatda bu bir neça soniya oladi. Davom etiş uçun birozdan keyin qayta tekşiring.',
+    uz: 'Bu odatda bir neça soniya oladi. Birozdan keyin qayta tekşiring.',
     ru: 'Обычно это занимает несколько секунд. Чтобы продолжить, проверьте ещё раз чуть позже.',
   },
   'Waiting for your payment': { uz: 'Tólovingiz kutilmoqda', ru: 'Ожидаем вашу оплату' },
@@ -473,12 +476,12 @@ export const COMPANY_ACCOUNT: Phrases = {
       ru: 'Деньги ещё не списаны. Завершите оплату на странице платёжной системы, и после её подтверждения здесь появится результат.',
     },
   'Your payment is being processed': {
-    uz: 'Tólovingiz amalga oşirilmoqda',
+    uz: 'Tólovingiz bajarilmoqda',
     ru: 'Ваш платёж обрабатывается',
   },
   'The payment company has started your payment. Please don’t pay again: this page updates as soon as it’s confirmed.':
     {
-      uz: 'Tólov tizimi tólovingizni qabul qilib, amalga oşirmoqda. Iltimos, qayta tólamang: tólov tasdiqlanişi bilan sahifa yangilanadi.',
+      uz: 'Tólov tizimi tólovingizni boşladi. Iltimos, qayta tólamang: tasdiqlanişi bilan sahifa yangilanadi.',
       ru: 'Платёжная система начала обработку платежа. Пожалуйста, не платите повторно: страница обновится, как только платёж подтвердится.',
     },
   'Payment received': { uz: 'Tólov qabul qilindi', ru: 'Оплата получена' },
@@ -488,7 +491,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'This payment didn’t go through': { uz: 'Tólov ótmadi', ru: 'Платёж не прошёл' },
   'No money was taken for it. You can choose a way to pay again.': {
-    uz: 'Pul yeçilmadi. Tólov usulini qaytadan tanlaşingiz mumkin.',
+    uz: 'Pul yeçilmadi. Tólov usulini qaytadan tanlang.',
     ru: 'Деньги не списаны. Вы можете снова выбрать способ оплаты.',
   },
   'This payment was refunded': { uz: 'Tólov qaytarildi', ru: 'Платёж возвращён' },
@@ -507,10 +510,13 @@ export const COMPANY_ACCOUNT: Phrases = {
   'Choose a way to pay': { uz: 'Tólov usulini tanlaş', ru: 'Выбрать способ оплаты' },
   'Pay another way instead': { uz: 'Boşqa usulda tólaş', ru: 'Оплатить другим способом' },
   'I haven’t paid on this payment page, and I want to choose another way to pay.': {
-    uz: 'Bu tólov sahifasida pul tólamadim va boşqa tólov usulini tanlamoqçiman.',
+    uz: 'Bu tólov sahifasida pul tólamadim va boşqa usulda tólamoqçiman.',
     ru: 'На этой странице оплата не производилась, я хочу выбрать другой способ.',
   },
-  'Close this payment page': { uz: 'Bu tólov sahifasini yopiş', ru: 'Закрыть эту страницу оплаты' },
+  'Close this payment page': {
+    uz: 'Bu tólov sahifasini yopiş',
+    ru: 'Закрыть эту страницу оплаты',
+  },
   'Pay invoice': { uz: 'Hisob-fakturani tólaş', ru: 'Оплата счёта' },
   'Pay this invoice': { uz: 'Hisob-fakturani tólaş', ru: 'Оплатить счёт' },
   'Choose how you’d like to pay. You finish on the payment company’s own secure page, then come back here to see the result.':
@@ -534,14 +540,14 @@ export const COMPANY_ACCOUNT: Phrases = {
   'Amount due': { uz: 'Tólanadigan summa', ru: 'Сумма к оплате' },
   'This invoice is paid': { uz: 'Hisob-faktura tólangan', ru: 'Счёт оплачен' },
   'There’s nothing more to pay. You can find the receipt details on the invoice.': {
-    uz: 'Boşqa tólov talab qilinmaydi. Tólov ma’lumotlari hisob-fakturada kórsatilgan.',
+    uz: 'Boşqa heç narsa tólaş kerak emas. Tólov ma’lumotlari hisob-fakturada kórsatilgan.',
     ru: 'Больше ничего платить не нужно. Данные об оплате указаны в счёте.',
   },
   'A payment is already under way': { uz: 'Tólov allaqaçon boşlangan', ru: 'Оплата уже начата' },
   'See payment progress': { uz: 'Tólov holatini kóriş', ru: 'Посмотреть статус платежа' },
   'You started paying this invoice with {provider}. See how it’s going before you try another way, so you’re never charged twice.':
     {
-      uz: 'Bu hisob-fakturani tólaş boşlangan, usuli: {provider}. Pul ikki marta yeçilmasligi uçun boşqa usulni tanlaşdan oldin şu tólov holatini kóring.',
+      uz: 'Bu hisob-faktura uçun tólov boşlangan, usuli: {provider}. Pul ikki marta yeçilmasligi uçun boşqa usulni tanlaşdan oldin şu tólov holatini kóring.',
       ru: 'Вы уже начали оплату этого счёта, способ: {provider}. Чтобы деньги не списались дважды, сначала посмотрите статус этого платежа, а потом пробуйте другой способ.',
     },
   'This invoice can’t be paid online': {
@@ -550,11 +556,11 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'Contact support': { uz: 'Yordam xizmatiga yoziş', ru: 'Написать в поддержку' },
   'It isn’t awaiting payment right now. Support can tell you what’s needed.': {
-    uz: 'Hozir u bóyiça tólov kutilmayapti. Nima qiliş kerakligini yordam xizmati aytadi.',
+    uz: 'Hozir bu hisob-faktura tólov kutmayapti. Nima qiliş kerakligini yordam xizmati aytadi.',
     ru: 'Сейчас он не ожидает оплаты. Поддержка подскажет, что нужно сделать.',
   },
   'Online payment isn’t available for this invoice': {
-    uz: 'Bu hisob-faktura uçun onlayn tólov imkoni yóq',
+    uz: 'Bu hisob-faktura uçun onlayn tólov yóq',
     ru: 'Для этого счёта онлайн-оплата недоступна',
   },
   'Support can tell you how to pay it.': {
@@ -634,13 +640,13 @@ export const COMPANY_ACCOUNT: Phrases = {
   Total: { uz: 'Jami', ru: 'Итого' },
   'Prepaid usage is informational and is not charged again here. This statement reflects entries recorded when the invoice was drafted. Late entries and corrections appear in {link}.':
     {
-      uz: 'Oldindan tólangan foydalaniş faqat ma’lumot uçun kórsatilgan, uning uçun qayta haq olinmaydi. Hisobotda hisob-faktura tuzilgan paytgaça qayd etilgan yozuvlar aks etadi. Keçikkan yozuvlar va tuzatişlar bu yerda kórinadi: {link}.',
+      uz: 'Oldindan tólangan foydalaniş faqat ma’lumot uçun kórsatilgan, buning uçun qayta pul olinmaydi. Hisobotga hisob-faktura tuzilgan paytgaça qayd etilgan yozuvlar kirgan. Keçikkan yozuvlar va tuzatişlar bu yerda kórinadi: {link}.',
       ru: 'Предоплаченное использование указано для сведения и повторно не оплачивается. В отчёт вошли записи, внесённые к моменту составления счёта. Более поздние записи и корректировки смотрите здесь: {link}.',
     },
   'credit activity': { uz: 'kreditlar bóyiça amallar', ru: 'операции с кредитами' },
   'Pricing record': { uz: 'Narx nimaga asoslangan', ru: 'На чём основана цена' },
   'Plan version': { uz: 'Tarif versiyasi', ru: 'Версия тарифа' },
-  'Not applicable': { uz: 'Taalluqli emas', ru: 'Не применяется' },
+  'Not applicable': { uz: 'Tegişli emas', ru: 'Не применяется' },
   'Rate card': { uz: 'Narxlar jadvali', ru: 'Прейскурант' },
   'No inference billed by Ensemus': {
     uz: 'Ensemus AI modeli uçun haq olmaydi',
@@ -662,7 +668,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Счета ещё не создавались. Здесь появятся счета за тариф и пополнения.',
   },
   'Invoices, most recent first': {
-    uz: 'Hisob-fakturalar, yangilari birinçi',
+    uz: 'Hisob-fakturalar, yangilari yuqorida',
     ru: 'Счета, сначала новые',
   },
   'Before final tax': { uz: 'Yakuniy soliq hisoblanmagan', ru: 'Без окончательного налога' },
@@ -684,7 +690,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     },
   'A payment for this invoice is being processed. Please don’t pay again. This page shows the result once it’s confirmed.':
     {
-      uz: 'Bu hisob-faktura bóyiça tólov amalga oşirilmoqda. Iltimos, qayta tólamang. Tasdiqlangaç, natija şu sahifada kórinadi.',
+      uz: 'Bu hisob-faktura uçun tólov bajarilmoqda. Iltimos, qayta tólamang. Tasdiqlangaç, natija şu sahifada kórinadi.',
       ru: 'Платёж по этому счёту обрабатывается. Пожалуйста, не платите повторно. Когда он подтвердится, результат появится на этой странице.',
     },
   'An owner or administrator of your organization can pay this online.': {
@@ -705,7 +711,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Оплата по этому счёту больше не взыскивается. Если хотите его оплатить, напишите в поддержку.',
   },
   'Payments tried for this invoice': {
-    uz: 'Bu hisob-faktura bóyiça tólovlar',
+    uz: 'Bu hisob-faktura uçun qilingan tólovlar',
     ru: 'Платежи по этому счёту',
   },
   'Confirm you were not charged': {
@@ -714,18 +720,21 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'I have checked with the payment company or our bank, and this payment did not take any money. This closes it, so the invoice can be paid another way.':
     {
-      uz: 'Tólov tizimi yoki bankimizdan aniqladim: bu tólov bóyiça pul yeçilmagan. Tólov yopiladi va hisob-fakturani boşqa usulda tólaş mumkin bóladi.',
+      uz: 'Tólov tizimi yoki bankimizdan aniqladim: bu tólovda pul yeçilmagan. Tasdiqlasam, tólov yopiladi va hisob-fakturani boşqa usulda tólaş mumkin bóladi.',
       ru: 'Платёжная система или наш банк подтвердили, что по этому платежу деньги не списаны. Он будет закрыт, и счёт можно будет оплатить другим способом.',
     },
-  'Confirm no charge': { uz: 'Pul yeçilmagan, tasdiqlayman', ru: 'Подтвердить: деньги не списаны' },
+  'Confirm no charge': {
+    uz: 'Pul yeçilmagan, tasdiqlayman',
+    ru: 'Подтвердить: деньги не списаны',
+  },
   'Export your data, complete the agreed transition, and receive a report of verified erasure and retained records.':
     {
-      uz: 'Ma’lumotlaringizni eksport qiling, kelişilgan ótiş davrini yakunlang va nimalar óçirilgani hamda nimalar saqlanib qolgani haqida hisobot oling.',
+      uz: 'Ma’lumotlaringizni eksport qiling, kelişilgan ótiş davrini yakunlang va hisobot oling. Unda nimalar óçirilgani va nimalar saqlanib qolgani yoziladi.',
       ru: 'Экспортируйте данные, завершите согласованный переходный период и получите отчёт о том, что удалено, а что сохранено.',
     },
   'Leaving stops new work. Billing, support, exports and this page stay available during the transition. Erasure happens only once every check below is met, and this page cannot start it.':
     {
-      uz: 'Ensemus’dan foydalaniş tóxtatilsa, yangi iş boşlab bólmaydi. Ótiş davrida tólovlar, yordam xizmati, eksport va şu sahifa oçiq qoladi. Ma’lumotlar faqat quyidagi barça şartlar bajarilgaç óçiriladi, óçirişni bu sahifadan boşlab bólmaydi.',
+      uz: 'Ensemus’dan ketsangiz, yangi iş boşlab bólmaydi. Ótiş davrida tólovlar, yordam xizmati, eksport va şu sahifa oçiq qoladi. Ma’lumotlar faqat quyidagi barça şartlar bajarilgaç óçiriladi. Óçirişni bu sahifadan boşlab bólmaydi.',
       ru: 'Прекращение работы с Ensemus останавливает новые задачи. В переходный период остаются доступны оплата, поддержка, экспорт и эта страница. Данные удаляются только после того, как выполнены все условия ниже, и запустить удаление с этой страницы нельзя.',
     },
   'Prepare your data export': {
@@ -734,7 +743,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'Leaving can’t be requested from this page for your company. Contact support to arrange the next steps.':
     {
-      uz: 'Kompaniyangiz uçun bu sórovni şu sahifadan yuborib bólmaydi. Keyingi qadamlarni kelişiş uçun yordam xizmatiga yozing.',
+      uz: 'Kompaniyangiz bu sórovni şu sahifadan yubora olmaydi. Keyingi qadamlarni kelişiş uçun yordam xizmatiga yozing.',
       ru: 'Ваша компания не может подать такой запрос с этой страницы. Напишите в поддержку, чтобы договориться о дальнейших шагах.',
     },
   'Request recorded': { uz: 'Sórov qabul qilindi', ru: 'Запрос принят' },
@@ -769,7 +778,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Внешние действия и платежи с невыясненным результатом',
   },
   'Active legal holds prevent erasure. An organization owner can review them under {link}.': {
-    uz: 'Amaldagi taqiqlar tufayli ma’lumotlarni óçirib bólmaydi. Taşkilot egasi ularni şu bólimda kórişi mumkin: {link}.',
+    uz: 'Amaldagi taqiqlar borligi uçun ma’lumotlarni óçirib bólmaydi. Taşkilot egasi ularni şu bólimda kórişi mumkin: {link}.',
     ru: 'Данные нельзя удалить, пока действуют запреты. Владелец организации может посмотреть их в разделе: {link}.',
   },
   'legal holds': { uz: 'óçirişga taqiqlar', ru: 'запреты на удаление' },
@@ -791,7 +800,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     },
   'Billing records, audit, deletion evidence, account identities and backups retained under their published rules are listed as exceptions in the erasure report.':
     {
-      uz: 'Belgilangan qoidalar bóyiça saqlanadigan tólov yozuvlari, amallar tarixi, óçirilganini tasdiqlovçi ma’lumotlar, foydalanuvçi hisoblari va zaxira nusxalar hisobotda istisno sifatida kórsatilgan.',
+      uz: 'Tólov yozuvlari, amallar tarixi, óçirilganini tasdiqlovçi ma’lumotlar, foydalanuvçi hisoblari va zaxira nusxalar belgilangan qoidalar bóyiça saqlanadi. Hisobotda ular istisno sifatida kórsatilgan.',
       ru: 'Платёжные записи, история действий, подтверждения удаления, данные аккаунтов и резервные копии, которые хранятся по установленным правилам, указаны в отчёте как исключения.',
     },
   'Cancel offboarding': {
@@ -800,7 +809,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'I want this organization to stay. Its previous service standing will be restored, while any other existing restrictions remain.':
     {
-      uz: 'Taşkilot Ensemus’da qolişini xohlayman. Xizmat avvalgi holatiga qaytadi, boşqa amaldagi çeklovlar esa saqlanadi.',
+      uz: 'Taşkilot Ensemus’da qolişini xohlayman. Xizmat avvalgi holatiga qaytadi, boşqa amaldagi çeklovlar esa óz kuçida qoladi.',
       ru: 'Я хочу, чтобы организация осталась в Ensemus. Прежний статус обслуживания восстановится, а другие действующие ограничения сохранятся.',
     },
   'Request offboarding': {
@@ -818,7 +827,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'I understand that new work will stop and offboarding will begin. This request does not erase data automatically.':
     {
-      uz: 'Yangi işlar tóxtaşini va Ensemus’dan foydalanişni yakunlaş jarayoni boşlanişini tuşunaman. Bu sórov ma’lumotlarni avtomatik óçirmaydi.',
+      uz: 'Tuşundim: yangi işlar tóxtaydi va Ensemus’dan ketiş jarayoni boşlanadi. Bu sórov ma’lumotlarni avtomatik óçirmaydi.',
       ru: 'Я понимаю, что новые задачи остановятся и начнётся прекращение работы с Ensemus. Этот запрос не удаляет данные автоматически.',
     },
   'Reason for cancelling': { uz: 'Bekor qiliş sababi', ru: 'Причина отмены' },
@@ -840,7 +849,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   'work unit': { uz: 'Vazifa', ru: 'Задача' },
   artifact: { uz: 'Fayl', ru: 'Файл' },
   'Preserve records while a matter remains open. Only an organization owner can manage holds.': {
-    uz: 'Huquqiy iş yopilmaguniça yozuvlarni óçirişni taqiqlang. Taqiqlarni faqat taşkilot egasi boşqaradi.',
+    uz: 'Huquqiy iş yopilmagunça yozuvlarni óçirişni taqiqlang. Taqiqlarni faqat taşkilot egasi boşqaradi.',
     ru: 'Запретите удалять записи, пока идёт судебное или другое юридическое дело. Управлять запретами может только владелец организации.',
   },
   'No legal holds': { uz: 'Taqiqlar yóq', ru: 'Запретов нет' },
@@ -861,13 +870,13 @@ export const COMPANY_ACCOUNT: Phrases = {
   'Release this hold': { uz: 'Bu taqiqni bekor qiliş', ru: 'Снять этот запрет' },
   'I confirm that this hold can be released. Applicable retention and deletion requests may then remove these records.':
     {
-      uz: 'Bu taqiqni bekor qiliş mumkinligini tasdiqlayman. Şundan keyin yozuvlar saqlaş muddati qoidalari yoki óçiriş sórovlari bóyiça óçirilişi mumkin.',
+      uz: 'Bu taqiqni bekor qiliş mumkinligini tasdiqlayman. Şundan keyin yozuvlar saqlaş muddati tugagani yoki óçiriş sóralgani uçun óçirilişi mumkin.',
       ru: 'Я подтверждаю, что этот запрет можно снять. После этого записи могут быть удалены по правилам хранения или по запросам на удаление.',
     },
   'Release hold': { uz: 'Taqiqni bekor qiliş', ru: 'Снять запрет' },
   'Place a hold': { uz: 'Taqiq qóyiş', ru: 'Ввести запрет' },
   'Legal hold placed. Records within its scope must be preserved until it is released.': {
-    uz: 'Óçiriş taqiqlandi. Taqiq bekor qilinmaguniça tanlangan yozuvlar saqlanişi şart.',
+    uz: 'Óçiriş taqiqlandi. Taqiq bekor qilinmagunça tanlangan yozuvlar saqlanişi şart.',
     ru: 'Запрет на удаление введён. Пока он не снят, выбранные записи должны сохраняться.',
   },
   'Matter reference': { uz: 'Huquqiy iş raqami', ru: 'Номер дела' },
@@ -878,14 +887,14 @@ export const COMPANY_ACCOUNT: Phrases = {
   'Records to preserve': { uz: 'Saqlanadigan yozuvlar', ru: 'Какие записи сохранить' },
   'Select one or more records. A client or project also preserves its related files. This list shows up to 100 records per category; the entire-organization option covers all records.':
     {
-      uz: 'Bir yoki bir neça yozuvni tanlang. Mijoz yoki loyiha tanlansa, unga tegişli fayllar ham saqlanadi. Róyxatda har bir turdan kópi bilan 100 ta yozuv kórinadi, “Butun taşkilot” varianti esa barça yozuvlarni qamrab oladi.',
+      uz: 'Bir yoki bir neçta yozuvni tanlang. Mijoz yoki loyihani tanlasangiz, unga tegişli fayllar ham saqlanadi. Róyxatda har bir turdan kópi bilan 100 ta yozuv kórinadi, “Butun taşkilot” varianti esa barça yozuvlarni óz içiga oladi.',
       ru: 'Выберите одну или несколько записей. Вместе с клиентом или проектом сохраняются и связанные файлы. В списке не больше 100 записей каждого вида, а вариант «Вся организация» охватывает все записи.',
     },
   'Place legal hold': { uz: 'Óçirişni taqiqlaş', ru: 'Запретить удаление' },
   'Placing hold': { uz: 'Taqiq qóyilmoqda', ru: 'Запрет вводится' },
   Retention: { uz: 'Saqlaş muddati', ru: 'Сроки хранения' },
   'Retention periods come from your approved policies. With no matching rule, records are kept.': {
-    uz: 'Saqlaş muddatlari kompaniyangizda tasdiqlangan qoidalarga asoslanadi. Mos qoida bólmasa, yozuvlar saqlanaveradi.',
+    uz: 'Saqlaş muddatlari kompaniyangiz tasdiqlagan qoidalardan olinadi. Mos qoida bólmasa, yozuvlar saqlanaveradi.',
     ru: 'Сроки хранения берутся из правил, утверждённых в вашей компании. Если подходящего правила нет, записи сохраняются.',
   },
   'Current rules': { uz: 'Amaldagi qoidalar', ru: 'Действующие правила' },
@@ -919,7 +928,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   'Not finished': { uz: 'Tugallanmagan', ru: 'Не завершено' },
   'Record removal blocks access and queues stored bytes for the normal verified purge process. A sweep does not override legal holds.':
     {
-      uz: 'Yozuv óçirilişi bilan u yopiladi, fayllari esa odatdagi tartibda, tekşiruv bilan butunlay óçirilişini kutadi. Tozalaş óçirişga qóyilgan taqiqlarni çetlab ótmaydi.',
+      uz: 'Yozuv óçirilişi bilan uni heç kim oça olmaydi. Fayllari esa odatdagi tartibda tekşirilib, butunlay óçirilişini kutadi. Tozalaş óçirişga qóyilgan taqiqlarni buzmaydi.',
       ru: 'При удалении записи доступ к ней закрывается, а её файлы ставятся в очередь на окончательное удаление с проверкой. Очистка не отменяет запретов на удаление.',
     },
   'Page completed': { uz: 'Navbatdagi qism kórib çiqildi', ru: 'Очередная часть обработана' },
@@ -941,7 +950,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Эти данные пока нельзя безопасно удалять по частям',
   },
   'Sweep needs attention': {
-    uz: 'Tozalaş tugamadi, tekşiriş kerak',
+    uz: 'Tozalaşni tekşiriş kerak',
     ru: 'Очистка не завершилась, нужна проверка',
   },
   'transaction records': { uz: 'Operatsiyalar yozuvlari', ru: 'Записи об операциях' },
@@ -971,7 +980,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   confidential: { uz: 'Maxfiy', ru: 'Конфиденциально' },
   restricted: { uz: 'Qat’iy maxfiy', ru: 'Строго конфиденциально' },
   'Retention rule saved. It replaces the previous rule for this category and classification.': {
-    uz: 'Saqlaş qoidasi saqlandi. U şu ma’lumot turi va maxfiylik darajasi uçun avvalgi qoidaning órnini egalladi.',
+    uz: 'Saqlaş qoidasi saqlandi. Şu ma’lumot turi va maxfiylik darajasi uçun avvalgi qoida órniga endi şu qoida işlaydi.',
     ru: 'Правило хранения сохранено. Оно заменило прежнее правило для этого вида данных и уровня конфиденциальности.',
   },
   'All classifications without their own rule': {
@@ -1029,7 +1038,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   Reply: { uz: 'Javob', ru: 'Ответ' },
   'Close this ticket': { uz: 'Murojaatni yopiş', ru: 'Закрыть обращение' },
   'This conversation is finished. Any new issue will need a new ticket.': {
-    uz: 'Yozişma yakunlandi. Yangi masala uçun yangi murojaat kerak bóladi.',
+    uz: 'Yozişma tugadi. Yangi masala uçun yangi murojaat kerak bóladi.',
     ru: 'Переписка завершена. Для нового вопроса понадобится новое обращение.',
   },
   'Close ticket': { uz: 'Yopiş', ru: 'Закрыть' },
@@ -1039,7 +1048,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   "Support sees what you write in your tickets. It has no default access to your organization's work or other records.":
     {
-      uz: 'Yordam xizmati faqat murojaatlaringizda yozganlaringizni kóradi. Taşkilotingiz vazifalari va boşqa yozuvlari unga odatda oçiq emas.',
+      uz: 'Yordam xizmati faqat murojaatlaringizda yozganlaringizni kóradi. Taşkilotingiz vazifalari va boşqa yozuvlari unga óz-ózidan oçiq emas.',
       ru: 'Поддержка видит то, что вы пишете в обращениях. Доступа к задачам и другим записям вашей организации у неё по умолчанию нет.',
     },
   'When support is available': {
@@ -1047,11 +1056,11 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Когда работает поддержка',
   },
   'Within published coverage. Times below use {zone}.': {
-    uz: 'Yordam xizmati hozir işlayapti. Quyidagi vaqtlarning mintaqasi: {zone}.',
+    uz: 'Yordam xizmati hozir işlayapti. Quyidagi vaqtlar mintaqasi: {zone}.',
     ru: 'Поддержка сейчас работает. Часовой пояс расписания: {zone}.',
   },
   'Outside published coverage. Times below use {zone}.': {
-    uz: 'Yordam xizmati hozir işlamayapti. Quyidagi vaqtlarning mintaqasi: {zone}.',
+    uz: 'Yordam xizmati hozir işlamayapti. Quyidagi vaqtlar mintaqasi: {zone}.',
     ru: 'Поддержка сейчас не работает. Часовой пояс расписания: {zone}.',
   },
   'No support coverage hours have been published.': {
@@ -1061,7 +1070,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   'Your tickets': { uz: 'Murojaatlaringiz', ru: 'Ваши обращения' },
   'No tickets yet': { uz: 'Hali murojaatlar yóq', ru: 'Обращений пока нет' },
   'No support tickets are visible to you yet. Open one below and replies show here.': {
-    uz: 'Sizga kórinadigan murojaatlar hali yóq. Quyida murojaat yuboring, javoblar şu yerda kórinadi.',
+    uz: 'Sizga kórinadigan murojaatlar hali yóq. Quyida murojaat yuboring, javoblar şu yerda çiqadi.',
     ru: 'Доступных вам обращений пока нет. Создайте обращение ниже, и ответы появятся здесь.',
   },
   'Open a ticket': { uz: 'Yangi murojaat', ru: 'Новое обращение' },
@@ -1090,12 +1099,12 @@ export const COMPANY_ACCOUNT: Phrases = {
   'Opening ticket': { uz: 'Murojaat yuborilmoqda', ru: 'Обращение отправляется' },
   'Your entered details are still here and have not been saved. Trying again uses the same original version.':
     {
-      uz: 'Kiritgan ma’lumotlaringiz şu yerda turibdi, lekin saqlanmagan. Qayta urinilganda ham óşa avvalgi versiya asos qilib olinadi.',
+      uz: 'Kiritgan ma’lumotlaringiz şu yerda turibdi, lekin saqlanmagan. Qayta urinsangiz ham, óşa dastlabki versiya asosida yuboriladi.',
       ru: 'Введённые вами данные остались здесь, но не сохранены. При повторной попытке за основу берётся та же исходная версия.',
     },
   'To use the latest saved details, reload and discard this draft. Copy anything you want to keep before choosing to reload.':
     {
-      uz: 'Oxirgi saqlangan ma’lumotlarni oliş uçun sahifani yangilang. Bunda qoralamangiz óçib ketadi, şuning uçun kerakli joylarini oldindan nusxalab oling.',
+      uz: 'Oxirgi saqlangan ma’lumotlarni oliş uçun sahifani yangilang. Bunda qoralamangiz óçib ketadi, kerakli joylarini oldindan nusxalab oling.',
       ru: 'Чтобы получить последние сохранённые данные, обновите страницу. Черновик при этом удалится, поэтому заранее скопируйте всё, что хотите оставить.',
     },
   'Reload and discard my draft': {
@@ -1108,7 +1117,7 @@ export const COMPANY_ACCOUNT: Phrases = {
   },
   'After confirming, return to this tab and submit the form again. Your entered details and the version you were editing stay here.':
     {
-      uz: 'Tasdiqlagaç, şu oynaga qaytib, şaklni qayta yuboring. Kiritgan ma’lumotlaringiz va tahrirlayotgan versiyangiz şu yerda saqlanib turadi.',
+      uz: 'Tasdiqlagaç, şu oynaga qaytib, şaklni qayta yuboring. Kiritgan ma’lumotlaringiz va tahrirlayotgan versiyangiz şu yerda turadi.',
       ru: 'После подтверждения вернитесь на эту вкладку и отправьте форму ещё раз. Введённые данные и версия, которую вы меняли, останутся здесь.',
     },
   'Billing details saved.': {
@@ -1116,7 +1125,7 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Платёжные данные сохранены.',
   },
   'Billing name': { uz: 'Tólovçi nomi', ru: 'Название плательщика' },
-  'Billing email': { uz: 'Hisob-fakturalar uçun email', ru: 'Эл. почта для счетов' },
+  'Billing email': { uz: 'Hisob-fakturalar uçun elektron poçta', ru: 'Эл. почта для счетов' },
   Country: { uz: 'Davlat', ru: 'Страна' },
   'Its two-letter code in capitals, such as GB, US or DE.': {
     uz: 'Ikki harfli kod, boş harflarda. Masalan: UZ, US yoki DE.',
@@ -1128,7 +1137,10 @@ export const COMPANY_ACCOUNT: Phrases = {
     ru: 'Необязательно. Короткий код области или штата, например CA.',
   },
   'Postal code': { uz: 'Poçta indeksi', ru: 'Почтовый индекс' },
-  'Tax identification': { uz: 'Soliq tólovçi raqami (STIR)', ru: 'Номер налогоплательщика (ИНН)' },
+  'Tax identification': {
+    uz: 'Soliq tólovçi raqami (STIR)',
+    ru: 'Номер налогоплательщика (ИНН)',
+  },
   'Optional. For example, your VAT number.': {
     uz: 'Ixtiyoriy. QQS tólovçisi raqami ham bólişi mumkin.',
     ru: 'Необязательно. Подойдёт и номер плательщика НДС.',

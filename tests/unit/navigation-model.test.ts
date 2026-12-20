@@ -50,7 +50,10 @@ describe('working workspace navigation', () => {
       'Organization',
       'Account',
     ]);
-    expect(groups.flatMap((group) => group.items)).toHaveLength(17);
+    expect(groups.flatMap((group) => group.items)).toHaveLength(19);
+    expect(groups.flatMap((group) => group.items)).toContainEqual(
+      expect.objectContaining({ href: `${base}/pages`, label: 'Pages' }),
+    );
     expect(groups.flatMap((group) => group.items)).toContainEqual(
       expect.objectContaining({ href: base + '/skills', label: 'Skill catalog' }),
     );
@@ -120,6 +123,7 @@ describe('working workspace navigation', () => {
     ['/compose/a', 'Work'],
     ['/pulse/work_overdue:a', 'Home'],
     ['/objects/types/a/records/b', 'Custom records'],
+    ['/pages/a', 'Pages'],
     ['/records/a', 'Source records'],
     ['/get-started', 'Administration'],
     ['/approvals/a', 'Approvals'],

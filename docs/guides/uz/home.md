@@ -6,46 +6,48 @@ title: Boş sahifangiz
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-**Boş sahifa** **Mening vazifalarim** sarlavhasi bilan oçiladi. Unda uçta bólim bor: **Sizga biriktirilgan**, **E’tibor talab qiladi** va **Tekşiruvlar**. Har birining yonida soni kórsatiladi. Birinçi bólimning pastida **Oxirgi kirganingizdan beri** nimalar yangi ekani yoziladi. Yangi iş boşlaş uçun **Yangi vazifa** tugmasini bosing. [Vazifalar](work-units.md) sahifasiga qarang.
+**Boş sahifa** **Mening vazifalarim** sarlavhasi bilan oçiladi. Unda uçta bólim bor: **Sizga biriktirilgan**, **E’tibor kerak** va **Tekşiruvlar**. Har birining yonida soni kórsatiladi. Birinçi bólimning pastidagi **Oxirgi kirganingizdan beri** qismida yangiliklar turadi. Yangi vazifa yaratiş uçun **Yangi vazifa** tugmasini bosing. [Vazifalar](work-units.md) sahifasiga qarang.
+
+Bu Boş sahifaning asl kórinişi. Uni ózingizga moslaş uçun **Sozlaş** tugmasini bosing. [Şaxsiy boş sahifa va sahifalar](pages.md) sahifasiga qarang.
 
 ## Nimalar kórinadi
 
 ### Tekşiruvlar
 
-**Qaroringiz kutilmoqda** róyxatida sizni kutayotgan tasdiqlar va boşqa qarorlar kórsatiladi. Tasdiq yonida **Qaror muddati** va sana turadi. Qaror qiliş uçun róyxatdan birini tanlang. Sizni heç narsa kutmayotgan bólsa, **Sizni kutayotgan tekşiruvlar yóq** deb yoziladi. [Tasdiqlaş](approvals.md) sahifasiga qarang.
+**Qaroringiz kutilmoqda** róyxatida siz qaror qilişingiz kerak bólgan tasdiqlar va boşqa masalalar turadi. Tasdiq yonida **Qaror muddati** va sana turadi. Qaror qiliş uçun róyxatdan birini tanlang. Sizdan qaror kutilmayotgan bólsa, **Sizni kutayotgan tekşiruvlar yóq** deb yoziladi. [Tasdiqlaş](approvals.md) sahifasiga qarang.
 
-### E’tibor talab qiladi
+### E’tibor kerak
 
-Avval sizni kutayotgan qarorlar turadi. Keyin siz mas’ul bólgan yoki qatnaşayotgan vazifalardan tósiq borlari, bajarilmay qolganlari va muddati ótganlari kórsatiladi. Vazifalar holati bóyiça guruhlanadi, bajarilmay qolganlari **Bajarilmagan** ostida turadi. Muddati belgilangan vazifaning qatorida sanasi kórinadi. Muddati bugun bólgan vazifa şu kun UTC vaqti bóyiça tugamaguniça keçikkan hisoblanmaydi.
+Avval siz qaror qiladigan masalalar turadi. Keyin siz mas’ul bólgan yoki qatnaşayotgan vazifalar keladi: tósiq borlari, bajarilmay qolganlari va muddati ótganlari. Vazifalar holati bóyiça guruhlangan, bajarilmay qolganlari **Bajarilmagan** ostida turadi. Muddat belgilangan bólsa, sanasi qatorda kórinadi. Muddati bugun bólgan vazifa kun tugamagunça keçikkan deb sanalmaydi (UTC vaqti bóyiça).
 
-Bu bólim har doim kórinadi. U bóş bólsa, **E’tiboringizni talab qiladigan narsa yóq** deb yoziladi. **Bu yerda vazifalarning hammasi kórsatilmagan.** deb yozilgan bólsa, **Barça vazifalarni oçiş** havolasini bosing.
+Bu bólim har doim kórinadi. U bóş bólsa, **E’tiboringiz kerak bólgan narsa yóq** deb yoziladi. **Yana vazifalar bor.** deb yozilgan bólsa, **Barça vazifalarni oçiş** havolasini bosing.
 
 ### Sizga biriktirilgan
 
-Bu yerda barça oçiq vazifalaringiz, jumladan e’tibor talab qiladiganlari ham, holati bóyiça guruhlanadi. Har bir guruhda avval muddati yaqinlari, oxirida muddati yóqlari turadi. Qatorni tanlasangiz, vazifa haqida qisqaça ma’lumot çiqadi. Vazifaning ózini oçiş uçun **Vazifani oçiş** havolasini bosing.
+Bu yerda barça oçiq vazifalaringiz, jumladan e’tibor talab qiladiganlari ham turadi. Ular holati bóyiça guruhlangan. Har bir guruhda avval muddati yaqinlari, oxirida muddati yóqlari turadi. Qatorni tanlasangiz, vazifa haqida qisqaça ma’lumot çiqadi. Vazifaning ózini oçiş uçun **Vazifani oçiş** havolasini bosing.
 
-| Ekranda | Bu nimani anglatadi |
+| Ekrandagi yozuv | Bu nima degani |
 |---|---|
-| Hozir heç qaysi oçiq vazifada qatnaşmayapsiz. Sizga qanday natija kerakligini yozişdan boşlang. | Siz mas’ul bólgan yoki qatnaşayotgan oçiq vazifa yóq. Yangisini **Kerakli natijani yoziş** orqali boşlaysiz |
-| E’tiboringizni talab qiladigan narsa yóq | Sizni kutayotgan qaror yóq, vazifalaringiz orasida keçikkani, tósiq bori yoki bajarilmay qolgani ham yóq |
-| Bu yerda vazifalarning hammasi kórsatilmagan. | Róyxat tóliq emas. Qolganlarini **Barça vazifalarni oçiş** kórsatadi |
-| Oxirgi kirişingiz: sana va vaqt. Yangilik yóq. | Oxirgi kirganingizdan beri sizga heç narsa topşirilmagan va siz işga tuşirgan heç bir yordamçi işini tugatmagan. Yordamçilardan heç biri sizni kutmayapti, **Kompaniya bóyiça** bólimida ham kórsatadigan narsa yóq |
+| Hozir sizda oçiq vazifa yóq. Qanday natija kerakligini yozişdan boşlang. | Siz mas’ul bólgan yoki qatnaşayotgan oçiq vazifa yóq. Yangisini boşlaş uçun **Kerakli natijani yoziş** tugmasini bosing |
+| E’tiboringiz kerak bólgan narsa yóq | Sizdan qaror kutilmayapti. Keçikkan, tósiq bor yoki bajarilmay qolgan vazifangiz ham yóq |
+| Yana vazifalar bor. | Róyxat tóliq emas. Qolganlarini **Barça vazifalarni oçiş** kórsatadi |
+| Oxirgi kirişingiz: sana va vaqt. Yangilik yóq. | Oxirgi kirganingizdan beri sizga yangi vazifa topşirilmagan, siz işga tuşirgan yordamçilar ham işini tugatmagan. Heç bir yordamçi sizdan javob kutmayapti, **Kompaniya bóyiça** bólimida ham yangilik yóq |
 
 ## Nimalar kórsatilmaydi
 
-- Bu bólimlarda faqat siz mas’ul bólgan yoki qatnaşayotgan vazifalar turadi. Kórişga ruxsatingiz bor boşqa vazifalar **Vazifalar** sahifasida, ayrimlarining nomi **Kompaniya bóyiça** bólimida ham çiqişi mumkin.
-- **Bajarildi** va **Tóxtatilgan** holatidagi vazifalar kórsatilmaydi. Ularni **Vazifalar** sahifasida **Holat** filtri yordamida toping.
+- Bu bólimlarda faqat siz mas’ul bólgan yoki qatnaşayotgan vazifalar turadi. Kórişga ruxsatingiz bor boşqa vazifalar **Vazifalar** sahifasida turadi. Ayrimlarining nomi **Kompaniya bóyiça** bólimida ham çiqişi mumkin.
+- **Bajarildi** va **Tóxtatilgan** holatidagi vazifalar kórsatilmaydi. Ularni **Vazifalar** sahifasida **Holat** filtri bilan toping.
 - Muammolarning hammasi kórsatilmaydi. **Kompaniya bóyiça** bólimida kópi bilan uçtasi yoziladi, qolganini **Kompaniya holatini oçiş** havolasi orqali kórasiz.
-- Hamma ózgariş kuzatib borilmaydi. Ózingizga tegişli biror narsa ózgarsa, sahifa óz-ózidan yangilanadi. Siz qatnaşmayotgan vazifalardagi ózgarişlarni kóriş uçun uni yangilang. [Sahifaning óz-ózidan yangilanişi va qayta ulaniş](live-status.md) sahifasiga qarang.
+- Hamma ózgariş darhol kórinmaydi. Ózingizga tegişli biror narsa ózgarsa, sahifa ózi yangilanadi. Siz qatnaşmayotgan vazifalardagi ózgarişlarni kóriş uçun sahifani yangilang. [Sahifaning óz-ózidan yangilanişi va qayta ulaniş](live-status.md) sahifasiga qarang.
 
-## Rad etilsa
+## Amal bajarilmasa
 
-Boş sahifaning ózi heç narsani rad etmaydi. Lekin undagi qator sizga yopiq sahifaga olib borişi mumkin.
+Boş sahifaning ózida rad javobi çiqmaydi. Lekin undagi qator siz oça olmaydigan sahifaga olib borişi mumkin.
 
-| Ekranda | Bu nimani anglatadi | Nima qiliş kerak |
+| Ekrandagi yozuv | Bu nima degani | Nima qiliş kerak |
 |---|---|---|
-| Sahifa topilmadi. Bunday sahifa yóq yoki uni kórişga ruxsatingiz yóq. | Sahifa oçilganidan keyin óşa vazifani yoki taşkilotni kóriş huquqingiz olib qóyilgan | **Boş sahifa** bandini qaytadan oçing yoki taşkilot egasiga yoxud administratorga murojaat qiling |
+| Sahifa topilmadi. Bunday sahifa yóq yoki uni kórişga ruxsatingiz yóq. | Sahifani oçganingizdan keyin óşa vazifa yoki taşkilot siz uçun yopilgan | Boş sahifani yangilang yoki taşkilot egasiga yoki administratorga murojaat qiling |
 
 ## Boşqa taşkilot nimani kóradi
 
-Bu sahifadan heç narsani. Bir taşkilotdagi **Boş sahifa** faqat şu taşkilotning vazifalari va tasdiqlarini kórsatadi, boşqa taşkilot uni kóra olmaydi.
+Bu sahifada heç narsani kórmaydi. Bir taşkilotdagi **Boş sahifa** faqat şu taşkilotning vazifalari va tasdiqlarini kórsatadi, boşqa taşkilot uni kóra olmaydi.

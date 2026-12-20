@@ -26,6 +26,13 @@ export type WorkListAddress = {
   month?: string;
 };
 
+/** `?layout=` is another way to write `?view=`, and a table is the list. Links keep writing `view`. */
+const LAYOUTS: Readonly<Record<string, WorkView>> = {
+  table: 'list',
+  board: 'board',
+  calendar: 'calendar',
+};
+
 type Raw = Record<string, string | string[] | undefined>;
 
 export function readWorkListAddress(raw: Raw): WorkListAddress {
@@ -40,8 +47,10 @@ export function readWorkListAddress(raw: Raw): WorkListAddress {
     return value && UUID.test(value) ? value.toLowerCase() : undefined;
   };
   const month = one('month');
+  const asked = one('layout') ?? '';
+  const layout = Object.hasOwn(LAYOUTS, asked) ? LAYOUTS[asked] : undefined;
   const address: WorkListAddress = {
-    view: choice('view', WORK_VIEWS) ?? 'list',
+    view: choice('view', WORK_VIEWS) ?? layout ?? 'list',
     sort: choice('sort', WORK_SORTS) ?? 'newest',
   };
   const found = {

@@ -6,41 +6,41 @@ title: Uçraşuvlar va yopiq qaydlar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Uçraşuvni róyxatga oliş va qaydlarni oddiy matn kórinişida saqlaş uçun iş maydonidagi **Uçraşuvlar** sahifasini oçing. Qaydlar qólda kiritilganda faqat siz yozgan matn saqlanadi. Kompaniyangiz uçraşuv qaydlari xizmatini ulagan bólsa, uçraşuv yaratayotganda **Qaydlar manbasi** maydonida u yerda sizga oçiq qaydlardan birini tanlaşingiz mumkin. Hamma rozilik bergaç va taşkilot egasi yoki administrator óşa ulanişga ruxsat bergaç, uçraşuv sahifasida **Qaydlarni import qiliş** tugmasini bosing.
+Uçraşuvni qóşiş va qaydlarini oddiy matn qilib saqlaş uçun **Uçraşuvlar** sahifasini oçing. Qólda kiritsangiz, faqat siz yozgan matn saqlanadi. Kompaniyangiz uçraşuv qaydlari xizmatini ulagan bólsa, uçraşuv yaratayotganda **Qaydlar manbasi** maydonida u yerda sizga oçiq qaydlardan birini tanlaşingiz mumkin. Hamma rozi bólgaç va taşkilot egasi yoki administrator óşa ulanişga ruxsat bergaç, uçraşuv sahifasida **Qaydlarni import qiliş** tugmasini bosing.
 
 ## Uçraşuvlarni yoqiş
 
-Taşkilot egasi yoki administrator **Uçraşuv sozlamalari** bólimini oçadi, **Yangi uçraşuvlarga ruxsat beriş** bandini tanlaydi va **Rozilik matni yozilgan hujjat** maydonini tóldiradi. Matnning ózi taşkilotingizda saqlanadi, bu maydonga esa hujjatning nomi yoki versiyasi yoziladi. Ensemus yuridik matnlarni taqdim etmaydi. Taşkilotingizning xavfsizlik sozlamalari talab qilsa, avval **Şaxsingizni tasdiqlang** havolasi yoki korporativ hisob orqali óz şaxsingizni tasdiqlaysiz.
+Taşkilot egasi yoki administrator **Uçraşuv sozlamalari** bólimini oçadi, **Yangi uçraşuvlarga ruxsat beriş** bandini tanlaydi va **Rozilik matni yozilgan hujjat** maydonini tóldiradi. Matnning ózi taşkilotingizda turadi, bu maydonga faqat hujjatning nomi yoki versiyasi yoziladi. Ensemus yuridik matn bermaydi. Xavfsizlik sozlamalari talab qilsa, avval **Şaxsingizni tasdiqlang** havolasi yoki korporativ hisob orqali şaxsingizni tasdiqlaysiz.
 
-Uçraşuvlar óçirib qóyilsa, yangi uçraşuv yaratib va qayd qóşib bólmaydi. Iştirokçilar roziligini baribir qaytarib ola oladi. Oçiq uçraşuv bor ekan, rozilik matni yozilgan hujjat maydonini bóşatib bólmaydi, çunki rozilikni qaytarib oliş uçun u kerak. Hujjatni almaştirsangiz, avval rozilik bergan har bir kişidan rozilik qaytadan sóraladi. Róyxatdagilarning hammasi yangi matnga rozilik bermaguniça oçiq uçraşuv bóyiça yangi heç narsa saqlanmaydi va qayta işlanmaydi.
+Uçraşuvlar óçirib qóyilsa, yangi uçraşuv yaratib yoki qayd qóşib bólmaydi. Iştirokçilar roziligini baribir qaytarib ola oladi. Oçiq uçraşuv bor ekan, rozilik hujjati maydonini bóş qoldirib bólmaydi, çunki rozilikni qaytarib oliş uçun u kerak. Hujjatni almaştirsangiz, avval rozi bólganlardan rozilik qaytadan sóraladi. Hamma yangi matnga rozi bólmagunça oçiq uçraşuvda yangi heç narsa saqlanmaydi va qayta işlanmaydi.
 
 ## Xizmatlarga ruxsat beriş
 
-Taşkilot egalari va administratorlar **Uçraşuvlar** sahifasidan **Ruxsat etilgan xizmatlar** sahifasini oça oladi. U yerda yoqilgan AI modelini yoki uçraşuv qaydlari ulanişini, u işlaşi mumkin bólgan eng yuqori maxfiylik darajasini, şartlar hujjatini va amal qiliş muddatini tanlang. AI modeliga ruxsat berilganda undan qaysi maqsadlarda foydalaniş mumkinligi ham kórsatiladi.
+Taşkilot egalari va administratorlar **Uçraşuvlar** sahifasidan **Ruxsat etilgan xizmatlar** sahifasini oça oladi. U yerda yoqilgan AI modelini yoki uçraşuv qaydlari ulanişini tanlang. Keyin eng yuqori maxfiylik darajasini, şartlar hujjatini va muddatini belgilang. AI modeli uçun undan nima maqsadda foydalaniş mumkinligi ham kórsatiladi.
 
-Róyxatda ruxsatning muddati va bekor qilingani kórinadi. Ruxsat faqat administratorning tanlovini qayd etadi: bunda qaydlar yuborilmaydi va yordamçi işga tuşmaydi.
+Róyxatda ruxsatning muddati va bekor qilingan-qilinmagani kórinadi. Ruxsat beriş bilan qaydlar yuborilmaydi, yordamçi ham işga tuşmaydi: bu faqat administratorning tanlovi.
 
-## Uçraşuv va iştirokçilarni róyxatga oliş
+## Uçraşuv va iştirokçilarni qóşiş
 
-**Yangi uçraşuv** sahifasini oçing, uçraşuv nomini va vaqtini kiriting, maxfiylik darajasini tanlang va uçraşuvni yarating. Vaqt sizning vaqt mintaqangizda kiritiladi, şaklda uning nomi yoziladi, boşqasini tanlaş ham mumkin. Óşa kuni soat órtaga surilgan va şu vaqt ikki marta takrorlangan bólsa, qaysi biri nazarda tutilgani sóraladi. Boşida “Maxfiy” darajasi tanlangan bóladi. Taşkilotçi róyxatga avtomatik qóşiladi.
+**Yangi uçraşuv** sahifasini oçing, uçraşuv nomini va vaqtini kiriting, maxfiylik darajasini tanlang va uçraşuvni yarating. Vaqt sizning vaqt mintaqangiz bóyiça kiritiladi. Şaklda mintaqa nomi yozilgan, boşqasini tanlaş ham mumkin. Óşa kuni soat orqaga surilib, şu vaqt ikki marta kelsa, qaysi biri ekani sóraladi. Boşida “Maxfiy” darajasi tanlangan bóladi. Taşkilotçi róyxatga ózi qóşiladi.
 
-Uçraşuv sahifasida taşkilotçi **Iştirokçi qóşiş** bandini oçadi. Kompaniya xodimini tanlang yoki taşqi iştirokçi variantini tanlab, uning ismini yozing. Ism faqat belgi uçun kerak, bu taklif ham, manzil ham emas. Taşqi iştirokçiga heç narsa yuborilmaydi.
+Uçraşuv sahifasida taşkilotçi **Iştirokçi qóşiş** bólimini oçadi. Kompaniya xodimini tanlang yoki taşqi iştirokçini tanlab, ismini yozing. Ism faqat róyxat uçun kerak: taşqi iştirokçiga taklif ham, boşqa narsa ham yuborilmaydi.
 
-Róyxatdagi har bir xodim óz javobini ózi qayd etadi. Taşqi iştirokçining javobini taşkilotçi tasdiqlaşi mumkin, sahifada uni taşkilotçi tasdiqlagani kórsatiladi. Heç kim, hatto administrator ham, kompaniyaning boşqa xodimi órniga javob bera olmaydi. Javob qayd etilayotganda rozilik matni yozilgan hujjat hali amalda bólişi kerak.
+Róyxatdagi har bir xodim rozilik javobini ózi beradi. Taşqi iştirokçining javobini taşkilotçi tasdiqlaşi mumkin, sahifada şunday deb yoziladi. Heç kim, hatto administrator ham, kompaniyaning boşqa xodimi órniga javob bera olmaydi. Javob berilayotganda rozilik hujjati ózgarmagan bólişi kerak.
 
-Javob bermagan iştirokçini qaydlar kiritilguniça róyxatdan çiqariş mumkin. Qayd etilgan javob iştirokçi bilan birga tarixda qoladi, taşkilotçi ham róyxatda qoladi. Qaydlar kiritilgaç, iştirokçilar róyxati ózgarmaydi.
+Javob bermagan iştirokçini qaydlar kiritilgunça róyxatdan çiqariş mumkin. Javob bergan iştirokçi va taşkilotçi róyxatda qoladi. Qaydlar kiritilgaç, iştirokçilar róyxati ózgarmaydi.
 
 ## Qaydlarni saqlaş
 
-Avval róyxatdagilarning hammasi rozilik berişi kerak. Keyin taşkilotçi **Qayd qóşiş** bandini oçadi, oddiy matn kiritadi va **Qaydlarni saqlaş** tugmasini bosadi. Har safar saqlanganda yangi versiya yaratiladi. Sahifada oxirgi versiya kórinadi. Bóş yoki hajmi çegaradan oşgan qaydlar saqlanmaydi.
+Avval róyxatdagilarning hammasi rozi bólişi kerak. Keyin taşkilotçi **Qayd qóşiş** bólimini oçadi, matnni yozadi va **Qaydlarni saqlaş** tugmasini bosadi. Har safar saqlanganda yangi versiya yaratiladi. Sahifada oxirgi versiya kórinadi. Bóş yoki juda uzun qaydlar saqlanmaydi.
 
-Uçraşuv nomini, iştirokçilarini va qaydlarini faqat taşkilotçi va róyxatdagi iştirokçilar óqiy oladi. Uçraşuvda qatnaşmagan taşkilot egalari va administratorlar faqat uning holati va texnik ma’lumotlarini kóradi, roli ularga qaydlarni óqiş huquqini bermaydi. Kompaniyadan taşqaridagi odam uçraşuvni bu yerda óqiy olmaydi.
+Uçraşuv nomini, iştirokçilarini va qaydlarini faqat taşkilotçi va róyxatdagi iştirokçilar óqiy oladi. Uçraşuvda qatnaşmagan taşkilot egalari va administratorlar faqat holati va texnik ma’lumotlarini kóradi. Roli yuqori bólsa ham, qaydlarni óqiy olmaydi. Kompaniyadan taşqaridagi odam uçraşuvni bu yerda oça olmaydi.
 
 ## Xulosa yoki takliflar sóraş
 
-Joriy qaydlar va hammaning roziligi bólsa, taşkilotçi **Uçraşuv qaydlarini qayta işlaş** bandini oçadi, **Natija va xizmat** maydonida kerakli variantni tanlaydi va **Qayta işlaşga yuboriş** tugmasini bosadi. Şaklda qaydlarning qaysi versiyasi yuborilişi kórsatiladi. Sahifa oçiq turganda yangiroq versiya saqlansa, uni kórib çiqing va yangi sórov yuboring.
+Qaydlar yozilgan va hamma rozi bólsa, taşkilotçi **Uçraşuv qaydlarini qayta işlaş** bólimini oçadi, **Natija va xizmat** maydonida kerakli variantni tanlaydi va **Qayta işlaşga yuboriş** tugmasini bosadi. Şaklda qaydlarning qaysi versiyasi yuborilişi kórsatiladi. Sahifa oçiq turganda yangi versiya saqlangan bólsa, uni kórib çiqing va yangi sórov yuboring.
 
-Róyxatda taşkilotda ruxsat etilgan, uçraşuvning maxfiylik darajasiga va tanlangan natijaga mos modellar kórinadi. Qat’iy maxfiy uçraşuv qaydlarini AI modeliga yuborib bólmaydi. Sórov bajarilişidan oldin rozilik, ruxsat yoki taşkilot qoidalari ózgarsa, u baribir tóxtaşi mumkin.
+Róyxatda faqat taşkilotda ruxsat etilgan modellar çiqadi. Ular uçraşuvning maxfiylik darajasiga va tanlangan natijaga mos bóladi. Qat’iy maxfiy uçraşuv qaydlarini AI modeliga yuborib bólmaydi. Sórov bajarilgunça rozilik, ruxsat yoki taşkilot qoidalari ózgarsa, u tóxtab qolişi mumkin.
 
 Taşkilotçi va róyxatdagi iştirokçilar oxirgi sórovlarni va ularning holatini kóradi. Sórov navbatda turganda yoki qayta işlanayotganda **Holatni yangilaş** tugmasini bosing. Tayyor natija sórovlar róyxati ostida çiqadi.
 
@@ -48,16 +48,16 @@ Taşkilotçi va róyxatdagi iştirokçilar oxirgi sórovlarni va ularning holati
 
 Natijalar tayyor bólgaç, uçraşuv róyxatidagi iştirokçilarga **Xulosalar** va **Taklif qilingan vazifalar va qarorlar** bólimlari kórinadi. AI modeli yozgan matnni işlatişdan oldin óqib tekşiring.
 
-Qarorni uçraşuv bilan birga saqlaş uçun **Qarorni qayd etiş** tugmasini bosing. Vazifa yaratişdan oldin uning nomi, maqsadi, mas’uli va muddatini tekşirib ózgartiriş uçun **Taklif asosida vazifa yaratiş** tugmasini bosing. Yangi vazifaning maxfiylik darajasi uçraşuvniki bilan bir xil bóladi. Taklifni rad etsangiz ham bóladi.
+Qarorni uçraşuvda saqlaş uçun **Qarorni qayd etiş** tugmasini bosing. Taklifdan vazifa yaratiş uçun **Taklif asosida vazifa yaratiş** tugmasini bosing. Avval nomi, maqsadi, mas’uli va muddatini tekşirib, kerak bólsa ózgartirasiz. Yangi vazifaning maxfiylik darajasi uçraşuvniki bilan bir xil bóladi. Taklifni rad etsangiz ham bóladi.
 
 ## Uçraşuvni topşiriş
 
-Taşkilotçining kirişi yopilgan bólsa, taşkilot egasi yoki administrator **Uçraşuvni topşiriş** bandini oçib, uçraşuv róyxatida avvaldan bor faol xodimni tanlaydi. Bunda kompaniyaning korporativ kiriş qoidalari amal qiladi. Tanlangan xodim uçraşuvni boşqara oladi. Iştirokçilar róyxati, berilgan roziliklar va qaydlar uçraşuvda qoladi, topşiriş esa amallar tarixiga yoziladi.
+Taşkilotçining kirişi yopilgan bólsa, taşkilot egasi yoki administrator **Uçraşuvni topşiriş** bólimini oçadi va uçraşuv róyxatidagi faol xodimni tanlaydi. Bunda kompaniyaning korporativ kiriş qoidalari ham tekşiriladi. Endi uçraşuvni óşa xodim boşqaradi. Iştirokçilar, roziliklar va qaydlar joyida qoladi, topşiriş amallar tarixiga yoziladi.
 
 ## Rozilikni qaytarib oliş
 
-Iştirokçi **Rozilikni qaytarib oliş** bandini oçadi, buning oqibatini óqiydi, tasdiqlaş katakçasini belgilaydi va **Rozilikni qaytarib oliş va qaydlarni óçiriş** tugmasini bosadi. Taşqi iştirokçi roziligini qaytarib olganini taşkilotçi tasdiqlaydi.
+Iştirokçi **Rozilikni qaytarib oliş** bólimini oçadi, nima bólişini óqiydi, katakçani belgilaydi va **Rozilikni qaytarib oliş va qaydlarni óçiriş** tugmasini bosadi. Taşqi iştirokçi roziligini qaytarib olganini taşkilotçi tasdiqlaydi.
 
-Rozilik qaytarib olinsa, uçraşuv yopiladi va qaydlarning barça versiyalari, xulosa va takliflari bilan birga, darhol óçiriladi. Ensemus roziliklar tarixini va qaydlar óçirilgani haqidagi yozuvni saqlab qoladi. Şuning uçun eskiroq zaxira nusxa tiklansa ham, qaydlarni yana óqib bólmaydi. Kimdir alohida yaratgan vazifalar qoladi. Odamlar va xizmatlar avvalgi nusxani allaqaçon óqigan bólişi mumkin: rozilik qaytarib olinsa ham, uni qaytarib bólmaydi.
+Rozilik qaytarib olinsa, uçraşuv yopiladi. Qaydlarning barça versiyalari, xulosa va takliflar darhol óçiriladi. Roziliklar tarixi va qaydlar óçirilgani haqidagi yozuv qoladi. Şu yozuv tufayli eski zaxira nusxa tiklansa ham, qaydlarni yana óqib bólmaydi. Kimdir alohida yaratgan vazifalar ham qoladi. Qaydlarni avval óqib ulgurgan odam yoki xizmatdan ularni qaytarib olib bólmaydi.
 
-Saqlaş rad etilsa, kiritgan ma’lumotlaringiz şaklda qoladi. Uçraşuvni kimdir sizdan oldin ózgartirgan bólsa, qayta urinişdan avval uning joriy versiyasini oçing.
+Ma’lumot saqlanmasa, yozganlaringiz şaklda qoladi. Uçraşuvni kimdir sizdan oldin ózgartirgan bólsa, avval oxirgi versiyasini oçing, keyin qayta urinib kóring.

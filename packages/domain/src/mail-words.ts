@@ -33,71 +33,71 @@ export const MESSAGE_WORDS: Words = {
   'Choose a new password': { uz: 'Yangi parol órnatiş', ru: 'Задать новый пароль' },
   "The link works once, for the next {minutes} minutes. If you didn't ask, you can ignore this email: your password stays as it is.":
     {
-      uz: 'Havola bir marta, {minutes} daqiqa davomida işlaydi. Agar siz sóramagan bólsangiz, bu xatga e’tibor bermang: parolingiz ózgarmaydi.',
+      uz: 'Havola {minutes} daqiqa va faqat bir marta işlaydi. Agar siz sóramagan bólsangiz, bu xatga e’tibor bermang: parolingiz ózgarmaydi.',
       ru: 'Ссылка сработает один раз и действует {minutes} мин. Если вы ничего не запрашивали, просто не обращайте внимания на это письмо: пароль останется прежним.',
     },
 
   // A new account's address.
   'Confirm your email address for Ensemus': {
-    uz: 'Ensemus uçun email manzilingizni tasdiqlang',
+    uz: 'Ensemus uçun elektron poçta manzilingizni tasdiqlang',
     ru: 'Подтвердите адрес электронной почты для Ensemus',
   },
   'Someone created an Ensemus account that signs in as {account}. If that was you, confirm that this is your email address. It lets us tell you when something needs you, and helps you back in if you ever forget your password.':
     {
-      uz: 'Ensemus’da {account} manzili bilan hisob oçildi. Agar uni siz oçgan bólsangiz, bu sizning email manzilingiz ekanini tasdiqlang. Şunda sizga tegişli yangiliklarni xabar qila olamiz, parolni unutsangiz, uni tiklaşga yordam beramiz.',
+      uz: 'Ensemus’da {account} manzili bilan hisob oçildi. Agar uni siz oçgan bólsangiz, bu sizning elektron poçta manzilingiz ekanini tasdiqlang. Şunda sizdan biror narsa kerak bólsa, xabar beramiz. Parolni unutsangiz, qayta kirişga yordam beramiz.',
       ru: 'В Ensemus создан аккаунт, для входа в который используется адрес {account}. Если его создали вы, подтвердите, что это ваша почта. Так мы сможем сообщать вам о важном и помочь со входом, если вы забудете пароль.',
     },
   'Someone created an Ensemus account with this email address. If that was you, confirm that the address is yours.':
     {
-      uz: 'Ensemus’da şu email manzil bilan hisob oçildi. Agar uni siz oçgan bólsangiz, manzil sizniki ekanini tasdiqlang.',
+      uz: 'Ensemus’da şu elektron poçta manzili bilan hisob oçildi. Agar uni siz oçgan bólsangiz, manzil sizniki ekanini tasdiqlang.',
       ru: 'В Ensemus создан аккаунт с этим адресом электронной почты. Если его создали вы, подтвердите, что адрес ваш.',
     },
-  'Confirm my email address': { uz: 'Email manzilimni tasdiqlaş', ru: 'Подтвердить адрес' },
+  'Confirm my email address': { uz: 'Manzilimni tasdiqlaş', ru: 'Подтвердить адрес' },
   "The link works for the next {hours} hours. Open it where you're signed in to Ensemus, or be ready to choose a password.":
     {
-      uz: 'Havola {hours} soat davomida işlaydi. Uni Ensemus’ga kirgan qurilmangizda oçing. Boşqa joyda oçsangiz, parol órnatişingiz kerak bóladi.',
+      uz: 'Havola {hours} soat işlaydi. Uni Ensemus’ga kirgan qurilmangizda oçing. Boşqa joyda oçsangiz, parol órnatişingiz kerak bóladi.',
       ru: 'Ссылка действует {hours} ч. Откройте её там, где вы вошли в Ensemus. В другом месте понадобится задать пароль.',
     },
   "If you didn't create this account, don't follow the link. The address stays unconfirmed, and you don't need to do anything else.":
     {
-      uz: 'Agar bu hisobni siz oçmagan bólsangiz, havolani bosmang. Manzil tasdiqlanmay qoladi, boşqa heç narsa qilişingiz şart emas.',
+      uz: 'Agar bu hisobni siz oçmagan bólsangiz, havolani bosmang. Manzil tasdiqlanmay qoladi, boşqa iş qiliş şart emas.',
       ru: 'Если вы не создавали этот аккаунт, не переходите по ссылке. Адрес останется неподтверждённым, больше ничего делать не нужно.',
     },
 
   // Another address.
   'Approve the change to your Ensemus email address': {
-    uz: 'Ensemus’dagi email manzilingiz ózgarişini tasdiqlang',
+    uz: 'Ensemus’dagi elektron poçta manzilingiz almaştirilişini tasdiqlang',
     ru: 'Подтвердите смену адреса электронной почты в Ensemus',
   },
   "Someone asked to move your Ensemus account to {address}. If that was you, approve it here, and we'll send one last link to the new address.":
     {
-      uz: 'Ensemus hisobingizni {address} manziliga ótkaziş sóraldi. Agar buni siz sóragan bólsangiz, tasdiqlang. Şundan keyin yangi manzilga oxirgi havolani yuboramiz.',
+      uz: 'Ensemus hisobingizning elektron poçta manzilini almaştiriş sóraldi. Yangi manzil: {address}. Agar buni siz sóragan bólsangiz, şu yerda tasdiqlang. Keyin yangi manzilga oxirgi havolani yuboramiz.',
       ru: 'Мы получили запрос на перенос вашего аккаунта Ensemus на адрес {address}. Если его отправили вы, подтвердите смену. После этого мы отправим последнюю ссылку на новый адрес.',
     },
   'Approve the change': { uz: 'Ózgarişni tasdiqlaş', ru: 'Подтвердить смену' },
   "The link works for the next {hours} hours. If you didn't ask for this, don't follow the link, and change your password to be safe.":
     {
-      uz: 'Havola {hours} soat davomida işlaydi. Agar buni siz sóramagan bólsangiz, havolani bosmang va ehtiyot şart parolingizni almaştiring.',
+      uz: 'Havola {hours} soat işlaydi. Agar buni siz sóramagan bólsangiz, havolani bosmang va ehtiyot uçun parolingizni almaştiring.',
       ru: 'Ссылка действует {hours} ч. Если вы этого не запрашивали, не переходите по ссылке и на всякий случай смените пароль.',
     },
   'Confirm your new email address for Ensemus': {
-    uz: 'Ensemus uçun yangi email manzilingizni tasdiqlang',
+    uz: 'Ensemus uçun yangi elektron poçta manzilingizni tasdiqlang',
     ru: 'Подтвердите новый адрес электронной почты для Ensemus',
   },
   'Someone asked to move the Ensemus account that signs in as {account} to this email address. If that was you, finish the move here.':
     {
-      uz: '{account} manzili bilan kiriladigan Ensemus hisobini şu email manzilga ótkaziş sóraldi. Agar buni siz sóragan bólsangiz, ótkazişni yakunlang.',
+      uz: 'Ensemus hisobining elektron poçta manzilini şu manzilga almaştiriş sóraldi. Hozirgi manzil: {account}. Agar buni siz sóragan bólsangiz, almaştirişni yakunlang.',
       ru: 'Мы получили запрос на перенос аккаунта Ensemus с адреса {account} на этот адрес. Если его отправили вы, завершите перенос.',
     },
   'Someone asked to move an Ensemus account to this email address. If that was you, finish the move here.':
     {
-      uz: 'Ensemus hisobini şu email manzilga ótkaziş sóraldi. Agar buni siz sóragan bólsangiz, ótkazişni yakunlang.',
+      uz: 'Ensemus hisobining elektron poçta manzilini şu manzilga almaştiriş sóraldi. Agar buni siz sóragan bólsangiz, almaştirişni yakunlang.',
       ru: 'Мы получили запрос на перенос аккаунта Ensemus на этот адрес. Если его отправили вы, завершите перенос.',
     },
-  'Use this email address': { uz: 'Şu manzildan foydalaniş', ru: 'Использовать этот адрес' },
+  'Use this email address': { uz: 'Şu manzilga ótiş', ru: 'Использовать этот адрес' },
   "The link works for the next {hours} hours, where you're signed in to that account. If it isn't yours, don't follow the link: nothing changes, and you don't need to do anything else.":
     {
-      uz: 'Havola {hours} soat davomida, şu hisobga kirgan qurilmangizda işlaydi. Agar hisob sizniki bólmasa, havolani bosmang: heç narsa ózgarmaydi, boşqa heç narsa qilişingiz şart emas.',
+      uz: 'Havola {hours} soat, şu hisobga kirgan qurilmangizda işlaydi. Agar hisob sizniki bólmasa, havolani bosmang: heç narsa ózgarmaydi, boşqa iş qiliş şart emas.',
       ru: 'Ссылка действует {hours} ч и работает там, где вы вошли в этот аккаунт. Если он не ваш, не переходите по ссылке: ничего не изменится, больше ничего делать не нужно.',
     },
 
@@ -108,27 +108,27 @@ export const MESSAGE_WORDS: Words = {
   },
   'The password for your Ensemus account was just changed, and you were signed out everywhere else. If that was you, there is nothing more to do.':
     {
-      uz: 'Ensemus hisobingiz paroli hozirgina ózgartirildi, boşqa barça qurilmalarda hisobdan çiqarildingiz. Agar buni siz qilgan bólsangiz, boşqa heç narsa kerak emas.',
+      uz: 'Ensemus hisobingiz paroli hozirgina ózgartirildi va boşqa hamma qurilmalarda hisobingizdan çiqildi. Agar buni siz qilgan bólsangiz, boşqa iş qiliş şart emas.',
       ru: 'Пароль к вашему аккаунту Ensemus только что изменён, на всех остальных устройствах выполнен выход. Если это сделали вы, больше ничего не нужно.',
     },
   "If it wasn't you, reset your password straight away, and tell whoever looks after Ensemus at your company.":
     {
-      uz: 'Agar buni siz qilmagan bólsangiz, darhol parolni tiklang va kompaniyangizda Ensemus’ga mas’ul xodimga xabar bering.',
+      uz: 'Agar buni siz qilmagan bólsangiz, darhol parolni tiklang va kompaniyangizda Ensemus’ni boşqaradigan mutaxassisga xabar bering.',
       ru: 'Если это были не вы, сразу восстановите пароль и сообщите тому, кто отвечает за Ensemus в вашей компании.',
     },
   'Reset my password': { uz: 'Parolni tiklaş', ru: 'Восстановить пароль' },
   'Your Ensemus email address was changed': {
-    uz: 'Ensemus’dagi email manzilingiz ózgartirildi',
+    uz: 'Ensemus’dagi elektron poçta manzilingiz almaştirildi',
     ru: 'Адрес электронной почты в Ensemus изменён',
   },
   'Your Ensemus account was just moved away from {account}. It signs in with a different email address now, and was signed out everywhere else. If that was you, there is nothing more to do.':
     {
-      uz: 'Ensemus hisobingiz endi {account} manziliga boǵlanmagan. Unga boşqa email manzil bilan kiriladi, boşqa barça qurilmalarda hisobdan çiqildi. Agar buni siz qilgan bólsangiz, boşqa heç narsa kerak emas.',
+      uz: 'Ensemus hisobingizning elektron poçta manzili hozirgina almaştirildi. Eski manzil: {account}. Endi hisobga boşqa manzil bilan kiriladi, boşqa hamma qurilmalarda hisobdan çiqildi. Agar buni siz qilgan bólsangiz, boşqa iş qiliş şart emas.',
       ru: 'Ваш аккаунт Ensemus больше не связан с адресом {account}. Теперь для входа используется другой адрес, на всех остальных устройствах выполнен выход. Если это сделали вы, больше ничего не нужно.',
     },
   "If it wasn't you, tell whoever looks after Ensemus at your company straight away. They can stop the account from being used while you get it back.":
     {
-      uz: 'Agar buni siz qilmagan bólsangiz, darhol kompaniyangizda Ensemus’ga mas’ul xodimga xabar bering. Hisobni qaytarib olguningizça, u hisobdan foydalanişni tóxtatib turişi mumkin.',
+      uz: 'Agar buni siz qilmagan bólsangiz, darhol kompaniyangizda Ensemus’ni boşqaradigan mutaxassisga xabar bering. Siz hisobni qaytarib olguningizça, u hisobdan foydalanişni tóxtatib turişi mumkin.',
       ru: 'Если это были не вы, сразу сообщите тому, кто отвечает за Ensemus в вашей компании. Он сможет закрыть доступ к аккаунту, пока вы его возвращаете.',
     },
 
@@ -139,7 +139,7 @@ export const MESSAGE_WORDS: Words = {
   },
   '{inviter} invited you to join {organization} on Ensemus, where the team keeps its work, approvals and knowledge.':
     {
-      uz: '{inviter} sizni Ensemus’dagi “{organization}” taşkilotiga qóşilişga taklif qildi. Jamoaning vazifalari, tasdiqlari va bilimlar bazasi şu yerda yuritiladi.',
+      uz: '{inviter} sizni Ensemus’dagi “{organization}” taşkilotiga qóşilişga taklif qildi. Jamoaning vazifalari, tasdiq sórovlari va bilimlar bazasi şu yerda.',
       ru: '{inviter} приглашает вас в организацию «{organization}» в Ensemus. Здесь команда ведёт задачи, согласования и базу знаний.',
     },
   'Join {organization}': {
@@ -148,7 +148,7 @@ export const MESSAGE_WORDS: Words = {
   },
   "The invitation works once, for this email address, and expires in {days} days. If you weren't expecting it, you can ignore this email.":
     {
-      uz: 'Taklif faqat şu email manzil uçun, bir marta işlaydi va {days} kundan keyin kuçini yóqotadi. Agar uni kutmagan bólsangiz, bu xatga e’tibor bermang.',
+      uz: 'Taklif faqat şu elektron poçta manzili uçun, bir marta işlaydi. Muddati: {days} kun. Agar uni kutmagan bólsangiz, bu xatga e’tibor bermang.',
       ru: 'Приглашение действует только для этого адреса и сработает один раз. Срок действия, дней: {days}. Если вы его не ждали, просто не обращайте внимания на это письмо.',
     },
 
@@ -168,19 +168,19 @@ export const MESSAGE_WORDS: Words = {
     ru: 'Чтобы рабочие данные вашей компании оставались закрытыми, подробности видны только в Ensemus после входа.',
   },
   "You're getting this because of your email settings for {organization}.": {
-    uz: 'Bu xat “{organization}” taşkiloti uçun tanlagan xat sozlamalaringizga kóra yuborildi.',
+    uz: 'Bu xat “{organization}” taşkiloti uçun tanlagan xat sozlamalaringiz bóyiça yuborildi.',
     ru: 'Вы получили это письмо согласно вашим настройкам писем для организации «{organization}».',
   },
   "You're getting this because it's about your company's access to Ensemus, and can't be turned off.":
     {
-      uz: 'Bu xat kompaniyangizning Ensemus’dan foydalaniş imkoniyatiga tegişli, şuning uçun undan voz keçib bólmaydi.',
+      uz: 'Bu xat kompaniyangizning Ensemus’dan foydalaniş huquqiga oid, şuning uçun uni óçirib qóyib bólmaydi.',
       ru: 'Это письмо о доступе вашей компании к Ensemus, поэтому отключить такие письма нельзя.',
     },
   'Choose what we email you': {
-    uz: 'Qaysi xatlarni olişni tanlaş',
+    uz: 'Qaysi xatlar kelişini tanlaş',
     ru: 'Выбрать, какие письма получать',
   },
-  'Stop these emails': { uz: 'Bunday xatlarni olmaslik', ru: 'Не получать такие письма' },
+  'Stop these emails': { uz: 'Bunday xatlarni tóxtatiş', ru: 'Не получать такие письма' },
 
   // Once a day.
   'Your daily {topic} summary for {organization}': {
@@ -198,11 +198,11 @@ export const MESSAGE_WORDS: Words = {
   'Open your inbox': { uz: 'Xabarlarni oçiş', ru: 'Открыть входящие' },
   "You're getting this daily summary of {topic} because of your email settings for {organization}.":
     {
-      uz: 'Bu kunlik xulosa “{organization}” taşkiloti uçun tanlagan xat sozlamalaringizga kóra yuborildi. Mavzu: {topic}.',
+      uz: 'Bu kunlik xulosa “{organization}” taşkiloti uçun tanlagan xat sozlamalaringiz bóyiça yuborildi. Mavzu: {topic}.',
       ru: 'Вы получили эту сводку согласно вашим настройкам писем для организации «{organization}». Тема: {topic}.',
     },
-  'approvals and reviews': { uz: 'tasdiqlaş va tekşiruv', ru: 'согласования и проверки' },
-  'answers and mentions': { uz: 'javoblar va izohda tilga olişlar', ru: 'ответы и упоминания' },
+  'approvals and reviews': { uz: 'tasdiq va tekşiruvlar', ru: 'согласования и проверки' },
+  'answers and mentions': { uz: 'javoblar va sizga atalgan izohlar', ru: 'ответы и упоминания' },
   billing: { uz: 'tólovlar', ru: 'оплата' },
   support: { uz: 'yordam xizmati', ru: 'поддержка' },
   activity: { uz: 'boşqa yangiliklar', ru: 'другие события' },
@@ -213,7 +213,7 @@ export const MESSAGE_WORDS: Words = {
     ru: 'В Ensemus ждут вашего решения.',
   },
   'You have an answer or a mention in Ensemus.': {
-    uz: 'Ensemus’da sizga javob berişdi yoki sizni tilga olişdi.',
+    uz: 'Ensemus’da sizga javob berişdi yoki izohda sizni belgilaşdi.',
     ru: 'В Ensemus вам ответили или упомянули вас.',
   },
   'There is billing news for your company in Ensemus.': {
@@ -229,7 +229,7 @@ export const MESSAGE_WORDS: Words = {
     ru: 'В Ensemus для вас есть новости.',
   },
   'Something about your company’s access to Ensemus has changed.': {
-    uz: 'Kompaniyangizning Ensemus’dan foydalaniş imkoniyati ózgardi.',
+    uz: 'Kompaniyangizning Ensemus’dan foydalaniş huquqi ózgardi.',
     ru: 'Условия доступа вашей компании к Ensemus изменились.',
   },
 };

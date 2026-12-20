@@ -17,7 +17,7 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
     ru: 'Срок проверки вашей задачи истёк',
   },
   'A review of your work was closed, because the reviewer lost access': {
-    uz: 'Vazifangiz tekşiruvi yopildi: tekşiruvçining kirişi yopilgan',
+    uz: 'Vazifangiz tekşiruvi yopildi: tekşiruvçida ruxsat qolmagan',
     ru: 'Проверка вашей задачи закрыта: у проверяющего больше нет доступа',
   },
   'A review of your work was closed, because the work changed': {
@@ -37,7 +37,7 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
     ru: 'Проверка, которую вы запросили, закрыта: задачу открыли заново',
   },
   'A plan you asked to run was withdrawn, because someone moved the work': {
-    uz: 'Siz işga tuşirişni sóragan reja qaytarib olindi: kimdir vazifa holatini ózgartirgan',
+    uz: 'Siz sóragan rejani işga tuşiriş bekor qilindi: kimdir vazifa holatini ózgartirdi',
     ru: 'План, который вы просили запустить, отозван: кто-то изменил статус задачи',
   },
   'Work you own was stopped': {
@@ -50,11 +50,11 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
   },
   'You were put on some work': { uz: 'Siz vazifaga qóşildingiz', ru: 'Вас добавили в задачу' },
   'Someone mentioned you in a comment': {
-    uz: 'Kimdir izohda sizni tilga oldi',
+    uz: 'Kimdir izohda sizni belgiladi',
     ru: 'Вас упомянули в комментарии',
   },
   'Another owner chose a new owner for restricted work whose owner was disabled': {
-    uz: 'Taşkilotning boşqa egasi qat’iy maxfiy vazifaga yangi mas’ul tayinladi: avvalgi mas’ulning kirişi yopilgan',
+    uz: 'Taşkilotning boşqa egasi qat’iy maxfiy vazifaga yangi mas’ul tanladi: avvalgisining kirişi yopilgan',
     ru: 'Другой владелец организации назначил нового ответственного за строго конфиденциальную задачу: прежнему доступ закрыт',
   },
   'Some repeating work was paused, and needs you to look': {
@@ -66,7 +66,7 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
     ru: 'По правилу компании вам сообщают об одной из задач',
   },
   'An assistant run that stopped on a passing problem was tried again: see how it ended': {
-    uz: 'Yordamçi vaqtinçalik nosozlik tufayli tóxtagan edi va qayta işga tuşirildi: natijasini kóring',
+    uz: 'Yordamçi vaqtinçalik nosozlik sabab tóxtagan edi, u qayta işga tuşirildi: natijasini kóring',
     ru: 'Ассистент остановился из-за временного сбоя, его запустили ещё раз: посмотрите результат',
   },
   'A client commented on work shared with them': {
@@ -82,7 +82,7 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
     ru: 'Ассистент закончил свою часть, следующий готов продолжить',
   },
   'You were made the owner of a client': {
-    uz: 'Siz mijozga mas’ul etib tayinlandingiz',
+    uz: 'Endi bir mijozga siz mas’ulsiz',
     ru: 'Вас назначили ответственным за клиента',
   },
   'Someone is asking to join, and needs confirming': {
@@ -90,15 +90,15 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
     ru: 'Поступил запрос на вступление в организацию, его нужно подтвердить',
   },
   "We don't know whether something was sent, and it needs you to look": {
-    uz: 'Yuboriş amalga oşgan-oşmagani noma’lum, tekşirib kóring',
+    uz: 'Yuborildimi yoki yóqmi, noma’lum: tekşirib kóring',
     ru: 'Неизвестно, выполнена ли отправка, проверьте это',
   },
   'Something you asked to send was not sent': {
-    uz: 'Siz sóragan yuboriş amalga oşmadi',
+    uz: 'Siz yuborişni sóragan narsa yuborilmadi',
     ru: 'Отправка, которую вы запросили, не выполнена',
   },
   'Something you asked to send was sent': {
-    uz: 'Siz sóragan yuboriş bajarildi',
+    uz: 'Siz yuborişni sóragan narsa yuborildi',
     ru: 'Отправка, которую вы запросили, выполнена',
   },
   'The answer to your question is ready': {
@@ -118,11 +118,11 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
     ru: 'Модель ИИ прошла проверку, для её использования нужно ваше согласование',
   },
   'A department pack is waiting for you to decide what it may do': {
-    uz: 'Bólim uçun tayyor yeçimga nimalar ruxsat etilişini hal qilişingiz kerak',
+    uz: 'Bólim uçun tayyor yeçimga nimalarga ruxsat berişni hal qiling',
     ru: 'Решите, что разрешено готовому решению для отдела',
   },
   'A change is waiting for your review before it goes live': {
-    uz: 'Ózgariş kuçga kirişidan oldin sizning tekşiruvingizni kutmoqda',
+    uz: 'Ózgariş işga tuşişidan oldin tekşiruvingizni kutmoqda',
     ru: 'Изменение ждёт вашей проверки, прежде чем вступить в силу',
   },
   'Your change was reviewed': { uz: 'Ózgarişingiz tekşirildi', ru: 'Ваше изменение проверено' },
@@ -179,7 +179,7 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
     ru: 'Установка из каталога решений не завершилась',
   },
   'Your company export is ready to download': {
-    uz: 'Kompaniya ma’lumotlarining eksporti yuklab olişga tayyor',
+    uz: 'Kompaniya ma’lumotlari eksport qilindi, faylni yuklab oliş mumkin',
     ru: 'Экспорт данных компании готов к скачиванию',
   },
   'Your company export could not be finished': {
@@ -190,15 +190,15 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
   'You have a new invoice': { uz: 'Sizga yangi hisob-faktura keldi', ru: 'У вас новый счёт' },
   'A payment did not go through': { uz: 'Tólov ótmadi', ru: 'Платёж не прошёл' },
   "We can't yet tell whether a payment went through": {
-    uz: 'Tólov ótgan-ótmagani hozirça noma’lum',
+    uz: 'Tólov ótdimi yoki yóqmi, hozirça noma’lum',
     ru: 'Пока неизвестно, прошёл ли платёж',
   },
   'Your credits are running low': {
-    uz: 'Balansingizdagi kreditlar tugab bormoqda',
+    uz: 'Kreditlaringiz tugab bormoqda',
     ru: 'Кредиты на вашем балансе заканчиваются',
   },
   'Your credits have run out': {
-    uz: 'Balansingizdagi kreditlar tugadi',
+    uz: 'Kreditlaringiz tugadi',
     ru: 'Кредиты на вашем балансе закончились',
   },
   "Your company's access to Ensemus changed": {
@@ -218,7 +218,7 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
     ru: 'Служба поддержки просит разрешения посмотреть данные вашей компании',
   },
   'Something needs your attention': {
-    uz: 'E’tiboringizni kutayotgan masala bor',
+    uz: 'E’tiboringiz kerak bólgan narsa bor',
     ru: 'Есть вопрос, который требует вашего внимания',
   },
 };

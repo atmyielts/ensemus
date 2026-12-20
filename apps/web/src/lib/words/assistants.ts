@@ -5,7 +5,7 @@ import type { Phrases } from '../text';
 
 export const ASSISTANTS: Phrases = {
   'Model replies in one run': {
-    uz: 'Bir işga tuşirişdagi AI modeli javoblari',
+    uz: 'AI modeli javoblari (har bir işga tuşirişda)',
     ru: 'Ответов модели ИИ за один запуск',
   },
   'How many times it may ask the AI model.': {
@@ -14,7 +14,7 @@ export const ASSISTANTS: Phrases = {
   },
   'At most {count} model replies': { uz: 'Kópi bilan {count} ta', ru: 'Не более {count}' },
   'Ability uses in one run': {
-    uz: 'Bir işga tuşirişda imkoniyatlardan foydalaniş soni',
+    uz: 'Imkoniyatlardan foydalaniş (har bir işga tuşirişda)',
     ru: 'Использований возможностей за один запуск',
   },
   'How many times it may use an ability, such as reading a file. 0 means none.': {
@@ -23,7 +23,7 @@ export const ASSISTANTS: Phrases = {
   },
   'At most {count} ability uses': { uz: 'Kópi bilan {count} marta', ru: 'Не более {count}' },
   'Tokens in one run': {
-    uz: 'Bir işga tuşirişdagi matn hajmi, tokenlarda',
+    uz: 'Matn hajmi, tokenlarda (har bir işga tuşirişda)',
     ru: 'Объём текста за один запуск, в токенах',
   },
   'A token is a piece of a word. This counts all the text it sends and receives.': {
@@ -32,7 +32,7 @@ export const ASSISTANTS: Phrases = {
   },
   'At most {count} tokens': { uz: 'Kópi bilan {count} token', ru: 'Не более {count}' },
   'Working time in one run, in seconds': {
-    uz: 'Bir işga tuşirişdagi iş vaqti, soniyalarda',
+    uz: 'Iş vaqti, soniyalarda (har bir işga tuşirişda)',
     ru: 'Время работы за один запуск, в секундах',
   },
   'Waiting for a person does not count.': {
@@ -56,7 +56,10 @@ export const ASSISTANTS: Phrases = {
     uz: 'Kompaniya çegarasi belgilanmagan',
     ru: 'Ограничение компании не задано',
   },
-  'Spending in one run': { uz: 'Bir işga tuşiriş xarajati', ru: 'Расходы на один запуск' },
+  'Spending in one run': {
+    uz: 'Xarajat (har bir işga tuşirişda)',
+    ru: 'Расходы на один запуск',
+  },
   'At most USD {amount}': {
     uz: 'Kópi bilan {amount} AQŞ dollari',
     ru: 'Не более {amount} долл. США',
@@ -83,14 +86,14 @@ export const ASSISTANTS: Phrases = {
     ru: 'Определяет следующий шаг',
   },
   'Using an available tool': {
-    uz: 'Mavjud vositadan foydalanilmoqda',
+    uz: 'Vosita işlatilmoqda',
     ru: 'Использует доступный инструмент',
   },
   'Reading the work': { uz: 'Vazifa óqilmoqda', ru: 'Читает задачу' },
   'Reading a file': { uz: 'Fayl óqilmoqda', ru: 'Читает файл' },
   'Writing a draft': { uz: 'Qoralama yozilmoqda', ru: 'Пишет черновик' },
   'Proposing an email for someone to approve': {
-    uz: 'Xat tasdiqlaş uçun taklif qilinmoqda',
+    uz: 'Xat tasdiqlaşga yuborilmoqda',
     ru: 'Предлагает письмо на согласование',
   },
   'Sending an approved email': {
@@ -107,20 +110,20 @@ export const ASSISTANTS: Phrases = {
   },
   'Winding down': { uz: 'Iş yakunlanmoqda', ru: 'Завершает работу' },
   'Proposing a change for someone to approve': {
-    uz: 'Ózgariş tasdiqlaş uçun taklif qilinmoqda',
+    uz: 'Ózgariş tasdiqlaşga yuborilmoqda',
     ru: 'Предлагает изменение на согласование',
   },
   'Under way': { uz: 'Bajarilmoqda', ru: 'Выполняется' },
   'Did not work': { uz: 'Amalga oşmadi', ru: 'Не получилось' },
   'Called off': { uz: 'Bekor qilindi', ru: 'Отменено' },
   'A step Ensemus has no plain words for': {
-    uz: 'Ensemus tavsiflay olmaydigan qadam',
+    uz: 'Ensemus tuşuntirib bera olmaydigan qadam',
     ru: 'Шаг, для которого у Ensemus нет описания',
   },
   'State not known': { uz: 'Holati noma’lum', ru: 'Состояние неизвестно' },
   '{amount} (estimate)': { uz: '{amount} (taxminan)', ru: '{amount} (приблизительно)' },
   'It is waiting to start.': {
-    uz: 'Yordamçi işni boşlaş uçun navbat kutmoqda.',
+    uz: 'Yordamçi iş boşlaşni kutmoqda.',
     ru: 'Ассистент ждёт своей очереди.',
   },
   'It is getting ready to start.': {
@@ -165,7 +168,7 @@ export const ASSISTANTS: Phrases = {
   },
   'It was stopped before it finished, because your organization’s rules do not allow what it needed to do.':
     {
-      uz: 'Yordamçi işni tugatmasdan tóxtatildi: kerakli amalga taşkilotingiz qoidalari ruxsat bermaydi.',
+      uz: 'Taşkilotingiz qoidalari kerakli amalga ruxsat bermagani uçun yordamçi işni tugatmasdan tóxtatildi.',
       ru: 'Ассистент остановлен до завершения работы: правила вашей организации не разрешают нужное ему действие.',
     },
   'It was stopped before it finished, because it ran out of time.': {
@@ -177,23 +180,23 @@ export const ASSISTANTS: Phrases = {
     ru: 'Работа завершена, но Ensemus не смог подтвердить результат. Проверьте его, прежде чем использовать.',
   },
   'It reached its limit on rounds of work.': {
-    uz: 'Iş bosqiçlari soni çegarasiga yetdi.',
+    uz: 'Iş bosqiçlari soni çegaraga yetdi.',
     ru: 'Достигнут лимит этапов работы.',
   },
   'It reached its limit on actions.': {
-    uz: 'Amallar soni çegarasiga yetdi.',
+    uz: 'Amallar soni çegaraga yetdi.',
     ru: 'Достигнут лимит действий.',
   },
   'It reached its limit on how much text it may process.': {
-    uz: 'Qayta işlanadigan matn hajmi çegarasiga yetdi.',
+    uz: 'Yordamçi óqiydigan va yozadigan matn hajmi çegaraga yetdi.',
     ru: 'Достигнут лимит на объём обрабатываемого текста.',
   },
   'It reached the spending limit set for it.': {
-    uz: 'Yordamçi uçun belgilangan xarajat çegarasiga yetildi.',
+    uz: 'Xarajat yordamçi uçun belgilangan çegaraga yetdi.',
     ru: 'Достигнут лимит расходов, установленный для ассистента.',
   },
   'It reached the time limit set for it.': {
-    uz: 'Yordamçi uçun belgilangan vaqt tugadi.',
+    uz: 'Yordamçiga ajratilgan vaqt tugadi.',
     ru: 'Истекло время, установленное для ассистента.',
   },
   'Your organization’s budget for assistants has run out.': {
@@ -229,7 +232,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Ensemus не смог использовать ответ модели ИИ.',
   },
   'What it had to read did not fit the model, even after its oldest steps were left out.': {
-    uz: 'Óqiladigan ma’lumot eng eski qadamlar olib taşlangandan keyin ham AI modeliga siǵmadi.',
+    uz: 'Óqiladigan ma’lumot juda kóp. Eng eski qadamlar olib taşlanganda ham u AI modeliga siǵmadi.',
     ru: 'Материал для чтения не уместился в модель ИИ, даже когда самые старые шаги убрали.',
   },
   'Assistants were switched off here by someone responsible for them.': {
@@ -237,7 +240,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Ассистентов отключил ответственный за них сотрудник.',
   },
   'Someone asked it to stop.': {
-    uz: 'Uni tóxtatişni xodim sóragan.',
+    uz: 'Xodim yordamçini tóxtatişni sóragan.',
     ru: 'Остановку запросил сотрудник.',
   },
   'The work it was helping with was stopped.': {
@@ -246,7 +249,7 @@ export const ASSISTANTS: Phrases = {
   },
   'It tried to do something outside Ensemus, and nobody can tell yet whether that happened. A person needs to check.':
     {
-      uz: 'Yordamçi Ensemus’dan taşqarida amal bajarmoqçi bóldi, lekin u bajarilgani hozirça noma’lum. Buni xodim tekşirişi kerak.',
+      uz: 'Yordamçi Ensemus’dan taşqarida amal bajarmoqçi bóldi. Bu amal bajarilgan-bajarilmagani hozirça noma’lum. Buni xodim tekşirişi kerak.',
       ru: 'Ассистент пытался выполнить действие вне Ensemus, и пока неизвестно, выполнено ли оно. Это должен проверить сотрудник.',
     },
   'Someone declined an approval it needed.': {
@@ -262,15 +265,15 @@ export const ASSISTANTS: Phrases = {
     ru: 'Ассистенту не разрешено передавать часть работы другому ассистенту.',
   },
   'Another assistant it handed part of this to did not finish.': {
-    uz: 'Işning bir qismi topşirilgan boşqa yordamçi uni oxiriga yetkazmadi.',
+    uz: 'Yordamçi işning bir qismini boşqa yordamçiga topşirgan edi, u işni oxiriga yetkazmadi.',
     ru: 'Другой ассистент, которому передали часть работы, не закончил её.',
   },
   'The part of Ensemus that runs assistants was not available.': {
-    uz: 'Ensemus’ning yordamçilarni işga tuşiradigan qismi işlamayotgan edi.',
+    uz: 'Ensemus’da yordamçilarni işga tuşiradigan xizmat işlamayotgan edi.',
     ru: 'Служба Ensemus, которая запускает ассистентов, была недоступна.',
   },
   'The part of Ensemus running it was lost, so it was closed and will not carry on.': {
-    uz: 'Ensemus’da yordamçini işlatayotgan xizmat uzilib qoldi. Şuning uçun işga tuşiriş yopildi va davom etmaydi.',
+    uz: 'Ensemus’da yordamçini işlatib turgan xizmat uzilib qoldi. Şuning uçun iş yopildi va davom etmaydi.',
     ru: 'Служба Ensemus, в которой работал ассистент, отключилась. Запуск закрыт и продолжаться не будет.',
   },
   'Ensemus cannot put where this has got to into plain words. Open the work it belongs to, and check before relying on it.':
@@ -279,15 +282,15 @@ export const ASSISTANTS: Phrases = {
       ru: 'Ensemus не может точно сказать, на каком этапе работа. Откройте задачу и проверьте результат, прежде чем его использовать.',
     },
   'Ensemus has no plain description of why.': {
-    uz: 'Sababi Ensemus’da tavsiflanmagan.',
+    uz: 'Ensemus buning sababini tuşuntirib bera olmaydi.',
     ru: 'Описания причины в Ensemus нет.',
   },
   'The box asking you to confirm was not ticked.': {
-    uz: 'Tasdiqlaş katakçasi belgilanmagan.',
+    uz: 'Tasdiqlaş katagiga belgi qóyilmagan.',
     ru: 'Не отмечен флажок подтверждения.',
   },
   'You do not have permission to stop this one.': {
-    uz: 'Sizda bu yordamçini tóxtatiş huquqi yóq.',
+    uz: 'Bu yordamçini tóxtatişga ruxsatingiz yóq.',
     ru: 'У вас нет права остановить этого ассистента.',
   },
   'Ensemus could not find it for you.': {
@@ -295,15 +298,15 @@ export const ASSISTANTS: Phrases = {
     ru: 'Ensemus не нашёл этот запуск.',
   },
   'It cannot be stopped from where it is now.': {
-    uz: 'Hozirgi holatida uni tóxtatib bólmaydi.',
+    uz: 'Uni hozirgi holatida tóxtatib bólmaydi.',
     ru: 'В текущем состоянии его нельзя остановить.',
   },
   'It changed just as you asked. Look at where it is now, and try again.': {
-    uz: 'Siz sóragan paytda holat ózgardi. Joriy holatni kóring va qayta urinib kóring.',
+    uz: 'Siz sórov yuborgan paytda holat ózgarib qoldi. Hozirgi holatni kóring va qayta urinib kóring.',
     ru: 'Состояние изменилось как раз в момент запроса. Посмотрите, что происходит сейчас, и попробуйте ещё раз.',
   },
   'The part of Ensemus that stops assistants is not available here.': {
-    uz: 'Ensemus’ning yordamçilarni tóxtatadigan qismi bu yerda mavjud emas.',
+    uz: 'Yordamçilarni tóxtatadigan xizmat bu yerda yóq.',
     ru: 'Служба Ensemus, которая останавливает ассистентов, здесь недоступна.',
   },
   'This has ended. The line below says how.': {
@@ -316,7 +319,7 @@ export const ASSISTANTS: Phrases = {
       ru: 'Запрос на остановку отправлен, но ассистент ещё не остановился. Сначала он закончит текущий шаг. Проверьте ещё раз чуть позже.',
     },
   'Your request to stop did not go through, but this has ended anyway. The line below says how.': {
-    uz: 'Tóxtatiş sórovi ótmadi, lekin iş baribir yakunlandi. Qanday yakunlangani quyida yozilgan.',
+    uz: 'Tóxtatiş sórovi yetib bormadi, lekin iş baribir yakunlandi. Qanday yakunlangani quyida yozilgan.',
     ru: 'Запрос на остановку не прошёл, но работа всё равно завершилась. Чем она закончилась, указано ниже.',
   },
   'It did not stop.': { uz: 'Yordamçi tóxtamadi.', ru: 'Ассистент не остановлен.' },
@@ -329,17 +332,17 @@ export const ASSISTANTS: Phrases = {
     ru: { one: '{count} действие', few: '{count} действия', many: '{count} действий' },
   },
   'Assistants are not available here yet': {
-    uz: 'Yordamçilar bu yerda hali mavjud emas',
+    uz: 'Bu yerda yordamçilar hali yóq',
     ru: 'Ассистенты здесь пока недоступны',
   },
   'Ensemus cannot read what assistants are doing here, so this page cannot say whether anything has been handed to one. That is different from nothing running.':
     {
-      uz: 'Ensemus hozir yordamçilar nima qilayotganini kóra olmaydi, şuning uçun ularga biror iş topşirilgan-topşirilmaganini bu sahifada aytib bólmaydi. Bu heç narsa bajarilmayapti degani emas.',
+      uz: 'Ensemus hozir yordamçilar nima qilayotganini kóra olmaydi. Şuning uçun ularga iş topşirilgan-topşirilmaganini bu sahifada aytib bólmaydi. Bu heç narsa bajarilmayapti, degani emas.',
       ru: 'Ensemus не видит, что сейчас делают ассистенты, поэтому эта страница не может показать, передана ли им работа. Это не значит, что ничего не выполняется.',
     },
   'Ensemus cannot read this from here, or ask it to stop. That is different from it having stopped.':
     {
-      uz: 'Ensemus bu işga tuşirişni kóra olmaydi va tóxtata olmaydi. Bu yordamçi tóxtagan degani emas.',
+      uz: 'Ensemus bu işni bu yerdan kóra olmaydi va tóxtata olmaydi. Lekin bu iş tóxtagan, degani emas.',
       ru: 'Ensemus не видит этот запуск и не может его остановить. Это не значит, что ассистент остановился.',
     },
   'Your work, approvals and everything else carry on as usual.': {
@@ -368,7 +371,7 @@ export const ASSISTANTS: Phrases = {
   'Stop it': { uz: 'Tóxtatiş', ru: 'Остановка' },
   'It finishes the step it is on, then does nothing more. Whatever it has already done stays done.':
     {
-      uz: 'Yordamçi boşlagan qadamini tugatadi va boşqa heç narsa qilmaydi. Şu paytgaça qilgan işlari saqlanib qoladi.',
+      uz: 'Yordamçi boşlagan qadamini tugatadi va şu bilan tóxtaydi. Qilib bólgan işlari saqlanib qoladi.',
       ru: 'Ассистент закончит текущий шаг и больше ничего не будет делать. Всё, что уже сделано, останется.',
     },
   'Stop this assistant': { uz: 'Yordamçini tóxtatiş', ru: 'Остановить ассистента' },
@@ -377,7 +380,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Остановить ассистента. Задача: {title}',
   },
   'Yes, ask it to stop. Whatever it has already done stays done.': {
-    uz: 'Ha, yordamçi tóxtatilsin. Şu paytgaça qilgan işlari saqlanib qoladi.',
+    uz: 'Ha, yordamçi tóxtatilsin. Qilib bólgan işlari saqlanib qoladi.',
     ru: 'Да, остановить ассистента. Всё, что уже сделано, останется.',
   },
   'Ask it to stop': { uz: 'Tóxtatişni sóraş', ru: 'Запросить остановку' },
@@ -391,7 +394,7 @@ export const ASSISTANTS: Phrases = {
   },
   'What it has done': { uz: 'Bajarilgan qadamlar', ru: 'Выполненные шаги' },
   'Each step says the kind of thing it did, and never what it wrote. The newest is last.': {
-    uz: 'Har bir qadamda yordamçi qanday iş qilgani kórsatiladi, yozgan matni esa kórsatilmaydi. Eng yangisi oxirida.',
+    uz: 'Har bir qadamda yordamçi qanday iş qilgani kórsatiladi, nima yozgani esa kórsatilmaydi. Eng yangi qadam oxirida turadi.',
     ru: 'Для каждого шага указано, что делал ассистент, но не показано, что он написал. Самый новый шаг — последний.',
   },
   'No steps are recorded yet.': { uz: 'Hozirça qadamlar yóq.', ru: 'Шагов пока нет.' },
@@ -408,7 +411,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Запуски, которые остановили сотрудники: {count}.',
   },
   '{count} of the {total} ended runs needed before there is a record.': {
-    uz: 'Baho uçun {total} ta yakunlangan işga tuşiriş kerak, hozirça {count} ta.',
+    uz: 'Baho çiqariş uçun {total} ta yakunlangan işga tuşiriş kerak, hozirça {count} ta bor.',
     ru: 'Для оценки нужно завершённых запусков: {total}. Сейчас их {count}.',
   },
   '{count} of {total} ended runs finished with an answer that passed its checks, and nobody turned down a request or stopped a run.':
@@ -430,7 +433,7 @@ export const ASSISTANTS: Phrases = {
   },
   'An assistant can read your work and write drafts for you. Anything that would send, share or change something outside Ensemus waits for a person to approve it, and you can ask an assistant to stop while it works.':
     {
-      uz: 'Yordamçi vazifalaringizni óqiydi va siz uçun qoralamalar yozadi. Ensemus’dan taşqariga biror narsa yuboriş, ulaşiş yoki u yerda ózgartiriş uçun avval xodim tasdiqlaşi kerak. Yordamçini iş paytida tóxtatişingiz mumkin.',
+      uz: 'Yordamçi vazifalaringizni óqiydi va siz uçun qoralama yozadi. Ensemus’dan taşqariga biror narsa yuboriş, ulaşiş yoki u yerda nimanidir ózgartiriş uçun xodim tasdiǵi kerak. Yordamçini iş paytida tóxtatişni sóraşingiz mumkin.',
       ru: 'Ассистент читает ваши задачи и готовит для вас черновики. Всё, что отправляется, передаётся или меняется вне Ensemus, сначала согласует сотрудник. Ассистента можно остановить во время работы.',
     },
   'That is everything': { uz: 'Hammasi şu', ru: 'Это всё' },
@@ -458,12 +461,15 @@ export const ASSISTANTS: Phrases = {
   'Back to assistants': { uz: 'Yordamçilarga qaytiş', ru: 'Вернуться к ассистентам' },
   'Runs started in {month} (UTC), on work you can see. Facts from the records: how each run ended, what it cost and what people turned down. It does not score anyone or say why.':
     {
-      uz: 'Davr: {month} (UTC). Siz kóra oladigan vazifalardagi işga tuşirişlar. Faqat faktlar: har bir işga tuşiriş qanday yakunlangani, qança turgani va xodimlar nimalarni rad etgani. Heç kimga baho berilmaydi va sabablar izohlanmaydi.',
+      uz: 'Davr: {month} (UTC). Siz kóra oladigan vazifalarda yordamçilar işga tuşirilgan holatlar. Bu yerda faqat faktlar: iş qanday yakunlangani, qança turgani va xodimlar nimani rad etgani. Heç kimga baho berilmaydi, sabablar izohlanmaydi.',
       ru: 'Период: {month} (UTC). Запуски по задачам, которые вам видны. Только факты: чем закончился каждый запуск, сколько он стоил и что отклонили сотрудники. Никто не оценивается, причины не объясняются.',
     },
   'Month before': { uz: 'Oldingi oy', ru: 'Предыдущий месяц' },
   'Month after': { uz: 'Keyingi oy', ru: 'Следующий месяц' },
-  'No runs this month': { uz: 'Bu oyda işga tuşirişlar yóq', ru: 'В этом месяце запусков не было' },
+  'No runs this month': {
+    uz: 'Bu oyda işga tuşirişlar yóq',
+    ru: 'В этом месяце запусков не было',
+  },
   'No assistant started a run on work you can see in {month}.': {
     uz: 'Bu davrda ({month}) siz kóra oladigan vazifalarda yordamçilar işga tuşirilmagan.',
     ru: 'За этот период ({month}) ассистентов не запускали по задачам, которые вам видны.',
@@ -480,7 +486,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Запросы, отклонённые сотрудниками',
   },
   'A recorded cost can be an estimate, not a bill. Your model provider’s own figure may differ.': {
-    uz: 'Bu xarajat taxminiy bólişi mumkin, u hisob-faktura emas. AI modeli yetkazib beruvçisining hisobi farq qilişi mumkin.',
+    uz: 'Bu xarajat taxminiy bólişi mumkin, u hisob-faktura emas. AI provayderingizning hisobi boşqaça çiqişi mumkin.',
     ru: 'Эта сумма может быть приблизительной, это не счёт. Данные поставщика модели ИИ могут отличаться.',
   },
   'Each assistant': { uz: 'Yordamçilar bóyiça', ru: 'По ассистентам' },
@@ -498,13 +504,13 @@ export const ASSISTANTS: Phrases = {
   },
   '“Not confirmed” means the run ended with an answer its checks could not confirm. “Ended otherwise” covers failures, running out of budget or time, and refusals by a rule. “Work since completed” counts runs whose piece of work a person has since marked complete; it does not mean the assistant did all of it. Open an assistant to see its track record over the last 90 days.':
     {
-      uz: '“Tasdiqlanmagan” — işga tuşiriş yakunlangan, lekin javobni tekşiruv tasdiqlay olmagan. “Boşqaça yakunlangan” — xatoliklar, byudjet yoki vaqt tugaşi va qoidaga kóra rad etilgan hollar. “Keyinçalik bajarilgan vazifalar” — xodim keyinroq bajarildi deb belgilagan vazifalardagi işga tuşirişlar; bu hamma işni yordamçi qilgan degani emas. Oxirgi 90 kunlik natijalarni kóriş uçun yordamçini oçing.',
+      uz: '“Tasdiqlanmagan” — iş yakunlangan, lekin tekşiruv javobni tasdiqlay olmagan. “Boşqaça yakunlangan” — xatolik bólgan, byudjet yoki vaqt tugagan yoki qoida ruxsat bermagan. “Keyinçalik bajarilgan vazifalar” — xodim keyinroq vazifani bajarildi deb belgilagan işga tuşirişlar soni. Bu hamma işni yordamçi qilgan, degani emas. Oxirgi 90 kunlik natijalarni kóriş uçun yordamçini oçing.',
       ru: '«Не подтверждено» — запуск завершён, но проверка не смогла подтвердить ответ. «Завершилось иначе» — ошибки, нехватка бюджета или времени и отказы по правилам. «Задачи, выполненные позже» — запуски по задачам, которые сотрудник потом отметил выполненными; это не значит, что всё сделал ассистент. Откройте ассистента, чтобы увидеть его результаты за последние 90 дней.',
     },
   'Handed to {name}': { uz: 'Topşirilgan yordamçi: {name}', ru: 'Ассистент: {name}' },
   'Assistant track record': { uz: 'Yordamçi natijalari', ru: 'Результаты ассистента' },
   'Too few runs to say anything yet. Keep checking its work closely.': {
-    uz: 'Xulosa çiqariş uçun işga tuşirişlar hali kam. Yordamçi işini diqqat bilan tekşirib boring.',
+    uz: 'Xulosa çiqarişga hali erta: işga tuşirişlar kam. Yordamçi işini diqqat bilan tekşirib boring.',
     ru: 'Запусков пока слишком мало для выводов. Внимательно проверяйте работу ассистента.',
   },
   'Building a record': { uz: 'Natijalar tóplanmoqda', ru: 'Накапливает результаты' },
@@ -520,18 +526,18 @@ export const ASSISTANTS: Phrases = {
     },
   'Someone said no to it. Look at those runs before giving it more work, and consider a new version.':
     {
-      uz: 'Xodim uning sórovini rad etgan yoki işini tóxtatgan. Yangi iş topşirişdan oldin şu işga tuşirişlarni kórib çiqing va yangi versiya kerak emasmi, óylab kóring.',
+      uz: 'Xodim uning sórovini rad etgan yoki işini tóxtatgan. Yangi iş topşirişdan oldin óşa holatlarni kórib çiqing. Balki yangi versiya kerakdir.',
       ru: 'Сотрудник отклонил запрос ассистента или остановил его. Прежде чем поручать ему новую работу, посмотрите эти запуски и подумайте о новой версии.',
     },
   '{name}: track record': { uz: '{name}: natijalar', ru: '{name}: результаты' },
   'What each published version did in the last {days} days, on work you can see. A new version starts its own record, because it can behave differently.':
     {
-      uz: 'Siz kóra oladigan vazifalarda e’lon qilingan har bir versiyaning oxirgi {days} kundagi natijalari. Yangi versiya boşqaça işlaşi mumkin, şuning uçun uning natijalari alohida hisoblanadi.',
+      uz: 'Har bir e’lon qilingan versiyaning oxirgi {days} kundagi natijalari, siz kóra oladigan vazifalar bóyiça. Yangi versiya boşqaça işlaşi mumkin, şuning uçun uning natijalari noldan boşlanadi.',
       ru: 'Результаты каждой опубликованной версии за последние {days} дней по задачам, которые вам видны. Новая версия может работать иначе, поэтому её результаты считаются отдельно.',
     },
   'This is advice, from the records. It never changes what the assistant may do on its own: anything it sends outside Ensemus still needs someone’s approval, whatever its record.':
     {
-      uz: 'Bu natijalarga asoslangan maslahat. U yordamçining mustaqil vakolatlarini ózgartirmaydi: natijalari qanday bólişidan qat’i nazar, Ensemus’dan taşqariga yuboriladigan hamma narsani xodim tasdiqlaydi.',
+      uz: 'Bu natijalarga qarab berilgan maslahat. U yordamçiga berilgan ruxsatlarni ózgartirmaydi. Natijalari qanday bólmasin, Ensemus’dan taşqariga yuboriladigan hamma narsani xodim tasdiqlaşi kerak.',
       ru: 'Это рекомендация на основе результатов. Она не меняет того, что ассистент может делать сам: всё, что он отправляет за пределы Ensemus, по-прежнему согласует сотрудник, какими бы ни были результаты.',
     },
   'Not published yet': { uz: 'Hali e’lon qilinmagan', ru: 'Ещё не опубликовано' },
@@ -566,7 +572,10 @@ export const ASSISTANTS: Phrases = {
   'What it can read': { uz: 'Nimalarni óqiy oladi', ru: 'Что может читать' },
   'What it can change': { uz: 'Nimalarni ózgartira oladi', ru: 'Что может менять' },
   'In your organization': { uz: 'Taşkilotingizda', ru: 'В вашей организации' },
-  'Left out if you decline': { uz: 'Rad etsangiz, qóşilmaydi', ru: 'Не добавится, если отклонить' },
+  'Left out if you decline': {
+    uz: 'Rad etsangiz, qóşilmaydi',
+    ru: 'Не добавится, если отклонить',
+  },
   'Exact name: {name}': { uz: 'Aniq nomi: {name}', ru: 'Точное имя: {name}' },
   'Accept {subject}': { uz: 'Qabul qiliş: {subject}', ru: 'Принять: {subject}' },
   Accept: { uz: 'Qabul qiliş', ru: 'Принять' },
@@ -622,7 +631,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'У вас этого инструмента нет, поэтому всё, чему он нужен, не добавляется.',
   },
   'This tool is available here.': {
-    uz: 'Sizda bu vosita mavjud.',
+    uz: 'Bu vosita sizda bor.',
     ru: 'У вас этот инструмент доступен.',
   },
   'A person approves each use.': {
@@ -638,7 +647,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'То, что для этого нужно, ещё не решено.',
   },
   'A tool it needs is not available here': {
-    uz: 'Kerakli vosita sizda mavjud emas',
+    uz: 'Kerakli vosita sizda yóq',
     ru: 'Нужный инструмент у вас недоступен',
   },
   'The list of tools cannot be read here yet.': {
@@ -646,7 +655,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Список инструментов пока недоступен.',
   },
   'It would need to ask a person first, and it is not set up to.': {
-    uz: 'Avval xodimdan ruxsat sóraşi kerak, lekin bu sozlanmagan.',
+    uz: 'Avval xodimdan ruxsat sóraşi kerak, lekin bunday sozlanmagan.',
     ru: 'Сначала нужно согласование сотрудника, но оно не настроено.',
   },
   'A tool it needs does not ask a person first here': {
@@ -658,7 +667,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'У вас нужный инструмент делает больше, чем указано в готовом решении',
   },
   'Your organization already has a record type with this name, and a pack never takes one over.': {
-    uz: 'Taşkilotingizda bunday nomli reyestr bor, tayyor yeçim esa mavjud reyestrni almaştirmaydi.',
+    uz: 'Taşkilotingizda bunday nomli reyestr bor, tayyor yeçim esa uni almaştirmaydi.',
     ru: 'В вашей организации уже есть реестр с таким названием, а готовое решение не заменяет существующие реестры.',
   },
   'Record type': { uz: 'Reyestr', ru: 'Реестр' },
@@ -679,7 +688,10 @@ export const ASSISTANTS: Phrases = {
     uz: 'Kórib çiqiş: {name} {version}',
     ru: 'Рассмотреть: {name} {version}',
   },
-  'Review what it asks for': { uz: 'Nimalar sóralişini kóriş', ru: 'Посмотреть, что требуется' },
+  'Review what it asks for': {
+    uz: 'Nimalar sóralişini kóriş',
+    ru: 'Посмотреть, что требуется',
+  },
   'A pack is a ready-made starting point for a department: record types, assistant drafts and workflows. Packs come with this release; nothing is downloaded.':
     {
       uz: 'Tayyor yeçim — bólim işini tez boşlaş uçun tóplam: reyestrlar, yordamçi qoralamalari va jarayonlar. Tayyor yeçimlar Ensemus’ning şu versiyasiga kiritilgan, heç narsa yuklab olinmaydi.',
@@ -715,19 +727,19 @@ export const ASSISTANTS: Phrases = {
   'Review a pack': { uz: 'Tayyor yeçimni kórib çiqiş', ru: 'Рассмотрение готового решения' },
   'Accepting something records your decision; it gives nobody new permissions or a new role. Nothing runs because of it: each assistant and workflow starts as a draft and has to be rehearsed and reviewed like any other.':
     {
-      uz: 'Qabul qilsangiz, qaroringiz yozib qóyiladi, lekin heç kimga yangi huquq yoki rol berilmaydi. Heç narsa óz-ózidan işga tuşmaydi: har bir yordamçi va jarayon avval qoralama bóladi va boşqalari kabi sinov va tekşiruvdan ótadi.',
+      uz: 'Qabul qilsangiz, faqat qaroringiz yozib qóyiladi. Heç kimga yangi huquq yoki rol berilmaydi. Heç narsa óz-ózidan işga tuşmaydi: har bir yordamçi va jarayon avval qoralama bóladi, keyin boşqalar kabi sinov va tekşiruvdan ótadi.',
       ru: 'Когда вы принимаете запрос, сохраняется ваше решение, но никто не получает новых прав или роли. Само ничего не запустится: каждый ассистент и процесс сначала остаётся черновиком и, как и все остальные, проходит пробный запуск и проверку.',
     },
   'The list of tools cannot be read here yet. You can still decide, and anything that needs a tool is left out for now.':
     {
-      uz: 'Vositalar róyxatini hozirça olib bólmayapti. Baribir qaror qilişingiz mumkin, vosita kerak bólgan qismlar vaqtinça qóşilmaydi.',
+      uz: 'Vositalar róyxatini hozirça olib bólmayapti. Baribir qaror qilişingiz mumkin. Vosita kerak bólgan qismlar vaqtinça qóşilmaydi.',
       ru: 'Список инструментов пока недоступен. Решения принимать можно, но всё, чему нужны инструменты, временно не добавляется.',
     },
   'What this pack asks for': {
     uz: 'Bu tayyor yeçimga nimalar kerak',
     ru: 'Что нужно этому готовому решению',
   },
-  'Nothing to decide': { uz: 'Qaror talab qilinmaydi', ru: 'Решений не требуется' },
+  'Nothing to decide': { uz: 'Qaror qiladigan narsa yóq', ru: 'Решений не требуется' },
   'This version asks for nothing, so you can go straight to installing it.': {
     uz: 'Bu versiya heç narsa sóramaydi, uni darrov órnatişingiz mumkin.',
     ru: 'Этой версии ничего не нужно, её можно сразу установить.',
@@ -738,7 +750,7 @@ export const ASSISTANTS: Phrases = {
   'Nothing was made': { uz: 'Heç narsa yaratilmagan', ru: 'Ничего не создано' },
   'With the decisions so far, it would make nothing. Accept what it asks for to see what it would make.':
     {
-      uz: 'Hozirgi qarorlar bilan heç narsa yaratilmaydi. Nimalar yaratilişini kóriş uçun sóralgan narsalarni qabul qiling.',
+      uz: 'Hozirgi qarorlaringiz bilan heç narsa yaratilmaydi. Nimalar yaratilişini kóriş uçun sórovlarni qabul qiling.',
       ru: 'При текущих решениях ничего не будет создано. Примите запросы, чтобы увидеть, что появится.',
     },
   'This version made nothing.': {
@@ -755,7 +767,7 @@ export const ASSISTANTS: Phrases = {
   'Install this version': { uz: 'Bu versiyani órnatiş', ru: 'Установить эту версию' },
   'Create the listed record types and inactive drafts. I understand assistants and workflows need their own rehearsal, review and publication before running.':
     {
-      uz: 'Róyxatdagi reyestrlar va işlamaydigan qoralamalar yaratilsin. Yordamçilar va jarayonlar işga tuşişidan oldin alohida sinov, tekşiruv va e’lon qilinişi kerakligini tuşunaman.',
+      uz: 'Róyxatdagi reyestrlar va qoralamalar yaratilsin, qoralamalar hozirça işlamaydi. Yordamçilar va jarayonlarni işga tuşirişdan oldin alohida sinaş, tekşiriş va e’lon qiliş kerakligini tuşunaman.',
       ru: 'Создать реестры из списка и неактивные черновики. Мне понятно, что ассистенты и процессы заработают только после пробного запуска, проверки и публикации.',
     },
   Install: { uz: 'Órnatiş', ru: 'Установить' },
@@ -777,7 +789,7 @@ export const ASSISTANTS: Phrases = {
   },
   'Drafts only this version made are archived, unless they have been published. Record types stay, with every record in them.':
     {
-      uz: 'Faqat şu versiya yaratgan qoralamalar arxivga ótadi, e’lon qilinganlari bundan mustasno. Reyestrlar barça yozuvlari bilan saqlanib qoladi.',
+      uz: 'Faqat şu versiya yaratgan va hali e’lon qilinmagan qoralamalar arxivga ótadi. Reyestrlar barça yozuvlari bilan saqlanib qoladi.',
       ru: 'Черновики, которые создала только эта версия, уйдут в архив, кроме опубликованных. Реестры останутся вместе со всеми записями.',
     },
   'Roll back this version': { uz: 'Oldingi versiyani qaytariş', ru: 'Вернуть прежнюю версию' },
@@ -795,11 +807,11 @@ export const ASSISTANTS: Phrases = {
     ru: 'После возврата прежней версии',
   },
   'Published, and yours to decide on': {
-    uz: 'E’lon qilingan, qaror sizniki',
+    uz: 'E’lon qilingan, ózingiz hal qilasiz',
     ru: 'Опубликовано, решать вам',
   },
   'These went through their own review, so a rollback left them as they are.': {
-    uz: 'Bular alohida tekşiruvdan ótgan, şuning uçun oldingi versiya qaytarilganda ózgarmadi.',
+    uz: 'Bular alohida tekşiruvdan ótgan, şuning uçun oldingi versiya qaytarilganda ham ózgarmadi.',
     ru: 'Они прошли отдельную проверку, поэтому при возврате не изменились.',
   },
   'Nothing this version made had been published.': {
@@ -845,7 +857,7 @@ export const ASSISTANTS: Phrases = {
   },
   'Company limits': { uz: 'Kompaniya çegaralari', ru: 'Ограничения компании' },
   'The most any assistant published in your company may be given.': {
-    uz: 'Kompaniyangizda e’lon qilinadigan har qanday yordamçi uçun eng yuqori çegaralar.',
+    uz: 'Kompaniyangizda e’lon qilinadigan yordamçilarning çegaralari bundan oşmaydi.',
     ru: 'Максимум, который можно дать любому ассистенту вашей компании.',
   },
   'See and set company limits': {
@@ -858,7 +870,7 @@ export const ASSISTANTS: Phrases = {
   },
   'Most assistants are built and published in Automation Studio. This is for an assistant defined as a JSON manifest, with a passing evaluation report for that exact manifest under policy version {version}, the one in force now.':
     {
-      uz: 'Odatda yordamçilar Avtomatlaştiriş studiyasida yaratiladi va e’lon qilinadi. Bu bólim JSON formatida tavsiflangan yordamçi uçun. Aynan şu tavsif bóyiça hozir amaldagi qoidalar versiyasida ({version}) muvaffaqiyatli tekşiruv hisoboti ham kerak bóladi.',
+      uz: 'Odatda yordamçilar Avtomatlaştiriş studiyasida yaratiladi va e’lon qilinadi. Bu bólim JSON formatida tavsiflangan yordamçi uçun. Aynan şu tavsifning muvaffaqiyatli tekşiruv hisoboti ham kerak. Tekşiruv hozir amaldagi qoidalar versiyasi ({version}) bóyiça ótgan bólişi şart.',
       ru: 'Обычно ассистентов создают и публикуют в Студии автоматизации. Этот раздел — для ассистента, описанного в формате JSON. Понадобится и отчёт об успешной проверке именно этого описания по действующей версии правил ({version}).',
     },
   'It allows a tool that does not exist.': {
@@ -867,7 +879,7 @@ export const ASSISTANTS: Phrases = {
   },
   'It allows a tool no agent may have, such as one that reads secrets or changes a model, budget, policy or grant.':
     {
-      uz: 'Tavsifda heç bir yordamçiga berib bólmaydigan vositaga ruxsat berilgan. Masalan, maxfiy kalitlarni óqiydigan yoki AI modeli, byudjet, qoidalar yoxud huquqlarni ózgartiradigan vosita.',
+      uz: 'Tavsifda heç bir yordamçiga berib bólmaydigan vosita bor. Masalan, maxfiy kalitlarni óqiydigan yoki AI modelini, byudjetni, qoidalarni yoki huquqlarni ózgartiradigan vosita.',
       ru: 'В описании разрешён инструмент, который нельзя давать ассистентам. Например, тот, что читает секретные ключи или меняет модель ИИ, бюджет, правила либо права доступа.',
     },
   'It both allows and denies the same tool.': {
@@ -880,7 +892,7 @@ export const ASSISTANTS: Phrases = {
       ru: 'Одно из ограничений выше, чем разрешает организация. Без отдельного правила ассистент не может передавать работу другому.',
     },
   'Its skills must be up to five published skill version IDs, each named once.': {
-    uz: 'Kónikmalar sifatida kópi bilan beşta e’lon qilingan kónikma versiyasi kodini kórsating, har birini bir marta.',
+    uz: 'E’lon qilingan kónikma versiyalarining kodlarini kiriting: kópi bilan beşta, har birini bir martadan.',
     ru: 'Укажите в навыках коды не более пяти опубликованных версий, каждый — один раз.',
   },
   'Part of it could not be read.': {
@@ -893,7 +905,7 @@ export const ASSISTANTS: Phrases = {
   },
   'Version {number} is published, and new runs will use it. Runs already going keep the version they started on.':
     {
-      uz: '{number}-versiya e’lon qilindi, yangi işga tuşirişlar şu versiyada bóladi. Boşlanganlari óz versiyasida davom etadi.',
+      uz: '{number}-versiya e’lon qilindi, yangi işlar şu versiyada boşlanadi. Boşlanganlari óz versiyasida davom etadi.',
       ru: 'Версия {number} опубликована, новые запуски пойдут на ней. Уже начатые продолжатся на прежней версии.',
     },
   'Agent manifest': { uz: 'Yordamçi tavsifi', ru: 'Описание ассистента' },
@@ -904,7 +916,7 @@ export const ASSISTANTS: Phrases = {
   'Evaluation report': { uz: 'Tekşiruv hisoboti', ru: 'Отчёт о проверке' },
   'The passing report for exactly this manifest, as JSON. Changing the manifest needs a new report.':
     {
-      uz: 'Aynan şu tavsif muvaffaqiyatli ótgan tekşiruvning JSON formatidagi hisoboti. Tavsif ózgarsa, yangi hisobot kerak bóladi.',
+      uz: 'Aynan şu tavsifning muvaffaqiyatli tekşiruv hisoboti, JSON formatida. Tavsif ózgarsa, yangi hisobot kerak bóladi.',
       ru: 'Отчёт об успешной проверке именно этого описания в формате JSON. Если описание изменится, понадобится новый отчёт.',
     },
   'Checking and publishing': {
@@ -926,7 +938,7 @@ export const ASSISTANTS: Phrases = {
   },
   'The most any assistant published in your company may be given. Each assistant still has limits of its own inside these, and your monthly budget applies as well.':
     {
-      uz: 'Kompaniyangizda e’lon qilinadigan har qanday yordamçi uçun eng yuqori çegaralar. Har bir yordamçining şular doirasida óz çegaralari ham bor. Bundan taşqari oylik byudjet amal qiladi.',
+      uz: 'Kompaniyangizda e’lon qilinadigan yordamçilarning çegaralari bundan oşmaydi. Har bir yordamçining şu doirada óz çegaralari bor. Bundan taşqari, oylik byudjet ham amal qiladi.',
       ru: 'Максимум, который можно дать любому ассистенту вашей компании. В этих пределах у каждого ассистента есть свои ограничения. Кроме того, действует месячный бюджет.',
     },
   'Only owners can see this': {
@@ -954,12 +966,12 @@ export const ASSISTANTS: Phrases = {
   },
   'An assistant already published, and a run already going, keeps the limits it has. Raising a limit here never gives either of them more.':
     {
-      uz: 'E’lon qilingan yordamçi va davom etayotgan işga tuşiriş avvalgi çegaralarida qoladi. Bu yerda çegarani oşirsangiz ham, ularniki ózgarmaydi.',
+      uz: 'E’lon qilingan yordamçilar va boşlangan işlar avvalgi çegaralarida qoladi. Bu yerda çegarani oşirsangiz ham, ularniki ózgarmaydi.',
       ru: 'Уже опубликованный ассистент и уже начатый запуск сохраняют прежние ограничения. Если увеличить предел здесь, для них ничего не изменится.',
     },
   'Lowering how far work may be handed on applies at once. For any other limit, publish the assistant again to bring it under the new one.':
     {
-      uz: 'Işni topşiriş bosqiçlari kamaytirilsa, bu darhol kuçga kiradi. Boşqa çegaralar yordamçiga ham amal qilişi uçun uni qaytadan e’lon qiling.',
+      uz: 'Işni topşiriş bosqiçlarini kamaytirsangiz, bu darhol kuçga kiradi. Boşqa çegaralar e’lon qilingan yordamçiga ham tegişli bólişi uçun uni qaytadan e’lon qiling.',
       ru: 'Если уменьшить число уровней передачи работы, это подействует сразу. Чтобы ассистент подчинялся другим новым ограничениям, опубликуйте его заново.',
     },
   'An assistant waiting to be published needs its checks on the real model run again.': {
@@ -967,12 +979,12 @@ export const ASSISTANTS: Phrases = {
     ru: 'Ассистента, который ждёт публикации, нужно будет заново проверить на настоящей модели ИИ.',
   },
   'An older version of an assistant can no longer be put back in use.': {
-    uz: 'Yordamçining eski versiyasini qayta işga solib bólmaydi.',
+    uz: 'Yordamçining eski versiyasini endi qayta işlatib bólmaydi.',
     ru: 'Вернуть в работу старую версию ассистента будет нельзя.',
   },
   'With 1 level, an assistant may ask another one, which may not ask a third. Choosing a level lets such an assistant be published. It does not turn handing on itself on: that is off in every installation of Ensemus until whoever runs it has had it reviewed, and until then the run stops instead. It has not been tested with a real AI model.':
     {
-      uz: '“1 bosqiç” tanlansa, yordamçi boşqa yordamçiga murojaat qila oladi, u esa uçinçisiga murojaat qila olmaydi. Bosqiç tanlansa, şunday yordamçini e’lon qiliş mumkin bóladi, lekin topşirişning ózi yoqilmaydi. Ensemus’ni boşqaradigan mutaxassis bu imkoniyatni tekşiruvdan ótkazmaguniça, u hamma joyda óçirilgan bóladi va yordamçi topşirmoqçi bólganda işga tuşiriş tóxtaydi. Bu imkoniyat haqiqiy AI modelida sinalmagan.',
+      uz: '“1 bosqiç” tanlansa, yordamçi boşqa yordamçiga murojaat qila oladi, u esa uçinçisiga murojaat qila olmaydi. Bosqiç tanlangaç, şunday yordamçini e’lon qiliş mumkin bóladi. Lekin işni topşiriş imkoniyatining ózi şu bilan yoqilmaydi. Ensemus’ni boşqaradigan mutaxassis uni tekşiruvdan ótkazmaguniça, u hamma joyda óçirilgan turadi. Ungaça yordamçi iş topşirmoqçi bólsa, işi tóxtaydi. Bu imkoniyat haqiqiy AI modelida sinab kórilmagan.',
       ru: 'Если выбран «1 уровень», ассистент может обратиться к другому, а тот к третьему — уже нет. Выбор уровня позволяет опубликовать такого ассистента, но саму передачу не включает. Она отключена везде, пока специалист, который обслуживает Ensemus, не проведёт её проверку, а до тех пор при попытке передачи запуск останавливается. С настоящей моделью ИИ эта возможность не испытывалась.',
     },
   'Leave it empty for no company limit.': {
@@ -984,7 +996,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Предел в Ensemus: {count}.',
   },
   'Spending in one run, in US dollars': {
-    uz: 'Bir işga tuşiriş xarajati, AQŞ dollarida',
+    uz: 'Xarajat, AQŞ dollarida (har bir işga tuşirişda)',
     ru: 'Расходы на один запуск, в долларах США',
   },
   'A ceiling and not a charge. Leave it empty for no company limit.': {
@@ -995,7 +1007,7 @@ export const ASSISTANTS: Phrases = {
   'Earlier versions': { uz: 'Versiyalar tarixi', ru: 'История версий' },
   'No versions yet': { uz: 'Hali versiyalar yóq', ru: 'Версий пока нет' },
   'Each time an owner sets limits, the version, the person and the time appear here.': {
-    uz: 'Taşkilot egasi çegaralarni har safar belgilaganda, bu yerda versiya, kim va qaçon belgilagani kórinadi.',
+    uz: 'Taşkilot egasi çegaralarni har safar belgilaganda, versiya, xodim va vaqt şu yerda kórinadi.',
     ru: 'Каждый раз, когда владелец задаёт ограничения, здесь появляются версия, имя и время.',
   },
   'In force': { uz: 'Amalda', ru: 'Действует' },
@@ -1004,7 +1016,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Автор изменения: {name}, {date}',
   },
   'Set by someone who has left, {date}': {
-    uz: 'Belgilagan xodim endi bu yerda işlamaydi, {date}',
+    uz: 'Belgilagan xodim taşkilotdan ketgan, {date}',
     ru: 'Автор изменения здесь больше не работает, {date}',
   },
   'What it allowed': { uz: 'Belgilangan çegaralar', ru: 'Заданные ограничения' },
@@ -1066,7 +1078,10 @@ export const ASSISTANTS: Phrases = {
   },
   'Skill listings': { uz: 'Katalogdagi kónikmalar', ru: 'Навыки в каталоге' },
   'By {name}': { uz: 'Yetkazib beruvçi: {name}', ru: 'Поставщик: {name}' },
-  'The marketplace is off': { uz: 'Yeçimlar katalogi óçirilgan', ru: 'Каталог решений отключён' },
+  'The marketplace is off': {
+    uz: 'Yeçimlar katalogi óçirilgan',
+    ru: 'Каталог решений отключён',
+  },
   'Back to the skill catalog': {
     uz: 'Kónikmalar katalogiga qaytiş',
     ru: 'Вернуться в каталог навыков',
@@ -1120,7 +1135,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Открыть версию в организации',
   },
   'Disable this copy and withdraw its version from use in this workspace.': {
-    uz: 'Bu nusxa óçirilsin va uning versiyasi taşkilotda boşqa işlatilmasin.',
+    uz: 'Bu nusxa óçirib qóyilsin, uning versiyasi taşkilotda boşqa işlatilmasin.',
     ru: 'Отключить эту копию и больше не использовать её версию в организации.',
   },
   'Remove installation': {
@@ -1217,7 +1232,10 @@ export const ASSISTANTS: Phrases = {
     uz: 'Tekşiruvçidan kónikmani katalogdan olib taşlaş sóralsin.',
     ru: 'Попросить проверяющего убрать навык из каталога.',
   },
-  'Request delisting': { uz: 'Katalogdan olib taşlaşni sóraş', ru: 'Запросить снятие с каталога' },
+  'Request delisting': {
+    uz: 'Katalogdan olib taşlaşni sóraş',
+    ru: 'Запросить снятие с каталога',
+  },
   'Requesting delisting': { uz: 'Sórov yuborilmoqda', ru: 'Отправка запроса' },
   'Input classification': {
     uz: 'Kiritiladigan ma’lumotlarning maxfiylik darajasi',
@@ -1243,13 +1261,13 @@ export const ASSISTANTS: Phrases = {
   'moment:Queued': { uz: 'Navbatga qóyilgan', ru: 'Поставлено в очередь' },
   Completed: { uz: 'Yakunlangan', ru: 'Завершено' },
   'Timed out': { uz: 'Vaqti tugagan', ru: 'Время истекло' },
-  'Memory limit reached': { uz: 'Xotira çegarasiga yetilgan', ru: 'Достигнут лимит памяти' },
+  'Memory limit reached': { uz: 'Xotira çegaraga yetgan', ru: 'Достигнут лимит памяти' },
   'Output limit reached': {
-    uz: 'Natija hajmi çegarasiga yetilgan',
+    uz: 'Natija hajmi çegaraga yetgan',
     ru: 'Достигнут лимит на объём результата',
   },
   Cancelled: { uz: 'Bekor qilingan', ru: 'Отменено' },
-  'Runner unavailable': { uz: 'Sinov xizmati mavjud emas', ru: 'Служба запуска недоступна' },
+  'Runner unavailable': { uz: 'Sinov xizmati işlamayapti', ru: 'Служба запуска недоступна' },
   'Trial runs were disabled before this trial could start.': {
     uz: 'Bu sinov boşlanmasdan oldin sinovlar óçirib qóyilgan.',
     ru: 'Пробные запуски отключили раньше, чем начался этот.',
@@ -1259,11 +1277,11 @@ export const ASSISTANTS: Phrases = {
     ru: 'Эту версию навыка больше нельзя запустить.',
   },
   'The stored bundle no longer matched the verified version.': {
-    uz: 'Saqlangan fayl tekşirilgan versiyaga endi mos kelmaydi.',
+    uz: 'Saqlangan fayl tekşirilgan versiyaga mos kelmay qoldi.',
     ru: 'Сохранённый файл больше не совпадает с проверенной версией.',
   },
   'The trial’s recorded limits no longer match the current policy.': {
-    uz: 'Sinov uçun yozilgan çegaralar amaldagi qoidalarga endi mos kelmaydi.',
+    uz: 'Sinov uçun belgilangan çegaralar amaldagi qoidalarga mos kelmay qoldi.',
     ru: 'Ограничения этого запуска больше не соответствуют действующим правилам.',
   },
   'The version does not accept this input classification.': {
@@ -1271,7 +1289,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Эта версия не принимает данные такого уровня конфиденциальности.',
   },
   'The runner’s limits check failed or did not finish.': {
-    uz: 'Sinov xizmatining çegaralar tekşiruvi muvaffaqiyatsiz bóldi yoki tugamadi.',
+    uz: 'Sinov xizmatining çegaralari tekşiruvdan ótmadi yoki tekşiruv tugamadi.',
     ru: 'Проверка ограничений в службе запуска не пройдена или не завершилась.',
   },
   'A runner has not been configured.': {
@@ -1283,7 +1301,7 @@ export const ASSISTANTS: Phrases = {
     ru: 'Ensemus не смог связаться со службой запуска.',
   },
   'The workspace reached its concurrent run limit.': {
-    uz: 'Taşkilotda bir vaqtda işlayotgan sinovlar soni çegaraga yetgan.',
+    uz: 'Taşkilotda bir vaqtda işlaydigan sinovlar soni çegaraga yetdi.',
     ru: 'Достигнут лимит одновременных запусков в организации.',
   },
   'The program exited with an error.': {
@@ -1303,15 +1321,15 @@ export const ASSISTANTS: Phrases = {
     ru: 'Истекло время, отведённое на запуск.',
   },
   'The trial reached its CPU time limit.': {
-    uz: 'Sinov protsessor vaqti çegarasiga yetdi.',
+    uz: 'Sinov uçun ajratilgan protsessor vaqti tugadi.',
     ru: 'Достигнут лимит процессорного времени.',
   },
   'The trial reached its memory limit.': {
-    uz: 'Sinov xotira çegarasiga yetdi.',
+    uz: 'Sinov uçun ajratilgan xotira tóldi.',
     ru: 'Достигнут лимит памяти.',
   },
   'The trial reached its output limit.': {
-    uz: 'Sinov natija hajmi çegarasiga yetdi.',
+    uz: 'Sinov natijasining hajmi çegaraga yetdi.',
     ru: 'Достигнут лимит на объём результата.',
   },
   'The worker used all available attempts.': {
@@ -1332,11 +1350,11 @@ export const ASSISTANTS: Phrases = {
   'Skill version': { uz: 'Kónikma versiyasi', ru: 'Версия навыка' },
   'Recorded limits': { uz: 'Belgilangan çegaralar', ru: 'Заданные ограничения' },
   'The runner recorded a passing limits check for this trial.': {
-    uz: 'Bu sinovda çegaralar tekşiruvi muvaffaqiyatli ótgan.',
+    uz: 'Bu sinovda çegaralar muvaffaqiyatli tekşirilgan.',
     ru: 'Для этого запуска проверка ограничений пройдена.',
   },
   'A passing limits check has not been recorded for this trial.': {
-    uz: 'Bu sinovda çegaralar tekşiruvi hali ótmagan.',
+    uz: 'Bu sinovda çegaralar hali muvaffaqiyatli tekşirilmagan.',
     ru: 'Для этого запуска проверка ограничений пока не пройдена.',
   },
   'Independent review is pending.': {
@@ -1408,7 +1426,7 @@ export const ASSISTANTS: Phrases = {
   'Uploaded {date}': { uz: 'Yuklangan: {date}', ru: 'Загружено: {date}' },
   'Signer fingerprint': { uz: 'Imzo egasining nazorat kodi', ru: 'Контрольный код подписавшего' },
   'A trial runs this skill on an example, on its own and away from your work.': {
-    uz: 'Sinovda kónikma namuna asosida alohida işga tuşiriladi va vazifalaringizga ta’sir qilmaydi.',
+    uz: 'Sinovda kónikma misol ustida alohida işga tuşiriladi va vazifalaringizga ta’sir qilmaydi.',
     ru: 'При пробном запуске навык работает на примере, отдельно от ваших задач.',
   },
   'Trying a skill out': { uz: 'Kónikmani sinab kóriş', ru: 'Пробный запуск навыка' },
@@ -1434,7 +1452,10 @@ export const ASSISTANTS: Phrases = {
     uz: 'Versiyani e’lon qilişdan oldin kónikmani yoqing.',
     ru: 'Прежде чем публиковать версию, включите навык.',
   },
-  'View submissions': { uz: 'Yuborilgan versiyalarni kóriş', ru: 'Посмотреть отправленные версии' },
+  'View submissions': {
+    uz: 'Yuborilgan versiyalarni kóriş',
+    ru: 'Посмотреть отправленные версии',
+  },
   'Other organizations using this Ensemus will be able to see this package if it is listed.': {
     uz: 'Kónikma katalogga qóşilsa, uni şu Ensemus’dan foydalanadigan boşqa taşkilotlar ham kóradi.',
     ru: 'Если навык попадёт в каталог, его увидят другие организации, которые работают в этом Ensemus.',
@@ -1454,25 +1475,25 @@ export const ASSISTANTS: Phrases = {
     ru: 'Навык исключён из каталога решений.',
   },
   'Withdrawn because of a security issue.': {
-    uz: 'Xavfsizlik muammosi tufayli foydalanişdan olingan.',
+    uz: 'Xavfsizlik muammosi tufayli foydalanişdan çiqarilgan.',
     ru: 'Отозвано из-за проблемы с безопасностью.',
   },
   'Withdrawn by the workspace.': {
-    uz: 'Taşkilot foydalanişdan olgan.',
+    uz: 'Taşkilot foydalanişdan çiqargan.',
     ru: 'Отозвано организацией.',
   },
   'Withdrawn by the workspace': { uz: 'Taşkilot qarori', ru: 'Решение организации' },
   'Reload version': { uz: 'Sahifani yangilaş', ru: 'Обновить данные' },
   'Publishing version': { uz: 'Versiya e’lon qilinmoqda', ru: 'Публикация версии' },
   'Publish version': { uz: 'Versiyani e’lon qiliş', ru: 'Опубликовать версию' },
-  'Withdraw version': { uz: 'Versiyani foydalanişdan oliş', ru: 'Отозвать версию' },
+  'Withdraw version': { uz: 'Versiyani foydalanişdan çiqariş', ru: 'Отозвать версию' },
   Reason: { uz: 'Sababi', ru: 'Причина' },
   'Security issue': { uz: 'Xavfsizlik muammosi', ru: 'Проблема с безопасностью' },
   'This version can no longer be used after withdrawal.': {
-    uz: 'Foydalanişdan olingan versiyani boşqa işlatib bólmaydi.',
+    uz: 'Foydalanişdan çiqarilgan versiyani qayta işlatib bólmaydi.',
     ru: 'Отозванной версией больше нельзя будет пользоваться.',
   },
-  'Withdrawing version': { uz: 'Versiya foydalanişdan olinmoqda', ru: 'Отзыв версии' },
+  'Withdrawing version': { uz: 'Versiya foydalanişdan çiqarilmoqda', ru: 'Отзыв версии' },
   'Confirm withdrawal': { uz: 'Tasdiqlaş', ru: 'Подтвердить отзыв' },
   'Publisher keys': { uz: 'Kónikma yetkazib beruvçilar', ru: 'Поставщики навыков' },
   Settings: { uz: 'Sozlamalar', ru: 'Настройки' },
@@ -1498,7 +1519,7 @@ export const ASSISTANTS: Phrases = {
   'Revoke {name}': { uz: 'Işonçni bekor qiliş: {name}', ru: 'Отозвать доверие: {name}' },
   "Revoke this key for good and withdraw this company's verified or published packages signed with it. This key cannot be trusted again. Marketplace copies keep their marketplace trust.":
     {
-      uz: 'Bu kalitga işonç butunlay bekor qilinsin, u bilan imzolangan, kompaniyada tekşirilgan yoki e’lon qilingan kónikmalar foydalanişdan olinsin. Bu kalitni qayta işonçli qilib bólmaydi. Yeçimlar katalogidan olingan nusxalarga bu ta’sir qilmaydi.',
+      uz: 'Bu kalitga işonç butunlay bekor qilinsin. U bilan imzolangan, kompaniyada tekşirilgan yoki e’lon qilingan kónikmalar foydalanişdan çiqarilsin. Bu kalitni qayta işonçli qilib bólmaydi. Yeçimlar katalogidan olingan nusxalarga bu ta’sir qilmaydi.',
       ru: 'Навсегда отозвать доверие к этому ключу и изъять подписанные им навыки, которые компания проверила или опубликовала. Снова доверять этому ключу будет нельзя. Копии из каталога решений это не затронет.',
     },
   'Revoke for good': { uz: 'Butunlay bekor qiliş', ru: 'Отозвать навсегда' },
@@ -1509,7 +1530,7 @@ export const ASSISTANTS: Phrases = {
   'Trust a publisher': { uz: 'Yetkazib beruvçini qóşiş', ru: 'Добавить поставщика' },
   'Adding publisher keys': { uz: 'Yetkazib beruvçi qóşiş', ru: 'Добавление поставщиков' },
   'You can still revoke an existing key.': {
-    uz: 'Mavjud yetkazib beruvçiga işonçni bekor qilişingiz mumkin.',
+    uz: 'Avval qóşilgan yetkazib beruvçiga işonçni bekor qilişingiz mumkin.',
     ru: 'Отозвать доверие к уже добавленному поставщику можно.',
   },
   '{name} is trusted. Compare this fingerprint with the publisher:': {
@@ -1523,7 +1544,7 @@ export const ASSISTANTS: Phrases = {
   'Public key': { uz: 'Oçiq kalit', ru: 'Открытый ключ' },
   "Paste the publisher's raw Ed25519 public key in base64. Keep the private signing key on the publisher's own machine.":
     {
-      uz: 'Yetkazib beruvçi bergan oçiq kalitni qóying (Ed25519, base64 formatida). Imzolaş uçun maxfiy kalit esa faqat yetkazib beruvçining óz kompyuterida qolişi kerak.',
+      uz: 'Yetkazib beruvçi bergan oçiq kalitni qóying (Ed25519, base64 formatida). Imzolaş uçun işlatiladigan maxfiy kalit faqat yetkazib beruvçining óz kompyuterida qolişi kerak.',
       ru: 'Вставьте открытый ключ, который дал поставщик (Ed25519 в формате base64). Закрытый ключ для подписи должен оставаться только на компьютере поставщика.',
     },
   'Trusting a key allows its packages to be verified. A separate person still has to publish a verified version before it can be used.':

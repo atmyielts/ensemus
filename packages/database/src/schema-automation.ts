@@ -36,6 +36,8 @@ export const telegramSettings = platformSchema.table(
   {
     organizationId: tenantId(),
     workInTelegram: boolean().notNull().default(false),
+    /** Whether a voice message's sound may go to the speech service this server is set up with (0937). */
+    voice: boolean().notNull().default(false),
     updatedByMembershipId: uuid().notNull(),
     updatedAt: createdAt(),
   },

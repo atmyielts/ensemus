@@ -15,6 +15,8 @@ tests: []
 
 **Home** opens on a page headed **My work**. It has three tabs, **Assigned to you**, **Needs attention** and **Reviews**, each with a number. Below the first, **Since you were last here** says what is new. Press **New work** to start something. See [Work Units](work-units.md).
 
+This is the standard Home. To arrange it your way, press **Customize**. See [Your own Home and pages](pages.md).
+
 ## What you will see
 
 ### Reviews

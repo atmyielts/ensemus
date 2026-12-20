@@ -49,12 +49,12 @@ export const INFORMATION: Phrases = {
   'Checked by': { uz: 'Kim tekşirgan', ru: 'Кто проверил' },
   'Checked {when}, from work you can see. An email nobody has confirmed is never counted as sent.':
     {
-      uz: 'Tekşirilgan vaqti: {when}. Faqat sizga oçiq vazifalar hisobga olingan. Yuborilgani tasdiqlanmagan xat heç qaçon yuborilgan deb hisoblanmaydi.',
+      uz: 'Tekşirilgan vaqti: {when}. Faqat siz kóra oladigan vazifalar olingan. Yuborilgani tasdiqlanmagan xat heç qaçon yuborilgan deb sanalmaydi.',
       ru: 'Проверено: {when}. Учтены только доступные вам задачи. Письмо без подтверждения отправки никогда не считается отправленным.',
     },
   'Choose a named person': { uz: 'Xodimni tanlang', ru: 'Выберите сотрудника' },
   'Choose a person, team or eligible organization access': {
-    uz: 'Xodim, jamoa yoki, imkon bólsa, butun taşkilotni tanlang',
+    uz: 'Xodim, jamoa yoki mumkin bólsa, butun taşkilotni tanlang',
     ru: 'Выберите сотрудника, команду или, если доступно, всю организацию',
   },
   'Choose a record': { uz: 'Yozuvni tanlang', ru: 'Выберите запись' },
@@ -115,7 +115,7 @@ export const INFORMATION: Phrases = {
   'In numbers': { uz: 'Raqamlarda', ru: 'В цифрах' },
   'Keep it to one specific statement. Who can see it follows the document and what it is about, so it can only be as open as they are.':
     {
-      uz: 'Faqat bitta aniq narsani yozing. Bu faktni faqat hujjatning ózini ham, fakt tegişli bólgan yozuvni ham kóra oladigan xodimlar kóradi.',
+      uz: 'Faqat bitta aniq narsani yozing. Faktni kim kórişi hujjatga va u nima haqida ekaniga boǵliq: faqat ikkalasini ham kóra oladiganlar kóradi.',
       ru: 'Запишите одно конкретное утверждение. Факт увидят только те, кому доступны и сам документ, и то, к чему этот факт относится.',
     },
   'Kind of fact': { uz: 'Fakt turi', ru: 'Вид факта' },
@@ -140,11 +140,11 @@ export const INFORMATION: Phrases = {
   },
   'Nobody can read it from the moment you confirm. Its file and everything made from it are then removed in the background; holds and unfinished work can delay the confirmation.':
     {
-      uz: 'Tasdiqlaşingiz bilan manbani heç kim óqiy olmaydi. Keyin uning fayli va u asosida yaratilgan hamma narsa avtomatik óçiriladi. Óçirişga qóyilgan taqiqlar va tugallanmagan vazifalar yakuniy tasdiqni keçiktirişi mumkin.',
+      uz: 'Tasdiqlaşingiz bilan manbani heç kim óqiy olmaydi. Keyin uning fayli va u asosida yaratilgan hamma narsa avtomatik óçiriladi. Óçiriş taqiqlari va tugallanmagan vazifalar yakuniy tasdiqni keçiktirişi mumkin.',
       ru: 'Как только вы подтвердите удаление, источник никто не сможет прочитать. Затем его файл и всё, что на нём основано, удалятся автоматически. Запреты на удаление и незавершённые задачи могут задержать окончательное подтверждение.',
     },
   'Nobody can read this document any more. Below is what has been confirmed removed so far.': {
-    uz: 'Bu hujjatni endi heç kim óqiy olmaydi. Quyida óçirilgani hozirgaça tasdiqlangan ma’lumotlar kórsatilgan.',
+    uz: 'Bu hujjatni endi heç kim óqiy olmaydi. Hozirgaça óçirilgani tasdiqlangan narsalar quyida.',
     ru: 'Этот документ больше никто не может прочитать. Ниже указано, удаление чего уже подтверждено.',
   },
   'Not in effect at this privacy level': {
@@ -153,10 +153,13 @@ export const INFORMATION: Phrases = {
   },
   'Not known': { uz: 'Noma’lum', ru: 'Неизвестно' },
   'Not yet confirmed': { uz: 'Hali tasdiqlanmagan', ru: 'Ещё не подтверждено' },
-  'Nothing connected yet': { uz: 'Hozirça boǵliq yozuvlar yóq', ru: 'Связанных записей пока нет' },
+  'Nothing connected yet': {
+    uz: 'Hozirça boǵliq yozuvlar yóq',
+    ru: 'Связанных записей пока нет',
+  },
   'Nothing matches that search': { uz: 'Heç narsa topilmadi', ru: 'Ничего не найдено' },
   'Nothing needs a look right now': {
-    uz: 'Hozir e’tibor talab qiladigan narsa yóq',
+    uz: 'Hozir e’tibor kerak bólgan narsa yóq',
     ru: 'Сейчас ничего не требует внимания',
   },
   'Older delegated work awaiting verification': {
@@ -164,7 +167,7 @@ export const INFORMATION: Phrases = {
     ru: 'Старые переданные задачи, которые ещё нужно проверить',
   },
   'People keep searching the earlier version while the new one is read.': {
-    uz: 'Yangi versiya qayta işlanguniça qidiruvda oldingisi işlatiladi.',
+    uz: 'Yangi versiya tayyor bólgunça qidiruvda oldingisi çiqadi.',
     ru: 'Пока новая версия обрабатывается, поиск идёт по предыдущей.',
   },
   'Person: {name}': { uz: 'Xodim: {name}', ru: 'Сотрудник: {name}' },
@@ -183,22 +186,22 @@ export const INFORMATION: Phrases = {
   'Proposed by a person': { uz: 'Xodim taklifi', ru: 'Предложение сотрудника' },
   'Pulse checked the work, approvals, emails and assistant activity you can see, and found nothing late, stuck or failed. It only knows what is recorded here, so this is not a promise that everything is fine.':
     {
-      uz: 'Sizga oçiq vazifalar, tasdiqlar, xatlar va yordamçilar işi tekşirildi. Keçikkan, tóxtab qolgan yoki bajarilmagan narsa topilmadi. Tekşiruv faqat Ensemus’dagi yozuvlarga asoslanadi, şuning uçun bu hammasi joyida degan kafolat emas.',
+      uz: 'Siz kóra oladigan vazifalar, tasdiq sórovlari, xatlar va yordamçilar işi tekşirildi. Keçikkan, tóxtab qolgan yoki bajarilmagan narsa topilmadi. Tekşiruv faqat Ensemus’dagi yozuvlarni biladi, şuning uçun bu hammasi joyida degan va’da emas.',
       ru: 'Проверены доступные вам задачи, согласования, письма и работа ассистентов. Ничего просроченного, застрявшего или невыполненного не найдено. Проверка видит только то, что записано в Ensemus, поэтому не гарантирует, что всё в порядке.',
     },
   'Pulse source evidence': { uz: 'Ogohlantiriş asosi', ru: 'Основание сигнала' },
   'Pulse worked this out again just now, from the record below and only what you can see.': {
-    uz: 'Ogohlantiriş hozirgina quyidagi yozuv bóyiça qayta tekşirildi. Faqat sizga oçiq ma’lumotlar hisobga olindi.',
+    uz: 'Ogohlantiriş hozirgina quyidagi yozuv bóyiça qayta tekşirildi. Faqat siz kóra oladigan ma’lumotlar olindi.',
     ru: 'Сигнал только что проверен заново по записи ниже. Учтены только данные, доступные вам.',
   },
   'Read the passages above first. Someone other than the person who proposed it has to check it.': {
-    uz: 'Avval yuqoridagi parçalarni óqib çiqing. Faktni uni taklif qilgan xodim emas, boşqa xodim tekşirişi kerak.',
+    uz: 'Avval yuqoridagi parçalarni óqing. Faktni taklif qilgan xodimning ózi emas, boşqa xodim tekşirişi kerak.',
     ru: 'Сначала прочитайте фрагменты выше. Проверить факт должен не тот, кто его предложил, а другой сотрудник.',
   },
   Reading: { uz: 'Hujjatni qayta işlaş', ru: 'Обработка документа' },
   'Reading this document did not finish. Ensemus tries again on its own while the document stays open.':
     {
-      uz: 'Hujjatni qayta işlaş oxiriga yetmadi. Hujjat yopilmagan bólsa, Ensemus ózi yana urinib kóradi.',
+      uz: 'Hujjat oxirigaça qayta işlanmadi. Hujjat oçiq tursa, Ensemus ózi yana urinib kóradi.',
       ru: 'Обработка документа не завершилась. Пока документ не закрыт, Ensemus будет сам повторять попытки.',
     },
   Record: { uz: 'Yozuv', ru: 'Запись' },
@@ -211,7 +214,10 @@ export const INFORMATION: Phrases = {
       uz: 'Óçiriş hali tekşirilmoqda. Fayllarni saqlaş tugamagani, fayllar omboridagi nosozlik yoki óçiriş xizmati vaqtinça işlamayotgani uni yakunlaşga xalaqit beradi.',
       ru: 'Удаление ещё проверяется. Завершить его мешают незаконченное сохранение файлов, сбой хранилища или временно недоступная служба удаления.',
     },
-  'Remove access for {name}': { uz: 'Ruxsatni olib taşlaş: {name}', ru: 'Закрыть доступ: {name}' },
+  'Remove access for {name}': {
+    uz: 'Ruxsatni olib taşlaş: {name}',
+    ru: 'Закрыть доступ: {name}',
+  },
   'Remove this source': { uz: 'Manbani butunlay óçiriş', ru: 'Удалить источник навсегда' },
   'Replacement document': { uz: 'Hujjatning yangi fayli', ru: 'Новый файл документа' },
   Requirement: { uz: 'Talab', ru: 'Требование' },
@@ -226,12 +232,15 @@ export const INFORMATION: Phrases = {
   'Run transcripts': { uz: 'Yordamçilar işining yozuvlari', ru: 'Записи работы ассистентов' },
   'Save review': { uz: 'Qarorni saqlaş', ru: 'Сохранить решение' },
   'Search by meaning': { uz: 'Ma’no bóyiça qidiruv', ru: 'Поиск по смыслу' },
-  'Search vectors': { uz: 'Ma’no bóyiça qidiruv ma’lumotlari', ru: 'Данные для поиска по смыслу' },
+  'Search vectors': {
+    uz: 'Ma’no bóyiça qidiruv ma’lumotlari',
+    ru: 'Данные для поиска по смыслу',
+  },
   'Searchable since': { uz: 'Qidiruvga qóşilgan', ru: 'Добавлен в поиск' },
   'Share with': { uz: 'Kimga ruxsat beriladi', ru: 'Кому открыть доступ' },
   'Short statements, such as a deadline or a contact, each backed by a passage from your documents. A fact is trusted once a second person has checked it.':
     {
-      uz: 'Muddat yoki aloqa ma’lumoti kabi qisqa faktlar. Har biri hujjatdagi parçaga asoslanadi. Ikkinçi xodim tekşirgandan keyin fakt tasdiqlangan hisoblanadi.',
+      uz: 'Muddat yoki aloqa ma’lumoti kabi qisqa faktlar. Har biri hujjatdagi parçaga asoslanadi. Ikkinçi xodim tekşirgaç, fakt işonçli bóladi.',
       ru: 'Короткие утверждения, например срок или контакт. Каждое опирается на фрагмент документа. Факт считается подтверждённым после проверки вторым сотрудником.',
     },
   'Show related records': { uz: 'Boǵlanişlarni kórsatiş', ru: 'Показать связи' },
@@ -249,7 +258,7 @@ export const INFORMATION: Phrases = {
   'Source access': { uz: 'Manbaga kiriş huquqi', ru: 'Доступ к источнику' },
   'Source files': { uz: 'Manba fayllari', ru: 'Файлы источника' },
   'Source files already gone before removal': {
-    uz: 'Óçirişdan oldin ham mavjud bólmagan manba fayllari',
+    uz: 'Óçirişdan oldin ham yóq bólgan manba fayllari',
     ru: 'Файлы источника, которых не было ещё до удаления',
   },
   'Source name': { uz: 'Manba nomi', ru: 'Название источника' },
@@ -272,7 +281,7 @@ export const INFORMATION: Phrases = {
     ru: 'Файл и название совпадают с последней версией, поэтому ничего не изменилось.',
   },
   'The document is saved. You can search it as soon as Ensemus has finished reading it.': {
-    uz: 'Hujjat saqlandi. Ensemus uni qayta işlab bólişi bilan hujjat bóyiça qidiriş mumkin bóladi.',
+    uz: 'Hujjat saqlandi. Ensemus uni qayta işlab bólgaç, içida qidiriş mumkin bóladi.',
     ru: 'Документ сохранён. Искать по нему можно будет, как только Ensemus закончит обработку.',
   },
   'The fact': { uz: 'Fakt matni', ru: 'Текст факта' },
@@ -298,7 +307,7 @@ export const INFORMATION: Phrases = {
   },
   'The record behind this signal could not be read just now. Go back to Pulse, or open the related work once it is available again.':
     {
-      uz: 'Ogohlantirişga asos bólgan yozuvni hozir oçib bólmadi. “Kompaniya holati” sahifasiga qayting yoki tegişli vazifani keyinroq, u yana mavjud bólganda oçing.',
+      uz: 'Ogohlantirişga asos bólgan yozuv hozir oçilmadi. “Kompaniya holati” sahifasiga qayting yoki tegişli vazifa yana oçiq bólganda uni oçing.',
       ru: 'Запись, на которой основан сигнал, сейчас не удалось открыть. Вернитесь к «Пульсу компании» или откройте связанную задачу позже, когда она снова будет доступна.',
     },
   'The replacement file was saved. Its current processing state is shown below.': {
@@ -320,7 +329,7 @@ export const INFORMATION: Phrases = {
     },
   'There are more connections than fit here, so only the closest ones are shown. Start from a nearer record to see the rest.':
     {
-      uz: 'Boǵlanişlar bu yerga siǵmaydigan darajada kóp, şuning uçun faqat eng yaqinlari kórsatildi. Qolganlarini kóriş uçun ularga yaqinroq yozuvdan boşlang.',
+      uz: 'Boǵlanişlar juda kóp, şuning uçun faqat eng yaqinlari kórsatildi. Qolganlarini kóriş uçun ularga yaqinroq yozuvdan boşlang.',
       ru: 'Связей больше, чем здесь помещается, поэтому показаны только ближайшие. Чтобы увидеть остальные, начните с записи, которая к ним ближе.',
     },
   'This document could not be made searchable.': {
@@ -329,7 +338,7 @@ export const INFORMATION: Phrases = {
   },
   'This document exists, but its contents are not shared with you. Being able to manage a document does not let you read its words.':
     {
-      uz: 'Bunday hujjat bor, lekin uning mazmuni sizga oçilmagan. Hujjatni boşqariş huquqi uni óqiş huquqini bermaydi.',
+      uz: 'Bunday hujjat bor, lekin uning mazmuni sizga oçilmagan. Hujjatni boşqara oliş uni óqiy oliş degani emas.',
       ru: 'Такой документ есть, но его содержание вам не открыто. Право управлять документом не даёт права его читать.',
     },
   'This document is ready: you can find passages in it and ask questions about it.': {
@@ -338,7 +347,7 @@ export const INFORMATION: Phrases = {
   },
   'This fact disagrees with a record or document that takes priority, so it is not treated as trusted.':
     {
-      uz: 'Bu fakt ustunroq turadigan yozuv yoki hujjatga zid, şuning uçun tasdiqlangan hisoblanmaydi.',
+      uz: 'Bu fakt muhimroq yozuv yoki hujjatga zid, şuning uçun u işonçli deb qaralmaydi.',
       ru: 'Этот факт расходится с записью или документом, у которых приоритет выше, поэтому подтверждённым он не считается.',
     },
   'This record cannot be read right now': {
@@ -359,7 +368,7 @@ export const INFORMATION: Phrases = {
   },
   'Upload a document your team relies on. Ensemus reads it in the background, and then you can search it and ask questions about it.':
     {
-      uz: 'Jamoangiz işida kerak bóladigan hujjatni yuklang. Ensemus uni ózi qayta işlaydi, keyin hujjat bóyiça qidiriş va savol beriş mumkin bóladi.',
+      uz: 'Jamoangizga kerakli hujjatni yuklang. Ensemus uni ózi qayta işlaydi, keyin hujjat içida qidirib, savol berişingiz mumkin.',
       ru: 'Загрузите документ, который нужен команде в работе. Ensemus сам его обработает, и после этого по документу можно будет искать и задавать вопросы.',
     },
   'Upload a newer copy of this document when it changes.': {
@@ -386,7 +395,7 @@ export const INFORMATION: Phrases = {
   'What it is about': { uz: 'Nimaga tegişli', ru: 'К чему относится' },
   'What needs a look across the work you can see: what is late, stuck or about to run out. Pulse shows facts from the records, with a link to each. It never scores people, and it does not guess why something happened.':
     {
-      uz: 'Sizga oçiq vazifalarda nimaga e’tibor beriş kerakligi: keçikkan, tóxtab qolgan yoki muddati tugayotgan narsalar. Bu yerda faqat yozuvlardagi faktlar kórsatiladi, har birining havolasi bor. Xodimlarga baho berilmaydi, sabablar taxmin qilinmaydi.',
+      uz: 'Siz kóra oladigan vazifalarda nimaga e’tibor beriş kerak: keçikkan, tóxtab qolgan yoki muddati tugayotgan narsalar. Bu yerda faqat yozuvlardagi faktlar turadi, har birining havolasi bor. Xodimlarga baho berilmaydi, sabablar taxmin qilinmaydi.',
       ru: 'На что обратить внимание в доступных вам задачах: что просрочено, застряло или скоро истекает. Здесь только факты из записей, и у каждого есть ссылка. Раздел не оценивает сотрудников и не строит догадок о причинах.',
     },
   'Where this signal comes from': {
@@ -405,7 +414,7 @@ export const INFORMATION: Phrases = {
   'Work: {title}': { uz: 'Vazifa: {title}', ru: 'Задача: {title}' },
   'Write down one thing this passage says. It becomes a trusted fact once someone else has checked it against the passage.':
     {
-      uz: 'Parçada aytilgan bitta narsani yozing. Boşqa xodim uni parça bilan soliştirib tekşirgaç, fakt tasdiqlangan hisoblanadi.',
+      uz: 'Parçada aytilgan bitta narsani yozing. Boşqa xodim uni parça bilan soliştirib tekşirgaç, fakt işonçli bóladi.',
       ru: 'Запишите одно утверждение из этого фрагмента. Оно станет подтверждённым фактом, когда другой сотрудник сверит его с текстом.',
     },
   'account lead for': { uz: 'biriktirilgan mijozi', ru: 'ведёт клиента' },
@@ -522,7 +531,7 @@ export const INFORMATION: Phrases = {
   },
   'Search by meaning is off for this document, because no AI model is approved to prepare it. An owner or admin can approve one in the AI model settings. Word search still works.':
     {
-      uz: 'Bu hujjat uçun ma’no bóyiça qidiruv óçirilgan, çunki uni tayyorlaşga heç qaysi AI modeliga ruxsat berilmagan. Taşkilot egasi yoki administrator AI modellari sozlamalarida ruxsat berişi mumkin. Sózlar bóyiça qidiruv işlayveradi.',
+      uz: 'Bu hujjatda ma’no bóyiça qidiruv óçirilgan, çunki hujjatni bunga tayyorlaydigan AI modeli tasdiqlanmagan. Taşkilot egasi yoki administrator uni AI modellari sozlamalarida tasdiqlaşi mumkin. Sózlar bóyiça qidiruv işlayveradi.',
       ru: 'Поиск по смыслу для этого документа выключен: ни одной модели ИИ не разрешено его подготовить. Владелец или администратор организации может дать разрешение в настройках моделей ИИ. Поиск по словам работает.',
     },
   'Search by meaning is still being set up.': {
@@ -549,7 +558,7 @@ export const INFORMATION: Phrases = {
   },
   'The malware check of this file did not finish, so it may not be safe. Be careful if you download it.':
     {
-      uz: 'Faylni virusga tekşiriş oxiriga yetmadi, şuning uçun u xavfli bólişi mumkin. Yuklab olsangiz, ehtiyot bóling.',
+      uz: 'Faylning virus tekşiruvi oxiriga yetmadi, şuning uçun u xavfli bólişi mumkin. Yuklab olsangiz, ehtiyot bóling.',
       ru: 'Проверка файла на вирусы не завершилась, поэтому он может быть небезопасен. Будьте осторожны, если решите его скачать.',
     },
   'The name people will see in search results and answers.': {

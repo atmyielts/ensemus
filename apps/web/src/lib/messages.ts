@@ -135,6 +135,10 @@ const MESSAGE_FOR = new Map<string, string>([
     'You already have as many saved filters as one person can. Remove one you no longer use.',
   ],
   [
+    'TOO_MANY_PAGES',
+    'You already have as many pages as one person can. Delete one you no longer use.',
+  ],
+  [
     'STARTER_ALREADY_ADDED',
     'This example company is already in your organization. Remove it first to add it again.',
   ],
@@ -294,6 +298,7 @@ const MESSAGE_FOR = new Map<string, string>([
     'OBJECT_RECORD_INVALID',
     'That does not fit this kind of record. Fix what is marked and try again.',
   ],
+  ['OBJECT_TYPE_ARCHIVED', 'This record type is archived. Restore it first, then try again.'],
   ['PACK_INVALID', 'This pack cannot be installed, so nothing was changed.'],
   ['PACK_CAPABILITY_UNREVIEWED', 'Decide on everything this pack asks for first, then install it.'],
   ['PACK_NOT_ROLLBACKABLE', 'There is no earlier version of this pack to go back to.'],

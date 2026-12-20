@@ -36,6 +36,12 @@ const KNOWN: ReadonlySet<string> = new Set(
     'Compare quotes',
     'Purchase request',
     'Overdue purchases are flagged',
+    'Everyone',
+    'Personal assistant',
+    'Helps each employee with everyday requests: answers, drafts and replies.',
+    'Answer a question',
+    'Write a reply',
+    'Overdue requests are flagged',
   ]),
 );
 

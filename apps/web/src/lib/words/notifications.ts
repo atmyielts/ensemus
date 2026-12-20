@@ -6,7 +6,7 @@ import type { Phrases } from '../text';
 export const NOTIFICATIONS: Phrases = {
   'This browser cannot get alerts. On an iPhone, add Ensemus to your Home Screen from the Share menu, then open it from there and try again.':
     {
-      uz: 'Bu brauzer bildirişnomalarni qóllab-quvvatlamaydi. iPhone’da “Ulaşiş” menyusi orqali Ensemus’ni boş ekranga qóşing, uni óşa yerdan oçing va qayta urinib kóring.',
+      uz: 'Bu brauzerda bildirişnomalar işlamaydi. iPhone’da “Ulaşiş” menyusi orqali Ensemus’ni boş ekranga qóşing, uni óşa yerdan oçing va qayta urinib kóring.',
       ru: 'Этот браузер не поддерживает уведомления. На iPhone добавьте Ensemus на экран «Домой» через меню «Поделиться», откройте его оттуда и попробуйте снова.',
     },
   'Notifications are blocked for this site. Allow them in your browser’s settings, then try again.':
@@ -21,7 +21,7 @@ export const NOTIFICATIONS: Phrases = {
   },
   'Open the link in Telegram and press {strong}. It works once, for 15 minutes. This page shows the chat once it is connected.':
     {
-      uz: 'Havolani Telegram’da oçing va {strong} tugmasini bosing. Havola bir martalik va 15 daqiqa amal qiladi. Suhbat ulangaç, şu sahifada kórinadi.',
+      uz: 'Havolani Telegram’da oçing va {strong} tugmasini bosing. Havola 15 daqiqa va faqat bir marta işlaydi. Suhbat ulangaç, şu sahifada kórinadi.',
       ru: 'Откройте ссылку в Telegram и нажмите {strong}. Ссылка одноразовая и действует 15 минут. Когда чат подключится, он появится на этой странице.',
     },
   'Open Telegram': { uz: 'Telegram’ni oçiş', ru: 'Открыть Telegram' },
@@ -30,7 +30,7 @@ export const NOTIFICATIONS: Phrases = {
   'Working from Telegram': { uz: 'Telegram orqali işlaş', ru: 'Работа через Telegram' },
   'With this on, you can send the bot commands from a chat you linked above: add work, see what waits for you, comment, and approve or reject simple steps. To do that, the bot sends work titles and step names to the chat, and Telegram keeps them. Steps that send something outside, use a connection, or concern confidential work are still decided in Ensemus.':
     {
-      uz: 'Bu yoqilgan bólsa, yuqorida ulangan suhbatdan botga buyruq yuborişingiz mumkin: vazifa qóşiş, sizni kutayotgan işlarni kóriş, izoh yoziş, oddiy qadamlarni tasdiqlaş yoki rad etiş. Buning uçun bot vazifa va qadam nomlarini suhbatga yuboradi va ular Telegram’da saqlanib qoladi. Taşqariga biror narsa yuboradigan, ulanişdan foydalanadigan yoki maxfiy vazifalarga oid qadamlar bóyiça qaror avvalgidek Ensemus’da qabul qilinadi.',
+      uz: 'Buni yoqsangiz, yuqorida ulangan suhbatdan botga buyruq yubora olasiz: vazifa qóşiş, sizni kutayotgan işlarni kóriş, izoh yoziş, oddiy qadamlarni tasdiqlaş yoki rad etiş. Buning uçun bot vazifa va qadam nomlarini suhbatga yuboradi, Telegram ularni saqlab qoladi. Taşqariga biror narsa yuboradigan, ulanişdan foydalanadigan yoki maxfiy vazifaga oid qadamlar bóyiça qaror baribir Ensemus’da qilinadi.',
       ru: 'Если это включено, вы можете отправлять боту команды из подключённого выше чата: добавлять задачи, смотреть, что вас ждёт, оставлять комментарии, согласовывать или отклонять простые шаги. Для этого бот отправляет в чат названия задач и шагов, и они сохраняются в Telegram. Решения по шагам, которые отправляют что-то наружу, используют подключение или касаются конфиденциальных задач, по-прежнему принимаются в Ensemus.',
     },
   'For the whole company: {detail}.': {
@@ -73,7 +73,7 @@ export const NOTIFICATIONS: Phrases = {
     ru: '{code} и название: новая задача для вас',
   },
   '{code}: what waits for you, each with a code for a day': {
-    uz: '{code}: sizni kutayotgan işlar, har birining bir kun amal qiladigan kodi bor',
+    uz: '{code}: sizni kutayotgan işlar. Har birining kodi bor, u bir kun işlaydi',
     ru: '{code}: что вас ждёт, у каждого пункта свой код, он действует один день',
   },
   '{code}, a code and your text: a comment on that work': {
@@ -111,24 +111,24 @@ export const NOTIFICATIONS: Phrases = {
   'Email settings': { uz: 'Elektron poçta sozlamalari', ru: 'Настройки почты' },
   'You are all caught up': { uz: 'Yangi xabar yóq', ru: 'Новых сообщений нет' },
   'Nothing here. When a decision needs you, or something you own changes, it appears here.': {
-    uz: 'Hozirça bu yer bóş. Sizning qaroringiz kerak bólsa yoki siz mas’ul bólgan işda ózgariş bólsa, xabar şu yerda kórinadi.',
+    uz: 'Hozirça bóş. Qaroringiz kerak bólsa yoki siz mas’ul bólgan narsa ózgarsa, xabar şu yerda çiqadi.',
     ru: 'Пока здесь пусто. Когда понадобится ваше решение или изменится то, за что вы отвечаете, сообщение появится здесь.',
   },
   'Opening notification': { uz: 'Xabar oçilmoqda', ru: 'Открываем сообщение' },
   Reminder: { uz: 'Eslatma', ru: 'Напоминание' },
   New: { uz: 'Yangi', ru: 'Новое' },
   'Email notifications': {
-    uz: 'Elektron poçtaga bildirişnomalar',
+    uz: 'Xat orqali bildirişnomalar',
     ru: 'Уведомления по электронной почте',
   },
-  'Approvals and reviews': { uz: 'Tasdiqlaş va tekşiruvlar', ru: 'Согласования и проверки' },
+  'Approvals and reviews': { uz: 'Tasdiq va tekşiruvlar', ru: 'Согласования и проверки' },
   'A decision waiting for you, reminders about one, and what was decided about your work.': {
-    uz: 'Sizdan qaror kutilganda, bu haqda eslatma kelganda va vazifangiz bóyiça qaror qabul qilinganda.',
+    uz: 'Qaroringiz kutilganda, bu haqda eslatma kelganda va vazifangiz bóyiça qaror çiqqanda.',
     ru: 'Когда нужно ваше решение, когда приходит напоминание о нём и когда приняли решение по вашей задаче.',
   },
-  'Answers and mentions': { uz: 'Javoblar va izohda tilga olişlar', ru: 'Ответы и упоминания' },
+  'Answers and mentions': { uz: 'Javoblar va sizga atalgan izohlar', ru: 'Ответы и упоминания' },
   'When the answer to a question you asked is ready, or someone mentions you in a comment.': {
-    uz: 'Savolingizga javob tayyor bólganda yoki kimdir izohda sizni tilga olganda.',
+    uz: 'Savolingizga javob tayyor bólganda yoki kimdir izohda sizni belgilaganda.',
     ru: 'Когда готов ответ на ваш вопрос или вас упомянули в комментарии.',
   },
   Billing: { uz: 'Tólovlar', ru: 'Оплата' },
@@ -163,7 +163,7 @@ export const NOTIFICATIONS: Phrases = {
   },
   'Choose what we email you about in this company. Everything still appears in your inbox, whatever you choose here.':
     {
-      uz: 'Şu kompaniya bóyiça qaysi xabarlar elektron poçtangizga kelişini tanlang. Nimani tanlasangiz ham, barça xabarlar “Xabarlar” bólimida kórinadi.',
+      uz: 'Şu kompaniya bóyiça qaysi xatlar kelişini tanlang. Nimani tanlasangiz ham, hamma narsa “Xabarlar” bólimida kórinadi.',
       ru: 'Выберите, о чём писать вам на почту в этой компании. Во «Входящих» появится всё, что бы вы ни выбрали.',
     },
   'Your email settings are saved.': {
@@ -172,20 +172,20 @@ export const NOTIFICATIONS: Phrases = {
   },
   'Email isn’t set up here yet, so for now everything comes to your inbox. Your choices are kept for when it is.':
     {
-      uz: 'Elektron poçta hali sozlanmagan, şuning uçun hozirça barça xabarlar “Xabarlar” bólimiga keladi. Tanlovingiz saqlanadi va poçta sozlangaç kuçga kiradi.',
+      uz: 'Xat yuboriş hali sozlanmagan, şuning uçun hozirça hammasi “Xabarlar” bólimiga keladi. Tanlovingiz saqlanadi va xat yuboriş sozlangaç işlaydi.',
       ru: 'Отправка писем ещё не настроена, поэтому пока всё приходит во «Входящие». Ваш выбор сохранится и начнёт действовать, когда её настроят.',
     },
   'We only email addresses that have been confirmed, so nothing is sent to you yet.': {
-    uz: 'Xatlar faqat tasdiqlangan manzillarga yuboriladi, şuning uçun sizga hozirça xat kelmaydi.',
+    uz: 'Xatlarni faqat tasdiqlangan manzillarga yuboramiz, şuning uçun sizga hozirça xat kelmaydi.',
     ru: 'Письма отправляются только на подтверждённые адреса, поэтому пока вы их не получаете.',
   },
   'How to email you about {topic}': {
-    uz: 'Elektron poçtaga xat yuboriş: {topic}',
+    uz: 'Xatlar qanday kelsin: {topic}',
     ru: 'Письма на почту: {topic}',
   },
   'A few emails always come, because they are about your company’s access to Ensemus: when someone from support asks to look at something, or your company’s account changes.':
     {
-      uz: 'Ayrim xatlar har doim keladi, çunki ular kompaniyangizning Ensemus’dan foydalaniş huquqiga taalluqli: yordam xizmati biror ma’lumotni kóriş uçun ruxsat sóraganda yoki kompaniya hisobi ózgarganda.',
+      uz: 'Ayrim xatlar har doim keladi, çunki ular kompaniyangizning Ensemus’dan foydalaniş huquqiga oid: yordam xizmati biror narsani kórişga ruxsat sóraganda yoki kompaniya hisobi ózgarganda.',
       ru: 'Некоторые письма приходят всегда, потому что касаются доступа вашей компании к Ensemus: когда служба поддержки просит разрешения что-то посмотреть или когда меняется аккаунт компании.',
     },
   'Save email settings': {
@@ -219,17 +219,17 @@ export const NOTIFICATIONS: Phrases = {
     ru: 'Устройство с включёнными уведомлениями',
   },
   'Waiting for you to press Start in Telegram': {
-    uz: 'Telegram’da “Start” tugmasini bosing, ulaniş şuni kutmoqda',
+    uz: 'Telegram’da “Start” tugmasini bosişingiz kutilmoqda',
     ru: 'Осталось нажать «Start» в Telegram',
   },
   'The link ran out before it was used': {
-    uz: 'Havola muddati tugagan, undan foydalanilmagan',
+    uz: 'Havola işlatilmadi, muddati ótdi',
     ru: 'Срок действия ссылки истёк, ею не воспользовались',
   },
   'It stopped.': { uz: 'Bildirişnomalar tóxtagan.', ru: 'Уведомления остановлены.' },
   'A short alert when something needs you, sent as it happens. It says only what kind of thing is waiting and links to your inbox. Nothing about the work itself is sent.':
     {
-      uz: 'Sizning iştirokingiz kerak bólganda darhol keladigan qisqa bildirişnoma. Unda faqat qanday masala kutayotgani va “Xabarlar” bólimiga havola bóladi. Vazifaning ózi haqida heç narsa yuborilmaydi.',
+      uz: 'Sizdan biror narsa kerak bólganda darhol qisqa bildirişnoma keladi. Unda faqat nima kutayotganining turi va “Xabarlar” bólimiga havola bóladi. Vazifaning ózi haqida heç narsa yuborilmaydi.',
       ru: 'Короткое уведомление приходит сразу, когда нужно ваше участие. В нём указано только, какого рода вопрос вас ждёт, и есть ссылка на «Входящие». О самой задаче ничего не отправляется.',
     },
   'Saved.': { uz: 'Saqlandi.', ru: 'Сохранено.' },
@@ -247,11 +247,14 @@ export const NOTIFICATIONS: Phrases = {
   },
   'Alerts come for the topics you get by email as they happen, and only those ticked here. A few about your company’s access always come.':
     {
-      uz: 'Bildirişnomalar elektron poçtaga “Darhol” tanlangan mavzular bóyiça va faqat şu yerda belgilanganlari uçun keladi. Kompaniyangizning Ensemus’dan foydalaniş huquqiga oid ayrim bildirişnomalar har doim keladi.',
+      uz: 'Bildirişnomalar faqat xatlari “Darhol” keladigan va şu yerda belgilangan mavzular bóyiça keladi. Kompaniyangizning Ensemus’dan foydalaniş huquqiga oid ayrim bildirişnomalar har doim keladi.',
       ru: 'Уведомления приходят по темам, для которых в настройках почты выбрано «Сразу», и только по отмеченным здесь. Некоторые уведомления о доступе вашей компании приходят всегда.',
     },
   'since {when}': { uz: '(ulangan vaqti: {when})', ru: '(подключено: {when})' },
-  'Alert me about': { uz: 'Nimalar haqida bildirişnoma kelsin', ru: 'О чём присылать уведомления' },
+  'Alert me about': {
+    uz: 'Nimalar haqida bildirişnoma kelsin',
+    ru: 'О чём присылать уведомления',
+  },
   'Save topics': { uz: 'Mavzularni saqlaş', ru: 'Сохранить темы' },
   'Remove {label}': { uz: 'Olib taşlaş: {label}', ru: 'Убрать: {label}' },
   'Nothing more is sent there. To get alerts there again, connect it again.': {
@@ -261,7 +264,7 @@ export const NOTIFICATIONS: Phrases = {
   Telegram: { uz: 'Telegram', ru: 'Telegram' },
   'Alerts come from the bot @{telegramBot}. Telegram keeps what it is sent, which is why an alert never says more than what kind of thing is waiting.':
     {
-      uz: 'Bildirişnomalarni @{telegramBot} boti yuboradi. Yuborilgan xabarlar Telegram’da saqlanib qoladi, şuning uçun bildirişnomada faqat qanday masala kutayotgani yoziladi.',
+      uz: 'Bildirişnomalarni @{telegramBot} boti yuboradi. Telegram yuborilgan xabarlarni saqlab qoladi, şuning uçun bildirişnomada faqat nima kutayotganining turi yoziladi.',
       ru: 'Уведомления присылает бот @{telegramBot}. Всё отправленное сохраняется в Telegram, поэтому в уведомлении указано только, какого рода вопрос вас ждёт.',
     },
   'This phone or computer': { uz: 'Şu telefon yoki kompyuter', ru: 'Этот телефон или компьютер' },

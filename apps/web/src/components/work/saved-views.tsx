@@ -28,7 +28,10 @@ export function SavedViews({
 }) {
   const base = `/o/${organizationId}`;
   const current = savedQueryOf(address);
-  const canSave = isFiltered(address) && !views.some((view) => view.query === current);
+  // A board or a calendar is worth keeping with no filter at all. The plain list is one press away already.
+  const canSave =
+    (isFiltered(address) || address.view !== 'list') &&
+    !views.some((view) => view.query === current);
   return (
     <section className="card fields gap-above-large" aria-labelledby="saved-views-heading">
       <h2 id="saved-views-heading">{t('Saved filters')}</h2>

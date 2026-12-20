@@ -56,3 +56,14 @@ export type InviteFormState = {
   /** It was also emailed to the address invited (0571). False where no mail is sent. */
   emailed?: boolean;
 };
+
+export type NoteFormState = {
+  code?: string;
+  message?: string;
+  /** What was typed, so a refused save loses none of it. */
+  text?: string;
+  /** The text it was typed over. */
+  was?: string;
+  /** What the note says now, when it was saved somewhere else first. */
+  latest?: string;
+};

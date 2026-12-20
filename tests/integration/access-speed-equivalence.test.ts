@@ -399,11 +399,12 @@ describe('the quicker access rules give the answers the old ones gave', () => {
       [orgA],
     );
     // Which records these fall on changes with their ids. Restricted work of the member whose schedule and rule
-    // are asked about below is left out, so they always have something those two may not read.
+    // are asked about below is left out, so they always have something those two may not read. So are the two
+    // pieces of work the onboarding below is for (70 and 71), so it always has something it may read.
     await run(
       `create temp table numbered_record as select record_kind kind,record_id id,row_number() over(partition by record_kind order by record_id)::int n
       from knowledge.structured_record_catalog where organization_id=$1
-        and record_id not in (select id from numbered_work where owner=$2 and classification='restricted')`,
+        and record_id not in (select id from numbered_work where (owner=$2 and classification='restricted') or n in (70,71))`,
       [orgA, people[3]],
     );
     // Deleted, with and without the catalog having caught up.

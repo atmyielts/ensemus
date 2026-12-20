@@ -53,7 +53,7 @@ const focusedLink = (page: Page) =>
   });
 
 /** Presses Tab until a link of this name has focus. Reaching it this way is the test. */
-async function tabTo(page: Page, name: string, limit = 20) {
+async function tabTo(page: Page, name: string, limit = 22) {
   for (let presses = 0; presses < limit; presses += 1) {
     await page.keyboard.press('Tab');
     const stop = await focusedLink(page);

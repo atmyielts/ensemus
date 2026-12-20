@@ -14,7 +14,7 @@ export const KNOWLEDGE: Phrases = {
       many: 'В доступных вам документах найдено {count} фрагментов',
     },
   },
-  'No matching passages': { uz: 'Mos parçalar topilmadi', ru: 'Подходящих фрагментов нет' },
+  'No matching passages': { uz: 'Mos parça topilmadi', ru: 'Подходящих фрагментов нет' },
   'Nothing in the documents you can read uses those words. Try fewer or different words.': {
     uz: 'Sizga oçiq hujjatlarda bu sózlar uçramadi. Sózlarni kamaytirib yoki boşqaça yozib kóring.',
     ru: 'В доступных вам документах таких слов нет. Сократите запрос или попробуйте другие слова.',
@@ -42,7 +42,7 @@ export const KNOWLEDGE: Phrases = {
   },
   ' or ': { uz: ' yoki ', ru: ' или ' },
   'For questions up to {level}.': {
-    uz: 'Savol maxfiyligi uçun eng yuqori daraja: “{level}”.',
+    uz: 'Eng kópi bilan “{level}” darajasidagi savollar uçun.',
     ru: 'Для вопросов с уровнем не выше «{level}».',
   },
   'Open original source': { uz: 'Asl manbani oçiş', ru: 'Открыть первоисточник' },
@@ -55,25 +55,28 @@ export const KNOWLEDGE: Phrases = {
     ru: 'Из текущей версии документа',
   },
   '(version {version})': { uz: '({version}-versiya)', ru: '(версия {version})' },
-  '· last changed {when}': { uz: '· oxirgi ózgariş: {when}', ru: '· последнее изменение: {when}' },
+  '· last changed {when}': {
+    uz: '· oxirgi ózgariş: {when}',
+    ru: '· последнее изменение: {when}',
+  },
   'A newer version of this document has arrived since. Check this passage before you rely on it.': {
     uz: 'Keyinroq hujjatning yangi versiyasi qóşilgan. Bu parçadan foydalanişdan oldin uni tekşiring.',
     ru: 'С тех пор появилась новая версия документа. Проверьте этот фрагмент, прежде чем на него опираться.',
   },
   'This model isn’t available on your plan yet. Add your own model to use it.': {
-    uz: 'Bu model sizning tarifingizda hali mavjud emas. Undan foydalaniş uçun óz modelingizni qóşing.',
+    uz: 'Tarifingizda hali bu model yóq. Undan foydalaniş uçun óz modelingizni qóşing.',
     ru: 'На вашем тарифе эта модель пока недоступна. Чтобы ею пользоваться, добавьте свою модель.',
   },
   'No approved AI model could take this question with the passages it needs, so no answer was written. Ask an owner or admin to check the approval for answers in the AI model settings, then ask again.':
     {
-      uz: 'Tasdiqlangan AI modellarining heç biri bu savolni kerakli parçalar bilan birga qabul qila olmadi, şuning uçun javob yozilmadi. Taşkilot egasi yoki administratordan AI modellari sozlamalarida javob beriş uçun berilgan tasdiqni tekşirişni sórang, keyin savolni qayta bering.',
+      uz: 'Tasdiqlangan AI modellarining heç biri bu savolni kerakli parçalar bilan qabul qila olmadi, şuning uçun javob yozilmadi. Taşkilot egasi yoki administratordan AI modellari sozlamalarida javoblar uçun berilgan tasdiqni tekşirişni sórang, keyin savolni qayta bering.',
       ru: 'Ни одна одобренная модель ИИ не смогла принять вопрос вместе с нужными фрагментами, поэтому ответа нет. Попросите владельца организации или администратора проверить в настройках моделей ИИ, какие модели одобрены для ответов, и задайте вопрос снова.',
     },
   '{amount} estimated': { uz: 'taxminan {amount}', ru: 'примерно {amount}' },
   'Company knowledge': { uz: 'Kompaniya bilimlar bazasi', ru: 'База знаний компании' },
   'The documents your team relies on. Find a passage in them, or ask a question and see exactly where the answer came from.':
     {
-      uz: 'Jamoangiz işida foydalanadigan hujjatlar. Ulardan kerakli parçani toping yoki savol bering: javob qayerdan olingani aniq kórsatiladi.',
+      uz: 'Jamoangiz foydalanadigan hujjatlar. Kerakli parçani toping yoki savol bering: javob qayerdan olingani aniq kórinadi.',
       ru: 'Документы, с которыми работает ваша команда. Найдите в них нужный фрагмент или задайте вопрос: в ответе будет указано, откуда он взят.',
     },
   'Add a source': { uz: 'Manba qóşiş', ru: 'Добавить источник' },
@@ -87,12 +90,12 @@ export const KNOWLEDGE: Phrases = {
   },
   'When someone shares documents with you, you can search them and ask questions about them here.':
     {
-      uz: 'Hujjatlar siz uçun oçilgaç, şu yerda ular içida qidirib, savol berişingiz mumkin.',
+      uz: 'Kimdir sizga hujjat oçsa, şu yerda uning içida qidirib, savol berişingiz mumkin.',
       ru: 'Когда вам откроют доступ к документам, здесь можно будет искать по ним и задавать вопросы.',
     },
   'Knowledge sources': { uz: 'Bilimlar bazasi manbalari', ru: 'Источники базы знаний' },
   'Source with limited access': {
-    uz: 'Kirişi çeklangan manba',
+    uz: 'Hammaga oçiq bólmagan manba',
     ru: 'Источник с ограниченным доступом',
   },
   'Connected source': { uz: 'Ulangan tizimdan', ru: 'Из подключённой системы' },
@@ -102,7 +105,7 @@ export const KNOWLEDGE: Phrases = {
     ru: '· добавлено в поиск: {when}',
   },
   '· Its contents are not shared with you.': {
-    uz: '· Mazmuni siz uçun oçilmagan.',
+    uz: '· Mazmuni sizga oçilmagan.',
     ru: '· Содержимое вам не открыто.',
   },
   'More sources': { uz: 'Yana manbalar', ru: 'Ещё источники' },
@@ -119,7 +122,7 @@ export const KNOWLEDGE: Phrases = {
   'No questions yet': { uz: 'Hali savollar yóq', ru: 'Вопросов пока нет' },
   'Ask about your company’s documents, and each answer is kept here with the passages it came from.':
     {
-      uz: 'Kompaniya hujjatlari bóyiça savol bering. Har bir javob asos bólgan parçalari bilan birga şu yerda saqlanadi.',
+      uz: 'Kompaniya hujjatlari bóyiça savol bering. Har bir javob qaysi parçalardan olingani bilan birga şu yerda saqlanadi.',
       ru: 'Задайте вопрос по документам компании. Каждый ответ сохранится здесь вместе с фрагментами, на которых он основан.',
     },
   'Your questions': { uz: 'Savollaringiz', ru: 'Ваши вопросы' },
@@ -128,12 +131,12 @@ export const KNOWLEDGE: Phrases = {
   'Ask company knowledge': { uz: 'Bilimlar bazasiga savol beriş', ru: 'Вопрос к базе знаний' },
   'Ask in your own words. The answer is written from the documents you can read, and shows you the passages it used.':
     {
-      uz: 'Savolni óz sózlaringiz bilan yozing. Javob sizga oçiq hujjatlar asosida tuziladi va qaysi parçalarga tayangani kórsatiladi.',
+      uz: 'Savolni óz sózlaringiz bilan yozing. Javob siz óqiy oladigan hujjatlar asosida yoziladi va qaysi parçalardan olingani kórsatiladi.',
       ru: 'Спросите своими словами. Ответ составляется по доступным вам документам, и к нему приложены использованные фрагменты.',
     },
   'No AI model is approved to answer questions right now, so a question asked here cannot be answered.':
     {
-      uz: 'Hozir savollarga javob beriş uçun birorta ham AI modeli tasdiqlanmagan, şuning uçun bu yerda berilgan savolga javob kelmaydi.',
+      uz: 'Hozir savollarga javob beriş uçun AI modeli tasdiqlanmagan, şuning uçun bu yerda berilgan savolga javob kelmaydi.',
       ru: 'Сейчас для ответов на вопросы не одобрена ни одна модель ИИ, поэтому ответить здесь на вопрос не получится.',
     },
   '{link} first.': { uz: 'Avval {link}.', ru: 'Сначала {link}.' },
@@ -170,7 +173,7 @@ export const KNOWLEDGE: Phrases = {
       ru: 'Выберите уровень по самым закрытым сведениям в вопросе. Если для этого уровня не одобрена ни одна модель ИИ, вопрос никуда не отправится.',
     },
   'The most private level with an approved model is {highest}.': {
-    uz: 'Tasdiqlangan model bor eng yuqori daraja: “{highest}”.',
+    uz: 'Tasdiqlangan modeli bor eng maxfiy daraja: “{highest}”.',
     ru: 'Самый высокий уровень, для которого есть одобренная модель: «{highest}».',
   },
   'Which AI model should answer?': {
@@ -215,12 +218,12 @@ export const KNOWLEDGE: Phrases = {
     },
   'This question could not be answered with your current access and the AI models your company allows at its level of privacy.':
     {
-      uz: 'Hozirgi ruxsatlaringiz va kompaniyangiz şu maxfiylik darajasi uçun ruxsat bergan AI modellari bilan bu savolga javob berib bólmadi.',
+      uz: 'Hozirgi ruxsatlaringiz va kompaniyangiz şu maxfiylik darajasi uçun ruxsat bergan AI modellari bilan bu savolga javob topilmadi.',
       ru: 'С вашим текущим доступом и моделями ИИ, которые компания разрешает для этого уровня конфиденциальности, ответить на вопрос не удалось.',
     },
   'The answer could not be finished. Check that the documents are still available, then ask again.':
     {
-      uz: 'Javobni oxiriga yetkazib bólmadi. Hujjatlar hali mavjudligini tekşirib, savolni qayta bering.',
+      uz: 'Javob oxiriga yetmadi. Hujjatlar hali oçiqligini tekşirib, savolni qayta bering.',
       ru: 'Не удалось подготовить ответ. Проверьте, доступны ли ещё документы, и задайте вопрос снова.',
     },
   'How private': { uz: 'Maxfiylik darajasi', ru: 'Уровень конфиденциальности' },

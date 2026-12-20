@@ -40,6 +40,8 @@ A chat takes commands for one company at a time.
 - `/reply`, a code and your text: a comment on that work.
 - `/approve` and a code: approve that step.
 - `/reject`, a code and why: reject that step.
+- `/ask` and what you need: ask [your own assistant](my-assistant.md). The answer is kept in Ensemus.
+- A voice message, if your company allows voice: the bot writes back what it heard, and `/yes` asks your assistant for it.
 
 The bot answers within a minute or so.
 

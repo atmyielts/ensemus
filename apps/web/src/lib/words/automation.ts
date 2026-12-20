@@ -6,20 +6,20 @@ import type { Phrases } from '../text';
 export const AUTOMATION: Phrases = {
   'The clocks go forward that day, so {clock} never happens in {zone}. Choose an earlier or later time.':
     {
-      uz: 'Bu kuni soat oldinga suriladi, şuning uçun {zone} vaqtida soat {clock} bólmaydi. Ertaroq yoki keçroq vaqtni tanlang.',
+      uz: 'Bu kuni soat oldinga suriladi, şuning uçun {zone} vaqtida soat {clock} bólmaydi. Undan oldingi yoki keyingi vaqtni tanlang.',
       ru: 'В этот день часы переводят вперёд, поэтому времени {clock} не будет (часовой пояс: {zone}). Выберите время раньше или позже.',
     },
   'This is the one your device uses. Change it if the time above is somewhere else.': {
-    uz: 'Qurilmangizdagi vaqt mintaqasi tanlangan. Yuqoridagi vaqt boşqa joyga tegişli bólsa, uni ózgartiring.',
+    uz: 'Hozir qurilmangizdagi vaqt mintaqasi tanlangan. Yuqoridagi vaqt boşqa joyniki bólsa, uni ózgartiring.',
     ru: 'Выбран часовой пояс вашего устройства. Измените его, если время выше указано для другого места.',
   },
   'Choose the place whose clock shows the time above.': {
-    uz: 'Yuqoridagi vaqt qaysi joyga tegişli ekanini tanlang.',
+    uz: 'Yuqoridagi vaqt qaysi joyniki ekanini tanlang.',
     ru: 'Выберите, для какого места указано время выше.',
   },
   'Choose a time zone': { uz: 'Vaqt mintaqasini tanlang', ru: 'Выберите часовой пояс' },
   'The clocks go back that day, so {clock} happens twice. Which one do you mean?': {
-    uz: 'Bu kuni soat orqaga suriladi, şuning uçun soat {clock} ikki marta bóladi. Qaysi biri nazarda tutilgan?',
+    uz: 'Bu kuni soat orqaga suriladi, şuning uçun soat {clock} ikki marta bóladi. Qaysi birini tanlaysiz?',
     ru: 'В этот день часы переводят назад, поэтому время {clock} наступит дважды. Какое из них вы имеете в виду?',
   },
   'The first {clock}': { uz: 'Birinçi {clock}', ru: 'Первое {clock}' },
@@ -112,11 +112,11 @@ export const AUTOMATION: Phrases = {
     ru: 'Когда на веб-адрес правила приходит запрос',
   },
   'give it to {name}': {
-    uz: '{name} mas’ul etib tayinlanadi',
+    uz: '{name} mas’ul qilib tayinlanadi',
     ru: 'назначить ответственным сотрудника {name}',
   },
   'give it to someone who is not here now': {
-    uz: 'endi taşkilotda işlamaydigan xodim mas’ul etib tayinlanadi',
+    uz: 'endi taşkilotda işlamaydigan xodim mas’ul qilib tayinlanadi',
     ru: 'назначить ответственным сотрудника, которого уже нет в организации',
   },
   'alert its owner': {
@@ -217,15 +217,15 @@ export const AUTOMATION: Phrases = {
     },
   },
   'The person it belongs to is no longer an active member, so nobody was left for it to act as.': {
-    uz: 'Bu vazifalar tegişli bólgan xodim endi taşkilotda faol emas, şuning uçun ularni uning nomidan yaratib bólmaydi.',
+    uz: 'Vazifalar biriktirilgan xodim endi taşkilotda faol emas, şuning uçun ularni uning nomidan yaratib bólmaydi.',
     ru: 'Сотрудник, от имени которого создаются задачи, больше не активен в организации, поэтому создавать их не от кого.',
   },
   'The person it belongs to may no longer create this work.': {
-    uz: 'Bu vazifalar tegişli bólgan xodimda endi bunday vazifa yaratiş huquqi yóq.',
+    uz: 'Vazifalar biriktirilgan xodimda endi bunday vazifa yaratişga ruxsat yóq.',
     ru: 'У сотрудника, от имени которого создаются задачи, больше нет права создавать такую задачу.',
   },
   'The person it belongs to may no longer run assistants.': {
-    uz: 'Bu vazifalar tegişli bólgan xodimda endi yordamçilarni işga tuşiriş huquqi yóq.',
+    uz: 'Vazifalar biriktirilgan xodimda endi yordamçilarni işga tuşirişga ruxsat yóq.',
     ru: 'У сотрудника, от имени которого создаются задачи, больше нет права запускать ассистентов.',
   },
   'That assistant version is no longer published.': {
@@ -238,11 +238,11 @@ export const AUTOMATION: Phrases = {
   },
   'Saved. Have your mail service forward each message to this address as JSON. It is shown only now: keep it secret, like a password.':
     {
-      uz: 'Saqlandi. Poçta xizmatingizni har bir xatni şu manzilga JSON kórinişida yuboradigan qilib sozlang. Manzil faqat hozir kórsatiladi: uni parol kabi sir saqlang.',
+      uz: 'Saqlandi. Poçta xizmatingizni şunday sozlang: u har bir xatni şu manzilga JSON kórinişida yuborsin. Manzil faqat hozir kórsatiladi: uni parol kabi sir saqlang.',
       ru: 'Сохранено. Настройте почтовый сервис так, чтобы он пересылал каждое письмо на этот адрес в формате JSON. Адрес показывается только сейчас: храните его в секрете, как пароль.',
     },
   'The body is {fields}. The same message sent twice is kept once.': {
-    uz: 'Sórov tarkibi: {fields}. Bitta xat ikki marta yuborilsa ham, bir marta saqlanadi.',
+    uz: 'Sórov tarkibi: {fields}. Bitta xat ikki marta kelsa ham, bir marta saqlanadi.',
     ru: 'Содержимое запроса: {fields}. Если одно письмо придёт дважды, оно сохранится один раз.',
   },
   'Address people write to': { uz: 'Xat yoziladigan manzil', ru: 'Адрес, на который пишут' },
@@ -283,7 +283,7 @@ export const AUTOMATION: Phrases = {
     ru: 'Одного из указанных сотрудников нет в организации, или под это имя подходит несколько человек.',
   },
   'That combination cannot work. Email and webhook rules can only create work and alert.': {
-    uz: 'Bunday qoida işlamaydi. Xat yoki vebhuk bilan işga tuşadigan qoidalar faqat vazifa yaratişi va bildirişnoma yuborişi mumkin.',
+    uz: 'Bunday qoida işlamaydi. Xat yoki webhook bilan işga tuşadigan qoida faqat vazifa yarata oladi va bildirişnoma yubora oladi.',
     ru: 'Такое сочетание не сработает. Правила для писем и вебхуков могут только создавать задачи и отправлять уведомления.',
   },
   'Saved. Send a POST to this address to set the rule off. It is shown only now: keep it secret, like a password.':
@@ -310,7 +310,7 @@ export const AUTOMATION: Phrases = {
   'Draft the rule': { uz: 'Qoida qoralamasini tayyorlaş', ru: 'Подготовить черновик правила' },
   'Check the draft below. It acts as you, on work you can change, and only on public or internal work unless you narrow it.':
     {
-      uz: 'Quyidagi qoralamani tekşiring. Qoida sizning nomingizdan, siz ózgartira oladigan vazifalarda işlaydi. U faqat “Oçiq” va “Içki” vazifalarga taalluqli, bu doirani yanada toraytiriş mumkin.',
+      uz: 'Quyidagi qoralamani tekşiring. Qoida sizning nomingizdan, siz ózgartira oladigan vazifalarda işlaydi. U faqat “Oçiq” va “Içki” vazifalarga qóllanadi, xohlasangiz, bu doirani yana toraytirişingiz mumkin.',
       ru: 'Проверьте черновик ниже. Правило действует от вашего имени и только с задачами, которые вы можете изменять. Оно применяется к задачам с доступом «Открыто» и «Для сотрудников», этот круг можно сузить.',
     },
   'Save rule': { uz: 'Qoidani saqlaş', ru: 'Сохранить правило' },
@@ -374,10 +374,9 @@ export const AUTOMATION: Phrases = {
     ru: 'Правила никогда не применяются к конфиденциальным и строго конфиденциальным задачам.',
   },
   'Public or internal': { uz: 'Oçiq yoki içki', ru: 'Открыто или для сотрудников' },
-  Then: { uz: 'Nima qilinadi', ru: 'Что сделать' },
   'For an email or a web address, one step has to create work, and no step can give work away or move its due date. For the others, no step can create work.':
     {
-      uz: 'Qoida xat yoki veb-manzilga kelgan sórov bilan işga tuşsa, qadamlardan biri vazifa yaratişi şart, mas’ulni almaştiriş va muddatni uzaytiriş esa mumkin emas. Boşqa hollarda vazifa yaratib bólmaydi.',
+      uz: 'Qoida xat yoki veb-manzilga sórov kelganda işga tuşsa, qadamlardan biri vazifa yaratişi şart. Bunday qoidada mas’ulni almaştirib yoki muddatni uzaytirib bólmaydi. Boşqa qoidalarda esa vazifa yaratib bólmaydi.',
       ru: 'Если правило запускает письмо или запрос на веб-адрес, один из шагов должен создавать задачу, а сменить ответственного или перенести срок нельзя. В остальных случаях создать задачу нельзя.',
     },
   'Step {number}': { uz: '{number}-qadam', ru: 'Шаг {number}' },
@@ -437,7 +436,7 @@ export const AUTOMATION: Phrases = {
   'Make API key': { uz: 'API kalitini yaratiş', ru: 'Создать ключ API' },
   'Address (https)': { uz: 'Manzil (https)', ru: 'Адрес (https)' },
   'Tell it when': { uz: 'Qaysi hollarda xabar beriladi', ru: 'О чём сообщать' },
-  'Add webhook': { uz: 'Vebhuk qóşiş', ru: 'Добавить вебхук' },
+  'Add webhook': { uz: 'Webhook qóşiş', ru: 'Добавить вебхук' },
   'Read the work': { uz: 'Vazifani óqiş', ru: 'Прочитать задачу' },
   'Read attached files': {
     uz: 'Biriktirilgan fayllarni óqiş',
@@ -472,7 +471,7 @@ export const AUTOMATION: Phrases = {
   Finance: { uz: 'Moliya', ru: 'Финансы' },
   'Accountant assistant': { uz: 'Buxgalter yordamçisi', ru: 'Ассистент бухгалтера' },
   'Checks incoming invoices against the work, and drafts payment notes for a person.': {
-    uz: 'Kelgan hisob-fakturalarni vazifa ma’lumotlari bilan soliştiradi va tólov izohi qoralamasini xodim uçun tayyorlaydi.',
+    uz: 'Kelgan hisob-fakturalarni vazifa ma’lumotlari bilan soliştiradi va xodim uçun tólov izohi qoralamasini tayyorlaydi.',
     ru: 'Сверяет входящие счета с данными задачи и готовит для сотрудника черновики примечаний к оплате.',
   },
   'Invoice check': { uz: 'Hisob-fakturani tekşiriş', ru: 'Проверка счёта' },
@@ -482,7 +481,7 @@ export const AUTOMATION: Phrases = {
     ru: 'Счета из почты становятся задачами',
   },
   'Overdue finance work is flagged': {
-    uz: 'Muddati ótgan moliya vazifalari haqida bildirişnoma keladi',
+    uz: 'Moliya vazifasining muddati ótsa, bildirişnoma keladi',
     ru: 'Уведомления о просроченных финансовых задачах',
   },
   'HR onboarding assistant': {
@@ -499,7 +498,7 @@ export const AUTOMATION: Phrases = {
   },
   'Welcome note': { uz: 'Kutib oliş xati', ru: 'Приветственное письмо' },
   'Onboarding due soon is flagged': {
-    uz: 'Yangi xodimlar bóyiça muddati yaqin vazifalar haqida bildirişnoma keladi',
+    uz: 'Yangi xodim bóyiça vazifa muddati yaqinlaşsa, bildirişnoma keladi',
     ru: 'Уведомления о близких сроках по новым сотрудникам',
   },
   Sales: { uz: 'Savdo', ru: 'Продажи' },
@@ -545,7 +544,7 @@ export const AUTOMATION: Phrases = {
   'Compare quotes': { uz: 'Takliflarni soliştiriş', ru: 'Сравнение предложений' },
   'Purchase request': { uz: 'Xarid arizasi', ru: 'Заявка на закупку' },
   'Overdue purchases are flagged': {
-    uz: 'Muddati ótgan xaridlar haqida bildirişnoma keladi',
+    uz: 'Xarid muddati ótsa, bildirişnoma keladi',
     ru: 'Уведомления о просроченных закупках',
   },
   'department:People': { uz: 'Kadrlar', ru: 'Кадры' },
@@ -579,7 +578,7 @@ export const AUTOMATION: Phrases = {
   },
   'Optional. Each time, it starts as you, with what you may do that day. If it cannot start, the work is still made and this pauses until you look.':
     {
-      uz: 'Ixtiyoriy. Yordamçi har safar sizning nomingizdan, óşa kungi huquqlaringiz doirasida işga tuşadi. Işga tuşa olmasa ham vazifa yaratiladi, keyingilari esa siz tekşirguningizça tóxtatib turiladi.',
+      uz: 'Ixtiyoriy. Yordamçi har safar sizning nomingizdan, óşa kungi huquqlaringiz doirasida işga tuşadi. Işga tuşmasa ham vazifa yaratiladi, lekin keyingilari siz tekşirguningizça tóxtatib turiladi.',
       ru: 'Необязательно. Каждый раз ассистент запускается от вашего имени и с теми правами, которые есть у вас в этот день. Если запустить его не удастся, задача всё равно будет создана, а следующие приостановятся, пока вы не проверите.',
     },
   'No assistant': { uz: 'Yordamçisiz', ru: 'Без ассистента' },
@@ -595,7 +594,7 @@ export const AUTOMATION: Phrases = {
   'By month': { uz: 'Oy bóyiça', ru: 'По месяцам' },
   'How often': { uz: 'Qançalik tez-tez', ru: 'Как часто' },
   '1 means every one, and 2 means every second one.': {
-    uz: '1 — har bir kun, hafta yoki oyda, 2 — har ikkinçisida.',
+    uz: '1 — har kuni, har hafta yoki har oy, 2 — kun ora, hafta ora yoki oy ora.',
     ru: '1 — каждый день, неделю или месяц, 2 — каждый второй.',
   },
   'On these days': { uz: 'Hafta kunlari', ru: 'Дни недели' },
@@ -622,7 +621,7 @@ export const AUTOMATION: Phrases = {
     ru: 'Задача появится примерно в течение 15 минут после этого времени.',
   },
   'The place whose clock shows that time.': {
-    uz: 'Yuqoridagi vaqt qaysi joyga tegişli ekani.',
+    uz: 'Yuqoridagi vaqt şu joy bóyiça olinadi.',
     ru: 'Для какого места указано это время.',
   },
   'Starts on': { uz: 'Boşlaniş sanasi', ru: 'Дата начала' },
@@ -643,12 +642,15 @@ export const AUTOMATION: Phrases = {
       uz: 'Belgilangan şartlar bajarilmaguniça vazifani “Bajarildi” deb belgilab bólmaydi. Heç narsa belgilanmasa, bajarilganini ózingiz tasdiqlaysiz.',
       ru: 'Задачу нельзя отметить выполненной, пока не соблюдены отмеченные условия. Если ничего не отметить, выполнение подтверждаете вы сами.',
     },
-  'Save repeating work': { uz: 'Takrorlanuvçi vazifani saqlaş', ru: 'Сохранить регулярную задачу' },
+  'Save repeating work': {
+    uz: 'Takrorlanuvçi vazifani saqlaş',
+    ru: 'Сохранить регулярную задачу',
+  },
   Rules: { uz: 'Qoidalar', ru: 'Правила' },
   'Open rules': { uz: 'Qoidalarni oçiş', ru: 'Открыть правила' },
   'Act on work by itself when it is overdue, due soon, changes, or when an email or a call arrives.':
     {
-      uz: 'Vazifa muddati ótganda, yaqinlaşganda, vazifa ózgarganda, xat yoki taşqi tizimdan sórov kelganda kerakli amallar ózi bajariladi.',
+      uz: 'Vazifa muddati ótsa yoki yaqinlaşsa, vazifa ózgarsa, xat yoki taşqi tizimdan sórov kelsa, kerakli amallar ózi bajariladi.',
       ru: 'Нужные действия выполняются сами, когда задача просрочена, приближается её срок, она меняется либо приходит письмо или запрос из другой системы.',
     },
   'Ready-made assistants': { uz: 'Tayyor yordamçilar', ru: 'Готовые ассистенты' },
@@ -658,44 +660,50 @@ export const AUTOMATION: Phrases = {
   },
   'Install an accountant, HR onboarding, sales follow-up, support triage or procurement assistant, with its skills and a starter workflow.':
     {
-      uz: 'Buxgalteriya, yangi xodimlar, savdo, murojaatlar yoki xaridlar bóyiça yordamçini kónikmalari va boşlanǵiç qoidalari bilan órnating.',
+      uz: 'Buxgalteriya, yangi xodimlar, savdo, murojaatlar yoki xaridlar bóyiça yordamçini órnating. Kónikmalari va boşlanǵiç qoidalari birga qóşiladi.',
       ru: 'Установите ассистента для бухгалтерии, адаптации сотрудников, продаж, разбора обращений или закупок вместе с навыками и начальным набором правил.',
     },
   'Example tasks': { uz: 'Namunaviy topşiriqlar', ru: 'Примеры заданий' },
   'Open example tasks': { uz: 'Namunaviy topşiriqlarni oçiş', ru: 'Открыть примеры заданий' },
   'Save example tasks for an assistant and check, before publishing, whether a change makes each one better or worse.':
     {
-      uz: 'Yordamçi uçun namunaviy topşiriqlarni saqlang va e’lon qilişdan oldin ózgariş har birining natijasini yaxşilagan yoki yomonlaştirganini tekşiring.',
+      uz: 'Yordamçi uçun namunaviy topşiriqlarni saqlang. Keyin e’lon qilişdan oldin ózgariş har birining natijasini yaxşilagan yoki yomonlaştirganini tekşiring.',
       ru: 'Сохраните примеры заданий для ассистента и перед публикацией проверьте, стал ли после изменений результат каждого лучше или хуже.',
     },
   'Your digests': { uz: 'Xulosalaringiz', ru: 'Ваши сводки' },
   'Open your digests': { uz: 'Xulosalarni oçiş', ru: 'Открыть сводки' },
   'A daily or weekly summary of what waits for you, by email or on Telegram.': {
-    uz: 'Sizni kutayotgan masalalar haqida kunlik yoki haftalik xulosa elektron poçta yoki Telegram orqali keladi.',
+    uz: 'Sizni kutayotgan işlar haqida kunlik yoki haftalik xulosa. Poçtangizga yoki Telegram’ga keladi.',
     ru: 'Ежедневная или еженедельная сводка о том, что вас ждёт, по почте или в Telegram.',
   },
   'Approval rules': { uz: 'Tasdiqlaş qoidalari', ru: 'Правила согласования' },
-  'Open approval rules': { uz: 'Tasdiqlaş qoidalarini oçiş', ru: 'Открыть правила согласования' },
+  'Open approval rules': {
+    uz: 'Tasdiqlaş qoidalarini oçiş',
+    ru: 'Открыть правила согласования',
+  },
   'Ask a second person to agree to some steps, and approve steps like one you just approved for a day.':
     {
-      uz: 'Ayrim qadamlar uçun ikkinçi xodimning roziligini talab qiling va hozirgina tasdiqlangan qadamga óxşaşlarini bir kunga oldindan tasdiqlang.',
+      uz: 'Ayrim qadamlar uçun ikkinçi xodim ham rozi bólişini talab qiling. Hozirgina tasdiqlagan qadamingizga óxşaşlarini bir kunga oldindan tasdiqlang.',
       ru: 'Требуйте согласия второго сотрудника для некоторых шагов и согласовывайте на день вперёд шаги, похожие на только что согласованный.',
     },
   'Handoffs between assistants': {
     uz: 'Vazifani yordamçidan yordamçiga topşiriş',
     ru: 'Передача задач между ассистентами',
   },
-  'Open handoffs between assistants': { uz: 'Topşirişlarni oçiş', ru: 'Открыть передачу задач' },
+  'Open handoffs between assistants': {
+    uz: 'Topşirişlarni oçiş',
+    ru: 'Открыть передачу задач',
+  },
   'When one assistant finishes, offer the work to the next. Accepting starts it with the usual approvals.':
     {
-      uz: 'Bir yordamçi işini tugatgaç, vazifani keyingisiga topşiriş taklif qilinadi. Taklif qabul qilinsa, u odatdagi tasdiqlar bilan işga tuşadi.',
+      uz: 'Bir yordamçi işini tugatgaç, vazifani keyingisiga topşiriş taklif qilinadi. Taklifni qabul qilsangiz, keyingi yordamçi odatdagi tasdiqlar bilan iş boşlaydi.',
       ru: 'Когда один ассистент заканчивает работу, задачу предлагается передать следующему. Если принять предложение, он начнёт работу с обычными согласованиями.',
     },
   'Retried runs': { uz: 'Qayta işga tuşirişlar', ru: 'Повторные запуски' },
   'Open retried runs': { uz: 'Qayta işga tuşirişlarni oçiş', ru: 'Открыть повторные запуски' },
   'Assistant runs that stopped on a passing problem are tried again, at most twice, and you hear how it ended.':
     {
-      uz: 'Vaqtinçalik nosozlik sababli tóxtagan yordamçi kópi bilan ikki marta qayta işga tuşiriladi, natijasi sizga xabar qilinadi.',
+      uz: 'Vaqtinçalik nosozlik sababli tóxtagan yordamçi kópi bilan ikki marta qayta işga tuşiriladi. Natijasi sizga xabar qilinadi.',
       ru: 'Если ассистент остановился из-за временного сбоя, он запускается повторно, но не больше двух раз. О результате вы получите сообщение.',
     },
   'Assistant cost and quality': {
@@ -708,13 +716,16 @@ export const AUTOMATION: Phrases = {
   },
   'What each assistant spent, how often it finished well, and how often people refused its steps.':
     {
-      uz: 'Har bir yordamçi qança sarfladi, işini neça marta muvaffaqiyatli tugatdi va xodimlar uning qadamlarini neça marta rad etdi.',
+      uz: 'Har bir yordamçi qança sarflagani, işini neça marta yaxşi tugatgani va xodimlar uning qadamlarini neça marta rad etgani.',
       ru: 'Сколько потратил каждый ассистент, как часто он успешно завершал работу и как часто сотрудники отклоняли его шаги.',
     },
   'Assistant memory': { uz: 'Yordamçilar xotirasi', ru: 'Память ассистентов' },
-  'Open assistant memory': { uz: 'Yordamçilar xotirasini oçiş', ru: 'Открыть память ассистентов' },
+  'Open assistant memory': {
+    uz: 'Yordamçilar xotirasini oçiş',
+    ru: 'Открыть память ассистентов',
+  },
   'See the company facts assistants are given, and have one forgotten.': {
-    uz: 'Yordamçilarga beriladigan kompaniya haqidagi faktlarni kóring va keraksizini óçiring.',
+    uz: 'Yordamçilarga kompaniya haqida qaysi faktlar berilişini kóring va keraksizini óçiring.',
     ru: 'Посмотрите, какие факты о компании получают ассистенты, и удалите лишние.',
   },
   'Audit export': { uz: 'Amallar tarixi eksporti', ru: 'Экспорт истории действий' },
@@ -724,13 +735,13 @@ export const AUTOMATION: Phrases = {
       uz: 'Kompaniyangizdagi amallar tarixini tanlangan davr uçun bitta fayl qilib yuklab oling. Auditor uni nazorat kodi orqali tekşira oladi.',
       ru: 'Скачайте историю действий в компании за выбранный период одним файлом. Аудитор сможет проверить его по контрольной сумме.',
     },
-  'API keys and webhooks': { uz: 'API kalitlari va vebhuklar', ru: 'Ключи API и вебхуки' },
+  'API keys and webhooks': { uz: 'API kalitlari va webhooklar', ru: 'Ключи API и вебхуки' },
   'Open api keys and webhooks': {
-    uz: 'API kalitlari va vebhuklarni oçiş',
+    uz: 'API kalitlari va webhooklarni oçiş',
     ru: 'Открыть ключи API и вебхуки',
   },
   'Let another system read work with a key, and tell it when work changes.': {
-    uz: 'Boşqa tizimga kalit orqali vazifalarni óqişga ruxsat bering va vazifalar ózgarganda unga xabar yuboring.',
+    uz: 'Boşqa tizimga kalit orqali vazifalarni óqişga ruxsat bering. Vazifalar ózgarganda unga xabar boradi.',
     ru: 'Дайте другой системе читать задачи с помощью ключа и сообщайте ей об изменениях в задачах.',
   },
   'Payme and Click links': { uz: 'Payme va Click havolalari', ru: 'Ссылки Payme и Click' },
@@ -744,7 +755,10 @@ export const AUTOMATION: Phrases = {
       ru: 'Подготовьте для счёта из задачи ссылку на оплату через Payme или Click, чтобы отправить её клиенту.',
     },
   'Document templates': { uz: 'Hujjat şablonlari', ru: 'Шаблоны документов' },
-  'Open document templates': { uz: 'Hujjat şablonlarini oçiş', ru: 'Открыть шаблоны документов' },
+  'Open document templates': {
+    uz: 'Hujjat şablonlarini oçiş',
+    ru: 'Открыть шаблоны документов',
+  },
   'A contract, an act of completed work or an invoice, in Uzbek or Russian, saved as a file on the work.':
     {
       uz: 'Ózbek yoki rus tilidagi şartnoma, bajarilgan işlar dalolatnomasi yoki tólov uçun hisob-varaq vazifaga fayl sifatida saqlanadi.',
@@ -753,24 +767,27 @@ export const AUTOMATION: Phrases = {
   'Client portal': { uz: 'Mijoz sahifasi', ru: 'Страница клиента' },
   'Open client portal': { uz: 'Mijoz sahifasini oçiş', ru: 'Открыть страницу клиента' },
   'Give a client a link to see and comment on the work you share with them, and nothing else.': {
-    uz: 'Mijozga havola bering: u faqat siz unga oçgan vazifalarni kóradi va ularga izoh yoza oladi.',
+    uz: 'Mijozga havola bering. U faqat siz oçgan vazifalarni kóradi va ularga izoh yoza oladi.',
     ru: 'Дайте клиенту ссылку: он увидит и сможет комментировать только те задачи, которые вы для него открыли.',
   },
   'Shared inboxes': { uz: 'Umumiy poçta qutilari', ru: 'Общие почтовые ящики' },
-  'Open shared inboxes': { uz: 'Umumiy poçta qutilarini oçiş', ru: 'Открыть общие почтовые ящики' },
+  'Open shared inboxes': {
+    uz: 'Umumiy poçta qutilarini oçiş',
+    ru: 'Открыть общие почтовые ящики',
+  },
   'Mail to a shared address is filed as work, with a reply drafted for a second person to approve.':
     {
-      uz: 'Umumiy manzilga kelgan xatlar vazifaga aylantiriladi, ikkinçi xodim tasdiqlaşi uçun javob qoralamasi tayyorlanadi.',
+      uz: 'Umumiy manzilga kelgan xatdan vazifa yaratiladi. Javob qoralamasi ham tayyorlanadi, uni ikkinçi xodim tasdiqlaydi.',
       ru: 'Письма на общий адрес превращаются в задачи, а черновик ответа готовится на согласование второму сотруднику.',
     },
   'What can work by itself in your company, always within what people may do and with approvals where they apply.':
     {
-      uz: 'Kompaniyangizda nimalar ózi bajarilişi mumkin. Barçasi xodimlar huquqlari doirasida va kerakli tasdiqlar bilan işlaydi.',
+      uz: 'Kompaniyangizda ózi bajarilişi mumkin bólgan işlar. Hammasi xodimlar huquqlari doirasida, kerakli joyda esa tasdiq bilan bajariladi.',
       ru: 'Что в вашей компании может выполняться само — всегда в пределах прав сотрудников и с нужными согласованиями.',
     },
   'A step still needs its own approver. Your company can also ask a second person to agree first, and an approver can approve steps like one they just approved, for a day.':
     {
-      uz: 'Har bir qadamni avvalgidek óz tasdiqlovçisi tasdiqlaydi. Bundan taşqari, kompaniya avval ikkinçi xodimning roziligini talab qilişi, tasdiqlovçi esa hozirgina tasdiqlagan qadamiga óxşaşlarini bir kunga oldindan tasdiqlaşi mumkin.',
+      uz: 'Har bir qadamni baribir óz tasdiqlovçisi tasdiqlaydi. Bundan taşqari, kompaniya avval ikkinçi xodim ham rozi bólişini talab qilişi mumkin. Tasdiqlovçi esa hozirgina tasdiqlagan qadamiga óxşaşlarini bir kunga oldindan tasdiqlaşi mumkin.',
       ru: 'Каждый шаг по-прежнему согласует назначенный согласующий. Кроме того, компания может сначала требовать согласия второго сотрудника, а согласующий — согласовать на день вперёд шаги, похожие на только что согласованный.',
     },
   'Steps waiting for a second person': {
@@ -830,7 +847,7 @@ export const AUTOMATION: Phrases = {
   Save: { uz: 'Saqlaş', ru: 'Сохранить' },
   'Each one adds an assistant draft, with its skills, and a starter workflow of rules. Nothing runs until you review the draft, give it a budget and publish it, and turn the rules on.':
     {
-      uz: 'Har biri yordamçi qoralamasini, uning kónikmalarini va boşlanǵiç qoidalarni qóşadi. Siz qoralamani tekşirib, byudjet belgilab, e’lon qilmaguningizça va qoidalarni yoqmaguningizça heç narsa işga tuşmaydi.',
+      uz: 'Har biri yordamçi qoralamasini, uning kónikmalarini va boşlanǵiç qoidalarni qóşadi. Heç narsa ózi işga tuşmaydi: avval qoralamani tekşirasiz, byudjet belgilab, e’lon qilasiz va qoidalarni yoqasiz.',
       ru: 'Каждый добавляет черновик ассистента с навыками и начальный набор правил. Ничего не запустится, пока вы не проверите черновик, не зададите бюджет, не опубликуете его и не включите правила.',
     },
   'Installed. Review the draft in the Studio, and turn its rules on when you are ready.': {
@@ -857,7 +874,7 @@ export const AUTOMATION: Phrases = {
     },
   'Download who did what, and who tried what, over a range of days, as one file. It holds the entries as CSV and a manifest with their {checksum}, so an auditor can check nothing was changed. Making it is itself recorded.':
     {
-      uz: 'Tanlangan davrda kim nima qilgani va nima qilişga uringani haqidagi ma’lumotni bitta fayl qilib yuklab oling. Faylda CSV kórinişidagi yozuvlar va ularning nazorat kodi ({checksum}) bor, auditor u orqali heç narsa ózgartirilmaganini tekşira oladi. Eksportning ózi ham tarixga yoziladi.',
+      uz: 'Tanlangan kunlarda kim nima qilgani va nima qilişga uringanini bitta fayl qilib yuklab oling. Faylda CSV kórinişidagi yozuvlar va ularning nazorat kodi ({checksum}) bor. Auditor şu kod orqali heç narsa ózgartirilmaganini tekşira oladi. Faylni tayyorlaşning ózi ham tarixga yoziladi.',
       ru: 'Скачайте одним файлом сведения о том, кто что делал и что пытался сделать за выбранный период. В файле — записи в формате CSV и их контрольная сумма ({checksum}), по которой аудитор проверит, что ничего не изменили. Сам экспорт тоже записывается в историю.',
     },
   'first day:From': { uz: 'Davr boşi', ru: 'Начало периода' },
@@ -876,12 +893,12 @@ export const AUTOMATION: Phrases = {
     ru: 'Приостановлено: Ensemus восстановили из резервной копии. Если это ещё нужно, включите снова.',
   },
   'Paused because its signing secret can no longer be opened. Remove it and add it again.': {
-    uz: 'Imzo uçun maxfiy kalitni endi oçib bólmagani sababli tóxtatib turilgan. Vebhukni olib taşlab, qaytadan qóşing.',
+    uz: 'Imzo uçun maxfiy kalitni endi oçib bólmaydi, şuning uçun tóxtatib turilgan. Webhookni olib taşlab, qaytadan qóşing.',
     ru: 'Приостановлено: секретный ключ для подписи больше не открывается. Уберите вебхук и добавьте его заново.',
   },
   'Paused because it needs a new signing secret. Remove it and add it again, then give the new secret to the other system.':
     {
-      uz: 'Imzo uçun yangi maxfiy kalit kerakligi sababli tóxtatib turilgan. Vebhukni olib taşlab, qaytadan qóşing va yangi kalitni boşqa tizimga kiriting.',
+      uz: 'Imzo uçun yangi maxfiy kalit kerak, şuning uçun tóxtatib turilgan. Webhookni olib taşlab, qaytadan qóşing va yangi kalitni boşqa tizimga kiriting.',
       ru: 'Приостановлено: нужен новый секретный ключ для подписи. Уберите вебхук, добавьте его заново и укажите новый ключ в другой системе.',
     },
   '{event}, waiting': { uz: '{event}, navbatda', ru: '{event}, ожидает отправки' },
@@ -914,7 +931,7 @@ export const AUTOMATION: Phrases = {
   'a former member': { uz: 'sobiq xodim', ru: 'бывший сотрудник' },
   'An API key lets another system read work as the member you choose. Only if you say so, it can also make work and comments, and then it acts as you. A webhook tells another system when work changes; it sends IDs only, never titles or content.':
     {
-      uz: 'API kaliti orqali boşqa tizim vazifalarni siz tanlagan xodim nomidan óqiydi. Ruxsat bersangiz, u vazifa yaratişi va izoh yozişi ham mumkin, bunda sizning nomingizdan işlaydi. Vebhuk vazifa ózgarganda boşqa tizimga xabar beradi. U faqat identifikatorlarni yuboradi, vazifa nomi va mazmunini heç qaçon yubormaydi.',
+      uz: 'API kaliti orqali boşqa tizim vazifalarni siz tanlagan xodim nomidan óqiydi. Ruxsat bersangiz, u vazifa yaratişi va izoh yozişi ham mumkin, lekin bunda sizning nomingizdan işlaydi. Webhook vazifa ózgarganda boşqa tizimga xabar beradi. U faqat ID raqamlarini yuboradi, vazifa nomi va mazmunini heç qaçon yubormaydi.',
       ru: 'С ключом API другая система читает задачи от имени выбранного вами сотрудника. Если вы разрешите, она сможет также создавать задачи и комментарии, но уже от вашего имени. Вебхук сообщает другой системе об изменениях в задачах. Он передаёт только идентификаторы и никогда — названия или содержание.',
     },
   'API keys': { uz: 'API kalitlari', ru: 'Ключи API' },
@@ -944,30 +961,30 @@ export const AUTOMATION: Phrases = {
     ru: 'Действует, пока его не отзовут.',
   },
   'The key stops working at once, and cannot be turned back on.': {
-    uz: 'Kalit darhol işdan çiqadi va uni qayta yoqib bólmaydi.',
+    uz: 'Kalit darhol işlamay qoladi, uni qayta yoqib bólmaydi.',
     ru: 'Ключ сразу перестанет работать, включить его снова нельзя.',
   },
   'Revoke it': { uz: 'Bekor qiliş', ru: 'Отозвать' },
   'New API key': { uz: 'Yangi API kaliti', ru: 'Новый ключ API' },
-  Webhooks: { uz: 'Vebhuklar', ru: 'Вебхуки' },
+  Webhooks: { uz: 'Webhooklar', ru: 'Вебхуки' },
   'Each delivery is signed in the {header} header with the signing secret. Ensemus sends only once your operator has turned outgoing webhooks on; until then deliveries wait.':
     {
-      uz: 'Har bir xabar maxfiy kalit bilan imzolanadi, imzo {header} sarlavhasida yuboriladi. Ensemus’ni boşqaradigan mutaxassis çiquvçi vebhuklarni yoqmaguniça xabarlar yuborilmaydi va navbatda turadi.',
+      uz: 'Har bir xabar maxfiy kalit bilan imzolanadi, imzo {header} sarlavhasida yuboriladi. Ensemus’ni boşqaradigan mutaxassis çiquvçi webhooklarni yoqmaguniça xabarlar yuborilmaydi va navbatda turadi.',
       ru: 'Каждое сообщение подписывается секретным ключом, подпись передаётся в заголовке {header}. Сообщения уходят, только когда специалист, который обслуживает Ensemus, включит исходящие вебхуки; до этого они ждут в очереди.',
     },
-  'No webhooks yet.': { uz: 'Hali vebhuklar yóq.', ru: 'Вебхуков пока нет.' },
+  'No webhooks yet.': { uz: 'Hali webhooklar yóq.', ru: 'Вебхуков пока нет.' },
   'On.': { uz: 'Yoqilgan.', ru: 'Включено.' },
   'Paused.': { uz: 'Tóxtatib turilgan.', ru: 'Приостановлено.' },
   'Nothing more is sent there, and its delivery log is deleted.': {
     uz: 'U yerga boşqa heç narsa yuborilmaydi, yuborilgan xabarlar tarixi óçiriladi.',
     ru: 'Туда больше ничего не отправляется, история отправок удаляется.',
   },
-  'New webhook': { uz: 'Yangi vebhuk', ru: 'Новый вебхук' },
+  'New webhook': { uz: 'Yangi webhook', ru: 'Новый вебхук' },
   'By email': { uz: 'Elektron poçta orqali', ru: 'По электронной почте' },
   'On Telegram': { uz: 'Telegram orqali', ru: 'В Telegram' },
   'A summary of what waits for you, at the hour you choose. On Telegram it says only how many things wait, never what they are; by email it links to your inbox.':
     {
-      uz: 'Sizni kutayotgan masalalar haqidagi xulosa siz tanlagan soatda keladi. Telegram’da faqat ularning soni aytiladi, nima ekani kórsatilmaydi. Elektron xatda “Xabarlar” bólimiga havola bóladi.',
+      uz: 'Sizni kutayotgan işlar haqidagi xulosa siz tanlagan soatda keladi. Telegram’da faqat ularning soni aytiladi, nima ekani aytilmaydi. Elektron xatda “Xabarlar” bólimiga havola bóladi.',
       ru: 'Сводка о том, что вас ждёт, приходит в выбранный час. В Telegram указывается только количество, без подробностей. В письме есть ссылка на раздел «Входящие».',
     },
   'Every day at {hour}:00 ({zone}). Next: {time}.': {
@@ -989,12 +1006,12 @@ export const AUTOMATION: Phrases = {
   Hour: { uz: 'Soat', ru: 'Час' },
   'A contract, an act of completed work or an invoice, in Uzbek or Russian, filled in and saved as a file on a piece of work. Each is a starting draft for you to check; it calculates nothing.':
     {
-      uz: 'Ózbek yoki rus tilidagi şartnoma, bajarilgan işlar dalolatnomasi yoki tólov uçun hisob-varaqni tóldiring va vazifaga fayl sifatida saqlang. Bu tekşirişingiz kerak bólgan dastlabki qoralama, unda heç narsa hisoblab çiqilmaydi.',
+      uz: 'Ózbek yoki rus tilidagi şartnoma, bajarilgan işlar dalolatnomasi yoki tólov uçun hisob-varaqni tóldiring va vazifaga fayl qilib saqlang. Bu boşlanǵiç qoralama, uni ózingiz tekşirib çiqing. Unda heç narsa hisoblab berilmaydi.',
       ru: 'Договор, акт выполненных работ или счёт на узбекском или русском языке можно заполнить и сохранить файлом в задаче. Это предварительный черновик, который нужно проверить: никаких расчётов в нём не делается.',
     },
   'Which document': { uz: 'Hujjat turi', ru: 'Какой документ' },
   'Save it on this work (its ID, from its page)': {
-    uz: 'Qaysi vazifaga saqlansin (vazifa identifikatori, u sahifa manzilining oxirida)',
+    uz: 'Qaysi vazifaga saqlansin (vazifa ID raqami, u sahifa manzilining oxirida)',
     ru: 'В какой задаче сохранить (идентификатор из адреса её страницы)',
   },
   'Empty fields are left as blanks to fill by hand.': {
@@ -1048,7 +1065,7 @@ export const AUTOMATION: Phrases = {
     ru: 'Убрать передачу, первый ассистент: {name}',
   },
   'No more offers are made. Offers already made stay until decided.': {
-    uz: 'Yangi takliflar boşqa berilmaydi. Berilgan takliflar qaror qabul qilinguniça qoladi.',
+    uz: 'Yangi takliflar berilmaydi. Berilganlari qaror qabul qilingunça qoladi.',
     ru: 'Новых предложений больше не будет. Уже сделанные останутся, пока по ним не примут решение.',
   },
   'New handoff': { uz: 'Yangi topşiriş', ru: 'Новая передача' },
@@ -1075,20 +1092,20 @@ export const AUTOMATION: Phrases = {
   Filed: { uz: 'Vazifa yaratildi', ru: 'Задача создана' },
   'Mail to a shared address is filed as work by a triage assistant, as the person you choose. A reply is drafted for a second person to approve, and nothing is sent until they do.':
     {
-      uz: 'Umumiy manzilga kelgan xatlarni saralovçi yordamçi siz tanlagan xodim nomidan vazifaga aylantiradi. Javob qoralamasini ikkinçi xodim tasdiqlaydi, ungaça heç narsa yuborilmaydi.',
+      uz: 'Umumiy manzilga kelgan xatlardan saralovçi yordamçi siz tanlagan xodim nomidan vazifa yaratadi. Javob qoralamasini ikkinçi xodim tasdiqlaydi, ungaça heç narsa yuborilmaydi.',
       ru: 'Ассистент разбирает письма, пришедшие на общий адрес, и создаёт по ним задачи от имени выбранного вами сотрудника. Черновик ответа согласует второй сотрудник, до этого ничего не отправляется.',
     },
   'No shared inboxes you run or approve for yet.': {
-    uz: 'Hali siz boşqaradigan yoki javoblarini tasdiqlaydigan umumiy poçta qutilari yóq.',
+    uz: 'Siz boşqaradigan yoki javoblarini tasdiqlaydigan umumiy poçta qutilari hali yóq.',
     ru: 'Пока нет общих почтовых ящиков, которыми вы управляете или для которых согласуете ответы.',
   },
   'Taking mail.': { uz: 'Xatlar qabul qilinmoqda.', ru: 'Письма принимаются.' },
   'Paused because the person it files work as left.': {
-    uz: 'Nomidan vazifa yaratiladigan xodim taşkilotdan ketgani uçun tóxtatib turilgan.',
+    uz: 'Vazifalar nomidan yaratiladigan xodim taşkilotdan ketgani uçun tóxtatib turilgan.',
     ru: 'Приостановлено: сотрудник, от имени которого создавались задачи, покинул организацию.',
   },
   'Replies are drafted for approval.': {
-    uz: 'Javob qoralamalari tasdiqlaş uçun tayyorlanadi.',
+    uz: 'Tasdiqlaş uçun javob qoralamalari tayyorlanadi.',
     ru: 'Черновики ответов готовятся на согласование.',
   },
   'No replies are drafted.': {
@@ -1106,11 +1123,14 @@ export const AUTOMATION: Phrases = {
   'New shared inbox': { uz: 'Yangi umumiy poçta qutisi', ru: 'Новый общий почтовый ящик' },
   'Replies need an email connection and a second person to approve them. Without both, mail is still filed as work.':
     {
-      uz: 'Javoblar uçun poçta ulanişi va ularni tasdiqlaydigan ikkinçi xodim kerak. Ularsiz ham xatlar vazifaga aylantiriladi.',
+      uz: 'Javoblar uçun poçta ulanişi va ularni tasdiqlaydigan ikkinçi xodim kerak. Ular bólmasa ham, xatlardan vazifa yaratiladi.',
       ru: 'Для ответов нужны почтовое подключение и второй сотрудник, который будет их согласовывать. Но задачи по письмам создаются и без этого.',
     },
   'Forgotten.': { uz: 'Óçirildi.', ru: 'Удалено из памяти.' },
-  'It had already gone.': { uz: 'Bu fakt avvalroq óçirilgan edi.', ru: 'Этого факта уже не было.' },
+  'It had already gone.': {
+    uz: 'Bu fakt avvalroq óçirilgan edi.',
+    ru: 'Этого факта уже не было.',
+  },
   'Not forgotten: a legal hold keeps it.': {
     uz: 'Óçirilmadi: óçirişga huquqiy taqiq qóyilgan.',
     ru: 'Не удалено: действует юридический запрет на удаление.',
@@ -1129,7 +1149,7 @@ export const AUTOMATION: Phrases = {
       ru: 'Ассистенты получают только подтверждённые факты о компании и больше ничего не запоминают. Сотрудники предлагают и проверяют факты в разделе «База знаний». Здесь можно удалить факт из памяти.',
     },
   'Asked. It is forgotten within a minute or so, unless something keeps it.': {
-    uz: 'Sórov yuborildi. Saqlaşga sabab bólmasa, fakt taxminan bir daqiqada óçiriladi.',
+    uz: 'Sórov yuborildi. Saqlab turişga sabab bólmasa, fakt taxminan bir daqiqada óçiriladi.',
     ru: 'Запрос отправлен. Факт удалится примерно за минуту, если ничто этому не мешает.',
   },
   'What assistants are given': {
@@ -1137,7 +1157,7 @@ export const AUTOMATION: Phrases = {
     ru: 'Какие факты получают ассистенты',
   },
   'To check a proposed fact, use {link}.': {
-    uz: 'Taklif qilingan faktni tekşiriş uçun şu bólimga óting: {link}.',
+    uz: 'Taklif qilingan faktni şu yerda tekşiring: {link}.',
     ru: 'Чтобы проверить предложенный факт, откройте раздел {link}.',
   },
   'Knowledge facts': { uz: 'Bilimlar bazasidagi faktlar', ru: 'Факты в базе знаний' },
@@ -1150,7 +1170,7 @@ export const AUTOMATION: Phrases = {
   'Forget {name}': { uz: 'Xotiradan óçiriş: {name}', ru: 'Удалить из памяти: {name}' },
   'It is deleted, with its evidence links, and assistants are no longer given it. This cannot be undone.':
     {
-      uz: 'Fakt tasdiqlovçi ma’lumotlarga havolalari bilan birga óçiriladi va yordamçilarga boşqa berilmaydi. Uni qaytarib bólmaydi.',
+      uz: 'Fakt va uning tasdiqlovçi ma’lumotlarga havolalari óçiriladi, yordamçilarga boşqa berilmaydi. Buni qaytarib bólmaydi.',
       ru: 'Факт удалится вместе со ссылками на подтверждения, и ассистенты больше не будут его получать. Отменить это нельзя.',
     },
   'Forget it': { uz: 'Xotiradan óçiriş', ru: 'Удалить из памяти' },
@@ -1176,7 +1196,7 @@ export const AUTOMATION: Phrases = {
   'Cancel this link': { uz: 'Havolani bekor qiliş', ru: 'Отменить ссылку' },
   'New payment link': { uz: 'Yangi tólov havolasi', ru: 'Новая ссылка на оплату' },
   'For this work (its ID, from its page)': {
-    uz: 'Qaysi vazifa uçun (vazifa identifikatori, u sahifa manzilining oxirida)',
+    uz: 'Qaysi vazifa uçun (vazifa ID raqami, u sahifa manzilining oxirida)',
     ru: 'Для какой задачи (идентификатор из адреса её страницы)',
   },
   'Paid through': { uz: 'Tólov tizimi', ru: 'Платёжная система' },
@@ -1185,28 +1205,28 @@ export const AUTOMATION: Phrases = {
   Drafting: { uz: 'Tayyorlanmoqda', ru: 'Подготовка' },
   'Draft link': { uz: 'Havola tayyorlaş', ru: 'Подготовить ссылку' },
   'An owner or admin adds the company’s Payme or Click IDs first.': {
-    uz: 'Avval taşkilot egasi yoki administratori kompaniyaning Payme yoki Click identifikatorlarini kiritişi kerak.',
+    uz: 'Avval taşkilot egasi yoki administrator kompaniyaning Payme yoki Click’dagi ID raqamlarini kiritişi kerak.',
     ru: 'Сначала владелец или администратор организации должен указать идентификаторы компании в Payme или Click.',
   },
   'Your company’s Payme and Click IDs': {
-    uz: 'Kompaniyangizning Payme va Click’dagi identifikatorlari',
+    uz: 'Kompaniyangizning Payme va Click’dagi ID raqamlari',
     ru: 'Идентификаторы вашей компании в Payme и Click',
   },
   'These appear on any checkout page and are not secrets. Use the IDs from your own Payme and Click merchant accounts.':
     {
-      uz: 'Ular har qanday tólov sahifasida kórinadi va maxfiy emas. Payme va Click’dagi sotuvçi hisobingizdan oling.',
+      uz: 'Ular har qanday tólov sahifasida kórinadi va sir emas. Payme va Click’dagi sotuvçi hisobingizdan oling.',
       ru: 'Они видны на любой странице оплаты и не являются секретом. Возьмите их из своих кабинетов продавца в Payme и Click.',
     },
   'Payme merchant ID': {
-    uz: 'Payme’dagi sotuvçi identifikatori (ID)',
+    uz: 'Payme’dagi sotuvçi ID raqami',
     ru: 'Идентификатор продавца в Payme (Merchant ID)',
   },
   'Click service ID': {
-    uz: 'Click’dagi xizmat identifikatori (Service ID)',
+    uz: 'Click’dagi xizmat ID raqami (Service ID)',
     ru: 'Идентификатор услуги в Click (Service ID)',
   },
   'Click merchant ID': {
-    uz: 'Click’dagi sotuvçi identifikatori (ID)',
+    uz: 'Click’dagi sotuvçi ID raqami',
     ru: 'Идентификатор продавца в Click (Merchant ID)',
   },
   'Page to return to after paying (https)': {
@@ -1215,7 +1235,7 @@ export const AUTOMATION: Phrases = {
   },
   "A client's contact sees, through their link, only the work you share with that client: its title, status and due date, and your conversation with them. Never internal comments, files or confidential work.":
     {
-      uz: 'Mijoz vakili óz havolasi orqali faqat şu mijozga oçilgan vazifalarni kóradi: nomi, holati, muddati va siz bilan yozişmasi. Içki izohlar, fayllar va maxfiy vazifalar unga heç qaçon kórinmaydi.',
+      uz: 'Mijoz vakili óz havolasi orqali faqat şu mijozga oçilgan vazifalarni kóradi: nomini, holatini, muddatini va siz bilan yozişmasini. Içki izohlar, fayllar va maxfiy vazifalar unga heç qaçon kórinmaydi.',
       ru: 'По своей ссылке представитель клиента видит только открытые для этого клиента задачи: название, статус, срок и вашу с ним переписку. Внутренние комментарии, файлы и конфиденциальные задачи ему никогда не видны.',
     },
   'Shared work': { uz: 'Mijozga oçilgan vazifalar', ru: 'Задачи, открытые клиентам' },
@@ -1224,7 +1244,7 @@ export const AUTOMATION: Phrases = {
   'Send reply': { uz: 'Javobni yuboriş', ru: 'Отправить ответ' },
   'Stop sharing': { uz: 'Mijozdan yopiş', ru: 'Закрыть для клиента' },
   'Share a piece of work (its ID, from its page)': {
-    uz: 'Vazifani mijozga oçiş (vazifa identifikatori, u sahifa manzilining oxirida)',
+    uz: 'Vazifani mijozga oçiş (vazifa ID raqami, u sahifa manzilining oxirida)',
     ru: 'Открыть задачу клиенту (идентификатор из адреса её страницы)',
   },
   'The work must belong to a client’s project, and be public or internal.': {
@@ -1249,7 +1269,7 @@ export const AUTOMATION: Phrases = {
     ru: '{work}: остановка из-за того, что модель ИИ не отвечала.',
   },
   '{work}: stopped because no worker was free.': {
-    uz: '{work}: tizimda bóş resurs bólmagani uçun tóxtagan.',
+    uz: '{work}: tizim band bólgani uçun tóxtagan.',
     ru: '{work}: остановка из-за того, что не было свободных ресурсов системы.',
   },
   '{work}: stopped because it was left unfinished.': {
@@ -1282,7 +1302,7 @@ export const AUTOMATION: Phrases = {
   },
   'When an assistant run stops because the model or a worker was not available, it is tried again as the person who started it, at most twice, within the budget. They are told how it ended.':
     {
-      uz: 'AI modeli yoki tizim resursi mavjud bólmagani uçun yordamçi tóxtasa, u işga tuşirgan xodim nomidan qayta işga tuşiriladi: kópi bilan ikki marta va byudjet doirasida. Natijasi şu xodimga xabar qilinadi.',
+      uz: 'AI modeli işlamay qolgani yoki tizim band bólgani uçun yordamçi tóxtasa, u qayta işga tuşiriladi: uni boşlagan xodim nomidan, kópi bilan ikki marta va byudjet doirasida. Natijasi şu xodimga xabar qilinadi.',
       ru: 'Если ассистент остановился из-за недоступности модели ИИ или нехватки ресурсов системы, он запускается снова от имени того, кто его запустил: не больше двух раз и в пределах бюджета. О результате этому сотруднику сообщат.',
     },
   'No run has needed a retry.': {
@@ -1302,7 +1322,10 @@ export const AUTOMATION: Phrases = {
     uz: 'Qayta işga tuşirişni kutmoqda.',
     ru: 'Ожидает повторного запуска.',
   },
-  'Trying again now.': { uz: 'Hozir qayta işga tuşirilmoqda.', ru: 'Сейчас запускается повторно.' },
+  'Trying again now.': {
+    uz: 'Hozir qayta işga tuşirilmoqda.',
+    ru: 'Сейчас запускается повторно.',
+  },
   'Not tried again.': { uz: 'Qayta işga tuşirilmadi.', ru: 'Повторно не запускался.' },
   'not done, because its person may not do that to this work': {
     uz: 'bajarilmadi: qoidani saqlagan xodimda bu vazifa uçun bunday huquq yóq',
@@ -1326,9 +1349,9 @@ export const AUTOMATION: Phrases = {
   },
   done: { uz: 'bajarildi', ru: 'выполнено' },
   'in progress': { uz: 'bajarilmoqda', ru: 'выполняется' },
-  'Paused until someone turns it on. It came with a ready-made assistant.': {
-    uz: 'Yoqilmaguniça işlamaydi. Bu qoida tayyor yordamçi bilan birga qóşilgan.',
-    ru: 'Не работает, пока его не включат. Правило добавлено вместе с готовым ассистентом.',
+  'Paused until someone turns it on.': {
+    uz: 'Yoqilmaguniça işlamaydi.',
+    ru: 'Не работает, пока его не включат.',
   },
   'Paused because the person who saved it left.': {
     uz: 'Uni saqlagan xodim taşkilotdan ketgani uçun tóxtatib turilgan.',
@@ -1342,10 +1365,10 @@ export const AUTOMATION: Phrases = {
     uz: 'Bu qoidani endi óqib bólmaydi.',
     ru: 'Это правило больше не удаётся прочитать.',
   },
-  'A rule acts on work by itself: when work is overdue, due soon, changes status or owner, or when an email or a call to its web address arrives. It acts as the person who saved it, with what they may do at the time.':
+  'A rule acts on work by itself, as the person who saved it and with what they may do at the time.':
     {
-      uz: 'Qoida kerakli amalni ózi bajaradi: vazifa muddati ótganda yoki yaqinlaşganda, holati yoki mas’uli ózgarganda, xat yoki qoidaning veb-manziliga sórov kelganda. U ózini saqlagan xodim nomidan va uning şu paytdagi huquqlari doirasida işlaydi.',
-      ru: 'Правило само выполняет нужное действие: когда задача просрочена или близок её срок, когда меняется статус или ответственный, когда приходит письмо или запрос на веб-адрес правила. Оно действует от имени сотрудника, который его сохранил, и с его правами на этот момент.',
+      uz: 'Qoida kerakli amalni ózi bajaradi. U qoidani saqlagan xodim nomidan va uning óşa paytdagi huquqlari doirasida işlaydi.',
+      ru: 'Правило само выполняет нужное действие от имени сотрудника, который его сохранил, и с его правами на этот момент.',
     },
   'Saved. The new rule took the old one’s place, and starts with the next check, within a minute.':
     {
@@ -1363,13 +1386,13 @@ export const AUTOMATION: Phrases = {
   },
   'Copy and change': { uz: 'Nusxalab ózgartiriş', ru: 'Скопировать и изменить' },
   'The rule stops, and what it did is no longer listed. Work it already changed stays as it is.': {
-    uz: 'Qoida tóxtaydi, u bajargan amallar róyxati endi kórinmaydi. Ózgartirilgan vazifalar şundayligiça qoladi.',
+    uz: 'Qoida tóxtaydi, u bajargan amallar róyxati ham kórinmay qoladi. Ózgartirilgan vazifalar şundayligiça qoladi.',
     ru: 'Правило перестанет работать, а список его действий больше не будет показан. Уже изменённые задачи останутся как есть.',
   },
   'not yet': { uz: 'hali ma’lumot yóq', ru: 'пока нет данных' },
   'For each assistant: its runs, how many finished well, what the usage ledger recorded it spent, and how often a person refused a step it proposed.':
     {
-      uz: 'Har bir yordamçi bóyiça: neça marta işga tuşgani, neçtasi muvaffaqiyatli tugagani, hisobga olingan xarajatlari va xodimlar u taklif qilgan qadamlarni qançalik tez-tez rad etgani.',
+      uz: 'Har bir yordamçi bóyiça: neça marta işga tuşgani, neçtasi yaxşi tugagani, hisobga olingan xarajati va xodimlar u taklif qilgan qadamlarni qançalik tez-tez rad etgani.',
       ru: 'По каждому ассистенту: сколько было запусков, сколько завершилось успешно, какие расходы учтены и как часто сотрудники отклоняли предложенные им шаги.',
     },
   'Last {choices}.': { uz: 'Oxirgi {choices}.', ru: 'За последние {choices}.' },
@@ -1397,7 +1420,7 @@ export const AUTOMATION: Phrases = {
   },
   'Repeating work': { uz: 'Takrorlanuvçi vazifalar', ru: 'Регулярные задачи' },
   'Work that Ensemus creates again and again, at times someone chose.': {
-    uz: 'Ensemus belgilangan vaqtda qayta-qayta yaratadigan vazifalar.',
+    uz: 'Ensemus belgilangan vaqtlarda qayta-qayta yaratib turadigan vazifalar.',
     ru: 'Задачи, которые Ensemus создаёт снова и снова по заданному расписанию.',
   },
   'New repeating work': { uz: 'Yangi takrorlanuvçi vazifa', ru: 'Новая регулярная задача' },
@@ -1443,7 +1466,7 @@ export const AUTOMATION: Phrases = {
   },
   'Each example is a task and the steps it takes. A check runs every example against this draft and against the version published now, without calling any model, and says whether each got better or worse.':
     {
-      uz: 'Har bir namuna topşiriq va uni bajariş qadamlaridan iborat. Tekşiruvda barça namunalar şu qoralamada va hozir e’lon qilingan versiyada AI modelisiz sinab kóriladi, sóng har birining natijasi yaxşilangani yoki yomonlaşgani aytiladi.',
+      uz: 'Har bir namuna — topşiriq va uni bajariş qadamlari. Tekşiruvda hamma namunalar şu qoralamada va hozir e’lon qilingan versiyada sinab kóriladi, AI modeli işlatilmaydi. Keyin har birining natijasi yaxşilangani yoki yomonlaşgani aytiladi.',
       ru: 'Каждый пример — это задание и шаги для его выполнения. При проверке все примеры прогоняются на этом черновике и на опубликованной сейчас версии без обращения к модели ИИ, после чего видно, какие результаты стали лучше, а какие хуже.',
     },
   'Checking. The result appears here within a minute or so.': {
@@ -1501,7 +1524,10 @@ export const AUTOMATION: Phrases = {
     ru: 'В следующих проверках этот пример не участвует.',
   },
   'New example': { uz: 'Yangi namuna', ru: 'Новый пример' },
-  'The task, in your words': { uz: 'Topşiriq, óz sózlaringiz bilan', ru: 'Задание своими словами' },
+  'The task, in your words': {
+    uz: 'Topşiriq, óz sózlaringiz bilan',
+    ru: 'Задание своими словами',
+  },
   'Step {number} (optional)': {
     uz: '{number}-qadam (ixtiyoriy)',
     ru: 'Шаг {number} (необязательно)',
@@ -1524,7 +1550,7 @@ export const AUTOMATION: Phrases = {
   'Change a rule': { uz: 'Qoidani ózgartiriş', ru: 'Изменение правила' },
   'Change what you need in “{name}” and save. The new rule starts and the old one is removed in the same step. From then on it acts as you.':
     {
-      uz: '“{name}” qoidasida kerakli joylarni ózgartiring va saqlang. Şu zahoti yangi qoida işga tuşadi, eskisi óçiriladi. Keyin u sizning nomingizdan işlaydi.',
+      uz: '“{name}” qoidasida kerakli joylarni ózgartiring va saqlang. Şu zahoti yangi qoida işga tuşadi, eskisi óçiriladi. Şundan keyin qoida sizning nomingizdan işlaydi.',
       ru: 'Измените в правиле «{name}» то, что нужно, и сохраните. Новое правило сразу начнёт работать, а старое удалится. С этого момента оно действует от вашего имени.',
     },
   'The new rule keeps the list of what the old one did, and does not act again on work for the same due date or event. Set off by something else, it starts afresh.':
@@ -1538,7 +1564,7 @@ export const AUTOMATION: Phrases = {
   },
   'Ensemus creates this work for you each time, with you as its owner. What you save here cannot be edited later. To change it later, copy it: the new one takes the old one’s place.':
     {
-      uz: 'Ensemus har safar sizni mas’ul qilib şu vazifani yaratadi. Saqlangan sozlamalarni keyin tahrirlab bólmaydi. Ózgartiriş uçun nusxa oling: yangisi eskisining órnini egallaydi.',
+      uz: 'Ensemus şu vazifani har safar siz uçun yaratadi va sizni mas’ul qilib qóyadi. Saqlangan sozlamalarni keyin tahrirlab bólmaydi. Ózgartiriş kerak bólsa, nusxa oling: yangisi eskisining órnini egallaydi.',
       ru: 'Каждый раз Ensemus будет создавать эту задачу и назначать вас ответственным. Сохранённые настройки потом не отредактировать. Чтобы их изменить, сделайте копию: она заменит прежнюю.',
     },
   'It creates work for you, as you.': {
@@ -1560,10 +1586,13 @@ export const AUTOMATION: Phrases = {
   'Next dates': { uz: 'Keyingi sanalar', ru: 'Ближайшие даты' },
   'What it has created': { uz: 'Yaratilgan vazifalar', ru: 'Созданные задачи' },
   'Its assistant': { uz: 'Yordamçisi', ru: 'Ассистент задачи' },
-  'Its assistant did not start.': { uz: 'Yordamçi işga tuşmadi.', ru: 'Ассистент не запустился.' },
+  'Its assistant did not start.': {
+    uz: 'Yordamçi işga tuşmadi.',
+    ru: 'Ассистент не запустился.',
+  },
   'Nothing was created.': { uz: 'Vazifa yaratilmadi.', ru: 'Задача не создана.' },
   '{count} earlier dates passed while nothing could be created, and were not made up.': {
-    uz: 'Avvalgi {count} ta sanada vazifa yaratib bólmadi, ular órniga keyin ham yaratilmadi.',
+    uz: 'Avvalgi {count} ta sanada vazifa yaratib bólmagan. Ular uçun keyin ham vazifa yaratilmadi.',
     ru: {
       one: 'До этого прошла {count} дата, когда создать задачу было нельзя. Пропуск не восполнялся.',
       few: 'До этого прошли {count} даты, когда создать задачу было нельзя. Пропуски не восполнялись.',
@@ -1577,7 +1606,7 @@ export const AUTOMATION: Phrases = {
   },
   'Pause or end': { uz: 'Tóxtatib turiş yoki yakunlaş', ru: 'Приостановить или завершить' },
   'It carries on from its next date. Dates that passed while it was paused are not made up.': {
-    uz: 'Vazifalar keyingi sanadan boşlab yana yaratiladi. Tóxtatib turilgan paytda ótib ketgan sanalar uçun yaratilmaydi.',
+    uz: 'Vazifalar keyingi sanadan boşlab yana yaratiladi. Tóxtab turgan paytda ótib ketgan sanalar uçun vazifa yaratilmaydi.',
     ru: 'Задачи снова начнут создаваться со следующей даты. За даты, которые прошли, пока всё было приостановлено, они не создаются.',
   },
   'Start again': { uz: 'Davom ettiriş', ru: 'Возобновить' },

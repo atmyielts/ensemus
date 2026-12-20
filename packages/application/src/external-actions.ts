@@ -103,8 +103,9 @@ export type ProposeExternalActionInput = {
   toolVersion: string;
   /** Checked against the tool's schema here, and frozen once written. */
   payload: unknown;
-  /** Who is asked. Never the person proposing it. */
+  /** Who is asked. Never the person proposing it, unless `ownAssistant` was established (ADR-079 D4). */
   approverMembershipId: string;
+  ownAssistant?: boolean;
   expiresAt?: Date;
   supersedesId?: string;
   retryOfId?: string;
@@ -452,6 +453,7 @@ async function proposeIntentInTx(
           workUnitId: work.id,
           action,
           approverMembershipId: input.approverMembershipId,
+          ...(input.ownAssistant ? { ownAssistant: true } : {}),
           expiresAt: input.expiresAt ?? new Date(Date.now() + REVIEW_HOURS * 60 * 60 * 1000),
         })
       : null;
@@ -556,57 +558,67 @@ function attemptsOf(tx: Tx, externalActionId: string) {
 export function reviseExternalAction(
   database: AppDatabase,
   context: TenantContext,
-  input: {
-    externalActionId: string;
-    expectedVersion: number;
-    payload: unknown;
-    approverMembershipId: string;
-  },
+  input: RevisedAction,
 ): Promise<ProposedExternalAction> {
-  return withTenantTx(database, context, async (tx) => {
-    const found = await findAction(tx, input.externalActionId);
-    const work = await loadChangeable(tx, context, found.workUnitId);
-    const [approval] = found.approvalId
-      ? await tx.select().from(approvals).where(eq(approvals.id, found.approvalId)).for('update')
-      : [];
-    const action = await lockAction(tx, found.id);
-    if (action.version !== input.expectedVersion) throw new AppError('VERSION_CONFLICT');
-    if (action.status !== 'awaiting_approval' && action.status !== 'ready') {
-      throw new AppError('EXTERNAL_ACTION_NOT_EDITABLE');
-    }
-    if ((await attemptsOf(tx, action.id)).length > 0) {
-      throw new AppError('EXTERNAL_ACTION_NOT_EDITABLE');
-    }
+  return withTenantTx(database, context, (tx) => reviseExternalActionInTx(tx, context, input));
+}
 
-    // First, so closing the approval below finds nothing left to cancel on this intent's behalf.
-    await cancelAction(tx, context, action, 'SUPERSEDED');
-    if (approval && (approval.status === 'pending' || approval.status === 'approved')) {
-      await tx
-        .update(approvals)
-        .set({ status: 'cancelled', decidedAt: new Date() })
-        .where(eq(approvals.id, approval.id));
-      if (approval.status === 'pending') {
-        await recordApprovalClosed(tx, context, work, approval.id, {
-          reason: 'SUPERSEDED',
-          kind: 'approval.superseded',
-          tell: [approval.requestedByMembershipId],
-        });
-      } else {
-        // It was resolved when it was decided. This only stops that decision being spent.
-        await clearApprovalNotifications(tx, [approval.id]);
-        await auditAction(tx, context, 'approval.closed', `approval:${approval.id}`, 'SUPERSEDED');
-      }
-    }
+export type RevisedAction = {
+  externalActionId: string;
+  expectedVersion: number;
+  payload: unknown;
+  approverMembershipId: string;
+};
 
-    return proposeExternalActionInTx(tx, context, {
-      workUnitId: action.workUnitId,
-      connectionId: action.connectionId,
-      toolName: action.toolName,
-      toolVersion: action.toolVersion,
-      payload: input.payload,
-      approverMembershipId: input.approverMembershipId,
-      supersedesId: action.id,
-    });
+/** `ownAssistant` is the caller's finding, as it is for a proposal. No API passes it. */
+export async function reviseExternalActionInTx(
+  tx: Tx,
+  context: TenantContext,
+  input: RevisedAction & { ownAssistant?: boolean },
+): Promise<ProposedExternalAction> {
+  const found = await findAction(tx, input.externalActionId);
+  const work = await loadChangeable(tx, context, found.workUnitId);
+  const [approval] = found.approvalId
+    ? await tx.select().from(approvals).where(eq(approvals.id, found.approvalId)).for('update')
+    : [];
+  const action = await lockAction(tx, found.id);
+  if (action.version !== input.expectedVersion) throw new AppError('VERSION_CONFLICT');
+  if (action.status !== 'awaiting_approval' && action.status !== 'ready') {
+    throw new AppError('EXTERNAL_ACTION_NOT_EDITABLE');
+  }
+  if ((await attemptsOf(tx, action.id)).length > 0) {
+    throw new AppError('EXTERNAL_ACTION_NOT_EDITABLE');
+  }
+
+  // First, so closing the approval below finds nothing left to cancel on this intent's behalf.
+  await cancelAction(tx, context, action, 'SUPERSEDED');
+  if (approval && (approval.status === 'pending' || approval.status === 'approved')) {
+    await tx
+      .update(approvals)
+      .set({ status: 'cancelled', decidedAt: new Date() })
+      .where(eq(approvals.id, approval.id));
+    if (approval.status === 'pending') {
+      await recordApprovalClosed(tx, context, work, approval.id, {
+        reason: 'SUPERSEDED',
+        kind: 'approval.superseded',
+        tell: [approval.requestedByMembershipId],
+      });
+    } else {
+      // It was resolved when it was decided. This only stops that decision being spent.
+      await clearApprovalNotifications(tx, [approval.id]);
+      await auditAction(tx, context, 'approval.closed', `approval:${approval.id}`, 'SUPERSEDED');
+    }
+  }
+
+  return proposeExternalActionInTx(tx, context, {
+    workUnitId: action.workUnitId,
+    connectionId: action.connectionId,
+    toolName: action.toolName,
+    toolVersion: action.toolVersion,
+    payload: input.payload,
+    approverMembershipId: input.approverMembershipId,
+    ...(input.ownAssistant ? { ownAssistant: true } : {}),
+    supersedesId: action.id,
   });
 }
 

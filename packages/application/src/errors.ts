@@ -20,6 +20,7 @@ export type ErrorCode =
   | 'TOO_MANY_SCHEDULES'
   | 'TOO_MANY_ALERT_CHANNELS'
   | 'TOO_MANY_SAVED_VIEWS'
+  | 'TOO_MANY_PAGES'
   | 'STARTER_ALREADY_ADDED'
   | 'APPROVAL_NOT_PENDING'
   | 'APPROVAL_EXPIRED'
@@ -97,6 +98,7 @@ export type ErrorCode =
   | 'OBJECT_SCHEMA_INVALID'
   | 'OBJECT_RECORD_INVALID'
   | 'PACK_INVALID'
+  | 'OBJECT_TYPE_ARCHIVED'
   | 'PACK_CAPABILITY_UNREVIEWED'
   | 'PACK_NOT_ROLLBACKABLE'
   | 'OUTCOME_CHANGED'
@@ -223,6 +225,7 @@ const MESSAGES: Record<ErrorCode, string> = {
     'You already have as many alert channels as one person can. Remove one you no longer use.',
   TOO_MANY_SAVED_VIEWS:
     'You already have as many saved filters as one person can. Remove one you no longer use.',
+  TOO_MANY_PAGES: 'You already have as many pages as one person can. Delete one you no longer use.',
   STARTER_ALREADY_ADDED:
     'This example company is already in your organization. Remove it first to add it again.',
   MENTION_NO_ACCESS:
@@ -320,6 +323,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   OBJECT_SCHEMA_INVALID: 'That shape is not allowed. Fix what is marked and try again.',
   OBJECT_RECORD_INVALID: 'That does not fit this type. Fix what is marked and try again.',
   PACK_INVALID: 'This pack cannot be installed.',
+  OBJECT_TYPE_ARCHIVED: 'This record type is archived. Restore it first, then try again.',
   PACK_CAPABILITY_UNREVIEWED: 'Everything this pack asks for has to be decided first.',
   PACK_NOT_ROLLBACKABLE: 'There is no earlier version of this pack to go back to.',
   OUTCOME_CHANGED: 'This preview changed after you read it. Read it again.',
@@ -488,6 +492,7 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   TOO_MANY_SCHEDULES: 409,
   TOO_MANY_ALERT_CHANNELS: 409,
   TOO_MANY_SAVED_VIEWS: 409,
+  TOO_MANY_PAGES: 409,
   STARTER_ALREADY_ADDED: 409,
   APPROVAL_NOT_PENDING: 409,
   APPROVAL_EXPIRED: 409,
@@ -565,6 +570,7 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   OBJECT_SCHEMA_INVALID: 400,
   OBJECT_RECORD_INVALID: 400,
   PACK_INVALID: 400,
+  OBJECT_TYPE_ARCHIVED: 409,
   PACK_CAPABILITY_UNREVIEWED: 409,
   PACK_NOT_ROLLBACKABLE: 409,
   OUTCOME_CHANGED: 409,

@@ -1096,7 +1096,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus taşkilotingizning vazifalari, xodimlari va tasdiqlarini bir joyda saqlaydi. Bu sahifa hisob oçişdan birinçi vazifani yaratişgaça bólgan yólni kórsatadi."
+                "v": "Ensemus’da taşkilotingizning vazifalari, xodimlari va tasdiqlari bir joyda turadi. Bu sahifada hisob oçişdan birinçi vazifani yaratişgaça nima qiliş kerakligi yozilgan."
               }
             ]
           },
@@ -1115,7 +1115,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hisob qanday oçilişi Ensemus’ingiz qanday sozlanganiga boǵliq."
+                "v": "Hisob oçiş tartibi kompaniyangizda Ensemus qanday sozlanganiga boǵliq."
               }
             ]
           },
@@ -1183,7 +1183,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " deb yozilgan bólsa, hammaga oçiq róyxatdan ótiş óçirilgan. Faollaştiriş kodini sizga Ensemus’ni boşqaradigan mutaxassis beradi. "
+                  "v": " deb yozilgan bólsa, faqat kod bilan róyxatdan ótiladi. Kodni sizga Ensemus’ni boşqaradigan mutaxassis beradi. "
                 },
                 {
                   "t": "strong",
@@ -1256,7 +1256,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Parol kamida 12 belgidan iborat bólişi kerak. Faollaştiriş kodi bir marta, bitta hisob uçun işlaydi."
+                "v": "Parol kamida 12 belgidan iborat bólişi kerak. Faollaştiriş kodi bir martalik, u bilan bitta hisob oçiladi."
               }
             ]
           },
@@ -1275,7 +1275,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hisobingizga kirgan bólsangiz va hali heç qaysi taşkilotga qóşilmagan bólsangiz, "
+                "v": "Hisobingizga kirganingizda hali heç qaysi taşkilotda bólmasangiz, "
               },
               {
                 "t": "strong",
@@ -1283,7 +1283,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini kórasiz."
+                "v": " sahifasi çiqadi."
               }
             ]
           },
@@ -1303,7 +1303,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Ma’lumotlaringiz uçun kim javob beradi"
+                  "v": "Ma’lumotlaringizga kim javob beradi"
                 },
                 {
                   "t": "text",
@@ -1377,7 +1377,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Yangi nomni hamma darhol kóradi, ózgariş amallar tarixiga yoziladi. Siz allaqaçon birga işlayotgan hamkor kompaniyaga eski nom kórinişda davom etişi mumkin."
+                "v": " tugmasini bosing. Yangi nom hammaga darhol kórinadi, ózgariş amallar tarixiga yoziladi. Birga işlayotgan hamkor kompaniyangizda eski nom turaverişi mumkin."
               }
             ]
           },
@@ -1387,7 +1387,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ma’lumotlaringiz uçun kim javob beradi"
+                "v": "Ma’lumotlaringizga kim javob beradi"
               }
             ]
           },
@@ -1396,7 +1396,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifada foydalanayotgan Ensemus turiga mos matn kórsatiladi. Uning sózlari quyidagiça."
+                "v": "Sahifada siz foydalanayotgan Ensemus turiga mos matn çiqadi. Matnlar quyidagiça."
               }
             ]
           },
@@ -1416,13 +1416,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "“Xizmatni Ensemus yuritadi va taşkilotingiz ma’lumotlarini ózida saqlaydi. Ma’lumotlar sizniki bólib qoladi.”"
+                  "v": "“Xizmat Ensemus serverlarida işlaydi, taşkilotingiz ma’lumotlari ham şu yerda saqlanadi. Ma’lumotlar sizniki bólib qoladi.”"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "“Tasdiqlangan AI modeli provayderlarini Ensemus taqdim etadi. Ma’lumotlar ularga amaldagi şartlar va taşkilotingiz qoidalariga muvofiq yuborilişi mumkin.”"
+                  "v": "“Tasdiqlangan AI modeli provayderlarini Ensemus ózi ulab beradi. Ma’lumotlar ularga amaldagi şartlar va taşkilotingiz qoidalari asosida yuborilişi mumkin.”"
                 }
               ]
             ]
@@ -1443,19 +1443,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "“Xizmatni Ensemus yuritadi va taşkilotingiz ma’lumotlarini ózida saqlaydi. Ma’lumotlar sizniki bólib qoladi.”"
+                  "v": "“Xizmat Ensemus serverlarida işlaydi, taşkilotingiz ma’lumotlari ham şu yerda saqlanadi. Ma’lumotlar sizniki bólib qoladi.”"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "“Boşqa provayderlarning modellarini óz kalitlaringiz bilan ulaysiz va haqini bevosita ularga tólaysiz.”"
+                  "v": "“Boşqa provayderlarning modellarini óz kalitingiz bilan ulaysiz va haqini ularga ózingiz tólaysiz.”"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "“Bunda ham ma’lumotlaringizni Ensemus óz xizmatida qayta işlaydi.”"
+                  "v": "“Bunda ham ma’lumotlaringiz Ensemus xizmatida qayta işlanadi.”"
                 }
               ]
             ]
@@ -1482,13 +1482,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "“Bu tizim Ensemus serverlariga boǵlanmasdan mustaqil işlay oladi. Nosozliklarni aniqlaş uçun kerakli texnik ma’lumotlar faqat ózingiz yuborsangiz taşqariga çiqadi.”"
+                  "v": "“Tizim Ensemus serverlarisiz, mustaqil işlay oladi. Nosozliklar haqidagi texnik ma’lumotlar faqat ózingiz yuborsangiz taşqariga çiqadi.”"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "“Tizimning işlaşi, himoyasi va zaxira nusxalari, şuningdek AI modellari xarajatlari uçun taşkilotingiz javob beradi.”"
+                  "v": "“Tizimning işlaşi, himoyasi va zaxira nusxalariga, şuningdek AI modellari xarajatlariga taşkilotingiz javob beradi.”"
                 }
               ]
             ]
@@ -1498,7 +1498,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "AI imkoniyatlari taşkilotingiz uçun tasdiqlangan modellar yordamida işlaydi. Bu modellarga qanday ma’lumotlar berilişini taşkilotingiz qoidalari belgilaydi."
+                "v": "AI taşkilotingiz uçun tasdiqlangan modellar bilan işlaydi. Bu modellarga qanday ma’lumot beriş mumkinligini taşkilotingiz qoidalari belgilaydi."
               }
             ]
           },
@@ -1517,7 +1517,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Keng ekranda sahifalar orasida ótiş uçun çap tomondagi menyudan foydalaning. Telefonda "
+                "v": "Katta ekranda sahifalarni çap tomondagi menyudan oçasiz. Telefonda "
               },
               {
                 "t": "strong",
@@ -1557,7 +1557,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Sizni biror narsa kutayotgan bólsa, "
+                "v": " tugmasini bosing. Sizdan javob kutilayotgan bólsa, "
               },
               {
                 "t": "strong",
@@ -1573,7 +1573,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yonida uning soni kórinadi."
+                "v": " yonida soni kórinadi."
               }
             ]
           },
@@ -1630,7 +1630,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Vazifalarni guruhlamoqçi bólsangiz, "
+                  "v": "Vazifalarni mijoz va loyihalarga ajratmoqçi bólsangiz, "
                 },
                 {
                   "t": "strong",
@@ -1667,7 +1667,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilotingiz bittadan kóp bólsa, menyuda "
+                "v": "Bir neçta taşkilotda bólsangiz, menyuda "
               },
               {
                 "t": "strong",
@@ -1683,7 +1683,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " róyxati paydo bóladi. Róyxatdan birini tanlang yoki "
+                "v": " róyxati çiqadi. Róyxatdan birini tanlang yoki "
               },
               {
                 "t": "strong",
@@ -1699,7 +1699,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " va har biridagi rolingiz kórinadi. Faqat bitta taşkilotingiz bólsa, hisobingizga kirganingizdan keyin u darhol oçiladi."
+                "v": " va har biridagi rolingiz kórinadi. Taşkilotingiz bitta bólsa, hisobingizga kirişingiz bilan u oçiladi."
               }
             ]
           },
@@ -1708,7 +1708,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir taşkilot alohida işlaydi. Birida kórgan narsalaringiz boşqasi haqida heç narsa aytmaydi, biridagi rolingiz esa boşqasida heç qanday huquq bermaydi."
+                "v": "Har bir taşkilot alohida. Birining ma’lumotlari boşqasida kórinmaydi, birida olgan rolingiz ham boşqasida huquq bermaydi."
               }
             ]
           },
@@ -1732,13 +1732,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasi faqat heç qaysi taşkilotga qóşilmagan bólsangiz kórinadi. Taşkilotga qóşilganingizdan keyin bu şakl kórsatilmaydi."
+                  "v": " tugmasi faqat heç qaysi taşkilotda bólmasangiz çiqadi. Taşkilotga qóşilganingizdan keyin bu şakl kórinmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Kiriş sahifasida unutilgan parol uçun havola yóq, lekin elektron poçta sozlangan bólsa, parolni tiklaş mumkin. "
+                  "v": "Kiriş sahifasida unutilgan parolni tiklaş havolasi yóq. Xat yuboriş sozlangan bólsa, parolni baribir tiklaş mumkin. "
                 },
                 {
                   "t": "link",
@@ -1758,7 +1758,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -1768,13 +1768,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -1809,7 +1809,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sizning tarmoǵingizdan juda kóp urinildi. Bir daqiqa kutib, qayta urining."
+                    "v": "Tarmoǵingizdan juda kóp uriniş bóldi. Bir daqiqadan keyin qayta urinib kóring."
                   }
                 ],
                 [
@@ -1829,13 +1829,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Hisobni yaratib bólmadi. Ma’lumotlaringizni tekşiring, parol kamida 12 belgidan iborat bólsin."
+                    "v": "Hisob yaratilmadi. Ma’lumotlaringizni tekşiring. Parol kamida 12 ta belgidan iborat bólsin."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Hisob yaratilmadi. Sababi aytilmaydi, toki bu orqali kimning hisobi borligini bilib bólmasin"
+                    "v": "Hisob yaratilmadi. Sababi aytilmaydi, aks holda begona odam kimning hisobi borligini bilib olardi"
                   }
                 ],
                 [
@@ -1849,7 +1849,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu faollaştiriş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Kodni bergan xodimdan yangisini sórang."
+                    "v": "Bu faollaştiriş kodi işlamadi. U avval işlatilgan yoki muddati ótgan bólişi mumkin. Kodni bergan xodimdan yangisini sórang."
                   }
                 ],
                 [
@@ -1869,7 +1869,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Hisobni yaratib bólmadi, lekin faollaştiriş kodingiz hali amal qiladi. Ma’lumotlaringizni tekşiring, parol kamida 12 belgidan iborat bólsin."
+                    "v": "Hisob yaratilmadi, lekin faollaştiriş kodingiz hali işlaydi. Ma’lumotlaringizni tekşiring. Parol kamida 12 ta belgidan iborat bólsin."
                   }
                 ],
                 [
@@ -1889,7 +1889,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Nom kiriting, kópi bilan 120 belgi."
+                    "v": "Nomini kiriting, kópi bilan 120 ta belgi."
                   }
                 ],
                 [
@@ -1915,7 +1915,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ikkala holatda ham javob bir xil, şuning uçun boşqa joyda nima borligini heç kim bilib ololmaydi. Hammaga oçiq róyxatdan ótiş óçirilgan bólsa, "
+                    "v": "Ikkala holatda ham javob bir xil, şuning uçun begona odam nima borligini bilib ololmaydi. Róyxatdan faqat kod bilan ótiladigan bólsa, "
                   },
                   {
                     "t": "strong",
@@ -1943,7 +1943,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Rolingiz bunga yól qóymaydi"
+                    "v": "Rolingiz bunga ruxsat bermaydi"
                   }
                 ],
                 [
@@ -2001,7 +2001,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Sahifani oçib bólmadi"
+                "v": "Sahifa oçilmadi"
               },
               {
                 "t": "text",
@@ -2013,7 +2013,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasi çiqadi. Saqlagan ma’lumotlaringiz yóqolmagan bóladi. Xatolik takrorlanaversa va sahifada "
+                "v": " tugmasi çiqadi. Saqlagan ma’lumotlaringiz yóqolmaydi. Xatolik takrorlanaversa va sahifada "
               },
               {
                 "t": "strong",
@@ -3096,6 +3096,32 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         ]
       },
       {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "This is the standard Home. To arrange it your way, press "
+          },
+          {
+            "t": "strong",
+            "v": "Customize"
+          },
+          {
+            "t": "text",
+            "v": ". See "
+          },
+          {
+            "t": "link",
+            "v": "Your own Home and pages",
+            "href": "pages"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
         "b": "h",
         "level": 2,
         "inline": [
@@ -3593,7 +3619,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "E’tibor talab qiladi"
+                "v": "E’tibor kerak"
               },
               {
                 "t": "text",
@@ -3605,7 +3631,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Har birining yonida soni kórsatiladi. Birinçi bólimning pastida "
+                "v": ". Har birining yonida soni kórsatiladi. Birinçi bólimning pastidagi "
               },
               {
                 "t": "strong",
@@ -3613,7 +3639,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " nimalar yangi ekani yoziladi. Yangi iş boşlaş uçun "
+                "v": " qismida yangiliklar turadi. Yangi vazifa yaratiş uçun "
               },
               {
                 "t": "strong",
@@ -3627,6 +3653,32 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 "t": "link",
                 "v": "Vazifalar",
                 "href": "work-units"
+              },
+              {
+                "t": "text",
+                "v": " sahifasiga qarang."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Bu Boş sahifaning asl kórinişi. Uni ózingizga moslaş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Sozlaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing. "
+              },
+              {
+                "t": "link",
+                "v": "Şaxsiy boş sahifa va sahifalar",
+                "href": "pages"
               },
               {
                 "t": "text",
@@ -3663,7 +3715,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " róyxatida sizni kutayotgan tasdiqlar va boşqa qarorlar kórsatiladi. Tasdiq yonida "
+                "v": " róyxatida siz qaror qilişingiz kerak bólgan tasdiqlar va boşqa masalalar turadi. Tasdiq yonida "
               },
               {
                 "t": "strong",
@@ -3671,7 +3723,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " va sana turadi. Qaror qiliş uçun róyxatdan birini tanlang. Sizni heç narsa kutmayotgan bólsa, "
+                "v": " va sana turadi. Qaror qiliş uçun róyxatdan birini tanlang. Sizdan qaror kutilmayotgan bólsa, "
               },
               {
                 "t": "strong",
@@ -3698,7 +3750,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "E’tibor talab qiladi"
+                "v": "E’tibor kerak"
               }
             ]
           },
@@ -3707,7 +3759,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Avval sizni kutayotgan qarorlar turadi. Keyin siz mas’ul bólgan yoki qatnaşayotgan vazifalardan tósiq borlari, bajarilmay qolganlari va muddati ótganlari kórsatiladi. Vazifalar holati bóyiça guruhlanadi, bajarilmay qolganlari "
+                "v": "Avval siz qaror qiladigan masalalar turadi. Keyin siz mas’ul bólgan yoki qatnaşayotgan vazifalar keladi: tósiq borlari, bajarilmay qolganlari va muddati ótganlari. Vazifalar holati bóyiça guruhlangan, bajarilmay qolganlari "
               },
               {
                 "t": "strong",
@@ -3715,7 +3767,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ostida turadi. Muddati belgilangan vazifaning qatorida sanasi kórinadi. Muddati bugun bólgan vazifa şu kun UTC vaqti bóyiça tugamaguniça keçikkan hisoblanmaydi."
+                "v": " ostida turadi. Muddat belgilangan bólsa, sanasi qatorda kórinadi. Muddati bugun bólgan vazifa kun tugamagunça keçikkan deb sanalmaydi (UTC vaqti bóyiça)."
               }
             ]
           },
@@ -3728,7 +3780,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "E’tiboringizni talab qiladigan narsa yóq"
+                "v": "E’tiboringiz kerak bólgan narsa yóq"
               },
               {
                 "t": "text",
@@ -3736,7 +3788,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Bu yerda vazifalarning hammasi kórsatilmagan."
+                "v": "Yana vazifalar bor."
               },
               {
                 "t": "text",
@@ -3767,7 +3819,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu yerda barça oçiq vazifalaringiz, jumladan e’tibor talab qiladiganlari ham, holati bóyiça guruhlanadi. Har bir guruhda avval muddati yaqinlari, oxirida muddati yóqlari turadi. Qatorni tanlasangiz, vazifa haqida qisqaça ma’lumot çiqadi. Vazifaning ózini oçiş uçun "
+                "v": "Bu yerda barça oçiq vazifalaringiz, jumladan e’tibor talab qiladiganlari ham turadi. Ular holati bóyiça guruhlangan. Har bir guruhda avval muddati yaqinlari, oxirida muddati yóqlari turadi. Qatorni tanlasangiz, vazifa haqida qisqaça ma’lumot çiqadi. Vazifaning ózini oçiş uçun "
               },
               {
                 "t": "strong",
@@ -3785,13 +3837,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -3800,13 +3852,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Hozir heç qaysi oçiq vazifada qatnaşmayapsiz. Sizga qanday natija kerakligini yozişdan boşlang."
+                    "v": "Hozir sizda oçiq vazifa yóq. Qanday natija kerakligini yozişdan boşlang."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Siz mas’ul bólgan yoki qatnaşayotgan oçiq vazifa yóq. Yangisini "
+                    "v": "Siz mas’ul bólgan yoki qatnaşayotgan oçiq vazifa yóq. Yangisini boşlaş uçun "
                   },
                   {
                     "t": "strong",
@@ -3814,7 +3866,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " orqali boşlaysiz"
+                    "v": " tugmasini bosing"
                   }
                 ]
               ],
@@ -3822,13 +3874,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "E’tiboringizni talab qiladigan narsa yóq"
+                    "v": "E’tiboringiz kerak bólgan narsa yóq"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Sizni kutayotgan qaror yóq, vazifalaringiz orasida keçikkani, tósiq bori yoki bajarilmay qolgani ham yóq"
+                    "v": "Sizdan qaror kutilmayapti. Keçikkan, tósiq bor yoki bajarilmay qolgan vazifangiz ham yóq"
                   }
                 ]
               ],
@@ -3836,7 +3888,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu yerda vazifalarning hammasi kórsatilmagan."
+                    "v": "Yana vazifalar bor."
                   }
                 ],
                 [
@@ -3864,7 +3916,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Oxirgi kirganingizdan beri sizga heç narsa topşirilmagan va siz işga tuşirgan heç bir yordamçi işini tugatmagan. Yordamçilardan heç biri sizni kutmayapti, "
+                    "v": "Oxirgi kirganingizdan beri sizga yangi vazifa topşirilmagan, siz işga tuşirgan yordamçilar ham işini tugatmagan. Heç bir yordamçi sizdan javob kutmayapti, "
                   },
                   {
                     "t": "strong",
@@ -3872,7 +3924,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " bólimida ham kórsatadigan narsa yóq"
+                    "v": " bólimida ham yangilik yóq"
                   }
                 ]
               ]
@@ -3902,7 +3954,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida, ayrimlarining nomi "
+                  "v": " sahifasida turadi. Ayrimlarining nomi "
                 },
                 {
                   "t": "strong",
@@ -3944,7 +3996,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " filtri yordamida toping."
+                  "v": " filtri bilan toping."
                 }
               ],
               [
@@ -3972,7 +4024,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Hamma ózgariş kuzatib borilmaydi. Ózingizga tegişli biror narsa ózgarsa, sahifa óz-ózidan yangilanadi. Siz qatnaşmayotgan vazifalardagi ózgarişlarni kóriş uçun uni yangilang. "
+                  "v": "Hamma ózgariş darhol kórinmaydi. Ózingizga tegişli biror narsa ózgarsa, sahifa ózi yangilanadi. Siz qatnaşmayotgan vazifalardagi ózgarişlarni kóriş uçun sahifani yangilang. "
                 },
                 {
                   "t": "link",
@@ -3992,7 +4044,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -4001,7 +4053,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Boş sahifaning ózi heç narsani rad etmaydi. Lekin undagi qator sizga yopiq sahifaga olib borişi mumkin."
+                "v": "Boş sahifaning ózida rad javobi çiqmaydi. Lekin undagi qator siz oça olmaydigan sahifaga olib borişi mumkin."
               }
             ]
           },
@@ -4011,13 +4063,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -4038,17 +4090,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sahifa oçilganidan keyin óşa vazifani yoki taşkilotni kóriş huquqingiz olib qóyilgan"
+                    "v": "Sahifani oçganingizdan keyin óşa vazifa yoki taşkilot siz uçun yopilgan"
                   }
                 ],
                 [
                   {
-                    "t": "strong",
-                    "v": "Boş sahifa"
-                  },
-                  {
                     "t": "text",
-                    "v": " bandini qaytadan oçing yoki taşkilot egasiga yoxud administratorga murojaat qiling"
+                    "v": "Boş sahifani yangilang yoki taşkilot egasiga yoki administratorga murojaat qiling"
                   }
                 ]
               ]
@@ -4069,7 +4117,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu sahifadan heç narsani. Bir taşkilotdagi "
+                "v": "Bu sahifada heç narsani kórmaydi. Bir taşkilotdagi "
               },
               {
                 "t": "strong",
@@ -4162,6 +4210,32 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 "t": "link",
                 "v": "Задачи",
                 "href": "work-units"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Это стандартная главная. Чтобы настроить её под себя, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Настроить"
+              },
+              {
+                "t": "text",
+                "v": ". См. "
+              },
+              {
+                "t": "link",
+                "v": "Своя главная и свои страницы",
+                "href": "pages"
               },
               {
                 "t": "text",
@@ -4645,6 +4719,1946 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": " в одной организации показывает задачи и согласования только этой организации, и другая организация её не видит."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "pages",
+    "title": "Your own Home and pages",
+    "section": "start",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can arrange "
+          },
+          {
+            "t": "strong",
+            "v": "Home"
+          },
+          {
+            "t": "text",
+            "v": " your way, and make more pages of your own under "
+          },
+          {
+            "t": "strong",
+            "v": "Pages"
+          },
+          {
+            "t": "text",
+            "v": ". Both are made of blocks."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Change your Home"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Home"
+            },
+            {
+              "t": "text",
+              "v": " and press "
+            },
+            {
+              "t": "strong",
+              "v": "Customize"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Use the arrows to move a block, the eye to hide or show it, and the cross to remove it."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "To add one, choose it under "
+            },
+            {
+              "t": "strong",
+              "v": "New block"
+            },
+            {
+              "t": "text",
+              "v": " and press "
+            },
+            {
+              "t": "strong",
+              "v": "Add"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Done"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "To undo everything, open "
+          },
+          {
+            "t": "strong",
+            "v": "Customize"
+          },
+          {
+            "t": "text",
+            "v": ", choose "
+          },
+          {
+            "t": "strong",
+            "v": "Back to the standard Home"
+          },
+          {
+            "t": "text",
+            "v": " and confirm. Your blocks and notes on Home are deleted."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Blocks"
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "Block"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What it shows"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "My work"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Your work, with its three tabs"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Since you were last here"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "What is new for you"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Across the company"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "At most three things that need someone"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Your decisions"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "What is waiting for you to decide"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Shortcuts"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Up to 12 places of Ensemus that you tick"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Note"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Your own text"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Custom records"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The latest records of one type"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Recent clients"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The five newest clients you can open"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Write a note"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Press "
+          },
+          {
+            "t": "strong",
+            "v": "Edit"
+          },
+          {
+            "t": "text",
+            "v": " under the note, type, and press "
+          },
+          {
+            "t": "strong",
+            "v": "Save"
+          },
+          {
+            "t": "text",
+            "v": ". Start a line with one of these:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "code",
+              "v": "#"
+            },
+            {
+              "t": "text",
+              "v": " and a space for a heading, or "
+            },
+            {
+              "t": "code",
+              "v": "##"
+            },
+            {
+              "t": "text",
+              "v": " for a smaller one"
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "-"
+            },
+            {
+              "t": "text",
+              "v": " and a space for a list"
+            }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "[ ]"
+            },
+            {
+              "t": "text",
+              "v": " and a space for a to-do. Press it on the page to tick it"
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Make a page"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Pages"
+            },
+            {
+              "t": "text",
+              "v": ", type a name under "
+            },
+            {
+              "t": "strong",
+              "v": "New page"
+            },
+            {
+              "t": "text",
+              "v": " and press "
+            },
+            {
+              "t": "strong",
+              "v": "Add"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "To let others read it, press "
+            },
+            {
+              "t": "strong",
+              "v": "Customize"
+            },
+            {
+              "t": "text",
+              "v": ", choose "
+            },
+            {
+              "t": "strong",
+              "v": "Everyone in the company"
+            },
+            {
+              "t": "text",
+              "v": " under "
+            },
+            {
+              "t": "strong",
+              "v": "Who can read it"
+            },
+            {
+              "t": "text",
+              "v": ", and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A new page is private. Nobody else can open it, and that includes owners and admins. Others can read a shared page but not change it, and they do not see the blocks you hid. Each reader sees only the work, clients and records they can open themselves."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "To remove a page, press "
+          },
+          {
+            "t": "strong",
+            "v": "Customize"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Delete page"
+          },
+          {
+            "t": "text",
+            "v": ", and confirm. It cannot be brought back."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it cannot do"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "You cannot share your Home, or share a page with only some people."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Two people cannot edit one page."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A note holds no pictures, files or links."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When something is missing or refused"
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "You see"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What it means"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What to do"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Not available"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "What the block shows is gone, or is not open to you"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Remove the block, or ask whoever manages it"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Someone else changed this first. Check the latest version and try again."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The page or note was changed in another window"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "For a note, what it says now is shown above what you typed. For anything else, reload"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "You already have as many pages as one person can. Delete one you no longer use."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "You have 50 pages"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Delete one"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Page not found. This page does not exist, or you do not have access to it."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The page was deleted or is private"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Ask its author"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What another organization can see"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Nothing. Your Home and pages belong to one organization, and another organization cannot open them."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Şaxsiy boş sahifa va sahifalar",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Boş sahifani ózingizga moslaşingiz, "
+              },
+              {
+                "t": "strong",
+                "v": "Sahifalar"
+              },
+              {
+                "t": "text",
+                "v": " bólimida esa yangi sahifalar yaratişingiz mumkin. Ikkalasi ham bloklardan tuziladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Boş sahifani ózgartiriş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Boş sahifa"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimini oçing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Sozlaş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Blokni suriş uçun strelkalarni, yaşiriş yoki kórsatiş uçun kóz belgisini, olib taşlaş uçun xoç belgisini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Blok qóşiş uçun uni "
+                },
+                {
+                  "t": "strong",
+                  "v": "Yangi blok"
+                },
+                {
+                  "t": "text",
+                  "v": " róyxatidan tanlang va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Qóşiş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Tayyor"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Hammasini qaytariş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Sozlaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing, "
+              },
+              {
+                "t": "strong",
+                "v": "Boş sahifani asl holiga qaytariş"
+              },
+              {
+                "t": "text",
+                "v": " bandini tanlang va tasdiqlang. Boş sahifadagi bloklar va qaydlaringiz óçib ketadi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Bloklar"
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Blok"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Nimani kórsatadi"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Mening vazifalarim"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Vazifalaringiz, uçta bólimga ajratilgan"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Oxirgi kirganingizdan beri"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Siz yóǵingizda nimalar ózgargani"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Kompaniya bóyiça"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "E’tibor kerak bólgan kópi bilan uçta narsa"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Qaroringiz kutilmoqda"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Siz qaror qilişingiz kerak bólgan masalalar"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Tezkor havolalar"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Ensemus’ning siz belgilagan bólimlari, kópi bilan 12 ta"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Qayd"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Ózingiz yozgan matn"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Reyestrlar"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Bitta reyestrning eng sónggi yozuvlari"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Sónggi mijozlar"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Siz oça oladigan eng yangi beşta mijoz"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qayd yoziş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qayd ostidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Tahrirlaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing, matnni yozing va "
+              },
+              {
+                "t": "strong",
+                "v": "Saqlaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing. Qatorni quyidagilardan biri bilan boşlaşingiz mumkin:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "code",
+                  "v": "#"
+                },
+                {
+                  "t": "text",
+                  "v": " va bóş joy — sarlavha, "
+                },
+                {
+                  "t": "code",
+                  "v": "##"
+                },
+                {
+                  "t": "text",
+                  "v": " — kiçikroq sarlavha"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "-"
+                },
+                {
+                  "t": "text",
+                  "v": " va bóş joy — róyxat"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "[ ]"
+                },
+                {
+                  "t": "text",
+                  "v": " va bóş joy — bajariladigan iş. Uni belgilaş uçun sahifada ustiga bosing"
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Sahifa yaratiş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Sahifalar"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimini oçing, "
+                },
+                {
+                  "t": "strong",
+                  "v": "Yangi sahifa"
+                },
+                {
+                  "t": "text",
+                  "v": " maydoniga nom yozing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Qóşiş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Boşqalar ham óqişi uçun "
+                },
+                {
+                  "t": "strong",
+                  "v": "Sozlaş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing, "
+                },
+                {
+                  "t": "strong",
+                  "v": "Kim óqiy oladi"
+                },
+                {
+                  "t": "text",
+                  "v": " maydonida "
+                },
+                {
+                  "t": "strong",
+                  "v": "Kompaniyadagi hamma"
+                },
+                {
+                  "t": "text",
+                  "v": " bandini tanlang va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Saqlaş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yangi sahifani faqat ózingiz kórasiz. Uni boşqa heç kim, hatto taşkilot egasi va administratorlar ham oça olmaydi. Hammaga oçiq sahifani boşqalar óqiydi, lekin ózgartira olmaydi va siz yaşirgan bloklarni kórmaydi. Har kim unda faqat ózi oça oladigan vazifalar, mijozlar va yozuvlarni kóradi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Sahifani óçiriş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Sozlaş"
+              },
+              {
+                "t": "text",
+                "v": ", keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Sahifani óçiriş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing va tasdiqlang. Uni qaytarib bólmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Nimalarni qilib bólmaydi"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Boş sahifangizni boşqalarga oçiş mumkin emas. Boşqa sahifalarni ham faqat ayrim odamlarga oçib bólmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Bitta sahifani ikki kişi tahrirlay olmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Qaydga rasm, fayl yoki havola qóyib bólmaydi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Biror narsa kórinmasa yoki rad etilsa"
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Ekrandagi yozuv"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Bu nima degani"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Nima qiliş kerak"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Mavjud emas"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Blokdagi narsa óçirilgan yoki siz uçun yopiq"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Blokni olib taşlang yoki şu narsaga mas’ul xodimdan sórang"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Sahifa yoki qayd boşqa oynada ózgartirilgan"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Qaydning hozirgi matni siz yozgan matn tepasida çiqadi. Boşqa hollarda sahifani yangilang"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Sahifalaringiz soni çegaraga yetdi. Keraksizini óçiring."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Sizda 50 ta sahifa bor"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Bittasini óçiring"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Sahifa topilmadi. Bunday sahifa yóq yoki uni kórişga ruxsatingiz yóq."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Sahifa óçirilgan yoki faqat muallifiga oçiq"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Muallifidan sórang"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Boşqa taşkilot nimani kóradi"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Heç narsani. Boş sahifangiz va sahifalaringiz bitta taşkilotga tegişli, boşqa taşkilot ularni oça olmaydi."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Своя главная и свои страницы",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Страницу "
+              },
+              {
+                "t": "strong",
+                "v": "Главная"
+              },
+              {
+                "t": "text",
+                "v": " можно настроить под себя, а в разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Страницы"
+              },
+              {
+                "t": "text",
+                "v": " — создать свои. И то и другое состоит из блоков."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Как изменить главную"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте страницу "
+                },
+                {
+                  "t": "strong",
+                  "v": "Главная"
+                },
+                {
+                  "t": "text",
+                  "v": " и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Настроить"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Стрелки перемещают блок, значок глаза скрывает или показывает его, крестик убирает."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Чтобы добавить блок, выберите его в списке "
+                },
+                {
+                  "t": "strong",
+                  "v": "Новый блок"
+                },
+                {
+                  "t": "text",
+                  "v": " и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Добавить"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Готово"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чтобы отменить всё, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Настроить"
+              },
+              {
+                "t": "text",
+                "v": ", выберите "
+              },
+              {
+                "t": "strong",
+                "v": "Вернуть стандартную главную"
+              },
+              {
+                "t": "text",
+                "v": " и подтвердите. Ваши блоки и заметки на главной будут удалены."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Блоки"
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Блок"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Что он показывает"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Мои задачи"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Ваши задачи с тремя вкладками"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "С вашего последнего визита"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Что нового для вас"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "По всей компании"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Не больше трёх вопросов, которые требуют внимания"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Ждут вашего решения"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Что ждёт вашего решения"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Быстрые ссылки"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "До 12 разделов Ensemus, которые вы отметите"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Заметка"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Ваш текст"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Реестры"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Последние записи одного реестра"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Последние клиенты"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Пять самых новых клиентов, которых вы можете открыть"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Как написать заметку"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Изменить"
+              },
+              {
+                "t": "text",
+                "v": " под заметкой, введите текст и нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Сохранить"
+              },
+              {
+                "t": "text",
+                "v": ". Строку можно начать так:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "code",
+                  "v": "#"
+                },
+                {
+                  "t": "text",
+                  "v": " и пробел — заголовок, "
+                },
+                {
+                  "t": "code",
+                  "v": "##"
+                },
+                {
+                  "t": "text",
+                  "v": " — заголовок поменьше"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "-"
+                },
+                {
+                  "t": "text",
+                  "v": " и пробел — список"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "[ ]"
+                },
+                {
+                  "t": "text",
+                  "v": " и пробел — дело. Чтобы отметить его, нажмите на него на странице"
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Как создать страницу"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте раздел "
+                },
+                {
+                  "t": "strong",
+                  "v": "Страницы"
+                },
+                {
+                  "t": "text",
+                  "v": ", введите название в поле "
+                },
+                {
+                  "t": "strong",
+                  "v": "Новая страница"
+                },
+                {
+                  "t": "text",
+                  "v": " и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Добавить"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Чтобы её могли читать другие, нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Настроить"
+                },
+                {
+                  "t": "text",
+                  "v": ", в поле "
+                },
+                {
+                  "t": "strong",
+                  "v": "Кто может читать"
+                },
+                {
+                  "t": "text",
+                  "v": " выберите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Все сотрудники компании"
+                },
+                {
+                  "t": "text",
+                  "v": " и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Сохранить"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Новую страницу видите только вы. Никто другой не может её открыть, в том числе владельцы и администраторы. Общую страницу другие могут читать, но не могут менять, и скрытых вами блоков они не видят. Каждый видит на ней только те задачи, тех клиентов и те записи, которые может открыть сам."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чтобы удалить страницу, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Настроить"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Удалить страницу"
+              },
+              {
+                "t": "text",
+                "v": " и подтвердите. Вернуть её нельзя."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чего система не делает"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Нельзя открыть другим свою главную или показать страницу только некоторым людям."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Два человека не могут править одну страницу."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В заметку нельзя вставить картинку, файл или ссылку."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если чего-то нет или система отказала"
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Вы видите"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Что это значит"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Что делать"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Недоступно"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "То, что показывал блок, удалено или закрыто для вас"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Уберите блок или спросите того, кто за это отвечает"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Кто-то внёс изменения раньше вас. Посмотрите последнюю версию и попробуйте ещё раз."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Страницу или заметку изменили в другом окне"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Текущий текст заметки показан над тем, что вы ввели. В остальных случаях обновите страницу"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "У вас уже максимальное число страниц. Удалите ту, которая больше не нужна."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "У вас 50 страниц"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Удалите одну"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Страница не найдена. Такой страницы нет, или у вас нет к ней доступа."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Страницу удалили, или она видна только автору"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Спросите автора"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что видит другая организация"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ничего. Ваша главная и ваши страницы относятся к одной организации, и другая организация не может их открыть."
               }
             ]
           }
@@ -5506,7 +7520,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Havola bir marta kórsatiladi. Sahifadan çiqişdan yoki uni yangilaşdan oldin nusxalab oling. Havolani çatda şaxsiy xabar qilib yuborsangiz bóladi. Ensemus’ingizda elektron poçta yoqilgan bólsa, taklif xat orqali ham yuborilişi mumkin."
+                "v": "Havola faqat bir marta kórsatiladi. Sahifadan çiqişdan yoki uni yangilaşdan oldin nusxalab oling. Havolani şaxsiy xabarda yuborsangiz bóladi. Kompaniyangizda xat yuboriş yoqilgan bólsa, Ensemus taklifni xat bilan ham yubora oladi."
               }
             ]
           },
@@ -5515,7 +7529,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Havola bir marta, faqat siz kórsatgan elektron poçta manzili uçun işlaydi. U 7 kundan keyin yoki sizning taklif qiliş huquqingiz olib qóyilişi bilan óz kuçini yóqotadi."
+                "v": "Havola bir martalik va faqat siz kórsatgan elektron poçta manzili uçun işlaydi. 7 kundan keyin u işlamay qoladi. Taklif qiliş huquqingiz olib qóyilsa, darhol işlamay qoladi."
               }
             ]
           },
@@ -5543,7 +7557,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " degan yozuv çiqadi. Siz qabul qilmaguningizça sahifada taşkilot ham, rol ham kórsatilmaydi, çunki ularni havola qóliga tuşgan har kim óqişi mumkin edi."
+                  "v": " degan yozuv çiqadi. Siz qabul qilmaguningizça sahifada taşkilot ham, rol ham kórsatilmaydi, çunki havola begona odamning qóliga tuşib qolişi mumkin."
                 }
               ],
               [
@@ -5557,7 +7571,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing va ismingizni, taklif yuborilgan manzilni va parolni kiriting. Hammaga oçiq róyxatdan ótiş óçirilgan bólsa ham, taklif şakli orqali hisob yaratiş mumkin."
+                  "v": " havolasini bosing va ismingizni, taklif yuborilgan manzilni va parolni kiriting. Róyxatdan faqat kod bilan ótiladigan bólsa ham, taklif orqali hisob yaratiş mumkin."
                 }
               ],
               [
@@ -5585,7 +7599,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb yoziladi va sizni taşkilotdan kimdir tasdiqlaşi kerak bóladi. Elektron poçta sozlangan bólsa, buning órniga Ensemus yuborgan xat orqali manzilingizni ózingiz tasdiqlaysiz, keyin taklifni qayta oçib, "
+                "v": " degan yozuv çiqadi va sizni taşkilotdan kimdir tasdiqlaşi kerak. Xat yuboriş sozlangan bólsa, manzilingizni ózingiz ham tasdiqlay olasiz: Ensemus yuborgan xatni oçing, keyin taklifga qaytib, "
               },
               {
                 "t": "strong",
@@ -5593,7 +7607,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosasiz."
+                "v": " tugmasini bosing."
               }
             ]
           },
@@ -5629,7 +7643,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Havolaga ega bólgan va taklif qilingan manzilga hisob oçgan odam manzil haqiqatan uniki ekanini hali tasdiqlamagan. Şuning uçun u kutib turadi."
+                "v": "Havolani oçgan odam taklif qilingan manzil bilan kirgan bólişi mumkin, lekin manzil haqiqatan uniki ekani hali tasdiqlanmagan. Şuning uçun u kutib turadi."
               }
             ]
           },
@@ -5677,7 +7691,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Óşa odamning ózidan bevosita aniqlang. Istalgan taşkilot egasi yoki administrator tasdiqlay oladi."
+                  "v": "Óşa odamning ózidan sórab aniqlang. Taşkilot egasi ham, istalgan administrator ham tasdiqlay oladi."
                 }
               ],
               [
@@ -5695,7 +7709,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Katakça yonida odamning manzili va şunday matn turadi: “Kimdir şu havola orqali kirib, şu manzilni kórsatdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan aniqlagan bólsangizgina tasdiqlang.”"
+                  "v": " tugmasini bosing. Katakça yonida odamning manzili va şunday matn turadi: “Kimdir şu havola orqali şu manzil bilan kirdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan sórab bilgan bólsangiz, tasdiqlang.”"
                 }
               ]
             ]
@@ -5756,7 +7770,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -5771,7 +7785,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yuborilgan, lekin hali işlatilmagan. "
+                    "v": "Yuborilgan, lekin hali işlatilmagan. Bekor qiliş uçun "
                   },
                   {
                     "t": "strong",
@@ -5779,7 +7793,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " tugmasi uni bekor qiladi"
+                    "v": " tugmasini bosing"
                   }
                 ]
               ],
@@ -5896,7 +7910,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Taklif kirişi yopilgan xodimni qaytarmaydi. Buni taşkilot egasi yoki administrator "
+                  "v": "Taklif bilan kirişi yopilgan xodimni qaytarib bólmaydi. Buni taşkilot egasi yoki administrator "
                 },
                 {
                   "t": "link",
@@ -5911,13 +7925,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Taklif faqat ózi yaratilgan taşkilotga kiriş huquqini beradi. Boşqa taşkilotlarda u heç narsa bermaydi."
+                  "v": "Taklif faqat ózi yaratilgan taşkilotga kiriş huquqini beradi, boşqa taşkilotlarga emas."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Havolani qayta kórsatib bólmaydi, çunki uning faqat óqib bólmaydigan kórinişdagi nusxasi saqlanadi."
+                  "v": "Havolani qayta kórib bólmaydi, çunki Ensemus uni faqat óqib bólmaydigan kórinişda saqlaydi."
                 }
               ]
             ]
@@ -5928,7 +7942,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -5938,13 +7952,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -5959,13 +7973,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taklif amal qilmaydi. U avval işlatilgan, muddati tugagan yoki boşqa elektron poçta manziliga yuborilgan bólişi mumkin. Sizni taklif qilgan xodimdan yangi taklif sórang."
+                    "v": "Taklif işlamaydi. U avval işlatilgan, muddati ótgan yoki boşqa elektron poçta manziliga yuborilgan bólişi mumkin. Sizni taklif qilgan xodimdan yangisini sórang."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Havola işlatilgan, qaytarib olingan, muddati tugagan, taxminan yozilgan yoki boşqa manzilga yuborilgan. Uni yuborgan xodimning taklif qiliş huquqi olib qóyilgan yoki bu taşkilotda sizning kirişingiz yopilgan bólişi ham mumkin. Hamma holatda javob bir xil, şuning uçun begona odam havoladan heç narsa bilib ololmaydi"
+                    "v": "Havola işlatilgan, qaytarib olingan, muddati tugagan, tóǵri kóçirilmagan yoki boşqa manzilga yuborilgan. Uni yuborgan xodim endi taklif qila olmasligi yoki bu taşkilotda kirişingiz yopilgan bólişi ham mumkin. Hamma holatda javob bir xil, şuning uçun begona odam havoladan heç narsa bilib ololmaydi"
                   }
                 ],
                 [
@@ -5999,13 +8013,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Elektron poçta manzili yaroqsiz yoki tasdiqlaşda katakça belgilanmagan"
+                    "v": "Elektron poçta manzili notóǵri yoki tasdiqlaşda katakça belgilanmagan"
                   }
                 ],
                 [
@@ -6031,7 +8045,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Havolani qayta yuborişlarini yoki sizni tasdiqlaşlarini sórang"
+                    "v": "Havolani qayta yuborişni yoki sizni tasdiqlaşni sórang"
                   }
                 ]
               ]
@@ -6052,7 +8066,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taklifning havolasi, manzili va holatini faqat óz taşkilotining egalari va administratorlari kóradi. Boşqa taşkilotda uni heç kim kóra olmaydi. Ikkinçi taşkilotga taklif qilingan odam birinçisidagi hamma narsasini saqlab qoladi, taşkilotlar esa bir-birining vazifalarini kórmaydi."
+                "v": "Taklifning havolasi, manzili va holatini faqat óz taşkilotining egalari va administratorlari kóradi. Boşqa taşkilotda uni heç kim kóra olmaydi. Ikkinçi taşkilotga taklif qilingan odamning birinçi taşkilotdagi hamma narsasi joyida qoladi. Taşkilotlar bir-birining vazifalarini kórmaydi."
               }
             ]
           }
@@ -8009,7 +10023,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida taşkilotda kimlar borligi va ular qanday jamoalarga bólingani kórinadi."
+                "v": " sahifasida taşkilotda kimlar işlaşi va ular qaysi jamoalarda ekani kórinadi."
               }
             ]
           },
@@ -8259,7 +10273,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Mas’ul xodimining kirişi yopilgan, ózi kóra olmaydigan qat’iy maxfiy vazifaga yangi mas’ul tanlaş"
+                    "v": "Ózi kóra olmaydigan qat’iy maxfiy vazifaga yangi mas’ul tanlaş (avvalgi mas’ulning kirişi yopilgan bólsa)"
                   }
                 ],
                 [
@@ -8306,7 +10320,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb ham yoziladi. Xodimlarni boşqariş huquqingiz bólmasa, rol oddiy matn kórinişida turadi. Administrator taşkilot egasining qatorida "
+                "v": " deb ham yoziladi. Xodimlarni boşqariş huquqingiz bólmasa, rolni faqat óqiysiz. Administrator taşkilot egasining qatorida "
               },
               {
                 "t": "strong",
@@ -8314,15 +10328,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yozuvini kóradi. Taşkilot egasi bitta bólsa, administratorlar va eganing ózi buning órniga "
+                "v": " yozuvini kóradi. Taşkilot egasi bitta bólsa, administratorlar ham, uning ózi ham boşqa yozuvni kóradi: "
               },
               {
                 "t": "strong",
-                "v": "Yagona egasi, şuning uçun rolini ózgartirib bólmaydi"
+                "v": "Yagona egasi, şuning uçun roli ózgarmaydi"
               },
               {
                 "t": "text",
-                "v": " yozuvini kóradi. Yana bir ega paydo bólmaguniça uning rolini ózgartirib ham, kirişini yopib ham bólmaydi."
+                "v": ". Taşkilotda yana bir ega bólmagunça uning rolini ózgartirib ham, kirişini yopib ham bólmaydi."
               }
             ]
           },
@@ -8341,7 +10355,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xodimning ismini şu yerda yoki u mas’ul sifatida kórsatilgan istalgan joyda bosing. Uning sahifasida roli, jamoalari, nimalarga mas’ulligi va undan nimalar kutilayotgani kórinadi. Xodimlar boşqa xodimning faqat ózlari bilan umumiy jamoalarini kóradi. Sahifada faqat ózingiz kóra oladigan vazifa va mijozlar bóladi."
+                "v": "Xodimning ismini şu yerda yoki u mas’ul deb kórsatilgan istalgan joyda bosing. Uning sahifasida roli, jamoalari, nimalarga mas’ul ekani va undan nima kutilayotgani kórinadi. Oddiy xodim hamkasbining faqat ikkalasi ham bor jamoalarini kóradi. Vazifa va mijozlardan faqat ózingiz kóra oladiganlari çiqadi."
               }
             ]
           },
@@ -8360,7 +10374,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egalari va administratorlari xodim sahifasidagi "
+                "v": "Taşkilot egasi yoki administrator xodim sahifasidagi "
               },
               {
                 "t": "strong",
@@ -8376,7 +10390,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosadi. Har bir xodimning bitta rahbari bóladi yoki umuman bólmaydi. Ikki xodim bir-biriga bóysuna olmaydi, boşqalar orqali ham."
+                "v": " tugmasini bosadi. Xodimning rahbari bitta bóladi yoki umuman bólmaydi. Ikki xodim bir-biriga rahbar bóla olmaydi, boşqa xodimlar orqali ham."
               }
             ]
           },
@@ -8385,7 +10399,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Jarayonda uni işga tuşirgan xodim rahbarining tasdiǵi sóralişi mumkin. Xodimning rahbari bólmasa yoki rahbari ketgan bólsa, yangisi tanlanmaguniça qadam kutib turadi va bu haqda yozib qóyiladi. Rahbarlik heç qanday qóşimça kiriş huquqini bermaydi."
+                "v": "Jarayonni kim işga tuşirgan bólsa, óşa xodim rahbarining tasdiǵi sóralişi mumkin. Rahbari bólmasa yoki işdan ketgan bólsa, yangi rahbar tanlanmagunça qadam kutib turadi va sababi yoziladi. Rahbar bóliş qóşimça kiriş huquqini bermaydi."
               }
             ]
           },
@@ -8453,7 +10467,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kimnidir "
+                "v": "Kimgadir "
               },
               {
                 "t": "strong",
@@ -8461,7 +10475,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " roliga ótkazsangiz, u yuborgan takliflar bekor bóladi. U endi kóra olmaydigan tekşiruvlar yopiladi."
+                "v": " rolini bersangiz, u yuborgan takliflar bekor bóladi. U endi kóra olmaydigan tekşiruvlar yopiladi."
               }
             ]
           },
@@ -8495,7 +10509,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Katakçani belgilang. Unda xodim keyingi bosişidayoq kiriş huquqini yóqotişi, u yuborgan takliflar işlamay qolişi va undan sóralgan oçiq tekşiruvlar yopilişi yozilgan."
+                  "v": "Katakçani belgilang. Yonidagi matnda nima bólişi yozilgan: xodim keyingi bosişidayoq tizimdan foydalana olmay qoladi, u yuborgan takliflar işlamaydi, undan sóralgan oçiq tekşiruvlar yopiladi."
                 }
               ],
               [
@@ -8519,7 +10533,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xodim keyingi safar biror narsani bosganida bu kuçga kiradi. Yangi taklif yuboriş uning kirişini tiklamaydi, buning uçun faqat quyidagi qadamlar kerak."
+                "v": "Xodim keyingi safar biror narsani bosişi bilan kirişi yopiladi. Yangi taklif yuboriş kirişini tiklamaydi. Buning uçun quyidagi qadamlarni bajaring."
               }
             ]
           },
@@ -8577,7 +10591,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xodimning roli, jamoalari va vazifalari avvalgidek bóladi. Avval u hamma joyda, jumladan boşqa taşkilotlarida ham hisobdan çiqariladi va qaytadan kiradi."
+                "v": "Xodimning roli, jamoalari va vazifalari avvalgidek bóladi. Avval u barça qurilmalarda, jumladan boşqa taşkilotlarida ham hisobidan çiqariladi, keyin qaytadan kiradi."
               }
             ]
           },
@@ -8586,7 +10600,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uning nomidan işlay oladigan narsalar óçiq qoladi. API kalitlari butunlay bekor qilinadi. Uning "
+                "v": "Uning nomidan işlaydigan narsalar óçiq qoladi. API kalitlari butunlay bekor qilinadi. Uning "
               },
               {
                 "t": "link",
@@ -8613,7 +10627,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " kimdir yoqmaguniça tóxtab turadi. U yuborgan takliflar va yopilgan tekşiruvlar tiklanmaydi. Xodimning qat’iy maxfiy takrorlanuvçi vazifasini siz kóra olmasangiz, u tóxtatilmagan bóladi, şuning uçun uni tekşirişni xodimning ózidan sórang."
+                "v": " kimdir yoqmagunça tóxtab turadi. U yuborgan takliflar va yopilgan tekşiruvlar tiklanmaydi. Xodimning qat’iy maxfiy takrorlanuvçi vazifasini siz kóra olmasangiz, u tóxtatilmaydi. Uni tekşirişni xodimning ózidan sórang."
               }
             ]
           },
@@ -8632,11 +10646,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Şunday vazifalar bólsa, bu bólim taşkilot egalari va administratorlariga kórinadi. Unda "
+                "v": "Şunday vazifalar bólsa, bu bólim taşkilot egalari va administratorlarga kórinadi. Unda "
               },
               {
                 "t": "strong",
-                "v": "Bu vazifalarning har biriga yangi mas’ul xodim kerak."
+                "v": "Har biriga yangi mas’ul xodim kerak."
               },
               {
                 "t": "text",
@@ -8692,7 +10706,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Mas’ul etib tayinlaş"
+                  "v": "Mas’ul qilib tayinlaş"
                 },
                 {
                   "t": "text",
@@ -8706,7 +10720,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Mas’ulni şu yól bilan tanlaganingizda sizga vazifa haqida heç narsa kórsatilmaydi. Ózingizni tanlamagan bólsangiz, uni baribir oça olmaysiz. Bu amallar tarixiga yoziladi va boşqa egalar bólsa, ularga xabar beriladi."
+                "v": "Bunda sizga vazifa haqida heç narsa kórsatilmaydi. Ózingizni tanlamasangiz, vazifani baribir oça olmaysiz. Bu amallar tarixiga yoziladi va boşqa egalar bólsa, ularga xabar beriladi."
               }
             ]
           },
@@ -8725,7 +10739,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Jamoalarni taşkilot egalari va administratorlari yaratadi va tartibga soladi."
+                "v": "Jamoalarni taşkilot egalari va administratorlar yaratadi va tartibga soladi."
               }
             ]
           },
@@ -8743,7 +10757,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " maydonini tóldiring. Jamoa boşqa jamoa tarkibiga kirsa, óşasini "
+                  "v": " maydonini tóldiring. Jamoa boşqa jamoaning içida bólsa, óşasini "
                 },
                 {
                   "t": "strong",
@@ -8773,7 +10787,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " yozuvi va jamoa nomi turgan maydonda xodimni tanlang, keyin "
+                  "v": " va jamoa nomi yozilgan maydonda xodimni tanlang, keyin "
                 },
                 {
                   "t": "strong",
@@ -8809,7 +10823,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " yozuvi turgan maydonda boşqa jamoani yoki "
+                  "v": " deb yozilgan maydonda boşqa jamoani yoki "
                 },
                 {
                   "t": "strong",
@@ -8892,7 +10906,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qanday jamoalar borligini, qaysi biri qaysinisining tarkibida ekanini va har birida neça kişi borligini hamma kóradi. Jamoada aynan kimlar borligini faqat undagi xodimlar, taşkilot egalari va administratorlari kóradi."
+                "v": "Qanday jamoalar borligi, qaysi biri qaysinisining içida ekani va har birida neça kişi borligi hammaga kórinadi. Jamoada aynan kimlar borligini faqat jamoaning ózi, taşkilot egalari va administratorlar kóradi."
               }
             ]
           },
@@ -8916,7 +10930,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Bu huquq vazifaning maxfiylik darajasiga hamda kişi unga mas’ul yoki iştirokçi ekaniga boǵliq. "
+                  "v": " Vazifani kim kórişi uning maxfiylik darajasiga hamda kim mas’ul yoki iştirokçi ekaniga boǵliq. "
                 },
                 {
                   "t": "link",
@@ -8956,7 +10970,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -8966,13 +10980,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -8987,7 +11001,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilotning kamida bitta egasi bólişi kerak. Avval boşqa xodimga egalik huquqini bering."
+                    "v": "Taşkilotning kamida bitta egasi bólişi kerak. Avval boşqa xodimga “Egasi” rolini bering."
                   }
                 ],
                 [
@@ -9013,7 +11027,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Rolingiz bunga yól qóymaydi. Masalan, administrator taşkilot egasining rolini ózgartira olmaydi"
+                    "v": "Rolingiz bunga ruxsat bermaydi. Masalan, administrator taşkilot egasining rolini ózgartira olmaydi"
                   }
                 ],
                 [
@@ -9027,7 +11041,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Jamoani óziga yoki óz tarkibidagi jamoaga qóşib bólmaydi. Boşqa yuqori jamoani tanlang."
+                    "v": "Jamoani ózining yoki óz içidagi jamoaning tarkibiga qóşib bólmaydi. Boşqa yuqori jamoani tanlang."
                   }
                 ],
                 [
@@ -9053,7 +11067,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Aks holda xodimlar bir-biriga bóysunib qoladi"
+                    "v": "Aks holda xodimlar bir-biriga rahbar bólib qoladi"
                   }
                 ],
                 [
@@ -9067,13 +11081,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu jamoa kompaniyaning xodimlar katalogidan olingan, uni faqat óşa yerda ózgartiriş mumkin. Katalogdagi guruhga ózgariş kiriting."
+                    "v": "Bu jamoa kompaniyaning xodimlar katalogidan olingan va faqat óşa yerda ózgaradi. Guruhni katalogda ózgartiring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Jamoa Google yoki Microsoft’dagi guruhning nusxasi"
+                    "v": "Jamoa Google yoki Microsoft’dagi guruhdan olingan"
                   }
                 ],
                 [
@@ -9093,7 +11107,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xodimning kirişi katalogdan olingan ma’lumot bóyiça yopilgan va faqat şu yól bilan tiklanadi"
+                    "v": "Xodimning kirişi katalog orqali yopilgan, faqat óşa yerdan tiklanadi"
                   }
                 ],
                 [
@@ -9113,7 +11127,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tarifda faol xodimlar soni hisobga olinadi va u tólgan"
+                    "v": "Tarif faol xodimlar soniga qarab çeklangan va joy qolmagan"
                   }
                 ],
                 [
@@ -9127,13 +11141,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Katakça belgilanmagan, nom bóş yoki juda uzun, yoxud xodimning kirişi yopilgan yoki u bu taşkilotda emas"
+                    "v": "Katakça belgilanmagan, nom bóş yoki juda uzun, yoki xodimning kirişi yopilgan yoki u bu taşkilotda emas"
                   }
                 ],
                 [
@@ -9153,7 +11167,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu xodim yoki jamoa endi yóq yoki bu taşkilotga tegişli emas"
+                    "v": "Bu xodim yoki jamoa endi yóq yoki bu taşkilotda emas"
                   }
                 ],
                 [
@@ -9180,7 +11194,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Xodimlar, jamoalar va takliflar faqat óz taşkiloti içida kórinadi. Boşqa taşkilotdagi xodim yoki jamoa kórsatilgan sórov yuqoridagi xabarlardan biri bilan rad etiladi. Ular bor bólsa ham, bólmasa ham javob bir xil."
+                "v": "Heç narsani. Xodimlar, jamoalar va takliflar faqat óz taşkiloti içida kórinadi. Şaklda boşqa taşkilotdagi xodim yoki jamoa kórsatilsa, yuqoridagi xabarlardan biri çiqadi. Ular bor-yóqligidan qat’i nazar javob bir xil."
               }
             ]
           },
@@ -9199,7 +11213,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Google Workspace yoki Microsoft 365 katalogi ulangan bólsa, undagi guruhlar Ensemus’da jamoa bólib kórinişi mumkin. Ularning tarkibi katalogdan olinadi, şuning uçun jamoani emas, manbadagi guruhni ózgartiring. Guruh içidagi guruhlarda bólgan xodimlar ham qóşiladi, kópi bilan beş poǵonagaça. Kiriş huquqidagi ózgarişlar ma’lumotlar muvaffaqiyatli yangilangandan keyin kuçga kiradi. Ulaniş bekor qilinsa, undan olingan jamoalar olib taşlanadi."
+                "v": "Google Workspace yoki Microsoft 365 katalogi ulangan bólsa, undagi guruhlar Ensemus’da jamoa bólib kórinişi mumkin. Ularning tarkibi katalogdan olinadi, şuning uçun jamoani emas, Google yoki Microsoft’dagi guruhni ózgartiring. Guruh içidagi guruhlarning xodimlari ham qóşiladi, kópi bilan beş poǵonagaça. Kiriş huquqidagi ózgarişlar katalog yangilangandan keyin kuçga kiradi. Ulaniş bekor qilinsa, undan olingan jamoalar olib taşlanadi."
               }
             ]
           }
@@ -11968,7 +13982,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vazifada kutilayotgan natija, unga kim mas’ulligi, bajarilganini qanday bilişingiz va u bilan nimalar bólgani qayd etiladi. Ekranda ham u oddiygina vazifa deb ataladi."
+                "v": "Vazifada qanday natija kutilayotgani, kim mas’ul ekani, bajarilgani qanday bilinişi va hozirgaça nimalar bólgani yozib boriladi. Ekranda ham u oddiy qilib “vazifa” deyiladi."
               }
             ]
           },
@@ -11991,7 +14005,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Bunda faqat kutilayotgan natija yozib qóyiladi, siz esa unga mas’ul bólasiz. Kimdir boşlamaguniça heç narsa işga tuşmaydi."
+                "v": " tugmasini bosing. Bunda faqat kutilayotgan natija yoziladi va siz mas’ul bólasiz. Kimdir boşlamagunça heç narsa işga tuşmaydi."
               }
             ]
           },
@@ -12036,7 +14050,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ixtiyoriy. Vazifani yaxşi bajariş uçun kerak bóladigan har qanday ma’lumot"
+                    "v": "Ixtiyoriy. Vazifani yaxşi bajariş uçun biliş kerak bólgan hamma narsa"
                   }
                 ]
               ],
@@ -12050,7 +14064,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ixtiyoriy. Óşa kun tóliq hisobga olinadi, UTC bóyiça"
+                    "v": "Ixtiyoriy. Muddat óşa kunning oxirigaça (UTC bóyiça)"
                   }
                 ]
               ],
@@ -12078,7 +14092,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifa va uning fayllari maxfiylik darajasi, quyida tuşuntirilgan. "
+                    "v": "Vazifa va fayllarining maxfiylik darajasi, quyida tuşuntirilgan. "
                   },
                   {
                     "t": "strong",
@@ -12150,7 +14164,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Rad etilsa, yozganlaringiz şaklda qoladi va xato qaysi maydonda ekani aytiladi."
+                "v": " tugmasini bosing. Vazifa yaratilmasa, yozganlaringiz şaklda qoladi va qaysi maydonda xato borligi kórsatiladi."
               }
             ]
           },
@@ -12219,7 +14233,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifa iştirokçilari, şuningdek, taşkilot egalari va administratorlari"
+                    "v": "Vazifa iştirokçilari, şuningdek, taşkilot egalari va administratorlar"
                   }
                 ]
               ],
@@ -12233,7 +14247,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Faqat vazifa iştirokçilari. Taşkilot egalari va administratorlari ózlari iştirokçi bólmasa, uni kóra olmaydi"
+                    "v": "Faqat vazifa iştirokçilari. Taşkilot egalari va administratorlar ózlari iştirokçi bólmasa, uni kóra olmaydi"
                   }
                 ]
               ]
@@ -12248,7 +14262,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " degani taşkilotingizdan taşqarida ham oçiq degani emas. Fayllarning maxfiylik darajasi vazifanikidek bóladi. Mijoz loyihasidagi vazifa óşa mijozni kóra olmaydigan xodimlardan ham yaşiriladi."
+                "v": " degani taşkilotingizdan taşqarida ham oçiq degani emas. Fayllarning maxfiylik darajasi vazifanikidek bóladi. Mijoz loyihasidagi vazifa óşa mijozni kóra olmaydigan xodimlarga ham kórinmaydi."
               }
             ]
           },
@@ -12290,7 +14304,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " ostida kórsatiladi. Ular vazifa ustida işlaşi, uni keyingi holatga ótkazişi, fayl biriktirişi va tekşiruv sóraşi mumkin. Ular ózlarini vazifadan çiqara oladi."
+                  "v": " ostida kórsatiladi. Ular vazifani bajaradi, holatini ózgartiradi, fayl biriktiradi va tekşiruv sóray oladi. Xohlasa, vazifadan ózi çiqib ketadi."
                 }
               ],
               [
@@ -12300,7 +14314,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " mas’ul xodim qiladigan hamma narsani qila oladi, faqat "
+                  "v": " mas’ul xodim qila oladigan hamma narsani qila oladi. Faqat "
                 },
                 {
                   "t": "strong",
@@ -12308,7 +14322,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bundan mustasno."
+                  "v": " ularga oçiq emas."
                 }
               ],
               [
@@ -12364,7 +14378,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " imkoniyatlaridan faqat mas’ul xodim yoki vazifani kóra oladigan taşkilot egasi yoxud administratori foydalana oladi. Vazifani yaratgan xodim ham uning iştirokçisi bóladi va boşqalar kabi olib taşlanadi."
+                "v": " tugmalaridan faqat mas’ul xodim hamda vazifani kóra oladigan taşkilot egasi va administratorlar foydalana oladi. Vazifani yaratgan xodim ham iştirokçi bóladi, uni ham boşqalar kabi olib taşlaş mumkin."
               }
             ]
           },
@@ -12390,7 +14404,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -12439,7 +14453,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tayyor, kimdir boşlamaguniça heç narsa işga tuşmaydi"
+                    "v": "Tayyor, lekin kimdir boşlamagunça heç narsa işga tuşmaydi"
                   }
                 ],
                 [
@@ -12483,7 +14497,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifa ustida işlanmoqda"
+                    "v": "Vazifa bajarilyapti"
                   }
                 ],
                 [
@@ -12497,7 +14511,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Tósiq borligini belgilaş"
+                    "v": "Tósiq bor deb belgilaş"
                   },
                   {
                     "t": "text",
@@ -12527,7 +14541,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kimdir tósiqni bartaraf etmaguniça tóxtab turadi"
+                    "v": "Tósiq bartaraf etilmagunça tóxtab turadi"
                   }
                 ],
                 [
@@ -12569,7 +14583,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " baribir işlaydi"
+                    "v": " tugmasi işlayveradi"
                   }
                 ]
               ],
@@ -12635,7 +14649,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Oxiriga yetmagan"
+                    "v": "Oxiriga yetkazilmagan"
                   }
                 ],
                 [
@@ -12755,7 +14769,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida bólsa, uni tahrirlab bólmaydi. Nomi yoki tafsilotlari ózgarsa, vazifaning har qanday tekşiruvini qaytadan sóraş kerak bóladi. "
+                "v": " holatida bólsa, uni tahrirlab bólmaydi. Nomi yoki tafsilotlari ózgarsa, tekşiruvni qaytadan sóraş kerak. "
               },
               {
                 "t": "link",
@@ -12777,11 +14791,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Siz tahrirlayotganda kimdir vazifani ózgartirdi. Sizning matningiz quyida turibdi. Saqlasangiz, u hozirgi variantning órniga yoziladi. Hozirgi variant:"
+                "v": "Siz tahrirlayotganda bu yerda ózgariş bóldi. Matningiz quyida turibdi. Saqlasangiz, u hozirgisining órniga yoziladi. Hozirgisi:"
               },
               {
                 "t": "text",
-                "v": " degan yozuv bilan birga hozirgi variantni kórasiz. "
+                "v": " degan yozuv va hozirgi variant çiqadi. "
               },
               {
                 "t": "strong",
@@ -12836,7 +14850,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida bildirişnoma keladi. Yakunlangan vazifani ham topşiriş mumkin, şuning uçun işdan ketgan xodim zimmasida heç narsa qolib ketmaydi. Agar tekşiruvçi vazifani endi kóra olmasa, undan sóralgan tekşiruv yopiladi."
+                "v": " sahifasida bildirişnoma keladi. Yakunlangan vazifani ham topşiriş mumkin, şunda işdan ketgan xodimda heç narsa qolib ketmaydi. Tekşiruvçi vazifani endi kóra olmasa, undan sóralgan tekşiruv yopiladi."
               }
             ]
           },
@@ -12875,7 +14889,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Vazifa butunlay tóxtaydi. Uni qayta boşlab bólmaydi, bajarilayotgan reja va oçiq tekşiruv ham tugaydi."
+                "v": " tugmasini bosing. Vazifa butunlay tóxtaydi va uni qayta boşlab bólmaydi. Işlayotgan reja va oçiq tekşiruv ham tugaydi."
               }
             ]
           },
@@ -12976,7 +14990,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Reja tekşiruv róyxati faylini qóşadi, kerak bólsa, tekşiruv sóraydi va vazifani tekşiruvga yuboradi. Vazifani ózi bajarmaydi va uni bajarilgan deb belgilamaydi. Buni tasdiqlovçi ma’lumotlar tayyor bólgandan keyin xodim qiladi."
+                "v": "Reja tekşiruv róyxati faylini qóşadi, kerak bólsa tekşiruv sóraydi va vazifani tekşiruvga yuboradi. Vazifaning ózini bajarmaydi va uni bajarilgan deb ham belgilamaydi. Tasdiqlovçi ma’lumotlar yiǵilgaç, buni xodim qiladi."
               }
             ]
           },
@@ -12985,7 +14999,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Holat reja haqiqatan boşlanganda ózgaradi. Reja bir neça daqiqadan keyin ham boşlanmasa, Ensemus uni navbatdagi tekşiruvda, taxminan har 15 daqiqada, qayta sóraydi. Reja órniga vazifani qólda boşlasangiz, bu sórov bekor qilinadi va uni yuborgan xodimga xabar beriladi."
+                "v": "Holat reja haqiqatan boşlanganda ózgaradi. Reja bir neça daqiqada boşlanmasa, Ensemus uni qayta işga tuşirişga urinadi. U buni taxminan har 15 daqiqada tekşiradi. Reja órniga vazifani qólda boşlasangiz, bu sórov bekor qilinadi va uni yuborgan xodimga xabar beriladi."
               }
             ]
           },
@@ -13008,7 +15022,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida sizga oçiq barça vazifalar kórsatiladi: eng yangisi birinçi, "
+                "v": " sahifasida siz kóra oladigan barça vazifalar turadi, eng yangisi birinçi. Ustunlari: "
               },
               {
                 "t": "strong",
@@ -13032,7 +15046,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ustunlari bilan. Vazifa nomi ostida mas’ul xodim va maxfiylik darajasi yoziladi, daraja "
+                "v": ". Vazifa nomi ostida mas’ul xodim va maxfiylik darajasi yoziladi ("
               },
               {
                 "t": "strong",
@@ -13040,7 +15054,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólsa, u kórsatilmaydi. Róyxatni qisqartiriş uçun "
+                "v": " bólsa, yozilmaydi). Róyxatni qisqartiriş uçun "
               },
               {
                 "t": "strong",
@@ -13048,7 +15062,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " qiymatini tanlang va "
+                "v": " maydonidan tanlang va "
               },
               {
                 "t": "strong",
@@ -13056,7 +15070,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. "
+                "v": " tugmasini bosing. Davomini kóriş uçun "
               },
               {
                 "t": "strong",
@@ -13064,7 +15078,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " davomini kórsatadi."
+                "v": " tugmasini bosing."
               }
             ]
           },
@@ -13090,7 +15104,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Vazifani óçiriş imkoniyatini bermaydi. Órniga vazifani tóxtating. "
+                  "v": "Vazifani óçirmaydi. Órniga vazifani tóxtating. "
                 },
                 {
                   "t": "link",
@@ -13105,7 +15119,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Vazifa yaratilgandan keyin uning maxfiylik darajasini, loyihasini yoki qanday tekşirilişini ózgartirib bólmaydi."
+                  "v": "Vazifa yaratilgandan keyin uning maxfiylik darajasini, loyihasini yoki nima bilan tasdiqlanişini ózgartirib bólmaydi."
                 }
               ],
               [
@@ -13117,7 +15131,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz bu sahifada taklif qilgan xatni boşqa xodim tasdiqlamaguniça yubormaydi."
+                  "v": "Şu sahifada siz taklif qilgan xatni boşqa xodim tasdiqlamagunça yubormaydi."
                 }
               ]
             ]
@@ -13128,7 +15142,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilganda"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -13138,13 +15152,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -13159,13 +15173,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring.”"
+                    "v": "“Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Sahifa eskirgan edi. Sizning ózgarişingiz saqlanmadi, keyingi ózgariş kuçda qoldi"
+                    "v": "Sahifangiz eskirgan edi. Ózgarişingiz saqlanmadi, boşqa xodimniki kuçda qoldi"
                   }
                 ],
                 [
@@ -13179,7 +15193,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Vazifani hozirgi holatidan bu holatga ótkazib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang.”"
+                    "v": "“Vazifani hozirgi holatidan bu holatga ótkazib bólmaydi. Hozirgi holatini kóriş uçun sahifani yangilang.”"
                   }
                 ],
                 [
@@ -13191,7 +15205,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sahifadagi mavjud tugmalardan foydalaning"
+                    "v": "Sahifada çiqib turgan tugmalardan foydalaning"
                   }
                 ]
               ],
@@ -13199,7 +15213,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Vazifaning hozirgi holatida bu amalni bajarib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang.”"
+                    "v": "“Vazifaning hozirgi holatida buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani yangilang.”"
                   }
                 ],
                 [
@@ -13225,13 +15239,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifani kóra olasiz, lekin bunday ózgartira olmaysiz"
+                    "v": "Vazifani kóra olasiz, lekin buni ózgartira olmaysiz"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Mas’ul xodimga, taşkilot egasiga yoki administratoriga murojaat qiling"
+                    "v": "Mas’ul xodimga, taşkilot egasiga yoki administratorga murojaat qiling"
                   }
                 ]
               ],
@@ -13245,7 +15259,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "U mavjud emas yoki uni kórişga ruxsatingiz yóq. Ikkala holatda ham javob bir xil"
+                    "v": "Bunday vazifa yóq yoki uni kórişga ruxsatingiz yóq. Ikkala holatda ham javob bir xil"
                   }
                 ],
                 [
@@ -13279,13 +15293,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Sababini yozing, bu boşqalarga tuşunarli bóladi.”"
+                    "v": "“Sababini yozing, boşqalar ham bilsin.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Tóxtatiş, qayta oçiş va qayta urinişning har biri uçun sabab kerak"
+                    "v": "Tóxtatiş, qayta oçiş va qayta uriniş uçun sabab yoziş kerak"
                   }
                 ],
                 [
@@ -13299,13 +15313,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring.”"
+                    "v": "“Ma’lumotlarni tekşirib, qayta urinib kóring.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Maydon notóǵri tóldirilgan yoki sahifa havolasi yaroqsiz. "
+                    "v": "Maydon notóǵri tóldirilgan yoki sahifa havolasi işlamaydi. "
                   },
                   {
                     "t": "strong",
@@ -13313,7 +15327,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " sahifasida róyxat yana boşidan oçiladi"
+                    "v": " sahifasida róyxat boşidan oçiladi"
                   }
                 ],
                 [
@@ -13327,13 +15341,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Rejani işga tuşiriş avval sóralgan, sórov kuçda. Boşqa heç narsa qiliş şart emas.”"
+                    "v": "“Rejani işga tuşiriş avval sóralgan va sórov hali kuçda. Boşqa iş qiliş şart emas.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Tugma ikki marta yoki ikki xodim tomonidan bosilgan"
+                    "v": "Tugma ikki marta bosilgan yoki uni ikki xodim bosgan"
                   }
                 ],
                 [
@@ -13420,7 +15434,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Boşqa taşkilot xodimlari sizning vazifangiz uçun ham, mavjud bólmagan narsa uçun ham bir xil "
+                "v": "Heç narsani. Boşqa taşkilot xodimi vazifangizni oçmoqçi bólsa, "
               },
               {
                 "t": "strong",
@@ -13428,7 +15442,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " javobini oladi. Ikki taşkilot bir-birini kórmagan holda bir xil nomlardan foydalanişi mumkin. Qat’iy maxfiy vazifa óz taşkilotingiz içida ham iştirokçi bólmagan xodimlardan xuddi şunday yaşiriladi."
+                "v": " javobi çiqadi. Umuman yóq narsa oçilganda ham xuddi şunday. Ikki taşkilotdagi nomlar bir xil bólişi mumkin, ular bir-birini kórmaydi. Qat’iy maxfiy vazifa óz taşkilotingizdagi iştirokçi bólmagan xodimlarga ham şunday kórinmaydi."
               }
             ]
           }
@@ -15452,7 +17466,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ayrim vazifalar takrorlanib turadi, masalan, har duşanba tayyorlanadigan hisobot. Uni bir marta sozlang, Ensemus vazifani har safar ózi yaratadi."
+                "v": "Ayrim vazifalar takrorlanib turadi, masalan, har duşanba hisobot tayyorlaş. Bir marta sozlab qóying, Ensemus vazifani har safar ózi yaratadi."
               }
             ]
           },
@@ -15522,7 +17536,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Har bir vazifaga beriladigan nom"
+                    "v": "Har safar yaratiladigan vazifaning nomi"
                   }
                 ]
               ],
@@ -15544,7 +17558,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kun, hafta yoki oy bóyiça, va son: 1 — har safar, 2 — har ikkinçi safar va hokazo"
+                    "v": "Kun, hafta yoki oyni tanlang va son yozing: 1 — har safar, 2 — har ikkinçisida va hokazo"
                   }
                 ]
               ],
@@ -15594,7 +17608,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Soat neçada va bu qaysi joyning vaqti ekani"
+                    "v": "Soat neçada va qaysi joy vaqti bilan"
                   }
                 ]
               ],
@@ -15622,7 +17636,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ixtiyoriy. 0 — vazifa paydo bólgan kunning ózi"
+                    "v": "Ixtiyoriy. 0 yozsangiz, muddat vazifa paydo bólgan kunning ózi bóladi"
                   }
                 ]
               ]
@@ -15633,7 +17647,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vazifa siz tanlagan vaqtdan keyin taxminan 15 daqiqa içida paydo bóladi. Unga ózingiz mas’ul bólasiz, yaratilgandan keyin uni boşqa xodimga topşirişingiz mumkin."
+                "v": "Vazifa siz tanlagan vaqtdan keyin taxminan 15 daqiqa içida paydo bóladi. Mas’uli ózingiz bólasiz, keyin uni boşqa xodimga topşirişingiz mumkin."
               }
             ]
           },
@@ -15660,7 +17674,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydoni çiqadi. Vazifa har safar paydo bólganda yordamçi uni sizning nomingizdan, óşa kundagi huquqlaringiz doirasida boşlaydi. Işga tuşiriş vazifaning yordamçi sahifasida kórinadi, takrorlanuvçi vazifa sahifasida esa unga havola bóladi."
+                "v": " maydoni çiqadi. Vazifa har safar paydo bólganda yordamçi uni sizning nomingizdan, óşa kundagi huquqlaringiz doirasida boşlaydi. Yordamçi nima qilgani vazifaning yordamçi sahifasida kórinadi, takrorlanuvçi vazifa sahifasida unga havola turadi."
               }
             ]
           },
@@ -15669,7 +17683,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi boşlay olmasa, masalan, uning versiyasi qaytarib olingan yoki bu oy uçun xarajat çegarasi belgilanmagan bólsa, vazifa baribir yaratiladi. Sizga xabar beriladi, sababi sahifada yoziladi va siz davom ettirmaguningizça takrorlaniş tóxtab turadi. Jarayonlarni hozirça takrorlanadigan qilib bólmaydi."
+                "v": "Yordamçi vazifani boşlay olmasa ham, vazifa baribir yaratiladi. Masalan, yordamçi versiyasi qaytarib olingan yoki bu oy uçun xarajat çegarasi belgilanmagan bólişi mumkin. Sizga xabar keladi, sababi sahifada yoziladi va ózingiz davom ettirmaguningizça takrorlaniş tóxtab turadi. Jarayonlarni hozirça takrorlanadigan qilib bólmaydi."
               }
             ]
           },
@@ -15678,7 +17692,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Soat yozgi yoki qişki vaqtga ótkazilganda ham belgilangan vaqt ózgarmaydi."
+                "v": "Soat yozgi yoki qişki vaqtga ótkazilsa ham, vazifa belgilangan vaqtda yaratilaveradi."
               }
             ]
           },
@@ -15729,7 +17743,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasini bosing. Róyxatdan birini tanlasangiz, uning óz sahifasi oçiladi. Unda keyingi uçta sana va oxirgi sanalar natijasi, har bir vazifaga havolasi bilan kórsatiladi."
+                "v": " havolasini bosing. Róyxatdan birini tanlasangiz, uning sahifasi oçiladi. Unda keyingi uçta sana, oxirgi sanalarda nima bólgani va yaratilgan vazifalarga havolalar turadi."
               }
             ]
           },
@@ -15738,7 +17752,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Siz óz takrorlanuvçi vazifalaringizni kórasiz. Taşkilot egalari va administratorlari hammanikini kóradi, qat’iy maxfiy vazifalar va ular kóra olmaydigan loyihalarga oidlari bundan mustasno."
+                "v": "Siz óz takrorlanuvçi vazifalaringizni kórasiz. Taşkilot egalari va administratorlar hammanikini kóradi. Faqat qat’iy maxfiy vazifalar va ózlari kóra olmaydigan loyihadagilari kórinmaydi."
               }
             ]
           },
@@ -15757,7 +17771,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Saqlangan takrorlanuvçi vazifaning ózi ózgarmaydi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying."
+                "v": "Saqlangan takrorlanuvçi vazifani tóǵridan-tóǵri tahrirlab bólmaydi. Nusxasini olib ózgartirasiz va eskisining órniga qóyasiz."
               }
             ]
           },
@@ -15799,7 +17813,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yangisi boşlanişi va eskisi tugaşi bir vaqtda sodir bóladi, şuning uçun heç qaysi sana tuşib qolmaydi va ikki marta bajarilmaydi. Yaratilgan vazifalar qoladi. Nusxa uni saqlagan xodimga tegişli bóladi va eskisi tóxtatib turilgan bólsa ham işlay boşlaydi. Taşkilot egasi yoki administratori boşqa xodimnikidan nusxa olsa, şundan keyingi vazifalar uning ózida bóladi."
+                "v": "Eskisi tugaşi bilan yangisi boşlanadi, şuning uçun heç qaysi sana tuşib qolmaydi yoki takrorlanmaydi. Yaratilgan vazifalar qoladi. Nusxaning egasi uni saqlagan xodim bóladi. Eskisi tóxtatib turilgan bólsa ham, nusxa işlay boşlaydi. Taşkilot egasi yoki administrator boşqa xodimnikidan nusxa olsa, keyingi vazifalarga uning ózi mas’ul bóladi."
               }
             ]
           },
@@ -15813,7 +17827,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " uni hozirça tóxtatadi. Taşkilot egalari va administratorlari boşqa xodimnikini ham tóxtatib turişi mumkin. Lekin uni faqat u tegişli bólgan xodim qayta boşlay oladi."
+                  "v": " — vaqtinça tóxtatadi. Taşkilot egalari va administratorlar boşqa xodimnikini ham tóxtatib turişi mumkin. Lekin uni faqat egasi davom ettira oladi."
                 }
               ],
               [
@@ -15823,7 +17837,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " amalini qaytarib bólmaydi. Yaratilgan vazifalar qoladi."
+                  "v": " — buni qaytarib bólmaydi. Yaratilgan vazifalar qoladi."
                 }
               ]
             ]
@@ -15843,7 +17857,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Takrorlanuvçi vazifa sizning nomingizdan, óşa kundagi huquqlaringiz doirasida yaratiladi. Buning imkoni bólmay qolsa, yangi vazifa yaratilmaydi, takrorlaniş tóxtab turadi va sizga bildirişnoma keladi. Sababi sahifada yoziladi. Bu loyiha arxivlanganda yoki siz óşa loyihani endi oça olmay qolganingizda yuz beradi."
+                "v": "Takrorlanuvçi vazifa sizning nomingizdan, óşa kundagi huquqlaringiz bilan yaratiladi. Buning iloji bólmasa, yangi vazifa yaratilmaydi, takrorlaniş tóxtab turadi va sizga bildirişnoma keladi. Sababi sahifada yoziladi. Masalan, loyiha arxivlangan yoki siz uni endi oça olmaydigan bólsangiz, şunday bóladi."
               }
             ]
           },
@@ -15852,7 +17866,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "U tegişli bólgan xodim ketgan bólsa, taşkilot egalariga bildirişnoma yuboriladi. Qat’iy maxfiy vazifalar bóyiça ularga xabar berilmaydi."
+                "v": "Egasi işdan ketgan bólsa, taşkilot egalariga bildirişnoma keladi. Qat’iy maxfiy vazifalar haqida ularga xabar berilmaydi."
               }
             ]
           },
@@ -15861,7 +17875,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus bir muddat işlamagan yoki kompaniyangiz faoliyati vaqtinça tóxtatilgan bólsa, faqat oxirgi ótkazib yuborilgan sana uçun vazifa yaratiladi. Qolganlarining soni sahifada kórsatiladi."
+                "v": "Ensemus bir muddat işlamay qolsa yoki kompaniyangiz tizimi vaqtinça tóxtatilsa, ótkazib yuborilgan sanalardan faqat oxirgisi uçun vazifa yaratiladi. Qolganlarining soni sahifada kórsatiladi."
               }
             ]
           },
@@ -15880,7 +17894,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu imkoniyat vazifa yaratadi va unda yordamçini işga tuşira oladi, lekin jarayonni işga tuşira olmaydi. Uni óz dasturingizdan ham sozlaşingiz mumkin. "
+                "v": "Takrorlaniş vazifa yaratadi va unda yordamçini işga tuşiradi, lekin jarayonni işga tuşira olmaydi. Uni óz dasturingizdan ham sozlaş mumkin. "
               },
               {
                 "t": "link",
@@ -16462,6 +18476,55 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
+            "v": "The "
+          },
+          {
+            "t": "strong",
+            "v": "Board"
+          },
+          {
+            "t": "text",
+            "v": " and the "
+          },
+          {
+            "t": "strong",
+            "v": "Calendar"
+          },
+          {
+            "t": "text",
+            "v": " are kept too, with or without a filter. A saved calendar opens on the current month. In an address, "
+          },
+          {
+            "t": "code",
+            "v": "?layout=table"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "code",
+            "v": "board"
+          },
+          {
+            "t": "text",
+            "v": " or "
+          },
+          {
+            "t": "code",
+            "v": "calendar"
+          },
+          {
+            "t": "text",
+            "v": " opens the same three."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
             "v": "Saving under a name you already used replaces that filter. You can keep up to 20. To remove one, press "
           },
           {
@@ -16680,7 +18743,52 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Saqlangan filtrlaringiz şu yerda nomi bilan turadi. Birini bossangiz, róyxat yana óşa filtr bilan oçiladi. Unda vazifalarning hozirgi holati va faqat siz kóra oladiganlari kórsatiladi."
+                "v": "Saqlangan filtrlaringiz şu yerda nomi bilan turadi. Birini bossangiz, róyxat óşa filtr bilan oçiladi. Unda vazifalarning hozirgi holati kórinadi va faqat siz kóra oladiganlari çiqadi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Doska"
+              },
+              {
+                "t": "text",
+                "v": " va "
+              },
+              {
+                "t": "strong",
+                "v": "Taqvim"
+              },
+              {
+                "t": "text",
+                "v": " ham filtr bilan yoki filtrsiz saqlanadi. Saqlangan taqvim joriy oyda oçiladi. Manzilga "
+              },
+              {
+                "t": "code",
+                "v": "?layout=table"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "code",
+                "v": "board"
+              },
+              {
+                "t": "text",
+                "v": " yoki "
+              },
+              {
+                "t": "code",
+                "v": "calendar"
+              },
+              {
+                "t": "text",
+                "v": " yozilsa, şu uç kóriniş oçiladi."
               }
             ]
           },
@@ -16706,7 +18814,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Saqlangan filtrlaringizni faqat ózingiz kórasiz. Ular kompaniyangizdagi boşqa heç kimga kórinmaydi."
+                "v": "Saqlangan filtrlaringizni faqat ózingiz kórasiz, kompaniyangizda boşqa heç kim kórmaydi."
               }
             ]
           },
@@ -16730,7 +18838,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida filtr yordamida ózgartirmoqçi bólgan vazifalaringizni ajrating."
+                  "v": " sahifasida ózgartirmoqçi bólgan vazifalarni filtr bilan ajratib oling."
                 }
               ],
               [
@@ -16796,7 +18904,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir vazifa alohida ózgartiriladi va óz sahifasidagi kabi tekşiruvlardan ótadi. Keyin sahifada neçta vazifa ózgargani, neçtasi avvalgiça qolgani va ulardan birinçisi nima uçun ózgarmagani yoziladi. Masalan, siz tanlayotganingizda vazifani boşqa kişi ózgartirgan bólsa, u avvalgiça qoladi."
+                "v": "Har bir vazifa alohida, óz sahifasidagi qoidalar bilan ózgartiriladi. Keyin neçta vazifa ózgargani, neçtasi ózgarmay qolgani va birinçisi nega ózgarmagani yoziladi. Masalan, siz tanlab turganingizda vazifani boşqa kişi ózgartirgan bólsa, u avvalgiça qoladi."
               }
             ]
           },
@@ -16900,6 +19008,51 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Там же ваши сохранённые фильтры перечислены по названиям. Нажмите на нужный, чтобы снова открыть список с этим фильтром. В нём показаны задачи в их текущем состоянии и только те, которые вы можете видеть."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Доска"
+              },
+              {
+                "t": "text",
+                "v": " и "
+              },
+              {
+                "t": "strong",
+                "v": "Календарь"
+              },
+              {
+                "t": "text",
+                "v": " тоже сохраняются, с отбором или без него. Сохранённый календарь открывается на текущем месяце. В адресе "
+              },
+              {
+                "t": "code",
+                "v": "?layout=table"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "code",
+                "v": "board"
+              },
+              {
+                "t": "text",
+                "v": " или "
+              },
+              {
+                "t": "code",
+                "v": "calendar"
+              },
+              {
+                "t": "text",
+                "v": " открывает те же три вида."
               }
             ]
           },
@@ -17261,7 +19414,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bóş taşkilot qanday işlaşini tasavvur qiliş qiyin. Namunaviy kompaniya uni óylab topilgan mijozlar, loyiha va vazifalar bilan tóldiradi. Óz ma’lumotlaringizni qóşişdan oldin róyxatlar, muddatlar va tekşiruvlar qanday kórinişini bilib olasiz."
+                "v": "Taşkilot bóş turganda hammasi qanday işlaşini tasavvur qiliş qiyin. Namunaviy kompaniya uni óylab topilgan mijozlar, loyiha va vazifalar bilan tóldiradi. Óz ma’lumotlaringizni kiritişdan oldin róyxatlar, muddatlar va tekşiruvlar qanday kórinişini kórib olasiz."
               }
             ]
           },
@@ -17297,7 +19450,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Qanday kórinişini bilmoqçi bólsangiz, namunaviy kompaniya qóşing"
+                  "v": "Qanday kórinişini biliş uçun namunaviy kompaniya qóşing"
                 },
                 {
                   "t": "text",
@@ -17345,7 +19498,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir namuna bilan bitta yoki ikkita mijoz, bitta loyiha va muddati keyingi ikki haftaga taqsimlangan tórtta vazifa qóşiladi. Hammasining nomi “Example” sózi bilan boşlanadi. Klinika namunasida bemorlarning ma’lumotlari yóq. Heç kimga heç narsa yuborilmaydi, heç qaysi yordamçi işga tuşmaydi va heç kim yangi ruxsat olmaydi."
+                "v": "Har bir namunada bitta yoki ikkita mijoz, bitta loyiha va tórtta vazifa bor. Vazifalarning muddati keyingi ikki haftaga bólingan. Hammasining nomi “Example” sózi bilan boşlanadi. Klinika namunasida bemorlarning ma’lumotlari yóq. Heç kimga heç narsa yuborilmaydi, heç qaysi yordamçi işga tuşmaydi va heç kim yangi ruxsat olmaydi."
               }
             ]
           },
@@ -17381,7 +19534,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing, katakçani belgilang va tasdiqlang. Namunadagi oçiq vazifalar bekor qilinadi, loyiha va mijozlar arxivlanadi. Bunda siz ózingiz qilgandagi qoidalar amal qiladi. Heç narsa óçirilmaydi, kimdir bajarib bólgan vazifa bajarilganiça qoladi."
+                "v": " tugmasini bosing, katakçani belgilang va tasdiqlang. Namunadagi oçiq vazifalar bekor qilinadi, loyiha va mijozlar arxivlanadi. Qoidalar buni ózingiz qilgandagi bilan bir xil. Heç narsa óçirilmaydi, bajarib bólingan vazifa bajarilgan holida qoladi."
               }
             ]
           },
@@ -17390,7 +19543,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Odatdagi qoidalar biror ózgarişga yól qóymasa (masalan, "
+                "v": "Odatdagi qoidalar biror ózgarişga ruxsat bermasa (masalan, "
               },
               {
                 "t": "strong",
@@ -17406,7 +19559,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatidagi vazifani birdan tóxtatib bólmaydi), óşa vazifa yoki yozuv ózgarmay qoladi va sahifada bundaylar neçtaligi yoziladi. Avval ularni hal qiling, keyin namunani qayta olib taşlang."
+                "v": " holatidagi vazifani birdan tóxtatib bólmaydi), óşa vazifa yoki yozuv ózgarmay qoladi va neçtaligi sahifada yoziladi. Avval ularni hal qiling, keyin namunani qayta olib taşlang."
               }
             ]
           }
@@ -18229,7 +20382,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ba’zi vazifalarni davom ettiriş uçun avval boşqa vazifa tugaşi kerak. Bunday boǵlaniş vazifa sahifasidagi "
+                "v": "Ba’zi vazifalarni boşlaş uçun avval boşqa vazifa tugaşi kerak. Bu vazifa sahifasidagi "
               },
               {
                 "t": "strong",
@@ -18237,7 +20390,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida kórsatiladi."
+                "v": " bólimida kórinadi."
               }
             ]
           },
@@ -18251,17 +20404,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " róyxatida şu vazifa qaysi vazifalarni kutayotgani kórinadi."
+                  "v": " róyxatida şu vazifa kutayotgan vazifalar turadi."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Şu vazifa tugaşini kutayotganlar"
+                  "v": "Şu vazifani kutayotganlar"
                 },
                 {
                   "t": "text",
-                  "v": " róyxatida şu vazifani kutayotgan boşqa vazifalar kórinadi."
+                  "v": " róyxatida şu vazifani kutayotgan vazifalar turadi."
                 }
               ]
             ]
@@ -18379,7 +20532,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatiga ótmaguniça, bu vazifani boşlaşga tayyor deb belgilab bólmaydi. Ekranda "
+                "v": " holatiga ótmagunça, bu vazifani boşlaşga tayyor deb belgilab bólmaydi. Ekranda "
               },
               {
                 "t": "strong",
@@ -18436,7 +20589,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosmaguniça şu holatda qoladi."
+                "v": " tugmasini bosmagunça şu holatda qoladi."
               }
             ]
           },
@@ -18468,7 +20621,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Kutmaslik"
+                "v": "Róyxatdan olib taşlaş"
               },
               {
                 "t": "text",
@@ -18480,7 +20633,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólsa, şunday qiling: u heç qaçon tugamaydi, vazifangiz esa uni abadiy kutib qoladi."
+                "v": " bólsa, albatta şunday qiling: u endi tugamaydi, vazifangiz esa uni kutib turaveradi."
               }
             ]
           },
@@ -18513,7 +20666,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Uni kóra oladigan xodim sizga batafsil aytib berişi mumkin."
+                  "v": " Uni kóra oladigan xodim batafsil aytib berişi mumkin."
                 }
               ],
               [
@@ -18523,7 +20676,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Bu yozuv kutilayotgan vazifalarning hammasi sizdan yaşirin bólganda "
+                  "v": " Kutilayotgan vazifalarning heç birini kóra olmasangiz, "
                 },
                 {
                   "t": "strong",
@@ -18531,7 +20684,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimida çiqadi."
+                  "v": " bólimida şunday yoziladi."
                 }
               ],
               [
@@ -18545,11 +20698,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Tóxtatilgan vazifalarni kutmaslik"
+                  "v": "Tóxtatilganlarini róyxatdan olib taşlaş"
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Bunda yaşirin vazifa sizga kórsatilmaydi va ózgarmaydi."
+                  "v": " tugmasini bosing. Bunda yaşirin vazifa sizga kórsatilmaydi, ózi ham ózgarmaydi."
                 }
               ]
             ]
@@ -18559,7 +20712,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hali tugaşi mumkin bólgan yaşirin vazifa sizning vazifangizni kuttirib turaveradi. Uni kóra oladigan xodimdan yoki vazifaning mas’ul xodimidan sórang."
+                "v": "Yaşirin vazifa tóxtatilmagan bólsa, vazifangiz uni kutib turaveradi. Uni kóra oladigan xodimdan yoki óz vazifangizning mas’ulidan sórang."
               }
             ]
           },
@@ -18579,13 +20732,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Vazifa ózini ózi yoki oxir-oqibat yana óziga boǵlanadigan vazifani kuta olmaydi."
+                  "v": "Vazifa ózini ózi kuta olmaydi. Ikki vazifa boşqalari orqali ham bir-birini kuta olmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Kutilayotgan vazifa tugagaç, keyingisi óz-ózidan boşlanib ketmaydi. "
+                  "v": "Kutilayotgan vazifa tugagaç, keyingisi ózi boşlanib ketmaydi. "
                 },
                 {
                   "t": "strong",
@@ -18593,7 +20746,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " holatida ham kimdir boşlamaguniça heç narsa işga tuşmaydi."
+                  "v": " holatidagi vazifani ham kimdir boşlaşi kerak."
                 }
               ],
               [
@@ -18629,7 +20782,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Vazifalar bir-biriga boǵlangani heç kimga boşqa vazifani kóriş huquqini bermaydi."
+                  "v": "Vazifalarni boǵlaş heç kimga boşqa vazifani kóriş huquqini bermaydi."
                 }
               ]
             ]
@@ -18640,7 +20793,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -18650,13 +20803,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -18671,19 +20824,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bunda vazifalar bir-birini kutib, heç biri boşlanmay qolardi. Şuning uçun boǵlaniş qóşilmadi."
+                    "v": "Şunda vazifalar bir-birini kutib, heç biri tugamay qoladi. Şuning uçun qóşilmadi."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Vazifa bevosita yoki boşqa vazifalar orqali ózini ózi kutib qolardi. Heç narsa qóşilmadi"
+                    "v": "Vazifa tóǵridan-tóǵri yoki boşqalari orqali ózini ózi kutib qolardi. Heç narsa qóşilmadi"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Aylanani hosil qilayotgan boǵlanişni olib taşlang yoki boşqa vazifani tanlang"
+                    "v": "Vazifalar bir-birini kutişiga sabab bólgan boǵlanişni olib taşlang yoki boşqa vazifani tanlang"
                   }
                 ]
               ],
@@ -18719,13 +20872,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifaning hozirgi holatida bu amalni bajarib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang."
+                    "v": "Vazifaning hozirgi holatida buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani yangilang."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Vazifa kutiladigan vazifa qóşiş mumkin bólgan bosqiçdan ótib ketgan yoki tugagan"
+                    "v": "Vazifa boşlangan yoki tugagan, endi bu róyxatga qóşib bólmaydi"
                   }
                 ],
                 [
@@ -18773,7 +20926,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Boşqa vazifa mavjud emas yoki siz uni kóra olmaysiz. Heç narsa ózgarmadi"
+                    "v": "Bunday vazifa yóq yoki siz uni kóra olmaysiz. Heç narsa ózgarmadi"
                   }
                 ],
                 [
@@ -18800,7 +20953,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Róyxatda boşqa taşkilotning vazifasi çiqmaydi. Uni kodi bóyiça sóralsa ham, mavjud bólmagan vazifa uçun beriladigan javob qaytadi. Faqat bitta taşkilot içidagi ikki vazifani boǵlaş mumkin."
+                "v": "Heç narsani. Róyxatda boşqa taşkilotning vazifasi çiqmaydi. Kodi bilan qidirilsa ham, umuman yóq vazifadagi kabi javob çiqadi. Faqat bitta taşkilot içidagi vazifalarni boǵlaş mumkin."
               }
             ]
           }
@@ -20228,7 +22381,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Siz qóygan talablar bajarilmaguniça vazifani bajarilgan deb belgilab bólmaydi. Talablarni vazifa yaratayotganda "
+                "v": "Siz qóygan talablar bajarilmagunça vazifani bajarildi deb belgilab bólmaydi. Talablarni vazifa yaratayotganda "
               },
               {
                 "t": "strong",
@@ -20277,7 +22430,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xodim biriktirgan fayl yoki yordamçi yangi mijoz haqida yozgan va xodim qabul qilgan ma’lumotnoma. Reja qóşadigan tekşiruv róyxati hisobga olinmaydi"
+                    "v": "Xodim biriktirgan fayl. Yoki yordamçi yangi mijoz haqida yozgan, xodim esa qabul qilgan ma’lumotnoma. Reja qóşadigan tekşiruv róyxati hisobga olinmaydi"
                   }
                 ]
               ],
@@ -20291,7 +22444,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifaning hozirgi holatiga tegişli bólgan tasdiqlangan tekşiruv. "
+                    "v": "Vazifaning hozirgi versiyasi bóyiça tasdiqlangan tekşiruv. "
                   },
                   {
                     "t": "link",
@@ -20352,7 +22505,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida barça talablar kórsatiladi, har biri yonida "
+                "v": " bólimida barça talablar turadi, har birining yonida "
               },
               {
                 "t": "strong",
@@ -20417,7 +22570,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Bajarilganda talabga javob bergan"
+                "v": "Vazifa bajarilganda şart bajarilgan edi"
               },
               {
                 "t": "text",
@@ -20468,7 +22621,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Fayl hajmi kópi bilan 25 MB bólişi mumkin, maxfiylik darajasi vazifaniki bilan bir xil bóladi. Vazifani kóra oladigan har kim uni yuklab ola oladi. Fayl har doim qurilmaga saqlanadi va heç qaçon sahifaning ózida oçilmaydi."
+                "v": " tugmasini bosing. Fayl 25 MB dan oşmasligi kerak, maxfiylik darajasi vazifaniki bilan bir xil bóladi. Vazifani kóra oladigan har kim uni yuklab ola oladi. Fayl qurilmaga saqlanadi, sahifaning ózida oçilmaydi."
               }
             ]
           },
@@ -20477,7 +22630,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Fayl biriktirilsa yoki óçirilsa, tekşirilgan narsa ózgaradi, şuning uçun avvalgi fayllar bóyiça tasdiqlangan tekşiruv endi hisobga olinmaydi. Vazifa tekşiruv uçun tóxtatib turilganda yoki "
+                "v": "Fayl qóşilsa yoki óçirilsa, tekşirilgan narsa ózgargan bóladi. Şuning uçun avvalgi fayllar bóyiça berilgan tasdiq endi hisobga olinmaydi. Vazifa tekşiruv uçun tóxtatib turilganda yoki "
               },
               {
                 "t": "strong",
@@ -20557,7 +22710,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsa talab qilinmagan bólsa, tugmada "
+                "v": "Heç narsa talab qilinmagan bólsa, tugma "
               },
               {
                 "t": "strong",
@@ -20565,11 +22718,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb yoziladi va uni faqat mas’ul xodim kóradi. Unga "
+                "v": " deb ataladi va faqat mas’ul xodimga kórinadi. Unga "
               },
               {
                 "t": "strong",
-                "v": "Bu vazifada boşqa tekşiruv yóq: mas’ul sifatida sizning tasdiǵingiz kifoya. Vazifa tarixida şunday deb yoziladi."
+                "v": "Bu vazifada boşqa tekşiruv yóq, mas’ul sifatida siz tasdiqlasangiz kifoya. Vazifa tarixida ham şunday yoziladi."
               },
               {
                 "t": "text",
@@ -20709,19 +22862,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Tasdiqlovçi ma’lumot yetişmasa, vazifani heç bir xodim, reja yoki tugma bajarilgan deb belgilay olmaydi."
+                  "v": "Tasdiqlovçi ma’lumot yetişmasa, vazifani heç kim bajarildi deb belgilay olmaydi: xodim ham, reja ham."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Reja vazifani heç qaçon bajarilgan deb belgilamaydi, u qóşgan tekşiruv róyxati fayli ham heç narsani tasdiqlamaydi."
+                  "v": "Rejaning ózi vazifani heç qaçon bajarildi deb belgilamaydi. U qóşgan tekşiruv róyxati tasdiqlovçi ma’lumot emas."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Avvalgi versiyaning tekşiruvi hisobga olinmaydi. Muddati tugagan tekşiruv ham."
+                  "v": "Avvalgi versiya bóyiça tekşiruv ham, muddati tugagan tekşiruv ham hisobga olinmaydi."
                 }
               ],
               [
@@ -20754,7 +22907,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -20764,13 +22917,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -20785,7 +22938,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifani hozirça “Bajarildi” deb belgilab bólmaydi. “Qaçon bajarilgan hisoblanadi” bólimida talab qilingan ma’lumotlarni qóşing va qayta urinib kóring."
+                    "v": "Vazifani hali “Bajarildi” deb belgilab bólmaydi. “Qaçon bajarilgan hisoblanadi” bólimida sóralgan narsani qóşing, keyin qayta urinib kóring."
                   }
                 ],
                 [
@@ -20795,7 +22948,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " bólimida nimadir yonida "
+                    "v": " bólimida "
                   },
                   {
                     "t": "strong",
@@ -20803,7 +22956,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " deb turibdi. Holat ózgarmadi"
+                    "v": " deb turgan talab bor. Holat ózgarmadi"
                   }
                 ],
                 [
@@ -20837,7 +22990,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifani hozirgi holatidan bu holatga ótkazib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang."
+                    "v": "Vazifani hozirgi holatidan bu holatga ótkazib bólmaydi. Hozirgi holatini kóriş uçun sahifani yangilang."
                   }
                 ],
                 [
@@ -20881,7 +23034,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sababini yozing, bu boşqalarga tuşunarli bóladi."
+                    "v": "Sababini yozing, boşqalar ham bilsin."
                   }
                 ],
                 [
@@ -20901,7 +23054,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Fayl hajmi 25 MB dan katta, u qóşilmadi. Kiçikroq fayl biriktiring."
+                    "v": "Fayl 25 MB dan katta, şuning uçun qóşilmadi. Kiçikroq fayl biriktiring."
                   }
                 ],
                 [
@@ -20921,7 +23074,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
@@ -20941,7 +23094,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifaning hozirgi holatida bu amalni bajarib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang."
+                    "v": "Vazifaning hozirgi holatida buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani yangilang."
                   }
                 ],
                 [
@@ -20967,7 +23120,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yuklab oliş havolasi óçirilgan faylga yoki siz kóra olmaydigan faylga tegişli. Ikkala holatda ham javob bir xil"
+                    "v": "Fayl óçirilgan yoki siz uni kóra olmaysiz. Ikkala holatda ham javob bir xil"
                   }
                 ],
                 [
@@ -20994,7 +23147,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Fayllar va tasdiqlovçi ma’lumotlarni faqat óz vazifasi orqali, óşa vazifani kóra oladigan xodim oçadi. Boşqa taşkilotdagi fayl havolasi oçilsa, mavjud bólmagan havoladagi kabi "
+                "v": "Heç narsani. Fayllar va tasdiqlovçi ma’lumotlar faqat vazifaning ózida, uni kóra oladigan xodimga oçiladi. Boşqa taşkilotdagi fayl havolasi oçilsa, umuman yóq havoladagi kabi "
               },
               {
                 "t": "strong",
@@ -22532,7 +24685,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "You asked for this approval, so someone else has to decide it."
+              "v": "You asked for this, so someone else has to decide."
             }
           ],
           [
@@ -22871,7 +25024,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tasdiq — ismi kórsatilgan bitta xodimning aynan óziga kórsatilgan narsa bóyiça qarori. Vazifa ózgarsa, yangi tasdiq kerak bóladi."
+                "v": "Tasdiq — bitta aniq xodimning óziga kórsatilgan narsa bóyiça qarori. Vazifa ózgarsa, yangi tasdiq kerak bóladi."
               }
             ]
           },
@@ -22937,7 +25090,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Faqat boşqa xodimni tanlay olasiz: u faol bólişi va vazifani allaqaçon kóra olişi kerak. Tekşiruv sóraş unga kiriş huquqini bermaydi. Bunday xodim bólmasa, "
+                "v": "Ózingizni tanlay olmaysiz. Tanlagan xodimingiz faol bólişi va vazifani kóra olişi kerak, çunki tekşiruv sóraş unga kiriş huquqini bermaydi. Bunday xodim bólmasa, "
               },
               {
                 "t": "strong",
@@ -23052,13 +25205,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifa tóxtatib turilgan va tekşiruvçi endi qaror qila olmaydi"
+                    "v": "Vazifa tóxtatib turilgan, tekşiruvçi esa endi qaror qila olmaydi"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Yangi tekşiruv avvalgisining órnini egallaydi va qaror qilinmaguniça vazifa tóxtab turaveradi"
+                    "v": "Yangi tekşiruv avvalgisining órniga ótadi va qaror çiqmagunça vazifa tóxtab turaveradi"
                   }
                 ]
               ],
@@ -23092,15 +25245,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kimdir "
-              },
-              {
-                "t": "strong",
-                "v": "Rejani işga tuşiriş"
-              },
-              {
-                "t": "text",
-                "v": " tugmasini bosganda, tekşiruvçi rejaning ózida kórsatilgan bóladi va keyin uni heç kim almaştira olmaydi. Bu haqda "
+                "v": "Reja işga tuşirilganda tekşiruvçi rejaning ózida tanlangan bóladi va keyin uni heç kim almaştira olmaydi. "
               },
               {
                 "t": "link",
@@ -23109,7 +25254,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini óqing."
+                "v": " sahifasiga qarang."
               }
             ]
           },
@@ -23140,7 +25285,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida siz qabul qilişingiz kerak bólgan qarorlar turadi. Muddati borlari birinçi keladi va ularda "
+                "v": " bólimida siz qaror qilişingiz kerak bólgan sórovlar turadi. Muddati borlari birinçi keladi, ularda "
               },
               {
                 "t": "strong",
@@ -23148,7 +25293,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " kórsatiladi. Tekşiruvni tanlasangiz, "
+                "v": " yoziladi. Tekşiruvni tanlasangiz, "
               },
               {
                 "t": "strong",
@@ -23165,7 +25310,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifada nima haqida qaror qilayotganingiz kórsatiladi:"
+                "v": "Sahifada nimaga qaror qilayotganingiz kórinadi:"
               }
             ]
           },
@@ -23215,7 +25360,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " deb yoziladi, vazifa ma’lumotlari maxfiy bólsa, bu haqda ogohlantiradi."
+                  "v": " deb yoziladi. Vazifa maxfiy bólsa, bu ham yoziladi."
                 }
               ],
               [
@@ -23233,7 +25378,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": sórov paytidagi nom va maqsad hamda havolasi bilan har bir fayl."
+                  "v": ": sórov yuborilgan paytdagi nom, maqsad va fayllar (havolasi bilan)."
                 }
               ],
               [
@@ -23327,7 +25472,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Vazifa tasdiǵingizsiz, qanday bólsa şunday qoladi."
+                  "v": " tugmasini bosing. Vazifa hozirgi holida, tasdiqsiz qoladi."
                 }
               ],
               [
@@ -23357,7 +25502,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Şunda vazifa butunlay tóxtaydi va uni qayta boşlab bólmaydi."
+                  "v": " tugmasini bosing. Vazifa butunlay tóxtaydi va uni qayta boşlab bólmaydi."
                 }
               ]
             ]
@@ -23443,7 +25588,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Heç narsa. Tekşiruv vazifa muddatiga tegişli emas"
+                    "v": "Heç narsa. Tekşiruv vazifa muddatiga boǵliq emas"
                   }
                 ]
               ],
@@ -23465,7 +25610,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " deb kórinadi va uni endi tasdiqlab bólmaydi. Yangi tekşiruv sóralmasa, tóxtatib turilgan vazifa navbatdagi avtomatik tekşiruvda, odatda 15 daqiqa içida butunlay tóxtatiladi"
+                    "v": " deb kórinadi va uni endi tasdiqlab bólmaydi. Yangi tekşiruv sóralmasa, tóxtatib turilgan vazifa odatda 15 daqiqa içida butunlay tóxtatiladi"
                   }
                 ]
               ],
@@ -23495,13 +25640,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tekşiruvçi kiriş huquqini yóqotadi"
+                    "v": "Tekşiruvçi vazifani kóra olmay qoladi"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Sórov yopiladi. Tóxtatib turilgan vazifa boşqa xodimdan tekşiruv sóralmaguniça tóxtab turaveradi. Rejaning işga tuşirilişi "
+                    "v": "Sórov yopiladi. Tóxtatib turilgan vazifa boşqa xodimdan tekşiruv sóralmagunça tóxtab turaveradi. Işga tuşgan reja "
                   },
                   {
                     "t": "strong",
@@ -23559,17 +25704,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Óz sórovingizni, hatto u sizga biriktirilgan bólsa ham, ózingiz tasdiqlay olmaysiz. "
+                  "v": "Óz sórovingizni ózingiz tasdiqlay olmaysiz, hatto u sizga biriktirilgan bólsa ham. "
                 },
                 {
                   "t": "strong",
-                  "v": "Tasdiqni ózingiz sóragansiz, şuning uçun qarorni boşqa xodim qabul qilişi kerak."
+                  "v": "Buni ózingiz sóragansiz, şuning uçun qarorni boşqa xodim qiladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Faqat ismi kórsatilgan xodim qaror qila oladi. Vazifani kóra oladigan boşqalar sórovni óqiydi va kim qaror qilişini kóradi."
+                  "v": "Faqat sórovda ismi yozilgan xodim qaror qila oladi. Vazifani kóra oladigan boşqalar sórovni óqiydi va kim qaror qilişini kóradi."
                 }
               ],
               [
@@ -23599,7 +25744,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Tasdiqlaş vazifani bajarmaydi va yakunlamaydi. Bu haqda "
+                  "v": "Tasdiqlaş vazifani bajarmaydi va yakunlamaydi. "
                 },
                 {
                   "t": "link",
@@ -23608,7 +25753,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasini óqing."
+                  "v": " sahifasiga qarang."
                 }
               ]
             ]
@@ -23619,7 +25764,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qaror qabul qilinmasa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -23629,13 +25774,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -23650,7 +25795,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu sórov bóyiça qaror qilingan yoki sórov yopilgan. Sizdan boşqa heç narsa talab qilinmaydi."
+                    "v": "Bu sórov bóyiça qaror qilingan yoki sórov yopilgan. Boşqa iş qiliş şart emas."
                   }
                 ],
                 [
@@ -23676,7 +25821,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vaqt tugadi"
+                    "v": "Vaqt tugagan"
                   }
                 ],
                 [
@@ -23730,13 +25875,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz kórib çiqqaningizdan keyin amal ózgardi. Qaror qilişdan oldin uni yana bir bor tekşiring."
+                    "v": "Siz kórganingizdan keyin amal ózgardi. Qaror qilişdan oldin uni yana bir marta tekşiring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Siz kórgan narsa sórovdagi hozirgi narsa bilan bir xil emas. Qaroringiz qayd etilmadi"
+                    "v": "Sórov siz kórgandan keyin ózgargan. Qaroringiz saqlanmadi"
                   }
                 ],
                 [
@@ -23756,7 +25901,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifa endi sórov paytidagi holatga mos kelmaydi"
+                    "v": "Vazifa sórov yuborilgan paytdagidek emas"
                   }
                 ],
                 [
@@ -23790,7 +25935,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sababini yozing, bu boşqalarga tuşunarli bóladi."
+                    "v": "Sababini yozing, boşqalar ham bilsin."
                   }
                 ],
                 [
@@ -23810,7 +25955,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
@@ -23863,7 +26008,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Boşqa taşkilotning sórovi oçilganda ham, umuman mavjud bólmagan sórovdagi kabi "
+                "v": "Heç narsani. Boşqa taşkilotning sórovini oçmoqçi bólgan odamga, umuman yóq sórovdagi kabi, "
               },
               {
                 "t": "strong",
@@ -24594,7 +26739,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Вы сами запросили это согласование, поэтому решение должен принять другой сотрудник."
+                  "v": "Вы сами это запросили, поэтому решать должен кто-то другой."
                 }
               ],
               [
@@ -25157,7 +27302,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir qadamni avvalgidek óz tasdiqlovçisi tasdiqlaydi. Kompaniyangiz ayrim qadamlar uçun ikkinçi xodim roziligini ham talab qilişi mumkin. Tasdiqlovçi esa hozirgina tasdiqlagan qadamiga óxşaş qadamlarni bir kunga oldindan tasdiqlab qóyişi mumkin."
+                "v": "Har bir qadamning óz tasdiqlovçisi bor, bu ózgarmaydi. Bundan taşqari, kompaniyangiz ayrim qadamlar uçun ikkinçi xodim roziligini talab qilişi mumkin. Tasdiqlovçi esa hozirgina tasdiqlagan qadamiga óxşaşlarini bir kunga oldindan tasdiqlab qóya oladi."
               }
             ]
           },
@@ -25167,7 +27312,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ikkinçi xodim roziligini talab qiliş (taşkilot egalari va administratorlari)"
+                "v": "Ikkinçi xodim roziligini talab qiliş (taşkilot egalari va administratorlar)"
               }
             ]
           },
@@ -25235,7 +27380,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Şundan keyin tasdiqlovçi qadamni faqat boşqa xodim aynan şu qadamga rozilik berganidan keyin tasdiqlay oladi."
+                "v": "Şundan sóng tasdiqlovçi qadamni faqat boşqa xodim unga rozilik bergaç tasdiqlay oladi."
               }
             ]
           },
@@ -25266,7 +27411,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Qadam keyin ózgarsa, roziligingiz hisobga olinmaydi."
+                "v": " tugmasini bosing. Qadam keyin ózgarsa, bergan roziligingiz hisobga olinmaydi."
               }
             ]
           },
@@ -25297,7 +27442,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Keyingi bir kun davomida oçiq yoki içki ma’lumotli vazifalarda, óşa ulaniş orqali bajariladigan şu turdagi yana kópi bilan 20 ta qadam tasdiqlanadi. Buni tóxtatiş uçun "
+                "v": " tugmasini bosing. Bir kun davomida óşa ulaniş orqali bajariladigan şu turdagi qadamlar ózi tasdiqlanadi, kópi bilan 20 ta. Bu faqat oçiq va içki vazifalarda işlaydi. Buni tóxtatiş uçun "
               },
               {
                 "t": "strong",
@@ -25324,7 +27469,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xat yuborilişidan oldin uning matnini ózgartiriş uçun uni vazifaning ózida tahrirlang. Bunda yangi versiya yaratiladi va uni qaytadan tasdiqlaş kerak."
+                "v": "Xat matnini yuborişdan oldin ózgartirmoqçi bólsangiz, uni vazifaning ózida tahrirlang. Yangi versiya yaratiladi va uni qaytadan tasdiqlaş kerak bóladi."
               }
             ]
           }
@@ -26176,7 +28321,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida sizning e’tiboringizni kutayotgan narsalar kórinadi. Avval eslatmalar, keyin hali oçilmagan boşqa xabarlar, undan keyin oçilganlari turadi. Menyudagi "
+                "v": " sahifasida e’tiboringiz kerak bólgan hamma narsa turadi: avval eslatmalar, keyin oçilmagan xabarlar, oxirida oçilganlari. Menyudagi "
               },
               {
                 "t": "strong",
@@ -26203,7 +28348,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xabar nima haqida ekanini kóriş uçun uning qatorini bosing. Şunda u oçilgan deb belgilanadi. Qatorda voqea vaqti kórsatiladi. Hali oçilmagan bólsa, "
+                "v": "Xabar nima haqida ekanini kóriş uçun uni bosing. Şunda u oçilgan deb belgilanadi. Qatorda qaçon bólgani yoziladi. Hali oçilmagan bólsa, "
               },
               {
                 "t": "strong",
@@ -26278,7 +28423,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Heç kim vaqtida qaror qabul qilmadi"
+                    "v": "Heç kim vaqtida qaror qilmadi"
                   }
                 ]
               ],
@@ -26286,7 +28431,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifangiz tekşiruvi yopildi: tekşiruvçining kirişi yopilgan"
+                    "v": "Vazifangiz tekşiruvi yopildi: tekşiruvçida ruxsat qolmagan"
                   }
                 ],
                 [
@@ -26356,7 +28501,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz işga tuşirişni sóragan reja qaytarib olindi: kimdir vazifa holatini ózgartirgan"
+                    "v": "Siz sóragan rejani işga tuşiriş bekor qilindi: kimdir vazifa holatini ózgartirdi"
                   }
                 ],
                 [
@@ -26437,7 +28582,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilotning boşqa egasi qat’iy maxfiy vazifaga yangi mas’ul tayinladi: avvalgi mas’ulning kirişi yopilgan"
+                    "v": "Taşkilotning boşqa egasi qat’iy maxfiy vazifaga yangi mas’ul tanladi: avvalgisining kirişi yopilgan"
                   }
                 ],
                 [
@@ -26482,7 +28627,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ózingiz qilgan işlar haqida sizga xabar kelmaydi."
+                "v": "Ózingiz qilgan işlar haqida xabar kelmaydi."
               }
             ]
           },
@@ -26510,7 +28655,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Eslatma kelganda xabar yana yuqoriga çiqadi, oçilmagan deb turadi va "
+                "v": "Eslatma kelganda xabar yana yuqoriga çiqadi, oçilmagan bólib turadi va "
               },
               {
                 "t": "strong",
@@ -26518,7 +28663,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " belgisini oladi. Sórovni oçiş hali javob bergan degani emas, şuning uçun uni oçganingizdan keyin ham eslatmalar kelaveradi. Qaror qabul qilsangiz, ular tóxtaydi. Sórov yopilsa yoki muddati tugasa ham tóxtaydi."
+                "v": " belgisini oladi. Sórovni oçiş javob beriş degani emas, şuning uçun uni oçganingizdan keyin ham eslatmalar kelaveradi. Qaror qilsangiz, sórov yopilsa yoki muddati tugasa, eslatmalar tóxtaydi."
               }
             ]
           },
@@ -26553,7 +28698,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Xatlar kelişi uçun Ensemus’da elektron poçta sozlangan va manzilingiz tasdiqlangan bólişi kerak. Tanlovingiz faqat şu taşkilotga tegişli. Bildirişnomalar baribir "
+                "v": " sahifasini oçing. Xat kelişi uçun Ensemus’da xat yuboriş sozlangan va manzilingiz tasdiqlangan bólişi kerak. Tanlovingiz faqat şu taşkilot uçun. Bildirişnomalar baribir "
               },
               {
                 "t": "strong",
@@ -26624,13 +28769,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Xabarning ózida tafsilotlar yóq. U tegişli sahifaga, masalan, vazifa, tasdiq sórovi yoki mijoz sahifasiga olib boradi. Siz uni hali ham kóra olişingiz óşa yerda tekşiriladi."
+                  "v": "Xabarning ózida tafsilotlar yozilmaydi. U sizni vazifa, tasdiq sórovi yoki mijoz sahifasiga olib boradi. Uni kórişga ruxsatingiz borligi óşa yerda tekşiriladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Xabarlar bitta taşkilotga tegişli. Boşqa taşkilotdagi xabarlarni kóriş uçun óşa taşkilotga óting."
+                  "v": "Har bir taşkilotning xabarlari alohida. Boşqasinikini kóriş uçun óşa taşkilotga óting."
                 }
               ]
             ]
@@ -26641,7 +28786,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -26651,13 +28796,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -26678,13 +28823,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz endi kóra olmaydigan vazifa haqidagi xabarni oçdingiz. U haqda avval xabar olganingiz vazifani kóriş huquqini bermaydi"
+                    "v": "Endi kóra olmaydigan vazifangiz haqidagi xabarni oçdingiz. Xabar kelgani vazifani kóriş huquqini bermaydi"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Vazifaga mas’ul xodimga, taşkilot egasiga yoki administratoriga murojaat qiling"
+                    "v": "Vazifaga mas’ul xodimga, taşkilot egasiga yoki administratorga murojaat qiling"
                   }
                 ]
               ],
@@ -26692,7 +28837,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
@@ -26727,7 +28872,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini yangilang. Sórov hali qaror kutayotgan bólsa, uni har qanday holatda "
+                "v": " sahifasini yangilang. Sórov hali qaror kutayotgan bólsa, uni baribir "
               },
               {
                 "t": "strong",
@@ -26754,7 +28899,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Xabarlaringiz bitta taşkilot içida va faqat sizga kórinadi. Ularni na taşkilotingizdagi, na boşqa taşkilotdagi biror kişi óqiy oladi."
+                "v": "Heç narsani. Xabarlaringiz faqat sizga kórinadi. Ularni óz taşkilotingizda ham, boşqa taşkilotda ham heç kim óqiy olmaydi."
               }
             ]
           }
@@ -27673,7 +29818,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sizning iştirokingiz kerak bólganda Telegram yoki telefoningizga qisqa bildirişnoma keladi. "
+                "v": "Sizdan javob yoki qaror kerak bólganda Telegram yoki telefoningizga qisqa bildirişnoma keladi. "
               },
               {
                 "t": "strong",
@@ -27697,7 +29842,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Bu tugma faqat kompaniyangizning Ensemus tizimida bildirişnomalar sozlangan bólsa kórinadi."
+                "v": " tugmasini bosing. Bu tugma faqat kompaniyangizda bildirişnomalar sozlangan bólsa çiqadi."
               }
             ]
           },
@@ -27716,7 +29861,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sizni nima kutayotgani haqida bitta gap, masalan “Ensemus’da qaroringiz kutilmoqda.”, va "
+                "v": "Bitta qisqa gap, masalan “Ensemus’da qaroringiz kutilmoqda.”, va "
               },
               {
                 "t": "strong",
@@ -27724,7 +29869,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasiga havola. Unda vazifa nima haqida ekani, kimdan kelgani yoki qaysi kompaniyaga tegişli ekani heç qaçon yozilmaydi. Buni kóriş uçun havolani oçing."
+                "v": " sahifasiga havola. Vazifa nima haqida ekani, kimdan kelgani yoki qaysi kompaniyaniki ekani heç qaçon yozilmaydi. Buni biliş uçun havolani oçing."
               }
             ]
           },
@@ -27772,7 +29917,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bot “Connected” deb javob beradi. Bildirişnomalar sahifasini qayta yuklang, şunda bu suhbat róyxatda kórinadi."
+                  "v": "Bot “Connected” deb javob beradi. Bildirişnomalar sahifasini yangilang, şunda suhbat róyxatda çiqadi."
                 }
               ]
             ]
@@ -27782,7 +29927,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Havola bir martalik va 15 daqiqa amal qiladi. Muddati tugasa, sahifani qayta yuklang va "
+                "v": "Havola bir martalik va 15 daqiqa amal qiladi. Muddati tugasa, sahifani yangilang va "
               },
               {
                 "t": "strong",
@@ -27841,7 +29986,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bildirişnomalar faqat elektron poçtaga "
+                "v": "Bildirişnoma faqat xat sozlamalarida "
               },
               {
                 "t": "strong",
@@ -27849,7 +29994,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " keladigan mavzular bóyiça yuboriladi. Har bir suhbat yoki qurilma uçun kerakli mavzularni belgilang, keyin "
+                "v": " tanlangan mavzular bóyiça keladi. Har bir suhbat yoki qurilma uçun kerakli mavzularni belgilang, keyin "
               },
               {
                 "t": "strong",
@@ -27857,7 +30002,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Tasdiqlaş va tekşiruvlar hamda javoblar va sizni tilga olişlar boşidan belgilangan bóladi."
+                "v": " tugmasini bosing. Tasdiqlaş va tekşiruvlar, şuningdek sizga javob yozilgani va sizni belgilaşgani haqidagi mavzular boşidan tanlangan bóladi."
               }
             ]
           },
@@ -27866,7 +30011,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniyangizning Ensemus’dan foydalaniş imkoniyati haqidagi bir neçta bildirişnoma doim keladi. Har bir suhbat yoki qurilmaga bir soatda kópi bilan 30 ta bildirişnoma keladi. Undan ortiǵi "
+                "v": "Kompaniyangiz Ensemus’dan foydalana olişi haqidagi bir neçta muhim bildirişnoma doim keladi. Har bir suhbat yoki qurilmaga bir soatda kópi bilan 30 ta bildirişnoma keladi. Qolganlari "
               },
               {
                 "t": "strong",
@@ -27874,7 +30019,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida turadi. Yarim daqiqa içida oçgan narsangiz haqida bildirişnoma kelmaydi."
+                "v": " sahifasida turadi. Xabarni yarim daqiqa içida oçsangiz, u haqda bildirişnoma kelmaydi."
               }
             ]
           },
@@ -27905,7 +30050,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Ha, olib taşlansin"
+                "v": "Ha, olib taşlaş"
               },
               {
                 "t": "text",
@@ -27918,7 +30063,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Telegram’da botni bloklasangiz yoki qurilmangiz bildirişnomalarni qabul qilmay qóysa, Ensemus yuborişni ózi tóxtatadi va bildirişnomalar sahifasida sababini yozadi."
+                "v": "Telegram’da botni bloklasangiz yoki qurilmangiz bildirişnomalarni qabul qilmay qóysa, Ensemus yuborişni ózi tóxtatadi va sababini bildirişnomalar sahifasida yozadi."
               }
             ]
           },
@@ -27927,7 +30072,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bildirişnomalar faqat ularni sozlagan kompaniyangiz bóyiça keladi. Bir neçta kompaniyada işlasangiz, ularni har birida alohida sozlang."
+                "v": "Bildirişnomalar faqat sozlangan kompaniyadan keladi. Bir neçta kompaniyada işlasangiz, har birida alohida sozlang."
               }
             ]
           }
@@ -28472,6 +30617,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               "t": "text",
               "v": ", a code and why: reject that step."
             }
+          ],
+          [
+            {
+              "t": "code",
+              "v": "/ask"
+            },
+            {
+              "t": "text",
+              "v": " and what you need: ask "
+            },
+            {
+              "t": "link",
+              "v": "your own assistant",
+              "href": "my-assistant"
+            },
+            {
+              "t": "text",
+              "v": ". The answer is kept in Ensemus."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "A voice message, if your company allows voice: the bot writes back what it heard, and "
+            },
+            {
+              "t": "code",
+              "v": "/yes"
+            },
+            {
+              "t": "text",
+              "v": " asks your assistant for it."
+            }
           ]
         ]
       },
@@ -28542,7 +30720,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniyangizning Telegram’dagi Ensemus botiga buyruq yuborib, vazifa qóşişingiz, sizni nimalar kutayotganini kórişingiz, izoh yozişingiz va oddiy qadamlarni tasdiqlaşingiz yoki rad etişingiz mumkin."
+                "v": "Kompaniyangizning Telegram’dagi Ensemus botiga buyruq yozib, vazifa qóşasiz, sizdan nima kutilayotganini kórasiz va izoh qoldirasiz. Oddiy qadamlarni ham şu yerda tasdiqlaş yoki rad etiş mumkin."
               }
             ]
           },
@@ -28566,7 +30744,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Elektron poçtaga bildirişnomalar"
+                  "v": "Xat orqali bildirişnomalar"
                 },
                 {
                   "t": "text",
@@ -28584,7 +30762,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Taşkilot egasi yoki administratori Telegram orqali işlaşga ruxsat bergan bólişi kerak. Ruxsat berilgaç, bot buyruq qabul qiladigan suhbatlarga vazifa va qadam nomlarini yuboradi, ular Telegram’da saqlanib qoladi."
+                  "v": "Taşkilot egasi yoki administrator Telegram orqali işlaşga ruxsat bergan bólişi kerak. Şundan keyin bot buyruq qabul qiladigan suhbatlarga vazifa va qadamlar nomini yuboradi. Bu nomlar Telegram’da saqlanib qoladi."
                 }
               ]
             ]
@@ -28605,7 +30783,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Elektron poçtaga bildirişnomalar"
+                  "v": "Xat orqali bildirişnomalar"
                 },
                 {
                   "t": "text",
@@ -28653,7 +30831,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Suhbatlarda buyruqlar darhol qabul qilinmay qoladi."
+                "v": " tugmasini bosing. Şu zahoti suhbatlarda buyruqlar işlamay qoladi."
               }
             ]
           },
@@ -28695,7 +30873,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Suhbatda bir vaqtning ózida faqat bitta kompaniya uçun buyruq qabul qilinadi."
+                "v": "Bitta suhbat bir vaqtda faqat bitta kompaniya uçun işlaydi."
               }
             ]
           },
@@ -28719,7 +30897,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " va nom: ózingiz uçun yangi vazifa."
+                  "v": " va nom: ózingizga yangi vazifa yaratadi."
                 }
               ],
               [
@@ -28729,7 +30907,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": sizni kutayotgan işlar, har birining bir kun amal qiladigan kodi bilan."
+                  "v": ": sizni nimalar kutayotgani róyxati. Har birining kodi bor, kod bir kun işlaydi."
                 }
               ],
               [
@@ -28739,7 +30917,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ", kod va matningiz: óşa vazifaga izoh."
+                  "v": ", kod va matningiz: óşa vazifaga izoh yozadi."
                 }
               ],
               [
@@ -28749,7 +30927,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " va kod: óşa qadamni tasdiqlaş."
+                  "v": " va kod: óşa qadamni tasdiqlaydi."
                 }
               ],
               [
@@ -28759,7 +30937,40 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ", kod va sabab: óşa qadamni rad etiş."
+                  "v": ", kod va sabab: óşa qadamni rad etadi."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/ask"
+                },
+                {
+                  "t": "text",
+                  "v": " va nima kerakligi: "
+                },
+                {
+                  "t": "link",
+                  "v": "şaxsiy yordamçingizdan",
+                  "href": "my-assistant"
+                },
+                {
+                  "t": "text",
+                  "v": " sóraydi. Javob Ensemus’da turadi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Ovozli xabar, agar kompaniya ovozga ruxsat bergan bólsa: bot nima eşitganini yozib beradi, "
+                },
+                {
+                  "t": "code",
+                  "v": "/yes"
+                },
+                {
+                  "t": "text",
+                  "v": " desangiz, yordamçingizdan şuni sóraydi."
                 }
               ]
             ]
@@ -28788,7 +30999,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ba’zi qadamlar bóyiça qaror faqat Ensemus’ning ózida qabul qilinadi: Ensemus’dan taşqariga biror narsa yuboradigan, ulaniş orqali biror narsani ózgartiradigan, sizdan vazifaning ózini tekşirişni sóraydigan hamda maxfiy yoki qat’iy maxfiy vazifalarga tegişli qadamlar şular jumlasidan. Bunday qadamlardan neçtasi kutayotganini "
+                "v": "Ba’zi qadamlarni faqat Ensemus’ning ózida tasdiqlaş yoki rad etiş mumkin. Ular: taşqariga biror narsa yuboradigan, ulaniş orqali biror narsani ózgartiradigan, vazifaning ózini tekşirişni sóraydigan hamda maxfiy va qat’iy maxfiy vazifalardagi qadamlar. Bunday qadamlardan neçtasi kutayotganini "
               },
               {
                 "t": "code",
@@ -28804,7 +31015,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " buyruǵini qayta yuboring. Ózingizning maxfiy yoki qat’iy maxfiy vazifalaringiz róyxatga çiqmaydi, şuning uçun ularning nomi heç qaçon Telegram’ga yuborilmaydi."
+                "v": " buyruǵini qayta yuboring. Maxfiy va qat’iy maxfiy vazifalaringiz róyxatda çiqmaydi, nomi ham heç qaçon Telegram’ga yuborilmaydi."
               }
             ]
           }
@@ -29061,6 +31272,39 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 {
                   "t": "text",
                   "v": ", код и причина: отклонить этот шаг."
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "/ask"
+                },
+                {
+                  "t": "text",
+                  "v": " и что вам нужно: попросить "
+                },
+                {
+                  "t": "link",
+                  "v": "своего личного ассистента",
+                  "href": "my-assistant"
+                },
+                {
+                  "t": "text",
+                  "v": ". Ответ остаётся в Ensemus."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Голосовое сообщение, если компания разрешила голос: бот напишет, что он услышал, а по команде "
+                },
+                {
+                  "t": "code",
+                  "v": "/yes"
+                },
+                {
+                  "t": "text",
+                  "v": " передаст это вашему ассистенту."
                 }
               ]
             ]
@@ -29395,7 +31639,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’da kórgan narsalaringiz telefonda saqlanmaydi. Har bir sahifa har safar kompaniyangizning Ensemus’idan, sizning ruxsatlaringizga qarab oçiladi. Telefonga bildirişnoma kelişi uçun "
+                "v": "Ensemus’da kórgan narsalaringiz telefonda saqlanmaydi. Sahifalar har safar kompaniyangizning Ensemus tizimidan, ruxsatlaringizga qarab oçiladi. Telefonga bildirişnoma kelişi uçun "
               },
               {
                 "t": "strong",
@@ -29778,7 +32022,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sizni nimalar kutayotgani haqida har kuni yoki haftada bir marta, ózingiz tanlagan soatda qisqa xulosa olib turişingiz mumkin."
+                "v": "Sizni nimalar kutayotgani haqida qisqa xulosa olib turişingiz mumkin. U har kuni yoki haftada bir marta, siz tanlagan soatda keladi."
               }
             ]
           },
@@ -29836,13 +32080,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " variantini tanlang. Telegram varianti bildirişnomalar sahifasida suhbatni ulaganingizdan keyin kórinadi."
+                  "v": " variantini tanlang. Telegram varianti bildirişnomalar sahifasida suhbatni ulaganingizdan keyin çiqadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Xulosa qançalik tez-tez kelişini, haftada bir marta bólsa qaysi kuni kelişini, soatni va vaqt mintaqangizni tanlang."
+                  "v": "Xulosa har kuni yoki haftada bir marta kelişini (haftalik bólsa, kunini ham), soatni va vaqt mintaqangizni tanlang."
                 }
               ],
               [
@@ -29885,7 +32129,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasiga havola. Ular aynan nima haqida ekani heç qaçon yozilmaydi."
+                  "v": " sahifasiga havola. Nima haqida ekani heç qaçon yozilmaydi."
                 }
               ],
               [
@@ -30198,7 +32442,59 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ", say what should happen, such as \"If overdue 2 days, reassign to Aziz and alert\"."
+              "v": ", enter a name. Under "
+            },
+            {
+              "t": "strong",
+              "v": "When this happens"
+            },
+            {
+              "t": "text",
+              "v": ", choose what sets it off."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "Do this"
+            },
+            {
+              "t": "text",
+              "v": ", choose up to five steps."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "Ask me first"
+            },
+            {
+              "t": "text",
+              "v": ", choose "
+            },
+            {
+              "t": "strong",
+              "v": "Yes, ask me first"
+            },
+            {
+              "t": "text",
+              "v": " to save the rule paused, or "
+            },
+            {
+              "t": "strong",
+              "v": "No, start it now"
+            },
+            {
+              "t": "text",
+              "v": "."
             }
           ],
           [
@@ -30208,15 +32504,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Draft the rule"
+              "v": "Save rule"
             },
             {
               "t": "text",
-              "v": ", check the draft, and press "
+              "v": ". If it is paused, read it in "
             },
             {
               "t": "strong",
-              "v": "Save rule"
+              "v": "Your company's rules"
+            },
+            {
+              "t": "text",
+              "v": " and press "
+            },
+            {
+              "t": "strong",
+              "v": "Turn on"
             },
             {
               "t": "text",
@@ -30229,9 +32533,57 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "b": "p",
         "inline": [
           {
+            "t": "strong",
+            "v": "Ask me first"
+          },
+          {
             "t": "text",
-            "v": "Other sentences the rules page reads:"
+            "v": " is about starting the rule. Once it is on, it acts without asking each time. To hear about each time, add a step that alerts you."
           }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You can also open "
+          },
+          {
+            "t": "strong",
+            "v": "Or write it as a sentence"
+          },
+          {
+            "t": "text",
+            "v": ", write one in English, press "
+          },
+          {
+            "t": "strong",
+            "v": "Draft the rule"
+          },
+          {
+            "t": "text",
+            "v": ", check it and press "
+          },
+          {
+            "t": "strong",
+            "v": "Save rule"
+          },
+          {
+            "t": "text",
+            "v": ". A rule saved this way starts at once. Sentences it reads:"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "If overdue 2 days, reassign to Aziz and alert"
+            }
+          ]
         ]
       },
       {
@@ -30471,7 +32823,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qoida vazifalar bóyiça kerakli amalni ózi bajaradi. Qoidalarni taşkilot egalari va administratorlari yaratadi. Qoida uni saqlagan xodim nomidan va uning şu paytdagi huquqlari doirasida işlaydi."
+                "v": "Qoida vazifalarda takrorlanadigan mayda işlarni ózi bajaradi. Qoidalarni taşkilot egalari va administratorlar yaratadi. Qoida uni saqlagan xodim nomidan, óşa xodimning huquqlari bilan işlaydi."
               }
             ]
           },
@@ -30521,21 +32873,73 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " ostida nima bólişi kerakligini ingliz tilida yozing, masalan, “If overdue 2 days, reassign to Aziz and alert” (muddatidan 2 kun ótsa, vazifa Azizga topşirilsin va bildirişnoma yuborilsin)."
+                  "v": " bólimida nom yozing. "
+                },
+                {
+                  "t": "strong",
+                  "v": "Qaçon"
+                },
+                {
+                  "t": "text",
+                  "v": " ostida qoidani nima işga tuşirişini tanlang."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Qoida qoralamasini tayyorlaş"
+                  "v": "Nima qilinsin"
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing, qoralamani tekşiring va "
+                  "v": " ostida kópi bilan beşta qadam tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Avval mendan sóralsin"
+                },
+                {
+                  "t": "text",
+                  "v": " ostida "
                 },
                 {
                   "t": "strong",
+                  "v": "Ha, avval mendan sóralsin"
+                },
+                {
+                  "t": "text",
+                  "v": " bandini tanlasangiz, qoida tóxtatilgan holda saqlanadi. Darhol işlaşi uçun "
+                },
+                {
+                  "t": "strong",
+                  "v": "Yóq, hozir işga tuşsin"
+                },
+                {
+                  "t": "text",
+                  "v": " bandini tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
                   "v": "Qoidani saqlaş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing. Qoida tóxtab turgan bólsa, uni "
+                },
+                {
+                  "t": "strong",
+                  "v": "Kompaniyangiz qoidalari"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimida óqib çiqing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Yoqiş"
                 },
                 {
                   "t": "text",
@@ -30548,9 +32952,53 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "strong",
+                "v": "Avval mendan sóralsin"
+              },
+              {
                 "t": "text",
-                "v": "Qoidalar sahifasi quyidagi gaplarni ham tuşunadi:"
+                "v": " qoidani işga tuşirişga tegişli. Yoqilgandan keyin qoida har safar sóramaydi. Har safar xabar oliş uçun ózingizga bildirişnoma yuboradigan qadam qóşing."
               }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Yoki bir gap bilan yozing"
+              },
+              {
+                "t": "text",
+                "v": " bólimini oçib, qoidani inglizça bitta gap bilan ham yozsa bóladi. "
+              },
+              {
+                "t": "strong",
+                "v": "Qoida qoralamasini tayyorlaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing, tekşiring va "
+              },
+              {
+                "t": "strong",
+                "v": "Qoidani saqlaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing. Bunday qoida darhol işlay boşlaydi. Mana şunday gaplarni yoziş mumkin:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "“If overdue 2 days, reassign to Aziz and alert” (muddatidan 2 kun ótsa, vazifa Azizga topşirilsin va bildirişnoma yuborilsin)"
+                }
+              ]
             ]
           },
           {
@@ -30577,7 +33025,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "“When a webhook arrives, create work” (vebhuk kelganda vazifa yaratilsin)"
+                  "v": "“When a webhook arrives, create work” (webhook orqali xabar kelganda vazifa yaratilsin)"
                 }
               ]
             ]
@@ -30587,7 +33035,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ism bitta xodimning tóliq ismiga aynan mos kelişi kerak. Bunday ismli xodim bitta bólsa, ismining ózi yetarli."
+                "v": "Xodimning tóliq ismini aynan yozing. Şu ismli xodim bitta bólsa, familiyasiz ham bóladi."
               }
             ]
           },
@@ -30613,25 +33061,25 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Xat yoki vebhuk bilan işga tuşadigan qoidalar bitta vazifa yaratadi va bildirişnoma yuborişi mumkin."
+                  "v": "Xat yoki webhook bilan işga tuşadigan qoidalar bitta vazifa yaratadi va bildirişnoma yuborişi mumkin."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Qoida har bir hodisa uçun bir marta işlaydi. Muddat surilsa, muddati ótgan vazifalar haqidagi qoida yana işga tayyor bóladi."
+                  "v": "Qoida har bir hodisa uçun bir marta işlaydi. Vazifa muddati surilsa, keçikiş haqidagi qoida yana işlaşi mumkin."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Qoidalar faqat “Oçiq” va “Içki” darajadagi hamda qoidani saqlagan xodim kóra oladigan vazifalarga qóllanadi."
+                  "v": "Qoidalar faqat “Oçiq” va “Içki” vazifalarda, qoidani saqlagan xodim kóra oladigan bólsa işlaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Qoida kiritgan ózgariş boşqa qoidalarni işga tuşirmaydi."
+                  "v": "Bir qoida qilgan ózgariş boşqa qoidani işga tuşirmaydi."
                 }
               ]
             ]
@@ -30651,7 +33099,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vebhuk bilan işga tuşadigan qoidaning manzili faqat bir marta, uni saqlaganingizda kórsatiladi. Uni sir saqlang. Bu manzilga tanasi JSON bólgan POST sórovini yuboring. "
+                "v": "Webhook bilan işga tuşadigan qoidaning manzili faqat bir marta, uni saqlaganingizda kórsatiladi. Uni sir saqlang. Bu manzilga JSON bilan POST sórovini yuboring. "
               },
               {
                 "t": "code",
@@ -30686,7 +33134,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Saqlangan qoidaning ózi ózgarmaydi. Uni ózgartiriş uçun órniga ózgartirilgan nusxasini qóying."
+                "v": "Saqlangan qoidani tóǵridan-tóǵri tahrirlab bólmaydi. Nusxasini olib ózgartirasiz va eskisining órniga qóyasiz."
               }
             ]
           },
@@ -30728,7 +33176,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yangi qoida boşlanişi va eskisi olib taşlanişi bir vaqtda sodir bóladi. Şundan keyin qoida sizning nomingizdan işlaydi va eskisi tóxtatib turilgan bólsa ham yoqilgan bóladi. Qoida veb-manzil orqali işga tuşadigan bólib qolsa, manzil ózgarmaydi. Eski qoida nimalar qilgani róyxati saqlanadi, şuning uçun yangisi óşa muddat yoki hodisa bóyiça vazifaga qayta qóllanmaydi. Qoidani nima işga tuşirişini ózgartirsangiz, u yangidan boşlaydi."
+                "v": "Yangi qoida işga tuşişi bilan eskisi olib taşlanadi. Endi qoida sizning nomingizdan işlaydi. Eskisi tóxtatib turilgan bólsa ham, yangisi yoqilgan bóladi. Qoida avvalgidek veb-manzil orqali işga tuşsa, manzil ózgarmaydi. Eski qoida nimalar qilgani saqlanadi, şuning uçun yangisi óşa muddat yoki hodisa uçun ikkinçi marta işlamaydi. Qoidani nima işga tuşirişini ózgartirsangiz, u yangidan boşlaydi."
               }
             ]
           },
@@ -30763,7 +33211,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Qoidani saqlagan xodim ketsa, qoida tóxtatib turiladi va bu haqda yozib qóyiladi."
+                "v": " tugmasini bosing. Qoidani saqlagan xodim işdan ketsa, qoida tóxtab turadi va sababi yozib qóyiladi."
               }
             ]
           }
@@ -30848,7 +33296,59 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " напишите по-английски, что должно происходить, например «If overdue 2 days, reassign to Aziz and alert» (если срок прошёл 2 дня назад, передать Азизу и отправить уведомление)."
+                  "v": " введите название. В части "
+                },
+                {
+                  "t": "strong",
+                  "v": "Когда"
+                },
+                {
+                  "t": "text",
+                  "v": " выберите, что запускает правило."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В части "
+                },
+                {
+                  "t": "strong",
+                  "v": "Что сделать"
+                },
+                {
+                  "t": "text",
+                  "v": " выберите до пяти шагов."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В части "
+                },
+                {
+                  "t": "strong",
+                  "v": "Сначала спросить меня"
+                },
+                {
+                  "t": "text",
+                  "v": " выберите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Да, сначала спросить меня"
+                },
+                {
+                  "t": "text",
+                  "v": ", чтобы правило сохранилось на паузе, или "
+                },
+                {
+                  "t": "strong",
+                  "v": "Нет, запустить сейчас"
+                },
+                {
+                  "t": "text",
+                  "v": "."
                 }
               ],
               [
@@ -30858,15 +33358,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Подготовить черновик правила"
+                  "v": "Сохранить правило"
                 },
                 {
                   "t": "text",
-                  "v": ", проверьте черновик и нажмите "
+                  "v": ". Если оно на паузе, прочитайте его в разделе "
                 },
                 {
                   "t": "strong",
-                  "v": "Сохранить правило"
+                  "v": "Правила вашей компании"
+                },
+                {
+                  "t": "text",
+                  "v": " и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Включить"
                 },
                 {
                   "t": "text",
@@ -30879,9 +33387,57 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "strong",
+                "v": "Сначала спросить меня"
+              },
+              {
                 "t": "text",
-                "v": "Другие фразы, которые понимает страница правил:"
+                "v": " относится к запуску правила. Включённое правило не спрашивает каждый раз. Чтобы узнавать о каждом срабатывании, добавьте шаг, который отправляет уведомление вам."
               }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Можно также открыть "
+              },
+              {
+                "t": "strong",
+                "v": "Или опишите одной фразой"
+              },
+              {
+                "t": "text",
+                "v": ", написать фразу по-английски, нажать "
+              },
+              {
+                "t": "strong",
+                "v": "Подготовить черновик правила"
+              },
+              {
+                "t": "text",
+                "v": ", проверить его и нажать "
+              },
+              {
+                "t": "strong",
+                "v": "Сохранить правило"
+              },
+              {
+                "t": "text",
+                "v": ". Такое правило начинает работать сразу. Фразы, которые понимает страница:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "«If overdue 2 days, reassign to Aziz and alert» (если срок прошёл 2 дня назад, передать Азизу и отправить уведомление)"
+                }
+              ]
             ]
           },
           {
@@ -31365,7 +33921,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Umumiy manzilga, masalan, mijozlarga yordam manzilingizga kelgan xat vazifaga aylanadi. Javob qoralamasi tayyorlanadi va uni ikkinçi xodim tasdiqlaydi. U tasdiqlamaguniça heç narsa yuborilmaydi."
+                "v": "Umumiy manzilga, masalan, mijozlar yozadigan poçtaga kelgan xat vazifaga aylanadi. Javob qoralamasi ham tayyorlanadi. Uni ikkinçi xodim tasdiqlamagunça heç narsa yuborilmaydi."
               }
             ]
           },
@@ -31421,7 +33977,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Javob qoralamalari ham kerak bólsa, javoblarni kim tasdiqlaşini va ular qaysi poçta ulanişi orqali yuborilişini tanlang."
+                  "v": "Javob qoralamalari ham kerak bólsa, javoblarni kim tasdiqlaşini va javoblar qaysi poçta ulanişidan yuborilişini tanlang."
                 }
               ],
               [
@@ -31431,13 +33987,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing va ekranda kóringan yónaltiriş manzilidan nusxa oling. U faqat bir marta kórsatiladi."
+                  "v": " tugmasini bosing va ekranda çiqqan yónaltiriş manzilini nusxalab oling. U faqat bir marta kórsatiladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Poçta xizmatingizda har bir xatni şu manzilga "
+                  "v": "Poçta xizmatingizni har bir xat şu manzilga yuboriladigan qilib sozlang. Xat JSON kórinişida bólsin: "
                 },
                 {
                   "t": "code",
@@ -31477,7 +34033,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " maydonlari bor JSON kórinişida yónaltiring."
+                  "v": " maydonlari bilan."
                 }
               ]
             ]
@@ -31498,7 +34054,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Taxminan bir daqiqa içida xat vazifaga aylanadi va turiga qarab nomlanadi: hisob-faktura, buyurtma, şikoyat, savol yoki xat. Şoşilinç xatlarning nomi "
+                  "v": "Taxminan bir daqiqada xat vazifaga aylanadi. Nomida turi yoziladi: hisob-faktura, buyurtma, şikoyat, savol yoki xat. Şoşilinç xatlarning nomi "
                 },
                 {
                   "t": "code",
@@ -31512,19 +34068,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Vazifada kim yozgani va nima yozgani saqlanadi."
+                  "v": "Kim yozgani va nima yozgani vazifada saqlanadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Javoblar yoqilgan bólsa, xat yuborgan odamning tilida yozilgan qisqa javob tasdiqlovçini kutib turadi. Tasdiqlovçi, boşqa har qanday xatdagi kabi, tasdiqlaşdan oldin matnni ózgartira oladi."
+                  "v": "Javoblar yoqilgan bólsa, xat qaysi tilda kelgan bólsa, óşa tilda qisqa javob tayyorlanadi va tasdiqlovçini kutadi. Tasdiqlovçi boşqa xatlardagi kabi matnni oldin ózgartira oladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Kompaniyangizning xatlarga oid qoidalari ham bu xatni hisobga oladi."
+                  "v": "Kompaniyangizning xat kelganda işlaydigan qoidalari bu xat uçun ham işlaydi."
                 }
               ]
             ]
@@ -31827,7 +34383,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Owners and admins can install a ready-made assistant for a department: an accountant, HR onboarding, sales follow-up, support triage or procurement assistant. Each comes with its skills and a starter workflow of rules."
+            "v": "Owners and admins can install a ready-made assistant for a department: an accountant, HR onboarding, sales follow-up, support triage or procurement assistant. There is also a personal assistant, to give everyone as "
+          },
+          {
+            "t": "link",
+            "v": "their own",
+            "href": "my-assistant"
+          },
+          {
+            "t": "text",
+            "v": ". Each comes with its skills and a starter workflow of rules."
           }
         ]
       },
@@ -32010,7 +34575,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egalari va administratorlari bólim uçun tayyor yordamçini órnatişi mumkin: buxgalteriya, yangi xodimlar, savdo, murojaatlarni saralaş yoki xaridlar bóyiça. Har biri óz kónikmalari va boşlanǵiç qoidalari bilan keladi."
+                "v": "Taşkilot egalari va administratorlar bólimga tayyor yordamçi órnatişi mumkin: buxgalteriya, yangi xodimlar, savdo, murojaatlarni saralaş yoki xaridlar uçun. Har bir xodimga beriladigan "
+              },
+              {
+                "t": "link",
+                "v": "şaxsiy yordamçi",
+                "href": "my-assistant"
+              },
+              {
+                "t": "text",
+                "v": " ham bor. Har birining óz kónikmalari va boşlanǵiç qoidalari bor."
               }
             ]
           },
@@ -32074,7 +34648,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing. Avtomatlaştiriş studiyasida nima yozilganini tekşiring, yordamçiga byudjet belgilang va uni boşqa yordamçilar kabi e’lon qiling."
+                  "v": " havolasini bosing. Avtomatlaştiriş studiyasida nima yozilganini tekşiring, yordamçiga byudjet belgilang va odatdagidek e’lon qiling."
                 }
               ],
               [
@@ -32094,7 +34668,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Siz qoralamani e’lon qilib, qoidalarni yoqmaguningizça heç narsa işga tuşmaydi."
+                "v": "Qoralamani e’lon qilmaguningizça va qoidalarni yoqmaguningizça heç narsa işga tuşmaydi."
               }
             ]
           },
@@ -32114,19 +34688,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "U vazifa va fayllarni óqiydi hamda qoralama tayyorlaydi. Heç qaçon heç narsani yubormaydi, tólamaydi va imzolamaydi."
+                  "v": "Vazifa va fayllarni óqib, qoralama tayyorlaydi. Heç qaçon heç narsa yubormaydi, tólamaydi va imzolamaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "U faqat “Oçiq” va “Içki” darajadagi ma’lumotlar bilan işlaydi."
+                  "v": "Faqat “Oçiq” va “Içki” ma’lumotlar bilan işlaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Kónikmalari kórsatmalariga yozib qóyilgan, şuning uçun qoralamani tekşirayotganda ularni ham óqiysiz."
+                  "v": "Kónikmalari kórsatmalari içida yozilgan, şuning uçun qoralamani tekşirganda ularni ham óqiysiz."
                 }
               ]
             ]
@@ -32150,7 +34724,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Qoralama çetga olib qóyiladi, boşlanǵiç qoidalari óçiriladi. Allaqaçon e’lon qilingan versiya esa uni Avtomatlaştiriş studiyasida tóxtatmaguningizça işlayveradi."
+                "v": " tugmasini bosing. Qoralama çetga olib qóyiladi, boşlanǵiç qoidalari óçiriladi. E’lon qilingan versiya esa Avtomatlaştiriş studiyasida tóxtatmaguningizça işlayveradi."
               }
             ]
           }
@@ -32177,7 +34751,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Владельцы и администраторы могут установить готового ассистента для отдела: бухгалтера, ассистента по адаптации новых сотрудников, по сопровождению продаж, по разбору обращений в поддержку или по закупкам. У каждого есть свои навыки и начальный набор правил."
+                "v": "Владельцы и администраторы могут установить готового ассистента для отдела: бухгалтера, ассистента по адаптации новых сотрудников, по сопровождению продаж, по разбору обращений в поддержку или по закупкам. Есть и "
+              },
+              {
+                "t": "link",
+                "v": "личный ассистент",
+                "href": "my-assistant"
+              },
+              {
+                "t": "text",
+                "v": " для каждого сотрудника. У каждого есть свои навыки и начальный набор правил."
               }
             ]
           },
@@ -32528,7 +35111,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egalari va administratorlar yordamçi qoralamasi uçun namunaviy topşiriqlarni saqlab qóyişi mumkin. Keyin e’lon qilişdan oldin ózgariş har bir topşiriqning bajarilişini yaxşiladimi yoki yomonlaştirdimi, şuni tekşiradilar."
+                "v": "Taşkilot egalari va administratorlar yordamçi qoralamasi uçun namunaviy topşiriqlar saqlab qóyişi mumkin. Keyin e’lon qilişdan oldin ularni tekşirib, ózgarişdan keyin yordamçi yaxşiroq yoki yomonroq işlayotganini kóradi."
               }
             ]
           },
@@ -32584,19 +35167,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimida nom bering va topşiriqni tasvirlang."
+                  "v": " bólimida nom bering va topşiriqni yozing."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Topşiriqni bajariş qadamlarini va har bir qadamda qanday ma’lumot işlatilişini tanlang."
+                  "v": "Yordamçi qaysi qadamlarni bajarişini va har bir qadamda qanday ma’lumot işlatilişini tanlang."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Topşiriq bajarilişi kerakmi yoki tóxtatilişi kerakmi, şuni kórsating va "
+                  "v": "Topşiriq bajarilişi kerakmi yoki tóxtatilişi kerakmi, tanlang va "
                 },
                 {
                   "t": "strong",
@@ -32628,7 +35211,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Taxminan bir daqiqada har bir namuna kutilgandek ótgan-ótmagani, natija hozir e’lon qilingan versiyanikidan yaxşiroqmi, yomonroqmi yoki bir xilmi, kórinadi."
+                "v": " tugmasini bosing. Taxminan bir daqiqada natija çiqadi: har bir namuna kutilgandek ótdimi va hozir e’lon qilingan versiyaga nisbatan yaxşimi, yomonmi yoki bir xilmi."
               }
             ]
           },
@@ -32647,7 +35230,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tekşiruv har bir topşiriqda yordamçiga nimalar mumkinligini kórsatadi: qaysi vositalar va ma’lumotlardan foydalana oladi, qanday çegaralar amal qiladi, qanday tasdiqlar kerak. Bunda AI modeliga murojaat qilinmaydi, şuning uçun yordamçi yozgan matnning sifati baholanmaydi. E’lon qiliş uçun şart bólgan tekşiruvlar avvalgidek ótkaziladi."
+                "v": "Tekşiruv har bir topşiriqda yordamçiga nimalar mumkinligini kórsatadi: qaysi vosita va ma’lumotlardan foydalana oladi, qanday çegaralar bor, qanday tasdiqlar kerak. Bunda AI modeli işlatilmaydi, şuning uçun yordamçi yozgan matnning sifati baholanmaydi. E’lon qilişdan oldingi majburiy tekşiruvlar óz kuçida qoladi."
               }
             ]
           }
@@ -33308,7 +35891,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ],
     "translations": {
       "uz": {
-        "title": "API kalitlari va vebhuklar",
+        "title": "API kalitlari va webhooklar",
         "blocks": [
           {
             "b": "quote",
@@ -33328,7 +35911,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egalari va administratorlari API kaliti orqali boşqa tizimga vazifalarni óqişga, xohlasalar, vazifa va izoh yaratişga ham ruxsat berişi mumkin. Vazifa ózgarganda vebhuk (webhook) óşa tizimga xabar beradi."
+                "v": "Taşkilot egalari va administratorlar boşqa tizimga API kaliti berib, vazifalarni óqişga ruxsat beradi. Xohlasa, vazifa yaratiş va izoh yozişga ham. Vazifa ózgarganda Ensemus óşa tizimga ózi xabar yuboradi, bu webhook deb ataladi."
               }
             ]
           },
@@ -33364,7 +35947,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "API kalitlari va vebhuklarni oçiş"
+                  "v": "API kalitlari va webhooklarni oçiş"
                 },
                 {
                   "t": "text",
@@ -33396,7 +35979,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bandini faqat boşqa tizimga bu kerak bólsa belgilang. Şunda kalit sizning nomingizdan işlaydi, tanlangan xodim esa hisobga olinmaydi."
+                  "v": " bandini faqat boşqa tizimga şu kerak bólsa belgilang. Şunda kalit sizning nomingizdan işlaydi, tanlangan xodim esa hisobga olinmaydi."
                 }
               ],
               [
@@ -33416,7 +35999,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kalit faqat u nomidan işlayotgan xodim hozir qila oladigan amallarni va faqat quyidagi jadvaldagilarni bajara oladi. U heç qaçon tasdiqlamaydi, qaror qabul qilmaydi, heç kimni taklif qilmaydi, sozlamani ózgartirmaydi va boşqa kalit yaratmaydi. Kalitni darhol tóxtatiş uçun "
+                "v": "Kalit faqat quyidagi jadvaldagi amallarni bajaradi, u ham xodimning hozirgi huquqlari yetsa. Kalit bilan tasdiqlab, qaror qilib, xodim taklif qilib, sozlamani ózgartirib yoki boşqa kalit yaratib bólmaydi. Kalitni darhol tóxtatiş uçun "
               },
               {
                 "t": "strong",
@@ -33437,7 +36020,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " U sizga yopiq vazifani heç qaçon kórsatmaydi, hatto óşa xodimga keyin yuqoriroq rol berilsa ham. Ikkalangizdan biringiz taşkilotdan ketsangiz, kalit işlamay qoladi. Óz nomingizga yaratilgan kalit siz oça oladigan hamma vazifani kórsatadi."
+                "v": " Sizga yopiq vazifa kórinmaydi, óşa xodimga keyin yuqoriroq rol berilsa ham. Ikkalangizdan biringiz ketsangiz, kalit işlamay qoladi. Óz nomingizga yaratilgan kalit siz oça oladigan hamma vazifani kórsatadi."
               }
             ]
           },
@@ -33450,7 +36033,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Róyxatda u har bir kalit yonida yozilgan. Uni ózgartiriş uçun boşqa kalit yarating va eskisini bekor qiling. Bu tanlov paydo bólişidan oldin yaratilgan kalitlar faqat óqiydi."
+                "v": " Róyxatda u har bir kalit yonida yozilgan. Boşqa ruxsat kerak bólsa, yangi kalit yarating va eskisini bekor qiling. Bu tanlov qóşilişidan oldin yaratilgan kalitlar faqat óqiydi."
               }
             ]
           },
@@ -33463,7 +36046,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Heç kim boşqa xodim nomidan yozadigan kalit yarata olmaydi, şuning uçun kalitni vazifa va izohlarda ismi turişi kerak bólgan xodimning ózi yaratadi. U taşkilot egasi yoki administratori bólişi kerak. Amallar tarixida kalit nomi kórsatiladi."
+                "v": " Boşqa xodim nomidan yozadigan kalit yaratib bólmaydi. Vazifa va izohlarda kimning ismi turişi kerak bólsa, kalitni óşa xodim yaratadi. U taşkilot egasi yoki administrator bólişi kerak. Amallar tarixida kalit nomi yoziladi."
               }
             ]
           },
@@ -33651,7 +36234,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Tizim vazifaning nomi, holati va sanalarini oladi, boşqa heç narsani emas. Izoh yuborilganda javobda uning kodi (ID) qaytadi."
+                  "v": "Tizim vazifaning faqat nomi, holati va sanalarini oladi. Izoh yuborilganda javobda uning ID raqami keladi."
                 }
               ],
               [
@@ -33669,13 +36252,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sarlavhasi kerak. Tizim sórov yetib borganiga işonçi bólmasa, óşa sórovni óşa sarlavha bilan qayta yuboradi va heç narsa ikki marta yaratilmaydi."
+                  "v": " sarlavhasi kerak. Sórov yetib borgani aniq bólmasa, tizim uni óşa sarlavha bilan qayta yuboradi, heç narsa ikki marta yaratilmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Kalitga kórinmaydigan vazifa, bekor qilingan kalit va bunga ruxsati yóq kalit uçun javob bir xil: 404."
+                  "v": "Kalit kóra olmaydigan vazifa uçun ham, bekor qilingan yoki ruxsati yetmaydigan kalit uçun ham javob bir xil: 404."
                 }
               ],
               [
@@ -33689,7 +36272,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sarlavhasidagi soniyalarça kutadi va sórovni qayta yuboradi."
+                  "v": " sarlavhasida yozilgan soniyaça kutib, sórovni qayta yuboradi."
                 }
               ]
             ]
@@ -33700,7 +36283,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vebhuk qóşiş"
+                "v": "Webhook qóşiş"
               }
             ]
           },
@@ -33710,17 +36293,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Yangi vebhuk"
+                  "v": "Yangi webhook"
                 },
                 {
                   "t": "text",
-                  "v": " bólimida unga nom va https manzil bering, nimalar haqida xabar yuborilişini belgilang: vazifa yaratilgani, holati ózgargani, mas’ul xodimi belgilangani, unga iştirokçi, izoh yoki fayl qóşilgani, tasdiq sóralgani yoki u bóyiça qaror qilingani."
+                  "v": " bólimida nom va https manzilni yozing, nimalar haqida xabar yuborilişini belgilang: vazifa yaratilgani, holati ózgargani, mas’ul xodimi belgilangani, unga iştirokçi, izoh yoki fayl qóşilgani, tasdiq sóralgani yoki u bóyiça qaror qilingani."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Vebhuk qóşiş"
+                  "v": "Webhook qóşiş"
                 },
                 {
                   "t": "text",
@@ -33734,7 +36317,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir xabarda nima sodir bólgani va bu qaysi vazifaga tegişli ekani vazifa kodi (ID) orqali aytiladi. Unda vazifaning nomi yoki boşqa mazmuni heç qaçon bólmaydi. "
+                "v": "Har bir xabarda nima bólgani va vazifaning ID raqami yoziladi. Vazifaning nomi yoki mazmuni heç qaçon yozilmaydi. "
               },
               {
                 "t": "code",
@@ -33761,7 +36344,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xabarlar faqat Ensemus’ni boşqaradigan mutaxassis çiquvçi vebhuklarni yoqqanidan keyin yuboriladi. Xabarlari qayta-qayta yetib bormagan vebhuk tóxtatib turiladi va bu haqda yozuv çiqadi."
+                "v": "Xabarlar Ensemus’ni boşqaradigan mutaxassis webhooklarni yoqqanidan keyingina yuboriladi. Xabarlari qayta-qayta yetib bormasa, webhook tóxtatib turiladi va bu yonida yoziladi."
               }
             ]
           },
@@ -33770,7 +36353,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vebhukda imzo uçun yangi maxfiy kalit kerakligi yoki uning maxfiy kalitini endi oçib bólmasligi yozilgan bólsa, uni olib taşlang, qaytadan qóşing va yangi maxfiy kalitni boşqa tizimga kiriting."
+                "v": "Webhookda imzo uçun yangi maxfiy kalit kerakligi yoki uning maxfiy kalitini endi oçib bólmasligi yozilgan bólsa, uni olib taşlang, qaytadan qóşing va yangi maxfiy kalitni boşqa tizimga kiriting."
               }
             ]
           },
@@ -33779,7 +36362,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus zaxira nusxadan tiklanganidan keyin barça API kalitlari bekor qilinadi va barça vebhuklar tóxtatib turiladi. Yangi kalitlar yarating va hali kerak bólgan vebhuklarni yoqing."
+                "v": "Ensemus zaxira nusxadan tiklanganidan keyin barça API kalitlari bekor qilinadi va barça webhooklar tóxtatib turiladi. Yangi kalitlar yarating va hali kerak bólgan webhooklarni yoqing."
               }
             ]
           }
@@ -34443,7 +37026,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida taklif qiladi va tekşiradi. Taşkilot egalari va administratorlari bu xotirani bitta sahifada kórişi va faktni undan óçirişi mumkin."
+                "v": " bólimida taklif qiladi va tekşiradi. Taşkilot egalari va administratorlar bu xotirani bitta sahifada kóradi va undan faktni óçira oladi."
               }
             ]
           },
@@ -34545,7 +37128,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifada sababi yoziladi. Óçirişga huquqiy taqiq qóyilgan fakt taqiq bekor qilinguniça saqlanadi. Órniga yangisi kelgan eski fakt ham yangi fakt unga havola qilib turgunça qoladi."
+                "v": "Sahifada sababi yoziladi. Óçirişga huquqiy taqiq qóyilgan fakt taqiq bekor qilinguniça saqlanadi. Órniga yangisi yozilgan eski fakt ham, yangi fakt unga boǵlangan ekan, saqlanadi."
               }
             ]
           }
@@ -34857,7 +37440,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egalari va administratorlari har bir yordamçi qança sarflagani va işini qanday bajarganini kóra oladi."
+                "v": "Taşkilot egalari va administratorlar har bir yordamçi qança sarflagani va işini qanday bajarganini kóra oladi."
               }
             ]
           },
@@ -34920,7 +37503,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": ularning soni, neçtasi muvaffaqiyatli tugagani, neçtasi muvaffaqiyatsiz tugagani va neçtasi tóxtatilgani."
+                  "v": ": neça marta işga tuşgani, şundan neçtasi muvaffaqiyatli tugagani, neçtasi bajarilmagani va neçtasi tóxtatilgani."
                 }
               ],
               [
@@ -34930,7 +37513,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": tugagan işga tuşirişlarning qança qismi muvaffaqiyatli bólgani."
+                  "v": ": tugaganlarining qança qismi muvaffaqiyatli bólgani."
                 }
               ],
               [
@@ -34940,7 +37523,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": hisobga olingan xarajat va har bir muvaffaqiyatli işga tuşirişning narxi."
+                  "v": ": jami xarajat va bitta muvaffaqiyatli işga tuşiriş qançaga tuşgani."
                 }
               ],
               [
@@ -34960,7 +37543,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hali hisoblaydigan narsa bólmasa, “hali ma’lumot yóq” deb yoziladi."
+                "v": "Hali hisoblaş uçun heç narsa bólmasa, “hali ma’lumot yóq” deb yoziladi."
               }
             ]
           }
@@ -35285,7 +37868,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Topşirişni rejalaştiriş (taşkilot egalari va administratorlari)"
+                "v": "Topşirişni rejalaştiriş (taşkilot egalari va administratorlar)"
               }
             ]
           },
@@ -35380,7 +37963,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu istalgan yordamçini işga tuşiriş bilan bir xil: yordamçi e’lon qilingan bólişi, sizda uni işga tuşiriş huquqi bólişi kerak, uning har bir qadami uçun esa odatdagi tasdiqlar talab qilinadi."
+                "v": "Bu yordamçini oddiy işga tuşiriş bilan bir xil. Yordamçi e’lon qilingan, sizning esa uni işga tuşiriş huquqingiz bólişi kerak. Har bir qadamda odatdagi tasdiqlar sóraladi."
               }
             ]
           }
@@ -35670,7 +38253,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "AI modeliga ulanib bólmagani, vazifani bajaradigan xizmat band bólgani yoki iş yarmida qolgani uçun yordamçi tóxtab qolsa, Ensemus uni ózi qayta işga tuşiradi."
+                "v": "Ba’zan yordamçi tóxtab qoladi: AI modeliga ulanib bólmaydi, xizmat band bóladi yoki iş yarmida uziladi. Bunday paytda Ensemus uni ózi qayta işga tuşiradi."
               }
             ]
           },
@@ -35696,19 +38279,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Yordamçi sizning nomingizdan, kiriş huquqlaringiz va kompaniyangiz byudjeti doirasida işlaydi. Óşa tasdiqlar bu safar ham talab qilinadi."
+                  "v": "Yordamçi sizning nomingizdan, huquqlaringiz va kompaniyangiz byudjeti doirasida işlaydi. Tasdiqlar bu safar ham sóraladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Rad etilgan, inson tóxtatgan yoki byudjeti tugagan işga tuşiriş heç qaçon takrorlanmaydi."
+                  "v": "Rad etilgan, inson tóxtatgan yoki byudjet yetmay tóxtagan iş heç qaçon takrorlanmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Işga tuşiriş yakunlanganda yoki Ensemus boşqa urinmaydigan bólganda sizga bitta bildirişnoma keladi."
+                  "v": "Iş tugaganda yoki Ensemus boşqa urinmaydigan bólganda sizga bitta bildirişnoma keladi."
                 }
               ]
             ]
@@ -36530,7 +39113,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasi vazifalar kim uçun bajarilayotganini va qanday guruhlanganini kórsatadi. Taşkilotdagi har bir xodim bu sahifani oçişi, mijoz yoki loyiha qóşişi mumkin. Har kim faqat ózi kórişi mumkin bólgan mijozlarni kóradi."
+                "v": " sahifasida vazifalar qaysi mijoz uçun va qaysi loyihada bajarilayotgani kórinadi. Taşkilotdagi har bir xodim bu sahifani oçib, mijoz yoki loyiha qóşa oladi. Har kim faqat óziga oçiq mijozlarni kóradi."
               }
             ]
           },
@@ -36561,7 +39144,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Mijoz — bu faqat nom. Unda aloqa ma’lumotlari saqlanmaydi. Qóşayotganda "
+                "v": " tugmasini bosing. Mijozning faqat nomi yoziladi, aloqa ma’lumotlari saqlanmaydi. "
               },
               {
                 "t": "strong",
@@ -36569,7 +39152,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonida kerakli bandni tanlang. Mijozga siz mas’ul bólasiz."
+                "v": " maydonida kerakli variantni tanlang. Mijozga siz mas’ul bólasiz."
               }
             ]
           },
@@ -36588,7 +39171,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uning nomini tanlang. Mijoz sahifasida uning mas’uli, uni kim kóra olişi, loyihalari, oçiq vazifalari hamda unga boǵlangan hujjatlar va odamlar kórsatiladi. Faqat ózingiz allaqaçon kóra oladigan vazifa va hujjatlar kórinadi."
+                "v": "Nomini bosing. Mijoz sahifasida mas’ul xodim, mijozni kim kóra olişi, loyihalari, oçiq vazifalari, boǵlangan hujjatlar va odamlar turadi. Vazifa va hujjatlardan faqat ózingizga oçiqlari çiqadi."
               }
             ]
           },
@@ -36605,7 +39188,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida u quyidagilarni qila oladi:"
+                "v": " bólimida u quyidagilarni qiladi:"
               }
             ]
           },
@@ -36629,15 +39212,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Kerakli bandni tanlang, keyin "
+                  "v": " Kerakli variantni tanlang, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Kimlarga taalluqli ekanini kóriş"
+                  "v": "Kimlarga ta’sir qilişini kóriş"
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Sahifada mijozni endi kóra oladigan va endi kóra olmaydigan barça xodimlar sanab ótiladi. Katakçani belgilab, tasdiqlamaguningizça heç narsa ózgarmaydi."
+                  "v": " tugmasini bosing. Sahifada mijoz kimlarga oçilişi va kimlarga yopilişi ismma-ism yoziladi. Katakçani belgilab tasdiqlamaguningizça heç narsa ózgarmaydi."
                 }
               ],
               [
@@ -36647,7 +39230,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Şundan keyin mijozni kim kórişini óşa xodim hal qiladi. U sizni olib taşlamaguniça, siz ruxsat berilgan xodim sifatida mijozni kóraverasiz."
+                  "v": " Şundan keyin mijozni kim kórişini óşa xodim hal qiladi. U sizni olib taşlamagunça mijozni kóraverasiz."
                 }
               ],
               [
@@ -36667,7 +39250,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Muayyan xodimlarga ruxsat beriş uçun "
+                "v": "Faqat ayrim xodimlarga oçiş uçun "
               },
               {
                 "t": "strong",
@@ -36684,7 +39267,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Mijoz mas’ulining kirişi yopilgan bólsa, mijozni kóra oladigan taşkilot egasi yoki administratorida "
+                "v": "Mijoz mas’ulining kirişi yopilgan bólsa, mijozni kóra oladigan taşkilot egasi yoki administratorga "
               },
               {
                 "t": "strong",
@@ -36692,7 +39275,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandi paydo bóladi."
+                "v": " bólimi çiqadi."
               }
             ]
           },
@@ -36731,7 +39314,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holiça qoldiring. "
+                "v": " variantini qoldiring. "
               },
               {
                 "t": "strong",
@@ -36766,7 +39349,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonida loyihani tanlang. Bu maydon loyihalar bor bólsa kórinadi. Bu haqda "
+                "v": " maydonida loyihani tanlang. Loyihalar bólmasa, bu maydon çiqmaydi. "
               },
               {
                 "t": "link",
@@ -36775,7 +39358,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini óqing."
+                "v": " sahifasiga qarang."
               }
             ]
           },
@@ -36811,7 +39394,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Loyiha nomini tanlang. Uning sahifasida muddati eng yaqin vazifalar, oçiq vazifalar va har bir holatda qança vazifa borligi kórsatiladi. Loyihani kóra oladigan har bir xodim uning nomini ózgartirişi, uni boşqa mijozga ótkazişi yoki arxivlaşi mumkin. Ótkazilganda loyihani kóra oladiganlar ózgarişi mumkin, şuning uçun sahifada avval ularning ismi kórsatiladi. Maxfiy yoki qat’iy maxfiy mijozning loyihasini faqat óşa mijozning mas’uli boşqasiga ótkaza oladi."
+                "v": "Loyiha nomini bosing. Uning sahifasida muddati eng yaqin vazifalar, oçiq vazifalar va har bir holatda neçta vazifa borligi kórinadi. Loyihani kóra oladigan har bir xodim uning nomini ózgartirişi, uni boşqa mijozga ótkazişi yoki arxivlaşi mumkin. Boşqa mijozga ótganda loyihani kóradigan xodimlar ham ózgarişi mumkin, şuning uçun avval ularning ismi kórsatiladi. Maxfiy yoki qat’iy maxfiy mijozning loyihasini faqat óşa mijozning mas’uli boşqasiga ótkaza oladi."
               }
             ]
           },
@@ -36836,15 +39419,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasi "
+                "v": " sahifasi oçiladi, unda "
               },
               {
                 "t": "strong",
-                "v": "Faqat şu loyiha vazifalari kórsatilmoqda"
+                "v": "Faqat şu loyiha vazifalari kórinmoqda:"
               },
               {
                 "t": "text",
-                "v": " yozuvi va loyiha nomi bilan oçiladi. Unda faqat siz kóra oladigan vazifalar bóladi. "
+                "v": " yozuvi va loyiha nomi turadi. Faqat siz kóra oladigan vazifalar çiqadi. Hamma vazifalar róyxatiga qaytiş uçun "
               },
               {
                 "t": "strong",
@@ -36852,7 +39435,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasi hamma vazifalar róyxatiga qaytaradi. Bu róyxatda "
+                "v": " havolasini bosing. Bu yerda "
               },
               {
                 "t": "strong",
@@ -36860,7 +39443,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " filtridan ham foydalaniş mumkin."
+                "v": " filtri ham işlaydi."
               }
             ]
           },
@@ -36879,7 +39462,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Arxivlangan mijoz yoki loyiha róyxatlarda va tanlaş uçun çiqmaydi. Heç narsa óçirilmaydi va uni avval kóra olgan xodimlar hali ham óqiy oladi. Avval vazifalar yakunlangan yoki tóxtatilgan bólişi kerak, sahifada oçiq qolganlari kórsatiladi. Mijoz arxivlanganda uning loyihalari ham birga arxivga olinadi."
+                "v": "Arxivlangan mijoz yoki loyiha róyxatlarda çiqmaydi va uni tanlab bólmaydi. Heç narsa óçirilmaydi, avval kóra olgan xodimlar uni óqiyveradi. Arxivlaşdan oldin hamma vazifalar yakunlangan yoki tóxtatilgan bólişi kerak. Oçiq qolganlari sahifada yoziladi. Mijoz arxivlanganda uning loyihalari ham birga arxivga olinadi."
               }
             ]
           },
@@ -36888,7 +39471,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uni qayta topiş uçun "
+                "v": "Arxivdan topiş uçun "
               },
               {
                 "t": "strong",
@@ -36932,19 +39515,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Mijoz yoki loyihani óçirib bólmaydi. Óçiriş órniga uni arxivlang."
+                  "v": "Mijoz yoki loyihani óçirib bólmaydi. Órniga arxivlang."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Vazifa yaratilgandan keyin uni loyihaga qóşib yoki loyihadan çiqarib bólmaydi."
+                  "v": "Vazifa yaratilgandan keyin uni loyihaga qóşib ham, loyihadan çiqarib ham bólmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Loyiha heç kimga óz vazifalariga kiriş huquqini bermaydi. Vazifani kim kóra olişi uning maxfiylik darajasiga va unga kimlar qóşilganiga boǵliq. Loyiha mijoz uçun bólsa, óşa mijozni kóra olmaydigan xodim vazifani ham kóra olmaydi. Loyihadagi qat’iy maxfiy vazifa unga qóşilmaganlardan yaşirin qoladi. Loyihada siz kóra olmaydigan oçiq vazifa bólsa, arxivlaş baribir bajariladi va bu haqda sizga aytilmaydi."
+                  "v": "Loyihani kóriş undagi vazifalarni kóriş degani emas. Vazifani kim kórişi uning maxfiylik darajasiga va iştirokçilariga boǵliq. Loyiha mijozniki bólsa, óşa mijozni kóra olmaydigan xodim vazifani ham kóra olmaydi. Qat’iy maxfiy vazifa iştirokçi bólmaganlarga kórinmaydi. Loyihada siz kóra olmaydigan oçiq vazifa bólsa ham, arxivlaş bajariladi va bu sizga aytilmaydi."
                 }
               ]
             ]
@@ -36955,7 +39538,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -36965,13 +39548,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -36986,19 +39569,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Nom bóş yoki juda uzun, yoxud yangi vazifa formasida bu taşkilotda yóq loyiha kórsatilgan"
+                    "v": "Nom bóş yoki juda uzun. Yoki yangi vazifa şaklida bu taşkilotda yóq loyiha kórsatilgan"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Nomni tekşiring va sahifani qayta yuklang"
+                    "v": "Nomni tekşiring va sahifani yangilang"
                   }
                 ]
               ],
@@ -37006,7 +39589,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Mijozning tugallanmagan vazifalari bor, şuning uçun u arxivga ótkazilmadi."
+                    "v": "Mijozning hali oçiq vazifalari bor, şuning uçun u arxivga ótkazilmadi."
                   }
                 ],
                 [
@@ -37046,13 +39629,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sizdan oldin boşqa xodim ózgariş kiritdi."
+                    "v": "Buni sizdan oldin boşqa xodim ózgartirdi."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Siz sahifani oçganingizdan keyin uning ózi yoki ózgariş taalluqli bólgan xodimlar róyxati ózgargan"
+                    "v": "Siz sahifani oçganingizdan keyin ma’lumotning ózi yoki uni kóradigan xodimlar róyxati ózgargan"
                   }
                 ],
                 [
@@ -37072,7 +39655,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "U olib taşlangan yoki sizga oçilmagan. Ikkala holatda ham javob bir xil"
+                    "v": "U óçirilgan yoki sizga oçilmagan. Ikkala holatda ham javob bir xil"
                   }
                 ],
                 [
@@ -37102,7 +39685,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " havolasini tanlang"
+                    "v": " havolasini bosing"
                   }
                 ]
               ]
@@ -37123,7 +39706,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Har bir taşkilotning óz mijozlari va loyihalari bor. Ikki taşkilotda bir xil nomli mijoz bólişi mumkin, lekin ular bir-birinikini kórmaydi. Formada boşqa taşkilotning mijozi yoki loyihasi kórsatilsa, mavjud bólmagan mijoz yoki loyiha uçun beriladigan javob çiqadi."
+                "v": "Heç narsani. Har bir taşkilotning óz mijozlari va loyihalari bor. Ikki taşkilotda bir xil nomli mijoz bólişi mumkin, lekin ular bir-birinikini kórmaydi. Şaklda boşqa taşkilotning mijozi yoki loyihasi kórsatilsa, umuman yóq mijoz yoki loyihadagi kabi javob çiqadi."
               }
             ]
           }
@@ -37986,7 +40569,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Mijozga taşkilotingiz xodimi qilib qóşmasdan, ózingiz tanlagan vazifalarni kórsatişingiz va ular haqida yozişişingiz mumkin."
+                "v": "Mijozga ózingiz tanlagan vazifalarni kórsatib, ular haqida yozişasiz. Buning uçun uni taşkilotga xodim qilib qóşiş şart emas."
               }
             ]
           },
@@ -38036,7 +40619,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimida vazifa kodini (ID) yozing va "
+                  "v": " bólimida vazifaning ID raqamini yozing va "
                 },
                 {
                   "t": "strong",
@@ -38054,7 +40637,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Mijoz vazifaning nomi, holati va muddatini kóradi, ular yangilanib turadi. Içki izohlar, fayllar yoki maxfiy vazifalar unga heç qaçon kórsatilmaydi."
+                "v": "Mijoz vazifaning hozirgi nomi, holati va muddatini kóradi. Içki izohlar, fayllar va maxfiy vazifalar unga heç qaçon kórinmaydi."
               }
             ]
           },
@@ -38078,7 +40661,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimida mijozni tanlang va uning vakili ismini yozing."
+                  "v": " bólimida mijozni tanlang va vakilining ismini yozing."
                 }
               ],
               [
@@ -38106,7 +40689,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Ensemus zaxira nusxadan tiklansa, barça havolalar bekor qilinadi, şunda yangilarini yarating."
+                "v": " tugmasini bosing. Ensemus zaxira nusxadan tiklansa, barça havolalar bekor bóladi. Unda yangilarini yarating."
               }
             ]
           },
@@ -38125,7 +40708,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Mijoz óz sahifasida izoh yozadi. Vazifaning mas’ul xodimiga bildirişnoma keladi. Javobni "
+                "v": "Mijoz óz sahifasida izoh yozadi. Vazifaga mas’ul xodimga bildirişnoma keladi. Javobni "
               },
               {
                 "t": "strong",
@@ -38483,7 +41066,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xizmat kórsatiş şartnomasi, bajarilgan işlar dalolatnomasi yoki hisob-fakturani ózbek yoki rus tilida tóldirib, vazifaga fayl qilib saqlaşingiz mumkin."
+                "v": "Xizmat kórsatiş şartnomasi, bajarilgan işlar dalolatnomasi yoki hisob-fakturani ózbekça yoki rusça tóldirib, vazifaga fayl qilib saqlaysiz."
               }
             ]
           },
@@ -38535,13 +41118,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bilgan ma’lumotlaringizni kiriting. Bóş qolgan maydonlar órnida keyin qólda tóldiriladigan joy qoladi."
+                  "v": "Bilgan ma’lumotlaringizni kiriting. Bóş qolgan maydonlar órniga keyin qólda yozasiz."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Hujjat saqlanadigan vazifaning kodini yozing. Uni vazifa sahifasidan olasiz."
+                  "v": "Hujjat qaysi vazifada saqlansa, óşa vazifaning kodini yozing. Kod vazifa sahifasida turadi."
                 }
               ],
               [
@@ -38571,7 +41154,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir hujjat faqat boşlanǵiç qoralama. Unda soliq, jami summa va summaning sóz bilan yozilişi hisoblab berilmaydi. Imzolaşdan oldin hujjatni yuristingiz yoki buxgalteringizga kórsating."
+                "v": "Har bir hujjat faqat qoralama. Soliqni, jami summani va summani sóz bilan yozişni Ensemus hisoblab bermaydi. Imzolaşdan oldin hujjatni yuristingiz yoki buxgalteringizga kórsating."
               }
             ]
           }
@@ -38859,7 +41442,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egalari va administratorlari kompaniyadagi amallar tarixini tanlangan davr uçun bitta fayl qilib yuklab olişi va auditorga berişi mumkin."
+                "v": "Taşkilot egalari va administratorlar tanlangan davrdagi amallar tarixini bitta fayl qilib yuklab oladi, masalan, auditorga beriş uçun."
               }
             ]
           },
@@ -38936,13 +41519,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "CSV kórinişidagi yozuvlar: qaçon, kim, nima qilgani yoki qilişga uringani, bu nimaga tegişli bólgani va unga ruxsat berilgan-berilmagani. Amalni API kaliti bajargan bólsa, oxirgi ustunda kalit kodi (ID) turadi."
+                  "v": "CSV kórinişidagi yozuvlar: kim, qaçon, nima ustida nima qilgani yoki qilişga uringani va bunga ruxsat berilgan-berilmagani. Amalni API kaliti bajargan bólsa, oxirgi ustunda kalitning ID raqami turadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Fayl haqidagi ma’lumotnoma: davr, yozuvlar soni, faylni kim va qaçon tayyorlagani hamda CSV faylining SHA-256 qiymati. SHA-256 qiymatini istalgan odam qayta hisoblab, CSV ózgartirilmaganini tekşira oladi."
+                  "v": "Fayl haqidagi ma’lumotnoma: davr, yozuvlar soni, faylni kim va qaçon tayyorlagani hamda CSV faylining SHA-256 qiymati. Istalgan odam bu qiymatni qayta hisoblab, CSV ózgartirilmaganini tekşira oladi."
                 }
               ]
             ]
@@ -38952,7 +41535,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "50 000 dan ortiq yozuvi bor davr rad etiladi. Bunda kamroq kun tanlang. Faylni tayyorlaşning ózi ham amallar tarixiga yoziladi."
+                "v": "Davrda 50 000 dan ortiq yozuv bólsa, fayl tayyorlanmaydi. Kamroq kun tanlang. Faylni tayyorlaşning ózi ham amallar tarixiga yoziladi."
               }
             ]
           }
@@ -39297,7 +41880,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hisob-faktura uçun Payme yoki Click tólov havolasini u tegişli bólgan vazifa bóyiça tayyorlab, mijozingizga yuborişingiz mumkin."
+                "v": "Vazifaga oid hisob-faktura uçun Payme yoki Click tólov havolasini tayyorlab, mijozga yuborasiz."
               }
             ]
           },
@@ -39307,7 +41890,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniyangiz identifikatorlarini qóşiş (taşkilot egalari va administratorlari uçun)"
+                "v": "Kompaniyangizning ID raqamlarini qóşiş (taşkilot egalari va administratorlar uçun)"
               }
             ]
           },
@@ -39343,7 +41926,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Payme’dagi savdogar (merchant) identifikatoringizni yoki Click’dagi xizmat va savdogar identifikatorlaringizni óz kabinetingizdan olib kiriting. Mijoz tólovdan keyin qaytadigan sahifani ham kórsating."
+                  "v": "Payme’dagi merchant ID’ni yoki Click’dagi xizmat va merchant ID’larini kabinetingizdan olib kiriting. Mijoz tólovdan keyin qaysi sahifaga qaytişini ham yozing."
                 }
               ],
               [
@@ -39363,7 +41946,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu identifikatorlar har qanday tólov sahifasida kórinadi va sir hisoblanmaydi."
+                "v": "Bu raqamlar sir emas, ular har bir tólov sahifasida kórinadi."
               }
             ]
           },
@@ -39387,7 +41970,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " ostida vazifa identifikatorini kiriting, Payme yoki Click’ni tanlang, summani sómda va tólov nima uçun ekanini yozing."
+                  "v": " ostida vazifaning ID raqamini kiriting, Payme yoki Click’ni tanlang, summani sómda va tólov nima uçun ekanini yozing."
                 }
               ],
               [
@@ -39397,7 +41980,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing, havoladan nusxa oling va uni mijozingizga yuboring."
+                  "v": " tugmasini bosing, havolani nusxalab, mijozga yuboring."
                 }
               ]
             ]
@@ -39434,7 +42017,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus Payme yoki Click bilan boǵlanmaydi va havola bóyiça tólov qilingan-qilinmaganini kórmaydi. Buni Payme yoki Click kabinetingizda tekşiring."
+                "v": "Ensemus Payme yoki Click bilan boǵlanmagan, şuning uçun tólov tuşgan-tuşmaganini bilmaydi. Buni Payme yoki Click kabinetingizda tekşiring."
               }
             ]
           }
@@ -40232,7 +42815,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu sahifa vazifaga biriktirilgan faylni óçiriş haqida. Fayl butunlay óçiriladi."
+                "v": "Bu sahifa vazifaga biriktirilgan faylni óçiriş haqida. Óçirilgan faylni qaytarib bólmaydi."
               }
             ]
           },
@@ -40284,7 +42867,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "butunlay óçirilsin. Uni qayta tiklab bólmaydi."
+                  "v": "butunlay óçiriladi. Uni qayta tiklab bólmaydi."
                 },
                 {
                   "t": "text",
@@ -40308,7 +42891,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Buning uçun vazifani ózgartiriş huquqingiz bólişi kerak. Faylni vazifa oçiq paytda va "
+                "v": "Buning uçun vazifani ózgartiriş huquqingiz bólişi kerak. Faylni vazifa oçiq bólganda va "
               },
               {
                 "t": "strong",
@@ -40316,7 +42899,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida óçirsa bóladi. Faylning óziga, uning vazifasi, loyihasi yoki mijoziga yoxud butun taşkilotga óçirişga huquqiy taqiq qóyilgan bólsa, faylni óçirib bólmaydi. Taqiqni faqat taşkilot egasi qóyadi va bekor qiladi: "
+                "v": " holatida óçirsa bóladi. Óçirişga huquqiy taqiq qóyilgan bólsa, faylni óçirib bólmaydi. Taqiq faylning óziga, vazifasiga, loyihasiga, mijoziga yoki butun taşkilotga qóyilgan bólişi mumkin. Taqiqni faqat taşkilot egasi qóyadi va bekor qiladi: "
               },
               {
                 "t": "strong",
@@ -40372,13 +42955,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimida darhol va hamma uçun kórinmay qoladi."
+                  "v": " bólimidan hamma uçun darhol yóqoladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Saqlab qóyilgan yuklab oliş havolasi oçilsa, heç qaçon bólmagan havoladagi kabi "
+                  "v": "Fayl havolasini saqlab qóygan odamga "
                 },
                 {
                   "t": "strong",
@@ -40392,7 +42975,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Óşa vazifadagi oçiq tekşiruv yopiladi, çunki tekşirilayotgan narsa ózgardi. Tekşiruv sóragan xodimga bu haqda xabar beriladi."
+                  "v": "Óşa vazifadagi oçiq tekşiruv yopiladi, çunki tekşirilayotgan narsa ózgardi. Tekşiruv sóragan xodimga xabar beriladi."
                 }
               ],
               [
@@ -40412,7 +42995,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Eski tekşiruv sahifasida unga kirgan fayllardan neçtasi keyinroq óçirilgani yoziladi, masalan "
+                  "v": "Eski tekşiruv sahifasida óşanda tekşirilgan fayllardan neçtasi keyin óçirilgani yoziladi, masalan "
                 },
                 {
                   "t": "strong",
@@ -40430,7 +43013,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " talabi bólsa va bu yagona fayl bólgan bólsa, "
+                  "v": " talabi bólsa va undagi yagona fayl şu bólsa, "
                 },
                 {
                   "t": "strong",
@@ -40466,7 +43049,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Fayl yopilişi bilan siz qiladigan iş tugaydi va bu birinçi bólib bajariladi. Agar óşa paytda fayllar ombori işlamayotgan bólsa, Ensemus davriy tekşiruvlarda qayta urinaveradi. Bu orada faylni heç kim yuklab ola olmaydi."
+                "v": "Fayl avval hamma uçun yopiladi, sizning işingiz şu bilan tugaydi. Óşa paytda fayllar ombori işlamayotgan bólsa, Ensemus ma’lumotni óçirişga keyin ham urinaveradi. Bu orada faylni heç kim yuklab ola olmaydi."
               }
             ]
           },
@@ -40484,7 +43067,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ham buni keçiktiradi. Taşkilotingizda birorta taqiq amalda ekan, u aynan şu faylga tegişli bólmasa ham, fayl içidagi ma’lumotlar kamida barça taqiqlar bekor qilinguniça omborda qoladi. Faylning óziga taqiq qóyilmagan bólsa, uni baribir óçira olasiz va keyin uni heç kim yuklab ola olmaydi."
+                "v": " ham buni keçiktiradi. Taşkilotda birorta taqiq bor ekan, u boşqa narsaga qóyilgan bólsa ham, fayl içidagi ma’lumotlar omborda qoladi. Ular kamida barça taqiqlar bekor qilingunça saqlanadi. Taqiq şu faylga tegişli bólmasa, uni baribir óçira olasiz va keyin uni heç kim yuklab ola olmaydi."
               }
             ]
           },
@@ -40503,7 +43086,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Administrator taşkilotingizni zaxira nusxadan tiklasa, óşa nusxadan keyin óçirilgan fayl u bilan birga qaytib qolişi mumkin edi. Buning oldini oliş uçun Ensemus óçirilgan narsalar róyxatini alohida yuritadi."
+                "v": "Taşkilot zaxira nusxadan tiklanganda keyinroq óçirilgan fayl ham qaytib qolişi mumkin. Bunday bólmasligi uçun Ensemus óçirilgan narsalar róyxatini alohida yuritadi."
               }
             ]
           },
@@ -40512,7 +43095,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tiklangan taşkilot şu róyxatdan orqada qolgani aniqlansa, "
+                "v": "Tiklangan ma’lumotlarda şu róyxatga kóra óçirilişi kerak bólgan narsa topilsa, "
               },
               {
                 "t": "strong",
@@ -40520,7 +43103,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " degan sahifa oçiladi. Administrator óşa fayllarni qaytadan óçirmaguniça taşkilotga kirib bólmaydi. Keyinroq qayta urinib kóring yoki administratordan tiklaş qaçon tugaşini sórang."
+                "v": " degan sahifa oçiladi. Administrator óşa fayllarni qaytadan óçirmagunça taşkilotga kirib bólmaydi. Keyinroq qayta urinib kóring yoki administratordan tiklaş qaçon tugaşini sórang."
               }
             ]
           },
@@ -40548,13 +43131,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimi va fayl óçirilgani haqidagi yozuv saqlanadi. Bu yozuvda faylning nomi yoki içidagi ma’lumot emas, faqat kodi bóladi."
+                  "v": " bólimi va fayl óçirilgani haqidagi yozuv saqlanadi. Bu yozuvda faqat faylning kodi bor, nomi va içidagi ma’lumot yóq."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Siz yozgan izoh, sabab yoki nom vazifa bilan birga qoladi. Fayl óçirilsa, ular óçmaydi."
+                  "v": "Siz yozgan izoh, sabab va nomlar vazifada qoladi. Fayl bilan birga óçmaydi."
                 }
               ]
             ]
@@ -40575,7 +43158,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Óçirişni bekor qilib bólmaydi, óçirilganlar savati ham yóq."
+                  "v": "Óçirilgan faylni qaytarib bólmaydi, savat ham yóq."
                 }
               ],
               [
@@ -40614,11 +43197,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu sahifada zaxira nusxa qança saqlanişi aytilmagan. Buni Ensemus’ni boşqaradigan mutaxassis yoki şartnomangiz belgilaydi. "
+                  "v": "Zaxira nusxa qança saqlanişini bu sahifa aytmaydi. Buni Ensemus’ni boşqaradigan mutaxassis yoki şartnomangiz belgilaydi. "
                 },
                 {
                   "t": "link",
-                  "v": "Saqlaş muddatlari",
+                  "v": "Ma’lumotlarni saqlaş muddatlari",
                   "href": "retention"
                 },
                 {
@@ -40634,7 +43217,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -40644,13 +43227,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -40665,7 +43248,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifaning hozirgi holatida bu amalni bajarib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang."
+                    "v": "Vazifaning hozirgi holatida buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani yangilang."
                   }
                 ],
                 [
@@ -40713,7 +43296,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
@@ -40759,7 +43342,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot tiklanmoqda, tiklaş tugamaguniça unga kirib bólmaydi"
+                    "v": "Taşkilot tiklanmoqda, tiklaş tugamagunça unga kirib bólmaydi"
                   }
                 ],
                 [
@@ -40786,7 +43369,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Óçirişdan oldin ham, keyin ham heç narsani. Faylni faqat óz taşkilotidagi óz vazifasi orqali oçiş mumkin. Taşkilot tiklanayotgani haqida taşqaridagilarga heç narsa aytilmaydi."
+                "v": "Heç narsani, óçirişdan oldin ham, keyin ham. Fayl faqat óz taşkilotida va óz vazifasi orqali oçiladi. Taşkilot tiklanayotgani taşqaridagilarga aytilmaydi."
               }
             ]
           }
@@ -41786,7 +44369,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vazifa sahifasi oçiq turganda undagi ózgarişlar óz-ózidan kórinib boradi. Heç narsani bosiş şart emas va sahifada bu haqda heç narsa yozilmaydi."
+                "v": "Vazifa sahifasi oçiq tursa, undagi ózgarişlar ózi kórinib boradi. Heç narsani bosiş şart emas, sahifada ham bu haqda yozilmaydi."
               }
             ]
           },
@@ -41805,7 +44388,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifa quyidagi hollarda óz-ózidan yangilanadi:"
+                "v": "Sahifa quyidagi hollarda ózi yangilanadi:"
               }
             ]
           },
@@ -41847,11 +44430,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida yozayotgan bólsangiz, matningiz saqlanib turadi. Óşa matnni boşqa xodim ózgartirsa, "
+                "v": " bólimida yozayotgan bólsangiz, matningiz saqlanib turadi. Şu payt vazifani boşqa xodim ózgartirsa, "
               },
               {
                 "t": "strong",
-                "v": "Siz tahrirlayotganda kimdir vazifani ózgartirdi. Sizning matningiz quyida turibdi. Saqlasangiz, u hozirgi variantning órniga yoziladi. Hozirgi variant:"
+                "v": "Siz tahrirlayotganda bu yerda ózgariş bóldi. Matningiz quyida turibdi. Saqlasangiz, u hozirgisining órniga yoziladi. Hozirgisi:"
               },
               {
                 "t": "text",
@@ -41874,7 +44457,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifa óz-ózidan qayta ulanişga urinadi, har safar sal kóproq kutadi va tóxtagan joyidan davom etadi. Siz sahifaga qarab turganda Ensemus qayta işga tuşsa ham, u qayta ulanişga urinadi. Qayta ulana olmasa, sahifadagi ma’lumot eskiradi, lekin heç narsa yóqolmaydi. Sahifani yangilang, şunda haqiqiy holat kórinadi."
+                "v": "Sahifa ózi qayta ulanişga urinadi, har safar sal kóproq kutadi va tóxtagan joyidan davom etadi. Ensemus qayta işga tuşgan paytda ham şunday. Ulana olmasa, sahifadagi ma’lumot eskirib qoladi, lekin heç narsa yóqolmaydi. Haqiqiy holatni kóriş uçun sahifani yangilang."
               }
             ]
           },
@@ -41887,7 +44470,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring."
+                "v": "Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring."
               },
               {
                 "t": "text",
@@ -41911,7 +44494,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Hamma sahifa ham óz-ózidan yangilanmaydi."
+                  "v": "Hamma sahifa ham ózi yangilanavermaydi."
                 },
                 {
                   "t": "text",
@@ -41947,7 +44530,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifalarida siz uçun yangi narsalar, menyuda esa ularning soni óz-ózidan yangilanadi. Biror narsa yozayotgan bólsangiz yoki şakl oçiq bólsa, sahifa kutib turadi va "
+                  "v": " sahifalarida sizga tegişli yangiliklar ózi çiqadi, menyudagi soni ham yangilanadi. Biror narsa yozayotgan bólsangiz yoki şakl oçiq bólsa, sahifa kutib turadi va "
                 },
                 {
                   "t": "strong",
@@ -41963,19 +44546,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " va boşqa sahifalarning kópida ularni oçgan paytingizdagi holat kórinadi. Yangi narsalarni kóriş uçun ularni yangilang."
+                  "v": " va boşqa sahifalarning kópida ularni oçgan paytingizdagi holat kórinadi. Yangisini kóriş uçun sahifani yangilang."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Har qanday ózgariş ham sahifada darhol kórinmaydi. Vazifaga xodim yoki avval bajarilişi kerak bólgan vazifa qóşilsa, bu taxminan bir daqiqada kórinadi. Siz yozayotgan bólsangiz yoki şakl oçiq bólsa, yangilaniş kutib turadi."
+                  "v": "Ayrim ózgarişlar biroz keçroq kórinadi. Masalan, vazifaga xodim yoki avval bajarilişi kerak bólgan vazifa qóşilsa, bu taxminan bir daqiqada çiqadi. Siz yozayotgan bólsangiz yoki şakl oçiq bólsa, yangilaniş kutib turadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Işingizni bólib, ekranga xabar çiqarilmaydi. Sizni kutayotgan narsalar "
+                  "v": "Işlab turganingizda ekranga tósatdan xabar çiqmaydi. Yangi xabarlar "
                 },
                 {
                   "t": "strong",
@@ -42018,7 +44601,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Quyidagi hollarda sahifa yangilanişdan tóxtaydi."
+                "v": "Quyidagi hollarda sahifa boşqa yangilanmaydi."
               }
             ]
           },
@@ -42043,7 +44626,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kirişingiz yopildi yoki siz faqat qatnaşganingiz uçun kóra oladigan vazifadan çiqarildingiz"
+                    "v": "Kirişingiz yopildi yoki sizni vazifadan çiqarişdi (uni faqat iştirokçi bólganingiz uçun kórar edingiz)"
                   }
                 ],
                 [
@@ -42119,7 +44702,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Oçiq turgan sahifa bu vazifani hali ham kóra olişingizni qayta tekşirib turadi, şuning uçun kóriş huquqingiz olib qóyilsa, yangilaniş ham tóxtaydi. Boşqa taşkilotdagi odam vazifangizni kuzata olmaydi, unga mavjud bólmagan vazifa uçun beriladigan javob qaytadi."
+                "v": "Heç narsani. Oçiq turgan sahifa vazifani hali ham kóra olişingizni tekşirib turadi. Huquqingiz olib qóyilsa, yangilaniş ham tóxtaydi. Boşqa taşkilotdagi odam vazifangizni kuzata olmaydi, unga umuman yóq vazifadagi kabi javob çiqadi."
               }
             ]
           },
@@ -42128,7 +44711,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu imkoniyat asosida ózingiz biror narsa yaratmoqçi bólsangiz, "
+                "v": "Bundan óz dasturingizda foydalanmoqçi bólsangiz, "
               },
               {
                 "t": "link",
@@ -44332,7 +46915,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "API orqali vazifalar, tasdiqlar, mijozlar, loyihalar, xodimlar va jamoalarni óqiş va ózgartiriş mumkin. Qoidalar sahifalardagi bilan bir xil. Quyidagi har bir yól Ensemus’ingiz manzilidan keyin "
+                "v": "API orqali vazifalar, tasdiqlar, mijozlar, loyihalar, xodimlar va jamoalarni óqiş va ózgartiriş mumkin. Qoidalar sahifalardagi bilan bir xil. Quyidagi yóllar Ensemus manzilingizdan keyin "
               },
               {
                 "t": "code",
@@ -44340,7 +46923,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bilan boşlanadi. Misollarda bu manzil órnida "
+                "v": " bilan boşlanadi. Misollarda manzil órnida "
               },
               {
                 "t": "code",
@@ -44348,7 +46931,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " işlatilgan."
+                "v": " yozilgan."
               }
             ]
           },
@@ -44443,7 +47026,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Undan avval bajarilişi kerak bólgan vazifani qóşiş"
+                    "v": "Avval bajarilişi kerak bólgan vazifani qóşiş"
                   }
                 ],
                 [
@@ -44485,7 +47068,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bittasini va u nimalar yaratganini óqiş"
+                    "v": "Bitta takrorlanuvçi vazifani va u yaratgan vazifalarni óqiş"
                   }
                 ],
                 [
@@ -44499,7 +47082,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bittasini tóxtatib turiş, davom ettiriş yoki yakunlaş"
+                    "v": "Uni tóxtatib turiş, davom ettiriş yoki yakunlaş"
                   }
                 ],
                 [
@@ -44557,7 +47140,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tasdiq sórovi bóyiça qaror qabul qiliş"
+                    "v": "Tasdiq sórovi bóyiça qaror qiliş"
                   }
                 ],
                 [
@@ -44738,12 +47321,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "link",
-                "v": "API kalitlari va vebhuklar",
+                "v": "API kalitlari va webhooklar",
                 "href": "api-keys-and-webhooks"
               },
               {
                 "t": "text",
-                "v": " sahifasiga qarang. Bu sahifadagi barça sórovlar uçun Ensemus’ga kirganingizda oçiladigan seans kerak. Ensemus https orqali işlasa, bu "
+                "v": " sahifasiga qarang. Bu sahifadagi sórovlar uçun esa Ensemus’ga kirganingizda oçiladigan seans kerak. Ensemus https orqali işlasa, bu "
               },
               {
                 "t": "code",
@@ -44760,7 +47343,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Seans bitta xodimga tegişli, şuning uçun sórov şu xodimning óziga ruxsat etilgan amallarni bajara oladi. Xodim hisobidan çiqsa yoki seans muddati tugasa, seans işlamay qoladi. Xodimning kirişi yopilsa, API unga kóra olmaydigan har qanday narsadagi kabi javob beradi."
+                "v": "Seans bitta xodimniki, şuning uçun sórov faqat şu xodimga ruxsat etilgan amallarni bajaradi. Xodim hisobidan çiqsa yoki muddati tugasa, seans işlamay qoladi. Xodimning kirişi yopilsa, API unga kóra olmaydigan narsasi sóralgandagi kabi javob beradi."
               }
             ]
           },
@@ -44773,7 +47356,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sarlavhasida yuborilgan token 401 bilan rad etiladi. Ózgartiriş uçun, ya’ni óqişdan boşqa har qanday sórovda, Ensemus’ingiz manzili yozilgan "
+                "v": " sarlavhasida yuborilgan token 401 bilan rad etiladi. Biror narsani ózgartiradigan har bir sórovda Ensemus manzilingiz yozilgan "
               },
               {
                 "t": "code",
@@ -44781,7 +47364,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sarlavhasi ham bólişi kerak. Demak, hozirça bu usul Ensemus’ingizning óz sahifasida işlaydigan kod uçun mos."
+                "v": " sarlavhasi ham bólişi kerak. Demak, hozirça bu usul Ensemus sahifasining ózida işlaydigan kod uçun mos."
               }
             ]
           },
@@ -44808,7 +47391,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " kerak. Óşa kalit bilan óşa sórovni yana yuborsangiz, birinçi javob qaytadi va heç narsa ikki marta bajarilmaydi. Bajarilmagan sórovdan heç narsa saqlanmaydi, şuning uçun uni takrorlaş mumkin."
+                "v": " kerak. Óşa kalit bilan óşa sórovni yana yuborsangiz, birinçi javob qaytadi va heç narsa ikki marta bajarilmaydi. Bajarilmagan sórovdan heç narsa saqlanmaydi, uni takrorlaş mumkin."
               }
             ]
           },
@@ -44886,7 +47469,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " qiymatlarini qabul qiladi. Oxirgisi faqat taşkilotingizda taşqi tizimga biror narsa yubora oladigan yoki u yerda ózgariş qila oladigan faol ulaniş bólsa qabul qilinadi, aks holda rad etiladi. Şu tarzda yaratilgan vazifa "
+                "v": " qiymatlarini qabul qiladi. Oxirgisi faqat taşkilotingizda taşqi tizimga biror narsa yuboradigan yoki u yerda ózgariş qiladigan faol ulaniş bólsa qabul qilinadi, bólmasa rad etiladi. Yaratilgan vazifaning darajasi "
               },
               {
                 "t": "strong",
@@ -44894,7 +47477,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " darajasida bóladi va unga ózingiz mas’ul bólasiz."
+                "v": " bóladi, mas’uli esa ózingiz."
               }
             ]
           },
@@ -44903,7 +47486,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Javob 201 bóladi: unda vazifa va uning versiyasi yozilgan "
+                "v": "Javob 201: vazifa va versiyasi yozilgan "
               },
               {
                 "t": "code",
@@ -45264,7 +47847,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yuboring. Javob tanasiz 201 bóladi. Óşa vazifani yana qóşiş xato hisoblanmaydi. "
+                "v": " yuboring. Javob 201, matni bólmaydi. Óşa vazifani yana qóşiş xato hisoblanmaydi. "
               },
               {
                 "t": "link",
@@ -45348,7 +47931,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sarlavhasida, tanasiz yuboring. Uning mazmunini bu yerda ózgartirib bólmaydi: uni yakunlab, yangisini saqlang yoki uning sahifasidagi "
+                "v": " sarlavhasida, matnsiz yuboring. Mazmunini bu yerda ózgartirib bólmaydi: yakunlab, yangisini saqlang yoki sahifasidagi "
               },
               {
                 "t": "strong",
@@ -45375,7 +47958,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tasdiq sórovi bóyiça qaror qabul qiliş"
+                "v": "Tasdiq sórovi bóyiça qaror qiliş"
               }
             ]
           },
@@ -45392,7 +47975,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydoniga qarang: siz aynan şu haqda qaror qabul qilasiz. Sórovdagi "
+                "v": " maydoniga qarang: siz aynan şu amalga qaror qilasiz. Sórovdagi "
               },
               {
                 "t": "code",
@@ -45418,7 +48001,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " 2 000 tagaça belgidan iborat bólişi mumkin. Vazifa şu tasdiqni kutib tóxtab turgan bólsa, rad etişda sabab majburiy, çunki rad javobi vazifani butunlay tóxtatadi. Javob tanasiz 200 bóladi. "
+                "v": " kópi bilan 2 000 belgi. Vazifa şu tasdiqni kutib turgan bólsa, rad etiş uçun sabab yoziş şart, çunki rad javobi vazifani butunlay tóxtatadi. Javob 200, matni bólmaydi. "
               },
               {
                 "t": "link",
@@ -45458,7 +48041,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " nomli hodisada joriy versiya keladi, u ham ma’lumot, ham ID órnida turadi. Hodisalar orasida ulanişni oçiq saqlaş uçun izohlar yuboriladi. "
+                "v": " nomli hodisada joriy versiya keladi, u ham ma’lumot, ham ID. Hodisalar orasida ulaniş uzilmasligi uçun izohlar yuboriladi. "
               },
               {
                 "t": "code",
@@ -45499,7 +48082,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yuboradi, şuning uçun oqim qolgan joyidan davom etadi. Kiriş huquqi yóqolsa yoki seans tugasa, oqim ham tugaydi. "
+                "v": " yuboradi, şuning uçun oqim qolgan joyidan davom etadi. Kiriş huquqi olib qóyilsa yoki seans tugasa, oqim ham tugaydi. "
               },
               {
                 "t": "link",
@@ -45534,7 +48117,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Jadvaldagi sórovlar bilan vazifaning maxfiylik darajasi yoki rejasini belgilab, mijoz, loyiha yoki jamoa yaratib, xodimlarni taklif qilib yoki rolini ózgartirib, xabarlarni boşqarib ham bólmaydi."
+                  "v": "Jadvaldagi sórovlar bilan bularni ham qilib bólmaydi: vazifaning maxfiylik darajasi yoki rejasini belgilaş, mijoz, loyiha yoki jamoa yaratiş, xodim taklif qiliş yoki rolini ózgartiriş, xabarlarni boşqariş."
                 }
               ],
               [
@@ -45551,7 +48134,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -45560,7 +48143,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir rad javobi bir xil tuzilişda bóladi. Xabarlar matni ózgarmas va siz yuborgan ma’lumotni heç qaçon takrorlamaydi. "
+                "v": "Har bir rad javobining tuzilişi bir xil. Xabarlar matni doimiy, siz yuborgan ma’lumot unda heç qaçon takrorlanmaydi. "
               },
               {
                 "t": "code",
@@ -45611,7 +48194,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -45632,7 +48215,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yól, parametr, sarlavha yoki sórov tanasi notóǵri tuzilgan yoxud "
+                    "v": "Yól, parametr, sarlavha yoki sórov matni notóǵri tuzilgan. Yoki "
                   },
                   {
                     "t": "code",
@@ -45700,7 +48283,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ózgartiriş sórovidagi "
+                    "v": "Ózgartiriş sórovining "
                   },
                   {
                     "t": "code",
@@ -45708,7 +48291,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " Ensemus’ingiz manzilini kórsatmagan"
+                    "v": " sarlavhasida Ensemus manzilingiz yozilmagan"
                   }
                 ]
               ],
@@ -45900,7 +48483,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu tasdiq sórovi bóyiça endi bunday qaror qabul qilib bólmaydi. Uni qayta óqing"
+                    "v": "Bu tasdiq sórovi bóyiça endi bunday qaror qilib bólmaydi. Uni qayta óqing"
                   }
                 ]
               ],
@@ -45920,7 +48503,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sórov tanasi 256 KB dan katta"
+                    "v": "Sórov matni 256 KB dan katta"
                   }
                 ]
               ],
@@ -46040,7 +48623,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " sarlavhasida kórsatilgan soniyalarça kuting va óşa sórovni qayta yuboring"
+                    "v": " sarlavhasida yozilgan soniyaça kuting va óşa sórovni qayta yuboring"
                   }
                 ]
               ]
@@ -46077,7 +48660,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " kalitlari bitta taşkilotdagi bitta xodimga tegişli, şuning uçun ikki xodim bir xil kalitdan foydalana oladi. Siz iştirokçi bólmagan qat’iy maxfiy vazifa ham xuddi şunday 404 qaytaradi va róyxatda kórinmaydi."
+                "v": " bitta taşkilotdagi bitta xodimga tegişli, şuning uçun ikki xodimning kaliti bir xil bólib qolsa ham muammo yóq. Siz iştirokçi bólmagan qat’iy maxfiy vazifa ham xuddi şunday 404 qaytaradi va róyxatda kórinmaydi."
               }
             ]
           }
@@ -48364,7 +50947,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uçraşuvni róyxatga oliş va qaydlarni oddiy matn kórinişida saqlaş uçun iş maydonidagi "
+                "v": "Uçraşuvni qóşiş va qaydlarini oddiy matn qilib saqlaş uçun "
               },
               {
                 "t": "strong",
@@ -48372,7 +50955,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Qaydlar qólda kiritilganda faqat siz yozgan matn saqlanadi. Kompaniyangiz uçraşuv qaydlari xizmatini ulagan bólsa, uçraşuv yaratayotganda "
+                "v": " sahifasini oçing. Qólda kiritsangiz, faqat siz yozgan matn saqlanadi. Kompaniyangiz uçraşuv qaydlari xizmatini ulagan bólsa, uçraşuv yaratayotganda "
               },
               {
                 "t": "strong",
@@ -48380,7 +50963,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonida u yerda sizga oçiq qaydlardan birini tanlaşingiz mumkin. Hamma rozilik bergaç va taşkilot egasi yoki administrator óşa ulanişga ruxsat bergaç, uçraşuv sahifasida "
+                "v": " maydonida u yerda sizga oçiq qaydlardan birini tanlaşingiz mumkin. Hamma rozi bólgaç va taşkilot egasi yoki administrator óşa ulanişga ruxsat bergaç, uçraşuv sahifasida "
               },
               {
                 "t": "strong",
@@ -48431,7 +51014,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonini tóldiradi. Matnning ózi taşkilotingizda saqlanadi, bu maydonga esa hujjatning nomi yoki versiyasi yoziladi. Ensemus yuridik matnlarni taqdim etmaydi. Taşkilotingizning xavfsizlik sozlamalari talab qilsa, avval "
+                "v": " maydonini tóldiradi. Matnning ózi taşkilotingizda turadi, bu maydonga faqat hujjatning nomi yoki versiyasi yoziladi. Ensemus yuridik matn bermaydi. Xavfsizlik sozlamalari talab qilsa, avval "
               },
               {
                 "t": "strong",
@@ -48439,7 +51022,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasi yoki korporativ hisob orqali óz şaxsingizni tasdiqlaysiz."
+                "v": " havolasi yoki korporativ hisob orqali şaxsingizni tasdiqlaysiz."
               }
             ]
           },
@@ -48448,7 +51031,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uçraşuvlar óçirib qóyilsa, yangi uçraşuv yaratib va qayd qóşib bólmaydi. Iştirokçilar roziligini baribir qaytarib ola oladi. Oçiq uçraşuv bor ekan, rozilik matni yozilgan hujjat maydonini bóşatib bólmaydi, çunki rozilikni qaytarib oliş uçun u kerak. Hujjatni almaştirsangiz, avval rozilik bergan har bir kişidan rozilik qaytadan sóraladi. Róyxatdagilarning hammasi yangi matnga rozilik bermaguniça oçiq uçraşuv bóyiça yangi heç narsa saqlanmaydi va qayta işlanmaydi."
+                "v": "Uçraşuvlar óçirib qóyilsa, yangi uçraşuv yaratib yoki qayd qóşib bólmaydi. Iştirokçilar roziligini baribir qaytarib ola oladi. Oçiq uçraşuv bor ekan, rozilik hujjati maydonini bóş qoldirib bólmaydi, çunki rozilikni qaytarib oliş uçun u kerak. Hujjatni almaştirsangiz, avval rozi bólganlardan rozilik qaytadan sóraladi. Hamma yangi matnga rozi bólmagunça oçiq uçraşuvda yangi heç narsa saqlanmaydi va qayta işlanmaydi."
               }
             ]
           },
@@ -48483,7 +51066,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oça oladi. U yerda yoqilgan AI modelini yoki uçraşuv qaydlari ulanişini, u işlaşi mumkin bólgan eng yuqori maxfiylik darajasini, şartlar hujjatini va amal qiliş muddatini tanlang. AI modeliga ruxsat berilganda undan qaysi maqsadlarda foydalaniş mumkinligi ham kórsatiladi."
+                "v": " sahifasini oça oladi. U yerda yoqilgan AI modelini yoki uçraşuv qaydlari ulanişini tanlang. Keyin eng yuqori maxfiylik darajasini, şartlar hujjatini va muddatini belgilang. AI modeli uçun undan nima maqsadda foydalaniş mumkinligi ham kórsatiladi."
               }
             ]
           },
@@ -48492,7 +51075,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Róyxatda ruxsatning muddati va bekor qilingani kórinadi. Ruxsat faqat administratorning tanlovini qayd etadi: bunda qaydlar yuborilmaydi va yordamçi işga tuşmaydi."
+                "v": "Róyxatda ruxsatning muddati va bekor qilingan-qilinmagani kórinadi. Ruxsat beriş bilan qaydlar yuborilmaydi, yordamçi ham işga tuşmaydi: bu faqat administratorning tanlovi."
               }
             ]
           },
@@ -48502,7 +51085,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uçraşuv va iştirokçilarni róyxatga oliş"
+                "v": "Uçraşuv va iştirokçilarni qóşiş"
               }
             ]
           },
@@ -48515,7 +51098,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing, uçraşuv nomini va vaqtini kiriting, maxfiylik darajasini tanlang va uçraşuvni yarating. Vaqt sizning vaqt mintaqangizda kiritiladi, şaklda uning nomi yoziladi, boşqasini tanlaş ham mumkin. Óşa kuni soat órtaga surilgan va şu vaqt ikki marta takrorlangan bólsa, qaysi biri nazarda tutilgani sóraladi. Boşida “Maxfiy” darajasi tanlangan bóladi. Taşkilotçi róyxatga avtomatik qóşiladi."
+                "v": " sahifasini oçing, uçraşuv nomini va vaqtini kiriting, maxfiylik darajasini tanlang va uçraşuvni yarating. Vaqt sizning vaqt mintaqangiz bóyiça kiritiladi. Şaklda mintaqa nomi yozilgan, boşqasini tanlaş ham mumkin. Óşa kuni soat orqaga surilib, şu vaqt ikki marta kelsa, qaysi biri ekani sóraladi. Boşida “Maxfiy” darajasi tanlangan bóladi. Taşkilotçi róyxatga ózi qóşiladi."
               }
             ]
           },
@@ -48532,7 +51115,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini oçadi. Kompaniya xodimini tanlang yoki taşqi iştirokçi variantini tanlab, uning ismini yozing. Ism faqat belgi uçun kerak, bu taklif ham, manzil ham emas. Taşqi iştirokçiga heç narsa yuborilmaydi."
+                "v": " bólimini oçadi. Kompaniya xodimini tanlang yoki taşqi iştirokçini tanlab, ismini yozing. Ism faqat róyxat uçun kerak: taşqi iştirokçiga taklif ham, boşqa narsa ham yuborilmaydi."
               }
             ]
           },
@@ -48541,7 +51124,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Róyxatdagi har bir xodim óz javobini ózi qayd etadi. Taşqi iştirokçining javobini taşkilotçi tasdiqlaşi mumkin, sahifada uni taşkilotçi tasdiqlagani kórsatiladi. Heç kim, hatto administrator ham, kompaniyaning boşqa xodimi órniga javob bera olmaydi. Javob qayd etilayotganda rozilik matni yozilgan hujjat hali amalda bólişi kerak."
+                "v": "Róyxatdagi har bir xodim rozilik javobini ózi beradi. Taşqi iştirokçining javobini taşkilotçi tasdiqlaşi mumkin, sahifada şunday deb yoziladi. Heç kim, hatto administrator ham, kompaniyaning boşqa xodimi órniga javob bera olmaydi. Javob berilayotganda rozilik hujjati ózgarmagan bólişi kerak."
               }
             ]
           },
@@ -48550,7 +51133,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Javob bermagan iştirokçini qaydlar kiritilguniça róyxatdan çiqariş mumkin. Qayd etilgan javob iştirokçi bilan birga tarixda qoladi, taşkilotçi ham róyxatda qoladi. Qaydlar kiritilgaç, iştirokçilar róyxati ózgarmaydi."
+                "v": "Javob bermagan iştirokçini qaydlar kiritilgunça róyxatdan çiqariş mumkin. Javob bergan iştirokçi va taşkilotçi róyxatda qoladi. Qaydlar kiritilgaç, iştirokçilar róyxati ózgarmaydi."
               }
             ]
           },
@@ -48569,7 +51152,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Avval róyxatdagilarning hammasi rozilik berişi kerak. Keyin taşkilotçi "
+                "v": "Avval róyxatdagilarning hammasi rozi bólişi kerak. Keyin taşkilotçi "
               },
               {
                 "t": "strong",
@@ -48577,7 +51160,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini oçadi, oddiy matn kiritadi va "
+                "v": " bólimini oçadi, matnni yozadi va "
               },
               {
                 "t": "strong",
@@ -48585,7 +51168,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosadi. Har safar saqlanganda yangi versiya yaratiladi. Sahifada oxirgi versiya kórinadi. Bóş yoki hajmi çegaradan oşgan qaydlar saqlanmaydi."
+                "v": " tugmasini bosadi. Har safar saqlanganda yangi versiya yaratiladi. Sahifada oxirgi versiya kórinadi. Bóş yoki juda uzun qaydlar saqlanmaydi."
               }
             ]
           },
@@ -48594,7 +51177,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uçraşuv nomini, iştirokçilarini va qaydlarini faqat taşkilotçi va róyxatdagi iştirokçilar óqiy oladi. Uçraşuvda qatnaşmagan taşkilot egalari va administratorlar faqat uning holati va texnik ma’lumotlarini kóradi, roli ularga qaydlarni óqiş huquqini bermaydi. Kompaniyadan taşqaridagi odam uçraşuvni bu yerda óqiy olmaydi."
+                "v": "Uçraşuv nomini, iştirokçilarini va qaydlarini faqat taşkilotçi va róyxatdagi iştirokçilar óqiy oladi. Uçraşuvda qatnaşmagan taşkilot egalari va administratorlar faqat holati va texnik ma’lumotlarini kóradi. Roli yuqori bólsa ham, qaydlarni óqiy olmaydi. Kompaniyadan taşqaridagi odam uçraşuvni bu yerda oça olmaydi."
               }
             ]
           },
@@ -48613,7 +51196,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Joriy qaydlar va hammaning roziligi bólsa, taşkilotçi "
+                "v": "Qaydlar yozilgan va hamma rozi bólsa, taşkilotçi "
               },
               {
                 "t": "strong",
@@ -48621,7 +51204,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini oçadi, "
+                "v": " bólimini oçadi, "
               },
               {
                 "t": "strong",
@@ -48637,7 +51220,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosadi. Şaklda qaydlarning qaysi versiyasi yuborilişi kórsatiladi. Sahifa oçiq turganda yangiroq versiya saqlansa, uni kórib çiqing va yangi sórov yuboring."
+                "v": " tugmasini bosadi. Şaklda qaydlarning qaysi versiyasi yuborilişi kórsatiladi. Sahifa oçiq turganda yangi versiya saqlangan bólsa, uni kórib çiqing va yangi sórov yuboring."
               }
             ]
           },
@@ -48646,7 +51229,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Róyxatda taşkilotda ruxsat etilgan, uçraşuvning maxfiylik darajasiga va tanlangan natijaga mos modellar kórinadi. Qat’iy maxfiy uçraşuv qaydlarini AI modeliga yuborib bólmaydi. Sórov bajarilişidan oldin rozilik, ruxsat yoki taşkilot qoidalari ózgarsa, u baribir tóxtaşi mumkin."
+                "v": "Róyxatda faqat taşkilotda ruxsat etilgan modellar çiqadi. Ular uçraşuvning maxfiylik darajasiga va tanlangan natijaga mos bóladi. Qat’iy maxfiy uçraşuv qaydlarini AI modeliga yuborib bólmaydi. Sórov bajarilgunça rozilik, ruxsat yoki taşkilot qoidalari ózgarsa, u tóxtab qolişi mumkin."
               }
             ]
           },
@@ -48707,7 +51290,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qarorni uçraşuv bilan birga saqlaş uçun "
+                "v": "Qarorni uçraşuvda saqlaş uçun "
               },
               {
                 "t": "strong",
@@ -48715,7 +51298,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Vazifa yaratişdan oldin uning nomi, maqsadi, mas’uli va muddatini tekşirib ózgartiriş uçun "
+                "v": " tugmasini bosing. Taklifdan vazifa yaratiş uçun "
               },
               {
                 "t": "strong",
@@ -48723,7 +51306,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Yangi vazifaning maxfiylik darajasi uçraşuvniki bilan bir xil bóladi. Taklifni rad etsangiz ham bóladi."
+                "v": " tugmasini bosing. Avval nomi, maqsadi, mas’uli va muddatini tekşirib, kerak bólsa ózgartirasiz. Yangi vazifaning maxfiylik darajasi uçraşuvniki bilan bir xil bóladi. Taklifni rad etsangiz ham bóladi."
               }
             ]
           },
@@ -48750,7 +51333,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini oçib, uçraşuv róyxatida avvaldan bor faol xodimni tanlaydi. Bunda kompaniyaning korporativ kiriş qoidalari amal qiladi. Tanlangan xodim uçraşuvni boşqara oladi. Iştirokçilar róyxati, berilgan roziliklar va qaydlar uçraşuvda qoladi, topşiriş esa amallar tarixiga yoziladi."
+                "v": " bólimini oçadi va uçraşuv róyxatidagi faol xodimni tanlaydi. Bunda kompaniyaning korporativ kiriş qoidalari ham tekşiriladi. Endi uçraşuvni óşa xodim boşqaradi. Iştirokçilar, roziliklar va qaydlar joyida qoladi, topşiriş amallar tarixiga yoziladi."
               }
             ]
           },
@@ -48777,7 +51360,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini oçadi, buning oqibatini óqiydi, tasdiqlaş katakçasini belgilaydi va "
+                "v": " bólimini oçadi, nima bólişini óqiydi, katakçani belgilaydi va "
               },
               {
                 "t": "strong",
@@ -48794,7 +51377,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rozilik qaytarib olinsa, uçraşuv yopiladi va qaydlarning barça versiyalari, xulosa va takliflari bilan birga, darhol óçiriladi. Ensemus roziliklar tarixini va qaydlar óçirilgani haqidagi yozuvni saqlab qoladi. Şuning uçun eskiroq zaxira nusxa tiklansa ham, qaydlarni yana óqib bólmaydi. Kimdir alohida yaratgan vazifalar qoladi. Odamlar va xizmatlar avvalgi nusxani allaqaçon óqigan bólişi mumkin: rozilik qaytarib olinsa ham, uni qaytarib bólmaydi."
+                "v": "Rozilik qaytarib olinsa, uçraşuv yopiladi. Qaydlarning barça versiyalari, xulosa va takliflar darhol óçiriladi. Roziliklar tarixi va qaydlar óçirilgani haqidagi yozuv qoladi. Şu yozuv tufayli eski zaxira nusxa tiklansa ham, qaydlarni yana óqib bólmaydi. Kimdir alohida yaratgan vazifalar ham qoladi. Qaydlarni avval óqib ulgurgan odam yoki xizmatdan ularni qaytarib olib bólmaydi."
               }
             ]
           },
@@ -48803,7 +51386,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Saqlaş rad etilsa, kiritgan ma’lumotlaringiz şaklda qoladi. Uçraşuvni kimdir sizdan oldin ózgartirgan bólsa, qayta urinişdan avval uning joriy versiyasini oçing."
+                "v": "Ma’lumot saqlanmasa, yozganlaringiz şaklda qoladi. Uçraşuvni kimdir sizdan oldin ózgartirgan bólsa, avval oxirgi versiyasini oçing, keyin qayta urinib kóring."
               }
             ]
           }
@@ -50456,11 +53039,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Haqiqiy kiriş ma’lumotlarini kiritişdan oldin."
+                "v": "Haqiqiy parol yoki kalitni kiritişdan oldin."
               },
               {
                 "t": "text",
-                "v": " Ensemus’ning bu qismi hali taşqi xavfsizlik tekşiruvidan ótmagan. Ensemus’ni boşqaradigan mutaxassis tekşiruv ótganini aytmaguniça, faqat óylab topilgan qiymatlar va sinov poçta serveridan foydalaning."
+                "v": " Ensemus’ning bu qismi hali taşqi xavfsizlik tekşiruvidan ótmagan. Ensemus’ni boşqaradigan mutaxassis tekşiruv ótganini aytmagunça, faqat óylab topilgan ma’lumotlar va sinov poçta serveridan foydalaning."
               }
             ]
           },
@@ -50469,7 +53052,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ulaniş — Ensemus’ni taşqi tizim bilan boǵlaydigan yól. U bitta taşkilotga tegişli, xodimlar uni nomiga qarab tanlaydi."
+                "v": "Ulaniş Ensemus’ni taşqi tizim bilan boǵlaydi. U faqat bitta taşkilotniki, xodimlar uni nomiga qarab tanlaydi."
               }
             ]
           },
@@ -50495,7 +53078,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Nima qiliş imkonini beradi"
+                  "v": "Nima uçun kerak"
                 }
               ]
             ],
@@ -50510,16 +53093,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kimdir tasdiqlagan xatni yuboriş. "
+                    "v": "Tasdiqlangan xatni yuboriş uçun. "
                   },
                   {
                     "t": "link",
-                    "v": "Ensemus’dan elektron xat yuboriş",
+                    "v": "Ensemus’dan xat yuboriş",
                     "href": "sending-email"
                   },
                   {
                     "t": "text",
-                    "v": " sahifasini óqing"
+                    "v": " sahifasiga qarang"
                   }
                 ]
               ],
@@ -50533,16 +53116,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tizimlaringizdan biri Ensemus’dan biror narsa sóraşi. "
+                    "v": "Tizimlaringizdan biri Ensemus’dan biror narsa sóraşi uçun. "
                   },
                   {
                     "t": "link",
-                    "v": "Vebhuklar",
+                    "v": "Webhooklar",
                     "href": "webhooks"
                   },
                   {
                     "t": "text",
-                    "v": " sahifasini óqing"
+                    "v": " sahifasiga qarang"
                   }
                 ]
               ]
@@ -50553,7 +53136,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Google Workspace va Microsoft 365 uçun alohida rozilik formalari bor. BYOM yoki Sovereign’da Ensemus’ni boşqaradigan mutaxassis CRM, murojaatlar tizimi va buxgalteriya adapterlarini, uçraşuv qaydlari xizmatini hamda "
+                "v": "Google Workspace va Microsoft 365 uçun alohida ruxsat beriş şakllari bor. BYOM yoki Sovereign’da Ensemus’ni boşqaradigan mutaxassis CRM, murojaatlar tizimi va buxgalteriya adapterlarini, uçraşuv qaydlari xizmatini hamda "
               },
               {
                 "t": "link",
@@ -50562,7 +53145,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " taklif qila oladi. Faqat u sozlagan adapterlar kórinadi. Cloud’da ular taklif qilinmaydi."
+                "v": " sozlab berişi mumkin. Faqat u sozlaganlari kórinadi. Cloud’da bular yóq."
               }
             ]
           },
@@ -50580,16 +53163,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
-                "t": "text",
-                "v": "Taşkilot egalari va administratorlari "
-              },
-              {
                 "t": "strong",
                 "v": "Ulanişlar"
               },
               {
                 "t": "text",
-                "v": " sahifasini oçişi, ulaniş qóşişi va uni bekor qilişi mumkin. Unga ótiş uçun "
+                "v": " sahifasini taşkilot egalari va administratorlar oçadi, ulaniş qóşadi va bekor qiladi. Buning uçun "
               },
               {
                 "t": "strong",
@@ -50597,7 +53176,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimini, sóng "
+                "v": " bólimini, keyin "
               },
               {
                 "t": "strong",
@@ -50605,7 +53184,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini oçing."
+                "v": " sahifasini oçing."
               }
             ]
           },
@@ -50614,7 +53193,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xodimlar ózining Google yoki Microsoft hisobi uçun "
+                "v": "Xodimlar óz Google yoki Microsoft hisobini "
               },
               {
                 "t": "strong",
@@ -50622,7 +53201,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasidan foydalanadi. Kompaniya ulanişlarini faqat taşkilot egalari va administratorlari boşqaradi. Xodimlar xat taklif qilganda elektron poçta ulanişini tanlay oladi, uning nomini va xat qaysi manzildan yuborilişini kóradi."
+                "v": " sahifasida ulaydi. Kompaniya ulanişlarini faqat taşkilot egalari va administratorlar boşqaradi. Xat taklif qilganda xodim poçta ulanişini tanlaydi, uning nomini va xat qaysi manzildan ketişini kóradi."
               }
             ]
           },
@@ -50645,19 +53224,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Ulangan xizmatlar"
-              },
-              {
-                "t": "text",
-                "v": " bandi "
-              },
-              {
-                "t": "strong",
                 "v": "Boşqaruv"
               },
               {
                 "t": "text",
-                "v": " bólimida kórinmaydi. Sahifani baribir "
+                "v": " bólimida "
+              },
+              {
+                "t": "strong",
+                "v": "Ulangan xizmatlar"
+              },
+              {
+                "t": "text",
+                "v": " çiqmaydi. Sahifani baribir "
               },
               {
                 "t": "strong",
@@ -50673,7 +53252,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasi orqali oçişingiz mumkin. Unda şunday yozuv turadi: “Kompaniyangizda taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun bu yerdan heç narsa yuborilmaydi va qabul qilinmaydi. Yoqişni Ensemus’ni boşqaradigan mutaxassisdan sórang. Ungaça heç narsa yuborilmaydi va yuborilgandek kórsatilmaydi.” Ulanişlar yoqilmaguniça "
+                "v": " havolasi orqali oçişingiz mumkin. Unda şunday yozuv turadi: “Kompaniyangizda taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun bu yerdan heç narsa yuborilmaydi va qabul qilinmaydi. Yoqişni Ensemus’ni boşqaradigan mutaxassisdan sórang. Ungaça heç narsa yuborilmaydi va yuborilgandek ham kórsatilmaydi.” Ulanişlar yoqilmagunça "
               },
               {
                 "t": "strong",
@@ -50681,7 +53260,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimi kórinmaydi."
+                "v": " bólimi çiqmaydi."
               }
             ]
           },
@@ -50723,7 +53302,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " maydoniga xodimlarga tanişi oson nom yozing, masalan, jamoa yoki maqsad nomini."
+                  "v": " maydoniga xodimlar oson taniydigan nom yozing, masalan, jamoa nomini yoki nima uçun kerakligini."
                 }
               ],
               [
@@ -50802,7 +53381,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu ulaniş xat yubora oladigan yagona manzil, masalan, "
+                    "v": "Xatlar qaysi manzildan ketişi, masalan, "
                   },
                   {
                     "t": "code",
@@ -50810,7 +53389,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": ". Xat taklif qilayotgan heç kim uni ózgartira olmaydi"
+                    "v": ". Bu ulanişda manzil bitta, xat taklif qilayotgan xodim uni ózgartira olmaydi"
                   }
                 ],
                 [
@@ -50830,7 +53409,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xatni olganlar şu manzil yonida kóradigan nom"
+                    "v": "Xatni olgan odam manzil yonida kóradigan nom"
                   }
                 ],
                 [
@@ -50856,7 +53435,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Quyida óqing"
+                    "v": "Quyida yozilgan"
                   }
                 ]
               ],
@@ -50870,7 +53449,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Poçta serveringiz paroli. Ensemus serverga foydalanuvçi nomi sifatida "
+                    "v": "Poçta serveringiz paroli. Ensemus serverga kirişda login sifatida "
                   },
                   {
                     "t": "strong",
@@ -50878,13 +53457,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " maydonidagi manzil bilan kiradi"
+                    "v": " maydonidagi manzilni işlatadi"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Ha, elektron poçta uçun. Imzolangan xabarlarda u bólmasligi şart"
+                    "v": "Ha, elektron poçta uçun. Imzolangan xabarlar uçun bóş qoldiring"
                   }
                 ]
               ]
@@ -50895,11 +53474,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Sertifikat nomini tóldiring."
+                "v": "Sertifikat nomini albatta yozing."
               },
               {
                 "t": "text",
-                "v": " Forma ulanişni bu nomsiz ham qabul qiladi, lekin şifrlaş talab qilinadigan tizim bunday ulaniş orqali xat yubora olmaydi. Ensemus’ni boşqaradigan mutaxassis boşqaça aytmagan bólsa, tizimingiz şifrlaşni talab qiladi. Bunday ulaniş orqali yuborilmoqçi bólgan har bir xat "
+                "v": " Şakl ulanişni bu nomsiz ham qabul qiladi, lekin şifrlaş talab qilinsa, undan xat ketmaydi. Mutaxassis boşqaça aytmagan bólsa, sizda ham şifrlaş talab qilinadi. Unda har bir xat "
               },
               {
                 "t": "strong",
@@ -50907,7 +53486,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida va şu izoh bilan tugaydi: “Buni yubora oladigan xizmat topilmadi.”"
+                "v": " holatiga ótadi va “Buni yubora oladigan xizmat topilmadi.” deb yoziladi."
               }
             ]
           },
@@ -50916,7 +53495,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Poçta serveringiz manzili uçun maydon yóq. Ensemus’ingiz ulana oladigan yagona serverni uni boşqaradigan mutaxassis belgilaydi, taşkilotdagi heç kim boşqasini kórsata olmaydi."
+                "v": "Poçta serveri manzili uçun maydon yóq. Qaysi serverga ulanişni faqat Ensemus’ni boşqaradigan mutaxassis belgilaydi, taşkilotdagi heç kim boşqasini tanlay olmaydi."
               }
             ]
           },
@@ -50959,7 +53538,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimi paydo bóladi. Bu formalar Ensemus’ingizdagi adapterni sozlaydi. Ular yetkazib beruvçiga nomi bóyiça ulanmaydi va tarmoqdagi manzilni tanlamaydi."
+                "v": " bólimi çiqadi. Bu şakllar faqat kompaniyangizda órnatilgan adapterni sozlaydi. Ular biror xizmatga nomi bóyiça ulanmaydi va tarmoq manzilini tanlamaydi."
               }
             ]
           },
@@ -50977,7 +53556,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Administratorlardan ikki bosqiçli kiriş yoki yagona kiriş (SSO) talab qilinişi kompaniyangizning amaldagi xavfsizlik qoidalariga boǵliq."
+                  "v": " tugmasini bosing. Administratorlardan ikki bosqiçli kiriş yoki yagona kiriş (SSO) talab qilinadimi, bu kompaniyangizning xavfsizlik qoidalariga boǵliq."
                 }
               ],
               [
@@ -50997,21 +53576,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " qismida saqlanadigan yozuv guruhlarini tanlang. Heç biri tanlanmasa, heç narsa import qilinmaydi va manbadan heç narsa óqilmaydi."
+                  "v": " qismida Ensemus’da saqlanadigan yozuv guruhlarini tanlang. Heç birini tanlamasangiz, heç narsa óqilmaydi va import qilinmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Faqat óqiş uçun ulaniş kerak bólsa, "
+                  "v": "Ulaniş faqat óqiş uçun kerak bólsa, "
                 },
                 {
                   "t": "strong",
-                  "v": "Tekşiruvdan ótadigan ózgarişlarni taklif qilişga ruxsat beriş"
+                  "v": "Tekşiruvdan ótadigan ózgarişlarni taklif qilişga ruxsat"
                 },
                 {
                   "t": "text",
-                  "v": " bandini belgilamang. Uni belgilasangiz, xodimlar şu ulaniş orqali ózgariş taklif qila oladi. Manba tizimning ózi ham har bir sórovga ruxsat berişi kerak va har bir taklif qilingan ózgarişga baribir tasdiq kerak. Buxgalteriya ulanişi qoralama yaratişi va izohlarni tahrirlaşi mumkin, lekin tólov qilmaydi va pul ótkazmaydi."
+                  "v": " bandini belgilamang. Uni belgilasangiz, xodimlar şu ulaniş orqali ózgariş taklif qila oladi. Bunda ham har bir ózgarişga tasdiq kerak, manba tizimning ózi ham ruxsat berişi şart. Buxgalteriya ulanişi qoralama yaratadi va izohlarni tahrirlaydi, lekin tólov qilmaydi va pul ótkazmaydi."
                 }
               ],
               [
@@ -51033,7 +53612,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " maydonlarini tóldiring, sóng "
+                  "v": " maydonlarini tóldiring, keyin "
                 },
                 {
                   "t": "strong",
@@ -51051,7 +53630,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kiriş ma’lumotlari şifrlanadi va heç qaçon qayta kórsatilmaydi. Forma rad etilsa, boşqa tanlovlaringiz saqlanib qoladi, kiriş ma’lumotlarini esa qayta kiritişingiz kerak bóladi. JavaScript yoqilgan bólsa, şaxsingizni tasdiqlaşga ótib, óşa oynaga qaytib kelganingizda ham bu tanlovlar qisqa vaqt saqlanib turişi mumkin. Kiriş ma’lumotlari heç qaçon saqlab qolinmaydi. Sahifani qayta yuklaş yoki hisobdan çiqiş bu tanlovlarni óçiradi."
+                "v": "Parol yoki kalit şifrlanadi va qayta kórsatilmaydi. Şakl qabul qilinmasa, boşqa tanlovlaringiz joyida qoladi, parol yoki kalitni esa qayta yozasiz. Şaxsingizni tasdiqlab, óşa oynaga qaytganingizda ham tanlovlar qisqa vaqt saqlanib turişi mumkin (brauzerda JavaScript yoqilgan bólsa). Parol yoki kalit bunda saqlanmaydi. Sahifani yangilasangiz yoki hisobdan çiqsangiz, tanlovlar óçadi."
               }
             ]
           },
@@ -51060,7 +53639,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ulaniş qóşilganda tanlovlaringiz saqlanadi, keyin Ensemus tanlangan yozuvlarni fonda óqiydi. Ulaniş róyxatda turgani manba bilan aloqa borligini ham, manba importga ruxsat berişini ham kórsatmaydi. Tanlangan yozuvlar "
+                "v": "Ulaniş qóşilgaç, Ensemus tanlangan yozuvlarni fonda óqiydi. Ulaniş róyxatda turgani manba bilan aloqa bor yoki import ruxsat etilgan degani emas. Yozuvlar "
               },
               {
                 "t": "strong",
@@ -51068,7 +53647,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida faqat ma’lumotlar muvaffaqiyatli yuklangandan keyin va faqat manbaning ózida ruxsati bor xodimlarga kórinadi. Kompaniya administratori bólişning ózi ularning mazmunini kóriş huquqini bermaydi. "
+                "v": " sahifasida faqat muvaffaqiyatli yuklangandan keyin va faqat manbaning ózida ruxsati bor xodimlarga kórinadi. Administrator bólişning ózi ularni kóriş huquqini bermaydi. "
               },
               {
                 "t": "strong",
@@ -51076,7 +53655,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holati ulaniş yoqilganini bildiradi, xizmat bilan sinov muvaffaqiyatli ótganini emas."
+                "v": " holati ulaniş yoqilganini bildiradi, xizmat bilan aloqa tekşirilganini emas."
               }
             ]
           },
@@ -51095,7 +53674,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir ulanişning nomi, turi va holati kórsatiladi."
+                "v": "Har bir ulanişning nomi, turi va holati turadi."
               }
             ]
           },
@@ -51105,13 +53684,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -51140,7 +53719,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Undan foydalanib bólmaydi. Bu holatni şu sahifada yoqib ham, olib taşlab ham bólmaydi"
+                    "v": "Undan foydalanib bólmaydi. Uni şu sahifada óçirib ham, qayta yoqib ham bólmaydi"
                   }
                 ]
               ],
@@ -51168,7 +53747,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ensemus’da bu ulaniş uçun şifrlangan kiriş ma’lumotlari bor. Ularni heç kim, jumladan siz ham, qayta óqiy olmaydi"
+                    "v": "Bu ulanişning paroli yoki kaliti şifrlangan holda saqlanadi. Uni heç kim, siz ham, qayta óqiy olmaydi"
                   }
                 ]
               ],
@@ -51182,7 +53761,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu turga kiriş ma’lumotlari kerak, lekin ular yóq, şuning uçun u xat yubora olmaydi"
+                    "v": "Bu turga parol yoki kalit kerak, lekin u yóq. Şuning uçun xat yuborib bólmaydi"
                   }
                 ]
               ],
@@ -51196,7 +53775,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu turda kiriş ma’lumotlaridan foydalanilmaydi"
+                    "v": "Bu tur parol yoki kalitsiz işlaydi"
                   }
                 ]
               ],
@@ -51210,7 +53789,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Undan oxirgi foydalanişda muammo çiqqan. Buni faqat şu sahifani oça oladigan xodimlar kóradi"
+                    "v": "Oxirgi marta işlatilganda muammo çiqqan. Buni faqat şu sahifani oça oladigan xodimlar kóradi"
                   }
                 ]
               ]
@@ -51221,7 +53800,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ulanişni tahrirlab bólmaydi. Uning manzilini yoki kiriş ma’lumotlarini almaştiriş uçun yangi ulaniş qóşing va eskisini bekor qiling."
+                "v": "Ulanişni tahrirlab bólmaydi. Manzili yoki paroli ózgarsa, yangi ulaniş qóşing va eskisini bekor qiling."
               }
             ]
           },
@@ -51259,7 +53838,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Yozuvni óqing: “Hali yuborilmagan narsalar u orqali yuborilmaydi, uning tasdiǵini talab qiladigan vazifalar uçun esa boşqa ulaniş kerak bóladi.”"
+                  "v": "Yozuvni óqing: “Hali yuborilmagan narsalar u orqali ketmaydi. Bu ulanişdan tasdiq kutayotgan vazifalarga boşqa ulaniş kerak bóladi.”"
                 }
               ],
               [
@@ -51289,7 +53868,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Hali yuborişga urinilmagan xat ketmaydi. U "
+                  "v": "Ensemus hali yuborişga urinmagan xat ketmaydi. U "
                 },
                 {
                   "t": "strong",
@@ -51297,25 +53876,25 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " holatida va şu izoh bilan tugaydi: “Yuboriş uçun tanlangan ulaniş endi faol emas.”"
+                  "v": " holatiga ótadi, sababi ham yoziladi: “Yuboriş uçun tanlangan ulaniş endi faol emas.”"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Poçta serveringizga topşirib bólingan xat qaytarib olinmaydi. Ulaniş bekor qilingani óşa xat bilan nima bólganini bildirmaydi."
+                  "v": "Poçta serveringizga topşirilgan xatni qaytarib olib bólmaydi. Ulanişni bekor qiliş óşa xat bilan nima bólganini kórsatmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Şu ulanişdagi har bir kiruvçi xabarlar manzili yopiladi va góyo heç qaçon bólmagandek javob beradi."
+                  "v": "Şu ulanişdagi barça kiruvçi xabar manzillari yopiladi va umuman bólmagan manzildek javob beradi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Şundan keyin şifrlangan kiriş ma’lumotlari ham bekor qilinadi."
+                  "v": "Keyin şifrlangan parol yoki kalit ham yóq qilinadi."
                 }
               ]
             ]
@@ -51325,7 +53904,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Buni ortga qaytarib bólmaydi. Ulaniş róyxatda "
+                "v": "Buni qaytarib bólmaydi. Ulaniş róyxatda "
               },
               {
                 "t": "strong",
@@ -51333,7 +53912,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida qoladi, şuning uçun u bólganini kórib turasiz."
+                "v": " holatida qoladi, şunda u bólgani bilinib turadi."
               }
             ]
           },
@@ -51343,7 +53922,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -51353,13 +53932,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -51380,13 +53959,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz bu taşkilotning egasi yoki administratori emassiz yoki manzil uning sahifalaridan biri emas"
+                    "v": "Siz taşkilot egasi yoki administrator emassiz. Yoki bunday sahifa yóq"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot egasiga yoki administratoriga murojaat qiling"
+                    "v": "Taşkilot egasiga yoki administratorga murojaat qiling"
                   }
                 ]
               ],
@@ -51406,7 +53985,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot egasiga yoki administratoriga murojaat qiling"
+                    "v": "Taşkilot egasiga yoki administratorga murojaat qiling"
                   }
                 ]
               ],
@@ -51434,13 +54013,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring.”"
+                    "v": "“Ma’lumotlarni tekşirib, qayta urinib kóring.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Formadagi nimadir mos kelmadi. Elektron poçta uçun "
+                    "v": "Şaklda nimadir xato. Elektron poçta uçun "
                   },
                   {
                     "t": "strong",
@@ -51448,7 +54027,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " va "
+                    "v": " ham, "
                   },
                   {
                     "t": "strong",
@@ -51456,13 +54035,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " maydonlarining ikkalasi ham kerak. Imzolangan xabarlarda kiriş ma’lumotlari rad etiladi. Sertifikat nomi oddiy server nomi bólişi kerak"
+                    "v": " ham kerak. Imzolangan xabarlar uçun parol yoki kalit yozilmaydi. Sertifikat nomi oddiy server nomi bólişi kerak"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Maydonni tuzating va kiriş ma’lumotlarini qayta yozing, çunki ular formaga heç qaçon qaytarib qóyilmaydi"
+                    "v": "Xatoni tuzating va parol yoki kalitni qayta yozing, çunki u şaklda saqlanmaydi"
                   }
                 ]
               ],
@@ -51490,19 +54069,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring.”"
+                    "v": "“Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Sahifa sizda oçiq turganda kimdir ulanişni bekor qilgan"
+                    "v": "Sahifa oçiq turganda kimdir ulanişni bekor qilgan"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Sahifani qayta yuklang"
+                    "v": "Sahifani yangilang"
                   }
                 ]
               ]
@@ -51528,7 +54107,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " ulanişlaringizni, ularning nomlarini, kiriş ma’lumotlarini va kiruvçi xabarlar manzillarini kóra olmaydi. Ulardan birini sórasa, mavjud bólmagan narsani sóragandagi javobni oladi."
+                  "v": " ulanişlaringizni, ularning nomini, parol va kalitlarini, kiruvçi xabarlar manzillarini kóra olmaydi. Oçmoqçi bólsa, umuman yóq narsadagi kabi javob oladi."
                 }
               ],
               [
@@ -51538,7 +54117,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " xat taklif qilganda elektron poçta ulanişining nomini va yuboruvçi manzilini kóradi. Ular kiriş ma’lumotlarini ham, oxirgi muammoni ham kórmaydi."
+                  "v": " xat taklif qilganda poçta ulanişining nomini va yuboruvçi manzilini kóradi. Parol yoki kalitni ham, oxirgi muammoni ham kórmaydi."
                 }
               ],
               [
@@ -51558,7 +54137,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " kiriş ma’lumotlarini qayta óqiy olmaydi: na siz, na taşkilot egasi, na Ensemus’dan foydalanuvçi boşqa xodim."
+                  "v": " parol yoki kalitni qayta óqiy olmaydi: siz ham, taşkilot egasi ham, Ensemus’dan foydalanadigan boşqa xodim ham."
                 }
               ]
             ]
@@ -53039,7 +55618,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Biznes tizimlariga ulaniş BYOM va Sovereign rejimlarida, Ensemus’ni boşqaradigan mutaxassis kerakli adapterni sozlagan bólsa mavjud; "
+                "v": "Biznes tizimlarini BYOM va Sovereign’da ulaş mumkin. Buning uçun Ensemus’ni boşqaradigan mutaxassis kerakli adapterni sozlagan bólişi kerak. "
               },
               {
                 "t": "link",
@@ -53057,7 +55636,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Iş maydonida "
+                "v": "Menyuda "
               },
               {
                 "t": "strong",
@@ -53073,7 +55652,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonida kerakli turni tanlab, "
+                "v": " maydonida kerakli turni tanlang va "
               },
               {
                 "t": "strong",
@@ -53081,7 +55660,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Barça turlarga qaytiş uçun "
+                "v": " tugmasini bosing. Barça turlarni yana kóriş uçun "
               },
               {
                 "t": "strong",
@@ -53089,7 +55668,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasidan foydalaning. Yozuvlar kóp bólsa, "
+                "v": " tugmasini bosing. Yozuvlar kóp bólsa, davomi "
               },
               {
                 "t": "strong",
@@ -53097,7 +55676,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasi navbatdagi sahifani oçadi. Filtrlaş va sahifadan sahifaga ótiş JavaScript’siz ham işlaydi."
+                "v": " tugmasi bilan oçiladi. Filtr va sahifalar JavaScript’siz ham işlaydi."
               }
             ]
           },
@@ -53106,7 +55685,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu yerda faqat ulangan CRM, murojaatlar yoki buxgalteriya tizimidan oxirgi marta óqilgan tanlangan maydonlar kórinadi. Manba sizga bevosita yoki jamoangiz orqali ruxsat bergan bólişi kerak. Kompaniya administratori bólganingiz qóşimça huquq bermaydi. Róyxat bóş bólsa, tanlangan yozuvlar hali kelmagan, manbadagi ruxsatlardan heç biri sizga tegişli emas yoki ulaniş işlamayotgan bólişi mumkin. Sahifa neçta yozuv yaşirilganini kórsatmaydi."
+                "v": "Bu yerda ulangan CRM, murojaatlar yoki buxgalteriya tizimidan oxirgi marta óqilgan maydonlar turadi, hammasi emas, faqat tanlanganlari. Ularni kóriş uçun óşa tizimda sizga yoki jamoangizga ruxsat berilgan bólişi kerak. Administrator bóliş qóşimça huquq bermaydi. Róyxat bóş bólsa, yozuvlar hali kelmagan, óşa tizimda sizga ruxsat berilmagan yoki ulaniş işlamayotgan bólişi mumkin. Neçta yozuv yaşirilgani aytilmaydi."
               }
             ]
           },
@@ -53115,7 +55694,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yozuvni oçsangiz, manba nomi, kodi, versiyasi, maxfiylik darajasi va oxirgi marta óqilgan vaqtini kórasiz. Bular Ensemus’da saqlangan qiymatlar, şuning uçun eng sónggi holatni ulangan tizimning ózidan tekşiring. Ózgargan yozuv Ensemus uning manbadagi ruxsatlarini ham saqlab bólmaguniça yaşirin turadi. Ruxsat olib taşlansa yoki ulaniş bekor qilinsa, yozuv keyingi murojaatdayoq sizga kórinmay qoladi."
+                "v": "Yozuvni oçsangiz, manba nomi, kodi, versiyasi, maxfiylik darajasi va oxirgi marta qaçon óqilgani kórinadi. Bular Ensemus’dagi nusxa, eng sónggi holatni ulangan tizimning ózida tekşiring. Yozuv ózgarsa, Ensemus yangi ruxsatlarni ham olib bólgunça u kórinmay turadi. Ruxsat olib taşlansa yoki ulaniş bekor qilinsa, yozuv sahifani keyingi oçganingizdayoq kórinmaydi."
               }
             ]
           },
@@ -53142,7 +55721,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida Ensemus şu turdagi yozuvda ózgartira oladigan maydonlar kórinadi. Bu bólim faqat óqişga ruxsat berilgan ulanişda ham çiqişi mumkin. Bunday ulanişda sórov “Bu ulanişga yozuvlarni ózgartirişga ruxsat berilmagan.” degan xabar bilan rad etiladi. Maydonni tanlab, yangi qiymatini kiriting yoki "
+                "v": " bólimida şu turdagi yozuvda ózgartiriş mumkin bólgan maydonlar turadi. Bu bólim faqat óqiş uçun ulangan tizimda ham çiqişi mumkin. Unda sórov “Bu ulanişga yozuvlarni ózgartiriş ruxsati berilmagan.” degan xabar bilan rad etiladi. Maydonni tanlab, yangi qiymatini kiriting yoki "
               },
               {
                 "t": "strong",
@@ -53150,7 +55729,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " katakçasini belgilang. Sanalar YYYY-MM-DD kórinişida yoziladi. Manba yozuv versiyasini berişi kerak; versiya yóq yoki ózgargan bólsa, yangilaş bajarilmaydi."
+                "v": " katakçasini belgilang. Sana YYYY-MM-DD kórinişida yoziladi. Manba tizim yozuvning versiyasini bildirişi kerak. Versiya yóq yoki ózgargan bólsa, ózgariş kiritilmaydi."
               }
             ]
           },
@@ -53171,7 +55750,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonida manbaga ruxsati bor xodimni tanlang va "
+                "v": " maydonida óşa tizimda ruxsati bor xodimni tanlang va "
               },
               {
                 "t": "strong",
@@ -53179,7 +55758,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Şunda yangi vazifa yaratiladi, u tekşiruvçiga oçiladi va undan aynan taklif qilingan qiymatlarni tekşiriş sóraladi. Bu tekşiruvçiga manbaga kiriş huquqini bermaydi. Xato ma’lumot kiritilsa, yangi vazifa ham, tasdiq sórovi ham yaratilmaydi; şaklga yozganlaringiz saqlanib qoladi va ularni tuzatişingiz mumkin. Şakllar JavaScript’siz ham işlaydi."
+                "v": " tugmasini bosing. Yangi vazifa yaratiladi, tekşiruvçi uni kóradi va siz taklif qilgan qiymatlarni tekşiradi. Bu unga manba tizimga kiriş huquqini bermaydi. Xato ma’lumot kiritsangiz, vazifa ham, tasdiq sórovi ham yaratilmaydi. Yozganlaringiz şaklda qoladi, tuzatişingiz mumkin. Şakllar JavaScript’siz ham işlaydi."
               }
             ]
           },
@@ -53188,7 +55767,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tekşiruv sahifasida taklif aynan qaysi yozuv, versiya va maydonlarga tegişli ekani kórinadi. Taklif qilgan xodim uni ózi tasdiqlay olmaydi. Tasdiqlangandan keyin vazifa sahifasidagi taşqi tizim tasdiǵida Ensemus urinib kórgan-kórmagani, ulangan tizim ózgarişni qabul qilgani yoki natija noma’lum ekani yoziladi. Tasdiqlanganining ózi manbadagi ma’lumot ózgarganini bildirmaydi. Har bir urinişdan oldin ulanişning joriy ruxsatlari, manbadagi ruxsatlar va yozuv versiyasi qayta tekşiriladi."
+                "v": "Tekşiruv sahifasida aynan qaysi yozuv, versiya va maydonlar ózgarişi kórinadi. Taklif qilgan xodim uni ózi tasdiqlay olmaydi. Tasdiqlangandan keyin vazifa sahifasidagi taşqi tizim tasdiǵida Ensemus urinib kórgan-kórmagani, ulangan tizim ózgarişni qabul qilgani yoki natija noma’lum ekani yoziladi. Tasdiqlangani hali ma’lumot ózgardi degani emas. Har bir urinişdan oldin ulaniş ruxsatlari, manba tizimdagi ruxsatlar va yozuv versiyasi qayta tekşiriladi."
               }
             ]
           },
@@ -53215,7 +55794,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " orqali faqat içki izoh taklif qilinadi. U orqali mijozga kórinadigan javob yuborib bólmaydi."
+                "v": " orqali faqat içki izoh taklif qilinadi. Mijozga kórinadigan javob yuborib bólmaydi."
               }
             ]
           },
@@ -53228,11 +55807,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Hisob-faktura qoralamasini taklif qiliş"
+                "v": "Hisob-faktura qoralamasini tayyorlaşni taklif qiliş"
               },
               {
                 "t": "text",
-                "v": " uçun mijoz kodi, valyuta, qator tavsifi, miqdor va birlik narxi kiritiladi. Summalarni ónli kasr kórinişida yozing. Qoralama hisobga ótkazilmaydi va u bóyiça heç narsa tólanmaydi; uni buxgalteriya tizimida xodim tekşiradi. Tólov yozuvlarining maydonlarini faqat óqiş mumkin. Qat’iy maxfiy yozuvlar uçun taşqi tizimdagi ózgarişni taklif qilib bólmaydi."
+                "v": " uçun mijoz kodi, valyuta, qator tavsifi, miqdor va birlik narxi kiritiladi. Summalarni ónli kasr kórinişida yozing. Qoralama provodka qilinmaydi va heç narsa tólanmaydi, uni buxgalteriya tizimida xodim tekşiradi. Tólov yozuvlarini faqat óqiş mumkin. Qat’iy maxfiy yozuvlarda ózgariş taklif qilib bólmaydi."
               }
             ]
           },
@@ -53251,7 +55830,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Aniq bólmagan natija "
+                "v": "Natija aniq bólmasa, u "
               },
               {
                 "t": "strong",
@@ -53259,7 +55838,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida qoladi. Ensemus allaqaçon bajarilgan bólişi mumkin bólgan amalni sizga bildirmasdan takrorlamaydi. Natija tasdiǵidagi Ensemus sórov kaliti yordamida ulangan tizimni tekşiring, keyin nimani aniqlaganingizni qayd eting. Xodim aniqlagan natija ulangan tizimning tasdiǵidan alohida, aynan óşa xodimning sózi sifatida kórsatiladi."
+                "v": " bólib turadi. Amal bajarilgan bólişi mumkin ekan, Ensemus uni óziça takrorlamaydi. Natija tasdiǵida Ensemus sórov kaliti yozilgan. Şu kalit bilan ulangan tizimdan tekşiring va nimani aniqlaganingizni yozing. Bu ulangan tizimning tasdiǵi emas, sizning sózingiz deb alohida kórsatiladi."
               }
             ]
           },
@@ -53268,7 +55847,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qaror kutayotgan taklifni ózgartiriş uçun yangi tasdiq kerak; eskisidan foydalanib bólmaydi. Bajarilmagani isbotlangan amalni alohida yangi tasdiq bilan qayta sóraş mumkin. Hali urinib kórilmagan, qaror kutayotgan yoki tasdiqlangan taklifning natija tasdiǵini oçing. "
+                "v": "Qaror kutayotgan taklifni ózgartirsangiz, yangi tasdiq kerak, eskisi işlamaydi. Aniq bajarilmagan amalni yangi tasdiq bilan qayta sóraş mumkin. Taklif hali bajarilmagan bólsa (qaror kutayotgan yoki tasdiqlangan), natija tasdiǵini oçing. "
               },
               {
                 "t": "strong",
@@ -53276,7 +55855,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " orqali mavjud qiymatlarni tahrirlaysiz, "
+                "v": " bólimida qiymatlarni tahrirlang, "
               },
               {
                 "t": "strong",
@@ -53284,15 +55863,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonida xodimni tanlaysiz va "
+                "v": " maydonida xodimni tanlang va "
               },
               {
                 "t": "strong",
-                "v": "Yangi variantga tasdiq sóraş"
+                "v": "Yangi variantni tasdiqlaşni sóraş"
               },
               {
                 "t": "text",
-                "v": " tugmasini bosasiz. Manba yozuvi va uning versiyasi ózgarmaydi. Yangi variant eski tasdiqni bekor qiladi va yangi mustaqil tekşiruvni sóraydi; xato qiymatlar kiritilsa, avvalgi taklif óz holiça qoladi. Hisob-fakturaning har bir mavjud qatorini, jumladan, ónli qiymatlari va şartlarini tahrirlaş mumkin. Boşqa yozuvni tanlaş, tanlangan maydonlarni yoki hisob-faktura qatorlari sonini ózgartiriş uçun yangi taklif yarating. Bajarilmagani isbotlangan amalning natija tasdiǵida ham yangi tasdiq sóraş mumkin. Bu şakllar JavaScript’siz işlaydi."
+                "v": " tugmasini bosing. Manba yozuvi va versiyasi ózgarmaydi. Yangi variant eski tasdiqni bekor qiladi va yangidan tekşiruv sóraydi. Xato qiymat kiritsangiz, avvalgi taklif óz holiça qoladi. Hisob-fakturaning har bir qatorini, jumladan ónli qiymatlari va şartlarini tahrirlaş mumkin. Boşqa yozuvni tanlaş, boşqa maydonlarni ózgartiriş yoki hisob-faktura qatorlari sonini ózgartiriş uçun yangi taklif yarating. Aniq bajarilmagan amal uçun yangi tasdiqni natija tasdiǵining ózida sóraş mumkin. Bu şakllar JavaScript’siz ham işlaydi."
               }
             ]
           },
@@ -53301,7 +55880,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Manbadagi ruxsat olib taşlansa, yozuvga tegişli takliflar va ularning tekşiruvlari keyingi murojaatdayoq yaşiriladi. Hisob-faktura qoralamasi mavjud yozuvga boǵlanmaydi: qólda kiritilgan mazmuni óz vazifasi va ulanişining ruxsatlari bilan himoyalangan bólib qoladi. Bólim uçun tayyor yeçimni órnatiş manbaga ruxsat ham, yangi ulaniş ham bermaydi."
+                "v": "Manba tizimda ruxsat olib taşlansa, yozuvga oid takliflar va tekşiruvlar ham keyingi oçişdayoq kórinmaydi. Hisob-faktura qoralamasi biror yozuvga boǵlanmagan. Uni kim kórişi vazifaning va ulanişning ruxsatlariga boǵliq. Bólim uçun tayyor yeçim órnatiş manba tizimga ruxsat ham, yangi ulaniş ham bermaydi."
               }
             ]
           }
@@ -54283,7 +56862,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "\"This counts an email below once your mail server has accepted it, or once someone who answers for this work has looked and said it went. That second case rests on their word, and the email shows it.\" An email with "
+            "v": "\"An email below counts once your mail server accepts it, or once someone who answers for this work says it went. The email shows whose word it rests on.\" An email with "
           },
           {
             "t": "strong",
@@ -54721,7 +57300,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     ],
     "translations": {
       "uz": {
-        "title": "Ensemus’dan elektron xat yuboriş",
+        "title": "Ensemus’dan xat yuboriş",
         "blocks": [
           {
             "b": "quote",
@@ -54741,7 +57320,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’da tayyorlangan xat har doim biror vazifaga tegişli bóladi va uning aynan qanday yozilganini har doim boşqa xodim tasdiqlaşi kerak. U tasdiqlamaguniça heç narsa yuborilmaydi. Yuborilgan xatni esa qaytarib bólmaydi."
+                "v": "Ensemus’da xat har doim biror vazifaga tegişli bóladi. Uning aniq matnini boşqa xodim tasdiqlaşi kerak. U tasdiqlamagunça heç narsa yuborilmaydi. Yuborilgan xatni qaytarib bólmaydi."
               }
             ]
           },
@@ -54760,7 +57339,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Buning uçun siz vazifada iştirok etişingiz yoki uni kóra oladigan taşkilot egasi yoxud administratori bólişingiz kerak. Taşkilotingizda elektron poçta ulanişi ham bólişi lozim. "
+                "v": "Xatni vazifa iştirokçisi yoki vazifani kóra oladigan taşkilot egasi yoki administrator tayyorlaydi. Taşkilotda poçta ulanişi ham bólişi kerak. "
               },
               {
                 "t": "link",
@@ -54833,7 +57412,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Amalning óz sahifasi oçiladi va unda "
+                "v": "Xatning óz sahifasi oçiladi va unda "
               },
               {
                 "t": "strong",
@@ -54841,7 +57420,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb yoziladi. Keyinroq unga asosiy menyudagi "
+                "v": " deb yoziladi. Keyin uni menyudagi "
               },
               {
                 "t": "strong",
@@ -54849,7 +57428,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimi, keyin "
+                "v": ", sóng "
               },
               {
                 "t": "strong",
@@ -54857,7 +57436,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " orqali qaytişingiz mumkin."
+                "v": " orqali topasiz."
               }
             ]
           },
@@ -54888,7 +57467,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xat qaysi ulaniş orqali ketişi. Har bir ulaniş yonida xat qaysi manzildan yuborilişi kórsatiladi"
+                    "v": "Xat qaysi ulaniş orqali ketişi. Har birining yonida yuboruvçi manzili yozilgan"
                   }
                 ]
               ],
@@ -54902,7 +57481,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bir yoki bir neçta tóliq elektron poçta manzili, vergul bilan ajratiladi"
+                    "v": "Bitta yoki bir neçta tóliq elektron poçta manzili, vergul bilan ajrating"
                   }
                 ]
               ],
@@ -54930,7 +57509,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ixtiyoriy. Boşqa oluvçilar bu manzillarni kórmaydi, tasdiqlovçi esa kóradi"
+                    "v": "Ixtiyoriy. Bu manzillarni boşqa oluvçilar kórmaydi, tasdiqlovçi kóradi"
                   }
                 ]
               ],
@@ -54958,7 +57537,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "200 ta belgigaça, bir qatorda"
+                    "v": "Kópi bilan 200 ta belgi, bir qatorda"
                   }
                 ]
               ],
@@ -54972,7 +57551,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Oddiy matn, 200 000 ta belgigaça. Qanday yozilgan bólsa, şunday yuboriladi"
+                    "v": "Oddiy matn, kópi bilan 200 000 ta belgi. Qanday yozsangiz, şunday ketadi"
                   }
                 ]
               ]
@@ -54983,7 +57562,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kimga, nusxa va yaşirin nusxa maydonlariga jami 50 ta manzil siǵadi. Xatga fayl biriktirib yoki matnini bezab bólmaydi. Yuboruvçi uçun alohida maydon yóq: xat tayyorlanganda u ulanişdan olinadi va tasdiqlovçi rozi bóladigan matnga yozib qóyiladi."
+                "v": "Kimga, nusxa va yaşirin nusxa maydonlariga jami 50 ta manzil siǵadi. Xatga fayl biriktirib yoki matnini bezab bólmaydi. Yuboruvçi uçun maydon yóq: u ulanişdan olinadi va tasdiqlovçiga ham kórsatiladi."
               }
             ]
           },
@@ -55018,7 +57597,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifalarida topadi. Ensemus’da elektron poçta sozlangan va xodim óz manzilini tasdiqlagan bólsa, sórov va eslatmalar unga elektron poçta orqali ham kelişi mumkin, bu uning "
+                "v": " sahifalarida topadi. Sórov va eslatmalar xat bilan ham kelişi mumkin. Buning uçun Ensemus’da xat yuboriş sozlangan va xodimning manzili tasdiqlangan bólişi kerak. Uning "
               },
               {
                 "t": "strong",
@@ -55026,7 +57605,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasidagi tanloviga boǵliq. Tasdiqlovçi "
+                "v": " sahifasidagi tanlovi ham hisobga olinadi. Tasdiqlovçi "
               },
               {
                 "t": "strong",
@@ -55034,7 +57613,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimini, jumladan yaşirin nusxa manzillarini ham kóradi."
+                "v": " bólimida hammasini, yaşirin nusxa manzillarini ham kóradi."
               }
             ]
           },
@@ -55068,7 +57647,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tasdiq sórovi 72 soat oçiq turadi. Şu vaqt içida heç kim qaror qabul qilmasa, sórov yopiladi va xat yuborilmaydi. Tasdiqlangan, lekin hali yuborilmagan xat tasdiǵining ham muddati bor. U tugasa, xat “Tasdiqning amal qiliş muddati tugaguniça yuborilmadi, endi keçikib yuborilmaydi.” degan yozuv bilan yopiladi."
+                "v": "Tasdiq sórovi 72 soat oçiq turadi. Şu vaqt içida qaror çiqmasa, sórov yopiladi va xat yuborilmaydi. Tasdiqlangan, lekin hali ketmagan xatda ham tasdiq muddati bor. U tugasa, xat “Tasdiq muddati tugagunça yuborilmadi, endi keçikib ham yuborilmaydi.” degan yozuv bilan yopiladi."
               }
             ]
           },
@@ -55077,7 +57656,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bitta vazifada bir vaqtning ózida faqat bitta oçiq tasdiq sórovi bóladi. Şuning uçun ikkinçi xat birinçisi bóyiça qaror qabul qilinguniça kutadi."
+                "v": "Bitta vazifada bir vaqtda faqat bitta oçiq tasdiq sórovi bóladi. Ikkinçi xatni birinçisi bóyiça qaror çiqqaç sóraysiz."
               }
             ]
           },
@@ -55097,13 +57676,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -55146,7 +57725,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ensemus xatni poçta serveringizga topşirmoqda"
+                    "v": "Ensemus xatni poçta serveringizga topşiryapti"
                   }
                 ]
               ],
@@ -55154,13 +57733,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Nima bólgani aniqlanmoqda"
+                    "v": "Nima bólgani tekşirilmoqda"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Poçta serveringiz javob bermadi, Ensemus nima bólganini aniqlamoqda. Bu vaqtda heç narsa qayta yuborilmaydi"
+                    "v": "Poçta serveringiz javob bermadi, Ensemus nima bólganini aniqlayapti. Bu paytda heç narsa qayta yuborilmaydi"
                   }
                 ]
               ],
@@ -55227,7 +57806,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Oxirgi tórtta holatning har birida nima qiliş kerakligi "
+                "v": "Oxirgi tórtta holatda nima qiliş kerakligi "
               },
               {
                 "t": "link",
@@ -55236,7 +57815,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida yozilgan. Bu ayniqsa "
+                "v": " sahifasida yozilgan. Ayniqsa "
               },
               {
                 "t": "strong",
@@ -55244,7 +57823,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida muhim."
+                "v": " holatida uni albatta óqing."
               }
             ]
           },
@@ -55253,7 +57832,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus faqat oldingi uriniş ketmaganiga işonçi komil bólsa, ózi qayta urinadi va beş urinişdan keyin tóxtaydi. Xat poçta serveringizga yetib borgan bólişi mumkin bólsa, Ensemus uni qayta yubormaydi."
+                "v": "Ensemus faqat xat ketmagani aniq bólsa, ózi qayta urinadi va beş urinişdan keyin tóxtaydi. Xat poçta serveringizga yetgan bólişi mumkin bólsa, uni qayta yubormaydi."
               }
             ]
           },
@@ -55266,7 +57845,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Bu poçta serveringiz xatni qabul qilganini bildiradi. Undan keyin nima bólişini Ensemus kóra olmaydi."
+                "v": " Bu poçta serveringiz xatni qabul qilganini bildiradi. Undan keyin nima bólganini Ensemus bilmaydi."
               }
             ]
           },
@@ -55285,7 +57864,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hali yuborişga biror marta ham urinilmagan bólsa, nima yuborilişini ózgartiriş mumkin, hatto xat allaqaçon tasdiqlangan bólsa ham."
+                "v": "Ensemus xatni yuborişga hali urinmagan bólsa, uni ózgartiriş mumkin. Xat tasdiqlangan bólsa ham."
               }
             ]
           },
@@ -55323,7 +57902,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Almaştiriş va qayta tasdiq sóraş"
+                  "v": "Almaştirib, qayta tasdiq sóraş"
                 },
                 {
                   "t": "text",
@@ -55337,7 +57916,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "“Hozirgi variant va uning tasdiǵi bekor bóladi, hatto u allaqaçon tasdiqlangan bólsa ham. Yangi variant uçun yana tasdiq sóraladi.” Eski variantda "
+                "v": "“Hozirgi variant va uning tasdiǵi bekor bóladi, u allaqaçon tasdiqlangan bólsa ham. Yangi variant uçun yana tasdiq sóraladi.” Eski variantda "
               },
               {
                 "t": "strong",
@@ -55345,7 +57924,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb yoziladi, yangisida esa eskisiga olib boradigan "
+                "v": " deb yoziladi. Yangisida "
               },
               {
                 "t": "strong",
@@ -55353,7 +57932,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasi bóladi. Tasdiq heç qaçon yangi variantga ótmaydi."
+                "v": " havolasi turadi, u eskisini oçadi. Tasdiq heç qaçon yangi variantga ótmaydi."
               }
             ]
           },
@@ -55380,7 +57959,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Bu band faqat taşkilotingizda faol elektron poçta ulanişi bólsa çiqadi."
+                "v": ". Bu variant faqat taşkilotda faol poçta ulanişi bólsa çiqadi."
               }
             ]
           },
@@ -55389,7 +57968,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "“Quyidagi xat ikki holatda hisobga olinadi: poçta serveringiz uni qabul qilganda yoki vazifaga mas’ul xodim tekşirib, xat ketganini tasdiqlaganda. Ikkinçi holatda faqat xodimning sóziga tayaniladi, bu xat sahifasida kórsatiladi.” "
+                "v": "“Quyidagi xat poçta serveri uni qabul qilganda yoki vazifaga javob beradigan xodim xat ketganini aytganda hisobga olinadi. Kimning sóziga tayanilgani xatda kórinadi.” "
               },
               {
                 "t": "strong",
@@ -55416,7 +57995,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -55426,13 +58005,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -55473,13 +58052,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Qat’iy maxfiy vazifadan heç narsa taşqariga çiqmaydi, heç qanday rol buni ózgartirmaydi"
+                    "v": "Qat’iy maxfiy vazifadan heç narsa taşqariga çiqmaydi, rolingiz qanday bólmasin"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Bu yerda xatni yuboriş imkoni yóq. Xat boşqa vazifaga tegişli bólişi kerakmi, buni taşkilotingiz hal qiladi"
+                    "v": "Bu yerdan xat yuborib bólmaydi. Xat boşqa vazifaga tegişli bólişi kerakmi, buni taşkilotingiz hal qiladi"
                   }
                 ]
               ],
@@ -55493,13 +58072,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Faol elektron poçta ulanişi yóq"
+                    "v": "Faol poçta ulanişi yóq"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot egasi yoki administratori uni "
+                    "v": "Taşkilot egasi yoki administrator uni "
                   },
                   {
                     "t": "strong",
@@ -55541,7 +58120,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz ózingizni tanladingiz"
+                    "v": "Tasdiqlovçi qilib ózingizni tanlagansiz"
                   }
                 ],
                 [
@@ -55567,7 +58146,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Qarorni kuting yoki tasdiqlovçidan qaror qabul qilişni sórang"
+                    "v": "Qarorni kuting yoki tasdiqlovçidan tezroq kórib çiqişni sórang"
                   }
                 ]
               ],
@@ -55581,7 +58160,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Biror manzilni óqib bólmadi yoki manzillar 50 tadan kóp"
+                    "v": "Biror manzil notóǵri yozilgan yoki manzillar 50 tadan kóp"
                   }
                 ],
                 [
@@ -55595,13 +58174,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Şakldagi boşqa biror narsa tóǵri kelmadi"
+                    "v": "Şaklda boşqa biror xato bor"
                   }
                 ],
                 [
@@ -55627,7 +58206,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Boşqasini tanlang yoki taşkilot egasi yoxud administratoriga murojaat qiling"
+                    "v": "Boşqasini tanlang yoki taşkilot egasi yoki administratorga murojaat qiling"
                   }
                 ]
               ],
@@ -55641,13 +58220,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ózgariş keç kiritildi"
+                    "v": "Ózgartirişga keç bólgan"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Xat nima bólganini "
+                    "v": "Xat nima bólganini biliş uçun "
                   },
                   {
                     "t": "link",
@@ -55656,7 +58235,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " sahifasi yordamida aniqlang"
+                    "v": " sahifasiga qarang"
                   }
                 ]
               ],
@@ -55664,7 +58243,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifaning hozirgi holatida bu amalni bajarib bólmaydi. Joriy holatni kóriş uçun sahifani yangilang."
+                    "v": "Vazifaning hozirgi holatida buni qilib bólmaydi. Hozirgi holatini kóriş uçun sahifani yangilang."
                   }
                 ],
                 [
@@ -55690,7 +58269,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu bóyiça faqat şu xodim qaror qabul qila oladi"
+                    "v": "Bunga faqat şu xodim qaror qiladi"
                   }
                 ],
                 [
@@ -55742,7 +58321,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Oluvçilar"
+                  "v": "Qabul qiluvçilar"
                 },
                 {
                   "t": "text",
@@ -55788,7 +58367,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " uning sahifasida butun xatni, jumladan yaşirin nusxa manzillarini va taşqi tizimning barça tasdiqlarini óqiy oladi. Xatni şuni hisobga olib yozing."
+                  "v": " butun xatni, yaşirin nusxa manzillarini va taşqi tizimning barça tasdiqlarini óqiy oladi. Xat yozayotganda şuni hisobga oling."
                 }
               ],
               [
@@ -55808,7 +58387,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bu xatga oid heç narsani kórmaydi: biror sahifada ham, API orqali ham."
+                  "v": " bu xat haqida heç narsani kórmaydi: sahifalarda ham, API orqali ham."
                 }
               ]
             ]
@@ -55828,7 +58407,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Şu tarzda tayyorlangan har bir xatni Ensemus uni boşqaradigan mutaxassis belgilagan yagona poçta serveriga topşiradi. Taşkilotdagi heç kim boşqa serverni kórsata olmaydi. Ensemus Sovereign’da mutaxassis buni óz hududingizdagi poçta serveri qilib belgilaydi. Keyin xat bilan nima bólişi poçta serveringizga boǵliq."
+                "v": "Ensemus har bir xatni bitta poçta serveriga topşiradi. Serverni Ensemus’ni boşqaradigan mutaxassis belgilaydi, taşkilotdagi heç kim boşqasini tanlay olmaydi. Ensemus Sovereign’da mutaxassis buning uçun óz serveringizni sozlaydi. Keyin nima bólişi poçta serveringizga boǵliq."
               }
             ]
           }
@@ -56511,7 +59090,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "«Письмо из раздела ниже засчитывается, если его принял ваш почтовый сервер или если сотрудник, отвечающий за задачу, проверил и подтвердил отправку. Во втором случае есть только слова сотрудника, и на странице письма это указано.» Письмо со статусом "
+                "v": "«Письмо ниже засчитывается, когда его примет почтовый сервер или когда отвечающий за задачу сотрудник подтвердит отправку. В письме видно, на чьём слове это основано.» Письмо со статусом "
               },
               {
                 "t": "strong",
@@ -58359,7 +60938,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus xat nima bilan yakunlanganini uçta javobdan biri bilan bildiradi va bu javoblar bir-biridan butunlay farq qiladi. "
+                "v": "Xat nima bólgani haqida uçta javob bor va ular bir-biridan butunlay farq qiladi. "
               },
               {
                 "t": "strong",
@@ -58367,7 +60946,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Ensemus taxmin qilgandan kóra bilmasligini aytişni afzal kóradi."
+                "v": " Ensemus taxmin qilmaydi: bilmasa, bilmayman deydi."
               }
             ]
           },
@@ -58377,13 +60956,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -58428,7 +61007,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Óşa xodim tekşirib, xat ketganini aytdi. Bu poçta serveringiz tasdiǵiga emas, uning sóziga tayanadi"
+                    "v": "Óşa xodim tekşirib, xat ketganini aytdi. Bu poçta serveringizning tasdiǵi emas, uning sózi"
                   }
                 ],
                 [
@@ -58472,7 +61051,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Óşa xodim tekşirib, xat ketmaganini aytdi. Bu uning sóziga tayanadi"
+                    "v": "Óşa xodim tekşirib, xat ketmaganini aytdi. Bu uning sózi"
                   }
                 ],
                 [
@@ -58492,7 +61071,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Buni heç kim ayta olmaydi. Xat ketgan bólişi ham, ketmagan bólişi ham mumkin"
+                    "v": "Buni heç kim bilmaydi. Xat ketgan bólişi ham, ketmagan bólişi ham mumkin"
                   }
                 ],
                 [
@@ -58512,7 +61091,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xat ketişidan oldin tóxtatildi va endi heç qaçon ketmaydi"
+                    "v": "Xat ketmasdan oldin tóxtatilgan, endi ketmaydi"
                   }
                 ],
                 [
@@ -58543,7 +61122,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Ensemus ham bilmaydi, poçta serveringizdan ham bilib bólmaydi, çunki undan javob kelmagan. Bu muvaffaqiyatsizlik ham, muvaffaqiyat ham emas. Xat hammaga yetib borgan bólişi ham, heç kimga yetib bormagan bólişi ham mumkin."
+                "v": " Ensemus ham bilmaydi, poçta serveringizdan ham sórab bólmaydi, çunki undan javob kelmagan. Bu “yuborilmadi” degani ham, “yuborildi” degani ham emas. Xat hammaga yetib borgan bólişi ham, heç kimga yetib bormagan bólişi ham mumkin."
               }
             ]
           },
@@ -58552,7 +61131,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bunday holat xat poçta serveringizga topşirilgan, lekin server uni qabul qilganini aytmasdan aloqa uzilib qolganda yuz beradi: server javob bermay qóygan, ulaniş uzilgan yoki Ensemus işi tóxtab qolgan bóladi. Poçta serveridan bu haqda keyin sóraşning iloji yóq, şuning uçun Ensemus buni ózi aniqlay olmaydi."
+                "v": "Bu şunday bóladi: xat poçta serveringizga topşirilgan, lekin server “qabul qildim” demasdan aloqa uzilgan. Server javob bermay qóygan, ulaniş uzilgan yoki Ensemus tóxtab qolgan bólişi mumkin. Buni serverdan keyin sórab bólmaydi, şuning uçun Ensemus ózi aniqlay olmaydi."
               }
             ]
           },
@@ -58565,7 +61144,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tóxtaydi. Qança vaqt ótmasin, u ózi qayta urinmaydi, çunki qayta urinilsa, xat ikki marta ketişi mumkin. Vazifaga mas’ul xodim va xatni taklif qilgan xodim "
+                "v": " tóxtaydi. Qança vaqt ótsa ham ózi qayta yubormaydi, çunki xat ikki marta ketib qolişi mumkin. Vazifaga mas’ul xodimga va xatni taklif qilgan xodimga "
               },
               {
                 "t": "strong",
@@ -58573,7 +61152,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida şunday bildirişnoma oladi: “Yuboriş amalga oşgan-oşmagani noma’lum, tekşirib kóring”."
+                "v": " sahifasida şunday bildirişnoma keladi: “Yuborildimi yoki yóqmi, noma’lum: tekşirib kóring”."
               }
             ]
           },
@@ -58586,7 +61165,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " buni kimdir ózi tekşirib kórişi kerak."
+                "v": " buni odam tekşirişi kerak."
               }
             ]
           },
@@ -58596,7 +61175,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Amalni "
+                  "v": "Xatni "
                 },
                 {
                   "t": "strong",
@@ -58642,19 +61221,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " kórinişida bóladi. Agar sahifada “Message-ID boşlanişi:” deb yozilgan bólsa, óşa qismni qidiring. Xatni topişga şuning ózi yetadi."
+                  "v": " kórinişida bóladi. Sahifada “Message-ID boşlanişi:” deb yozilgan bólsa, óşa qismni qidiring, xatni topişga şu yetadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Uni poçta serveringiz jurnalidan qidiring yoki buni poçta serveringizni boşqaradigan mutaxassisdan sórang."
+                  "v": "Uni poçta serveringiz jurnalidan qidiring yoki serverni boşqaradigan mutaxassisdan sórang."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Natijani ma’lum qiliş"
+                  "v": "Natijani aytiş"
                 },
                 {
                   "t": "text",
@@ -58670,7 +61249,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Yuborilmagan: u yerda yóq"
+                  "v": "Yuborilmagan: u yerda yóq ekan"
                 },
                 {
                   "t": "text",
@@ -58684,7 +61263,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " ostida nimani tekşirganingizni yozing. Bu majburiy, keyin uni ózgartirib bólmaydi."
+                  "v": " ostida nimani tekşirganingizni yozing. Buni yoziş şart, keyin ózgartirib bólmaydi."
                 }
               ],
               [
@@ -58714,7 +61293,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Şaklning ózida şunday yozilgan: “Bu yerda faqat sizning javobingiz qayd etiladi, heç narsa yuborilmaydi.” Bu har ikkala javobga ham tegişli."
+                "v": "Şaklning ózida şunday yozilgan: “Bu yerda faqat sizning javobingiz qayd etiladi, heç narsa yuborilmaydi.” Ikkala javobda ham şunday."
               }
             ]
           },
@@ -58754,7 +61333,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " yozuvi va ismingiz kórinadi. Heç narsa yuborilmaydi. Xatni hali ham yubormoqçi bólsangiz, bu alohida qadam: u "
+                  "v": " yozuvi va ismingiz kórinadi. Heç narsa yuborilmaydi. Xatni hali ham yubormoqçi bólsangiz, buni "
                 },
                 {
                   "t": "strong",
@@ -58762,7 +61341,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " ostida bajariladi va yangi tasdiqni talab qiladi, hatto óşa xodim uni bir daqiqa oldin tasdiqlagan bólsa ham."
+                  "v": " orqali alohida qilasiz. Bunga yangi tasdiq kerak, óşa xodim bir daqiqa oldin tasdiqlagan bólsa ham."
                 }
               ]
             ]
@@ -58786,7 +61365,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Bu qança kerak bólsa, şunça turişi mumkin va bu vaqtda heç narsa yuborilmaydi. Róyxatdan yóqotiş uçungina javob tanlamang."
+                "v": " Qança kerak bólsa, şunça turaversin, bu paytda heç narsa yuborilmaydi. Faqat róyxatdan yóqolsin deb javob tanlamang."
               }
             ]
           },
@@ -58799,11 +61378,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Yuborilmagan: u yerda yóq"
+                "v": "Yuborilmagan: u yerda yóq ekan"
               },
               {
                 "t": "text",
-                "v": " javobini tanlab, qayta sórasangiz, xat ikki marta yuboriladi. Ensemus buning oldini ola olmaydi, çunki u sizning sózingizga tayanadi. Kim va nima uçun şunday qaror qilgani qayd etiladi."
+                "v": " javobini tanlab, qayta sórasangiz, xat ikki marta yuboriladi. Ensemus buning oldini ololmaydi, çunki u sizning sózingizga işonadi. Kim va nima uçun şunday javob bergani yozib qóyiladi."
               }
             ]
           },
@@ -58823,25 +61402,25 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ismingiz va yozgan sababingiz sahifada turadi. Ularni vazifani kóra oladigan xodimlar óqiy oladi, ózgartirib bólmaydi."
+                  "v": "Ismingiz va yozgan sababingiz sahifada turadi. Ularni vazifani kóra oladigan xodimlar óqiydi, ózgartirib bólmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Natija tasdiǵida “Tekşirgan xodimning sóziga kóra:” yozuvi va ismingiz turadi. U heç qaçon poçta serveringizning javobi sifatida kórsatilmaydi."
+                  "v": "Natija tasdiǵida “Tekşirgan xodim aytişiça:” yozuvi va ismingiz turadi. Bu heç qaçon poçta serveringizning javobi deb kórsatilmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu haqda sóralgan boşqa xodimlardan endi sóralmaydi."
+                  "v": "Boşqa xodimlardan bu haqda endi sóralmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Agar vazifa uçun taşqi tizim tasdiǵi kerak bólsa, "
+                  "v": "Vazifaga taşqi tizim tasdiǵi kerak bólsa, "
                 },
                 {
                   "t": "strong",
@@ -58849,7 +61428,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " javobi ham hisobga olinadi va sahifada bu sizning sózingizga tayanişi kórsatiladi. "
+                  "v": " javobi ham hisobga olinadi va sahifada bu sizning sózingiz ekani yoziladi. "
                 },
                 {
                   "t": "link",
@@ -58878,7 +61457,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kutiş vaqti tugagandan keyin kelgan javobga ham işoniladi, çunki bu poçta serveringizning óz javobi. Agar hali heç kim javob bermagan bólsa, holat ózi "
+                "v": "Kutiş vaqti tugagandan keyin kelgan javob ham qabul qilinadi, çunki buni poçta serveringizning ózi aytyapti. Hali heç kim javob bermagan bólsa, xat ózi "
               },
               {
                 "t": "strong",
@@ -58894,7 +61473,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatiga ótadi va heç narsa yuborilmaydi. Agar kimdir allaqaçon javob bergan bólsa, holatda uning javobi qoladi, poçta serveringizning javobi esa "
+                "v": " holatiga ótadi va heç narsa yuborilmaydi. Kimdir javob berib bólgan bólsa, uning javobi qoladi, serverning javobi esa "
               },
               {
                 "t": "strong",
@@ -58902,7 +61481,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ostiga qóşiladi. Şunda ikkalasi bir-biriga zid ekanini har kim kóra oladi."
+                "v": " ostiga qóşiladi. Ular bir-biriga tóǵri kelmasa, bu hammaga kórinadi."
               }
             ]
           },
@@ -58921,7 +61500,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vazifaga mas’ul xodim hamda vazifani kóra oladigan taşkilot egalari va administratorlari. Vazifaga faqat biriktirilgan xodim bularning hammasini óqiy oladi va şu yozuvni kóradi: “Natijani vazifaga mas’ul xodim yoki taşkilot administratori qayd etadi.” Boşqa heç kim, hatto xatni ózi taklif qilgan va bu haqda bildirişnoma olgan xodim ham javob bera olmaydi."
+                "v": "Vazifaga mas’ul xodim hamda vazifani kóra oladigan taşkilot egalari va administratorlar. Boşqa iştirokçilar hammasini óqiydi, lekin ularga şunday yoziladi: “Natijani vazifaga mas’ul xodim yoki taşkilot administratori yozadi.” Xatni taklif qilgan va bildirişnoma olgan xodim ham, agar mas’ul bólmasa, javob bera olmaydi."
               }
             ]
           },
@@ -58940,7 +61519,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sababi sahifada yoziladi. Agar buni Ensemus yoki poçta serveringiz aytayotgan bólsa, heç narsa ketmagan. "
+                "v": "Sababi sahifada yoziladi. Buni Ensemus yoki poçta serveringiz aytayotgan bólsa, heç narsa ketmagan. "
               },
               {
                 "t": "strong",
@@ -58948,7 +61527,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yozuvi va xodimning ismi kórinsa, bu óşa xodim aniqlagan narsaga tayanadi."
+                "v": " yozuvi va ism tursa, bu óşa xodimning sózi."
               }
             ]
           },
@@ -58979,7 +61558,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ensemus’ni boşqaradigan mutaxassisdan serverga ulaniş mumkinligini sórang, keyin qayta sórov yuboring"
+                    "v": "Ensemus’ni boşqaradigan mutaxassisdan server işlayotganini sórang, keyin qayta sórang"
                   }
                 ]
               ],
@@ -58993,7 +61572,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xuddi şunday. Ensemus allaqaçon kutib, ózi qayta urinib kórgan"
+                    "v": "Xuddi şunday. Ensemus kutib, ózi qayta urinib ham kórgan"
                   }
                 ]
               ],
@@ -59001,13 +61580,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Poçta serveringiz xat unga topşirilişidan oldin javob bermay qóydi.”"
+                    "v": "“Xat topşirilişidan oldin poçta serveringiz javob bermay qóydi.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Qayta sórang. Xat topşirilmagan edi, demak, u ketmagan"
+                    "v": "Qayta sórang. Xat serverga topşirilmagan, demak, ketmagan"
                   }
                 ]
               ],
@@ -59029,13 +61608,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Poçta serveringiz şifrlangan ulanişni taklif qilmadi, şuning uçun heç narsa yuborilmadi.”"
+                    "v": "“Poçta serveringizda şifrlangan ulaniş yóq, şuning uçun heç narsa yuborilmadi.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Ensemus’ni boşqaradigan mutaxassisga ayting. U şunday sozlamaguniça Ensemus xatni şifrlanmagan holda yubormaydi"
+                    "v": "Ensemus’ni boşqaradigan mutaxassisga ayting. U sozlamani ózgartirmagunça Ensemus xatni şifrlamasdan yubormaydi"
                   }
                 ]
               ],
@@ -59049,7 +61628,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot egasi yoki administratori tóǵri kiriş ma’lumotlari bilan yangi ulaniş qóşadi va eskisini bekor qiladi"
+                    "v": "Taşkilot egasi yoki administrator tóǵri parol bilan yangi ulaniş qóşadi va eskisini bekor qiladi"
                   }
                 ]
               ],
@@ -59057,7 +61636,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Poçta serveringizga kiriş ma’lumotlarini oçib bólmadi.”"
+                    "v": "“Poçta serveringizning kiriş ma’lumotlarini oçib bólmadi.”"
                   }
                 ],
                 [
@@ -59077,7 +61656,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ensemus’ni boşqaradigan mutaxassisga ayting. Şuningdek, "
+                    "v": "Ensemus’ni boşqaradigan mutaxassisga ayting. Ulanişda sertifikat nomi yozilganini ham tekşiring, bu "
                   },
                   {
                     "t": "link",
@@ -59086,7 +61665,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " sahifasida aytilganidek, ulanişda sertifikat nomi kórsatilganini tekşiring"
+                    "v": " sahifasida tuşuntirilgan"
                   }
                 ]
               ],
@@ -59100,7 +61679,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Poçta serveringiz xatni qabul qilişdan boş tortdi. Sababini uni boşqaradigan mutaxassisdan sórang"
+                    "v": "Server xatni qabul qilmadi. Sababini serverni boşqaradigan mutaxassisdan sórang"
                   }
                 ]
               ],
@@ -59108,13 +61687,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Poçta serveringiz qabul qiluvçilardan birini rad etdi.”"
+                    "v": "“Poçta serveringiz oluvçilardan birini rad etdi.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Manzillarni tekşiring. Biri xato bólsa, yangi xat taklif qiling, çunki qayta sóralganda óşa mazmunning ózi işlatiladi"
+                    "v": "Manzillarni tekşiring. Biri xato bólsa, yangi xat taklif qiling, çunki qayta sóralganda xat ózgarmaydi"
                   }
                 ]
               ],
@@ -59188,7 +61767,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "“Xuddi şu mazmunda yangi amal yaratiladi va unga alohida tasdiq kerak bóladi. Tasdiqlanmaguniça heç narsa yuborilmaydi.” Yangi amalda eskisiga olib boradigan "
+                "v": "“Xuddi şu mazmunda yangi amal yaratiladi va unga alohida tasdiq kerak bóladi. Tasdiqlanmaguniça heç narsa yuborilmaydi.” Yangi amalda "
               },
               {
                 "t": "strong",
@@ -59196,7 +61775,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasi bóladi. Yangi amalda ulanişning hozirgi yuboruvçi manzili işlatiladi. Bir vaqtda faqat bitta qayta sórov oçiq bólişi mumkin, çunki ikkita sórov ikkita xat degani."
+                "v": " havolasi turadi, u eskisini oçadi. Xat ulanişning hozirgi yuboruvçi manzilidan ketadi. Bir vaqtda faqat bitta qayta sórov oçiq bóladi, çunki ikkita sórov ikkita xat degani."
               }
             ]
           },
@@ -59246,7 +61825,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tasdiqlovçi rozi bólmagan"
+                    "v": "Tasdiqlovçi rozi bólmadi"
                   }
                 ]
               ],
@@ -59254,13 +61833,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Tasdiqning amal qiliş muddati tugaguniça yuborilmadi, endi keçikib yuborilmaydi.”"
+                    "v": "“Tasdiq muddati tugagunça yuborilmadi, endi keçikib ham yuborilmaydi.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Avval tasdiq muddati tugagan"
+                    "v": "Xat ketgunça tasdiq muddati tugab qolgan"
                   }
                 ]
               ],
@@ -59268,13 +61847,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Berilgan tasdiq aynan şu mazmunga tegişli bólmay qoldi.”"
+                    "v": "“Tasdiq endi aynan şu mazmunga mos kelmaydi.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Tasdiq sórovi yopilgan, masalan, tasdiqlovçi vazifani kóriş huquqini yóqotgani uçun"
+                    "v": "Tasdiq sórovi yopilgan, masalan, tasdiqlovçi vazifani endi kóra olmaydi"
                   }
                 ]
               ],
@@ -59282,13 +61861,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Yuboriladigan mazmun ózgartirildi, şuning uçun bu variant yangisi bilan almaştirildi.”"
+                    "v": "“Yuboriladigan mazmun ózgartirildi, şuning uçun bu variant órniga yangisi yaratildi.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Yangiroq variant bor, sahifada unga havola berilgan"
+                    "v": "Yangi variant bor, havolasi sahifada turadi"
                   }
                 ]
               ],
@@ -59296,13 +61875,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Bu tegişli bólgan vazifa tóxtatilgan.”"
+                    "v": "“Bu amal tegişli bólgan vazifa tóxtatilgan.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Avval vazifa tugagan yoki tóxtatilgan"
+                    "v": "Xat ketgunça vazifa tugagan yoki tóxtatilgan"
                   }
                 ]
               ],
@@ -59316,7 +61895,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Avval ulaniş bekor qilingan"
+                    "v": "Xat ketgunça ulaniş bekor qilingan"
                   }
                 ]
               ],
@@ -59359,7 +61938,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida bu amal haqida qayd etilgan hamma narsa va har biri kimning sóziga tayanişi kórsatiladi."
+                "v": " bólimida bu amal haqida yozilgan hamma narsa va har birini kim aytgani turadi."
               }
             ]
           },
@@ -59369,7 +61948,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
@@ -59384,13 +61963,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Poçta serveringiz ma’lumotiga kóra”"
+                    "v": "“Poçta serveringiz aytişiça”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Poçta serveringiz óşa paytning ózida javob bergan"
+                    "v": "Poçta serveringizning óşa paytdagi javobi"
                   }
                 ]
               ],
@@ -59398,13 +61977,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Poçta serveringizdan keyinroq sóralganda olingan ma’lumotga kóra”"
+                    "v": "“Keyin sóralganda poçta serveringiz aytişiça”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Javob yóqolgandan keyin ma’lum bólgan narsa. Ostidagi qatorni óqing"
+                    "v": "Javob kelmagandan keyin aniqlangan narsa. Ostidagi qatorni óqing"
                   }
                 ]
               ],
@@ -59412,7 +61991,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Tekşirgan xodimning sóziga kóra:” va xodimning ismi"
+                    "v": "“Tekşirgan xodim aytişiça:” va xodimning ismi"
                   }
                 ],
                 [
@@ -59426,13 +62005,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Ensemus’ning óz qaydiga kóra, çunki heç narsa yuborilmagan”"
+                    "v": "“Ensemus’ning óz qaydi bóyiça, çunki heç narsa yuborilmagan”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Ensemus iş yuborişgaça yetib bormaganini aniq biladi"
+                    "v": "Ensemus xat yuborilmaganini aniq biladi"
                   }
                 ]
               ]
@@ -59443,7 +62022,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Natijasi noma’lum xatda ikkinçi qator “Poçta serveringiz xatni qabul qilgan-qilmaganini ayta olmaydi.” yozuvi bilan birga çiqadi. Uning ma’nosi faqat şu: poçta serveringiz bu xat haqida javob bermagan."
+                "v": "Natijasi noma’lum xatda ikkinçi qator “Poçta serveringiz xatni qabul qilgan-qilmaganini ayta olmaydi.” yozuvi bilan birga çiqadi. Bu faqat server xat haqida javob bermadi degani."
               }
             ]
           },
@@ -59452,7 +62031,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu yerda Ensemus neça marta uringani ham yoziladi. “Yuborişga urinişlar soni: 3. Avvalgi urinişlarning heç birida yuborilmagani aniq.” “Hali tasdiq yóq: natija haqida heç kim ma’lum qilmagan.” yozuvini ham aynan óz ma’nosida tuşuning."
+                "v": "Bu yerda Ensemus neça marta uringani ham yoziladi. “Yuborişga urinişlar soni: 3. Avvalgi urinişlarning heç birida yuborilmagani aniq.” “Hali tasdiq yóq: natijani heç kim aytmagan.” yozuvi ham aynan şuni bildiradi."
               }
             ]
           },
@@ -59462,7 +62041,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilganda"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -59472,13 +62051,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -59499,7 +62078,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Amal endi javob kutmayapti, çunki boşqa xodim yoki poçta serveringiz javob bergan"
+                    "v": "Javob endi kerak emas: boşqa xodim yoki poçta serveringiz javob berib bólgan"
                   }
                 ],
                 [
@@ -59527,13 +62106,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " holatida emas yoki oldingi qayta sórov hali oçiq yoxud amalga oşgan"
+                    "v": " holatida emas. Yoki oldingi qayta sórov hali oçiq yoki bajarilgan"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Sahifadagi havola orqali yangiroq amalni kóring"
+                    "v": "Sahifadagi havoladan yangi amalni oçing"
                   }
                 ]
               ],
@@ -59547,7 +62126,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz bu vazifani óqiy olasiz, lekin natijani qayd eta olmaysiz"
+                    "v": "Vazifani óqiy olasiz, lekin natijani qayd eta olmaysiz"
                   }
                 ],
                 [
@@ -59561,7 +62140,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Sababini yozing, bu boşqalarga tuşunarli bóladi.”"
+                    "v": "“Sababini yozing, boşqalar ham bilsin.”"
                   }
                 ],
                 [
@@ -59585,13 +62164,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring.”"
+                    "v": "“Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Sahifa sizda oçiq turganida amal ózgargan"
+                    "v": "Sahifa oçiq turganda amal ózgargan"
                   }
                 ],
                 [
@@ -59619,7 +62198,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " endi taklif qilinmaydi"
+                    "v": " endi çiqmaydi"
                   }
                 ],
                 [
@@ -59643,7 +62222,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz bu amal tegişli bólgan vazifani óqiy olmaysiz yoki u mavjud emas"
+                    "v": "Bu vazifani kóra olmaysiz yoki bunday vazifa yóq"
                   }
                 ],
                 [
@@ -59675,7 +62254,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " amalning hammasi, jumladan, kim va nima uçun javob bergani, uning vazifasini óqiy oladigan xodimlarga kórinadi. "
+                  "v": " vazifani óqiy oladigan xodimlar hammasini kóradi, jumladan kim va nima uçun şunday javob berganini. "
                 },
                 {
                   "t": "strong",
@@ -59701,7 +62280,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " undan xat taklif qilib bólmaydi, şuning uçun u bu sahifaga heç qaçon tuşmaydi."
+                  "v": " undan xat taklif qilib bólmaydi, şuning uçun u bu sahifada heç qaçon çiqmaydi."
                 }
               ],
               [
@@ -59711,7 +62290,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " heç narsa. Uning xodimlari har qanday sahifada ham, API orqali ham “topilmadi” degan javob oladi va bu amallar ularning róyxatlarida kórinmaydi."
+                  "v": " heç narsa. Uning xodimlariga sahifalarda ham, API orqali ham “topilmadi” degan javob çiqadi, róyxatlarida ham bu amallar bólmaydi."
                 }
               ]
             ]
@@ -62336,7 +64915,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu yerda webhook deganda óz tizimlaringizdan biri Ensemus’ga yuboradigan imzolangan sórov tuşuniladi. Ensemus’da u kiruvçi xabar deb ataladi. Aloqa bir tomonlama: tizimingiz Ensemus’ga murojaat qiladi, Ensemus esa u orqali tizimingizga qaytib murojaat qilmaydi."
+                "v": "Bu yerda webhook — óz tizimingiz Ensemus’ga yuboradigan imzolangan sórov. Ensemus’da u kiruvçi xabar deyiladi. Aloqa bir tomonlama: tizimingiz Ensemus’ga murojaat qiladi, Ensemus esa tizimingizga murojaat qilmaydi."
               }
             ]
           },
@@ -62349,7 +64928,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " U taklif qilgan xat baribir xodim tasdiqlaşini kutadi, kiruvçi xabar kelgani uçungina heç narsa yuborilmaydi."
+                "v": " U taklif qilgan xatni baribir xodim tasdiqlaşi kerak. Kiruvçi xabarning ózi bilan heç narsa yuborilmaydi."
               }
             ]
           },
@@ -62368,7 +64947,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Buning uçun siz taşkilot egasi yoki administratori bólişingiz, Ensemus’ni boşqaradigan mutaxassis esa ulanişlarni yoqqan bólişi kerak."
+                "v": "Buni taşkilot egasi yoki administrator qiladi. Ensemus’ni boşqaradigan mutaxassis ulanişlarni yoqqan bólişi kerak."
               }
             ]
           },
@@ -62390,7 +64969,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " turidagi ulanişni qóşing. Unga kiriş ma’lumotlari kerak emas. "
+                  "v": " turidagi ulanişni qóşing. Unga parol yoki kalit kerak emas. "
                 },
                 {
                   "t": "link",
@@ -62419,7 +64998,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Kiruvçi xabarlar manzili (vebhuk)"
+                  "v": "Kiruvçi xabarlar manzili (webhook)"
                 },
                 {
                   "t": "text",
@@ -62431,7 +65010,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " qiymatlaridan nusxa oling."
+                  "v": " qiymatlarini nusxalab oling."
                 }
               ]
             ]
@@ -62441,7 +65020,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "“Bular faqat bir marta kórsatiladi, şuning uçun hozir nusxalab oling va heç kimga bermang.” Ensemus manzilning ózini emas, uning izini, kalitning esa şifrlangan nusxasini saqlaydi, şuning uçun ularni sizga heç kim qayta kórsata olmaydi. Yóqotib qóysangiz, yangi manzil yarating."
+                "v": "“Bular faqat bir marta kórsatiladi. Hozir nusxalab oling va heç kimga bermang.” Ensemus’da manzilning faqat izi (hash), kalitning esa şifrlangan nusxasi qoladi, şuning uçun ularni heç kim qayta kórsata olmaydi. Yóqotib qóysangiz, yangi manzil yarating."
               }
             ]
           },
@@ -62450,7 +65029,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Manzilning ózini ham sir saqlang. U qóliga tuşgan odam sórovlarni imzolay olmasa ham, manzil çegaralarini tóldirib qóyadigan sórovlar yuboraverişi mumkin."
+                "v": "Manzilning ózini ham sir saqlang. Uni bilgan odam sórovni imzolay olmaydi, lekin kóp sórov yuborib, manzilning çegarasini tóldirib qóyişi mumkin."
               }
             ]
           },
@@ -62522,7 +65101,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu hodisa uçun óz identifikatoringiz: 255 tagaça harf, raqam, "
+                    "v": "Hodisaga ózingiz bergan ID raqami: 255 tagaça harf, raqam, "
                   },
                   {
                     "t": "code",
@@ -62546,7 +65125,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": ". Nuqta qóyiş mumkin emas"
+                    "v": ". Nuqta bólmasin"
                   }
                 ]
               ],
@@ -62560,7 +65139,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Imzo: kiçik harflar bilan yozilgan 64 ta ón oltilik belgi"
+                    "v": "Imzo: 64 ta ón oltilik belgi (hex), kiçik harflar bilan"
                   }
                 ]
               ],
@@ -62585,7 +65164,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Imzo SHA-256 asosidagi HMAC usulida yaratiladi. Kalit sifatida imzo uçun maxfiy kalit matni olinadi. Quyidagilar imzolanadi: vaqt, nuqta, hodisa identifikatori, nuqta va sórov mazmunining aynan ózi, baytma-bayt:"
+                "v": "Imzo HMAC SHA-256 usulida yaratiladi. Kalit — imzo uçun maxfiy kalit matni. Imzolanadigan qator: vaqt, nuqta, hodisa kodi, nuqta va sórov mazmuni, baytma-bayt ózgarişsiz:"
               }
             ]
           },
@@ -62599,7 +65178,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Manzil yaratganingizda maxfiy kalit yonida usulning nomi ham kórsatiladi: "
+                "v": "Manzil yaratganingizda maxfiy kalit yonida usul nomi ham yoziladi: "
               },
               {
                 "t": "code",
@@ -62626,7 +65205,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sórov mazmuni JSON kórinişida bóladi va ikki şakldan biriga mos kelişi kerak. Boşqa har qanday mazmun rad etiladi."
+                "v": "Sórov mazmuni JSON bóladi va quyidagi ikki kórinişdan biriga mos kelişi kerak. Boşqasi rad etiladi."
               }
             ]
           },
@@ -62677,16 +65256,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ham bólişi mumkin. Uning çegaralari "
+                "v": " ham bólişi mumkin. Çegaralari "
               },
               {
                 "t": "link",
-                "v": "Ensemus’dan elektron xat yuboriş",
+                "v": "Ensemus’dan xat yuboriş",
                 "href": "sending-email"
               },
               {
                 "t": "text",
-                "v": " sahifasida yozilganlar bilan bir xil. Vazifa ham, ulaniş ham sizning taşkilotingizga tegişli bólişi, ulaniş esa faol elektron poçta ulanişi bólişi kerak. Vazifa identifikatori uning sahifasi manzilida turadi. Ulaniş identifikatori "
+                "v": " sahifasidagi bilan bir xil. Vazifa ham, ulaniş ham óz taşkilotingizniki bólişi kerak. Ulaniş faol poçta ulanişi bólsin. Vazifa kodi (ID) uning sahifasi manzilida turadi. Ulaniş kodini "
               },
               {
                 "t": "link",
@@ -62695,7 +65274,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " orqali olinadigan ulanişlar róyxatidan topiladi, çunki "
+                "v": " orqali ulanişlar róyxatidan olasiz, "
               },
               {
                 "t": "strong",
@@ -62703,7 +65282,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida u kórsatilmaydi."
+                "v": " sahifasida u yozilmagan."
               }
             ]
           },
@@ -62728,7 +65307,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida paydo bóladi va uni tasdiqlaş vazifaga mas’ul xodimdan sóraladi. Yuboruvçi manzili ulanişdan olinadi, uni sórov mazmunida belgilab bólmaydi."
+                "v": " holatida çiqadi va tasdiq vazifaga mas’ul xodimdan sóraladi. Yuboruvçi manzili ulanişdan olinadi, uni sórovda belgilab bólmaydi."
               }
             ]
           },
@@ -62751,7 +65330,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu turdagi ulanişda óqiladigan narsa yóq, şuning uçun sezilarli natija bólmaydi."
+                "v": "Bu turdagi ulanişda óqiladigan narsa yóq, şuning uçun heç narsa ózgarmaydi."
               }
             ]
           },
@@ -62786,7 +65365,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -62837,7 +65416,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Manzilni tekşiring. Yuborişda davom etmang"
+                    "v": "Manzilni tekşiring. Qayta yuboravermang"
                   }
                 ]
               ],
@@ -62916,7 +65495,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Imzosi notóǵri sórov ham tóǵri sórov kabi "
+                "v": "Imzosi notóǵri sórovga ham "
               },
               {
                 "t": "code",
@@ -62924,7 +65503,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " javobini oladi, şuning uçun javobdan heç kim heç narsa bilib ololmaydi. Demak, tizimingiz tóǵri imzolayotgan-imzolamayotganini bu javobdan bila olmaydi."
+                "v": " javobi keladi, şunda begona odam javobdan heç narsa bilib ololmaydi. Lekin tizimingiz ham tóǵri imzolayotganini bu javobdan bilolmaydi."
               }
             ]
           },
@@ -62943,7 +65522,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Imzo tekşiruvdan ótganini faqat "
+                "v": "Imzo tóǵri ekani faqat "
               },
               {
                 "t": "strong",
@@ -62959,7 +65538,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida kóriş mumkin. Unda oxirgi 20 ta xabar kórsatiladi, mazmuni esa kórsatilmaydi."
+                "v": " bólimida kórinadi. Unda oxirgi 20 ta xabar turadi, mazmuni yozilmaydi."
               }
             ]
           },
@@ -62969,13 +65548,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -63018,7 +65597,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu hodisa identifikatori şu manzilda avval işlatilgan, şuning uçun heç narsa qilinmadi"
+                    "v": "Şu kodli hodisa bu manzilga avval kelgan, şuning uçun heç narsa qilinmadi"
                   }
                 ]
               ],
@@ -63032,7 +65611,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ostida yozilgan sababga kóra heç narsa qilinmadi"
+                    "v": "Heç narsa qilinmadi, sababi ostida yozilgan"
                   }
                 ]
               ],
@@ -63046,7 +65625,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xabarni qayta işlaş paytida xatolik yuz berdi"
+                    "v": "Xabarni bajarişda xatolik yuz berdi"
                   }
                 ]
               ]
@@ -63083,7 +65662,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Maxfiy kalitni tekşiring va aynan yuborayotgan baytlaringizni imzolayotganingizga işonç hosil qiling"
+                    "v": "Maxfiy kalitni tekşiring. Yuborilayotgan baytlarning aynan ózi imzolangan bólsin"
                   }
                 ]
               ],
@@ -63127,13 +65706,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Xabarning vaqti hozirgi vaqtdan juda uzoq edi. Eski sórov qayta yuborilganda şunday bóladi.”"
+                    "v": "“Xabar vaqti hozirgi vaqtdan juda uzoq edi. Eski sórov qayta yuborilganda şunday bóladi.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Vaqt xabar yetib kelgan paytdan kópi bilan beş daqiqa farq qilişi mumkin. Tizimingiz soatini tekşiring"
+                    "v": "Xabar yetib kelgan paytdan farq beş daqiqadan oşmasligi kerak. Tizimingiz soatini tekşiring"
                   }
                 ]
               ],
@@ -63147,7 +65726,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Mazmunni yuqoridagi şakllar bilan soliştiring. Mazmun qoidalarga kóra rad etilganda ham şu sabab kórsatiladi: vazifa yoki ulaniş taşkilotingizga tegişli emas, vazifa qat’iy maxfiy, yakunlangan yoki unda allaqaçon oçiq tasdiq sórovi bor"
+                    "v": "Mazmunni yuqoridagi namunalar bilan soliştiring. Qoidaga tóǵri kelmagan mazmun uçun ham şunday yoziladi: vazifa yoki ulaniş taşkilotingizniki emas, vazifa qat’iy maxfiy, yakunlangan yoki unda oçiq tasdiq sórovi bor"
                   }
                 ]
               ],
@@ -63169,7 +65748,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Ensemus imzo uçun maxfiy kalitni oça olmadi. Bunda yuboruvçining aybi yóq.”"
+                    "v": "“Ensemus imzo uçun maxfiy kalitni oça olmadi. Bu yuboruvçining aybi emas.”"
                   }
                 ],
                 [
@@ -63183,7 +65762,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Xabar óz vaqtida tekşirilmadi, şuning uçun olib taşlandi.”"
+                    "v": "“Xabar óz vaqtida tekşirilmadi, şuning uçun óçirildi.”"
                   }
                 ],
                 [
@@ -63200,7 +65779,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kiruvçi xabar bilan iş tugagaç, uning mazmuni óçiriladi. Yozuvning qolgan qismi taxminan bir haftadan keyin óçadi."
+                "v": "Xabar bilan iş tugagaç, mazmuni óçiriladi. Qolgan yozuv taxminan bir haftadan keyin óçadi."
               }
             ]
           },
@@ -63220,7 +65799,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Aynan óşa mazmun yana kelsa,"
+                  "v": "Aynan óşa sórov yana kelsa,"
                 },
                 {
                   "t": "text",
@@ -63232,17 +65811,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " javobini oladi."
+                  "v": " javobi keladi."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Avval işlatilgan hodisa identifikatori bilan kelgan yangi sórov"
+                  "v": "Avval işlatilgan hodisa kodi bilan yangi sórov kelsa,"
                 },
                 {
                   "t": "text",
-                  "v": " "
+                  "v": " holati "
                 },
                 {
                   "t": "strong",
@@ -63250,17 +65829,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " holati bilan yakunlanadi. Aynan hodisa identifikatori qayta yuborişni xavfsiz qiladi, şuning uçun hodisani qayta yuborganda óşa identifikatorning ózini işlating."
+                  "v": " bóladi. Hodisani qayta yuborganda óşa kodni işlating: şunda amal ikki marta bajarilmaydi."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Keyinroq qayta yuborilgan haqiqiy sórov"
+                  "v": "Haqiqiy sórov keyinroq qayta yuborilsa"
                 },
                 {
                   "t": "text",
-                  "v": " undagi vaqt yetib kelgan paytdan beş daqiqadan kóp farq qilsa, rad etiladi."
+                  "v": " va undagi vaqt yetib kelgan paytdan beş daqiqadan kóp farq qilsa, u rad etiladi."
                 }
               ]
             ]
@@ -63270,7 +65849,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tizimning tekşiruvçi qismi işlamay turgani uçun tóǵri xabar eskirib qolmaydi: vaqt xabar tekşirilgan payt bilan emas, u yetib kelgan payt bilan soliştiriladi."
+                "v": "Ensemus xabarni keç tekşirsa ham, tóǵri xabar eskirib qolmaydi: vaqt xabar yetib kelgan payt bilan soliştiriladi, tekşirilgan payt bilan emas."
               }
             ]
           },
@@ -63280,7 +65859,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Manzil yoki maxfiy kalit oşkor bólsa"
+                "v": "Manzil yoki maxfiy kalit begonaga ma’lum bólib qolsa"
               }
             ]
           },
@@ -63289,7 +65868,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifada bitta manzilni yopadigan yoki maxfiy kalitni almaştiradigan imkoniyat yóq. "
+                "v": "Bitta manzilni alohida yopib yoki maxfiy kalitni almaştirib bólmaydi. "
               },
               {
                 "t": "strong",
@@ -63297,7 +65876,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Manzilni yopişning yagona yóli uning ulanişini bekor qilişdir, bunda óşa ulanişdagi barça manzillar yopiladi:"
+                "v": " Manzilni yopiş uçun ulanişini bekor qiliş kerak, bunda óşa ulanişdagi barça manzillar yopiladi:"
               }
             ]
           },
@@ -63330,7 +65909,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilganda"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -63340,13 +65919,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -63371,7 +65950,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ulanişlar óçirilgan, bu ulaniş faol emas yoki uning turi kiruvçi xabarlarni qabul qilmaydi, masalan, elektron poçta ulanişi"
+                    "v": "Ulanişlar óçirilgan, bu ulaniş faol emas yoki kiruvçi xabar qabul qilmaydigan turda, masalan, poçta ulanişi"
                   }
                 ],
                 [
@@ -63391,7 +65970,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Manzilni faqat taşkilot egalari va administratorlari yarata oladi"
+                    "v": "Manzilni faqat taşkilot egalari va administratorlar yarata oladi"
                   }
                 ],
                 [
@@ -63463,17 +66042,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " manzilingizdan foydalana olmaydi va unga kelgan xabarlardan heç birini kórmaydi. Sizning manzilingizga kelgan xabarda óşa taşkilotning vazifasi yoki ulanişi kórsatilgan bólsa, u qançalik tóǵri imzolangan bólmasin, heç narsa qilmaydi va sahifangizda rad etilgan bólib kórinadi. Bundan siz ularda nima borligini bila olmaysiz."
+                  "v": " manzilingizdan foydalana olmaydi va unga kelgan xabarlardan heç birini kórmaydi. Sizning manzilingizga kelgan xabarda boşqa taşkilotning vazifasi yoki ulanişi yozilgan bólsa, imzosi tóǵri bólsa ham heç narsa qilinmaydi va sahifangizda rad etilgan deb turadi. Bundan ularda nima borligini bilib bólmaydi."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Maxfiy kaliti yóq begona odam"
+                  "v": "Maxfiy kalitni bilmaydigan begona odamga"
                 },
                 {
                   "t": "text",
-                  "v": " har qanday imzoga bir xil javob oladi. Yopiq manzil esa heç qaçon mavjud bólmagan manzil bilan bir xil javob beradi."
+                  "v": " har qanday imzo uçun bir xil javob keladi. Yopiq manzil umuman bólmagan manzildek javob beradi."
                 }
               ],
               [
@@ -63491,7 +66070,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimini faqat taşkilot egalari va administratorlari kóradi."
+                  "v": " bólimini faqat taşkilot egalari va administratorlar kóradi."
                 }
               ]
             ]
@@ -64949,7 +67528,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniyangizning Google’dagi fayllari va guruhlarini ulaş mumkin. Taşkilotingiz ruxsat bersa, xodimlar ózlari işga tuşiradigan yordamçilar uçun óz Google hisobini ham ulay oladi. Muvaffaqiyatli ulanişning holati róyxatda "
+                "v": "Kompaniyangizning Google’dagi fayllari va guruhlarini ulaş mumkin. Taşkilotingiz ruxsat bersa, xodimlar ózlari işga tuşiradigan yordamçilar uçun óz Google hisobini ham ulay oladi. Ulaniş muvaffaqiyatli bólsa, róyxatda "
               },
               {
                 "t": "strong",
@@ -64957,7 +67536,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb kórsatiladi."
+                "v": " deb turadi."
               }
             ]
           },
@@ -65024,7 +67603,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini, kerak bólsa ikkalasini ham tanlang. Qanday ruxsatlar sóralişini kóriş uçun "
+                "v": " bandini tanlang, ikkalasi ham mumkin. Qanday ruxsatlar sóralişini kóriş uçun "
               },
               {
                 "t": "strong",
@@ -65041,7 +67620,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’da sozlangan ilovani yoki óz ilovangizni tanlang. Óz ilovangizni tanlasangiz, uning ma’lumotlarini kiriting va şaklda kórsatilgan qaytiş manzilini óşa ilovada róyxatdan ótkazing. Keyin Google’ning ruxsat beriş sahifasiga óting. Ensemus Google’dagi parolingizni sóramaydi. Bularni ón daqiqa içida tugating: vaqti ótib ketgan yoki rad etilgan urinişdan ulaniş hosil bólmaydi. Ensemus ulanişni yakunlayotganda sahifada "
+                "v": "Ensemus’da sozlangan ilovani yoki óz ilovangizni tanlang. Óz ilovangizni tanlasangiz, uning ma’lumotlarini kiriting va şaklda kórsatilgan qaytiş manzilini óşa ilovada róyxatdan ótkazing. Keyin Google’ning ruxsat beriş sahifasiga óting. Ensemus Google’dagi parolingizni sóramaydi. Hammasini ón daqiqada tugating: vaqt ótib ketsa yoki ruxsat berilmasa, ulaniş qóşilmaydi. Ulaniş tugallanayotganda "
               },
               {
                 "t": "strong",
@@ -65057,7 +67636,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yozuvi esa faqat ulaniş muvaffaqiyatli bólgaç çiqadi."
+                "v": " yozuvi faqat hammasi muvaffaqiyatli tugagaç çiqadi."
               }
             ]
           },
@@ -65066,7 +67645,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Fayllarni faqat Google’da ularni oça oladigan xodimlar kóradi. Katalogdagi guruhlar Ensemus’da jamoa bólib kórinadi. Ularning tarkibi qólda ózgartirilmaydi, Google bilan yangilanib turadi. Ulaniş bekor qilinsa, undan boşqa foydalanilmaydi. Google’da guruh tarkibi ózgarsa, bu keyingi muvaffaqiyatli yangilanişdan keyin kórinadi."
+                "v": "Fayllarni faqat Google’da ularni oça oladigan xodimlar kóradi. Katalogdagi guruhlar Ensemus’da jamoa bólib kórinadi. Ularning tarkibi Google’dan olinadi, bu yerda qólda ózgartirib bólmaydi. Ulaniş bekor qilinsa, undan boşqa foydalanilmaydi. Google’da guruh tarkibi ózgarsa, bu keyingi yangilanişdan keyin kórinadi."
               }
             ]
           },
@@ -65076,7 +67655,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi vositalari uçun óz hisobingizni ulaş"
+                "v": "Yordamçilar uçun óz hisobingizni ulaş"
               }
             ]
           },
@@ -65093,7 +67672,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini oçing. Sahifaning sarlavhasi "
+                "v": " sahifasini oçing. Sarlavhasi "
               },
               {
                 "t": "strong",
@@ -65101,7 +67680,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bóladi. Xodimlar qaysi imkoniyatlarni ulaşi mumkinligini taşkilot belgilaydi. Faqat ózingizga kerakli poçta, taqvim yoki hujjat imkoniyatlarini tanlang va xizmatning ruxsat beriş sahifasida yakunlang. Imkoniyatlar xizmatga va sozlamalarga qarab farq qiladi. Mavjud bólmagan imkoniyatni şakldagi qiymatni ózgartirib olib bólmaydi."
+                "v": " bóladi. Nimalarni ulaş mumkinligini taşkilot belgilaydi. Faqat ózingizga keraklisini tanlang: poçta, taqvim yoki hujjatlar. Keyin Google sahifasida ruxsat bering. Nimalarni tanlaş mumkinligi xizmatga va sozlamalarga boǵliq. Şaklda yóq narsani ulab bólmaydi."
               }
             ]
           },
@@ -65110,7 +67689,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi ma’lumotlarni uni işga tuşirgan xodimning ruxsati bilan óqiydi. Taşqi tizimda biror narsani ózgartiriş uçun aynan nima yuborilişi tekşirilişi şart. Keyin taşqi tizim tasdiǵi yoki natija noaniq ekani qayd etiladi. Yordamçi óz poçta qutingizda saqlagan qoralama uçun tekşiruv kerak emas, u yuborilmaydi. Natija noaniq bólsa, qayta urinişdan oldin óşa xizmatning ózida tekşiring: natijasi noaniq xatni avtomatik qayta yuboriş xavfli."
+                "v": "Yordamçi ma’lumotni uni işga tuşirgan xodimning ruxsati bilan óqiydi. Taşqi tizimda biror narsa ózgartirilsa, aynan nima ózgarişini avval xodim tekşiradi. Keyin taşqi tizim tasdiǵi yoziladi yoki natija noma’lum ekani aytiladi. Yordamçi sizning poçta qutingizga saqlagan qoralama yuborilmaydi, şuning uçun uni tekşiriş şart emas. Natija noma’lum bólsa, qayta urinişdan oldin Google’ning ózida tekşiring: bunday yuborişni avtomatik takrorlaş xavfli."
               }
             ]
           },
@@ -65135,7 +67714,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida bekor qila oladi. Bekor qilingan yoki uzilgan ulanişni davom ettirib bólmaydi, uning egasi qaytadan ulaşi kerak."
+                "v": " sahifasida bekor qila oladi. Bekor qilingan yoki uzilgan ulaniş tiklanmaydi, egasi uni qaytadan ulaşi kerak."
               }
             ]
           }
@@ -65598,7 +68177,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniyangizning Microsoft’dagi fayllari va guruhlarini Ensemus’ga ulaşingiz mumkin. Taşkilotingiz ruxsat bersa, xodimlar ózlari işga tuşiradigan yordamçilar uçun óz Microsoft hisobini ham ulay oladi. Muvaffaqiyatli órnatilgan ulaniş róyxatda "
+                "v": "Kompaniyangizning Microsoft’dagi fayllari va guruhlarini ulaş mumkin. Taşkilotingiz ruxsat bersa, xodimlar ózlari işga tuşiradigan yordamçilar uçun óz Microsoft hisobini ham ulay oladi. Ulaniş muvaffaqiyatli bólsa, róyxatda "
               },
               {
                 "t": "strong",
@@ -65606,7 +68185,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb kórinadi."
+                "v": " deb turadi."
               }
             ]
           },
@@ -65625,7 +68204,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egasi yoki administratori "
+                "v": "Taşkilot egasi yoki administrator "
               },
               {
                 "t": "strong",
@@ -65665,7 +68244,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ", "
+                "v": " yoki "
               },
               {
                 "t": "strong",
@@ -65673,7 +68252,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandlaridan birini yoki ikkalasini belgilang. Qanday ruxsatlar sóralişini kóriş uçun "
+                "v": " bandini tanlang, ikkalasi ham mumkin. Qanday ruxsatlar sóralişini kóriş uçun "
               },
               {
                 "t": "strong",
@@ -65681,7 +68260,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " qismini oçing."
+                "v": " bandini oçing."
               }
             ]
           },
@@ -65690,7 +68269,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’ning tayyor sozlangan ilovasini yoki óz ilovangizni tanlang. Óz ilovangizdan foydalansangiz, uning ma’lumotlarini kiriting va şaklda kórsatilgan qaytiş manzilini óşa ilovada róyxatdan ótkazing. Keyin Microsoft’ning ruxsat beriş sahifasiga óting. Ensemus Microsoft hisobingiz parolini sóramaydi. Hammasini ón daqiqa içida yakunlang: muddati ótgan yoki rad etilgan urinişda ulaniş órnatilmaydi. Ensemus ulanişni yakunlayotganda sahifada "
+                "v": "Ensemus’da sozlangan ilovani yoki óz ilovangizni tanlang. Óz ilovangizni tanlasangiz, uning ma’lumotlarini kiriting va şaklda kórsatilgan qaytiş manzilini óşa ilovada róyxatdan ótkazing. Keyin Microsoft’ning ruxsat beriş sahifasiga óting. Ensemus Microsoft’dagi parolingizni sóramaydi. Hammasini ón daqiqada tugating: vaqt ótib ketsa yoki ruxsat berilmasa, ulaniş qóşilmaydi. Ulaniş tugallanayotganda "
               },
               {
                 "t": "strong",
@@ -65706,7 +68285,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yozuvi esa faqat ulaniş muvaffaqiyatli órnatilgandan keyin çiqadi."
+                "v": " yozuvi faqat hammasi muvaffaqiyatli tugagaç çiqadi."
               }
             ]
           },
@@ -65715,7 +68294,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Fayllarni faqat Microsoft’da ularni oça oladigan xodimlar kóradi. Microsoft’dagi guruhlar Ensemus’da jamoa bólib kórinadi. Ularning tarkibi Microsoft’dan olinadi, qólda ózgartirilmaydi. Ulaniş bekor qilinsa, undan boşqa foydalanib bólmaydi. Microsoft’da guruh tarkibi ózgarsa, bu Ensemus’da keyingi muvaffaqiyatli yangilanişdan keyin kórinadi."
+                "v": "Fayllarni faqat Microsoft’da ularni oça oladigan xodimlar kóradi. Microsoft’dagi guruhlar Ensemus’da jamoa bólib kórinadi. Ularning tarkibi Microsoft’dan olinadi, bu yerda qólda ózgartirib bólmaydi. Ulaniş bekor qilinsa, undan boşqa foydalanilmaydi. Microsoft’da guruh tarkibi ózgarsa, bu keyingi yangilanişdan keyin kórinadi."
               }
             ]
           },
@@ -65734,7 +68313,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Menyuda "
+                "v": "Menyudan "
               },
               {
                 "t": "strong",
@@ -65742,7 +68321,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Sahifaning sarlavhasi: "
+                "v": " sahifasini oçing. Sarlavhasi "
               },
               {
                 "t": "strong",
@@ -65750,7 +68329,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Xodimlar qaysi imkoniyatlarni ulaşi mumkinligini taşkilot belgilaydi. Faqat ózingizga kerakli poçta, taqvim, hujjat yoki çat imkoniyatlarini tanlang va Microsoft sahifasida ruxsat berişni yakunlang. Qaysi imkoniyatlar borligi xizmatga va sozlamalarga boǵliq. Mavjud bólmagan imkoniyatni şakldagi qiymatni ózgartirib yoqib bólmaydi."
+                "v": " bóladi. Nimalarni ulaş mumkinligini taşkilot belgilaydi. Faqat ózingizga keraklisini tanlang: poçta, taqvim, hujjatlar yoki chat. Keyin Microsoft sahifasida ruxsat bering. Nimalarni tanlaş mumkinligi xizmatga va sozlamalarga boǵliq. Şaklda yóq narsani ulab bólmaydi."
               }
             ]
           },
@@ -65759,7 +68338,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi ma’lumotni uni işga tuşirgan xodimning ruxsatlari doirasida óqiydi. Taşqi tizimdagi har qanday ózgariş uçun avval uning aynan qanday bólişi tekşirilişi şart. Natijasi taşqi tizim tasdiǵi bilan yoki oçiq-oydin “noma’lum” deb qayd etiladi. Yordamçi sizning poçta qutingizga saqlaydigan qoralama tekşiruvni talab qilmaydi va yuborilmaydi. Natija noma’lum bólsa, qayta urinişdan oldin Microsoft’da tekşiring: bunday yuborişni avtomatik takrorlaş xavfsiz emas."
+                "v": "Yordamçi ma’lumotni uni işga tuşirgan xodimning ruxsati bilan óqiydi. Taşqi tizimda biror narsa ózgartirilsa, aynan nima ózgarişini avval xodim tekşiradi. Keyin taşqi tizim tasdiǵi yoziladi yoki natija noma’lum ekani aytiladi. Yordamçi sizning poçta qutingizga saqlagan qoralama yuborilmaydi, şuning uçun uni tekşiriş şart emas. Natija noma’lum bólsa, qayta urinişdan oldin Microsoft’ning ózida tekşiring: bunday yuborişni avtomatik takrorlaş xavfli."
               }
             ]
           },
@@ -65776,7 +68355,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida ózingiz uzişingiz mumkin. Kompaniya va xodimlar ulanişlarini taşkilot egasi yoki administratori "
+                "v": " sahifasida uzişingiz mumkin. Taşkilot egasi yoki administrator kompaniya va xodimlar ulanişlarini "
               },
               {
                 "t": "strong",
@@ -65784,7 +68363,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida bekor qila oladi. Bekor qilingan yoki uzilgan ulanişni davom ettirib bólmaydi, uni ulagan xodim qaytadan ulaşi kerak."
+                "v": " sahifasida bekor qila oladi. Bekor qilingan yoki uzilgan ulaniş tiklanmaydi, egasi uni qaytadan ulaşi kerak."
               }
             ]
           }
@@ -66244,7 +68823,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Boşqa tizim óz vositalaridan foydalanişga imkon berişi mumkin. Buning uçun Model Context Protocol, qisqaça MCP işlatiladi. Yordamçi bunday vositadan faqat administrator aynan óşa vositani tekşirgandan keyin foydalana oladi."
+                "v": "Boşqa tizimlar óz vositalarini Ensemus’ga oçişi mumkin. Bu Model Context Protocol, qisqaça MCP orqali işlaydi. Yordamçi bunday vositadan faqat administrator uni tekşirgandan keyin foydalanadi."
               }
             ]
           },
@@ -66279,7 +68858,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólmasa, undan şuni sozlaşni sórang. Keyin administrator şu turdagi ulanişni qóşadi. Ensemus tizimga parol ham, kalit ham yubormaydi. Şuning uçun ulardan birini talab qiladigan tizimni hozirça ulab bólmaydi."
+                "v": " bólmasa, undan şuni sozlaşni sórang. Keyin administrator şu turdagi ulanişni qóşadi. Ensemus óşa tizimga parol yoki kalit yubormaydi, şuning uçun parol yoki kalit sóraydigan tizimni hozirça ulab bólmaydi."
               }
             ]
           },
@@ -66319,7 +68898,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bandini oçing. Siz qaror qilmaguningizça har bir vosita şu yerda kutib turadi. Vositaning nomi va tavsifi boşqa tizimdan keladi va işonçli hisoblanmaydi, şuning uçun quyidagilarni ózingiz tanlang:"
+                "v": " bandini oçing. Siz qaror qilmaguningizça har bir vosita şu yerda kutib turadi. Vositaning nomi va tavsifini boşqa tizim yozgan, ularga işonib bólmaydi. Şuning uçun quyidagilarni ózingiz tanlang:"
               }
             ]
           },
@@ -66335,7 +68914,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "bu vositadan foydalanayotganda yordamçi kórgan bólişi mumkin bólgan eng maxfiy ma’lumot darajasi. Qat’iy maxfiy ma’lumotlar heç qaçon yuborilmaydi."
+                  "v": "yordamçi eng kópi bilan qaysi maxfiylik darajasidagi ma’lumotni kórgan bólsa, bu vositani işlata oladi. Qat’iy maxfiy ma’lumotlar heç qaçon yuborilmaydi."
                 }
               ]
             ]
@@ -66345,7 +68924,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Boşqa tizim vositani biror jihatdan ózgartirsa, unga berilgan tasdiq darhol bekor bóladi va vosita yangi tekşiruvni kutadi."
+                "v": "Boşqa tizim vositada biror narsani ózgartirsa, tasdiq darhol bekor bóladi va vosita qayta tekşiruvni kutadi."
               }
             ]
           },
@@ -66376,7 +68955,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ostida turadi. Yordamçiga keraklilarini belgilang. Ular orasida biror narsani ózgartiradigan vosita bólsa, yordamçini tekşirişda har doim ikkinçi xodim ham kerak bóladi."
+                "v": " ostida turadi. Yordamçiga keraklilarini belgilang. Ular orasida biror narsani ózgartiradigan vosita bólsa, yordamçini har doim ikkinçi xodim ham tekşiradi."
               }
             ]
           },
@@ -66395,13 +68974,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Faqat óqiydigan vosita darhol işlatiladi. Uning javobi ma’lumot sifatida qabul qilinadi, heç qaçon kórsatma hisoblanmaydi. Juda katta javob rad etiladi."
+                  "v": "Faqat óqiydigan vosita darhol işlatiladi. Uning javobi faqat ma’lumot, yordamçi uni buyruq deb bajarmaydi. Juda katta javob rad etiladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Biror narsani ózgartiradigan vosita inson qarorini kutadi. Qaror qiluvçi xodim tizimni, vositani va yuboriladigan hamma narsani kóradi. Tasdiq faqat şularga tegişli bóladi. Vosita işlatilişidan oldin ózgarsa, heç narsa yuborilmaydi."
+                  "v": "Biror narsani ózgartiradigan vosita inson qarorini kutadi. Qaror qiladigan xodim tizimni, vositani va yuboriladigan hamma narsani kóradi. Tasdiq faqat şularga tegişli bóladi. Vosita işlatilişidan oldin ózgarsa, heç narsa yuborilmaydi."
                 }
               ]
             ]
@@ -66411,7 +68990,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Boşqa tizim ózgariş bajarilganini aniq aytmasa, Ensemus natijani noma’lum deb qayd etadi, uni óziça heç qaçon takrorlamaydi va xodimdan tekşirib kórişni sóraydi. "
+                "v": "Boşqa tizim ózgariş bajarilganini aniq aytmasa, natija noma’lum deb yoziladi. Ensemus uni óziça heç qaçon takrorlamaydi, xodimdan tekşirişni sóraydi. "
               },
               {
                 "t": "link",
@@ -66843,7 +69422,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " taşkilotingizdagi narsalarni nomi bóyiça, hujjatlarni esa içidagi sózlar bóyiça topadi."
+                "v": " taşkilotingizdagi hamma narsani nomi bóyiça, hujjatlarni esa içidagi sózlar bóyiça topadi."
               }
             ]
           },
@@ -66878,7 +69457,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Har bir natijada uning nima ekani yozilgan. Natijani bossangiz, uning óz sahifasi oçiladi."
+                "v": " tugmasini bosing. Har bir natija yonida uning nima ekani yoziladi. Natijani bossangiz, sahifasi oçiladi."
               }
             ]
           },
@@ -66914,7 +69493,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Faqat ózingizga oçiq narsalar. Sizga oçilmagan mijoz, vazifa, yozuv yoki hujjat natijalarda çiqmaydi va nimadir kórsatilmagani haqida heç narsa aytilmaydi. Fakt faqat u nima haqida ekanini va unga asos bólgan barça manbalarni kóra olsangiz çiqadi."
+                "v": "Faqat ózingizga oçiq narsalar. Sizga oçilmagan mijoz, vazifa, yozuv yoki hujjat natijalarda çiqmaydi va bu haqda aytilmaydi ham. Fakt çiqişi uçun u kim yoki nima haqida ekanini va barça manbalarini kóra olişingiz kerak."
               }
             ]
           },
@@ -66940,7 +69519,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Eng mos natijalarning çeklangan soni kórsatiladi. Keraklisi çiqmasa, aniqroq sóz yozing."
+                  "v": "Faqat eng mos bir neçta natija kórsatiladi. Keraklisi çiqmasa, aniqroq sóz yozing."
                 }
               ]
             ]
@@ -66964,7 +69543,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yozuvi siz kóra oladigan narsalar orasida mosi yóqligini bildiradi. Qisqaroq sózni yoki nomdagi bitta tóliq sózni yozib kóring."
+                "v": " yozuvi siz kóra oladigan narsalar orasida mosi yóqligini bildiradi. Qisqaroq yozib kóring yoki nomidagi bitta sózni tóliq yozing."
               }
             ]
           },
@@ -66983,7 +69562,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsani. Ikki taşkilotda bir xil nomlar bólişi mumkin, lekin har biri faqat óziniki bólgan narsalarni topadi."
+                "v": "Heç narsani. Ikki taşkilotda nomlar bir xil bólişi mumkin, lekin har biri faqat ózinikini topadi."
               }
             ]
           }
@@ -68097,7 +70676,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " — kompaniyangizning hujjatlar kutubxonasi. Unga hujjat qóşişingiz, uni kim óqişini tanlaşingiz va izlayotgan sózlaringiz uçragan aniq parçani topişingiz mumkin. Taşkilot egasi yoki administrator AI modelini tasdiqlagan bólsa, savol berib, şu hujjatlar asosida yozilgan javobni ham olasiz."
+                "v": " — kompaniyangizning hujjatlar kutubxonasi. Unga hujjat qóşasiz, uni kim óqişini tanlaysiz va kerakli sózlar uçraydigan joyni topasiz. Taşkilot egasi yoki administrator AI modelini tasdiqlagan bólsa, savol berib, şu hujjatlar asosida javob ham olasiz."
               }
             ]
           },
@@ -68166,7 +70745,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " maydonida hujjat qançalik maxfiy ekanini tanlang. Boşida eng maxfiy daraja, "
+                  "v": " maydonida hujjat qançalik maxfiy ekanini tanlang. Boşida eng yuqori daraja, "
                 },
                 {
                   "t": "strong",
@@ -68174,7 +70753,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tanlangan bóladi."
+                  "v": " turadi."
                 }
               ],
               [
@@ -68280,16 +70859,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
-                "t": "text",
-                "v": "Bu yerdagi "
-              },
-              {
                 "t": "strong",
                 "v": "Oçiq"
               },
               {
                 "t": "text",
-                "v": " darajasi hujjat taşkilotdan taşqarida e’lon qilinadi degani emas."
+                "v": " degani hujjat taşkilotdan taşqarida ham e’lon qilinadi degani emas."
               }
             ]
           },
@@ -68298,7 +70873,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "PDF, Word, PowerPoint, Excel, oddiy matn, Markdown, CSV, HTML va JSON fayllarini qóşiş mumkin, har biri kópi bilan 25 MB. Word, PowerPoint va Excel’ning eski formatdagi fayllarini avval hozirgi formatda saqlang. "
+                "v": "PDF, Word, PowerPoint, Excel, oddiy matn, Markdown, CSV, HTML va JSON fayllarini qóşiş mumkin, har biri kópi bilan 25 MB. Word, PowerPoint va Excel’ning eski formatdagi fayllarini avval yangi formatda saqlang. Har bir fayldan nima óqilişi va fayl nega rad etilişi "
               },
               {
                 "t": "link",
@@ -68307,7 +70882,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida har bir fayldan nima óqilişi va fayl nega rad etilişi mumkinligi yozilgan."
+                "v": " sahifasida yozilgan."
               }
             ]
           },
@@ -68353,7 +70928,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hujjatning holatini kóriş va "
+                "v": "Hujjatni róyxatdan tanlasangiz, holati va "
               },
               {
                 "t": "strong",
@@ -68361,7 +70936,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosiş uçun uni róyxatdan tanlang. Hujjatni qóşgan xodim, taşkilot egalari va administratorlar yana quyidagilarni qila oladi:"
+                "v": " tugmasi çiqadi. Hujjatni qóşgan xodim, taşkilot egalari va administratorlar yana quyidagilarni qila oladi:"
               }
             ]
           },
@@ -68401,7 +70976,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " amalini tanlaş. Keyin uning maxfiyligini qayta pasaytirib bólmaydi."
+                  "v": ". Keyin uni pasaytirib bólmaydi."
                 }
               ],
               [
@@ -68415,7 +70990,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimida uning yangiroq nusxasini yuklaş. Yangi nusxa óqib bólinguniça xodimlar avvalgi versiyadan qidiraveradi. Keyingi nusxani faqat oxirgisi óqib bólingaç yuklaş mumkin."
+                  "v": " bólimida yangi nusxasini yuklaş. Ensemus yangi nusxani óqib bólgunça xodimlar avvalgisidan qidiraveradi. Keyingi nusxani faqat oxirgisi óqib bólingaç yuklaş mumkin."
                 }
               ],
               [
@@ -68440,7 +71015,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Rad etilgan fayl ham, hatto virus tekşiruvida xavfli deb topilgani ham saqlanib turadi."
+                "v": "Rad etilgan fayl ham saqlanib turadi, virus topilgani ham."
               },
               {
                 "t": "text",
@@ -68452,7 +71027,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasi ham bólmaydi. Toza nusxasini yuklang yoki manbani óçiring. "
+                "v": " tugmasi ham yóq. Toza nusxasini yuklang yoki manbani óçiring. "
               },
               {
                 "t": "strong",
@@ -68477,7 +71052,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ulangan hisobdan kelgan faylni kim óqiy olişi bu yerda emas, óşa xizmatning ózida ózgartiriladi."
+                "v": "Ulangan hisobdan kelgan faylni kim óqişini óşa xizmatning ózida ózgartirasiz, bu yerda emas."
               }
             ]
           },
@@ -68490,7 +71065,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Kirişi çeklangan manba"
+                "v": "Hammaga oçiq bólmagan manba"
               },
               {
                 "t": "text",
@@ -68533,7 +71108,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Kópi bilan 10 ta parça çiqadi, har birida hujjatiga havola bóladi."
+                "v": " tugmasini bosing. Kópi bilan 10 ta parça çiqadi, har birida hujjatga havola bor."
               }
             ]
           },
@@ -68543,19 +71118,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Yozgan sózlaringizning hammasi bitta parçada bólişi kerak. Şuning uçun kamroq sóz yozsangiz, kóproq natija çiqadi."
+                  "v": "Yozgan sózlaringizning hammasi bitta parçada uçraşi kerak. Kamroq sóz yozsangiz, kóproq natija çiqadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Qidiruv inglizça sózlarning qóşimçalarini taniydi, masalan “invoice” va “invoices”. Boşqa tillarda sózni hujjatda qanday yozilgan bólsa, şunday yozing."
+                  "v": "Qidiruv inglizça sózning turli şakllarini taniydi, masalan “invoice” va “invoices”. Boşqa tillarda sózni hujjatda qanday yozilgan bólsa, şunday yozing."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Faqat siz óqiy oladigan hujjatlarning joriy versiyasi qidiriladi. Biror narsa natijaga kirmay qolgan bólsa, bu haqda aytilmaydi."
+                  "v": "Faqat siz óqiy oladigan hujjatlarning oxirgi versiyasidan qidiriladi. Biror hujjat natijaga kirmay qolsa, bu aytilmaydi."
                 }
               ],
               [
@@ -68571,11 +71146,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vazifalar, xodimlar va mijozlar orasidan ham qidiriş uçun "
+                "v": "Vazifalar, xodimlar va mijozlarni qidiriş uçun "
               },
               {
                 "t": "link",
-                "v": "Kompaniyangiz bóylab qidiruv",
+                "v": "Kompaniya bóyiça qidiruv",
                 "href": "search"
               },
               {
@@ -68603,7 +71178,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "link",
-                "v": "AI modeli provayderlari va model tanlaş",
+                "v": "AI modellarini qóşiş va tanlaş",
                 "href": "model-providers"
               },
               {
@@ -68664,7 +71239,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tanlangan bóladi. Sahifada tasdiqlangan model bor eng yuqori daraja kórsatilgan bólsa, undan yuqori darajadagi savol saqlanmaydi va yuborilmaydi."
+                  "v": " turadi. Sahifada tasdiqlangan model qaysi darajagaça javob bera olişi yozilgan bólişi mumkin. Undan yuqori darajadagi savol saqlanmaydi va yuborilmaydi."
                 }
               ],
               [
@@ -68678,7 +71253,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " maydonida bittasini tanlang. Model bitta bólsa, tanlaş kerak emas."
+                  "v": " maydonida bittasini tanlang. Model bitta bólsa, tanlaş şart emas."
                 }
               ],
               [
@@ -68714,7 +71289,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida javobda foydalanilgan parçalar kórsatiladi. Javobga tayanişdan oldin ularni óqing, çunki model xato qilişi mumkin."
+                "v": " bólimida javobda foydalanilgan parçalar kórsatiladi. Javobga işonişdan oldin ularni óqing, çunki model xato qilişi mumkin."
               }
             ]
           },
@@ -68723,7 +71298,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus savolingizdagi asosiy sózlarning hammasi uçraydigan parçalarni qidiradi. Hujjatdagi sózlar bilan yozilgan qisqa savolga uzun savolga qaraganda kóproq narsa topiladi."
+                "v": "Ensemus savolingizdagi asosiy sózlarning hammasi uçraydigan parçalarni qidiradi. Savolni qisqa va hujjatdagi sózlar bilan yozsangiz, uzun savolga qaraganda kóproq narsa topiladi."
               }
             ]
           },
@@ -68733,13 +71308,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -68748,7 +71323,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Mos parçalar topilmadi"
+                    "v": "Mos parça topilmadi"
                   }
                 ],
                 [
@@ -68768,7 +71343,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Savol tóxtatildi, sababi sahifada yoziladi. Sababda javoblar uçun berilgan ruxsat tilga olingan bólsa, taşkilot egasi yoki administratordan uni tekşirişni sórang"
+                    "v": "Savol tóxtatildi, sababi sahifada yoziladi. Sababda javoblar uçun ruxsat haqida yozilgan bólsa, uni tekşirişni taşkilot egasi yoki administratordan sórang"
                   }
                 ]
               ],
@@ -68782,7 +71357,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Model işni oxiriga yetkazmadi, çegaraga yetildi yoki biror parça ruxsat etilganidan maxfiyroq edi. Qayta sóraşdan oldin taşkilot egasi yoki administratorga murojaat qiling"
+                    "v": "Model javobni tugatmadi, çegara tóldi yoki biror parça ruxsat etilganidan maxfiyroq çiqdi. Qayta sóraşdan oldin taşkilot egasi yoki administratorga murojaat qiling"
                   }
                 ]
               ]
@@ -68793,7 +71368,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Savol va javoblaringizni faqat ózingiz kórasiz. Javobda foydalanilgan hujjatni kóriş huquqingiz olib qóyilsa, javob ham yóqoladi."
+                "v": "Savol va javoblaringizni faqat ózingiz kórasiz. Javobda işlatilgan hujjat siz uçun yopilsa, javob ham yóqoladi."
               }
             ]
           },
@@ -68803,7 +71378,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -68813,7 +71388,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
@@ -68828,7 +71403,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Fayl hajmi 25 MB dan katta, u qóşilmadi. Kiçikroq fayl biriktiring."
+                    "v": "Fayl 25 MB dan katta, şuning uçun qóşilmadi. Kiçikroq fayl biriktiring."
                   }
                 ],
                 [
@@ -68856,7 +71431,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Manbaning maxfiylik darajasi uni bunça kóp xodimga oçişga imkon bermaydi. Kamroq xodim tanlang."
+                    "v": "Bu manba juda maxfiy, uni bunça kóp xodimga oçib bólmaydi. Kamroq xodim tanlang."
                   }
                 ],
                 [
@@ -68878,7 +71453,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kimlar kóra olişi hujjat saqlanadigan tizimda belgilanadi. Uni óşa yerda ózgartiring."
+                    "v": "Buni kim kóra olişi hujjat saqlanadigan joyda belgilanadi. Uni óşa yerda ózgartiring."
                   }
                 ],
                 [
@@ -68892,7 +71467,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bunday maxfiylik darajasidagi savolga javob beriş uçun tasdiqlangan AI modeli yóq, şuning uçun savol saqlanmadi va yuborilmadi. Savolda bunday maxfiy ma’lumot bólmasa, pastroq darajani tanlang. Aks holda taşkilot egasi yoki administratordan javoblar uçun model tasdiqlaşni sórang."
+                    "v": "Bunçalik maxfiy savolga javob beriş uçun hali birorta AI modeli tasdiqlanmagan, şuning uçun savol saqlanmadi va yuborilmadi. Savolda bunday maxfiy narsa bólmasa, pastroq darajani tanlang. Aks holda taşkilot egasi yoki administratordan javoblar uçun model tasdiqlaşni sórang."
                   }
                 ],
                 [
@@ -68906,7 +71481,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bunday maxfiylik darajasi uçun tasdiqlangan AI modelini tanlang va savolni qayta yuboring. Modellar kórinmasa, avval sahifani yangilang."
+                    "v": "Şunday maxfiy savol uçun tasdiqlangan AI modelini tanlang va savolni qayta yuboring. Modellar kórinmasa, avval sahifani yangilang."
                   }
                 ],
                 [
@@ -68920,7 +71495,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring."
+                    "v": "Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring."
                   }
                 ],
                 [
@@ -70602,7 +73177,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimiga qóşgan hujjatingiz kópi bilan ikki bosqiçda qidiruvga tayyorlanadi. Birinçi bosqiçda sózlar bóyiça qidiruvga tayyorlanadi va AI modeliga heç narsa yuborilmaydi. Ikkinçi bosqiçda ma’no bóyiça qidiruvga tayyorlanadi. Bunda hujjat matni modelga yuboriladi va bu faqat taşkilot egasi yoki administrator ruxsat bergandan keyin bajariladi."
+                "v": " bólimiga qóşgan hujjatingiz kópi bilan ikki bosqiçda qidiruvga tayyorlanadi. Birinçi bosqiçdan keyin u sózlar bóyiça topiladi, AI modeliga esa heç narsa yuborilmaydi. Ikkinçi bosqiç ma’no bóyiça qidiriş uçun kerak. Bunda hujjat matni modelga yuboriladi, şuning uçun avval taşkilot egasi yoki administrator ruxsat berişi kerak."
               }
             ]
           },
@@ -70621,7 +73196,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Fayl qóşganingizda bu óz-ózidan boşlanadi. Ensemus matnni ajratib oladi, uni bir-birini qisman takrorlaydigan qisqa parçalarga bóladi va parçalarni qidiruvga qóşadi. Hujjatni oçib, "
+                "v": "Fayl qóşganingizda bu ózi boşlanadi. Ensemus faylning matnini oladi, uni qisqa parçalarga bóladi (qóşni parçalar bir-birini qisman takrorlaydi) va qidiruvga qóşadi. Hujjatni oçib, "
               },
               {
                 "t": "strong",
@@ -70639,13 +73214,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -70654,7 +73229,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Saqlandi, qayta işlaş navbatida"
+                    "v": "Saqlandi, navbatda turibdi"
                   }
                 ],
                 [
@@ -70727,7 +73302,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Matnda parol yoki kalit borga óxşasa, hujjatning darajasi "
+                "v": "Matnda parol yoki kalit borga óxşasa, hujjat "
               },
               {
                 "t": "strong",
@@ -70735,7 +73310,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " darajasiga kótariladi. Şunda uni jamoa orqali yoki hammaga berilgan ruxsat orqali óqiyotgan xodimlar endi óqiy olmaydi."
+                "v": " darajasiga ótkaziladi. Şunda uni jamoaga yoki hammaga berilgan ruxsat bilan óqib yurgan xodimlar endi óqiy olmaydi."
               }
             ]
           },
@@ -70744,7 +73319,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’ingizda virusga tekşiruv sozlanmagan bólişi mumkin. Bunda "
+                "v": "Ensemus’ingizda virusga tekşiruv sozlanmagan bólişi mumkin. Unda "
               },
               {
                 "t": "strong",
@@ -70760,7 +73335,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb yoziladi, fayl esa baribir óqiladi. Tekşiruv sozlangan bólsa, xavfli deb topilgan fayl "
+                "v": " deb yoziladi, lekin fayl baribir óqiladi. Tekşiruv sozlangan bólsa, xavfli deb topilgan fayl "
               },
               {
                 "t": "strong",
@@ -70847,7 +73422,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yuqori va quyi kolontitullar, izohlar va ózgarişlarni kuzatiş rejimida óçirilgan matn"
+                    "v": "Sahifaning tepasi va pastida takrorlanadigan yozuvlar (kolontitullar), izohlar hamda tuzatişlar rejimida óçirilgan matn"
                   }
                 ]
               ],
@@ -70886,7 +73461,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rasmlar heç qaçon óqilmaydi. Juda uzun fayl butunlay rad etiladi: PDF’da 5 000 dan ortiq sahifa, 2 000 dan ortiq slayd yoki varaq, 20 000 dan ortiq parça bólsa. Fayl siǵişi uçun heç qaçon qisqartirilmaydi."
+                "v": "Rasmlar heç qaçon óqilmaydi. Juda uzun fayl butunlay rad etiladi: PDF’da 5 000 dan ortiq sahifa, 2 000 dan ortiq slayd yoki varaq, 20 000 dan ortiq parça bólsa. Ensemus faylni siǵdiriş uçun heç qaçon qisqartirmaydi."
               }
             ]
           },
@@ -70914,7 +73489,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sózlar bóyiça qidiruv siz yozgan sózlarni topadi. Ma’no bóyiça qidiruv esa şu fikr boşqa sózlar bilan aytilgan parçani ham topişi mumkin. Bunga tayyorlaş uçun Ensemus "
+                "v": "Sózlar bóyiça qidiruv siz yozgan sózlarni topadi. Ma’no bóyiça qidiruv esa şu fikr boşqa sózlar bilan aytilgan parçani ham topişi mumkin. Buning uçun Ensemus "
               },
               {
                 "t": "strong",
@@ -70922,7 +73497,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " AI modeliga yuboradi, model esa ma’noni bildiradigan sonlarni qaytaradi. Ensemus bu sonlarni hujjat bilan birga saqlaydi."
+                "v": " AI modeliga yuboradi, model esa uning ma’nosini bildiradigan sonlarni qaytaradi. Ensemus bu sonlarni hujjat bilan birga saqlaydi."
               }
             ]
           },
@@ -70931,7 +73506,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu bosqiçda quyidagi şartlarning hammasi bajarilmaguniça heç narsa yuborilmaydi:"
+                "v": "Bu bosqiçda quyidagi şartlarning hammasi bajarilmagunça heç narsa yuborilmaydi:"
               }
             ]
           },
@@ -70949,7 +73524,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " ruxsatini bergan. Butun taşkilot uçun berilgan ruxsat hujjatlarni qidiruvga tayyorlaşga tegişli emas."
+                  "v": " ruxsatini bergan. Butun taşkilot uçun berilgan ruxsat bu işga yetmaydi."
                 }
               ],
               [
@@ -70977,7 +73552,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Parçalar guruh-guruh yuboriladi va har safar bu şartlar qayta tekşiriladi. Yarim yólda ulardan biri bajarilmay qolsa, qolgan parçalar yuborilmaydi. Yuborib bólingan matnni qaytarib olib bólmaydi."
+                "v": "Parçalar guruh-guruh yuboriladi va har safar bu şartlar qayta tekşiriladi. Yarim yólda bitta şart buzilsa, qolgan parçalar yuborilmaydi. Yuborib bólingan matnni qaytarib olib bólmaydi."
               }
             ]
           },
@@ -71099,7 +73674,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Avvaldan qóşilgan hujjatlar darhol emas, keyinroq, davriy tekşiruvda qidiruvga tayyorlanadi. Bu bajarilmasa, sahifada "
+                "v": "Oldin qóşilgan hujjatlar darhol emas, keyinroq, navbatdagi muntazam tekşiruvda tayyorlanadi. Bu bajarilmasa, sahifada "
               },
               {
                 "t": "strong",
@@ -71120,7 +73695,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yangi murojaatlarni tóxtatadi. Qidiruvga tayyorlab bólingan ma’lumotlar óçirilmaydi."
+                "v": " yangi murojaatlarni tóxtatadi. Tayyorlab bólingan ma’lumotlar óçirilmaydi."
               }
             ]
           },
@@ -71152,7 +73727,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " deb yoziladi. Heç narsa yuborilmagan bóladi."
+                  "v": " deb yoziladi. Demak, heç narsa yuborilmagan."
                 }
               ],
               [
@@ -71166,12 +73741,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "link",
-                  "v": "kompaniya bóylab qidiruv",
+                  "v": "Kompaniya bóyiça qidiruv",
                   "href": "search"
                 },
                 {
                   "t": "text",
-                  "v": " faqat sózlardan foydalanadi. Ma’no bóyiça qidiruvga tayyorlangan hujjat uçun ham şunday."
+                  "v": " faqat sózlarni qidiradi. Ma’no bóyiça tayyorlangan hujjatda ham şunday."
                 }
               ]
             ]
@@ -71191,7 +73766,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Matn boşqa hollarda ham modelga yuborilişi mumkin, ular uçun "
+                "v": "Matn modelga boşqa hollarda ham yuborilişi mumkin. Ularga "
               },
               {
                 "t": "strong",
@@ -71213,7 +73788,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Yordamçining sozlamalarida hujjat belgilangan bólsa, işga tuşiriş paytida uning parçalari yordamçi foydalanadigan modelga yuborilişi mumkin. Bunda yordamçi kim uçun işlayotgan bólsa, óşa xodimning ruxsatlari va kompaniyangizning ma’lumotlarga oid qoidalari amal qiladi."
+                  "v": " Yordamçining sozlamalarida hujjat tanlangan bólsa, iş paytida uning parçalari yordamçining modeliga yuborilişi mumkin. Bunda yordamçi qaysi xodim uçun işlayotgan bólsa, óşa xodimning ruxsatlari va kompaniyangizning ma’lumotlar haqidagi qoidalari amal qiladi."
                 }
               ],
               [
@@ -72703,7 +75278,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Fakt — kompaniyangiz tayanadigan bitta qisqa ma’lumot, masalan muddat yoki aloqa ma’lumoti. Har bir fakt hujjatdagi parçaga asoslanadi va unga faqat ikkinçi xodim tekşirganidan keyin işonsa bóladi. Faktlar kompaniyaning Ensemus’da kóriş va tekşiriş mumkin bólgan xotirasidir."
+                "v": "Fakt — kompaniyangiz tayanadigan bitta qisqa ma’lumot, masalan muddat yoki aloqa ma’lumoti. Har bir fakt hujjatdagi parçaga tayanadi. Unga faqat ikkinçi xodim tekşirganidan keyin işonsa bóladi. Kompaniyangiz Ensemus’da nimalarni eslab qolganini şu faktlardan kórasiz va tekşirasiz."
               }
             ]
           },
@@ -72875,7 +75450,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uni faqat asosidagi hujjatni ham, fakt tegişli bólgan narsani ham óqiy oladigan xodimlar kóradi. Faktning maxfiylik darajasi şu ikkisidan yuqoriroǵiga teng bóladi. Xodimning hujjatni kóriş huquqi olib qóyilsa, u faktni ham kóra olmaydi."
+                "v": "Faktni kóriş uçun xodim uning hujjatini ham, fakt tegişli bólgan narsani ham óqiy olişi kerak. Faktning maxfiylik darajasi şu ikkisidan yuqoriroǵiniki bilan bir xil bóladi. Xodim hujjatni kóra olmay qolsa, faktni ham kóra olmaydi."
               }
             ]
           },
@@ -72894,7 +75469,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Faktni faqat taşkilot egasi yoki administrator tekşira oladi, lekin ózi taklif qilganini heç qaçon tekşira olmaydi. Faktni óqiy oladigan taşkilot egalari va administratorlarga xabar beriladi, fakt "
+                "v": "Faktni faqat taşkilot egasi yoki administrator tekşira oladi, lekin ózi taklif qilganini emas. Faktni óqiy oladigan taşkilot egalari va administratorlarga xabar boradi, fakt "
               },
               {
                 "t": "strong",
@@ -72930,7 +75505,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimida "
+                  "v": " bólimining "
                 },
                 {
                   "t": "strong",
@@ -73007,7 +75582,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilotingizda faqat bitta taşkilot egasi yoki administrator bólsa, uning óz faktlari şu rolga ega boşqa xodim tekşirguniça "
+                "v": "Taşkilotingizda faqat bitta taşkilot egasi yoki administrator bólsa, uning óz faktlari şunday roldagi boşqa xodim tekşirgunça "
               },
               {
                 "t": "strong",
@@ -73025,7 +75600,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Holatlar nimani anglatadi"
+                "v": "Holatlar nima degani"
               }
             ]
           },
@@ -73070,7 +75645,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ikkinçi xodim parça bu faktni tasdiqlaşiga rozi bólgan"
+                    "v": "Ikkinçi xodim ham parça bu faktni tasdiqlaydi, degan"
                   }
                 ]
               ],
@@ -73098,7 +75673,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Faktga asos bólgan hujjatlardan biri óçirilgan. Qolganlari uni hali ham tasdiqlaydimi, şuni tekşiring"
+                    "v": "Fakt tayangan hujjatlardan biri óçirilgan. Qolganlari uni hali ham tasdiqlaydimi, tekşiring"
                   }
                 ]
               ]
@@ -73109,7 +75684,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hujjatning yangiroq versiyasi paydo bólsa, unga asoslangan faktlarda "
+                "v": "Hujjatning yangiroq versiyasi çiqsa, unga tayangan faktlarda "
               },
               {
                 "t": "strong",
@@ -73136,7 +75711,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Işga tuşiriş paytida yordamçiga "
+                "v": "Yordamçi işlayotganda unga "
               },
               {
                 "t": "strong",
@@ -73144,7 +75719,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " fakt berilişi mumkin. Buning uçun faktga asos bólgan har bir hujjat yordamçining sozlamalarida tanlangan va yangiroq versiyasi yóq bólişi, uning parçalari ham işlatilayotgan bólişi va yordamçi kim uçun işlayotgan bólsa, óşa xodim faktni kóra olişi kerak. Tasdiqlanmagan faktlar yordamçiga berilmaydi. "
+                "v": " fakt berilişi mumkin. Buning uçun fakt tayangan har bir hujjat yordamçining sozlamalarida tanlangan, eng yangi versiyada va parçalari ham şu işda işlatilayotgan bólişi kerak. Yordamçi qaysi xodim uçun işlayotgan bólsa, óşa xodim ham faktni kóra olişi şart. Tasdiqlanmagan faktlar yordamçiga berilmaydi. "
               },
               {
                 "t": "link",
@@ -73199,13 +75774,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Yordamçilarda bir işga tuşirişdan keyingisiga óz-ózidan yiǵilib boradigan alohida kompaniya xotirasi yóq."
+                  "v": "Yordamçilarda işdan işga ózi yiǵilib boradigan alohida kompaniya xotirasi yóq."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Fakt sahifasida tasdiqlangan faktga e’tiroz bildirib, tekşiruvni bekor qilib yoki faktni boşqasiga almaştirib bólmaydi. Tasdiqlangan fakt notóǵri bólsa, taşkilot egasiga yoki administratorga ayting. Hujjat óçirilsa, faqat unga asoslangan faktlar ham óçadi. "
+                  "v": "Fakt sahifasida tasdiqlangan faktga e’tiroz bildiriş, tekşiruvni bekor qiliş yoki faktni boşqasiga almaştiriş imkoni yóq. Tasdiqlangan fakt notóǵri bólsa, taşkilot egasiga yoki administratorga ayting. Hujjat óçirilsa, faqat óşa hujjatga tayangan faktlar ham óçadi. "
                 },
                 {
                   "t": "link",
@@ -73225,7 +75800,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -73235,13 +75810,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -73250,7 +75825,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Faktni tasdiqlaydigan parça kerak, uning manbasi hozir ham mavjud bólişi lozim."
+                    "v": "Faktga uni tasdiqlaydigan parça kerak. Parçaning manbasi hali ham oçiq bólişi şart."
                   }
                 ],
                 [
@@ -73264,7 +75839,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Faktni uni taklif qilgan xodim emas, óz hisobi bilan kirgan boşqa xodim tasdiqlaşi kerak."
+                    "v": "Faktni uni taklif qilgan xodimning ózi tasdiqlay olmaydi. Buni boşqa xodim óz hisobiga kirib qilişi kerak."
                   }
                 ],
                 [
@@ -73278,7 +75853,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sababini yozing, bu boşqalarga tuşunarli bóladi."
+                    "v": "Sababini yozing, boşqalar ham bilsin."
                   }
                 ],
                 [
@@ -73296,7 +75871,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring."
+                    "v": "Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring."
                   }
                 ],
                 [
@@ -74708,7 +77283,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimidagi hujjat. Uni bitta xodim yoki jamoa uçun yopişingiz yoki hamma uçun butunlay óçirişingiz mumkin. Ikkalasini ham taşkilot egalari, administratorlari va hujjatni qóşgan xodim qila oladi."
+                "v": " bólimidagi hujjat. Uni bitta xodim yoki jamoaga yopiş yoki hamma uçun butunlay óçiriş mumkin. Ikkalasini ham taşkilot egalari, administratorlar va hujjatni qóşgan xodim qila oladi."
               }
             ]
           },
@@ -74760,7 +77335,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu darhol kuçga kiradi. Hujjatni, uning parçalarini va unga tayangan saqlangan javoblarni ular endi kóra olmaydi. Xodim hujjat oçilgan boşqa jamoada ham bólsa yoki hujjat hammaga oçiq bólsa, huquqi saqlanib qoladi, şuning uçun róyxatning qolgan qismini ham tekşiring."
+                "v": "Bu darhol kuçga kiradi. Hujjatni, uning parçalarini va unga tayangan saqlangan javoblarni ular endi kóra olmaydi. Xodim hujjat oçilgan boşqa jamoada ham bólsa yoki hujjat hammaga oçiq bólsa, uni baribir óqiy oladi. Şuning uçun róyxatning qolgan qismini ham tekşiring."
               }
             ]
           },
@@ -74773,7 +77348,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " orqali hujjatni bir yóla kóproq xodim uçun yopişingiz mumkin. "
+                "v": " orqali hujjatni bir yóla kóproq xodimga yopişingiz mumkin. "
               },
               {
                 "t": "strong",
@@ -74806,7 +77381,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ulangan hisobdan kelgan faylni kim óqiy olişini óşa xizmatning ózida ózgartiring. Ensemus keyingi yangilanişda buni hisobga oladi."
+                "v": "Ulangan hisobdan kelgan faylni kim óqişini óşa xizmatning ózida ózgartiring. Ensemus buni keyingi yangilanişda hisobga oladi."
               }
             ]
           },
@@ -74869,7 +77444,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bandini tanlang. Ikkalasida ham hujjat yopiladi va bir xil narsalar óçiriladi. Faqat yozuvdagi holati farq qiladi."
+                  "v": " bandini tanlang. Ikkalasida ham hujjat yopiladi va bir xil narsalar óçiriladi, faqat yozuvda holati boşqaça kórinadi."
                 }
               ],
               [
@@ -74909,7 +77484,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Şu paytdan boşlab hujjatni heç kim óqiy olmaydi. Keyin saqlangan nusxalar orqa fonda óçiriladi."
+                "v": "Şu paytdan boşlab hujjatni heç kim óqiy olmaydi. Keyin Ensemus saqlangan nusxalarni ózi birin-ketin óçiradi."
               }
             ]
           },
@@ -75009,7 +77584,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yordamçilar undan foydalangan işga tuşirişlarda yozib qoldirgan ma’lumotlar hamda uning asosida yaratilgan fayllar va nusxalangan vazifalar"
+                    "v": "Yordamçilar undan foydalanib işlaganda yozib qoldirgan ma’lumotlar, uning asosida yaratilgan fayllar va nusxalangan vazifalar"
                   }
                 ],
                 [
@@ -75071,7 +77646,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yopiş darhol kuçga kiradi. Nusxalarni óçiriş ham darhol boşlanadi, lekin Ensemus uning qaçon tugaşini aytmaydi. Biror narsa óçirilgani tasdiqlanmasa, Ensemus ózi qayta urinadi: avval 10 daqiqa yoki undan kóproq vaqtdan keyin, muntazam tekşiruvda, keyin esa tobora uzoqroq oraliqlar bilan, kópi bilan taxminan 16 soatda bir marta. Şunday 8 ta urinişdan keyin, ya’ni jami bir yarim kunça ótgaç, u tóxtaydi."
+                "v": "Yopiş darhol kuçga kiradi. Nusxalarni óçiriş ham darhol boşlanadi, lekin Ensemus uning qaçon tugaşini aytmaydi. Biror narsa óçirilgani tasdiqlanmasa, Ensemus ózi qayta urinadi: avval 10 daqiqa yoki undan kóproq vaqtdan keyin, muntazam tekşiruvda, keyin esa oralari tobora uzoqroq bóladi, eng kópi taxminan 16 soat. Şunday 8 ta urinişdan keyin, ya’ni jami bir yarim kunça ótgaç, u tóxtaydi."
               }
             ]
           },
@@ -75128,7 +77703,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sanasi kórsatilgandagina óçiriş tugagan deb hisoblang. "
+                "v": " sanasi kórsatilgandan keyingina óçiriş tugagan deb biling. "
               },
               {
                 "t": "strong",
@@ -75136,7 +77711,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " oxirgi uriniş oxiriga yetmaganini bildiradi. "
+                "v": " degani oxirgi uriniş oxiriga yetmagan. "
               },
               {
                 "t": "strong",
@@ -75144,7 +77719,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bor ekan, bu yakuniy natija emas."
+                "v": " turgan bólsa, bu hali yakuniy natija emas."
               }
             ]
           },
@@ -75154,13 +77729,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -75256,7 +77831,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " uçun allaqaçon taqiq qóyilgan bólsa, hujjatni yopib bólmaydi. Siz "
+                  "v": " uçun allaqaçon taqiq qóyilgan bólsa, hujjatni yopib bólmaydi. "
                 },
                 {
                   "t": "strong",
@@ -75264,7 +77839,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " xabarini kórasiz. Hujjat oçiq qoladi va xodimlar uni óqiyveradi."
+                  "v": " xabari çiqadi. Hujjat oçiq qoladi va xodimlar uni óqiyveradi."
                 }
               ],
               [
@@ -75274,7 +77849,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ", hatto boşqa narsaga qóyilgan bólsa ham, hujjatni yopişga yól qóyadi, lekin uning saqlangan nusxalari qoladi. Sahifada "
+                  "v": ", hatto boşqa narsaga qóyilgan bólsa ham, hujjatni yopişga xalaqit bermaydi, lekin saqlangan nusxalari óçmay qoladi. Sahifada "
                 },
                 {
                   "t": "strong",
@@ -75282,7 +77857,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " deb yoziladi. Urinişlar avvalroq tugab qolsa, taqiq bekor qilingani ularni qayta boşlamaydi. Ensemus’ni boşqaradigan mutaxassisga murojaat qiling."
+                  "v": " deb yoziladi. Urinişlar taqiq bekor qilinişidan oldin tugab qolsa, ular qayta boşlanmaydi. Ensemus’ni boşqaradigan mutaxassisga murojaat qiling."
                 }
               ]
             ]
@@ -75311,11 +77886,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasining manzilini saqlab qóying. Hujjat yopilgaç, róyxatingizdan çiqib ketadi va unga şu manzil orqali qaytasiz. Taşkilot egalari va administratorlari uni róyxatda "
+                  "v": " sahifasining manzilini saqlab qóying. Hujjat yopilgaç, róyxatingizdan çiqib ketadi, unga faqat şu manzil orqali qaytasiz. Taşkilot egalari va administratorlar uni róyxatda "
                 },
                 {
                   "t": "strong",
-                  "v": "Kirişi çeklangan manba"
+                  "v": "Hammaga oçiq bólmagan manba"
                 },
                 {
                   "t": "text",
@@ -75325,7 +77900,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Hujjat ma’no bóyiça qidiruvga tayyorlangan bólsa, uning matni AI modeliga yuborilgan. Hujjatni bu yerda óçiriş model provayderidagi ma’lumotga ta’sir qilmaydi. "
+                  "v": "Hujjat ma’no bóyiça qidiruvga tayyorlangan bólsa, uning matni AI modeliga yuborilgan. Hujjatni bu yerda óçirsangiz ham, provayderga yuborilgani óçmaydi. "
                 },
                 {
                   "t": "link",
@@ -75340,7 +77915,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Butun ulanişni tugatiş uçun "
+                  "v": "Ulanişni butunlay uziş uçun "
                 },
                 {
                   "t": "link",
@@ -76572,16 +79147,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
-                "t": "text",
-                "v": "Bu sahifa yozuvlar bir-biri bilan qanday boǵlanganini kórsatadi: vazifa qaysi loyihaga tegişli, unga kim mas’ul va u qaysi jamoada. Ensemus’da u "
-              },
-              {
                 "t": "strong",
                 "v": "Kompaniya boǵlanişlari"
               },
               {
                 "t": "text",
-                "v": " deb ataladi. Bu çizma emas, róyxat."
+                "v": " sahifasida yozuvlar bir-biriga qanday boǵlangani kórinadi: vazifa qaysi loyihaniki, unga kim mas’ul va u qaysi jamoada işlaydi. Bu çizma emas, róyxat."
               }
             ]
           },
@@ -76656,7 +79227,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida siz tanlagan yozuvdan kópi bilan uç qadam naridagi yozuvlar róyxati çiqadi. Har bir yozuvda uning turi, masalan "
+                "v": " bólimida tanlagan yozuvingizdan kópi bilan uç qadam naridagi yozuvlar çiqadi. Har bir yozuvda uning turi, masalan "
               },
               {
                 "t": "strong",
@@ -76704,7 +79275,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ", hamda u neça qadam narida ekani kórsatiladi."
+                "v": ", va u neça qadam narida ekani yoziladi."
               }
             ]
           },
@@ -76713,7 +79284,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir boǵlanişni sóz bilan óqiş uçun "
+                "v": "Har bir boǵlaniş sóz bilan qanday yozilganini óqiş uçun "
               },
               {
                 "t": "strong",
@@ -76734,12 +79305,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "link",
-                "v": "Kompaniyangiz bóylab qidiruv",
+                "v": "Kompaniya bóyiça qidiruv",
                 "href": "search"
               },
               {
                 "t": "text",
-                "v": " sahifasidan foydalaning."
+                "v": " orqali toping."
               }
             ]
           },
@@ -76762,7 +79333,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonida mijozlar va loyihalar taklif qilinmaydi. Loyihaga tegişli vazifani tanlang. Şunda loyiha va uning mijozi róyxatda paydo bóladi, ulardan istalganini tanlay olasiz."
+                "v": " maydonida mijozlar va loyihalar çiqmaydi. Loyihaga tegişli vazifani tanlang. Şunda loyiha va uning mijozi róyxatda paydo bóladi, ulardan istalganini tanlay olasiz."
               }
             ]
           },
@@ -76779,7 +79350,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " róyxatiga hamma narsa siǵmaydi. Unda hujjatlaringiz va vazifalaringizning faqat birinçi sahifasi taklif qilinadi. Kerakli yozuv yóq bólsa, unga yaqinroǵidan, masalan, mas’ul xodimdan boşlang."
+                "v": " róyxatiga hamma narsa siǵmaydi. Unda hujjatlar va vazifalaringizning faqat birinçi sahifasi çiqadi. Kerakli yozuv yóq bólsa, unga yaqinroǵidan, masalan, mas’ul xodimdan boşlang."
               }
             ]
           },
@@ -76798,7 +79369,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ularni siz çizmaysiz. Ular xodimlar allaqaçon kiritgan ma’lumotlardan kelib çiqadi:"
+                "v": "Boǵlanişlarni ózingiz çizmaysiz. Ular xodimlar kiritib bólgan ma’lumotlardan olinadi:"
               }
             ]
           },
@@ -76808,25 +79379,25 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Loyiha tegişli bólgan mijoz va vazifa tegişli bólgan loyiha."
+                  "v": "Loyiha qaysi mijozniki va vazifa qaysi loyihaniki ekani."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Boşqa vazifaning qismi bólgan vazifa."
+                  "v": "Vazifa boşqa vazifaning bir qismi ekani."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Vazifaga mas’ul xodim va vazifa topşirilgan xodim."
+                  "v": "Vazifaga kim mas’ul va u kimga topşirilgani."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Xodimlar qaysi jamoalarda ekani va boşqa jamoalar içidagi jamoalar."
+                  "v": "Xodim qaysi jamoalarda ekani va jamoa qaysi jamoaning içida ekani."
                 }
               ]
             ]
@@ -76836,7 +79407,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ulardan biri ózgarsa, boǵlaniş ham ózgaradi. Boǵlanişni tuzatiş uçun u kelib çiqqan yozuvni tuzating. Bu haqda "
+                "v": "Ulardan biri ózgarsa, boǵlaniş ham ózgaradi. Boǵlaniş notóǵri bólsa, u olingan yozuvni tuzating. Bu haqda "
               },
               {
                 "t": "link",
@@ -76872,7 +79443,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Boşqa boǵlanişlarni, masalan, hujjatdan mijozga boǵlanişni faqat taşkilot egasi yoki administratori "
+                "v": "Boşqa boǵlanişlarni, masalan hujjat bilan mijoz orasidagisini, faqat taşkilot egasi yoki administrator "
               },
               {
                 "t": "link",
@@ -76881,7 +79452,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " orqali qóşa oladi. Buni qiladigan sahifa yóq. Şuning uçun siz yuklagan hujjat, hatto matnida mijoz nomi bólsa ham, boşida heç narsaga boǵlanmagan bóladi."
+                "v": " orqali qóşa oladi. Buning uçun alohida sahifa yóq. Şuning uçun yuklagan hujjatingiz, matnida mijoz nomi bólsa ham, boşida heç narsaga boǵlanmagan bóladi."
               }
             ]
           },
@@ -76900,7 +79471,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Faqat oçişga ruxsatingiz bor yozuvlar kórinadi. Siz kóra olmaydigan yozuv va faqat u orqali yetib boriladigan hamma narsa róyxatga kirmaydi. Sahifa nimadir kórsatilmaganini aytmaydi, şuning uçun bitta yozuvdan boşlagan ikki xodimda har xil róyxat çiqişi mumkin."
+                "v": "Faqat oçişga ruxsatingiz bor yozuvlar kórinadi. Siz kóra olmaydigan yozuv róyxatga kirmaydi, faqat u orqali boǵlangan narsalar ham. Sahifa nimadir kórsatilmaganini aytmaydi, şuning uçun bitta yozuvdan boşlagan ikki xodimda har xil róyxat çiqişi mumkin."
               }
             ]
           },
@@ -76920,13 +79491,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -76949,7 +79520,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Boǵlanişlar bu yerga siǵmaydigan darajada kóp, şuning uçun faqat eng yaqinlari kórsatildi."
+                    "v": "Boǵlanişlar juda kóp, şuning uçun faqat eng yaqinlari kórsatildi."
                   }
                 ],
                 [
@@ -76997,19 +79568,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Yozuvlar ótmişda qanday boǵlanganini kórsatmaydi."
+                  "v": "Yozuvlar avval qanday boǵlanganini kórsatmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Turi bóyiça saralaş, uç qadamdan nariga ótiş, róyxatni saqlaş yoki yuklab oliş mumkin emas."
+                  "v": "Turi bóyiça ajratmaydi, uç qadamdan nariga ótmaydi, róyxatni saqlamaydi va yuklab bermaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Undan foydalanganingizda AI modeliga heç narsa yuborilmaydi."
+                  "v": "AI modeliga heç narsa yubormaydi."
                 }
               ]
             ]
@@ -77701,7 +80272,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ". You cannot change it later."
+              "v": ". You can change it later."
             }
           ],
           [
@@ -77986,6 +80557,206 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         ]
       },
       {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "To change the order, choose one under "
+          },
+          {
+            "t": "strong",
+            "v": "Sort by"
+          },
+          {
+            "t": "text",
+            "v": " and press "
+          },
+          {
+            "t": "strong",
+            "v": "Sort records"
+          },
+          {
+            "t": "text",
+            "v": ": by name, newest or oldest, recently changed, or by any field that can be used for filtering. Records without a value in that field come last."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Import records from a CSV file"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open the type and press "
+            },
+            {
+              "t": "strong",
+              "v": "Import CSV"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose the file and press "
+            },
+            {
+              "t": "strong",
+              "v": "Show what it holds"
+            },
+            {
+              "t": "text",
+              "v": ". Nothing is imported yet."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "Match the columns"
+            },
+            {
+              "t": "text",
+              "v": ", check which column goes to "
+            },
+            {
+              "t": "strong",
+              "v": "Record name"
+            },
+            {
+              "t": "text",
+              "v": " and to each field. Choose "
+            },
+            {
+              "t": "strong",
+              "v": "Leave empty"
+            },
+            {
+              "t": "text",
+              "v": " for a field the file does not have."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose "
+            },
+            {
+              "t": "strong",
+              "v": "Who can see these records"
+            },
+            {
+              "t": "text",
+              "v": ". "
+            },
+            {
+              "t": "strong",
+              "v": "Restricted"
+            },
+            {
+              "t": "text",
+              "v": " is already chosen, and you cannot go below the type's own level."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Press "
+            },
+            {
+              "t": "strong",
+              "v": "Import"
+            },
+            {
+              "t": "text",
+              "v": " with the number of records."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Only CSV files work, with column names in the first row, up to 1,000 rows and 2 MB. In Excel, choose "
+          },
+          {
+            "t": "strong",
+            "v": "Save as"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "CSV UTF-8"
+          },
+          {
+            "t": "text",
+            "v": ". The values are checked like the ones you type in the form: a date like "
+          },
+          {
+            "t": "code",
+            "v": "2026-03-31"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "code",
+            "v": "true"
+          },
+          {
+            "t": "text",
+            "v": " or "
+          },
+          {
+            "t": "code",
+            "v": "false"
+          },
+          {
+            "t": "text",
+            "v": ", and a number with a point, such as "
+          },
+          {
+            "t": "code",
+            "v": "1500.5"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If any row has a problem, nothing is imported. You see each row's number in the file and what to fix. Correct the file and choose it again, or import the other rows without them. The imported records are yours."
+          }
+        ]
+      },
+      {
         "b": "h",
         "level": 2,
         "inline": [
@@ -78161,6 +80932,105 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
+            "v": "Rename, archive or restore a type"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Owners and admins do this at the bottom of the type's page."
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Rename this type"
+            },
+            {
+              "t": "text",
+              "v": ", enter the new name and press "
+            },
+            {
+              "t": "strong",
+              "v": "Save name"
+            },
+            {
+              "t": "text",
+              "v": ". Links and integrations keep working."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Archive this type"
+            },
+            {
+              "t": "text",
+              "v": ", tick the box and press "
+            },
+            {
+              "t": "strong",
+              "v": "Archive"
+            },
+            {
+              "t": "text",
+              "v": ". The type leaves the list and takes no new records. Nothing is deleted: its records can still be read, found and removed, but not changed."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "To bring it back, open "
+            },
+            {
+              "t": "strong",
+              "v": "Archived types"
+            },
+            {
+              "t": "text",
+              "v": " under the list, choose the type and press "
+            },
+            {
+              "t": "strong",
+              "v": "Restore this type"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "A copy of your company's data includes archived types and their records. The copy does not say which types were archived."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
             "v": "What it cannot do"
           }
         ]
@@ -78177,7 +81047,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "You cannot rename, archive or delete a record type."
+              "v": "You cannot delete a record type. Archive it instead."
             }
           ],
           [
@@ -78197,7 +81067,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "You cannot import a list from a file, or sort the records."
+              "v": "You cannot import an Excel file directly, update existing records from a file, or import connections between records."
             }
           ]
         ]
@@ -78336,6 +81206,26 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
+                "v": "This record type is archived. Restore it first, then try again."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "The type takes no new records or changes"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Ask an owner or admin to restore it"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
                 "v": "Confirm it is you with your authenticator app, then try again."
               }
             ],
@@ -78385,7 +81275,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’da óz róyxatlaringizni, masalan, yetkazib beruvçilar yoki jihozlar róyxatini ózingiz tanlagan maydonlar bilan yuritişingiz mumkin. Ekranda ular "
+                "v": "Ensemus’da óz róyxatlaringizni, masalan, yetkazib beruvçilar yoki jihozlar róyxatini ózingiz tanlagan maydonlar bilan yuritişingiz mumkin. Ular "
               },
               {
                 "t": "strong",
@@ -78393,7 +81283,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb ataladi. Reyestr qanday maydonlar borligini belgilaydi. Yozuv — reyestrdagi bitta qayd, masalan, bitta yetkazib beruvçi."
+                "v": " deb ataladi. Reyestrda qanday maydonlar borligi belgilanadi. Yozuv — reyestrdagi bitta qator, masalan, bitta yetkazib beruvçi."
               }
             ]
           },
@@ -78402,7 +81292,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Reyestrlarni taşkilot egalari va administratorlari yaratadi va ózgartiradi. Yozuvlarni hamma qóşa oladi."
+                "v": "Reyestrlarni taşkilot egalari va administratorlar yaratadi va ózgartiradi. Yozuvlarni hamma qóşa oladi."
               }
             ]
           },
@@ -78471,7 +81361,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yozuvga mas’ul xodim hamda taşkilot egalari va administratorlari"
+                    "v": "Yozuvga mas’ul xodim hamda taşkilot egalari va administratorlar"
                   }
                 ]
               ],
@@ -78485,7 +81375,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Faqat yozuvga mas’ul xodim. Taşkilot egalari va administratorlari uni kóra olmaydi"
+                    "v": "Faqat yozuvga mas’ul xodim. Taşkilot egalari va administratorlar uni kóra olmaydi"
                   }
                 ]
               ]
@@ -78496,7 +81386,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yozuvni yaratgan xodim unga mas’ul bóladi. Yozuvni óşa xodim va uni kóra oladigan taşkilot egasi yoki administratori ózgartira oladi."
+                "v": "Yozuvni yaratgan xodim unga mas’ul bóladi. Yozuvni óşa xodim va uni kóra oladigan taşkilot egasi yoki administrator ózgartira oladi."
               }
             ]
           },
@@ -78505,7 +81395,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Daraja reyestrning ózini emas, yozuvlarni himoya qiladi. Reyestr nomini va maydonlari nomlarini taşkilotdagi hamma kóra oladi."
+                "v": "Daraja reyestrning ózini emas, undagi yozuvlarni himoya qiladi. Reyestr nomini va maydonlari nomlarini taşkilotdagi hamma kóra oladi."
               }
             ]
           },
@@ -78547,7 +81437,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " maydonini tóldiring. Nomni keyin ózgartirib bólmaydi."
+                  "v": " maydonini tóldiring. Nomni keyin ózgartiriş mumkin."
                 }
               ],
               [
@@ -78565,7 +81455,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " oldindan tanlangan. Jamoa birga foydalanadigan róyxat uçun boşqa darajani tanlang."
+                  "v": " oldindan tanlangan. Róyxatdan butun jamoa foydalansa, boşqa darajani tanlang."
                 }
               ],
               [
@@ -78685,7 +81575,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bitta reyestrda 64 ta maydon va 16 ta boǵlaniş bólişi mumkin. Filtrlaş uçun kópi bilan 8 ta maydondan foydalaniladi. Reyestrlar tayyor yeçim bilan birga ham qóşilişi mumkin. Bu haqda "
+                "v": "Bitta reyestrda 64 ta maydon va 16 ta boǵlaniş bólişi mumkin. Kópi bilan 8 ta maydon bóyiça filtrlaş mumkin. Reyestrlar tayyor yeçim bilan birga ham qóşilişi mumkin. Bu haqda "
               },
               {
                 "t": "link",
@@ -78814,12 +81704,204 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "link",
-                "v": "Kompaniyangiz bóylab qidiruv",
+                "v": "Kompaniya bóyiça qidiruv",
                 "href": "search"
               },
               {
                 "t": "text",
                 "v": " ham topadi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Tartibni ózgartiriş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Saralaş"
+              },
+              {
+                "t": "text",
+                "v": " róyxatidan birini tanlang va "
+              },
+              {
+                "t": "strong",
+                "v": "Yozuvlarni saralaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing: nomi bóyiça, avval yangilari yoki eskilari, yaqinda ózgarganlari yoki filtrlaş mumkin bólgan istalgan maydon bóyiça. Şu maydoni bóş yozuvlar oxirida turadi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yozuvlarni CSV fayldan import qiliş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Reyestrni oçing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "CSV import qiliş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Faylni tanlang va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Içini kórsatiş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing. Hali heç narsa import qilinmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Ustunlarni moslang"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimida "
+                },
+                {
+                  "t": "strong",
+                  "v": "Yozuv nomi"
+                },
+                {
+                  "t": "text",
+                  "v": " va har bir maydon uçun ustunni tekşiring. Faylda yóq maydon uçun "
+                },
+                {
+                  "t": "strong",
+                  "v": "Bóş qoldiriş"
+                },
+                {
+                  "t": "text",
+                  "v": " bandini tanlang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Bu yozuvlarni kim kóradi"
+                },
+                {
+                  "t": "text",
+                  "v": " maydonida darajani tanlang. "
+                },
+                {
+                  "t": "strong",
+                  "v": "Qat’iy maxfiy"
+                },
+                {
+                  "t": "text",
+                  "v": " oldindan tanlangan, reyestr darajasidan oçiqroq qilib bólmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Yozuvlar soni yozilgan "
+                },
+                {
+                  "t": "strong",
+                  "v": "import qiliş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Faqat CSV fayl işlaydi: birinçi qatorda ustun nomlari, kópi bilan 1 000 qator va 2 MB. Excel’da faylni saqlayotganda "
+              },
+              {
+                "t": "strong",
+                "v": "Saqlaş turi"
+              },
+              {
+                "t": "text",
+                "v": " róyxatidan "
+              },
+              {
+                "t": "strong",
+                "v": "CSV UTF-8"
+              },
+              {
+                "t": "text",
+                "v": " turini tanlang. Qiymatlar qólda kiritilgandek tekşiriladi: sana "
+              },
+              {
+                "t": "code",
+                "v": "2026-03-31"
+              },
+              {
+                "t": "text",
+                "v": " kórinişida, "
+              },
+              {
+                "t": "code",
+                "v": "true"
+              },
+              {
+                "t": "text",
+                "v": " yoki "
+              },
+              {
+                "t": "code",
+                "v": "false"
+              },
+              {
+                "t": "text",
+                "v": ", sonda esa nuqta, masalan "
+              },
+              {
+                "t": "code",
+                "v": "1500.5"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Bitta qatorda xato bólsa ham, heç narsa import qilinmaydi. Har bir xato qatorning fayldagi raqami va nimani tuzatiş kerakligi kórsatiladi. Faylni tuzatib, qayta tanlang yoki qolgan qatorlarni ularsiz import qiling. Import qilingan yozuvlarga siz mas’ul bólasiz."
               }
             ]
           },
@@ -78851,7 +81933,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Yozuvning maxfiylik darajasini faqat uni kóra oladigan taşkilot egasi yoki administratori pasaytira oladi. Avval u autentifikator ilovasi orqali şaxsini tasdiqlaydi."
+                  "v": " tugmasini bosing. Yozuvning maxfiylik darajasini faqat uni kóra oladigan taşkilot egasi yoki administrator pasaytira oladi. Bundan oldin u autentifikator ilovasi orqali şaxsini tasdiqlaydi."
                 }
               ],
               [
@@ -78881,7 +81963,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Boǵlaniş boşqa yozuvda emas, şu yozuvda kórinadi. Uni "
+                  "v": " tugmasini bosing. Boǵlaniş faqat şu yozuvda kórinadi, ikkinçisida kórinmaydi. Olib taşlaş uçun "
                 },
                 {
                   "t": "strong",
@@ -78889,7 +81971,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasi olib taşlaydi."
+                  "v": " tugmasini bosing."
                 }
               ],
               [
@@ -78907,7 +81989,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Yozuv róyxatlardan va qidiruvdan darhol yóqoladi, uni qaytarib bólmaydi. Ensemus’da yozuv óçirilgani haqida belgi qoladi."
+                  "v": " tugmasini bosing. Yozuv róyxat va qidiruvdan darhol yóqoladi, uni qaytarib bólmaydi. Ensemus’da faqat yozuv óçirilgani haqida belgi qoladi."
                 }
               ]
             ]
@@ -78927,7 +82009,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egalari va administratorlari "
+                "v": "Taşkilot egalari va administratorlar "
               },
               {
                 "t": "strong",
@@ -78943,7 +82025,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosadi. Ixtiyoriy maydonlar va boǵlanişlar qóşiş, tanlov variantlarini qóşiş, maydon nomini ózgartiriş va majburiy maydonni ixtiyoriy qiliş mumkin."
+                "v": " tugmasini bosadi. Tóldiriş şart bólmagan maydonlar, boǵlanişlar va tanlov variantlarini qóşiş, maydon nomini ózgartiriş hamda majburiy maydonni ixtiyoriy qiliş mumkin."
               }
             ]
           },
@@ -78952,7 +82034,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Mavjud yozuvlar fonda yangilanadi. "
+                "v": "Eski yozuvlarni Ensemus ózi birin-ketin yangilaydi. "
               },
               {
                 "t": "strong",
@@ -78960,7 +82042,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida neçta yozuv yangilangani kórinadi. Yangilab bólmagan yozuv avvalgi versiyasida qoladi. Mas’ul xodim uni tuzatgaç, "
+                "v": " bólimida neçta yozuv yangilangani kórinadi. Yangilanmagan yozuv avvalgi holiça qoladi. Mas’ul xodim uni tuzatgaç, "
               },
               {
                 "t": "strong",
@@ -78981,7 +82063,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " amali yangi darajadan past bólgan har bir yozuvni şu darajaga kótaradi. Yangi darajaga ruxsati yóq xodimlar yozuvlarni boşqa kóra olmaydi, buni ortga qaytarib bólmaydi."
+                "v": " amali yangi darajadan past bólgan har bir yozuvni şu darajaga kótaradi. Yangi darajani kórişga ruxsati yóq xodimlar yozuvlarni boşqa kóra olmaydi. Buni ortga qaytarib bólmaydi."
               }
             ]
           },
@@ -78991,7 +82073,98 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Nima qila olmaysiz"
+                "v": "Reyestr nomini ózgartiriş, arxivlaş yoki qaytariş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Buni taşkilot egalari va administratorlar reyestr sahifasining pastida qiladi."
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Nomini ózgartiriş"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimini oçing, yangi nomni yozing va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Nomni saqlaş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing. Havolalar va ulangan tizimlar işlayveradi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Reyestrni arxivlaş"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimini oçing, katakçani belgilang va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Arxivlaş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing. Reyestr róyxatdan çiqadi va unga yangi yozuv qóşilmaydi. Heç narsa óçmaydi: yozuvlarni óqiş, topiş va óçiriş mumkin, ózgartirib bólmaydi."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Qaytariş uçun róyxat ostidagi "
+                },
+                {
+                  "t": "strong",
+                  "v": "Arxivdagi reyestrlar"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimini oçing, reyestrni tanlang va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Reyestrni qaytariş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kompaniya ma’lumotlari nusxasiga arxivdagi reyestrlar va ularning yozuvlari ham kiradi. Nusxada qaysi reyestr arxivda bólgani yozilmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Nimalarni qilib bólmaydi"
               }
             ]
           },
@@ -79001,13 +82174,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Maydonni olib taşlaş, turini ózgartiriş, reyestr yaratilgandan keyin majburiy qiliş, tanlov variantini olib taşlaş va matn uzunligi çegarasini qisqartiriş mumkin emas. Boǵlanişni ózgartirib ham, olib taşlab ham bólmaydi."
+                  "v": "Maydonni olib taşlaş, turini ózgartiriş, keyinçalik majburiy qiliş, tanlov variantini olib taşlaş va matn uzunligi çegarasini kamaytiriş mumkin emas. Boǵlanişni ózgartirib ham, olib taşlab ham bólmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Reyestr nomini ózgartiriş, uni arxivlaş yoki óçiriş mumkin emas."
+                  "v": "Reyestrni óçirib bólmaydi. Órniga uni arxivlang."
                 }
               ],
               [
@@ -79027,7 +82200,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Róyxatni fayldan import qiliş va yozuvlarni tartiblaş mumkin emas."
+                  "v": "Excel faylining ózini import qiliş, bor yozuvlarni fayldan yangilaş va yozuvlar orasidagi boǵlanişlarni import qiliş mumkin emas."
                 }
               ]
             ]
@@ -79038,7 +82211,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -79047,7 +82220,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xabarlarda “belgilangan joylar” haqida yoziladi, lekin forma maydonni belgilamaydi."
+                "v": "Xabarlarda “belgilangan joylar” deyiladi, lekin sahifada xato maydon belgilanmaydi."
               }
             ]
           },
@@ -79057,13 +82230,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -79078,7 +82251,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Maydonlar notóǵri tuzilgan. Belgilangan joylarni tuzating va qayta urinib kóring."
+                    "v": "Maydonlar notóǵri tuzilgan. Belgilangan joylarni tuzatib, qayta urinib kóring."
                   }
                 ],
                 [
@@ -79106,7 +82279,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlar bu reyestrga mos kelmaydi. Belgilangan joylarni tuzating va qayta urinib kóring."
+                    "v": "Bu ma’lumot reyestrga mos kelmaydi. Belgilangan joylarni tuzatib, qayta urinib kóring."
                   }
                 ],
                 [
@@ -79142,13 +82315,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring."
+                    "v": "Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Boşqa ózgariş oldinroq saqlangan, maydonlardagi avvalgi ózgarişlar hali qóllanmoqda yoki "
+                    "v": "Boşqa ózgariş oldinroq saqlangan, avvalgi ózgariş bóyiça yozuvlar hali yangilanmoqda yoki "
                   },
                   {
                     "t": "strong",
@@ -79162,7 +82335,27 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sahifani qayta yuklang, yangilaniş tugaşini kuting yoki birinçi yozuvning boǵlanişini uzing"
+                    "v": "Sahifani yangilang, yozuvlar yangilanib bólişini kuting yoki birinçi yozuvning boǵlanişini uzing"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Bu reyestr arxivda. Avval uni arxivdan qaytaring, keyin yana urinib kóring."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Reyestrga yozuv qóşib yoki ózgartirib bólmaydi"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Taşkilot egasi yoki administratordan reyestrni qaytarişni sórang"
                   }
                 ]
               ],
@@ -79186,7 +82379,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " tugmasini tanlang, keyin qaytib, saqlang"
+                    "v": " tugmasini bosing, keyin şu oynaga qaytib, saqlang"
                   }
                 ]
               ]
@@ -79385,7 +82578,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ". Изменить его потом нельзя."
+                  "v": ". Его можно изменить потом."
                 }
               ],
               [
@@ -79670,6 +82863,206 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             ]
           },
           {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чтобы изменить порядок, выберите его в поле "
+              },
+              {
+                "t": "strong",
+                "v": "Сортировка"
+              },
+              {
+                "t": "text",
+                "v": " и нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Сортировать записи"
+              },
+              {
+                "t": "text",
+                "v": ": по названию, сначала новые или старые, недавно изменённые или по любому полю, по которому разрешён отбор. Записи без значения в этом поле стоят в конце."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Импорт записей из файла CSV"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте реестр и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Импорт CSV"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Выберите файл и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Показать содержимое"
+                },
+                {
+                  "t": "text",
+                  "v": ". Пока ничего не импортируется."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Сопоставьте столбцы"
+                },
+                {
+                  "t": "text",
+                  "v": " проверьте, какой столбец попадёт в "
+                },
+                {
+                  "t": "strong",
+                  "v": "Название записи"
+                },
+                {
+                  "t": "text",
+                  "v": " и в каждое поле. Если поля в файле нет, выберите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Оставить пустым"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "В поле "
+                },
+                {
+                  "t": "strong",
+                  "v": "Кто увидит эти записи"
+                },
+                {
+                  "t": "text",
+                  "v": " выберите уровень. Сразу выбран уровень "
+                },
+                {
+                  "t": "strong",
+                  "v": "Строго конфиденциально"
+                },
+                {
+                  "t": "text",
+                  "v": ", а сделать записи более открытыми, чем реестр, нельзя."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Импортировать"
+                },
+                {
+                  "t": "text",
+                  "v": " с числом записей."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Подходят только файлы CSV: названия столбцов в первой строке, до 1 000 строк и 2 МБ. В Excel выберите "
+              },
+              {
+                "t": "strong",
+                "v": "Сохранить как"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "CSV UTF-8"
+              },
+              {
+                "t": "text",
+                "v": ". Значения проверяются так же, как введённые вручную: дата в виде "
+              },
+              {
+                "t": "code",
+                "v": "2026-03-31"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "code",
+                "v": "true"
+              },
+              {
+                "t": "text",
+                "v": " или "
+              },
+              {
+                "t": "code",
+                "v": "false"
+              },
+              {
+                "t": "text",
+                "v": ", число с точкой, например "
+              },
+              {
+                "t": "code",
+                "v": "1500.5"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если хотя бы в одной строке есть ошибка, ничего не импортируется. Вы увидите номер каждой такой строки в файле и что исправить. Исправьте файл и выберите его снова или импортируйте остальные строки без них. Ответственным за импортированные записи будете вы."
+              }
+            ]
+          },
+          {
             "b": "h",
             "level": 2,
             "inline": [
@@ -79845,6 +83238,105 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
+                "v": "Как переименовать реестр, убрать в архив и вернуть"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Это делают владельцы и администраторы внизу страницы реестра."
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте "
+                },
+                {
+                  "t": "strong",
+                  "v": "Переименовать реестр"
+                },
+                {
+                  "t": "text",
+                  "v": ", введите новое название и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Сохранить название"
+                },
+                {
+                  "t": "text",
+                  "v": ". Ссылки и интеграции продолжат работать."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте "
+                },
+                {
+                  "t": "strong",
+                  "v": "Перенести реестр в архив"
+                },
+                {
+                  "t": "text",
+                  "v": ", поставьте отметку и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Отправить в архив"
+                },
+                {
+                  "t": "text",
+                  "v": ". Реестр уходит из списка и не принимает новые записи. Ничего не удаляется: записи можно читать, находить и удалять, но нельзя менять."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Чтобы вернуть реестр, откройте под списком "
+                },
+                {
+                  "t": "strong",
+                  "v": "Реестры в архиве"
+                },
+                {
+                  "t": "text",
+                  "v": ", выберите его и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Вернуть реестр"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "В копию данных компании входят и реестры из архива, и их записи. В копии не указано, какие реестры были в архиве."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
                 "v": "Чего сделать нельзя"
               }
             ]
@@ -79861,7 +83353,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Нельзя переименовать реестр, отправить его в архив или удалить."
+                  "v": "Нельзя удалить реестр. Вместо этого отправьте его в архив."
                 }
               ],
               [
@@ -79881,7 +83373,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Нельзя загрузить список из файла и отсортировать записи."
+                  "v": "Нельзя импортировать сам файл Excel, обновить существующие записи из файла и импортировать связи между записями."
                 }
               ]
             ]
@@ -80013,6 +83505,26 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "text",
                     "v": "Обновите страницу, дождитесь обновления записей или уберите связь с первой записью"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Этот реестр в архиве. Сначала верните его, затем попробуйте ещё раз."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "В реестр нельзя добавлять записи, и менять их нельзя"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Попросите владельца или администратора вернуть реестр"
                   }
                 ]
               ],
@@ -80793,7 +84305,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniya holati — keçikkan, tóxtab qolgan yoki muddati tugayotgan vazifalarni kórsatadigan bitta sahifa. Unda kórsatilgan har bir narsa ogohlantiriş deb ataladi. Ogohlantiriş — yozuvlaringizdagi fakt, yonida u olingan yozuvga havola turadi."
+                "v": "Keçikkan, tóxtab qolgan yoki muddati tugayotgan vazifalarning hammasi "
+              },
+              {
+                "t": "strong",
+                "v": "Kompaniya holati"
+              },
+              {
+                "t": "text",
+                "v": " sahifasida kórinadi. Undagi har bir xabar ogohlantiriş deb ataladi. Ogohlantiriş taxmin emas, yozuvlaringizdagi fakt, yonida óşa yozuvga havola turadi."
               }
             ]
           },
@@ -80818,7 +84338,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Uni taşkilotdagi hamma oça oladi. Unda faqat siz kóra oladigan vazifalar hisobga olinadi, şuning uçun ikki xodim turli ogohlantirişlarni kórişi mumkin. "
+                "v": " sahifasini oçing. Uni taşkilotdagi hamma oça oladi. Unda faqat siz kóra oladigan vazifalar hisobga olinadi, şuning uçun ikki xodimda ogohlantirişlar har xil bólişi mumkin. "
               },
               {
                 "t": "strong",
@@ -80942,7 +84462,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "E’tibor talab qiladi"
+                    "v": "E’tibor kerak"
                   }
                 ],
                 [
@@ -80962,7 +84482,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "E’tibor talab qiladi"
+                    "v": "E’tibor kerak"
                   }
                 ],
                 [
@@ -80974,7 +84494,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bundan oldin siz ham kóra oladigan boşqa vazifa bajarilişi kerak, u esa hali bajarilmagan"
+                    "v": "Siz ham kóra oladigan boşqa vazifa oldinroq bajarilişi kerak, lekin hali bajarilmagan"
                   }
                 ]
               ],
@@ -80982,7 +84502,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "E’tibor talab qiladi"
+                    "v": "E’tibor kerak"
                   }
                 ],
                 [
@@ -81002,7 +84522,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "E’tibor talab qiladi"
+                    "v": "E’tibor kerak"
                   }
                 ],
                 [
@@ -81022,7 +84542,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "E’tibor talab qiladi"
+                    "v": "E’tibor kerak"
                   }
                 ],
                 [
@@ -81034,7 +84554,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yuboriş muvaffaqiyatsiz tugaganda"
+                    "v": "Xat yuborilmaganda"
                   }
                 ]
               ],
@@ -81042,7 +84562,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "E’tibor talab qiladi"
+                    "v": "E’tibor kerak"
                   }
                 ],
                 [
@@ -81054,7 +84574,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Jarayon muvaffaqiyatsiz tugaganda"
+                    "v": "Jarayonda xatolik yuz berganda"
                   }
                 ]
               ],
@@ -81062,7 +84582,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "E’tibor talab qiladi"
+                    "v": "E’tibor kerak"
                   }
                 ],
                 [
@@ -81074,7 +84594,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yordamçi işi muvaffaqiyatsiz tugaganda, çegaraga yetganda yoki qoida uni tóxtatganda. Xodim tóxtatgan yordamçi bu yerga kirmaydi"
+                    "v": "Yordamçi işida xatolik yuz berganda, u çegaraga yetganda yoki qoida uni tóxtatganda. Xodim tóxtatgan yordamçi bu yerga kirmaydi"
                   }
                 ]
               ],
@@ -81125,7 +84645,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Xat haqidagi ikki satr Ensemus’dan taşqaridagi boşqa ózgarişlar, masalan, taqvimdagi tadbir uçun ham çiqadi."
+                "v": "Xat haqidagi ikki qator Ensemus’dan taşqarida qilinadigan boşqa ózgarişlarda ham, masalan taqvimga tadbir qóşilganda ham çiqadi."
               }
             ]
           },
@@ -81138,11 +84658,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Hozir e’tibor talab qiladigan narsa yóq"
+                "v": "Hozir e’tibor kerak bólgan narsa yóq"
               },
               {
                 "t": "text",
-                "v": " deb yoziladi. Sahifa faqat Ensemus’da qayd etilganlarni biladi, şuning uçun bu hammasi joyida degani emas."
+                "v": " deb yoziladi. Sahifa faqat Ensemus’ga yozilgan narsalarni biladi, şuning uçun bu hammasi joyida degani emas."
               }
             ]
           },
@@ -81161,7 +84681,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vazifani oçiş uçun sarlavhani tanlang. Yonidagi havola ogohlantiriş tegişli bólgan yozuvni oçadi, masalan, "
+                "v": "Vazifani oçiş uçun sarlavhani bosing. Yonidagi havola ogohlantiriş olingan yozuvni oçadi, masalan, "
               },
               {
                 "t": "strong",
@@ -81211,7 +84731,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Fakt ózgarganda ogohlantiriş yóqoladi. Masalan, vazifani yakunlang yoki muddatini kóçiring. Yuborilmagan xat yoki muvaffaqiyatsiz işga tuşiriş haqidagi ogohlantiriş, keyingi uriniş muvaffaqiyatli bólsa ham, vazifa oçiq turganda kórinaveradi. Masalani hal qilganingizdan keyin uni yaşirib qóying."
+                "v": "Sababi yóqolsa, ogohlantiriş ham yóqoladi. Masalan, vazifani yakunlang yoki muddatini kóçiring. Yuborilmagan xat yoki oxiriga yetmagan iş haqidagi ogohlantiriş esa, keyingi uriniş yaxşi ótsa ham, vazifa oçiq turgunça kórinaveradi. Masalani hal qilgaç, uni yaşirib qóying."
               }
             ]
           },
@@ -81238,7 +84758,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimini oçing. Bu faqat sizga kórinişini ózgartiradi. Boşqalar uni avvalgidek kóradi, vazifa esa ózgarmaydi."
+                "v": " bólimini oçing. Bu faqat sizga ta’sir qiladi. Boşqalar uni avvalgidek kóradi, vazifa ham ózgarmaydi."
               }
             ]
           },
@@ -81284,7 +84804,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " guruhiga ótkazadi. Keyin, sababi hali yóqolmagan bólsa, u qaytadi."
+                  "v": " guruhiga ótkazadi. Şu vaqt ótgaç, sababi yóqolmagan bólsa, u qaytadi."
                 }
               ],
               [
@@ -81294,7 +84814,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " ogohlantirişni muddatsiz yaşiradi. Keçikkan vazifani yaşirsangiz, uning muddati kóçirilib, yana ótib ketsa ham, u sizga keçikkan deb qayta kórsatilmaydi."
+                  "v": " ogohlantirişni muddatsiz yaşiradi. Keçikkan vazifani yaşirsangiz, muddati kóçirilib, yana ótib ketsa ham, u sizga keçikkan deb kórsatilmaydi."
                 }
               ]
             ]
@@ -81320,7 +84840,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasini tanlang."
+                "v": " havolasini bosing."
               }
             ]
           },
@@ -81340,7 +84860,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Xodimlarga baho bermaydi, ularni soliştirmaydi va biror narsa nima uçun yuz berganini taxmin qilmaydi."
+                  "v": "Xodimlarga baho bermaydi, ularni soliştirmaydi, sabablarni taxmin qilmaydi."
                 }
               ],
               [
@@ -81370,7 +84890,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Oçiq turganda yangilanmaydi. Yana tekşiriş uçun sahifani qayta yuklang."
+                  "v": "Oçiq turganda ózi yangilanmaydi. Yana tekşiriş uçun sahifani yangilang."
                 }
               ],
               [
@@ -81397,13 +84917,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -81428,7 +84948,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Óqiladigan narsa juda kóp yoki óşa qism mavjud emas edi. Ayrim ogohlantirişlar yetişmasligi mumkin"
+                    "v": "Óqiladigan narsa juda kóp yoki óşa qism oçilmadi. Ayrim ogohlantirişlar çiqmagan bólişi mumkin"
                   }
                 ],
                 [
@@ -81438,7 +84958,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " havolasini tanlang"
+                    "v": " havolasini bosing"
                   }
                 ]
               ],
@@ -81458,7 +84978,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Kompaniya holati” sahifasini qayta yuklang"
+                    "v": "“Kompaniya holati” sahifasini yangilang"
                   }
                 ]
               ],
@@ -81472,7 +84992,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xuddi şuning ózi, ogohlantirişning óz sahifasini oçganingizda"
+                    "v": "Sababi xuddi şu, faqat ogohlantirişning óz sahifasini oçgansiz"
                   }
                 ],
                 [
@@ -83233,12 +86753,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "text",
+                "v": "Kompaniyangiz qóşgan AI modellari "
+              },
+              {
                 "t": "strong",
                 "v": "AI modellari"
               },
               {
                 "t": "text",
-                "v": " sahifasida kompaniyangiz qóşgan AI modellari kórsatiladi. Yordamçi faqat şu yerda faol bólgan modeldan foydalana oladi."
+                "v": " sahifasida turadi. Yordamçi faqat şu yerda faol bólgan modeldan foydalanadi."
               }
             ]
           },
@@ -83259,7 +86783,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Uni faqat taşkilot egalari va administratorlari oça oladi. Boşqalar "
+                "v": " sahifasini oçing. Uni faqat taşkilot egalari va administratorlar oça oladi. Boşqalarda "
               },
               {
                 "t": "strong",
@@ -83267,7 +86791,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yozuvini kóradi."
+                "v": " deb çiqadi."
               }
             ]
           },
@@ -83369,7 +86893,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Model nimalarni qila olişini, unga qanday ma’lumot yuborilişi mumkinligini va u nima uçun işlatilişini belgilang. Yordamçilar uçun kamida "
+                  "v": "Model nimalarni qila oladi, unga qanday ma’lumot yuborsa bóladi va u nima uçun işlatiladi — şularni belgilang. Yordamçilar uçun kamida "
                 },
                 {
                   "t": "strong",
@@ -83393,7 +86917,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " ham kerak. Bularning heç biri oldindan belgilab qóyilmagan."
+                  "v": " ham kerak. Boşida ularning heç biri belgilanmagan."
                 }
               ],
               [
@@ -83464,7 +86988,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sinovda modelga bitta qisqa, har doim bir xil sórov yuboriladi, unda kompaniyangizning heç qanday ma’lumoti bólmaydi. Sinov javoblar qançalik yaxşiligini emas, ulaniş işlaşini kórsatadi. Provayder buning uçun haq olişi mumkin."
+                "v": "Sinovda modelga bitta qisqa, har doim bir xil sórov yuboriladi, unda kompaniyangizning heç qanday ma’lumoti bólmaydi. Sinov faqat ulaniş işlaşini kórsatadi, javoblar yaxşi yoki yomonligini emas. Provayder sinov uçun ham haq olişi mumkin."
               }
             ]
           },
@@ -83480,7 +87004,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -83495,7 +87019,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Model yangi yoki uning kaliti, manzili yoxud provayderdagi nomi ózgargan"
+                    "v": "Model yangi yoki uning kaliti, manzili yoki provayderdagi nomi ózgargan"
                   }
                 ]
               ],
@@ -83509,7 +87033,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sinov tugamagan. Model sinovdan ótmaguniça undan foydalanib bólmaydi, avval faol bólgan bólsa ham"
+                    "v": "Sinov tugamagan. Sinovdan ótmagunça modeldan foydalanib bólmaydi, avval faol bólgan bólsa ham"
                   }
                 ]
               ],
@@ -83562,7 +87086,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Faol modelda hali biror narsa yetişmasa, bu uning sahifasida "
+                "v": "Faol modelga hali biror narsa yetişmasa, uning sahifasida "
               },
               {
                 "t": "strong",
@@ -83570,7 +87094,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ostida sanab beriladi."
+                "v": " ostida róyxat çiqadi."
               }
             ]
           },
@@ -83682,7 +87206,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " tanlanişi va ular qayerda qayd etilgani yozilişi kerak"
+                    "v": " tanlanişi va ular qayerda turgani yozilişi kerak"
                   }
                 ],
                 [
@@ -83731,7 +87255,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus siz kiritgan ma’lumotga tayanadi va uning tóǵriligini tekşirmaydi. "
+                "v": "Ensemus kiritgan ma’lumotingizga işonadi, tóǵri yoki notóǵriligini tekşirmaydi. "
               },
               {
                 "t": "link",
@@ -83759,7 +87283,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir işga tuşiriş uçun modelni ózingiz tanlamaysiz. Yordamçi modelga birinçi marta murojaat qilişidan oldin Ensemus:"
+                "v": "Yordamçini har işga tuşirganda modelni ózingiz tanlamaysiz. Yordamçi modelga birinçi marta murojaat qilişidan oldin Ensemus şunday qiladi:"
               }
             ]
           },
@@ -83775,7 +87299,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Faol modellar orasidan yordamçiga kerakli hamma narsani qila oladiganlarini ajratadi."
+                  "v": "Faol modellar içidan yordamçiga kerak işlarning hammasini qila oladiganlarini ajratadi."
                 }
               ],
               [
@@ -83803,7 +87327,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Narxlari kiritilgan hamda şu maqsadda şunday ma’lumotni olişiga ruxsat berilgan birinçi modeldan foydalanadi."
+                  "v": "Narxlari kiritilgan va şu iş uçun şunday ma’lumotni olişiga ruxsat berilgan birinçi modelni işlatadi."
                 }
               ]
             ]
@@ -83834,7 +87358,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Işga tuşiriş oxirigaça birinçi javobni bergan modelda qoladi. Óşa model óçirilsa yoki sozlamalari ózgarsa, işga tuşiriş tóxtaydi va boşqa modelga ótmaydi."
+                "v": "Yordamçi birinçi javobni bergan model bilan işini oxirigaça davom ettiradi. Óşa model óçirilsa yoki sozlamalari ózgarsa, yordamçi işi tóxtaydi, boşqa modelga ótmaydi."
               }
             ]
           },
@@ -83856,7 +87380,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida yaratilgan yordamçilar hozirça bu róyxatdan foydalanmaydi. Undan faqat tavsif fayli (manifest) orqali e’lon qilingan yordamçi foydalana oladi, bunga şu faylda ruxsat berilgan bólsa va faqat birinçi javobgaça."
+                "v": " bólimida yaratilgan yordamçilar hozirça bu róyxatdan foydalanmaydi. Undan faqat tavsif fayli (manifest) orqali e’lon qilingan yordamçi foydalanadi: şu faylda bunga ruxsat berilgan bólsa va faqat birinçi javobgaça."
               }
             ]
           },
@@ -83907,7 +87431,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " imkoniyatini sinang. Bu sinov davom etayotganda yoki u muvaffaqiyatsiz tugasa, modeldan foydalanib bólmaydi."
+                "v": " imkoniyatini sinang. Bu sinov tugamagunça yoki model undan ótmasa, modeldan foydalanib bólmaydi."
               }
             ]
           },
@@ -83932,7 +87456,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " şaklini tóldiring. Unda model nima qilişi mumkinligi, qaysi ma’lumotdan foydalanişi, qanday çegaralarda va qaçongaça işlaşi belgilanadi. "
+                "v": " şaklini tóldiring. Unda model nima qila olişi, qaysi ma’lumotdan foydalanişi, çegaralari va ruxsat qaçongaça amal qilişi belgilanadi. "
               },
               {
                 "t": "strong",
@@ -83949,7 +87473,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hozir ruxsatning ikki turi foydali:"
+                "v": "Hozirça ruxsatning ikki turi kerak bóladi:"
               }
             ]
           },
@@ -83980,7 +87504,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " esa hozirça faqat sózlar mosligi bóyiça qidiradi."
+                  "v": " esa hozirça faqat sózlarni qidiradi."
                 }
               ],
               [
@@ -83998,7 +87522,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida savol berişga imkon beradi. "
+                  "v": " sahifasida savol beriş imkonini beradi. "
                 },
                 {
                   "t": "strong",
@@ -84041,7 +87565,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonida model olişi mumkin bólgan savol va hujjatlarning eng yuqori maxfiylik darajasini tanlang. Har bir savolga ruxsatda belgilangan çegaralargaça sarflanişi mumkin. "
+                "v": " maydonida model eng kópi bilan qançalik maxfiy savol va hujjatlarni olişi mumkinligini tanlang. Har bir savolga ruxsatda belgilangan çegaragaça sarflanişi mumkin. "
               },
               {
                 "t": "strong",
@@ -84065,7 +87589,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " xabari bilan yakunlanadi. Bir neçta modelga ruxsat berilgan bólsa, savol berayotgan xodim bittasini tanlaydi."
+                "v": " xabari bilan tugaydi. Bir neçta modelga ruxsat berilgan bólsa, savol berayotgan xodim bittasini tanlaydi."
               }
             ]
           },
@@ -84100,7 +87624,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing va tasdiqlang. Bu modeldan foydalanayotgan işga tuşirişlar keyingi qadamda tóxtaydi. Yordamçilarning ózini tóxtatiş haqida "
+                "v": " tugmasini bosing va tasdiqlang. Şu modelda işlayotgan yordamçilar keyingi qadamda tóxtaydi. Yordamçilarning ózini tóxtatiş haqida "
               },
               {
                 "t": "link",
@@ -84119,7 +87643,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -84170,7 +87694,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Sabab hisobingizda: amaldagi tarif yóq, kredit yetmaydi yoki Ensemus’ni boşqaradigan mutaxassis AI modellaridan foydalanişni yoqmagan. "
+                  "v": " Sabab hisobingizda: tarifingiz yóq, kredit yetmaydi yoki Ensemus’ni boşqaradigan mutaxassis AI modellaridan foydalanişni yoqmagan. "
                 },
                 {
                   "t": "link",
@@ -84185,11 +87709,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "“Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring.”"
+                  "v": "“Ma’lumotlarni tekşirib, qayta urinib kóring.”"
                 },
                 {
                   "t": "text",
-                  "v": " Biror maydon tóldirilmagan yoki provayderga mos kelmaydi yoxud bu nom band."
+                  "v": " Biror maydon tóldirilmagan, provayderga mos kelmaydi yoki bu nom band."
                 }
               ]
             ]
@@ -85836,7 +89360,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’ni kompaniyangiz allaqaçon pul tólayotgan AI modeliga yoki óz tarmoǵida yuritayotgan modelga ulaşingiz mumkin. Buni taşkilot egalari va administratorlari "
+                "v": "Ensemus’ni kompaniyangiz allaqaçon pul tólayotgan AI modeliga yoki óz tarmoǵida yuritayotgan modelga ulaşingiz mumkin. Buni taşkilot egalari va administratorlar "
               },
               {
                 "t": "strong",
@@ -85852,11 +89376,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida qiladi. Model qóşişdan uni sinaşgaça bólgan qadamlar "
+                "v": " sahifasida qiladi. Modelni qanday qóşiş va sinaş "
               },
               {
                 "t": "link",
-                "v": "Model provayderlari va yónaltiriş",
+                "v": "AI modellarini qóşiş va tanlaş",
                 "href": "model-providers"
               },
               {
@@ -85933,7 +89457,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Faqat modelingiz sórasa"
+                    "v": "Modelingiz sórasagina"
                   }
                 ]
               ],
@@ -86012,7 +89536,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " OpenAI bilan bir xil sórov formatida işlaşi kerak. Ulaniş sinovi sizning modelingiz mos kelişini kórsatadi."
+                "v": " sórovlarni OpenAI bilan bir xil formatda qabul qilişi kerak. Modelingiz mos keladimi, buni ulaniş sinovi kórsatadi."
               }
             ]
           },
@@ -86031,7 +89555,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ba’zi sozlamalar Ensemus’ni boşqaradigan mutaxassis qólida, ularni sahifada ózingiz ózgartira olmaysiz:"
+                "v": "Ayrim sozlamalarni faqat Ensemus’ni boşqaradigan mutaxassis ózgartiradi, sahifada ular yóq:"
               }
             ]
           },
@@ -86045,7 +89569,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Mutaxassis yoqmaguniça bu imkoniyat óçiq turadi. Ungaça sahifada "
+                  "v": " Mutaxassis yoqmagunça bu imkoniyat óçiq turadi. Ungaça sahifada "
                 },
                 {
                   "t": "strong",
@@ -86069,11 +89593,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Taşqariga yól."
+                  "v": "Internetga çiqiş."
                 },
                 {
                   "t": "text",
-                  "v": " Ensemus provayderga ulana olişi kerak. Yól yóqligi ma’lum bólsa, bu sahifada yoziladi."
+                  "v": " Ensemus provayderga ulana olişi kerak. Ulaniş yóli yóqligi ma’lum bólsa, sahifada şunday yoziladi."
                 }
               ]
             ]
@@ -86126,7 +89650,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Autentifikator ilovangizdan yaqinda olingan kod kerak bóladi."
+                  "v": " tugmasini bosing. Autentifikator ilovangizdagi yangi kod kerak bóladi."
                 }
               ]
             ]
@@ -86136,7 +89660,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kalit saqlanganda şifrlanadi. Sahifada u boşqa kórsatilmaydi, faqat kalit borligi yoziladi. Ensemus undan faqat şu manzildagi şu modelga murojaat qiliş uçun foydalanadi. Ensemus uçun alohida kalit yarating, şunda uni provayderda bekor qilsangiz, boşqa heç narsa buzilmaydi."
+                "v": "Kalit şifrlangan holda saqlanadi. U boşqa kórsatilmaydi, sahifada faqat kalit borligi yoziladi. Ensemus uni faqat şu manzildagi şu modelga murojaat qilganda işlatadi. Ensemus’ga alohida kalit oçing, şunda uni provayderda bekor qilsangiz, boşqa heç narsa buzilmaydi."
               }
             ]
           },
@@ -86145,7 +89669,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kalitni almaştiriş uçun yangisini saqlang. Model yangi sinovdan ótmaguniça undan foydalanib bólmaydi."
+                "v": "Kalitni almaştiriş uçun yangisini saqlang. Model yangi sinovdan ótmagunça undan foydalanib bólmaydi."
               }
             ]
           },
@@ -86216,13 +89740,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Modelning imkoniyatlari, hududi, çegaralarini yoki unga nimalar yuborilişi va u nima uçun işlatilişi mumkinligini"
+                    "v": "Modelning imkoniyatlari, hududi yoki çegaralarini, unga nima yuboriş yoki uni nima uçun işlatiş mumkinligini"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Model faol qoladi, lekin undan foydalanayotgan işga tuşirişlar tóxtaydi. Bilimlar bazasi bóyiça sinovlari endi hisobga olinmaydi"
+                    "v": "Model faol qoladi, lekin u bilan işlayotgan yordamçilar tóxtaydi. Bilimlar bazasi uçun ótgan sinovlari hisobga olinmaydi"
                   }
                 ]
               ],
@@ -86271,7 +89795,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Provayderingiz óz modellari uçun hisobni tóǵridan-tóǵri kompaniyangizga, siz bilan kelişilgan narxlarda yuboradi. Ensemus bu hisobni kórmaydi."
+                "v": "Provayder hisobni tóǵridan-tóǵri kompaniyangizga, siz bilan kelişgan narxlarda yuboradi. Ensemus bu hisobni kórmaydi."
               }
             ]
           },
@@ -86304,7 +89828,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonlariga kiriting. Ensemus ular asosida xarajatni taxminan hisoblaydi va byudjetingizga amal qiladi. Narxlar kiritilmasa, yordamçilar modeldan foydalana olmaydi. Provayderingiz narxlarini ózgartirsa, ularni bu yerda ózingiz yangilang."
+                "v": " maydonlariga kiriting. Ensemus şular asosida xarajatni taxminan hisoblaydi va byudjetdan çiqmaydi. Narxlar kiritilmasa, yordamçilar modeldan foydalana olmaydi. Provayderingiz narxlarini ózgartirsa, ularni bu yerda ózingiz yangilang."
               }
             ]
           },
@@ -86317,7 +89841,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Kompaniyangiz Ensemus’ni ózi yuritmasa, yordamçilar işlaşi uçun amaldagi tarif kerak. Usiz ular AI modelidan, hatto óz modelingizdan ham foydalana olmaydi. Kreditli tarifda óz kalitingiz bilan işlasangiz ham, har bir murojaatdan oldin bir miqdor boş kredit band qilinadi. "
+                "v": " Kompaniyangiz Ensemus’ni óz serverida yuritmasa, yordamçilar işlaşi uçun faol tarif kerak. Usiz ular AI modelidan, hatto óz modelingizdan ham foydalana olmaydi. Kreditli tarifda óz kalitingiz bilan işlasangiz ham, har bir murojaatdan oldin bóş kreditning bir qismi band qilib turiladi. "
               },
               {
                 "t": "link",
@@ -86345,7 +89869,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu nimani qilmaydi"
+                "v": "Bu nimalarni bermaydi"
               }
             ]
           },
@@ -86361,13 +89885,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Óz kalitingiz matningizni provayderdan yaşirmaydi. Modelga yuborilgan narsani provayder oladi va u bilan ózaro şartnomangizga muvofiq işlaydi."
+                  "v": "Óz kalitingiz ham matningizni provayderdan yaşirmaydi. Modelga yuborilgan narsa provayderga boradi va u siz bilan tuzgan şartnomaga qarab iş tutadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Ensemus óz tarmoǵingizdagi modelni joylaştirmaydi, yangilamaydi va nazorat qilmaydi."
+                  "v": "Ensemus óz tarmoǵingizdagi modelni órnatmaydi, yangilamaydi va kuzatib turmaydi."
                 }
               ]
             ]
@@ -86378,7 +89902,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilganda"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -86392,7 +89916,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Nomi róyxatda bor provayder uçun uning óz manzilini kiriting. Boşqa provayder manzili internetda oçiq bólişi va https bilan boşlanişi kerak. Óz tarmoǵingizdagi manzilga ruxsat berilişini sórang. Kalitni heç qaçon manzilga yozmang."
+                  "v": " Provayder róyxatda nomi bilan bor bólsa, uning óz manzilini kiriting. Boşqa provayderning manzili internetda oçiq bólişi va https bilan boşlanişi kerak. Óz tarmoǵingizdagi manzilga ruxsat berilişini sórang. Kalitni heç qaçon manzilga yozmang."
                 }
               ],
               [
@@ -86402,7 +89926,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Óşa mutaxassisga murojaat qiling. Heç narsa saqlanmadi."
+                  "v": " Óşa mutaxassisga murojaat qiling. Heç narsa saqlanmagan."
                 }
               ]
             ]
@@ -87740,12 +91264,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "text",
+                "v": "Yordamçilar qança sarflaşi mumkin, qança sarflagan va ba’zilari nega tóxtatilgan — hammasi "
+              },
+              {
                 "t": "strong",
                 "v": "Byudjet va foydalaniş"
               },
               {
                 "t": "text",
-                "v": " sahifasida yordamçilar qança sarflaşi mumkinligi, qança sarflagani va ba’zilari nima uçun tóxtatilgani kórinadi. Byudjet belgilanmagan bólsa, heç bir yordamçi işga tuşa olmaydi. Byudjet óz-ózidan paydo bólmaydi, uni ózingiz belgilaysiz."
+                "v": " sahifasida kórinadi. Byudjet belgilanmasa, heç bir yordamçi iş boşlamaydi. Byudjet ózi paydo bólmaydi, uni siz belgilaysiz."
               }
             ]
           },
@@ -87754,7 +91282,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifa taşkilotingiz manzilidagi "
+                "v": "Sahifa manzili taşkilotingiz manzilidan keyin "
               },
               {
                 "t": "code",
@@ -87762,7 +91290,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yólida joylaşgan. Unga ótiş uçun "
+                "v": " bilan tugaydi. Oçiş uçun "
               },
               {
                 "t": "strong",
@@ -87797,7 +91325,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifani taşkilot egalari va administratorlari kóradi, byudjetlarni ham ular belgilaydi. Boşqalar uçun mavjud bólmagan sahifadagi kabi "
+                "v": "Sahifani taşkilot egalari va administratorlar kóradi, byudjetlarni ham ular belgilaydi. Boşqalarda "
               },
               {
                 "t": "strong",
@@ -87805,7 +91333,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " javobi çiqadi."
+                "v": " deb çiqadi, xuddi bunday sahifa umuman yóqdagi kabi."
               }
             ]
           },
@@ -87837,17 +91365,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Oylar UTC vaqti bóyiça hisoblanadi, sahifa joriy oy bilan oçiladi."
+                  "v": " tugmasini bosing. Oylar UTC vaqti bóyiça hisoblanadi, sahifa oçilganda şu oy kórinadi."
                 }
               ],
               [
+                {
+                  "t": "text",
+                  "v": "Nomi "
+                },
                 {
                   "t": "strong",
                   "v": "Byudjet:"
                 },
                 {
                   "t": "text",
-                  "v": " sózi va óşa oy kórsatilgan bólimda "
+                  "v": " bilan boşlanadigan óşa oy bólimida "
                 },
                 {
                   "t": "strong",
@@ -87891,7 +91423,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Byudjet bir oyga amal qiladi, şuning uçun har bir yangi oyga alohida byudjet kerak. Qayta belgilasangiz, çegara almaşadi, allaqaçon sarflangan va band qilingan summalar esa óz holiça qoladi. Çegarani sarflangan summadan past qilib belgilaş ham mumkin: bunda modelga yangi murojaatlar tóxtaydi, lekin sarflangan pul qaytmaydi."
+                "v": "Byudjet bir oyga amal qiladi, şuning uçun har oy yangi byudjet kerak. Qayta belgilasangiz, faqat çegara ózgaradi, sarflangan va band qilingan summalar óz holiça qoladi. Çegarani sarflangan summadan past qóysa ham bóladi: modelga yangi murojaatlar tóxtaydi, lekin sarflangan pul qaytmaydi."
               }
             ]
           },
@@ -87920,13 +91452,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -87949,7 +91481,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Óşa oyda modelga qilingan murojaatlar narxi. Uning biror qismi taxminiy bólsa, "
+                    "v": "Óşa oyda modelga murojaatlar narxi. Uning biror qismi taxminiy bólsa, "
                   },
                   {
                     "t": "strong",
@@ -87971,7 +91503,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Hali tugamagan murojaatlar uçun ajratib qóyilgan summa. Şu tufayli ikkita murojaat byudjetning oxirgi qoldiǵini bir vaqtda ola olmaydi"
+                    "v": "Hali tugamagan murojaatlarga ajratib qóyilgan summa. Şunda ikkita murojaat byudjetning oxirgi qoldiǵini bir vaqtda sarflab yubormaydi"
                   }
                 ]
               ],
@@ -88003,7 +91535,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Har bir yónaliş bóyiça ólçangan tokenlar soni"
+                    "v": "Modelga yuborilgan va undan olingan tokenlarning ólçangan soni"
                   }
                 ]
               ]
@@ -88018,7 +91550,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Ular siz kiritgan narxlar jadvalidan hisoblanadi, javobi yetib kelmagan murojaat esa eng yuqori narxda hisobga olinadi. Şuning uçun kórsatilgan summa provayderingiz hisob-fakturasidagidan kóp bólişi mumkin. Bu ataylab şunday qilingan: byudjet murojaatni ortiqça hisoblaşi mumkin, lekin birortasini ham qoldirib ketmasligi kerak."
+                "v": " Ular siz kiritgan narxlar jadvalidan hisoblanadi, javobi kelmagan murojaat esa eng yuqori narxda hisoblanadi. Şuning uçun summa provayder hisob-fakturasidagidan kóp çiqişi mumkin. Bu ataylab şunday: byudjet ortiqça hisoblasa ham mayli, lekin birorta murojaatni ótkazib yubormasligi kerak."
               }
             ]
           },
@@ -88027,7 +91559,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Óşa oyda modelga birinçi murojaat qilinmaguniça xarajat va tokenlar soni nolda turadi. "
+                "v": "Óşa oyda modelga birinçi murojaat bólmagunça xarajat va tokenlar soni nolda turadi. "
               },
               {
                 "t": "link",
@@ -88078,7 +91610,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tarifingizga kiritilmaguniça heç narsa. Siz "
+                    "v": "Tarifingizga biror narsa qóşilmagunça heç narsa. "
                   },
                   {
                     "t": "strong",
@@ -88086,7 +91618,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " yozuvini kórasiz va yordamçilar işga tuşa olmaydi"
+                    "v": " deb yoziladi va yordamçilar iş boşlay olmaydi"
                   }
                 ],
                 [
@@ -88197,7 +91729,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilganda"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -88211,13 +91743,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Byudjetlar róyxati bóş. Óşa oy uçun byudjet belgilang."
+                  "v": " Byudjetlar róyxati bóş. Şu oyga byudjet belgilang."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "“Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring.”"
+                  "v": "“Ma’lumotlarni tekşirib, qayta urinib kóring.”"
                 },
                 {
                   "t": "text",
@@ -88231,7 +91763,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Siz taşkilot egasi yoki administratori emassiz yoxud rolingiz ózgargan. Ulardan biriga murojaat qiling."
+                  "v": " Siz taşkilot egasi yoki administrator emassiz yoki rolingiz ózgargan. Ulardan biriga murojaat qiling."
                 }
               ]
             ]
@@ -88241,7 +91773,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi heç qaçon byudjet belgilay olmaydi va uni oşira olmaydi. Buni faqat inson qila oladi."
+                "v": "Yordamçi byudjetni heç qaçon belgilay ham, oşira ham olmaydi. Buni faqat inson qiladi."
               }
             ]
           },
@@ -88260,7 +91792,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu bólimda óşa oydagi tóxtatişlar sababi va işga tuşirişlar soni bilan kórsatiladi, vazifaning mazmuni esa kórsatilmaydi. Uç xil sabab bir-biridan ajratilgan, çunki har birini boşqa joyda hal qiliş kerak:"
+                "v": "Bu bólimda óşa oyda yordamçilar neça marta va nima sababdan tóxtatilgani kórinadi, vazifaning mazmuni kórinmaydi. Uç xil sabab alohida turadi, çunki har biri boşqa joyda hal qilinadi:"
               }
             ]
           },
@@ -88270,7 +91802,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
@@ -88303,7 +91835,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Hisobingizni tekşiring. Ensemus Cloud’da óz AI provayderingizsiz işlasangiz, modelga keyingi murojaat uçun kredit yetmay qolganda ham şuni kórasiz, şuning uçun "
+                    "v": "Hisobingizni tekşiring. Ensemus Cloud’da óz AI provayderingizsiz işlasangiz, modelga keyingi murojaat uçun kredit yetmay qolganda ham şu yozuv çiqadi, şuning uçun "
                   },
                   {
                     "t": "strong",
@@ -88311,7 +91843,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " qiymatini ham tekşiring. Bunga qoidalaringiz sabab bólmagan"
+                    "v": " qiymatini ham kóring. Bunga qoidalaringiz sabab emas"
                   }
                 ]
               ],
@@ -88319,19 +91851,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Xarajat çegarasi yoki AI modeli narxlari kiritilmagani sababli tóxtatildi."
+                    "v": "Xarajat çegarasi sababli yoki AI modeli narxlari kiritilmagani uçun tóxtatildi."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "“Xarajat çegarasiga yetildi.”, “Xarajat çegarasi hali belgilanmagan.”, “AI modeli uçun narxlar kiritilmagan, şuning uçun xarajatni hisoblab bólmas edi.” yoki “Ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.”"
+                    "v": "“Xarajat çegarasiga yetildi.”, “Xarajat çegarasi hali belgilanmagan.”, “AI modelining narxi kiritilmagan, şuning uçun xarajatni hisoblab bólmasdi.” yoki “Bunga ruxsat bor-yóqligi aniq bólmadi, şuning uçun heç narsa yuborilmadi.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Byudjetni oşiring yoki belgilang yoxud model uçun narxlar jadvalini kiriting"
+                    "v": "Byudjetni oşiring yoki belgilang yoki model uçun narxlar jadvalini kiriting"
                   }
                 ]
               ],
@@ -88345,7 +91877,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.” yoki “Qaror qabul qilinayotgan paytda AI modelining sozlamalari ózgardi.”"
+                    "v": "“Bunga ruxsat bor-yóqligi aniq bólmadi, şuning uçun heç narsa yuborilmadi.” yoki “Qaror qilinayotganda AI modelining sozlamalari ózgarib qoldi.”"
                   }
                 ],
                 [
@@ -88362,7 +91894,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tarifdagi huquq murojaatni faqat tóxtata oladi. U qoidalaringiz taqiqlagan narsaga heç qaçon ruxsat bera olmaydi."
+                "v": "Tarif murojaatni faqat tóxtatişi mumkin. Qoidalaringiz taqiqlagan narsaga u heç qaçon ruxsat bermaydi."
               }
             ]
           },
@@ -89194,7 +92726,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir manbaning maxfiylik darajasi bor: oçiq, içki, maxfiy yoki qat’iy maxfiy. AI modeli tanlanayotganda kompaniya qoidalari yuborilişi kerak bólgan ma’lumotning darajasiga qarab qóllanadi. Model ulangani har bir manba kompaniyadan taşqariga çiqişi mumkin degani emas."
+                "v": "Har bir manbaning maxfiylik darajasi bor: oçiq, içki, maxfiy yoki qat’iy maxfiy. Ensemus AI modelini tanlayotganda yuboriladigan ma’lumotning darajasiga qaraydi va kompaniya qoidalarini qóllaydi. Model ulangan bólsa ham, har bir manbani taşqariga yuborib bólavermaydi."
               }
             ]
           },
@@ -89203,7 +92735,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yuborişdan oldin avtomatik tekşiruv ma’lum kórinişdagi parol va kalitlarni, yopiq kalitlarni hamda Ensemus’ni boşqaradigan mutaxassis belgilab qóygan maxsus matnlarni qidiradi. Şunday narsa topilsa, bu ma’lumot qat’iy maxfiy hisoblanadi. Rad javoblari va amallar tarixida topilgan parol yoki kalitning ózi emas, faqat kodlar yoziladi. Tekşiruv ma’lum kórinişdagi ma’lumotlarni topadi; u barça maxfiy matnni avtomatik tanib oladi deb va’da qilinmaydi."
+                "v": "Yuborişdan oldin Ensemus matndan kórinişi ma’lum parol va kalitlarni, yopiq kalitlarni hamda Ensemus’ni boşqaradigan mutaxassis belgilab qóygan maxsus matnlarni qidiradi. Şunday narsa topilsa, ma’lumot qat’iy maxfiy deb olinadi. Rad javobida va amallar tarixida parol yoki kalitning ózi emas, faqat kodlar yoziladi. Tekşiruv faqat kórinişi ma’lum narsalarni topadi. U har qanday maxfiy matnni ózi tanib oladi, deb va’da bermaymiz."
               }
             ]
           },
@@ -89212,7 +92744,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Işga tuşiriş uçun kerakli ma’lumotni taşqariga yuborib bólmasligi aytilsa, taşkilot egasidan manbaning maxfiylik darajasini va qaysi modellarga ruxsat berilganini tekşirişni sórang. Taqiqni çetlab ótiş uçun bu ma’lumotni maxfiyligi pastroq maydonga kóçirib qóymang. Manbani kóriş huquqi ham, uni yuborişga ruxsat ham bólişi şart."
+                "v": "Yordamçiga kerak ma’lumotni taşqariga yuborib bólmaydi, degan xabar çiqsa, taşkilot egasidan manbaning maxfiylik darajasini va qaysi modellarga ruxsat borligini tekşirişni sórang. Taqiqni aylanib ótiş uçun ma’lumotni maxfiyligi pastroq maydonga kóçirmang. Manbani kóriş huquqi ham, uni yuboriş ruxsati ham bólişi şart."
               }
             ]
           }
@@ -90166,7 +93698,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçining ózgarmas versiyasini e’lon qilişingiz va uni vazifa ustida işga tuşirişingiz mumkin. Yordamçi uni işga tuşirgan xodimning kiriş huquqlari va e’lon qilingan versiyasining çegaralari doirasida işlaydi."
+                "v": "Yordamçining versiyasini e’lon qilib, uni vazifada işga tuşirişingiz mumkin. E’lon qilingan versiya boşqa ózgarmaydi. Yordamçi uni işga tuşirgan xodim kóra oladigan narsalar va óşa versiyaning çegaralaridan çiqmaydi."
               }
             ]
           },
@@ -90193,7 +93725,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing (taşkilotingiz manzili ostida "
+                "v": " sahifasini oçing (taşkilotingiz manzilidan keyin "
               },
               {
                 "t": "code",
@@ -90209,7 +93741,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Buni faqat taşkilot egalari va administratorlari qila oladi. Foydalanişga tayyor versiya bólmasa, avval taşkilot egasi yoki administratori uni e’lon qilişi kerak. Bundan taşqari, AI modeli yoqilgan va şu oy uçun xarajat çegarasi belgilangan bólişi kerak."
+                "v": " tugmasini bosing. Buni faqat taşkilot egalari va administratorlar qila oladi. Foydalanişga tayyor versiya bólmasa, avval taşkilot egasi yoki administrator uni e’lon qilişi kerak. AI modeli ham yoqilgan, şu oyning xarajat çegarasi ham belgilangan bólişi kerak."
               }
             ]
           },
@@ -90218,7 +93750,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifada yordamçi işining holati, qadamlari, sarfi va tóxtagan bólsa, sababi vaqt tartibida kórinadi. "
+                "v": "Sahifada yordamçining holati, qadamlari, sarfi va tóxtagan bólsa, sababi vaqt tartibida kórinadi. "
               },
               {
                 "t": "strong",
@@ -90242,7 +93774,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmalari kiriş huquqingiz va işning holati bunga yól qóyganda çiqadi. Tóxtatib turiş bajarilgan işni bekor qilmaydi. Qaytadan boşlasangiz, yangi işga tuşiriş yaratiladi. U natijasi noaniq taşqi amalni sizga bildirmasdan takrorlamaydi."
+                "v": " tugmalari ruxsatingiz bólsa va işning holatiga tóǵri kelsa çiqadi. Tóxtatib turiş bajarilgan işni bekor qilmaydi. Qaytadan boşlasangiz, bu yangi iş bóladi. Natijasi noaniq taşqi amalni u sizga aytmasdan takrorlamaydi."
               }
             ]
           },
@@ -90251,7 +93783,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi ma’lumotlarni uni işga tuşirgan xodimning kiriş huquqlari bilan va hajm çegaralari doirasida óqiydi. Óqigan narsasini kórsatma deb emas, ma’lumot deb qabul qilişi unga aytib qóyilgan. Yordamçini işga tuşiriş ruxsati boşqalarning şaxsiy materiallariga kiriş huquqini bermaydi. Kerakli ma’lumot xavfsiz hajmga siǵmasa yoki byudjetga tóǵri kelmasa, yordamçi işi sababi kórsatilgan holda tóxtaydi."
+                "v": "Yordamçi faqat uni işga tuşirgan xodim kóra oladigan narsalarni, hajm çegarasidan çiqmay óqiydi. Óqiganini kórsatma emas, oddiy ma’lumot deb qabul qiliş unga aytib qóyilgan. Yordamçini işga tuşira oliş boşqalarning şaxsiy materiallarini kóriş huquqini bermaydi. Kerakli ma’lumot xavfsiz hajmga yoki byudjetga siǵmasa, yordamçi tóxtaydi va sababi yoziladi."
               }
             ]
           },
@@ -90260,7 +93792,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "E’lon qiliş uçun aynan óşa versiya hozir amaldagi qoidalar bóyiça tekşiruvlardan ótgan bólişi kerak. Bu natija faqat óşa versiya haqida, kelajakdagi har bir javob haqida emas. Yordamçi tavsifini ózgartirsangiz, yangi versiya va yangi tekşiruvlar kerak bóladi."
+                "v": "E’lon qilişdan oldin aynan óşa versiya hozirgi qoidalar bóyiça tekşiruvdan ótgan bólişi kerak. Tekşiruv şu versiyaga tegişli, keyingi har bir javob tóǵri bóladi degani emas. Yordamçi tavsifini ózgartirsangiz, yangi versiya va yangi tekşiruvlar kerak bóladi."
               }
             ]
           },
@@ -90279,7 +93811,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Versiya — yordamçining endi heç qaçon ózgarmaydigan bitta tavsifi. Uni tahrirlab ham, óçirib ham bólmaydi. Yordamçini ózgartiriş uçun yangi versiyani e’lon qilasiz va yangi işga tuşirişlarda óşa versiya işlaydi. "
+                "v": "Versiya — yordamçining heç qaçon ózgarmaydigan bitta tavsifi. Uni tahrirlab ham, óçirib ham bólmaydi. Yordamçini ózgartiriş uçun yangi versiya e’lon qilasiz, keyingi safar óşa versiya işlaydi. "
               },
               {
                 "t": "strong",
@@ -90303,7 +93835,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " qismida qoidalar versiyasi va tavsifning aynan mazmunini aniqlaydigan SHA-256 qiymati turadi."
+                "v": " qismida qoidalar versiyasi va tavsifning SHA-256 qiymati turadi. Bu qiymat tavsif matnini aniq ajratib turadi."
               }
             ]
           },
@@ -90324,7 +93856,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Uning manzili taşkilotingiz manzili ostida: "
+                "v": " sahifasini oçing. Uning manzili taşkilotingiz manzilidan keyin "
               },
               {
                 "t": "code",
@@ -90332,7 +93864,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": "."
+                "v": " bilan tugaydi."
               }
             ]
           },
@@ -90351,7 +93883,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egalari va administratorlari róyxatni kóradi va versiyalarni e’lon qila oladi. Qolganlarga "
+                "v": "Taşkilot egalari va administratorlar róyxatni kóradi va versiyalarni e’lon qila oladi. Qolganlarga "
               },
               {
                 "t": "strong",
@@ -90395,7 +93927,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimi bor. Unga ikki narsa JSON kórinişida joylaştiriladi. Şaxsingizni tasdiqlaş sóralsa, tasdiqlang va ikkalasini qaytadan joylaştiring:"
+                "v": " bólimi bor. Unga JSON kórinişidagi ikki matnni qóyasiz. Şaxsingizni tasdiqlaş sóralsa, tasdiqlang va ikkalasini qaytadan qóying:"
               }
             ]
           },
@@ -90419,7 +93951,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " aynan şu tavsif uçun muvaffaqiyatli ótgan tekşiruv hisoboti. Unda tavsifning SHA-256 qiymati va sahifa sizga kórsatadigan qoidalar versiyasi kórsatilişi kerak. Tavsif ózgarsa, yangi hisobot kerak. Tavsifda kónikmalar kórsatilgan bólsa, hisobot ham ularni "
+                  "v": " aynan şu tavsif tekşiruvdan ótgani haqidagi hisobot. Unda tavsifning SHA-256 qiymati va sahifa sizga kórsatadigan qoidalar versiyasi kórsatilişi kerak. Tavsif ózgarsa, yangi hisobot kerak. Tavsifda kónikmalar kórsatilgan bólsa, hisobot ham ularni "
                 },
                 {
                   "t": "code",
@@ -90453,7 +93985,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus joylaştirilgan tavsif uçun bu hisobotni tayyorlamaydi. Uni Ensemus’ingiz işonadigan baholaş tizimi imzolagan bólişi kerak. Avtomatlaştiriş studiyasida tuzilgan yordamçi uçun tekşiruvlarni Ensemus ózi ótkazadi. "
+                "v": "Qólda qóyilgan tavsifga Ensemus bu hisobotni tayyorlab bermaydi. Uni Ensemus’ingiz işonadigan baholaş tizimi imzolagan bólişi kerak. Avtomatlaştiriş studiyasida tuzilgan yordamçi uçun tekşiruvlarni Ensemus ózi ótkazadi. "
               },
               {
                 "t": "strong",
@@ -90465,7 +93997,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "1-versiya e’lon qilindi, yangi işga tuşirişlar şu versiyada bóladi. Boşlanganlari óz versiyasida davom etadi."
+                "v": "1-versiya e’lon qilindi, yangi işlar şu versiyada boşlanadi. Boşlanganlari óz versiyasida davom etadi."
               },
               {
                 "t": "text",
@@ -90528,7 +94060,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiçik harflar, raqamlar va çiziqçalardan iborat qisqa nom. Bir xil "
+                    "v": "Kiçik harflar, raqamlar va çiziqçalardan iborat qisqa nom. "
                   },
                   {
                     "t": "code",
@@ -90536,7 +94068,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " şu yordamçining yangi versiyasini anglatadi"
+                    "v": " bir xil bólsa, bu şu yordamçining yangi versiyasi bóladi"
                   }
                 ]
               ],
@@ -90572,7 +94104,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yordamçi nima uçun kerakligi va unga beriladigan kórsatmalar. Bu yerga heç qanday maxfiy kalit yozmang"
+                    "v": "Yordamçi nima uçun kerak va unga qanday kórsatmalar beriladi. Bu yerga heç qanday maxfiy kalit yozmang"
                   }
                 ]
               ],
@@ -90600,7 +94132,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Nimani óqiy olişi. "
+                    "v": "U nimani óqiy oladi. "
                   },
                   {
                     "t": "code",
@@ -90717,7 +94249,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -90726,7 +94258,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilganda heç narsa yaratilmaydi, tuzatişingiz uçun yozganlaringiz formada saqlanib qoladi. Rad etilgan tavsif yoki hisobotning faqat rad etiş kodi qayd etiladi, mazmuni yozilmaydi."
+                "v": "Bunda heç narsa yaratilmaydi, yozganlaringiz esa tuzatişingiz uçun sahifada qoladi. Tarixga faqat rad etiş kodi yoziladi, tavsif yoki hisobotning mazmuni yozilmaydi."
               }
             ]
           },
@@ -90749,7 +94281,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
@@ -90786,7 +94318,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Tavsifda heç bir yordamçiga berib bólmaydigan vositaga ruxsat berilgan. Masalan, maxfiy kalitlarni óqiydigan yoki AI modeli, byudjet, qoidalar yoxud huquqlarni ózgartiradigan vosita."
+                    "v": "Tavsifda heç bir yordamçiga berib bólmaydigan vosita bor. Masalan, maxfiy kalitlarni óqiydigan yoki AI modelini, byudjetni, qoidalarni yoki huquqlarni ózgartiradigan vosita."
                   }
                 ],
                 [
@@ -90845,7 +94377,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Kónikmalar sifatida kópi bilan beşta e’lon qilingan kónikma versiyasi kodini kórsating, har birini bir marta."
+                    "v": "E’lon qilingan kónikma versiyalarining kodlarini kiriting: kópi bilan beşta, har birini bir martadan."
                   }
                 ],
                 [
@@ -90887,7 +94419,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kópinça tavsif yaroqli JSON emas yoki uning eng yuqori darajasida ortiqça maydon bor. Ikkalasini ham tekşiring"
+                    "v": "Kópinça tavsif JSON qoidasiga tóǵri kelmaydi yoki uning eng yuqori darajasida ortiqça maydon bor. Ikkalasini ham tekşiring"
                   }
                 ]
               ]
@@ -90908,21 +94440,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "“Yordamçini e’lon qilişdan oldin u tekşiruvlardan ótişi kerak. Yordamçining tekşiruv sahifasida tekşiruvlarni işga tuşiring, keyin uni qayta e’lon qiling.”"
+                  "v": "“Yordamçi e’lon qilinişidan oldin tekşiruvdan ótişi kerak. Uning tekşiruv sahifasida tekşiruvni işga tuşiring, keyin qayta e’lon qiling.”"
                 },
                 {
                   "t": "text",
-                  "v": " Hisobotdagi tekşiruv muvaffaqiyatsiz tugagan, natijasi tavsifda kórsatilgan uluşdan past yoki unda boşqa tavsif, tekşiruvlar tóplami yoxud qoidalar versiyasi kórsatilgan. Hisobot boşqa versiyaga ótmaydi, şuning uçun qoidalar ózgargan bólsa, yangi hisobot kerak. Hisobot yóq yoki imzolanmagan bólsa, şunday xabar çiqadi: "
+                  "v": " Hisobotga kóra versiya tekşiruvdan ótmagan, natijasi tavsifda kórsatilgan uluşdan past yoki unda boşqa tavsif, tekşiruvlar tóplami yoki qoidalar versiyasi kórsatilgan. Hisobot faqat bitta versiyaga yaraydi, şuning uçun qoidalar ózgargan bólsa, yangi hisobot kerak. Hisobot yóq yoki imzolanmagan bólsa, şunday xabar çiqadi: "
                 },
                 {
                   "t": "strong",
-                  "v": "“Tekşiruv natijasining haqiqiyligini tasdiqlab bólmadi, şuning uçun heç narsa e’lon qilinmadi. Tekşiruv sahifasida tekşiruvlarni qayta işga tuşiring.”"
+                  "v": "“Natijaning haqiqiyligini tasdiqlab bólmadi, şuning uçun heç narsa e’lon qilinmadi. Tekşiruv sahifasida tekşiruvni qayta işga tuşiring.”"
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "“Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring.”"
+                  "v": "“Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring.”"
                 },
                 {
                   "t": "text",
@@ -90940,11 +94472,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "“Taşkilotingiz qoidalari bunga ruxsat bermaydi. Ruxsat kerak deb hisoblasangiz, administratorga murojaat qiling.”"
+                  "v": "“Taşkilotingiz qoidalari bunga ruxsat bermaydi. Ruxsat kerak bólsa, administratorga murojaat qiling.”"
                 },
                 {
                   "t": "text",
-                  "v": " Taşkilotingizning yordamçilarga oid qoidalarini óqib bólmadi, şuning uçun ular bóyiça heç narsani e’lon qilib bólmaydi. Bu qoidalarni boşqaradigan xodimga murojaat qiling."
+                  "v": " Taşkilotingizning yordamçilar haqidagi qoidalari oçilmadi, şuning uçun hozir heç narsani e’lon qilib bólmaydi. Bu qoidalarni boşqaradigan xodimga murojaat qiling."
                 }
               ],
               [
@@ -90954,7 +94486,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Siz taşkilot egasi yoki administratori emassiz. Yordamçini kim işga tuşirgan bólmasin, u ózi versiya e’lon qila olmaydi."
+                  "v": " Siz taşkilot egasi yoki administrator emassiz. Yordamçini kim işga tuşirgan bólmasin, u ózi versiya e’lon qila olmaydi."
                 }
               ]
             ]
@@ -90964,7 +94496,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Boşqa taşkilotning yordamçilari bu yerda heç qaçon kórinmaydi. Ularni kodi bóyiça sórasangiz ham, kod umuman mavjud bólmagandagi kabi "
+                "v": "Boşqa taşkilotning yordamçilari bu yerda heç qaçon kórinmaydi. Ularni ID raqami bilan sórasangiz ham, "
               },
               {
                 "t": "strong",
@@ -90972,7 +94504,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " javobi qaytadi."
+                "v": " deb javob keladi, xuddi bunday raqam umuman yóqdagi kabi."
               }
             ]
           },
@@ -91019,7 +94551,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " esa bitta versiyani óqiydi. Rad etilgan tavsifga javobda qoida kodlari va maydon nomlari beriladi, siz yuborgan narsaning heç biri takrorlanmaydi."
+                "v": " esa bitta versiyani óqiydi. Tavsif rad etilsa, javobda faqat qoida kodlari va maydon nomlari keladi, yuborgan matningiz takrorlanmaydi."
               }
             ]
           }
@@ -92151,7 +95683,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi faqat Avtomatlaştiriş studiyasida sozlaş paytida belgilangan imkoniyatlardan foydalanadi va faqat uni işga tuşirgan xodimning kiriş huquqlari doirasida işlaydi. U óziga bundan ortiq huquq bera olmaydi."
+                "v": "Yordamçi faqat Avtomatlaştiriş studiyasida unga belgilab berilgan işlarni qila oladi va faqat uni işga tuşirgan xodim kóra oladigan narsalarni kóradi. U óziga bundan ortiq huquq bera olmaydi."
               }
             ]
           },
@@ -92220,7 +95752,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Vazifaga qoralama fayl saqlaydi. Yangi yordamçilarda bu boşidan belgilangan bóladi, çunki işga tuşiriş tugagaç, yordamçining javobi óçiriladi"
+                    "v": "Vazifaga qoralama fayl saqlaydi. Yangi yordamçilarda bu boşidan belgilangan turadi, çunki iş tugagaç, yordamçining javobi óçiriladi"
                   }
                 ]
               ],
@@ -92234,7 +95766,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xodim tasdiqlaşi uçun xatning aniq matnini yozadi. Xatni heç qaçon ózi yubormaydi"
+                    "v": "Xatning tayyor matnini yozadi va xodim tasdiǵini kutadi. Xatni heç qaçon ózi yubormaydi"
                   }
                 ]
               ]
@@ -92245,7 +95777,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu tóliq róyxat emas. Formada boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlardagi imkoniyatlar ham bor. Boşqa yordamçidan yordam sóray oladigan yordamçini faqat taşkilot egasi ruxsat bergandan keyin e’lon qiliş mumkin, vazifani topşirişning ózi esa hali óçirilgan. Bu haqda "
+                "v": "Bu tóliq róyxat emas. Studiyada boşqa yordamçidan yordam sóraş hamda Google Workspace, Microsoft 365 va boşqa ulangan tizimlarda işlaş imkoniyatlari ham bor. Boşqa yordamçidan yordam sóraydigan yordamçini faqat taşkilot egasi ruxsat bergandan keyin e’lon qiliş mumkin, işni topşirişning ózi esa hali óçiq. Bu haqda "
               },
               {
                 "t": "link",
@@ -92254,7 +95786,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini óqing. Xat taklif qiliş uçun taşkilotingizning elektron poçta ulanişlaridan biri kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan xat yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi."
+                "v": " sahifasini óqing. Xat taklif qiliş uçun taşkilotingizga poçta ulangan bólişi kerak. Yordamçiga qaysi ulanişlardan foydalana olişi va har biri qaysi manzildan xat yuborişi aytiladi. Parol yoki kalit unga heç qaçon aytilmaydi."
               }
             ]
           },
@@ -92273,7 +95805,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi xat taklif qilganda, işi tóxtab, tasdiqni kutadi. Işga tuşiriş sahifasida "
+                "v": "Yordamçi xat taklif qilsa, işini tóxtatib, tasdiqni kutadi. Işga tuşiriş sahifasida "
               },
               {
                 "t": "strong",
@@ -92290,7 +95822,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tasdiq vazifaning mas’ul xodimidan sóraladi. Yordamçini mas’ul xodimning ózi işga tuşirgan bólsa yoki u tasdiqlay olmasa, sórov şu vazifani kóra oladigan boşqa taşkilot egasi yoki administratorga boradi. Heç kim ózi işga tuşirgan yordamçining amalini tasdiqlamaydi. Uni boşqa heç kim tasdiqlay olmasa, heç narsa yuborilmaydi va yordamçi işi tóxtaydi."
+                "v": "Tasdiq vazifaning mas’ul xodimidan sóraladi. Yordamçini mas’ul xodimning ózi işga tuşirgan bólsa yoki u tasdiqlay olmasa, sórov şu vazifani kóra oladigan boşqa taşkilot egasi yoki administratorga boradi. Heç kim ózi işga tuşirgan yordamçining amalini tasdiqlamaydi. Tasdiqlay oladigan boşqa heç kim bólmasa, heç narsa yuborilmaydi va yordamçi işi tóxtaydi."
               }
             ]
           },
@@ -92299,7 +95831,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tasdiq sórovida aynan nima yuborilişi kórsatiladi. Óşa xodim tasdiqlamaguniça heç narsa yuborilmaydi. Xat yuborilgaç, yordamçi işini davom ettiradi."
+                "v": "Tasdiq sórovida aynan nima yuborilişi kórsatiladi. Óşa xodim tasdiqlamagunça heç narsa yuborilmaydi. Xat yuborilgaç, yordamçi işini davom ettiradi."
               }
             ]
           },
@@ -92319,13 +95851,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "U inson tasdiǵisiz xabar yubora olmaydi va Ensemus’dan taşqarida biror narsani ózgartira olmaydi. Ikki narsa tasdiqni kutmaydi: u óqiy oladigan ulangan tizimga yuborilgan savol va ulangan Gmail yoki Outlook hisobida saqlangan qoralama."
+                  "v": "Inson tasdiqlamasa, u xabar yubora olmaydi va Ensemus’dan taşqarida heç narsani ózgartira olmaydi. Faqat ikki narsaga tasdiq kerak emas: óqişga ruxsati bor ulangan tizimga savol yuboriş va ulangan Gmail yoki Outlook’da qoralama saqlaş."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Yordamçi qilmoqçi bólgan biror narsa rad etilgan bólsa, işga tuşiriş "
+                  "v": "Yordamçi qilmoqçi bólgan biror narsa rad etilsa, işi "
                 },
                 {
                   "t": "strong",
@@ -92333,7 +95865,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " holati bilan yakunlanmaydi. "
+                  "v": " holatiga ótmaydi. "
                 },
                 {
                   "t": "link",
@@ -92828,15 +96360,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçini işining bir qismida boşqa e’lon qilingan yordamçidan yordam sóraydigan qilib sozlaş mumkin. "
+                "v": "Yordamçini şunday sozlaş mumkinki, u işining bir qismida boşqa e’lon qilingan yordamçidan yordam sóraydi. "
               },
               {
                 "t": "strong",
-                "v": "Hozirça Ensemus órnatilgan hamma joyda işni topşiriş óçirilgan."
+                "v": "Hozirça bu imkoniyat Ensemus’ning hamma joyida óçiq."
               },
               {
                 "t": "text",
-                "v": " Kompaniyangizda bunga ruxsat berişingiz va şunday yordamçini e’lon qilişingiz mumkin, lekin u işni topşirmoqçi bólsa, rad javobini oladi va işga tuşiriş tóxtaydi."
+                "v": " Kompaniyangizda bunga ruxsat berib, şunday yordamçini e’lon qilişingiz mumkin. Lekin u işni topşirmoqçi bólsa, rad javobini oladi va tóxtaydi."
               }
             ]
           },
@@ -92845,7 +96377,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’ni boşqaradigan mutaxassis bu imkoniyatni tekşiruvdan ótkazib yoqmaguniça, u óçirilgan holda qoladi. Uni dasturning biror sahifasidan yoqib bólmaydi. Bu imkoniyat haqiqiy AI modeli bilan ham sinalmagan."
+                "v": "Ensemus’ni boşqaradigan mutaxassis tekşirib yoqmagunça, u óçiq qoladi. Uni heç qaysi sahifadan yoqib bólmaydi. Bu imkoniyat haqiqiy AI modeli bilan ham sinalmagan."
               }
             ]
           },
@@ -92919,7 +96451,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Boşqa yordamçiga murojaat qila oladigan yordamçini e’lon qilib bólmaydi. Har bir kompaniyada boşida şu tanlangan bóladi"
+                    "v": "Boşqa yordamçiga murojaat qila oladigan yordamçini e’lon qilib bólmaydi. Har bir kompaniyada boşida şunday turadi"
                   }
                 ]
               ],
@@ -92933,7 +96465,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yordamçi boşqa yordamçiga murojaat qila oladi, u esa uçinçisiga murojaat qila olmaydi"
+                    "v": "Yordamçi boşqa yordamçidan yordam sóray oladi, u esa uçinçisidan sóray olmaydi"
                   }
                 ]
               ],
@@ -92955,7 +96487,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Har bir keyingi bosqiç kómakçi yordamçiga yana bittasiga murojaat qiliş imkonini beradi. Ensemus kópi bilan beş bosqiçga ruxsat beradi"
+                    "v": "Har bir keyingi bosqiçda kómakçi yordamçi yana bittasidan yordam sóray oladi. Ensemus kópi bilan beş bosqiçga ruxsat beradi"
                   }
                 ]
               ]
@@ -92994,25 +96526,25 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Kómakçi yordamçi faqat yordam sóragan yordamçining ózida bor imkoniyatlarga ega bóladi va u hali sarflaşi mumkin bólgan mablaǵning bir qismidan foydalanadi."
+                  "v": "Kómakçi yordamçi faqat yordam sóraganning ózi qila oladigan işlarni qiladi va undan qolgan mablaǵning bir qismini sarflaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "U birinçi işga tuşirişni boşlagan xodimning ruxsatlari bilan işlaydi."
+                  "v": "U birinçi yordamçini işga tuşirgan xodimning ruxsatlari bilan işlaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Yordamçi bir vaqtda bitta kómakçiga murojaat qiladi va uning javobini kutadi."
+                  "v": "Yordamçi bir vaqtda bitta kómakçidan yordam sóraydi va javobini kutadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Yuqoriroq bosqiç tanlansa ham, allaqaçon e’lon qilingan yordamçi yoki davom etayotgan işga tuşiriş qóşimça imkoniyat olmaydi. Pastroq bosqiç darhol kuçga kiradi, keyin yana yuqoriroǵi tanlansa ham, óşa işga tuşirişga avvalgi imkoniyat qaytmaydi."
+                  "v": "Yuqoriroq bosqiç tanlansa ham, e’lon qilib bólingan yordamçi yoki davom etayotgan iş qóşimça imkoniyat olmaydi. Pastroq bosqiç darhol kuçga kiradi. Keyin yana yuqoriroǵi tanlansa ham, davom etayotgan işga avvalgi imkoniyat qaytmaydi."
                 }
               ]
             ]
@@ -94064,7 +97596,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Siz yordamçining bitta işga tuşirilişini, e’lon qilingan bitta versiyasini yoki kompaniyangizdagi barça yordamçilarni tóxtata olasiz. Tóxtatiş faqat bundan keyingi harakatlarning oldini oladi. Bajarib bólingan iş bekor bólmaydi, yuborib bólingan narsa qaytarib olinmaydi."
+                "v": "Yordamçining bitta işini, bitta versiyasini yoki kompaniyangizdagi barça yordamçilarni tóxtatiş mumkin. Tóxtatgaç, yangi iş qilinmaydi, lekin bajarib bólingan iş bekor bólmaydi va yuborilgan narsa qaytmaydi."
               }
             ]
           },
@@ -94074,7 +97606,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qaysi usuldan foydalaniş kerak"
+                "v": "Qaysi usul sizga kerak"
               }
             ]
           },
@@ -94105,7 +97637,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bitta işga tuşirişni"
+                    "v": "Yordamçining bitta işini"
                   }
                 ],
                 [
@@ -94115,7 +97647,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " bólimidagi işga tuşiriş sahifasi yoki vazifadagi "
+                    "v": " bólimida óşa işning sahifasi yoki vazifadagi "
                   },
                   {
                     "t": "strong",
@@ -94125,7 +97657,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Uni boşlagan xodim. Vazifani kóra oladigan taşkilot egalari va administratorlari ham buni vazifa sahifasidan qila oladi"
+                    "v": "Uni boşlagan xodim. Vazifani kóra oladigan taşkilot egalari va administratorlar ham buni vazifa sahifasidan qila oladi"
                   }
                 ]
               ],
@@ -94145,7 +97677,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Jarayon vazifasiga mas’ul xodim yoki uni kóra oladigan taşkilot egasi yoxud administratori"
+                    "v": "Jarayon vazifasiga mas’ul xodim yoki uni kóra oladigan taşkilot egasi yoki administrator"
                   }
                 ]
               ],
@@ -94165,7 +97697,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot egalari va administratorlari"
+                    "v": "Taşkilot egalari va administratorlar"
                   }
                 ]
               ],
@@ -94185,7 +97717,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot egalari va administratorlari"
+                    "v": "Taşkilot egalari va administratorlar"
                   }
                 ]
               ]
@@ -94197,7 +97729,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bitta işga tuşirişni tóxtatiş"
+                "v": "Yordamçining bitta işini tóxtatiş"
               }
             ]
           },
@@ -94210,7 +97742,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida kerakli işga tuşiriş yonidagi "
+                "v": " bólimida kerakli iş yonidagi "
               },
               {
                 "t": "strong",
@@ -94242,7 +97774,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Bu róyxatda faqat ózingiz boşlagan işga tuşirişlar kórinadi."
+                "v": " tugmasini bosing. Bu róyxatda faqat ózingiz işga tuşirganlar kórinadi."
               }
             ]
           },
@@ -94267,7 +97799,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Bunda tasdiqlaş sóralmaydi. Keyinroq davom ettirmoqçi bólsangiz, óşa yerda "
+                "v": " tugmasini bosing. Bunda qayta sóralmaydi. Keyinroq davom ettirmoqçi bólsangiz, óşa yerda "
               },
               {
                 "t": "strong",
@@ -94284,7 +97816,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifada avval tóxtatiş sóralgani yoki qayd etilgani yoziladi. Holat "
+                "v": "Sahifada avval tóxtatiş sóralgani yoki yozib qóyilgani çiqadi. Holat "
               },
               {
                 "t": "strong",
@@ -94292,7 +97824,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólgandagina işga tuşiriş tugagan hisoblanadi. Tóxtatiş buyruǵi yetib borgunça yordamçi işini tugatgan bólsa, u tugagan holiça qoladi."
+                "v": " bólgandagina yordamçi tóxtagan bóladi. Buyruq yetib borgunça yordamçi işini tugatib qóysa, iş tugagan holiça qoladi."
               }
             ]
           },
@@ -94301,7 +97833,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tóxtatilgan işga tuşirişni davom ettirib bólmaydi. Qayta uriniş uçun yordamçini yangidan işga tuşiring. "
+                "v": "Tóxtatilgan işni davom ettirib bólmaydi. Qayta uriniş uçun yordamçini yangidan işga tuşiring. "
               },
               {
                 "t": "link",
@@ -94357,7 +97889,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Yangi qadam boşlanmaydi, jarayon işga tuşirgan yordamçidan ham tóxtaş sóraladi. Boşqa tizimga yuborib bólingan amal qaytarib olinmaydi, şuning uçun bajarilayotgan amallarni ózingiz tekşiring. "
+                "v": " tugmasini bosing. Yangi qadam boşlanmaydi, jarayon işga tuşirgan yordamçidan ham tóxtaş sóraladi. Boşqa tizimga yuborilgan amalni qaytarib bólmaydi, şuning uçun hozir bajarilayotganlarini ózingiz tekşiring. "
               },
               {
                 "t": "link",
@@ -94489,7 +98021,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ostida paydo bóladi va kimdir uni bekor qilmaguniça kuçda qoladi. Kim va nima uçun tóxtatgani amallar tarixiga yoziladi."
+                "v": " ostida paydo bóladi va kimdir bekor qilmagunça kuçda qoladi. Kim va nima uçun tóxtatgani amallar tarixiga yoziladi."
               }
             ]
           },
@@ -94517,7 +98049,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bajarilayotgan işga tuşirişlar "
+                  "v": "Işlayotgan yordamçilar "
                 },
                 {
                   "t": "strong",
@@ -94525,13 +98057,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " holati bilan tugaydi. Yangisini sóraş mumkin, lekin u ham heç narsa qilmasdan xuddi şunday tugaydi."
+                  "v": " holatiga ótadi. Yangisini işga tuşirsa bóladi, lekin u ham heç narsa qilmay, xuddi şunday tugaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Yordamçi taklif qilgan amal kimdir tasdiqlagan bólsa ham yuborilmaydi."
+                  "v": "Yordamçi taklif qilgan amal tasdiqlangan bólsa ham yuborilmaydi."
                 }
               ],
               [
@@ -94543,13 +98075,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Kompaniyangiz bilimlar bazasidagi AI işlari va AI tuzadigan yangi uçraşuv xulosalari rad etiladi."
+                  "v": "Bilimlar bazasidagi AI işlari va AI yozadigan yangi uçraşuv xulosalari rad etiladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Xodimlarning óz işi davom etadi."
+                  "v": "Xodimlar işini odatdagidek davom ettiradi."
                 }
               ]
             ]
@@ -94569,7 +98101,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tóxtatiş AI modeliga har bir murojaatdan va har bir amaldan oldin tekşiriladi. U modelga yuborilgan, hali tugamagan murojaatni ham uzib qóyadi. Tizim band bólsa, bunga kóproq vaqt ketişi mumkin. Tóxtatib turilgan yoki tasdiq kutayotgan işga tuşiriş buni taxminan yarim daqiqada sezişi mumkin."
+                "v": "Ensemus AI modeliga har bir murojaatdan va har bir amaldan oldin tóxtatiş bor-yóqligini tekşiradi. Modelga yuborilgan, hali tugamagan murojaat ham uziladi. Tizim band bólsa, bunga kóproq vaqt ketişi mumkin. Tóxtatib turilgan yoki tasdiq kutayotgan yordamçi buni yarim daqiqaça keyin sezişi mumkin."
               }
             ]
           },
@@ -94597,7 +98129,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniyangizda qóyilgan tóxtatişni istalgan taşkilot egasi yoki administratori bekor qila oladi. "
+                "v": "Kompaniyangizda qóyilgan tóxtatişni istalgan taşkilot egasi yoki administrator bekor qila oladi. "
               },
               {
                 "t": "strong",
@@ -94613,7 +98145,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimini oçing va tasdiqlang. Tóxtatiş sabab tugagan işga tuşirişlar ózi davom etmaydi, keraklilarini yangidan boşlang."
+                "v": " bólimini oçing va tasdiqlang. Tóxtatilgan işlar ózi davom etmaydi, keraklilarini yangidan boşlang."
               }
             ]
           },
@@ -94666,7 +98198,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " kórinişi mumkin, lekin bu amal bajarilmaydi. Avval hisob bilan boǵliq masalani hal qiling."
+                  "v": " kórinişi mumkin, lekin u işlamaydi. Avval hisob bilan boǵliq masalani hal qiling."
                 }
               ]
             ]
@@ -94687,11 +98219,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "AI modeli óçirib qóyilsa, undan foydalanayotgan işga tuşirişlar keyingi qadamida tóxtaydi. "
+                  "v": "AI modeli óçirib qóyilsa, şu modelda işlayotgan yordamçilar keyingi qadamda tóxtaydi. "
                 },
                 {
                   "t": "link",
-                  "v": "Model provayderlari va yónaltiriş",
+                  "v": "AI modellarini qóşiş va tanlaş",
                   "href": "model-providers"
                 },
                 {
@@ -94710,7 +98242,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tanlansa, undagi işga tuşiriş ham tugaydi. Vazifaning ózi butunlay tóxtatiladi. "
+                  "v": " tanlansa, undagi yordamçi ham tóxtaydi. Vazifaning ózi butunlay tóxtatiladi. "
                 },
                 {
                   "t": "link",
@@ -94725,7 +98257,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Yordamçini işga tuşirgan xodim taşkilotga kiriş huquqini yóqotsa, işga tuşiriş tóxtaydi."
+                  "v": "Yordamçini işga tuşirgan xodimning taşkilotga kirişi yopilsa, yordamçi tóxtaydi."
                 }
               ]
             ]
@@ -94736,7 +98268,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Nimani kórişingiz mumkin"
+                "v": "Qanday xabarlar çiqişi mumkin"
               }
             ]
           },
@@ -94746,7 +98278,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "“Yordamçi işini tugatgan, uni endi tóxtatib turiş yoki tóxtatiş mumkin emas.”"
+                  "v": "“Yordamçi işini tugatgan, uni endi tóxtatib bólmaydi.”"
                 },
                 {
                   "t": "text",
@@ -94768,7 +98300,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Işga tuşiriş tóxtatiş sabab tugagan. Taşkilot egasi yoki administratori "
+                  "v": " Iş tóxtatiş sababli tugagan. Taşkilot egasi yoki administrator "
                 },
                 {
                   "t": "strong",
@@ -94786,7 +98318,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Siz tekşiruvlarni boşlaganingizda tóxtatiş kuçda edi."
+                  "v": " Tekşiruvlarni boşlaganingizda yordamçilar tóxtatilgan edi."
                 }
               ],
               [
@@ -94796,7 +98328,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Ózingiz boşlagan işga tuşirişni baribir tóxtata olasiz."
+                  "v": " Ózingiz işga tuşirgan yordamçini baribir tóxtata olasiz."
                 }
               ]
             ]
@@ -95826,7 +99358,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yordamçi javob berdi, javobda u haqiqatan óqigan kamida bitta vazifa yoki fayl kórsatilgan yoxud u saqlagan qoralama faylda manbalar sanab ótilgan va u qilmoqçi bólgan heç narsa rad etilmagan"
+                    "v": "Yordamçi javob berdi. Javobda u çindan óqigan kamida bitta vazifa yoki fayl kórsatilgan yoki saqlagan qoralama faylida manbalar yozilgan. U qilmoqçi bólgan heç narsa rad etilmagan"
                   }
                 ]
               ],
@@ -95840,7 +99372,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Şulardan biri yetişmadi yoki yordamçining Ensemus’dan taşqarida qilgan biror amali tasdiqlanmadi. Natijaga tayanişdan yoki qayta urinişdan oldin tekşirib kóring"
+                    "v": "Şulardan biri yóq yoki yordamçining Ensemus’dan taşqarida qilgan işi tasdiqlanmadi. Natijaga tayanişdan yoki qayta urinişdan oldin tekşirib kóring"
                   }
                 ]
               ]
@@ -95855,7 +99387,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holati natija tóǵri degani emas. U faqat yuqoridagi tekşiruvlardan ótilganini bildiradi."
+                "v": " holati natija tóǵri degani emas. U faqat yuqoridagi şartlar bajarilganini bildiradi."
               }
             ]
           },
@@ -95874,7 +99406,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi işlaş davomida óqigan va yozgan narsalar işi tugagaç óçiriladi. U saqlagan qoralama fayl vazifaning fayllari orasida qoladi va işga tuşiriş sahifasida unga havola bóladi. Qoralama fayl saqlaşga ruxsati yóq yordamçidan óqiydigan heç narsa qolmaydi. Avtomatlaştiriş studiyasi bu haqda ogohlantiradi."
+                "v": "Yordamçi iş paytida óqigan va yozgan narsalar iş tugagaç óçiriladi. U saqlagan qoralama fayl vazifaning fayllari orasida qoladi, yordamçi işining sahifasida ham unga havola bóladi. Yordamçiga qoralama saqlaş ruxsati berilmagan bólsa, undan óqiydigan heç narsa qolmaydi. Avtomatlaştiriş studiyasi bu haqda ogohlantiradi."
               }
             ]
           },
@@ -95893,7 +99425,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçi vazifani heç qaçon bajarilgan deb belgilamaydi. Işi "
+                "v": "Yordamçi vazifani heç qaçon ózi bajarilgan deb belgilamaydi. Işi "
               },
               {
                 "t": "strong",
@@ -95909,7 +99441,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida tugasa, vazifa tekşirilişini kutadi. Xodim natijani óqiydi, keyin vazifani bajarilgan deb belgilaydi yoki “bajarilmoqda” holatiga qaytaradi. Şu holatga qaytgan vazifada yordamçini yana işga tuşiriş mumkin. Işga tuşiriş boşqaça tugasa, vazifada odatda "
+                "v": " holatida tugasa, vazifa tekşiruvni kutadi. Xodim natijani óqiydi, keyin vazifani bajarilgan deb belgilaydi yoki “bajarilmoqda” holatiga qaytaradi. Qaytarilgan vazifada yordamçini yana işga tuşiriş mumkin. Yordamçi işi boşqaça tugasa, vazifada odatda "
               },
               {
                 "t": "strong",
@@ -96438,7 +99970,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga móljallangan ruxsatlarni sinab kórasiz va tekşiruv sóraysiz. Qoralama heç narsani işga tuşirmaydi va heç qanday kiriş huquqini bermaydi. Avtomatlaştiriş studiyasidan faqat taşkilot egalari va administratorlari foydalana oladi. Bólim uçun órnatilgan tayyor yeçimda ham boşlanǵiç qoralama bólişi mumkin. Bu haqda "
+                "v": "Avtomatlaştiriş studiyasida yordamçi qoralamasini tayyorlaysiz, unga bermoqçi bólgan ruxsatlarni sinab kórasiz va tekşiruv sóraysiz. Qoralama heç narsani işga tuşirmaydi va heç kimga ruxsat bermaydi. Avtomatlaştiriş studiyasidan faqat taşkilot egalari va administratorlar foydalana oladi. Bólimingizga órnatilgan tayyor yeçimda ham boşlaş uçun qoralama bólişi mumkin. Bu haqda "
               },
               {
                 "t": "link",
@@ -96470,7 +100002,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing va kerakli yordamçi qoralamasini tanlang. Uning rolini, kutilayotgan natijani, nimalar qilmasligini, mas’ul xodimni, ruxsat etilgan manbalar va vositalarni hamda çegaralarini yozing. Tóldirilmagan sozlamalar hali bajarilişi kerak bólgan iş bólib qoladi. Qoralamani saqlaş uni e’lon qilmaydi."
+                "v": " sahifasini oçing va kerakli yordamçi qoralamasini tanlang. Uning vazifasi nima, qanday natija kutiladi, nimalarni qilmasligi kerak, kim mas’ul, qaysi manba va vositalarga ruxsat bor va çegaralari qanday — şularni yozing. Tóldirilmagan sozlamalar hali qilinadigan iş bólib turaveradi. Qoralamani saqlaş uni e’lon qilmaydi."
               }
             ]
           },
@@ -96479,7 +100011,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sinovda yordamçining móljallangan harakatlari va ruxsat tekşiruvlari óylab topilgan ma’lumotlarda tekşiriladi. Sinovda nimalar ótmaganini va nimalarga tasdiq kerak bólişini óqing. Sinovdan ótgani haqiqiy model yaxşi natija berişini kórsatmaydi."
+                "v": "Sinovda yordamçi nima qilişi va unga nimalarga ruxsat berilişi óylab topilgan ma’lumotlarda tekşiriladi. Nimalar ótmaganini va nimalarga tasdiq kerak bólişini óqing. Sinovdan ótdi degani haqiqiy model yaxşi natija beradi degani emas."
               }
             ]
           },
@@ -96488,7 +100020,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hozirgi versiya kerakli sinovdan ótgaç, tekşiruv sórang. Tekşiruv aynan şu versiyaga va uning mas’ul xodimiga boǵlanadi. Yordamçi xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, tekşiruvni sóragan xodimning ózi u bóyiça qaror qabul qila olmaydi. Qarorni taşkilotning boşqa egasi yoki administratori qabul qilişi kerak. Boşqa yordamçidan yordam sóray oladigan yordamçini faqat taşkilot egasi kompaniya çegaralarida bunga ruxsat bergandan keyin e’lon qiliş mumkin. Bu haqda "
+                "v": "Hozirgi versiya kerakli sinovdan ótgaç, tekşiruv sórang. Tekşiruv aynan şu versiyaga va uning mas’ul xodimiga boǵlanadi. Yordamçi xat yoki Ensemus’dan taşqarida boşqa ózgariş taklif qila olsa, boşqa yordamçidan yordam sóray olsa yoki maxfiy ma’lumotlar bilan işlay olsa, tekşiruvni sóragan xodim u bóyiça ózi qaror qila olmaydi. Qarorni taşkilotning boşqa egasi yoki administratori qiladi. Boşqa yordamçidan yordam sóraydigan yordamçini faqat taşkilot egasi kompaniya çegaralarida bunga ruxsat bergandan keyin e’lon qiliş mumkin. Bu haqda "
               },
               {
                 "t": "link",
@@ -96497,7 +100029,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini óqing. Qoralama ózgartirilsa, avvalgi sinov va tekşiruv eskirgan hisoblanadi."
+                "v": " sahifasini óqing. Qoralama ózgarsa, avvalgi sinov va tekşiruv eskiradi."
               }
             ]
           },
@@ -96524,7 +100056,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida turadi. Kónikma yordamçining óz kórsatmalaridan keyin işni qanday bajariş haqida tekşirilgan kórsatmalarni qóşadi. U heç qanday imkoniyat yoki kiriş huquqi bermaydi. Kópi bilan beştasini belgilaşingiz mumkin."
+                "v": " bólimida turadi. Kónikma — biror işni qanday bajariş haqidagi tekşirilgan kórsatma, u yordamçining óz kórsatmalaridan keyin qóşiladi. U yordamçiga yangi imkoniyat yoki ruxsat bermaydi. Kópi bilan beştasini belgilaşingiz mumkin."
               }
             ]
           },
@@ -96533,7 +100065,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir kónikmada uni qanday ma’lumotlar bilan işlatiş mumkinligi yozilgan. Yordamçi bundan maxfiyroq narsani óqisa, işi tóxtaydi. U foydalanayotgan kónikma qaytarib olinsa yoki uni imzolagan tomon endi işonçli hisoblanmasa ham işi tóxtaydi. Foydalanib bólmaydigan kónikmasi bor yordamçi e’lon qilinmaydi. Yordamçining óz kórsatmalari içki ma’lumot hisoblanadi, şuning uçun faqat oçiq ma’lumotlarga móljallangan kónikma heç bir yordamçi bilan işlamaydi."
+                "v": "Har bir kónikmada uni qanday ma’lumotlar bilan işlatiş mumkinligi yozilgan. Yordamçi bundan maxfiyroq narsani óqisa, işi tóxtaydi. Kónikma qaytarib olinsa yoki uni imzolagan tomonga işonç qolmasa ham şunday bóladi. Işlatib bólmaydigan kónikmasi bor yordamçi e’lon qilinmaydi. Yordamçining óz kórsatmalari içki ma’lumotga kiradi, şuning uçun faqat oçiq ma’lumotlar uçun yozilgan kónikma heç bir yordamçi bilan işlamaydi."
               }
             ]
           },
@@ -96542,7 +100074,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qoralama, uning sinovlari va tekşiruvida yordamçining barça kónikmalari va har birining versiyasi kórsatiladi. Sinovda kónikmalar óqilmaydi, çunki unda AI modeli qatnaşmaydi. Haqiqiy modeldagi tekşiruvlarda esa óqiladi: kónikmalar yordamçiga amaldagi işda qanday aytilsa, bu yerda ham şunday aytiladi. Kónikmalarsiz yoki ularning boşqa versiyasi bilan ótkazilgan tekşiruvlar hisobga olinmaydi."
+                "v": "Qoralama, uning sinovlari va tekşiruvida yordamçining barça kónikmalari va har birining versiyasi kórsatiladi. Sinovda kónikmalar óqilmaydi, çunki unda AI modeli qatnaşmaydi. Haqiqiy modeldagi tekşiruvlarda esa óqiladi, xuddi haqiqiy işdagi kabi. Kónikmalarsiz yoki ularning boşqa versiyasi bilan ótkazilgan tekşiruvlar hisobga olinmaydi."
               }
             ]
           },
@@ -96561,7 +100093,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tasdiqlangan tekşiruvni oçing va unda nima e’lon qilinişini óqing. E’lon qiliş uçun yaqinda kiritilgan autentifikator kodi yoki tiklaş kodi va e’lon qiliş ruxsati kerak."
+                "v": "Tasdiqlangan tekşiruvni oçing va unda nima e’lon qilinişini óqing. E’lon qiliş uçun ruxsatingiz bólişi va yaqinda autentifikator kodi yoki tiklaş kodini kiritgan bólişingiz kerak."
               }
             ]
           },
@@ -96578,7 +100110,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Bunda yordamçi amalda foydalanadigan modelda bir neçta kiçik óylab topilgan vazifa bajariladi. Uning vositalari heç narsa qilmaydi va kompaniyangiz matnlaridan faqat yordamçining óz kórsatmalari va kónikmalari işlatiladi. Lekin modelga qilingan murojaatlar uçun model provayderingizga haq tólaysiz. Sahifa tekşiruvlarning borişini kórsatib turadi, keyin nimalar ótgani, nimalar ótmagani, bu qança turgani va model qança vaqt sarflaganini aytadi. Biror narsa ótmagan bólsa, odatda nima yordam berişini ham yozadi. Sinov tekşiruvlarning órnini bosmaydi, çunki unda AI modeli qatnaşmaydi."
+                "v": " tugmasini bosing. Yordamçi haqiqiy işda foydalanadigan modelda óylab topilgan bir neçta kiçik vazifani bajarib kóradi. Uning vositalari heç narsa qilmaydi, kompaniyangiz matnlaridan esa faqat yordamçining óz kórsatmalari va kónikmalari işlatiladi. Lekin modelga murojaatlar uçun provayderingizga haq tólaysiz. Sahifada tekşiruvlar qanday borayotgani, keyin nimalar ótgani va ótmagani, qança turgani va model qança vaqt sarflagani kórinadi. Biror narsa ótmasa, odatda nima yordam berişi ham yoziladi. Sinov bu tekşiruvlarning órnini bosmaydi, çunki unda AI modeli qatnaşmaydi."
               }
             ]
           },
@@ -96587,7 +100119,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Natija aynan şu versiya uçun bir hafta amal qiladi. Qoralama, kompaniyangiz qoidalari yoki model ózgarsa, tekşiruvlarni qaytadan ótkazing. Sinov modeli javob bergan tekşiruvlar heç qaçon hisobga olinmaydi. Óz baholaş tizimi bor kompaniya "
+                "v": "Natija faqat şu versiyaga va bir hafta davomida yaraydi. Qoralama, kompaniyangiz qoidalari yoki model ózgarsa, tekşiruvlarni qaytadan ótkazing. Sinov modeli javob bergan tekşiruvlar heç qaçon hisobga olinmaydi. Óz baholaş tizimi bor kompaniya "
               },
               {
                 "t": "strong",
@@ -96595,7 +100127,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimini oçib, uning imzolangan hisobotini joylaştirişi mumkin."
+                "v": " bólimini oçib, uning imzolangan hisobotini qóyişi mumkin."
               }
             ]
           },
@@ -96608,7 +100140,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " amalini tasdiqlang. E’lon qilingan versiyani heç qaçon ózgartirib bólmaydi. Tugmani ikki marta bossangiz ham, versiya ikki marta e’lon qilinmaydi. E’lon qilingan versiya foydalanişga tayyor bóladi, lekin óz-ózidan heç qanday işni boşlamaydi. Boşlangan iş óz versiyasida davom etadi."
+                "v": " tugmasini bosib, tasdiqlang. E’lon qilingan versiya heç qaçon ózgarmaydi. Tugmani ikki marta bossangiz ham, u bir marta e’lon qilinadi. Şundan keyin versiyadan foydalansa bóladi, lekin u ózi heç qanday iş boşlamaydi. Boşlangan iş óz versiyasida davom etadi."
               }
             ]
           },
@@ -96617,7 +100149,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Jarayonni e’lon qiliş uçun uning óz sinovi, tekşiruvi va xavfsizlik tekşiruvi kerak, modeldagi tekşiruvlar esa kerak emas."
+                "v": "Jarayonni e’lon qiliş uçun uning óz sinovi, tekşiruvi va xavfsizlik tekşiruvi kerak, modeldagi tekşiruvlar kerak emas."
               }
             ]
           },
@@ -96636,7 +100168,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egasi har qanday yordamçiga beriladigan eng yuqori çegarani belgilaşi mumkin. "
+                "v": "Taşkilot egasi heç bir yordamçi oşib ótolmaydigan çegaralarni belgilaşi mumkin. "
               },
               {
                 "t": "strong",
@@ -96652,7 +100184,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Bitta işga tuşirişdagi model javoblari, imkoniyatlardan foydalaniş, matn hajmi (token), iş vaqti va xarajatni hamda vazifa neça bosqiçgaça topşirilişini çeklaşingiz mumkin. Bóş qoldirilgan maydon kompaniya çegarasi yóqligini bildiradi, Ensemus’ning óz çegaralari esa baribir amal qiladi. "
+                "v": " sahifasini oçing. Yordamçini bir marta işga tuşirganda model neça marta javob berişi, imkoniyatlardan neça marta foydalanişi, matn hajmi (token), iş vaqti va xarajatni hamda iş neça bosqiçgaça topşirilişini çeklaş mumkin. Maydon bóş qolsa, kompaniya çegarasi yóq degani, lekin Ensemus’ning óz çegaralari baribir amal qiladi. "
               },
               {
                 "t": "strong",
@@ -96660,7 +100192,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasi bosilganda yaqinda kiritilgan autentifikator kodi yoki tiklaş kodi sóraladi. Har bir ózgariş yangi versiya bóladi va sahifada uni kim va qaçon belgilagani kórsatiladi."
+                "v": " uçun autentifikator kodi yoki tiklaş kodi yaqinda kiritilgan bólişi kerak. Har bir ózgariş yangi versiya bóladi, sahifada uni kim va qaçon belgilagani yoziladi."
               }
             ]
           },
@@ -96676,13 +100208,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Çegara oşirilsa, bu e’lon qilib bólingan yordamçiga yoki davom etayotgan işga tuşirişga heç qaçon kóproq imkoniyat bermaydi."
+                  "v": "Çegara oşirilsa ham, e’lon qilib bólingan yordamçi yoki davom etayotgan iş kóproq imkoniyat olmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Vazifani topşiriş bosqiçlari kamaytirilsa, bu darhol kuçga kiradi. Boşqa çegaralar yordamçiga amal qilişi uçun uni qayta e’lon qiling."
+                  "v": "Işni topşiriş bosqiçlari kamaytirilsa, bu darhol kuçga kiradi. Boşqa çegaralar yordamçiga ta’sir qilişi uçun uni qayta e’lon qiling."
                 }
               ],
               [
@@ -96694,7 +100226,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Yordamçining boşqa çegaralar bilan e’lon qilingan eski versiyasini yana işga qaytarib bólmaydi."
+                  "v": "Boşqa çegaralar bilan e’lon qilingan eski versiyaga qaytib bólmaydi."
                 }
               ]
             ]
@@ -97142,12 +100674,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "text",
+                "v": "Sizning nomingizdan işga tuşirilgan yordamçilarning hammasi "
+              },
+              {
                 "t": "strong",
                 "v": "Yordamçilar"
               },
               {
                 "t": "text",
-                "v": " sahifasida sizning nomingizdan işga tuşirilgan yordamçilar róyxati turadi: hali işlayotganlari ham, işini tugatganlari ham. Har birini tanlasangiz, uning qadamlari kórsatilgan sahifa oçiladi. Yordamçi işlayotgan paytda uni şu sahifadan tóxtatiş mumkin."
+                "v": " sahifasida turadi: işlayotganlari ham, işini tugatganlari ham. Birini tanlasangiz, qadamlari kórsatilgan sahifa oçiladi. Yordamçi işlayotgan bólsa, uni şu yerda tóxtatiş mumkin."
               }
             ]
           },
@@ -97166,7 +100702,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçini taşkilot egalari va administratorlari işga tuşira oladi. Vazifani, keyin undagi yordamçi faoliyatini oçing, e’lon qilingan yordamçini tanlang va "
+                "v": "Yordamçini taşkilot egalari va administratorlar işga tuşira oladi. Vazifani, keyin undagi yordamçi faoliyatini oçing, e’lon qilingan yordamçini tanlang va "
               },
               {
                 "t": "strong",
@@ -97174,7 +100710,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Yordamçi faqat sizning kiriş huquqingiz doirasida işlaydi."
+                "v": " tugmasini bosing. Yordamçi faqat siz kóra oladigan narsalar bilan işlaydi."
               }
             ]
           },
@@ -97183,7 +100719,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hozirça heç qaysi yordamçini işga tuşirib bólmasa, sahifa buni oldindan aytadi: birorta AI modeli yoqilmagan yoki şu oy uçun xarajat çegarasi belgilanmagan bóladi. Xarajat çegarasi har oy uçun alohida belgilanadi, yangi oyga ham u kerak."
+                "v": "Hozir heç qaysi yordamçini işga tuşirib bólmasa, sahifada sababi oldindan yoziladi: birorta AI modeli yoqilmagan yoki şu oyning xarajat çegarasi belgilanmagan. Xarajat çegarasini har oy yangidan belgilaş kerak."
               }
             ]
           },
@@ -97291,6 +100827,1591 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "my-assistant",
+    "title": "Your own assistant",
+    "section": "agents",
+    "modes": [
+      "cloud",
+      "byom",
+      "sovereign"
+    ],
+    "status": "written_untested",
+    "blocks": [
+      {
+        "b": "quote",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Not yet tested end to end."
+          },
+          {
+            "t": "text",
+            "v": " This page was written from the code, and nobody has followed it on a running system yet."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Everyone in the company can have an assistant of their own. You say what you need, it prepares it, and nothing leaves the company until a person approves."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Ask for something"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Open "
+            },
+            {
+              "t": "strong",
+              "v": "Home"
+            },
+            {
+              "t": "text",
+              "v": " or "
+            },
+            {
+              "t": "strong",
+              "v": "My assistant"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Write what you need, for example \"reply to the customer about their order\"."
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Choose who can see it, and press "
+            },
+            {
+              "t": "strong",
+              "v": "Send"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The conversation shows the answer and the company documents your assistant was given. To go on, write your next message there. When you need nothing more, press "
+          },
+          {
+            "t": "strong",
+            "v": "Mark as done"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Approve what it wants to send"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "An email your assistant wrote is shown whole, with three choices:"
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "Choice"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What happens"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Approve and send"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "It is sent once, exactly as shown"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Edit"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "You change it. The changed email needs its own approval, and the old one can never be sent"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Reject"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "It is not sent, and the conversation ends"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Afterwards the same card says who approved it and when, with a link to the receipt."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Whether you can approve it yourself is the company's choice. If not, the card says who is asked. Confidential work always goes to someone else."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Make it yours"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Under "
+          },
+          {
+            "t": "strong",
+            "v": "Make it yours"
+          },
+          {
+            "t": "text",
+            "v": ", give your assistant a name and say how you like it to work: short answers, which language, how to sign. Only you can read this note. It changes how the assistant writes, never what it may do."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What it can see"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Only what you can see. It works with your access and loses it when you do."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Who can read your conversations"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "You, and your company's owners and admins. They can read a conversation only on work they can open themselves, and each time they open one it is recorded in the audit log. Messages sent to an assistant before this was introduced stay yours alone."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "Speak instead of typing"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "If the company allows voice, "
+          },
+          {
+            "t": "strong",
+            "v": "Speak"
+          },
+          {
+            "t": "text",
+            "v": " appears under the box. What you say is written there, and you read it before you press "
+          },
+          {
+            "t": "strong",
+            "v": "Send"
+          },
+          {
+            "t": "text",
+            "v": ". Your browser's maker turns the sound into text. Not every browser can do it."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "In Telegram, with commands turned on for your chat, send "
+          },
+          {
+            "t": "code",
+            "v": "/ask"
+          },
+          {
+            "t": "text",
+            "v": " and what you need. Where the server has a speech service, you can send a voice message of up to two minutes. The bot writes back what it heard and does nothing until you answer "
+          },
+          {
+            "t": "code",
+            "v": "/yes"
+          },
+          {
+            "t": "text",
+            "v": ", within ten minutes. Answers stay in Ensemus and are never sent to Telegram."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "For owners and admins"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Administration"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Personal assistants"
+          },
+          {
+            "t": "text",
+            "v": ":"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Everyone's assistant"
+            },
+            {
+              "t": "text",
+              "v": " is the published assistant each person gets. It can write email only if its published version may use the email tool."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "People approve their own assistant's everyday email"
+            },
+            {
+              "t": "text",
+              "v": " can be turned on by an owner only. Email in confidential work, and email where you require two people, still goes to someone else."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Allow voice"
+            },
+            {
+              "t": "text",
+              "v": " covers the microphone and Telegram."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Administration"
+          },
+          {
+            "t": "text",
+            "v": ", then "
+          },
+          {
+            "t": "strong",
+            "v": "Assistant conversations"
+          },
+          {
+            "t": "text",
+            "v": " shows who has asked what, and what came of it."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When something is refused"
+          }
+        ]
+      },
+      {
+        "b": "table",
+        "head": [
+          [
+            {
+              "t": "text",
+              "v": "You see"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What it means"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "What to do"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "text",
+                "v": "Your company has not set up personal assistants yet."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Nobody has chosen one"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Ask an owner or admin"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "No spending limit is set yet, so assistants cannot start. An administrator can set one in the budget settings."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "There is no budget"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Ask an administrator"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "An assistant is already working on this. Wait for it to finish, or stop it first."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Your last message is still being worked on"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Wait"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "What another organization can see"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Nothing. Your assistant and your conversations belong to one organization."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "uz": {
+        "title": "Şaxsiy yordamçingiz",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Hali boşidan oxirigaça sinovdan ótmagan."
+              },
+              {
+                "t": "text",
+                "v": " Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kompaniyada har kimning óz yordamçisi bólişi mumkin. Nima kerakligini aytasiz, u tayyorlab beradi. Odam tasdiqlamagunça taşqariga heç narsa çiqmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Biror narsa sóraş"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Boş sahifa"
+                },
+                {
+                  "t": "text",
+                  "v": " yoki "
+                },
+                {
+                  "t": "strong",
+                  "v": "Yordamçim"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimini oçing."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Nima kerakligini yozing, masalan: \"mijozga buyurtmasi haqida javob yoz\"."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Kim kóra olişini tanlang va "
+                },
+                {
+                  "t": "strong",
+                  "v": "Yuboriş"
+                },
+                {
+                  "t": "text",
+                  "v": " tugmasini bosing."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni şu yerga yozing. Boşqa heç narsa kerak bólmasa, "
+              },
+              {
+                "t": "strong",
+                "v": "Bajarildi deb belgilaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yuboriladigan xatni tasdiqlaş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçingiz yozgan xat tóliq kórsatiladi. Uçta yól bor:"
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Tanlov"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Nima bóladi"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Tasdiqlaş va yuboriş"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Xat aynan kórsatilganidek, bir marta yuboriladi"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Tahrirlaş"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Xatni ózgartirasiz. Ózgargan xat yangidan tasdiqlanadi, eskisi endi heç qaçon yuborilmaydi"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Rad etiş"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Xat yuborilmaydi va suhbat tugaydi"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Keyin şu joyda xatni kim va qaçon tasdiqlagani hamda kvitansiyaga havola çiqadi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Xatni ózingiz tasdiqlay olasizmi yoki yóqmi, buni kompaniya hal qiladi. Tasdiqlay olmasangiz, kimdan sóralgani yoziladi. Maxfiy işlardagi xatni har doim boşqa odam tasdiqlaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ózingizga moslaş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ózingizga moslang"
+              },
+              {
+                "t": "text",
+                "v": " bólimida yordamçingizga ism qóying va qanday işlaşini yozing: qisqa javob bersinmi, qaysi tilda yozsin, xat oxirida nima tursin. Bu yozuvni faqat ózingiz óqiysiz. U yordamçining yoziş uslubini ózgartiradi, huquqlarini emas."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçi nimani kóradi"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Faqat siz kóra oladigan narsalarni. U sizning ruxsatingiz bilan işlaydi: sizda ruxsat qolmasa, unda ham qolmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Suhbatlaringizni kim óqiy oladi"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ózingiz, taşkilot egalari va administratorlar. Ular faqat ózlari oça oladigan vazifalardagi suhbatni óqiydi. Har safar oçgani audit jurnaliga yoziladi. Bu imkoniyat paydo bólişidan oldin yozgan xabarlaringizni esa faqat ózingiz kórasiz."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yoziş órniga gapiriş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Kompaniya ovozga ruxsat bergan bólsa, maydon ostida "
+              },
+              {
+                "t": "strong",
+                "v": "Gapiriş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasi çiqadi. Aytganingiz maydonga yoziladi, óqib çiqib, keyin "
+              },
+              {
+                "t": "strong",
+                "v": "Yuboriş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosasiz. Ovozni matnga brauzeringizni işlab çiqqan kompaniya aylantiradi. Bu hamma brauzerda ham işlamaydi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Telegramda suhbatingiz uçun buyruqlar yoqilgan bólsa, "
+              },
+              {
+                "t": "code",
+                "v": "/ask"
+              },
+              {
+                "t": "text",
+                "v": " deb yozing va nima kerakligini qóşing. Serverga nutqni taniş xizmati ulangan bólsa, ikki daqiqagaça ovozli xabar yuborişingiz ham mumkin. Bot nima eşitganini yozib beradi va siz ón daqiqa içida "
+              },
+              {
+                "t": "code",
+                "v": "/yes"
+              },
+              {
+                "t": "text",
+                "v": " deb javob bermaguningizça heç narsa qilmaydi. Javoblar Ensemus’da qoladi, Telegramga heç qaçon yuborilmaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Taşkilot egalari va administratorlar uçun"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Boşqaruv"
+              },
+              {
+                "t": "text",
+                "v": " bólimida "
+              },
+              {
+                "t": "strong",
+                "v": "Şaxsiy yordamçilar"
+              },
+              {
+                "t": "text",
+                "v": " sahifasini oçing:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Hammaning yordamçisi"
+                },
+                {
+                  "t": "text",
+                  "v": " — har bir xodimga beriladigan, e’lon qilingan yordamçi. E’lon qilingan versiyasiga xat yuboriş vositasi berilgan bólsagina, u xat yoza oladi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Yordamçisi yozgan oddiy xatlarni xodimning ózi tasdiqlaydi"
+                },
+                {
+                  "t": "text",
+                  "v": " — buni faqat taşkilot egasi yoqa oladi. Maxfiy işlardagi va ikki kişi tasdiqlaşi şart bólgan xatlar avvalgidek boşqa odamga boradi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Ovoz bilan sóraşga ruxsat beriş"
+                },
+                {
+                  "t": "text",
+                  "v": " — mikrofonga ham, Telegramga ham tegişli."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Boşqaruv"
+              },
+              {
+                "t": "text",
+                "v": " bólimidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Yordamçilar bilan suhbatlar"
+              },
+              {
+                "t": "text",
+                "v": " sahifasida kim nima sóragani va natijasi kórinadi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Rad etilsa"
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Ekrandagi yozuv"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Bu nima degani"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Nima qiliş kerak"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Kompaniyangiz şaxsiy yordamçilarni hali yoqmagan."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Hali yordamçi tanlanmagan"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Taşkilot egasi yoki administratordan sórang"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Xarajat çegarasi hali belgilanmagan, şuning uçun yordamçilar iş boşlay olmaydi. Administrator uni byudjet sozlamalarida belgilaşi mumkin."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Xarajat çegarasi belgilanmagan"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Administratordan sórang"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Bu vazifada hozir yordamçi işlayapti. U tugatişini kuting yoki avval uni tóxtating."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Yordamçi oldingi xabaringiz ustida işlayapti"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Kuting"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Boşqa taşkilot nimani kóradi"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Heç narsani. Yordamçingiz va suhbatlaringiz bitta taşkilotga tegişli."
+              }
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Ваш личный ассистент",
+        "blocks": [
+          {
+            "b": "quote",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Ещё не проверено от начала до конца."
+              },
+              {
+                "t": "text",
+                "v": " Эта страница написана по коду, и пока никто не прошёл её шаги на работающей системе."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "У каждого в компании может быть свой ассистент. Вы говорите, что нужно, он готовит, и ничего не уходит за пределы компании, пока человек не согласует."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Попросить о чём-то"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "Откройте раздел "
+                },
+                {
+                  "t": "strong",
+                  "v": "Главная"
+                },
+                {
+                  "t": "text",
+                  "v": " или "
+                },
+                {
+                  "t": "strong",
+                  "v": "Мой ассистент"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Напишите, что нужно, например: «ответь клиенту о его заказе»."
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Выберите, кто это видит, и нажмите "
+                },
+                {
+                  "t": "strong",
+                  "v": "Отправить"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "В разговоре появятся ответ и документы компании, которые дали ассистенту. Чтобы продолжить, напишите следующее сообщение там же. Когда больше ничего не нужно, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Отметить выполненной"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Согласовать то, что он хочет отправить"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Письмо, которое написал ассистент, показано целиком. Есть три варианта:"
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Выбор"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Что произойдёт"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Согласовать и отправить"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Письмо уйдёт один раз и ровно таким, как показано"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Изменить"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Вы правите письмо. Изменённое письмо согласуется заново, а прежнее уже никогда не отправится"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Отклонить"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Письмо не уйдёт, и разговор закончится"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "После этого там же видно, кто и когда согласовал письмо, и есть ссылка на квитанцию."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Можете ли вы согласовать письмо сами, решает компания. Если нет, будет указано, кого спросили. Письма по конфиденциальным задачам всегда согласует другой человек."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Настроить под себя"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "В разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Настроить под себя"
+              },
+              {
+                "t": "text",
+                "v": " дайте ассистенту имя и напишите, как ему с вами работать: отвечать ли коротко, на каком языке, как подписывать письма. Эту запись читаете только вы. Она меняет манеру письма, но не права ассистента."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что он видит"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Только то, что видите вы. Он работает с вашим доступом и теряет его вместе с вами."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Кто может читать ваши разговоры"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Вы, а также владельцы и администраторы компании. Они могут прочитать разговор, только если им доступна сама задача, и каждое открытие записывается в журнал аудита. Сообщения, отправленные ассистенту до появления этой возможности, видите только вы."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Говорить вместо того, чтобы писать"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если компания разрешила голос, под полем появится кнопка "
+              },
+              {
+                "t": "strong",
+                "v": "Сказать голосом"
+              },
+              {
+                "t": "text",
+                "v": ". Сказанное записывается в поле, вы читаете его и нажимаете "
+              },
+              {
+                "t": "strong",
+                "v": "Отправить"
+              },
+              {
+                "t": "text",
+                "v": ". Звук в текст превращает разработчик вашего браузера. Работает это не в каждом браузере."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "В Telegram, если для вашего чата включены команды, отправьте "
+              },
+              {
+                "t": "code",
+                "v": "/ask"
+              },
+              {
+                "t": "text",
+                "v": " и напишите, что нужно. Если к серверу подключён сервис распознавания речи, можно отправить голосовое сообщение до двух минут. Бот напишет, что он услышал, и ничего не сделает, пока вы не ответите "
+              },
+              {
+                "t": "code",
+                "v": "/yes"
+              },
+              {
+                "t": "text",
+                "v": " в течение десяти минут. Ответы остаются в Ensemus и никогда не отправляются в Telegram."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Для владельцев и администраторов"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Откройте "
+              },
+              {
+                "t": "strong",
+                "v": "Управление"
+              },
+              {
+                "t": "text",
+                "v": ", затем "
+              },
+              {
+                "t": "strong",
+                "v": "Личные ассистенты"
+              },
+              {
+                "t": "text",
+                "v": ":"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Ассистент для всех"
+                },
+                {
+                  "t": "text",
+                  "v": " — опубликованный ассистент, которого получает каждый сотрудник. Он может писать письма, только если его опубликованной версии доступен инструмент для писем."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Сотрудник сам согласует обычные письма своего ассистента"
+                },
+                {
+                  "t": "text",
+                  "v": " — включить это может только владелец. Письма по конфиденциальным задачам и письма, для которых нужны двое, по-прежнему согласует другой человек."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Разрешить голос"
+                },
+                {
+                  "t": "text",
+                  "v": " — относится и к микрофону, и к Telegram."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "На странице "
+              },
+              {
+                "t": "strong",
+                "v": "Разговоры с ассистентами"
+              },
+              {
+                "t": "text",
+                "v": " в разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Управление"
+              },
+              {
+                "t": "text",
+                "v": " видно, кто о чём просил и что из этого вышло."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если пришёл отказ"
+              }
+            ]
+          },
+          {
+            "b": "table",
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "Что вы видите"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Что это значит"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "Что делать"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Ваша компания ещё не включила личных ассистентов."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Ассистента ещё не выбрали"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Обратитесь к владельцу или администратору"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Лимит расходов ещё не задан, поэтому ассистенты не могут начать работу. Администратор может задать его в настройках бюджета."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Лимит расходов не задан"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Обратитесь к администратору"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Над этой задачей уже работает ассистент. Дождитесь, пока он закончит, или сначала остановите его."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Ассистент ещё работает над прошлым сообщением"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Подождите"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что видит другая организация"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ничего. Ваш ассистент и ваши разговоры принадлежат одной организации."
               }
             ]
           }
@@ -97479,7 +102600,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Only you. An assistant reads them only on runs you start on that work. Other people's comments on the work are never given to an assistant."
+            "v": "You, and your company's owners and admins, on work they can open. Each time one of them opens your conversation, it is recorded in the audit log. Messages you sent before this was introduced stay yours alone. An assistant reads them only on runs you start on that work. Other people's comments on the work are never given to an assistant."
           }
         ]
       },
@@ -97499,7 +102620,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "You have to be an owner or admin, and able to see the work."
+              "v": "You have to be an owner or admin, and able to see the work. Anyone else can ask "
+            },
+            {
+              "t": "link",
+              "v": "their own assistant",
+              "href": "my-assistant"
+            },
+            {
+              "t": "text",
+              "v": "."
             }
           ],
           [
@@ -97548,7 +102678,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vazifa bóyiça sizga nima kerakligini yordamçiga óz sózlaringiz bilan yozişingiz va keyin unga yana xabar yuborişingiz mumkin."
+                "v": "Vazifa bóyiça nima kerakligini yordamçiga óz sózlaringiz bilan yozing. Keyin unga yana xabar yuborişingiz mumkin."
               }
             ]
           },
@@ -97583,7 +102713,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasini tanlang."
+                "v": " havolasini bosing."
               }
             ]
           },
@@ -97603,7 +102733,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Har bir xabaringiz siz tanlagan yordamçini óşa vazifa ustida işga tuşiradi. Bu "
+                  "v": "Har bir xabaringiz tanlagan yordamçingizni óşa vazifada işga tuşiradi. Bu "
                 },
                 {
                   "t": "strong",
@@ -97611,7 +102741,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasi bilan bir xil işlaydi: kiriş huquqlari, çegaralar, byudjet va tasdiqlaş tartibi ózgarmaydi."
+                  "v": " tugmasini bosiş bilan bir xil: ruxsatlar, çegaralar, byudjet va tasdiqlar ózgarmaydi."
                 }
               ],
               [
@@ -97623,7 +102753,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bitta vazifa ustida bir vaqtda bitta yordamçi işlaydi. U tugatişini kuting, vazifani oçing va keyingi xabarni yuborişdan oldin "
+                  "v": "Bitta vazifada bir vaqtda bitta yordamçi işlaydi. U tugatişini kuting, vazifani oçing va keyingi xabarni yuborişdan oldin "
                 },
                 {
                   "t": "strong",
@@ -97673,7 +102803,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçining javobi — vazifa fayllariga saqlagan narsasi. Har bir xabaringiz yonida óşa işga tuşirişda saqlangan fayllar va "
+                "v": "Yordamçining javobi — vazifa fayllariga saqlagan narsasi. Har bir xabaringiz yonida óşa safar saqlangan fayllar va "
               },
               {
                 "t": "strong",
@@ -97681,7 +102811,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasiga havola turadi. AI modeli iş davomida yozgan matn yordamçi işini tugatgaç óçiriladi. Şuning uçun qoralama fayl saqlaşga ruxsati yóq yordamçidan óqiydigan heç narsa qolmaydi."
+                "v": " sahifasiga havola turadi. AI modeli iş davomida yozgan matn yordamçi işini tugatgaç óçiriladi. Şuning uçun yordamçiga qoralama saqlaş ruxsati berilmagan bólsa, undan óqiydigan heç narsa qolmaydi."
               }
             ]
           },
@@ -97700,7 +102830,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Faqat siz. Yordamçi ularni faqat óşa vazifada uni ózingiz işga tuşirganingizda óqiydi. Boşqa xodimlarning vazifaga yozgan izohlari yordamçiga heç qaçon berilmaydi."
+                "v": "Ózingiz hamda óşa vazifani oça oladigan taşkilot egalari va administratorlar. Ular suhbatingizni har safar oçgani audit jurnaliga yoziladi. Bu imkoniyat paydo bólişidan oldin yuborgan xabarlaringizni faqat ózingiz kórasiz. Yordamçi ularni faqat óşa vazifada uni ózingiz işga tuşirganingizda óqiydi. Boşqa xodimlarning vazifaga yozgan izohlari yordamçiga heç qaçon berilmaydi."
               }
             ]
           },
@@ -97720,13 +102850,22 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz taşkilot egasi yoki administratori bólişingiz va vazifani kóra olişingiz kerak."
+                  "v": "Siz taşkilot egasi yoki administrator bólişingiz va vazifani kóra olişingiz kerak. Boşqalar "
+                },
+                {
+                  "t": "link",
+                  "v": "ózining şaxsiy yordamçisidan",
+                  "href": "my-assistant"
+                },
+                {
+                  "t": "text",
+                  "v": " sóraşi mumkin."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Yordamçini odatdagidek işga tuşirgandagi kabi, vazifa bajarilayotgan yoki hali boşlanmagan bólişi kerak."
+                  "v": "Vazifa bajarilayotgan yoki hali boşlanmagan bólişi kerak. Yordamçini odatdagidek işga tuşirganda ham şunday."
                 }
               ],
               [
@@ -97921,7 +103060,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Только вы. Ассистент читает их, только когда вы сами запускаете его в этой задаче. Комментарии других людей к задаче ассистенту никогда не передаются."
+                "v": "Вы, а также владельцы и администраторы, которым доступна эта задача. Каждый раз, когда кто-то из них открывает ваш разговор, это записывается в журнал аудита. Сообщения, отправленные до появления этой возможности, видите только вы. Ассистент читает их, только когда вы сами запускаете его в этой задаче. Комментарии других людей к задаче ассистенту никогда не передаются."
               }
             ]
           },
@@ -97941,7 +103080,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Вы должны быть владельцем организации или администратором и видеть эту задачу."
+                  "v": "Вы должны быть владельцем организации или администратором и видеть эту задачу. Остальные могут обратиться к "
+                },
+                {
+                  "t": "link",
+                  "v": "своему личному ассистенту",
+                  "href": "my-assistant"
+                },
+                {
+                  "t": "text",
+                  "v": "."
                 }
               ],
               [
@@ -98240,7 +103388,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasini tanlang. Havolani taşkilot egalari va administratorlari kóradi. Oylar orasida ótiş uçun "
+                "v": " havolasini bosing. Havolani taşkilot egalari va administratorlar kóradi. Boşqa oyni kóriş uçun "
               },
               {
                 "t": "strong",
@@ -98248,7 +103396,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " va "
+                "v": " yoki "
               },
               {
                 "t": "strong",
@@ -98256,7 +103404,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmalaridan foydalaning."
+                "v": " tugmasini bosing."
               }
             ]
           },
@@ -98275,7 +103423,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Óşa oyda (UTC vaqti bilan) siz kóra oladigan vazifalarda yordamçi neça marta işga tuşirilganini. Yordamçi ózi uçun boşlagan qóşimça işga tuşiriş asosiysining bir qismi sifatida hisoblanadi."
+                "v": "Óşa oyda (UTC vaqti bilan) siz kóra oladigan vazifalarda yordamçi neça marta işga tuşirilganini. Yordamçi óziga kómakka çaqirgan yordamçining işi alohida sanalmaydi, asosiy işga qóşiladi."
               }
             ]
           },
@@ -98289,7 +103437,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": tekşiruvlardan ótgan javob bilan tugagan."
+                  "v": ": iş tugagan, javobi tekşiruvlardan ótgan."
                 }
               ],
               [
@@ -98299,7 +103447,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": tekşiruvlar tasdiqlay olmagan javob bilan yoki Ensemus’dan taşqarida bajarilgan, ammo tasdiqlab bólmagan amal bilan tugagan."
+                  "v": ": javobi tekşiruvdan ótmagan yoki Ensemus’dan taşqarida qilgan işini tasdiqlab bólmagan."
                 }
               ],
               [
@@ -98319,7 +103467,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": xato bilan tugagan, byudjeti yoki vaqti tugagan yoxud qoida ruxsat bermagan."
+                  "v": ": xatolik yuz bergan, byudjeti yoki vaqti yetmagan yoki qoida ruxsat bermagan."
                 }
               ],
               [
@@ -98347,7 +103495,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": tasdiq kerak bólgan sórovlar va ulardan neçtasi rad etilgani."
+                  "v": ": neçta tasdiq sóralgani va ulardan neçtasi rad etilgani."
                 }
               ],
               [
@@ -98357,7 +103505,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": vazifasini keyinçalik xodim bajarilgan deb belgilagan işga tuşirişlar. Bu vazifaning hammasini yordamçi bajargan degani emas."
+                  "v": ": yordamçi işlagan va xodim keyinroq bajarilgan deb belgilagan vazifalar. Bu işning hammasini yordamçi qilgan degani emas."
                 }
               ],
               [
@@ -98367,7 +103515,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": işga tuşiriş davomida qayd etilgan summa. Bu hisob-faktura emas, taxminiy summa bólişi mumkin."
+                  "v": ": iş davomida yozib borilgan summa. Bu hisob-faktura emas, taxminiy bólişi mumkin."
                 }
               ]
             ]
@@ -98387,7 +103535,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifa faqat yozuvlardagi faktlarni kórsatadi. U heç bir xodimga yoki yordamçiga baho qóymaydi va işga tuşiriş nega şunday tugaganini taxmin qilmaydi. Siz kóra olmaydigan vazifalardagi işga tuşirişlar hisobga olinmaydi, şuning uçun ikki xodim turli raqamlarni kórişi mumkin."
+                "v": "Sahifada faqat yozuvlardagi faktlar kórinadi. Heç bir xodim yoki yordamçiga baho qóyilmaydi, iş nega şunday tugagani ham taxmin qilinmaydi. Siz kóra olmaydigan vazifalar hisobga kirmaydi, şuning uçun ikki xodimda raqamlar har xil bólişi mumkin."
               }
             ]
           }
@@ -98834,7 +103982,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yordamçilarni e’lon qiladigan bólsangiz, har biriga qançalik işonsa bólişini uning haqiqiy işlariga qarab kórişingiz mumkin."
+                "v": "Yordamçilarni siz e’lon qilsangiz, har biriga qançalik işonsa bólişini uning haqiqiy işlaridan bilib olasiz."
               }
             ]
           },
@@ -98892,7 +104040,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir e’lon qilingan versiya uçun, oxirgi 90 kun bóyiça, siz kóra oladigan vazifalarda:"
+                "v": "Har bir e’lon qilingan versiya bóyiça, oxirgi 90 kun uçun va faqat siz kóra oladigan vazifalarda:"
               }
             ]
           },
@@ -98954,7 +104102,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": 10 tadan kam işga tuşiriş tugagan. Xulosa qiliş uçun ma’lumot hali yetarli emas."
+                  "v": ": 10 tadan kam iş tugagan. Xulosa qilişga hali erta."
                 }
               ],
               [
@@ -98964,7 +104112,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": asosan yaxşi işlayapti, lekin barqaror deyiş uçun hali yetarliça uzoq yoki yetarliça yaxşi işlamagan."
+                  "v": ": asosan yaxşi işlayapti, lekin barqaror deyiş uçun işlari hali kam yoki natijasi hali yetarli emas."
                 }
               ],
               [
@@ -98974,17 +104122,17 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ": kamida 25 ta işga tuşiriş tugagan, ularning kamida 80%i tekşiruvlardan ótgan javob bilan yakunlangan va heç kim rad etmagan."
+                  "v": ": kamida 25 ta iş tugagan, ularning kamida 80 foizida javob tekşiruvlardan ótgan va heç kim heç narsani rad etmagan."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "E’tibor talab qiladi"
+                  "v": "E’tibor kerak"
                 },
                 {
                   "t": "text",
-                  "v": ": kamida 10 ta işga tuşiriş tugagan va kimdir yordamçining sórovlaridan birini rad etgan yoki uni işlayotgan paytda tóxtatgan. Avval óşa işga tuşirişlarni kórib çiqing."
+                  "v": ": kamida 10 ta iş tugagan va kimdir yordamçining sórovini rad etgan yoki uni iş paytida tóxtatgan. Avval óşa işlarni kórib çiqing."
                 }
               ]
             ]
@@ -99004,7 +104152,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bosqiç — faqat maslahat. U yordamçi nima qila olişini heç qaçon ózgartirmaydi: natijalari qanday bólmasin, tasdiq kerak bólgan har bir narsa uçun tasdiq baribir kerak. Unga kóproq iş topşirişni yoki undan kóproq xodim foydalanişini ózingiz hal qilasiz."
+                "v": "Bosqiç — faqat maslahat. Yordamçi nima qila olişi undan heç qaçon ózgarmaydi: natijalari qanday bólmasin, tasdiq kerak bólgan işga baribir tasdiq kerak. Unga kóproq iş topşirişni yoki undan kóproq xodim foydalanişini ózingiz hal qilasiz."
               }
             ]
           }
@@ -99494,7 +104642,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Har bir qadamni qólda joylaştirmasdan, jarayon qanday borişini yozib berişingiz mumkin. Qadamlar qoralamasini yordamçi tayyorlaydi."
+                "v": "Jarayonning har bir qadamini qólda terib çiqiş şart emas. Iş qanday borişini yozib bering, qadamlar qoralamasini yordamçi tayyorlaydi."
               }
             ]
           },
@@ -99514,7 +104662,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz taşkilot egasi yoki administratori bólişingiz kerak."
+                  "v": "Siz taşkilot egasi yoki administrator bólişingiz kerak."
                 }
               ],
               [
@@ -99573,7 +104721,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Jarayon qanday borişini yozing: kim nima qiladi, kim tasdiqlaydi va bajarilganini nima tasdiqlaydi."
+                  "v": "Jarayon qanday borişini yozing: kim nima qiladi, kim tasdiqlaydi va iş bitgani nimadan bilinadi."
                 }
               ],
               [
@@ -99597,7 +104745,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Şunda tavsifingiz yozilgan vazifa yaratiladi va yordamçi uni bajarişga kirişadi. U sizning ruxsatlaringiz bilan, e’lon qilinganda belgilangan çegaralar içida işlaydi. Bu işga tuşiriş ham boşqalari kabi byudjetingizdan hisoblanadi."
+                "v": "Şunda yozganlaringiz bilan vazifa yaratiladi va yordamçi işga kirişadi. U sizning ruxsatlaringiz bilan, e’lon qilinganda belgilangan çegaralar içida işlaydi. Bu ham byudjetingizdan hisoblanadi."
               }
             ]
           },
@@ -99632,7 +104780,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "jarayonni sinab kórişdan oldin Studiya sizdan tuzatişni sóraydigan joylar"
+                  "v": "jarayonni sinaşdan oldin Studiyada tuzatiş kerak bóladigan joylar"
                 }
               ]
             ]
@@ -99650,7 +104798,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Yangi jarayon qoralamasi oçiladi, unda har bir qadamni ózgartirişingiz mumkin. U siz qólda tuzgan har qanday jarayon kabi sinab kóriladi, tekşiriladi va e’lon qilinadi."
+                "v": " tugmasini bosing. Yangi jarayon qoralamasi oçiladi, unda har bir qadamni ózgartirişingiz mumkin. Keyin u qólda tuzilgan jarayon kabi sinab kóriladi, tekşiriladi va e’lon qilinadi."
               }
             ]
           },
@@ -99680,7 +104828,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosmaguningizça heç narsa jarayonga aylanmaydi."
+                  "v": " tugmasini bosmaguningizça heç qanday jarayon yaratilmaydi."
                 }
               ],
               [
@@ -100743,7 +105891,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sizga nima kerakligini bir jumlada yozing, Ensemus undan vazifa qoralamasini tuzadi. Siz qoralamani tekşirasiz, kerakli joyini ózgartirasiz va vazifani yaratiş-yaratmaslikni hal qilasiz. Bundan taşkilotdagi hamma foydalana oladi."
+                "v": "Sizga nima kerakligini bir jumlada yozing, Ensemus undan vazifa qoralamasini tuzadi. Siz qoralamani óqiysiz, kerakli joyini ózgartirasiz va vazifa yaratiş yoki yaratmaslikni hal qilasiz. Bundan taşkilotdagi hamma foydalana oladi."
               }
             ]
           },
@@ -100801,7 +105949,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qoralamani AI modeli emas, oddiy, ózgarmas qoidalar tuzadi. Qoralamalaringizni taşkilotingizdagi boşqa heç kim, hatto taşkilot egalari va administratorlari ham óqiy olmaydi."
+                "v": "Qoralama AI modeli bilan emas, oddiy, ózgarmas qoidalar asosida tuziladi. Qoralamalaringizni taşkilotingizdagi boşqa heç kim, hatto taşkilot egalari va administratorlar ham óqiy olmaydi."
               }
             ]
           },
@@ -100913,7 +106061,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Muddat. “Friday” (juma) bugunni emas, har doim eng yaqin keladigan jumani bildiradi. Ikki xil sana bólsa, muddat bóş qoladi"
+                    "v": "Muddat. “Friday” (juma) degani har doim keyingi eng yaqin juma, bugun emas. Ikki xil sana bólsa, muddat bóş qoladi"
                   }
                 ]
               ],
@@ -100927,7 +106075,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Fayl biriktirilişi kerak degan talab"
+                    "v": "Fayl biriktiriş talabi"
                   }
                 ]
               ],
@@ -100941,7 +106089,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tekşiruvçi tasdiqlaşi kerak degan talab"
+                    "v": "Tekşiruvçi tasdiǵi talabi"
                   }
                 ]
               ],
@@ -101005,7 +106153,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " qoralamaning saqlangan holatini kórsatadi va nimaga yana qaraş kerakligini aytadi, masalan, muddat yóqligini. Uni "
+                "v": " bólimida qoralamaning saqlangan holati va nimaga yana qaraş kerakligi kórinadi, masalan, muddat yóqligi. Uni "
               },
               {
                 "t": "strong",
@@ -101106,7 +106254,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " variantini tanlang. Talabni olib taşlaş uçun uning katakçasidagi belgini olib taşlang, masalan, "
+                  "v": " variantini tanlang. Talab kerak bólmasa, uning belgisini olib taşlang, masalan, "
                 },
                 {
                   "t": "strong",
@@ -101124,7 +106272,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ", kópi bilan 20 ta. Tóxtatilgan vazifani tanlamang, çunki u heç qaçon yakunlanmaydi. "
+                  "v": ", kópi bilan 20 ta. Tóxtatilgan vazifani tanlamang, çunki u heç qaçon tugamaydi. "
                 },
                 {
                   "t": "link",
@@ -101143,7 +106291,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ". Bu faqat qoralamadagi qayd. U jarayonni işga tuşirmaydi va vazifaga boǵlamaydi."
+                  "v": ". Bu faqat qoralamadagi eslatma. U jarayonni işga tuşirmaydi va vazifaga boǵlamaydi."
                 }
               ]
             ]
@@ -101205,7 +106353,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida turadi. Heç qanday yordamçi, jarayon yoki AI modeli işga tuşmaydi va heç narsa yuborilmaydi. Natijaga qóygan talablaringiz vazifa tafsilotlariga qóşiladi. Ensemus’ning ózi faqat fayl biriktirilganini va tekşiruvçi tasdiqlaganini tekşiradi. Qolganini xodim tekşiradi. "
+                "v": " holatida turadi. Heç qanday yordamçi, jarayon yoki AI modeli işga tuşmaydi va heç narsa yuborilmaydi. Natijaga qóygan talablaringiz vazifa tafsilotlariga qóşiladi. Ensemus ózi faqat fayl biriktirilgan-biriktirilmaganini va tekşiruvçi tasdiqlagan-tasdiqlamaganini tekşiradi. Qolganini xodim tekşiradi. "
               },
               {
                 "t": "link",
@@ -101307,7 +106455,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Vazifa bu yerda loyihaga qóşilmaydi va unga reja biriktirilmaydi. Buning uçun "
+                  "v": "Bu yerda vazifani loyihaga qóşib yoki unga reja biriktirib bólmaydi. Buning uçun "
                 },
                 {
                   "t": "strong",
@@ -101315,19 +106463,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasidan foydalaning."
+                  "v": " tugmasini bosing."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Ensemus siz uçun yordamçi tanlamaydi va matningizni yaxşilab bermaydi."
+                  "v": "Ensemus yordamçini ózi tanlamaydi va matningizni tuzatib bermaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Qoralamani boşqalarga kórsatib yoki voz keçilganini qaytarib bólmaydi."
+                  "v": "Qoralamani boşqalarga oçib yoki voz keçilganini qaytarib bólmaydi."
                 }
               ]
             ]
@@ -101338,7 +106486,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -101348,13 +106496,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -101369,13 +106517,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Maydon bóş yoki juda uzun yoxud bunday sana yóq"
+                    "v": "Maydon bóş yoki juda uzun yoki bunday sana yóq"
                   }
                 ],
                 [
@@ -101389,13 +106537,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz óqiganingizdan keyin matn ózgardi. Uni yana bir bor óqib çiqing."
+                    "v": "Siz óqiganingizdan keyin matn ózgardi. Uni yana bir marta óqing."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Qoralama yoki u tayanadigan biror narsa ózgargan. Tanlangan mas’ul xodim endi faol bólmasa, qoralamadan voz keçişda ham şu xabar çiqadi"
+                    "v": "Qoralama yoki unga boǵliq biror narsa ózgargan. Tanlangan mas’ul xodim endi faol bólmasa, qoralamadan voz keçişda ham şu xabar çiqadi"
                   }
                 ],
                 [
@@ -101409,7 +106557,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring."
+                    "v": "Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring."
                   }
                 ],
                 [
@@ -102771,7 +107919,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tayyor yeçimda reyestrlar, yordamçi qoralamalari va jarayon qoralamalari bóladi. U Ensemus versiyasi bilan birga keladi va heç narsa yuklab olinmaydi. Tayyor yeçimni órnatiş uning yordamçilari yoki jarayonlarini işga tuşirmaydi va heç kimga yangi ruxsat bermaydi."
+                "v": "Tayyor yeçimda reyestrlar, yordamçi qoralamalari va jarayon qoralamalari bóladi. U Ensemus bilan birga keladi, heç narsa yuklab olinmaydi. Tayyor yeçimni órnatganingiz bilan uning yordamçilari yoki jarayonlari işga tuşmaydi va heç kim yangi ruxsat olmaydi."
               }
             ]
           },
@@ -102790,7 +107938,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egasi yoki administratori "
+                "v": "Taşkilot egasi yoki administrator "
               },
               {
                 "t": "strong",
@@ -102846,7 +107994,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " versiyalarida. Moliya va óquv yeçimlari hali işlab çiqilmoqda va taklif qilinmaydi."
+                "v": " versiyalarida. Moliya va óqitiş yeçimlari hali tayyorlanmoqda, ular hozirça yóq."
               }
             ]
           },
@@ -102874,7 +108022,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimini óqing. Har bir sórov nega kerakligi, nimani óqişi va nimani ózgartirişi mumkinligi tuşuntirilgan."
+                  "v": " bólimini óqing. Unda har bir sórov nega kerakligi, nimani óqişi va nimani ózgartirişi yozilgan."
                 }
               ],
               [
@@ -102914,13 +108062,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bólimlarini tekşiring. Sórovni rad etsangiz, unga boǵliq narsalar qóşilmaydi. Kerakli vosita bólmasa ham şunday; sórovni qabul qilganingiz bilan vosita yoki ulaniş paydo bólmaydi."
+                  "v": " bólimlarini tekşiring. Sórovni rad etsangiz, unga boǵliq narsalar qóşilmaydi. Kerakli vosita bólmasa ham şunday: sórovni qabul qilganingiz bilan vosita yoki ulaniş paydo bólib qolmaydi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Barça sórovlar bóyiça qaror qabul qilgaç, "
+                  "v": "Hamma sórovlar bóyiça qaror qilgaç, "
                 },
                 {
                   "t": "strong",
@@ -102950,7 +108098,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida reyestrlar va qoralamalarga havolalar bor. Har bir yordamçi va jarayon işga tuşişidan oldin óz sozlamalari, sinovi, tekşiruvi va e’lon qilinişi kerak. Xarajat çegarasi, ruxsatlar, AI modeli va taşqi ulaniş alohida sozlanadi; tayyor yeçim ularning heç birini siz uçun tanlamaydi."
+                "v": " bólimida reyestrlar va qoralamalarga havolalar bor. Har bir yordamçi va jarayonni işga tuşirişdan oldin sozlaş, sinaş, tekşiriş va e’lon qiliş kerak. Xarajat çegarasi, ruxsatlar, AI modeli va taşqi ulaniş alohida sozlanadi, tayyor yeçim ularni siz uçun tanlamaydi."
               }
             ]
           },
@@ -102969,7 +108117,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu yeçim kampaniyalar uçun "
+                "v": "Bu yeçim ikkita reyestr va ikkita yordamçi qoralamasini yaratadi. Reyestrlar: kampaniyalar uçun "
               },
               {
                 "t": "strong",
@@ -102977,7 +108125,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " va da’volar manbalari uçun "
+                "v": " va reklamadagi gaplarning manbalari uçun "
               },
               {
                 "t": "strong",
@@ -102985,7 +108133,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " reyestrlarini hamda kampaniyani rejalaştiradigan "
+                "v": ". Yordamçilar: kampaniyani rejalaştiradigan "
               },
               {
                 "t": "strong",
@@ -102993,7 +108141,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " va da’volarni tekşiradigan "
+                "v": " va reklamadagi gaplarni tekşiradigan "
               },
               {
                 "t": "strong",
@@ -103001,7 +108149,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yordamçilarining qoralamalarini yaratadi. Yordamçilar faqat alohida ruxsat berilgan vazifalar va fayllarni óqiydi, qoralamalar tayyorlaydi va heç kim bilan boǵlanmaydi. Manbasi yóq ma’lumotlar tekşirilmagan holda qoladi, ularni xodim kórib çiqadi."
+                "v": ". Yordamçilar faqat alohida ruxsat berilgan vazifalar va fayllarni óqiydi, qoralama tayyorlaydi va heç kimga yozmaydi. Manbasi yóq gaplar tekşirilmagan holiça qoladi, ularni xodim kórib çiqadi."
               }
             ]
           },
@@ -103018,7 +108166,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " jarayoni kampaniya xabarini tekşiriş uçun: avval biriktirilgan da’volar va manbalar tekşiriladi, xodim tasdiqlaydi, şundan keyingina xat taklif qilinadi. Xat uçun baribir óz sozlangan ulanişi va tasdiǵi kerak. "
+                "v": " jarayoni kampaniya xabarini tekşiriş uçun: avval biriktirilgan gaplar va manbalar tekşiriladi, xodim tasdiqlaydi, şundan keyingina xat taklif qilinadi. Xat uçun poçta ulangan bólişi va alohida tasdiq berilişi baribir kerak. "
               },
               {
                 "t": "strong",
@@ -103034,7 +108182,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ") rad etsangiz, bu jarayon qóşilmaydi, lekin reyestrlar va yordamçi qoralamalari baribir yaratilişi mumkin. Bu yeçimda ommaviy yuboriş yóq."
+                "v": ") rad etsangiz, bu jarayon qóşilmaydi, lekin reyestrlar va yordamçi qoralamalari baribir yaratilişi mumkin. Bu yeçim xatni bir vaqtda kópçilikka yubormaydi."
               }
             ]
           },
@@ -103055,7 +108203,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " maydonini qóşadi. Yangi imkoniyat kiritilmaydi."
+                "v": " maydonini qóşadi. Boşqa yangi imkoniyat yóq."
               }
             ]
           },
@@ -103090,7 +108238,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " va qoidalar bilan tanişganlik uçun "
+                "v": " va xodim qoidalar bilan tanişgani haqida "
               },
               {
                 "t": "strong",
@@ -103106,7 +108254,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " darajasida. Órnatiş şaxsiy yozuvlarni qóşimça heç kimga oçmaydi. "
+                "v": " darajasida. Yeçimni órnatiş şaxsiy yozuvlarni yana kimgadir oçib qóymaydi. "
               },
               {
                 "t": "strong",
@@ -103114,7 +108262,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yordamçisi qoralamalarni faqat alohida ruxsat berilgan oçiq va içki vazifalar asosida tayyorlaydi; unga mehnat ma’lumotlari bilan işlaydigan vosita berilmaydi."
+                "v": " yordamçisi qoralamalarni faqat alohida ruxsat berilgan oçiq va içki vazifalar asosida tayyorlaydi. Unga mehnat ma’lumotlari bilan işlaydigan vosita berilmaydi."
               }
             ]
           },
@@ -103147,7 +108295,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " jarayonining qoralamalari óz sórovlari qabul qilinsa, baribir yaratilişi mumkin. Ruxsat sórovlari bóyiça qarorni jarayon xodimdan sóraydi; u rol bermaydi va bu qarorlarni avtomatik bajarmaydi."
+                "v": " jarayonining qoralamalari óz sórovlari qabul qilinsa, baribir yaratilişi mumkin. Ruxsat sórovlari bóyiça jarayon qarorni xodimdan sóraydi. Jarayonning ózi rol bermaydi va bu qarorlarni avtomatik bajarmaydi."
               }
             ]
           },
@@ -103191,7 +108339,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing va yangiroq versiyani xuddi şunday kórib çiqing. Yangi imkoniyatlar har doim yangi qarorni talab qiladi. Yangiroq versiya órnatilgaç, avval órnatilganining órnini egallaydi."
+                "v": " sahifasini oçing va yangiroq versiyani xuddi şunday kórib çiqing. Yangi imkoniyatlar bóyiça har doim qaytadan qaror qilasiz. Yangiroq versiya órnatilgaç, avval órnatilganining órnini egallaydi."
               }
             ]
           },
@@ -103208,7 +108356,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasi bólsa, şartlarini óqib, tasdiqlang. Şunda oldingi versiya yana faol bóladi, faqat yangiroq versiya yaratgan va hali e’lon qilinmagan qoralamalar esa arxivga olinadi. Kiritilgan yozuvlar va qóşilgan maydonlar qoladi. Taşqi tizimdagi amal bekor bólmaydi va yozuvlardagi ma’lumotlar óçirilmaydi. E’lon qilib bólingan har qanday narsa alohida tekşirilişi kerak, u sizga bildirmasdan eski qoralamaga aylanib qolmaydi."
+                "v": " tugmasi bólsa, şartlarini óqib, tasdiqlang. Şunda oldingi versiya yana faol bóladi, faqat yangiroq versiyada yaratilgan va hali e’lon qilinmagan qoralamalar esa arxivga ótadi. Kiritilgan yozuvlar va qóşilgan maydonlar qoladi. Boşqa tizimda bajarilgan amal bekor bólmaydi, yozuvlardagi ma’lumotlar óçmaydi. E’lon qilib bólingan narsalarni alohida tekşiring: ular sizga bildirmay eski qoralamaga aylanib qolmaydi."
               }
             ]
           },
@@ -103218,7 +108366,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Biror narsa mavjud bólmasa"
+                "v": "Biror narsa yetişmasa"
               }
             ]
           },
@@ -103227,7 +108375,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Vositalar róyxatini óqib bólmasa, sahifada bu yoziladi va vositalarga boǵliq narsalar qóşilmaydi. Imkoniyat rad etilgan yoki vosita yetişmayotgan bólsa, "
+                "v": "Vositalar róyxati oçilmasa, sahifada şunday yoziladi va vositalarga boǵliq narsalar qóşilmaydi. Imkoniyat rad etilgan yoki vosita yetişmayotgan bólsa, "
               },
               {
                 "t": "strong",
@@ -103235,7 +108383,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida sababi kórsatiladi. Órnatilgan yeçimni foydalanişga tayyor deb hisoblaşdan oldin bu natijalarni kórib çiqing."
+                "v": " bólimida sababi kórsatiladi. Yeçimni işga tayyor deyişdan oldin şularni kórib çiqing."
               }
             ]
           },
@@ -104556,7 +109704,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot yaratganingizdan keyin qadamlar róyxati uni işga tayyorlaşga yordam beradi: xodimlar, jamoalar, hisobni himoyalaş, birinçi sinov va birinçi vazifa. Sozlaş davomida heç narsa yopib qóyilmaydi, Ensemus’dan istalgan paytda foydalanişingiz mumkin."
+                "v": "Taşkilot yaratganingizdan keyin uni işga qadam-baqadam tayyorlaysiz: xodimlar, jamoalar, hisobni himoyalaş, birinçi sinov va birinçi vazifa. Sozlaş tugamasa ham heç narsa yopilmaydi, Ensemus’dan bemalol foydalanaverasiz."
               }
             ]
           },
@@ -104585,7 +109733,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Undan faqat taşkilot egalari va administratorlari foydalana oladi. Boşqalar bu manzilni oçsa, "
+                "v": ". Undan faqat taşkilot egalari va administratorlar foydalana oladi. Boşqalar bu manzilni oçsa, "
               },
               {
                 "t": "strong",
@@ -104602,7 +109750,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Gap óz taşkilotingizni sozlaş haqida. Yangi mijoz bilan iş boşlaş boşqa imkoniyat, u "
+                "v": "Bu sahifa óz taşkilotingizni sozlaş haqida. Yangi mijoz bilan iş boşlaş esa "
               },
               {
                 "t": "strong",
@@ -104629,7 +109777,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qadamlar haqiqiy yozuvlaringizga qarab ózi belgilanadi. Ózingiz faqat birinçisini belgilaysiz."
+                "v": "Qadamlar haqiqiy yozuvlaringizga qarab ózi belgilanib boradi. Siz faqat birinçisini belgilaysiz."
               }
             ]
           },
@@ -104639,13 +109787,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -104654,13 +109802,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Bajariliş kerak"
+                    "v": "Bajariş kerak"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Ensemus bu qadam bóyiça hali yozuv topmadi"
+                    "v": "Bu qadam bóyiça hali yozuv yóq"
                   }
                 ]
               ],
@@ -104802,7 +109950,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ". Bu yerda sizning óz hisobingiz tekşiriladi, şuning uçun boşqa administrator boşqaça belgini kórişi mumkin. "
+                  "v": ". Bu yerda faqat sizning hisobingiz tekşiriladi, şuning uçun boşqa administratorda belgi boşqaça bólişi mumkin. "
                 },
                 {
                   "t": "link",
@@ -104821,7 +109969,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ". Bu haqda quyida yozilgan."
+                  "v": ". Qanday qiliş quyida yozilgan."
                 }
               ],
               [
@@ -104840,7 +109988,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida tasvirlangan şaklni oçadi."
+                  "v": " sahifasida tuşuntirilgan şaklni oçadi."
                 }
               ]
             ]
@@ -104865,7 +110013,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ". Taşkilot egasi ma’lumotlar asosiy hududingizda qolişini talab qilişi mumkin. Asosiy hudud tasdiqlanmagan bólsa, qadamda "
+                  "v": ". Taşkilot egasi ma’lumotlar faqat asosiy hududingizda saqlansin, deb belgilaşi mumkin. Asosiy hudud tasdiqlanmagan bólsa, qadamda "
                 },
                 {
                   "t": "strong",
@@ -104873,7 +110021,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " deb yoziladi. Hududni Ensemus’ni boşqaradigan mutaxassis tasdiqlay oladi."
+                  "v": " deb yoziladi. Hududni Ensemus’ni boşqaradigan mutaxassis tasdiqlaydi."
                 }
               ],
               [
@@ -104922,7 +110070,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qadamni keyinga qoldiriş uçun undagi ótkazib yuboriş tugmasini bosing, masalan, "
+                "v": "Qadamni keyinga qoldiriş uçun uning içidagi tugmani bosing, masalan, "
               },
               {
                 "t": "strong",
@@ -104938,7 +110086,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatiga ótadi. Manba yoki model qayd etilgani uning işlaşini bildirmaydi. Holatini óz sahifasida tekşiring."
+                "v": " holatiga ótadi. Manba yoki model qayd etilgan bólsa, bu u işlayapti degani emas. Holatini óz sahifasida tekşiring."
               }
             ]
           },
@@ -104961,7 +110109,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Ensemus tayyor jarayonni, ya’ni mijozga iş holati haqida xabar berişni boşidan oxirigaça kórib çiqadi va unda qanday qadamlar, tasdiqlar va xatlar bólişini kórsatadi. Sinovda heç qanday xat yuborilmaydi va AI modelidan foydalanilmaydi."
+                "v": " tugmasini bosing. Ensemus bitta tayyor jarayonni — mijozga iş qanday borayotganini yozişni — boşidan oxirigaça ótkazib kóradi va unda qanday qadamlar, tasdiqlar va xatlar bólişini kórsatadi. Sinovda heç qanday xat yuborilmaydi va AI modelidan foydalanilmaydi."
               }
             ]
           },
@@ -104970,7 +110118,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sinov orqa fonda ótadi. Sahifa óz-ózidan yangilanmaydi, şuning uçun "
+                "v": "Sinov ózi davom etadi, lekin sahifa ózi yangilanmaydi, şuning uçun "
               },
               {
                 "t": "strong",
@@ -104990,11 +110138,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "e’tibor talab qiladi"
+                "v": "e’tibor kerak"
               },
               {
                 "t": "text",
-                "v": " deb yoziladi. "
+                "v": " deb yoziladi. Har bir qadamni kóriş uçun "
               },
               {
                 "t": "strong",
@@ -105002,7 +110150,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " har bir qadamni kórsatadi, "
+                "v": ", yangi sinov uçun "
               },
               {
                 "t": "strong",
@@ -105010,7 +110158,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " esa yangi sinovni boşlaydi."
+                "v": " tugmasini bosing."
               }
             ]
           },
@@ -105019,7 +110167,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sinov muvaffaqiyatli ótgani faqat şu bitta misol oxirigaça borişini kórsatadi. U óz jarayonlaringiz, elektron poçtangiz yoki AI modellaringiz işlaşini bildirmaydi."
+                "v": "Sinov yaxşi ótgan bólsa, bu faqat şu bitta misol oxirigaça borişini kórsatadi. Óz jarayonlaringiz, poçtangiz yoki AI modellaringiz ham işlaydi degani emas."
               }
             ]
           },
@@ -105054,7 +110202,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Agar oxirgi qadam mas’uliyat bilan tanişganingizni tasdiqlaş bólsa, sozlaş şuning ózi bilan tasdiqlanadi. Oltita qadam qayd etilgandan keyin ixtiyoriy qadamni ótkazib yuborsangiz ham şunday bóladi."
+                "v": " tugmasini bosing. Eng oxirida mas’uliyat bilan tanişganingizni tasdiqlasangiz, sozlaş ham óşa zahoti tasdiqlanadi. Oltita qadamdan keyin ixtiyoriy qadamni ótkazib yuborsangiz ham şunday bóladi."
               }
             ]
           },
@@ -105063,11 +110211,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu — sozlaş bir marta tasdiqlangani haqidagi qayd. U heç narsani yoqmaydi va işga tuşirmaydi. Keyinroq biror yozuv yóqolsa, sahifada "
+                "v": "Bu sozlaş bir marta tasdiqlangani haqidagi belgi, xolos. U heç narsani yoqmaydi va işga tuşirmaydi. Keyin biror yozuv yóqolsa, sahifada "
               },
               {
                 "t": "strong",
-                "v": "Asosiy sozlaş avval tasdiqlangan. Hozir esa ba’zi majburiy qadamlar e’tibor talab qiladi."
+                "v": "Asosiy sozlaş avval tasdiqlangan. Hozir esa ayrim majburiy qadamlarga e’tibor kerak."
               },
               {
                 "t": "text",
@@ -105094,11 +110242,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Qanday kórinişini bilmoqçi bólsangiz, namunaviy kompaniya qóşing"
+                "v": "Qanday kórinişini biliş uçun namunaviy kompaniya qóşing"
               },
               {
                 "t": "text",
-                "v": " havolasi taşkilotingizni óylab topilgan mijozlar va vazifalar bilan tóldiradi. "
+                "v": " havolasi taşkilotingizga óylab topilgan mijozlar va vazifalarni qóşadi. "
               },
               {
                 "t": "link",
@@ -105127,7 +110275,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Taşkilot yaratganingizdan keyin bu sahifa óz-ózidan oçilmaydi va sizga eslatma yubormaydi."
+                  "v": "Taşkilot yaratganingizdan keyin bu sahifa ózi oçilmaydi, eslatma ham kelmaydi."
                 }
               ],
               [
@@ -105150,7 +110298,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -105160,13 +110308,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -105187,7 +110335,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz endi taşkilot egasi yoki administratori emassiz"
+                    "v": "Siz endi taşkilot egasi yoki administrator emassiz"
                   }
                 ],
                 [
@@ -105211,7 +110359,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ensemus’ning orqa fonda işlaydigan qismi sinovni hali boşlamagan"
+                    "v": "Ensemus sinovni hali boşlamagan"
                   }
                 ],
                 [
@@ -106720,7 +111868,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tizimga "
+                "v": "Ensemus’ga "
               },
               {
                 "t": "strong",
@@ -106728,7 +111876,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sarlavhali sahifada elektron poçta va parol bilan yoki kompaniyangizning óz kiriş xizmati orqali kirasiz. Hisobingizga kirmasdan hisob talab qiladigan sahifani oçsangiz, şu sahifaga ótasiz."
+                "v": " sahifasida kirasiz: elektron poçta va parol bilan yoki kompaniyangizning óz kiriş xizmati orqali. Hisobingizga kirmasdan biror içki sahifani oçsangiz ham, şu sahifa çiqadi."
               }
             ]
           },
@@ -106780,7 +111928,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Agar sahifada "
+                "v": "Sahifada "
               },
               {
                 "t": "strong",
@@ -106788,7 +111936,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sózlari bilan tugaydigan tugma ham bólsa, Ensemus’ni boşqaradigan mutaxassis hamma uçun umumiy kiriş xizmatini ulagan. Tugmani bosib, óşa xizmat orqali Ensemus parolisiz kirasiz."
+                "v": " sózlari bilan tugaydigan tugma ham bólişi mumkin. Demak, Ensemus’ni boşqaradigan mutaxassis umumiy kiriş xizmatini ulagan. Tugmani bossangiz, óşa xizmat orqali Ensemus parolisiz kirasiz."
               }
             ]
           },
@@ -106813,7 +111961,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Qaysi sahifa oçiladi"
                 }
               ]
             ],
@@ -106822,7 +111970,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Birorta ham taşkilot yóq"
+                    "v": "Taşkilot yóq"
                   }
                 ],
                 [
@@ -106868,7 +112016,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz şu yerga taklif havolasi orqali kelgansiz"
+                    "v": "Siz taklif havolasi orqali kelgansiz"
                   }
                 ],
                 [
@@ -106895,7 +112043,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hisob qanday yaratilişi şakl ostidagi qatorda kórinadi. Qaysi usul işlatilişini Ensemus’ni boşqaradigan mutaxassis tanlaydi."
+                "v": "Qanday róyxatdan ótiş şakl ostidagi qatorda yozilgan. Usulni Ensemus’ni boşqaradigan mutaxassis tanlaydi."
               }
             ]
           },
@@ -106993,7 +112141,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Parol kamida 12 ta va kópi bilan 128 ta belgidan iborat bóladi. Hisob yaratilişi bilan siz tizimga kirgan bólasiz."
+                "v": "Parolda kamida 12 ta, kópi bilan 128 ta belgi bólsin. Hisob yaratilişi bilan tizimga kirasiz."
               }
             ]
           },
@@ -107012,7 +112160,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kirişingiz oxirgi marta yangilangan paytdan boşlab yetti kun amal qiladi, Ensemus’dan foydalansangiz, bu muddat yangilanib turadi. Muddat tugagaç, keyingi oçgan sahifangiz órniga kiriş sahifasi çiqadi."
+                "v": "Kirganingizdan keyin hisobingiz yetti kun oçiq turadi. Ensemus’dan foydalansangiz, bu muddat yangilanadi. Muddat tugasa, keyingi oçgan sahifangiz órniga kiriş sahifasi çiqadi."
               }
             ]
           },
@@ -107029,7 +112177,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Siz kiriş sahifasiga qaytasiz. Boşqa brauzerdagi kirişingiz muddati tugaguniça yoki parolingizni ózgartirguningizça yoxud tiklaguningizça amal qiladi."
+                "v": " tugmasini bosing. Kiriş sahifasi oçiladi. Boşqa brauzerda esa muddati tugagunça yoki parolni ózgartirguningizça yoki tiklaguningizça hisobingiz oçiq qoladi."
               }
             ]
           },
@@ -107053,7 +112201,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Elektron poçta sozlangan bólsa, Ensemus manzilingiz oxiriga "
+                  "v": " Ensemus’da poçta sozlangan bólsa, manzil oxiriga "
                 },
                 {
                   "t": "code",
@@ -107069,7 +112217,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Havola bir marta, 30 daqiqa davomida işlaydi. Elektron poçta sozlanmagan bólsa, Ensemus’ni boşqaradigan mutaxassisga murojaat qiling. Ózingiz biladigan parolni ózgartiriş uçun menyuda ismingizni, keyin "
+                  "v": " tugmasini bosing. Havola 30 daqiqa içida, bir marta işlaydi. Poçta sozlanmagan bólsa, Ensemus’ni boşqaradigan mutaxassisga murojaat qiling. Ózingiz biladigan parolni ózgartiriş uçun menyuda ismingizni, keyin "
                 },
                 {
                   "t": "strong",
@@ -107085,13 +112233,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " havolasini tanlang. Faollaştiriş kodi yangi hisob yaratadi, eskisini tiklamaydi."
+                  "v": " havolasini bosing. Faollaştiriş kodi yangi hisob yaratadi, eskisini tiklamaydi."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Sahifa kompaniyangizning óz kiriş xizmati bor-yóqligini ayta olmaydi."
+                  "v": "Kompaniyangizning óz kiriş xizmati bor-yóqligi sahifada yozilmaydi."
                 },
                 {
                   "t": "text",
@@ -107103,7 +112251,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " havolasi sahifada doim turadi, lekin u faqat kompaniyangiz óz kiriş xizmatini ulagan bólsa işlaydi. Ulamagan bólsa, elektron poçta va parolingiz bilan kiring."
+                  "v": " havolasi doim turadi, lekin u faqat kompaniyangiz óz kiriş xizmatini ulagan bólsa işlaydi. Ulamagan bólsa, elektron poçta va parolingiz bilan kiring."
                 }
               ],
               [
@@ -107135,11 +112283,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Sahifa kiritilgan manzilda hisob bor-yóqligini aytmaydi."
+                  "v": "Kiritilgan manzilda hisob bor-yóqligi aytilmaydi."
                 },
                 {
                   "t": "text",
-                  "v": " Notóǵri parol uçun ham, noma’lum manzil uçun ham javob bir xil, şuning uçun bu sahifa orqali kimda hisob borligini heç kim bila olmaydi."
+                  "v": " Parol notóǵri bólsa ham, manzil noma’lum bólsa ham javob bir xil. Şunda begona odam bu sahifadan kimda hisob borligini bila olmaydi."
                 }
               ]
             ]
@@ -107150,7 +112298,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilganda"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -107160,13 +112308,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -107187,7 +112335,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Elektron poçta yoki parol xato yoxud bu manzilda hisob yóq. Aynan qaysi biri ekani aytilmaydi."
+                    "v": "Elektron poçta yoki parol xato yoki bu manzilda hisob yóq. Aynan qaysi biri ekani aytilmaydi."
                   }
                 ],
                 [
@@ -107209,13 +112357,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Sizning tarmoǵingizdan juda kóp urinildi. Bir daqiqa kutib, qayta urining.”"
+                    "v": "“Tarmoǵingizdan juda kóp uriniş bóldi. Bir daqiqadan keyin qayta urinib kóring.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Tarmoq manzilingizdan qisqa vaqt içida juda kóp uriniş bólgan. Parolingiz tóǵri bólişi mumkin."
+                    "v": "Tarmoǵingizdan qisqa vaqt içida juda kóp uriniş bólgan. Parolingiz tóǵri bólişi mumkin."
                   }
                 ],
                 [
@@ -107229,21 +112377,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xizmat nomi va “orqali kirib bólmadi. Qayta urining yoki administratorga murojaat qiling.”"
+                    "v": "Xizmat nomi va “orqali kirib bólmadi. Qayta urinib kóring yoki administratorga murojaat qiling.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Siz orqaga qaytgansiz yoki "
-                  },
-                  {
-                    "t": "strong",
-                    "v": "orqali davom etiş"
-                  },
-                  {
-                    "t": "text",
-                    "v": " tugmasidagi xizmat sizni rad etgan yoxud javob bermagan."
+                    "v": "Siz orqaga qaytgansiz yoki tugmadagi xizmat rad etgan yoki javob bermagan."
                   }
                 ],
                 [
@@ -107257,7 +112397,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Bu faollaştiriş kodi işlamaydi. U allaqaçon işlatilgan yoki muddati tugagan bólişi mumkin. Kodni bergan xodimdan yangisini sórang.”"
+                    "v": "“Bu faollaştiriş kodi işlamadi. U avval işlatilgan yoki muddati ótgan bólişi mumkin. Kodni bergan xodimdan yangisini sórang.”"
                   }
                 ],
                 [
@@ -107277,7 +112417,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Hisobni yaratib bólmadi, lekin faollaştiriş kodingiz hali amal qiladi. Ma’lumotlaringizni tekşiring, parol kamida 12 belgidan iborat bólsin.”"
+                    "v": "“Hisob yaratilmadi, lekin faollaştiriş kodingiz hali işlaydi. Ma’lumotlaringizni tekşiring. Parol kamida 12 ta belgidan iborat bólsin.”"
                   }
                 ],
                 [
@@ -107289,7 +112429,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ma’lumotlarni tuzatib, şaklni qayta yuboring. Agar bu manzilda allaqaçon hisob bólsa, yangisini yaratmasdan, óşa hisobga kiring."
+                    "v": "Ma’lumotlarni tuzatib, şaklni qayta yuboring. Bu manzilda hisob bor bólsa, yangisini yaratmang, óşa hisobga kiring."
                   }
                 ]
               ],
@@ -107297,7 +112437,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Hisobni yaratib bólmadi. Ma’lumotlaringizni tekşiring, parol kamida 12 belgidan iborat bólsin.”"
+                    "v": "“Hisob yaratilmadi. Ma’lumotlaringizni tekşiring. Parol kamida 12 ta belgidan iborat bólsin.”"
                   }
                 ],
                 [
@@ -107309,7 +112449,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ma’lumotlarni tuzating yoki mavjud hisobingizga kiring."
+                    "v": "Ma’lumotlarni tuzating yoki bor hisobingizga kiring."
                   }
                 ]
               ],
@@ -107327,7 +112467,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sizdagi Ensemus’da róyxatdan ótiş yopilgan."
+                    "v": "Ensemus’ingizda róyxatdan ótiş yopiq."
                   }
                 ],
                 [
@@ -107351,13 +112491,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz bu taşkilot xodimi emassiz, kirişingiz yopilgan yoki bunday taşkilot yóq. Uçala holatda ham javob bir xil, şuning uçun taşkilotdan taşqaridagi heç kim uning borligini bila olmaydi."
+                    "v": "Siz bu taşkilot xodimi emassiz, kirişingiz yopilgan yoki bunday taşkilot yóq. Uçala holatda ham javob bir xil, şunda begona odam bunday taşkilot borligini bila olmaydi."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Manzilni tekşiring, keyin óşa taşkilot egasi yoki administratoriga murojaat qiling. Rad etilgan uriniş qayd etiladi."
+                    "v": "Manzilni tekşiring, keyin óşa taşkilot egasi yoki administratorga murojaat qiling. Rad etilgan uriniş yozib qóyiladi."
                   }
                 ]
               ],
@@ -107375,13 +112515,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu hisobda siz foydalana oladigan taşkilot yóq. Boşqa elektron poçta manzili bilan kirgan bólişingiz yoki kirişingiz yopilgan bólişi mumkin."
+                    "v": "Bu hisobda siz işlaydigan taşkilot yóq. Boşqa elektron poçta manzili bilan kirgan bólişingiz yoki kirişingiz yopilgan bólişi mumkin."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Sahifada kórsatilgan elektron poçta manzilini tekşiring, keyin taşkilot egasi yoki administratoriga murojaat qiling. Yangi taşkilot bóş holda oçiladi va avvalgi vazifalaringizni qaytarmaydi."
+                    "v": "Sahifada kórsatilgan elektron poçta manzilini tekşiring, keyin taşkilot egasi yoki administratorga murojaat qiling. Yangi taşkilot bóş oçiladi, avvalgi vazifalaringiz unda bólmaydi."
                   }
                 ]
               ],
@@ -107395,7 +112535,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Administratoringiz taşkilot ma’lumotlarini zaxira nusxadan tiklamoqda. Tiklaş tugaguniça taşkilotdan foydalanib bólmaydi."
+                    "v": "Administratoringiz taşkilot ma’lumotlarini zaxira nusxadan tiklamoqda. Tiklaş tugagunça taşkilotdan foydalanib bólmaydi."
                   }
                 ],
                 [
@@ -107422,7 +112562,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bitta hisob bir neçta taşkilotga tegişli bólişi mumkin. Tizimga kirganingizda faqat ózingiz işlaydigan taşkilotlar oçiladi. Ulardan birida kirişingiz yopilsa, bu keyingi amalingizdayoq kuçga kiradi."
+                "v": "Bitta hisob bilan bir neçta taşkilotda işlaş mumkin. Kirganingizda faqat ózingiz işlaydigan taşkilotlar oçiladi. Ulardan birida kirişingiz yopilsa, keyingi bosişdayoq bilinadi."
               }
             ]
           },
@@ -107441,7 +112581,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tizimga kiriş uçala rejimda ham bir xil işlaydi. Róyxatdan ótiş oçiqligi rejimga emas, Ensemus qanday sozlanganiga boǵliq: uni boşqaradigan mutaxassis yoqmaguniça u yopiq turadi."
+                "v": "Tizimga kiriş uçala rejimda ham bir xil işlaydi. Róyxatdan ótiş oçiq yoki yopiqligi rejimga emas, sozlamaga boǵliq: Ensemus’ni boşqaradigan mutaxassis yoqmagunça u yopiq turadi."
               }
             ]
           }
@@ -109096,11 +114236,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Korporativ kiriş"
+                "v": "Korporativ hisob orqali kiriş"
               },
               {
                 "t": "text",
-                "v": " deb ataladi. U SAML’ni qóllaydigan xizmatlar bilan işlaydi."
+                "v": " deb ataladi. Buning uçun kiriş xizmatingiz SAML bilan işlaşi kerak."
               }
             ]
           },
@@ -109185,7 +114325,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Korporativ kirişni majburiy qiliş"
+                    "v": "Korporativ hisob orqali kirişni majburiy qiliş"
                   }
                 ],
                 [
@@ -109208,11 +114348,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu ózgarişlar uçun autentifikator ilovangizdan yaqinda olingan kod sóraladi. "
+                "v": "Bu ózgarişlar uçun autentifikator ilovangizdagi yangi kod sóraladi. "
               },
               {
                 "t": "link",
-                "v": "Muhim amallar uçun kóp bosqiçli kiriş",
+                "v": "Ikki bosqiçli kiriş",
                 "href": "mfa"
               },
               {
@@ -109399,7 +114539,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " katakçasi yangi xodim bilan nima bólişini belgilaydi. Katakça belgilangan bólsa, u birinçi marta kirganda taşkilotga qóşiladi. Belgilanmagan bólsa, u "
+                "v": " katakçasi belgilangan bólsa, yangi xodim birinçi marta kirganda taşkilotga ózi qóşiladi. Belgilanmagan bólsa, unda "
               },
               {
                 "t": "strong",
@@ -109407,7 +114547,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yozuvini kóradi va unga "
+                "v": " deb çiqadi va "
               },
               {
                 "t": "link",
@@ -109416,7 +114556,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " kerak bóladi. Taşkilotdan çiqarilgan odam şunçaki kiriş orqali qayta qóşila olmaydi."
+                "v": " kerak bóladi. Taşkilotdan çiqarilgan odam şunçaki kirib, qayta qóşila olmaydi."
               }
             ]
           },
@@ -109429,7 +114569,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ulanişni óçiradi, şundan keyin u orqali heç kim kira olmaydi. Sozlamalar ózgargan bólsa, ulanişni qayta yoqişdan oldin ular yana tekşirilişi kerak."
+                "v": " paytida ulaniş óçadi va u orqali heç kim kira olmaydi. Sozlamalar ózgargan bólsa, qayta yoqişdan oldin ularni yana tekşiriş kerak."
               }
             ]
           },
@@ -109463,7 +114603,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Iş elektron poçtasi"
+                  "v": "Iş poçtasi"
                 },
                 {
                   "t": "text",
@@ -109501,7 +114641,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Agar Ensemus’da parolingiz allaqaçon bólsa"
+                "v": "Ensemus’da parolingiz bor bólsa"
               }
             ]
           },
@@ -109510,7 +114650,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hisobingizni korporativ kirişga bir marta ulang:"
+                "v": "Hisobingizni korporativ hisobga bir marta ulang:"
               }
             ]
           },
@@ -109597,7 +114737,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniyangiz orqali kirmagan xodimlar va administratorlar keyingi bosişdayoq korporativ kiriş sahifasiga ótkaziladi. Paroli borlar avval hisobini ulaşi kerak, şuning uçun xodimlarni oldindan ogohlantiring."
+                "v": "Korporativ hisob orqali kirmagan xodimlar va administratorlarda keyingi bosişdayoq korporativ kiriş sahifasi oçiladi. Paroli borlar avval hisobini ulaşi kerak, şuning uçun xodimlarni oldindan ogohlantiring."
               }
             ]
           },
@@ -109606,7 +114746,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kiriş xizmati işlamay qolganda hamma taşqarida qolib ketmasligi uçun bu talab egalarga tegişli emas. Birorta ham ulaniş "
+                "v": "Bu talab taşkilot egalariga tegişli emas: kiriş xizmati işlamay qolsa, hamma taşqarida qolib ketmasin. Birorta ham ulaniş "
               },
               {
                 "t": "strong",
@@ -109614,7 +114754,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólmasa, talab qóllanmaydi."
+                "v": " bólmasa, talab işlamaydi."
               }
             ]
           },
@@ -109624,7 +114764,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kirişni óz kiriş xizmatingiz orqali yopiş"
+                "v": "Xodim kirişini óz kiriş xizmatingizdan yopiş"
               }
             ]
           },
@@ -109633,7 +114773,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "SCIM (provisioning) yordamida kiriş xizmatingiz şu ulanişga boǵlangan xodimlar róyxatini kóradi, ularning kirişini yopadi yoki qayta oçadi."
+                "v": "SCIM (provisioning) yoqilsa, kiriş xizmatingiz şu ulanişdagi xodimlar róyxatini kóradi, ularning kirişini yopadi yoki qayta oçadi."
               }
             ]
           },
@@ -109683,7 +114823,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kirişi yopilgan xodim keyingi bosişdayoq, xuddi uni administrator óçirib qóygandek, kiriş huquqini yóqotadi. U yuborgan takliflar işlamay qoladi. Xizmatingiz egasining kirişini ham yopa oladi, lekin yagona faol egasinikini yopa olmaydi. U faqat ózi yopgan kirişni qayta oça oladi, egasi yoki administrator Ensemus’da yopganini emas. Kirişi qayta oçilgan xodim tizimga qaytadan kiradi, uning nomidan işlaydigan narsalar esa óçiq qoladi: API kalitlari bekor qilinadi, yordamçilarining tugamagan işga tuşirişlari tóxtaydi, qoidalari, umumiy poçta qutilari va takrorlanuvçi vazifalari tóxtatib turiladi."
+                "v": "Kirişi yopilgan xodim keyingi bosişdayoq taşqarida qoladi, xuddi uni administrator yopgandek. U yuborgan takliflar işlamay qoladi. Xizmatingiz taşkilot egasining kirişini ham yopişi mumkin, lekin yagona faol eganikini emas. U faqat ózi yopgan kirişni qayta oçadi, Ensemus’da taşkilot egasi yoki administrator yopganini oça olmaydi. Kirişi qayta oçilgan xodim tizimga qaytadan kiradi. Uning nomidan işlagan narsalar esa óçiq qoladi: API kalitlari bekor qilinadi, yordamçilarining tugamagan işlari tóxtaydi, qoidalari, umumiy poçta qutilari va takrorlanuvçi vazifalari tóxtatib turiladi."
               }
             ]
           },
@@ -109719,7 +114859,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Yangi xodim qóşa olmaydi, xodimlarning ismi yoki rolini ózgartira olmaydi va guruhlarni boşqara olmaydi. Bunga uringan xizmat xato oladi."
+                  "v": "Yangi xodim qóşa olmaydi, xodimlarning ismi yoki rolini ózgartira olmaydi va guruhlarni boşqara olmaydi. Xizmatingiz bunga urinsa, xato qaytadi."
                 }
               ],
               [
@@ -109755,7 +114895,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Kirişni kiriş xizmatingizning óz ilovalar róyxatidan boşlab bólmaydi."
+                  "v": "Ensemus’ga kiriş xizmatingizdagi ilovalar róyxatidan kirib bólmaydi."
                 }
               ],
               [
@@ -109767,7 +114907,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ulanişni óçirib taşlaydigan tugma yóq. Uning holatini "
+                  "v": "Ulanişni butunlay olib taşlaydigan tugma yóq. Uning holatini "
                 },
                 {
                   "t": "strong",
@@ -109786,7 +114926,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilganda"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -109796,13 +114936,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -109817,13 +114957,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Korporativ hisob orqali kirib bólmadi. Iş elektron poçtangizni tekşiring yoki kompaniya administratoriga murojaat qiling.”"
+                    "v": "“Korporativ hisob orqali kirib bólmadi. Iş poçtangizni tekşiring yoki kompaniya administratoriga murojaat qiling.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Domen ulanmagan, ulaniş óçirilgan yoki mavjud hisobingiz ulanmagan"
+                    "v": "Domen ulanmagan, ulaniş óçirilgan yoki hisobingiz hali ulanmagan"
                   }
                 ],
                 [
@@ -109857,7 +114997,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Bu metadata faylidan foydalanib bólmadi.”"
+                    "v": "“Bu metadata fayli tóǵri kelmadi.”"
                   }
                 ],
                 [
@@ -109877,13 +115017,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Yoqişdan oldin Ensemus’ni kompaniyangizda sozlagan mutaxassis domeningiz va kiriş xizmatingizni tekşirişi kerak.”"
+                    "v": "“Yoqişdan oldin kompaniyangizda Ensemus’ni sozlagan mutaxassis domeningiz va kiriş xizmatingizni tekşirişi kerak.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Tekşiruv ótkazilmagan yoki undan keyin sozlamalar ózgargan"
+                    "v": "Hali tekşirilmagan yoki tekşiruvdan keyin sozlamalar ózgargan"
                   }
                 ],
                 [
@@ -111581,7 +116721,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hisobingizga autentifikator ilovasini ulaşingiz mumkin. Şunda kirişda telefoningizdagi kod ham sóraladi. Ekranda bu "
+                "v": "Hisobingizga autentifikator ilovasini ulasangiz, kirişda telefoningizdagi kod ham sóraladi. Bu "
               },
               {
                 "t": "strong",
@@ -111598,7 +116738,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Uni har kim sozlay oladi. Taşkilot egalari va administratorlarga u zarur, çunki faqat ular qila oladigan ayrim ózgarişlar uçun har doim yaqinda kiritilgan kod sóraladi."
+                "v": "Uni har kim sozlay oladi. Taşkilot egalari va administratorlarga u zarur, çunki faqat ular qiladigan ayrim ózgarişlarda har doim yangi kod sóraladi."
               }
             ]
           },
@@ -111617,7 +116757,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Buning uçun vaqt asosida kod yaratadigan autentifikator ilovasi kerak."
+                "v": "Buning uçun vaqt ótişi bilan yangi kod çiqaradigan autentifikator ilovasi kerak."
               }
             ]
           },
@@ -111665,7 +116805,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ilovangizda sozlaş kalitini kiritiş bandini tanlang va ekrandagi kalitni yozing. Skanerlaş uçun rasm yóq. Telefonda buning órniga "
+                  "v": "Ilovangizda kalitni qólda kiritiş bandini tanlang va ekrandagi kalitni yozing. Skanerlaş uçun QR-kod yóq. Telefonda buning órniga "
                 },
                 {
                   "t": "strong",
@@ -111719,11 +116859,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb yoziladi. 6-qadamni tugatmaguningizça heç narsa ózgarmaydi. Undan oldin çiqib ketgan bólsangiz, "
+                "v": " deb yoziladi. 6-qadamni tugatmaguningizça heç narsa ózgarmaydi. Oxiriga yetkazmay çiqib ketgan bólsangiz, "
               },
               {
                 "t": "strong",
-                "v": "Sozlaş kalitini allaqaçon saqlab qóyganmisiz?"
+                "v": "Sozlaş kalitini saqlab qóyganmisiz?"
               },
               {
                 "t": "text",
@@ -111736,7 +116876,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ikki bosqiçli kiriş hisobingizni siz işlaydigan barça taşkilotlarda himoya qiladi."
+                "v": "Ikki bosqiçli kiriş hisobingizni siz işlaydigan hamma taşkilotlarda himoya qiladi."
               }
             ]
           },
@@ -111839,7 +116979,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Siz avvalgi sahifaga qaytasiz. Keyin ózgarişni qaytadan kiriting."
+                "v": " tugmasini bosing. Avvalgi sahifa oçiladi. Ózgarişni qaytadan kiriting."
               }
             ]
           },
@@ -111848,7 +116988,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniyangiz boşqa muddat tanlamagan bólsa, kod 15 daqiqa amal qiladi. U faqat kiritilgan brauzerda hisobga olinadi. Hisobga kirişda kiritgan kodingiz ham hisobga olinadi."
+                "v": "Kompaniyangiz boşqa muddat tanlamagan bólsa, kod kiritilgandan keyin 15 daqiqa qayta sóralmaydi. Bu faqat óşa brauzerga tegişli. Hisobga kirişda yozgan kodingiz ham hisobga ótadi."
               }
             ]
           },
@@ -111949,7 +117089,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Korporativ kirişni, xodimlarga avtomatik hisob oçiş kalitlarini, şu xavfsizlik qoidalarini va butun kompaniyaga oçiq fayllar bu yerdagi xodimlarga kórinişini ózgartiriş"
+                    "v": "Korporativ kirişni, xodimlarga avtomatik hisob oçiş kalitlarini, şu xavfsizlik qoidalarini va butun kompaniyaga oçiq fayllar bu yerda ham kóriniş-kórinmasligini ózgartiriş"
                   }
                 ]
               ],
@@ -112042,7 +117182,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " yoqilsa, jadvalning oxirgi qatoridagi amallar uçun ham kod sóraladi. Taşkilot egasi yoqmaguniça bu qoida óçirilgan bóladi."
+                  "v": " yoqilsa, jadvalning oxirgi qatoridagi işlar uçun ham kod sóraladi. Taşkilot egasi yoqmagunça bu qoida óçiq turadi."
                 }
               ],
               [
@@ -112052,7 +117192,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " kod qança vaqt hisobga olinişini belgilaydi: 1 daqiqadan 60 daqiqagaça."
+                  "v": " — kod neça daqiqa qayta sóralmasligi: 1 daqiqadan 60 daqiqagaça."
                 }
               ]
             ]
@@ -112066,7 +117206,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Saqlaş uçun yaqinda kiritilgan kod sóraladi."
+                "v": " tugmasini bosing. Saqlaş uçun ham yangi kod sóraladi."
               }
             ]
           },
@@ -112141,7 +117281,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Kompaniyangizda Ensemus’ni boşqaradigan mutaxassisga murojaat qiling. U bu haqiqatan siz ekaningizni tekşirgandan keyin ikki bosqiçli kirişni bekor qilib bera oladi. Taşkilotingizda heç kimda buning uçun tugma yóq."
+                  "v": " Kompaniyangizda Ensemus’ni boşqaradigan mutaxassisga murojaat qiling. U haqiqatan siz ekaningizni tekşirib, ikki bosqiçli kirişni bekor qilib berişi mumkin. Taşkilotingizda heç kimda bunday tugma yóq."
                 }
               ]
             ]
@@ -112159,7 +117299,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasi sizga yangi kodlar beradi va eskilarini bekor qiladi. "
+                "v": " tugmasi yangi kodlar beradi, eskilari işlamay qoladi. "
               },
               {
                 "t": "strong",
@@ -112187,7 +117327,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Hammani ikki bosqiçli kirişdan foydalanişga majbur qilib bólmaydi."
+                  "v": "Ikki bosqiçli kirişni hammaga majburiy qilib bólmaydi."
                 },
                 {
                   "t": "text",
@@ -112208,7 +117348,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -112218,13 +117358,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -112239,13 +117379,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlar mos kelmadi. Ularni tekşiring yoki ilovada keyingi kod çiqişini kuting."
+                    "v": "Kiritilgan ma’lumotlar tóǵri kelmadi. Ularni tekşiring yoki ilovada keyingi kod çiqişini kuting."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Parol yoki kod notóǵri yoxud kod allaqaçon işlatilgan"
+                    "v": "Parol yoki kod notóǵri yoki kod allaqaçon işlatilgan"
                   }
                 ],
                 [
@@ -112311,7 +117451,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Saqlab qóygan kalitingiz asosidagi kodni kiriting. Kalitni yóqotgan bólsangiz, Ensemus’ni boşqaradigan mutaxassisdan boşlangan sozlaşni bekor qilib berişni sórang"
+                    "v": "Kalitni ilovaga saqlagan bólsangiz, undagi kodni kiriting. Kalitni yóqotgan bólsangiz, Ensemus’ni boşqaradigan mutaxassisdan boşlangan sozlaşni bekor qilib berişni sórang"
                   }
                 ]
               ],
@@ -112325,7 +117465,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Hisobingizga ança oldin kirgansiz yoki kiriş sozlaş paytida ózgargan"
+                    "v": "Hisobingizga ança oldin kirgansiz yoki sozlaş paytida qayta kirgansiz"
                   }
                 ],
                 [
@@ -113781,7 +118921,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Eksport — arxiv deb ataladigan bitta şifrlangan fayl. Unda taşkilotingizdagi ma’lumotlarning kóp qismi nusxalanadi. Uni saqlab qóyişingiz yoki Ensemus’dagi yangi, bóş taşkilotga import qilişingiz mumkin. Eksport qilinganda heç narsa óçmaydi."
+                "v": "Eksport — arxiv deb ataladigan bitta şifrlangan fayl. Unda taşkilotingiz ma’lumotlarining kóp qismi bóladi. Uni saqlab qóyişingiz yoki Ensemus’dagi yangi, bóş taşkilotga import qilişingiz mumkin. Eksport qilganda heç narsa óçmaydi."
               }
             ]
           },
@@ -113800,7 +118940,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Eksportni faqat taşkilot egasi sóraşi va yuklab olişi mumkin. Unga ikki yól bilan kiriladi, ikkalasida ham bir xil eksportlar kórinadi:"
+                "v": "Eksportni faqat taşkilot egasi sóraydi va yuklab oladi. Sahifani ikki joydan oçiş mumkin, ikkalasida ham eksportlar bir xil:"
               }
             ]
           },
@@ -113822,7 +118962,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ". Bu yól taşkilotingiz faoliyati tóxtatib turilganda yoki u Ensemus’dan ketayotganda ham işlaydi."
+                  "v": ". Bu yól taşkilotingiz tóxtatib turilganda yoki Ensemus’dan ketayotganda ham oçiq."
                 }
               ],
               [
@@ -113860,7 +119000,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Arxiv sizdagi kalit bilan himoyalanadi. Kalit ikki qismdan iborat. Oçiq kalitni Ensemus’ga kiritasiz. Yopiq kalit ózingizda qoladi, arxivni faqat óşa kalit bilan oçiş mumkin."
+                "v": "Arxiv óz kalitingiz bilan himoyalanadi. Kalit ikki qismdan iborat. Oçiq kalitni Ensemus’ga kiritasiz. Yopiq kalit ózingizda qoladi, arxiv faqat şu kalit bilan oçiladi."
               }
             ]
           },
@@ -113869,7 +119009,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus bilan birga ikkita kiçik dastur beriladi: recipient-key kalitlarni yaratadi, open-archive esa arxivni oçadi. Ular buyruqlar oynasida işlaydi va bepul Node dasturini talab qiladi. Ikkala dasturni Ensemus’ni boşqaradigan mutaxassisdan sórang, texnikani yaxşi biladigan hamkasbingizdan esa yordam oling."
+                "v": "Ensemus bilan birga ikkita kiçik dastur beriladi: recipient-key kalitlarni yaratadi, open-archive esa arxivni oçadi. Ular buyruqlar oynasida işlaydi, kompyuterda bepul Node dasturi ham bólişi kerak. Ikkala dasturni Ensemus’ni boşqaradigan mutaxassisdan sórang, texnikani yaxşi biladigan hamkasbingiz yordam bersin."
               }
             ]
           },
@@ -113882,7 +119022,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Uni yóqotsangiz, arxivni heç kim oça olmaydi, Ensemus’da uning nusxasi yóq."
+                "v": " Yóqotsangiz, arxivni heç kim oça olmaydi: Ensemus’da kalit nusxasi yóq."
               }
             ]
           },
@@ -113924,7 +119064,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Kuting. Eksport ózi tayyorlanadi, siz işlayverişingiz mumkin. Bir vaqtda faqat bittasi tayyorlanadi. Tayyor bólgaç, sizga bildirişnoma keladi."
+                  "v": "Kuting. Eksport ózi tayyorlanadi, ungaça işlayvering. Bir vaqtda faqat bittasi tayyorlanadi. Tayyor bólgaç, sizga bildirişnoma keladi."
                 }
               ],
               [
@@ -113970,11 +119110,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Arxivni darhol va taşkilotda iş kam paytda yuklab oling."
+                "v": "Arxivni tayyor bólişi bilan, iş kam paytda yuklab oling."
               },
               {
                 "t": "text",
-                "v": " Ensemus’ni boşqaradigan mutaxassis boşqa muddat belgilamagan bólsa, arxiv 24 soatdan keyin ombordan óçiriladi. Ayrim ózgarişlardan keyin ham uni yuklab olib bólmaydi: yangi vazifa yoki fayl qóşilsa, nimadir óçirilsa yoki xodimlar, jamoalar, ulanişlar yoxud kóriş huquqlari ózgarsa. Bunda yangi eksport sórang."
+                "v": " Ensemus’ni boşqaradigan mutaxassis boşqa muddat belgilamagan bólsa, arxiv 24 soatdan keyin óçiriladi. Ayrim ózgarişlardan keyin ham uni yuklab olib bólmaydi: yangi vazifa yoki fayl qóşilsa, nimadir óçirilsa yoki xodimlar, jamoalar, ulanişlar yoki kóriş huquqlari ózgarsa. Bunda yangi eksport sórang."
               }
             ]
           },
@@ -113990,7 +119130,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -114055,7 +119195,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Fayl omborda endi yóq. U haqidagi yozuv saqlanadi"
+                    "v": "Fayl endi yóq. U haqidagi yozuv saqlanadi"
                   }
                 ]
               ]
@@ -114117,7 +119257,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Ulanişlar róyxati bóladi, lekin ularga kiriş ma’lumotlari bólmaydi."
+                  "v": " Ulanişlar róyxati bóladi, lekin ularning paroli yoki kaliti bólmaydi."
                 }
               ],
               [
@@ -114137,7 +119277,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Kerakli ma’lumotlarni óşa sahifalardan ózingiz yozib oling."
+                  "v": " Kerakligini óşa sahifalardan ózingiz kóçirib oling."
                 }
               ],
               [
@@ -114157,7 +119297,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Arxivning kóp qismi odam óqişi uçun emas, kompyuter óqişi uçun tayyorlangan. Texnik yordam kerak bólişini hisobga oling."
+                "v": "Arxivning kóp qismini odam emas, dastur óqiydi. Texnik yordam kerak bóladi, şuni hisobga oling."
               }
             ]
           },
@@ -114253,7 +119393,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing. Şunda ularga avval mas’ul bólgan narsalari qaytadi."
+                  "v": " tugmasini bosing. Şunda avval ular mas’ul bólgan narsalar ózlariga qaytadi."
                 }
               ]
             ]
@@ -114263,7 +119403,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Heç narsa óz-ózidan boşlanmaydi. Bajarilayotgan vazifalar “Tósiq bor” holatida keladi, ulanişlarni qaytadan sozlaş kerak, tasdiqlar esa faqat tarix sifatida kóçadi. Import qilingan sozlamalar tekşiruvni kutadi, ayrim fayllar esa "
+                "v": "Heç narsa ózi boşlanib ketmaydi. Bajarilayotgan vazifalar “Tósiq bor” holatida keladi, ulanişlarni qaytadan sozlaş kerak, tasdiqlar esa faqat tarix sifatida kóçadi. Import qilingan sozlamalar tekşiruvni kutadi, ayrim fayllar esa "
               },
               {
                 "t": "strong",
@@ -114281,7 +119421,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -114291,7 +119431,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
@@ -114348,7 +119488,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
@@ -115690,7 +120830,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tarif taşkilotingiz nimalardan foydalana olişini belgilaydi. AI modelini Ensemus taqdim etsa, undan foydalaniş haqi AI kreditlari bilan tólanadi. Bu qóllanmada narxlar kórsatilmagan."
+                "v": "Taşkilotingiz nimalardan foydalana olişi tarifga boǵliq. AI modelini Ensemus bersa, undan foydalaniş haqi AI kreditlari bilan tólanadi. Bu qóllanmada narxlar yozilmagan."
               }
             ]
           },
@@ -115699,11 +120839,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Sizning Ensemus’ingizda bular óçirilgan bólişi mumkin."
+                "v": "Ensemus’ingizda bular óçiq bólişi mumkin."
               },
               {
                 "t": "text",
-                "v": " Ensemus’ni boşqaradigan mutaxassis yoqmaguniça tariflar, qóşimça kreditlar va Ensemus taqdim etadigan AI modellari óçirilgan turadi. Kreditli tarifda AI modelidan foydalaniş alohida yoqiladi, óz kalitingiz bilan işlasangiz ham."
+                "v": " Tariflar, qóşimça kreditlar va Ensemus beradigan AI modellari Ensemus’ni boşqaradigan mutaxassis yoqmagunça óçiq turadi. Kreditli tarifda AI modelidan foydalaniş alohida yoqiladi, óz kalitingiz bilan işlasangiz ham."
               }
             ]
           },
@@ -115712,11 +120852,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Yordamçilar uçun amaldagi tarif kerak."
+                "v": "Yordamçilar işlaşi uçun faol tarif kerak."
               },
               {
                 "t": "text",
-                "v": " Usiz ular AI modelidan foydalana olmaydi, óz modelingizni ulagan bólsangiz ham."
+                "v": " Usiz ular AI modelidan foydalana olmaydi, óz modelingiz ulangan bólsa ham."
               }
             ]
           },
@@ -115735,7 +120875,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tarif va kreditlarni taşkilot egalari va administratorlari kóradi va ózgartiradi. Boşqa xodimlar bu sahifalarni oçsa, "
+                "v": "Tarif va kreditlarni taşkilot egalari va administratorlar kóradi va ózgartiradi. Boşqa xodimlar oçsa, "
               },
               {
                 "t": "strong",
@@ -115743,7 +120883,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " yozuvini kóradi."
+                "v": " deb çiqadi."
               }
             ]
           },
@@ -115791,15 +120931,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Mavjud tariflar"
+                "v": "Tariflar"
               },
               {
                 "t": "text",
-                "v": " bólimida hisobingiz turiga mos tariflar kórsatiladi. "
+                "v": " bólimida hisobingiz turiga mos tariflar turadi. "
               },
               {
                 "t": "strong",
-                "v": "Hozirça tanlaş uçun tariflar yóq"
+                "v": "Hozirça tanlaş uçun tarif yóq"
               },
               {
                 "t": "text",
@@ -115837,7 +120977,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Almaştirganingizdan keyin sahifa boşidagi xabarni óqing. Unda yangi tarif hozirdan amal qilişi yoki joriy davr oxiriga belgilangani yozilgan."
+                  "v": "Almaştirganingizdan keyin sahifa boşidagi xabarni óqing. Unda yangi tarif hozirdan yoki şu davr tugagaç boşlanişi yoziladi."
                 }
               ]
             ]
@@ -115865,7 +121005,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yangi tarifda imkoniyatlar yoki kreditlar kamroq bólsa, xodimlar soni çegarasi pastroq bólsa, tólov davri boşqaça bólsa yoki hozirgi xodimlaringiz soni unga siǵmasa, ózgariş joriy davr oxirida kuçga kiradi."
+                "v": "Quyidagi hollarda yangi tarif şu davr tugagaç boşlanadi: unda imkoniyat yoki kredit kamroq, xodimlar soni çegarasi pastroq, tólov davri boşqaça yoki hozirgi xodimlaringiz unga siǵmaydi."
               }
             ]
           },
@@ -115878,7 +121018,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Yangi tarif boşlanganda faol xodimlar soni undagi çegaradan kóp bólsa, butun taşkilot faqat óqiş rejimiga ótadi. Heç narsa óçirilmaydi, lekin uni faqat yordam xizmati qayta oça oladi. Óşa kungaça faol xodimlar sonini kamaytiring."
+                "v": " Yangi tarif boşlanganda faol xodimlar soni undagi çegaradan kóp bólsa, butun taşkilotda faqat óqiş mumkin bólib qoladi. Heç narsa óçmaydi, lekin taşkilotni faqat yordam xizmati qayta oça oladi. Óşa kungaça faol xodimlar sonini kamaytiring."
               }
             ]
           },
@@ -115934,7 +121074,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tarif joriy davr oxirigaça amal qiladi. Ungaça "
+                "v": "Tarif şu davr oxirigaça amal qiladi. Fikringiz ózgarsa, ungaça "
               },
               {
                 "t": "strong",
@@ -115942,7 +121082,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasi bilan bekor qilişdan voz keçişingiz mumkin. Davr tugagaç, yordamçilar AI modelidan boşqa foydalana olmaydi, ma’lumotlaringiz esa saqlanadi. Tarifni bekor qiliş taşkilotingizni yopmaydi. "
+                "v": " tugmasini bosing. Davr tugagaç, yordamçilar AI modelidan foydalana olmaydi, ma’lumotlaringiz esa saqlanadi. Tarifni bekor qilsangiz, taşkilotingiz yopilmaydi. "
               },
               {
                 "t": "link",
@@ -115971,13 +121111,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -115992,7 +121132,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sarf oxirgi marta hisoblanganda qolgan miqdor. Oxirgi iş qolgan kreditdan qimmatroq tuşgan bólsa, u noldan past bólişi mumkin"
+                    "v": "Sarf oxirgi marta hisoblanganda qolgan miqdor. Oxirgi iş qolgan kreditdan qimmatroq tuşsa, u noldan past bólişi ham mumkin"
                   }
                 ]
               ],
@@ -116031,7 +121171,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sarf orqa fonda, taxminan soatiga bir marta hisoblanadi, şuning uçun hozirgina bajarilgan iş hali kórinmasligi mumkin."
+                "v": "Sarf taxminan soatiga bir marta hisoblanadi, şuning uçun hozirgina bajarilgan iş hali kórinmasligi mumkin."
               }
             ]
           },
@@ -116040,7 +121180,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Óz AI modeli bilan işlaydigan taşkilotda kreditlar hisobi yuritilmaydi. Bu sahifada yozib qóyiladi, haqni esa sizdan modelni taqdim etuvçi kompaniya oladi."
+                "v": "Taşkilot óz AI modeli bilan işlasa, kreditlar hisobi yuritilmaydi. Sahifada şunday yoziladi, haqni esa model provayderiga tólaysiz."
               }
             ]
           },
@@ -116059,7 +121199,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qóşimça kreditni faqat tarifingiz bunga yól qóysa va taşkilotingiz faol bólsa oliş mumkin. Avval tólov ma’lumotlaringizni tóldiring."
+                "v": "Qóşimça kreditni faqat tarifingizda şunday imkoniyat bólsa va taşkilotingiz faol bólsa oliş mumkin. Avval tólov ma’lumotlaringizni tóldiring."
               }
             ]
           },
@@ -116087,7 +121227,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Kórsatilgan narxga rozilik bildirib katakçani belgilang va "
+                  "v": "Narxga rozi bólsangiz, katakçani belgilang va "
                 },
                 {
                   "t": "strong",
@@ -116160,7 +121300,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kreditli tarifda AI modeliga har bir murojaatdan oldin belgilangan miqdorda kredit band qilib qóyiladi. "
+                "v": "Kreditli tarifda AI modeliga har bir murojaatdan oldin ma’lum miqdorda kredit band qilib qóyiladi. "
               },
               {
                 "t": "strong",
@@ -116185,7 +121325,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Şundan keyin kreditlar faqat Ensemus taqdim etadigan modellardan foydalanganlik uçun yeçiladi. "
+                "v": "Kredit esa faqat Ensemus beradigan modeldan foydalanganingizda yeçiladi. "
               },
               {
                 "t": "link",
@@ -116203,7 +121343,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kreditlar tugasa, tarifingiz yól qóyganda qóşimça kredit sotib olişingiz, tarifni almaştirişingiz yoki keyingi davrni kutişingiz mumkin. Byudjet bundan alohida: "
+                "v": "Kreditlar tugasa, qóşimça kredit sotib oling (tarifingizda şunday imkoniyat bólsa), tarifni almaştiring yoki keyingi davrni kuting. Byudjet bundan alohida: "
               },
               {
                 "t": "link",
@@ -116222,7 +121362,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -116232,13 +121372,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -116247,13 +121387,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Bu yerda tólovlar bólimi mavjud emas."
+                    "v": "Bu yerda tólovlar bólimi yóq."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Sizning Ensemus’ingizda tólovlar bólimi óçirilgan"
+                    "v": "Ensemus’ingizda tólovlar bólimi óçiq"
                   }
                 ]
               ],
@@ -116275,13 +121415,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Bu tarifda qóşimça foydalaniş hajmini sotib olib bólmaydi."
+                    "v": "Bu tarifda qóşimça hajm sotib olib bólmaydi."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Tarifingizda qóşimça kredit nazarda tutilmagan yoki taşkilotingiz faol emas"
+                    "v": "Tarifingizda qóşimça kredit yóq yoki taşkilotingiz faol emas"
                   }
                 ]
               ],
@@ -116295,7 +121435,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Qóşimça kreditga buyurtma berayotganda bu tólov ma’lumotlaringiz tóldirilmaganini bildiradi"
+                    "v": "Qóşimça kreditga buyurtma berayotganda çiqsa, tólov ma’lumotlaringiz tóldirilmagan"
                   }
                 ]
               ],
@@ -116309,7 +121449,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Yordam xizmatiga murojaat qiling. Heç narsa sotib olinmadi"
+                    "v": "Yordam xizmatiga murojaat qiling. Heç narsa sotib olinmagan"
                   }
                 ]
               ]
@@ -117719,7 +122859,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Tólovlar sahifalarida hisob-fakturalar kimning nomiga yozilişi, hisob-fakturalarning ózi va ularni tólaş usuli kórsatiladi. Bu qóllanmada narxlar keltirilmagan."
+                "v": "Tólovlar sahifalarida hisob-fakturalar kimning nomiga yozilişi, hisob-fakturalarning ózi va ularni qanday tólaş kórinadi. Bu qóllanmada narxlar yozilmagan."
               }
             ]
           },
@@ -117728,11 +122868,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Ensemus’ingizda tólovlar bólimi óçirilgan bólişi mumkin."
+                "v": "Ensemus’ingizda tólovlar bólimi óçiq bólişi mumkin."
               },
               {
                 "t": "text",
-                "v": " Ensemus’ni boşqaradigan mutaxassis uni yoqmaguniça u óçirilgan turadi. Bunda "
+                "v": " Uni Ensemus’ni boşqaradigan mutaxassis yoqadi. Ungaça "
               },
               {
                 "t": "strong",
@@ -117744,11 +122884,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Kompaniyangiz uçun tarifni onlayn sotib oliş imkoni yóq"
+                "v": "Kompaniyangiz tarifni onlayn sotib ololmaydi"
               },
               {
                 "t": "text",
-                "v": " deb yoziladi. Şunda ham tólov ma’lumotlarini saqlaşingiz va mavjud hisob-fakturalarni óqişingiz mumkin."
+                "v": " deb yoziladi. Şunda ham tólov ma’lumotlarini saqlaşingiz va bor hisob-fakturalarni óqişingiz mumkin."
               }
             ]
           },
@@ -117767,7 +122907,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hisob-fakturalarni óqiş, tólov ma’lumotlarini ózgartiriş va tólaş huquqi taşkilot egalari va administratorlarida bor. Xodim bu sahifalarni oçsa, "
+                "v": "Hisob-fakturalarni taşkilot egalari va administratorlar óqiydi, tólov ma’lumotlarini ham ular ózgartiradi va tólovni ham ular qiladi. Xodim bu sahifalarni oçsa, "
               },
               {
                 "t": "strong",
@@ -117775,7 +122915,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " javobi çiqadi."
+                "v": " deb çiqadi."
               }
             ]
           },
@@ -117804,7 +122944,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasi róyxatni oçadi. Taşkilotda faqat kóriş mumkin bólgan, uning işi vaqtinça tóxtatilgan yoki taşkilot xizmatdan çiqayotgan paytda ham bu sahifalar oçiq qoladi."
+                "v": " tugmasi róyxatni oçadi. Taşkilotda faqat óqiş mumkin bólsa, işi vaqtinça tóxtatilgan yoki hisobi yopilayotgan bólsa ham, bu sahifalar oçiq qoladi."
               }
             ]
           },
@@ -117823,7 +122963,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Avval şuni bajaring. Bu ma’lumotlarsiz sizga hisob-faktura tuzib bólmaydi."
+                "v": "Avval şuni qiling. Bu ma’lumotlarsiz hisob-faktura çiqmaydi."
               }
             ]
           },
@@ -117849,7 +122989,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Hisob-fakturalar uçun email"
+                  "v": "Hisob-fakturalar uçun elektron poçta"
                 },
                 {
                   "t": "text",
@@ -117919,7 +123059,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Çiqarilgan hisob-fakturada u çiqarilgan paytdagi ma’lumotlar qoladi, şuning uçun keyingisidan oldin ularni tekşirib qóying."
+                "v": "Çiqarilgan hisob-fakturadagi ma’lumotlar keyin ózgarmaydi, şuning uçun keyingisidan oldin ularni tekşirib qóying."
               }
             ]
           },
@@ -117963,7 +123103,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -118034,7 +123174,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "U bóyiça tólov endi talab qilinmaydi. Tólamoqçi bólsangiz, yordam xizmatiga yozing"
+                    "v": "U bóyiça tólov endi sóralmaydi. Tólamoqçi bólsangiz, yordam xizmatiga yozing"
                   }
                 ]
               ]
@@ -118045,7 +123185,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Hisob-fakturada har bir qator, soliq va umumiy summa kórsatiladi. "
+                "v": "Hisob-fakturada har bir qator, soliq va jami summa yoziladi. "
               },
               {
                 "t": "strong",
@@ -118062,7 +123202,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Davlatingiz uçun soliq sozlanmagan bólsa, hisob-fakturani çiqarib bólmaydi. Hisob-faktura kelmasa yoki qoralama holatida qolib ketsa, yordam xizmatidan sórang."
+                "v": "Davlatingiz uçun soliq sozlanmagan bólsa, hisob-faktura çiqmaydi. Hisob-faktura kelmasa yoki qoralama holatida qolib ketsa, yordam xizmatidan sórang."
               }
             ]
           },
@@ -118081,7 +123221,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Onlayn tólay olişingiz Ensemus’ni boşqaradigan mutaxassis nimalarni sozlaganiga va hisob-fakturaning valyutasiga boǵliq. Yangi órnatilgan Ensemus’da bu sozlanmaguniça onlayn tólaş imkoni yóq. Payme va Click ózbek sómidagi hisob-fakturalar uçun. Paddle orqali karta bilan tólaş AQŞ dollari yoki yevrodagi hisob-fakturalar uçun."
+                "v": "Onlayn tólaş Ensemus’ni boşqaradigan mutaxassis nimalarni sozlaganiga va hisob-faktura valyutasiga boǵliq. Yangi órnatilgan Ensemus’da bu sozlanmagunça onlayn tólab bólmaydi. Sómdagi hisob-fakturalar Payme va Click orqali tólanadi. AQŞ dollari yoki yevrodagilari Paddle orqali, karta bilan tólanadi."
               }
             ]
           },
@@ -118133,7 +123273,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " usulini tanlang. Faqat şu hisob-fakturaga mos keladiganlari kórinadi."
+                  "v": " usulini tanlang. Faqat şu hisob-fakturaga mos usullar çiqadi."
                 }
               ],
               [
@@ -118143,13 +123283,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing va tólovni tólov kompaniyasining óz sahifasida yakunlang."
+                  "v": " tugmasini bosing va tólovni tólov tizimining óz sahifasida yakunlang."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Qaytib keling. Hisob-faktura faqat tólov kompaniyasi tasdiqlagandan keyin tólangan deb kórinadi. U hali ózgarmagan bólsa, "
+                  "v": "Qaytib keling. Hisob-faktura faqat tólov tizimi tasdiqlagandan keyin tólangan deb kórinadi. U hali ózgarmagan bólsa, "
                 },
                 {
                   "t": "strong",
@@ -118199,7 +123339,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
@@ -118232,7 +123372,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Tólovingiz amalga oşirilmoqda"
+                    "v": "Tólovingiz bajarilmoqda"
                   }
                 ],
                 [
@@ -118301,7 +123441,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimini oçing. U faqat boşlangan tólovni yopiş xavfsiz bólgan paytda kórinadi."
+                "v": " bólimini oçing. U faqat boşlangan tólovni xavfsiz yopib bóladigan paytda kórinadi."
               }
             ]
           },
@@ -118328,7 +123468,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb yozilişi mumkin. Keyin nima bólişi Ensemus’ni boşqaradigan mutaxassis e’lon qilgan undiriş qoidalariga boǵliq: taşkilot egalariga eslatmalar yuboriladi, keyin taşkilotda faqat kóriş mumkin bóladi yoki uning işi vaqtinça tóxtatiladi. Qoidalar e’lon qilinmagan bólsa, óz-ózidan heç narsa bólmaydi. Keçikiş sababli heç narsa óçirilmaydi. Tarif uçun muddati ótgan barça hisob-fakturalar tólangaç, ular sababli qóyilgan çeklov olib taşlanadi. Boşqa sabab bilan qóyilgan çeklov qoladi. Tólanmagan qóşimça kredit taşkilotingizni heç qaçon çeklamaydi."
+                "v": " deb yozilişi mumkin. Keyin nima bólişi Ensemus’ni boşqaradigan mutaxassis e’lon qilgan undiriş qoidalariga boǵliq: avval taşkilot egalariga eslatma boradi, keyin taşkilotda faqat óqiş mumkin bólib qoladi yoki işi vaqtinça tóxtatiladi. Qoidalar e’lon qilinmagan bólsa, ózidan ózi heç narsa bólmaydi. Keçikiş uçun heç narsa óçirilmaydi. Tarif uçun muddati ótgan hamma hisob-fakturalar tólansa, şu sababli qóyilgan çeklov olinadi. Boşqa sababli qóyilgani qoladi. Qóşimça kredit tólanmagani uçun taşkilotingiz heç qaçon çeklanmaydi."
               }
             ]
           },
@@ -118348,7 +123488,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Kartani saqlamaydi va hisob-faktura çiqarilganda óz-ózidan pul yeçmaydi."
+                  "v": "Kartani saqlamaydi va hisob-faktura çiqqanda ózi pul yeçmaydi."
                 }
               ],
               [
@@ -119856,7 +124996,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilot egalari va administratorlari bu ma’lumotlarni Ensemus’ning ózida kóra oladi: "
+                "v": "Taşkilot egalari va administratorlar bularni Ensemus’ning ózida kóradi: "
               },
               {
                 "t": "strong",
@@ -119872,7 +125012,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. U yerda hammasi oddiy gaplar bilan yozilgan, taşkilot egasi esa litsenziya yoki texnik xizmat faylini óşa yerda órnata oladi. Ensemus’ni boşqaradigan mutaxassis ham fayllarni buyruq yordamida órnatişi mumkin, bu buyruq şu sahifadagi kodlar bilan javob beradi. Egasi yoki administrator bólmasangiz, u yerda nima yozilganini ulardan sórang."
+                "v": " sahifasini oçing. U yerda hammasi oddiy tilda yozilgan, taşkilot egasi litsenziya yoki texnik xizmat faylini ham óşa yerda órnatadi. Ensemus’ni boşqaradigan mutaxassis fayllarni buyruq bilan ham órnatişi mumkin. Buyruq quyidagi kodlar bilan javob beradi. Egasi yoki administrator bólmasangiz, u yerda nima yozilganini ulardan sórang."
               }
             ]
           },
@@ -119891,7 +125031,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Texnik xizmat muddati ótsa, faqat qóllab-quvvatlaş holatingiz ózgaradi. Ensemus işlaşda davom etadi: tizimga kiriş ham, vazifalaringiz ham, yordamçilaringiz ham tóxtamaydi. Soat notóǵri bólsa, kalit fayli yóqolsa yoki litsenziya fayli buzilsa ham şunday. Ensemus’da işlaşingizga ruxsat berişdan oldin litsenziyani tekşiradigan heç narsa yóq."
+                "v": "Texnik xizmat muddati ótsa, faqat qóllab-quvvatlaş holatingiz ózgaradi. Ensemus işlayveradi: kiriş ham, vazifalar ham, yordamçilar ham tóxtamaydi. Soat notóǵri bólsa, kalit fayli yóqolsa yoki litsenziya fayli buzilsa ham şunday. Ensemus sizni işga qóyişdan oldin litsenziyani tekşirmaydi."
               }
             ]
           },
@@ -119915,7 +125055,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " nima sotib olinganini bildiradi. Faylning amal qiliş muddati yóq va u biror kompyuterga boǵlanmagan. Sinov davri litsenziyasida qayta kórib çiqiş sanasi bor. Bu sana tomonlar gaplaşib olişi uçun, u heç narsani óçirib qóymaydi."
+                  "v": " faylida nima sotib olingani yozilgan. Uning muddati yóq va u biror kompyuterga boǵlanmagan. Sinov davri litsenziyasida qayta kórib çiqiş sanasi bor. Bu sana tomonlar gaplaşib olişi uçun, şu kuni heç narsa óçib qolmaydi."
                 }
               ],
               [
@@ -119925,7 +125065,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " texnik xizmat qaysi kundan qaysi kungaça amal qilişini bildiradi. Muddat uzaytirilganda yangi hujjat qóşiladi, litsenziya esa óz holiça qoladi."
+                  "v": " faylida texnik xizmat qaysi kundan qaysi kungaça amal qilişi yozilgan. Muddat uzaytirilganda yangi hujjat qóşiladi, litsenziya esa óz holiça qoladi."
                 }
               ]
             ]
@@ -119935,7 +125075,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bular siz uçun nimani anglatişi şartnomangizda yozilgan. Bu qóllanma uning şartlarini keltirmaydi."
+                "v": "Bularning siz uçun ma’nosi şartnomangizda yozilgan. Bu qóllanmada şartnoma şartlari yóq."
               }
             ]
           },
@@ -119945,7 +125085,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Holat nimani anglatadi"
+                "v": "Holat nima degani"
               }
             ]
           },
@@ -119970,7 +125110,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -120064,7 +125204,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -120107,7 +125247,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Amal qiliş muddatining oxirgi kuni ótib ketgan."
+                    "v": "Muddatning oxirgi kuni ótgan."
                   }
                 ]
               ],
@@ -120132,7 +125272,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sizga quyidagilardan biri ham kórsatilişi mumkin. Ularning har biri faqat ma’lumot uçun, birortasi ham heç narsani tóxtatmaydi:"
+                "v": "Quyidagi bildirişnomalar ham çiqişi mumkin. Ular faqat ma’lumot uçun, heç narsani tóxtatmaydi:"
               }
             ]
           },
@@ -120148,7 +125288,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -120215,7 +125355,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Hujjat bólişi kerak edi, deb hisoblasangiz, şartnomangizda kórsatilgan vakildan sórang."
+                    "v": "Hujjat bólişi kerak edi, deb óylasangiz, şartnomangizda kórsatilgan vakildan sórang."
                   }
                 ]
               ],
@@ -120235,7 +125375,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sana notóǵri kórinmasa, heç narsa."
+                    "v": "Sana tóǵri bólsa, heç narsa."
                   }
                 ]
               ],
@@ -120249,7 +125389,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Amal qiliş muddatining oxirgi kuni ótib ketgan."
+                    "v": "Muddatning oxirgi kuni ótgan."
                   }
                 ],
                 [
@@ -120309,7 +125449,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Fayl hali ham yaroqli. U kalit foydalanişdan çiqarilişidan oldin berilgan."
+                    "v": "Fayl hali ham yaroqli. U kalit eskirişidan oldin berilgan."
                   }
                 ],
                 [
@@ -120349,7 +125489,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Siz işlatayotgan versiya litsenziyaga kirmaydi. U işlaşda davom etadi. Bu faqat keyingi órnatişga ta’sir qiladi."
+                    "v": "Siz işlatayotgan versiya litsenziyaga kirmaydi. U işlayveradi. Bu faqat keyingi órnatişga ta’sir qiladi."
                   }
                 ],
                 [
@@ -120369,7 +125509,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Faol xodimlaringiz litsenziyada kórsatilganidan kóp. Bu faqat kórsatiladi, majburan çeklanmaydi."
+                    "v": "Faol xodimlaringiz litsenziyada kórsatilganidan kóp. Bu faqat kórsatiladi, heç kim çeklanmaydi."
                   }
                 ],
                 [
@@ -120387,7 +125527,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilganda"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -120406,13 +125546,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -120427,19 +125567,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Faylning haqiqiyligini tasdiqlab bólmadi, şuning uçun heç narsa ózgarmadi. Avval órnatilganlari óz holiça qoldi.”"
+                    "v": "“Faylni tekşirib tasdiqlab bólmadi, şuning uçun heç narsa ózgarmadi. Avval órnatilganlari óz holiça qoldi.”"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Fayl ózgartirilgan yoki buzilgan, uni imzolagan tomon bu yerda işonçli hisoblanmaydi yoki fayl bu taşkilotda órnatilmagan litsenziyaga tegişli texnik xizmat kórsatiş hujjati."
+                    "v": "Fayl ózgartirilgan yoki buzilgan, uni imzolagan tomonga bu yerda işonilmaydi yoki fayl bu taşkilotda órnatilmagan litsenziyaga tegişli texnik xizmat kórsatiş hujjati."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Avval litsenziyani órnating. Sabab bunda bólmasa, faylning yangi nusxasini sórang."
+                    "v": "Avval litsenziyani órnating. Bu yordam bermasa, faylning yangi nusxasini sórang."
                   }
                 ]
               ],
@@ -120481,7 +125621,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Işonçli kalitlar faylida buni kim imzolagani haqida ma’lumot yóq."
+                    "v": "Işonçli kalitlar faylida bu imzo egasi yóq."
                   }
                 ],
                 [
@@ -120513,13 +125653,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Bu yerdagi litsenziya nusxalaşdan himoya emas. Undagi foydalanuvçilar soni va boşqa raqamlar faqat kórsatiladi."
+                  "v": " Litsenziya nusxalaşdan himoya vositasi emas. Undagi foydalanuvçilar soni va boşqa raqamlar faqat kórsatiladi."
                 }
               ],
               [
                 {
                   "t": "strong",
-                  "v": "Sahifa keyinçalik nimalarni órnatişingiz mumkinligini tuşuntirib bera olmaydi."
+                  "v": "Keyin nimalarni órnata olişingiz bu sahifada tuşuntirilmaydi."
                 },
                 {
                   "t": "text",
@@ -120531,7 +125671,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida kórinadi, uning ma’nosi esa şartnomangizda yozilgan. Bu faqat yangi órnatişga ta’sir qiladi, siz işlatayotgan versiyaga esa heç qaçon ta’sir qilmaydi."
+                  "v": " sahifasida kórinadi, uning ma’nosi esa şartnomangizda yozilgan. Bu faqat yangi órnatişga tegişli, siz işlatayotgan versiyaga heç qaçon ta’sir qilmaydi."
                 }
               ],
               [
@@ -122015,7 +127155,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Saqlaş qoidasi ma’lumot óçirilişidan oldin neça kun saqlanişini belgilaydi. Qoida bólmasa, heç narsa eskirgani uçun óçirilmaydi. Ensemus kunlar sonini taklif qilmaydi, çunki buni kompaniyangizning óz tartib-qoidalari belgilaydi."
+                "v": "Ma’lumot neça kundan keyin óçirilişi saqlaş qoidasida belgilanadi. Qoida bólmasa, heç narsa eskirgani uçun óçirilmaydi. Ensemus kunlar sonini maslahat bermaydi, bu kompaniyangizning óz tartib-qoidalariga boǵliq."
               }
             ]
           },
@@ -122037,7 +127177,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qoidalarni taşkilot egalari va administratorlari kóradi va belgilaydi. Boşqa xodimlar buni qila olmaydi."
+                "v": "Qoidalarni taşkilot egalari va administratorlar kóradi va belgilaydi. Boşqa xodimlar buni qila olmaydi."
               }
             ]
           },
@@ -122056,11 +127196,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Bu yerda oldindan kóriş, qóşimça tasdiqlaş va qaytariş imkoniyati yóq."
+                "v": "Bu yerda oldindan kóriş, qayta sóraş va qaytariş yóq."
               },
               {
                 "t": "text",
-                "v": " Qisqa muddat saqlansa, eski fayllar butunlay óçirilişi mumkin. Birinçi tekşiruv taxminan keyingi olti soat içida istalgan paytda boşlanişi mumkin, şuning uçun xatoni tuzatişga ulguraman deb óylamang. Saqlaşdan oldin sonni va muddatni kim tasdiqlaganini tekşiring. Ayrim yozuvlar saqlanişi şart bólsa, avval taşkilot egasidan "
+                "v": " Qisqa muddat saqlasangiz, eski fayllar butunlay óçib ketişi mumkin. Birinçi tekşiruv keyingi olti soatça içida istalgan paytda boşlanadi, şuning uçun xatoni tuzatişga ulguraman deb óylamang. Saqlaşdan oldin sonni va bu muddatni kim tasdiqlaganini tekşiring. Ayrim yozuvlar saqlanişi şart bólsa, avval taşkilot egasidan "
               },
               {
                 "t": "link",
@@ -122135,7 +127275,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bandi óz qoidasi bólmagan har bir darajaga taalluqli."
+                  "v": " bandi óz qoidasi bólmagan hamma darajalarga tegişli."
                 }
               ],
               [
@@ -122155,7 +127295,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " maydonida şu muddatni tasdiqlagan qoida yoki kelişuvni kórsating. Uning matnini emas, raqami yoki nomini yozing."
+                  "v": " maydonida bu muddat qaysi qoida yoki kelişuvda tasdiqlanganini kórsating. Uning matnini emas, raqami yoki nomini yozing."
                 }
               ],
               [
@@ -122200,7 +127340,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bitta daraja uçun qóyilgan qoida umumiy qoidadan ustun turadi. Şuning uçun kópçilik fayllarni belgilangan vaqtdan keyin óçirib, "
+                "v": "Bitta darajaning qoidasi umumiy qoidadan ustun turadi. Masalan, kópçilik fayllar belgilangan kundan keyin óçirilsin, "
               },
               {
                 "t": "strong",
@@ -122208,7 +127348,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " fayllarni esa kunlar soni kórsatilmagan alohida qoida bilan saqlab qolişingiz mumkin."
+                "v": " fayllar esa qolsin desangiz, ularga kunlar soni yozilmagan alohida qoida qóying."
               }
             ]
           },
@@ -122217,7 +127357,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Qoidani óçiradigan tugma yóq. Qoidani tóxtatiş uçun uni óşa tur va daraja bóyiça, kunlar sonini bóş qoldirib, qaytadan saqlang."
+                "v": "Qoidani óçiradigan tugma yóq. Tóxtatiş uçun óşa tur va darajaga kunlar sonini bóş qoldirib, qoidani qaytadan saqlang."
               }
             ]
           },
@@ -122252,7 +127392,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Faylga uning óz maxfiylik darajasi bóyiça qaraladi, izohga esa vazifasining darajasi bóyiça."
+                  "v": "Faylda ózining maxfiylik darajasi, izohda esa vazifaning darajasi hisobga olinadi."
                 }
               ],
               [
@@ -122264,7 +127404,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Óçirilgan fayl hamma uçun darhol yóqoladi, saqlangan mazmuni esa keyinroq tozalanadi. Şundan keyin xodimlar nimani kórişi "
+                  "v": "Óçirilgan fayl hamma uçun darhol yóqoladi, saqlangan mazmuni esa keyinroq tozalanadi. Şundan keyin xodimlarga nima kórinişi "
                 },
                 {
                   "t": "link",
@@ -122279,13 +127419,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bitta tozalaşda kópi bilan 100 ta fayl va izoh kórib çiqiladi, şuning uçun yiǵilib qolgan ma’lumot kóp bólsa, kóp tozalaş kerak bóladi."
+                  "v": "Bitta tozalaşda kópi bilan 100 ta fayl va izoh kóriladi, şuning uçun kóp narsa yiǵilib qolgan bólsa, hammasi bir neça tozalaşda óçadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Óçirişga huquqiy taqiq har doim ustun turadi. Taqiq qóyilgan fayllar va izohlar ótkazib yuboriladi va soni hisobga olinadi."
+                  "v": "Óçirişga huquqiy taqiq har doim ustun turadi. Taqiq qóyilgan fayllar va izohlarga tegilmaydi, soni esa yozib qóyiladi."
                 }
               ]
             ]
@@ -122309,7 +127449,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimida oxirgi 20 ta natija turadi: neçta yozuv óçirilgani va neçtasi taqiq tufayli saqlangani."
+                "v": " bólimida oxirgi 20 ta natija turadi: neçta yozuv óçirilgan, neçtasi taqiq tufayli qolgan."
               }
             ]
           },
@@ -122319,13 +127459,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -122340,7 +127480,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tozalaş óz qismini bajardi. Óçiradigan narsa bólmagan bólişi ham mumkin"
+                    "v": "Tozalaşning şu qismi tugadi. Óçiradigan narsa çiqmagan bólişi ham mumkin"
                   }
                 ]
               ],
@@ -122382,7 +127522,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu turdagi ma’lumotlar hozirça óçirilmaydi, şuning uçun qoidaning ta’siri yóq"
+                    "v": "Bu turdagi ma’lumotlar hozirça óçirilmaydi, qoida heç narsaga ta’sir qilmaydi"
                   }
                 ]
               ],
@@ -122404,7 +127544,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Tozalaş tugamadi, tekşiriş kerak"
+                    "v": "Tozalaşni tekşiriş kerak"
                   }
                 ],
                 [
@@ -122534,7 +127674,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -122544,13 +127684,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -122565,13 +127705,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Son 1 dan 36500 gaça bólgan butun son emas yoki siz "
+                    "v": "Son 1 dan 36500 gaça butun son emas yoki siz "
                   },
                   {
                     "t": "strong",
@@ -122579,7 +127719,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " yoxud "
+                    "v": " yoki "
                   },
                   {
                     "t": "strong",
@@ -122611,7 +127751,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "text",
-                    "v": " maydonida heç qanday sóz yóq"
+                    "v": " maydoni bóş"
                   }
                 ],
                 [
@@ -122637,7 +127777,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot egasi yoki administratoriga murojaat qiling"
+                    "v": "Taşkilot egasi yoki administratorga murojaat qiling"
                   }
                 ]
               ]
@@ -124027,7 +129167,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Huquqiy taqiq qóyilsa, yuridik masala yakunlanguniça Ensemus tanlangan yozuvlarni óçirişga yól qóymaydi. Taqiq taşkilot egasi uni bekor qilguniça amal qiladi. Bu qonuniy majburiyatni bajariş uçun yetarlimi yoki yóqmi, buni yuristingiz aytadi. Ensemus buni hal qilmaydi."
+                "v": "Sud işi yoki boşqa yuridik masala tugamagunça kerakli yozuvlar óçib ketmasligi uçun huquqiy taqiq qóyiladi. Taqiq turganda ularni óçirib bólmaydi. U taşkilot egasi bekor qilgunça amal qiladi. Qonun oldidagi majburiyatingizga şu yetadimi yoki yóqmi, yuristingizdan sórang. Ensemus buni hal qilmaydi."
               }
             ]
           },
@@ -124036,7 +129176,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taqiqlarni faqat taşkilot egasi kóradi, qóyadi va bekor qiladi. Qolgan hammaga, jumladan administratorlarga, bu sahifa menyuda kórinmaydi, manzili oçilsa, "
+                "v": "Taqiqlarni faqat taşkilot egasi kóradi, qóyadi va bekor qiladi. Boşqalarda, administratorlarda ham, bu sahifa menyuda yóq, manzilini oçsa, "
               },
               {
                 "t": "strong",
@@ -124044,7 +129184,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb yoziladi. Lekin taqiq qóyilgan fayl yoki izohni óçirmoqçi bólgan xodimga huquqiy taqiq borligi aytiladi."
+                "v": " deb çiqadi. Lekin taqiq qóyilgan fayl yoki izohni óçirmoqçi bólgan xodimga huquqiy taqiq borligi aytiladi."
               }
             ]
           },
@@ -124112,7 +129252,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " variantini yoki bir yoxud bir neçta mijoz, loyiha, "
+                  "v": " variantini tanlang yoki kerakli mijoz, loyiha, "
                 },
                 {
                   "t": "strong",
@@ -124128,7 +129268,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " yozuvini tanlang."
+                  "v": " yozuvlarini belgilang."
                 }
               ],
               [
@@ -124152,7 +129292,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Óçiriş taqiqlandi. Taqiq bekor qilinmaguniça tanlangan yozuvlar saqlanişi şart."
+                "v": "Óçiriş taqiqlandi. Taqiq bekor qilinmagunça tanlangan yozuvlar saqlanişi şart."
               },
               {
                 "t": "text",
@@ -124173,7 +129313,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Róyxatda har bir turdan kópi bilan 100 ta yozuv nomi bóyiça tartibda çiqadi. Kerakli yozuv u yerda bólmasa, u tegişli bólgan mijoz yoki loyihani yoxud "
+                "v": "Róyxatda har bir turdan kópi bilan 100 ta yozuv çiqadi, nomi bóyiça tartibda. Kerakli yozuv u yerda bólmasa, uning mijozini yoki loyihasini yoki "
               },
               {
                 "t": "strong",
@@ -124191,7 +129331,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taqiq nimalarni óçirişga yól qóymaydi"
+                "v": "Taqiq turganda nimalarni óçirib bólmaydi"
               }
             ]
           },
@@ -124313,7 +129453,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Birorta taqiq amalda bólsa, u nimaga tegişli ekanidan qat’i nazar, siz Ensemus’dan ketsangiz ham taşkilotingiz ma’lumotlari óçirilmaydi."
+                  "v": "Bitta bólsa ham taqiq turgan ekan, nimaga qóyilganidan qat’i nazar, Ensemus’dan ketsangiz ham taşkilotingiz ma’lumotlari óçirilmaydi."
                 }
               ]
             ]
@@ -124323,7 +129463,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Birorta taqiq amalda ekan, unga tegişli bólmagan fayllar va bilimlar bazasi manbalarini óçirsa bóladi va ular hamma uçun yóqoladi. Lekin ularning omborda saqlanayotgan mazmuni kamida barça taqiqlar bekor qilinguniça qoladi."
+                "v": "Taqiq qóyilmagan boşqa fayllar va bilimlar bazasi manbalarini óçirsa bóladi, ular hammadan yóqoladi. Lekin birorta taqiq turgan ekan, ularning mazmuni serverda kamida hamma taqiqlar bekor qilingunça saqlanadi."
               }
             ]
           },
@@ -124393,7 +129533,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Ulangan xizmatlarda va xodimlar yuklab olgan nusxalarda óz qoidalari amal qiladi."
+                  "v": " Ulangan xizmatlardagi va xodimlar yuklab olgan nusxalarga u ta’sir qilmaydi."
                 }
               ],
               [
@@ -124403,7 +129543,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " U amallar tarixiga yoziladi, lekin xabar yuborilmaydi. Bilişi kerak bólgan xodimlarga ózingiz ayting."
+                  "v": " U amallar tarixiga yoziladi, lekin xabar yuborilmaydi. Kim bilişi kerak bólsa, ózingiz ayting."
                 }
               ]
             ]
@@ -124452,7 +129592,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Katakçani belgilang. Unda yozilişiça, şundan keyin bu yozuvlar saqlaş muddati qoidalari yoki óçiriş sórovlari bóyiça óçirilişi mumkin."
+                  "v": "Katakçani belgilang. Unda aytilganidek, şundan keyin bu yozuvlar saqlaş muddati tugagani yoki kimdir sóragani uçun óçirilişi mumkin."
                 }
               ],
               [
@@ -124480,7 +129620,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " holatida, ikkala sanasi bilan qoladi. Uni qayta yoqib bólmaydi, lekin yangisini qóyiş mumkin. Óşa yozuvlarga boşqa taqiq ham qóyilgan bólsa, u yozuvlarni himoya qilişda davom etadi."
+                "v": " holatida, ikkala sanasi bilan qoladi. Uni qayta yoqib bólmaydi, lekin yangisini qóyiş mumkin. Óşa yozuvlarga boşqa taqiq ham qóyilgan bólsa, u yozuvlarni himoya qilaveradi."
               }
             ]
           },
@@ -124490,7 +129630,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -124500,13 +129640,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Ekranda"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -124521,7 +129661,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu ma’lumotlarni óçirişga huquqiy taqiq qóyilgan, şuning uçun ularni óçirib bólmaydi."
+                    "v": "Huquqiy taqiq qóyilgani uçun bu ma’lumotni óçirib bólmaydi."
                   }
                 ],
                 [
@@ -124541,7 +129681,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring."
+                    "v": "Ma’lumotlarni tekşirib, qayta urinib kóring."
                   }
                 ],
                 [
@@ -124561,7 +129701,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring."
+                    "v": "Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring."
                   }
                 ],
                 [
@@ -124581,13 +129721,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Hozir taşkilotda boşqa ózgariş bajarilmoqda, şuning uçun heç narsa ózgartirilmadi. Birozdan keyin qayta urinib kóring."
+                    "v": "Hozir taşkilotda boşqa ózgariş bajarilmoqda, şuning uçun heç narsa ózgarmadi. Birozdan keyin qayta urinib kóring."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Hozir nimadir óçirilmoqda yoki boşqa ózgariş ketmoqda"
+                    "v": "Hozir nimadir óçirilyapti yoki ózgartirilyapti"
                   }
                 ],
                 [
@@ -124607,7 +129747,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taqiq qóyayotganingizda biror fayl ayni óçirilayotgan bólişi mumkin. Taqiq "
+                    "v": "Taqiq qóyayotganda biror fayl ayni óçirilayotgan bólişi mumkin. Taqiq "
                   },
                   {
                     "t": "strong",
@@ -124632,7 +129772,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " uçun taqiq amalda bólganda bilimlar bazasi manbasini yoki reyestr yozuvini óçiriş ham rad etiladi. Uçraşuvga berilgan rozilikni qaytarib oliş ham rad etiladi, çunki bunda uçraşuv qaydlari óçirilardi. U yerda sabab huquqiy taqiq ekani aytilmaydi. Faqat umumiy xatolik yozuvi çiqadi, masalan "
+                "v": " uçun taqiq amalda bólganda bilimlar bazasi manbasini yoki reyestr yozuvini óçiriş ham rad etiladi. Uçraşuvga berilgan rozilikni ham qaytarib olib bólmaydi, çunki bunda uçraşuv qaydlari óçib ketardi. U yerda sabab huquqiy taqiq ekani aytilmaydi, faqat umumiy xato çiqadi, masalan "
               },
               {
                 "t": "strong",
@@ -125986,11 +131126,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Heç bir sahifa şaxsiy kiriş hisobingizni óçirmaydi."
+                "v": "Şaxsiy hisobingizni heç qaysi sahifadan óçirib bólmaydi."
               },
               {
                 "t": "text",
-                "v": " Bitta xodimning taşkilotdan foydalanişini tóxtatiş uçun taşkilot egasi yoki administratori uning kirişini yopişi mumkin: "
+                "v": " Bitta xodim taşkilotdan foydalanmasin desangiz, taşkilot egasi yoki administrator uning kirişini yopadi: "
               },
               {
                 "t": "link",
@@ -126034,7 +131174,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimini oçing. Sahifani boşqa xodim oçsa, "
+                "v": " bólimini oçing. Boşqa xodim oçsa, "
               },
               {
                 "t": "strong",
@@ -126042,7 +131182,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " javobi çiqadi."
+                "v": " deb çiqadi."
               }
             ]
           },
@@ -126093,7 +131233,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Foydalanişni tóxtatişni sóraş tarifni bekor qilmaydi. Qadamlar "
+                  "v": " Tóxtatişni sóraganingiz bilan tarif bekor bólmaydi. Qanday qiliş "
                 },
                 {
                   "t": "link",
@@ -126112,7 +131252,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Sórov yuborilişi bilan hamma uçun iş maydoni yopiladi."
+                  "v": " Sórov yuborilişi bilan iş maydoni hammaga yopiladi."
                 }
               ]
             ]
@@ -126171,7 +131311,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilotingiz boşqaruv işlarida kod sóraydigan bólsa, sizdan şaxsingizni tasdiqlaş sóralişi mumkin. "
+                "v": "Taşkilotingiz boşqaruv işlarida kod sórasa, şaxsingizni tasdiqlaşingiz kerak bólişi mumkin. "
               },
               {
                 "t": "strong",
@@ -126188,7 +131328,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ózgariş darhol kuçga kiradi. Iş va yordamçilar tóxtab turadi. Iş maydonini oçgan har kim "
+                "v": "Ózgariş darhol kuçga kiradi. Iş va yordamçilar tóxtab turadi. Iş maydonini kim oçsa ham, "
               },
               {
                 "t": "strong",
@@ -126196,7 +131336,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasiga ótkaziladi, unda "
+                "v": " sahifasi çiqadi, unda "
               },
               {
                 "t": "strong",
@@ -126204,7 +131344,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " deb yoziladi. Tólovlar, yordam xizmati va eksport ilgari ulardan foydalana olgan xodimlar uçun oçiq qoladi. Har bir taşkilot egasiga bildirişnoma keladi."
+                "v": " deb yoziladi. Tólovlar, yordam xizmati va eksport esa avval ulardan foydalangan xodimlarga oçiq qoladi. Har bir taşkilot egasiga bildirişnoma keladi."
               }
             ]
           },
@@ -126230,7 +131370,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ]
             ],
@@ -126259,7 +131399,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot egalariga eksportni olişlari eslatildi"
+                    "v": "Taşkilot egalariga eksportni oliş eslatildi"
                   }
                 ]
               ],
@@ -126273,7 +131413,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Tugaş sanasi kutilmoqda. Uni Ensemus’ni boşqaradigan mutaxassis şartnomangizga qarab kiritadi. Sana óz-ózidan belgilanmaydi"
+                    "v": "Tugaş sanasi kutilmoqda. Uni Ensemus’ni boşqaradigan mutaxassis şartnomangizga qarab kiritadi. Sana ózi qóyilib qolmaydi"
                   }
                 ]
               ],
@@ -126326,7 +131466,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Óçirişni uç narsa tóxtatib turadi. Sahifada ulardan faqat dastlabki ikkitasi sanaladi."
+                "v": "Óçirişni uç narsa tóxtatib turadi. Sahifada faqat dastlabki ikkitasi kórinadi."
               }
             ]
           },
@@ -126359,7 +131499,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Uning natijasi aniqlanişi kerak."
+                  "v": " Avval natijasini aniqlaş kerak."
                 }
               ],
               [
@@ -126369,7 +131509,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Taşkilotingiz biror marta boşqa taşkilot bilan ma’lumot almaşgan, yeçimlar katalogida kónikma e’lon qilgan yoki kónikma kodini sinovda işga tuşirgan bólsa, óçirişni hali boşlab bólmaydi. Katalogdan olingan va hali órnatilgan turgan kónikma ham xuddi şunday tósiq bóladi. Bu siz uçun nimani anglatişini Ensemus’ni boşqaradigan mutaxassisdan sórang."
+                  "v": " Taşkilotingiz biror marta boşqa taşkilot bilan ma’lumot almaşgan, yeçimlar katalogida kónikma e’lon qilgan yoki kónikma kodini sinovda işga tuşirgan bólsa, óçirişni hozirça boşlab bólmaydi. Katalogdan olingan kónikma hali órnatilgan bólsa ham şunday. Bunda nima qilişni Ensemus’ni boşqaradigan mutaxassisdan sórang."
                 }
               ]
             ]
@@ -126379,7 +131519,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kunlarning aniq soni belgilanmagan. Sahifadagi holat siz kutganingizdan uzoqroq ózgarmasa, yordam xizmatiga yozing."
+                "v": "Bu neça kun olişi belgilanmagan. Sahifadagi holat kutganingizdan uzoq ózgarmasa, yordam xizmatiga yozing."
               }
             ]
           },
@@ -126431,7 +131571,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Taşkilotingiz ilgarigi holatiga qaytadi. Bekor qilib bólingan ulaniş va işlar tiklanmaydi, ularni ózingiz qaytadan sozlang."
+                "v": "Taşkilotingiz avvalgi holatiga qaytadi. Bekor qilingan ulaniş va işlar tiklanmaydi, ularni qaytadan sozlang."
               }
             ]
           },
@@ -126444,7 +131584,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Ma’lumotlarni óçiriş boşlangan, taşkilotni yopişni endi bekor qilib bólmaydi."
+                "v": "Ma’lumotlar óçirila boşladi, taşkilotni yopişni endi bekor qilib bólmaydi."
               },
               {
                 "t": "text",
@@ -126475,7 +131615,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Óçirişda taşkilotingizning vazifalari, fayllari, bilimlar bazasi, yordam xizmatiga murojaatlari, ulanişlari va xodimlar róyxati işlab turgan tizimdan olib taşlanadi. Buni ortga qaytarib bólmaydi."
+                "v": "Vazifalar, fayllar, bilimlar bazasi, yordam xizmatiga murojaatlar, ulanişlar va xodimlar róyxati işlab turgan tizimdan óçiriladi. Buni qaytarib bólmaydi."
               }
             ]
           },
@@ -126512,7 +131652,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Zaxira nusxalar, óz jadvali bóyiça muddati tugaguniça."
+                  "v": "Zaxira nusxalar, óz muddati tugagunça."
                 }
               ]
             ]
@@ -126522,7 +131662,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Yuklab olgan eksportlaringiz sizniki, ularga bu ta’sir qilmaydi."
+                "v": "Yuklab olgan eksportlaringiz ózingizda qoladi."
               }
             ]
           },
@@ -126535,7 +131675,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " Ma’lumotlar óçirilgaç, taşkilotni heç kim oça olmaydi. Bu taşkilot egalariga ham, şu sahifaga va undagi hisobotga ham tegişli. Ensemus hisobotni sizga yubormaydi. U Ensemus’ni boşqaradigan mutaxassisga fayl kórinişida beriladi, şuning uçun hisobotni sizga topşirişi haqida oldindan kelişib oling."
+                "v": " Ma’lumotlar óçirilgaç, taşkilotni heç kim oça olmaydi, taşkilot egalari ham. Bu sahifa va undagi hisobot ham oçilmaydi. Ensemus hisobotni sizga yubormaydi. U Ensemus’ni boşqaradigan mutaxassisga fayl bólib beriladi, şuning uçun uni sizga topşirişi haqida oldindan kelişib oling."
               }
             ]
           },
@@ -126545,7 +131685,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Rad etilsa"
+                "v": "Amal bajarilmasa"
               }
             ]
           },
@@ -126565,11 +131705,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring."
+                  "v": "Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring."
                 },
                 {
                   "t": "text",
-                  "v": " Siz óqiyotganingizda sórov keyingi bosqiçga ótgan. Sahifani qayta yuklang."
+                  "v": " Siz óqib turganingizda sórov keyingi bosqiçga ótgan. Sahifani yangilang."
                 }
               ]
             ]
@@ -127371,7 +132511,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Tilni tanlang. Siz óşa sahifada qolasiz."
+                  "v": "Tilni tanlang. Sahifa óşa joyida qoladi."
                 }
               ]
             ]
@@ -127423,7 +132563,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Odamlar yozgan matnlar va ulangan tizimlardan kelgan nomlar heç qaçon tarjima qilinmaydi. Telegram boti ingliz tilida javob beradi."
+                "v": "Odamlar yozgan matnlar va ulangan tizimlardan kelgan nomlar tarjima qilinmaydi. Telegram boti ingliz tilida javob beradi."
               }
             ]
           },
@@ -127432,7 +132572,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ózbekça va rusça matnlarni hali ona tili şu bólgan odam tekşirib çiqmagan, şuning uçun ayrim sózlar notóǵri bólişi mumkin."
+                "v": "Ózbekça va rusça matnlarni hali şu tilda sózlaşib katta bólgan odam tekşirib çiqmagan, şuning uçun ayrim sózlar notóǵri bólişi mumkin."
               }
             ]
           }
@@ -128012,7 +133152,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu qóllanmada manzil va iş vaqti kórsatilmagan. Ularni şartnomangizdan yoki Ensemus’ni boşqaradigan mutaxassisdan bilib olasiz. Ensemus içidan yordam sóraş uçun "
+                "v": "Bu qóllanmada manzil va iş vaqti yozilmagan. Ularni şartnomangizdan yoki Ensemus’ni boşqaradigan mutaxassisdan bilib olasiz. Ensemus içidan yordam sóraş uçun "
               },
               {
                 "t": "strong",
@@ -128036,7 +133176,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " şaklini tóldiring. Murojaatlaringiz róyxati ham şu sahifada turadi. Taşkilot egalari va administratorlari taşkilotdagi barça murojaatlarni kóradi. Javoblarni óqiş uçun kerakli murojaatni tanlang. Yordam xizmatining iş soatlari e’lon qilingan bólsa, ular ham şu sahifada kórsatiladi."
+                "v": " şaklini tóldiring. Murojaatlaringiz róyxati ham şu sahifada turadi. Taşkilot egalari va administratorlar taşkilotdagi barça murojaatlarni kóradi. Javoblarni óqiş uçun kerakli murojaatni tanlang. Yordam xizmatining iş soatlari e’lon qilingan bólsa, ular ham şu sahifada turadi."
               }
             ]
           },
@@ -128071,7 +133211,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kiriş huquqingiz, rolingiz yoki taklif haqida"
+                    "v": "Ruxsatlaringiz, rolingiz yoki taklif haqida"
                   }
                 ],
                 [
@@ -128151,7 +133291,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Sahifani oçib bólmadi"
+                  "v": "Sahifa oçilmadi"
                 },
                 {
                   "t": "text",
@@ -128169,7 +133309,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bu taxminan qaçon sodir bólganini."
+                  "v": "Bu taxminan qaçon bólganini."
                 }
               ]
             ]
@@ -128179,7 +133319,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Parol, API kaliti, faollaştiriş kodi yoki taklif havolasini yubormang. Sizga yordam berayotgan heç kim ularni sóramasligi kerak. Taşkilotingiz ma’lumotlarini faqat şartnomangiz va óz qoidalaringiz ruxsat bergan darajada ulaşing."
+                "v": "Parol, API kaliti, faollaştiriş kodi yoki taklif havolasini yubormang. Yordam berayotgan heç kim ularni sóramasligi kerak. Taşkilotingiz ma’lumotlaridan faqat şartnomangiz va óz qoidalaringiz ruxsat berganini yuboring."
               }
             ]
           },
@@ -128199,13 +133339,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Siz kórasiz"
+                  "v": "Ekrandagi yozuv"
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Bu nimani anglatadi"
+                  "v": "Bu nima degani"
                 }
               ],
               [
@@ -128246,7 +133386,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "U mavjud emas yoki siz uni kóra olmaysiz. Ikkala holatda ham javob bir xil."
+                    "v": "Bunday narsa yóq yoki siz uni kóra olmaysiz. Ikkala holatda ham javob bir xil."
                   }
                 ],
                 [
@@ -128266,13 +133406,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Xuddi şuning ózi, faqat butun sahifa uçun."
+                    "v": "Sababi xuddi şu, faqat butun sahifaga tegişli."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Manzilni tekşiring, keyin taşkilot egasi yoki administratoridan sórang."
+                    "v": "Manzilni tekşiring, keyin taşkilot egasi yoki administratordan sórang."
                   }
                 ]
               ],
@@ -128280,7 +133420,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "“Sizdan oldin boşqa xodim ózgariş kiritdi. Eng sónggi versiyani kórib çiqing va qayta urinib kóring.”"
+                    "v": "“Buni sizdan oldin boşqa xodim ózgartirdi. Eng yangi variantini kóring va qayta urinib kóring.”"
                   }
                 ],
                 [
@@ -128306,13 +133446,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Sórov siz tuzata olmaydigan sababga kóra bajarilmadi."
+                    "v": "Sórov bajarilmadi, sababi sizga boǵliq emas."
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Qayta urinib kóring. Takrorlanaversa, yuqorida sanab ótilganlarni yuboring."
+                    "v": "Qayta urinib kóring. Takrorlanaversa, yuqorida sanalganlarni yuboring."
                   }
                 ]
               ],
@@ -128354,11 +133494,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Bu yerda javob beriş muddati kórsatilmaydi."
+                  "v": "Qaçon javob berilişi bu yerda yozilmaydi."
                 },
                 {
                   "t": "text",
-                  "v": " Bu haqda berilgan har qanday va’da şartnomangizda bóladi."
+                  "v": " Bunday va’da bólsa, u şartnomangizda turadi."
                 }
               ],
               [
@@ -128368,7 +133508,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Ensemus’da yordam xizmati xodimlariga taşkilotingiz ma’lumotlarini oçadigan imkoniyat yóq. Ensemus joylaştirilgan serverni yuritadigan tomon Ensemus’dan taşqarida nimalarga kira olişi bu sahifada yozilmagan. Bu şartnomangizda kórsatilgan."
+                  "v": " Ensemus’da yordam xizmati xodimlariga taşkilotingiz ma’lumotlarini oçadigan imkoniyat yóq. Serverni yuritadigan tomon Ensemus’dan taşqarida nimalarni kóra olişi bu sahifada emas, şartnomangizda yozilgan."
                 }
               ],
               [
@@ -128378,7 +133518,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Ensemus Sovereign’da uni boşqaradigan mutaxassis bunday hisobotni faylga yozib oladi va uni topşiriş-topşirmaslikni ózi hal qiladi."
+                  "v": " Ensemus Sovereign’da uni boşqaradigan mutaxassis bunday hisobotni faylga yozib oladi va uni yuboriş yoki yubormaslikni ózi hal qiladi."
                 }
               ]
             ]
@@ -128398,7 +133538,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus Sovereign’ni taşkilotingizning ózi yuritadi, şuning uçun avval uni boşqaradigan mutaxassisga murojaat qilasiz. Texnik xizmat muddatingiz ótgan bólsa, bu faqat qóllab-quvvatlaş holatingizni ózgartiradi, Ensemus esa işlaşda davom etadi. "
+                "v": "Ensemus Sovereign’ni taşkilotingizning ózi yuritadi, şuning uçun avval uni boşqaradigan mutaxassisga murojaat qilasiz. Texnik xizmat muddati ótsa, faqat qóllab-quvvatlaş holatingiz ózgaradi, Ensemus işlayveradi. "
               },
               {
                 "t": "link",
@@ -129167,7 +134307,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’da xavfsizlik muammosini topdim deb óylasangiz, bu haqda tegişli kişiga yopiq tarzda xabar bering. Bu qóllanmada manzil kórsatilmagan, çunki u şartnomangizda yozilgan yoki uni Ensemus’ni boşqaradigan mutaxassis aytadi. Ensemus’ning ózida ham xabar berişingiz mumkin: "
+                "v": "Ensemus’da xavfsizlik muammosini topdim deb óylasangiz, buni hammaga aytmay, faqat tegişli kişiga xabar bering. Bu qóllanmada manzil yóq: u şartnomangizda yozilgan yoki uni Ensemus’ni boşqaradigan mutaxassis aytadi. Ensemus’ning ózida ham xabar berişingiz mumkin: "
               },
               {
                 "t": "strong",
@@ -129240,7 +134380,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Şartnomangizda xavfsizlik yoki yordam bóyiça kórsatilgan aloqa şaxsiga"
+                    "v": "Şartnomangizda xavfsizlik yoki yordam uçun kórsatilgan vakilga"
                   }
                 ]
               ],
@@ -129254,7 +134394,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ensemus’ni boşqaradigan mutaxassisga. U yetkazib beruvçi bilan şartnomangizda belgilangan tartibda boǵlanadi"
+                    "v": "Ensemus’ni boşqaradigan mutaxassisga. U yetkazib beruvçi bilan şartnomangizda yozilganidek boǵlanadi"
                   }
                 ]
               ]
@@ -129265,7 +134405,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Aloqa şaxsini topa olmasangiz, taşkilotingiz egasi yoki administratoridan sórang. Faqat aloqa şaxsi kerakligini ayting, uni topguningizça tafsilotlarni ózingizda saqlang."
+                "v": "Vakilni topa olmasangiz, taşkilotingiz egasi yoki administratoridan sórang. Faqat vakil kerakligini ayting, uni topgunça tafsilotlarni heç kimga aytmang."
               }
             ]
           },
@@ -129285,13 +134425,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Nima qilganingizni, qadamma-qadam, boşqa kişi ham buni takrorlab kóra oladigan qilib."
+                  "v": "Nima qilganingizni qadamma-qadam, boşqa odam ham takrorlay oladigan qilib."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Nimani kórganingizni va aslida nima bólişini kutganingizni."
+                  "v": "Nima bólganini va aslida nima bólişi kerak edi."
                 }
               ],
               [
@@ -129303,7 +134443,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Bundan foydalanib nima qiliş mumkinligini, bilganingizça."
+                  "v": "Bilişingizça, bundan foydalanib nima qiliş mumkinligini."
                 }
               ]
             ]
@@ -129344,13 +134484,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Muammoni kórsatiş uçun boşqa taşkilotning ma’lumotlariga kirişga urinmang. Ózingiz oçgan ikkinçi sinov taşkiloti ham xuddi şuni kórsatadi."
+                  "v": "Muammoni kórsatiş uçun boşqa taşkilotning ma’lumotlariga kirişga urinmang. Ózingiz ikkinçi sinov taşkilotini oçing, şuning ózi yetadi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Ózingiz boşqarmaydigan Ensemus’ni uni boşqaradigan mutaxassisdan sóramasdan sinamang."
+                  "v": "Ensemus’ni ózingiz boşqarmasangiz, boşqaradigan mutaxassisdan ruxsat olmay sinamang."
                 }
               ]
             ]
@@ -129375,7 +134515,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Bunday muddat e’lon qilinmagan, şuning uçun bu sahifada uni ayta olmaymiz."
+                  "v": " Bunday muddat e’lon qilinmagan."
                 }
               ],
               [
@@ -129385,7 +134525,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Bu sahifa mukofot taklif qilmaydi. Mukofot bor-yóqligini yetkazib beruvçi hal qiladi, bor bólsa, u xabar beriş tartibi bilan birga e’lon qilinadi."
+                  "v": " Bu sahifada mukofot va’da qilinmaydi. Mukofot beriş-bermaslikni yetkazib beruvçi hal qiladi. Berilsa, bu xabar beriş tartibi bilan birga e’lon qilinadi."
                 }
               ],
               [
@@ -129403,7 +134543,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasidagi murojaatni inson kórib çiqadi va şu yerning ózida javob beradi. Ensemus’da bunday xabarlar qabul qilinadigan boşqa joy yóq."
+                  "v": " sahifasidagi murojaatni odam óqiydi va şu yerning ózida javob beradi. Ensemus’da bunday xabarlar uçun boşqa joy yóq."
                 }
               ]
             ]
@@ -129423,7 +134563,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus Sovereign’da muammo óz sozlamalaringizda ham, dastur versiyasida ham bólişi mumkin. Ensemus’ni boşqaradigan mutaxassis buni ajrata oladi va yetkazib beruvçiga tegişli qismini unga yetkazadi. Ensemus Cloud’da va óz modellaringiz bilan işlaydigan Ensemus’da xizmatni Ensemus’ning ózi yuritadi, şuning uçun xabaringiz tóǵridan-tóǵri şartnomangizda kórsatilgan aloqa şaxsiga boradi."
+                "v": "Ensemus Sovereign’da muammo óz sozlamalaringizda ham, dastur versiyasida ham bólişi mumkin. Ensemus’ni boşqaradigan mutaxassis buni ajratadi va yetkazib beruvçiga tegişlisini unga yuboradi. Ensemus Cloud’da va óz modellaringiz bilan işlaydigan Ensemus’da xizmatni Ensemus’ning ózi yuritadi, şuning uçun xabarni tóǵridan-tóǵri şartnomangizda kórsatilgan vakilga yuborasiz."
               }
             ]
           }
@@ -130044,7 +135184,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bu sahifada imkoniyati çeklangan odamlar uçun qulaylik bóyiça nimalar tekşirilgani va nimalar tekşirilmagani yozilgan. Mustaqil qulaylik auditi hali ótkazilmagan."
+                "v": "Imkoniyati çeklangan odamlarga qulaylik bóyiça nimalar tekşirilgan va nimalar hali tekşirilmagan — şu yerda yozilgan. Mustaqil audit hali ótkazilmagan."
               }
             ]
           },
@@ -130063,7 +135203,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Bular haqiqiy brauzerda bajariladigan avtomatik sinovlardir. Ular loyihaning avtomatik yiǵuvida, asosiy sahifalarning bu matn yozilgan paytdagi holatida muvaffaqiyatli ótgan. Muvaffaqiyatli sinov faqat ózi ótkazilgan versiyaga tegişli, keyingi versiyalarga emas."
+                "v": "Bular haqiqiy brauzerda ótkaziladigan avtomatik sinovlar. Asosiy sahifalar bu matn yozilgan paytda ulardan ótgan. Natija faqat óşa versiyaga tegişli, keyingilariga emas."
               }
             ]
           },
@@ -130077,7 +135217,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " axe nomli vosita sahifaning har bir holatini WCAG 2.2 ning A va AA darajalari bóyiça ózidagi qoidalar asosida tekşiradi. Har bir holatda sahifa yon tomonga surilmasligi ham tekşiriladi. Har bir tekşiruv keng ekranda va telefon kengligidagi ekranda, panellar yopiq va keyin oçiq holatda ótkaziladi. Iş maydonining asosiy sahifalaridan óntasi qoronǵi rejimda ham tekşiriladi."
+                  "v": " axe nomli dastur sahifaning har bir holatini WCAG 2.2 ning A va AA darajalari bóyiça ózida bor qoidalar bilan tekşiradi. Har bir holatda sahifa yon tomonga surilmasligi ham tekşiriladi. Har bir tekşiruv keng ekranda va telefon ekrani kengligida, avval panellar yopiq, keyin oçiq holda ótkaziladi. Iş maydonining asosiy sahifalaridan óntasi qoronǵi rejimda ham tekşiriladi."
                 }
               ],
               [
@@ -130087,7 +135227,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Odam siçqonçasiz hisobiga kirib, tasdiq sórovini tasdiqlay oladi, rad etiş panelini oçib, rad eta oladi, róyxatdan ótib, taşkilot yarata oladi. Sahifada Tab tugmasi birinçi bólib "
+                  "v": " Siçqonçasiz hisobga kiriş, sórovni tasdiqlaş, rad etiş panelini oçib, rad etiş, róyxatdan ótiş va taşkilot yaratiş mumkin. Sahifada Tab tugmasi birinçi bólib "
                 },
                 {
                   "t": "strong",
@@ -130095,7 +135235,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " havolasida tóxtaydi. Bu işlarni bajariş davomida tanlangan element doim kórinib turadi, asosiy sahifalarda esa boşidan oxirigaça va orqaga yurib, sahifadan çiqiş mumkin."
+                  "v": " havolasida tóxtaydi. Şu işlar paytida qaysi joy tanlangani doim kórinib turadi. Asosiy sahifalarda boşidan oxirigaça va orqaga yuriş, sahifadan çiqiş ham mumkin."
                 }
               ],
               [
@@ -130105,7 +135245,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Skriptlar óçirilganda odam róyxatdan ótişi, taşkilot yaratişi, hisobdan çiqib, qayta kirişi, vazifa yaratib, uning holatini ózgartirişi, vazifani tóxtatişi, fayl qóşişi, tasdiq sórovi bóyiça qaror qabul qilişi va vazifalarni holati bóyiça saralaşi mumkin."
+                  "v": " Skriptlar óçiq bólsa ham róyxatdan ótiş, taşkilot yaratiş, hisobdan çiqib, qayta kiriş, vazifa yaratiş, uning holatini ózgartiriş, vazifani tóxtatiş, fayl qóşiş, tasdiq sórovi bóyiça qaror qiliş va vazifalarni holati bóyiça ajratiş mumkin."
                 }
               ]
             ]
@@ -130115,7 +135255,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Sahifa tekşiruvlari quyidagi sahifalarni va ularning asosiy holatlarini qamrab oladi: hisobga kiriş, róyxatdan ótiş, sozlaş kodi, boş sahifa, vazifalar róyxati va vazifa tafsilotlari, tasdiqlaş, xodimlar va jamoalar, mijozlar va loyihalar, yangi mijozlar, xabarlar, taklifnomalar, bilimlar bazasi, kompaniya bóylab qidiruv, AI modellariga ma’lumot yuboriş va sahifa topilmagani haqidagi xabar."
+                "v": "Quyidagi sahifalar va ularning asosiy holatlari tekşirilgan: hisobga kiriş, róyxatdan ótiş, sozlaş kodi, boş sahifa, vazifalar róyxati va vazifa tafsilotlari, tasdiqlaş, xodimlar va jamoalar, mijozlar va loyihalar, yangi mijozlar, xabarlar, taklifnomalar, bilimlar bazasi, kompaniya bóyiça qidiruv, AI modellariga ma’lumot yuboriş va sahifa topilmagani haqidagi xabar."
               }
             ]
           },
@@ -130139,7 +135279,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Loyihadan taşqaridagi heç kim mahsulotni qulaylik bóyiça tekşirmagan."
+                  "v": " Mahsulotning qulayligini loyihadan taşqaridagi heç kim tekşirmagan."
                 }
               ],
               [
@@ -130149,7 +135289,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Haqiqiy ekran óquvçi dastur bilan muvaffaqiyatli sinov qayd etilmagan."
+                  "v": " Haqiqiy ekran óquvçi dastur bilan sinovdan ótgani haqida yozuv yóq."
                 }
               ],
               [
@@ -130159,7 +135299,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Haqiqiy odamlar bilan ótkazilgan foydalaniş qulayligi tadqiqoti qayd etilmagan."
+                  "v": " Haqiqiy odamlar bilan qulaylik tadqiqoti ótkazilgani haqida yozuv yóq."
                 }
               ],
               [
@@ -130179,7 +135319,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Avtomatik vosita muammolarning faqat bir qismini topadi. Muvaffaqiyatli sinov sahifadan yordamçi texnologiyalar bilan foydalaniş oson ekanini kórsatmaydi. Bu sahifa Ensemus WCAG yoki boşqa biror standartga mos keladi deb aytmaydi."
+                "v": "Avtomatik dastur muammolarning faqat bir qismini topadi. Sinovdan ótgan sahifadan yordamçi texnologiyalar bilan foydalaniş oson, degani emas. Bu sahifa Ensemus WCAG yoki boşqa biror standartga mos keladi deb aytmaydi."
               }
             ]
           },
@@ -130221,7 +135361,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasi rejimni faqat şu brauzerda ózgartiradi. Ensemus qurilmangizdagi harakatni kamaytiriş sozlamasiga amal qiladi."
+                  "v": " tugmasi rejimni faqat şu brauzerda ózgartiradi. Qurilmangizda harakatni kamaytiriş yoqilgan bólsa, Ensemus ham şunga amal qiladi."
                 }
               ],
               [
@@ -130231,7 +135371,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " bandida sanalgan işlarni skriptlar óçirilganda ham bajariş mumkin."
+                  "v": " bandida sanalgan işlarni skriptlar óçiq bólsa ham qiliş mumkin."
                 }
               ]
             ]
@@ -130251,7 +135391,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Ensemus’da qulaylik sozlamalari sahifasi yóq, sahifalarining boşqa formati ham yóq. Uni qanday sóraş mumkinligi heç bir sahifada yozilmagan."
+                "v": "Ensemus’da qulaylik sozlamalari sahifasi ham, sahifalarning boşqa formati ham yóq. Boşqa formatni qanday sóraş heç qayerda yozilmagan."
               }
             ]
           },
@@ -130279,7 +135419,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida kórsatilgan manzilga murojaat qiling. Qaysi sahifada bólganingizni, nimadan foydalanganingizni (masalan, ekran óquvçi dastur yoki faqat klaviatura) va sizga nima xalaqit berganini yozing. "
+                "v": " sahifasida kórsatilgan manzilga murojaat qiling. Qaysi sahifada bólganingizni, nima bilan işlaganingizni (masalan, ekran óquvçi dastur yoki faqat klaviatura) va nima xalaqit berganini yozing. "
               },
               {
                 "t": "strong",

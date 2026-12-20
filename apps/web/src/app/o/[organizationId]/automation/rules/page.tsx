@@ -1,12 +1,15 @@
+import { listProjects } from '@ensemus/application';
 import { getRule, listRuleMembers, listRules } from '@ensemus/application/automation-rules';
 import Link from 'next/link';
 import { RuleDrafter } from '@/components/automation/rule-drafter';
+import { NewRuleForm } from '@/components/automation/rule-form';
 import { ClientWords } from '@/components/client-words';
 import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
-import { ruleSummary } from '@/lib/rule-words';
+import { ACTION_WORDS, ruleSummary, TRIGGER_WORDS } from '@/lib/rule-words';
 import { phrases } from '@/lib/text';
+import { WORK_STATUS_LABEL } from '@/lib/work-view';
 import { removeRuleAction, setRuleActiveAction } from '@/server/automation-rule-actions';
 import { getText, titled } from '@/server/language';
 import { orNotFound, requireTenant } from '@/server/tenant';
@@ -21,7 +24,7 @@ const NOT_DONE: Readonly<Record<string, string>> = phrases({
 });
 
 const STOPPED: Readonly<Record<string, string>> = phrases({
-  NOT_STARTED: 'Paused until someone turns it on. It came with a ready-made assistant.',
+  NOT_STARTED: 'Paused until someone turns it on.',
   PERSON_LEFT: 'Paused because the person who saved it left.',
   RESTORED:
     'Paused because Ensemus was restored from a backup. Turn it on again if you still want it.',
@@ -40,9 +43,12 @@ export default async function RulesPage({
   const query = await searchParams;
   const { context, database } = await requireTenant(organizationId);
   const rules = await orNotFound(listRules(database, context));
-  // The service sums a rule up in English. In another language it is said again from the rule itself.
-  const people = t.language === 'en' ? [] : await listRuleMembers(database, context);
+  const [people, projects] = await Promise.all([
+    listRuleMembers(database, context),
+    listProjects(database, context),
+  ]);
   const nameOf = (id: string) => people.find((one) => one.membershipId === id)?.name;
+  // The service sums a rule up in English. In another language it is said again from the rule itself.
   const summaries = new Map(
     t.language === 'en'
       ? []
@@ -68,13 +74,23 @@ export default async function RulesPage({
       <PageHead
         title={t('Rules')}
         description={t(
-          'A rule acts on work by itself: when work is overdue, due soon, changes status or owner, or when an email or a call to its web address arrives. It acts as the person who saved it, with what they may do at the time.',
+          'A rule acts on work by itself, as the person who saved it and with what they may do at the time.',
         )}
       />
       <ErrorNotice code={query.error} t={t} />
       {query.notice === 'saved' && (
         <p className="notice good" role="status">
           {t('Saved.')}
+        </p>
+      )}
+      {query.notice === 'waiting' && (
+        <p className="notice good" role="status">
+          {t('Saved, and paused. Read it below, then press “Turn on”.')}
+        </p>
+      )}
+      {query.notice === 'started' && (
+        <p className="notice good" role="status">
+          {t('Saved. The rule starts with the next check, within a minute.')}
         </p>
       )}
       {query.notice === 'changed' && (
@@ -92,8 +108,22 @@ export default async function RulesPage({
       <div className="stack">
         <section className="card fields" aria-labelledby="new-rule-heading">
           <h2 id="new-rule-heading">{t('New rule')}</h2>
-          <ClientWords t={t} areas={['rule-draft']}>
-            <RuleDrafter organizationId={organizationId} />
+          <ClientWords t={t} areas={['rule-form', 'rule-draft']}>
+            <NewRuleForm
+              organizationId={organizationId}
+              members={people.map(({ membershipId, name }) => ({ membershipId, name }))}
+              projects={projects.map(({ id, name }) => ({ id, name }))}
+              triggers={TRIGGER_WORDS.map(({ value, label }) => ({ value, label: t(label) }))}
+              does={ACTION_WORDS.map(({ value, label }) => ({ value, label: t(label) }))}
+              statuses={Object.entries(WORK_STATUS_LABEL).map(([value, label]) => ({
+                value,
+                label: t(label),
+              }))}
+            />
+            <details>
+              <summary>{t('Or write it as a sentence')}</summary>
+              <RuleDrafter organizationId={organizationId} />
+            </details>
           </ClientWords>
         </section>
         <section className="card fields" aria-labelledby="rules-heading">

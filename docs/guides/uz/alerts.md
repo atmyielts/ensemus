@@ -6,19 +6,19 @@ title: Telegram va telefonga bildirişnomalar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Sizning iştirokingiz kerak bólganda Telegram yoki telefoningizga qisqa bildirişnoma keladi. **Xabarlar** sahifasini oçing, **Elektron poçta sozlamalari** tugmasini, keyin pastdagi **Telegram va telefonga bildirişnomalar** tugmasini bosing. Bu tugma faqat kompaniyangizning Ensemus tizimida bildirişnomalar sozlangan bólsa kórinadi.
+Sizdan javob yoki qaror kerak bólganda Telegram yoki telefoningizga qisqa bildirişnoma keladi. **Xabarlar** sahifasini oçing, **Elektron poçta sozlamalari** tugmasini, keyin pastdagi **Telegram va telefonga bildirişnomalar** tugmasini bosing. Bu tugma faqat kompaniyangizda bildirişnomalar sozlangan bólsa çiqadi.
 
 ## Bildirişnomada nima yoziladi
 
-Sizni nima kutayotgani haqida bitta gap, masalan “Ensemus’da qaroringiz kutilmoqda.”, va **Xabarlar** sahifasiga havola. Unda vazifa nima haqida ekani, kimdan kelgani yoki qaysi kompaniyaga tegişli ekani heç qaçon yozilmaydi. Buni kóriş uçun havolani oçing.
+Bitta qisqa gap, masalan “Ensemus’da qaroringiz kutilmoqda.”, va **Xabarlar** sahifasiga havola. Vazifa nima haqida ekani, kimdan kelgani yoki qaysi kompaniyaniki ekani heç qaçon yozilmaydi. Buni biliş uçun havolani oçing.
 
 ## Telegram’ni ulaş
 
 1. **Telegram’ni ulaş** tugmasini bosing.
 2. **Telegram’ni oçiş** tugmasini, keyin bot bilan suhbatda **Boşlaş** tugmasini bosing.
-3. Bot “Connected” deb javob beradi. Bildirişnomalar sahifasini qayta yuklang, şunda bu suhbat róyxatda kórinadi.
+3. Bot “Connected” deb javob beradi. Bildirişnomalar sahifasini yangilang, şunda suhbat róyxatda çiqadi.
 
-Havola bir martalik va 15 daqiqa amal qiladi. Muddati tugasa, sahifani qayta yuklang va **Telegram’ni ulaş** tugmasini yana bosing.
+Havola bir martalik va 15 daqiqa amal qiladi. Muddati tugasa, sahifani yangilang va **Telegram’ni ulaş** tugmasini yana bosing.
 
 ## Telefon yoki kompyuterda bildirişnomalarni yoqiş
 
@@ -28,14 +28,14 @@ iPhone’da avval “Ulaşiş” menyusi orqali Ensemus’ni boş ekranga qóşi
 
 ## Nimalar haqida bildirişnoma olasiz
 
-Bildirişnomalar faqat elektron poçtaga **Darhol** keladigan mavzular bóyiça yuboriladi. Har bir suhbat yoki qurilma uçun kerakli mavzularni belgilang, keyin **Mavzularni saqlaş** tugmasini bosing. Tasdiqlaş va tekşiruvlar hamda javoblar va sizni tilga olişlar boşidan belgilangan bóladi.
+Bildirişnoma faqat xat sozlamalarida **Darhol** tanlangan mavzular bóyiça keladi. Har bir suhbat yoki qurilma uçun kerakli mavzularni belgilang, keyin **Mavzularni saqlaş** tugmasini bosing. Tasdiqlaş va tekşiruvlar, şuningdek sizga javob yozilgani va sizni belgilaşgani haqidagi mavzular boşidan tanlangan bóladi.
 
-Kompaniyangizning Ensemus’dan foydalaniş imkoniyati haqidagi bir neçta bildirişnoma doim keladi. Har bir suhbat yoki qurilmaga bir soatda kópi bilan 30 ta bildirişnoma keladi. Undan ortiǵi **Xabarlar** sahifasida turadi. Yarim daqiqa içida oçgan narsangiz haqida bildirişnoma kelmaydi.
+Kompaniyangiz Ensemus’dan foydalana olişi haqidagi bir neçta muhim bildirişnoma doim keladi. Har bir suhbat yoki qurilmaga bir soatda kópi bilan 30 ta bildirişnoma keladi. Qolganlari **Xabarlar** sahifasida turadi. Xabarni yarim daqiqa içida oçsangiz, u haqda bildirişnoma kelmaydi.
 
 ## Bildirişnomalarni tóxtatiş
 
-Suhbat yoki qurilma ostidagi **Olib taşlaş** tugmasini bosing, katakçani belgilang va **Ha, olib taşlansin** tugmasini bosing. U yerga boşqa heç narsa yuborilmaydi.
+Suhbat yoki qurilma ostidagi **Olib taşlaş** tugmasini bosing, katakçani belgilang va **Ha, olib taşlaş** tugmasini bosing. U yerga boşqa heç narsa yuborilmaydi.
 
-Telegram’da botni bloklasangiz yoki qurilmangiz bildirişnomalarni qabul qilmay qóysa, Ensemus yuborişni ózi tóxtatadi va bildirişnomalar sahifasida sababini yozadi.
+Telegram’da botni bloklasangiz yoki qurilmangiz bildirişnomalarni qabul qilmay qóysa, Ensemus yuborişni ózi tóxtatadi va sababini bildirişnomalar sahifasida yozadi.
 
-Bildirişnomalar faqat ularni sozlagan kompaniyangiz bóyiça keladi. Bir neçta kompaniyada işlasangiz, ularni har birida alohida sozlang.
+Bildirişnomalar faqat sozlangan kompaniyadan keladi. Bir neçta kompaniyada işlasangiz, har birida alohida sozlang.

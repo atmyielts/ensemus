@@ -9,6 +9,10 @@ export const TELEGRAM_COMMAND_KINDS = [
   'approve',
   'reject',
   'help',
+  // Your own assistant (ADR-079 D7). `heard` is never typed: it is what a voice message was understood as.
+  'ask',
+  'heard',
+  'yes',
 ] as const;
 export type TelegramCommandKind = (typeof TELEGRAM_COMMAND_KINDS)[number];
 
@@ -29,7 +33,9 @@ export type TelegramCommand =
   | { kind: 'reply'; ref: string; body: string }
   | { kind: 'approve'; ref: string }
   | { kind: 'reject'; ref: string; reason: string }
-  | { kind: 'help' };
+  | { kind: 'help' }
+  | { kind: 'ask'; body: string }
+  | { kind: 'yes' };
 
 const REF = new RegExp(`^[${REF_ALPHABET}]{${REF_LENGTH}}$`);
 
@@ -66,6 +72,12 @@ export function parseTelegramCommand(raw: string | undefined | null): TelegramCo
       const title = rest.split('\n')[0]!.trim().slice(0, 200);
       return title ? { kind: 'new', title } : null;
     }
+    case 'ask': {
+      const body = rest.slice(0, MAX_COMMAND_BODY);
+      return body ? { kind: 'ask', body } : null;
+    }
+    case 'yes':
+      return { kind: 'yes' };
     case 'list':
       return { kind: 'list' };
     case 'help':
@@ -98,12 +110,15 @@ export const TELEGRAM_REFUSALS = [
   'NOT_ALLOWED',
   'DECIDE_ON_WEB',
   'STALE',
+  'NO_ASSISTANT',
+  'NOTHING_HEARD',
   'FAILED',
 ] as const;
 export type TelegramRefusal = (typeof TELEGRAM_REFUSALS)[number];
 
 export const TELEGRAM_HELP = [
   'Commands:',
+  '/ask <what you need> - ask your assistant',
   '/new <title> - new work for you',
   '/list - what waits for you, with codes',
   '/reply <code> <text> - comment on that work',
@@ -121,6 +136,8 @@ const REFUSAL_TEXT: Record<TelegramRefusal, string> = {
   REF_EXPIRED: 'That code has expired. Send /list for current codes.',
   NOT_ALLOWED: 'You cannot do that. Nothing was changed.',
   DECIDE_ON_WEB: 'This step has to be decided in Ensemus itself. Open your inbox there.',
+  NO_ASSISTANT: 'Your company’s assistants are not ready yet. Ask an owner or admin.',
+  NOTHING_HEARD: 'There is no recent voice message to act on. Send it again, then /yes.',
   STALE: 'That step changed after you were shown it, or was already decided. Send /list again.',
   FAILED: 'That did not work. Nothing was changed. Try again in Ensemus.',
 };
@@ -149,4 +166,14 @@ export const DONE_TEXT = {
   reply: 'Comment added.',
   approve: 'Approved.',
   reject: 'Rejected.',
+  ask: 'Your assistant is working on it. The answer will be in Ensemus, and anything it wants to send waits for approval.',
 } as const;
+
+/** Said back to the person who spoke, so nothing is done on a misheard word. */
+export const heardText = (words: string) =>
+  `I heard:\n“${words}”\n\nSend /yes within 10 minutes to do it.`;
+
+export const VOICE_NOT_HEARD =
+  'I could not make that out. Try again, or write /ask and what you need.';
+export const VOICE_TOO_LONG = 'That is too long. Keep a voice message under two minutes.';
+export const VOICE_OFF = 'Voice messages are not turned on here. Write /ask and what you need.';

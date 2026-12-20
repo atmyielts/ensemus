@@ -89,6 +89,7 @@ Each is a file under `.local/secrets`, mounted at `/run/secrets`, unless the las
 | `ENSEMUS_EVALUATION_SIGNING_KEY` | `agent-worker` | **Yes** | `evaluation_signing_key.pem` |
 | `ENSEMUS_MAIL_PASSWORD` | `mail-worker` | With the `mail` profile | `mail_relay_password` |
 | `ENSEMUS_TELEGRAM_BOT_TOKEN` | `alert-worker` | With the `alerts` profile | `telegram_bot_token`. A file holding `off` turns Telegram off |
+| `ENSEMUS_SPEECH_KEY` | `alert-worker` | With `compose.speech.yaml` | `speech_key` |
 | `ENSEMUS_WEB_PUSH_PRIVATE_KEY` | `alert-worker` | With the `alerts` profile | `web_push_private_key`. A file holding `off` turns browser push off |
 | `SANDBOX_RUNNER_TOKEN` | `sandbox-worker`, and the sandbox runner outside Compose | With `compose.sandbox.yaml` | `sandbox_runner_token` |
 | `ENSEMUS_OAUTH_GOOGLE_CLIENT_SECRET`, `ENSEMUS_OAUTH_MICROSOFT_CLIENT_SECRET` | `connector-worker` | With that provider's client ID | You mount it with an override, and give the path in the `_FILE` setting |
@@ -245,6 +246,9 @@ The gateways are in `compose.business.yaml`. The code refuses these routes with 
 | `ENSEMUS_MAIL_MESSAGE_ID_DOMAIN` | `mail-worker` | The host in `ENSEMUS_PUBLIC_URL` | The domain in each Message-ID |
 | `ENSEMUS_MAIL_PASSWORD_FILE` | Compose | `.local/secrets/mail_relay_password` | **On the host**, the file to mount as the relay password. Inside `mail-worker` the same name is set to the mounted path |
 | `ENSEMUS_TELEGRAM_BOT_USERNAME` | `web` | Empty | The bot people open to link Telegram. With none, the choice is not offered |
+| `ENSEMUS_SPEECH_URL`, `ENSEMUS_SPEECH_MODEL` | `alert-worker` | None. Set with `compose.speech.yaml` | The speech service that turns Telegram voice messages into words: its full `https` address, and the model it should use. It has to take a sound file as a form and answer with JSON holding `text` |
+| `ENSEMUS_SPEECH_HOST`, `ENSEMUS_EGRESS_SPEECH_TARGET` | Compose, with `compose.speech.yaml` | None. Both are required | The host name in that address, and the gateway's one `host:port` |
+| `ENSEMUS_SPEECH_KEY_SECRET_FILE` | Compose, with `compose.speech.yaml` | `.local/secrets/speech_key` | The host file holding the service's key |
 | `ENSEMUS_WEB_PUSH_PUBLIC_KEY` | `web`, `alert-worker` | Empty | The public half of the browser push key |
 | `ENSEMUS_WEB_PUSH_SUBJECT` | `alert-worker` | Empty | A `mailto:` or `https:` contact the push services can use. Browser push needs this, the public key and the private key together |
 | `ENSEMUS_TELEGRAM_BOT_TOKEN_SECRET_FILE`, `ENSEMUS_WEB_PUSH_PRIVATE_KEY_SECRET_FILE` | Compose | `telegram_bot_token` and `web_push_private_key` in `.local/secrets` | The host files to mount. Both files have to exist. Put `off` in the one you do not use |

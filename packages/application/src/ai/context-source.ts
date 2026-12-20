@@ -8,8 +8,10 @@ import {
   agentRuns,
   agentVersions,
   artifacts,
+  assistantSettings,
   clients,
   executionSteps,
+  personalAssistants,
   projects,
   runMessages,
   stepPayloads,
@@ -129,6 +131,11 @@ export type LoadedRunBrief = {
    * run's own (ADR-046). Absent unless this run carries a message, so every other run keeps its exact prompt.
    */
   messages?: readonly string[];
+  /**
+   * What that person told their own assistant about how they like it to work (ADR-079 D3). Only their own
+   * run of the company's personal assistant, started by a message, ever carries it.
+   */
+  preferences?: string;
 };
 
 export type BriefSkill = {
@@ -363,10 +370,8 @@ export function createContextSource(deps: {
       const workUnitId = idSchema.safeParse(run.workUnitId);
       const agentVersionId = idSchema.safeParse(run.agentVersionId);
       if (!workUnitId.success || !agentVersionId.success) throw new AppError('NOT_FOUND');
-      const [[row], usableConnections, connectedTools, skillFacts, said] = await withTenantTx(
-        database,
-        context,
-        async (tx) => {
+      const [[row], usableConnections, connectedTools, skillFacts, said, preferences] =
+        await withTenantTx(database, context, async (tx) => {
           await assertRunInputsOpen(tx, context);
           const rows = await tx
             .select({ run: agentRuns, spec: agentVersions.spec })
@@ -397,6 +402,24 @@ export function createContextSource(deps: {
                   .orderBy(desc(runMessages.createdAt))
                   .limit(MESSAGES_IN_CONTEXT)
               : [];
+          const [own] =
+            said[0]?.runId === context.agentRunId
+              ? await tx
+                  .select({ notes: personalAssistants.notes })
+                  .from(personalAssistants)
+                  .innerJoin(
+                    assistantSettings,
+                    eq(assistantSettings.organizationId, personalAssistants.organizationId),
+                  )
+                  .innerJoin(
+                    agentVersions,
+                    and(
+                      eq(agentVersions.definitionId, assistantSettings.definitionId),
+                      eq(agentVersions.id, agentVersionId.data),
+                    ),
+                  )
+                  .where(eq(personalAssistants.membershipId, context.membershipId))
+              : [];
           return [
             rows,
             [
@@ -420,9 +443,9 @@ export function createContextSource(deps: {
                 })
               : [],
             said,
+            own?.notes ?? null,
           ] as const;
-        },
-      );
+        });
       if (!row) throw new AppError('NOT_FOUND');
       // Both were checked when written. A row that no longer parses stops the run rather than guessing.
       const spec = agentSpecV1Schema.safeParse(row.spec);
@@ -457,7 +480,10 @@ export function createContextSource(deps: {
         ...(skills.length > 0 ? { skills } : {}),
         // Only a run started by a message hears any, so a plain run's prompt keeps its exact bytes.
         ...(said[0]?.runId === context.agentRunId
-          ? { messages: said.map((message) => message.body).reverse() }
+          ? {
+              messages: said.map((message) => message.body).reverse(),
+              ...(preferences ? { preferences } : {}),
+            }
           : {}),
       };
     },
