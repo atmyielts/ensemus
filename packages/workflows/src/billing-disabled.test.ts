@@ -26,6 +26,8 @@ describe('replayed billing work with hosted billing disabled', () => {
       for (const invoke of [
         () => billing.runBillingSweep(input),
         () => billing.runCollectionsStep(input),
+        () => billing.listDraftInvoices(input),
+        () => billing.recordBillingStep({ ...input, reasonCode: 'USAGE_STEP_FAILED' }),
         () => billing.issueDraftInvoice({ ...input, invoiceId: randomUUID() }),
         () => credits.consumeUsagePage(input),
       ])

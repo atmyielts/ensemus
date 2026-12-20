@@ -17,6 +17,7 @@ import { getRuntime } from './runtime';
 import { requireAccountTenant } from './tenant';
 import type { RetentionRuleFormState } from '@/app/o/[organizationId]/account/retention/rule-form';
 import type { LegalHoldFormState } from '@/app/o/[organizationId]/account/legal-holds/hold-form';
+import { inWords } from './language';
 const text = (form: FormData, key: string) => {
   const value = form.get(key);
   return typeof value === 'string' ? value : '';
@@ -72,7 +73,7 @@ export async function setRetentionRuleFormAction(
     revalidatePath(`/o/${organizationId}/account/retention`);
     return { values, saved: true };
   } catch (error) {
-    return { values, code: await codeFor(error, tenant) };
+    return inWords({ values, code: await codeFor(error, tenant) });
   }
 }
 export async function placeLegalHoldFormAction(
@@ -101,7 +102,7 @@ export async function placeLegalHoldFormAction(
     revalidatePath(`/o/${organizationId}/account/legal-holds`);
     return { values: { matterRef: '', scopeTokens: [] }, saved: true };
   } catch (error) {
-    return { values, code: await codeFor(error, tenant) };
+    return inWords({ values, code: await codeFor(error, tenant) });
   }
 }
 export async function releaseLegalHoldAction(form: FormData): Promise<never> {

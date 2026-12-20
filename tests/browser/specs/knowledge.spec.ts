@@ -34,13 +34,16 @@ test.describe('company knowledge native forms', () => {
       await other.goto(sourcePath);
       await expect(other.getByRole('heading', { name: title, exact: true })).toHaveCount(0);
     });
-  test('keeps a question out of URLs and submits its explicit restricted sensitivity', async ({
+  test('says no model is approved, and keeps a refused question and its sensitivity out of the URL', async ({
     open,
     world,
   }) => {
     const page = await open(world.alice),
       question = `Generated private question ${randomUUID()}`;
     await page.goto(`/o/${world.organization}/knowledge/ask`);
+    await expect(
+      page.getByText(/^No AI model is approved to answer questions right now/),
+    ).toBeVisible();
     await page.getByLabel('Your question', { exact: true }).fill(question);
     await expect(
       page
@@ -48,10 +51,12 @@ test.describe('company knowledge native forms', () => {
         .getByRole('radio', { name: /^Restricted\b/ }),
     ).toBeChecked();
     await page.getByRole('button', { name: 'Ask question', exact: true }).click();
-    await expect(page).toHaveURL(/\/knowledge\/answers\/[0-9a-f-]{36}$/);
-    expect(page.url()).not.toContain(encodeURIComponent(question));
-    await expect(page.getByRole('heading', { name: question, exact: true })).toBeVisible();
-    await expect(page.locator('dt:text-is("How private") + dd')).toHaveText('Restricted');
+    await expect(
+      page.getByText(/^No AI model is approved to answer a question this private/),
+    ).toBeVisible();
+    await expect(page).toHaveURL(/\/knowledge\/ask$/);
+    await expect(page.getByLabel('Your question', { exact: true })).toHaveValue(question);
+    await expect(page.getByRole('radio', { name: /^Restricted\b/ })).toBeChecked();
   });
   test('preserves source form text when a wider grant is refused', async ({ open, world }) => {
     const page = await open(world.alice),

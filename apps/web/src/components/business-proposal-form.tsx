@@ -10,6 +10,8 @@ import { useActionState, useEffect, useRef } from 'react';
 import { requestBusinessRecordReview } from '@/server/business-record-actions';
 import { ErrorNotice } from './ui';
 import { SubmitButton } from './submit-button';
+import { useText } from '@/components/words';
+import { phrase, phrases } from '@/lib/text';
 import type { BusinessProposalFormState } from '@/lib/business-proposal-form';
 type Props = {
   organizationId: string;
@@ -23,8 +25,8 @@ type Props = {
   customer?: string;
   currency?: string;
 };
-const labels: Record<string, string> = {
-  status: 'Status',
+const labels: Record<string, string> = phrases({
+  status: phrase('Status'),
   stage: 'Stage',
   next_step: 'Next step',
   job_title: 'Job title',
@@ -34,8 +36,9 @@ const labels: Record<string, string> = {
   due_on: 'Due date',
   memo: 'Memo',
   reference: 'Reference',
-};
+});
 export function BusinessProposalForm(props: Props) {
+  const t = useText('source-change');
   const [state, action] = useActionState(
     requestBusinessRecordReview,
     {} as BusinessProposalFormState,
@@ -52,20 +55,21 @@ export function BusinessProposalForm(props: Props) {
       <section className="card stack" aria-labelledby={prefix + '-heading'}>
         <h2 id={prefix + '-heading'}>
           {props.kind === 'update'
-            ? 'Propose a field change'
+            ? t('Propose a field change')
             : props.kind === 'note'
-              ? 'Propose an internal ticket note'
-              : 'Propose an invoice draft'}
+              ? t('Propose an internal ticket note')
+              : t('Propose an invoice draft')}
         </h2>
         <p>
-          Creates Work and shares it with the reviewer you choose. After approval, Ensemus attempts
-          exactly the proposed change.
+          {t(
+            'Creates Work and shares it with the reviewer you choose. After approval, Ensemus attempts exactly the proposed change.',
+          )}
         </p>
         {props.kind === 'invoice' && (
-          <p>A draft posts and pays nothing. Someone reviews it in the accounting system.</p>
+          <p>{t('A draft posts and pays nothing. Someone reviews it in the accounting system.')}</p>
         )}
         <div ref={errorRef} tabIndex={-1}>
-          {state.code && <ErrorNotice code={state.code} />}
+          {state.code && <ErrorNotice code={state.code} message={state.message} />}
         </div>
         <form action={action} className="fields" key={state.revision ?? 0}>
           <input type="hidden" name="organizationId" value={props.organizationId} />
@@ -73,7 +77,7 @@ export function BusinessProposalForm(props: Props) {
           <input type="hidden" name="requestKey" value={props.requestKey} />
           <input type="hidden" name="kind" value={props.kind} />
           <input type="hidden" name="sourceVersion" value={JSON.stringify(props.sourceVersion)} />
-          <Label htmlFor={prefix + '-title'}>Work title</Label>
+          <Label htmlFor={prefix + '-title'}>{t('Work title')}</Label>
           <Input
             id={prefix + '-title'}
             name="title"
@@ -83,7 +87,7 @@ export function BusinessProposalForm(props: Props) {
           />
           {props.kind === 'update' && (
             <>
-              <Label htmlFor={prefix + '-field'}>Field to change</Label>
+              <Label htmlFor={prefix + '-field'}>{t('Field to change')}</Label>
               <NativeSelect
                 id={prefix + '-field'}
                 name="field"
@@ -92,11 +96,11 @@ export function BusinessProposalForm(props: Props) {
               >
                 {props.fields.map((name) => (
                   <option key={name} value={name}>
-                    {labels[name] ?? name}
+                    {t(labels[name] ?? name)}
                   </option>
                 ))}
               </NativeSelect>
-              <Label htmlFor={prefix + '-value'}>New value</Label>
+              <Label htmlFor={prefix + '-value'}>{t('New value')}</Label>
               <Input
                 id={prefix + '-value'}
                 name="value"
@@ -109,14 +113,14 @@ export function BusinessProposalForm(props: Props) {
                   name="clearValue"
                   defaultChecked={value('clearValue') === 'on'}
                 />
-                Clear this field
+                {t('Clear this field')}
               </Label>
-              <p className="muted">For a date, use YYYY-MM-DD.</p>
+              <p className="muted">{t('For a date, use YYYY-MM-DD.')}</p>
             </>
           )}
           {props.kind === 'note' && (
             <>
-              <Label htmlFor={prefix + '-body'}>Internal note</Label>
+              <Label htmlFor={prefix + '-body'}>{t('Internal note')}</Label>
               <Textarea
                 id={prefix + '-body'}
                 name="body"
@@ -126,14 +130,15 @@ export function BusinessProposalForm(props: Props) {
                 defaultValue={value('body')}
               />
               <p className="muted">
-                Only an internal note can be proposed here. This does not send a reply to the
-                customer.
+                {t(
+                  'Only an internal note can be proposed here. This does not send a reply to the customer.',
+                )}
               </p>
             </>
           )}
           {props.kind === 'invoice' && (
             <>
-              <Label htmlFor={prefix + '-customer'}>Customer reference</Label>
+              <Label htmlFor={prefix + '-customer'}>{t('Customer reference')}</Label>
               <Input
                 id={prefix + '-customer'}
                 name="customer"
@@ -141,7 +146,7 @@ export function BusinessProposalForm(props: Props) {
                 maxLength={200}
                 defaultValue={value('customer', props.customer)}
               />
-              <Label htmlFor={prefix + '-currency'}>Currency (three-letter code)</Label>
+              <Label htmlFor={prefix + '-currency'}>{t('Currency (three-letter code)')}</Label>
               <Input
                 id={prefix + '-currency'}
                 name="currency"
@@ -150,7 +155,7 @@ export function BusinessProposalForm(props: Props) {
                 maxLength={3}
                 defaultValue={value('currency', props.currency)}
               />
-              <Label htmlFor={prefix + '-description'}>Line description</Label>
+              <Label htmlFor={prefix + '-description'}>{t('Line description')}</Label>
               <Input
                 id={prefix + '-description'}
                 name="description"
@@ -158,7 +163,7 @@ export function BusinessProposalForm(props: Props) {
                 maxLength={500}
                 defaultValue={value('description')}
               />
-              <Label htmlFor={prefix + '-quantity'}>Quantity</Label>
+              <Label htmlFor={prefix + '-quantity'}>{t('Quantity')}</Label>
               <Input
                 id={prefix + '-quantity'}
                 name="quantity"
@@ -166,7 +171,7 @@ export function BusinessProposalForm(props: Props) {
                 inputMode="decimal"
                 defaultValue={value('quantity', '1')}
               />
-              <Label htmlFor={prefix + '-price'}>Unit price</Label>
+              <Label htmlFor={prefix + '-price'}>{t('Unit price')}</Label>
               <Input
                 id={prefix + '-price'}
                 name="unitPrice"
@@ -174,7 +179,7 @@ export function BusinessProposalForm(props: Props) {
                 inputMode="decimal"
                 defaultValue={value('unitPrice')}
               />
-              <Label htmlFor={prefix + '-memo'}>Memo (optional)</Label>
+              <Label htmlFor={prefix + '-memo'}>{t('Memo (optional)')}</Label>
               <Textarea
                 id={prefix + '-memo'}
                 name="memo"
@@ -184,7 +189,7 @@ export function BusinessProposalForm(props: Props) {
               />
             </>
           )}
-          <Label htmlFor={prefix + '-reviewer'}>Independent reviewer</Label>
+          <Label htmlFor={prefix + '-reviewer'}>{t('Independent reviewer')}</Label>
           <NativeSelect
             id={prefix + '-reviewer'}
             name="reviewer"
@@ -192,15 +197,15 @@ export function BusinessProposalForm(props: Props) {
             defaultValue={value('reviewer')}
           >
             <option value="" disabled>
-              Choose someone with source access
+              {t('Choose someone with source access')}
             </option>
             {props.reviewers.map((person) => (
               <option key={person.membershipId} value={person.membershipId}>
-                {person.name ?? 'Unnamed person'}
+                {person.name ?? t('Unnamed person')}
               </option>
             ))}
           </NativeSelect>
-          <SubmitButton>Request review</SubmitButton>
+          <SubmitButton>{t('Request review')}</SubmitButton>
         </form>
       </section>
     </Card>

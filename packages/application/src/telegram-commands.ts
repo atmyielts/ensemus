@@ -22,6 +22,7 @@ import {
   LIST_LIMIT,
   REF_TTL_MS,
   TELEGRAM_HELP,
+  heardText,
   listText,
   newRefCode,
   refusalText,
@@ -31,6 +32,7 @@ import {
 } from '@ensemus/domain/telegram-commands';
 import { TERMINAL_STATES } from '@ensemus/domain/work-unit';
 import { and, asc, eq, gt, inArray, lte, notInArray, sql } from 'drizzle-orm';
+import { askMyAssistantFromChat, heardWordsFor } from './ai/personal-assistant';
 import { decidableInChat, decideApprovalFromChat } from './approvals';
 import { AppError } from './errors';
 import { visibleTo, createScheduledWorkInTx } from './work';
@@ -232,6 +234,29 @@ async function carryOut(
         createScheduledWorkInTx(tx, person, { title: command.body ?? '', requestKey: command.id }),
       );
       return { status: 'done', code: 'CREATED', reply: DONE_TEXT.new };
+    }
+    // Said back, and nothing more: only a /yes after it does anything.
+    if (kind === 'heard')
+      return { status: 'done', code: 'HEARD', reply: heardText(command.body ?? '') };
+    if (kind === 'ask' || kind === 'yes') {
+      const asking = withStandingInstruction(person, { kind: 'telegram', ref: command.id });
+      const message =
+        kind === 'ask' ? command.body : await heardWordsFor(database, asking, command.id);
+      if (!message) return refused('NOTHING_HEARD');
+      try {
+        await askMyAssistantFromChat(database, asking, { message, requestKey: command.id });
+      } catch (error) {
+        // None chosen, none published, its model off or no budget: the person can do nothing about any of them.
+        if (
+          error instanceof AppError &&
+          ['INVALID_STATE', 'MODEL_PROFILE_NOT_ACTIVE', 'BUDGET_NOT_CONFIGURED'].includes(
+            error.code,
+          )
+        )
+          return refused('NO_ASSISTANT');
+        throw error;
+      }
+      return { status: 'done', code: 'ASKED', reply: DONE_TEXT.ask };
     }
     if (!allowed.ref) return refused('REF_UNKNOWN');
     if ('missing' in allowed.ref) return refused(allowed.ref.missing);

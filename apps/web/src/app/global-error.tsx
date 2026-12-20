@@ -1,5 +1,8 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
+import { parseLanguage, siteTranslator } from '@/lib/marketing/i18n';
+
 // The last resort, for when the root layout itself fails. It replaces the whole document, so it has
 // to bring its own, and it cannot rely on the stylesheet having loaded. The few rules it needs travel
 // with it, in both themes, using the same neutral surfaces and copper accent as the rest of Ensemus.
@@ -24,11 +27,23 @@ button:hover{background:var(--fill-hover)}
 @media (forced-colors:active){.sheet,button{border:1px solid CanvasText}}
 `;
 
+// The page before this one said its language on <html>. Nothing else here can tell what was chosen, so a first page
+// that fails is in English.
+const noChanges = () => () => {};
+
 export default function GlobalError() {
+  const language = parseLanguage(
+    useSyncExternalStore(
+      noChanges,
+      () => document.documentElement.lang,
+      () => 'en',
+    ),
+  );
+  const t = siteTranslator(language);
   return (
-    <html lang="en">
+    <html lang={language}>
       <head>
-        <title>Something went wrong | Ensemus</title>
+        <title>{`${t('Something went wrong')} | Ensemus`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* A fixed string written here, never anything from the request. */}
         <style dangerouslySetInnerHTML={{ __html: STYLE }} />
@@ -40,18 +55,18 @@ export default function GlobalError() {
             <span style={{ fontWeight: 600, letterSpacing: '-0.04em' }}>ensemus</span>
           </a>
           <div className="sheet">
-            <h1>Something went wrong</h1>
+            <h1>{t('Something went wrong')}</h1>
             <p className="lede" role="alert">
-              This page could not be shown. Nothing you saved has been lost.
+              {t('This page could not be shown. Nothing you saved has been lost.')}
             </p>
-            <p>Try again in a moment, or start again from your home page.</p>
+            <p>{t('Try again in a moment, or start again from your home page.')}</p>
             <div className="row">
               {/* A full reload, like the link beside it: the app that could redraw this page is what failed. */}
               <button type="button" onClick={() => window.location.reload()}>
-                Try again
+                {t('Try again')}
               </button>
               <a className="button" href="/">
-                Go to your home page
+                {t('Go to your home page')}
               </a>
             </div>
           </div>

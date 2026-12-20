@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { ErrorNotice } from '@/components/ui';
 import { SubmitButton } from '@/components/submit-button';
 import { ZonedTimeField } from '@/components/zoned-time-field';
+import { useText } from '@/components/words';
 import { stepUpPath } from '@/lib/step-up';
 import { saveMeetingAction } from './actions';
 import type { MeetingFormKind, MeetingFormState } from './form-state';
@@ -40,6 +41,7 @@ export function MeetingForm({
   zones?: readonly string[];
   sources?: readonly { resourceId: string; title: string | null; connectionName: string }[];
 }) {
+  const t = useText('meeting');
   const [state, action, pending] = useActionState<MeetingFormState, FormData>(
     saveMeetingAction,
     {},
@@ -51,37 +53,42 @@ export function MeetingForm({
     setDraft((previous) => ({ ...values, ...previous, [name]: value }));
   const content = (
     <>
-      <ErrorNotice code={state.code} />
+      <ErrorNotice code={state.code} message={state.message} />
       {state.code === 'VERSION_CONFLICT' && (
         <p>
-          Your entries are kept.{' '}
-          <a
-            href={
-              meetingId
-                ? `/o/${organizationId}/meetings/${meetingId}`
-                : `/o/${organizationId}/meetings`
-            }
-          >
-            Reload the current meeting
-          </a>{' '}
-          before trying again.
+          {t.parts('Your entries are kept. {link} before trying again.', {
+            link: (
+              <a
+                href={
+                  meetingId
+                    ? `/o/${organizationId}/meetings/${meetingId}`
+                    : `/o/${organizationId}/meetings`
+                }
+              >
+                {t('Reload the current meeting')}
+              </a>
+            ),
+          })}
         </p>
       )}
       {state.code === 'MFA_REQUIRED' && (
         <p>
-          <Link href={stepUpPath(organizationId, `/o/${organizationId}/meetings`)}>
-            Confirm your identity
-          </Link>{' '}
-          before changing these settings.
+          {t.parts('{link} before changing these settings.', {
+            link: (
+              <Link href={stepUpPath(organizationId, `/o/${organizationId}/meetings`)}>
+                {t('Confirm your identity', undefined, 'first')}
+              </Link>
+            ),
+          })}
         </p>
       )}
       {state.saved && (
         <p className="notice good" role="status">
           {kind === 'notes'
-            ? 'Notes stored.'
+            ? t('Notes stored.')
             : kind === 'participant'
-              ? 'Participant added.'
-              : 'Meeting settings saved.'}
+              ? t('Participant added.')
+              : t('Meeting settings saved.')}
         </p>
       )}
       <form className="fields" action={action}>
@@ -101,13 +108,14 @@ export function MeetingForm({
                 onChange={(e) => change('enabled', e.target.checked ? 'yes' : '')}
                 disabled={pending}
               />{' '}
-              Allow new meetings
+              {t('Allow new meetings')}
             </Label>
             <Label>
-              Notice reference
+              {t('Notice reference')}
               <small>
-                Your organization holds the notice itself. Enter its document name or version;
-                Ensemus supplies no legal terms.
+                {t(
+                  'Your organization holds the notice itself. Enter its document name or version; Ensemus supplies no legal terms.',
+                )}
               </small>
               <Input
                 name="noticeRef"
@@ -118,8 +126,9 @@ export function MeetingForm({
               />
             </Label>
             <p className="muted">
-              Switching this off stops new meetings and notes. Participants can still withdraw. Keep
-              the notice reference available for them.
+              {t(
+                'Switching this off stops new meetings and notes. Participants can still withdraw. Keep the notice reference available for them.',
+              )}
             </p>
           </>
         )}
@@ -127,24 +136,24 @@ export function MeetingForm({
           <>
             {sources.length > 0 && (
               <Label>
-                Notes source
+                {t('Notes source')}
                 <NativeSelect
                   name="resourceId"
                   value={field('resourceId')}
                   onChange={(e) => change('resourceId', e.target.value)}
                   disabled={pending}
                 >
-                  <option value="">Add notes manually</option>
+                  <option value="">{t('Add notes manually')}</option>
                   {sources.map((source) => (
                     <option key={source.resourceId} value={source.resourceId}>
-                      {source.title ?? 'Untitled note'} · {source.connectionName}
+                      {source.title ?? t('Untitled note')} · {source.connectionName}
                     </option>
                   ))}
                 </NativeSelect>
               </Label>
             )}
             <Label>
-              Meeting title
+              {t('Meeting title')}
               <Input
                 name="title"
                 required
@@ -157,7 +166,7 @@ export function MeetingForm({
             <ZonedTimeField
               key={state.revision ?? 0}
               name="occurredAt"
-              label="When it took place"
+              label={t('When it took place')}
               zones={zones}
               draft={{
                 local: values.occurredAt ?? '',
@@ -167,7 +176,7 @@ export function MeetingForm({
               disabled={pending}
             />
             <Label>
-              Classification
+              {t('Classification')}
               <select
                 key={state.revision ?? 0}
                 name="classification"
@@ -175,41 +184,42 @@ export function MeetingForm({
                 onChange={(e) => change('classification', e.target.value)}
                 disabled={pending}
               >
-                <option value="public">Public</option>
-                <option value="internal">Internal</option>
-                <option value="confidential">Confidential</option>
-                <option value="restricted">Restricted</option>
+                <option value="public">{t('Public')}</option>
+                <option value="internal">{t('Internal')}</option>
+                <option value="confidential">{t('Confidential')}</option>
+                <option value="restricted">{t('Restricted')}</option>
               </select>
             </Label>
             <p className="muted">
-              The organizer is listed automatically. No notes are stored until everyone listed
-              agrees.
+              {t(
+                'The organizer is listed automatically. No notes are stored until everyone listed agrees.',
+              )}
             </p>
           </>
         )}
         {kind === 'participant' && (
           <>
             <Label>
-              Participant type
+              {t('Participant type')}
               <select
                 name="participantKind"
                 value={field('participantKind', 'member')}
                 disabled={pending}
                 onChange={(e) => change('participantKind', e.target.value)}
               >
-                <option value="member">Company member</option>
-                <option value="external">Someone outside the company</option>
+                <option value="member">{t('Company member')}</option>
+                <option value="external">{t('Someone outside the company')}</option>
               </select>
             </Label>
             <Label>
-              Company member
+              {t('Company member')}
               <select
                 name="membershipId"
                 value={field('membershipId')}
                 onChange={(e) => change('membershipId', e.target.value)}
                 disabled={pending}
               >
-                <option value="">Choose a person</option>
+                <option value="">{t('Choose a person')}</option>
                 {people.map((p) => (
                   <option key={p.membershipId} value={p.membershipId}>
                     {p.name}
@@ -218,10 +228,11 @@ export function MeetingForm({
               </select>
             </Label>
             <Label>
-              Outside participant name
+              {t('Outside participant name')}
               <small>
-                For someone outside the company, enter their name instead. The organizer records
-                their answer as an attestation.
+                {t(
+                  'For someone outside the company, enter their name instead. The organizer records their answer as an attestation.',
+                )}
               </small>
               <Input
                 name="label"
@@ -236,7 +247,7 @@ export function MeetingForm({
         {kind === 'notes' && (
           <>
             <Label>
-              Meeting notes
+              {t('Meeting notes')}
               <Textarea
                 name="text"
                 required
@@ -248,20 +259,21 @@ export function MeetingForm({
               />
             </Label>
             <p className="muted">
-              Stored as a new version. Only the organizer and listed participants can read it. No
-              model or outside provider is called.
+              {t(
+                'Stored as a new version. Only the organizer and listed participants can read it. No model or outside provider is called.',
+              )}
             </p>
           </>
         )}
         <div>
-          <SubmitButton working="Saving">
+          <SubmitButton working={t('Saving')}>
             {kind === 'settings'
-              ? 'Save meeting settings'
+              ? t('Save meeting settings')
               : kind === 'create'
-                ? 'Create meeting'
+                ? t('Create meeting')
                 : kind === 'participant'
-                  ? 'Add participant'
-                  : 'Store notes'}
+                  ? t('Add participant')
+                  : t('Store notes')}
           </SubmitButton>
         </div>
       </form>

@@ -37,6 +37,7 @@ import {
   retryExternalAction,
   RETRYABLE_CODES,
   runIdempotent,
+  RESTORE_PENDING_RETRY_AFTER_SECONDS,
   TENANT_BUSY_RETRY_AFTER_SECONDS,
   type ConnectionView,
   type ExternalActionDetail,
@@ -77,6 +78,7 @@ import { z } from 'zod';
 import { readBoundedBody } from '../lib/webhook-limiter';
 import { noteClientAddress } from './client-address';
 import { getRestoreGate, getRuntime } from './runtime';
+import { phrase } from '../lib/text';
 
 // The shared wrapper for /api/v1 (API-10). Every route gets the same order of checks: who is this,
 // did the browser send this from our own origin, is the input well formed, and are they in this
@@ -155,6 +157,11 @@ function invalidInput(issues: readonly { path: readonly PropertyKey[] }[] = []) 
   );
 }
 
+const RETRY_AFTER_SECONDS: Readonly<Record<string, number>> = {
+  TENANT_BUSY: TENANT_BUSY_RETRY_AFTER_SECONDS,
+  RESTORE_PENDING: RESTORE_PENDING_RETRY_AFTER_SECONDS,
+};
+
 function errorResponse(
   status: number,
   requestId: string,
@@ -172,9 +179,9 @@ function errorResponse(
     retryable: RETRYABLE_CODES.has(code),
     ...(details ? { details } : {}),
   };
-  // A busy tenant is a matter of a moment, so the caller is told when to send the same request again.
-  const headers: Record<string, string> =
-    code === 'TENANT_BUSY' ? { 'Retry-After': String(TENANT_BUSY_RETRY_AFTER_SECONDS) } : {};
+  // A busy tenant and a restore end by themselves, so the caller is told when to send the same request again.
+  const wait = RETRY_AFTER_SECONDS[code];
+  const headers: Record<string, string> = wait ? { 'Retry-After': String(wait) } : {};
   return Response.json(body, { status, headers });
 }
 
@@ -428,7 +435,7 @@ const BASIC_CONNECTOR_CATALOG: ReadonlyArray<{
     manifest: {
       type: EMAIL_CONNECTOR_TYPE,
       version: '1',
-      displayName: 'Email through your mail server',
+      displayName: phrase('Email through your mail server'),
       capabilities: {
         actions: [EMAIL_SEND_TOOL],
         reconcile: 'none',
@@ -456,7 +463,7 @@ const BASIC_CONNECTOR_CATALOG: ReadonlyArray<{
     manifest: {
       type: 'inbound_webhook',
       version: '1',
-      displayName: 'A signed callback from your own systems',
+      displayName: phrase('A signed callback from your own systems'),
       capabilities: {
         actions: [],
         reconcile: 'none',
@@ -494,7 +501,7 @@ const TOOL_SERVER_CATALOG = {
   manifest: {
     type: 'mcp_server',
     version: '1',
-    displayName: 'Tools from another system (MCP)',
+    displayName: phrase('Tools from another system (MCP)'),
     capabilities: {
       actions: [],
       reconcile: 'none',

@@ -77,7 +77,7 @@ export type DelegatedChildDeps = {
   rateCardId(): string;
 };
 
-/** Everything below works on one tenant. Use one harness per tenant: the bundle version counter is its own. */
+/** Everything below works on one tenant. Use one harness per tenant. */
 export function delegatedChildHarness(deps: DelegatedChildDeps) {
   const { app, agent } = deps;
 
@@ -112,8 +112,9 @@ export function delegatedChildHarness(deps: DelegatedChildDeps) {
         max_delegation_depth: 3,
       },
     });
-    const version = await seedAgentVersion(app, a.owner, spec);
-    const childVersion = await seedAgentVersion(app, a.owner, spec);
+    const policyVersion = await ownersPolicyVersion();
+    const version = await seedAgentVersion(app, a.owner, spec, policyVersion);
+    const childVersion = await seedAgentVersion(app, a.owner, spec, policyVersion);
     // createChildRun starts only a version with a live publication (agent_publications), so the
     // delegated version is published by the MFA-stepped-up owner, as publishing requires (0404).
     await withTenantTx(app, a.owner, (tx) =>
@@ -299,34 +300,35 @@ export function delegatedChildHarness(deps: DelegatedChildDeps) {
   }
 
   // With no active policy bundle an organization allows no delegation at all (ADR-028 question 10,
-  // NO_DELEGATION), and createChildRun refuses DELEGATION_DEPTH before any other rule. A genuine
-  // child is born only under an owner's active bundle that grants a depth and a fan-out, written as
-  // an owner writes one. It is withdrawn again after the call, so no other case runs under it.
-  let bundleVersion = 0;
-  async function underDelegationPolicy<T>(action: () => Promise<T>): Promise<T> {
+  // NO_DELEGATION), and createChildRun refuses DELEGATION_DEPTH before any other rule. A genuine child is
+  // born only under an owner's active bundle that grants a depth and a fan-out, written as an owner writes
+  // one. Since ADR-074 it must also have been in force when the run began and when its assistant was
+  // published, so `fixture` calls this before either, and it stays in force as it would for a company.
+  async function ownersPolicyVersion(): Promise<string> {
     const a = deps.tenant();
-    bundleVersion += 1;
     const document = {
       organization_policy: { agent_limits: { max_delegation_depth: 3, max_delegation_fan_out: 2 } },
     };
-    await withTenantTx(app, a.owner, async (tx) => {
-      await tx.update(policyBundles).set({ active: false }).where(eq(policyBundles.active, true));
+    return withTenantTx(app, a.owner, async (tx) => {
+      const [active] = await tx
+        .select({ version: policyBundles.version })
+        .from(policyBundles)
+        .where(eq(policyBundles.active, true));
+      if (active) return String(active.version);
       await tx.insert(policyBundles).values({
         organizationId: a.organizationId,
-        version: bundleVersion,
+        version: 1,
         sha256: hash(JSON.stringify(document)),
         document,
         active: true,
         createdByMembershipId: a.owner.membershipId,
       });
+      return '1';
     });
-    try {
-      return await action();
-    } finally {
-      await withTenantTx(app, a.owner, (tx) =>
-        tx.update(policyBundles).set({ active: false }).where(eq(policyBundles.active, true)),
-      );
-    }
+  }
+  async function underDelegationPolicy<T>(action: () => Promise<T>): Promise<T> {
+    await ownersPolicyVersion();
+    return action();
   }
 
   /**

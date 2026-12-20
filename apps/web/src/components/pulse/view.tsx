@@ -5,10 +5,11 @@ import type { PulsePartial, PulseSignalView } from '@ensemus/application/pulse';
 import type { PulseEvidence, PulseSignalKind } from '@ensemus/domain/pulse';
 import { SubmitButton } from '../submit-button';
 import { formatDateTime } from '../ui';
+import { ENGLISH, phrase, phrases, type Text } from '@/lib/text';
 import { labelInName } from '@/lib/label-in-name';
 import { setPulseSignalStateAction } from '@/server/pulse-actions';
 
-export const pulseWords: Record<PulseSignalKind, string> = {
+export const pulseWords: Record<PulseSignalKind, string> = phrases({
   work_overdue: 'The due date has passed',
   work_due_soon: 'Due within two days',
   work_blocked_by_prerequisite: 'Waiting for other work that is not finished',
@@ -18,28 +19,32 @@ export const pulseWords: Record<PulseSignalKind, string> = {
   external_action_failed: 'An email could not be sent',
   process_run_failed: 'An automation stopped before it finished',
   agent_run_stopped: 'An assistant stopped before it finished',
-};
-const parts: Record<PulsePartial, string> = {
-  work: 'work',
-  approvals: 'approvals',
+});
+const parts: Record<PulsePartial, string> = phrases({
+  work: phrase('work'),
+  approvals: phrase('approvals'),
   external_actions: 'emails sent outside',
   agent_runs: 'assistant activity',
-  process_runs: 'automations',
-};
+  process_runs: phrase('automations'),
+});
 
 export function PulsePartialNotice({
   partial,
   organizationId,
+  t = ENGLISH,
 }: {
   partial: readonly PulsePartial[];
   organizationId: string;
+  t?: Text;
 }) {
   if (!partial.length) return null;
   return (
     <p className="notice warn" role="status">
-      Pulse could not check all of the {partial.map((part) => parts[part]).join(', ')} this time, so
-      some signals may be missing. A missing signal does not mean all is well there.{' '}
-      <Link href={`/o/${organizationId}/work`}>Open Work to check individual records</Link>.
+      {t(
+        'Pulse could not check all of the {parts} this time, so some signals may be missing. A missing signal does not mean all is well there.',
+        { parts: partial.map((part) => t(parts[part])).join(', ') },
+      )}{' '}
+      <Link href={`/o/${organizationId}/work`}>{t('Open Work to check individual records')}</Link>.
     </p>
   );
 }
@@ -51,20 +56,20 @@ function evidenceHref(base: string, signal: PulseSignalView, item: PulseEvidence
   return `${base}/work/${signal.work.id}`;
 }
 /** What the one link on a row opens: the record the signal is first about. */
-const openLabel: Record<PulseEvidence['kind'], string> = {
+const openLabel: Record<PulseEvidence['kind'], string> = phrases({
   work_unit: 'Open the work',
   approval: 'Open the approval',
   external_action: 'Open the email and its receipts',
   process_run: 'Open what was recorded',
   agent_run: 'Open the work',
-};
-const evidenceLabel: Record<PulseEvidence['kind'], string> = {
+});
+const evidenceLabel: Record<PulseEvidence['kind'], string> = phrases({
   work_unit: 'the work',
   approval: 'the approval',
   external_action: 'the email and its receipts',
   process_run: 'what was recorded',
   agent_run: 'the assistant run',
-};
+});
 
 function hidden(organizationId: string, signal: PulseSignalView) {
   return (
@@ -76,17 +81,19 @@ function hidden(organizationId: string, signal: PulseSignalView) {
 }
 
 /** Every row has the same three controls, so each name goes on to say which signal it is for. */
-const controlName = (words: string, signal: Pick<PulseSignalView, 'kind' | 'work'>) =>
-  labelInName(words, pulseWords[signal.kind], signal.work.title);
+const controlName = (words: string, signal: Pick<PulseSignalView, 'kind' | 'work'>, t: Text) =>
+  labelInName(words, t(pulseWords[signal.kind]), signal.work.title);
 
 export function PulseSignalRow({
   organizationId,
   signal,
   showControls = true,
+  t = ENGLISH,
 }: {
   organizationId: string;
   signal: PulseSignalView;
   showControls?: boolean;
+  t?: Text;
 }) {
   const base = `/o/${organizationId}`,
     labelId = `pulse-${signal.kind}-${signal.work.id}-${signal.key.split(':')[1]}`;
@@ -103,24 +110,29 @@ export function PulseSignalRow({
             <Link href={`${base}/work/${signal.work.id}`}>{signal.work.title}</Link>
           </h3>
           <span className={`badge ${signal.severity === 'attention' ? 'attention' : ''}`}>
-            {signal.severity === 'attention' ? 'Needs attention' : 'Coming up'}
+            {t(signal.severity === 'attention' ? 'Needs attention' : 'Coming up')}
           </span>
         </div>
         <p className="muted">
-          {pulseWords[signal.kind]}.
+          {t(pulseWords[signal.kind])}.
           {signal.personalState === 'snoozed' && (
-            <> Snoozed until {formatDateTime(signal.snoozedUntil!)}.</>
+            <>
+              {' '}
+              {t.parts('Snoozed until {when}.', {
+                when: formatDateTime(signal.snoozedUntil!, t.language),
+              })}
+            </>
           )}
-          {signal.personalState === 'dismissed' && ' Dismissed only for you.'}
+          {signal.personalState === 'dismissed' && ` ${t('Dismissed only for you.')}`}
         </p>
         {/* Every other record this fact comes from stays one click away. */}
         {signal.evidence.length > 1 && (
           <p className="pulse-also">
-            Also from:{' '}
+            {t('Also from:')}{' '}
             {signal.evidence.slice(1).map((item, index) => (
               <span key={`${item.kind}:${item.id}`}>
                 {index > 0 && ', '}
-                <Link href={evidenceHref(base, signal, item)}>{evidenceLabel[item.kind]}</Link>
+                <Link href={evidenceHref(base, signal, item)}>{t(evidenceLabel[item.kind])}</Link>
               </span>
             ))}
           </p>
@@ -129,45 +141,50 @@ export function PulseSignalRow({
       <Link
         className="pulse-open"
         href={href}
-        aria-label={labelInName(openLabel[opens], signal.work.title)}
+        aria-label={labelInName(t(openLabel[opens]), signal.work.title)}
       >
-        {openLabel[opens]}
+        {t(openLabel[opens])}
         <span aria-hidden="true">&nbsp;→</span>
       </Link>
       {showControls &&
         (signal.personalState === 'open' ? (
           <details className="pulse-controls">
-            <summary>Snooze or dismiss</summary>
+            <summary>{t('Snooze or dismiss')}</summary>
             <div className="pulse-control-forms">
               <form action={setPulseSignalStateAction} className="inline-form">
                 {hidden(organizationId, signal)}
                 <input type="hidden" name="state" value="snoozed" />
-                <Label htmlFor={`${labelId}-days`}>Snooze for</Label>
+                <Label htmlFor={`${labelId}-days`}>{t('Snooze for')}</Label>
                 <NativeSelect id={`${labelId}-days`} name="days" defaultValue="1">
-                  <option value="1">1 day</option>
-                  <option value="7">7 days</option>
-                  <option value="30">30 days</option>
+                  {[1, 7, 30].map((days) => (
+                    <option key={days} value={days}>
+                      {t.count(days, '1 day', '{count} days')}
+                    </option>
+                  ))}
                 </NativeSelect>
-                <SubmitButton className="secondary" label={controlName('Snooze for me', signal)}>
-                  Snooze for me
+                <SubmitButton
+                  className="secondary"
+                  label={controlName(t('Snooze for me'), signal, t)}
+                >
+                  {t('Snooze for me')}
                 </SubmitButton>
               </form>
               <form action={setPulseSignalStateAction}>
                 {hidden(organizationId, signal)}
                 <input type="hidden" name="state" value="dismissed" />
-                <SubmitButton className="ghost" label={controlName('Dismiss for me', signal)}>
-                  Dismiss for me
+                <SubmitButton className="ghost" label={controlName(t('Dismiss for me'), signal, t)}>
+                  {t('Dismiss for me')}
                 </SubmitButton>
               </form>
-              <small>Only you stop seeing it here. Everyone else still does.</small>
+              <small>{t('Only you stop seeing it here. Everyone else still does.')}</small>
             </div>
           </details>
         ) : (
           <form action={setPulseSignalStateAction} className="pulse-restore">
             {hidden(organizationId, signal)}
             <input type="hidden" name="state" value="open" />
-            <SubmitButton className="ghost" label={controlName('Restore for me', signal)}>
-              Restore for me
+            <SubmitButton className="ghost" label={controlName(t('Restore for me'), signal, t)}>
+              {t('Restore for me')}
             </SubmitButton>
           </form>
         ))}
@@ -180,11 +197,13 @@ export function PulseSignalGroup({
   id,
   title,
   signals,
+  t = ENGLISH,
 }: {
   organizationId: string;
   id: string;
   title: string;
   signals: readonly PulseSignalView[];
+  t?: Text;
 }) {
   if (!signals.length) return null;
   return (
@@ -193,7 +212,7 @@ export function PulseSignalGroup({
       <ul className="list card pulse-list">
         {signals.map((signal) => (
           <li key={signal.key}>
-            <PulseSignalRow organizationId={organizationId} signal={signal} />
+            <PulseSignalRow organizationId={organizationId} signal={signal} t={t} />
           </li>
         ))}
       </ul>

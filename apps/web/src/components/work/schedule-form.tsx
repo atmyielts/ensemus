@@ -5,15 +5,22 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
+import { useText } from '@/components/words';
 import { zoneLabel } from '@/lib/local-moment';
-import { WEEKDAY_NAMES, type ScheduleFormState } from '@/lib/schedule-words';
+import { phrases } from '@/lib/text';
+import { WEEKDAY_NAMES, type ScheduleDraft, type ScheduleFormState } from '@/lib/schedule-words';
 import { createScheduleFormAction } from '@/server/work-schedule-actions';
 import { WHO_CAN_SEE } from '../new-work-form';
 import { SubmitButton } from '../submit-button';
 import { ErrorNotice } from '../ui';
+import { WhoCanSeeWords } from './who-can-see-words';
 
 const INITIAL: ScheduleFormState = {};
-const UNITS: Record<string, string> = { daily: 'days', weekly: 'weeks', monthly: 'months' };
+const COUNTED_IN: Record<string, string> = phrases({
+  daily: '1 means every one, and 2 means every second one, counted in days.',
+  weekly: '1 means every one, and 2 means every second one, counted in weeks.',
+  monthly: '1 means every one, and 2 means every second one, counted in months.',
+});
 const subscribe = () => () => {};
 const readersZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || '';
 const unknownZone = () => '';
@@ -22,15 +29,18 @@ const onServer = () => false;
 
 /**
  * New repeating work. Without JavaScript every box shows, each saying when it counts. With it, only the
- * ones for the chosen pattern do. A refused save comes back with everything typed.
+ * ones for the chosen pattern do. A refused save comes back with everything typed. With `copied`, it starts
+ * filled in from a saved one, and saving ends that one.
  */
 export function ScheduleForm({
   organizationId,
   projects,
   assistants = [],
   zones,
+  weekdays = WEEKDAY_NAMES,
   today,
   requestKey,
+  copied,
 }: {
   organizationId: string;
   projects: Array<{ id: string; name: string; clientName: string | null }>;
@@ -38,17 +48,25 @@ export function ScheduleForm({
   assistants?: ReadonlyArray<{ versionId: string; name: string; versionNumber: number }>;
   /** From the server, so the page and the browser list the same zones. */
   zones: readonly string[];
+  /** The days from Monday, in the person's language. */
+  weekdays?: readonly string[];
   today: string;
   /** One rendered form makes one schedule, however many times it is sent. */
   requestKey: string;
+  copied?: { id: string; draft: ScheduleDraft };
 }) {
+  const t = useText('repeating-work');
   const [state, action] = useActionState(createScheduleFormAction, INITIAL);
   const form = useRef<HTMLFormElement>(null);
   const notice = useRef<HTMLDivElement>(null);
   const detected = useSyncExternalStore(subscribe, readersZone, unknownZone);
   const scripted = useSyncExternalStore(subscribe, inBrowser, onServer);
   const [chosen, setChosen] = useState<string | null>(null);
-  const values = state.values;
+  const values = state.values ?? copied?.draft;
+  // Something it has that can no longer be chosen is still shown, so it is never dropped without a word.
+  const lostProject = values?.projectId && !projects.some((one) => one.id === values.projectId);
+  const lostAssistant =
+    values?.agentVersionId && !assistants.some((one) => one.versionId === values.agentVersionId);
   const frequency = chosen ?? (values?.frequency || 'weekly');
   const shows = (pattern: string) => !scripted || frequency === pattern;
   const zone = values?.timeZone || detected;
@@ -63,17 +81,18 @@ export function ScheduleForm({
   return (
     <>
       <div className="form-width" ref={notice}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
       </div>
       <form key={state.revision ?? 0} ref={form} className="card fields" action={action}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <input type="hidden" name="requestKey" value={requestKey} />
+        {copied && <input type="hidden" name="replaces" value={copied.id} />}
         <Label>
-          What should be true each time?
-          <small>Every piece of work it creates gets this title.</small>
+          {t('What should be true each time?')}
+          <small>{t('Every piece of work it creates gets this title.')}</small>
           {state.field === 'title' && (
             <small className="field-error" id="title-error">
-              Write what should be true when this is done. It cannot be only spaces.
+              {t('Write what should be true when this is done. It cannot be only spaces.')}
             </small>
           )}
           <Input
@@ -87,16 +106,21 @@ export function ScheduleForm({
           />
         </Label>
         <Label>
-          Details
-          <small>Optional. Anything someone needs to know to do this well.</small>
+          {t('Details')}
+          <small>{t('Optional. Anything someone needs to know to do this well.')}</small>
           <Textarea name="objective" maxLength={10000} defaultValue={values?.objective ?? ''} />
         </Label>
-        {projects.length > 0 && (
+        {(projects.length > 0 || lostProject) && (
           <Label>
-            Project
-            <small>Optional.</small>
+            {t('Project')}
+            <small>{t('Optional.')}</small>
             <NativeSelect name="projectId" defaultValue={values?.projectId ?? ''}>
-              <option value="">No project</option>
+              <option value="">{t('No project')}</option>
+              {lostProject && (
+                <option value={values?.projectId}>
+                  {t('The project it had, which takes no new work from you')}
+                </option>
+              )}
               {projects.map((project) => (
                 <option key={project.id} value={project.id}>
                   {project.clientName ? `${project.name} (${project.clientName})` : project.name}
@@ -105,43 +129,55 @@ export function ScheduleForm({
             </NativeSelect>
           </Label>
         )}
-        {assistants.length > 0 && (
+        {(assistants.length > 0 || lostAssistant) && (
           <Label>
-            Assistant to start on it
+            {t('Assistant to start on it')}
             <small>
-              Optional. Each time, it starts as you, with what you may do that day. If it cannot
-              start, the work is still made and this pauses until you look.
+              {t(
+                'Optional. Each time, it starts as you, with what you may do that day. If it cannot start, the work is still made and this pauses until you look.',
+              )}
             </small>
             <NativeSelect name="agentVersionId" defaultValue={values?.agentVersionId ?? ''}>
-              <option value="">No assistant</option>
+              <option value="">{t('No assistant')}</option>
+              {lostAssistant && (
+                <option value={values?.agentVersionId}>
+                  {t('The assistant it had, which cannot be started now')}
+                </option>
+              )}
               {assistants.map((agent) => (
                 <option key={agent.versionId} value={agent.versionId}>
-                  {agent.name} (version {agent.versionNumber})
+                  {t('{name} (version {number})', {
+                    name: agent.name,
+                    number: agent.versionNumber,
+                  })}
                 </option>
               ))}
             </NativeSelect>
           </Label>
         )}
         <div className="form-section">
-          <h2 id="repeats-heading">When it repeats</h2>
+          <h2 id="repeats-heading">{t('When it repeats')}</h2>
           <fieldset className="group fields" aria-labelledby="repeats-heading">
             <Label>
-              Pattern
+              {t('Pattern')}
               <NativeSelect
                 name="frequency"
                 defaultValue={frequency}
                 onChange={(event) => setChosen(event.target.value)}
               >
-                <option value="daily">By day</option>
-                <option value="weekly">By week</option>
-                <option value="monthly">By month</option>
+                <option value="daily">{t('By day')}</option>
+                <option value="weekly">{t('By week')}</option>
+                <option value="monthly">{t('By month')}</option>
               </NativeSelect>
             </Label>
             <Label>
-              How often
+              {t('How often')}
               <small>
-                1 means every one, and 2 means every second one
-                {scripted ? `, counted in ${UNITS[frequency] ?? 'weeks'}` : ''}.
+                {t(
+                  scripted
+                    ? (COUNTED_IN[frequency] ?? COUNTED_IN.weekly ?? '')
+                    : '1 means every one, and 2 means every second one.',
+                )}
               </small>
               <Input
                 name="every"
@@ -158,13 +194,15 @@ export function ScheduleForm({
                 className="group"
                 aria-describedby={state.field === 'weekdays' ? 'weekdays-error' : undefined}
               >
-                <legend>On these days{scripted ? '' : ', when it repeats by week'}</legend>
+                <legend>
+                  {t(scripted ? 'On these days' : 'On these days, when it repeats by week')}
+                </legend>
                 {state.field === 'weekdays' && (
                   <small className="field-error" id="weekdays-error">
-                    Choose at least one day.
+                    {t('Choose at least one day.')}
                   </small>
                 )}
-                {WEEKDAY_NAMES.map((name, index) => (
+                {weekdays.map((name, index) => (
                   <Label key={name} className="check">
                     <input
                       type="checkbox"
@@ -181,8 +219,8 @@ export function ScheduleForm({
             )}
             {shows('monthly') && (
               <Label>
-                Day of the month{scripted ? '' : ', when it repeats by month'}
-                <small>A shorter month uses its last day.</small>
+                {t(scripted ? 'Day of the month' : 'Day of the month, when it repeats by month')}
+                <small>{t('A shorter month uses its last day.')}</small>
                 <Input
                   name="monthDay"
                   type="number"
@@ -195,17 +233,17 @@ export function ScheduleForm({
               </Label>
             )}
             <Label>
-              Time
-              <small>The work appears within about 15 minutes of this.</small>
+              {t('Time')}
+              <small>{t('The work appears within about 15 minutes of this.')}</small>
               <Input name="at" type="time" required defaultValue={values?.at || '09:00'} />
             </Label>
             <Label>
-              Time zone
-              <small>The place whose clock shows that time.</small>
+              {t('Time zone')}
+              <small>{t('The place whose clock shows that time.')}</small>
               {/* Once the browser knows the zone, the list starts again from it. */}
               <NativeSelect key={zone} name="timeZone" required defaultValue={zone}>
                 <option value="" disabled>
-                  Choose a time zone
+                  {t('Choose a time zone')}
                 </option>
                 {[...(zone && !zones.includes(zone) ? [zone] : []), ...zones].map((one) => (
                   <option key={one} value={one}>
@@ -215,8 +253,8 @@ export function ScheduleForm({
               </NativeSelect>
             </Label>
             <Label>
-              Starts on
-              <small>It never falls before this date.</small>
+              {t('Starts on')}
+              <small>{t('It never falls before this date.')}</small>
               <Input
                 name="startsOn"
                 type="date"
@@ -225,8 +263,8 @@ export function ScheduleForm({
               />
             </Label>
             <Label>
-              Days until it is due
-              <small>Optional. 0 is the day it appears.</small>
+              {t('Days until it is due')}
+              <small>{t('Optional. 0 is the day it appears.')}</small>
               <Input
                 name="dueInDays"
                 type="number"
@@ -239,7 +277,7 @@ export function ScheduleForm({
           </fieldset>
         </div>
         <div className="form-section">
-          <h2 id="who-can-see-heading">Who can see it</h2>
+          <h2 id="who-can-see-heading">{t('Who can see it')}</h2>
           <fieldset className="group" aria-labelledby="who-can-see-heading">
             <div className="choice-list">
               {WHO_CAN_SEE.map((option) => (
@@ -251,23 +289,23 @@ export function ScheduleForm({
                     required
                     defaultChecked={(values?.classification || 'internal') === option.value}
                   />
-                  <strong>{option.label}</strong>
-                  <small>{option.who}</small>
+                  <WhoCanSeeWords label={option.label} who={option.who} />
                 </Label>
               ))}
             </div>
           </fieldset>
         </div>
         <div className="form-section">
-          <h2 id="done-when-heading">Done when</h2>
+          <h2 id="done-when-heading">{t('Done when')}</h2>
           <fieldset
             className="group"
             aria-labelledby="done-when-heading"
             aria-describedby="done-when-help"
           >
             <small id="done-when-help">
-              It cannot be marked done until what you tick is true. Tick nothing, and you confirm it
-              yourself.
+              {t(
+                'It cannot be marked done until what you tick is true. Tick nothing, and you confirm it yourself.',
+              )}
             </small>
             <Label className="check">
               <input
@@ -276,7 +314,7 @@ export function ScheduleForm({
                 value="artifact_exists"
                 defaultChecked={values?.criteria.includes('artifact_exists') ?? false}
               />
-              Someone attaches a file
+              {t('Someone attaches a file')}
             </Label>
             <Label className="check">
               <input
@@ -285,14 +323,19 @@ export function ScheduleForm({
                 value="reviewer_approved"
                 defaultChecked={values?.criteria.includes('reviewer_approved') ?? false}
               />
-              A reviewer approves
+              {t('A reviewer approves')}
             </Label>
           </fieldset>
         </div>
         <div className="row">
-          <SubmitButton>Save repeating work</SubmitButton>
-          <Link className="button secondary" href={`/o/${organizationId}/work/repeating`}>
-            Cancel
+          <SubmitButton>
+            {copied ? t('Save and end the old one') : t('Save repeating work')}
+          </SubmitButton>
+          <Link
+            className="button secondary"
+            href={`/o/${organizationId}/work/repeating${copied ? `/${copied.id}` : ''}`}
+          >
+            {t('Cancel')}
           </Link>
         </div>
       </form>

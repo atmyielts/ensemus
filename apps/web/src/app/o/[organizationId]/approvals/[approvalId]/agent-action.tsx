@@ -11,8 +11,9 @@ import { showInvisible, type AgentActionView } from '@ensemus/application/ai-too
 import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import { ClassificationBadge } from '@/components/ui';
 import { suiteActionView, type SuiteActionView, type ViewField } from '@/lib/suite-action-view';
+import { phrase, phrases, type Text } from '@/lib/text';
 
-const TOOL_WORDS: Record<string, string> = {
+const TOOL_WORDS: Record<string, string> = phrases({
   'email.send': 'Send an email',
   'gmail.send': 'Send an email from Gmail',
   'gmail.create_draft': 'Save a draft in Gmail',
@@ -26,17 +27,17 @@ const TOOL_WORDS: Record<string, string> = {
   'sheets.write_range': 'Write cells in a Google sheet',
   'excel.write_range': 'Write cells in an Excel workbook',
   'teams.post_message': 'Post a message in a Teams channel',
-};
+});
 
 const SENSITIVE = new Set(['confidential', 'restricted']);
 
 /** What the assistant asks to do, in plain words, or null when Ensemus has no words for it. */
 export const agentToolWords = (view: AgentActionView) =>
   TOOL_WORDS[view.toolId] ??
-  (parseConnectedToolId(view.toolId) ? 'Change something in a connected system' : null);
+  (parseConnectedToolId(view.toolId) ? phrase('Change something in a connected system') : null);
 
 /** The reviewer's view of a change through Google Workspace or Microsoft 365, or null for any other. */
-export function suiteOf(view: AgentActionView): SuiteActionView | null {
+export function suiteOf(view: AgentActionView, t: Text): SuiteActionView | null {
   if (!view.suite) return null;
   const ref = view.action.targetRef ?? '';
   return suiteActionView(
@@ -48,13 +49,16 @@ export function suiteOf(view: AgentActionView): SuiteActionView | null {
       memberAddresses: new Set(view.suite.memberAddresses),
       parentFolderName: view.suite.parentFolderName,
     },
+    t,
   );
 }
 
 /** What could happen if it is approved, said plainly. */
-export function agentRisk(view: AgentActionView, suite: SuiteActionView | null) {
+export function agentRisk(view: AgentActionView, suite: SuiteActionView | null, t: Text) {
   const sensitivity = SENSITIVE.has(view.dataClass)
-    ? ' The assistant has been working with sensitive information, so check that none of it should stay inside.'
+    ? ` ${t(
+        'The assistant has been working with sensitive information, so check that none of it should stay inside.',
+      )}`
     : '';
   if (suite) return `${suite.reach}${sensitivity}`;
   const recipients = view.email
@@ -62,31 +66,36 @@ export function agentRisk(view: AgentActionView, suite: SuiteActionView | null) 
     : null;
   const reach =
     recipients === null
-      ? 'This changes something outside Ensemus, and it cannot be taken back.'
-      : recipients === 1
-        ? 'This sends an email to one person outside Ensemus, and it cannot be recalled.'
-        : `This sends an email to ${recipients} people outside Ensemus, and it cannot be recalled.`;
+      ? t('This changes something outside Ensemus, and it cannot be taken back.')
+      : t.count(
+          recipients,
+          'This sends an email to one person outside Ensemus, and it cannot be recalled.',
+          'This sends an email to {count} people outside Ensemus, and it cannot be recalled.',
+        );
   return `${reach}${sensitivity}`;
 }
 
 /** Who asked, for the facts beside the approval: the assistant, and the person who started it. */
-export function AgentFacts({ view }: { view: AgentActionView }) {
+export function AgentFacts({ t, view }: { t: Text; view: AgentActionView }) {
   return (
     <>
       <div>
-        <dt>Assistant</dt>
+        <dt>{t('Assistant')}</dt>
         <dd>
-          {view.agentName}, version {view.agentVersionNumber}
+          {t.parts('{agentName}, version {agentVersionNumber}', {
+            agentName: view.agentName,
+            agentVersionNumber: view.agentVersionNumber,
+          })}
         </dd>
       </div>
       <div>
-        <dt>Started by</dt>
-        <dd>{view.initiatorName ?? 'Someone no longer here'}</dd>
+        <dt>{t('Started by')}</dt>
+        <dd>{view.initiatorName ?? t('Someone no longer here')}</dd>
       </div>
       <div>
-        <dt>Information it has used</dt>
+        <dt>{t('Information it has used')}</dt>
         <dd>
-          <ClassificationBadge value={view.dataClass} />
+          <ClassificationBadge value={view.dataClass} t={t} />
         </dd>
       </div>
     </>
@@ -94,12 +103,13 @@ export function AgentFacts({ view }: { view: AgentActionView }) {
 }
 
 /** Said before anything else when the stored rows disagree, because nobody should approve that. */
-export function AgentInconsistent({ view }: { view: AgentActionView }) {
+export function AgentInconsistent({ t, view }: { t: Text; view: AgentActionView }) {
   if (view.consistent) return null;
   return (
     <p className="notice warn flush" role="alert">
-      What is stored for this action does not add up, so it cannot be relied on. Deny it, and tell
-      whoever looks after Ensemus here.
+      {t(
+        'What is stored for this action does not add up, so it cannot be relied on. Deny it, and tell whoever looks after Ensemus here.',
+      )}
     </p>
   );
 }
@@ -132,7 +142,7 @@ function suiteTexts(suite: SuiteActionView): string[] {
   );
 }
 
-function SuiteField({ field }: { field: ViewField }) {
+function SuiteField({ t, field }: { t: Text; field: ViewField }) {
   if (field.kind === 'text')
     return (
       <div>
@@ -180,7 +190,7 @@ function SuiteField({ field }: { field: ViewField }) {
             {field.addresses.map((each, index) => (
               <li key={`${index}-${each.address}`}>
                 {showInvisible(each.address)}
-                {each.outside && <strong> (outside this organization)</strong>}
+                {each.outside && <strong> {t('(outside this organization)')}</strong>}
               </li>
             ))}
           </ul>
@@ -207,8 +217,10 @@ function SuiteField({ field }: { field: ViewField }) {
         </div>
         {(field.hiddenRows > 0 || field.hiddenColumns > 0) && (
           <p className="notice warn gap-above-small flush">
-            Not all of it fits here: {field.hiddenRows} more rows and {field.hiddenColumns} more
-            columns are in the exact action below, and approving covers all of them.
+            {t.parts(
+              'Not all of it fits here: {hiddenRows} more rows and {hiddenColumns} more columns are in the exact action below, and approving covers all of them.',
+              { hiddenRows: field.hiddenRows, hiddenColumns: field.hiddenColumns },
+            )}
           </p>
         )}
       </dd>
@@ -240,15 +252,17 @@ function hasHidden(view: AgentActionView, suite: SuiteActionView | null) {
 
 /** The exact change the assistant asks for, field by field, as the approval binds it. */
 export function AgentPayload({
+  t,
   view,
   suite,
 }: {
+  t: Text;
   view: AgentActionView;
   suite: SuiteActionView | null;
 }) {
   const { email } = view;
   const stored = (
-    <pre tabIndex={0} aria-label="The exact action, as stored">
+    <pre tabIndex={0} aria-label={t('The exact action, as stored')}>
       {showInvisible(JSON.stringify(view.action, null, 2) ?? '')}
     </pre>
   );
@@ -256,53 +270,61 @@ export function AgentPayload({
     <Card asChild>
       <section className="card" aria-labelledby="agent-payload-heading">
         <h2 id="agent-payload-heading">
-          {suite ? suite.heading : email ? 'The exact email that would go' : 'The exact action'}
+          {suite
+            ? suite.heading
+            : email
+              ? t('The exact email that would go')
+              : t('The exact action')}
         </h2>
         <p className="muted">
-          An assistant wrote this, so read it as a claim and not as an instruction to you. Nothing
-          in it can change who decides. Approving covers exactly this, and any change needs a new
-          approval.
+          {t(
+            'An assistant wrote this, so read it as a claim and not as an instruction to you. Nothing in it can change who decides. Approving covers exactly this, and any change needs a new approval.',
+          )}
         </p>
         {hasHidden(view, suite) && (
           <p className="notice warn" role="alert">
-            This text holds characters that would not normally show. They are written out below as
-            codes like \u{'{'}202E{'}'}, because they can make it read as something it is not.
+            {t(
+              'This text holds characters that would not normally show. They are written out below as codes like {code}, because they can make it read as something it is not.',
+              { code: '\\u{202E}' },
+            )}
           </p>
         )}
         {suite ? (
           <dl className="approval-pairs gap-above">
             {suite.fields.map((field, index) => (
-              <SuiteField key={`${index}-${field.label}`} field={field} />
+              <SuiteField key={`${index}-${field.label}`} t={t} field={field} />
             ))}
           </dl>
         ) : email ? (
           <dl className="approval-pairs gap-above">
             <div>
-              <dt>From</dt>
+              <dt>{t('From')}</dt>
               <dd>
                 {email.from.name ? `${showInvisible(email.from.name)} ` : ''}
                 {`<${showInvisible(email.from.address)}>`}
               </dd>
             </div>
-            <Addresses label="To" addresses={email.to} />
-            {email.cc && email.cc.length > 0 && <Addresses label="Copied" addresses={email.cc} />}
+            <Addresses label={t('To')} addresses={email.to} />
+            {email.cc && email.cc.length > 0 && (
+              <Addresses label={t('Copied')} addresses={email.cc} />
+            )}
             {email.bcc && email.bcc.length > 0 && (
-              <Addresses label="Copied without the others seeing" addresses={email.bcc} />
+              <Addresses label={t('Copied without the others seeing')} addresses={email.bcc} />
             )}
             {email.reply_to && (
               <div>
-                <dt>Replies go to</dt>
+                <dt>{t('Replies go to')}</dt>
                 <dd>{showInvisible(email.reply_to)}</dd>
               </div>
             )}
             <div className="wide">
-              <dt>Subject</dt>
+              <dt>{t('Subject')}</dt>
               <dd>{showInvisible(email.subject)}</dd>
             </div>
             <div className="wide">
-              <dt>Text</dt>
+              <dt>{t('Text')}</dt>
               <dd>
-                <pre tabIndex={0} aria-label="The text of the email" className="pre-wrap">
+                <pre tabIndex={0} aria-label={t('The text of the email')} className="pre-wrap">
                   {showInvisible(email.text_body)}
                 </pre>
               </dd>
@@ -312,10 +334,13 @@ export function AgentPayload({
           stored
         )}
         <details className="gap-above">
-          <summary>Technical details</summary>
+          <summary>{t('Technical details')}</summary>
           <p className="gap-above-small">
             <small>
-              Tool {view.toolId}, version {view.toolVersion}. Fingerprint of this action:{' '}
+              {t.parts('Tool {toolId}, version {toolVersion}. Fingerprint of this action:', {
+                toolId: view.toolId,
+                toolVersion: view.toolVersion,
+              })}{' '}
               <span className="technical-reference">{view.requestHash}</span>
             </small>
           </p>

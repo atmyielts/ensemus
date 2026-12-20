@@ -5,6 +5,9 @@ import {
   claimSetupToken,
   openAuthDatabase,
   recordSessionAssurance,
+  endSessions,
+  readPersonLanguage,
+  savePersonLanguage,
   revokeSessionAssurances,
   reserveMfaAttempt,
   readMfaEnrollmentState,
@@ -531,6 +534,14 @@ export function createAuth(options: AuthOptions) {
     sso,
     submitCredentials,
     readInteractiveSession,
+    /** Signs a person out everywhere, before access that was turned off is given back (ADR-072). */
+    endSessions: (userId: string) => endSessions(db, userId),
+    /** The language a person chose, kept with them so messages can be written in it (ADR-075). */
+    language: {
+      read: (userId: string) => readPersonLanguage(db, userId),
+      save: (userId: string, language: 'en' | 'uz' | 'ru', saving?: { onlyIfUnset?: boolean }) =>
+        savePersonLanguage(db, userId, language, saving),
+    },
     /** Account recovery and verification. Each fails closed where `mail` was not given. */
     account,
     mailEnabled: mail !== null,

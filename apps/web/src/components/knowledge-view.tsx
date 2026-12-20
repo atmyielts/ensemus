@@ -3,43 +3,70 @@ import Link from 'next/link';
 import { formatDateTime } from './ui';
 import type { ReactNode } from 'react';
 import { safeKnowledgeSourceUrl, knowledgeCostLabel } from '@/lib/knowledge-view';
+import { ENGLISH, phrases, type Text } from '@/lib/text';
 
-export const KNOWLEDGE_CLASSES = [
+export const KNOWLEDGE_CLASSES = phrases([
   { value: 'restricted', label: 'Restricted' },
   { value: 'confidential', label: 'Confidential' },
   { value: 'internal', label: 'Internal' },
   { value: 'public', label: 'Public' },
-];
+]);
 
 /** A level of privacy with the words that explain it, shown as one described choice. */
 export type DescribedChoice = { value: string; label: string; description: string };
 
 /** What each level means for a document. It matches who the document may be shared with. */
-const SOURCE_LEVEL_MEANING: Record<string, string> = {
+const SOURCE_LEVEL_MEANING: Record<string, string> = phrases({
   public: 'Nothing private in it. You can share it with everyone in the company.',
   internal: 'For people in the company. You can share it with everyone here.',
   confidential: 'Business-sensitive. You can share it with named people and teams.',
   restricted: 'The most private. You can share it only with people you name.',
-};
+});
 /** What each level means for a question someone asks. */
-const QUESTION_LEVEL_MEANING: Record<string, string> = {
+const QUESTION_LEVEL_MEANING: Record<string, string> = phrases({
   public: 'Nothing private in the question.',
   internal: 'Everyday company matters.',
   confidential: 'Business-sensitive details, such as prices, plans or contracts.',
   restricted: 'The most private details, such as personal information about someone.',
-};
+});
+const levelLabel = (value: string) =>
+  KNOWLEDGE_CLASSES.find((option) => option.value === value)?.label ?? value;
 const LEVEL_ORDER = ['public', 'internal', 'confidential', 'restricted'];
-const levelChoices = (meaning: Record<string, string>, allowed?: readonly string[]) =>
+const levelChoices = (
+  meaning: Record<string, string>,
+  t: Text,
+  allowed?: readonly string[],
+): DescribedChoice[] =>
   LEVEL_ORDER.filter((value) => !allowed || allowed.includes(value)).map((value) => ({
     value,
-    label: KNOWLEDGE_CLASSES.find((option) => option.value === value)?.label ?? value,
-    description: meaning[value] ?? '',
+    label: t(levelLabel(value)),
+    description: t(meaning[value] ?? ''),
   }));
 /** Levels for a document, from the most open to the most private. */
-export const sourceLevelChoices = (allowed?: readonly string[]) =>
-  levelChoices(SOURCE_LEVEL_MEANING, allowed);
+export const sourceLevelChoices = (allowed?: readonly string[], t: Text = ENGLISH) =>
+  levelChoices(SOURCE_LEVEL_MEANING, t, allowed);
 /** Levels for a question, from the most open to the most private. */
-export const questionLevelChoices = () => levelChoices(QUESTION_LEVEL_MEANING);
+export const questionLevelChoices = (t: Text = ENGLISH) => levelChoices(QUESTION_LEVEL_MEANING, t);
+type AnswerModel = { approvalId: string; models: readonly string[]; maxClassification: string };
+/** The approved AI models a question can go to, each with the most private question it may take. */
+export const answerModelChoices = (models: readonly AnswerModel[], t: Text = ENGLISH) =>
+  models.map((model) => ({
+    value: model.approvalId,
+    label: model.models.join(t(' or ')),
+    description: t('For questions up to {level}.', {
+      level: t(levelLabel(model.maxClassification)),
+    }),
+  }));
+/** The most private level any approved model may answer at, or null when every level is covered. */
+export const highestAnswerLevel = (models: readonly AnswerModel[]) => {
+  const highest = Math.max(
+    ...models.map((model) => LEVEL_ORDER.indexOf(model.maxClassification)),
+    -1,
+  );
+  return highest < 0 || highest === LEVEL_ORDER.length - 1
+    ? null
+    : levelLabel(LEVEL_ORDER[highest]!);
+};
 
 /**
  * One radio per choice, each with a line that says what it means. It is a native radio group, so it
@@ -97,21 +124,31 @@ export function DescribedChoices({
   );
 }
 
-export function SourceLink({ url, children }: { url: string | null; children?: ReactNode }) {
+export function SourceLink({
+  t = ENGLISH,
+  url,
+  children,
+}: {
+  t?: Text;
+  url: string | null;
+  children?: ReactNode;
+}) {
   const safe = safeKnowledgeSourceUrl(url);
   if (!safe) return null;
   return (
     <a href={safe} target="_blank" rel="noreferrer noopener" referrerPolicy="no-referrer">
-      {children ?? 'Open original source'}
+      {children ?? t('Open original source')}
     </a>
   );
 }
 
 /** A passage an answer or fact rests on: the words first, then where they came from and how fresh. */
 export function KnowledgeCitation({
+  t = ENGLISH,
   organizationId,
   citation,
 }: {
+  t?: Text;
   organizationId: string;
   citation: {
     sourceId: string;
@@ -134,19 +171,28 @@ export function KnowledgeCitation({
           </Link>
         </h3>
         <p className="muted">
-          {superseded ? 'From an earlier version of this document' : 'From the current version'}
-          {citation.sourceVersion ? <> (version {citation.sourceVersion})</> : null}
-          {citation.sourceModifiedAt ? (
-            <> · last changed {formatDateTime(citation.sourceModifiedAt)}</>
-          ) : null}
+          {superseded
+            ? t('From an earlier version of this document')
+            : t('From the current version')}
+          {citation.sourceVersion &&
+            ` ${t('(version {version})', { version: citation.sourceVersion })}`}
+          {citation.sourceModifiedAt && (
+            <>
+              {' '}
+              {t.parts('· last changed {when}', {
+                when: formatDateTime(citation.sourceModifiedAt, t.language),
+              })}
+            </>
+          )}
         </p>
         {superseded && (
           <p className="notice warn flush">
-            A newer version of this document has arrived since. Check this passage before you rely
-            on it.
+            {t(
+              'A newer version of this document has arrived since. Check this passage before you rely on it.',
+            )}
           </p>
         )}
-        <SourceLink url={citation.sourceUrl ?? null} />
+        <SourceLink t={t} url={citation.sourceUrl ?? null} />
       </footer>
     </article>
   );

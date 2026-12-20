@@ -1,5 +1,7 @@
 // What the live parts of the workspace say and when they hold back. Pure, so each choice can be tested.
 
+import { ENGLISH, type Text } from './text';
+
 export type LiveCounts = { unread: number; waiting: number };
 export type LiveWorkspaceState = LiveCounts & { stamp: string };
 
@@ -21,19 +23,19 @@ export function readWorkspaceState(data: string): LiveWorkspaceState | null {
   }
 }
 
-const decisions = (count: number) =>
-  count === 1 ? '1 decision is waiting for you.' : `${count} decisions are waiting for you.`;
-const notices = (count: number) =>
-  count === 1 ? '1 unread item in your inbox.' : `${count} unread items in your inbox.`;
+const decisions = (count: number, t: Text) =>
+  t.count(count, '1 decision is waiting for you.', '{count} decisions are waiting for you.');
+const notices = (count: number, t: Text) =>
+  t.count(count, '1 unread item in your inbox.', '{count} unread items in your inbox.');
 
 /**
  * What a screen reader hears when the counts move. Only more to do is worth a word: a count going down is
  * usually this same person dealing with it, and they know.
  */
-export function newsSentence(before: LiveCounts, after: LiveCounts): string {
+export function newsSentence(before: LiveCounts, after: LiveCounts, t: Text = ENGLISH): string {
   return [
-    ...(after.waiting > before.waiting ? [decisions(after.waiting)] : []),
-    ...(after.unread > before.unread ? [notices(after.unread)] : []),
+    ...(after.waiting > before.waiting ? [decisions(after.waiting, t)] : []),
+    ...(after.unread > before.unread ? [notices(after.unread, t)] : []),
   ].join(' ');
 }
 

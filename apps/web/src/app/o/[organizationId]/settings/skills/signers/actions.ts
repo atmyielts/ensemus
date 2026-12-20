@@ -18,6 +18,7 @@ import { stepUpPath } from '@/lib/step-up';
 import { requireTenant } from '@/server/tenant';
 import { getRuntime } from '@/server/runtime';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
+import { inWords } from '@/server/language';
 import { getSkillFeatureGate } from '@/server/skill-runtime';
 import type { SignerFormState } from './form-state';
 const text = (form: FormData, name: string) => {
@@ -61,7 +62,7 @@ export async function addSignerAction(
     display_name: text(form, 'displayName'),
     public_key_base64: text(form, 'publicKey'),
   });
-  if (!body.success) return { code: 'SKILL_SIGNER_KEY_INVALID' };
+  if (!body.success) return inWords({ code: 'SKILL_SIGNER_KEY_INVALID' });
   try {
     const publicKey = Buffer.from(body.data.public_key_base64, 'base64');
     if (publicKey.toString('base64') !== body.data.public_key_base64)
@@ -73,7 +74,7 @@ export async function addSignerAction(
     revalidatePath(back(id));
     return { added: { displayName: row.displayName, keyId: row.keyId } };
   } catch (error) {
-    return { code: await refusal(database, context, error) };
+    return inWords({ code: await refusal(database, context, error) });
   }
 }
 export async function revokeSignerAction(form: FormData): Promise<void> {

@@ -7,6 +7,7 @@ import { SubmitButton } from '@/components/submit-button';
 import { formatDateTime } from '@/components/ui';
 import { Card } from '@/components/ui/card';
 import { checkedAdvice, checkedName, durationWords, summariseChecks } from '@/lib/assistant-checks';
+import { ENGLISH, type Text } from '@/lib/text';
 import { runAssistantChecksAction } from '@/server/studio-actions';
 
 /** What was checked, what came of it, and the one button that asks for it. Every state has a next step. */
@@ -16,6 +17,7 @@ export function AssistantChecks({
   checks,
   mayRun,
   open,
+  t = ENGLISH,
 }: {
   organizationId: string;
   reviewId: string;
@@ -24,6 +26,7 @@ export function AssistantChecks({
   mayRun: boolean;
   /** The review can still be published, and the draft is still the one it is about. */
   open: boolean;
+  t?: Text;
 }) {
   const summary = summariseChecks(checks);
   const report = checks?.report ?? null;
@@ -32,17 +35,19 @@ export function AssistantChecks({
   return (
     <Card asChild>
       <section className="card" aria-labelledby="assistant-checks" id="checks">
-        <h2 id="assistant-checks">Checks on a real model</h2>
+        <h2 id="assistant-checks">{t('Checks on a real model')}</h2>
         <div
           className={`notice gap-above ${summary.tone === 'plain' ? '' : summary.tone}`}
           role="status"
         >
           <p>
-            <strong>{summary.heading}.</strong> {summary.text}
+            <strong>{t(summary.heading)}.</strong> {t(summary.text)}
           </p>
           {summary.link && (
             <p className="gap-above-small">
-              <Link href={`/o/${organizationId}/${summary.link.path}`}>{summary.link.label}</Link>
+              <Link href={`/o/${organizationId}/${summary.link.path}`}>
+                {t(summary.link.label)}
+              </Link>
             </p>
           )}
         </div>
@@ -50,50 +55,50 @@ export function AssistantChecks({
           <div className="gap-above">
             <ResourceRefresh active />
             <p className="link-line gap-above-small">
-              <Link href={`${here}#checks`}>See how it is going</Link>
+              <Link href={`${here}#checks`}>{t('See how it is going')}</Link>
             </p>
           </div>
         )}
         {report && (
           <>
-            <ul className="list gap-above" aria-label="What was checked">
+            <ul className="list gap-above" aria-label={t('What was checked')}>
               {report.case_results.map((result) => (
                 <li key={result.id}>
                   <span>
-                    <strong>{checkedName(result.id)}</strong>
+                    <strong>{t(checkedName(result.id))}</strong>
                     {!result.passed && (
                       <>
                         <br />
-                        <small>{checkedAdvice(result.id)}</small>
+                        <small>{t(checkedAdvice(result.id))}</small>
                       </>
                     )}
                   </span>
                   <span className={`badge ${result.passed ? 'done' : 'bad'}`}>
-                    {result.passed ? 'Passed' : 'Did not pass'}
+                    {t(result.passed ? 'Passed' : 'Did not pass')}
                   </span>
                 </li>
               ))}
             </ul>
             <dl className="facts gap-above">
               <div>
-                <dt>Model</dt>
+                <dt>{t('Model')}</dt>
                 <dd>{checks?.modelName}</dd>
               </div>
               <div>
-                <dt>Cost, by your own prices</dt>
+                <dt>{t('Cost, by your own prices')}</dt>
                 <dd>{formatMicrosUsd(report.cost_micros)}</dd>
               </div>
               <div>
-                <dt>Model time</dt>
-                <dd>{durationWords(report.latency_ms)}</dd>
+                <dt>{t('Model time')}</dt>
+                <dd>{durationWords(report.latency_ms, t)}</dd>
               </div>
               <div>
-                <dt>Finished</dt>
-                <dd>{checks?.finishedAt ? formatDateTime(checks.finishedAt) : ''}</dd>
+                <dt>{t('Finished')}</dt>
+                <dd>{checks?.finishedAt ? formatDateTime(checks.finishedAt, t.language) : ''}</dd>
               </div>
               <div>
-                <dt>Counts until</dt>
-                <dd>{formatDateTime(new Date(report.expires_at))}</dd>
+                <dt>{t('Counts until')}</dt>
+                <dd>{formatDateTime(new Date(report.expires_at), t.language)}</dd>
               </div>
             </dl>
           </>
@@ -107,13 +112,15 @@ export function AssistantChecks({
               <input type="hidden" name="requestKey" value={randomUUID()} />
               <SubmitButton
                 className={summary.usable ? 'secondary' : undefined}
-                working="Asking for the checks"
+                working={t('Asking for the checks')}
               >
-                {summary.runLabel}
+                {t(summary.runLabel)}
               </SubmitButton>
             </form>
           ) : (
-            <p className="muted gap-above">Someone who can publish assistants can run these.</p>
+            <p className="muted gap-above">
+              {t('Someone who can publish assistants can run these.')}
+            </p>
           ))}
       </section>
     </Card>

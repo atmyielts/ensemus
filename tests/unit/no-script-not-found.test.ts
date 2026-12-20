@@ -12,10 +12,14 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   HOLD_LIMIT,
   NOT_FOUND_COPY,
+  NOT_FOUND_IN,
   decodeBody,
   installNoScriptNotFound,
+  languageOfCookies,
   withNoScriptNotFound,
 } from '../../apps/web/no-script-not-found.mjs';
+import { LANGUAGES } from '../../apps/web/src/lib/languages';
+import { textIn } from '../../apps/web/src/lib/words';
 
 const nextRequire = createRequire(new URL('../../apps/web/package.json', import.meta.url));
 type Middleware = (req: http.IncomingMessage, res: http.ServerResponse, next: () => void) => void;
@@ -137,6 +141,22 @@ describe('the document it changes', () => {
       'utf8',
     );
     for (const words of Object.values(NOT_FOUND_COPY)) expect(page).toContain(words);
+  });
+
+  it('says it in the language the visitor chose, in the same words as the page', () => {
+    expect(Object.keys(NOT_FOUND_IN).sort()).toEqual([...LANGUAGES].sort());
+    for (const language of LANGUAGES) {
+      const t = textIn(language);
+      for (const part of ['title', 'body', 'home'] as const)
+        expect(NOT_FOUND_IN[language]?.[part]).toBe(t(NOT_FOUND_COPY[part]));
+      const html = withNoScriptNotFound(SHELL, language) ?? '';
+      expect(html).toContain(`<html id="__next_error__" lang="${language}">`);
+      expect(html).toContain(`<h1>${t('Page not found')}</h1>`);
+    }
+    expect(languageOfCookies('a=1; ensemus_lang=ru; b=2')).toBe('ru');
+    expect(languageOfCookies('ensemus_lang=uz')).toBe('uz');
+    for (const none of [undefined, '', 'xensemus_lang=ru', 'ensemus_lang=de', 'ensemus_lang=<b>'])
+      expect(languageOfCookies(none)).toBe('en');
   });
 
   it('keeps a language the shell already names', () => {

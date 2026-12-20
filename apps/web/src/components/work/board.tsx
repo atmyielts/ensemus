@@ -7,6 +7,7 @@ import { ClassificationBadge, formatDate } from '@/components/ui';
 import { workListHref, type WorkListAddress } from '@/lib/work-list-address';
 import { moveLabel, offeredMoves, WORK_STATUS_LABEL } from '@/lib/work-view';
 import { transitionWorkAction } from '@/server/work-actions';
+import { type Text } from '@/lib/text';
 
 type Columns = Awaited<ReturnType<typeof getWorkBoard>>;
 
@@ -15,12 +16,14 @@ type Columns = Awaited<ReturnType<typeof getWorkBoard>>;
  * a mouse nor JavaScript. Going round again asks for a reason, which is asked on that page.
  */
 export function WorkBoard({
+  t,
   organizationId,
   columns,
   address,
   me,
   now,
 }: {
+  t: Text;
   organizationId: string;
   columns: Columns;
   address: WorkListAddress;
@@ -38,7 +41,7 @@ export function WorkBoard({
       <div
         className="flex gap-3 overflow-x-auto py-4"
         role="region"
-        aria-label="Work by status"
+        aria-label={t('Work by status')}
         tabIndex={0}
       >
         {shown.map((column) => (
@@ -48,11 +51,11 @@ export function WorkBoard({
             aria-labelledby={`column-${column.status}`}
           >
             <h2 className="flex items-center gap-2 text-sm" id={`column-${column.status}`}>
-              {WORK_STATUS_LABEL[column.status]} <span className="count">{column.total}</span>
+              {t(WORK_STATUS_LABEL[column.status])} <span className="count">{column.total}</span>
             </h2>
             {column.items.length === 0 ? (
               <p className="muted">
-                <small>Nothing here.</small>
+                <small>{t('Nothing here.')}</small>
               </p>
             ) : (
               <ul className="flex flex-col gap-2" role="list">
@@ -78,29 +81,30 @@ export function WorkBoard({
                         {work.title}
                       </Link>
                       <small>
-                        <span className="visually-hidden">Owner: </span>
-                        {work.ownerName ?? 'Owner unknown'}
+                        <span className="visually-hidden">{t('Owner:')} </span>
+                        {work.ownerName ?? t('Owner unknown')}
                         {work.dueAt && (
                           <>
                             {' · '}
-                            {isOverdue(work.dueAt, now) && !needsReason ? 'Was due ' : 'Due '}
-                            {formatDate(work.dueAt)}
+                            {isOverdue(work.dueAt, now) && !needsReason
+                              ? t('Was due {date}', { date: formatDate(work.dueAt, t.language) })
+                              : t('Due {date}', { date: formatDate(work.dueAt, t.language) })}
                           </>
                         )}
                       </small>
                       {work.classification !== 'internal' && (
                         <span>
-                          <span className="visually-hidden">Who can see this: </span>
-                          <ClassificationBadge value={work.classification} />
+                          <span className="visually-hidden">{t('Who can see this:')} </span>
+                          <ClassificationBadge value={work.classification} t={t} />
                         </span>
                       )}
                       {work.isHeldUp && (status === 'queued' || status === 'blocked') && (
-                        <small>Waiting for other work to finish.</small>
+                        <small>{t('Waiting for other work to finish.')}</small>
                       )}
                       {moves.length > 0 && (
                         <div className="flex flex-wrap gap-1.5">
                           {moves.map((to) => {
-                            const words = moveLabel(status, to, criteria.length === 0);
+                            const words = t(moveLabel(status, to, criteria.length === 0) ?? '');
                             return (
                               <form key={to} action={transitionWorkAction}>
                                 <input type="hidden" name="organizationId" value={organizationId} />
@@ -132,7 +136,7 @@ export function WorkBoard({
                   status: column.status,
                 })}
               >
-                See all {column.total} in the list
+                {t.parts('See all {total} in the list', { total: column.total })}
               </Link>
             )}
           </section>

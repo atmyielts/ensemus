@@ -2,18 +2,20 @@ import { getAssistantMemory } from '@ensemus/application/assistant-memory';
 import Link from 'next/link';
 import { ConfirmForm } from '@/components/confirm-form';
 import { BackLink, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
+import { phrases } from '@/lib/text';
 import { forgetFactAction } from '@/server/assistant-memory-actions';
+import { getText, titled } from '@/server/language';
 import { orNotFound, requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Assistant memory | Ensemus' };
+export const generateMetadata = titled('Assistant memory');
 
-const OUTCOME: Readonly<Record<string, string>> = {
+const OUTCOME: Readonly<Record<string, string>> = phrases({
   FORGOTTEN: 'Forgotten.',
   ALREADY_GONE: 'It had already gone.',
   HELD: 'Not forgotten: a legal hold keeps it.',
   STILL_REFERENCED: 'Not forgotten: a newer fact replaced it, and still points to it.',
   FAILED: 'Not forgotten. Ask again later.',
-};
+});
 
 const claimText = (claim: unknown) => {
   const text = typeof claim === 'string' ? claim : JSON.stringify(claim);
@@ -27,6 +29,7 @@ export default async function AssistantMemoryPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string; after?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const query = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -37,41 +40,46 @@ export default async function AssistantMemoryPage({
   );
   return (
     <>
-      <BackLink href={`${base}/automation`}>Automation</BackLink>
+      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
       <PageHead
-        title="Assistant memory"
-        description="Assistants are given your company's verified facts, and nothing else they remember. People propose and review facts in Knowledge. Here you can have a fact forgotten."
+        title={t('Assistant memory')}
+        description={t(
+          "Assistants are given your company's verified facts, and nothing else they remember. People propose and review facts in Knowledge. Here you can have a fact forgotten.",
+        )}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       {query.notice === 'requested' && (
         <p className="notice good" role="status">
-          Asked. It is forgotten within a minute or so, unless something keeps it.
+          {t('Asked. It is forgotten within a minute or so, unless something keeps it.')}
         </p>
       )}
       <div className="stack">
         <section className="card fields" aria-labelledby="facts-heading">
-          <h2 id="facts-heading">What assistants are given</h2>
+          <h2 id="facts-heading">{t('What assistants are given')}</h2>
           <p className="muted">
-            To check a proposed fact, use{' '}
-            <Link href={`${base}/knowledge/facts`}>Knowledge facts</Link>.
+            {t.parts('To check a proposed fact, use {link}.', {
+              link: <Link href={`${base}/knowledge/facts`}>{t('Knowledge facts')}</Link>,
+            })}
           </p>
-          {memory.facts.length === 0 && <p className="muted">No verified facts yet.</p>}
+          {memory.facts.length === 0 && <p className="muted">{t('No verified facts yet.')}</p>}
           {memory.facts.map((fact) => (
             <div key={fact.id} className="form-section fields">
               <p>
                 <strong>{fact.predicate}</strong>: {claimText(fact.claim)}
               </p>
               {pending.has(fact.id) ? (
-                <p className="muted">Being forgotten.</p>
+                <p className="muted">{t('Being forgotten.')}</p>
               ) : (
                 <ConfirmForm
                   action={forgetFactAction.bind(null, organizationId)}
                   fields={<input type="hidden" name="factId" value={fact.id} />}
-                  summary="Forget"
-                  summaryLabel={`Forget ${fact.predicate}`}
-                  consequence="It is deleted, with its evidence links, and assistants are no longer given it. This cannot be undone."
-                  confirmLabel="Forget it"
-                  reasonLabel="Why"
+                  summary={t('Forget')}
+                  summaryLabel={t('Forget {name}', { name: fact.predicate })}
+                  consequence={t(
+                    'It is deleted, with its evidence links, and assistants are no longer given it. This cannot be undone.',
+                  )}
+                  confirmLabel={t('Forget it')}
+                  reasonLabel={t('Why')}
                 />
               )}
             </div>
@@ -79,21 +87,21 @@ export default async function AssistantMemoryPage({
           {memory.next && (
             <p>
               <Link href={`${base}/automation/memory?after=${encodeURIComponent(memory.next)}`}>
-                More facts
+                {t('More facts')}
               </Link>
             </p>
           )}
         </section>
         <section className="card fields" aria-labelledby="forget-heading">
-          <h2 id="forget-heading">Asked to forget</h2>
-          {memory.requests.length === 0 && <p className="muted">Nothing yet.</p>}
+          <h2 id="forget-heading">{t('Asked to forget')}</h2>
+          {memory.requests.length === 0 && <p className="muted">{t('Nothing yet.')}</p>}
           <ul>
             {memory.requests.map((request) => (
               <li key={request.id}>
-                {formatDateTime(request.requestedAt)}: {request.reason}.{' '}
+                {formatDateTime(request.requestedAt, t.language)}: {request.reason}.{' '}
                 {request.status === 'pending'
-                  ? 'Waiting.'
-                  : (OUTCOME[request.resultCode ?? ''] ?? 'Settled.')}
+                  ? t('Waiting.')
+                  : t(OUTCOME[request.resultCode ?? ''] ?? 'Settled.')}
               </li>
             ))}
           </ul>

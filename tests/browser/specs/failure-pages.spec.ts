@@ -2,13 +2,19 @@
 // reached by the real code path, and it is put back straight after. These run alone, by configuration.
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
-import { axeFindings, saveLook, sidewaysOverflow, THEMES, WIDTHS } from '../support/look';
+import {
+  axeFindings,
+  saveLook,
+  sidewaysOverflow,
+  switchTheme,
+  THEMES,
+  WIDTHS,
+} from '../support/look';
 
 async function checkEverywhere(page: Page, state: string) {
   const problems: Record<string, unknown> = {};
   for (const theme of THEMES) {
-    // Reduced motion, so colors have finished changing by the time axe measures them.
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+    await switchTheme(page, theme);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: width === 375 ? 812 : 800 });
       const label = `${theme}-${width}`;

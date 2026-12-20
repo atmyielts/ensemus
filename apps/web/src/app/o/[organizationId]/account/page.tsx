@@ -9,9 +9,11 @@ import { LANGUAGES, LANGUAGE_NAMES } from '@/lib/i18n';
 import { getLanguage } from '@/server/language';
 import { setLanguageAction } from '@/server/language-actions';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
 
-export const metadata = { title: 'Account | Ensemus' };
-const standingText: Record<string, { title: string; detail: string }> = {
+export const generateMetadata = titled('Account');
+const standingText: Record<string, { title: string; detail: string }> = phrases({
   active: {
     title: 'Your organization is active',
     detail: 'Everything is available. Your plan and each person’s access decide what they can do.',
@@ -31,7 +33,16 @@ const standingText: Record<string, { title: string; detail: string }> = {
     detail:
       'Work is paused during the transition. The account options available to your role appear below.',
   },
-};
+});
+/** Why the standing last changed, where Ensemus itself changed it. Any other reason is in the words of whoever did. */
+const REASONS: Record<string, string> = phrases({
+  COLLECTION_READ_ONLY: 'collection read only',
+  COLLECTION_SUSPEND: 'collection suspend',
+  COLLECTION_CLEARED: 'collection cleared',
+  PLAN_LIMIT_EXCEEDED: 'plan limit exceeded',
+  OFFBOARDING_REQUESTED: 'offboarding requested',
+  OFFBOARDING_CANCELLED: 'offboarding cancelled',
+});
 export default async function AccountPage({
   params,
   searchParams,
@@ -39,51 +50,68 @@ export default async function AccountPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ language?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const saved = (await searchParams).language === 'saved';
   const language = await getLanguage();
   const tenant = await requireAccountTenant(organizationId);
   const status = await orNotFound(getTenantStanding(tenant.database, tenant.context));
   const words = standingText[status.lifecycle]!;
-  const destinations = accountDestinations(organizationId, tenant.context.role);
+  const destinations = accountDestinations(organizationId, tenant.context.role).map((item) => ({
+    ...item,
+    label: t(item.label),
+    description: t(item.description),
+  }));
   return (
     <div className="stack">
       <PageHead
-        title="Account"
-        description="Your organization’s plan and standing, help from support, and your data."
+        title={t('Account')}
+        description={t('Your organization’s plan and standing, help from support, and your data.')}
       />
       <Card asChild>
         <section className="card" aria-labelledby="account-standing">
           <div className="spread">
-            <h2 id="account-standing">{words.title}</h2>
+            <h2 id="account-standing">{t(words.title)}</h2>
             <span className={`badge ${status.lifecycle === 'active' ? 'done' : 'attention'}`}>
-              {status.lifecycle === 'active' ? 'Active' : 'Needs attention'}
+              {status.lifecycle === 'active' ? t('Active') : t('Needs attention')}
             </span>
           </div>
-          <p className="gap-above-small">{words.detail}</p>
+          <p className="gap-above-small">{t(words.detail)}</p>
           {status.reasonCode && (
             <p className="muted">
-              Reason: {status.reasonCode.toLowerCase().replaceAll('_', ' ')}.
-              {status.changedAt && <> Changed {formatDateTime(status.changedAt)}.</>}
+              {t.parts('Reason: {value}.', {
+                value: t(
+                  REASONS[status.reasonCode] ??
+                    status.reasonCode.toLowerCase().replaceAll('_', ' '),
+                ),
+              })}
+              {status.changedAt && (
+                <>
+                  {' '}
+                  {t.parts('Changed {when}.', {
+                    when: formatDateTime(status.changedAt, t.language),
+                  })}
+                </>
+              )}
             </p>
           )}
         </section>
       </Card>
-      <nav aria-label="Account settings">
-        <DestinationList items={destinations} label="Account destinations" />
+      <nav aria-label={t('Account settings')}>
+        <DestinationList items={destinations} label={t('Account destinations')} />
       </nav>
       <Card asChild>
         <section className="card" aria-labelledby="account-language">
-          <h2 id="account-language">Language</h2>
+          <h2 id="account-language">{t('Language')}</h2>
           {saved && (
             <p className="notice good" role="status">
-              Saved for this browser.
+              {t('Language saved.')}
             </p>
           )}
           <form className="fields" action={setLanguageAction}>
             <input type="hidden" name="organizationId" value={organizationId} />
             <Label>
-              Language for menus
+              {t('Language for menus and pages')}
               <NativeSelect name="language" defaultValue={language}>
                 {LANGUAGES.map((code) => (
                   <option key={code} value={code} lang={code}>
@@ -93,11 +121,12 @@ export default async function AccountPage({
               </NativeSelect>
             </Label>
             <p className="muted">
-              Oʻzbekcha and Русский cover the menus so far; pages not yet translated stay in
-              English. This browser remembers your choice.
+              {t(
+                'Pages and the emails we send you follow this choice. What people write stays as they wrote it.',
+              )}
             </p>
             <div>
-              <SubmitButton working="Saving">Save language</SubmitButton>
+              <SubmitButton working={t('Saving')}>{t('Save language')}</SubmitButton>
             </div>
           </form>
         </section>

@@ -7,14 +7,22 @@ import Link from 'next/link';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
 import { Label } from '@/components/ui/label';
+import type { Text } from '@/lib/text';
 import {
   cancelPaymentLinkAction,
   draftPaymentLinkAction,
   savePaymentSettingsAction,
 } from '@/server/payment-link-actions';
+import { getText, titled } from '@/server/language';
 import { orNotFound, requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Payme and Click links | Ensemus' };
+export const generateMetadata = titled('Payme and Click links');
+
+/** The sum as written, or with the currency named in the language chosen. */
+const som = (tiyin: bigint, t: Text) =>
+  t.language === 'en'
+    ? formatSom(tiyin)
+    : t('{amount} so’m', { amount: formatSom(tiyin).replace(" so'm", '').replace('.', ',') });
 
 export default async function PaymentLinksPage({
   params,
@@ -23,6 +31,7 @@ export default async function PaymentLinksPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const query = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -36,27 +45,33 @@ export default async function PaymentLinksPage({
   ];
   return (
     <>
-      <BackLink href={`${base}/automation`}>Automation</BackLink>
+      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
       <PageHead
-        title="Payme and Click links"
-        description="Draft a payment link for an invoice on a piece of work, and send it to your client yourself. Ensemus does not contact Payme or Click and does not see whether it was paid; check that in your Payme or Click account."
+        title={t('Payme and Click links')}
+        description={t(
+          'Draft a payment link for an invoice on a piece of work, and send it to your client yourself. Ensemus does not contact Payme or Click and does not see whether it was paid; check that in your Payme or Click account.',
+        )}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       {query.notice === 'saved' && (
         <p className="notice good" role="status">
-          Saved.
+          {t('Saved.')}
         </p>
       )}
       <div className="stack">
         <section className="card fields" aria-labelledby="links-heading">
-          <h2 id="links-heading">Payment links</h2>
-          {links.length === 0 && <p className="muted">No links yet.</p>}
+          <h2 id="links-heading">{t('Payment links')}</h2>
+          {links.length === 0 && <p className="muted">{t('No links yet.')}</p>}
           {links.map((link) => (
             <div key={link.id} className="form-section fields">
               <p>
-                <Link href={`${base}/work/${link.workUnitId}`}>{link.description}</Link>:{' '}
-                {formatSom(link.amountTiyin)} by {link.provider === 'payme' ? 'Payme' : 'Click'},{' '}
-                {formatDateTime(link.createdAt)}. {link.status === 'cancelled' ? 'Cancelled.' : ''}
+                {t.parts('{work}: {amount} by {provider}, {time}.', {
+                  work: <Link href={`${base}/work/${link.workUnitId}`}>{link.description}</Link>,
+                  amount: som(link.amountTiyin, t),
+                  provider: link.provider === 'payme' ? 'Payme' : 'Click',
+                  time: formatDateTime(link.createdAt, t.language),
+                })}{' '}
+                {link.status === 'cancelled' ? t('Cancelled.') : ''}
               </p>
               {link.status === 'draft' && (
                 <>
@@ -65,8 +80,8 @@ export default async function PaymentLinksPage({
                   </p>
                   <form action={cancelPaymentLinkAction.bind(null, organizationId)}>
                     <input type="hidden" name="id" value={link.id} />
-                    <SubmitButton className="secondary" working="Cancelling">
-                      Cancel this link
+                    <SubmitButton className="secondary" working={t('Cancelling')}>
+                      {t('Cancel this link')}
                     </SubmitButton>
                   </form>
                 </>
@@ -75,10 +90,10 @@ export default async function PaymentLinksPage({
           ))}
           {providers.length > 0 ? (
             <form action={draftPaymentLinkAction.bind(null, organizationId)} className="fields">
-              <h3>New payment link</h3>
-              <Label htmlFor="pay-work">For this work (its ID, from its page)</Label>
+              <h3>{t('New payment link')}</h3>
+              <Label htmlFor="pay-work">{t('For this work (its ID, from its page)')}</Label>
               <input id="pay-work" name="workUnitId" required />
-              <Label htmlFor="pay-provider">Paid through</Label>
+              <Label htmlFor="pay-provider">{t('Paid through')}</Label>
               <select id="pay-provider" name="provider">
                 {providers.map((p) => (
                   <option key={p.value} value={p.value}>
@@ -86,47 +101,50 @@ export default async function PaymentLinksPage({
                   </option>
                 ))}
               </select>
-              <Label htmlFor="pay-amount">Amount in so’m</Label>
+              <Label htmlFor="pay-amount">{t('Amount in so’m')}</Label>
               <input id="pay-amount" name="amount" inputMode="decimal" required />
-              <Label htmlFor="pay-description">What it is for</Label>
+              <Label htmlFor="pay-description">{t('What it is for')}</Label>
               <input id="pay-description" name="description" maxLength={200} required />
               <div>
-                <SubmitButton working="Drafting">Draft link</SubmitButton>
+                <SubmitButton working={t('Drafting')}>{t('Draft link')}</SubmitButton>
               </div>
             </form>
           ) : (
-            <p className="muted">An owner or admin adds the company’s Payme or Click IDs first.</p>
+            <p className="muted">
+              {t('An owner or admin adds the company’s Payme or Click IDs first.')}
+            </p>
           )}
         </section>
         {owner && (
           <section className="card fields" aria-labelledby="ids-heading">
-            <h2 id="ids-heading">Your company’s Payme and Click IDs</h2>
+            <h2 id="ids-heading">{t('Your company’s Payme and Click IDs')}</h2>
             <p className="muted">
-              These appear on any checkout page and are not secrets. Use the IDs from your own Payme
-              and Click merchant accounts.
+              {t(
+                'These appear on any checkout page and are not secrets. Use the IDs from your own Payme and Click merchant accounts.',
+              )}
             </p>
             <form action={savePaymentSettingsAction.bind(null, organizationId)} className="fields">
-              <Label htmlFor="ids-payme">Payme merchant ID</Label>
+              <Label htmlFor="ids-payme">{t('Payme merchant ID')}</Label>
               <input
                 id="ids-payme"
                 name="paymeMerchantId"
                 defaultValue={settings?.paymeMerchantId ?? ''}
               />
-              <Label htmlFor="ids-click-service">Click service ID</Label>
+              <Label htmlFor="ids-click-service">{t('Click service ID')}</Label>
               <input
                 id="ids-click-service"
                 name="clickServiceId"
                 inputMode="numeric"
                 defaultValue={settings?.clickServiceId ?? ''}
               />
-              <Label htmlFor="ids-click-merchant">Click merchant ID</Label>
+              <Label htmlFor="ids-click-merchant">{t('Click merchant ID')}</Label>
               <input
                 id="ids-click-merchant"
                 name="clickMerchantId"
                 inputMode="numeric"
                 defaultValue={settings?.clickMerchantId ?? ''}
               />
-              <Label htmlFor="ids-return">Page to return to after paying (https)</Label>
+              <Label htmlFor="ids-return">{t('Page to return to after paying (https)')}</Label>
               <input
                 id="ids-return"
                 name="returnUrl"
@@ -135,7 +153,7 @@ export default async function PaymentLinksPage({
                 defaultValue={settings?.returnUrl ?? ''}
               />
               <div>
-                <SubmitButton working="Saving">Save</SubmitButton>
+                <SubmitButton working={t('Saving')}>{t('Save')}</SubmitButton>
               </div>
             </form>
           </section>

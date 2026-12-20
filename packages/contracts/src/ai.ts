@@ -205,6 +205,10 @@ export const evaluationCaseResultSchema = z.strictObject({
 });
 export type EvaluationCaseResult = z.infer<typeof evaluationCaseResultSchema>;
 
+/** One exact skill version whose reviewed text was in the prompt of every case, and its signed digest. */
+export const evaluatedSkillSchema = z.strictObject({ version_id: uuid, digest: sha256 });
+export type EvaluatedSkill = z.infer<typeof evaluatedSkillSchema>;
+
 /** More cases than any suite here has. A bound keeps a signed report a page and not a dump. */
 export const MAX_EVALUATION_CASES = 1000;
 
@@ -228,6 +232,11 @@ export const evaluationReportV2Schema = z.strictObject({
   cost_micros: micros,
   latency_ms: z.int().min(0).max(Number.MAX_SAFE_INTEGER),
   case_results: z.array(evaluationCaseResultSchema).min(1).max(MAX_EVALUATION_CASES),
+  /**
+   * The skills it was checked with, in the order the spec names them (ADR-074). Absent means none, so a
+   * report from before this, or one made without them, can never publish an agent that follows a skill.
+   */
+  skills: z.array(evaluatedSkillSchema).min(1).max(5).optional(),
 });
 export type EvaluationReportV2 = z.infer<typeof evaluationReportV2Schema>;
 

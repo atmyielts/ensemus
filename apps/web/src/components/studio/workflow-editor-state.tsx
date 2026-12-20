@@ -17,6 +17,7 @@ import {
   type GraphLayout,
 } from '@/lib/graph-layout';
 import { useKept } from '../kept-field';
+import { useText } from '../words';
 type Receipt = { fromVersion: number; toVersion: number };
 type Editor = {
   draft: ProcessDraftView;
@@ -41,6 +42,7 @@ export function WorkflowEditorState({
   layout: GraphLayout;
   children: ReactNode;
 }) {
+  const t = useText('workflow');
   const [saved, setSaved] = useState(draft),
     [picture, setPicture] = useState(layout),
     [receipt, setReceipt] = useState<Receipt | null>(null),
@@ -94,14 +96,15 @@ export function WorkflowEditorState({
     <Context.Provider value={value}>
       {receipt && (
         <p className="notice" role="status">
-          The connection was removed. Your other form entries are still here.
+          {t('The connection was removed. Your other form entries are still here.')}
         </p>
       )}
       {conflicted && (
         <div className="notice" role="status">
           <p>
-            Your form entries are kept from an earlier revision. Their original version checks still
-            apply.
+            {t(
+              'Your form entries are kept from an earlier revision. Their original version checks still apply.',
+            )}
           </p>
           <WorkflowReloadFields />
         </div>
@@ -254,19 +257,21 @@ export function useWorkflowFields({
 }
 
 export function WorkflowReloadFields() {
+  const t = useText('workflow');
   return (
     <details>
-      <summary>Review the latest saved values</summary>
+      <summary>{t('Review the latest saved values')}</summary>
       <p>
-        Reloading replaces the kept form entries in this tab with the saved workflow. Copy any text
-        you still need first.
+        {t(
+          'Reloading replaces the kept form entries in this tab with the saved workflow. Copy any text you still need first.',
+        )}
       </p>
       <button
         className="secondary"
         type="button"
         onClick={() => window.location.assign(window.location.pathname)}
       >
-        Discard kept entries and reload saved workflow
+        {t('Discard kept entries and reload saved workflow')}
       </button>
     </details>
   );

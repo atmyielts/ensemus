@@ -138,7 +138,7 @@ compose run --rm --no-deps dispatcher node dist/ledger-backlog.js
 
 **You will see:** `restore_gate.closed` with an `organizationId`, a page saying the organization is being restored, and the API answering 503 `RESTORE_PENDING`.
 
-If nobody restored anything, this is what a forged ledger entry looks like from outside. **Do not confirm the entry, because that destroys a live file.** Look first, with `compose --profile ops run --rm --no-deps restore-reconcile`. It changes nothing, and names the entries that wait for a person. **Do not run `reapply-ledger.js` to look.** It acts even with no options, and applies an entry for a meeting or a comment without asking. Then follow "The other command" in [after a restore](after-a-restore.md) for `--quarantine`. Then treat `objects_ledger_*` as stolen, as below, and tell whoever owns security at your site.
+If nobody restored anything, this is what a forged ledger entry looks like from outside. **Do not confirm the entry, because that destroys a live file.** Look first, with `compose run --rm --no-deps worker node dist/reapply-ledger.js --report`. It changes nothing. It names the entries that wait for a person, and the ones it would apply without asking, such as a meeting's or a comment's. **Never leave out `--report` to look,** because without it the command acts. Then follow "The other command" in [after a restore](after-a-restore.md) for `--quarantine`. Then treat `objects_ledger_*` as stolen, as below, and tell whoever owns security at your site.
 
 ## Mail relay unreachable, or many `unknown` actions
 
@@ -169,7 +169,7 @@ For sign-in refusals across everyone, the usual cause is your own proxy in front
 
 ## A credential you think is stolen
 
-There is no rotate command, and these steps have not been exercised. Work out what it reaches first. This is what `compose.yaml` gives each service. The optional Compose files give a few of these to more services, and [secrets](secrets.md) lists them:
+Only the sealing key has a command that moves what it protects to a new key, and none of these steps have been exercised. Work out what it reaches first. This is what `compose.yaml` gives each service. The optional Compose files give a few of these to more services, and [secrets](secrets.md) lists them:
 
 | Secret | Held by | What it opens |
 |---|---|---|
@@ -194,12 +194,13 @@ There is no rotate command, and these steps have not been exercised. Work out wh
 | `next_server_actions_key` | `web` | Action encryption |
 | `mail_relay_password` | `mail-worker` | Sending mail as you, through your relay |
 | `telegram_bot_token`, `web_push_private_key` | `alert-worker` | Sending alerts as you |
+| `speech_key` | `alert-worker` | Using your speech service at your cost |
 | `db_operator_url`, `db_support_url` | No service. The files you made in `.local/operator`, if you did | Prices, customers' standing and published incidents for the first, and every support ticket for the second |
 
 1. Stop sends: `compose stop connector-worker`. Stop each service that holds the credential too, if you can do without it.
 2. For a database password, follow "Database passwords" in [secrets](secrets.md). Each login has a `*_password` file as well as its `*_url` file, and both have to change. For the workers' logins, `provision-roles` sets the password from that file at every `compose up`, so if you change only the role and the `*_url` file, **the stolen password comes back**.
 3. For an object store key, change its identity in `objects_identity`, update the secret files, and restart.
-4. **Do not simply replace `temporal_codec_key` or `sealing_private_key.pem`.** The codec takes one key, so open runs could no longer read their history. Each service is given one sealing key, so secrets sealed under the old one could no longer be opened, and webhooks show `SECRET_UNAVAILABLE`. Neither has a working rotation path yet, so stop, and take it to whoever owns security at your site.
+4. **Do not simply replace `temporal_codec_key` or `sealing_private_key.pem`.** The codec takes one key, so open runs could no longer read their history. It has no working rotation path yet, so stop, and take it to whoever owns security at your site. For the sealing key, follow "The sealing key pair" in [secrets](secrets.md), which keeps the old key beside the new one until every secret has moved. Whoever took the old key can still open a copy of the database they took with it, so the credentials themselves have to be changed at their providers as well.
 5. Then read the audit trail and the logs for what the credential did.
 
 See [secrets](secrets.md). A connector credential or an AI model key is a customer's, so tell its owner, and they make a new one at that company.

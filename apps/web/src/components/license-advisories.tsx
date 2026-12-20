@@ -1,57 +1,79 @@
 import { Card } from '@/components/ui/card';
 import type { AdvisoryView } from '@ensemus/application';
 import type { AdvisorySeverity } from '@ensemus/domain/license';
+import { ENGLISH, type Text } from '@/lib/text';
 import { Empty, formatDate } from './ui';
 
-const SEVERITY: Record<AdvisorySeverity, { label: string; tone: string }> = {
-  low: { label: 'Low', tone: '' },
-  moderate: { label: 'Moderate', tone: 'attention' },
-  high: { label: 'High', tone: 'bad' },
-  critical: { label: 'Critical', tone: 'bad' },
+const SEVERITY_TONE: Record<AdvisorySeverity, string> = {
+  low: '',
+  moderate: 'attention',
+  high: 'bad',
+  critical: 'bad',
 };
 
-function affected(advisory: AdvisoryView) {
+function severityWords(severity: AdvisorySeverity, t: Text) {
+  switch (severity) {
+    case 'low':
+      return t('Low', undefined, 'severity');
+    case 'moderate':
+      return t('Moderate', undefined, 'severity');
+    case 'high':
+      return t('High', undefined, 'severity');
+    case 'critical':
+      return t('Critical', undefined, 'severity');
+  }
+}
+
+function affected(advisory: AdvisoryView, t: Text) {
   if (advisory.affectsThisRelease === null) {
-    return 'The version running here is not known, so compare the versions below yourself.';
+    return t('The version running here is not known, so compare the versions below yourself.');
   }
   return advisory.affectsThisRelease
-    ? 'This advisory names the release running here.'
-    : 'This advisory does not name the release running here.';
+    ? t('This advisory names the release running here.')
+    : t('This advisory does not name the release running here.');
 }
 
 /** Security advisories that verified. They arrive as signed files, since this page checks nothing online. */
-export function LicenseAdvisories({ advisories }: { advisories: readonly AdvisoryView[] }) {
+export function LicenseAdvisories({
+  advisories,
+  t = ENGLISH,
+}: {
+  advisories: readonly AdvisoryView[];
+  t?: Text;
+}) {
   return (
     <Card asChild>
       <section className="card" aria-labelledby="license-advisories">
-        <h2 id="license-advisories">Security advisories</h2>
+        <h2 id="license-advisories">{t('Security advisories')}</h2>
         {advisories.length === 0 ? (
           <Empty>
-            No advisories are installed. An advisory arrives as a signed file, and an owner installs
-            it below.
+            {t(
+              'No advisories are installed. An advisory arrives as a signed file, and an owner installs it below.',
+            )}
           </Empty>
         ) : (
           <ul className="list">
             {advisories.map((advisory) => {
-              const severity = SEVERITY[advisory.severity];
               return (
                 <li key={advisory.advisoryId} className="block">
                   <div className="row">
                     <strong>{advisory.title}</strong>
-                    <span className={`badge ${severity.tone}`}>{severity.label}</span>
-                    {advisory.testKey && <span className="badge attention">Test key</span>}
+                    <span className={`badge ${SEVERITY_TONE[advisory.severity]}`}>
+                      {severityWords(advisory.severity, t)}
+                    </span>
+                    {advisory.testKey && <span className="badge attention">{t('Test key')}</span>}
                   </div>
                   <p className="pre-wrap">{advisory.summary}</p>
-                  <p className="muted">{affected(advisory)}</p>
+                  <p className="muted">{affected(advisory, t)}</p>
                   <dl>
-                    <dt>Advisory</dt>
+                    <dt>{t('Advisory')}</dt>
                     <dd>{advisory.advisoryId}</dd>
-                    <dt>Issued</dt>
-                    <dd>{formatDate(advisory.issuedAt)}</dd>
-                    <dt>Affected versions</dt>
-                    <dd>{advisory.affectedVersions.join(', ') || 'None listed'}</dd>
-                    <dt>Fixed in</dt>
-                    <dd>{advisory.fixedInVersions.join(', ') || 'None listed'}</dd>
+                    <dt>{t('Issued', undefined, 'document')}</dt>
+                    <dd>{formatDate(advisory.issuedAt, t.language)}</dd>
+                    <dt>{t('Affected versions')}</dt>
+                    <dd>{advisory.affectedVersions.join(', ') || t('None listed')}</dd>
+                    <dt>{t('Fixed in')}</dt>
+                    <dd>{advisory.fixedInVersions.join(', ') || t('None listed')}</dd>
                   </dl>
                 </li>
               );

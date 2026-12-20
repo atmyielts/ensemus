@@ -3,19 +3,39 @@ import { listImportedDefinitions } from '@ensemus/application';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHead } from '@/components/ui';
+import { recordKindWords } from '@/lib/archive-words';
+import { phrases, type Text } from '@/lib/text';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 
-function definitionLabel(row: Awaited<ReturnType<typeof listImportedDefinitions>>[number]) {
+const CLASSIFICATION: Readonly<Record<string, string>> = phrases({
+  public: 'Public',
+  internal: 'Internal',
+  confidential: 'Confidential',
+  restricted: 'Restricted',
+});
+
+function definitionLabel(
+  row: Awaited<ReturnType<typeof listImportedDefinitions>>[number],
+  t: Text,
+) {
   if (row.record.kind === 'marketplace_publisher_history')
-    return `Marketplace publisher · ${row.record.display_name}`;
+    return `${t('Marketplace publisher')} · ${row.record.display_name}`;
   if (row.record.kind === 'residency_requirement') {
-    const scope = row.record.scope === 'all' ? 'All data' : row.record.scope;
-    return `Residency · ${scope} · ${row.record.region}`;
+    const known = row.record.scope;
+    // English shows the level as it is stored.
+    const scope =
+      known === 'all'
+        ? t('All data')
+        : t.language === 'en'
+          ? known
+          : t(CLASSIFICATION[known] ?? known);
+    return `${t('Residency')} · ${scope} · ${row.record.region}`;
   }
-  return `${row.record_kind.replaceAll('_', ' ')} · ${row.source_id}`;
+  return `${recordKindWords(row.record_kind, t)} · ${row.source_id}`;
 }
 
-export const metadata = { title: 'Imported definitions | Ensemus' };
+export const generateMetadata = titled('Imported definitions');
 export default async function ImportedDefinitionsPage({
   params,
   searchParams,
@@ -23,6 +43,7 @@ export default async function ImportedDefinitionsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ after?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { after } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -32,32 +53,34 @@ export default async function ImportedDefinitionsPage({
   return (
     <>
       <PageHead
-        title="Imported definitions"
-        description="Review the settings and reference records brought from another organization."
+        title={t('Imported definitions')}
+        description={t(
+          'Review the settings and reference records brought from another organization.',
+        )}
       />
       <Card asChild>
         <section className="card" aria-labelledby="definition-review">
-          <h2 id="definition-review">These records need review</h2>
+          <h2 id="definition-review">{t('These records need review')}</h2>
           <p>
-            Nothing listed here is active. Agent publications, provider permissions and verified
-            facts must be checked again here before use. Uploaded originals are processed locally;
-            search indexes and private transcripts are not imported.
+            {t(
+              'Nothing listed here is active. Agent publications, provider permissions and verified facts must be checked again here before use. Uploaded originals are processed locally; search indexes and private transcripts are not imported.',
+            )}
           </p>
           <p>
-            Review each definition with its owner before entering it through the relevant setup
-            screen. Connections need new credentials and a fresh permission check. Imported fact
-            claims remain unverified reference material.
+            {t(
+              'Review each definition with its owner before entering it through the relevant setup screen. Connections need new credentials and a fresh permission check. Imported fact claims remain unverified reference material.',
+            )}
           </p>
           {rows.length === 0 ? (
-            <p>No imported definitions are available on this page.</p>
+            <p>{t('No imported definitions are available on this page.')}</p>
           ) : (
             rows.map((row) => (
               <details key={`${row.record_kind}:${row.source_id}`}>
-                <summary className="[overflow-wrap:anywhere]">{definitionLabel(row)}</summary>
+                <summary className="[overflow-wrap:anywhere]">{definitionLabel(row, t)}</summary>
                 {row.record.kind === 'residency_requirement' && (
                   <p>
                     <Link href={`/o/${organizationId}/deployment`}>
-                      See where your data is kept
+                      {t('See where your data is kept')}
                     </Link>
                   </p>
                 )}
@@ -70,12 +93,12 @@ export default async function ImportedDefinitionsPage({
               <Link
                 href={`/o/${organizationId}/data/definitions?after=${encodeURIComponent(`${last.source_id}:${last.record_kind}`)}`}
               >
-                More imported definitions
+                {t('More imported definitions')}
               </Link>
             </p>
           )}
           <p>
-            <Link href={`/o/${organizationId}/data`}>Back to export and import</Link>
+            <Link href={`/o/${organizationId}/data`}>{t('Back to export and import')}</Link>
           </p>
         </section>
       </Card>

@@ -1,8 +1,10 @@
 // One navigation model for the sidebar, mobile menu, page context and Administration index. Only
 // working destinations belong here. Visibility helps discovery; every destination authorizes again.
-import { can, isRole, type Capability } from '@ensemus/domain/policy';
-import { canProduct, type ProductCapability } from '@ensemus/domain/product-policy';
+import { can, isRole } from '@ensemus/domain/policy';
+import { canProduct } from '@ensemus/domain/product-policy';
 import type { HiddenArea } from '../lib/feature-off';
+import { ENGLISH, type Text } from '../lib/text';
+import { SETTINGS_DESTINATIONS } from './settings-destinations';
 
 export type NavigationIcon =
   | 'home'
@@ -33,107 +35,6 @@ export type NavItem = {
   children?: NavItem[];
 };
 export type NavGroup = { label: string; items: NavItem[] };
-export type SettingsDestination = {
-  path: string;
-  label: string;
-  description: string;
-  icon: NavigationIcon;
-  any: readonly Capability[];
-  productAny?: readonly ProductCapability[];
-  area?: HiddenArea;
-};
-
-export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = [
-  {
-    path: 'get-started',
-    label: 'Company setup',
-    description: 'Follow the steps to prepare your workspace and rehearse your first workflow.',
-    icon: 'home',
-    any: [],
-    productAny: ['onboarding.manage'],
-  },
-  {
-    path: 'license',
-    label: 'License and support',
-    description: 'Read installed license documents and maintenance notices.',
-    icon: 'usage',
-    any: ['license.view'],
-  },
-  {
-    path: 'data',
-    label: 'Export and import',
-    description: 'Prepare an encrypted archive or review data imported into a new organization.',
-    icon: 'arrow',
-    any: ['organization.export', 'organization.import'],
-  },
-  {
-    path: 'security',
-    label: 'Security and sign-in',
-    description: 'Protect your account and manage company sign-in and provisioning.',
-    icon: 'safety',
-    any: [],
-    productAny: ['security_policy.manage', 'sso.manage'],
-  },
-  {
-    path: 'people',
-    label: 'People and access',
-    description: 'Invite teammates and manage who can work in this organization.',
-    icon: 'people',
-    any: ['member.manage', 'member.invite'],
-  },
-  {
-    path: 'connections',
-    label: 'Connected tools',
-    description: 'Connect your tools and review their access to company work.',
-    icon: 'connections',
-    any: ['connection.manage'],
-    area: 'connections',
-  },
-  {
-    path: 'deployment',
-    label: 'Where your data is kept',
-    description: 'See which regions handle your data, and how it is kept apart from others.',
-    icon: 'safety',
-    any: ['tenancy.view'],
-  },
-  {
-    path: 'settings/models',
-    label: 'Models',
-    description: 'Choose which models may receive company information.',
-    icon: 'models',
-    any: ['model.manage', 'model.activate'],
-  },
-  {
-    path: 'settings/budgets',
-    label: 'Budgets and usage',
-    description: 'See model usage and set spending limits before work runs.',
-    icon: 'usage',
-    any: ['usage.view', 'budget.manage'],
-  },
-  {
-    path: 'settings/safety',
-    label: 'AI safety controls',
-    description: 'Pause model activity when something needs attention.',
-    icon: 'safety',
-    any: ['ai.halt'],
-  },
-  {
-    path: 'settings/skills/signers',
-    label: 'Publisher keys',
-    description: 'Choose which publishers may provide signed skill packages for your company.',
-    icon: 'safety',
-    any: ['skill.manage'],
-    area: 'skills',
-  },
-  {
-    path: 'settings/egress',
-    label: 'Model data sharing',
-    description: 'Inspect recorded sharing decisions and compare a proposed provider.',
-    icon: 'safety',
-    any: ['egress.view'],
-  },
-];
-
 const NOTHING_HIDDEN: ReadonlySet<HiddenArea> = new Set();
 
 export const visibleSettings = (role: string, hidden = NOTHING_HIDDEN) =>
@@ -240,12 +141,15 @@ export function workspaceNavigation(input: {
     groups[0]!.items.splice(
       3,
       0,
+      // Apart from Assistants, which is everyone's runs: this is the one that is yours (ADR-079).
+      { href: `${base}/assistant`, label: 'My assistant', icon: 'assistants' },
       {
         href: `${base}/knowledge`,
         label: 'Knowledge',
         icon: 'knowledge',
         matches: [`${base}/search`],
       },
+      { href: `${base}/pages`, label: 'Pages', icon: 'knowledge' },
       { href: `${base}/objects`, label: 'Custom records', icon: 'records' },
       { href: `${base}/records`, label: 'Source records', icon: 'records' },
       { href: `${base}/assistants`, label: 'Assistants', icon: 'assistants' },
@@ -343,7 +247,8 @@ export function pendingDestination(current: string | null, label: string, pendin
   return current === label ? null : current;
 }
 
-export const pendingDestinationText = (label: string | null) => (label ? `Loading ${label}` : '');
+export const pendingDestinationText = (label: string | null, t: Text = ENGLISH) =>
+  label ? t('Loading {label}', { label }) : '';
 
 export function currentNavigation(groups: readonly NavGroup[], pathname: string) {
   for (const group of groups)

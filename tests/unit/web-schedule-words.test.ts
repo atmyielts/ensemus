@@ -2,6 +2,7 @@ import type { Recurrence } from '@ensemus/domain/recurrence';
 import { describe, expect, it } from 'vitest';
 import {
   describeRule,
+  scheduleDraftOf,
   scheduleRunStopText,
   scheduleStopText,
 } from '../../apps/web/src/lib/schedule-words';
@@ -37,5 +38,43 @@ describe('how a repeat rule reads', () => {
     );
     for (const code of ['MODEL_PROFILE_NOT_ACTIVE', 'AGENT_RUN_ACTIVE', 'NEVER_HEARD_OF_IT'])
       expect(scheduleRunStopText(code)).not.toContain(code);
+  });
+});
+
+describe('a saved one as the form’s own fields, for "Copy and change"', () => {
+  const saved = {
+    title: 'Generated title',
+    objective: null,
+    projectId: null,
+    agentVersionId: null,
+    classification: 'confidential',
+    completionCriteria: [{ kind: 'reviewer_approved' }],
+    dueInDays: 0,
+  };
+  it('holds everything that was saved, and nothing it did not have', () => {
+    const rule: Recurrence = { ...shared, frequency: 'weekly', every: 2, weekdays: [1, 5] };
+    expect(scheduleDraftOf({ ...saved, rule })).toEqual({
+      title: 'Generated title',
+      objective: '',
+      projectId: '',
+      agentVersionId: '',
+      classification: 'confidential',
+      criteria: ['reviewer_approved'],
+      frequency: 'weekly',
+      every: '2',
+      weekdays: ['1', '5'],
+      monthDay: '',
+      ...shared,
+      dueInDays: '0',
+    });
+  });
+  it('keeps the day of a monthly one, and an empty due date empty', () => {
+    const rule: Recurrence = { ...shared, frequency: 'monthly', every: 1, monthDay: 31 };
+    expect(scheduleDraftOf({ ...saved, dueInDays: null, rule })).toMatchObject({
+      frequency: 'monthly',
+      monthDay: '31',
+      weekdays: [],
+      dueInDays: '',
+    });
   });
 });

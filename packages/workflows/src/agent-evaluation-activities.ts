@@ -7,6 +7,7 @@ import {
   type ClaimedEvaluation,
 } from '@ensemus/application/ai-agent-evaluation-store';
 import {
+  reportCoversSkills,
   signWorkerReport,
   type EvaluationSigner,
 } from '@ensemus/application/ai-evaluation-attestation';
@@ -115,7 +116,8 @@ export function createAgentEvaluationActivities(
         report.organization_id !== organizationId ||
         report.evaluation_id !== evaluationId ||
         report.agent_draft_id !== claimed.claim.agentDraftId ||
-        report.spec_sha256 !== claimed.claim.specSha256
+        report.spec_sha256 !== claimed.claim.specSha256 ||
+        !reportCoversSkills(report, claimed.claim.spec.skills ?? [])
       )
         return stop('CHECK_FAILED_TO_FINISH');
       await deps.store.record(organizationId, evaluationId, {

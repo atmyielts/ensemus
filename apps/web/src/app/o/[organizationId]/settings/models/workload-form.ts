@@ -7,6 +7,9 @@ import type {
   ModelQualificationView,
   ModelWorkloadApprovalView,
 } from '@ensemus/application/knowledge/model-jobs';
+import type { Language } from '../../../../../lib/i18n';
+import { numberText } from '../../../../../lib/moment-words';
+import { ENGLISH, phrase, phrases, type Text } from '../../../../../lib/text';
 
 const text = (form: FormData, key: string) => {
   const value = form.get(key);
@@ -67,60 +70,73 @@ export function workloadFromForm(form: FormData) {
   if (!parsed.success) throw new AppError('INVALID_INPUT');
   return parsed.data;
 }
-export const PURPOSE_LABEL = {
+export const PURPOSE_LABEL = phrases({
   embed: 'Semantic indexing',
   rerank: 'Search ranking',
   answer: 'Grounded answers',
-};
-export const WORKLOAD_LABEL: Record<string, string> = {
+});
+export const WORKLOAD_LABEL: Record<string, string> = phrases({
   document_embed: 'Index documents',
   query: 'Semantic search',
   answer: 'Answer a question',
   agent_context: 'Agent evidence',
-};
+});
+/** What an approval covers. English keeps the bare word the page always showed. */
+const SCOPE_LABEL: Record<string, string> = phrases({
+  organization: 'The whole company',
+  source: 'One source',
+  connection: 'One connection',
+});
+export const scopeText = (scope: string, t: Text = ENGLISH) =>
+  t.language === 'en' ? scope : t(SCOPE_LABEL[scope] ?? scope);
+/** A limit's figure. English keeps the digits as they were typed. */
+export const limitText = (value: number, language: Language = 'en') =>
+  language === 'en' ? String(value) : numberText(value, language);
 export function qualificationState(
   q: Pick<ModelQualificationView, 'state' | 'current' | 'usable' | 'job'>,
+  t: Text = ENGLISH,
 ) {
   if (q.job?.unknownOutcome)
     return {
-      label: 'Outcome unknown',
-      detail: 'A paid attempt has no confirmed outcome. It is not retried automatically.',
+      label: t('Outcome unknown'),
+      detail: t('A paid attempt has no confirmed outcome. It is not retried automatically.'),
       tone: 'unknown',
     };
   if (!q.current)
     return {
-      label: 'Earlier profile version',
-      detail: 'This evidence cannot authorize the current profile version.',
+      label: t('Earlier profile version'),
+      detail: t('This evidence cannot authorize the current profile version.'),
       tone: '',
     };
   if (q.usable)
     return {
-      label: 'Qualified',
-      detail: 'The exact capability and current profile version passed.',
+      label: t('Qualified'),
+      detail: t('The exact capability and current profile version passed.'),
       tone: 'done',
     };
   if (q.state === 'passed')
     return {
-      label: 'Unavailable',
-      detail: 'The evidence passed, but this model is not active.',
+      label: t('Unavailable', undefined, 'model'),
+      detail: t('The evidence passed, but this model is not active.'),
       tone: '',
     };
   if (q.job?.state === 'refused' || q.job?.state === 'fenced')
     return {
-      label: 'Refused',
-      detail:
+      label: t('Refused'),
+      detail: t(
         'No qualification was granted. Review the recorded refusal before making a new request.',
+      ),
       tone: 'attention',
     };
   if (q.state === 'failed')
     return {
-      label: 'Failed',
-      detail: 'The capability did not pass. No workload is authorized by this evidence.',
+      label: t('Failed', undefined, 'test'),
+      detail: t('The capability did not pass. No workload is authorized by this evidence.'),
       tone: 'bad',
     };
   return {
-    label: q.job?.state === 'running' ? 'In progress' : 'Queued',
-    detail: 'Waiting for a confirmed worker result. Queueing is not qualification.',
+    label: q.job?.state === 'running' ? t('In progress', undefined, 'test') : t('Queued'),
+    detail: t('Waiting for a confirmed worker result. Queueing is not qualification.'),
     tone: 'active',
   };
 }
@@ -128,9 +144,9 @@ export function workloadState(
   a: Pick<ModelWorkloadApprovalView, 'revokedAt' | 'expiresAt' | 'qualifications'>,
   now = Date.now(),
 ) {
-  if (a.revokedAt) return 'Revoked';
-  if (new Date(a.expiresAt).getTime() <= now) return 'Expired';
+  if (a.revokedAt) return phrase('Revoked');
+  if (new Date(a.expiresAt).getTime() <= now) return phrase('Expired');
   if (!a.qualifications.length || a.qualifications.some((q) => !q.usable))
-    return 'Model evidence unavailable';
-  return 'Approved within limits';
+    return phrase('Model evidence unavailable');
+  return phrase('Approved within limits');
 }

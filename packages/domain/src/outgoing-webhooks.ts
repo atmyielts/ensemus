@@ -8,6 +8,10 @@ export const WEBHOOK_EVENT_TYPES = [
   'work.transitioned',
   'work.owner_changed',
   'approval.resolved',
+  'approval.requested',
+  'work.assigned',
+  'work.comment_added',
+  'work.artifact_added',
 ] as const;
 export type WebhookEventType = (typeof WEBHOOK_EVENT_TYPES)[number];
 
@@ -17,7 +21,8 @@ export const WEBHOOK_SIGNING_PURPOSE = 'outgoing_webhook_signing';
 export const MAX_SUBSCRIPTIONS = 10;
 export const MAX_DELIVERY_ATTEMPTS = 5;
 export const MAX_API_KEYS = 10;
-export const API_KEY_SCOPES = ['work.read'] as const;
+/** Every key reads. Writing is chosen when the key is made, and never added to one later (ADR-076). */
+export const API_KEY_SCOPES = ['work.read', 'work.write'] as const;
 export type ApiKeyScope = (typeof API_KEY_SCOPES)[number];
 
 const refused = new BlockList();

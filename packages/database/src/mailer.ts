@@ -154,6 +154,8 @@ export type ClaimedAccountMail = {
   address: string;
   addressSha256: string;
   recipientName: string;
+  /** The language the recipient chose, or null (0935). */
+  language: string | null;
   link: SealedLink | null;
   messageId: string;
 };
@@ -190,8 +192,8 @@ export async function claimAccountMail(
       returning id, kind, attempts, recipient_address, recipient_sha256, recipient_user_id, link_key_id,
                 link_wrapped_key, link_iv, link_ciphertext, link_auth_tag, message_id`);
     const row = claimed.rows[0]!;
-    const user = await tx.execute<{ name: string }>(
-      sql`select name from identity.users where id = ${row.recipient_user_id}::uuid`,
+    const user = await tx.execute<{ name: string; language: string | null }>(
+      sql`select name, language from identity.users where id = ${row.recipient_user_id}::uuid`,
     );
     return {
       id: row.id,
@@ -200,6 +202,7 @@ export async function claimAccountMail(
       address: row.recipient_address,
       addressSha256: row.recipient_sha256,
       recipientName: user.rows[0]?.name ?? '',
+      language: user.rows[0]?.language ?? null,
       link: sealedOf(row),
       messageId: row.message_id,
     };
@@ -215,6 +218,8 @@ export type TenantMailFacts = {
   attempts: number;
   sendBefore: Date;
   organization: { name: string; lifecycle: string } | null;
+  /** The language the recipient chose. Null when they chose none, or have no account yet (0935). */
+  language: string | null;
   /** A member's, for a notification or a digest. */
   member: {
     membershipId: string;
@@ -303,17 +308,20 @@ async function gatherFacts(
     sql`select name, lifecycle from org.organizations where id = ${row.organization_id}::uuid`,
   );
   let member: TenantMailFacts['member'] = null;
+  let language: string | null = null;
   if (row.recipient_membership_id) {
     const found = await tx.execute<{
       status: string;
       name: string;
       email: string;
       email_verified: boolean;
+      language: string | null;
     }>(sql`
-      select m.status, u.name, u.email, u.email_verified
+      select m.status, u.name, u.email, u.email_verified, u.language
         from org.memberships m join identity.users u on u.id = m.user_id
        where m.organization_id = ${row.organization_id}::uuid and m.id = ${row.recipient_membership_id}::uuid`);
     const m = found.rows[0];
+    language = m?.language ?? null;
     if (m)
       member = {
         membershipId: row.recipient_membership_id,
@@ -339,6 +347,10 @@ async function gatherFacts(
       inviterName: i?.inviter ?? '',
       link: sealedOf(row),
     };
+    // Someone invited to a second company may already have an account, and have chosen a language in it.
+    const known = await tx.execute<{ language: string | null }>(sql`
+      select language from identity.users where email = lower(btrim(${invitation.address}))`);
+    language = known.rows[0]?.language ?? null;
   }
   let notification: TenantMailFacts['notification'] = null;
   if (row.kind === 'notification' && row.notification_id) {
@@ -396,6 +408,7 @@ async function gatherFacts(
       attempts: row.attempts,
       sendBefore: row.send_before,
       organization: org.rows[0] ?? null,
+      language,
       member,
       invitation,
       notification,

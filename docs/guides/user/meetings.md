@@ -5,7 +5,7 @@ area: work
 tickets: [EXP-03]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/meetings/providers/page.tsx, packages/application/src/meeting-manual.ts, apps/web/src/app/o/[organizationId]/meetings/page.tsx, apps/web/src/app/o/[organizationId]/meetings/[meetingId]/page.tsx, apps/web/src/app/o/[organizationId]/meetings/actions.ts, packages/database/migrations/0752_meeting_consent_administration.sql]
+sources: [apps/web/src/app/o/[organizationId]/meetings/providers/page.tsx, packages/application/src/meeting-manual.ts, apps/web/src/app/o/[organizationId]/meetings/page.tsx, apps/web/src/app/o/[organizationId]/meetings/[meetingId]/page.tsx, apps/web/src/app/o/[organizationId]/meetings/actions.ts, packages/database/migrations/0752_meeting_consent_administration.sql, apps/web/src/app/o/[organizationId]/meetings/meeting-form.tsx, apps/web/src/app/o/[organizationId]/meetings/[meetingId]/connected-notes.tsx, packages/domain/src/product-policy.ts, packages/domain/src/meeting.ts]
 tests: [tests/integration/meeting-proposals.test.ts, tests/integration/meeting-manual.test.ts, tests/stack/meeting-manual-api.test.ts, tests/browser/specs/meeting-manual.spec.ts, tests/browser/specs/meeting-processing.spec.ts]
 ---
 
@@ -13,13 +13,13 @@ tests: [tests/integration/meeting-proposals.test.ts, tests/integration/meeting-m
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-Open **Meetings** in the workspace to register a meeting and store plain-text notes. The manual workflow stores only the notes you enter. Connector imports are still being implemented.
+Open **Meetings** in the workspace to register a meeting and store plain-text notes. The manual workflow stores only the notes you enter. If your company has connected a meeting notes service, you can choose one of the notes you have access to there under **Notes source** when you create the meeting. Once everyone has agreed, and an owner or administrator has approved that connection, press **Import notes** on the meeting page.
 
 ## Turn meetings on
 
-An owner or administrator opens **Meeting settings**, chooses **Allow new meetings**, and enters a notice reference. Your organization holds the notice itself; the reference identifies its document or version. Ensemus supplies no legal terms. Company sign-in and administrative identity policy also apply to this change.
+An owner or administrator opens **Meeting settings**, chooses **Allow new meetings**, and enters a notice reference. Your organization holds the notice itself; the reference identifies its document or version. Ensemus supplies no legal terms. If your organization's security settings ask for it, you first use **Confirm your identity** or your company sign-in.
 
-Switching meetings off stops new meetings and notes. People can still withdraw consent. Keep the notice reference while an open meeting exists; clearing it is refused so participants retain a current reference for withdrawal.
+Switching meetings off stops new meetings and notes. People can still withdraw consent. You cannot clear the notice reference while a meeting is open, because people need it to withdraw. If you change it, everyone who agreed before is asked again, and nothing new is stored or processed for an open meeting until everyone listed has agreed to the new notice.
 
 ## Manage provider approvals
 
@@ -68,6 +68,6 @@ with the meeting, and the handoff is recorded in the audit log.
 
 A participant opens **Withdraw consent**, reads the consequence, checks the confirmation, and chooses **Withdraw and remove notes**. For an outside participant, the organizer attests to the withdrawal.
 
-Withdrawal closes the meeting and removes every version of its notes and derived text in one transaction. It keeps the consent history and records the removal in the deletion ledger, so restoring an older database does not make notes readable again. Work someone separately created stays. People and providers may already have read an earlier copy; withdrawal cannot recall it.
+Withdrawal closes the meeting and removes every version of its notes, with its summaries and suggestions, at once. Ensemus keeps the consent history and its own record of the removal, so restoring an older backup does not make the notes readable again. Work someone separately created stays. People and providers may already have read an earlier copy; withdrawal cannot recall it.
 
 A refused save keeps the submitted fields on the form. If someone changed the meeting first, reload its current version before trying again.

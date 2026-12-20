@@ -7,14 +7,16 @@ import { SubmitButton } from '@/components/submit-button';
 import { Wordmark } from '@/components/ui';
 import { claimMailboxAction, verifyEmailAction } from '@/server/account-mail-actions';
 import { getRuntime } from '@/server/runtime';
+import { getText, titled } from '@/server/language';
+import { phrase, phrases } from '@/lib/text';
 
-export const metadata = { title: 'Confirm your email address | Ensemus' };
+export const generateMetadata = titled('Confirm your email address');
 
-const ERRORS: Record<string, string> = {
+const ERRORS: Record<string, string> = phrases({
   rate: 'Too many attempts from here. Wait a minute, then try again.',
   match: 'The two passwords were not the same. Type them again.',
   weak: 'Use a password of at least 12 characters, and no more than 128.',
-};
+});
 
 // A button, not the link itself, so a mail program that opens links to check them changes nothing. The
 // page says which account the link is about, because a stranger may have typed this address.
@@ -25,6 +27,7 @@ export default async function VerifyEmailPage({
   params: Promise<{ token: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { token } = await params;
   const { error } = await searchParams;
   if (!/^[A-Za-z0-9._~-]{16,2048}$/.test(token)) notFound();
@@ -41,53 +44,58 @@ export default async function VerifyEmailPage({
   );
   return (
     <main className="centered">
-      <Wordmark />
+      <Wordmark t={t} />
       <div className="sheet">
         <h1>
           {view.purpose === 'verify'
-            ? 'Confirm your email address'
+            ? t('Confirm your email address')
             : view.purpose === 'approve_change'
-              ? 'Approve the new email address'
-              : 'Use this email address'}
+              ? t('Approve the new email address')
+              : t('Use this email address')}
         </h1>
         {view.purpose === 'approve_change' ? (
           <p className="lede">
-            Someone asked to move the Ensemus account that signs in as {account} to{' '}
-            <strong>{view.newEmail}</strong>. If that was you, approve it here, and we’ll send one
-            last link to the new address.
+            {t.parts(
+              'Someone asked to move the Ensemus account that signs in as {account} to {strong}. If that was you, approve it here, and we’ll send one last link to the new address.',
+              { account, strong: <strong>{view.newEmail}</strong> },
+            )}
           </p>
         ) : view.purpose === 'finish_change' ? (
           <p className="lede">
-            This moves the Ensemus account that signs in as {account} to{' '}
-            <strong>{view.newEmail}</strong>. You sign in with the new address from then on.
+            {t.parts(
+              'This moves the Ensemus account that signs in as {account} to {strong}. You sign in with the new address from then on.',
+              { account, strong: <strong>{view.newEmail}</strong> },
+            )}
           </p>
         ) : view.needs === 'password' ? (
           <p className="lede">
-            This is for the Ensemus account that signs in as {account}. You’re not signed in to it
-            here, so choose a password for it. Then the address is confirmed, the account is yours
-            alone, and anyone else who was using it is signed out.
+            {t.parts(
+              'This is for the Ensemus account that signs in as {account}. You’re not signed in to it here, so choose a password for it. Then the address is confirmed, the account is yours alone, and anyone else who was using it is signed out.',
+              { account },
+            )}
           </p>
         ) : (
           <p className="lede">
-            This is for the Ensemus account that signs in as {account}. Confirm that the address is
-            yours, and we can tell you when something needs you, and help you back in if you forget
-            your password.
+            {t.parts(
+              'This is for the Ensemus account that signs in as {account}. Confirm that the address is yours, and we can tell you when something needs you, and help you back in if you forget your password.',
+              { account },
+            )}
           </p>
         )}
         {error && (
           <p className="notice error" role="alert">
-            {ERRORS[error] ?? 'That did not work. Try again.'}
+            {t(ERRORS[error] ?? phrase('That did not work. Try again.'))}
           </p>
         )}
         {view.needs === 'confirm' && (
           <form action={verifyEmailAction}>
             {link}
-            <SubmitButton working="Confirming">
+            <SubmitButton working={t('Confirming')}>
               {view.purpose === 'verify'
-                ? 'Confirm my email address'
+                ? t('Confirm my email address')
                 : view.purpose === 'approve_change'
-                  ? 'Approve the change'
-                  : 'Use this address'}
+                  ? t('Approve the change')
+                  : t('Use this address')}
             </SubmitButton>
           </form>
         )}
@@ -95,7 +103,7 @@ export default async function VerifyEmailPage({
           <form className="fields" action={claimMailboxAction}>
             {link}
             <Label>
-              New password
+              {t('New password')}
               <Input
                 name="password"
                 type="password"
@@ -104,10 +112,10 @@ export default async function VerifyEmailPage({
                 maxLength={128}
                 required
               />
-              <small>At least 12 characters. A short sentence is easy to remember.</small>
+              <small>{t('At least 12 characters. A short sentence is easy to remember.')}</small>
             </Label>
             <Label>
-              Type it again
+              {t('Type it again')}
               <Input
                 name="confirm"
                 type="password"
@@ -118,28 +126,35 @@ export default async function VerifyEmailPage({
               />
             </Label>
             <div>
-              <SubmitButton working="Saving">Save password and confirm</SubmitButton>
+              <SubmitButton working={t('Saving')}>{t('Save password and confirm')}</SubmitButton>
             </div>
           </form>
         )}
         {view.needs === 'sign_in' && (
           <p>
-            <Link href="/sign-in">Sign in as {view.email}</Link>, then open the link in your email
-            again.
+            {t.parts('{link}, then open the link in your email again.', {
+              link: (
+                <Link href="/sign-in">{t.parts('Sign in as {email}', { email: view.email })}</Link>
+              ),
+            })}
           </p>
         )}
       </div>
-      <ul className="sheet-links" aria-label="Other choices">
+      <ul className="sheet-links" aria-label={t('Other choices')}>
         {view.needs === 'password' && (
           <li>
-            Made this account yourself, and want to keep its password?{' '}
-            <Link href="/sign-in">Sign in</Link>, then open the link in your email again.
+            {t.parts(
+              'Made this account yourself, and want to keep its password? {link}, then open the link in your email again.',
+              { link: <Link href="/sign-in">{t('Sign in')}</Link> },
+            )}
           </li>
         )}
         <li>
           {view.purpose === 'approve_change'
-            ? 'Didn’t ask for this? Close this page, and change your password to be safe.'
-            : 'Not your account? Close this page. Nothing changes, and you don’t need to do anything else.'}
+            ? t('Didn’t ask for this? Close this page, and change your password to be safe.')
+            : t(
+                'Not your account? Close this page. Nothing changes, and you don’t need to do anything else.',
+              )}
         </li>
       </ul>
     </main>

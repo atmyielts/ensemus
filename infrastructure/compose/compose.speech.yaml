@@ -1,0 +1,38 @@
+# Voice messages to the Telegram bot (ADR-079 D7). Optional, and off without this file: the sound of a voice
+# message goes to the speech service named here, and a company also has to allow voice itself.
+#   docker compose -f compose.yaml -f compose.speech.yaml --profile alerts up -d
+# ENSEMUS_SPEECH_HOST is the service's host name and ENSEMUS_EGRESS_SPEECH_TARGET its address and port. The key
+# goes in a file of its own.
+services:
+  alert-worker:
+    extra_hosts:
+      - egress-speech:${ENSEMUS_NETWORK_PREFIX:-172.30}.8.19
+    environment:
+      ENSEMUS_ALERT_ROUTES: api.telegram.org=egress-telegram:2525,fcm.googleapis.com=egress-push-fcm:2525,web.push.apple.com=egress-push-apple:2525,updates.push.services.mozilla.com=egress-push-mozilla:2525,${ENSEMUS_SPEECH_HOST:?Set the speech service's host name}=egress-speech:2525
+      ENSEMUS_SPEECH_URL: ${ENSEMUS_SPEECH_URL:?Set the full https address of the speech service}
+      ENSEMUS_SPEECH_MODEL: ${ENSEMUS_SPEECH_MODEL:?Set the speech model's name}
+      ENSEMUS_SPEECH_KEY_FILE: /run/secrets/speech_key
+    secrets:
+      - speech_key
+
+  egress-speech:
+    restart: unless-stopped
+    profiles: ['alerts']
+    build:
+      context: ../..
+      dockerfile: infrastructure/containers/Dockerfile.worker
+    image: ${ENSEMUS_WORKER_IMAGE:-ensemus/worker:local}
+    command: ['node', 'dist/egress-gateway.js']
+    read_only: true
+    tmpfs: ['/tmp']
+    networks:
+      mail: { ipv4_address: '${ENSEMUS_NETWORK_PREFIX:-172.30}.8.19' }
+      outbound: {}
+    environment:
+      ENSEMUS_EGRESS_TARGET: ${ENSEMUS_EGRESS_SPEECH_TARGET:?Set the speech service's address and port}
+    deploy:
+      resources: { limits: { memory: 128M } }
+
+secrets:
+  speech_key:
+    file: ${ENSEMUS_SPEECH_KEY_SECRET_FILE:-../../.local/secrets/speech_key}

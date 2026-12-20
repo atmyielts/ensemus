@@ -12,23 +12,22 @@ import {
   NativeSelectOptGroup,
   NativeSelectOption,
 } from '@/components/ui/native-select';
+import { phrases, type Text } from '@/lib/text';
 import { requestMeetingProcessing } from './processing-actions';
 
-const purposeLabels: Record<DerivationRunView['purpose'], string> = {
-  summarize: 'Summary',
-  extract_items: 'Follow-up suggestions',
-};
+const purposeLabel = (purpose: DerivationRunView['purpose'], t: Text) =>
+  purpose === 'summarize' ? t('Summary', undefined, 'meeting') : t('Follow-up suggestions');
 
-const statusLabels: Record<DerivationRunView['status'], string> = {
+const statusLabels: Record<DerivationRunView['status'], string> = phrases({
   requested: 'Queued',
   running: 'Processing',
   completed: 'Ready',
   failed: 'Failed',
   refused: 'Stopped',
   cancelled: 'Cancelled',
-};
+});
 
-const reasonLabels: Partial<Record<MeetingStopCode, string>> = {
+const reasonLabels: Partial<Record<MeetingStopCode, string>> = phrases({
   MEETINGS_NOT_ENABLED:
     'Meetings are turned off for your company. An administrator can turn them on under Meeting settings.',
   CONSENT_INCOMPLETE: 'Everyone listed must agree before notes can be processed.',
@@ -42,9 +41,10 @@ const reasonLabels: Partial<Record<MeetingStopCode, string>> = {
   MODEL_TIMEOUT: 'The model call timed out.',
   NOTES_NOT_CURRENT: 'A newer version of the notes replaced this request.',
   MEETING_PURGED: 'The meeting notes were removed.',
-};
+});
 
 export function MeetingProcessing({
+  t,
   organizationId,
   meetingId,
   notes,
@@ -54,6 +54,7 @@ export function MeetingProcessing({
   error,
   unavailable,
 }: {
+  t: Text;
   organizationId: string;
   meetingId: string;
   notes: { id: string; version: number };
@@ -68,11 +69,11 @@ export function MeetingProcessing({
   return (
     <section className="group" aria-labelledby="meeting-processing">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <h2 id="meeting-processing">Meeting processing</h2>
+        <h2 id="meeting-processing">{t('Meeting processing')}</h2>
         {active && (
           <form action={path + '#meeting-processing'} method="get">
             <Button variant="outline" type="submit" className="min-h-10 sm:min-h-8">
-              Refresh status
+              {t('Refresh status')}
             </Button>
           </form>
         )}
@@ -91,11 +92,13 @@ export function MeetingProcessing({
             id="meeting-processing-description"
             className="max-w-prose text-sm text-muted-foreground"
           >
-            Send version {notes.version} of these notes to the approved model you choose.
+            {t('Send version {version} of these notes to the approved model you choose.', {
+              version: notes.version,
+            })}
           </p>
           <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <div className="grid min-w-0 gap-2">
-              <Label htmlFor="meeting-processing-choice">Result and provider</Label>
+              <Label htmlFor="meeting-processing-choice">{t('Result and provider')}</Label>
               <NativeSelect
                 id="meeting-processing-choice"
                 name="processingChoice"
@@ -104,19 +107,19 @@ export function MeetingProcessing({
                 required
               >
                 <NativeSelectOption value="" disabled>
-                  Choose a result and provider
+                  {t('Choose a result and provider')}
                 </NativeSelectOption>
                 {DERIVATION_PURPOSES.map((purpose) => {
                   const group = options.filter((option) => option.purpose === purpose);
                   return (
                     group.length > 0 && (
-                      <NativeSelectOptGroup key={purpose} label={purposeLabels[purpose]}>
+                      <NativeSelectOptGroup key={purpose} label={purposeLabel(purpose, t)}>
                         {group.map((option) => (
                           <NativeSelectOption
                             key={option.approvalId}
                             value={`${purpose}:${option.approvalId}`}
                           >
-                            {option.label} · {purposeLabels[purpose]}
+                            {option.label} · {purposeLabel(purpose, t)}
                           </NativeSelectOption>
                         ))}
                       </NativeSelectOptGroup>
@@ -125,21 +128,26 @@ export function MeetingProcessing({
                 })}
               </NativeSelect>
             </div>
-            <SubmitButton className="min-h-10" working="Queueing request">
-              Queue request
+            <SubmitButton className="min-h-10" working={t('Queueing request')}>
+              {t('Queue request')}
             </SubmitButton>
           </div>
         </form>
       )}
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       {unavailable && <p className="muted">{unavailable}</p>}
       {runs.some((run) => run.id === submitted) && (
         <p className="notice good" role="status">
-          Request submitted.
+          {t('Request submitted.')}
         </p>
       )}
       {runs.length > 0 && (
-        <ul className="list" role="list" aria-label="Recent processing requests" aria-live="polite">
+        <ul
+          className="list"
+          role="list"
+          aria-label={t('Recent processing requests')}
+          aria-live="polite"
+        >
           {runs.map((run) => {
             const reason = run.statusCode ? reasonLabels[run.statusCode] : undefined;
             return (
@@ -149,18 +157,18 @@ export function MeetingProcessing({
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <strong>{purposeLabels[run.purpose]}</strong>
+                    <strong>{purposeLabel(run.purpose, t)}</strong>
                     <time
                       dateTime={run.createdAt.toISOString()}
                       className="text-xs text-muted-foreground"
                     >
-                      {formatDateTime(run.createdAt)}
+                      {formatDateTime(run.createdAt, t.language)}
                     </time>
                   </div>
-                  {reason && <p className="muted wrap-anywhere">{reason}</p>}
+                  {reason && <p className="muted wrap-anywhere">{t(reason)}</p>}
                 </div>
                 <Badge variant={run.status === 'failed' ? 'destructive' : 'outline'}>
-                  {statusLabels[run.status]}
+                  {t(statusLabels[run.status])}
                 </Badge>
               </li>
             );

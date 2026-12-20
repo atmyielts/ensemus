@@ -5,7 +5,7 @@ area: op-install
 tickets: [FOUND-05]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/temporal/temporal-start.sh, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/secrets/src/broker.ts, packages/workflows/src/codec.ts, packages/auth/src/index.ts, apps/web/start.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/main.ts, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/specifications/implementation-backlog.csv, apps/web/src/server/api.ts, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/postgres/upgrade-roles.sql, infrastructure/compose/postgres/upgrade-roles-workers.sql, infrastructure/compose/postgres/upgrade-roles-mail.sql, infrastructure/compose/postgres/upgrade-roles-m8.sql, infrastructure/compose/postgres/provision-federation.sh, infrastructure/compose/postgres/provision-marketplace.sql, infrastructure/compose/compose.backup.yaml, infrastructure/compose/compose.sandbox.yaml, infrastructure/compose/compose.residency.yaml, infrastructure/compose/sandbox.md, infrastructure/compose/sovereign/compose.sovereign.yaml, infrastructure/scripts/evaluation-key.mjs, workers/workflow/src/agent-main.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alerts/config.ts, workers/workflow/src/connector-composition.ts, workers/workflow/src/checkout-composition.ts, packages/auth/src/mfa.ts, packages/auth/src/restore.ts, workers/workflow/src/identity-operator.ts, packages/database/migrations/0905_api_keys_and_webhooks.sql, packages/application/src/client-portal.ts, packages/database/migrations/0919_public_doors.sql]
+sources: [infrastructure/compose/compose.yaml, infrastructure/compose/postgres/10-provision.sh, infrastructure/compose/temporal/temporal-start.sh, infrastructure/scripts/generate-install-secrets.mjs, infrastructure/scripts/check-compose-secrets.mjs, infrastructure/scripts/generate-test-secrets.mjs, packages/config/src/index.ts, packages/secrets/src/broker.ts, packages/workflows/src/codec.ts, packages/auth/src/index.ts, apps/web/start.mjs, apps/web/src/server/runtime.ts, workers/workflow/src/connector-worker.ts, workers/workflow/src/main.ts, workers/workflow/src/ops-sealing.ts, workers/workflow/src/sealing-keys.ts, infrastructure/compose/compose.sealing-rotation.yaml, packages/database/migrations/0931_sealing_key_rotation.sql, docs/00-foundation/adr/ADR-024-build-start-runtime-contracts.md, docs/00-foundation/adr/ADR-025-m1-implementation-decisions.md, docs/00-foundation/adr/ADR-026-tombstones-survive-restore.md, docs/specifications/implementation-backlog.csv, apps/web/src/server/api.ts, infrastructure/compose/postgres/upgrade-roles.sh, infrastructure/compose/postgres/upgrade-roles.sql, infrastructure/compose/postgres/upgrade-roles-workers.sql, infrastructure/compose/postgres/upgrade-roles-mail.sql, infrastructure/compose/postgres/upgrade-roles-m8.sql, infrastructure/compose/postgres/provision-federation.sh, infrastructure/compose/postgres/provision-marketplace.sql, infrastructure/compose/compose.backup.yaml, infrastructure/compose/compose.sandbox.yaml, infrastructure/compose/compose.residency.yaml, infrastructure/compose/sandbox.md, infrastructure/compose/sovereign/compose.sovereign.yaml, infrastructure/scripts/evaluation-key.mjs, workers/workflow/src/agent-main.ts, workers/workflow/src/mail-worker.ts, workers/workflow/src/alerts/config.ts, workers/workflow/src/connector-composition.ts, workers/workflow/src/checkout-composition.ts, packages/auth/src/mfa.ts, packages/auth/src/restore.ts, workers/workflow/src/identity-operator.ts, packages/database/migrations/0905_api_keys_and_webhooks.sql, packages/application/src/client-portal.ts, packages/database/migrations/0919_public_doors.sql]
 tests: []
 ---
 
@@ -13,7 +13,7 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-This page covers the secret files used by the base stack and optional Compose profiles, including **which keys cannot be rotated safely today**.
+This page covers the secret files used by the base stack and optional Compose profiles, including **the one key that cannot be rotated safely today**.
 
 ## Do not store real provider credentials yet
 
@@ -50,6 +50,7 @@ Anyone who can run Docker on this host can read every one of these files, from t
 | `db_federation_password`, `db_federation_url` | `provision-federation`, `federation-worker` | Federation worker's separate database login | Hex, and a URL |
 | `mail_relay_password` | `mail-worker` | Relay password supplied by its operator | Provider-supplied text |
 | `telegram_bot_token` | `alert-worker` | Your Telegram bot's token | Provider-supplied text, or `off` |
+| `speech_key` | `alert-worker`, with `compose.speech.yaml` | Your speech service's key | Provider-supplied text |
 | `web_push_private_key` | `alert-worker` | Signs browser alerts. Its public half is the setting `ENSEMUS_WEB_PUSH_PUBLIC_KEY` | A VAPID private key, or `off` |
 | `sandbox_runner_token` | `sandbox-worker`, and your runner | Lets the worker hand jobs to the runner | At least 32 random bytes, as text |
 | `sandbox_objects_access_key`, `sandbox_objects_secret_key` | `sandbox-worker` | A store identity for reading skill files only, which you create | Text |
@@ -67,6 +68,7 @@ Anyone who can run Docker on this host can read every one of these files, from t
 | `temporal_codec_key` | Temporal workers and `dispatcher` | Encrypts what Temporal stores | 32 bytes, base64. Anything else stops the process |
 | `sealing_public_key.pem` | `web` | Seals credentials people submit | RSA 3072, SPKI PEM |
 | `sealing_private_key.pem` | `worker`, `agent-worker`, `connector-worker`, `mail-worker` | Unseals credentials | RSA 3072, PKCS8 PEM |
+| `sealing_previous_private_key.pem` | The same four, only with `compose.sealing-rotation.yaml` | The sealing key before this one, while you change it. It opens and never seals | RSA 3072, PKCS8 PEM |
 | `evaluation_signing_key.pem` | `agent-worker` | Signs the checks an assistant has to pass before it is published | Ed25519, PKCS8 PEM |
 | `evaluation_public_key` | `web` | Checks that signature. It cannot make one | One line, a key id and a public key |
 
@@ -76,7 +78,7 @@ Anyone who can run Docker on this host can read every one of these files, from t
 |---|---|---|
 | The Google and Microsoft OAuth client secrets | `connector-worker`, through `ENSEMUS_OAUTH_GOOGLE_CLIENT_SECRET_FILE` and `ENSEMUS_OAUTH_MICROSOFT_CLIENT_SECRET_FILE` | With that provider's client ID set |
 | The Paddle API key | `connector-worker`, through `ENSEMUS_PADDLE_API_KEY_FILE` | With `paddle` as a checkout provider |
-| The OIDC client ID and secret | `web` | With `ENSEMUS_OIDC_DISCOVERY_URL` set. See [identity providers](identity-providers.md) |
+| The OIDC client secret | `web`, with `compose.sign-in.yaml` | With `ENSEMUS_OIDC_DISCOVERY_URL` set. See [identity providers](identity-providers.md) |
 | Database URLs for `ensemus_operator`, `ensemus_support`, `ensemus_eraser` and `ensemus_marketplace` | The operator commands | Only for those commands. The first three roles cannot log in until you let them, and the last does not exist until you create it. See [configuration](configuration.md) |
 
 **Secrets that live in the database.** People make these in the product, so they have no file:
@@ -143,9 +145,9 @@ Nothing in this section has been run. No test in this project changes any of the
 | `auth_secret` | Only with work for each person who uses two-step sign-in | Everyone is signed out, and those people are locked out until you reset their second step. See below |
 | `next_server_actions_key` | Yes, there is one value at a time | Pages already open have to be reloaded |
 | `temporal_codec_key` | **No safe way today** | See below |
-| Sealing key pair | **No way today** | See below |
+| Sealing key pair | Yes, with one command and the old key kept for a while | The workers and `web` restart. Links in mail already waiting keep the old key in use for up to 7 days. See below |
 | `evaluation_signing_key.pem` and `evaluation_public_key` | Yes, together | Checks signed with the old key stop counting, so an assistant has to pass its checks again before it can be published |
-| `mail_relay_password`, `telegram_bot_token` | Yes, with the provider first | `mail-worker` or `alert-worker` restarts |
+| `mail_relay_password`, `telegram_bot_token`, `speech_key` | Yes, with the provider first | `mail-worker` or `alert-worker` restarts |
 | `web_push_private_key` | Yes, with its public half | People have to turn browser alerts on again |
 
 ### Database passwords
@@ -252,13 +254,69 @@ The codec holds one key and has no way to try an older one. Everything Temporal 
 
 If you believe it has leaked, tell your security owner. What it protects is a second layer over payloads that should hold only IDs, so a leak needs someone who can also read Temporal's database, and that database is not published.
 
-### The sealing key pair: no way today
+### The sealing key pair
 
-`SecretBroker` can hold several keys and rewrap a tenant's data keys under a new one, but nothing lets you use that. Each worker is given exactly one private key, there is no setting for a second, and no command calls `rotateTenant`.
+The workers can hold two private keys at once: the current one, which seals and opens, and the one before it, which only opens. So you bring in a new pair, move every stored secret to it, and then take the old one away. People enter nothing again.
 
-If you replace the pair, every existing sealed credential stops opening. The code answers `SECRET_UNAVAILABLE`, and each one has to be entered again. A webhook to another system is paused until someone removes it and adds it again. Since real credentials must not be stored yet, there should be none to lose.
+Choose a quiet time, and have a database backup from today. **Keep the old private key until you have finished all six steps.**
 
-This gap is listed for the project to close before the outside review.
+**1. Keep the old key and make a new pair.**
+
+```sh
+cd .local/secrets
+cp -p sealing_private_key.pem sealing_previous_private_key.pem
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out sealing_private_key.new
+openssl pkey -in sealing_private_key.new -pubout -out sealing_public_key.new
+chmod 644 sealing_private_key.new sealing_public_key.new
+mv sealing_private_key.new sealing_private_key.pem
+mv sealing_public_key.new sealing_public_key.pem
+cd ../..
+```
+
+**2. Give the workers both keys.** Change your `compose` helper so that **every** command until step 6 uses the extra file. Then recreate every worker that opens secrets, in one command. Add `connector-worker` and `mail-worker` to it if you use them:
+
+```sh
+compose() { docker compose --env-file .local/ensemus.env -f infrastructure/compose/compose.yaml -f infrastructure/compose/compose.sealing-rotation.yaml "$@"; }
+compose up -d --no-deps --force-recreate --wait worker agent-worker
+```
+
+**3. Give `web` the new public key.** Only after step 2, because a secret it seals now can be opened only by a worker that has the new key:
+
+```sh
+compose up -d --no-deps --force-recreate --wait web
+```
+
+**4. Move the stored secrets.**
+
+```sh
+compose run --rm --no-deps worker node dist/ops.js sealing reseal
+```
+
+It goes organization by organization, through connections, model keys, provider credentials and the signing secrets of webhooks. For each secret it opens the old seal, makes the new one, checks that the new one opens to the same value, and only then replaces it. One that does not open is left exactly as it was. It prints counts and organization IDs, and never a secret. Each organization's audit log gets one entry, `secret.key_change_started`.
+
+You can stop it and run it again. A second run does only what is left.
+
+**5. See that nothing needs the old key.** `reseal` ends with this, and `status` says it again and changes nothing:
+
+```sh
+compose run --rm --no-deps worker node dist/ops.js sealing status
+```
+
+| It prints | Exit status | What it means | What to do |
+|---|---|---|---|
+| `sealing.old_key_not_needed` | 0 | Nothing in use is sealed to the old key | Go on to step 6 |
+| `sealing.old_key_still_needed`, and `sealing.mail_under_old_key` with a `count` above 0 | 1 | Mail with a link in it waits to be sent. Its link cannot be moved, and goes when the mail is sent or runs out. `waitSeconds` says when the last one runs out, at most 7 days | Wait, then run `status` again |
+| The same, with `sealing.secrets_under_old_key` or `sealing.webhooks_under_old_key` above 0 | 1 | Some were not moved. `sealing.company_done` with `failed` above 0, or `sealing.company_failed`, names the organization | Run `reseal` again. If `failed` stays, see below |
+| `sealing.refused` with `PREVIOUS_KEY_MISSING` | 2 | The old key was not given, so nothing was changed | Check step 2 |
+| `sealing.failed` | 1 or 2 | A database or a key file could not be used | Read its `errorCode`, then run it again |
+
+A secret that still fails was damaged, or was sealed to a key older than both. No worker could open it before this either. Ask that organization to disconnect it and enter it again, or to remove the webhook and add it again.
+
+**6. Take the old key away.** Go back to the helper without `compose.sealing-rotation.yaml`, and recreate the same workers as in step 2. Then move `sealing_previous_private_key.pem` off this host, to where you keep your copy of the keys. **Keep it for as long as you keep any backup made before step 4.** A restored backup holds secrets sealed to the old key, and you would go through steps 2, 4 and 5 again.
+
+**If the old key leaked, this is not enough.** Whoever has it can still open every sealed secret in a copy of the database taken earlier. Change each credential at its provider too, and ask organizations to make their webhooks again.
+
+The offline bundle does not carry `compose.sealing-rotation.yaml`. There, put the same lines in a file of your own and name it in every command.
 
 ## When something refuses
 

@@ -12,12 +12,14 @@ import {
   isAuditedRefusal,
   refusalCode,
   refusalFromDatabase,
+  replaceWorkSchedule,
 } from '@ensemus/application';
 import type { AppDatabase, TenantContext } from '@ensemus/database';
 import { errorCode } from '@ensemus/telemetry';
 import { redirect } from 'next/navigation';
 import type { ScheduleDraft, ScheduleFormState } from '@/lib/schedule-words';
 import { redirectForSsoRefusal } from './interactive-refusal';
+import { inWords } from './language';
 import { getRuntime } from './runtime';
 import { requireTenant } from './tenant';
 
@@ -71,6 +73,7 @@ function ruleOf(values: ScheduleDraft) {
   throw new AppError('INVALID_INPUT');
 }
 
+/** Saves a new one. With `replaces`, the one it was copied from ends in the same step (ADR-072). */
 export async function createScheduleFormAction(
   previous: ScheduleFormState,
   form: FormData,
@@ -95,13 +98,15 @@ export async function createScheduleFormAction(
   };
   const revision = (previous.revision ?? 0) + 1;
   // Named here so the person hears which one it is, with everything they typed still in place.
-  if (!values.title.trim()) return { code: 'INVALID_INPUT', field: 'title', values, revision };
+  if (!values.title.trim())
+    return inWords({ code: 'INVALID_INPUT', field: 'title', values, revision });
   if (values.frequency === 'weekly' && values.weekdays.length === 0)
-    return { code: 'INVALID_INPUT', field: 'weekdays', values, revision };
+    return inWords({ code: 'INVALID_INPUT', field: 'weekdays', values, revision });
   const key = idSchema.safeParse(idOf(form, 'requestKey'));
+  const replaces = idOf(form, 'replaces');
   let id: string;
   try {
-    const schedule = await createWorkSchedule(tenant.database, tenant.context, {
+    const content = {
       title: values.title,
       classification: values.classification as 'internal',
       completionCriteria: values.criteria.map((kind) => ({ kind })) as Array<{
@@ -113,10 +118,13 @@ export async function createScheduleFormAction(
       ...(values.agentVersionId ? { agentVersionId: values.agentVersionId } : {}),
       ...(values.dueInDays ? { dueInDays: whole(values.dueInDays) } : {}),
       ...(key.success ? { requestKey: key.data } : {}),
-    });
+    };
+    const schedule = replaces
+      ? await replaceWorkSchedule(tenant.database, tenant.context, { ...content, id: replaces })
+      : await createWorkSchedule(tenant.database, tenant.context, content);
     id = schedule.id;
   } catch (error) {
-    return { code: await codeOf(tenant, error), values, revision };
+    return inWords({ code: await codeOf(tenant, error), values, revision });
   }
   redirect(`/o/${organizationId}/work/repeating/${id}`);
 }

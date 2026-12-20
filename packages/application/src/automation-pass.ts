@@ -4,7 +4,8 @@
 //
 // Only for a company in good standing (ADR-071 D3). While it is suspended, leaving or read-only, its people
 // cannot see or change what these jobs would do in their names, so the jobs wait. They read what is due from
-// its rows, so the first pass after it is resumed picks up what waited. A job that only erases goes on.
+// its rows, so the first pass after it is resumed picks up what waited. A job that only erases goes on. The
+// same holds for a company a restore left locked (ADR-073 D1).
 import {
   organizations,
   withTenantTx,
@@ -25,10 +26,11 @@ import { runAutomationRules } from './automation-rule-pass';
 import { runOutgoingWebhooks } from './outgoing-webhook-pass';
 import { runSharedInboxTriage } from './shared-inbox-triage';
 import { runTelegramCommands } from './telegram-commands';
+import { isUnlocked, type RestoreLock } from './public-doors';
 
 export type AutomationJob = {
   name: string;
-  /** Goes on while the company is read-only, suspended or leaving. Only for a job that reaches nobody. */
+  /** Goes on while the company is read-only, suspended, leaving or locked after a restore. Only for a job that reaches nobody. */
   inAnyStanding?: true;
   run: (database: AppDatabase, service: TenantContext, now: Date) => Promise<number>;
 };
@@ -72,11 +74,14 @@ export async function runAutomationPass(
   database: AppDatabase,
   service: TenantContext,
   now: Date,
+  lock: RestoreLock,
   jobs: readonly AutomationJob[] = AUTOMATION_JOBS,
   serves: typeof automationServes = automationServes,
 ): Promise<{ done: number; failures: Array<{ job: string; error: unknown }> }> {
   if (service.actorType !== 'service') throw new AppError('FORBIDDEN');
-  const allowed = await serves(database, service);
+  let allowed = await serves(database, service);
+  // Asked only when it can change the answer. The lock says why it is closed in the log.
+  if (allowed === 'all' && !(await isUnlocked(lock, service))) allowed = 'erasing';
   let done = 0;
   const failures: Array<{ job: string; error: unknown }> = [];
   for (const job of jobs) {

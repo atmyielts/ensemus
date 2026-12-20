@@ -28,13 +28,16 @@ import {
   type SuiteConnectorType,
 } from '@ensemus/domain/workspace-suites';
 import { notFound, redirect } from 'next/navigation';
+import { ClientWords } from '@/components/client-words';
 import { ConfirmForm } from '@/components/confirm-form';
 import { ResourceRefresh } from '@/components/resource-refresh';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
 import { messageFor } from '@/lib/messages';
+import { phrase, phrases, type Text } from '@/lib/text';
 import { connectorCatalog, manifestOf } from '@/server/api';
 import { revokeConnectionAction } from '@/server/external-action-actions';
+import { getText, titled } from '@/server/language';
 import { oauthRedirectUri, platformClientId } from '@/server/oauth';
 import { getRuntime } from '@/server/runtime';
 import { connectionReason } from '@/lib/reason-words';
@@ -44,6 +47,7 @@ import {
   setMemberCapabilitiesAction,
 } from '../settings/connections/actions';
 import {
+  attemptLabel,
   CONNECTION_STATE_WORDS,
   MEMBER_CAPABILITY_WORDS,
   suiteName,
@@ -52,23 +56,34 @@ import { NewConnectionForm } from './new-connection-form';
 import { SuiteConnectForm, type SuiteCapabilityChoice } from './suite-connect-form';
 import { WebhookForm } from './webhook-form';
 
-export const metadata = { title: 'Connections | Ensemus' };
+export const generateMetadata = titled('Connections');
 
-const STATE_WORDS: Record<string, { label: string; tone: string }> = {
+const STATE_WORDS: Record<string, { label: string; tone: string }> = phrases({
   active: { label: 'Active', tone: 'done' },
   disabled: { label: 'Disabled', tone: 'attention' },
   revoked: { label: 'Revoked', tone: '' },
-};
+});
 
-const DELIVERY_WORDS: Record<string, string> = {
+/** What the connectors call themselves, marked here so each is asked for in the reader's language. */
+phrases([
+  'Email (SMTP)',
+  'Signed webhook',
+  'MCP server',
+  'Meeting notes (adapter)',
+  'CRM (adapter)',
+  'Ticketing (adapter)',
+  'Accounting (adapter)',
+]);
+
+const DELIVERY_WORDS: Record<string, string> = phrases({
   received: 'Waiting to be checked',
   applied: 'Signature good, and acted on',
   duplicate: 'Signature good, and already seen',
   rejected: 'Refused',
   failed: 'Could not be processed',
-};
+});
 
-const REJECT_WORDS: Record<string, string> = {
+const REJECT_WORDS: Record<string, string> = phrases({
   BAD_SIGNATURE: 'The signature did not match.',
   SIGNATURE_MISSING: 'It had no signature.',
   TIMESTAMP_OUTSIDE_WINDOW: 'Its time was too far from now, as an old request replayed would be.',
@@ -77,7 +92,7 @@ const REJECT_WORDS: Record<string, string> = {
   ENDPOINT_NOT_ACTIVE: 'The address had been turned off.',
   SECRET_UNAVAILABLE: 'Ensemus could not open the signing secret, which is not the sender’s fault.',
   NOT_PROCESSED_IN_TIME: 'Nothing checked it in time, so it was dropped.',
-};
+});
 
 const SUITE_NAMES: Record<SuiteConnectorType, string> = {
   google_workspace: 'Google Workspace',
@@ -85,14 +100,14 @@ const SUITE_NAMES: Record<SuiteConnectorType, string> = {
 };
 
 /** What each account brings, in a line, before anyone chooses. */
-const SUITE_BLURB: Record<SuiteConnectorType, string> = {
+const SUITE_BLURB: Record<SuiteConnectorType, string> = phrases({
   google_workspace: 'Files and groups from your company’s Google account.',
   microsoft_365: 'Files and groups from your company’s Microsoft account.',
-};
+});
 
 const isSuiteType = (type: string): type is SuiteConnectorType => Object.hasOwn(SUITE_NAMES, type);
 
-const CAPABILITY_WORDS: Record<string, { label: string; description: string }> = {
+const CAPABILITY_WORDS: Record<string, { label: string; description: string }> = phrases({
   files: {
     label: 'Read files',
     description: 'Search and cite documents, each only for the people who can open it there.',
@@ -101,10 +116,10 @@ const CAPABILITY_WORDS: Record<string, { label: string; description: string }> =
     label: 'Read groups',
     description: 'Mirror each group as a team, so a file shared with a group reaches its members.',
   },
-};
+});
 
 /** Where a consent attempt got to, in plain words. Never the provider's own text. */
-const ATTEMPT_WORDS: Record<string, { label: string; tone: string; detail: string }> = {
+const ATTEMPT_WORDS: Record<string, { label: string; tone: string; detail: string }> = phrases({
   pending: {
     label: 'Waiting for you',
     tone: 'attention',
@@ -128,15 +143,15 @@ const ATTEMPT_WORDS: Record<string, { label: string; tone: string; detail: strin
     tone: '',
     detail: 'This took longer than ten minutes, so nothing was connected. Start again.',
   },
-};
+});
 
 const IN_PROGRESS = new Set(['pending', 'code_received', 'exchanging']);
 
-function capabilityChoices(connectorType: SuiteConnectorType): SuiteCapabilityChoice[] {
+function capabilityChoices(connectorType: SuiteConnectorType, t: Text): SuiteCapabilityChoice[] {
   return CONNECTABLE_CAPABILITIES.map((id) => ({
     id,
-    label: CAPABILITY_WORDS[id]?.label ?? id,
-    description: CAPABILITY_WORDS[id]?.description ?? '',
+    label: t(CAPABILITY_WORDS[id]?.label ?? id),
+    description: t(CAPABILITY_WORDS[id]?.description ?? ''),
     scopes: CAPABILITY_SCOPES[connectorType][id],
   }));
 }
@@ -156,23 +171,30 @@ async function focusedAttempt(
   }
 }
 
-function AttemptSummary({ attempt }: { attempt: OAuthAuthorizationView }) {
+function AttemptSummary({ attempt, t }: { attempt: OAuthAuthorizationView; t: Text }) {
   const words = ATTEMPT_WORDS[attempt.status] ?? { label: attempt.status, tone: '', detail: '' };
   // The same wording the callback's redirect shows, so an attempt reads alike wherever it is seen.
   const detail =
     (isOAuthErrorCode(attempt.errorCode) && messageFor(attempt.errorCode)) ||
     words.detail ||
-    'Nothing was connected. Start again.';
+    phrase('Nothing was connected. Start again.');
   return (
     <>
       <span className="row">
         <strong>{attempt.displayName}</strong>
-        <span className={`badge ${words.tone}`}>{words.label}</span>
+        <span className={`badge ${words.tone}`}>{attemptLabel(words.label, t)}</span>
       </span>
       <p className="muted">
-        {SUITE_NAMES[attempt.connectorType]}, through{' '}
-        {attempt.clientKind === 'platform' ? 'Ensemus’s app' : 'your own app'}, started{' '}
-        {formatDateTime(attempt.createdAt)}. {detail}
+        {t.parts(
+          attempt.clientKind === 'platform'
+            ? '{service}, through Ensemus’s app, started {date}.'
+            : '{service}, through your own app, started {date}.',
+          {
+            service: SUITE_NAMES[attempt.connectorType],
+            date: formatDateTime(attempt.createdAt, t.language),
+          },
+        )}{' '}
+        {t(detail)}
       </p>
     </>
   );
@@ -185,6 +207,7 @@ export default async function ConnectionsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; authorization?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { error, authorization } = await searchParams;
   const { actor, context, database } = await requireTenant(organizationId);
@@ -228,19 +251,21 @@ export default async function ConnectionsPage({
 
   return (
     <>
-      <BackLink href={`${base}/external-actions`}>Back to external actions</BackLink>
+      <BackLink href={`${base}/external-actions`}>{t('Back to external actions')}</BackLink>
       <PageHead
-        title="Connections"
-        description="The accounts and services Ensemus works with for your company. Passwords and keys you add here are sealed, and nobody can read them back."
+        title={t('Connections')}
+        description={t(
+          'The accounts and services Ensemus works with for your company. Passwords and keys you add here are sealed, and nobody can read them back.',
+        )}
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       <div className="stack">
         {focused && (
           <Card asChild>
             <section className="card" aria-labelledby="attempt-heading">
-              <h2 id="attempt-heading">Connecting</h2>
+              <h2 id="attempt-heading">{t('Connecting')}</h2>
               <div role="status">
-                <AttemptSummary attempt={focused} />
+                <AttemptSummary attempt={focused} t={t} />
               </div>
               <ResourceRefresh active={IN_PROGRESS.has(focused.status)} />
             </section>
@@ -248,19 +273,21 @@ export default async function ConnectionsPage({
         )}
         {!enabled && (
           <p className="notice warn flush">
-            Connecting outside services isn’t turned on for your company yet, so nothing here can
-            send or receive anything. Ask whoever set up Ensemus for your company to turn it on.
-            Nothing is sent or pretended in the meantime.
+            {t(
+              'Connecting outside services isn’t turned on for your company yet, so nothing here can send or receive anything. Ask whoever set up Ensemus for your company to turn it on. Nothing is sent or pretended in the meantime.',
+            )}
           </p>
         )}
         <Card asChild>
           <section className="card" aria-labelledby="connections-heading">
-            <h2 id="connections-heading">Your company’s connections</h2>
+            <h2 id="connections-heading">{t('Your company’s connections')}</h2>
             {rows.length === 0 ? (
-              <Empty title="No connections yet">
+              <Empty title={t('No connections yet')}>
                 {enabled
-                  ? 'Connect Google Workspace or Microsoft 365, or add an email connection, below.'
-                  : 'Once connecting is turned on, the services you connect are listed here.'}
+                  ? t(
+                      'Connect Google Workspace or Microsoft 365, or add an email connection, below.',
+                    )
+                  : t('Once connecting is turned on, the services you connect are listed here.')}
               </Empty>
             ) : (
               <ul className="list">
@@ -271,39 +298,42 @@ export default async function ConnectionsPage({
                     <li key={row.id} className="block">
                       <span className="row">
                         <strong>{row.displayName}</strong>
-                        <span className={`badge ${state.tone}`}>{state.label}</span>
+                        <span className={`badge ${state.tone}`}>{t(state.label)}</span>
                       </span>
                       <p className="muted">
-                        {manifest?.displayName ??
-                          (isSuiteType(row.connectorType)
+                        {manifest
+                          ? t(manifest.displayName)
+                          : isSuiteType(row.connectorType)
                             ? SUITE_NAMES[row.connectorType]
-                            : 'A kind of connection Ensemus does not recognise')}
+                            : t('A kind of connection Ensemus does not recognise')}
                         .{' '}
                         {(manifest?.credential.required ?? isSuiteType(row.connectorType))
                           ? row.hasCredential
-                            ? 'A credential is on file.'
-                            : 'No credential is on file.'
-                          : 'It needs no credential.'}
+                            ? t('A credential is on file.')
+                            : t('No credential is on file.')
+                          : t('It needs no credential.')}
                       </p>
                       {row.lastErrorCode && (
                         <p className="notice warn flush gap-above-small">
-                          Something went wrong the last time it was used.{' '}
-                          {connectionReason(row.lastErrorCode)}
+                          {t('Something went wrong the last time it was used.')}{' '}
+                          {t(connectionReason(row.lastErrorCode))}
                         </p>
                       )}
                       {enabled && row.state === 'active' && manifest?.capabilities.webhooks && (
                         <div className="gap-above">
-                          <WebhookForm
-                            organizationId={organizationId}
-                            connectionId={row.id}
-                            connectionName={row.displayName}
-                          />
+                          <ClientWords t={t} areas={['connection']}>
+                            <WebhookForm
+                              organizationId={organizationId}
+                              connectionId={row.id}
+                              connectionName={row.displayName}
+                            />
+                          </ClientWords>
                         </div>
                       )}
                       {row.connectorType === 'mcp_server' && row.state === 'active' && (
                         <p className="gap-above-small">
                           <a href={`/o/${organizationId}/settings/connections/${row.id}/mcp-tools`}>
-                            Review its tools
+                            {t('Review its tools')}
                             <span className="visually-hidden">: {row.displayName}</span>
                           </a>
                         </p>
@@ -319,11 +349,22 @@ export default async function ConnectionsPage({
                                 <input type="hidden" name="version" value={row.version} />
                               </>
                             }
-                            summary="Revoke"
-                            summaryLabel={`Revoke ${row.displayName}`}
-                            consequence={`Revoke ${row.displayName} for good. Anything not yet attempted will not go out through it, and any work asking for its receipt will need another connection.`}
-                            confirmLabel="Revoke for good"
-                            confirmFullLabel={`Revoke for good: ${row.displayName}`}
+                            summary={t('Revoke', undefined, 'connection')}
+                            summaryLabel={t(
+                              'Revoke {name}',
+                              { name: row.displayName },
+                              'connection',
+                            )}
+                            consequence={t(
+                              'Revoke {name} for good. Anything not yet attempted will not go out through it, and any work asking for its receipt will need another connection.',
+                              { name: row.displayName },
+                            )}
+                            confirmLabel={t('Revoke for good', undefined, 'connection')}
+                            confirmFullLabel={t(
+                              'Revoke for good: {name}',
+                              { name: row.displayName },
+                              'connection',
+                            )}
                           />
                         </div>
                       )}
@@ -337,15 +378,16 @@ export default async function ConnectionsPage({
         {enabled && (
           <section aria-labelledby="suite-heading">
             <div className="section-intro">
-              <h2 id="suite-heading">Connect Google Workspace or Microsoft 365</h2>
+              <h2 id="suite-heading">{t('Connect Google Workspace or Microsoft 365')}</h2>
               <p>
-                You agree on Google’s or Microsoft’s own page, and Ensemus never sees your password.
-                What you choose here is all it asks for.
+                {t(
+                  'You agree on Google’s or Microsoft’s own page, and Ensemus never sees your password. What you choose here is all it asks for.',
+                )}
               </p>
             </div>
             <div className="stack">
               {(Object.keys(SUITE_NAMES) as SuiteConnectorType[]).map((connectorType) => {
-                const choices = capabilityChoices(connectorType);
+                const choices = capabilityChoices(connectorType, t);
                 return (
                   <Card asChild>
                     <section
@@ -354,32 +396,34 @@ export default async function ConnectionsPage({
                       aria-labelledby={`suite-${connectorType}-heading`}
                     >
                       <h3 id={`suite-${connectorType}-heading`}>{SUITE_NAMES[connectorType]}</h3>
-                      <p className="muted">{SUITE_BLURB[connectorType]}</p>
+                      <p className="muted">{t(SUITE_BLURB[connectorType])}</p>
                       <dl className="details gap-above">
                         <div>
-                          <dt>What it allows</dt>
+                          <dt>{t('What it allows')}</dt>
                           <dd>{choices.map((choice) => choice.label).join(', ')}</dd>
                         </div>
                         <div>
-                          <dt>Who sees what it reaches</dt>
-                          <dd>Each person, only for files they can open there</dd>
+                          <dt>{t('Who sees what it reaches')}</dt>
+                          <dd>{t('Each person, only for files they can open there')}</dd>
                         </div>
                         <div>
-                          <dt>To stop</dt>
-                          <dd>Revoke it on this page, at any time</dd>
+                          <dt>{t('To stop')}</dt>
+                          <dd>{t('Revoke it on this page, at any time')}</dd>
                         </div>
                       </dl>
                       <div className="divided">
-                        <SuiteConnectForm
-                          organizationId={organizationId}
-                          connectorType={connectorType}
-                          providerName={SUITE_NAMES[connectorType]}
-                          capabilities={choices}
-                          platformAvailable={
-                            platformClientId(SUITE_PROVIDER[connectorType]) !== null
-                          }
-                          redirectUri={oauthRedirectUri()}
-                        />
+                        <ClientWords t={t} areas={['connection']}>
+                          <SuiteConnectForm
+                            organizationId={organizationId}
+                            connectorType={connectorType}
+                            providerName={SUITE_NAMES[connectorType]}
+                            capabilities={choices}
+                            platformAvailable={
+                              platformClientId(SUITE_PROVIDER[connectorType]) !== null
+                            }
+                            redirectUri={oauthRedirectUri()}
+                          />
+                        </ClientWords>
                       </div>
                     </section>
                   </Card>
@@ -391,21 +435,23 @@ export default async function ConnectionsPage({
         {enabled && (
           <Card asChild>
             <section className="card" aria-labelledby="new-connection-heading">
-              <h2 id="new-connection-heading">Add a connection</h2>
+              <h2 id="new-connection-heading">{t('Add a connection')}</h2>
               <p className="muted">
-                For a service such as your own mail server, which Ensemus sends through.
+                {t('For a service such as your own mail server, which Ensemus sends through.')}
               </p>
               <div className="gap-above">
-                <NewConnectionForm
-                  organizationId={organizationId}
-                  requestKey={randomUUID()}
-                  connectors={catalog
-                    .filter(({ manifest }) => !isBusinessConnectorType(manifest.type))
-                    .map(({ manifest }) => ({
-                      type: manifest.type,
-                      label: manifest.displayName,
-                    }))}
-                />
+                <ClientWords t={t} areas={['connection']}>
+                  <NewConnectionForm
+                    organizationId={organizationId}
+                    requestKey={randomUUID()}
+                    connectors={catalog
+                      .filter(({ manifest }) => !isBusinessConnectorType(manifest.type))
+                      .map(({ manifest }) => ({
+                        type: manifest.type,
+                        label: t(manifest.displayName),
+                      }))}
+                  />
+                </ClientWords>
               </div>
             </section>
           </Card>
@@ -418,23 +464,27 @@ export default async function ConnectionsPage({
               return (
                 <Card asChild key={manifest.type}>
                   <section className="card" aria-labelledby={`setup-${manifest.type}`}>
-                    <h2 id={`setup-${manifest.type}`}>Connect {manifest.displayName}</h2>
+                    <h2 id={`setup-${manifest.type}`}>
+                      {t('Connect {service}', { service: t(manifest.displayName) }, 'heading')}
+                    </h2>
                     <p className="muted">
-                      Use the adapter configured for this installation. Creating a connection stores
-                      the selected limits and sealed credential; the background sync imports records
-                      afterward.
+                      {t(
+                        'Use the adapter configured for this installation. Creating a connection stores the selected limits and sealed credential; the background sync imports records afterward.',
+                      )}
                     </p>
                     {setupReady ? (
-                      <BusinessConnectionForm
-                        key={`${actor.userId}:${manifest.type}`}
-                        organizationId={organizationId}
-                        type={manifest.type}
-                        requestKey={randomUUID()}
-                      />
+                      <ClientWords t={t} areas={['connection']}>
+                        <BusinessConnectionForm
+                          key={`${actor.userId}:${manifest.type}`}
+                          organizationId={organizationId}
+                          type={manifest.type}
+                          requestKey={randomUUID()}
+                        />
+                      </ClientWords>
                     ) : (
                       <p>
                         <a href={stepUpPath(organizationId, `${base}/connections`)}>
-                          Verify your identity to set up this connection
+                          {t('Verify your identity to set up this connection')}
                         </a>
                       </p>
                     )}
@@ -444,17 +494,16 @@ export default async function ConnectionsPage({
             })}
         <Card asChild>
           <section className="card" aria-labelledby="members-heading">
-            <h2 id="members-heading">People’s own accounts</h2>
+            <h2 id="members-heading">{t('People’s own accounts')}</h2>
             <p className="muted">
-              People can connect their own Google or Microsoft account on their My connections page,
-              for what you allow here. Only that person, and assistants they start, can use it. You
-              see whose each is and whether it is active, never what it reaches, and you can revoke
-              one.
+              {t(
+                'People can connect their own Google or Microsoft account on their My connections page, for what you allow here. Only that person, and assistants they start, can use it. You see whose each is and whether it is active, never what it reaches, and you can revoke one.',
+              )}
             </p>
             <form className="fields gap-above" action={setMemberCapabilitiesAction}>
               <input type="hidden" name="organizationId" value={organizationId} />
               <fieldset className="group">
-                <legend>What people may connect</legend>
+                <legend>{t('What people may connect')}</legend>
                 <div className="choice-list">
                   {MEMBER_OWNABLE_CAPABILITIES.map((capability) => {
                     const words = (
@@ -471,25 +520,30 @@ export default async function ConnectionsPage({
                           value={capability}
                           defaultChecked={memberCapabilities.includes(capability)}
                         />
-                        <strong>{words?.label ?? capability}</strong>
-                        <small>{words?.description}</small>
+                        <strong>{t(words?.label ?? capability)}</strong>
+                        <small>{words && t(words.description)}</small>
                       </Label>
                     );
                   })}
                 </div>
               </fieldset>
               <p className="muted">
-                Taking one away stops new connections for it. Accounts already connected keep it
-                until revoked below. Leave all of them clear to let people connect nothing.
+                {t(
+                  'Taking one away stops new connections for it. Accounts already connected keep it until revoked below. Leave all of them clear to let people connect nothing.',
+                )}
               </p>
               <div>
-                <SubmitButton working="Saving">Save what people may connect</SubmitButton>
+                <SubmitButton working={t('Saving')}>
+                  {t('Save what people may connect')}
+                </SubmitButton>
               </div>
             </form>
             <div className="divided">
-              <h3>Connected by people</h3>
+              <h3>{t('Connected by people')}</h3>
               {members.length === 0 ? (
-                <p className="muted gap-above-small">Nobody has connected their own account yet.</p>
+                <p className="muted gap-above-small">
+                  {t('Nobody has connected their own account yet.')}
+                </p>
               ) : (
                 <ul className="list gap-above-small">
                   {members.map((member) => {
@@ -497,14 +551,21 @@ export default async function ConnectionsPage({
                       label: member.state,
                       tone: '',
                     };
-                    const whose = `${member.ownerName}’s ${suiteName(member.connectorType)}`;
+                    const whose = t('{name}’s {service}', {
+                      name: member.ownerName,
+                      service: t(suiteName(member.connectorType)),
+                    });
                     return (
                       <li key={member.id} className="block">
                         <span className="row">
                           <strong>{whose}</strong>
-                          <span className={`badge ${state.tone}`}>{state.label}</span>
+                          <span className={`badge ${state.tone}`}>{t(state.label)}</span>
                         </span>
-                        <p className="muted">Connected {formatDateTime(member.createdAt)}.</p>
+                        <p className="muted">
+                          {t.parts('Connected {date}.', {
+                            date: formatDateTime(member.createdAt, t.language),
+                          })}
+                        </p>
                         {member.state !== 'revoked' && (
                           <div className="gap-above">
                             <ConfirmForm
@@ -520,11 +581,18 @@ export default async function ConnectionsPage({
                                   <input type="hidden" name="from" value="admin" />
                                 </>
                               }
-                              summary="Revoke"
-                              summaryLabel={`Revoke ${whose}`}
-                              consequence={`Revoke ${whose} for good. Assistants stop using it at once, and anything not yet sent through it will not go out. Only ${member.ownerName} can connect it again.`}
-                              confirmLabel="Revoke for good"
-                              confirmFullLabel={`Revoke for good: ${whose}`}
+                              summary={t('Revoke', undefined, 'connection')}
+                              summaryLabel={t('Revoke {name}', { name: whose }, 'connection')}
+                              consequence={t(
+                                'Revoke {account} for good. Assistants stop using it at once, and anything not yet sent through it will not go out. Only {name} can connect it again.',
+                                { account: whose, name: member.ownerName },
+                              )}
+                              confirmLabel={t('Revoke for good', undefined, 'connection')}
+                              confirmFullLabel={t(
+                                'Revoke for good: {name}',
+                                { name: whose },
+                                'connection',
+                              )}
                             />
                           </div>
                         )}
@@ -539,11 +607,11 @@ export default async function ConnectionsPage({
         {recent.length > 0 && (
           <Card asChild>
             <section className="card" aria-labelledby="attempts-heading">
-              <h2 id="attempts-heading">Recent attempts to connect</h2>
+              <h2 id="attempts-heading">{t('Recent attempts to connect')}</h2>
               <ul className="list">
                 {recent.map((attempt) => (
                   <li key={attempt.id} className="block">
-                    <AttemptSummary attempt={attempt} />
+                    <AttemptSummary attempt={attempt} t={t} />
                   </li>
                 ))}
               </ul>
@@ -553,23 +621,23 @@ export default async function ConnectionsPage({
         {activity.length > 0 && (
           <Card asChild>
             <section className="card" aria-labelledby="callbacks-heading">
-              <h2 id="callbacks-heading">Recent callbacks</h2>
+              <h2 id="callbacks-heading">{t('Recent callbacks')}</h2>
               <p className="muted">
-                Messages other systems sent to a callback address. A sender always hears the same
-                answer, so this is the only place that shows whether a signature passed. It shows no
-                content.
+                {t(
+                  'Messages other systems sent to a callback address. A sender always hears the same answer, so this is the only place that shows whether a signature passed. It shows no content.',
+                )}
               </p>
               <ul className="list gap-above">
                 {activity.map((delivery) => (
                   <li key={delivery.id} className="block">
-                    <strong>{DELIVERY_WORDS[delivery.state] ?? 'Not recognized'}</strong>{' '}
+                    <strong>{t(DELIVERY_WORDS[delivery.state] ?? 'Not recognized')}</strong>{' '}
                     <small>
-                      {nameOf.get(delivery.connectionId) ?? 'A connection'},{' '}
-                      {formatDateTime(delivery.receivedAt)}
+                      {nameOf.get(delivery.connectionId) ?? t('A connection')},{' '}
+                      {formatDateTime(delivery.receivedAt, t.language)}
                     </small>
                     {delivery.rejectCode && (
                       <p className="muted">
-                        {REJECT_WORDS[delivery.rejectCode] ?? 'No more detail was recorded.'}
+                        {t(REJECT_WORDS[delivery.rejectCode] ?? 'No more detail was recorded.')}
                       </p>
                     )}
                   </li>

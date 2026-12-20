@@ -25,7 +25,7 @@ import { withRawKnowledgeObjects } from '@ensemus/application/knowledge/raw-obje
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { createActivities, type WorkflowProbe } from '@ensemus/workflows/activities';
 import { configureWebhookOutlet } from '@ensemus/application/outgoing-webhook-pass';
-import { FileKeyProvider, openSealed } from '@ensemus/secrets/broker';
+import { openSealed } from '@ensemus/secrets/broker';
 import { createWebhookSender, outgoingWebhooksOn } from './webhook-sender';
 import { createBillingActivities } from '@ensemus/workflows/billing-activities';
 import { AesGcmPayloadCodec } from '@ensemus/workflows/codec';
@@ -59,6 +59,12 @@ import {
   PLATFORM_DATABASE_POOL,
 } from './worker-limits';
 import { activityTracing } from './activity-tracing';
+import { loadSealingKeys } from './sealing-keys';
+import {
+  createWorkerRestoreLock,
+  RESTORE_LOCK_STORE,
+  restoreLockInterceptor,
+} from './restore-lock';
 
 const log = createLogger('worker');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -102,6 +108,15 @@ async function main() {
     secretKey: readSecret('OBJECT_STORAGE_SECRET_KEY'),
     maxAttempts: 1,
   });
+  // After a restore one company can be locked while the others run (ADR-073 D1).
+  const ledger = new S3ObjectStore({
+    endpoint: process.env.OBJECT_STORAGE_ENDPOINT ?? 'http://objects:8333',
+    bucket: process.env.OBJECT_STORAGE_BUCKET ?? 'ensemus',
+    accessKey: readSecret('OBJECT_STORAGE_ACCESS_KEY'),
+    secretKey: readSecret('OBJECT_STORAGE_SECRET_KEY'),
+    ...RESTORE_LOCK_STORE,
+  });
+  const restoreLock = createWorkerRestoreLock({ database: db, store: ledger, log });
   // Reads only whether a run is open, so it needs no payload codec.
   const clientConnection = await Connection.connect({
     address: process.env.TEMPORAL_ADDRESS ?? 'temporal:7233',
@@ -143,7 +158,7 @@ async function main() {
   // Outgoing webhooks reach other systems only when the operator says so (ADR-057 D4).
   // Only then does this process read the private key, to open the signing secrets it sends with.
   if (outgoingWebhooksOn()) {
-    const keys = new FileKeyProvider([readSecret('SECRET_SEALING_PRIVATE_KEY')]);
+    const keys = loadSealingKeys();
     configureWebhookOutlet({
       send: createWebhookSender(),
       open: (sealed, binding) => openSealed(keys, sealed, binding),
@@ -162,6 +177,7 @@ async function main() {
         store: generatedObjects,
         skillCleanupStore: generatedObjects,
         probeWorkflow,
+        restoreLock,
       }),
       // Only what reads PostgreSQL. Anything holding a credential is on the connector queue.
       ...createExternalActionPlatformActivities({ database: db }),
@@ -224,7 +240,7 @@ async function main() {
       payloadCodecs: [new AesGcmPayloadCodec(readSecret('TEMPORAL_CODEC_KEY'))],
       failureConverterPath: path.join(here, 'failure-converter.cjs'),
     },
-    interceptors: { activity: [activityTracing()] },
+    interceptors: { activity: [activityTracing(), restoreLockInterceptor(restoreLock)] },
   });
 
   // The container health check reads this file. Crashes stop updates, so they are never hidden.
@@ -237,6 +253,7 @@ async function main() {
   await worker.run();
   log.info('worker.stopped');
   generatedObjects.close();
+  ledger.close();
   store.close();
   await close();
   await clientConnection.close();

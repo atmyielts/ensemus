@@ -15,6 +15,7 @@ import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { safeReturnPath, withReturnPath } from '@/lib/return-path';
 import { requireActor } from './actor';
+import { bringLanguageAlong } from './remember-language';
 import { getRuntime } from './runtime';
 
 // Every action is a public endpoint: each one validates input and resolves the actor itself. None
@@ -30,6 +31,7 @@ async function applyCredentialCookies(setCookie: string | null) {
   for (const [name, value] of parseSetCookieHeader(setCookie ?? '')) {
     jar.set(name, value.value, toCookieOptions(value));
   }
+  await bringLanguageAlong();
 }
 
 /**
@@ -146,6 +148,7 @@ export async function completeSetupAction(form: FormData) {
     if (isRestoreAdmissionDenied(error)) redirect('/restoring');
     throw error;
   });
+  if (outcome === 'created') await bringLanguageAlong();
   redirect(
     outcome === 'created'
       ? (next ?? '/')

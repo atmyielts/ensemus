@@ -18,6 +18,7 @@ export type AuditRow = {
   decision: string;
   safeReason: string | null;
   correlationId: string | null;
+  apiKeyId: string | null;
 };
 
 export const AUDIT_COLUMNS = [
@@ -30,6 +31,7 @@ export const AUDIT_COLUMNS = [
   'decision',
   'safe_reason',
   'correlation_id',
+  'api_key_id',
 ] as const;
 
 /** RFC 4180 quoting, and a leading quote mark for anything a spreadsheet would run as a formula. */
@@ -53,6 +55,7 @@ export function auditCsv(rows: readonly AuditRow[]): string {
         row.decision,
         row.safeReason,
         row.correlationId,
+        row.apiKeyId,
       ]
         .map(csvCell)
         .join(','),

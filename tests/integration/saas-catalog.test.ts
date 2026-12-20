@@ -25,12 +25,19 @@ import {
   publishTaxTreatment,
   reconcileProviderBill,
 } from '@ensemus/application/saas/operator-catalog';
+import { BILLABLE_USAGE } from '@ensemus/domain/ai';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { sql } from 'drizzle-orm';
 import * as schema from '../../packages/database/src/schema';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { seedBillingAccount, seedSubscription, TEST_OPERATOR, testAmount } from '../helpers/saas';
+import {
+  seedBillingAccount,
+  seedRateCard,
+  seedSubscription,
+  TEST_OPERATOR,
+  testAmount,
+} from '../helpers/saas';
 import { urls } from '../helpers/stack';
 
 const code = () => `test-${randomUUID()}`;
@@ -66,7 +73,7 @@ describe('catalog and publication through real roles', () => {
     code: code(),
     currency: 'XTS',
     minorUnitExponent: 2,
-    lines: [{ meter: 'test.units', unit: 'unit', microcreditsPerUnit: testAmount() }],
+    lines: BILLABLE_USAGE.map((use) => ({ ...use, microcreditsPerUnit: testAmount() })),
     topUpOffers: [{ code: 'test', microcredits: testAmount(), priceMicros: testAmount() }],
   });
 
@@ -203,6 +210,25 @@ describe('catalog and publication through real roles', () => {
     ).toBe(false);
   });
 
+  it('refuses a card that leaves billable use without a price, and keeps the one before it', async () => {
+    const before = await publishedCard();
+    const [input, output] = before.input.lines;
+    for (const lines of [[input!], [input!, { ...output!, unit: 'call' }]]) {
+      const draft = await draftRateCard(operator, { ...before.input, lines });
+      await expect(
+        approveRateCard(operator, {
+          operatorRef: TEST_OPERATOR,
+          rateCardId: draft.rateCardId,
+          effectiveFrom: new Date(),
+        }),
+      ).rejects.toEqual(errorCode('RATE_CARD_NOT_APPROVED'));
+    }
+    const kept = await withTenantTx(database.db, cloud, (tx) =>
+      requirePublishedRateCard(tx, before.rateCardId),
+    );
+    expect(kept.status).toBe('approved');
+  });
+
   it('serializes concurrent versions of one immutable plan without UPDATE authority', async () => {
     const input = {
       operatorRef: TEST_OPERATOR,
@@ -320,6 +346,14 @@ describe('catalog and publication through real roles', () => {
         planVersionId: foreignCurrency.planVersionId,
       }),
     ).rejects.toEqual(errorCode('RATE_CARD_NOT_APPROVED'));
+  });
+
+  it('refuses a Cloud plan on a published card that leaves billable use without a price', async () => {
+    // Written by SQL with one meter of its own, as a card from before the check could be.
+    const card = await seedRateCard();
+    await expect(publishedPlan('cloud', card.rateCardId)).rejects.toEqual(
+      errorCode('RATE_CARD_NOT_APPROVED'),
+    );
   });
 
   it('shows approved mode-matched plans and only this tenant’s quoted offers', async () => {

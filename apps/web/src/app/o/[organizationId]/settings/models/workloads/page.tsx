@@ -21,12 +21,20 @@ import {
   formatDate,
   PageHead,
 } from '@/components/ui';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { approveWorkloadAction, revokeWorkloadAction } from '../actions';
+import { CLASS_LABEL } from '../model-form';
 import { ModelBoundsFields } from '../model-bounds-fields';
-import { PURPOSE_LABEL, WORKLOAD_LABEL, workloadState } from '../workload-form';
+import {
+  limitText,
+  PURPOSE_LABEL,
+  scopeText,
+  WORKLOAD_LABEL,
+  workloadState,
+} from '../workload-form';
 
-export const metadata = { title: 'Knowledge workload approvals | Ensemus' };
+export const generateMetadata = titled('Knowledge workload approvals');
 
 export default async function ModelWorkloadsPage({
   params,
@@ -35,6 +43,7 @@ export default async function ModelWorkloadsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; after?: string; qualification_after?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const query = await searchParams;
   const { database, context } = await requireTenant(organizationId);
@@ -50,24 +59,26 @@ export default async function ModelWorkloadsPage({
   const usable = qualifications.items.filter((q) => q.usable);
   return (
     <>
-      <BackLink href={`/o/${organizationId}/settings/models`}>All models</BackLink>
+      <BackLink href={`/o/${organizationId}/settings/models`}>{t('All models')}</BackLink>
       <PageHead
-        title="Knowledge workload approvals"
-        description="Let one kind of Knowledge work (a workload, such as search indexing or answering questions) use models that passed their tests, within limits you set and until a date you choose."
+        title={t('Knowledge workload approvals')}
+        description={t(
+          'Let one kind of Knowledge work (a workload, such as search indexing or answering questions) use models that passed their tests, within limits you set and until a date you choose.',
+        )}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       <p className="notice" role="status">
-        Without a usable approval, search matches words only and paid AI generation is refused. An
-        approval is a ceiling, not a promise to spend: access, model rules, the company budget and
-        the model’s availability are still checked on every call.
+        {t(
+          'Without a usable approval, search matches words only and paid AI generation is refused. An approval is a ceiling, not a promise to spend: access, model rules, the company budget and the model’s availability are still checked on every call.',
+        )}
       </p>
       <div className="stack">
         <Card asChild>
           <section className="card" aria-labelledby="workload-history-heading">
-            <h2 id="workload-history-heading">Recorded approvals</h2>
+            <h2 id="workload-history-heading">{t('Recorded approvals')}</h2>
             {!approvals.items.length ? (
-              <Empty title="No approvals yet">
-                Approvals you record below are listed here, with their limits and expiry.
+              <Empty title={t('No approvals yet')}>
+                {t('Approvals you record below are listed here, with their limits and expiry.')}
               </Empty>
             ) : (
               <ul className="list">
@@ -75,18 +86,18 @@ export default async function ModelWorkloadsPage({
                   <li key={approval.id} className="block">
                     <div className="stack">
                       <div className="spread">
-                        <strong>{WORKLOAD_LABEL[approval.kind] ?? approval.kind}</strong>
-                        <span className="badge">{workloadState(approval)}</span>
+                        <strong>{t(WORKLOAD_LABEL[approval.kind] ?? approval.kind)}</strong>
+                        <span className="badge">{t(workloadState(approval))}</span>
                       </div>
                       <dl className="facts">
                         <div>
-                          <dt>Approval reference</dt>
+                          <dt>{t('Approval reference')}</dt>
                           <dd>{approval.id}</dd>
                         </div>
                         <div>
-                          <dt>Scope</dt>
+                          <dt>{t('Scope')}</dt>
                           <dd>
-                            {approval.scope}
+                            {scopeText(approval.scope, t)}
                             {approval.sourceId
                               ? ` · ${approval.sourceId}`
                               : approval.connectionId
@@ -95,44 +106,54 @@ export default async function ModelWorkloadsPage({
                           </dd>
                         </div>
                         <div>
-                          <dt>Highest permitted classification</dt>
+                          <dt>{t('Highest permitted classification')}</dt>
                           <dd>
-                            <ClassificationBadge value={approval.maxClassification} />
+                            <ClassificationBadge value={approval.maxClassification} t={t} />
                           </dd>
                         </div>
                         <div>
-                          <dt>Purposes</dt>
+                          <dt>{t('Purposes')}</dt>
                           <dd>
                             {approval.purposes
-                              .map((p) => PURPOSE_LABEL[p as keyof typeof PURPOSE_LABEL] ?? p)
+                              .map((p) => t(PURPOSE_LABEL[p as keyof typeof PURPOSE_LABEL] ?? p))
                               .join(', ')}
                           </dd>
                         </div>
                         <div>
-                          <dt>Expires</dt>
-                          <dd>{formatDate(new Date(approval.expiresAt))}</dd>
+                          <dt>{t('Expires')}</dt>
+                          <dd>{formatDate(new Date(approval.expiresAt), t.language)}</dd>
                         </div>
                         <div>
-                          <dt>Per-job ceilings</dt>
+                          <dt>{t('Per-job ceilings')}</dt>
                           <dd>
-                            {approval.maxCalls} calls; {approval.maxTotalTokens} total tokens;{' '}
-                            {approval.maxCostMicros} micro-USD; {approval.timeoutSeconds} seconds
+                            {t(
+                              '{calls} calls; {tokens} total tokens; {cost} micro-USD; {seconds} seconds',
+                              {
+                                calls: limitText(approval.maxCalls, t.language),
+                                tokens: limitText(approval.maxTotalTokens, t.language),
+                                cost: limitText(approval.maxCostMicros, t.language),
+                                seconds: limitText(approval.timeoutSeconds, t.language),
+                              },
+                            )}
                           </dd>
                         </div>
                         <div>
-                          <dt>Per-call token ceilings</dt>
+                          <dt>{t('Per-call token ceilings')}</dt>
                           <dd>
-                            {approval.maxInputTokens} input; {approval.maxOutputTokens} output
+                            {t('{input} input; {output} output', {
+                              input: limitText(approval.maxInputTokens, t.language),
+                              output: limitText(approval.maxOutputTokens, t.language),
+                            })}
                           </dd>
                         </div>
                         <div>
-                          <dt>Capability evidence</dt>
+                          <dt>{t('Capability evidence')}</dt>
                           <dd>
                             <ul>
                               {approval.qualifications.map((q) => (
                                 <li key={q.id}>
                                   {q.id}
-                                  {q.usable ? '' : ' · unavailable'}
+                                  {q.usable ? '' : ` · ${t('unavailable')}`}
                                 </li>
                               ))}
                             </ul>
@@ -148,11 +169,17 @@ export default async function ModelWorkloadsPage({
                               <input type="hidden" name="approvalId" value={approval.id} />
                             </>
                           }
-                          summary="Revoke approval"
-                          summaryLabel={`Revoke approval ${approval.id}`}
-                          consequence="Stop new model calls under this approval. Calls already sent may still settle. Revocation does not erase usage or retry an unknown outcome."
-                          confirmLabel="Revoke approval"
-                          confirmFullLabel={`Confirm revocation of ${approval.id}`}
+                          summary={t('Revoke approval')}
+                          summaryLabel={t('Revoke approval {reference}', {
+                            reference: approval.id,
+                          })}
+                          consequence={t(
+                            'Stop new model calls under this approval. Calls already sent may still settle. Revocation does not erase usage or retry an unknown outcome.',
+                          )}
+                          confirmLabel={t('Revoke approval')}
+                          confirmFullLabel={t('Confirm revocation of {reference}', {
+                            reference: approval.id,
+                          })}
                         />
                       )}
                     </div>
@@ -163,7 +190,7 @@ export default async function ModelWorkloadsPage({
             {approvals.nextCursor && (
               <p className="link-line">
                 <Link href={`?after=${approvals.nextCursor}#workload-history-heading`}>
-                  More approvals
+                  {t('More approvals')}
                 </Link>
               </p>
             )}
@@ -171,115 +198,130 @@ export default async function ModelWorkloadsPage({
         </Card>
         <Card asChild>
           <section className="card" aria-labelledby="approve-workload-heading">
-            <h2 id="approve-workload-heading">Approve a bounded workload</h2>
+            <h2 id="approve-workload-heading">{t('Approve a bounded workload')}</h2>
             <p className="muted">
-              Only current, passed capability evidence (a model’s test result for one use) can be
-              chosen. Approving needs a recent sign-in that meets your company sign-in rules, and a
-              fresh code from your authenticator app. Revoking does not need a new code.
+              {t(
+                'Only current, passed capability evidence (a model’s test result for one use) can be chosen. Approving needs a recent sign-in that meets your company sign-in rules, and a fresh code from your authenticator app. Revoking does not need a new code.',
+              )}
             </p>
             {!usable.length ? (
               <Empty
-                title="No tested models to choose from"
+                title={t('No tested models to choose from')}
                 action={
                   <ActionLink variant="secondary" href={`/o/${organizationId}/settings/models`}>
-                    Qualify a model
+                    {t('Qualify a model')}
                   </ActionLink>
                 }
               >
-                Test a model for a use first, and its result can be chosen here.
+                {t('Test a model for a use first, and its result can be chosen here.')}
               </Empty>
             ) : (
               <form className="fields gap-above" action={approveWorkloadAction}>
                 <input type="hidden" name="organizationId" value={organizationId} />
                 <input type="hidden" name="requestKey" value={randomUUID()} />
                 <Label>
-                  Workload
+                  {t('Workload', undefined, 'approval')}
                   <NativeSelect name="kind" defaultValue="" required>
                     <option value="" disabled>
-                      Choose a workload
+                      {t('Choose a workload')}
                     </option>
                     {Object.entries(WORKLOAD_LABEL).map(([v, label]) => (
                       <option key={v} value={v}>
-                        {label}
+                        {t(label)}
                       </option>
                     ))}
                   </NativeSelect>
                 </Label>
                 <Label>
-                  Scope
+                  {t('Scope')}
                   <NativeSelect name="scope" defaultValue="" required>
                     <option value="" disabled>
-                      Choose a scope
+                      {t('Choose a scope')}
                     </option>
                     <option value="organization">
-                      Organization · search, answers or agent evidence
+                      {t('Organization · search, answers or agent evidence')}
                     </option>
-                    <option value="source">One source · document indexing</option>
-                    <option value="connection">One connection · document indexing</option>
+                    <option value="source">{t('One source · document indexing')}</option>
+                    <option value="connection">{t('One connection · document indexing')}</option>
                   </NativeSelect>
                 </Label>
                 <Label>
-                  Source reference
+                  {t('Source reference')}
                   <Input name="sourceId" maxLength={36} />
                   <small>
-                    Required only for source scope. Leave the connection reference blank.
+                    {t('Required only for source scope. Leave the connection reference blank.')}
                   </small>
                 </Label>
                 <Label>
-                  Connection reference
+                  {t('Connection reference')}
                   <Input name="connectionId" maxLength={36} />
                   <small>
-                    Required only for connection scope. Leave the source reference blank.
+                    {t('Required only for connection scope. Leave the source reference blank.')}
                   </small>
                 </Label>
                 <fieldset className="group">
-                  <legend>Permitted purposes</legend>
+                  <legend>{t('Permitted purposes')}</legend>
                   <div className="option-grid">
                     {Object.entries(PURPOSE_LABEL).map(([value, label]) => (
                       <Label key={value} className="check">
                         <input type="checkbox" name="purposes" value={value} />
-                        {label}
+                        {t(label)}
                       </Label>
                     ))}
                   </div>
                 </fieldset>
                 <fieldset className="group">
-                  <legend>Exact capability evidence</legend>
+                  <legend>{t('Exact capability evidence')}</legend>
                   <div className="choice-list">
                     {usable.map((q) => (
                       <Label key={q.id} className="choice">
                         <input type="checkbox" name="qualificationIds" value={q.id} />
                         <strong>
-                          {q.profileAlias} · version {q.profileVersion} · {q.purpose} · {q.protocol}
+                          {t('{model} · version {version} · {purpose} · {protocol}', {
+                            model: q.profileAlias,
+                            version: q.profileVersion,
+                            purpose:
+                              t.language === 'en'
+                                ? q.purpose
+                                : t(
+                                    PURPOSE_LABEL[q.purpose as keyof typeof PURPOSE_LABEL] ??
+                                      q.purpose,
+                                  ),
+                            protocol: q.protocol,
+                          })}
                           {q.dimension === null
                             ? ''
-                            : ` · ${q.dimension} dimensions / ${q.vectorSpaceVersion}`}
+                            : ` · ${t('{dimension} dimensions / {space}', {
+                                dimension: q.dimension,
+                                space: String(q.vectorSpaceVersion),
+                              })}`}
                         </strong>
                         <small className="technical-reference">{q.id}</small>
                       </Label>
                     ))}
                   </div>
                   <p className="muted">
-                    Select evidence for every permitted purpose. A later profile change makes that
-                    evidence unavailable; it never moves this approval to another model.
+                    {t(
+                      'Select evidence for every permitted purpose. A later profile change makes that evidence unavailable; it never moves this approval to another model.',
+                    )}
                   </p>
                 </fieldset>
                 <Label>
-                  Highest permitted classification
+                  {t('Highest permitted classification')}
                   <NativeSelect name="maxClassification" required defaultValue="">
                     <option value="" disabled>
-                      Choose a classification
+                      {t('Choose a classification')}
                     </option>
-                    {['public', 'internal', 'confidential', 'restricted'].map((v) => (
+                    {Object.entries(CLASS_LABEL).map(([v, label]) => (
                       <option key={v} value={v}>
-                        {v.charAt(0).toUpperCase() + v.slice(1)}
+                        {t(label)}
                       </option>
                     ))}
                   </NativeSelect>
                 </Label>
-                <ModelBoundsFields />
+                <ModelBoundsFields t={t} />
                 <Label>
-                  Expiry, including timezone
+                  {t('Expiry, including timezone')}
                   <Input
                     name="expiresAt"
                     required
@@ -287,12 +329,13 @@ export default async function ModelWorkloadsPage({
                     placeholder="YYYY-MM-DDTHH:mm:ssZ"
                   />
                   <small>
-                    A date and time with its time zone, such as 2027-01-31T17:00:00+01:00, or with Z
-                    on the end for UTC. No expiry is chosen for you.
+                    {t(
+                      'A date and time with its time zone, such as 2027-01-31T17:00:00+01:00, or with Z on the end for UTC. No expiry is chosen for you.',
+                    )}
                   </small>
                 </Label>
                 <div>
-                  <SubmitButton>Approve workload</SubmitButton>
+                  <SubmitButton>{t('Approve workload')}</SubmitButton>
                 </div>
               </form>
             )}
@@ -301,7 +344,7 @@ export default async function ModelWorkloadsPage({
                 <Link
                   href={`?qualification_after=${qualifications.nextCursor}#approve-workload-heading`}
                 >
-                  More capability choices
+                  {t('More capability choices')}
                 </Link>
               </p>
             )}

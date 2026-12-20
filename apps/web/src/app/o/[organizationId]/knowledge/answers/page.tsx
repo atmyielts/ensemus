@@ -11,7 +11,8 @@ import {
   formatDateTime,
 } from '@/components/ui';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'My knowledge answers | Ensemus' };
+import { getText, titled } from '@/server/language';
+export const generateMetadata = titled('My knowledge answers');
 export default async function AnswersPage({
   params,
   searchParams,
@@ -19,6 +20,7 @@ export default async function AnswersPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ cursor?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { context, database } = await requireTenant(organizationId),
     query = await searchParams;
@@ -35,21 +37,25 @@ export default async function AnswersPage({
   return (
     <>
       <PageHead
-        title="My answers"
-        description="The questions you have asked and their answers. Only you can see them."
-        actions={empty ? undefined : <ActionLink href={ask}>Ask a question</ActionLink>}
+        title={t('My answers')}
+        description={t('The questions you have asked and their answers. Only you can see them.')}
+        actions={empty ? undefined : <ActionLink href={ask}>{t('Ask a question')}</ActionLink>}
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       {empty ? (
-        <Empty title="No questions yet" action={<ActionLink href={ask}>Ask a question</ActionLink>}>
-          Ask about your company&rsquo;s documents, and each answer is kept here with the passages
-          it came from.
+        <Empty
+          title={t('No questions yet')}
+          action={<ActionLink href={ask}>{t('Ask a question')}</ActionLink>}
+        >
+          {t(
+            'Ask about your company’s documents, and each answer is kept here with the passages it came from.',
+          )}
         </Empty>
       ) : (
         <Card asChild>
           <section className="card" aria-labelledby="answers-heading">
             <h2 id="answers-heading" className="visually-hidden">
-              Your questions
+              {t('Your questions')}
             </h2>
             <ul className="list">
               {page.items.map((answer) => (
@@ -59,9 +65,13 @@ export default async function AnswersPage({
                       {answer.question}
                     </Link>
                     <br />
-                    <small>Asked {formatDateTime(answer.createdAt)}</small>
+                    <small>
+                      {t.parts('Asked {when}', {
+                        when: formatDateTime(answer.createdAt, t.language),
+                      })}
+                    </small>
                   </div>
-                  <StatusBadge status={answer.state} />
+                  <StatusBadge status={answer.state} t={t} />
                 </li>
               ))}
             </ul>
@@ -70,7 +80,7 @@ export default async function AnswersPage({
       )}
       {page.next && (
         <p className="link-line">
-          <Link href={`?cursor=${encodeURIComponent(page.next)}`}>More answers</Link>
+          <Link href={`?cursor=${encodeURIComponent(page.next)}`}>{t('More answers')}</Link>
         </p>
       )}
     </>

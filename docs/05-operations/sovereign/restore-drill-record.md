@@ -64,7 +64,7 @@ An empty answer to any of 5 to 7 stops the drill before `review.json` is written
 ### What it does, in order
 
 1. Asks questions 1 to 3.
-2. `compose down --volumes --remove-orphans` on the drill project, then starts `postgres` and `objects` and runs `temporal-schema`.
+2. `compose down --volumes --remove-orphans` on the drill project, then starts `postgres` and `objects`, runs `provision-roles` (and `provision-federation` where `ENSEMUS_CROSS_ORG_ENABLED` is `true`) so every login the dump grants to exists, runs `temporal-schema`, and creates the bucket. A login made by hand, such as `ensemus_marketplace`, is not created, and a backup that names one stops the restore.
 3. Runs `sovereign-restore.mjs` with your backup, key and store, replacing the drill project's databases.
 4. Runs `migrate`, for migrations newer than the backup, so the snapshot inspected is the one acknowledged.
 5. Inspects the restored authority into `snapshot-1.json`, and asks question 4. On `yes`, applies `revocations.json` with the snapshot's hash and inspects again into `snapshot-2.json`.

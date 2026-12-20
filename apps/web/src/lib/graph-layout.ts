@@ -1,5 +1,6 @@
 // Read-only projection of saved points/connections. Geometry never changes the persisted graph.
-import { WORKFLOW_KIND_NAMES } from './process-studio-present';
+import { WORKFLOW_KIND_NAMES, workflowPointName } from './process-studio-present';
+import { ENGLISH, type Text } from './text';
 
 export type MapNode = {
   index: number;
@@ -54,12 +55,12 @@ const text = (value: unknown) => (typeof value === 'string' ? value : null);
 export const workflowPointAnchor = (index: number) => `workflow-point-${index + 1}`;
 
 /** Wrap without truncation or changing the saved label, including long words and Unicode. */
-export function mapLabelLines(label: string): string[] {
+export function mapLabelLines(label: string, t: Text = ENGLISH): string[] {
   const normalized = label.trim().replace(/\s+/gu, ' '),
     segments = [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(normalized)].map(
       (part) => part.segment,
     );
-  if (!segments.length) return ['Unnamed saved point'];
+  if (!segments.length) return [t('Unnamed saved point')];
   const lines: string[] = [];
   for (let offset = 0; offset < segments.length;) {
     let end = Math.min(offset + 12, segments.length);
@@ -80,7 +81,7 @@ export function mapLabelLines(label: string): string[] {
 
 /** Every saved array entry survives, including duplicate identities and unresolved endpoints.
  * Only unambiguous real connections get drawn; no ghost executable point is invented. */
-export function layoutWorkflowGraph(input: unknown): GraphLayout {
+export function layoutWorkflowGraph(input: unknown, t: Text = ENGLISH): GraphLayout {
   const graph = record(input),
     rawNodes = Array.isArray(graph.nodes) ? graph.nodes : [],
     rawEdges = Array.isArray(graph.edges) ? graph.edges : [];
@@ -88,9 +89,13 @@ export function layoutWorkflowGraph(input: unknown): GraphLayout {
   const nodes: MapNode[] = rawNodes.map((raw, index) => {
     const value = record(raw),
       id = text(value.id),
-      label = text(value.label) ?? 'Unnamed saved point',
       kind = text(value.kind),
-      lines = mapLabelLines(label);
+      written = text(value.label),
+      label =
+        written === null
+          ? t('Unnamed saved point')
+          : workflowPointName({ kind, label: written }, t),
+      lines = mapLabelLines(label, t);
     if (id !== null) groups.set(id, [...(groups.get(id) ?? []), index]);
     return {
       index,

@@ -11,6 +11,7 @@ import {
   isAuditedRefusal,
   refusalCode,
   refusalFromDatabase,
+  renameOrganization,
   renameTeam,
   setClientArchived,
   setMemberManager,
@@ -24,6 +25,7 @@ import type { RenameFormState } from '@/lib/form-state';
 import { stepUpPath } from '@/lib/step-up';
 import { redirectForSsoRefusal } from './interactive-refusal';
 import { getRuntime } from './runtime';
+import { inWords } from './language';
 import { requireTenant } from './tenant';
 
 type Tenant = Awaited<ReturnType<typeof requireTenant>>;
@@ -99,7 +101,7 @@ async function rename(
   try {
     await effect(tenant, name);
   } catch (error) {
-    return { code: await codeFor(tenant, page(org), error), value: name };
+    return inWords({ code: await codeFor(tenant, page(org), error), value: name });
   }
   redirect(page(org));
 }
@@ -208,6 +210,19 @@ export async function archiveProjectAction(form: FormData) {
       expectedVersion: versionOf(form),
       archived: text(form, 'archived') === 'yes',
     }),
+  );
+}
+
+// --- The company itself
+export async function renameOrganizationAction(
+  _previous: RenameFormState,
+  form: FormData,
+): Promise<RenameFormState> {
+  return rename(
+    form,
+    (org) => `/o/${org}/settings`,
+    ({ database, context }, name) =>
+      renameOrganization(database, context, { name, expectedName: text(form, 'version') }),
   );
 }
 

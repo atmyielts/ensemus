@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useActionState } from 'react';
 import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice } from '@/components/ui';
+import { useText } from '@/components/words';
 import { addSignerAction } from './actions';
 import type { SignerFormState } from './form-state';
 const INITIAL: SignerFormState = {};
@@ -16,27 +17,34 @@ export function SignerForm({
   organizationId: string;
   trustedKeyIds: readonly string[];
 }) {
+  const t = useText('skill-signer');
   const [state, action] = useActionState(addSignerAction, INITIAL);
   return (
     <>
-      <ErrorNotice code={state.code} />
+      <ErrorNotice code={state.code} message={state.message} />
       {state.added && trustedKeyIds.includes(state.added.keyId) && (
         <div className="notice good" role="status">
-          <p>{state.added.displayName} is trusted. Compare this fingerprint with the publisher:</p>
+          <p>
+            {t('{name} is trusted. Compare this fingerprint with the publisher:', {
+              name: state.added.displayName,
+            })}
+          </p>
           <p className="technical-reference">{state.added.keyId}</p>
         </div>
       )}
       <form className="fields" action={action}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <Label>
-          Publisher name<small>A name your team will recognize.</small>
+          {t('Publisher name')}
+          <small>{t('A name your team will recognize.')}</small>
           <Input name="displayName" required maxLength={120} autoComplete="off" />
         </Label>
         <Label>
-          Public key
+          {t('Public key')}
           <small>
-            Paste the publisher's raw Ed25519 public key in base64. Keep the private signing key on
-            the publisher's own machine.
+            {t(
+              "Paste the publisher's raw Ed25519 public key in base64. Keep the private signing key on the publisher's own machine.",
+            )}
           </small>
           <Textarea
             name="publicKey"
@@ -48,11 +56,12 @@ export function SignerForm({
           />
         </Label>
         <p className="muted">
-          Trusting a key allows its packages to be verified. A separate person still has to publish
-          a verified version before it can be used.
+          {t(
+            'Trusting a key allows its packages to be verified. A separate person still has to publish a verified version before it can be used.',
+          )}
         </p>
         <div>
-          <SubmitButton working="Adding">Trust this publisher</SubmitButton>
+          <SubmitButton working={t('Adding')}>{t('Trust this publisher')}</SubmitButton>
         </div>
       </form>
     </>

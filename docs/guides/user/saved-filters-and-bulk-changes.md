@@ -5,7 +5,7 @@ area: work
 tickets: [WORK-01]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/work/page.tsx, apps/web/src/app/o/[organizationId]/work/bulk/page.tsx, apps/web/src/components/work/saved-views.tsx, apps/web/src/lib/saved-view-query.ts, apps/web/src/server/saved-view-actions.ts, apps/web/src/server/bulk-work-actions.ts, packages/application/src/saved-views.ts, packages/application/src/work-bulk.ts, packages/database/migrations/0864_saved_work_views.sql]
+sources: [apps/web/src/app/o/[organizationId]/work/page.tsx, apps/web/src/app/o/[organizationId]/work/bulk/page.tsx, apps/web/src/components/work/saved-views.tsx, apps/web/src/lib/saved-view-query.ts, apps/web/src/server/saved-view-actions.ts, apps/web/src/server/bulk-work-actions.ts, packages/application/src/saved-views.ts, packages/application/src/work-bulk.ts, packages/database/migrations/0864_saved_work_views.sql, apps/web/src/components/work/board.tsx, apps/web/src/components/work/filters.tsx]
 tests: []
 ---
 
@@ -19,6 +19,8 @@ tests: []
 2. Under the list, in **Saved filters**, type a name and press **Save filter**.
 
 Your saved filters are listed there by name. Press one to open the list filtered that way again. It shows the work as it is now, and only what you can see.
+
+The **Board** and the **Calendar** are kept too, with or without a filter. A saved calendar opens on the current month. In an address, `?layout=table`, `board` or `calendar` opens the same three.
 
 Saving under a name you already used replaces that filter. You can keep up to 20. To remove one, press **Remove** beside it. Only the filter goes; the work stays as it is.
 
@@ -34,4 +36,4 @@ Your saved filters are yours alone. Nobody else in your company sees them.
 
 Each piece is changed on its own, with the same checks as on its own page. The page then says how many changed and how many were left as they were, and why the first was left. A piece is left as it was when, for example, someone changed it while you were choosing.
 
-You can change up to 50 at a time. A status is still changed one piece at a time, on the work's own page, because finishing work needs its evidence.
+You can change up to 50 at a time. A status is still changed one piece at a time, on the work's own page or in the **Board** view, because finishing work needs its evidence.

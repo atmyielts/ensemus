@@ -12,3 +12,14 @@ export function withReturnPath(path: string, next: string | undefined): string {
   if (!next) return path;
   return `${path}${path.includes('?') ? '&' : '?'}next=${encodeURIComponent(next)}`;
 }
+
+/**
+ * The page someone was on when they chose a language, with its query, to bring them back to it. The value arrives in a
+ * hidden field, so it is untrusted: only a page on this site passes, and never an address the browser could read as
+ * another site's.
+ */
+export function samePagePath(value: unknown): string | undefined {
+  if (typeof value !== 'string' || value.length > 2000) return undefined;
+  if (!/^\/(?![/\\])[!-[\]-~]*$/.test(value) || /^\/api(?:[/?#]|$)/i.test(value)) return undefined;
+  return new URL(value, 'http://here.invalid').origin === 'http://here.invalid' ? value : undefined;
+}

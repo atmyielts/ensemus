@@ -1,64 +1,63 @@
 // Languages a person can choose (ADR-050). English is the source; anything without a translation stays in
 // English rather than being guessed. Translations are a first pass and need a native speaker's review.
-import type { NavGroup, NavItem } from '@/components/navigation-model';
+import type { NavGroup, NavItem } from '../components/navigation-model';
+import type { Language } from './languages';
 
-export const LANGUAGES = ['en', 'uz', 'ru'] as const;
-export type Language = (typeof LANGUAGES)[number];
-export const LANGUAGE_COOKIE = 'ensemus_lang';
-
-/** Each language named in itself, so a person can find their own. */
-export const LANGUAGE_NAMES: Record<Language, string> = {
-  en: 'English',
-  uz: 'Oʻzbekcha',
-  ru: 'Русский',
-};
-
-export function parseLanguage(value: string | undefined | null): Language {
-  return (LANGUAGES as readonly string[]).includes(value ?? '') ? (value as Language) : 'en';
-}
+export {
+  LANGUAGES,
+  LANGUAGE_COOKIE,
+  LANGUAGE_NAMES,
+  parseLanguage,
+  type Language,
+} from './languages';
 
 type Dictionary = Readonly<Record<string, string>>;
 
 /** The workspace navigation and the words around it, keyed by their English. */
 const UZ: Dictionary = {
-  Workspace: 'Ish maydoni',
-  Home: 'Bosh sahifa',
-  Overview: 'Umumiy koʻrinish',
+  Workspace: 'Iş maydoni',
+  Home: 'Boş sahifa',
+  Overview: 'Umumiy kóriniş',
   'Company Pulse': 'Kompaniya holati',
-  Work: 'Ishlar',
-  'All work': 'Barcha ishlar',
-  'Outcome drafts': 'Natija qoralamalari',
-  'Workflow runs': 'Jarayonlar ijrosi',
-  Approvals: 'Tasdiqlashlar',
-  'Review requests': 'Koʻrib chiqish soʻrovlari',
-  'External actions': 'Tashqi amallar',
-  Meetings: 'Uchrashuvlar',
-  'People and teams': 'Odamlar va jamoalar',
+  Work: 'Vazifalar',
+  'All work': 'Barça vazifalar',
+  'Outcome drafts': 'Vazifa qoralamalari',
+  'Workflow runs': 'Işga tuşirilgan jarayonlar',
+  Approvals: 'Tasdiqlaş',
+  'Review requests': 'Tasdiq sórovlari',
+  'External actions': 'Taşqi tizimlardagi amallar',
+  Meetings: 'Uçraşuvlar',
+  'People and teams': 'Xodimlar va jamoalar',
   'Clients and projects': 'Mijozlar va loyihalar',
-  'Client onboarding': 'Yangi mijozlarni ulash',
+  'Client onboarding': 'Yangi mijozlar',
   Inbox: 'Xabarlar',
-  Knowledge: 'Bilimlar',
-  'Custom records': 'Maxsus yozuvlar',
-  'Source records': 'Manba yozuvlari',
-  Assistants: 'Yordamchilar',
-  'Skill catalog': 'Koʻnikmalar katalogi',
-  Build: 'Yaratish',
-  'Automation Studio': 'Avtomatlashtirish studiyasi',
-  'Assistant drafts': 'Yordamchi qoralamalari',
+  Knowledge: 'Bilimlar bazasi',
+  Pages: 'Sahifalar',
+  'Custom records': 'Reyestrlar',
+  'Source records': 'Taşqi tizim yozuvlari',
+  'My assistant': 'Yordamçim',
+  Assistants: 'Yordamçilar',
+  'Skill catalog': 'Kónikmalar katalogi',
+  Build: 'Yaratiş',
+  'Automation Studio': 'Avtomatlaştiriş studiyasi',
+  'Assistant drafts': 'Yordamçi qoralamalari',
   'Workflow drafts': 'Jarayon qoralamalari',
-  'Publication reviews': 'Nashr tekshiruvlari',
-  'Assistant versions': 'Yordamchi versiyalari',
-  Packs: 'Toʻplamlar',
-  Organization: 'Tashkilot',
-  Administration: 'Boshqaruv',
-  'My connections': 'Mening ulanishlarim',
+  'Publication reviews': 'E’lon qilişdan oldingi tekşiruv',
+  'Assistant versions': 'Yordamçi versiyalari',
+  Packs: 'Tayyor yeçimlar',
+  Organization: 'Taşkilot',
+  Administration: 'Boşqaruv',
+  'My connections': 'Mening ulanişlarim',
   'Account and support': 'Hisob va yordam',
-  Help: 'Qoʻllanma',
+  Help: 'Yordam',
   Account: 'Hisob',
-  'Skip to content': 'Asosiy qismga oʻtish',
-  'Sign out': 'Chiqish',
-  'Signing out': 'Chiqilmoqda',
+  'Skip to content': 'Asosiy qismga ótiş',
+  'Sign out': 'Çiqiş',
+  'Signing out': 'Çiqilmoqda',
   'Your account security': 'Hisobingiz xavfsizligi',
+  'All help pages': 'Yordam bólimining barça sahifalari',
+  'Back to your workspace': 'Iş maydoniga qaytiş',
+  'Leave this page': 'Sahifadan çiqiş',
 };
 
 const RU: Dictionary = {
@@ -66,30 +65,32 @@ const RU: Dictionary = {
   Home: 'Главная',
   Overview: 'Обзор',
   'Company Pulse': 'Пульс компании',
-  Work: 'Работа',
-  'All work': 'Вся работа',
-  'Outcome drafts': 'Черновики результатов',
-  'Workflow runs': 'Запуски процессов',
+  Work: 'Задачи',
+  'All work': 'Все задачи',
+  'Outcome drafts': 'Черновики задач',
+  'Workflow runs': 'Запущенные процессы',
   Approvals: 'Согласования',
-  'Review requests': 'Запросы на проверку',
-  'External actions': 'Внешние действия',
+  'Review requests': 'Запросы на согласование',
+  'External actions': 'Действия во внешних системах',
   Meetings: 'Встречи',
-  'People and teams': 'Люди и команды',
+  'People and teams': 'Сотрудники и команды',
   'Clients and projects': 'Клиенты и проекты',
-  'Client onboarding': 'Подключение клиентов',
+  'Client onboarding': 'Новые клиенты',
   Inbox: 'Входящие',
-  Knowledge: 'Знания',
-  'Custom records': 'Свои записи',
-  'Source records': 'Исходные записи',
+  Knowledge: 'База знаний',
+  Pages: 'Страницы',
+  'Custom records': 'Реестры',
+  'Source records': 'Записи из внешних систем',
+  'My assistant': 'Мой ассистент',
   Assistants: 'Ассистенты',
   'Skill catalog': 'Каталог навыков',
   Build: 'Создание',
   'Automation Studio': 'Студия автоматизации',
   'Assistant drafts': 'Черновики ассистентов',
   'Workflow drafts': 'Черновики процессов',
-  'Publication reviews': 'Проверки публикаций',
+  'Publication reviews': 'Проверка перед публикацией',
   'Assistant versions': 'Версии ассистентов',
-  Packs: 'Пакеты',
+  Packs: 'Готовые решения',
   Organization: 'Организация',
   Administration: 'Администрирование',
   'My connections': 'Мои подключения',
@@ -99,7 +100,10 @@ const RU: Dictionary = {
   'Skip to content': 'Перейти к содержимому',
   'Sign out': 'Выйти',
   'Signing out': 'Выход',
-  'Your account security': 'Безопасность аккаунта',
+  'Your account security': 'Безопасность вашего аккаунта',
+  'All help pages': 'Все страницы справки',
+  'Back to your workspace': 'Вернуться к работе',
+  'Leave this page': 'Уйти со страницы',
 };
 
 const DICTIONARIES: Record<Exclude<Language, 'en'>, Dictionary> = { uz: UZ, ru: RU };

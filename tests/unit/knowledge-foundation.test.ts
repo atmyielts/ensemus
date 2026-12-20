@@ -183,10 +183,12 @@ describe('the rules a slice builds on', () => {
   it('has words for every new error', () => {
     for (const code of [
       'KNOWLEDGE_SOURCE_CLOSED',
+      'KNOWLEDGE_FILE_INFECTED',
       'KNOWLEDGE_FORMAT_UNSUPPORTED',
       'KNOWLEDGE_GRANT_TOO_WIDE',
       'KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE',
       'KNOWLEDGE_NO_MODEL',
+      'KNOWLEDGE_MODEL_NOT_CHOSEN',
       'KNOWLEDGE_FACT_NEEDS_EVIDENCE',
       'KNOWLEDGE_FACT_NEEDS_PERSON',
       'KNOWLEDGE_ARTIFACT_NOT_GROUNDED',

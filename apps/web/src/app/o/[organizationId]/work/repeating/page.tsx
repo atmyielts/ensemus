@@ -18,30 +18,32 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { describeRule } from '@/lib/schedule-words';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Repeating work | Ensemus' };
+export const generateMetadata = titled('Repeating work');
 
 export default async function RepeatingWorkPage({
   params,
 }: {
   params: Promise<{ organizationId: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { context, database } = await requireTenant(organizationId);
   const { items, isCut } = await listWorkSchedules(database, context);
   const base = `/o/${organizationId}/work`;
   return (
     <>
-      <BackLink href={base}>Work</BackLink>
+      <BackLink href={base}>{t('Work')}</BackLink>
       <PageHead
-        title="Repeating work"
-        description="Work that Ensemus creates again and again, at times someone chose."
-        actions={<ActionLink href={`${base}/repeating/new`}>New repeating work</ActionLink>}
+        title={t('Repeating work')}
+        description={t('Work that Ensemus creates again and again, at times someone chose.')}
+        actions={<ActionLink href={`${base}/repeating/new`}>{t('New repeating work')}</ActionLink>}
       />
       {items.length === 0 ? (
-        <Empty title="Nothing repeats yet">
-          Set up work that comes round, such as a weekly report, and it appears on time.
+        <Empty title={t('Nothing repeats yet')}>
+          {t('Set up work that comes round, such as a weekly report, and it appears on time.')}
         </Empty>
       ) : (
         // The explicit roles preserve table semantics when small screens stack the rows.
@@ -49,16 +51,16 @@ export default async function RepeatingWorkPage({
           <TableHeader role="rowgroup">
             <TableRow role="row">
               <TableHead role="columnheader" scope="col">
-                Work
+                {t('Work')}
               </TableHead>
               <TableHead role="columnheader" scope="col">
-                Status
+                {t('Status')}
               </TableHead>
               <TableHead role="columnheader" scope="col">
-                Repeats
+                {t('Repeats')}
               </TableHead>
               <TableHead role="columnheader" scope="col">
-                Next
+                {t('Next')}
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -70,29 +72,31 @@ export default async function RepeatingWorkPage({
                     {item.title}
                   </Link>
                   <div className="work-row-meta">
-                    <small>{item.isMine ? 'Yours' : `For ${item.personName}`}</small>
+                    <small>
+                      {item.isMine ? t('Yours') : t('For {name}', { name: item.personName })}
+                    </small>
                     {item.classification !== 'internal' && (
                       <span>
-                        <span className="visually-hidden">Who can see this: </span>
-                        <ClassificationBadge value={item.classification} />
+                        <span className="visually-hidden">{t('Who can see this:')} </span>
+                        <ClassificationBadge value={item.classification} t={t} />
                       </span>
                     )}
                   </div>
                 </TableCell>
                 <TableCell role="cell">
-                  <StatusBadge status={item.status} />
+                  <StatusBadge status={item.status} t={t} />
                 </TableCell>
                 <TableCell role="cell" className="whitespace-normal">
-                  {describeRule(item.rule)}
+                  {describeRule(item.rule, t)}
                 </TableCell>
                 <TableCell role="cell" className="whitespace-normal">
                   {item.status === 'active' ? (
                     <>
-                      <span className="due-word">Next </span>
-                      {formatDateTime(item.nextDueAt)}
+                      <span className="due-word">{t('Next')} </span>
+                      {formatDateTime(item.nextDueAt, t.language)}
                     </>
                   ) : (
-                    <small>None</small>
+                    <small>{t('None')}</small>
                   )}
                 </TableCell>
               </TableRow>
@@ -100,7 +104,9 @@ export default async function RepeatingWorkPage({
           </TableBody>
         </Table>
       )}
-      {isCut && <p className="muted">Only the first {items.length} are shown.</p>}
+      {isCut && (
+        <p className="muted">{t('Only the first {count} are shown.', { count: items.length })}</p>
+      )}
     </>
   );
 }

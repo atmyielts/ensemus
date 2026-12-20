@@ -7,11 +7,13 @@ import type { BillingAccountInput } from '@ensemus/application/saas/subscription
 import { saveBillingAccountFormAction } from '@/server/billing-actions';
 import { SubmitButton } from './submit-button';
 import { AccountActionNotice } from './account-action-notice';
+import { useText } from '@/components/words';
 
 export type BillingAccountFormState = {
   values: BillingAccountInput;
   version: number | null;
   code?: string;
+  message?: string;
   saved?: boolean;
 };
 
@@ -22,6 +24,7 @@ export function BillingAccountForm({
   organizationId: string;
   account: (BillingAccountInput & { version: number }) | null;
 }) {
+  const t = useText('billing-account');
   const [state, action] = useActionState(
     saveBillingAccountFormAction,
     {
@@ -44,16 +47,17 @@ export function BillingAccountForm({
       <input type="hidden" name="version" value={state.version ?? ''} />
       <AccountActionNotice
         code={state.code}
+        message={state.message}
         organizationId={organizationId}
         returnTo={`/o/${organizationId}/account/billing`}
       />
       {state.saved && (
         <p className="notice good" role="status">
-          Billing details saved.
+          {t('Billing details saved.')}
         </p>
       )}
       <Label>
-        Billing name
+        {t('Billing name')}
         <Input
           name="billingName"
           autoComplete="organization"
@@ -63,7 +67,7 @@ export function BillingAccountForm({
         />
       </Label>
       <Label>
-        Billing email
+        {t('Billing email')}
         <Input
           name="billingEmail"
           type="email"
@@ -74,9 +78,9 @@ export function BillingAccountForm({
         />
       </Label>
       <div className="field-group">
-        <Label htmlFor="billing-country">Country</Label>
+        <Label htmlFor="billing-country">{t('Country')}</Label>
         <small id="billing-country-help" className="muted">
-          Its two-letter code in capitals, such as GB, US or DE.
+          {t('Its two-letter code in capitals, such as GB, US or DE.')}
         </small>
         <Input
           id="billing-country"
@@ -90,11 +94,12 @@ export function BillingAccountForm({
         />
       </div>
       <Label>
-        Region code <small>Optional. A state or province, as a short code such as CA.</small>
+        {t('Region code')}{' '}
+        <small>{t('Optional. A state or province, as a short code such as CA.')}</small>
         <Input name="regionCode" maxLength={16} pattern="[A-Z0-9-]*" defaultValue={v.regionCode} />
       </Label>
       <Label>
-        Postal code <small>Optional</small>
+        {t('Postal code')} <small>{t('Optional')}</small>
         <Input
           name="postalCode"
           autoComplete="postal-code"
@@ -103,11 +108,13 @@ export function BillingAccountForm({
         />
       </Label>
       <Label>
-        Tax identification <small>Optional. For example, your VAT number.</small>
+        {t('Tax identification')} <small>{t('Optional. For example, your VAT number.')}</small>
         <Input name="taxId" autoComplete="off" maxLength={64} defaultValue={v.taxId ?? ''} />
       </Label>
       <div>
-        <SubmitButton working="Saving billing details">Save billing details</SubmitButton>
+        <SubmitButton working={t('Saving billing details')}>
+          {t('Save billing details')}
+        </SubmitButton>
       </div>
     </form>
   );

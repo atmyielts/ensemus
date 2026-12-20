@@ -9,15 +9,23 @@ import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice } from '@/components/ui';
 import { stepUpPath } from '@/lib/step-up';
+import { ENGLISH, phrases, type Text } from '@/lib/text';
 import { updateResidencyRequirement } from './actions';
 
-const SCOPE_LABELS: Record<ResidencyScope, string> = {
+const SCOPE_LABELS: Record<ResidencyScope, string> = phrases({
   all: 'All data',
   public: 'Public',
   internal: 'Internal',
   confidential: 'Confidential',
   restricted: 'Restricted',
-};
+});
+const REMOVE_LABELS: Record<ResidencyScope, string> = phrases({
+  all: 'Remove the all data requirement',
+  public: 'Remove the public requirement',
+  internal: 'Remove the internal requirement',
+  confidential: 'Remove the confidential requirement',
+  restricted: 'Remove the restricted requirement',
+});
 
 export function ResidencyRequirements({
   organizationId,
@@ -27,6 +35,7 @@ export function ResidencyRequirements({
   ready,
   error,
   saved,
+  t = ENGLISH,
 }: {
   organizationId: string;
   homeRegion: string | null;
@@ -35,25 +44,26 @@ export function ResidencyRequirements({
   ready: boolean;
   error: string | undefined;
   saved: boolean;
+  t?: Text;
 }) {
   const action = updateResidencyRequirement.bind(null, organizationId);
   const path = `/o/${organizationId}/deployment`;
   return (
     <Card asChild>
       <section className="card min-w-0" aria-labelledby="residency-requirements">
-        <h2 id="residency-requirements">Where your data must stay</h2>
-        <ErrorNotice code={error} />
+        <h2 id="residency-requirements">{t('Where your data must stay')}</h2>
+        <ErrorNotice code={error} t={t} />
         {saved && !error && (
           <p className="notice good" role="status">
-            Your choice is saved.
+            {t('Your choice is saved.')}
           </p>
         )}
         {requirements.length ? (
-          <ul className="list" aria-label="Where your data must stay">
+          <ul className="list" aria-label={t('Where your data must stay')}>
             {requirements.map((requirement) => (
               <li key={requirement.scope} className="flex-wrap">
                 <div className="min-w-0">
-                  <h3 className="m-0">{SCOPE_LABELS[requirement.scope]}</h3>
+                  <h3 className="m-0">{t(SCOPE_LABELS[requirement.scope])}</h3>
                   <p className="m-0 wrap-anywhere text-sm text-muted-foreground">
                     {requirement.region}
                   </p>
@@ -71,22 +81,24 @@ export function ResidencyRequirements({
                         />
                       </>
                     }
-                    summary="Remove"
-                    summaryLabel={`Remove the ${SCOPE_LABELS[requirement.scope].toLowerCase()} requirement`}
-                    consequence="This information may then be handled in other regions. A requirement for all data still applies."
-                    confirmLabel="Remove requirement"
+                    summary={t('Remove')}
+                    summaryLabel={t(REMOVE_LABELS[requirement.scope])}
+                    consequence={t(
+                      'This information may then be handled in other regions. A requirement for all data still applies.',
+                    )}
+                    confirmLabel={t('Remove requirement')}
                   />
                 )}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="muted">Your company has not said where its data must stay.</p>
+          <p className="muted">{t('Your company has not said where its data must stay.')}</p>
         )}
         {owner && !ready && (homeRegion || requirements.length > 0) && (
           <Button asChild variant="outline">
             <Link href={stepUpPath(organizationId, path)}>
-              Confirm your identity to make changes
+              {t('Confirm your identity to make changes')}
             </Link>
           </Button>
         )}
@@ -95,24 +107,27 @@ export function ResidencyRequirements({
             <input type="hidden" name="operation" value="set" />
             <input type="hidden" name="region" value={homeRegion} />
             <p className="m-0 text-sm text-muted-foreground">
-              Required region{' '}
-              <span className="wrap-anywhere font-medium text-foreground">{homeRegion}</span>
+              {t.parts('Required region {region}', {
+                region: (
+                  <span className="wrap-anywhere font-medium text-foreground">{homeRegion}</span>
+                ),
+              })}
             </p>
             <Label>
-              Which information
+              {t('Which information')}
               <NativeSelect name="selection" required>
                 {RESIDENCY_SCOPES.map((scope) => (
                   <option
                     key={scope}
                     value={`${scope}:${requirements.find((row) => row.scope === scope)?.version ?? 0}`}
                   >
-                    {SCOPE_LABELS[scope]}
+                    {t(SCOPE_LABELS[scope])}
                   </option>
                 ))}
               </NativeSelect>
             </Label>
             <div>
-              <SubmitButton working="Saving requirement">Save requirement</SubmitButton>
+              <SubmitButton working={t('Saving requirement')}>{t('Save requirement')}</SubmitButton>
             </div>
           </form>
         )}

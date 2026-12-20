@@ -1,10 +1,13 @@
 // What `node dist/reapply-ledger.js` does. It puts back every deletion the tombstone ledger knows about,
 // and running it again changes nothing. It prints counts and IDs, no names, and answers with the exit
 // status: 0 when nothing is left to do, 1 when something is, and 2 when it refused to start.
-//   node dist/reapply-ledger.js [--confirm <entry>]... [--confirm-file <path>]... [--quarantine <entry or key>]...
+//   node dist/reapply-ledger.js [--report] [--confirm <entry>]... [--confirm-file <path>]... [--quarantine <entry or key>]...
 //     [--requalify-organization <org>]... [--requalify-artifact <org>/<artifact>]...
 //     [--requalify-archive <org>/<import>/<source artifact>]... [--requalify-source <org>/<source>]...
 //     [--delete-raw-survivor <org>/<source>/<document>]... [--requalify-active-source <org>/<source>]...
+// --report changes nothing: it names each entry the re-apply would act on, and each one waiting for a person,
+// and answers 1 if there is any. It takes --confirm, to show what confirming would do, and refuses every
+// option that changes something. Without it this acts at once, which is what the runbook's steps rely on.
 // An <entry> is what this prints as ledgerEntry. --confirm says that a deletion it could not take on
 // the ledger's word alone is real, and --confirm-file says the same of each entry a file lists.
 // --quarantine says that it is not, and moves the object aside. Each --requalify-* names one object a
@@ -22,6 +25,7 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import {
   deleteRawRestoreSurvivor,
+  inspectTombstoneLedger,
   quarantineLedgerObject,
   reapplyTombstoneLedger,
   requalifyArchiveRestoreDebt,
@@ -55,10 +59,13 @@ class Refused extends Error {
 
 /**
  * Whether anything is left for someone to do. A tenant stays refused while an entry is invalid or
- * unconfirmed, so a run that leaves one has not succeeded, whatever else it managed.
+ * unconfirmed, so a run that leaves one has not succeeded, whatever else it managed. A report leaves every
+ * entry it would have applied.
  */
 export const exitCodeFor = (result: ReapplyResult) =>
-  result.failed > 0 || result.invalid > 0 || result.unconfirmed > 0 ? LEFT_TO_DO : 0;
+  result.failed > 0 || result.invalid > 0 || result.unconfirmed > 0 || (result.toApply ?? 0) > 0
+    ? LEFT_TO_DO
+    : 0;
 
 /**
  * The entries a file names, one to a line. Each line is an exact entry, spelled as this command prints
@@ -300,6 +307,7 @@ function readArguments(args: string[]) {
     values = parseArgs({
       args,
       options: {
+        report: { type: 'boolean', default: false },
         confirm: { type: 'string', multiple: true, default: [] },
         'confirm-file': { type: 'string', multiple: true, default: [] },
         quarantine: { type: 'string', multiple: true, default: [] },
@@ -320,7 +328,11 @@ function readArguments(args: string[]) {
     return key;
   });
   const requalifications = readRequalifications(values);
+  // Each of these changes something, so a report refuses them rather than quietly not doing them.
+  if (values.report && (toQuarantine.length > 0 || requalifications.length > 0))
+    throw new Refused('REPORT_CHANGES_NOTHING');
   return {
+    report: values.report,
     confirmed: new Set([...values.confirm, ...listed]),
     toQuarantine,
     listed,
@@ -352,7 +364,7 @@ export async function reapplyCommand(
     log.error('tombstone_ledger.reapply_refused', { reasonCode: error.reasonCode });
     return REFUSED;
   }
-  const { confirmed, toQuarantine, listed, requalifications } = parsed;
+  const { report, confirmed, toQuarantine, listed, requalifications } = parsed;
   if (listed.length > 0) log.info('tombstone_ledger.confirm_file_read', { count: listed.length });
 
   for (const key of toQuarantine) {
@@ -378,7 +390,7 @@ export async function reapplyCommand(
       ...(outcome.documentIds ? { count: outcome.documentIds.length } : {}),
       ...(outcome.errorCode ? { errorCode: outcome.errorCode } : {}),
     });
-  const result = await reapplyTombstoneLedger(
+  const result = await (report ? inspectTombstoneLedger : reapplyTombstoneLedger)(
     database,
     store,
     createServiceContext,
@@ -388,6 +400,8 @@ export async function reapplyCommand(
       confirmed,
       onUnconfirmed: (entry) =>
         log.warn('tombstone_ledger.entry_unconfirmed', { ledgerEntry: ledgerRef(entry) }),
+      onToApply: (entry) =>
+        log.warn('tombstone_ledger.entry_to_apply', { ledgerEntry: ledgerRef(entry) }),
       // A key that names no entry can hold anything, so it stays out of the log. It is in the store.
       onInvalid: (named) =>
         log.warn(
@@ -396,6 +410,6 @@ export async function reapplyCommand(
         ),
     },
   );
-  log.info('tombstone_ledger.reapplied', result);
+  log.info(report ? 'tombstone_ledger.reported' : 'tombstone_ledger.reapplied', result);
   return outcomes.some(requalificationLeftToDo) ? LEFT_TO_DO : exitCodeFor(result);
 }

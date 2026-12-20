@@ -2,15 +2,18 @@
 // so nothing here can reach a key: the key field is read in one action and nowhere else.
 import type { CreateModelProfile, UpdateModelProfile } from '@ensemus/contracts/ai';
 import { z } from 'zod';
+import type { Language } from '../../../../../lib/i18n';
+import { phrase, phrases } from '../../../../../lib/text';
 
+/** The names stay as the providers write them, so only the last two are words to translate. */
 export const PROVIDER_LABEL: Record<string, string> = {
   openai_hosted: 'OpenAI',
   anthropic_hosted: 'Anthropic',
   gemini_hosted: 'Google Gemini',
   azure_openai: 'Azure OpenAI',
   bedrock_hosted: 'Amazon Bedrock',
-  openai_compatible: 'Another provider, on a public address',
-  local_openai_compatible: 'A model on your own network',
+  openai_compatible: phrase('Another provider, on a public address'),
+  local_openai_compatible: phrase('A model on your own network'),
 };
 
 /**
@@ -24,36 +27,36 @@ export const PROVIDER_ADDRESS: Readonly<Record<string, string>> = {
 };
 
 /** What a person sees instead of a status name, and the badge's tone. */
-export const STATUS_LOOK: Record<string, { label: string; tone: string }> = {
+export const STATUS_LOOK: Record<string, { label: string; tone: string }> = phrases({
   draft: { label: 'Not tested yet', tone: '' },
   probing: { label: 'Being tested', tone: 'active' },
   probe_failed: { label: 'Test failed', tone: 'bad' },
   active: { label: 'Active', tone: 'done' },
   disabled: { label: 'Turned off', tone: '' },
-};
+});
 
-export const RETENTION_LABEL: Record<string, string> = {
+export const RETENTION_LABEL: Record<string, string> = phrases({
   unreviewed: 'Nobody has reviewed their terms',
   contract_recorded: 'Their terms are recorded',
   self_hosted: 'We run this model ourselves',
-};
+});
 
-export const CAPABILITY_LABEL: Record<string, string> = {
+export const CAPABILITY_LABEL: Record<string, string> = phrases({
   text: 'Text',
   tools: 'Tool calls',
   structured_output: 'Structured output',
   vision: 'Images',
   long_context: 'Long documents',
-};
+});
 
-export const CLASS_LABEL: Record<string, string> = {
+export const CLASS_LABEL: Record<string, string> = phrases({
   public: 'Public',
   internal: 'Internal',
   confidential: 'Confidential',
   restricted: 'Restricted',
-};
+});
 
-export const PURPOSE_LABEL: Record<string, string> = {
+export const PURPOSE_LABEL: Record<string, string> = phrases({
   classify: 'Sorting',
   extract: 'Pulling out details',
   reason: 'Working things out',
@@ -62,7 +65,7 @@ export const PURPOSE_LABEL: Record<string, string> = {
   embed: 'Embedding knowledge',
   rerank: 'Ranking evidence',
   answer: 'Answering questions',
-};
+});
 
 const text = (form: FormData, name: string) => {
   const value = form.get(name);
@@ -164,3 +167,7 @@ export function microsToUsd(micros: number): string {
     .replace(/0+$/, '');
   return fraction ? `${whole}.${fraction}` : String(whole);
 }
+
+/** The same rate as a page shows it: Uzbek and Russian write the fraction after a comma. */
+export const usdText = (micros: number, language: Language = 'en') =>
+  language === 'en' ? microsToUsd(micros) : microsToUsd(micros).replace('.', ',');

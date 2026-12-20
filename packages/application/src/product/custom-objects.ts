@@ -36,6 +36,7 @@ import {
   OBJECT_TYPE_CHANGED,
   OBJECT_MIGRATION_REQUESTED,
 } from '@ensemus/domain/product-events';
+import { RECORD_IMPORT_LIMITS, type ImportRecord } from '@ensemus/domain/record-import';
 import { and, asc, eq, gt, isNull, sql, type SQL } from 'drizzle-orm';
 import { AppError, busyFromDatabase, pgCode } from '../errors';
 import { idSchema } from '../ids';
@@ -67,6 +68,7 @@ export type ObjectRecordView = {
   ownerMembershipId: string;
   canChange: boolean;
   version: number;
+  createdAt: Date;
   updatedAt: Date;
 };
 type TypeInput = {
@@ -186,6 +188,7 @@ const viewRecord = (row: RecordRow, viewer: Viewer): ObjectRecordView => ({
   classification: row.classification as Classification,
   ownerMembershipId: row.ownerMembershipId,
   version: row.version,
+  createdAt: row.createdAt,
   updatedAt: row.updatedAt,
   canChange: canChangeRecord(row, viewer),
 });
@@ -217,8 +220,13 @@ async function translated<T>(effect: () => Promise<T>): Promise<T> {
     throw e;
   }
 }
-async function typeChanged(tx: Tx, ctx: TenantContext, row: TypeRow) {
-  await auditAction(tx, ctx, 'object_type.changed', `object_type:${row.id}`);
+async function typeChanged(
+  tx: Tx,
+  ctx: TenantContext,
+  row: TypeRow,
+  action = 'object_type.changed',
+) {
+  await auditAction(tx, ctx, action, `object_type:${row.id}`);
   await emit(tx, ctx, {
     eventType: OBJECT_TYPE_CHANGED,
     aggregateType: AGGREGATE_OBJECT_TYPE,
@@ -327,7 +335,7 @@ export function addObjectTypeVersion(
       await human(tx, context, true);
       const t = await typeRow(tx, context, input.typeId, 'update');
       expected(t.version, input.expectedVersion);
-      if (t.state !== 'active') throw new AppError('INVALID_STATE');
+      if (t.state !== 'active') throw new AppError('OBJECT_TYPE_ARCHIVED');
       validShape({
         ...input,
         slug: t.slug,
@@ -432,6 +440,62 @@ export function raiseObjectTypeClassification(
     }),
   );
 }
+/** The name people see. The key that links and integrations use stays as it was. */
+export function renameObjectType(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { typeId: string; expectedVersion: number; displayName: string },
+): Promise<ObjectTypeView> {
+  return translated(() =>
+    withTenantTx(database, context, async (tx) => {
+      await human(tx, context, true);
+      const t = await typeRow(tx, context, input.typeId, 'update');
+      expected(t.version, input.expectedVersion);
+      const displayName = name(input.displayName);
+      if (displayName === t.displayName) return viewType(tx, context, t);
+      const [row] = await tx
+        .update(objectTypes)
+        .set({ displayName, version: t.version + 1, updatedAt: new Date() })
+        .where(typeWhere(context, t.id))
+        .returning();
+      if (!row) throw new AppError('VERSION_CONFLICT');
+      await typeChanged(tx, context, row, 'object_type.renamed');
+      return viewType(tx, context, row);
+    }),
+  );
+}
+/**
+ * An archived type takes no new records and no changes to the ones it has, which stay readable to whoever could
+ * read them. Nothing is deleted, and restoring it puts everything back as it was (ADR-078 D3).
+ */
+export function setObjectTypeArchived(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { typeId: string; expectedVersion: number; archived: boolean },
+): Promise<ObjectTypeView> {
+  return translated(() =>
+    withTenantTx(database, context, async (tx) => {
+      await human(tx, context, true);
+      const t = await typeRow(tx, context, input.typeId, 'update');
+      expected(t.version, input.expectedVersion);
+      const state = input.archived ? 'archived' : 'active';
+      if (t.state === state) return viewType(tx, context, t);
+      const [row] = await tx
+        .update(objectTypes)
+        .set({ state, version: t.version + 1, updatedAt: new Date() })
+        .where(typeWhere(context, t.id))
+        .returning();
+      if (!row) throw new AppError('VERSION_CONFLICT');
+      await typeChanged(
+        tx,
+        context,
+        row,
+        input.archived ? 'object_type.archived' : 'object_type.restored',
+      );
+      return viewType(tx, context, row);
+    }),
+  );
+}
 export function createObjectRecord(
   database: AppDatabase,
   context: TenantContext,
@@ -446,28 +510,73 @@ export function createObjectRecord(
     withTenantTx(database, context, async (tx) => {
       const viewer = await human(tx, context);
       const t = await typeRow(tx, context, input.typeId);
-      if (t.state !== 'active') throw new AppError('INVALID_STATE');
-      const s = await shape(tx, context, t);
-      validAttributes(s.fields, input.attributes);
-      const classification = input.classification ?? t.classification;
-      if (rank(classification) < rank(t.classification) || rank(classification) < 0)
-        throw new AppError('OBJECT_RECORD_INVALID');
-      const [row] = await tx
-        .insert(objectRecords)
-        .values({
-          organizationId: context.organizationId,
-          typeId: t.id,
-          typeVersionNumber: t.currentVersionNumber,
-          displayName: name(input.displayName),
-          attributes: input.attributes,
-          classification,
-          ownerMembershipId: viewer.membershipId,
-          createdByMembershipId: viewer.membershipId,
-        })
-        .returning();
-      if (!row) throw new AppError('INVALID_STATE');
-      await auditAction(tx, context, 'object_record.created', `object_record:${row.id}`);
-      return viewRecord(row, viewer);
+      if (t.state !== 'active') throw new AppError('OBJECT_TYPE_ARCHIVED');
+      const { fields } = await shape(tx, context, t);
+      return viewRecord(await insertRecord(tx, context, viewer, t, fields, input), viewer);
+    }),
+  );
+}
+/** One record of an active type the caller has locked, checked against its fields and audited. */
+async function insertRecord(
+  tx: Tx,
+  context: TenantContext,
+  viewer: Viewer,
+  t: TypeRow,
+  fields: readonly ObjectField[],
+  input: ImportRecord & { classification?: Classification },
+): Promise<RecordRow> {
+  validAttributes(fields, input.attributes);
+  const classification = input.classification ?? t.classification;
+  if (rank(classification) < rank(t.classification) || rank(classification) < 0)
+    throw new AppError('OBJECT_RECORD_INVALID');
+  const [row] = await tx
+    .insert(objectRecords)
+    .values({
+      organizationId: context.organizationId,
+      typeId: t.id,
+      typeVersionNumber: t.currentVersionNumber,
+      displayName: name(input.displayName),
+      attributes: input.attributes,
+      classification,
+      ownerMembershipId: viewer.membershipId,
+      createdByMembershipId: viewer.membershipId,
+    })
+    .returning();
+  if (!row) throw new AppError('INVALID_STATE');
+  await auditAction(tx, context, 'object_record.created', `object_record:${row.id}`);
+  return row;
+}
+/**
+ * Records from a file, all in one transaction: every one is created, or none is. Each passes the same checks as a
+ * record from the form, belongs to the person importing and has its own audit entry. `typeVersionNumber` is the
+ * field layout the person matched their columns to, so a layout that changed since is refused, not guessed at.
+ */
+export function importObjectRecords(
+  database: AppDatabase,
+  context: TenantContext,
+  input: {
+    typeId: string;
+    typeVersionNumber: number;
+    classification: Classification;
+    records: readonly ImportRecord[];
+  },
+): Promise<{ id: string; created: number }> {
+  return translated(() =>
+    withTenantTx(database, context, async (tx) => {
+      const viewer = await human(tx, context);
+      if (input.records.length < 1 || input.records.length > RECORD_IMPORT_LIMITS.maxRows)
+        throw new AppError('INVALID_INPUT');
+      const t = await typeRow(tx, context, input.typeId);
+      if (t.state !== 'active') throw new AppError('OBJECT_TYPE_ARCHIVED');
+      expected(t.currentVersionNumber, input.typeVersionNumber);
+      const { fields } = await shape(tx, context, t);
+      for (const { displayName, attributes } of input.records)
+        await insertRecord(tx, context, viewer, t, fields, {
+          displayName,
+          attributes,
+          classification: input.classification,
+        });
+      return { id: t.id, created: input.records.length };
     }),
   );
 }
@@ -580,12 +689,76 @@ export function listObjectMigrations(
       .limit(20);
   });
 }
+export type ObjectRecordSort = {
+  by: 'name' | 'created' | 'updated' | { fieldKey: string };
+  descending: boolean;
+};
+const FIELD_COLUMN = {
+  number: { column: objectRecordValues.valueNumber, type: sql`numeric` },
+  boolean: { column: objectRecordValues.valueBoolean, type: sql`boolean` },
+  date: { column: objectRecordValues.valueTime, type: sql`timestamptz` },
+} as const;
+/** What a list is ordered by, and the type its value is compared as. Only an indexed field can be chosen. */
+function sortValue(fields: readonly ObjectField[], by: ObjectRecordSort['by']) {
+  if (by === 'name') return { value: sql`lower(${objectRecords.displayName})`, type: sql`text` };
+  if (by === 'created') return { value: sql`${objectRecords.createdAt}`, type: sql`timestamptz` };
+  if (by === 'updated') return { value: sql`${objectRecords.updatedAt}`, type: sql`timestamptz` };
+  const field = fields.find((f) => f.key === by.fieldKey && f.indexed);
+  if (!field) throw new AppError('INVALID_INPUT');
+  const { column, type } =
+    field.kind === 'number' || field.kind === 'boolean' || field.kind === 'date'
+      ? FIELD_COLUMN[field.kind]
+      : { column: objectRecordValues.valueText, type: sql`text` };
+  return {
+    value: sql`(select ${column} from ${objectRecordValues} where ${objectRecordValues.organizationId}=${objectRecords.organizationId} and ${objectRecordValues.recordId}=${objectRecords.id} and ${objectRecordValues.fieldKey}=${field.key})`,
+    type,
+  };
+}
+/**
+ * The order, and the rows that come after the last one shown. Records without the value come last either way. The
+ * last record is read again, so its value never travels in an address, and one this person can no longer read (or
+ * that is gone) is refused like any other cursor that means nothing.
+ */
+async function sortedAfter(
+  tx: Tx,
+  context: TenantContext,
+  viewer: Viewer,
+  t: TypeRow,
+  fields: readonly ObjectField[],
+  sort: ObjectRecordSort,
+  after?: string,
+): Promise<{ order: SQL[]; rest: SQL | undefined }> {
+  const { value, type } = sortValue(fields, sort.by);
+  const order = [
+    sql`(${value}) is null`,
+    sort.descending ? sql`${value} desc` : sql`${value} asc`,
+    asc(objectRecords.id),
+  ];
+  if (after === undefined) return { order, rest: undefined };
+  const lastId = id(after);
+  // Read as text, because a JavaScript date would lose the microseconds two rows can differ by.
+  const { rows } = await tx.execute<{ last: string | null }>(
+    sql`select (${value})::text as last from ${objectRecords} where ${objectRecords.organizationId}=${context.organizationId}::uuid and ${objectRecords.typeId}=${t.id}::uuid and ${objectRecords.id}=${lastId}::uuid and ${objectRecords.deletedAt} is null and ${readable(viewer)}`,
+  );
+  const [found] = rows;
+  if (!found) throw new AppError('INVALID_INPUT');
+  if (found.last === null)
+    return { order, rest: sql`(${value} is null and ${objectRecords.id}>${lastId}::uuid)` };
+  const last = sql`${found.last}::text::${type}`;
+  const beyond = sort.descending ? sql`${value}<${last}` : sql`${value}>${last}`;
+  return {
+    order,
+    rest: sql`(${value} is null or ${beyond} or (${value}=${last} and ${objectRecords.id}>${lastId}::uuid))`,
+  };
+}
 export function listObjectRecords(
   database: AppDatabase,
   context: TenantContext,
   input: {
     typeId: string;
     filter?: { fieldKey: string; equals: string };
+    /** Without one, records come in the order of their ids, which is what the public API promises. */
+    sort?: ObjectRecordSort;
     after?: string;
     limit?: number;
   },
@@ -611,6 +784,12 @@ export function listObjectRecords(
       }[parsed.column];
       filter = sql`exists(select 1 from ${objectRecordValues} where ${objectRecordValues.organizationId}=${objectRecords.organizationId} and ${objectRecordValues.recordId}=${objectRecords.id} and ${objectRecordValues.fieldKey}=${field.key} and ${column}=${parsed.value})`;
     }
+    const { order, rest } = input.sort
+      ? await sortedAfter(tx, context, viewer, t, s.fields, input.sort, input.after)
+      : {
+          order: [asc(objectRecords.id)],
+          rest: input.after ? gt(objectRecords.id, id(input.after)) : undefined,
+        };
     const rows = await tx
       .select()
       .from(objectRecords)
@@ -620,11 +799,11 @@ export function listObjectRecords(
           eq(objectRecords.typeId, t.id),
           isNull(objectRecords.deletedAt),
           readable(viewer),
-          input.after ? gt(objectRecords.id, id(input.after)) : undefined,
+          rest,
           filter,
         ),
       )
-      .orderBy(asc(objectRecords.id))
+      .orderBy(...order)
       .limit(limit + 1);
     const items = rows
       .slice(0, limit)
@@ -663,7 +842,7 @@ export function updateObjectRecord(
       const { t, row } = await lockedRecord(tx, context, viewer, input.recordId);
       if (!canChangeRecord(row, viewer)) throw new AppError('FORBIDDEN');
       expected(row.version, input.expectedVersion);
-      if (t.state !== 'active') throw new AppError('INVALID_STATE');
+      if (t.state !== 'active') throw new AppError('OBJECT_TYPE_ARCHIVED');
       const s = await shape(tx, context, t, row.typeVersionNumber);
       const attributes = input.attributes ?? (row.attributes as Record<string, unknown>);
       validAttributes(s.fields, attributes);
@@ -750,7 +929,7 @@ export function linkObjectRecords(
         toType = types.get(to.typeId);
       if (!fromType || !toType) throw new AppError('NOT_FOUND');
       if (fromType.state !== 'active' || toType.state !== 'active')
-        throw new AppError('INVALID_STATE');
+        throw new AppError('OBJECT_TYPE_ARCHIVED');
       const declaration = (await shape(tx, context, fromType)).relations.find(
         (r) => r.key === input.relationKey && r.toTypeSlug === toType.slug,
       );

@@ -5,7 +5,7 @@ area: agents
 tickets: [UX-19]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/assistants/value/page.tsx, apps/web/src/app/o/[organizationId]/assistants/page.tsx, packages/application/src/ai/value-report.ts]
+sources: [apps/web/src/app/o/[organizationId]/assistants/value/page.tsx, apps/web/src/app/o/[organizationId]/assistants/page.tsx, packages/application/src/ai/value-report.ts, packages/agent-runtime/src/reducer.ts]
 tests: []
 ---
 
@@ -24,7 +24,7 @@ Open **Assistants**. At the bottom, choose **What assistants did this month**. O
 Runs an assistant started in that month (in UTC), on work you can see. A helper run that an assistant started for itself counts as part of its parent run.
 
 - **Finished**: ended with an answer that passed its checks.
-- **Not confirmed**: ended with an answer its checks could not confirm.
+- **Not confirmed**: ended with an answer its checks could not confirm, or with something done outside Ensemus that could not be confirmed.
 - **Stopped by a person**: someone pressed stop.
 - **Ended otherwise**: failed, ran out of budget or time, or a rule refused it.
 - **Still going**: not ended yet.

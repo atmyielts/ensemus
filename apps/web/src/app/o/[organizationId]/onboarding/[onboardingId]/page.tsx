@@ -8,7 +8,9 @@ import { ActionLink, BackLink, PageHead, StatusBadge, formatDateTime } from '@/c
 import { requireTenant } from '@/server/tenant';
 import { knowledgeOrNotFound as orNotFound } from '@/server/knowledge-page';
 import { onboardingOutcomeMessage } from '@/lib/onboarding-view';
-export const metadata = { title: 'Client onboarding progress | Ensemus' };
+import { phrase, phrases } from '@/lib/text';
+import { getText, titled } from '@/server/language';
+export const generateMetadata = titled('Client onboarding progress');
 
 /** The step each state is on. A stopped or unconfirmed onboarding is on no step, so none is marked. */
 const CURRENT_STEP: Record<string, number> = {
@@ -19,22 +21,34 @@ const CURRENT_STEP: Record<string, number> = {
   completed: 4,
 };
 
-const STEP_WORDS = { done: 'Done', current: 'Now', later: 'Not yet' } as const;
+const STEP_WORDS = phrases({ done: 'Done', current: 'Now', later: 'Not yet' } as const);
 
 function stateSentence(state: string): string {
   switch (state) {
     case 'waiting_for_acceptance':
-      return 'The brief is ready for its reviewer. They read it and its sources, then accept or reject it.';
+      return phrase(
+        'The brief is ready for its reviewer. They read it and its sources, then accept or reject it.',
+      );
     case 'waiting_for_send':
-      return 'The welcome email is waiting for its approver to check the exact message. Once it is sent, the email service has to confirm it before this onboarding can finish.';
+      return phrase(
+        'The welcome email is waiting for its approver to check the exact message. Once it is sent, the email service has to confirm it before this onboarding can finish.',
+      );
     case 'unknown':
-      return 'Ensemus could not confirm that the welcome email was delivered. It has not been sent again automatically. Check the email and its receipt before deciding what to do.';
+      return phrase(
+        'Ensemus could not confirm that the welcome email was delivered. It has not been sent again automatically. Check the email and its receipt before deciding what to do.',
+      );
     case 'completed':
-      return 'Done. The brief was reviewed, and the email service confirmed the welcome email was sent.';
+      return phrase(
+        'Done. The brief was reviewed, and the email service confirmed the welcome email was sent.',
+      );
     case 'failed':
-      return 'Onboarding stopped before it could finish. Open its work to see where it got to.';
+      return phrase(
+        'Onboarding stopped before it could finish. Open its work to see where it got to.',
+      );
     default:
-      return 'Ensemus is setting up the onboarding work. This page follows along as it moves on.';
+      return phrase(
+        'Ensemus is setting up the onboarding work. This page follows along as it moves on.',
+      );
   }
 }
 
@@ -43,6 +57,7 @@ export default async function OnboardingPage({
 }: {
   params: Promise<{ organizationId: string; onboardingId: string }>;
 }) {
+  const t = await getText();
   const { organizationId, onboardingId } = await params,
     { context, database } = await requireTenant(organizationId),
     row = await orNotFound(getClientOnboarding(database, context, onboardingId)),
@@ -55,48 +70,60 @@ export default async function OnboardingPage({
           ? ' warn'
           : '';
 
+  // On whose word the receipt rests.
+  const basis: Record<string, string> = {
+    provider: t('provider', undefined, 'receipt'),
+    reconciliation: t('reconciliation', undefined, 'receipt'),
+    person: t('person', undefined, 'receipt'),
+    system: t('system', undefined, 'receipt'),
+  };
+
   const steps: { title: string; links: ReactNode }[] = [
-    { title: 'Set up the client, its project and work', links: null },
+    { title: t('Set up the client, its project and work'), links: null },
     {
-      title: 'Prepare the brief',
+      title: t('Prepare the brief'),
       links: row.briefWorkUnitId && (
-        <Link href={`${base}/work/${row.briefWorkUnitId}`}>Prepare and review the brief</Link>
+        <Link href={`${base}/work/${row.briefWorkUnitId}`}>
+          {t('Prepare and review the brief')}
+        </Link>
       ),
     },
     {
-      title: 'A colleague reviews the brief',
+      title: t('A colleague reviews the brief'),
       links: (row.briefArtifactId || row.reviewWorkUnitId) && (
         <>
           {row.briefWorkUnitId && row.briefArtifactId && (
             <Link
               href={`${base}/work/${row.briefWorkUnitId}/artifacts/${row.briefArtifactId}/verification`}
             >
-              Review the brief and sources
+              {t('Review the brief and sources')}
             </Link>
           )}
           {row.reviewWorkUnitId && (
-            <Link href={`${base}/work/${row.reviewWorkUnitId}`}>Confirm the reviewed outcome</Link>
+            <Link href={`${base}/work/${row.reviewWorkUnitId}`}>
+              {t('Confirm the reviewed outcome')}
+            </Link>
           )}
         </>
       ),
     },
     {
-      title: 'Approve and send the welcome email',
+      title: t('Approve and send the welcome email'),
       links: row.sendWorkUnitId && (
-        <Link href={`${base}/work/${row.sendWorkUnitId}`}>Welcome email and receipt</Link>
+        <Link href={`${base}/work/${row.sendWorkUnitId}`}>{t('Welcome email and receipt')}</Link>
       ),
     },
   ];
 
   return (
     <>
-      <BackLink href={`${base}/clients`}>Clients and projects</BackLink>
+      <BackLink href={`${base}/clients`}>{t('Clients and projects')}</BackLink>
       <PageHead
-        title="Client onboarding"
-        description={`Deal ${row.dealRef}`}
+        title={t('Client onboarding')}
+        description={t('Deal {reference}', { reference: row.dealRef })}
         actions={
           <ActionLink href={`${base}/onboarding/${onboardingId}`} variant="secondary">
-            Check progress
+            {t('Check progress')}
           </ActionLink>
         }
       />
@@ -104,9 +131,13 @@ export default async function OnboardingPage({
         <div className="stack">
           <Card asChild>
             <section className="card" aria-labelledby="onboarding-progress-heading">
-              <h2 id="onboarding-progress-heading">Where it has got to</h2>
+              <h2 id="onboarding-progress-heading">{t('Where it has got to')}</h2>
               <p className={`notice${tone}`}>
-                {row.stateCode ? onboardingOutcomeMessage(row.stateCode) : stateSentence(row.state)}
+                {t(
+                  row.stateCode
+                    ? onboardingOutcomeMessage(row.stateCode)
+                    : stateSentence(row.state),
+                )}
               </p>
               <ResourceRefresh active={!['completed', 'failed', 'unknown'].includes(row.state)} />
               <ol className="step-timeline gap-above">
@@ -125,7 +156,11 @@ export default async function OnboardingPage({
                         {step.title}
                         {step.links && <span className="row">{step.links}</span>}
                       </span>
-                      {mark && <small>{STEP_WORDS[mark]}</small>}
+                      {mark && (
+                        <small>
+                          {mark === 'later' ? t('Not yet', undefined, 'step') : t(STEP_WORDS[mark])}
+                        </small>
+                      )}
                     </li>
                   );
                 })}
@@ -136,55 +171,59 @@ export default async function OnboardingPage({
         <aside className="stack">
           <Card asChild>
             <section className="card" aria-labelledby="onboarding-summary-heading">
-              <h2 id="onboarding-summary-heading">Summary</h2>
+              <h2 id="onboarding-summary-heading">{t('Summary', undefined, 'overview')}</h2>
               <dl className="details">
                 <div>
-                  <dt>Status</dt>
+                  <dt>{t('Status')}</dt>
                   <dd>
-                    <StatusBadge status={row.state} />
+                    <StatusBadge status={row.state} t={t} />
                   </dd>
                 </div>
                 <div>
-                  <dt>Started</dt>
-                  <dd>{formatDateTime(row.createdAt)}</dd>
+                  <dt>{t('Started')}</dt>
+                  <dd>{formatDateTime(row.createdAt, t.language)}</dd>
                 </div>
                 {row.finishedAt && (
                   <div>
-                    <dt>Finished</dt>
-                    <dd>{formatDateTime(row.finishedAt)}</dd>
+                    <dt>{t('Finished')}</dt>
+                    <dd>{formatDateTime(row.finishedAt, t.language)}</dd>
                   </div>
                 )}
                 <div>
-                  <dt>Welcome email</dt>
+                  <dt>{t('Welcome email')}</dt>
                   <dd>
                     {row.receipt
                       ? row.receipt.status === 'sent' &&
                         ['provider', 'reconciliation'].includes(row.receipt.basis)
-                        ? 'Sent, and confirmed by the email service'
+                        ? t('Sent, and confirmed by the email service')
                         : row.receipt.status === 'unknown'
-                          ? 'Delivery not confirmed'
-                          : 'No confirmed sending receipt'
-                      : 'Not sent yet'}
+                          ? t('Delivery not confirmed')
+                          : t('No confirmed sending receipt')
+                      : t('Not sent yet')}
                   </dd>
                 </div>
                 <div>
-                  <dt>AI model cost</dt>
-                  <dd>{costLabel(row.costMicros)}</dd>
+                  <dt>{t('AI model cost')}</dt>
+                  <dd>{costLabel(row.costMicros, t)}</dd>
                 </div>
               </dl>
               <p className="gap-above">
                 <ActionLink href={`${base}/work/${row.workUnitId}`} variant="secondary">
-                  Open onboarding work
+                  {t('Open onboarding work')}
                 </ActionLink>
               </p>
             </section>
           </Card>
           {row.receipt && (
             <details>
-              <summary>Technical details</summary>
+              <summary>{t('Technical details')}</summary>
               <p>
-                Receipt basis: {row.receipt.basis}
-                {row.receipt.externalId ? ` · Reference ${row.receipt.externalId}` : ''}
+                {t('Receipt basis: {basis}', {
+                  basis: basis[row.receipt.basis] ?? row.receipt.basis,
+                })}
+                {row.receipt.externalId
+                  ? ` · ${t('Reference {id}', { id: row.receipt.externalId })}`
+                  : ''}
               </p>
             </details>
           )}

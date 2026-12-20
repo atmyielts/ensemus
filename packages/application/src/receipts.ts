@@ -597,17 +597,27 @@ export async function emailPayloadForRevision(
   externalActionId: string,
   email: EmailContent,
 ): Promise<EmailSendPayload> {
+  return withTenantTx(database, context, (tx) =>
+    emailPayloadForRevisionInTx(tx, context, externalActionId, email),
+  );
+}
+
+/** The same inside a larger change. The payload is checked against the tool's schema when it is frozen. */
+export async function emailPayloadForRevisionInTx<Content extends object>(
+  tx: Tx,
+  context: TenantContext,
+  externalActionId: string,
+  email: Content,
+): Promise<Content & { from: EmailSendPayload['from'] }> {
   if (!isUuid(externalActionId)) throw new AppError('NOT_FOUND');
-  return withTenantTx(database, context, async (tx) => {
-    const [action] = await tx
-      .select({
-        workUnitId: externalActions.workUnitId,
-        connectionId: externalActions.connectionId,
-      })
-      .from(externalActions)
-      .where(eq(externalActions.id, externalActionId));
-    if (!action) throw new AppError('NOT_FOUND');
-    await loadReadable(tx, context, action.workUnitId);
-    return { ...email, from: await loadSender(tx, action.connectionId) };
-  });
+  const [action] = await tx
+    .select({
+      workUnitId: externalActions.workUnitId,
+      connectionId: externalActions.connectionId,
+    })
+    .from(externalActions)
+    .where(eq(externalActions.id, externalActionId));
+  if (!action) throw new AppError('NOT_FOUND');
+  await loadReadable(tx, context, action.workUnitId);
+  return { ...email, from: await loadSender(tx, action.connectionId) };
 }

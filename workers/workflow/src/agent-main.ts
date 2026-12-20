@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { ConfigError, readSecret } from '@ensemus/config';
 import { openAgentDatabase } from '@ensemus/database/agent';
 import { openSecretsDatabase } from '@ensemus/database/secrets';
-import { FileKeyProvider, SecretBroker } from '@ensemus/secrets/broker';
+import { SecretBroker } from '@ensemus/secrets/broker';
 import { S3ObjectStore } from '@ensemus/storage';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { AesGcmPayloadCodec } from '@ensemus/workflows/codec';
@@ -15,6 +15,7 @@ import { AGENT_TASK_QUEUE } from '@ensemus/workflows/constants';
 import { createTemporalLogger } from '@ensemus/workflows/safe-logger';
 import { NativeConnection, Runtime, Worker } from '@temporalio/worker';
 import { createAgentServices } from './agent-composition';
+import { loadSealingKeys } from './sealing-keys';
 
 const log = createLogger('agent-worker');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -46,10 +47,7 @@ async function main() {
   try {
     services = createAgentServices({
       database: agent.db,
-      secrets: new SecretBroker(
-        secretsDb.db,
-        new FileKeyProvider([readSecret('SECRET_SEALING_PRIVATE_KEY')]),
-      ),
+      secrets: new SecretBroker(secretsDb.db, loadSealingKeys()),
       objects,
       log,
     });

@@ -383,6 +383,7 @@ async function readCurrentShape(tx: Tx, context: TenantContext, typeId: string) 
       relations: objectTypeVersions.relations,
       classification: objectTypes.classification,
       version: objectTypes.version,
+      state: objectTypes.state,
     })
     .from(objectTypes)
     .innerJoin(
@@ -402,6 +403,7 @@ async function readCurrentShape(tx: Tx, context: TenantContext, typeId: string) 
     },
     classification: row.classification,
     version: row.version,
+    state: row.state,
   };
 }
 
@@ -427,11 +429,16 @@ async function moveType(
     before ? { fields: before.fields, relations: before.relations } : current.shape,
     { fields: after.fields, relations: after.relations },
   );
+  const raises =
+    (CLASS_RANK[after.classification] ?? 0) > (CLASS_RANK[current.classification] ?? 0);
+  // An archived type does not change until someone restores it, and a pack does not restore it for them.
+  if ((merged.changed || raises) && current.state !== 'active')
+    throw new AppError('OBJECT_TYPE_ARCHIVED');
   if (merged.changed) {
     if (!merged.plan.safe) throw new AppError('PACK_INVALID');
     await deps.addObjectTypeVersionInTx(tx, context, { typeId, shape: merged.shape });
   }
-  if ((CLASS_RANK[after.classification] ?? 0) > (CLASS_RANK[current.classification] ?? 0)) {
+  if (raises) {
     // A trigger raises any record below the new floor, and it is never lowered.
     await tx
       .update(objectTypes)

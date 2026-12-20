@@ -11,6 +11,7 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
 } from '@/components/ui/sidebar';
+import { LanguageSwitch } from '@/components/language-switch';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
@@ -27,6 +28,7 @@ import {
 import { useLiveCount } from './live-workspace';
 import { NavigationIcon } from './navigation-icon';
 import { BrandMark } from './brand-identity';
+import { useText } from '@/components/words';
 
 type Announce = (label: string, pending: boolean) => void;
 const NavigationPending = createContext<Announce | null>(null);
@@ -38,6 +40,7 @@ const NavigationPending = createContext<Announce | null>(null);
  * dozen empty ones, and a person hear nothing that says which page is coming.
  */
 export function NavigationPendingRegion({ children }: { children: ReactNode }) {
+  const t = useText('shell');
   const [loading, setLoading] = useState<string | null>(null);
   const announce = useCallback<Announce>((label, pending) => {
     setLoading((current) => pendingDestination(current, label, pending));
@@ -46,7 +49,7 @@ export function NavigationPendingRegion({ children }: { children: ReactNode }) {
     <NavigationPending.Provider value={announce}>
       {children}
       <span className="visually-hidden" role="status" data-navigation-status="">
-        {pendingDestinationText(loading)}
+        {pendingDestinationText(loading, t)}
       </span>
     </NavigationPending.Provider>
   );
@@ -54,6 +57,7 @@ export function NavigationPendingRegion({ children }: { children: ReactNode }) {
 
 /** Shows the page is on its way, for the routes that cannot have a loading page. See error notes. */
 function Pending({ label, showLabel = true }: { label: string; showLabel?: boolean }) {
+  const t = useText('shell');
   const { pending } = useLinkStatus();
   const announce = useContext(NavigationPending);
   useEffect(() => {
@@ -64,7 +68,7 @@ function Pending({ label, showLabel = true }: { label: string; showLabel?: boole
   // Seen beside the link only. The region above says it, so the link's own name never changes.
   return (
     <span className={showLabel ? 'pending' : 'visually-hidden'} aria-hidden="true">
-      {pending ? 'Loading' : ''}
+      {pending ? t('Loading') : ''}
     </span>
   );
 }
@@ -78,6 +82,7 @@ function NavigationLink({
   pathname: string;
   child?: boolean;
 }) {
+  const t = useText('shell');
   const current = navigationCurrentState(item, pathname);
   const { hydrated, open, isMobile } = useSidebar();
   const live = useLiveCount(item.icon, item.count);
@@ -115,7 +120,7 @@ function NavigationLink({
         {!child && <NavigationIcon name={item.icon} />}
         <span className="nav-label">{item.label}</span>
         {count ? (
-          <span className="count" aria-label={`${count} waiting`}>
+          <span className="count" aria-label={t('{count} waiting', { count })}>
             {count}
           </span>
         ) : null}
@@ -158,6 +163,7 @@ export function MainNav({ groups, label = 'Main' }: { groups: NavGroup[]; label?
 
 /** One shortcut, with the same live count as the full navigation. */
 function MobileShortcut({ item, pathname }: { item: NavItem; pathname: string }) {
+  const t = useText('shell');
   const count = useLiveCount(item.icon, item.count);
   return (
     <Button
@@ -175,7 +181,7 @@ function MobileShortcut({ item, pathname }: { item: NavItem; pathname: string })
           ) : null}
         </span>
         <span>{item.label}</span>
-        {count ? <span className="visually-hidden">{count} waiting</span> : null}
+        {count ? <span className="visually-hidden">{t('{count} waiting', { count })}</span> : null}
         <Pending label={item.label} showLabel={false} />
       </Link>
     </Button>
@@ -190,13 +196,14 @@ export function MobileWorkspaceNavigation({
   groups: NavGroup[];
   children: ReactNode;
 }) {
+  const t = useText('shell');
   const pathname = usePathname();
   const items = groups.flatMap((group) => group.items);
   const shortcuts = ['home', 'work', 'approvals', 'inbox'] as const;
 
   return (
     <div className="mobile-tabbar">
-      <nav className="mobile-shortcuts" aria-label="Workspace shortcuts">
+      <nav className="mobile-shortcuts" aria-label={t('Workspace shortcuts')}>
         {shortcuts.map((icon) => {
           const item = items.find((entry) => entry.icon === icon);
           return item ? <MobileShortcut key={item.href} item={item} pathname={pathname} /> : null;
@@ -217,18 +224,19 @@ export function WorkspaceContext({
   organizationName: string;
   base: string;
 }) {
+  const t = useText('shell');
   const pathname = usePathname();
   const current = currentNavigation(groups, pathname);
   const { open, hydrated } = useSidebar();
   return (
-    <header className="workspace-context" aria-label="Workspace header">
+    <header className="workspace-context" aria-label={t('Workspace header')}>
       {hydrated && (
         <SidebarTrigger
           className="-ms-1.5 hidden shrink-0 text-muted-foreground min-[768px]:inline-flex"
           aria-controls="workspace-sidebar"
           aria-expanded={open}
-          aria-label={open ? 'Collapse sidebar' : 'Expand sidebar'}
-          title={open ? 'Collapse sidebar' : 'Expand sidebar'}
+          aria-label={open ? t('Collapse sidebar') : t('Expand sidebar')}
+          title={open ? t('Collapse sidebar') : t('Expand sidebar')}
         />
       )}
       <Link className="mobile-workspace-home" href={base}>
@@ -245,12 +253,18 @@ export function WorkspaceContext({
         {current && pathname !== current.href ? (
           <Link href={current.href}>{current.label}</Link>
         ) : (
-          <span>{current?.label ?? 'Workspace'}</span>
+          <span>{current?.label ?? t('Workspace')}</span>
         )}
       </div>
       <div className="workspace-tools">
         <WorkspaceSearch base={base} />
-        <ThemeToggle />
+        <LanguageSwitch current={t.language} label={t('Language')} />
+        <ThemeToggle
+          {...(t.language !== 'en' && {
+            toLight: t('Switch to light theme'),
+            toDark: t('Switch to dark theme'),
+          })}
+        />
       </div>
     </header>
   );

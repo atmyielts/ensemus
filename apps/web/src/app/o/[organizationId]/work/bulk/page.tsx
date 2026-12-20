@@ -26,8 +26,9 @@ import { bulkWorkHref, readBulkOutcome, savedQueryOf } from '@/lib/saved-view-qu
 import { readWorkListAddress, workListHref } from '@/lib/work-list-address';
 import { bulkChangeWorkAction } from '@/server/bulk-work-actions';
 import { requireTenant } from '@/server/tenant';
+import { getText, titled } from '@/server/language';
 
-export const metadata = { title: 'Change several at once | Ensemus' };
+export const generateMetadata = titled('Change several at once');
 
 /**
  * The work list's own filter, with a box beside each piece the reader may change (ADR-045). Each ticked piece
@@ -40,6 +41,7 @@ export default async function BulkWorkPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const raw = await searchParams;
   const address = { ...readWorkListAddress(raw), view: 'list' as const };
@@ -67,38 +69,38 @@ export default async function BulkWorkPage({
 
   return (
     <>
-      <BackLink href={workListHref(base, address)}>Work</BackLink>
+      <BackLink href={workListHref(base, address)}>{t('Work')}</BackLink>
       <PageHead
-        title="Change several at once"
-        description="Tick the work to change, then choose one change for all of it. Each piece is changed on its own, with the same checks as on its own page, so anything that can’t be changed is left as it was and counted below."
+        title={t('Change several at once')}
+        description={t(
+          'Tick the work to change, then choose one change for all of it. Each piece is changed on its own, with the same checks as on its own page, so anything that can’t be changed is left as it was and counted below.',
+        )}
       />
-      <ErrorNotice code={typeof raw.error === 'string' ? raw.error : undefined} />
+      <ErrorNotice code={typeof raw.error === 'string' ? raw.error : undefined} t={t} />
       {outcome && (
         <p className={outcome.refused ? 'notice' : 'notice good'} role="status">
-          {outcome.changed === 1
-            ? 'Changed 1 piece of work.'
-            : `Changed ${outcome.changed} pieces of work.`}
+          {t.count(outcome.changed, 'Changed 1 piece of work.', 'Changed {count} pieces of work.')}
           {outcome.refused > 0 && (
             <>
               {' '}
-              {outcome.refused === 1 ? '1 was' : `${outcome.refused} were`} left as{' '}
-              {outcome.refused === 1 ? 'it was' : 'they were'}.
-              {outcome.firstCode && <> {messageFor(outcome.firstCode)}</>}
+              {t.count(outcome.refused, '1 was left as it was.', '{count} were left as they were.')}
+              {outcome.firstCode && <> {t(messageFor(outcome.firstCode))}</>}
             </>
           )}
         </p>
       )}
       {changeable.length === 0 ? (
         <Empty
-          title="Nothing here you can change"
+          title={t('Nothing here you can change')}
           action={
             <ActionLink href={workListHref(base, address)} variant="secondary">
-              Back to the list
+              {t('Back to the list')}
             </ActionLink>
           }
         >
-          None of the work in this filter is yours to change. Change the filter on the work list and
-          come back.
+          {t(
+            'None of the work in this filter is yours to change. Change the filter on the work list and come back.',
+          )}
         </Empty>
       ) : (
         <form action={bulkChangeWorkAction.bind(null, organizationId)} className="stack">
@@ -107,16 +109,16 @@ export default async function BulkWorkPage({
             <TableHeader role="rowgroup">
               <TableRow role="row">
                 <TableHead role="columnheader" scope="col">
-                  <span className="visually-hidden">Change</span>
+                  <span className="visually-hidden">{t('Change')}</span>
                 </TableHead>
                 <TableHead role="columnheader" scope="col">
-                  Work
+                  {t('Work')}
                 </TableHead>
                 <TableHead role="columnheader" scope="col">
-                  Status
+                  {t('Status')}
                 </TableHead>
                 <TableHead role="columnheader" scope="col">
-                  Due
+                  {t('Due')}
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -129,20 +131,20 @@ export default async function BulkWorkPage({
                       name="item"
                       value={`${work.id}:${work.version}`}
                       id={`bulk-${work.id}`}
-                      aria-label={`Change ${work.title}`}
+                      aria-label={t('Change {title}', { title: work.title })}
                     />
                   </TableCell>
                   <TableCell role="cell" className="whitespace-normal wrap-anywhere">
                     <label htmlFor={`bulk-${work.id}`}>{work.title}</label>
                     <div className="work-row-meta">
-                      <small>{work.ownerName ?? 'Owner unknown'}</small>
+                      <small>{work.ownerName ?? t('Owner unknown')}</small>
                     </div>
                   </TableCell>
                   <TableCell role="cell">
-                    <StatusBadge status={work.status} />
+                    <StatusBadge status={work.status} t={t} />
                   </TableCell>
                   <TableCell role="cell" className="whitespace-normal">
-                    {work.dueAt ? formatDate(work.dueAt) : <small>None</small>}
+                    {work.dueAt ? formatDate(work.dueAt, t.language) : <small>{t('None')}</small>}
                   </TableCell>
                 </TableRow>
               ))}
@@ -150,25 +152,27 @@ export default async function BulkWorkPage({
           </Table>
           {page.items.length > changeable.length && (
             <p className="muted">
-              {page.items.length - changeable.length === 1
-                ? '1 more in this filter is not yours to change, so it is not listed.'
-                : `${page.items.length - changeable.length} more in this filter are not yours to change, so they are not listed.`}
+              {t.count(
+                page.items.length - changeable.length,
+                '1 more in this filter is not yours to change, so it is not listed.',
+                '{count} more in this filter are not yours to change, so they are not listed.',
+              )}
             </p>
           )}
           <fieldset className="card fields">
-            <legend>Change all the ticked work</legend>
+            <legend>{t('Change all the ticked work')}</legend>
             <Label className="choice">
               <input type="radio" name="kind" value="owner" required />
-              <strong>Give it to</strong>
+              <strong>{t('Give it to')}</strong>
             </Label>
             <Label className="w-64">
-              <span className="visually-hidden">New owner</span>
+              <span className="visually-hidden">{t('New owner')}</span>
               <NativeSelect name="owner" defaultValue="">
-                <option value="">Choose someone</option>
+                <option value="">{t('Choose someone')}</option>
                 {active.map((person) => (
                   <option key={person.membershipId} value={person.membershipId}>
                     {person.membershipId === context.membershipId
-                      ? `${person.name} (you)`
+                      ? t('{name} (you)', { name: person.name })
                       : person.name}
                   </option>
                 ))}
@@ -176,20 +180,20 @@ export default async function BulkWorkPage({
             </Label>
             <Label className="choice">
               <input type="radio" name="kind" value="due" required />
-              <strong>Set the due date</strong>
+              <strong>{t('Set the due date')}</strong>
             </Label>
             <div className="flex flex-wrap items-end gap-3">
               <Label className="w-48">
-                <span className="visually-hidden">New due date</span>
+                <span className="visually-hidden">{t('New due date')}</span>
                 <Input className="h-10" type="date" name="due" />
               </Label>
               <Label className="choice">
                 <input type="checkbox" name="clear" value="yes" />
-                Clear it instead
+                {t('Clear it instead')}
               </Label>
             </div>
             <div className="gap-above-small">
-              <SubmitButton working="Changing">Change the ticked work</SubmitButton>
+              <SubmitButton working={t('Changing')}>{t('Change the ticked work')}</SubmitButton>
             </div>
           </fieldset>
         </form>
@@ -200,7 +204,7 @@ export default async function BulkWorkPage({
             variant="secondary"
             href={bulkWorkHref(base, address, { cursor: page.nextCursor })}
           >
-            Next page
+            {t('Next page')}
           </ActionLink>
         </p>
       )}

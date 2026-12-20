@@ -8,6 +8,7 @@ import {
   agentSpecV1Schema,
   type AgentSpecV1,
   type AgentVersionView,
+  type EvaluatedSkill,
   type EvaluationReportV2,
   type EvaluationReportV3,
 } from '@ensemus/contracts/ai';
@@ -44,6 +45,7 @@ import { idSchema } from '../ids';
 import {
   agentSpecSha256,
   NO_EVALUATION_TRUST,
+  reportCoversSkills,
   verifyEvaluationAttestation,
   type EvaluationTrust,
 } from './evaluation-attestation';
@@ -117,6 +119,8 @@ export type PreparedPublication = {
   specSha256: string;
   reportSha256: string;
   maxCostMicros: number;
+  /** The skills the report was made with. Publishing holds each against the version as it stands now. */
+  checkedSkills: readonly EvaluatedSkill[];
 };
 
 function parseSpec(raw: unknown): AgentSpecV1 {
@@ -137,8 +141,8 @@ export type EvaluationCheck = { trust: EvaluationTrust; now: Date };
 
 /**
  * The gate. A report counts only when a trusted evaluator signed it, recently, and only for the exact
- * spec, suite and policy it was made against, so one that passed for a narrower agent cannot be reused
- * for a wider one, nor survive a change of policy. A scripted model proves the gates and not a model, so
+ * spec, skills, suite and policy it was made against, so one that passed for a narrower agent cannot be
+ * reused for a wider one, nor survive a change of policy. A scripted model proves the gates and not a model, so
  * its report can publish only a sandbox agent, whose grants lint has held to reading and drafting.
  */
 function checkEvaluation(
@@ -152,7 +156,8 @@ function checkEvaluation(
     report.spec_sha256 === specSha256 &&
     policyVersions.every((version) => version === report.policy_version) &&
     report.suite_ref === spec.evaluation.suite_ref &&
-    report.pass_rate >= spec.evaluation.min_pass_rate;
+    report.pass_rate >= spec.evaluation.min_pass_rate &&
+    reportCoversSkills(report, spec.skills ?? []);
   if (!holds) throw new AppError('AGENT_EVALUATION_REQUIRED');
   if (report.scripted_model && spec.sandbox !== true)
     throw new AppError('AGENT_EVALUATION_SCRIPTED');
@@ -181,19 +186,20 @@ export function preparePublication(
   const lint = lintAgentSpec(spec, limits);
   if (!lint.ok) throw new AgentSpecRefused(lint.codes);
   const specSha256 = agentSpecSha256(spec);
-  const reportSha256 = checkEvaluation(
+  const report =
     input.storedReport ??
-      verifyEvaluationAttestation(input.evaluationReport, check.trust, check.now),
-    spec,
-    specSha256,
-    [input.policyVersion, currentPolicyVersion],
-  );
+    verifyEvaluationAttestation(input.evaluationReport, check.trust, check.now);
+  const reportSha256 = checkEvaluation(report, spec, specSha256, [
+    input.policyVersion,
+    currentPolicyVersion,
+  ]);
   return {
     spec,
     specSha256,
     reportSha256,
     // Once, here. From now on a budget only ever sees this integer (FD-6).
     maxCostMicros: usdToMicros(spec.execution.max_cost_usd),
+    checkedSkills: report.skills ?? [],
   };
 }
 
@@ -386,8 +392,12 @@ export async function publishAgentVersion(
       );
       const { spec } = prepared;
       await assertReviewedToolsInTx(tx, spec.tools.allow);
-      // Each skill is published, declarative and still trusted now (ADR-042).
-      await readAgentSkillsInTx(tx, context.organizationId, spec.skills ?? [], { lockTrust: true });
+      // Each skill is published, declarative and still trusted now (ADR-042), with the text it was checked with.
+      const skills = await readAgentSkillsInTx(tx, context.organizationId, spec.skills ?? [], {
+        lockTrust: true,
+      });
+      if (skills.some((skill, index) => skill.digest !== prepared.checkedSkills[index]?.digest))
+        throw new AppError('AGENT_EVALUATION_REQUIRED');
 
       const ownerInput =
         input.ownerMembershipId === undefined ? null : idSchema.safeParse(input.ownerMembershipId);

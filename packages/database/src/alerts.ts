@@ -80,6 +80,8 @@ export type DueAlert = {
   telegramChatId: string | null;
   push: { endpoint: string; p256dh: string; auth: string } | null;
   recipientActive: boolean;
+  /** The language the person chose, or null (0935). */
+  language: string | null;
   read: boolean;
   /** The person's email choices, by topic. A topic with no row has its default. */
   deliveries: Record<string, string>;
@@ -100,6 +102,7 @@ type DueRow = {
   push_p256dh: string | null;
   push_auth: string | null;
   member_status: string | null;
+  language: string | null;
   read_at: Date | null;
   deliveries: Record<string, string> | null;
   sent_this_hour: number;
@@ -136,6 +139,7 @@ export async function gatherDueAlerts(
              n.kind as notification_kind, n.read_at,
              c.kind as channel_kind, c.topics, c.telegram_chat_id, c.push_endpoint, c.push_p256dh, c.push_auth,
              c.status as channel_status, m.status as member_status,
+             (select u.language from identity.users u where u.id = m.user_id) as language,
              (select jsonb_object_agg(p.topic, p.delivery) from org.notification_preferences p
                where p.organization_id = c.organization_id and p.membership_id = c.membership_id) as deliveries,
              (select count(*)::int from platform.alert_deliveries s
@@ -160,6 +164,7 @@ export async function gatherDueAlerts(
           ? { endpoint: row.push_endpoint, p256dh: row.push_p256dh, auth: row.push_auth }
           : null,
       recipientActive: row.member_status === 'active',
+      language: row.language,
       read: row.read_at !== null,
       deliveries: row.deliveries ?? {},
       sentThisHour: Number(row.sent_this_hour),
@@ -267,11 +272,41 @@ export async function pruneAlerts(db: MailerDb): Promise<number> {
 // worker's replies. It reads no work, no approval and no code: only which company a chat sends to.
 
 export type QueuedCommand = {
-  kind: 'new' | 'list' | 'reply' | 'approve' | 'reject' | 'help';
+  kind: 'new' | 'list' | 'reply' | 'approve' | 'reject' | 'help' | 'ask' | 'heard' | 'yes';
   refCode?: string | undefined;
   body?: string | undefined;
 };
 export type QueueOutcome = 'queued' | 'not_enabled' | 'rate_limited';
+
+/**
+ * Whether a voice message from this chat may be listened to: the chat is set up for commands, its company
+ * allows voice, and it is within its hour. Asked before the sound is fetched or goes anywhere.
+ */
+export async function telegramVoiceAllowed(
+  db: MailerDb,
+  chatId: string,
+  perHour: number,
+): Promise<'yes' | 'off' | 'not_enabled' | 'rate_limited'> {
+  if (!/^[0-9]{1,20}$/.test(chatId)) return 'not_enabled';
+  const found = await inAlertTx(db, async (tx) => {
+    const result = (await tx.execute(sql`
+      select s.voice,
+             (select count(*) from platform.telegram_commands q
+               where q.channel_id = chat.channel_id and q.received_at > now() - interval '1 hour')::int as recent
+        from platform.telegram_command_chats chat
+        join platform.alert_channels c on c.organization_id = chat.organization_id and c.id = chat.channel_id
+        join platform.telegram_settings s on s.organization_id = chat.organization_id
+       where chat.telegram_chat_id = ${chatId} and c.status = 'active'
+         and c.telegram_chat_id = chat.telegram_chat_id and s.work_in_telegram`)) as unknown as Rows<{
+      voice: boolean;
+      recent: number;
+    }>;
+    return result.rows[0] ?? null;
+  });
+  if (!found) return 'not_enabled';
+  if (Number(found.recent) >= perHour) return 'rate_limited';
+  return found.voice ? 'yes' : 'off';
+}
 
 /** Queues one command for the company the chat is set up for, if it is set up right now. */
 export async function queueTelegramCommand(

@@ -8,6 +8,7 @@ import { saveCommentFormAction } from '@/server/comment-actions';
 import { useKept } from './kept-field';
 import { SubmitButton } from './submit-button';
 import { ErrorNotice } from './ui';
+import { useText } from '@/components/words';
 
 const INITIAL: CommentFormState = {};
 
@@ -30,6 +31,7 @@ export function CommentForm({
   people: readonly { id: string; label: string }[];
   editing?: { id: string; version: number; body: string; mentioned: readonly string[] };
 }) {
+  const t = useText('comment');
   const [state, action] = useActionState(saveCommentFormAction, INITIAL);
   const kept = useKept<string>(editing ? `comment-${editing.id}` : 'comment-new');
   const [body, setBody] = useState(() => state.values?.body ?? kept.read() ?? editing?.body ?? '');
@@ -49,9 +51,11 @@ export function CommentForm({
   const picked = new Set(state.values?.mentions ?? editing?.mentioned ?? []);
   const fieldProblem =
     state.field === 'empty'
-      ? 'Write something first.'
+      ? t('Write something first.')
       : state.field === 'long'
-        ? `Keep it to ${MAX_COMMENT_LENGTH} characters, or attach a file instead.`
+        ? t('Keep it to {limit} characters, or attach a file instead.', {
+            limit: MAX_COMMENT_LENGTH,
+          })
         : null;
 
   return (
@@ -65,9 +69,9 @@ export function CommentForm({
           <input type="hidden" name="version" value={editing.version} />
         </>
       )}
-      {!fieldProblem && <ErrorNotice code={state.code} />}
+      {!fieldProblem && <ErrorNotice code={state.code} message={state.message} />}
       <Label>
-        {editing ? 'Change your comment' : 'Write a comment'}
+        {editing ? t('Change your comment') : t('Write a comment')}
         {fieldProblem && (
           <small className="field-error" id={errorId}>
             {fieldProblem}
@@ -85,12 +89,13 @@ export function CommentForm({
       </Label>
       {people.length > 0 && (
         <details>
-          <summary>Mention someone</summary>
+          <summary>{t('Mention someone')}</summary>
           <fieldset className="group gap-above-small">
-            <legend>Who should hear about this?</legend>
+            <legend>{t('Who should hear about this?')}</legend>
             <p className="muted">
-              They get a notice in their inbox, and an email if they have asked for one. You can
-              also write @ and their full name in the comment.
+              {t(
+                'They get a notice in their inbox, and an email if they have asked for one. You can also write @ and their full name in the comment.',
+              )}
             </p>
             <div className="option-grid max-h-60 overflow-y-auto">
               {people.map((person) => (
@@ -109,13 +114,16 @@ export function CommentForm({
         </details>
       )}
       <div>
-        <SubmitButton className={editing ? 'secondary' : undefined} working="Saving your comment">
-          {editing ? 'Save comment' : 'Add comment'}
+        <SubmitButton
+          className={editing ? 'secondary' : undefined}
+          working={t('Saving your comment')}
+        >
+          {editing ? t('Save comment') : t('Add comment')}
         </SubmitButton>
       </div>
       {/* Said politely, because the words appear above where a screen reader would not look. */}
       <p className="visually-hidden" role="status">
-        {state.saved ? 'Your comment was added.' : ''}
+        {state.saved ? t('Your comment was added.') : ''}
       </p>
     </form>
   );

@@ -12,10 +12,14 @@ import {
   telegramLinkCode,
 } from '@ensemus/domain/alerts';
 import { notificationTopicOf, type NotificationDelivery } from '@ensemus/domain/mail';
+import { messageLanguage } from '@ensemus/domain/mail-words';
 import {
   COMMANDS_PER_HOUR,
   TELEGRAM_HELP,
   TELEGRAM_NOT_ENABLED,
+  VOICE_NOT_HEARD,
+  VOICE_OFF,
+  VOICE_TOO_LONG,
   parseTelegramCommand,
 } from '@ensemus/domain/telegram-commands';
 import type {
@@ -26,7 +30,8 @@ import type {
   QueueOutcome,
   QueuedCommand,
 } from '@ensemus/database/alerts';
-import type { TelegramApi } from './telegram';
+import { VOICE_BYTES_MAX, VOICE_SECONDS_MAX, type SpeechReader } from './speech';
+import type { TelegramApi, TelegramUpdate } from './telegram';
 import type { PushSender } from './web-push';
 
 export type AlertStore = {
@@ -43,6 +48,8 @@ export type AlertStore = {
   recordAlertOutcome(key: AlertKey, outcome: AlertOutcome): Promise<void>;
   /** Working from Telegram (ADR-052). Absent in a sender that only alerts. */
   queueTelegramCommand?(chatId: string, command: QueuedCommand): Promise<QueueOutcome>;
+  /** Whether this chat's company lets the bot listen (ADR-079 D7). */
+  telegramVoiceAllowed?(chatId: string): Promise<'yes' | 'off' | 'not_enabled' | 'rate_limited'>;
   gatherTelegramReplies?(limit: number): Promise<DueReply[]>;
   settleTelegramReply?(reply: DueReply, outcome: 'sent' | 'failed' | 'retry'): Promise<void>;
 };
@@ -51,6 +58,8 @@ export type AlertDeps = {
   store: AlertStore;
   /** Absent when the operator has not set up a bot. */
   telegram?: TelegramApi | undefined;
+  /** Absent when the operator has not set up a speech service. */
+  hear?: SpeechReader | undefined;
   /** Absent when the operator has not set up VAPID keys. */
   push?: PushSender | undefined;
   publicUrl: string;
@@ -76,6 +85,10 @@ export async function linkTelegramChats(deps: AlertDeps): Promise<number> {
   if (!updates || updates.length === 0) return 0;
   let linked = 0;
   for (const update of updates) {
+    if (update.voice) {
+      await takeVoice(deps, update.voice);
+      continue;
+    }
     const code = telegramLinkCode(update.privateMessage?.text);
     if (update.privateMessage && !code) {
       await takeCommand(deps, update.privateMessage.chatId, update.privateMessage.text);
@@ -109,11 +122,46 @@ async function takeCommand(deps: AlertDeps, chatId: string, text: string) {
   const queued: QueuedCommand = { kind: command.kind };
   if ('ref' in command) queued.refCode = command.ref;
   if (command.kind === 'new') queued.body = command.title;
+  if (command.kind === 'ask') queued.body = command.body;
   if (command.kind === 'reply') queued.body = command.body;
   if (command.kind === 'reject') queued.body = command.reason;
   const outcome = await store.queueTelegramCommand(chatId, queued);
   if (outcome === 'not_enabled') await telegram.sendMessage(chatId, TELEGRAM_NOT_ENABLED);
   if (outcome === 'queued') deps.log.info('alerts.telegram_command_queued', { kind: command.kind });
+}
+
+/**
+ * A voice message (ADR-079 D7). The company is asked first, so nobody's sound is fetched or sent to the speech
+ * service where that is not allowed. What was heard is queued as words, to be said back: it does nothing until
+ * the person answers /yes. The sound is held only while this runs.
+ */
+async function takeVoice(deps: AlertDeps, voice: NonNullable<TelegramUpdate['voice']>) {
+  const { telegram, store, hear } = deps;
+  if (!telegram || !store.queueTelegramCommand) return;
+  const say = (text: string) => telegram.sendMessage(voice.chatId, text);
+  const allowed = await store.telegramVoiceAllowed?.(voice.chatId);
+  if (allowed === 'rate_limited') return;
+  if (allowed === 'not_enabled') {
+    await say(TELEGRAM_NOT_ENABLED);
+    return;
+  }
+  if (allowed !== 'yes' || !hear || !telegram.readVoice) {
+    await say(VOICE_OFF);
+    return;
+  }
+  if (voice.seconds > VOICE_SECONDS_MAX || voice.bytes > VOICE_BYTES_MAX) {
+    await say(VOICE_TOO_LONG);
+    return;
+  }
+  const sound = await telegram.readVoice(voice.fileId);
+  const words = sound && (await hear(sound));
+  if (!words) {
+    await say(VOICE_NOT_HEARD);
+    return;
+  }
+  const outcome = await store.queueTelegramCommand(voice.chatId, { kind: 'heard', body: words });
+  if (outcome === 'not_enabled') await say(TELEGRAM_NOT_ENABLED);
+  if (outcome === 'queued') deps.log.info('alerts.telegram_command_queued', { kind: 'heard' });
 }
 
 const REPLY_BATCH = 50;
@@ -144,7 +192,7 @@ export async function sendTelegramReplies(deps: AlertDeps): Promise<number> {
 export { COMMANDS_PER_HOUR };
 
 async function deliver(deps: AlertDeps, due: DueAlert, now: Date): Promise<AlertOutcome> {
-  const sentence = alertSentence(due.notificationKind);
+  const sentence = alertSentence(due.notificationKind, messageLanguage(due.language));
   const path = alertPath(due.organizationId);
   if (due.channelKind === 'telegram') {
     if (!deps.telegram || !due.telegramChatId)

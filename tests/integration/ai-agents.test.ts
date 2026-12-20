@@ -378,9 +378,12 @@ describe('publishing an agent, as the real roles', () => {
     });
 
     it('a skill version this organization does not have', async () => {
-      const spec = { ...freshSpec(), skills: [randomUUID()] };
+      const missing = randomUUID();
+      const spec = { ...freshSpec(), skills: [missing] };
+      // A report that names it, because one that does not is refused before any skill is looked for (ADR-074).
+      const skills = [{ version_id: missing, digest: 'a'.repeat(64) }];
       await refused(
-        () => publish(a.owner, spec, reportFor(spec, DEFAULT_AGENT_POLICY_VERSION)),
+        () => publish(a.owner, spec, reportFor(spec, DEFAULT_AGENT_POLICY_VERSION, { skills })),
         'SKILL_VERSION_NOT_USABLE',
       );
     });

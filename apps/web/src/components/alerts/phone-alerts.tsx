@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button';
 import { ErrorNotice } from '@/components/ui';
 import { addPushChannelAction } from '@/server/alert-actions';
+import { useText } from '@/components/words';
 
 const subscribe = () => () => undefined;
 const supported = () =>
@@ -26,13 +27,22 @@ function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
 export function PhoneAlerts({
   organizationId,
   publicKey,
+  failed,
 }: {
   organizationId: string;
   publicKey: string;
+  /** What to say when the browser refuses, in the person's language when that is not English. */
+  failed?: string;
 }) {
+  const t = useText('alerts');
   const router = useRouter();
   const canPush = useSyncExternalStore(subscribe, supported, onServer);
-  const [state, setState] = useState<{ busy?: boolean; code?: string; denied?: boolean }>({});
+  const [state, setState] = useState<{
+    busy?: boolean;
+    code?: string | undefined;
+    message?: string | undefined;
+    denied?: boolean;
+  }>({});
 
   async function turnOn() {
     setState({ busy: true });
@@ -52,35 +62,37 @@ export function PhoneAlerts({
         }));
       const { endpoint, keys } = subscription.toJSON();
       const result = await addPushChannelAction(organizationId, { endpoint, keys });
-      if (result.code) setState({ code: result.code });
+      if (result.code) setState({ code: result.code, message: result.message });
       else {
         setState({});
         router.refresh();
       }
     } catch {
-      setState({ code: 'INVALID_INPUT' });
+      setState({ code: 'INVALID_INPUT', message: failed });
     }
   }
 
   if (!canPush)
     return (
       <p className="muted">
-        This browser cannot get alerts. On an iPhone, add Ensemus to your Home Screen from the Share
-        menu, then open it from there and try again.
+        {t(
+          'This browser cannot get alerts. On an iPhone, add Ensemus to your Home Screen from the Share menu, then open it from there and try again.',
+        )}
       </p>
     );
   return (
     <div className="fields">
-      <ErrorNotice code={state.code} />
+      <ErrorNotice code={state.code} message={state.message} />
       {state.denied && (
         <p className="notice" role="status">
-          Notifications are blocked for this site. Allow them in your browser’s settings, then try
-          again.
+          {t(
+            'Notifications are blocked for this site. Allow them in your browser’s settings, then try again.',
+          )}
         </p>
       )}
       <div>
         <Button type="button" onClick={turnOn} disabled={state.busy}>
-          {state.busy ? 'Turning on' : 'Get alerts on this device'}
+          {state.busy ? t('Turning on') : t('Get alerts on this device')}
         </Button>
       </div>
     </div>

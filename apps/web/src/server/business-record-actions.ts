@@ -1,5 +1,6 @@
 'use server';
 import { errorCode } from '@ensemus/telemetry';
+import { inWords } from './language';
 import { getRuntime } from './runtime';
 import {
   AppError,
@@ -48,7 +49,7 @@ export async function requestBusinessRecordReview(
   const org = idSchema.safeParse(values.organizationId),
     record = idSchema.safeParse(values.recordId);
   if (!org.success || !record.success)
-    return { code: 'INVALID_INPUT', values, revision: (state.revision ?? 0) + 1 };
+    return inWords({ code: 'INVALID_INPUT', values, revision: (state.revision ?? 0) + 1 });
   const { database, context } = await requireTenantForAction(org.data);
   let approvalId: string;
   try {
@@ -113,7 +114,7 @@ export async function requestBusinessRecordReview(
           getRuntime().log.error('audit.refusal_failed', { errorCode: errorCode(failure) }),
       );
     if (!(error instanceof AppError)) throw error;
-    return { code: error.code, values, revision: (state.revision ?? 0) + 1 };
+    return inWords({ code: error.code, values, revision: (state.revision ?? 0) + 1 });
   }
   revalidatePath(`/o/${org.data}/work`);
   revalidatePath(`/o/${org.data}/approvals`);

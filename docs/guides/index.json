@@ -3,11 +3,13 @@
     {
       "id": "start",
       "title": "Getting started",
+      "titles": { "uz": "Boşlaş", "ru": "Начало работы" },
       "audience": "user",
       "slice": "docs-user-work",
       "pages": [
         "user/getting-started.md",
         "user/home.md",
+        "user/pages.md",
         "user/members-and-invitations.md",
         "user/people-and-teams.md"
       ]
@@ -15,6 +17,7 @@
     {
       "id": "work",
       "title": "Work and approvals",
+      "titles": { "uz": "Vazifalar va tasdiqlaş", "ru": "Задачи и согласования" },
       "audience": "user",
       "slice": "docs-user-work",
       "pages": [
@@ -54,6 +57,7 @@
     {
       "id": "connections",
       "title": "Connections and external actions",
+      "titles": { "uz": "Ulanişlar va taşqi tizimlardagi amallar", "ru": "Подключения и действия во внешних системах" },
       "audience": "user",
       "slice": "docs-user-data",
       "pages": [
@@ -70,6 +74,7 @@
     {
       "id": "knowledge",
       "title": "Search and knowledge",
+      "titles": { "uz": "Qidiruv va bilimlar bazasi", "ru": "Поиск и база знаний" },
       "audience": "user",
       "slice": "docs-user-data",
       "pages": [
@@ -86,6 +91,7 @@
     {
       "id": "agents",
       "title": "Models and agents",
+      "titles": { "uz": "AI modellari va yordamçilar", "ru": "Модели ИИ и ассистенты" },
       "audience": "user",
       "slice": "docs-user-agents",
       "pages": [
@@ -100,6 +106,7 @@
         "user/agent-output.md",
         "user/agent-studio.md",
         "user/assistants.md",
+        "user/my-assistant.md",
         "user/assistant-chat.md",
         "user/assistant-value-report.md",
         "user/assistant-track-record.md",
@@ -111,6 +118,7 @@
     {
       "id": "admin",
       "title": "Your organization",
+      "titles": { "uz": "Taşkilotingiz", "ru": "Ваша организация" },
       "audience": "user",
       "slice": "docs-user-admin",
       "pages": [

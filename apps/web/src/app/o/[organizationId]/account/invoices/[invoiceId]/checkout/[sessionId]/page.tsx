@@ -14,18 +14,20 @@ import {
 } from '@/components/ui';
 import { closeCheckoutAction } from '@/server/checkout-actions';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
+import { getText, titled } from '@/server/language';
+import { phrase, phrases } from '@/lib/text';
 
-export const metadata = { title: 'Payment status | Ensemus' };
+export const generateMetadata = titled('Payment status');
 
 const names: Record<CheckoutProvider, string> = {
   payme: 'Payme',
   click: 'Click',
-  paddle: 'Card, through Paddle',
+  paddle: phrase('Card, through Paddle'),
 };
 
 // What each state honestly means for the person paying. A payment is never shown as paid until the
 // payment company has confirmed it to us, and never as failed while it could still go through.
-const copy: Record<CheckoutDisplay, { title: string; description: string }> = {
+const copy: Record<CheckoutDisplay, { title: string; description: string }> = phrases({
   preparing: {
     title: 'Getting your payment page ready',
     description: 'This usually takes a few seconds. Check again in a moment to continue.',
@@ -53,7 +55,7 @@ const copy: Record<CheckoutDisplay, { title: string; description: string }> = {
     description:
       'The payment company returned this payment. We’ve let your account owners know, and support can help with what happens next.',
   },
-};
+});
 
 export default async function CheckoutStatusPage({
   params,
@@ -62,6 +64,7 @@ export default async function CheckoutStatusPage({
   params: Promise<{ organizationId: string; invoiceId: string; sessionId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId, invoiceId, sessionId } = await params;
   const { database, context } = await requireAccountTenant(organizationId);
   const status = await orNotFound(getCheckoutStatus(database, context, { invoiceId, sessionId }));
@@ -71,13 +74,13 @@ export default async function CheckoutStatusPage({
   const manageable = can(context.role, 'billing.manage');
   return (
     <div className="stack">
-      <BackLink href={invoicePath}>Invoice details</BackLink>
-      <PageHead title={words.title} description={words.description} />
-      <ErrorNotice code={(await searchParams).error} />
+      <BackLink href={invoicePath}>{t('Invoice details')}</BackLink>
+      <PageHead title={t(words.title)} description={t(words.description)} />
+      <ErrorNotice code={(await searchParams).error} t={t} />
       <section className="card stack" aria-labelledby="payment-summary">
-        <h2 id="payment-summary">Payment</h2>
+        <h2 id="payment-summary">{t('Payment')}</h2>
         <dl className="facts">
-          <dt>Amount</dt>
+          <dt>{t('Amount')}</dt>
           <dd>
             <BillingMoney
               amount={status.amountMicros}
@@ -85,30 +88,34 @@ export default async function CheckoutStatusPage({
               minorUnitExponent={status.minorUnitExponent}
             />
           </dd>
-          <dt>Paying with</dt>
-          <dd>{names[status.processor]}</dd>
-          <dt>Last update</dt>
-          <dd>{formatDateTime(status.updatedAt)}</dd>
+          <dt>{t('Paying with')}</dt>
+          <dd>{t(names[status.processor])}</dd>
+          <dt>{t('Last update')}</dt>
+          <dd>{formatDateTime(status.updatedAt, t.language)}</dd>
         </dl>
         <div className="row">
           {status.display === 'waiting' && status.checkoutUrl ? (
-            <ActionLink href={status.checkoutUrl}>Go to the payment page</ActionLink>
+            <ActionLink href={status.checkoutUrl}>{t('Go to the payment page')}</ActionLink>
           ) : status.display === 'paid' || status.display === 'refunded' ? (
-            <ActionLink href={invoicePath}>Back to the invoice</ActionLink>
+            <ActionLink href={invoicePath}>{t('Back to the invoice')}</ActionLink>
           ) : status.display === 'not_paid' ? (
-            <ActionLink href={`${invoicePath}/checkout`}>Choose a way to pay</ActionLink>
+            <ActionLink href={`${invoicePath}/checkout`}>{t('Choose a way to pay')}</ActionLink>
           ) : (
-            <ReloadLink href={here}>Check again</ReloadLink>
+            <ReloadLink href={here}>{t('Check again', undefined, 'payment')}</ReloadLink>
           )}
-          {status.display === 'waiting' && <ReloadLink href={here}>Check again</ReloadLink>}
+          {status.display === 'waiting' && (
+            <ReloadLink href={here}>{t('Check again', undefined, 'payment')}</ReloadLink>
+          )}
         </div>
       </section>
       {status.closable && manageable && (
         <ConfirmForm
           action={closeCheckoutAction}
-          summary="Pay another way instead"
-          consequence="I haven’t paid on this payment page, and I want to choose another way to pay."
-          confirmLabel="Close this payment page"
+          summary={t('Pay another way instead')}
+          consequence={t(
+            'I haven’t paid on this payment page, and I want to choose another way to pay.',
+          )}
+          confirmLabel={t('Close this payment page')}
           fields={
             <>
               <input type="hidden" name="organizationId" value={organizationId} />

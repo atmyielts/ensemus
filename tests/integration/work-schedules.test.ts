@@ -9,6 +9,7 @@ import {
   getWorkUnit,
   listMyNotifications,
   listWorkSchedules,
+  replaceWorkSchedule,
   setProjectArchived,
 } from '@ensemus/application';
 import { setTenantStandingInTx } from '@ensemus/application/saas/standing';
@@ -279,6 +280,71 @@ describe('repeating work', () => {
         to: 'paused',
       }),
     ).rejects.toMatchObject({ code: 'VERSION_CONFLICT' });
+  });
+
+  describe('copy and change', () => {
+    const replace = (
+      context: TenantContext,
+      id: string,
+      extra: Partial<Parameters<typeof replaceWorkSchedule>[2]> = {},
+      now?: Date,
+    ) =>
+      replaceWorkSchedule(
+        web.db,
+        context,
+        { title: 'Generated copy', rule: RULE, ...extra, id },
+        now,
+      );
+
+    it('starts the new one and ends the old one together, leaving the old one as it was', async () => {
+      const old = await save(member);
+      const copy = await replace(member, old.id);
+      expect(copy).toMatchObject({ title: 'Generated copy', status: 'active', isMine: true });
+      const { schedule } = await getWorkSchedule(web.db, member, old.id);
+      expect(schedule).toMatchObject({ title: old.title, status: 'ended' });
+    });
+
+    it('hands over a date that had come due and was not handled yet, once', async () => {
+      const old = await save(member);
+      const now = new Date(old.nextDueAt.getTime() + MINUTE);
+      const copy = await replace(member, old.id, {}, now);
+      expect(copy.nextDueAt).toEqual(old.nextDueAt);
+      await fireDueWorkSchedules(worker.db, service, now);
+      expect(await occurrencesOf(old.id)).toEqual([]);
+      expect(await occurrencesOf(copy.id)).toMatchObject([{ outcome: 'created' }]);
+      // One that was handled already is not made again by its copy.
+      const second = await replace(member, copy.id, { title: 'Generated again' }, now);
+      expect(second.nextDueAt.getTime()).toBe(old.nextDueAt.getTime() + WEEK);
+    });
+
+    it('saves one for one form, however many times it is sent', async () => {
+      const old = await save(member);
+      const requestKey = randomUUID();
+      const [first, second] = await Promise.all([
+        replace(member, old.id, { requestKey }),
+        replace(member, old.id, { requestKey }),
+      ]);
+      expect(second.id).toBe(first.id);
+      await expect(replace(member, old.id)).rejects.toMatchObject({ code: 'INVALID_STATE' });
+    });
+
+    it('changes nothing when the new one is refused', async () => {
+      const old = await save(member);
+      await expect(replace(member, old.id, { projectId: randomUUID() })).rejects.toMatchObject({
+        code: 'INVALID_INPUT',
+      });
+      const { schedule } = await getWorkSchedule(web.db, member, old.id);
+      expect(schedule).toMatchObject({ status: 'active', version: old.version });
+    });
+
+    it('belongs to whoever saves it, and is only for those who could end the old one', async () => {
+      const old = await save(admin);
+      for (const context of [member, people.b.owner.context])
+        await expect(replace(context, old.id)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+      const copy = await replace(owner, old.id);
+      expect(copy.createdByMembershipId).toBe(owner.membershipId);
+      expect((await getWorkSchedule(web.db, admin, old.id)).schedule.status).toBe('ended');
+    });
   });
 
   describe('in the database, whatever the service says', () => {

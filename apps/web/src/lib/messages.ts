@@ -135,6 +135,10 @@ const MESSAGE_FOR = new Map<string, string>([
     'You already have as many saved filters as one person can. Remove one you no longer use.',
   ],
   [
+    'TOO_MANY_PAGES',
+    'You already have as many pages as one person can. Delete one you no longer use.',
+  ],
+  [
     'STARTER_ALREADY_ADDED',
     'This example company is already in your organization. Remove it first to add it again.',
   ],
@@ -233,6 +237,10 @@ const MESSAGE_FOR = new Map<string, string>([
   ],
   ['KNOWLEDGE_SOURCE_CLOSED', 'This source has been removed, so it cannot be used again.'],
   [
+    'KNOWLEDGE_FILE_INFECTED',
+    'The virus check found something unsafe in this file, so it cannot be downloaded.',
+  ],
+  [
     'KNOWLEDGE_FORMAT_UNSUPPORTED',
     `That kind of file cannot be added to company knowledge. Choose a ${KNOWLEDGE_FILE_KINDS} file.`,
   ],
@@ -246,7 +254,11 @@ const MESSAGE_FOR = new Map<string, string>([
   ],
   [
     'KNOWLEDGE_NO_MODEL',
-    'No approved AI model can answer this, so your documents were not sent anywhere.',
+    'No AI model is approved to answer a question this private, so it was not saved or sent. If nothing in it is that private, choose a lower level. Otherwise, ask an owner or admin to approve a model for answers.',
+  ],
+  [
+    'KNOWLEDGE_MODEL_NOT_CHOSEN',
+    'Choose an AI model that is approved for a question this private, then ask again. If you see no models to choose from, reload the page first.',
   ],
   [
     'KNOWLEDGE_FACT_NEEDS_EVIDENCE',
@@ -286,6 +298,7 @@ const MESSAGE_FOR = new Map<string, string>([
     'OBJECT_RECORD_INVALID',
     'That does not fit this kind of record. Fix what is marked and try again.',
   ],
+  ['OBJECT_TYPE_ARCHIVED', 'This record type is archived. Restore it first, then try again.'],
   ['PACK_INVALID', 'This pack cannot be installed, so nothing was changed.'],
   ['PACK_CAPABILITY_UNREVIEWED', 'Decide on everything this pack asks for first, then install it.'],
   ['PACK_NOT_ROLLBACKABLE', 'There is no earlier version of this pack to go back to.'],
@@ -329,6 +342,9 @@ const MESSAGE_FOR = new Map<string, string>([
     'This invoice cannot be paid as it stands. It may already be paid or closed.',
   ],
   ['PAYMENT_NOT_RESOLVABLE', 'Only a payment whose result is unknown can be settled here.'],
+  ['PAYMENT_DOES_NOT_MATCH', 'The amount or the currency is not what this invoice asks for.'],
+  ['PAYMENT_REFERENCE_USED', 'This payment reference has already settled an invoice.'],
+  ['PAYMENT_UNDER_WAY', 'A payment for this invoice is under way. Wait until it ends.'],
   ['PAYMENT_PROCESSOR_NOT_CONFIGURED', 'Payments are not set up here yet.'],
   [
     'TENANT_READ_ONLY',
@@ -507,6 +523,14 @@ const MESSAGE_FOR = new Map<string, string>([
     'Someone cannot report to themselves, or to anyone who reports to them. Choose a different manager.',
   ],
   [
+    'DIRECTORY_TURNED_OFF',
+    'Your company directory turned this person’s access off, so nothing was changed here. Turn them on again in the directory.',
+  ],
+  [
+    'PLAN_MEMBER_LIMIT',
+    'Your plan has no room for another active person, so nobody was brought back. Disable someone else first, or ask an owner about a larger plan.',
+  ],
+  [
     'TENANCY_SINGLE_ORGANIZATION',
     'This Ensemus is set aside for one organization, so another cannot be added.',
   ],
@@ -532,3 +556,8 @@ const GENERIC = 'Something went wrong. Please try again.';
 export function messageFor(code: string): string {
   return MESSAGE_FOR.get(code) ?? GENERIC;
 }
+
+/** Every sentence this file can show, so the dictionaries can be held to it (ADR-075). */
+export const knownMessages = (): readonly string[] => [
+  ...new Set([...MESSAGE_FOR.values(), GENERIC, FILE_TOO_LARGE]),
+];

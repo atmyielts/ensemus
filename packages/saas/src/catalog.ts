@@ -35,6 +35,19 @@ export type PricingRefusal =
 export type Priced =
   { ok: true; meters: readonly PricedMeter[] } | { ok: false; code: PricingRefusal };
 
+type Use = { meter: string; unit: string };
+
+function lineFor(lines: readonly RateCardLine[], used: Use) {
+  const line = lines.find((candidate) => candidate.meter === used.meter);
+  if (!line) return { ok: false, code: 'METER_NOT_PRICED' } as const;
+  if (line.unit !== used.unit) return { ok: false, code: 'UNIT_MISMATCH' } as const;
+  return { ok: true, line } as const;
+}
+
+/** Whether these lines give every one of these uses a price, by the same rule `priceUsage` charges by. */
+export const pricesEvery = (lines: readonly RateCardLine[], uses: readonly Use[]): boolean =>
+  uses.every((used) => lineFor(lines, used).ok);
+
 /**
  * Prices usage. Refuses, and never guesses, when the card is missing, is a draft, is not yet effective at
  * `at`, has no line for a meter, or names a different unit for it. A retired card still prices the time it
@@ -59,13 +72,13 @@ export function priceUsage(
   }
   const meters: PricedMeter[] = [];
   for (const used of usage) {
-    const line = card.lines.find((candidate) => candidate.meter === used.meter);
-    if (!line) return { ok: false, code: 'METER_NOT_PRICED' };
-    if (line.unit !== used.unit) return { ok: false, code: 'UNIT_MISMATCH' };
+    const found = lineFor(card.lines, used);
+    if (!found.ok) return found;
+    const { microcreditsPerUnit } = found.line;
     meters.push({
       ...used,
-      microcreditsPerUnit: line.microcreditsPerUnit,
-      microcredits: used.quantity * line.microcreditsPerUnit,
+      microcreditsPerUnit,
+      microcredits: used.quantity * microcreditsPerUnit,
     });
   }
   return { ok: true, meters };

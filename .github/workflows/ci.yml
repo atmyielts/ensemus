@@ -56,7 +56,8 @@ jobs:
   integration:
     name: integration (${{ matrix.shard }}/${{ strategy.job-total }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # The shard with the access equivalence test has taken 887 seconds: the old rules it compares with are slow.
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:

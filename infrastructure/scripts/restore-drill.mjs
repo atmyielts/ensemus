@@ -32,6 +32,7 @@ import {
   compose,
   composeArguments,
   composeFailureCode,
+  openStore,
   repoRoot,
   say,
   stop,
@@ -193,6 +194,30 @@ async function ask(question) {
   } finally {
     terminal.close();
   }
+}
+
+/** True when this install's settings turn cross-organization work on, which gives PostgreSQL one more login. */
+export function crossOrgEnabled(configuration) {
+  return (
+    JSON.parse(configuration).services?.['provision-federation']?.environment
+      ?.ENSEMUS_CROSS_ORG_ENABLED === 'true'
+  );
+}
+
+/**
+ * Everything a restore expects to find and an emptied project does not have. The dump holds grants to every
+ * login but creates none, so the one-shots that an ordinary start runs before `migrate` run here too, or
+ * pg_restore stops at the first grant to a login that is missing. The bucket is `migrate`'s to create on an
+ * ordinary start, and `migrate` must not run before the restore: it would make tables the backup may not have.
+ */
+export async function prepareCleanInstance(values, store) {
+  compose(values, 'up', '--detach', '--wait', 'postgres', 'objects');
+  compose(values, 'run', '--rm', '--no-deps', 'provision-roles');
+  const federation = ['--profile', 'federation'];
+  if (crossOrgEnabled(compose(values, ...federation, 'config', '--format', 'json')))
+    compose(values, ...federation, 'run', '--rm', '--no-deps', 'provision-federation');
+  compose(values, 'run', '--rm', '--no-deps', 'temporal-schema');
+  await store.ensureBucket();
 }
 
 /** Runs a script of ours, and hands back the JSON lines it printed. Any failure stops the drill. */
@@ -398,11 +423,12 @@ async function main() {
 
   const startedAt = new Date().toISOString();
   const base = { ...values, 'compose-file': composeFiles(values) };
+  // Opened before the wipe, so a key file that cannot be read stops the drill with nothing removed.
+  const store = await openStore(values);
 
   // A clean instance: this project's containers and volumes, and nothing else.
   compose(base, 'down', '--volumes', '--remove-orphans');
-  compose(base, 'up', '--detach', '--wait', 'postgres', 'objects');
-  compose(base, 'run', '--rm', '--no-deps', 'temporal-schema');
+  await prepareCleanInstance(base, store);
 
   const restoreArgs = [
     '--backup',

@@ -403,6 +403,9 @@ export const PORTABILITY_INVENTORY = [
   inventory('work.saved_work_views', 'work', 'operational_excluded'),
   // 0865. What a person said to an assistant, kept with its run like the run's own words.
   inventory('ai.run_messages', 'agents', 'private_excluded'),
+  // 0936. Which assistant everyone gets names one published here, and how a person likes theirs is theirs alone.
+  inventory('ai.assistant_settings', 'agents', 'operational_excluded'),
+  inventory('ai.personal_assistants', 'agents', 'private_excluded'),
   // 0866. Which example companies were added; their clients, project and work are exported as themselves.
   inventory('experience.starter_sets', 'work', 'operational_excluded'),
   // 0867. Short-lived holds on prepaid credit; the ledger is the record of what was spent.
@@ -454,6 +457,9 @@ export const PORTABILITY_INVENTORY = [
   // 0912. A company's own merchant IDs and the payment links it drafted belong to this deployment.
   inventory('work.payment_link_settings', 'connections', 'operational_excluded'),
   inventory('work.invoice_payment_drafts', 'work', 'operational_excluded'),
+  // 0938. A person's own Home and pages. Most are private to them, even from whoever asks for the export, and
+  // what is in them names this deployment's records by ID.
+  inventory('experience.pages', 'people', 'private_excluded'),
 ] as const;
 
 /**
@@ -470,6 +476,8 @@ export const INVENTORY_LATER_TABLES: ReadonlySet<string> = new Set([
   'platform.alert_telegram_cursor',
   'work.saved_work_views',
   'ai.run_messages',
+  'ai.assistant_settings',
+  'ai.personal_assistants',
   'experience.starter_sets',
   'billing.credit_holds',
   'platform.telegram_settings',
@@ -502,6 +510,7 @@ export const INVENTORY_LATER_TABLES: ReadonlySet<string> = new Set([
   'work.portal_comments',
   'work.payment_link_settings',
   'work.invoice_payment_drafts',
+  'experience.pages',
 ]);
 
 // Federation trust, copies and transfer receipts belong to their source deployment. The original

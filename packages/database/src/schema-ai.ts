@@ -938,6 +938,8 @@ export const runMessages = aiSchema.table(
     workUnitId: uuid().notNull(),
     membershipId: uuid().notNull(),
     body: text().notNull(),
+    /** Whether owners and admins may read it. False only for what was said before 0936, under another promise. */
+    reviewable: boolean().notNull().default(false),
     createdAt: createdAt(),
   },
   (t) => [
@@ -948,6 +950,53 @@ export const runMessages = aiSchema.table(
       foreignColumns: [memberships.organizationId, memberships.id],
     }),
     index('run_messages_work_idx').on(t.organizationId, t.workUnitId, t.membershipId, t.createdAt),
+    index('run_messages_person_idx').on(t.organizationId, t.membershipId, t.createdAt),
     check('run_messages_body_check', sql`char_length(${t.body}) between 1 and 4000`),
+  ],
+);
+
+// --- 0936: an assistant for every employee (ADR-079)
+
+/** The company's choices about personal assistants. No row means nobody has one yet. */
+export const assistantSettings = aiSchema.table(
+  'assistant_settings',
+  {
+    organizationId: tenantId(),
+    /** The published assistant everyone gets as their own. */
+    definitionId: uuid(),
+    /** People may approve everyday email their own assistant wrote. Only an owner turns it on. */
+    selfApproveEmail: boolean().notNull().default(false),
+    /** Home may use the browser's own speech recognition. */
+    voiceTyping: boolean().notNull().default(false),
+    updatedByMembershipId: uuid().notNull(),
+    updatedAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ name: 'assistant_settings_pk', columns: [t.organizationId] }),
+    foreignKey({
+      name: 'assistant_settings_person_fk',
+      columns: [t.organizationId, t.updatedByMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+  ],
+);
+
+/** What one person calls their assistant, and how they like it to work. Only they read it. */
+export const personalAssistants = aiSchema.table(
+  'personal_assistants',
+  {
+    organizationId: tenantId(),
+    membershipId: uuid().notNull(),
+    name: text(),
+    notes: text(),
+    updatedAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ name: 'personal_assistants_pk', columns: [t.organizationId, t.membershipId] }),
+    foreignKey({
+      name: 'personal_assistants_person_fk',
+      columns: [t.organizationId, t.membershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
   ],
 );

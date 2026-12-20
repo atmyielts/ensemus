@@ -11,6 +11,7 @@ import {
   withTenantTx,
   type AppDatabase,
   type TenantContext,
+  type Tx,
 } from '@ensemus/database';
 import { withRuleHookTx } from '@ensemus/database/rule-hooks';
 import {
@@ -26,8 +27,9 @@ import { can } from '@ensemus/domain/policy';
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from './errors';
-import { canonicalId } from './ids';
+import { canonicalId, idSchema } from './ids';
 import { passesRestoreLock, type RestoreLock } from './public-doors';
+import { auditAction } from './work';
 
 function assertAdmin(context: TenantContext) {
   if (context.actorType !== 'user' || !can(context.role, 'member.manage'))
@@ -49,6 +51,8 @@ export type RuleView = {
   version: number;
   summary: string;
   hasHook: boolean;
+  /** It can still be read, so its form can be filled in. */
+  canCopy: boolean;
   sourceText: string | null;
   createdAt: Date;
   recent: Array<{ outcome: string; resultCode: string | null; firedAt: Date }>;
@@ -112,12 +116,46 @@ export async function listRules(
         version: rule.version,
         summary: definition ? describeRule(definition, nameOf) : 'This rule can no longer be read.',
         hasHook: rule.hookTokenSha256 !== null,
+        canCopy: definition !== null,
         sourceText: rule.sourceText,
         createdAt: rule.createdAt,
         recent,
       });
     }
     return views;
+  });
+}
+
+export type RuleDetail = {
+  id: string;
+  name: string;
+  status: string;
+  version: number;
+  definition: RuleDefinition;
+};
+
+/** One rule as it was saved, for "Copy and change". One that can no longer be read cannot be copied. */
+export async function getRule(
+  database: AppDatabase,
+  context: TenantContext,
+  id: string,
+): Promise<RuleDetail> {
+  assertAdmin(context);
+  if (!idSchema.safeParse(id).success) throw new AppError('NOT_FOUND');
+  return withTenantTx(database, context, async (tx) => {
+    const [rule] = await tx
+      .select({
+        id: automationRules.id,
+        name: automationRules.name,
+        status: automationRules.status,
+        version: automationRules.version,
+        definition: automationRules.definition,
+      })
+      .from(automationRules)
+      .where(eq(automationRules.id, canonicalId(id)));
+    const definition = rule && parseRuleDefinition(rule.definition);
+    if (!rule || !definition) throw new AppError('NOT_FOUND');
+    return { ...rule, definition };
   });
 }
 
@@ -141,50 +179,159 @@ export async function createRule(
   raw: { name: unknown; definition: unknown; sourceText?: unknown },
   options: { startPaused?: boolean } = {},
 ): Promise<{ id: string; hookToken: string | null }> {
-  assertAdmin(context);
-  const name = ruleName.safeParse(raw.name);
-  const definition = parseRuleDefinition(raw.definition);
-  const source =
-    typeof raw.sourceText === 'string' && raw.sourceText.trim()
-      ? raw.sourceText.trim().slice(0, 300)
-      : null;
-  if (!name.success || !definition) throw new AppError('INVALID_INPUT');
-  const hookToken =
-    definition.trigger.kind === 'webhook' ? randomBytes(32).toString('base64url') : null;
+  const rule = readRule(context, raw);
+  const hook = rule.definition.trigger.kind === 'webhook' ? newHook() : null;
   return withTenantTx(database, context, async (tx) => {
-    await tx.execute(
-      sql`select pg_advisory_xact_lock(hashtextextended(${`automation_rules:${context.organizationId}`},0))`,
-    );
-    const [{ n } = { n: 0 }] = await tx
-      .select({ n: sql<number>`count(*)::int` })
-      .from(automationRules);
-    if (n >= MAX_RULES) throw new AppError('TOO_MANY_RULES');
-    await assertNamedMembers(tx, definition);
-    const [row] = await tx
-      .insert(automationRules)
-      .values({
-        organizationId: context.organizationId,
-        name: name.data,
-        createdByMembershipId: context.membershipId,
-        definition,
-        sourceText: source,
-        hookTokenSha256: hookToken ? createHash('sha256').update(hookToken).digest('hex') : null,
-      })
-      .returning({ id: automationRules.id });
+    await lockRules(tx, context);
+    const id = await insertRule(tx, context, rule, hook?.sha256 ?? null);
     // A rule someone else wrote, such as a template's, waits for a person to turn it on.
     if (options.startPaused)
       await tx
         .update(automationRules)
         .set({ status: 'paused', stopCode: 'NOT_STARTED', version: 2, updatedAt: new Date() })
-        .where(eq(automationRules.id, row!.id));
-    return { id: row!.id, hookToken };
+        .where(eq(automationRules.id, id));
+    return { id, hookToken: hook?.token ?? null };
   });
 }
 
-async function assertNamedMembers(
-  tx: Parameters<Parameters<typeof withTenantTx>[2]>[0],
-  definition: RuleDefinition,
-) {
+/**
+ * "Copy and change": saves a new rule and removes the old one in one transaction, so there is never a moment
+ * with neither and never one with both (ADR-072). It needs what saving one needs, and the new rule acts as
+ * whoever saves it. A rule that keeps being set off by its web address keeps the address, so whatever calls
+ * it goes on working; a rule that starts to be gets a new one, returned once. What the old rule did comes
+ * along, so the new one never acts again for a due date or an event already handled.
+ */
+export async function replaceRule(
+  database: AppDatabase,
+  context: TenantContext,
+  raw: { id: string; version: number; name: unknown; definition: unknown; sourceText?: unknown },
+): Promise<{ id: string; hookToken: string | null }> {
+  const rule = readRule(context, raw);
+  if (!Number.isSafeInteger(raw.version)) throw new AppError('INVALID_INPUT');
+  if (!idSchema.safeParse(raw.id).success) throw new AppError('NOT_FOUND');
+  return withTenantTx(database, context, async (tx) => {
+    await lockRules(tx, context);
+    const mine = eq(automationRules.id, canonicalId(raw.id));
+    const [old] = await tx
+      .select({
+        version: automationRules.version,
+        hookTokenSha256: automationRules.hookTokenSha256,
+      })
+      .from(automationRules)
+      .where(mine)
+      .for('update');
+    if (!old) throw new AppError('NOT_FOUND');
+    if (old.version !== raw.version) throw new AppError('VERSION_CONFLICT');
+    const byAddress = rule.definition.trigger.kind === 'webhook';
+    const hook = byAddress && !old.hookTokenSha256 ? newHook() : null;
+    const done = await settledFirings(tx, canonicalId(raw.id));
+    // Removed first: two rules can never hold one address, and it does not count towards the limit.
+    await tx.delete(automationRules).where(mine);
+    await auditAction(
+      tx,
+      context,
+      'automation_rule.removed',
+      `automation_rule:${canonicalId(raw.id)}`,
+      'REPLACED',
+    );
+    const id = await insertRule(
+      tx,
+      context,
+      rule,
+      byAddress ? (hook?.sha256 ?? old.hookTokenSha256) : null,
+    );
+    await keepFirings(tx, context, id, done);
+    await auditAction(tx, context, 'automation_rule.created', `automation_rule:${id}`, 'REPLACED');
+    return { id, hookToken: hook?.token ?? null };
+  });
+}
+
+/**
+ * Everything a rule has done, as text the database reads back without losing a microsecond. One the worker
+ * was still doing is kept as refused: it may have acted already, and must not act twice. The caller holds the
+ * rule's row, which waited for a claim being written and keeps the next one out.
+ */
+async function settledFirings(tx: Tx, ruleId: string): Promise<string | null> {
+  const [row] = await tx
+    .select({
+      all: sql<string | null>`jsonb_agg(jsonb_build_object(
+        'fire_key', ${automationFirings.fireKey},
+        'work_unit_id', ${automationFirings.workUnitId},
+        'outcome', case when ${automationFirings.outcome} = 'claimed' then 'refused' else ${automationFirings.outcome} end,
+        'result_code', case when ${automationFirings.outcome} = 'claimed' then 'REPLACED' else ${automationFirings.resultCode} end,
+        'fired_at', ${automationFirings.firedAt},
+        'settled_at', coalesce(${automationFirings.settledAt}, clock_timestamp())))::text`,
+    })
+    .from(automationFirings)
+    .where(eq(automationFirings.ruleId, ruleId));
+  return row?.all ?? null;
+}
+
+/** Writes them for the rule just made in this transaction, the only rule the database allows it for (0930). */
+async function keepFirings(tx: Tx, context: TenantContext, ruleId: string, done: string | null) {
+  if (done === null) return;
+  await tx.execute(sql`insert into work.automation_firings
+      (organization_id, rule_id, fire_key, work_unit_id, outcome, result_code, fired_at, settled_at)
+    select ${context.organizationId}::uuid, ${ruleId}::uuid, f.fire_key, f.work_unit_id, f.outcome,
+      f.result_code, f.fired_at, f.settled_at
+    from jsonb_to_recordset(${done}::jsonb) as f(fire_key text, work_unit_id uuid, outcome text,
+      result_code text, fired_at timestamptz, settled_at timestamptz)`);
+}
+
+type CheckedRule = { name: string; definition: RuleDefinition; sourceText: string | null };
+
+/** What anyone saving a rule must pass, whether it is new or takes another's place. */
+function readRule(
+  context: TenantContext,
+  raw: { name: unknown; definition: unknown; sourceText?: unknown },
+): CheckedRule {
+  assertAdmin(context);
+  const name = ruleName.safeParse(raw.name);
+  const definition = parseRuleDefinition(raw.definition);
+  if (!name.success || !definition) throw new AppError('INVALID_INPUT');
+  const sourceText =
+    typeof raw.sourceText === 'string' && raw.sourceText.trim()
+      ? raw.sourceText.trim().slice(0, 300)
+      : null;
+  return { name: name.data, definition, sourceText };
+}
+
+function newHook() {
+  const token = randomBytes(32).toString('base64url');
+  return { token, sha256: createHash('sha256').update(token).digest('hex') };
+}
+
+/** One company's saves queue here, so the count cannot be passed by sending several at once. */
+async function lockRules(tx: Tx, context: TenantContext) {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`automation_rules:${context.organizationId}`},0))`,
+  );
+}
+
+async function insertRule(
+  tx: Tx,
+  context: TenantContext,
+  rule: CheckedRule,
+  hookTokenSha256: string | null,
+): Promise<string> {
+  const [{ n } = { n: 0 }] = await tx
+    .select({ n: sql<number>`count(*)::int` })
+    .from(automationRules);
+  if (n >= MAX_RULES) throw new AppError('TOO_MANY_RULES');
+  await assertNamedMembers(tx, rule.definition);
+  const [row] = await tx
+    .insert(automationRules)
+    .values({
+      organizationId: context.organizationId,
+      createdByMembershipId: context.membershipId,
+      ...rule,
+      hookTokenSha256,
+    })
+    .returning({ id: automationRules.id });
+  return row!.id;
+}
+
+async function assertNamedMembers(tx: Tx, definition: RuleDefinition) {
   const named = new Set<string>();
   for (const action of definition.actions) {
     if (action.kind === 'reassign') named.add(action.membershipId);

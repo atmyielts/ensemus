@@ -67,6 +67,44 @@ export function readOrgDelegationLimits(document: unknown): OrgDelegationLimits 
   };
 }
 
+/** One written version of an organization's policy, as it bears on one run. */
+export type WrittenPolicy = {
+  version: number;
+  document: unknown;
+  active: boolean;
+  /** Written before the run a person started, at the top of this run's tree. */
+  beforeRunBegan: boolean;
+};
+
+/**
+ * What a run may still hand on (ADR-074). Limits can be changed while it works, and a change may take from it
+ * and never give to it. So this is the strictest of: the limits in force now, those in force when the run a
+ * person started began, every version written since, and those each assistant in the chain was published
+ * under. A version that is missing, or that cannot be read, allows none.
+ */
+export function standingDelegationLimits(input: {
+  policies: readonly WrittenPolicy[];
+  /** `policy_version` of this run's assistant, and of each one above it. */
+  publishedUnder: readonly string[];
+}): OrgDelegationLimits {
+  const { policies, publishedUnder } = input;
+  const began = policies
+    .filter((policy) => policy.beforeRunBegan)
+    .reduce((latest, policy) => Math.max(latest, policy.version), 0);
+  const holding: readonly (WrittenPolicy | undefined)[] = [
+    policies.find((policy) => policy.active),
+    policies.find((policy) => policy.version === began),
+    ...policies.filter((policy) => policy.version > began),
+    ...publishedUnder.map((name) => policies.find((policy) => String(policy.version) === name)),
+  ];
+  return holding
+    .map((policy) => (policy ? readOrgDelegationLimits(policy.document) : NO_DELEGATION))
+    .reduce((strictest, next) => ({
+      maxDepth: Math.min(strictest.maxDepth, next.maxDepth),
+      maxFanOut: Math.min(strictest.maxFanOut, next.maxFanOut),
+    }));
+}
+
 /**
  * Takes what was asked from what is left, or nothing. It is never trimmed to fit: a child gets a budget
  * someone asked for or none, and a model that overreached is told so. A child with no money is refused too,

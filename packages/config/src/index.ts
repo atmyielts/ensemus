@@ -53,6 +53,12 @@ const webSchema = z.object({
     .regex(/^B[A-Za-z0-9_-]{86}$/)
     .or(z.literal(''))
     .optional(),
+  // What someone who is not signed in sees at the first address: the public website, or the sign-in form. A
+  // company that runs Ensemus for itself has no use for a page that sells it.
+  ENSEMUS_FRONT_PAGE: z.enum(['website', 'sign-in']).default('website'),
+  // Addresses shown to anyone on the public pages. Unset, those pages say that none has been published.
+  ENSEMUS_PUBLIC_CONTACT_EMAIL: z.email().max(254).or(z.literal('')).optional(),
+  ENSEMUS_SECURITY_CONTACT_EMAIL: z.email().max(254).or(z.literal('')).optional(),
 });
 
 const uuidValue = z.uuid();
@@ -140,6 +146,35 @@ export function loadWebConfig(env: NodeJS.ProcessEnv = process.env) {
     alerts: {
       telegramBot: parsed.data.ENSEMUS_TELEGRAM_BOT_USERNAME || null,
       pushPublicKey: parsed.data.ENSEMUS_WEB_PUSH_PUBLIC_KEY || null,
+    },
+    frontPage: parsed.data.ENSEMUS_FRONT_PAGE,
+    contacts: {
+      general: parsed.data.ENSEMUS_PUBLIC_CONTACT_EMAIL || null,
+      security: parsed.data.ENSEMUS_SECURITY_CONTACT_EMAIL || null,
+    },
+  };
+}
+
+/** What the provider is called until an operator names it. A page says this one in the reader's language. */
+export const UNNAMED_SIGN_IN_PROVIDER = 'your company account';
+
+/**
+ * The one sign-in provider an operator may set up for the whole deployment, over OIDC. A discovery address
+ * turns it on, and then the client's details have to be there. Compose passes an unset one as empty.
+ */
+export function loadSignInProvider(env: NodeJS.ProcessEnv = process.env) {
+  const discoveryUrl = env.ENSEMUS_OIDC_DISCOVERY_URL?.trim();
+  if (!discoveryUrl) return null;
+  // What its button says after "Continue with".
+  const name = env.ENSEMUS_OIDC_NAME?.trim() || UNNAMED_SIGN_IN_PROVIDER;
+  if (name.length > 60) throw new ConfigError('ENSEMUS_OIDC_NAME is longer than 60 characters');
+  return {
+    name,
+    oidc: {
+      providerId: 'company-sso',
+      discoveryUrl,
+      clientId: readSecret('ENSEMUS_OIDC_CLIENT_ID', env),
+      clientSecret: readSecret('ENSEMUS_OIDC_CLIENT_SECRET', env),
     },
   };
 }

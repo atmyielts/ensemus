@@ -14,7 +14,9 @@ import {
 } from '@/server/security-actions';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Authenticator app | Ensemus' };
+import { getText, titled } from '@/server/language';
+import { ClientWords } from '@/components/client-words';
+export const generateMetadata = titled('Authenticator app');
 export const dynamic = 'force-dynamic';
 export default async function SecondFactorPage({
   params,
@@ -23,6 +25,7 @@ export default async function SecondFactorPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { actor } = await requireTenant(organizationId);
   const query = await searchParams;
@@ -32,42 +35,48 @@ export default async function SecondFactorPage({
   );
   return (
     <>
-      <BackLink href={`/o/${organizationId}/security`}>Back to security</BackLink>
+      <BackLink href={`/o/${organizationId}/security`}>{t('Back to security')}</BackLink>
       <PageHead
-        title="Authenticator app"
-        description="Two-step sign-in asks for a code from your phone as well as your password. It protects your account in every company you belong to."
+        title={t('Authenticator app')}
+        description={t(
+          'Two-step sign-in asks for a code from your phone as well as your password. It protects your account in every company you belong to.',
+        )}
       />
-      <FactorError code={query.error} />
+      <FactorError code={query.error} t={t} />
       {enrolled ? (
         <div className="stack">
           <Card asChild>
             <section className="card" aria-labelledby="recovery-heading">
-              <h2 id="recovery-heading">Recovery codes</h2>
+              <h2 id="recovery-heading">{t('Recovery codes')}</h2>
               <p>
-                Recovery codes let you sign in when your phone is not with you. If you can’t find
-                yours, replace them with a new set.
+                {t(
+                  'Recovery codes let you sign in when your phone is not with you. If you can’t find yours, replace them with a new set.',
+                )}
               </p>
               <div className="gap-above">
-                <RecoveryCodeForm
-                  organizationId={organizationId}
-                  regenerateAction={regenerateRecoveryCodesAction.bind(null, organizationId)}
-                />
+                <ClientWords t={t} areas={['security']}>
+                  <RecoveryCodeForm
+                    organizationId={organizationId}
+                    regenerateAction={regenerateRecoveryCodesAction.bind(null, organizationId)}
+                  />
+                </ClientWords>
               </div>
             </section>
           </Card>
           <Card asChild>
             <section className="card" aria-labelledby="turn-off-heading">
-              <h2 id="turn-off-heading">Turn off two-step sign-in</h2>
+              <h2 id="turn-off-heading">{t('Turn off two-step sign-in')}</h2>
               <p>
-                This removes the app and every recovery code. It also clears recent confirmations
-                from all your sessions.
+                {t(
+                  'This removes the app and every recovery code. It also clears recent confirmations from all your sessions.',
+                )}
               </p>
               <form
                 className="fields gap-above"
                 action={disableSecondFactorAction.bind(null, organizationId)}
               >
                 <Label>
-                  Password, if you use one
+                  {t('Password, if you use one')}
                   <Input
                     name="password"
                     type="password"
@@ -75,10 +84,10 @@ export default async function SecondFactorPage({
                     maxLength={128}
                   />
                 </Label>
-                <CodeFields />
+                <CodeFields t={t} />
                 <div>
-                  <SubmitButton className="danger" working="Turning off">
-                    Turn off two-step sign-in
+                  <SubmitButton className="danger" working={t('Turning off')}>
+                    {t('Turn off two-step sign-in')}
                   </SubmitButton>
                 </div>
               </form>
@@ -89,42 +98,46 @@ export default async function SecondFactorPage({
         <div className="stack">
           <Card asChild>
             <section className="card" aria-labelledby="setup-heading">
-              <h2 id="setup-heading">Set up your app</h2>
+              <h2 id="setup-heading">{t('Set up your app')}</h2>
               <ol className="setup-steps">
                 <li>
-                  Have an authenticator app on your phone. Any app that makes time-based codes
-                  works.
+                  {t(
+                    'Have an authenticator app on your phone. Any app that makes time-based codes works.',
+                  )}
                 </li>
-                <li>Confirm your password below, and Ensemus shows you a setup key.</li>
+                <li>{t('Confirm your password below, and Ensemus shows you a setup key.')}</li>
                 <li>
-                  Add the key to your app, save your recovery codes, then enter the code your app
-                  shows.
+                  {t(
+                    'Add the key to your app, save your recovery codes, then enter the code your app shows.',
+                  )}
                 </li>
               </ol>
               <div className="divided">
-                <EnrollmentForm
-                  organizationId={organizationId}
-                  enableAction={enableSecondFactorAction.bind(null, organizationId)}
-                  finishAction={finishEnrollmentAction.bind(null, organizationId)}
-                />
+                <ClientWords t={t} areas={['security']}>
+                  <EnrollmentForm
+                    organizationId={organizationId}
+                    enableAction={enableSecondFactorAction.bind(null, organizationId)}
+                    finishAction={finishEnrollmentAction.bind(null, organizationId)}
+                  />
+                </ClientWords>
               </div>
             </section>
           </Card>
           <details>
-            <summary>Already saved a setup key?</summary>
+            <summary>{t('Already saved a setup key?')}</summary>
             <div className="gap-above-small">
               <p>
-                If you prepared your app during this sign-in, enter its current code to finish. An
-                existing setup key is never silently replaced. If you lost it, ask whoever set up
-                Ensemus for your company to reset it before starting again.
+                {t(
+                  'If you prepared your app during this sign-in, enter its current code to finish. An existing setup key is never silently replaced. If you lost it, ask whoever set up Ensemus for your company to reset it before starting again.',
+                )}
               </p>
               <form
                 className="fields gap-above"
                 action={finishEnrollmentAction.bind(null, organizationId)}
               >
-                <CodeFields backup={false} />
+                <CodeFields backup={false} t={t} />
                 <div>
-                  <SubmitButton working="Checking">Finish setup</SubmitButton>
+                  <SubmitButton working={t('Checking')}>{t('Finish setup')}</SubmitButton>
                 </div>
               </form>
             </div>
@@ -132,8 +145,9 @@ export default async function SecondFactorPage({
         </div>
       )}
       <p className="muted gap-above-large">
-        Lost both your app and your recovery codes? Whoever set up Ensemus for your company can
-        reset it, after checking it’s you.
+        {t(
+          'Lost both your app and your recovery codes? Whoever set up Ensemus for your company can reset it, after checking it’s you.',
+        )}
       </p>
     </>
   );

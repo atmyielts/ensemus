@@ -13,6 +13,7 @@ import {
   simulationInputs,
   simulationRuns,
 } from '@ensemus/database/product';
+import { agentSpecV1Schema } from '@ensemus/contracts/ai';
 import { TOOL_MANIFESTS } from '@ensemus/domain/ai-tools';
 import { canonicalJson } from '@ensemus/domain/approval';
 import {
@@ -246,6 +247,33 @@ export async function getSimulation(
   return withTenantTx(database, context, async (tx) => {
     const actor = await studioPerson(tx, context);
     return view(await readable(tx, actor, simulationId));
+  });
+}
+
+/**
+ * The skill versions the rehearsed definition named, from the exact input that was rehearsed. A rehearsal
+ * calls no model, so it reads none of their text and its result says nothing about them.
+ */
+export async function getRehearsedSkillIds(
+  database: AppDatabase,
+  context: TenantContext,
+  simulationId: string,
+): Promise<readonly string[]> {
+  return withTenantTx(database, context, async (tx) => {
+    const actor = await studioPerson(tx, context);
+    const run = await readable(tx, actor, simulationId);
+    if (run.subjectKind !== 'agent_draft') return [];
+    const [input] = await tx
+      .select({ canonical: simulationInputs.specCanonical })
+      .from(simulationInputs)
+      .where(
+        and(
+          eq(simulationInputs.organizationId, context.organizationId),
+          eq(simulationInputs.simulationRunId, run.id),
+        ),
+      );
+    const spec = input ? agentSpecV1Schema.safeParse(JSON.parse(input.canonical)) : null;
+    return spec?.success ? (spec.data.skills ?? []) : [];
   });
 }
 

@@ -1,0 +1,11 @@
+# Optional. Mounts the certificate authority, in PEM form, that signed a private mail relay's certificate, for
+# the mail worker alone. It then replaces the public authorities. Use it with compose.yaml, on every command,
+# with the `mail` profile.
+services:
+  mail-worker:
+    environment:
+      ENSEMUS_MAIL_CA_FILE: /run/secrets/mail_ca.pem
+    secrets: [mail_ca.pem]
+secrets:
+  mail_ca.pem:
+    file: ${ENSEMUS_MAIL_CA_HOST_FILE:?Set the path to the mail relay's certificate authority}

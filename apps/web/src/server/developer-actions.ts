@@ -12,6 +12,7 @@ import {
 } from '@ensemus/application/api-keys-and-webhooks';
 import { errorCode } from '@ensemus/telemetry';
 import { redirect } from 'next/navigation';
+import { inWords } from './language';
 import { getRuntime, sealSigningSecret } from './runtime';
 import { requireTenant } from './tenant';
 
@@ -23,7 +24,7 @@ const text = (form: FormData, name: string) => {
 };
 const idOf = (form: FormData, name: string) => canonicalId(text(form, name));
 
-export type SecretState = { code?: string; secret?: string };
+export type SecretState = { code?: string; message?: string; secret?: string };
 
 export async function createApiKeyAction(
   organizationId: string,
@@ -33,15 +34,18 @@ export async function createApiKeyAction(
   const { context, database } = await requireTenant(organizationId);
   try {
     const days = text(form, 'expiresInDays');
+    const canWrite = form.get('canWrite') === 'yes';
     const { key } = await createApiKey(database, context, {
       name: text(form, 'name'),
-      membershipId: idOf(form, 'membershipId'),
+      // A key that writes is its maker's own, whoever was picked in the list. The form says so.
+      membershipId: canWrite ? context.membershipId : idOf(form, 'membershipId'),
       ...(days ? { expiresInDays: days } : {}),
+      canWrite,
     });
     return { secret: key };
   } catch (error) {
     getRuntime().log.info('developers.key_refused', { errorCode: errorCode(error) });
-    return { code: codeOf(error) };
+    return inWords({ code: codeOf(error) });
   }
 }
 
@@ -65,7 +69,7 @@ export async function createWebhookAction(
     return { secret: signingSecret };
   } catch (error) {
     getRuntime().log.info('developers.webhook_refused', { errorCode: errorCode(error) });
-    return { code: codeOf(error) };
+    return inWords({ code: codeOf(error) });
   }
 }
 

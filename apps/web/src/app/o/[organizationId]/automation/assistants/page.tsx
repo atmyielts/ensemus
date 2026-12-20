@@ -3,13 +3,15 @@ import Link from 'next/link';
 import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, ErrorNotice, PageHead } from '@/components/ui';
+import { templateWords } from '@/components/automation/template-words';
 import {
   installAssistantTemplateAction,
   removeAssistantTemplateAction,
 } from '@/server/assistant-template-actions';
+import { getText, titled } from '@/server/language';
 import { orNotFound, requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Ready-made assistants | Ensemus' };
+export const generateMetadata = titled('Ready-made assistants');
 
 export default async function AssistantTemplatesPage({
   params,
@@ -18,6 +20,7 @@ export default async function AssistantTemplatesPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const query = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -25,20 +28,24 @@ export default async function AssistantTemplatesPage({
   const base = `/o/${organizationId}`;
   return (
     <>
-      <BackLink href={`${base}/automation`}>Automation</BackLink>
+      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
       <PageHead
-        title="Ready-made assistants"
-        description="Each one adds an assistant draft, with its skills, and a starter workflow of rules. Nothing runs until you review the draft, give it a budget and publish it, and turn the rules on."
+        title={t('Ready-made assistants')}
+        description={t(
+          'Each one adds an assistant draft, with its skills, and a starter workflow of rules. Nothing runs until you review the draft, give it a budget and publish it, and turn the rules on.',
+        )}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       {query.notice === 'installed' && (
         <p className="notice good" role="status">
-          Installed. Review the draft in the Studio, and turn its rules on when you are ready.
+          {t(
+            'Installed. Review the draft in the Studio, and turn its rules on when you are ready.',
+          )}
         </p>
       )}
       {query.notice === 'removed' && (
         <p className="notice good" role="status">
-          Removed. The draft was put away and its rules deleted.
+          {t('Removed. The draft was put away and its rules deleted.')}
         </p>
       )}
       <div className="stack">
@@ -49,26 +56,35 @@ export default async function AssistantTemplatesPage({
             aria-labelledby={`template-${template.key}`}
           >
             <h2 id={`template-${template.key}`}>
-              {template.name} <small className="muted">{template.department}</small>
+              {templateWords(template.name, t)}{' '}
+              <small className="muted">{templateWords(template.department, t)}</small>
             </h2>
-            <p>{template.summary}</p>
+            <p>{templateWords(template.summary, t)}</p>
             <p className="muted">
-              Skills: {template.skills.map((skill) => skill.name).join(', ')}. Starter workflow:{' '}
-              {template.starterRules.map((rule) => rule.name.toLowerCase()).join('; ')}.
+              {t('Skills: {skills}. Starter workflow: {rules}.', {
+                skills: template.skills.map((skill) => templateWords(skill.name, t)).join(', '),
+                rules: template.starterRules
+                  .map((rule) => templateWords(rule.name, t).toLowerCase())
+                  .join('; '),
+              })}
             </p>
             {installed ? (
               <>
                 <p>
-                  Installed.{' '}
+                  {t('Installed.')}{' '}
                   {installed.agentDraftId && (
                     <Link href={`${base}/studio/agents/${installed.agentDraftId}`}>
-                      Review the draft
+                      {t('Review the draft')}
                     </Link>
                   )}
                   {installed.ruleCount > 0 && (
                     <>
                       {' '}
-                      or <Link href={`${base}/automation/rules`}>turn its rules on</Link>
+                      {t.parts('or {link}', {
+                        link: (
+                          <Link href={`${base}/automation/rules`}>{t('turn its rules on')}</Link>
+                        ),
+                      })}
                     </>
                   )}
                   .
@@ -76,16 +92,18 @@ export default async function AssistantTemplatesPage({
                 <ConfirmForm
                   action={removeAssistantTemplateAction.bind(null, organizationId)}
                   fields={<input type="hidden" name="key" value={template.key} />}
-                  summary="Remove"
-                  summaryLabel={`Remove ${template.name}`}
-                  consequence="The draft is put away and its starter rules are deleted. A version already published goes on working until you stop it in the Studio."
-                  confirmLabel="Remove it"
+                  summary={t('Remove')}
+                  summaryLabel={t('Remove {name}', { name: templateWords(template.name, t) })}
+                  consequence={t(
+                    'The draft is put away and its starter rules are deleted. A version already published goes on working until you stop it in the Studio.',
+                  )}
+                  confirmLabel={t('Remove it')}
                 />
               </>
             ) : (
               <form action={installAssistantTemplateAction.bind(null, organizationId)}>
                 <input type="hidden" name="key" value={template.key} />
-                <SubmitButton working="Installing">Install</SubmitButton>
+                <SubmitButton working={t('Installing')}>{t('Install')}</SubmitButton>
               </form>
             )}
           </section>

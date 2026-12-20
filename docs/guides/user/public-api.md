@@ -5,7 +5,7 @@ area: work
 tickets: [API-12]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [docs/specifications/openapi.yaml, apps/web/src/server/api.ts, apps/web/src/server/relationship-api.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/dependencies/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/events/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/decisions/route.ts, packages/application/src/errors.ts, packages/application/src/idempotency.ts, packages/application/src/work.ts, packages/application/src/approvals.ts, tests/stack/api.test.ts]
+sources: [docs/specifications/openapi.yaml, apps/web/src/server/api.ts, apps/web/src/server/relationship-api.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/dependencies/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-units/[workUnitId]/events/route.ts, apps/web/src/server/work-schedule-api.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-schedules/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/work-schedules/[scheduleId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/route.ts, apps/web/src/app/api/v1/organizations/[organizationId]/approvals/[approvalId]/decisions/route.ts, packages/application/src/errors.ts, packages/application/src/idempotency.ts, packages/application/src/work.ts, packages/application/src/approvals.ts, tests/stack/api.test.ts, apps/web/src/app/api/v1/organizations/[organizationId]/connections/route.ts, apps/web/src/server/knowledge-api.ts, packages/application/src/knowledge/onboarding.ts, apps/web/src/app/api/v1/organizations/[organizationId]/client-onboardings/route.ts]
 tests: []
 ---
 
@@ -23,6 +23,10 @@ The API reads and changes work, approvals, clients, projects, people and teams w
 | Change its title, objective or due date | `PATCH /organizations/{organization_id}/work-units/{work_unit_id}` |
 | Follow it live | `GET /organizations/{organization_id}/work-units/{work_unit_id}/events` |
 | Add something it depends on | `POST /organizations/{organization_id}/work-units/{work_unit_id}/dependencies` |
+| List repeating work | `GET /organizations/{organization_id}/work-schedules` |
+| Save repeating work | `POST /organizations/{organization_id}/work-schedules` |
+| Read one, and what it has done | `GET /organizations/{organization_id}/work-schedules/{schedule_id}` |
+| Pause, resume or end one | `POST /organizations/{organization_id}/work-schedules/{schedule_id}/pause`, `.../resume` or `.../end` |
 | List approvals waiting for you | `GET /organizations/{organization_id}/approvals` |
 | Read one approval | `GET /organizations/{organization_id}/approvals/{approval_id}` |
 | Decide one | `POST /organizations/{organization_id}/approvals/{approval_id}/decisions` |
@@ -36,7 +40,7 @@ The API reads and changes work, approvals, clients, projects, people and teams w
 
 ## How you sign in
 
-**API keys and tokens are not available yet.** The API accepts the session you get by signing in to Ensemus. On a deployment served over https, that is the cookie named `__Secure-better-auth.session_token`.
+**An API key works only for a few requests about work.** They have addresses of their own: see [API keys and webhooks](api-keys-and-webhooks.md). Everything on this page accepts the session you get by signing in to Ensemus. On a deployment served over https, that is the cookie named `__Secure-better-auth.session_token`.
 
 A session belongs to one person, so a call can do what that person can do. It stops working when they sign out or when the session ends, and when they are disabled it answers as for anything they cannot see.
 
@@ -55,7 +59,7 @@ curl -X POST "https://localhost:8443/api/v1/organizations/$ORG/work-units" \
   -d '{"title":"The report is sent","objective":"Written for the quarter","completion_criteria":{"artifact_exists":true}}'
 ```
 
-`title`, up to 300 characters, and `objective`, up to 10,000, are required. `project_id` and `due_at` are optional. `completion_criteria` is optional, and takes `artifact_exists` and `reviewer_approved`. Work created this way is **Internal**, with you as its accountable owner.
+`title`, up to 300 characters, and `objective`, up to 10,000, are required. `project_id` and `due_at` are optional. `completion_criteria` is optional, and takes `artifact_exists`, `reviewer_approved` and `external_receipt`. The last is refused unless your organization has an active connection that can send or change something outside Ensemus. Work created this way is **Internal**, with you as its accountable owner.
 
 The answer is 201, with the work and an `ETag` header holding its version.
 
@@ -96,6 +100,10 @@ Send at least one of `title`, `objective` and `due_at`. If someone changed it fi
 
 Send `{ "prerequisite_id": "..." }`. The answer is 201 with no body, and adding the same one again is not an error. See [Dependencies between work](dependencies.md).
 
+## Save repeating work
+
+Saving needs an `Idempotency-Key`, as for work. `rule` says when: for example `"frequency": "weekly"`, `"weekdays": [1]`, `"at": "09:00"` and a `time_zone`. The work it makes is yours. To pause, resume or end one, send the version you last read in `If-Match`, and no body. Its content cannot be changed here, so end it and save another, or use **Copy and change** on its page. See [Repeating work](repeating-work.md).
+
 ## Decide an approval
 
 Read the approval first, and look at `action`, which is exactly what you are deciding. Send its `action_hash` back with your decision.
@@ -115,8 +123,8 @@ Connections close after about 15 minutes, and a browser's `EventSource` reconnec
 ## What it will not do
 
 - It has no way to change a status, stop work or reopen it, attach or delete files, or remove a dependency. Use the work's page.
-- It has no way to set a work's sensitivity or a plan, to create clients, projects or teams, to invite people or change their access, or to manage the inbox.
-- Anything not in the table at the top of this page is not available through this API.
+- The calls in the table have no way to set a work's sensitivity or a plan, to create clients, projects or teams, to invite people or change their roles, or to manage the inbox.
+- This page describes only the calls in the table at the top. The API has others, such as those for connections, external actions and meetings.
 
 ## When it refuses
 
@@ -149,7 +157,7 @@ Every refusal has the same shape. Messages are fixed text and never repeat what 
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Send `application/json` |
 | 428 | `PRECONDITION_REQUIRED` | `If-Match` is missing |
 | 500 | `INTERNAL_ERROR` | Something failed on our side. Do not assume repeating it is safe |
-| 503 | `RESTORE_PENDING` | The organization is being restored. Nothing was done, and this is the only code with `retryable` set to `true` |
+| 503 | `RESTORE_PENDING`, `TENANT_BUSY` | The organization is being restored, or is busy with another change. Nothing was done, and these are the only codes with `retryable` set to `true`. Wait the seconds in `Retry-After`, then send the same request again |
 
 ## What another organization can see
 

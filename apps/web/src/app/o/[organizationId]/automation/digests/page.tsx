@@ -3,12 +3,14 @@ import { listMyDigests } from '@ensemus/application/digests';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
 import { Label } from '@/components/ui/label';
+import { everyDay, WEEKDAY_NAMES } from '@/lib/schedule-words';
+import { phrase } from '@/lib/text';
 import { removeDigestAction, saveDigestAction } from '@/server/digest-actions';
+import { getText, titled } from '@/server/language';
 import { orNotFound, requireTenant } from '@/server/tenant';
 
-export const metadata = { title: 'Your digests | Ensemus' };
+export const generateMetadata = titled('Your digests');
 
-const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const ZONES = [
   'Asia/Tashkent',
   'Asia/Samarkand',
@@ -25,6 +27,7 @@ export default async function DigestsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const query = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -33,20 +36,22 @@ export default async function DigestsPage({
     (channel) => channel.kind === 'telegram' && channel.status === 'active',
   );
   const channels: Array<{ value: 'email' | 'telegram'; label: string }> = [
-    { value: 'email', label: 'By email' },
-    ...(chats.length > 0 ? [{ value: 'telegram' as const, label: 'On Telegram' }] : []),
+    { value: 'email', label: phrase('By email') },
+    ...(chats.length > 0 ? [{ value: 'telegram' as const, label: phrase('On Telegram') }] : []),
   ];
   return (
     <>
-      <BackLink href={`/o/${organizationId}/automation`}>Automation</BackLink>
+      <BackLink href={`/o/${organizationId}/automation`}>{t('Automation')}</BackLink>
       <PageHead
-        title="Your digests"
-        description="A summary of what waits for you, at the hour you choose. On Telegram it says only how many things wait, never what they are; by email it links to your inbox."
+        title={t('Your digests')}
+        description={t(
+          'A summary of what waits for you, at the hour you choose. On Telegram it says only how many things wait, never what they are; by email it links to your inbox.',
+        )}
       />
-      <ErrorNotice code={query.error} />
+      <ErrorNotice code={query.error} t={t} />
       {query.notice && (
         <p className="notice good" role="status">
-          Saved.
+          {t('Saved.')}
         </p>
       )}
       <div className="stack">
@@ -54,23 +59,30 @@ export default async function DigestsPage({
           const current = digests.find((d) => d.channel === value);
           return (
             <section key={value} className="card fields" aria-labelledby={`digest-${value}`}>
-              <h2 id={`digest-${value}`}>{label}</h2>
+              <h2 id={`digest-${value}`}>{t(label)}</h2>
               {current ? (
                 <p className="muted">
                   {current.frequency === 'daily'
-                    ? 'Every day'
-                    : `Every ${DAYS[(current.weekday ?? 1) - 1]}`}{' '}
-                  at {current.localHour}:00 ({current.timeZone}). Next:{' '}
-                  {formatDateTime(current.nextDueAt)}.
+                    ? t.parts('Every day at {hour}:00 ({zone}). Next: {time}.', {
+                        hour: current.localHour,
+                        zone: current.timeZone,
+                        time: formatDateTime(current.nextDueAt, t.language),
+                      })
+                    : t.parts('Every {days} at {hour}:00 ({zone}). Next: {time}.', {
+                        days: everyDay([current.weekday ?? 1], t),
+                        hour: current.localHour,
+                        zone: current.timeZone,
+                        time: formatDateTime(current.nextDueAt, t.language),
+                      })}
                 </p>
               ) : (
-                <p className="muted">Off.</p>
+                <p className="muted">{t('Off.')}</p>
               )}
               <form action={saveDigestAction.bind(null, organizationId)} className="fields">
                 <input type="hidden" name="channel" value={value} />
                 {value === 'telegram' && (
                   <>
-                    <Label htmlFor="digest-chat">Chat</Label>
+                    <Label htmlFor="digest-chat">{t('Chat')}</Label>
                     <select
                       id="digest-chat"
                       name="alertChannelId"
@@ -84,28 +96,28 @@ export default async function DigestsPage({
                     </select>
                   </>
                 )}
-                <Label htmlFor={`digest-frequency-${value}`}>How often</Label>
+                <Label htmlFor={`digest-frequency-${value}`}>{t('How often')}</Label>
                 <select
                   id={`digest-frequency-${value}`}
                   name="frequency"
                   defaultValue={current?.frequency ?? 'daily'}
                 >
-                  <option value="daily">Every day</option>
-                  <option value="weekly">Once a week</option>
+                  <option value="daily">{t('Every day')}</option>
+                  <option value="weekly">{t('Once a week')}</option>
                 </select>
-                <Label htmlFor={`digest-weekday-${value}`}>Day, for once a week</Label>
+                <Label htmlFor={`digest-weekday-${value}`}>{t('Day, for once a week')}</Label>
                 <select
                   id={`digest-weekday-${value}`}
                   name="weekday"
                   defaultValue={String(current?.weekday ?? 1)}
                 >
-                  {DAYS.map((day, i) => (
+                  {WEEKDAY_NAMES.map((day, i) => (
                     <option key={day} value={i + 1}>
-                      {day}
+                      {t(day)}
                     </option>
                   ))}
                 </select>
-                <Label htmlFor={`digest-hour-${value}`}>Hour</Label>
+                <Label htmlFor={`digest-hour-${value}`}>{t('Hour')}</Label>
                 <select
                   id={`digest-hour-${value}`}
                   name="hour"
@@ -117,7 +129,7 @@ export default async function DigestsPage({
                     </option>
                   ))}
                 </select>
-                <Label htmlFor={`digest-zone-${value}`}>Time zone</Label>
+                <Label htmlFor={`digest-zone-${value}`}>{t('Time zone')}</Label>
                 <select
                   id={`digest-zone-${value}`}
                   name="timeZone"
@@ -130,14 +142,16 @@ export default async function DigestsPage({
                   ))}
                 </select>
                 <div>
-                  <SubmitButton working="Saving">{current ? 'Save' : 'Turn on'}</SubmitButton>
+                  <SubmitButton working={t('Saving')}>
+                    {current ? t('Save') : t('Turn on')}
+                  </SubmitButton>
                 </div>
               </form>
               {current && (
                 <form action={removeDigestAction.bind(null, organizationId)}>
                   <input type="hidden" name="channel" value={value} />
-                  <SubmitButton className="secondary" working="Turning off">
-                    Turn off
+                  <SubmitButton className="secondary" working={t('Turning off')}>
+                    {t('Turn off')}
                   </SubmitButton>
                 </form>
               )}

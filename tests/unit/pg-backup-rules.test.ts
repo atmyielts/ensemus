@@ -118,6 +118,59 @@ describe('what the offsite copy may lose', () => {
     expect(plan.dropWal).toEqual([]);
   });
 
+  describe('an archive with a folder for each database', () => {
+    const of = (systemId: string, item: ReturnType<typeof backup>) => ({ ...item, systemId });
+    const old = '7312345678901234567';
+    const live = '7398765432109876543';
+    const listed = (system: string, ...names: string[]) => names.map((name) => `${system}/${name}`);
+
+    it('holds WAL only against the kept backups of its own database', () => {
+      const plan = planPrune(
+        [of(old, backups[2]!), of(live, backup('20261111T000000Z', NOW.toISOString(), wal[1]!))],
+        [...listed(old, ...wal), ...listed(live, ...wal)],
+        policy,
+        NOW,
+      );
+      expect(plan.drop).toEqual([]);
+      expect(plan.dropWal).toEqual([
+        ...listed(old, wal[0]!, wal[1]!, wal[2]!, wal[3]!, wal[4]!, wal[5]!),
+        ...listed(live, wal[0]!),
+      ]);
+      expect(plan.unknown).toBe(2);
+    });
+
+    it('drops the WAL of a database with the last of its backups', () => {
+      const plan = planPrune(
+        [of(old, backups[0]!), of(live, backups[3]!)],
+        [...listed(old, wal[6]!, '00000002.history'), ...listed(live, wal[7]!)],
+        { keepCount: 1, keepDays: 7 },
+        NOW,
+      );
+      expect(plan.drop).toEqual(['20261001T000000Z']);
+      expect(plan.dropWal).toEqual(listed(old, wal[6]!));
+    });
+
+    it('keeps a folder no backup names: its first backup may still be on its way', () => {
+      const plan = planPrune([of(old, backups[3]!)], listed(live, ...wal), policy, NOW);
+      expect(plan.dropWal).toEqual([]);
+    });
+
+    it('keeps every folder while a backup from before the folders is kept', () => {
+      const plan = planPrune(
+        [backups[2]!, of(live, backups[3]!)],
+        [...wal, ...listed(live, ...wal)],
+        policy,
+        NOW,
+      );
+      expect(plan.dropWal).toEqual(wal.slice(0, 6));
+    });
+
+    it('counts and keeps a folder that is not a database', () => {
+      const plan = planPrune([of(old, backups[3]!)], listed('notes', wal[0]!), policy, NOW);
+      expect(plan).toMatchObject({ dropWal: [], unknown: 1, keptWal: 1 });
+    });
+  });
+
   it('deletes nothing at all when there is no backup', () => {
     expect(planPrune([], wal, policy, NOW)).toMatchObject({ drop: [], dropWal: [] });
   });
@@ -153,6 +206,9 @@ describe('a backup’s metadata', () => {
 
   it('reads what base-backup.sh writes', () => {
     expect(parseBackupMetadata(JSON.stringify(good))).toMatchObject({ id: good.id, bytes: 123 });
+    expect(parseBackupMetadata(JSON.stringify({ ...good, systemId: '7312' })).systemId).toBe(
+      '7312',
+    );
   });
 
   it.each([
@@ -165,6 +221,7 @@ describe('a backup’s metadata', () => {
     ],
     ['a short hash', JSON.stringify({ ...good, sha256: 'b' })],
     ['no size', JSON.stringify({ ...good, bytes: 0 })],
+    ['a database that is not a number', JSON.stringify({ ...good, systemId: '../1' })],
     ['no finish time', JSON.stringify({ ...good, finishedAt: 'soon' })],
   ])('refuses %s', (_name, text) => {
     expect(() => parseBackupMetadata(text)).toThrow('BACKUP_METADATA_INVALID');

@@ -16,6 +16,7 @@ import {
   agentPublications,
   agentRuns,
   agentVersions,
+  assistantSettings,
   budgets,
   clientOnboardings,
   memberships,
@@ -164,7 +165,11 @@ export async function getRunReadiness(
   });
 }
 
-async function runEarlyChecks(tx: Tx, agentVersionId: string) {
+/** What would stop this version from starting now, or null. Advice for a page, and the check a start makes. */
+export async function readinessInTx(
+  tx: Tx,
+  agentVersionId: string,
+): Promise<'MODEL_PROFILE_NOT_ACTIVE' | 'BUDGET_NOT_CONFIGURED' | null> {
   const [profile] = await tx
     .select({ id: modelProfiles.id })
     .from(modelProfiles)
@@ -183,7 +188,11 @@ async function runEarlyChecks(tx: Tx, agentVersionId: string) {
       ),
     )
     .limit(1);
-  const refusal = earlyRefusal({ hasActiveProfile: Boolean(profile), hasBudget: Boolean(budget) });
+  return earlyRefusal({ hasActiveProfile: Boolean(profile), hasBudget: Boolean(budget) });
+}
+
+async function runEarlyChecks(tx: Tx, agentVersionId: string) {
+  const refusal = await readinessInTx(tx, agentVersionId);
   if (refusal) throw new AppError(refusal);
 }
 
@@ -242,8 +251,34 @@ async function loadRunnableVersion(tx: Tx, agentVersionId: string) {
   return version;
 }
 
-/** A saved context is not saved authority. Keep the real actor type when refreshing its role. */
-async function freshRunInitiator(tx: Tx, context: TenantContext): Promise<TenantContext> {
+/**
+ * Whether this version is the one the company gave every employee as their own (ADR-079 D2). It is the only
+ * assistant someone without `agent.run` may start, and only as themselves, on work they may change.
+ */
+async function isPersonalAssistantVersion(tx: Tx, agentVersionId: string): Promise<boolean> {
+  const [row] = await tx
+    .select({ definitionId: agentVersions.definitionId })
+    .from(assistantSettings)
+    .innerJoin(
+      agentVersions,
+      and(
+        eq(agentVersions.organizationId, assistantSettings.organizationId),
+        eq(agentVersions.definitionId, assistantSettings.definitionId),
+      ),
+    )
+    .where(eq(agentVersions.id, agentVersionId));
+  return row !== undefined;
+}
+
+/**
+ * A saved context is not saved authority. Keep the real actor type when refreshing its role. Naming a version
+ * admits an ordinary employee for the company's personal assistant; without one, only who may run any.
+ */
+async function freshRunInitiator(
+  tx: Tx,
+  context: TenantContext,
+  agentVersionId?: string,
+): Promise<TenantContext> {
   const [member] = await tx
     .select({ role: memberships.role })
     .from(memberships)
@@ -255,7 +290,12 @@ async function freshRunInitiator(tx: Tx, context: TenantContext): Promise<Tenant
       ),
     )
     .for('share');
-  if (!member || !can(member.role, 'agent.run')) throw new AppError('FORBIDDEN');
+  if (!member) throw new AppError('FORBIDDEN');
+  if (
+    !can(member.role, 'agent.run') &&
+    !(agentVersionId && (await isPersonalAssistantVersion(tx, agentVersionId)))
+  )
+    throw new AppError('FORBIDDEN');
   return { ...context, role: member.role };
 }
 
@@ -267,7 +307,7 @@ async function startRunInTx(
   agentVersionId: string,
 ) {
   await loadReadable(tx, context, workUnitId);
-  const actor = await freshRunInitiator(tx, context);
+  const actor = await freshRunInitiator(tx, context, agentVersionId);
   const work = await loadChangeable(tx, actor, workUnitId);
   const refusal = workStartRefusal(work);
   if (refusal) throw new AppError(refusal);
@@ -348,6 +388,27 @@ export const assistantMessage = z
   );
 
 /**
+ * Starts a run and writes what was said beside it, in the caller's transaction. Owners and admins can read
+ * it (ADR-079 D5), which every box it is typed in says, so it is always written that way.
+ */
+export async function startMessageRunInTx(
+  tx: Tx,
+  context: TenantContext,
+  input: { workUnitId: string; agentVersionId: string; message: string },
+) {
+  const run = await startRunInTx(tx, context, input.workUnitId, input.agentVersionId);
+  await tx.insert(runMessages).values({
+    organizationId: context.organizationId,
+    agentRunId: run.id,
+    workUnitId: input.workUnitId,
+    membershipId: context.membershipId,
+    body: input.message,
+    reviewable: true,
+  });
+  return run;
+}
+
+/**
  * Says something to an assistant on a piece of work (ADR-046). It is an ordinary run start, with every check
  * of one, and the message is written in the same transaction, so neither exists alone.
  */
@@ -365,13 +426,10 @@ export async function sendAssistantMessage(
   const work = canonicalId(workUnitId.data);
   try {
     return await withTenantTx(database, context, async (tx) => {
-      const run = await startRunInTx(tx, context, work, canonicalId(agentVersionId.data));
-      await tx.insert(runMessages).values({
-        organizationId: context.organizationId,
-        agentRunId: run.id,
+      const run = await startMessageRunInTx(tx, context, {
         workUnitId: work,
-        membershipId: context.membershipId,
-        body: message.data,
+        agentVersionId: canonicalId(agentVersionId.data),
+        message: message.data,
       });
       return toAgentRunView(run, true);
     });
@@ -885,6 +943,27 @@ export async function controlAgentRun(
   await withTenantTx(database, context, (tx) => controlRunInTx(tx, context, agentRunId, kind));
 }
 
+/** Stops one run inside a larger change, for someone who may stop any run. Already stopping is no error. */
+export function stopRunInTx(tx: Tx, context: TenantContext, agentRunId: string) {
+  return controlRunInTx(tx, context, agentRunId, 'stop');
+}
+
+/**
+ * Stops a run where no person is behind the change, as when a directory turns its starter on again. The work
+ * is not read, since a service at the web tier reads none. The stop is kept under the run's own starter,
+ * because a stop must name a member, and the audit entry names the service.
+ */
+export async function stopRunForServiceInTx(tx: Tx, context: TenantContext, agentRunId: string) {
+  if (context.actorType !== 'service') throw new AppError('FORBIDDEN');
+  const run = await lockRun(tx, agentRunId);
+  await recordControlInTx(tx, context, run, {
+    kind: 'stop',
+    byMembershipId: run.initiatorMembershipId,
+    // The event only wakes the run's workflow, which reads the stop itself. No work version is known here.
+    workVersion: 1,
+  });
+}
+
 async function controlRunInTx(
   tx: Tx,
   context: TenantContext,
@@ -906,24 +985,51 @@ async function controlRunInTx(
   const actor = { ...context, role: member.role };
   const { run, work } = await loadReadableRun(tx, actor, agentRunId);
   if (!mayControlRun(actor, run, kind)) throw new AppError('FORBIDDEN');
+  await recordControlInTx(tx, actor, await lockRun(tx, agentRunId), {
+    kind,
+    byMembershipId: context.membershipId,
+    workVersion: work.version,
+  });
+}
+
+async function lockRun(tx: Tx, agentRunId: string) {
   const [locked] = await tx
-    .select({ status: agentRuns.status })
+    .select({
+      id: agentRuns.id,
+      status: agentRuns.status,
+      workUnitId: agentRuns.workUnitId,
+      effectiveClassification: agentRuns.effectiveClassification,
+      initiatorMembershipId: agentRuns.initiatorMembershipId,
+    })
     .from(agentRuns)
     .where(eq(agentRuns.id, agentRunId))
     .for('update');
   if (!locked) throw new AppError('NOT_FOUND');
+  return locked;
+}
+
+async function recordControlInTx(
+  tx: Tx,
+  actor: TenantContext,
+  run: Awaited<ReturnType<typeof lockRun>>,
+  {
+    kind,
+    byMembershipId,
+    workVersion,
+  }: { kind: RunControlKind; byMembershipId: string; workVersion: number },
+) {
   const decision = decideControl(
-    locked.status as AgentRunStatus,
-    await latestControlOf(tx, agentRunId),
+    run.status as AgentRunStatus,
+    await latestControlOf(tx, run.id),
     kind,
   );
   if (decision === 'already') return;
   if (decision !== 'record') throw new AppError(decision);
   await tx.insert(runControls).values({
-    organizationId: context.organizationId,
-    runId: agentRunId,
+    organizationId: actor.organizationId,
+    runId: run.id,
     kind,
-    byMembershipId: context.membershipId,
+    byMembershipId,
     // The time now, under the lock. A transaction's own start time could be earlier than the control
     // it waited for, and then a stop would read as older than the pause it came after.
     createdAt: sql`clock_timestamp()`,
@@ -932,15 +1038,15 @@ async function controlRunInTx(
     eventType: AGENT_RUN_CONTROL_REQUESTED,
     aggregateType: AGGREGATE_WORK_UNIT,
     aggregateId: run.workUnitId,
-    aggregateVersion: work.version,
+    aggregateVersion: workVersion,
     classification: run.effectiveClassification,
-    payload: { agent_run_id: agentRunId, kind },
+    payload: { agent_run_id: run.id, kind },
   });
   await auditAction(
     tx,
     actor,
     'agent_run.control_requested',
-    `agent_run:${agentRunId}`,
+    `agent_run:${run.id}`,
     kind.toUpperCase(),
   );
 }

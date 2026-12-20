@@ -19,7 +19,7 @@ import { openAppDatabase } from '@ensemus/database';
 import { assertLoginRole } from '@ensemus/database/service';
 import { bindCheckoutBillingOrganization, openSecretsDatabase } from '@ensemus/database/secrets';
 import { OAUTH_CALLBACK_PATH } from '@ensemus/domain/workspace-suites';
-import { FileKeyProvider, SecretBroker } from '@ensemus/secrets/broker';
+import { SecretBroker } from '@ensemus/secrets/broker';
 import { sealSecret } from '@ensemus/secrets/seal';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { AesGcmPayloadCodec } from '@ensemus/workflows/codec';
@@ -55,6 +55,7 @@ import {
 } from './worker-limits';
 import { createMeetingImportConnectorActivities } from '@ensemus/workflows/meeting-import-activities';
 import { businessConnectorsFrom } from './business-connectors';
+import { loadSealingKeys } from './sealing-keys';
 
 const log = createLogger('connector-worker');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -77,7 +78,7 @@ async function main() {
   await assertLoginRole(app.db, 'ensemus_connector');
   const secretsDb = openSecretsDatabase(readSecret('DATABASE_URL_SECRETS'));
   const sealingKey = readSecret('SECRET_SEALING_PRIVATE_KEY');
-  const secrets = new SecretBroker(secretsDb.db, new FileKeyProvider([sealingKey]));
+  const secrets = new SecretBroker(secretsDb.db, loadSealingKeys());
   // Sealing needs only the public half. The exchange seals the credential it was given and never reads it back.
   const sealingPublicKeyPem = createPublicKey(sealingKey)
     .export({ type: 'spki', format: 'pem' })

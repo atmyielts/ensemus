@@ -218,3 +218,103 @@ export function agentLimitsFromPolicyDocument(document: unknown): OrgAgentLimits
     timeoutSeconds: tightened(block.timeout_seconds, NO_POLICY_AGENT_LIMITS.timeoutSeconds),
   };
 }
+
+/**
+ * The limits a company sets itself (ADR-074), in the units of the document. Null is "not set", which leaves
+ * the platform's own ceiling. Handing work on is never null: not set means none.
+ */
+export type CompanyAgentLimits = {
+  maxDelegationDepth: number;
+  maxModelTurns: number | null;
+  maxToolCalls: number | null;
+  maxTotalTokens: number | null;
+  /** Decimal text, as a spec writes it. */
+  maxCostUsd: string | null;
+  timeoutSeconds: number | null;
+};
+
+/** The least and the most each may be set to. A company can only choose inside what the platform allows. */
+export const COMPANY_LIMIT_RANGES = {
+  maxDelegationDepth: [0, MAX_SPEC_DELEGATION_DEPTH],
+  maxModelTurns: [1, MAX_SPEC_MODEL_TURNS],
+  maxToolCalls: [0, MAX_SPEC_TOOL_CALLS],
+  maxTotalTokens: [1, NO_POLICY_AGENT_LIMITS.maxTotalTokens],
+  timeoutSeconds: [1, MAX_TIMEOUT_SECONDS],
+} as const satisfies Record<
+  Exclude<keyof CompanyAgentLimits, 'maxCostUsd'>,
+  readonly [number, number]
+>;
+
+/**
+ * Whether these can be set. Above the platform's ceiling is refused and never trimmed, so nobody reads a
+ * number on the page that is not the one in force.
+ */
+export function companyLimitsAreValid(limits: CompanyAgentLimits): boolean {
+  const inRange = (value: number | null, [least, most]: readonly [number, number]) =>
+    value === null || (Number.isSafeInteger(value) && value >= least && value <= most);
+  const cost = limits.maxCostUsd === null ? 1 : microsOf(limits.maxCostUsd);
+  return (
+    limits.maxDelegationDepth !== null &&
+    inRange(limits.maxDelegationDepth, COMPANY_LIMIT_RANGES.maxDelegationDepth) &&
+    inRange(limits.maxModelTurns, COMPANY_LIMIT_RANGES.maxModelTurns) &&
+    inRange(limits.maxToolCalls, COMPANY_LIMIT_RANGES.maxToolCalls) &&
+    inRange(limits.maxTotalTokens, COMPANY_LIMIT_RANGES.maxTotalTokens) &&
+    inRange(limits.timeoutSeconds, COMPANY_LIMIT_RANGES.timeoutSeconds) &&
+    cost !== null &&
+    cost > 0 &&
+    cost <= NO_POLICY_AGENT_LIMITS.maxCostMicros
+  );
+}
+
+const agentLimitsBlock = (document: unknown) => {
+  const policy = isRecord(document) ? document.organization_policy : undefined;
+  const block = isRecord(policy) ? policy.agent_limits : undefined;
+  return isRecord(block) ? block : {};
+};
+
+/** What a document itself sets, for showing. Null when publishing would refuse to read it. */
+export function companyLimitsIn(document: unknown): CompanyAgentLimits | null {
+  const effective = agentLimitsFromPolicyDocument(document);
+  if (!effective) return null;
+  const block = agentLimitsBlock(document);
+  const set = (name: string, value: number) => (block[name] === undefined ? null : value);
+  return {
+    maxDelegationDepth: effective.maxDelegationDepth,
+    maxModelTurns: set('max_model_turns', effective.maxModelTurns),
+    maxToolCalls: set('max_tool_calls', effective.maxToolCalls),
+    maxTotalTokens: set('max_total_tokens', effective.maxTotalTokens),
+    maxCostUsd: typeof block.max_cost_usd === 'string' ? block.max_cost_usd : null,
+    timeoutSeconds: set('timeout_seconds', effective.timeoutSeconds),
+  };
+}
+
+/**
+ * The next document: the one in force with its agent limits replaced, and everything else in it kept as it
+ * is. A document may also hold what may be sent to a model (`denyClasses`, `allowedRegions`), and setting
+ * agent limits must never drop that.
+ *
+ * Handing on takes a number at once as well as a depth. A run waits for each assistant it asks before it
+ * asks another, so one is all a run can use, and one is what is written.
+ */
+export function withCompanyLimits(
+  document: unknown,
+  limits: CompanyAgentLimits,
+): Record<string, unknown> {
+  const kept = isRecord(document) ? document : {};
+  const policy = isRecord(kept.organization_policy) ? kept.organization_policy : {};
+  const fields: Record<string, unknown> = {
+    max_delegation_depth: limits.maxDelegationDepth,
+    max_delegation_fan_out: limits.maxDelegationDepth > 0 ? 1 : 0,
+    max_model_turns: limits.maxModelTurns,
+    max_tool_calls: limits.maxToolCalls,
+    max_total_tokens: limits.maxTotalTokens,
+    max_cost_usd: limits.maxCostUsd,
+    timeout_seconds: limits.timeoutSeconds,
+  };
+  const others = Object.entries(agentLimitsBlock(document)).filter(([name]) => !(name in fields));
+  const named = Object.entries(fields).filter(([, value]) => value !== null);
+  return {
+    ...kept,
+    organization_policy: { ...policy, agent_limits: Object.fromEntries([...others, ...named]) },
+  };
+}

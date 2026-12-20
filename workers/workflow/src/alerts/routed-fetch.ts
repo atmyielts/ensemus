@@ -1,7 +1,7 @@
 // How the alert worker reaches the outside (ADR-044 D5). Each outside host has its own one-target egress
 // gateway, as Google and Microsoft calls do (ADR-038): the TCP connection goes to that gateway, and TLS
 // runs end to end with the real host's name, so the certificate is checked against it and the gateway
-// sees only ciphertext. A host with no route is never called. It sends one POST and follows no redirect.
+// sees only ciphertext. A host with no route is never called. It sends one request and follows no redirect.
 import { lookup as dnsLookup } from 'node:dns';
 import { request } from 'node:https';
 
@@ -31,8 +31,12 @@ export class RouteMissing extends Error {
   override name = 'RouteMissing';
 }
 
-/** A `fetch` for POST requests that goes only through the configured gateways. */
-export function routedFetch(routes: AlertRoutes, timeoutMs = 10_000): typeof fetch {
+/** A `fetch` that goes only through the configured gateways, and reads no answer larger than it is told. */
+export function routedFetch(
+  routes: AlertRoutes,
+  timeoutMs = 10_000,
+  maxBytes = MAX_RESPONSE_BYTES,
+): typeof fetch {
   return (async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url);
     const route = routes.get(url.hostname);
@@ -70,7 +74,7 @@ export function routedFetch(routes: AlertRoutes, timeoutMs = 10_000): typeof fet
           let size = 0;
           res.on('data', (chunk: Buffer) => {
             size += chunk.length;
-            if (size > MAX_RESPONSE_BYTES) {
+            if (size > maxBytes) {
               req.destroy(new Error('ALERT_RESPONSE_TOO_LARGE'));
               return;
             }

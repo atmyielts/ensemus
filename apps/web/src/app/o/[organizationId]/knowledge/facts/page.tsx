@@ -10,8 +10,9 @@ import {
   StatusBadge,
   ActionLink,
 } from '@/components/ui';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Company facts | Ensemus' };
+export const generateMetadata = titled('Company facts');
 export default async function FactsPage({
   params,
   searchParams,
@@ -21,7 +22,8 @@ export default async function FactsPage({
 }) {
   const { organizationId } = await params,
     { context, database } = await requireTenant(organizationId),
-    q = await searchParams;
+    q = await searchParams,
+    t = await getText();
   let error: string | undefined;
   const page = await listFacts(database, context, {
     ...(q.cursor ? { after: q.cursor } : {}),
@@ -35,44 +37,57 @@ export default async function FactsPage({
   return (
     <>
       <PageHead
-        title="Company facts"
-        description="Short statements, such as a deadline or a contact, each backed by a passage from your documents. A fact is trusted once a second person has checked it."
-        actions={empty ? undefined : <ActionLink href={search}>Propose from a passage</ActionLink>}
+        title={t('Company facts')}
+        description={t(
+          'Short statements, such as a deadline or a contact, each backed by a passage from your documents. A fact is trusted once a second person has checked it.',
+        )}
+        actions={
+          empty ? undefined : <ActionLink href={search}>{t('Propose from a passage')}</ActionLink>
+        }
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       {empty ? (
-        <Empty title="No facts yet" action={<ActionLink href={search}>Find a passage</ActionLink>}>
-          Every fact starts from a passage in one of your documents. Find the passage, then propose
-          the fact from it.
+        <Empty
+          title={t('No facts yet')}
+          action={<ActionLink href={search}>{t('Find a passage')}</ActionLink>}
+        >
+          {t(
+            'Every fact starts from a passage in one of your documents. Find the passage, then propose the fact from it.',
+          )}
         </Empty>
       ) : (
         <Card asChild>
           <section className="card" aria-labelledby="facts-heading">
             <h2 id="facts-heading" className="visually-hidden">
-              Facts
+              {t('Facts')}
             </h2>
             <ul className="list">
               {page.items.map((fact) => (
                 <li key={fact.id}>
                   <div>
                     <Link href={`/o/${organizationId}/knowledge/facts/${fact.id}`}>
-                      {typeof fact.claim === 'string' ? fact.claim : 'Structured claim'}
+                      {typeof fact.claim === 'string' ? fact.claim : t('Structured claim')}
                     </Link>
                     <br />
                     <small>
-                      {fact.origin === 'model'
-                        ? 'Proposed by an assistant'
-                        : 'Proposed by a person'}{' '}
-                      · backed by {fact.evidence.length}{' '}
-                      {fact.evidence.length === 1 ? 'passage' : 'passages'}
+                      {t(
+                        fact.origin === 'model'
+                          ? 'Proposed by an assistant'
+                          : 'Proposed by a person',
+                      )}{' '}
+                      {t.count(
+                        fact.evidence.length,
+                        '· backed by 1 passage',
+                        '· backed by {count} passages',
+                      )}
                       {fact.evidence.some((e) => e.stale) && (
-                        <> · A document has a newer version. Check the passage again.</>
+                        <> {t('· A document has a newer version. Check the passage again.')}</>
                       )}
                     </small>
                   </div>
                   <div className="row">
-                    <ClassificationBadge value={fact.classification} />
-                    <StatusBadge status={fact.trustState} />
+                    <ClassificationBadge value={fact.classification} t={t} />
+                    <StatusBadge status={fact.trustState} t={t} />
                   </div>
                 </li>
               ))}
@@ -82,7 +97,7 @@ export default async function FactsPage({
       )}
       {page.next && (
         <p className="link-line">
-          <Link href={`?cursor=${encodeURIComponent(page.next)}`}>More facts</Link>
+          <Link href={`?cursor=${encodeURIComponent(page.next)}`}>{t('More facts')}</Link>
         </p>
       )}
     </>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { isInTheMiddle } from '@/lib/live-news';
+import { useText } from './words';
 
 /** Follow a durable background result by repeating the authorized server read, never its mutation.
  * A bounded watch avoids endlessly polling a stopped worker. The page always retains a native link. */
@@ -12,6 +13,8 @@ export function ResourceRefresh({
   active: boolean;
   announce?: boolean;
 }) {
+  // The button's words are around every page, so nobody who draws this has to hand it any.
+  const t = useText('button');
   const router = useRouter(),
     [watching, setWatching] = useState(false);
   useEffect(() => {
@@ -33,8 +36,8 @@ export function ResourceRefresh({
   return (
     <p className="muted" role="status">
       {watching
-        ? 'Checking for progress automatically.'
-        : 'Use the progress link to check the latest state.'}
+        ? t('Checking for progress automatically.')
+        : t('Use the progress link to check the latest state.')}
     </p>
   );
 }

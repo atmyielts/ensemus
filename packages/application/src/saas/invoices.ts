@@ -45,7 +45,7 @@ import { afterInvoicePaidInTx } from './payments';
 import { AppError } from '../errors';
 import { idSchema } from '../ids';
 import { emit } from '../events';
-import { notify } from '../work';
+import { auditAction, notify } from '../work';
 
 const requireView = (context: TenantContext, manage = false) => {
   if (
@@ -783,46 +783,60 @@ export async function voidInvoice(
     input.expectedVersion < 1
   )
     throw new AppError('INVALID_INPUT');
-  return withAccountTx(database, context, async (tx) => {
-    await orgLock(tx, context);
-    const [row] = await tx
-      .select()
-      .from(invoices)
-      .where(and(eq(invoices.organizationId, context.organizationId), eq(invoices.id, id)))
-      .for('update');
-    if (!row) throw new AppError('NOT_FOUND');
-    if (row.version !== input.expectedVersion) throw new AppError('VERSION_CONFLICT');
-    if (row.status === 'void') return;
-    if (!['draft', 'open', 'uncollectible'].includes(row.status))
-      throw new AppError('INVOICE_NOT_PAYABLE');
-    const [live] = await tx
-      .select({ id: payments.id })
-      .from(payments)
-      .where(
-        and(
-          eq(payments.invoiceId, id),
-          inArray(payments.status, ['ready', 'sending', 'reconciling', 'unknown', 'succeeded']),
-        ),
-      )
-      .limit(1);
-    if (live) throw new AppError('INVOICE_NOT_PAYABLE');
-    await tx
-      .update(invoices)
-      .set({
-        status: 'void',
-        voidedAt: new Date(),
-        voidReasonCode: input.reasonCode,
-        version: row.version + 1,
-        updatedAt: new Date(),
-      })
-      .where(eq(invoices.id, id));
-    await emit(tx, context, {
-      eventType: INVOICE_VOIDED,
-      aggregateType: AGGREGATE_INVOICE,
-      aggregateId: id,
-      aggregateVersion: row.version + 1,
-      classification: 'internal',
-      payload: { invoice_id: id, reason_code: input.reasonCode },
-    });
+  await withAccountTx(database, context, (tx) => voidInvoiceInTx(tx, context, { ...input, id }));
+}
+
+/**
+ * The change itself, for `voidInvoice` and for the operator's command. The caller has settled who may do it.
+ * An invoice that is already void stays as it is.
+ */
+export async function voidInvoiceInTx(
+  tx: Tx,
+  context: TenantContext,
+  input: { id: string; reasonCode: string; expectedVersion?: number },
+): Promise<'voided' | 'unchanged'> {
+  const { id } = input;
+  await orgLock(tx, context);
+  const [row] = await tx
+    .select()
+    .from(invoices)
+    .where(and(eq(invoices.organizationId, context.organizationId), eq(invoices.id, id)))
+    .for('update');
+  if (!row) throw new AppError('NOT_FOUND');
+  if (input.expectedVersion !== undefined && row.version !== input.expectedVersion)
+    throw new AppError('VERSION_CONFLICT');
+  if (row.status === 'void') return 'unchanged';
+  if (!['draft', 'open', 'uncollectible'].includes(row.status))
+    throw new AppError('INVOICE_NOT_PAYABLE');
+  const [live] = await tx
+    .select({ id: payments.id })
+    .from(payments)
+    .where(
+      and(
+        eq(payments.invoiceId, id),
+        inArray(payments.status, ['ready', 'sending', 'reconciling', 'unknown', 'succeeded']),
+      ),
+    )
+    .limit(1);
+  if (live) throw new AppError('PAYMENT_UNDER_WAY');
+  await tx
+    .update(invoices)
+    .set({
+      status: 'void',
+      voidedAt: new Date(),
+      voidReasonCode: input.reasonCode,
+      version: row.version + 1,
+      updatedAt: new Date(),
+    })
+    .where(eq(invoices.id, id));
+  await emit(tx, context, {
+    eventType: INVOICE_VOIDED,
+    aggregateType: AGGREGATE_INVOICE,
+    aggregateId: id,
+    aggregateVersion: row.version + 1,
+    classification: 'internal',
+    payload: { invoice_id: id, reason_code: input.reasonCode },
   });
+  await auditAction(tx, context, 'invoice.voided', invoiceTargetRef(id), input.reasonCode);
+  return 'voided';
 }

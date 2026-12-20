@@ -5,7 +5,7 @@
 // promises nothing about how long anything takes.
 //
 //   node infrastructure/scripts/sovereign-backup.mjs --out <new folder> --recipient <public key file>
-//     --release <version> --schema-version <last migration>
+//     --release <version, 1 to 32 characters> --schema-version <last migration>
 //     --object-endpoint <url> --object-access-key-file <file> --object-secret-key-file <file>
 //     [--bucket ensemus] [--license-file <file>]... [--config-file <file>]...
 //     [--compose-file <file>]... [--project <name>] [--accept-ledger-backlog]
@@ -98,6 +98,17 @@ export function compose(values, ...args) {
     stop(`COMPOSE_FAILED_${composeCommand(args)}${code ? `:${code}` : ''}`);
   }
   return result.stdout;
+}
+
+/**
+ * Refuses a release or schema name the manifest cannot hold, before anything is taken. The manifest is sealed
+ * last, so the name would otherwise be refused after every dump and object. The rule is the bundled tool's, so
+ * a tool built before it knew the rule has to be built again.
+ */
+export function checkBackupNames(tools, values) {
+  if (typeof tools.backupNamesRefusal !== 'function') stop('TOOL_NOT_BUILT_seal-parts');
+  const refusal = tools.backupNamesRefusal(values.release, values['schema-version']);
+  if (refusal) stop(refusal);
 }
 
 /** The deletions a restore could not put back if the database were lost now (ADR-026). */
@@ -268,6 +279,7 @@ async function main() {
   if (existsSync(folder)) stop('OUT_FOLDER_EXISTS');
 
   const tools = { ...(await loadTool('seal-parts')), ...(await loadTool('open-parts')) };
+  checkBackupNames(tools, values);
   const recipient = await tools.readRecipient(values.recipient);
   const store = await openStore(values);
 

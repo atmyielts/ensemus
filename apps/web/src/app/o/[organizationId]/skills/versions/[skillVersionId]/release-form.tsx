@@ -6,6 +6,7 @@ import { ErrorNotice } from '@/components/ui';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
+import { useText } from '@/components/words';
 import { changeSkillReleaseAction, type ReleaseFormState } from '../../actions';
 
 const INITIAL: ReleaseFormState = {};
@@ -23,6 +24,7 @@ export function SkillReleaseForm({
   canPublish: boolean;
   canYank: boolean;
 }) {
+  const t = useText('skill-release');
   const path = `/o/${organizationId}/skills/versions/${skillVersionId}`;
   const [state, action] = useActionState(changeSkillReleaseAction, INITIAL, path);
   const fields = (
@@ -34,11 +36,11 @@ export function SkillReleaseForm({
   );
   return (
     <>
-      <ErrorNotice code={state.code} />
-      {state.stepUp && <a href={state.stepUp}>Verify your identity</a>}
+      <ErrorNotice code={state.code} message={state.message} />
+      {state.stepUp && <a href={state.stepUp}>{t('Verify your identity')}</a>}
       {state.code === 'VERSION_CONFLICT' ? (
         <Button asChild variant="outline">
-          <a href={path}>Reload version</a>
+          <a href={path}>{t('Reload version')}</a>
         </Button>
       ) : (
         <>
@@ -46,29 +48,29 @@ export function SkillReleaseForm({
             <form action={action}>
               {fields}
               <input type="hidden" name="operation" value="publish" />
-              <SubmitButton working="Publishing version">Publish version</SubmitButton>
+              <SubmitButton working={t('Publishing version')}>{t('Publish version')}</SubmitButton>
             </form>
           )}
           {canYank && (
             <details className="confirm" open={state.operation === 'yank' ? true : undefined}>
-              <summary>Withdraw version</summary>
+              <summary>{t('Withdraw version')}</summary>
               <form action={action} className="fields">
                 {fields}
                 <input type="hidden" name="operation" value="yank" />
                 <div className="grid gap-1.5">
-                  <Label htmlFor="withdraw-skill-reason">Reason</Label>
+                  <Label htmlFor="withdraw-skill-reason">{t('Reason')}</Label>
                   <NativeSelect id="withdraw-skill-reason" name="code">
-                    <option value="WITHDRAWN_BY_OWNER">Withdrawn by the workspace</option>
-                    <option value="SECURITY_ISSUE">Security issue</option>
+                    <option value="WITHDRAWN_BY_OWNER">{t('Withdrawn by the workspace')}</option>
+                    <option value="SECURITY_ISSUE">{t('Security issue')}</option>
                   </NativeSelect>
                 </div>
                 <Label className="check">
                   <input type="checkbox" name="confirm" value="yes" required />
-                  <span>This version can no longer be used after withdrawal.</span>
+                  <span>{t('This version can no longer be used after withdrawal.')}</span>
                 </Label>
                 <div>
-                  <SubmitButton className="danger" working="Withdrawing version">
-                    Confirm withdrawal
+                  <SubmitButton className="danger" working={t('Withdrawing version')}>
+                    {t('Confirm withdrawal')}
                   </SubmitButton>
                 </div>
               </form>

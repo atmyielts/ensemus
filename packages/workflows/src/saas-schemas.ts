@@ -12,8 +12,24 @@ export type BillingCycleResult = {
   closedPeriods: number;
   issued: number;
   stepsTaken: number;
+  /** The first thing this cycle could not do. Every one of them is recorded where an operator can see it. */
   refusedCode: string | null;
 };
+/** Why a step was given up on, when the step itself never came back to say. */
+export const BILLING_STUCK_CODES = [
+  'USAGE_STEP_FAILED',
+  'PERIOD_STEP_FAILED',
+  'INVOICE_STEP_FAILED',
+  'TAX_STEP_FAILED',
+  'COLLECTION_STEP_FAILED',
+  'CONNECTOR_WORKER_UNAVAILABLE',
+] as const;
+export type BillingStuckCode = (typeof BILLING_STUCK_CODES)[number];
+export const billingStuckInputSchema = billingCycleInputSchema.extend({
+  invoiceId: z.uuid().optional(),
+  reasonCode: z.enum(BILLING_STUCK_CODES),
+});
+export type BillingStuckInput = z.infer<typeof billingStuckInputSchema>;
 
 export const paymentInputSchema = z.strictObject({
   organizationId: z.uuid(),

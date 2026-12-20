@@ -3,11 +3,14 @@ import { listDirectory, listTeams } from '@ensemus/application';
 import { getSource } from '@ensemus/application/knowledge/sources';
 import { canRaiseClass, grantAllowedFor } from '@ensemus/domain/knowledge';
 import Link from 'next/link';
+import { ClientWords } from '@/components/client-words';
 import { KnowledgeForm } from '@/components/knowledge-form';
+import { DownloadSourceFile, MalwareNotice } from '@/components/knowledge-source-file';
 import { SourceLink, sourceLevelChoices } from '@/components/knowledge-view';
-import { KNOWLEDGE_FILE_HELP } from '@/lib/knowledge-files';
+import { knowledgeFileHelp } from '@/lib/knowledge-files';
 import { documentReason } from '@/lib/reason-words';
-import { sourceSharingChoices } from '@/lib/knowledge-source-view';
+import { MALWARE_CHECK, sourceSharingChoices } from '@/lib/knowledge-source-view';
+import { meaningSearchWords } from '@/lib/knowledge-refusal';
 import {
   PageHead,
   ClassificationBadge,
@@ -22,9 +25,10 @@ import {
   raiseSourceClassAction,
   uploadKnowledgeVersionAction,
 } from '@/server/knowledge-actions';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { knowledgeOrNotFound as orNotFound } from '@/server/knowledge-page';
-export const metadata = { title: 'Knowledge source | Ensemus' };
+export const generateMetadata = titled('Knowledge source');
 export default async function SourcePage({
   params,
   searchParams,
@@ -35,6 +39,7 @@ export default async function SourcePage({
   const { organizationId, sourceId } = await params,
     { context, database } = await requireTenant(organizationId),
     source = await orNotFound(getSource(database, context, sourceId)),
+    t = await getText(),
     base = `/o/${organizationId}/knowledge`,
     hidden = { organizationId, sourceId, version: String(source.version) };
   const { version_result: versionResult } = await searchParams;
@@ -43,111 +48,102 @@ export default async function SourcePage({
     : [[], []];
   const principalName = (grant: (typeof source.grants)[number]) =>
     grant.kind === 'organization'
-      ? 'Everyone in this organization'
+      ? t('Everyone in this organization')
       : grant.kind === 'membership'
-        ? (people.find((p) => p.membershipId === grant.membershipId)?.name ?? 'Named person')
-        : (teams.find((t) => t.id === grant.teamId)?.name ?? 'Named team');
+        ? (people.find((p) => p.membershipId === grant.membershipId)?.name ?? t('Named person'))
+        : (teams.find((team) => team.id === grant.teamId)?.name ?? t('Named team'));
   const managing = source.state === 'active' && source.canManage;
   return (
-    <>
+    <ClientWords t={t} areas={['knowledge']}>
       <div>
-        <BackLink href={base}>Back to sources</BackLink>
-        <PageHead title={source.title ?? 'Source with limited access'} />
+        <BackLink href={base}>{t('Back to sources')}</BackLink>
+        <PageHead title={source.title ?? t('Source with limited access')} />
       </div>
       <div className="detail-layout">
         <div className="stack">
           {!source.canRead ? (
             <p className="notice">
-              This document exists, but its contents are not shared with you. Being able to manage a
-              document does not let you read its words.
+              {t(
+                'This document exists, but its contents are not shared with you. Being able to manage a document does not let you read its words.',
+              )}
             </p>
           ) : (
             <>
               {source.documentState === 'searchable' ? (
                 <p className="notice good">
-                  This document is ready: you can find passages in it and ask questions about it.{' '}
-                  {source.embeddingState === 'denied'
-                    ? 'Search by meaning is turned off for documents at this level of privacy; word search still works.'
-                    : source.embeddingState === 'failed'
-                      ? 'Search by meaning could not be set up; word search still works.'
-                      : source.embeddingState === 'pending' || source.embeddingState === 'embedding'
-                        ? 'Search by meaning is still being set up.'
-                        : ''}
+                  {t(
+                    'This document is ready: you can find passages in it and ask questions about it.',
+                  )}{' '}
+                  {t(meaningSearchWords(source.embeddingState, source.embeddingReason))}
                 </p>
               ) : (
                 <p className="notice">
-                  {source.documentState === 'rejected'
-                    ? 'This version could not be read, so it is not available in search.'
-                    : source.documentState === 'failed'
-                      ? 'Reading this document did not finish. Ensemus tries again on its own while the document stays open.'
-                      : 'The document is saved. You can search it as soon as Ensemus has finished reading it.'}
+                  {t(
+                    source.documentState === 'rejected'
+                      ? source.scanState === 'infected'
+                        ? 'The virus check stopped this version, so it was never read and is not available in search.'
+                        : 'This version could not be read, so it is not available in search.'
+                      : source.documentState === 'failed'
+                        ? 'Reading this document did not finish. Ensemus tries again on its own while the document stays open.'
+                        : 'The document is saved. You can search it as soon as Ensemus has finished reading it.',
+                  )}
                 </p>
               )}
-              {source.scanState === 'not_scanned' && (
-                <p className="notice">
-                  This file was not checked for malware. That is separate from who can see it.
-                </p>
-              )}
+              <MalwareNotice scanState={source.scanState} t={t} />
               <Card asChild>
                 <section className="card" aria-labelledby="about-heading">
-                  <h2 id="about-heading">About this document</h2>
+                  <h2 id="about-heading">{t('About this document')}</h2>
                   <dl className="details">
                     <div>
-                      <dt>Reading</dt>
+                      <dt>{t('Reading')}</dt>
                       <dd>
-                        <StatusBadge status={source.documentState ?? 'unavailable'} />
+                        <StatusBadge status={source.documentState ?? 'unavailable'} t={t} />
                       </dd>
                     </div>
                     <div>
-                      <dt>Search by meaning</dt>
+                      <dt>{t('Search by meaning')}</dt>
                       <dd>
-                        <StatusBadge status={source.embeddingState ?? 'unavailable'} />
+                        <StatusBadge status={source.embeddingState ?? 'unavailable'} t={t} />
                       </dd>
                     </div>
                     <div>
-                      <dt>Malware check</dt>
-                      <dd>
-                        {source.scanState === 'clean'
-                          ? 'Checked: no malware detected'
-                          : source.scanState === 'flagged'
-                            ? 'Flagged by the configured scanner'
-                            : 'Not scanned'}
-                      </dd>
+                      <dt>{t('Malware check')}</dt>
+                      <dd>{t(source.scanState ? MALWARE_CHECK[source.scanState] : 'Not known')}</dd>
                     </div>
                     {source.sizeBytes !== null && (
                       <div>
-                        <dt>Size</dt>
-                        <dd>{formatBytes(source.sizeBytes)}</dd>
+                        <dt>{t('Size')}</dt>
+                        <dd>{formatBytes(source.sizeBytes, t.language)}</dd>
                       </div>
                     )}
                     {source.searchableAt && (
                       <div>
-                        <dt>Searchable since</dt>
-                        <dd>{formatDateTime(source.searchableAt)}</dd>
+                        <dt>{t('Searchable since')}</dt>
+                        <dd>{formatDateTime(source.searchableAt, t.language)}</dd>
                       </div>
                     )}
                     {source.sourceModifiedAt && (
                       <div>
-                        <dt>Last changed</dt>
-                        <dd>{formatDateTime(source.sourceModifiedAt)}</dd>
+                        <dt>{t('Last changed')}</dt>
+                        <dd>{formatDateTime(source.sourceModifiedAt, t.language)}</dd>
                       </div>
                     )}
                   </dl>
                   <div className="row gap-above-large">
                     {source.documentId && source.state === 'active' && (
-                      <a
-                        className="button secondary"
-                        href={`/api/v1/organizations/${organizationId}/knowledge/documents/${source.documentId}/content`}
-                      >
-                        Download source file
-                      </a>
+                      <DownloadSourceFile
+                        t={t}
+                        organizationId={organizationId}
+                        documentId={source.documentId}
+                        scanState={source.scanState}
+                      />
                     )}
-                    <SourceLink url={source.sourceUrl} />
+                    <SourceLink t={t} url={source.sourceUrl} />
                   </div>
                   {source.rejectCode && (
                     <p className="notice warn gap-above">
-                      This document could not be made searchable.{' '}
-                      {documentReason(source.rejectCode)}
+                      {t('This document could not be made searchable.')}{' '}
+                      {t(documentReason(source.rejectCode))}
                     </p>
                   )}
                 </section>
@@ -162,61 +158,74 @@ export default async function SourcePage({
                 aria-labelledby="source-versions-heading"
               >
                 <div className="section-intro">
-                  <h2 id="source-versions-heading">Source versions</h2>
-                  <p>Upload a newer copy of this document when it changes.</p>
+                  <h2 id="source-versions-heading">{t('Source versions')}</h2>
+                  <p>{t('Upload a newer copy of this document when it changes.')}</p>
                 </div>
                 {versionResult === 'saved' && (
                   <p className="notice good" role="status">
-                    The replacement file was saved. Its current processing state is shown below.
+                    {t(
+                      'The replacement file was saved. Its current processing state is shown below.',
+                    )}
                   </p>
                 )}
                 {versionResult === 'unchanged' && (
                   <p className="notice" role="status">
-                    That file and name are the same as the latest version, so nothing changed.
+                    {t(
+                      'That file and name are the same as the latest version, so nothing changed.',
+                    )}
                   </p>
                 )}
                 {source.latestVersion ? (
                   <>
                     <p className="row">
-                      <span>Latest version: {source.latestVersion.number}</span>
-                      <StatusBadge status={source.latestVersion.state} />
+                      <span>
+                        {t('Latest version: {number}', { number: source.latestVersion.number })}
+                      </span>
+                      <StatusBadge status={source.latestVersion.state} t={t} />
                     </p>
                     {source.latestVersion.id !== source.documentId &&
                       source.documentState === 'searchable' && (
                         <p className="notice">
-                          {['failed', 'rejected'].includes(source.latestVersion.state)
-                            ? 'The new version could not be made searchable. The earlier version is still the one people search.'
-                            : 'People keep searching the earlier version while the new one is read.'}
+                          {t(
+                            ['failed', 'rejected'].includes(source.latestVersion.state)
+                              ? 'The new version could not be made searchable. The earlier version is still the one people search.'
+                              : 'People keep searching the earlier version while the new one is read.',
+                          )}
                         </p>
                       )}
                     {source.latestVersion.rejectCode && (
                       <p className="notice warn">
-                        About the latest version: {documentReason(source.latestVersion.rejectCode)}
+                        {t('About the latest version: {reason}', {
+                          reason: t(documentReason(source.latestVersion.rejectCode)),
+                        })}
                       </p>
                     )}
                     {['received', 'parsing'].includes(source.latestVersion.state) ? (
                       <p>
-                        The latest version is still being read. Check its progress before uploading
-                        another one.
+                        {t(
+                          'The latest version is still being read. Check its progress before uploading another one.',
+                        )}
                       </p>
                     ) : (
                       <KnowledgeForm
                         action={uploadKnowledgeVersionAction}
                         hidden={hidden}
-                        submit="Upload replacement version"
+                        submit={t('Upload replacement version')}
                         className="fields"
-                        description="The new file keeps this document's privacy level and who can read it. The current version stays searchable until the new one is ready."
+                        description={t(
+                          "The new file keeps this document's privacy level and who can read it. The current version stays searchable until the new one is ready.",
+                        )}
                         fields={[
                           {
                             name: 'file',
                             kind: 'file',
-                            label: 'Replacement document',
+                            label: t('Replacement document'),
                             required: true,
-                            help: `${KNOWLEDGE_FILE_HELP} If the upload fails, choose the file again.`,
+                            help: `${knowledgeFileHelp(t)} ${t('If the upload fails, choose the file again.')}`,
                           },
                           {
                             name: 'title',
-                            label: 'Source name',
+                            label: t('Source name'),
                             required: true,
                             maxLength: 512,
                             value: source.title ?? '',
@@ -226,14 +235,18 @@ export default async function SourcePage({
                     )}
                   </>
                 ) : (
-                  <p>Version details are not available right now. Check again before uploading.</p>
+                  <p>
+                    {t(
+                      'Version details are not available right now. Check again before uploading.',
+                    )}
+                  </p>
                 )}
                 <p>
                   <Link
                     className="button secondary"
                     href={`${base}/sources/${sourceId}#source-versions`}
                   >
-                    Check version progress
+                    {t('Check version progress')}
                   </Link>
                 </p>
               </section>
@@ -243,13 +256,14 @@ export default async function SourcePage({
             <Card asChild>
               <section className="card stack" aria-labelledby="source-access-heading">
                 <div className="section-intro">
-                  <h2 id="source-access-heading">Source access</h2>
-                  <p>The people and teams who can read this document.</p>
+                  <h2 id="source-access-heading">{t('Source access')}</h2>
+                  <p>{t('The people and teams who can read this document.')}</p>
                 </div>
                 {source.grantsManagedByProvider ? (
                   <p>
-                    Who can read this follows the connected service. Change it there, then sync the
-                    connection.
+                    {t(
+                      'Who can read this follows the connected service. Change it there, then sync the connection.',
+                    )}
                   </p>
                 ) : (
                   <>
@@ -261,7 +275,7 @@ export default async function SourcePage({
                             {!grantAllowedFor(grant.kind, source.classification) && (
                               <>
                                 <br />
-                                <small>Not in effect at this privacy level</small>
+                                <small>{t('Not in effect at this privacy level')}</small>
                               </>
                             )}
                           </div>
@@ -269,7 +283,7 @@ export default async function SourcePage({
                             <KnowledgeForm
                               action={changeSourceGrantsAction}
                               hidden={{ ...hidden, removeGrantId: grant.id }}
-                              submit={`Remove access for ${principalName(grant)}`}
+                              submit={t('Remove access for {name}', { name: principalName(grant) })}
                               className="grant-remove"
                               submitClassName="ghost"
                               fields={[]}
@@ -281,27 +295,29 @@ export default async function SourcePage({
                     <KnowledgeForm
                       action={changeSourceGrantsAction}
                       hidden={hidden}
-                      submit="Add access"
+                      submit={t('Add access')}
                       className="inline-form"
                       submitClassName="secondary"
                       fields={[
                         {
                           name: 'principal',
                           kind: 'select',
-                          label: 'Share with',
+                          label: t('Share with'),
                           required: true,
                           options: [
                             {
                               value: '',
-                              label:
+                              label: t(
                                 source.classification === 'restricted'
                                   ? 'Choose a named person'
                                   : 'Choose a person, team or eligible organization access',
+                              ),
                             },
                             ...sourceSharingChoices(
                               source.classification,
                               people.filter((person) => person.status === 'active'),
                               teams,
+                              t,
                             ).filter((choice) => choice.value !== 'private'),
                           ],
                         },
@@ -316,47 +332,48 @@ export default async function SourcePage({
         <aside className="card">
           <dl className="details">
             <div>
-              <dt>Who can see this</dt>
+              <dt>{t('Who can see this')}</dt>
               <dd>
-                <ClassificationBadge value={source.classification} />
+                <ClassificationBadge value={source.classification} t={t} />
               </dd>
             </div>
             <div>
-              <dt>Status</dt>
+              <dt>{t('Status')}</dt>
               <dd>
-                <StatusBadge status={source.state} />
+                <StatusBadge status={source.state} t={t} />
               </dd>
             </div>
             <div>
-              <dt>Kind</dt>
-              <dd>{source.kind === 'connector' ? 'Connected source' : 'Uploaded file'}</dd>
+              <dt>{t('Kind', undefined, 'source')}</dt>
+              <dd>{t(source.kind === 'connector' ? 'Connected source' : 'Uploaded file')}</dd>
             </div>
           </dl>
           {source.state !== 'active' ? (
             <p className="link-line gap-above-large">
-              <Link href={`${base}/sources/${sourceId}/purge`}>View removal progress</Link>
+              <Link href={`${base}/sources/${sourceId}/purge`}>{t('View removal progress')}</Link>
             </p>
           ) : (
             source.canManage && (
               <div className="stack gap-above-large">
                 {source.classification !== 'restricted' && (
                   <details>
-                    <summary>Make this source more private</summary>
+                    <summary>{t('Make this source more private')}</summary>
                     <p className="muted">
-                      A more private level can stop some people and teams from reading it. You
-                      cannot make it less private here.
+                      {t(
+                        'A more private level can stop some people and teams from reading it. You cannot make it less private here.',
+                      )}
                     </p>
                     <KnowledgeForm
                       action={raiseSourceClassAction}
                       hidden={hidden}
-                      submit="Make more private"
+                      submit={t('Make more private')}
                       className="fields"
                       submitClassName="secondary"
                       fields={[
                         {
                           name: 'classification',
                           kind: 'choices',
-                          label: 'New level',
+                          label: t('New level'),
                           required: true,
                           options: sourceLevelChoices(
                             ['public', 'internal', 'confidential', 'restricted'].filter(
@@ -367,6 +384,7 @@ export default async function SourcePage({
                                   value as typeof source.classification,
                                 ),
                             ),
+                            t,
                           ),
                         },
                       ]}
@@ -374,33 +392,33 @@ export default async function SourcePage({
                   </details>
                 )}
                 <details>
-                  <summary>Remove this source</summary>
+                  <summary>{t('Remove this source')}</summary>
                   <p className="muted">
-                    Nobody can read it from the moment you confirm. Its file and everything made
-                    from it are then removed in the background; holds and unfinished work can delay
-                    the confirmation.
+                    {t(
+                      'Nobody can read it from the moment you confirm. Its file and everything made from it are then removed in the background; holds and unfinished work can delay the confirmation.',
+                    )}
                   </p>
                   <KnowledgeForm
                     action={closeKnowledgeAction}
                     hidden={hidden}
-                    submit="Close source and start removal"
+                    submit={t('Close source and start removal')}
                     className="fields"
                     submitClassName="danger"
                     fields={[
                       {
                         name: 'operation',
                         kind: 'select',
-                        label: 'Removal',
+                        label: t('Removal'),
                         required: true,
                         options: [
-                          { value: 'revoke', label: 'Revoke source access' },
-                          { value: 'delete', label: 'Delete source' },
+                          { value: 'revoke', label: t('Revoke source access') },
+                          { value: 'delete', label: t('Delete source') },
                         ],
                       },
                       {
                         name: 'reason',
                         kind: 'textarea',
-                        label: 'Reason',
+                        label: t('Reason'),
                         required: true,
                         maxLength: 2000,
                         rows: 3,
@@ -408,7 +426,7 @@ export default async function SourcePage({
                       {
                         name: 'confirm',
                         kind: 'checkbox',
-                        label: 'I understand this source cannot be reopened',
+                        label: t('I understand this source cannot be reopened'),
                         required: true,
                       },
                     ]}
@@ -419,6 +437,6 @@ export default async function SourcePage({
           )}
         </aside>
       </div>
-    </>
+    </ClientWords>
   );
 }

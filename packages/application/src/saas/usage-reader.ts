@@ -49,12 +49,14 @@ export function createUsageLedgerReader(): UsageLedgerPort {
       try {
         if (!Number.isSafeInteger(input.limit) || input.limit < 1 || input.limit > 1000)
           throw new UsageUnavailable();
+        const past = input.pastEntryId ?? null;
+        if (past !== null && !idSchema.safeParse(past).success) throw new UsageUnavailable();
         const cursor = decodeCursor(input.after);
         // A transaction can commit after a newer timestamp has been consumed. The indexed durable key,
         // rather than the timestamp, decides which billable entries remain. The cursor only skips
         // non-billable rows whose progress has already been recorded.
         const page = await tx.execute<LedgerRow>(
-          sql`select u.id, u.meter, u.unit, u.quantity::text, u.cost_micros::text, u.status, u.billable, to_char(u.created_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as occurred_at, u.corrects_id from platform.usage_ledger u where u.organization_id=${context.organizationId}::uuid and ((u.billable and not exists (select 1 from billing.credit_ledger c where c.organization_id=u.organization_id and c.idempotency_key='usage:' || u.id::text)) or (not u.billable ${cursor ? sql`and (u.created_at,u.id) > (${cursor.at}::timestamptz,${cursor.id}::uuid)` : sql``})) order by u.created_at,u.id limit ${input.limit + 1}`,
+          sql`select u.id, u.meter, u.unit, u.quantity::text, u.cost_micros::text, u.status, u.billable, to_char(u.created_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as occurred_at, u.corrects_id from platform.usage_ledger u where u.organization_id=${context.organizationId}::uuid and ((u.billable and not exists (select 1 from billing.credit_ledger c where c.organization_id=u.organization_id and c.idempotency_key='usage:' || u.id::text)) or (not u.billable ${cursor ? sql`and (u.created_at,u.id) > (${cursor.at}::timestamptz,${cursor.id}::uuid)` : sql``}))${past ? sql` and (u.created_at,u.id) > (select p.created_at,p.id from platform.usage_ledger p where p.organization_id=${context.organizationId}::uuid and p.id=${past}::uuid)` : sql``} order by u.created_at,u.id limit ${input.limit + 1}`,
         );
         const rows = page.rows.slice(0, input.limit);
         const entries: UsageEntry[] = rows.map((row) => {

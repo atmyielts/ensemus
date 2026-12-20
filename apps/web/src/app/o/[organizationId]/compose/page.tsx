@@ -3,27 +3,33 @@ import { listMyOutcomeDrafts } from '@ensemus/application/outcomes';
 import Link from 'next/link';
 import { BackLink, Empty, PageHead } from '@/components/ui';
 import { ComposeForm } from '@/components/experience/compose-form';
+import { ClientWords } from '@/components/client-words';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Describe an outcome | Ensemus' };
+export const generateMetadata = titled('Describe an outcome');
 export default async function ComposePage({
   params,
 }: {
   params: Promise<{ organizationId: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireTenant(organizationId),
     drafts = await listMyOutcomeDrafts(database, context),
     base = `/o/${organizationId}`;
   return (
-    <>
-      <BackLink href={`${base}/work`}>All work</BackLink>
+    <ClientWords t={t} areas={['outcome']}>
+      <BackLink href={`${base}/work`}>{t('All work')}</BackLink>
       <PageHead
-        title="Describe an outcome"
-        description="Say what you want in a sentence. You get a private preview to check and edit, then decide whether to create the work."
+        title={t('Describe an outcome')}
+        description={t(
+          'Say what you want in a sentence. You get a private preview to check and edit, then decide whether to create the work.',
+        )}
       />
       <p className="notice form-width">
-        Suggestions come from simple fixed rules, not an AI model. Only you can read these drafts,
-        even when an administrator is viewing the company.
+        {t(
+          'Suggestions come from simple fixed rules, not an AI model. Only you can read these drafts, even when an administrator is viewing the company.',
+        )}
       </p>
       <ComposeForm
         organizationId={organizationId}
@@ -31,7 +37,7 @@ export default async function ComposePage({
         today={new Date().toISOString().slice(0, 10)}
       />
       <section className="gap-above-large form-width" aria-labelledby="my-outcome-drafts">
-        <h2 id="my-outcome-drafts">Your recent drafts</h2>
+        <h2 id="my-outcome-drafts">{t('Your recent drafts')}</h2>
         {drafts.length ? (
           <ul className="list card">
             {drafts.map((d) => (
@@ -39,20 +45,22 @@ export default async function ComposePage({
                 <Link href={`${base}/compose/${d.id}`}>{d.preview.title}</Link>
                 <small>
                   {d.status === 'draft'
-                    ? 'Needs your review'
+                    ? t('Needs your review')
                     : d.status === 'authorized'
-                      ? 'Work created'
-                      : 'Discarded'}
+                      ? t('Work created')
+                      : t('Discarded')}
                 </small>
               </li>
             ))}
           </ul>
         ) : (
           <Empty>
-            No drafts yet. Each outcome you describe is kept here until you create it or discard it.
+            {t(
+              'No drafts yet. Each outcome you describe is kept here until you create it or discard it.',
+            )}
           </Empty>
         )}
       </section>
-    </>
+    </ClientWords>
   );
 }

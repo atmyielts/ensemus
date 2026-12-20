@@ -5,7 +5,7 @@ area: start
 tickets: [ID-01, UX-11]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/page.tsx, apps/web/src/app/sign-up/page.tsx, apps/web/src/app/sign-in/page.tsx, apps/web/src/app/setup/page.tsx, apps/web/src/app/not-found.tsx, apps/web/src/app/error.tsx, apps/web/src/app/o/[organizationId]/layout.tsx, apps/web/src/app/o/[organizationId]/error.tsx, apps/web/src/app/o/[organizationId]/not-found.tsx, apps/web/src/server/actions.ts, apps/web/src/server/tenant.ts, apps/web/src/lib/messages.ts, packages/auth/src/index.ts, packages/contracts/src/index.ts, tests/stack/product-flows.test.ts]
+sources: [apps/web/src/app/page.tsx, apps/web/src/app/sign-up/page.tsx, apps/web/src/app/sign-in/page.tsx, apps/web/src/app/setup/page.tsx, apps/web/src/app/not-found.tsx, apps/web/src/app/error.tsx, apps/web/src/app/o/[organizationId]/layout.tsx, apps/web/src/app/o/[organizationId]/error.tsx, apps/web/src/app/o/[organizationId]/not-found.tsx, apps/web/src/server/actions.ts, apps/web/src/server/tenant.ts, apps/web/src/lib/messages.ts, packages/auth/src/index.ts, packages/contracts/src/index.ts, tests/stack/product-flows.test.ts, apps/web/src/components/organization-switcher.tsx, apps/web/src/app/forgot-password/page.tsx, apps/web/src/app/o/[organizationId]/settings/page.tsx, packages/application/src/organization-name.ts]
 tests: []
 ---
 
@@ -34,6 +34,8 @@ When you are signed in and belong to no organization, you see **Set up your orga
 3. Press **Create organization**.
 
 You become the organization's owner, and its [Home page](home.md) opens. Pressing the button twice makes one organization.
+
+An owner can change the name later. Open **Administration**, find **Company name**, open **Rename**, and press **Save name**. Everyone sees the new name at once, and the change goes in the audit log. A partner company you already work with may go on seeing the old one.
 
 ## Who is responsible for your data
 
@@ -70,14 +72,14 @@ Next steps:
 
 ## If you belong to several organizations
 
-**Switch organization** appears in the menu when you have more than one, and lists **Your organizations**, with your role in each: **Owner**, **Admin** or **Member**. If you belong to only one, it opens straight away after you sign in.
+**Switch organization** appears in the menu when you have more than one, and lists **Your workspaces**. Choose one, or choose **Open workspace list** to see **Your organizations**, with your role in each. If you belong to only one, it opens straight away after you sign in.
 
 Each organization is separate. What you see in one tells you nothing about another, and your role in one gives you nothing in another.
 
 ## What it will not do
 
 - It offers **Create organization** only while you belong to none. Once you are in an organization, this form is not shown.
-- The sign-in page has no forgotten-password link. See [Signing in](sign-in.md).
+- The sign-in page has no forgotten-password link, but you can reset a password where email is set up. See [Signing in](sign-in.md).
 
 ## When it refuses
 
@@ -86,11 +88,11 @@ Each organization is separate. What you see in one tells you nothing about anoth
 | That email and password did not match. | One of them is wrong, or there is no such account. It does not say which | Check both, and try again |
 | Too many attempts from here. Wait a minute, then try again. | There were too many tries in a short time | Wait a minute |
 | We could not create that account. Check your details, and use a password of at least 12 characters. | The account was not made. It does not say why, so it cannot be used to find out who has an account | Check your details and your password's length |
-| That setup code does not work. It may have been used already, or run out. Ask whoever runs this deployment for a new one. | The code cannot be used | Ask for a new code |
+| That setup code does not work. It may have been used already, or run out. Ask the person who gave it to you for a new one. | The code cannot be used | Ask for a new code |
 | We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters. | The code was fine, and the details were not | Check your details, and use the same code |
 | Enter a name of up to 120 characters. | The organization name is empty or too long | Change the name |
 | Page not found. This page does not exist, or you do not have access to it. | The same answer for both, so nobody can find out what exists elsewhere. **Create an account** also answers this where sign-up is off | Check the link, or ask someone in the organization for access |
 | You do not have permission to do that. | Your role does not allow this | Ask an owner or admin |
 | This organization is being restored | Your administrator is restoring it from a backup. See [What happens to deleted content](deleted-content.md) | Try again later, or ask your administrator how it is going |
 
-If a page cannot be shown, you see **Something went wrong** or **This page could not be shown**, with **Try again**. Nothing you saved has been lost. If it keeps happening, give your administrator the reference shown on the page.
+If a page cannot be shown, you see **Something went wrong** or **This page could not be shown**, with **Try again**. Nothing you saved has been lost. If it keeps happening, open **If this keeps happening**, when it is there, and give your administrator the reference it shows.

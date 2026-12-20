@@ -82,7 +82,13 @@ The restore runs the old release's migrations and tools, so this has to come fir
 
 The restore removes only what the backup holds. What the newer release added stays in the way, and the restore then stops with `RESTORE_FAILED_ensemus`, or leaves tables behind that break the next upgrade. So the backup has to go into empty databases.
 
-**If you use `compose.backup.yaml`, its copies stop working after this.** The new database starts its log names again, and the archive refuses a name it already holds with other contents. PostgreSQL then keeps every log file until the disk is full. So do not start with that file again until its archive and its bucket are new and empty. This page has no tested steps for that, so ask whoever supports your install, and keep the old copies until then.
+**If you use `compose.backup.yaml`, check the old release first.** The new database starts its log names again. A release that keeps a folder for each database in the archive goes on copying. An older one refuses the first name it already holds, and then PostgreSQL keeps every log file until the disk is full. This prints a number above `0` if the old release has those folders:
+
+```sh
+grep -c pg_controldata infrastructure/compose/postgres/backup/archive-wal.sh
+```
+
+If it prints `0`, do not start with that file again until its archive and its bucket are new and empty. This page has no tested steps for that, so ask whoever supports your install, and keep the old copies until then.
 
 **The next commands delete all three databases for good.** They leave the files and the record of deletions alone:
 

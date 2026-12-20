@@ -10,11 +10,15 @@ import type { UsagePage, UsageTotal } from '@ensemus/saas/usage';
  * UsageUnavailable, where nothing implements it, and billing stops rather than invoicing no usage.
  */
 export interface UsageLedgerPort {
-  /** Ledger entries in the order written, from a cursor this port alone understands. */
+  /**
+   * Ledger entries in the order written, from a cursor this port alone understands. A billable entry comes
+   * back until it has been consumed, wherever the cursor is. So `pastEntryId` starts after that entry, and
+   * lets one cycle page past entries it could not price.
+   */
   listSince(
     tx: Tx,
     context: TenantContext,
-    input: { after: string | null; limit: number },
+    input: { after: string | null; limit: number; pastEntryId?: string | null },
   ): Promise<UsagePage>;
   /** Billable usage in `[from, to)`, summed by meter. */
   sumForPeriod(

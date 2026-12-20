@@ -14,28 +14,35 @@ import { ObjectRecordForm } from '@/components/objects/record-form';
 import { ObjectTypeForm } from '@/components/objects/type-form';
 import { BackLink, Empty, PageHead, Wordmark } from '@/components/ui';
 import { objectEditorDestination, type ObjectEditorScope } from '@/lib/object-editor';
+import { ClientWords } from '@/components/client-words';
+import { getText, titled } from '@/server/language';
+import type { Text } from '@/lib/text';
 import { orNotFound, requireTenantForAction } from '@/server/tenant';
-export const metadata = { title: 'Resume record editor | Ensemus' };
+export const generateMetadata = titled('Resume record editor');
 const uuid = (value: unknown) => {
   const parsed = idSchema.safeParse(value);
   if (!parsed.success) notFound();
   return parsed.data;
 };
 type Tenant = Awaited<ReturnType<typeof requireTenantForAction>>;
-async function editor(scope: ObjectEditorScope, { database, context }: Tenant): Promise<ReactNode> {
+async function editor(
+  t: Text,
+  scope: ObjectEditorScope,
+  { database, context }: Tenant,
+): Promise<ReactNode> {
   if (scope.mode === 'record') {
     const record = await orNotFound(getObjectRecord(database, context, scope.id)),
       shape = await getObjectRecordShape(database, context, record.id),
       type = await getObjectType(database, context, record.typeId);
     if (!record.canChange || type.state !== 'active')
       return (
-        <Empty title="You can no longer edit this record">
-          Open the original page to see what you can do with it now.
+        <Empty title={t('You can no longer edit this record')}>
+          {t('Open the original page to see what you can do with it now.')}
         </Empty>
       );
     return (
       <>
-        <PageHead title={`Edit ${record.displayName}`} />
+        <PageHead title={t('Edit {name}', { name: record.displayName })} />
         <ObjectRecordForm
           organizationId={scope.organizationId}
           typeId={type.id}
@@ -50,10 +57,12 @@ async function editor(scope: ObjectEditorScope, { database, context }: Tenant): 
   if (scope.mode === 'new-record') {
     const type = await orNotFound(getObjectType(database, context, scope.typeId));
     if (type.state !== 'active')
-      return <Empty title="This type is archived">It no longer takes new records.</Empty>;
+      return (
+        <Empty title={t('This type is archived')}>{t('It no longer takes new records.')}</Empty>
+      );
     return (
       <>
-        <PageHead title={`New ${type.displayName} record`} />
+        <PageHead title={t('New {name} record', { name: type.displayName })} />
         <ObjectRecordForm
           organizationId={scope.organizationId}
           typeId={type.id}
@@ -66,8 +75,8 @@ async function editor(scope: ObjectEditorScope, { database, context }: Tenant): 
   }
   if (!canProduct(context.role, 'object_type.manage'))
     return (
-      <Empty title="Changing record types is not part of your role">
-        Ask an administrator in your organization to make this change.
+      <Empty title={t('Changing record types is not part of your role')}>
+        {t('Ask an administrator in your organization to make this change.')}
       </Empty>
     );
   const types = await listObjectTypes(database, context);
@@ -75,15 +84,19 @@ async function editor(scope: ObjectEditorScope, { database, context }: Tenant): 
     const type = await orNotFound(getObjectType(database, context, scope.id));
     return (
       <>
-        <PageHead title={`Edit ${type.displayName}`} />
+        <PageHead title={t('Edit {name}', { name: type.displayName })} />
         <ObjectTypeForm organizationId={scope.organizationId} type={type} types={types} />
       </>
     );
   }
   return (
     <>
-      <PageHead title="Create record type" />
-      <ObjectTypeForm organizationId={scope.organizationId} types={types} requestKey={scope.id} />
+      <PageHead title={t('Create record type')} />
+      <ObjectTypeForm
+        organizationId={scope.organizationId}
+        types={types.filter((type) => type.state === 'active')}
+        requestKey={scope.id}
+      />
     </>
   );
 }
@@ -94,6 +107,7 @@ export default async function ObjectEditorRecovery({
   params: Promise<{ organizationId: string; mode: string; editorId: string }>;
   searchParams: Promise<{ type?: string | string[] }>;
 }) {
+  const t = await getText();
   const input = await params,
     organizationId = uuid(input.organizationId),
     id = uuid(input.editorId),
@@ -110,12 +124,12 @@ export default async function ObjectEditorRecovery({
   let content: ReactNode;
   try {
     const tenant = await requireTenantForAction(organizationId);
-    content = await editor(scope, tenant);
+    content = await editor(t, scope, tenant);
   } catch (error) {
     if (!(error instanceof AppError) || error.code !== 'SSO_REQUIRED') throw error;
     content = (
       <>
-        <PageHead title="Verify company sign-in" />
+        <PageHead title={t('Verify company sign-in')} />
         {scope.mode === 'record' || scope.mode === 'new-record' ? (
           <ObjectRecordForm
             organizationId={organizationId}
@@ -129,12 +143,14 @@ export default async function ObjectEditorRecovery({
     );
   }
   return (
-    <main id="main" className="centered object-editor">
-      <div className="sheet fields">
-        <Wordmark />
-        <BackLink href={objectEditorDestination(scope)}>Original editor</BackLink>
-        {content}
-      </div>
-    </main>
+    <ClientWords t={t} areas={['records']}>
+      <main id="main" className="centered object-editor">
+        <div className="sheet fields">
+          <Wordmark t={t} />
+          <BackLink href={objectEditorDestination(scope)}>{t('Original editor')}</BackLink>
+          {content}
+        </div>
+      </main>
+    </ClientWords>
   );
 }

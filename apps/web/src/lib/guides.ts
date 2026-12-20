@@ -10,6 +10,7 @@ import {
   type GuidePage,
   type GuideSection,
 } from '../generated/guides';
+import type { Language } from './i18n';
 
 const HELP_HOME = '/help';
 
@@ -63,14 +64,45 @@ export function hrefOf(link: string): string {
   return match ? `${HELP_HOME}/${match[1]}${match[2] ?? ''}` : HELP_HOME;
 }
 
+/** A guide's title in the reader's language, or the English when it has no translation (ADR-050). */
+export function titleFor(page: GuidePage, language: Language): string {
+  return (language === 'en' ? undefined : page.translations?.[language]?.title) ?? page.title;
+}
+
+/** The same for a section of the index. */
+export function sectionTitleFor(section: GuideSection, language: Language): string {
+  return (language === 'en' ? undefined : section.titles?.[language]) ?? section.title;
+}
+
+/** The language a guide is actually shown in: English for one without a translation. */
+export function languageOf(page: GuidePage, language: Language): Language {
+  return language !== 'en' && page.translations?.[language] ? language : 'en';
+}
+
 /**
- * A page's blocks as this mode should read them. build-help.mjs turns a link to an unwritten page into
+ * A translation's blocks, each heading carrying the address of the English heading in the same place, so a
+ * link to a heading and "On this page" work in every language. check-guides.mjs keeps the two block for
+ * block the same.
+ */
+function wordsFor(page: GuidePage, language: Language): readonly GuideBlock[] {
+  const translated = language === 'en' ? undefined : page.translations?.[language];
+  if (!translated) return page.blocks;
+  const english = headingsOf(page.blocks);
+  return translated.blocks.map((block, index) => {
+    const id = english[index]?.id;
+    return block.b === 'h' && id !== undefined ? { ...block, id } : block;
+  });
+}
+
+/**
+ * A page's blocks as this mode should read them, in this language or else in English. build-help.mjs turns a link to an unwritten page into
  * text, but it compiles one list for all three modes, so only here can a link in a shared page to a page
  * this mode does not have, such as billing in Sovereign, get the same treatment.
  */
 export function blocksFor(
   page: GuidePage,
   mode: CommercialMode,
+  language: Language = 'en',
   pages: readonly GuidePage[] = GUIDE_PAGES,
 ): readonly GuideBlock[] {
   const here = new Set(pagesFor(mode, pages).map((one) => one.slug));
@@ -82,7 +114,7 @@ export function blocksFor(
     parts.map((part) =>
       part.t === 'link' && !reachable(part.href) ? { t: 'text', v: part.v } : part,
     );
-  return page.blocks.map((block): GuideBlock => {
+  return wordsFor(page, language).map((block): GuideBlock => {
     switch (block.b) {
       case 'h':
       case 'p':
@@ -127,7 +159,7 @@ export function headingsOf(blocks: readonly GuideBlock[]): readonly (GuideHeadin
     if (block.b !== 'h') return undefined;
     const level = block.level <= 2 || previous < 2 ? 2 : 3;
     previous = level;
-    const anchor = anchorOf(block.inline);
+    const anchor = block.id ?? anchorOf(block.inline);
     if (!anchor) return { level, id: undefined };
     let id = anchor;
     for (let repeat = 1; used.has(id); repeat += 1) id = `${anchor}-${repeat}`;

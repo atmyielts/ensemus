@@ -21,13 +21,19 @@ import { revalidatePath } from 'next/cache';
 import { notFound, redirect } from 'next/navigation';
 import { stepUpPath } from '@/lib/step-up';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
+import { inWords } from '@/server/language';
 import { getRuntime, getStore } from '@/server/runtime';
 import { getSkillFeatureGate } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
 
 type FormValues = { name: string; displayName: string; classification: string; state: string };
-export type PackageFormState = { code?: string; values?: FormValues; stepUp?: string };
-export type UploadFormState = { code?: string; stepUp?: string };
+export type PackageFormState = {
+  code?: string;
+  message?: string;
+  values?: FormValues;
+  stepUp?: string;
+};
+export type UploadFormState = { code?: string; message?: string; stepUp?: string };
 export type ReleaseFormState = UploadFormState & { operation?: 'publish' | 'yank' };
 
 function text(form: FormData, name: string): string | undefined {
@@ -95,15 +101,15 @@ export async function saveSkillPackageAction(
       if (error.code === 'NOT_FOUND') notFound();
       if (error.code === 'RESTORE_PENDING') redirect('/restoring');
       if (error.code === 'MFA_REQUIRED')
-        return {
+        return inWords({
           code: error.code,
           values,
           stepUp: stepUpPath(organizationId, id ? `${base}/${id}` : `${base}/new`),
-        };
-      return { code: error.code, values };
+        });
+      return inWords({ code: error.code, values });
     }
     getRuntime().log.error('skill_package.save_failed', { errorCode: errorCode(error) });
-    return { code: 'UNEXPECTED', values };
+    return inWords({ code: 'UNEXPECTED', values });
   }
   revalidatePath(base);
   revalidatePath(destination);
@@ -120,8 +126,8 @@ export async function uploadSkillBundleAction(
   const base = `/o/${organizationId}/skills`;
   const path = `${base}/${packageId}`;
   const bundle = form.get('bundle');
-  if (!(bundle instanceof File) || bundle.size === 0) return { code: 'INVALID_INPUT' };
-  if (bundle.size > SKILL_BUNDLE_MAX_BYTES) return { code: 'SKILL_BUNDLE_TOO_LARGE' };
+  if (!(bundle instanceof File) || bundle.size === 0) return inWords({ code: 'INVALID_INPUT' });
+  if (bundle.size > SKILL_BUNDLE_MAX_BYTES) return inWords({ code: 'SKILL_BUNDLE_TOO_LARGE' });
   let versionId: string;
   try {
     const version = await uploadSkillBundle(database, getStore(), context, getSkillFeatureGate(), {
@@ -135,10 +141,10 @@ export async function uploadSkillBundleAction(
     if (failure?.code === 'NOT_FOUND') notFound();
     if (failure?.code === 'RESTORE_PENDING') redirect('/restoring');
     if (failure?.code === 'MFA_REQUIRED')
-      return { code: failure.code, stepUp: stepUpPath(organizationId, path) };
-    if (failure) return { code: failure.code };
+      return inWords({ code: failure.code, stepUp: stepUpPath(organizationId, path) });
+    if (failure) return inWords({ code: failure.code });
     getRuntime().log.error('skill_version.upload_failed', { errorCode: errorCode(error) });
-    return { code: 'UNEXPECTED' };
+    return inWords({ code: 'UNEXPECTED' });
   }
   revalidatePath(path);
   redirect(`${base}/versions/${versionId}`);
@@ -152,7 +158,7 @@ export async function changeSkillReleaseAction(
   const id = idOf(form, 'skillVersionId');
   const { database, context } = await requireTenant(organizationId);
   const operation = text(form, 'operation');
-  if (operation !== 'publish' && operation !== 'yank') return { code: 'INVALID_INPUT' };
+  if (operation !== 'publish' && operation !== 'yank') return inWords({ code: 'INVALID_INPUT' });
   const path = `/o/${organizationId}/skills/versions/${id}`;
   const input = { skillVersionId: id, expectedVersion: Number(text(form, 'version')) };
   let packageId: string;
@@ -172,10 +178,10 @@ export async function changeSkillReleaseAction(
     if (failure?.code === 'NOT_FOUND') notFound();
     if (failure?.code === 'RESTORE_PENDING') redirect('/restoring');
     if (failure?.code === 'MFA_REQUIRED')
-      return { code: failure.code, operation, stepUp: stepUpPath(organizationId, path) };
-    if (failure) return { code: failure.code, operation };
+      return inWords({ code: failure.code, operation, stepUp: stepUpPath(organizationId, path) });
+    if (failure) return inWords({ code: failure.code, operation });
     getRuntime().log.error('skill_version.release_failed', { errorCode: errorCode(error) });
-    return { code: 'UNEXPECTED', operation };
+    return inWords({ code: 'UNEXPECTED', operation });
   }
   revalidatePath(`/o/${organizationId}/skills/${packageId}`);
   revalidatePath(path);

@@ -19,6 +19,7 @@ import {
   type StudioFormState,
 } from '@/lib/studio-input';
 import { stepUpPath } from '@/lib/step-up';
+import { inWords } from './language';
 import { requireTenant } from './tenant';
 import { webProductPorts } from './product-ports';
 import { studioOnce } from './studio-api';
@@ -70,11 +71,11 @@ export async function saveAgentDraftAction(
     path = `/o/${org}/studio/agents/${id}`;
     revalidatePath(`/o/${org}/studio`, 'layout');
   } catch (error) {
-    return {
+    return inWords({
       code: await failure(error, org, `/o/${org}/studio`),
       values: studioFormValues(form),
       revision: (state.revision ?? 0) + 1,
-    };
+    });
   }
   redirect(path);
 }

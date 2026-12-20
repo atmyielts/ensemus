@@ -3,18 +3,21 @@ import { Label } from '@/components/ui/label';
 import type { AccessChange, NamedPerson, WorkLine } from '@ensemus/application';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { NAMES_SHOWN, peopleCount, sentenceOfNames } from '@/lib/relationship-view';
+import { NAMES_SHOWN, sentenceOfNames } from '@/lib/relationship-view';
 import { SubmitButton } from './submit-button';
 import { formatDate, StatusBadge } from './ui';
+import { ENGLISH, type Text } from '@/lib/text';
 
 /** Someone's name, leading to their page. With no ID it is only the name, or whatever stands in for it. */
 export function PersonLink({
+  t = ENGLISH,
   base,
   membershipId,
   name,
-  fallback = 'Unknown',
+  fallback = t('Unknown'),
   className,
 }: {
+  t?: Text;
   /** The organization's path, `/o/{organizationId}`. */
   base: string;
   membershipId: string | null | undefined;
@@ -32,12 +35,14 @@ export function PersonLink({
 
 /** Work, most urgent first, with who answers for it and when it is due. */
 export function WorkLines({
+  t = ENGLISH,
   base,
   work,
   showProject = false,
   showOwner = true,
   label,
 }: {
+  t?: Text;
   base: string;
   work: readonly WorkLine[];
   showProject?: boolean;
@@ -53,15 +58,17 @@ export function WorkLines({
             <br />
             <small>
               {[
-                showOwner ? `Owner: ${line.ownerName ?? 'unknown'}` : null,
+                showOwner ? t('Owner: {name}', { name: line.ownerName ?? t('unknown') }) : null,
                 showProject ? line.projectName : null,
-                line.dueAt ? `Due ${formatDate(line.dueAt)}` : 'No due date',
+                line.dueAt
+                  ? t('Due {date}', { date: formatDate(line.dueAt, t.language) })
+                  : t('No due date'),
               ]
                 .filter(Boolean)
                 .join(' · ')}
             </small>
           </div>
-          <StatusBadge status={line.status} />
+          <StatusBadge status={line.status} t={t} />
         </li>
       ))}
     </ul>
@@ -88,6 +95,7 @@ function EveryName({ people, summary }: { people: readonly NamedPerson[]; summar
  * happens, and the server refuses the change unless these are still exactly the people affected.
  */
 export function ConfirmAccessChange({
+  t = ENGLISH,
   action,
   organizationId,
   id,
@@ -99,6 +107,7 @@ export function ConfirmAccessChange({
   confirmLabel,
   cancelHref,
 }: {
+  t?: Text;
   action: (form: FormData) => Promise<void>;
   organizationId: string;
   id: string;
@@ -123,26 +132,37 @@ export function ConfirmAccessChange({
         <p>{sentence}</p>
         {gains.length > 0 && (
           <p>
-            <strong>Will be able to see {subject}:</strong> {sentenceOfNames(gains)}.
+            <strong>{t.parts('Will be able to see {subject}:', { subject })}</strong>{' '}
+            {sentenceOfNames(gains, t)}.
           </p>
         )}
         {loses.length > 0 && (
           <p>
-            <strong>Will no longer see {subject}:</strong> {sentenceOfNames(loses)}.
+            <strong>{t.parts('Will no longer see {subject}:', { subject })}</strong>{' '}
+            {sentenceOfNames(loses, t)}.
           </p>
         )}
-        <EveryName people={gains} summary="Everyone who gains sight of it" />
-        <EveryName people={loses} summary="Everyone who loses sight of it" />
-        {gains.length === 0 && loses.length === 0 && <p>Nobody gains or loses sight of it.</p>}
-        <p>{peopleCount(change.after)} will be able to see it afterwards.</p>
+        <EveryName people={gains} summary={t('Everyone who gains sight of it')} />
+        <EveryName people={loses} summary={t('Everyone who loses sight of it')} />
+        {gains.length === 0 && loses.length === 0 && (
+          <p>{t('Nobody gains or loses sight of it.')}</p>
+        )}
+        <p>
+          {t.count(
+            change.after,
+            '1 person will be able to see it afterwards.',
+            '{count} people will be able to see it afterwards.',
+          )}
+        </p>
         {note && <p>{note}</p>}
       </div>
       <Label className="check">
-        <input type="checkbox" name="confirm" value="yes" required />I have checked who this affects
+        <input type="checkbox" name="confirm" value="yes" required />
+        {t('I have checked who this affects')}
       </Label>
       <div className="row">
         <SubmitButton>{confirmLabel}</SubmitButton>
-        <Link href={cancelHref}>Leave it as it is</Link>
+        <Link href={cancelHref}>{t('Leave it as it is')}</Link>
       </div>
     </form>
   );

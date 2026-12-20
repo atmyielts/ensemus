@@ -4,8 +4,13 @@ import { TOOL_IDS } from '@ensemus/domain/ai-tools';
 import { describe, expect, it } from 'vitest';
 import {
   agentLimitsFromPolicyDocument,
+  COMPANY_LIMIT_RANGES,
+  companyLimitsAreValid,
+  companyLimitsIn,
+  withCompanyLimits,
   lintAgentSpec,
   NO_POLICY_AGENT_LIMITS,
+  type CompanyAgentLimits,
   type OrgAgentLimits,
   type SpecLintCode,
 } from './agent-spec-lint';
@@ -330,5 +335,97 @@ describe('agentLimitsFromPolicyDocument', () => {
     ['a cost in an unknown format', document({ max_cost_usd: 'lots' })],
   ])('reads %s as unreadable, so nothing is published against it', (_label, value) => {
     expect(agentLimitsFromPolicyDocument(value)).toBeNull();
+  });
+});
+
+describe('the limits a company sets (ADR-074)', () => {
+  const NOTHING: CompanyAgentLimits = {
+    maxDelegationDepth: 0,
+    maxModelTurns: null,
+    maxToolCalls: null,
+    maxTotalTokens: null,
+    maxCostUsd: null,
+    timeoutSeconds: null,
+  };
+  const ALL: CompanyAgentLimits = {
+    maxDelegationDepth: 2,
+    maxModelTurns: 12,
+    maxToolCalls: 0,
+    maxTotalTokens: 40_000,
+    maxCostUsd: '1.5',
+    timeoutSeconds: 300,
+  };
+
+  it('come back as they were set, and publishing reads the same numbers', () => {
+    for (const limits of [NOTHING, ALL])
+      expect(companyLimitsIn(withCompanyLimits(undefined, limits))).toEqual(limits);
+    expect(agentLimitsFromPolicyDocument(withCompanyLimits(undefined, ALL))).toEqual({
+      maxDelegationDepth: 2,
+      maxModelTurns: 12,
+      maxToolCalls: 0,
+      maxTotalTokens: 40_000,
+      maxCostMicros: 1_500_000,
+      timeoutSeconds: 300,
+    });
+    expect(agentLimitsFromPolicyDocument(withCompanyLimits(undefined, NOTHING))).toEqual(
+      NO_POLICY_AGENT_LIMITS,
+    );
+  });
+
+  it('never drop what else the document holds', () => {
+    const before = {
+      denyClasses: { customer_private_inference: ['internal'] },
+      allowedRegions: ['eu-west-1'],
+      organization_policy: {
+        name: 'kept',
+        agent_limits: { max_concurrent_runs_per_org: 15, max_model_turns: 3 },
+      },
+    };
+    expect(withCompanyLimits(before, { ...NOTHING, maxToolCalls: 4 })).toEqual({
+      denyClasses: before.denyClasses,
+      allowedRegions: before.allowedRegions,
+      organization_policy: {
+        name: 'kept',
+        agent_limits: {
+          max_concurrent_runs_per_org: 15,
+          max_delegation_depth: 0,
+          max_delegation_fan_out: 0,
+          max_tool_calls: 4,
+        },
+      },
+    });
+  });
+
+  it('can be set again over a document nobody can read', () => {
+    for (const unreadable of [
+      null,
+      'text',
+      { organization_policy: 'open' },
+      { organization_policy: { agent_limits: 'none' } },
+    ]) {
+      expect(companyLimitsIn(unreadable)).toBeNull();
+      expect(companyLimitsIn(withCompanyLimits(unreadable, ALL))).toEqual(ALL);
+    }
+  });
+
+  it('are refused above the platform’s ceiling, below the least, or when not a plain amount', () => {
+    expect(companyLimitsAreValid(NOTHING)).toBe(true);
+    expect(companyLimitsAreValid(ALL)).toBe(true);
+    for (const [name, [least, most]] of Object.entries(COMPANY_LIMIT_RANGES)) {
+      expect(companyLimitsAreValid({ ...NOTHING, [name]: most }), name).toBe(true);
+      for (const value of [least - 1, most + 1, least + 0.5, Number.NaN, Infinity])
+        expect(companyLimitsAreValid({ ...NOTHING, [name]: value }), `${name} ${value}`).toBe(
+          false,
+        );
+    }
+    for (const maxCostUsd of ['0', '-1', '1e3', 'lots', '1000000000', ''])
+      expect(companyLimitsAreValid({ ...NOTHING, maxCostUsd }), maxCostUsd).toBe(false);
+  });
+
+  it('hold handing on at five levels, and one helper at a time', () => {
+    expect(COMPANY_LIMIT_RANGES.maxDelegationDepth).toEqual([0, 5]);
+    expect(withCompanyLimits(undefined, { ...NOTHING, maxDelegationDepth: 5 })).toMatchObject({
+      organization_policy: { agent_limits: { max_delegation_depth: 5, max_delegation_fan_out: 1 } },
+    });
   });
 });

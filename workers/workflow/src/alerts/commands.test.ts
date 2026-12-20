@@ -1,6 +1,12 @@
 // ADR-052: the alert sender's half of working from Telegram, with every port faked.
 import type { DueReply, QueuedCommand } from '@ensemus/database/alerts';
-import { TELEGRAM_HELP, TELEGRAM_NOT_ENABLED } from '@ensemus/domain/telegram-commands';
+import {
+  TELEGRAM_HELP,
+  TELEGRAM_NOT_ENABLED,
+  VOICE_NOT_HEARD,
+  VOICE_OFF,
+  VOICE_TOO_LONG,
+} from '@ensemus/domain/telegram-commands';
 import { describe, expect, it, vi } from 'vitest';
 import { linkTelegramChats, sendTelegramReplies, type AlertStore } from './loop';
 import type { TelegramApi, TelegramOutcome } from './telegram';
@@ -74,6 +80,62 @@ describe('commands from a chat', () => {
     const telegram = api([`/start ${'c'.repeat(40)}`]);
     await expect(linkTelegramChats({ store: value, telegram, publicUrl, log })).resolves.toBe(1);
     expect(queue).not.toHaveBeenCalled();
+  });
+});
+
+describe('a voice message', () => {
+  const spoken = { chatId: '42', fileId: 'f1', seconds: 5, bytes: 9000 };
+  const setup = (
+    allowed: 'yes' | 'off' | 'not_enabled' | 'rate_limited',
+    voice = spoken,
+    words: string | null = 'reply to Samarkand',
+  ) => {
+    const queue = vi.fn(async (_chat: string, _command: QueuedCommand) => 'queued' as const);
+    const { value } = store(queue);
+    value.telegramVoiceAllowed = vi.fn(async () => allowed);
+    const telegram: TelegramApi = {
+      sendMessage: vi.fn(async () => ({ status: 'sent' }) as const),
+      getUpdates: vi.fn(async () => [{ updateId: 1, voice }]),
+      readVoice: vi.fn(async () => Buffer.from('sound')),
+    };
+    const hear = vi.fn(async () => words);
+    return { queue, telegram, hear, deps: { store: value, telegram, hear, publicUrl, log } };
+  };
+
+  it('queues what was heard to be said back, and does nothing else with it', async () => {
+    const { queue, telegram, deps } = setup('yes');
+    await linkTelegramChats(deps);
+    expect(queue).toHaveBeenCalledWith('42', { kind: 'heard', body: 'reply to Samarkand' });
+    expect(telegram.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('never fetches the sound where the company or the chat has not allowed it', async () => {
+    for (const [allowed, answer] of [
+      ['off', VOICE_OFF],
+      ['not_enabled', TELEGRAM_NOT_ENABLED],
+      ['rate_limited', null],
+    ] as const) {
+      const { queue, telegram, hear, deps } = setup(allowed);
+      await linkTelegramChats(deps);
+      expect(telegram.readVoice).not.toHaveBeenCalled();
+      expect(hear).not.toHaveBeenCalled();
+      expect(queue).not.toHaveBeenCalled();
+      if (answer) expect(telegram.sendMessage).toHaveBeenCalledWith('42', answer);
+      else expect(telegram.sendMessage).not.toHaveBeenCalled();
+    }
+  });
+
+  it('says when it is too long, when nothing was made out, and when no service is set up', async () => {
+    const long = setup('yes', { ...spoken, seconds: 600 });
+    await linkTelegramChats(long.deps);
+    expect(long.telegram.readVoice).not.toHaveBeenCalled();
+    expect(long.telegram.sendMessage).toHaveBeenCalledWith('42', VOICE_TOO_LONG);
+    const silent = setup('yes', spoken, null);
+    await linkTelegramChats(silent.deps);
+    expect(silent.telegram.sendMessage).toHaveBeenCalledWith('42', VOICE_NOT_HEARD);
+    const none = setup('yes');
+    await linkTelegramChats({ ...none.deps, hear: undefined });
+    expect(none.telegram.sendMessage).toHaveBeenCalledWith('42', VOICE_OFF);
   });
 });
 

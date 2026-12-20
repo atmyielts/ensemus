@@ -3,15 +3,18 @@ import type { ReviewFindingCode } from '@ensemus/domain/marketplace';
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
+import { ClientWords } from '@/components/client-words';
 import { BackLink, Empty, formatDateTime, PageHead, StatusBadge } from '@/components/ui';
+import { phrases } from '@/lib/text';
 import { getSkillFeatureGate } from '@/server/skill-runtime';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { MarketplaceChangeForm, PublisherRegistrationForm } from '../forms';
 import { MarketplaceNavigation } from '../navigation';
 
-export const metadata = { title: 'Marketplace publishing | Ensemus' };
+export const generateMetadata = titled('Marketplace publishing');
 
-const FINDINGS: Record<ReviewFindingCode, string> = {
+const FINDINGS: Record<ReviewFindingCode, string> = phrases({
   SIGNATURE_PROBLEM: 'Signature could not be accepted',
   LICENSE_PROBLEM: 'License problem',
   DEPENDENCY_PROBLEM: 'Dependency problem',
@@ -21,13 +24,14 @@ const FINDINGS: Record<ReviewFindingCode, string> = {
   HARMFUL_CODE: 'Harmful code',
   INADEQUATE_TESTS: 'Insufficient tests',
   MISLEADING_DESCRIPTION: 'Misleading description',
-};
+});
 
 export default async function MarketplacePublishingPage({
   params,
 }: {
   params: Promise<{ organizationId: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { database, context } = await requireTenant(organizationId);
   if (!can(context.role, 'marketplace.publish')) notFound();
@@ -41,33 +45,38 @@ export default async function MarketplacePublishingPage({
   ]);
   return (
     <>
-      <BackLink href={base}>Skills Marketplace</BackLink>
-      <PageHead title="Marketplace publishing" />
-      <MarketplaceNavigation base={base} canPublish />
+      <BackLink href={base}>{t('Skills Marketplace')}</BackLink>
+      <PageHead title={t('Marketplace publishing')} />
+      <MarketplaceNavigation t={t} base={base} canPublish />
       <section className="card" aria-labelledby="publisher-heading">
-        <h2 id="publisher-heading">Publisher profile</h2>
+        <h2 id="publisher-heading">{t('Publisher profile')}</h2>
         {publisher ? (
           <div className="row">
             <strong className="wrap-anywhere">{publisher.displayName}</strong>
-            <StatusBadge status={publisher.state} />
+            <StatusBadge status={publisher.state} t={t} />
           </div>
         ) : (
           <>
-            <p className="muted">This name appears on listings from your workspace.</p>
-            <PublisherRegistrationForm organizationId={organizationId} href={href} />
+            <p className="muted">{t('This name appears on listings from your workspace.')}</p>
+            <ClientWords t={t} areas={['marketplace']}>
+              <PublisherRegistrationForm organizationId={organizationId} href={href} />
+            </ClientWords>
           </>
         )}
       </section>
       {publisher?.state === 'active' && (
         <p>
-          <Link href={`/o/${organizationId}/skills`}>Open the skill catalog</Link> to submit a
-          version.
+          {t.parts('{link} to submit a version.', {
+            link: <Link href={`/o/${organizationId}/skills`}>{t('Open the skill catalog')}</Link>,
+          })}
         </p>
       )}
       <section className="activity-list" aria-labelledby="submissions-heading">
-        <h2 id="submissions-heading">Submissions</h2>
+        <h2 id="submissions-heading">{t('Submissions')}</h2>
         {submissions.length === 0 ? (
-          <Empty title="No submissions yet">Versions sent for review will appear here.</Empty>
+          <Empty title={t('No submissions yet')}>
+            {t('Versions sent for review will appear here.')}
+          </Empty>
         ) : (
           <ul className="activity-rows" role="list">
             {submissions.map((submission) => (
@@ -79,43 +88,55 @@ export default async function MarketplacePublishingPage({
                   >
                     {submission.name} <span className="font-mono text-xs">{submission.semver}</span>
                   </Link>
-                  <StatusBadge status={submission.state} />
+                  <StatusBadge status={submission.state} t={t} />
                 </div>
-                <small className="muted">Submitted {formatDateTime(submission.createdAt)}</small>
+                <small className="muted">
+                  {t.parts('Submitted {date}', {
+                    date: formatDateTime(submission.createdAt, t.language),
+                  })}
+                </small>
                 {submission.findingCodes.length > 0 && (
-                  <ul aria-label="Review findings" className="list">
+                  <ul aria-label={t('Review findings')} className="list">
                     {submission.findingCodes.map((code) => (
-                      <li key={code}>{FINDINGS[code]}</li>
+                      <li key={code}>{t(FINDINGS[code])}</li>
                     ))}
                   </ul>
                 )}
                 {submission.delistRequestedAt && (
-                  <small>Delisting requested {formatDateTime(submission.delistRequestedAt)}</small>
+                  <small>
+                    {t.parts('Delisting requested {date}', {
+                      date: formatDateTime(submission.delistRequestedAt, t.language),
+                    })}
+                  </small>
                 )}
                 {(submission.state === 'submitted' || submission.state === 'in_review') && (
-                  <MarketplaceChangeForm
-                    organizationId={organizationId}
-                    href={href}
-                    operation="withdraw"
-                    targetId={submission.id}
-                    version={submission.version}
-                    confirmation="End review of this submission."
-                    label="Withdraw submission"
-                    working="Withdrawing"
-                    destructive
-                  />
+                  <ClientWords t={t} areas={['marketplace']}>
+                    <MarketplaceChangeForm
+                      organizationId={organizationId}
+                      href={href}
+                      operation="withdraw"
+                      targetId={submission.id}
+                      version={submission.version}
+                      confirmation={t('End review of this submission.')}
+                      label={t('Withdraw submission')}
+                      working={t('Withdrawing')}
+                      destructive
+                    />
+                  </ClientWords>
                 )}
                 {submission.state === 'approved' && !submission.delistRequestedAt && (
-                  <MarketplaceChangeForm
-                    organizationId={organizationId}
-                    href={href}
-                    operation="delist"
-                    targetId={submission.id}
-                    version={submission.version}
-                    confirmation="Ask the reviewer to take this listing down."
-                    label="Request delisting"
-                    working="Requesting delisting"
-                  />
+                  <ClientWords t={t} areas={['marketplace']}>
+                    <MarketplaceChangeForm
+                      organizationId={organizationId}
+                      href={href}
+                      operation="delist"
+                      targetId={submission.id}
+                      version={submission.version}
+                      confirmation={t('Ask the reviewer to take this listing down.')}
+                      label={t('Request delisting')}
+                      working={t('Requesting delisting')}
+                    />
+                  </ClientWords>
                 )}
               </li>
             ))}

@@ -9,9 +9,11 @@ import {
   loadEvaluationSigningSettings,
   loadEvaluationTrustSettings,
   loadScriptedModelEndpoints,
+  loadSignInProvider,
   loadWebConfig,
   readSecret,
 } from './index';
+import { loadSovereignConfig } from './sovereign';
 
 describe('loadTracingConfig (ADR-037 D3)', () => {
   const ENDPOINT = 'http://collector.internal:4318/v1/traces';
@@ -78,6 +80,8 @@ describe('loadWebConfig', () => {
       connectorsEnabled: false,
       mailEnabled: false,
       alerts: { telegramBot: null, pushPublicKey: null },
+      frontPage: 'website',
+      contacts: { general: null, security: null },
     });
   });
 
@@ -102,6 +106,26 @@ describe('loadWebConfig', () => {
     );
     expect(() => loadWebConfig({ ...valid, ENSEMUS_WEB_PUSH_PUBLIC_KEY: 'short' })).toThrow(
       'ENSEMUS_WEB_PUSH_PUBLIC_KEY',
+    );
+  });
+
+  it('shows the website first and no contact address unless told otherwise', () => {
+    const unset = loadWebConfig({ ...valid, ENSEMUS_PUBLIC_CONTACT_EMAIL: '' });
+    expect(unset.frontPage).toBe('website');
+    expect(unset.contacts).toEqual({ general: null, security: null });
+    const set = loadWebConfig({
+      ...valid,
+      ENSEMUS_FRONT_PAGE: 'sign-in',
+      ENSEMUS_PUBLIC_CONTACT_EMAIL: 'hello@e.example',
+      ENSEMUS_SECURITY_CONTACT_EMAIL: 'security@e.example',
+    });
+    expect(set.frontPage).toBe('sign-in');
+    expect(set.contacts).toEqual({ general: 'hello@e.example', security: 'security@e.example' });
+    expect(() => loadWebConfig({ ...valid, ENSEMUS_FRONT_PAGE: 'none' })).toThrow(
+      'ENSEMUS_FRONT_PAGE',
+    );
+    expect(() => loadWebConfig({ ...valid, ENSEMUS_SECURITY_CONTACT_EMAIL: 'x y' })).toThrow(
+      'ENSEMUS_SECURITY_CONTACT_EMAIL',
     );
   });
 
@@ -328,5 +352,51 @@ describe('loadTelemetryConfig (ADR-037 D3)', () => {
     expect(error).toBeInstanceOf(ConfigError);
     expect((error as Error).message).toMatch(/ENSEMUS_OTEL_/);
     expect((error as Error).message).not.toMatch(/CANARY/);
+  });
+});
+
+describe('the settings Compose passes empty when an operator has not set them (ADR-073 D4)', () => {
+  it('keeps an archive for a day unless told otherwise', () => {
+    const hours = (value?: string) =>
+      loadSovereignConfig(value === undefined ? {} : { ENSEMUS_EXPORT_RETENTION_HOURS: value })
+        .exportRetentionHours;
+    expect([hours(), hours(''), hours('72')]).toEqual([24, 24, 72]);
+    for (const wrong of ['0', '1.5', '8761', 'a day']) expect(() => hours(wrong)).toThrow();
+  });
+
+  it('has one sign-in provider for everyone only when an address is given', () => {
+    const set = {
+      ENSEMUS_OIDC_DISCOVERY_URL: 'https://id.example.com/.well-known/openid-configuration',
+      ENSEMUS_OIDC_CLIENT_ID: 'client',
+      ENSEMUS_OIDC_CLIENT_SECRET: 'generated-test-value',
+    };
+    expect(loadSignInProvider({})).toBeNull();
+    expect(
+      loadSignInProvider({
+        ENSEMUS_OIDC_DISCOVERY_URL: '',
+        ENSEMUS_OIDC_CLIENT_ID: '',
+        ENSEMUS_OIDC_CLIENT_SECRET: '',
+        ENSEMUS_OIDC_CLIENT_SECRET_FILE: '',
+        ENSEMUS_OIDC_NAME: '',
+      }),
+    ).toBeNull();
+    expect(loadSignInProvider({ ...set, ENSEMUS_OIDC_NAME: ' Example ' })).toEqual({
+      name: 'Example',
+      oidc: {
+        providerId: 'company-sso',
+        discoveryUrl: set.ENSEMUS_OIDC_DISCOVERY_URL,
+        clientId: 'client',
+        clientSecret: 'generated-test-value',
+      },
+    });
+    expect(loadSignInProvider({ ...set, ENSEMUS_OIDC_NAME: '' })?.name).toBe(
+      'your company account',
+    );
+    expect(() => loadSignInProvider({ ...set, ENSEMUS_OIDC_CLIENT_SECRET: '' })).toThrow(
+      ConfigError,
+    );
+    expect(() => loadSignInProvider({ ...set, ENSEMUS_OIDC_NAME: 'x'.repeat(61) })).toThrow(
+      ConfigError,
+    );
   });
 });

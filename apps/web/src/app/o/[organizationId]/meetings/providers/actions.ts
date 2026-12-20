@@ -8,6 +8,7 @@ import { approveMeetingProviderOnce } from '@/server/meeting-api';
 import { redirectForSsoRefusal } from '@/server/interactive-refusal';
 import { momentDraft, momentOf, MomentRefusal, type MomentDraft } from '@/lib/local-moment';
 import { getRuntime } from '@/server/runtime';
+import { inWords } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 
 type Draft = {
@@ -17,7 +18,7 @@ type Draft = {
   expiry: MomentDraft;
   purposes: string[];
 };
-type State = { code?: string; draft?: Draft; revision?: number };
+type State = { code?: string; message?: string; draft?: Draft; revision?: number };
 
 function text(form: FormData, name: string) {
   const value = form.get(name);
@@ -62,7 +63,7 @@ export async function saveProvider(
     if (!body.success) throw new AppError('INVALID_INPUT');
     await approveMeetingProviderOnce(database, context, text(form, 'requestKey'), body.data);
   } catch (error) {
-    return { code: refusal(error), draft, revision: (state.revision ?? 0) + 1 };
+    return inWords({ code: refusal(error), draft, revision: (state.revision ?? 0) + 1 });
   }
   const path = '/o/' + organizationId + '/meetings/providers';
   revalidatePath(path);

@@ -1,0 +1,11 @@
+# Optional. Mounts the client secret of the one sign-in provider for the whole deployment, for the web tier
+# alone. Use it with compose.yaml, on every command, and set ENSEMUS_OIDC_DISCOVERY_URL, ENSEMUS_OIDC_CLIENT_ID
+# and ENSEMUS_OIDC_NAME (docs/guides/operator/identity-providers.md).
+services:
+  web:
+    environment:
+      ENSEMUS_OIDC_CLIENT_SECRET_FILE: /run/secrets/oidc_client_secret
+    secrets: [oidc_client_secret]
+secrets:
+  oidc_client_secret:
+    file: ${ENSEMUS_SECRETS_DIR:-../../.local/secrets}/oidc_client_secret

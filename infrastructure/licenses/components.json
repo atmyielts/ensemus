@@ -94,6 +94,55 @@
         "note": "Local font bytes from Fontsource package 5.3.0, stored at apps/web/src/app/fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2, with the unmodified SIL Open Font License in its adjacent OFL.txt. Upstream authorship and terms are preserved in that notice; this is not legal approval."
       },
       {
+        "name": "Space Grotesk variable extended Latin",
+        "version": "sha256:952dddb45d2f96f71cbf3b7f510b24379afc3c89ea02fcf89d377b45d62c0166",
+        "license": "OFL-1.1",
+        "distributed_in": ["web_image", "sovereign_bundle"],
+        "note": "Local font bytes from Fontsource package 5.3.1, stored at apps/web/src/app/fonts/space-grotesk/space-grotesk-latin-ext-wght-normal.woff2, with the unmodified SIL Open Font License in its adjacent OFL.txt. Upstream authorship and terms are preserved in that notice; this is not legal approval."
+      },
+      {
+        "name": "IBM Plex Sans variable extended Latin",
+        "version": "sha256:d160e20920ae4d6556518d352d3af27a74e9b0de3d8fe17b1c1044fc75aa2f81",
+        "license": "OFL-1.1",
+        "distributed_in": ["web_image", "sovereign_bundle"],
+        "note": "Local font bytes from Fontsource package 5.3.1, stored at apps/web/src/app/fonts/ibm-plex-sans/ibm-plex-sans-latin-ext-wght-normal.woff2, with the unmodified SIL Open Font License in its adjacent OFL.txt. Upstream authorship and terms are preserved in that notice; this is not legal approval."
+      },
+      {
+        "name": "IBM Plex Sans variable Cyrillic",
+        "version": "sha256:9409ee21811f0f5272b7e1d828fe8838005b0573481ef906e7e55b63f6610ab0",
+        "license": "OFL-1.1",
+        "distributed_in": ["web_image", "sovereign_bundle"],
+        "note": "Local font bytes from Fontsource package 5.3.1, stored at apps/web/src/app/fonts/ibm-plex-sans/ibm-plex-sans-cyrillic-wght-normal.woff2, with the unmodified SIL Open Font License in its adjacent OFL.txt. Upstream authorship and terms are preserved in that notice; this is not legal approval."
+      },
+      {
+        "name": "IBM Plex Sans variable extended Cyrillic",
+        "version": "sha256:7d0037a170882a49e65a45c38ef195237bb07b1cc791d078379f0ac0d7ae1935",
+        "license": "OFL-1.1",
+        "distributed_in": ["web_image", "sovereign_bundle"],
+        "note": "Local font bytes from Fontsource package 5.3.1, stored at apps/web/src/app/fonts/ibm-plex-sans/ibm-plex-sans-cyrillic-ext-wght-normal.woff2, with the unmodified SIL Open Font License in its adjacent OFL.txt. Upstream authorship and terms are preserved in that notice; this is not legal approval."
+      },
+      {
+        "name": "IBM Plex Mono extended Latin regular",
+        "version": "sha256:7ba7a2b0f611cda114878d9412ed356481ee5232c7b188ac2fad4d01dd6c4263",
+        "license": "OFL-1.1",
+        "distributed_in": ["web_image", "sovereign_bundle"],
+        "note": "Local font bytes from Fontsource package 5.3.2, stored at apps/web/src/app/fonts/ibm-plex-mono/ibm-plex-mono-latin-ext-400-normal.woff2, with the unmodified SIL Open Font License in its adjacent OFL.txt. Upstream authorship and terms are preserved in that notice; this is not legal approval."
+      },
+      {
+        "name": "IBM Plex Mono Cyrillic regular",
+        "version": "sha256:1431edf60f08a3d3c88c83a2919cfce1b53149939375adb2ac4f587efeed80af",
+        "license": "OFL-1.1",
+        "distributed_in": ["web_image", "sovereign_bundle"],
+        "note": "Local font bytes from Fontsource package 5.3.2, stored at apps/web/src/app/fonts/ibm-plex-mono/ibm-plex-mono-cyrillic-400-normal.woff2, with the unmodified SIL Open Font License in its adjacent OFL.txt. Upstream authorship and terms are preserved in that notice; this is not legal approval."
+      },
+      {
+        "name": "IBM Plex Mono extended Cyrillic regular",
+        "version": "sha256:f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe",
+        "license": "OFL-1.1",
+        "distributed_in": ["web_image", "sovereign_bundle"],
+        "note": "Local font bytes from Fontsource package 5.3.2, stored at apps/web/src/app/fonts/ibm-plex-mono/ibm-plex-mono-cyrillic-ext-400-normal.woff2, with the unmodified SIL Open Font License in its adjacent OFL.txt. Upstream authorship and terms are preserved in that notice; this is not legal approval."
+      },
+      {
         "name": "shadcn/ui radix-nova source components",
         "version": "4.23.0",
         "license": "MIT",

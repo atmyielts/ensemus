@@ -3,76 +3,85 @@ import { randomUUID } from 'node:crypto';
 import type { ProcessRunView } from '@ensemus/application/process-runs';
 import Link from 'next/link';
 import { ProcessEmailForm } from './process-email-form';
-import { stepStatusText, stepKindNames, runCodeText, liveRun } from '@/lib/process-run-present';
+import {
+  stepStatusText,
+  stepKindNames,
+  stepOrderText,
+  readyMadeText,
+  runCodeText,
+  liveRun,
+} from '@/lib/process-run-present';
+import { ENGLISH, type Text } from '@/lib/text';
 export function ProcessStepList({
   organizationId,
   run,
+  t = ENGLISH,
 }: {
   organizationId: string;
   run: ProcessRunView;
+  t?: Text;
 }) {
   const base = `/o/${organizationId}`;
   return (
     <Card asChild>
       <section className="card" aria-labelledby="workflow-steps">
-        <h2 id="workflow-steps">Workflow steps</h2>
+        <h2 id="workflow-steps">{t('Workflow steps')}</h2>
         <ol className="list">
           {run.steps.map((step) => (
             <li key={step.key} className="block">
               <div className="spread">
-                <h3>{step.label}</h3>
+                <h3>{readyMadeText(step.label, t)}</h3>
                 <span
                   className={`badge ${step.status === 'done' ? 'done' : step.status === 'failed' ? 'bad' : step.status === 'waiting' ? 'active' : ''}`}
                 >
-                  {stepStatusText(step.status)}
+                  {t(stepStatusText(step.status))}
                 </span>
               </div>
               <small>
-                {stepKindNames[step.kind]} ·{' '}
-                {step.after.length
-                  ? `Waits for ${step.after.map((key) => run.steps.find((before) => before.key === key)?.label ?? 'a step that is no longer listed').join('; ')}`
-                  : 'First step'}
+                {t(stepKindNames[step.kind])} · {stepOrderText(step.after, run.steps, t)}
               </small>
               {step.stopCode && (
-                <p className="notice gap-above-small">{runCodeText(step.stopCode)}</p>
+                <p className="notice gap-above-small">{runCodeText(step.stopCode, t)}</p>
               )}
               {step.status === 'skipped' && (
                 <p className="muted gap-above-small">
-                  This step did not happen because the workflow stopped.
+                  {t('This step did not happen because the workflow stopped.')}
                 </p>
               )}
               <ul className="studio-links gap-above-small">
                 {step.workUnitId ? (
                   <li className="link-line">
-                    <Link href={`${base}/work/${step.workUnitId}`}>Open this step’s work</Link>
+                    <Link href={`${base}/work/${step.workUnitId}`}>
+                      {t('Open this step’s work')}
+                    </Link>
                   </li>
                 ) : (
                   <li className="muted">
                     <small>
                       {step.status === 'pending'
-                        ? 'Its work is created when the step starts.'
-                        : 'No work was created for this step.'}
+                        ? t('Its work is created when the step starts.')
+                        : t('No work was created for this step.')}
                     </small>
                   </li>
                 )}
                 {step.approvalId && (
                   <li className="link-line">
                     <Link href={`${base}/approvals/${step.approvalId}`}>
-                      Open the exact approval
+                      {t('Open the exact approval')}
                     </Link>
                   </li>
                 )}
                 {step.externalActionId && (
                   <li className="link-line">
                     <Link href={`${base}/external-actions/${step.externalActionId}`}>
-                      Open the outside action and its delivery
+                      {t('Open the outside action and its delivery')}
                     </Link>
                   </li>
                 )}
                 {step.agentRunId && (
                   <li className="link-line">
                     <Link href={`${base}/assistants/${step.agentRunId}`}>
-                      Open the assistant’s activity
+                      {t('Open the assistant’s activity')}
                     </Link>
                   </li>
                 )}
@@ -85,7 +94,7 @@ export function ProcessStepList({
                 step.status === 'waiting' &&
                 !step.externalActionId && (
                   <details className="gap-above-small">
-                    <summary>Write the email for this step</summary>
+                    <summary>{t('Write the email for this step')}</summary>
                     <ProcessEmailForm
                       organizationId={organizationId}
                       runId={run.id}
@@ -95,9 +104,9 @@ export function ProcessStepList({
                   </details>
                 )}
               <details className="gap-above-small">
-                <summary>Technical details</summary>
+                <summary>{t('Technical details')}</summary>
                 <p className="gap-above-small">
-                  Step key: <code>{step.key}</code>
+                  {t.parts('Step key: {key}', { key: <code>{step.key}</code> })}
                 </p>
               </details>
             </li>

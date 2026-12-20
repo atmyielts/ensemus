@@ -6,15 +6,22 @@
 // checks. The Sovereign round has outside names unreachable, using the air-gap overlay. It does not count
 // outbound packets, which is the air-gap gate's job, so this does not stand in for that gate.
 //
+// It removes its project's volumes before, between and after the rounds, so it runs only as a project of its
+// own: `ensemus-parity-<process id>`, or a disposable COMPOSE_PROJECT_NAME. Any other name is refused before
+// anything is stopped or deleted, an install's own `ensemus` included.
+//
 // This has not run yet. See docs/06-delivery/m9p-slices.md for what it still needs.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { disposableParityProject } from './test-stack-settings.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const results = join(root, '.local', 'parity');
 const release = process.argv.includes('--release');
+// Every compose call below, and the suite's own, take the project from here.
+process.env.COMPOSE_PROJECT_NAME = disposableParityProject(process.env.COMPOSE_PROJECT_NAME);
 
 const importTs = (path) => import(pathToFileURL(join(root, path)).href);
 const { COMMERCIAL_MODES, compareReports, describeOutcome } =

@@ -8,6 +8,8 @@ import { catalogCommand } from './ops-catalog';
 import { deskCommand } from './ops-desk';
 import { eraseCommand } from './ops-erase';
 import { incidentCommand } from './ops-incident';
+import { sealingCommand } from './ops-sealing';
+import { invoiceCommand } from './ops-invoice';
 import { tenantCommand } from './ops-tenant';
 
 const log = createLogger('ops');
@@ -19,6 +21,8 @@ const AREAS: Readonly<Record<string, (args: string[]) => Promise<number>>> = {
   erase: eraseCommand,
   desk: deskCommand,
   incident: incidentCommand,
+  sealing: sealingCommand,
+  invoice: invoiceCommand,
 };
 
 async function main() {

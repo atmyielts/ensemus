@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { useActionState } from 'react';
 import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice } from '@/components/ui';
+import { useText } from '@/components/words';
 import {
   createConnectionFormAction,
   type ConnectionFormState,
@@ -26,21 +27,22 @@ export function NewConnectionForm({
   connectors: ReadonlyArray<{ type: string; label: string }>;
   requestKey: string;
 }) {
+  const t = useText('connection');
   const [state, action] = useActionState(createConnectionFormAction, INITIAL);
   const values = state.values;
   return (
     <>
-      <ErrorNotice code={state.code} />
+      <ErrorNotice code={state.code} message={state.message} />
       {state.created && (
         <p className="notice good" role="status">
-          Connection added. Any credential you gave is sealed, and cannot be read back.
+          {t('Connection added. Any credential you gave is sealed, and cannot be read back.')}
         </p>
       )}
       <form className="fields" action={action}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <input type="hidden" name="requestKey" value={requestKey} />
         <Label>
-          Kind
+          {t('Kind', undefined, 'connection')}
           <NativeSelect
             key={values?.connectorType ?? ''}
             name="connectorType"
@@ -48,7 +50,7 @@ export function NewConnectionForm({
             defaultValue={values?.connectorType ?? ''}
           >
             <option value="" disabled>
-              Choose a kind
+              {t('Choose a kind')}
             </option>
             {connectors.map((connector) => (
               <option key={connector.type} value={connector.type}>
@@ -58,8 +60,8 @@ export function NewConnectionForm({
           </NativeSelect>
         </Label>
         <Label>
-          Name
-          <small>What people choose from. For example, the team or the purpose.</small>
+          {t('Name')}
+          <small>{t('What people choose from. For example, the team or the purpose.')}</small>
           <Input
             name="displayName"
             required
@@ -69,10 +71,10 @@ export function NewConnectionForm({
           />
         </Label>
         <fieldset className="group">
-          <legend>For email</legend>
+          <legend>{t('For email')}</legend>
           <Label>
-            Sends as
-            <small>The one address this connection may send from.</small>
+            {t('Sends as')}
+            <small>{t('The one address this connection may send from.')}</small>
             <Input
               name="fromAddress"
               type="email"
@@ -81,8 +83,8 @@ export function NewConnectionForm({
             />
           </Label>
           <Label>
-            Sender name
-            <small>Optional.</small>
+            {t('Sender name')}
+            <small>{t('Optional.')}</small>
             <Input
               name="fromName"
               maxLength={120}
@@ -92,10 +94,10 @@ export function NewConnectionForm({
           </Label>
         </fieldset>
         <fieldset className="group">
-          <legend>For email and meeting notes</legend>
+          <legend>{t('For email and meeting notes')}</legend>
           <Label>
-            Name on the server certificate
-            <small>Use the certificate name your operator gave you.</small>
+            {t('Name on the server certificate')}
+            <small>{t('Use the certificate name your operator gave you.')}</small>
             <Input
               name="tlsServerName"
               maxLength={253}
@@ -104,19 +106,22 @@ export function NewConnectionForm({
             />
           </Label>
           <Label>
-            Credential
-            <small>Sealed as soon as it arrives. Nobody can read it back, including you.</small>
+            {t('Credential')}
+            <small>
+              {t('Sealed as soon as it arrives. Nobody can read it back, including you.')}
+            </small>
             <Input name="credential" type="password" maxLength={4096} autoComplete="off" />
           </Label>
         </fieldset>
         {connectors.some(({ type }) => type === 'mcp_server') && (
           <fieldset className="group">
-            <legend>For tools from another system</legend>
+            <legend>{t('For tools from another system')}</legend>
             <Label>
-              Where its tools are
+              {t('Where its tools are')}
               <small>
-                The last part of its address, starting with a slash. Leave it empty for /mcp.
-                Whoever set up Ensemus for your company chose which system this is.
+                {t(
+                  'The last part of its address, starting with a slash. Leave it empty for /mcp. Whoever set up Ensemus for your company chose which system this is.',
+                )}
               </small>
               <Input
                 name="toolPath"
@@ -129,7 +134,7 @@ export function NewConnectionForm({
           </fieldset>
         )}
         <div>
-          <SubmitButton>Add connection</SubmitButton>
+          <SubmitButton>{t('Add connection')}</SubmitButton>
         </div>
       </form>
     </>

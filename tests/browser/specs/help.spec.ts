@@ -4,7 +4,14 @@
 import type { Page } from '@playwright/test';
 import { GUIDE_PAGES } from '../../../apps/web/src/generated/guides';
 import { expect, test } from '../support/fixtures';
-import { axeFindings, saveLook, sidewaysOverflow, THEMES, WIDTHS } from '../support/look';
+import {
+  axeFindings,
+  saveLook,
+  sidewaysOverflow,
+  switchTheme,
+  THEMES,
+  WIDTHS,
+} from '../support/look';
 
 // The same default as compose.yaml.
 const MODE = (process.env.ENSEMUS_MODE ?? 'sovereign') as 'cloud' | 'byom' | 'sovereign';
@@ -16,7 +23,7 @@ const NO_PAGES = 'No guide is compiled in yet, so there is no page to open.';
 async function scanEverywhere(page: Page, name: string) {
   const problems: Record<string, unknown> = {};
   for (const theme of THEMES) {
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+    await switchTheme(page, theme);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: width === 375 ? 812 : 800 });
       const label = `${theme}-${width}`;
@@ -46,7 +53,7 @@ const focusedLink = (page: Page) =>
   });
 
 /** Presses Tab until a link of this name has focus. Reaching it this way is the test. */
-async function tabTo(page: Page, name: string, limit = 20) {
+async function tabTo(page: Page, name: string, limit = 22) {
   for (let presses = 0; presses < limit; presses += 1) {
     await page.keyboard.press('Tab');
     const stop = await focusedLink(page);

@@ -42,6 +42,8 @@ describe('what the page says about the checks', () => {
       view({ state: 'failed' }),
       view({ outdated: 'expired' }),
       view({ outdated: 'model_changed' }),
+      view({ outdated: 'skills_not_checked' }),
+      view({ outdated: 'limits_changed' }),
       view({ report: scripted }),
     ])
       expect(summariseChecks(other).usable).toBe(false);
@@ -93,6 +95,8 @@ describe('what the page says about the checks', () => {
       view({ report: scripted }),
       view({ outdated: 'expired' }),
       view({ outdated: 'model_changed' }),
+      view({ outdated: 'skills_not_checked' }),
+      view({ outdated: 'limits_changed' }),
       ...Object.keys(STOPPED).map((outcomeCode) =>
         view({ state: 'stopped', report: null, outcomeCode }),
       ),
@@ -106,7 +110,7 @@ describe('what the page says about the checks', () => {
   });
 
   it('gives time in words', () => {
-    expect([0, 1_000, 12_400, 89_000, 150_000].map(durationWords)).toEqual([
+    expect([0, 1_000, 12_400, 89_000, 150_000].map((ms) => durationWords(ms))).toEqual([
       '1 second',
       '1 second',
       '12 seconds',

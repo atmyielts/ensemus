@@ -1,4 +1,5 @@
 import { businessPayload } from './business-action-payload';
+import { ENGLISH, phrase, phrases, type Text } from './text';
 export type BusinessRevisionField = {
   name: string;
   label: string;
@@ -9,19 +10,33 @@ export type BusinessRevisionField = {
   clearable?: boolean;
   cleared?: boolean;
 };
+/** The fields a proposal can change, named as `title` names them, so each one is asked for in the dictionary. */
+const TITLES: Record<string, string> = phrases({
+  status: phrase('Status'),
+  stage: 'Stage',
+  next_step: 'Next step',
+  job_title: 'Job title',
+  close_on: 'Close on',
+  priority: 'Priority',
+  assignee_ref: 'Assignee ref',
+  due_on: 'Due on',
+  memo: 'Memo',
+  reference: 'Reference',
+});
 const title = (name: string) =>
-  name.replaceAll('_', ' ').replace(/^./, (letter) => letter.toUpperCase());
+  TITLES[name] ?? name.replaceAll('_', ' ').replace(/^./, (letter) => letter.toUpperCase());
 /** Describes only the reviewed values; source identity and version are never editable inputs. */
 export function businessRevisionFields(
   tool: string,
   payload: unknown,
+  t: Text = ENGLISH,
 ): BusinessRevisionField[] | null {
   const p = businessPayload(tool, payload);
   if (!p) return null;
   if (p.kind === 'update')
     return Object.entries(p.data.changes).map(([name, value]) => ({
       name: 'change.' + name,
-      label: title(name),
+      label: t(title(name)),
       value: value === null ? '' : String(value),
       maxLength: 8000,
       required: false,
@@ -32,7 +47,7 @@ export function businessRevisionFields(
     return [
       {
         name: 'body',
-        label: 'Internal note',
+        label: t('Internal note'),
         value: p.data.body,
         maxLength: 8000,
         required: true,
@@ -42,29 +57,35 @@ export function businessRevisionFields(
   return [
     {
       name: 'customer_ref',
-      label: 'Customer reference',
+      label: t('Customer reference'),
       value: p.data.customer_ref,
       maxLength: 200,
       required: true,
     },
-    { name: 'currency', label: 'Currency', value: p.data.currency, maxLength: 3, required: true },
+    {
+      name: 'currency',
+      label: t('Currency'),
+      value: p.data.currency,
+      maxLength: 3,
+      required: true,
+    },
     {
       name: 'due_on',
-      label: 'Due date (YYYY-MM-DD)',
+      label: t('Due date (YYYY-MM-DD)'),
       value: p.data.due_on ?? '',
       maxLength: 10,
       required: false,
     },
     {
       name: 'reference',
-      label: 'Reference',
+      label: t('Reference'),
       value: p.data.reference ?? '',
       maxLength: 200,
       required: false,
     },
     {
       name: 'memo',
-      label: 'Memo',
+      label: t('Memo'),
       value: p.data.memo ?? '',
       maxLength: 1000,
       required: false,
@@ -73,21 +94,21 @@ export function businessRevisionFields(
     ...p.data.lines.flatMap((line, index) => [
       {
         name: `line.${index}.description`,
-        label: `Line ${index + 1}: description`,
+        label: t('Line {number}: description', { number: index + 1 }),
         value: line.description,
         maxLength: 500,
         required: true,
       },
       {
         name: `line.${index}.quantity`,
-        label: `Line ${index + 1}: quantity`,
+        label: t('Line {number}: quantity', { number: index + 1 }),
         value: line.quantity,
         maxLength: 26,
         required: true,
       },
       {
         name: `line.${index}.unit_price`,
-        label: `Line ${index + 1}: unit price`,
+        label: t('Line {number}: unit price', { number: index + 1 }),
         value: line.unit_price,
         maxLength: 26,
         required: true,

@@ -185,7 +185,10 @@ describe('the worker', () => {
   const main = read('workers/workflow/src/main.ts');
 
   it('traces its Activities through the interceptor', () => {
-    expect(main).toContain('interceptors: { activity: [activityTracing()] }');
+    // Tracing comes first, so it also sees an Activity that the restore lock (ADR-073) made wait.
+    expect(main).toContain(
+      'interceptors: { activity: [activityTracing(), restoreLockInterceptor(restoreLock)] }',
+    );
   });
 
   it('installs the runtime first, so that a bad setting is logged safely', () => {

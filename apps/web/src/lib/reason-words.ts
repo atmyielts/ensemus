@@ -1,15 +1,17 @@
 // What a recorded reason means, in a sentence a person can act on (UX-11). Records keep short codes,
 // and no page shows one: an unknown code gets the list's own plain sentence, never the code itself. The
-// lists the services own are typed or tested here, so a new reason fails a check until it has words.
+// lists the services own are typed or tested here, so a new reason fails a check until it has words. They answer in
+// English, and whoever shows one asks for it in the reader's language: t(sharingReason(code)).
 import type { AiReasonCode } from '@ensemus/domain/ai';
 import type { SyncErrorCode } from '@ensemus/domain/connector';
+import { phrase, phrases } from './text';
 
 const words = (entries: Record<string, string>, otherwise: string) => {
   const known = new Map(Object.entries(entries));
   return (code: string): string => known.get(code) ?? otherwise;
 };
 
-const SHARING: Record<AiReasonCode, string> = {
+const SHARING: Record<AiReasonCode, string> = phrases({
   ALLOWED: 'Your company’s rules allow it.',
   ENTITLEMENT_DENIED: 'Your plan does not include this.',
   CLASS_DENIED: 'The information is more sensitive than this kind of AI model may receive.',
@@ -47,11 +49,11 @@ const SHARING: Record<AiReasonCode, string> = {
   SCOPE_NOT_GRANTED: 'The connected account was not given permission for this.',
   CONNECTION_NOT_YOURS: 'The connected account belongs to someone else.',
   CONNECTION_TYPE_MISMATCH: 'The connected account is the wrong kind for this.',
-};
+});
 
 /** Why company information was, or would be, sent to an AI model or held back. */
 export const sharingReason = words(
-  {
+  phrases({
     ...SHARING,
     ALLOW: SHARING.ALLOWED,
     EGRESS_DENIED: 'Your company’s rules do not allow it.',
@@ -60,13 +62,13 @@ export const sharingReason = words(
     CREDENTIAL_OR_DISPATCH_UNAVAILABLE: 'The AI model’s account could not be used just then.',
     MODEL_UNAVAILABLE: 'The AI model was not available.',
     SPACE_MISMATCH: 'The document was prepared for a different AI model.',
-  },
-  'It could not be confirmed as allowed, so nothing was sent.',
+  }),
+  phrase('It could not be confirmed as allowed, so nothing was sent.'),
 );
 
 /** Why a rehearsal let a step through, stopped it, or would have asked a person. */
 export const rehearsalReason = words(
-  {
+  phrases({
     MODEL_NOT_CALLED: 'Played by a script. No AI model was called.',
     GRANTED_READ: 'It may read this.',
     GRANTED_DRAFT: 'It may prepare a draft.',
@@ -96,13 +98,13 @@ export const rehearsalReason = words(
     SPEC_HASH_MISMATCH: 'The draft changed while it was being rehearsed.',
     PATH_OUT_OF_ORDER: 'The steps ran in the wrong order.',
     PATH_UNKNOWN_STEP: 'The rehearsal met a step this draft does not have.',
-  },
-  'This step could not be checked, so it does not count as passed.',
+  }),
+  phrase('This step could not be checked, so it does not count as passed.'),
 );
 
 /** Why Company Pulse is pointing something out. */
 export const pulseReason = words(
-  {
+  phrases({
     ...SHARING,
     WORK_LINKED: 'This is the work it belongs to.',
     WORK_OVERDUE: 'Its due date has passed.',
@@ -119,13 +121,13 @@ export const pulseReason = words(
     TOOL_NOT_CONNECTED: 'The service it needs is not connected.',
     AGENT_RUN_STOPPED: 'An assistant stopped before it finished.',
     AGENT_RUN_FAILED: 'An assistant could not finish.',
-  },
-  'It stopped, and needs a person to look at it.',
+  }),
+  phrase('It stopped, and needs a person to look at it.'),
 );
 
 /** Why a document could not be made searchable, and what the person who added it can do. */
 export const documentReason = words(
-  {
+  phrases({
     UNSUPPORTED_FORMAT: 'This kind of file cannot be read. Save it in another format and add that.',
     TOO_LARGE: 'It is too large to read. Split it into smaller documents.',
     EMPTY_DOCUMENT: 'There is no text in it.',
@@ -134,14 +136,15 @@ export const documentReason = words(
     ENCRYPTED_DOCUMENT: 'It is protected by a password. Remove the password and add it again.',
     NEEDS_OCR: 'It is a picture of text, such as a scan. Add a copy with text you can select.',
     MALFORMED_DOCUMENT: 'The file is damaged. Save it again from the program that made it.',
-    SCAN_FLAGGED: 'The virus check found something unsafe in it, so it was not kept.',
+    SCAN_FLAGGED:
+      'The virus check found something unsafe in it. It is still stored, but nobody can search it or download it here. Add a clean copy, or remove the source.',
     SCAN_FAILED: 'The virus check could not finish, so it was not used. Try adding it again.',
     STORE_UNAVAILABLE: 'File storage was not available. Try adding it again later.',
-  },
-  'It could not be read. Try saving it again, or in another format.',
+  }),
+  phrase('It could not be read. Try saving it again, or in another format.'),
 );
 
-const CONNECTION: Record<SyncErrorCode, string> = {
+const CONNECTION: Record<SyncErrorCode, string> = phrases({
   SYNC_FAILED: 'The last update did not finish. Ensemus tries again by itself.',
   SYNC_UNAVAILABLE: 'The service was not available. Ensemus tries again by itself.',
   SYNC_TIMEOUT: 'The service took too long to answer. Ensemus tries again by itself.',
@@ -151,22 +154,22 @@ const CONNECTION: Record<SyncErrorCode, string> = {
   SYNC_AUTH_FAILED: 'The service no longer accepts this sign-in. Revoke it and connect it again.',
   CONFIG_INVALID: 'A setting for this connection is not right. Revoke it and connect it again.',
   CREDENTIAL_UNAVAILABLE: 'Its saved sign-in could not be used. Revoke it and connect it again.',
-};
+});
 
 /** What went wrong the last time a connection was used. */
 export const connectionReason = words(
-  {
+  phrases({
     ...CONNECTION,
     CONNECTOR_READ_FAILED: 'Some items could not be read. Ensemus tries again by itself.',
     MCP_UNAVAILABLE: 'The tool server was not available.',
     MCP_DEFINITION_REJECTED: 'One of its tools was described in a way Ensemus cannot accept.',
-  },
+  }),
   CONNECTION.SYNC_FAILED,
 );
 
 /** Why a removed document is not confirmed as gone everywhere yet. */
 export const removalReason = words(
-  {
+  phrases({
     RAW_SOURCE_UNCONFIRMED: 'The original file has not been confirmed as deleted from storage.',
     DELEGATED_WORK_PURGE_UNCONFIRMED:
       'Work made from this document has not been confirmed as gone.',
@@ -174,6 +177,6 @@ export const removalReason = words(
     OBJECT_WRITER_UNCONFIRMED: 'A copy was still being saved, and has to settle before it can go.',
     TRANSCRIPT_PURGE_UNCONFIRMED: 'An assistant’s notes from it have not been confirmed as gone.',
     LEGAL_HOLD_ACTIVE: 'A legal hold keeps it from being deleted.',
-  },
-  'The last check could not confirm that every copy is gone. It is checked again.',
+  }),
+  phrase('The last check could not confirm that every copy is gone. It is checked again.'),
 );

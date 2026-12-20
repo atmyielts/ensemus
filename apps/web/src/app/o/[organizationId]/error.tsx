@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { PageHead } from '@/components/ui';
+import { useText } from '@/components/words';
 
 // Keeps the navigation in place when one page fails, so there is always a way on from here.
 export default function OrganizationError({
@@ -14,6 +15,7 @@ export default function OrganizationError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useText('shell');
   const { organizationId } = useParams<{ organizationId: string }>();
   // Asks the server again: on its own, reset only redraws what the browser already has, which here is
   // the failure.
@@ -24,37 +26,48 @@ export default function OrganizationError({
       router.refresh();
       reset();
     });
-  return (
+  const page = (
     <>
       <PageHead
-        title="This page could not be shown"
-        description="Something went wrong on our side, not because of anything you did."
+        title={t('This page could not be shown')}
+        description={t('Something went wrong on our side, not because of anything you did.')}
       />
       <Card asChild>
         <div className="card">
           <p role="alert">
-            Nothing you saved has been lost, and the rest of Ensemus should still work. Try this
-            page again, or go back to Home and carry on from there.
+            {t(
+              'Nothing you saved has been lost, and the rest of Ensemus should still work. Try this page again, or go back to Home and carry on from there.',
+            )}
           </p>
           <div className="row">
             <button type="button" onClick={tryAgain}>
-              Try again
+              {t('Try again')}
             </button>
             <Link className="button secondary" href={`/o/${organizationId}`}>
-              Go to Home
+              {t('Go to Home')}
             </Link>
           </div>
         </div>
       </Card>
       {error.digest && (
         <details className="error-reference gap-above-large">
-          <summary>If this keeps happening</summary>
+          <summary>{t('If this keeps happening')}</summary>
           <p>
-            Give your administrator this reference, so they can find what went wrong:{' '}
-            <code>{error.digest}</code>
+            {t.parts(
+              'Give your administrator this reference, so they can find what went wrong: {code}',
+              { code: <code>{error.digest}</code> },
+            )}
           </p>
         </details>
       )}
     </>
+  );
+  // The page around it may be one still in English, and says so.
+  return t.language === 'en' ? (
+    page
+  ) : (
+    <div className="contents" lang={t.language}>
+      {page}
+    </div>
   );
 }

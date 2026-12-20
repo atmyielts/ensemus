@@ -5,7 +5,7 @@ area: work
 tickets: [WORK-01]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/work/repeating/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/new/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/[scheduleId]/page.tsx, apps/web/src/components/work/schedule-form.tsx, apps/web/src/server/work-schedule-actions.ts, packages/application/src/work-schedules.ts, packages/application/src/work-schedule-due.ts, packages/domain/src/recurrence.ts, packages/database/migrations/0860_work_schedules.sql, packages/database/migrations/0861_scheduled_assistant_runs.sql]
+sources: [apps/web/src/app/o/[organizationId]/work/repeating/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/new/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/[scheduleId]/page.tsx, apps/web/src/app/o/[organizationId]/work/repeating/[scheduleId]/change/page.tsx, apps/web/src/app/api/v1/organizations/[organizationId]/work-schedules/route.ts, apps/web/src/components/work/schedule-form.tsx, apps/web/src/server/work-schedule-actions.ts, packages/application/src/work-schedules.ts, packages/application/src/work-schedule-due.ts, packages/domain/src/recurrence.ts, packages/database/migrations/0860_work_schedules.sql, packages/database/migrations/0861_scheduled_assistant_runs.sql, apps/web/src/app/o/[organizationId]/work/new/page.tsx, apps/web/src/app/o/[organizationId]/work/page.tsx]
 tests: []
 ---
 
@@ -22,7 +22,7 @@ Open **Work**, press **New work**, then follow **Set up repeating work** below t
 | Field | What to put |
 |---|---|
 | **What should be true each time?** | The title every piece of work gets |
-| **Pattern** and **How often** | By day, week or month, and whether it is every one or every second one |
+| **Pattern** and **How often** | By day, week or month, and a number: 1 is every one, 2 is every second one, and so on |
 | **On these days** | For a weekly pattern. Choose at least one |
 | **Day of the month** | For a monthly pattern. A shorter month uses its last day |
 | **Time** and **Time zone** | A clock time, and the place whose clock shows it |
@@ -41,13 +41,18 @@ When the clocks change, the time on the clock stays the same.
 
 ## See what it has done
 
-Each one has its own page. It shows the next three dates, and what the latest dates came to, with a link to each piece of work.
+To find it later, open **Work**, press **New work**, follow **Set up repeating work**, then press **Repeating work** at the top to see the list. Choose one there to open its own page. It shows the next three dates, and what the latest dates came to, with a link to each piece of work.
 
 You see your own. Owners and admins see everyone's, except those for restricted work and those for projects they cannot see.
 
 ## Change, pause or end it
 
-What you saved cannot be edited. To change it, end it and save another.
+What you saved stays as it was. To change it, put a changed copy in its place.
+
+1. Open its page and press **Copy and change**. The form is filled in from the old one.
+2. Change what you need, and press **Save and end the old one**.
+
+The new one starts and the old one ends in the same step, so no date is missed or made twice. Work already created stays. The copy belongs to whoever saves it, and it starts even if the old one was paused. An owner or admin who copies someone else's gets the work from then on.
 
 - **Pause** stops it for now. Owners and admins can pause someone else's. Only the person it belongs to can start it again.
 - **End it for good** cannot be undone. Work it already created stays.
@@ -62,4 +67,4 @@ If Ensemus was not running for a while, or your company was suspended, only the 
 
 ## What it cannot do yet
 
-It creates work for people. It cannot start a workflow or an assistant.
+It creates work, and can start an assistant on it. It cannot start a workflow. You can also set it up from your own code. See [The public API](public-api.md).

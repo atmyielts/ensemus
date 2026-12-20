@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { NOTIFICATION_TOPIC_LABELS } from './mail';
 import { renderMail, type MailContent } from './mail-templates';
+import { MESSAGE_WORDS, messageLanguage, messageText } from './mail-words';
+import { notificationTitle, TITLED_NOTIFICATION_KINDS } from './notification-copy';
+import { NOTIFICATION_TITLE_WORDS } from './notification-words';
 
 const LINK = 'https://ensemus.example/reset-password/abc';
 
@@ -158,5 +162,56 @@ describe('platform email words', () => {
     expect(renderMail(ALL[7]!).text).toContain('4 updates');
     expect(renderMail(ALL[7]!).text).toContain('You were put on some work (3)');
     expect(renderMail(ALL[2]!).text).toContain('new@example.com');
+  });
+});
+
+describe('platform email in the language someone chose (ADR-075)', () => {
+  // The fixed names in ALL, which are nobody's words to translate.
+  const NAMES = /Ada|Northwind|Grace|Ensemus|email|https?:\/\/\S+|\S+@\S+/g;
+
+  it('says everything in Russian, and nothing in English', () => {
+    for (const content of ALL) {
+      const mail = renderMail(content, 'ru');
+      expect(mail.html).toContain('<html lang="ru">');
+      expect(`${mail.subject}\n${mail.text}`.replace(NAMES, '')).not.toMatch(/[A-Za-z]/);
+      expect(mail.html.replace(/<[^>]*>/g, '').replace(NAMES, '')).not.toMatch(/[A-Za-z]{3}/);
+    }
+  });
+
+  it('says everything in Uzbek, in the 2021 alphabet', () => {
+    for (const content of ALL) {
+      const mail = renderMail(content, 'uz');
+      const words = `${mail.subject}\n${mail.text}`.replace(NAMES, '');
+      expect(mail.html).toContain('<html lang="uz">');
+      expect(words).not.toMatch(/[og][ʻʼ‘’`']|sh|ch/i);
+      expect(words).not.toMatch(/\b(the|you|your|this|and|for)\b/i);
+    }
+  });
+
+  it('carries the same links, names and numbers in every language', () => {
+    for (const content of ALL) {
+      const links = (text: string) => text.match(/https:\/\/\S+/g);
+      const english = links(renderMail(content).text);
+      for (const language of ['uz', 'ru'] as const)
+        expect(links(renderMail(content, language).text)).toEqual(english);
+    }
+    expect(renderMail(ALL[0]!, 'ru').text).toContain('30');
+    expect(renderMail(ALL[5]!, 'uz').text).toContain('Grace');
+  });
+
+  it('has both languages for every title, topic and place to fill', () => {
+    const titles = [...TITLED_NOTIFICATION_KINDS, 'a.kind.nobody.named'].map(notificationTitle);
+    expect(titles.filter((title) => !Object.hasOwn(NOTIFICATION_TITLE_WORDS, title))).toEqual([]);
+    for (const label of Object.values(NOTIFICATION_TOPIC_LABELS))
+      expect(messageText('ru', label)).not.toBe(label);
+    const places = (words: string) => [...new Set(words.match(/\{\w+\}/g) ?? [])].sort();
+    for (const [english, { uz, ru }] of Object.entries(MESSAGE_WORDS))
+      expect([places(uz), places(ru)], english).toEqual([places(english), places(english)]);
+  });
+
+  it('writes in English when nobody chose, and never reads a name as a place to fill', () => {
+    expect(messageLanguage(null)).toBe('en');
+    expect(messageLanguage('de')).toBe('en');
+    expect(messageText('en', 'Hi {name},', { name: '{organization}' })).toBe('Hi {organization},');
   });
 });

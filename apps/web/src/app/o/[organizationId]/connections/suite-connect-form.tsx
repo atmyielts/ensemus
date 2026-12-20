@@ -6,6 +6,7 @@ import { NativeSelect } from '@/components/ui/native-select';
 import { useActionState } from 'react';
 import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice } from '@/components/ui';
+import { useText } from '@/components/words';
 import { startSuiteConnectionAction, type SuiteConnectFormState } from '@/server/oauth-actions';
 
 const INITIAL: SuiteConnectFormState = {};
@@ -39,6 +40,7 @@ export function SuiteConnectForm({
   platformAvailable: boolean;
   redirectUri: string;
 }) {
+  const t = useText('connection');
   const [state, action] = useActionState(startSuiteConnectionAction, INITIAL);
   const values = state.values?.connectorType === connectorType ? state.values : undefined;
   const chosen = new Set(values?.capabilities ?? capabilities.map((capability) => capability.id));
@@ -46,13 +48,13 @@ export function SuiteConnectForm({
   const prefix = `suite-${connectorType}`;
   return (
     <>
-      {values && <ErrorNotice code={state.code} />}
+      {values && <ErrorNotice code={state.code} message={state.message} />}
       <form className="fields" action={action}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <input type="hidden" name="connectorType" value={connectorType} />
         <Label>
-          Name
-          <small>What people see in lists. For example, the company or the purpose.</small>
+          {t('Name')}
+          <small>{t('What people see in lists. For example, the company or the purpose.')}</small>
           <Input
             name="displayName"
             required
@@ -62,7 +64,7 @@ export function SuiteConnectForm({
           />
         </Label>
         <fieldset className="group">
-          <legend>What Ensemus may do</legend>
+          <legend>{t('What Ensemus may do')}</legend>
           <div className="choice-list">
             {capabilities.map((capability) => (
               <Label key={capability.id} className="choice">
@@ -79,7 +81,9 @@ export function SuiteConnectForm({
           </div>
         </fieldset>
         <details>
-          <summary>Exactly what {providerName} will ask you to allow</summary>
+          <summary>
+            {t('Exactly what {service} will ask you to allow', { service: providerName })}
+          </summary>
           <ul className="list gap-above-small">
             {capabilities.map((capability) => (
               <li key={capability.id} className="block">
@@ -90,10 +94,11 @@ export function SuiteConnectForm({
           </ul>
         </details>
         <Label>
-          Drives to read
+          {t('Drives to read')}
           <small>
-            Optional. Drive IDs, separated by commas. Leave it empty to read every drive the account
-            you connect can see.
+            {t(
+              'Optional. Drive IDs, separated by commas. Leave it empty to read every drive the account you connect can see.',
+            )}
           </small>
           <Input
             name="driveIds"
@@ -103,9 +108,9 @@ export function SuiteConnectForm({
           />
         </Label>
         <Label>
-          Whose app to connect through
+          {t('Whose app to connect through')}
           <small>
-            Ensemus’s own app is the simple choice. Your own app needs the details below.
+            {t('Ensemus’s own app is the simple choice. Your own app needs the details below.')}
           </small>
           <NativeSelect
             key={values?.clientKind ?? ''}
@@ -113,17 +118,19 @@ export function SuiteConnectForm({
             defaultValue={values?.clientKind ?? (platformAvailable ? 'platform' : 'customer')}
           >
             <option value="platform" disabled={!platformAvailable}>
-              {platformAvailable ? 'Ensemus' : 'Ensemus (not set up for your company yet)'}
+              {platformAvailable ? 'Ensemus' : t('Ensemus (not set up for your company yet)')}
             </option>
-            <option value="customer">Your own app</option>
+            <option value="customer">{t('Your own app')}</option>
           </NativeSelect>
         </Label>
         <fieldset className="group">
-          <legend>Only for your own app</legend>
+          <legend>{t('Only for your own app')}</legend>
           <p className="muted">
-            Register this address as the redirect address in your app: <code>{redirectUri}</code>
+            {t.parts('Register this address as the redirect address in your app: {address}', {
+              address: <code>{redirectUri}</code>,
+            })}
           </p>
-          <Label htmlFor={`${prefix}-client-id`}>Client ID</Label>
+          <Label htmlFor={`${prefix}-client-id`}>{t('Client ID')}</Label>
           <Input
             id={`${prefix}-client-id`}
             name="oauthClient"
@@ -132,8 +139,10 @@ export function SuiteConnectForm({
             defaultValue={values?.clientId ?? ''}
           />
           <Label htmlFor={`${prefix}-client-secret`}>
-            Client secret
-            <small>Sealed as soon as it arrives. Nobody can read it back, including you.</small>
+            {t('Client secret')}
+            <small>
+              {t('Sealed as soon as it arrives. Nobody can read it back, including you.')}
+            </small>
           </Label>
           <Input
             id={`${prefix}-client-secret`}
@@ -145,8 +154,8 @@ export function SuiteConnectForm({
           {microsoft && (
             <>
               <Label htmlFor={`${prefix}-tenant`}>
-                Directory (tenant) ID or domain
-                <small>Your Microsoft Entra directory, where your app is registered.</small>
+                {t('Directory (tenant) ID or domain')}
+                <small>{t('Your Microsoft Entra directory, where your app is registered.')}</small>
               </Label>
               <Input
                 id={`${prefix}-tenant`}
@@ -159,12 +168,14 @@ export function SuiteConnectForm({
           )}
         </fieldset>
         <p className="muted">
-          Next you go to {providerName}&apos;s own page to agree. You have ten minutes. Nothing is
-          connected unless you agree there.
+          {t(
+            "Next you go to {service}'s own page to agree. You have ten minutes. Nothing is connected unless you agree there.",
+            { service: providerName },
+          )}
         </p>
         <div>
-          <SubmitButton working={`Opening ${providerName}`}>
-            Continue to {providerName}
+          <SubmitButton working={t('Opening {service}', { service: providerName })}>
+            {t('Continue to {service}', { service: providerName })}
           </SubmitButton>
         </div>
       </form>

@@ -7,6 +7,7 @@ import {
   addUploadedSource,
   addDocumentVersion,
   getSource,
+  openDocumentBytes,
   setSourceGrants,
 } from '@ensemus/application/knowledge/sources';
 import {
@@ -180,6 +181,11 @@ describe('knowledge ingestion, retries and closure', () => {
     expect(parsed).toBe(false);
     expect(await chunksFor(flagged.documentId)).toHaveLength(0);
     expect(await scanStateOf(flagged.documentId)).toBe('infected');
+    // Its original is still stored, and not even its owner can open it.
+    expect(objects.has(knowledgeObjectKey(owner.organizationId, flagged.documentId))).toBe(true);
+    await expect(openDocumentBytes(database.db, store, owner, flagged.documentId)).rejects.toEqual(
+      new AppError('KNOWLEDGE_FILE_INFECTED'),
+    );
     await expect(
       withTenantTx(database.db, service(), (tx) =>
         tx
@@ -204,6 +210,10 @@ describe('knowledge ingestion, retries and closure', () => {
     });
     expect(await chunksFor(source.documentId)).toHaveLength(0);
     expect(await scanStateOf(source.documentId)).toBe('scan_failed');
+    // A check that did not finish found nothing, so the original still opens.
+    expect(
+      (await openDocumentBytes(database.db, store, owner, source.documentId)).body.length,
+    ).toBeGreaterThan(0);
     expect(
       await ingest(source.documentId, { malware: { scan: async () => 'clean' } }),
     ).toMatchObject({ outcome: 'searchable' });

@@ -1,11 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { AppDatabase, TenantContext } from '@ensemus/database';
 import { AUTOMATION_JOBS, runAutomationPass } from './automation-pass';
 import { decidableInChat } from './approvals';
+import { AppError } from './errors';
 
 const service = { actorType: 'service', organizationId: 'org' } as unknown as TenantContext;
 const database = {} as AppDatabase;
 const serving = async () => 'all' as const;
+const open = async () => undefined;
+const locked = async () => {
+  throw new AppError('RESTORE_PENDING');
+};
 
 describe('the automation pass', () => {
   it('runs every job, counts what they did, and keeps going after one fails', async () => {
@@ -21,7 +26,7 @@ describe('the automation pass', () => {
       },
       { name: 'c', run: async () => (ran.push('c'), 1) },
     ];
-    const result = await runAutomationPass(database, service, new Date(), jobs, serving);
+    const result = await runAutomationPass(database, service, new Date(), open, jobs, serving);
     expect(ran).toEqual(['a', 'b', 'c']);
     expect(result.done).toBe(3);
     expect(result.failures.map((failure) => failure.job)).toEqual(['b']);
@@ -34,7 +39,7 @@ describe('the automation pass', () => {
       { name: 'erases', run: async () => ran.push('erases'), inAnyStanding: true as const },
     ];
     const pass = (allowed: 'erasing' | 'nothing') =>
-      runAutomationPass(database, service, new Date(), jobs, async () => allowed);
+      runAutomationPass(database, service, new Date(), open, jobs, async () => allowed);
     await pass('erasing');
     expect(ran).toEqual(['erases']);
     expect(await pass('nothing')).toEqual({ done: 0, failures: [] });
@@ -44,9 +49,26 @@ describe('the automation pass', () => {
     ]);
   });
 
+  it('only erases for a company a restore left locked, and asks about no other (ADR-073 D1)', async () => {
+    const ran: string[] = [];
+    const jobs = [
+      { name: 'acts', run: async () => ran.push('acts') },
+      { name: 'erases', run: async () => ran.push('erases'), inAnyStanding: true as const },
+    ];
+    const asked = vi.fn(locked);
+    const result = await runAutomationPass(database, service, new Date(), asked, jobs, serving);
+    expect(ran).toEqual(['erases']);
+    expect(result.failures).toEqual([]);
+    expect(asked).toHaveBeenCalledWith(service);
+    asked.mockClear();
+    await runAutomationPass(database, service, new Date(), asked, jobs, async () => 'nothing');
+    expect(asked).not.toHaveBeenCalled();
+    expect(ran).toEqual(['erases']);
+  });
+
   it('runs only as a service', async () => {
     const person = { actorType: 'user' } as unknown as TenantContext;
-    await expect(runAutomationPass(database, person, new Date(), [])).rejects.toThrow();
+    await expect(runAutomationPass(database, person, new Date(), open, [])).rejects.toThrow();
   });
 });
 
