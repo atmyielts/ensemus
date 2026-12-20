@@ -310,13 +310,11 @@ export async function reviewConversation(
   const workUnitId = idOrMissing(input.workUnitId);
   return withTenantTx(database, context, async (tx) => {
     const view = await readConversation(tx, context, workUnitId, person);
-    if (person !== context.membershipId)
-      await auditAction(
-        tx,
-        context,
-        'assistant_conversation.read',
-        `membership:${person}/work_unit:${workUnitId}`,
-      );
+    if (person !== context.membershipId) {
+      // One reference to a record, so two records: whose conversation, and about which work.
+      await auditAction(tx, context, 'assistant_conversation.read', `membership:${person}`);
+      await auditAction(tx, context, 'assistant_conversation.read', `work_unit:${workUnitId}`);
+    }
     return view;
   });
 }

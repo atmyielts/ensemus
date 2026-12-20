@@ -12,6 +12,7 @@ import {
 import { createApprovalBinder } from '@ensemus/application/ai-tool-approvals';
 import { externalActionPort } from '@ensemus/application/ai-external-action-port';
 import { createHaltCheck } from '@ensemus/application/ai-halt';
+import { createToolStepStore } from '@ensemus/application/ai-tool-steps';
 import { startAgentRun } from '@ensemus/application/ai-run-control';
 import {
   askMyAssistant,
@@ -45,11 +46,13 @@ import { and, eq, like } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   openAgentTestDatabase,
+  prepareRunInputContext,
   seedActiveProfile,
   seedAgentVersion,
   seedAiTenant,
   seedOrganizationBudget,
   testAgentSpec,
+  withAdmittedRunTx,
   type AiTenant,
   type SeededAgentVersion,
 } from '../helpers/ai/fixtures';
@@ -90,7 +93,7 @@ describe('an assistant for every employee', () => {
     audience: 'company' | 'private' = 'company',
     requestKey = randomUUID(),
   ) => askMyAssistant(app.db, context, { message, audience, requestKey });
-  const setRun = (runId: string, status: 'preparing' | 'running' | 'failed') =>
+  const setRun = (runId: string, status: 'failed') =>
     withRunLookupTx(agent.db, a.organizationId, (tx) =>
       tx.update(agentRuns).set({ status }).where(eq(agentRuns.id, runId)),
     );
@@ -231,8 +234,13 @@ describe('an assistant for every employee', () => {
       });
       expect(view.turns.map((turn) => turn.message)).toEqual(['Something for the owner to check.']);
       const after = await reads(a.owner, 'assistant_conversation.read');
-      expect(after).toHaveLength(before + 1);
-      expect(after.some((row) => row.target.includes(asked.workUnitId))).toBe(true);
+      expect(after).toHaveLength(before + 2);
+      expect(after.map((row) => row.target)).toEqual(
+        expect.arrayContaining([
+          `membership:${a.member.membershipId}`,
+          `work_unit:${asked.workUnitId}`,
+        ]),
+      );
     });
 
     it('shows a member nobody else’s, and another company nothing', async () => {
@@ -288,16 +296,12 @@ describe('an assistant for every employee', () => {
     /** Their own run, moved to running by the agent role, with an email waiting at step 0. */
     const draft = async (audience: 'company' | 'private' = 'company') => {
       const asked = await ask(a.member, 'Reply to the customer.', audience);
-      await setRun(asked.agentRunId, 'preparing');
-      await setRun(asked.agentRunId, 'running');
-      const context = await createAgentContext(agent.db, {
-        organizationId: a.organizationId,
-        initiatorMembershipId: a.member.membershipId,
-        agentRunId: asked.agentRunId,
-      });
+      const context = await prepareRunInputContext(agent.db, a.organizationId, asked.agentRunId);
       const stepId = randomUUID();
       const proposalId = randomUUID();
-      await withTenantTx(agent.db, context, async (tx) => {
+      await withAdmittedRunTx(agent.db, context, async (tx) => {
+        for (const status of ['preparing', 'running'] as const)
+          await tx.update(agentRuns).set({ status }).where(eq(agentRuns.id, asked.agentRunId));
         await tx.insert(executionSteps).values({
           organizationId: a.organizationId,
           id: stepId,
@@ -318,8 +322,17 @@ describe('an assistant for every employee', () => {
           idempotencyKey: `tool:${asked.agentRunId}:0`,
         });
       });
-      const ref = await withTenantTx(agent.db, context, (tx) =>
-        createApprovalBinder({
+      const ref = await withTenantTx(agent.db, context, async (tx) => {
+        // The gateway's own gate: the run is read and admitted first, in the same transaction.
+        await createToolStepStore({
+          database: agent.db,
+          objects: {
+            put: async () => {
+              throw new Error('TEST_UNEXPECTED_OBJECT_PUT');
+            },
+          },
+        }).readRun(tx, context, asked.agentRunId, { lock: true });
+        return createApprovalBinder({
           externalActions: externalActionPort,
           halt: createHaltCheck(),
         }).request(tx, context, {
@@ -330,8 +343,8 @@ describe('an assistant for every employee', () => {
           toolId: 'email.send',
           toolVersion: '1',
           payload: testEmailPayload(),
-        }),
-      );
+        });
+      });
       return { ...asked, ref, proposalId };
     };
     const approverOf = async (approvalId: string) => {
@@ -416,7 +429,11 @@ describe('an assistant for every employee', () => {
 
   it('finishes only a conversation that is yours', async () => {
     const asked = await ask(a.owner);
-    await refusedWith('NOT_FOUND', finishMyConversation(app.db, a.member, asked.workUnitId));
+    // A member may read it and not change it. An owner may change a member's work, and still not finish for them.
+    await refusedWith('FORBIDDEN', finishMyConversation(app.db, a.member, asked.workUnitId));
     await setRun(asked.agentRunId, 'failed');
+    const theirs = await ask(a.member);
+    await refusedWith('NOT_FOUND', finishMyConversation(app.db, a.owner, theirs.workUnitId));
+    await setRun(theirs.agentRunId, 'failed');
   });
 });
