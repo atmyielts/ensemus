@@ -42,6 +42,17 @@ export function parseEgressTarget(value: string | undefined): { host: string; po
   return { host: match[1], port };
 }
 
+/**
+ * How long a quiet connection is kept. A model that thinks before it answers sends nothing for longer than a
+ * mail relay ever would, so its gateway is given more (compose.models.yaml). Whole seconds, up to an hour.
+ */
+export function parseIdleMs(value: string | undefined): number {
+  if (!value) return DEFAULT_IDLE_MS;
+  const seconds = /^[1-9]\d{0,3}$/.test(value) ? Number(value) : Number.NaN;
+  if (!(seconds >= 1 && seconds <= 3600)) throw new Error('INVALID_EGRESS_IDLE');
+  return seconds * 1000;
+}
+
 export function startEgressGateway(options: GatewayOptions): Promise<RunningGateway> {
   const { host, port } = parseEgressTarget(options.target);
   const { log } = options;
@@ -136,6 +147,7 @@ async function main() {
   const gateway = await startEgressGateway({
     target: target ?? '',
     listenPort: DEFAULT_LISTEN_PORT,
+    idleMs: parseIdleMs(process.env.ENSEMUS_EGRESS_IDLE_SECONDS),
     log: {
       info: (event) => log.info(event),
       warn: (event) => log.warn(event),

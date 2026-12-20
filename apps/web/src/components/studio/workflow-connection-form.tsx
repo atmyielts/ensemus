@@ -1,4 +1,6 @@
 'use client';
+import { Label } from '@/components/ui/label';
+
 import { useActionState, useEffect, useRef, useState } from 'react';
 import {
   removeWorkflowConnectionAction,
@@ -8,6 +10,7 @@ import type { ConnectionIdentity } from '@/lib/graph-layout';
 import { useWorkflowEditor, WorkflowReloadFields } from './workflow-editor-state';
 import { ErrorNotice } from '../ui';
 import { SubmitButton } from '../submit-button';
+import { useText } from '../words';
 export function RemoveWorkflowConnection({
   organizationId,
   draftId,
@@ -21,6 +24,7 @@ export function RemoveWorkflowConnection({
   edge: ConnectionIdentity;
   requestKey: string;
 }) {
+  const t = useText('workflow');
   const [state, action] = useActionState<WorkflowConnectionState, FormData>(
       removeWorkflowConnectionAction,
       {},
@@ -45,16 +49,16 @@ export function RemoveWorkflowConnection({
   if (state.receipt)
     return (
       <p role="status" className="notice">
-        The connection removal was recorded.
+        {t('The connection removal was recorded.')}
         {needsReview
-          ? ' The definition changed again. Your other form entries keep their earlier version checks; review the latest saved workflow before continuing.'
+          ? ` ${t('The definition changed again. Your other form entries keep their earlier version checks; review the latest saved workflow before continuing.')}`
           : ''}
       </p>
     );
   return (
-    <form action={action} className="fields" aria-label="Remove this orphan connection">
+    <form action={action} className="fields" aria-label={t('Remove this orphan connection')}>
       <div ref={notice} tabIndex={-1}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
         {state.code === 'VERSION_CONFLICT' && <WorkflowReloadFields />}
       </div>
       <input type="hidden" name="organizationId" value={organizationId} />
@@ -65,23 +69,25 @@ export function RemoveWorkflowConnection({
       <input type="hidden" name="to" value={edge.to} />
       <input type="hidden" name="requestKey" value={requestKey} />
       <p>
-        Neither endpoint is a saved point. You can remove just this connection; every point and
-        other connection is kept.
+        {t(
+          'Neither endpoint is a saved point. You can remove just this connection; every point and other connection is kept.',
+        )}
       </p>
       <noscript>
         <input type="hidden" name="nativeForm" value="yes" />
         <p className="notice">
-          Save edits in your other open forms first. Submitting without JavaScript reloads this
-          saved editor.
+          {t(
+            'Save edits in your other open forms first. Submitting without JavaScript reloads this saved editor.',
+          )}
         </p>
       </noscript>
-      <label className="check">
+      <Label className="check">
         <input type="checkbox" name="confirmed" value="yes" required />
-        Remove only this connection to missing points.
-      </label>
+        {t('Remove only this connection to missing points.')}
+      </Label>
       <div>
-        <SubmitButton className="secondary" working="Removing the saved connection">
-          Remove this connection
+        <SubmitButton className="secondary" working={t('Removing the saved connection')}>
+          {t('Remove this connection')}
         </SubmitButton>
       </div>
     </form>

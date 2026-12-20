@@ -92,7 +92,8 @@ export const invitations = orgSchema.table(
       columns: [t.organizationId, t.invitedByMembershipId],
       foreignColumns: [memberships.organizationId, memberships.id],
     }),
-    check('invitations_role_check', sql`${t.role} in ('admin','member')`),
+    // 0831: only the operator's provisioning function writes an owner's, and the database holds that.
+    check('invitations_role_check', sql`${t.role} in ('owner','admin','member')`),
   ],
 );
 
@@ -105,7 +106,10 @@ export const clients = workSchema.table(
     displayName: text().notNull(),
     classification: text().notNull().default('internal'),
     ownerMembershipId: uuid().default(sql`app.current_membership_id()`),
+    /** The one version of everything an owner can change here: name, owner, who can see it, archiving. */
     accessVersion: integer().notNull().default(1),
+    /** Put away (0810). It leaves lists and pickers, and stays readable to whoever could read it. */
+    archivedAt: timestamp({ withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [
@@ -127,6 +131,9 @@ export const projects = workSchema.table(
     id: uuid().notNull().defaultRandom(),
     clientId: uuid(),
     name: text().notNull(),
+    version: integer().notNull().default(1),
+    /** Put away (0810). A project also counts as put away while its client is. */
+    archivedAt: timestamp({ withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [
@@ -135,6 +142,7 @@ export const projects = workSchema.table(
       columns: [t.organizationId, t.clientId],
       foreignColumns: [clients.organizationId, clients.id],
     }),
+    check('projects_version_positive', sql`${t.version}>0`),
   ],
 );
 
@@ -402,6 +410,47 @@ export const workTransitions = workSchema.table(
   ],
 );
 
+/**
+ * What people say to each other about a piece of work (0820). Free text under the work's own access rules,
+ * and never a model's input. Deleting one leaves a tombstone, as deleting a file does.
+ */
+export const workComments = workSchema.table(
+  'work_comments',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    workUnitId: uuid().notNull(),
+    authorMembershipId: uuid().notNull(),
+    body: text().notNull(),
+    /** Who it names. Each could read the work when it was written, and reads it again to see this. */
+    mentionedMembershipIds: uuid()
+      .array()
+      .notNull()
+      .default(sql`'{}'`),
+    version: bigint({ mode: 'number' }).notNull().default(1),
+    createdAt: createdAt(),
+    editedAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'work_comments_work_unit_fk',
+      columns: [t.organizationId, t.workUnitId],
+      foreignColumns: [workUnits.organizationId, workUnits.id],
+    }),
+    foreignKey({
+      name: 'work_comments_author_fk',
+      columns: [t.organizationId, t.authorMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    index('work_comments_work_idx').on(t.organizationId, t.workUnitId, t.createdAt, t.id),
+    index('work_comments_age_idx').on(t.organizationId, t.createdAt, t.id),
+    check('work_comments_body_check', sql`char_length(${t.body}) between 1 and 4000`),
+    check('work_comments_mentions_check', sql`cardinality(${t.mentionedMembershipIds}) <= 20`),
+    check('work_comments_version_check', sql`${t.version} > 0`),
+  ],
+);
+
 // --- Platform
 export const notifications = platformSchema.table(
   'notifications',
@@ -476,4 +525,141 @@ export const idempotencyKeys = platformSchema.table(
     createdAt: createdAt(),
   },
   (t) => [primaryKey({ columns: [t.organizationId, t.membershipId, t.key] })],
+);
+
+/**
+ * Work that repeats (0860, ADR-040). It belongs to one person and acts only as them. Everything it will make
+ * is fixed when it is saved: only its state and its next date ever change.
+ */
+export const workSchedules = workSchema.table(
+  'work_schedules',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    createdByMembershipId: uuid().notNull(),
+    title: text().notNull(),
+    objective: text(),
+    projectId: uuid(),
+    classification: text().notNull(),
+    completionCriteria: jsonb().notNull().default([]),
+    /** Whole days from the occurrence to the work's due date. Empty for work with no due date. */
+    dueInDays: integer(),
+    rule: jsonb().notNull(),
+    nextDueAt: timestamp({ withTimezone: true }).notNull(),
+    status: text().notNull().default('active'),
+    /** Why the platform paused it. Empty when a person did. */
+    stopCode: text(),
+    /** A published assistant to start on each piece it makes, as its person (ADR-043). Fixed at birth. */
+    agentVersionId: uuid(),
+    version: bigint({ mode: 'number' }).notNull().default(1),
+    createdAt: createdAt(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'work_schedules_person_fk',
+      columns: [t.organizationId, t.createdByMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    foreignKey({
+      name: 'work_schedules_project_fk',
+      columns: [t.organizationId, t.projectId],
+      foreignColumns: [projects.organizationId, projects.id],
+    }),
+    index('work_schedules_due_idx')
+      .on(t.organizationId, t.nextDueAt, t.id)
+      .where(sql`${t.status} = 'active'`),
+    index('work_schedules_person_idx').on(
+      t.organizationId,
+      t.createdByMembershipId,
+      t.createdAt,
+      t.id,
+    ),
+    check('work_schedules_title_check', sql`char_length(${t.title}) between 1 and 300`),
+    check('work_schedules_objective_check', sql`char_length(${t.objective}) <= 10000`),
+    classificationCheck('work_schedules_classification_check', t.classification),
+    check('work_schedules_status_check', sql`${t.status} in ('active','paused','ended')`),
+    check(
+      'work_schedules_stop_code_check',
+      sql`${t.stopCode} is null or (${t.status} = 'paused' and ${t.stopCode} ~ '^[A-Z_]{1,64}$')`,
+    ),
+    check('work_schedules_due_in_days_check', sql`${t.dueInDays} between 0 and 365`),
+    check('work_schedules_version_check', sql`${t.version} > 0`),
+  ],
+);
+
+/** What each due moment came to. The key is the moment itself, so one can never be used twice. */
+export const workScheduleOccurrences = workSchema.table(
+  'work_schedule_occurrences',
+  {
+    organizationId: tenantId(),
+    scheduleId: uuid().notNull(),
+    dueAt: timestamp({ withTimezone: true }).notNull(),
+    outcome: text().notNull(),
+    workUnitId: uuid(),
+    stopCode: text(),
+    /** Earlier moments that passed while nothing could run. They are counted and never made up. */
+    missed: integer().notNull().default(0),
+    /** The assistant run started on the work, when the schedule names one (ADR-043). */
+    agentRunId: uuid(),
+    /** Why that run could not start. The work was still made. */
+    runStopCode: text(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'work_schedule_occurrences_pk',
+      columns: [t.organizationId, t.scheduleId, t.dueAt],
+    }),
+    foreignKey({
+      name: 'work_schedule_occurrences_schedule_fk',
+      columns: [t.organizationId, t.scheduleId],
+      foreignColumns: [workSchedules.organizationId, workSchedules.id],
+    }),
+    foreignKey({
+      name: 'work_schedule_occurrences_work_fk',
+      columns: [t.organizationId, t.workUnitId],
+      foreignColumns: [workUnits.organizationId, workUnits.id],
+    }),
+    check(
+      'work_schedule_occurrences_outcome_check',
+      sql`(${t.outcome} = 'created' and ${t.workUnitId} is not null and ${t.stopCode} is null) or (${t.outcome} = 'skipped' and ${t.workUnitId} is null and ${t.stopCode} is not null)`,
+    ),
+    check('work_schedule_occurrences_missed_check', sql`${t.missed} >= 0`),
+    check(
+      'work_schedule_occurrences_run_check',
+      sql`(${t.agentRunId} is null or ${t.runStopCode} is null) and ((${t.agentRunId} is null and ${t.runStopCode} is null) or ${t.outcome} = 'created') and (${t.runStopCode} is null or ${t.runStopCode} ~ '^[A-Z_]{1,64}$')`,
+    ),
+  ],
+);
+
+/**
+ * A person's own named work filter (ADR-045). It holds the work list's query, as the address carries it, and
+ * nothing it found: the list is read again, under the reader's rules, every time it is opened.
+ */
+export const savedWorkViews = workSchema.table(
+  'saved_work_views',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    membershipId: uuid().notNull(),
+    name: text().notNull(),
+    query: text().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ name: 'saved_work_views_pk', columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'saved_work_views_person_fk',
+      columns: [t.organizationId, t.membershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    uniqueIndex('saved_work_views_name_idx').on(t.organizationId, t.membershipId, t.name),
+    check('saved_work_views_name_check', sql`char_length(${t.name}) between 1 and 60`),
+    check(
+      'saved_work_views_query_check',
+      sql`char_length(${t.query}) <= 600 and ${t.query} ~ '^[A-Za-z0-9=&%._~+-]*$'`,
+    ),
+  ],
 );

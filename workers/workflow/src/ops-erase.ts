@@ -1,5 +1,5 @@
-// Owned by the offboarding slice (LIFE-04). The last step of offboarding, which cannot be undone. `DATABASE_URL_APP`
-// and `DATABASE_URL_ERASER`, and the role behind that second one cannot log in until an operator lets it.
+// Owned by the offboarding slice (LIFE-04). The last step of offboarding, which cannot be undone. `DATABASE_URL_APP`,
+// holding the platform worker's login, and `DATABASE_URL_ERASER`, and the role behind that second one cannot log in until an operator lets it.
 // See docs/06-delivery/m8-slices.md and ADR-032 D7.
 import { closeSync, fsyncSync, openSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
@@ -27,7 +27,7 @@ import {
 } from '@ensemus/application/saas/tenant-object-erasure';
 import { readSecret } from '@ensemus/config';
 import { openAppDatabase, withTenantTx, type AppDatabase } from '@ensemus/database';
-import { createServiceContext } from '@ensemus/database/service';
+import { assertLoginRole, createServiceContext } from '@ensemus/database/service';
 import { eraseTenantRows, listErasableTables, openEraserDatabase } from '@ensemus/database/eraser';
 import { S3ObjectStore } from '@ensemus/storage';
 import { createLogger, errorCode } from '@ensemus/telemetry';
@@ -123,6 +123,8 @@ export async function eraseCommand(
     // An existing/unwritable path must not be discovered after deleting tenant rows.
     if (command === 'run') reportDescriptor = openSync(reportFile!, 'wx', 0o600);
     app = injected?.app ?? openAppDatabase(readSecret('DATABASE_URL_APP'));
+    // The platform worker's own login. The database erases for no other (0844).
+    if (!injected?.app) await assertLoginRole(app.db, 'ensemus_worker');
     const context = createServiceContext(input.organizationId);
     if (command === 'transition') {
       await setTransitionEnd(app.db, context, {
@@ -218,9 +220,9 @@ export async function eraseCommand(
     let blobsRemoved = 0;
     for (let page = 0; page < 20; page++) {
       const purge = await objectErasure.purge(context, { ...input, limit: 25 });
-      blobsRemoved += purge.files.purged;
+      blobsRemoved += purge.files.purged + purge.skillBundlesRemoved;
       if (
-        !purge.files.purged ||
+        !(purge.files.purged || purge.skillBundlesRemoved) ||
         purge.files.failed ||
         purge.unconfirmedDeletes ||
         purge.archives.held

@@ -26,10 +26,15 @@ describe('replayed billing work with hosted billing disabled', () => {
       for (const invoke of [
         () => billing.runBillingSweep(input),
         () => billing.runCollectionsStep(input),
+        () => billing.listDraftInvoices(input),
+        () => billing.recordBillingStep({ ...input, reasonCode: 'USAGE_STEP_FAILED' }),
         () => billing.issueDraftInvoice({ ...input, invoiceId: randomUUID() }),
         () => credits.consumeUsagePage(input),
       ])
-        await expect(invoke()).rejects.toMatchObject({ code: 'BILLING_NOT_ENABLED' });
+        await expect(invoke()).rejects.toMatchObject({
+          type: 'BILLING_NOT_ENABLED',
+          nonRetryable: true,
+        });
       expect(touched).not.toHaveBeenCalled();
       expect(usage.listSince).not.toHaveBeenCalled();
       expect(usage.sumForPeriod).not.toHaveBeenCalled();

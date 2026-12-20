@@ -18,6 +18,16 @@ const brand: unique symbol = Symbol('TenantContext');
  */
 export type TenantServing = 'full' | 'read_only' | 'suspended' | 'offboarding';
 
+/**
+ * Which live instruction of a person's own the platform worker is carrying out for them (ADR-070): their
+ * rule, the command they sent, their day-long approval, the retry of their run, or the mail filed as them.
+ */
+export type StandingInstruction = Readonly<{
+  kind: 'rule' | 'telegram' | 'allowance' | 'retry' | 'inbox';
+  /** The instruction's own ID. */
+  ref: string;
+}>;
+
 /** Proof that a user's active membership was checked. Only this module can create one. */
 export type TenantContext = Readonly<{
   organizationId: string;
@@ -27,6 +37,8 @@ export type TenantContext = Readonly<{
   actorType: 'user' | 'service' | 'agent' | 'delegated';
   /** Which run this is acting for. Set only on an agent's context. */
   agentRunId?: string;
+  /** The person's own standing instruction a delegated worker is carrying out. See withStandingInstruction. */
+  standingInstruction?: StandingInstruction;
   /** An opaque native-verifier handoff. JSON/Temporal cannot carry this symbol; no worker mints it. */
   [interactiveIdentity]?: VerifiedInteractiveIdentity;
   /** Missing means full for a worker acting on a prior durable intent. */
@@ -88,8 +100,12 @@ export class AppDatabase {
     return this.#db.transaction(async (tx) => {
       // Includes unbound user/catalog reads and cached-context workers; RLS also guards tenant IDs.
       await assertRestoreAdmission(tx);
-      // set_config because SET LOCAL cannot take a bind parameter (ADR-024 D4).
-      for (const [name, value] of Object.entries({
+      // set_config because SET LOCAL cannot take a bind parameter (ADR-024 D4). All in one statement, because
+      // a round trip for each was most of the time a small read took.
+      const settings = Object.entries({
+        // PostgreSQL would compile a query with this many row rules before running it, which took several times
+        // as long as the query itself. It changes how long an answer takes and never the answer.
+        jit: 'off',
         'app.agent_input_protocol': '',
         'app.agent_scope_protocol': '',
         'app.outcome_draft_id': '',
@@ -107,7 +123,11 @@ export class AppDatabase {
         'app.process_start_spec_id': '',
         'app.process_step_run_id': '',
         'app.process_step_key': '',
+        'app.client_onboarding_id': '',
+        'app.standing_instruction_kind': '',
+        'app.standing_instruction_ref': '',
         'app.payment_customer_hash': '',
+        'app.mail_unsubscribe_token': '',
         'lifecycle.erasure_count_org': '',
         'lifecycle.standing_org': '',
         'billing.entitlement_org': '',
@@ -134,6 +154,9 @@ export class AppDatabase {
         'knowledge.fact_authority_package': '',
         'work.review_control_org': '',
         'work.review_control_work': '',
+        'work.owner_recovery_target': '',
+        'work.owner_recovery_event': '',
+        'work.owner_recovery_recipient': '',
         'ai.material_restore_org': '',
         'lifecycle.record_purge_org': '',
         'lifecycle.record_purge_kind': '',
@@ -153,9 +176,8 @@ export class AppDatabase {
         'lifecycle.material_delete_run': '',
         'lifecycle.material_delete_row': '',
         ...bindings,
-      })) {
-        await tx.execute(sql`select set_config(${name}, ${value}, true)`);
-      }
+      }).map(([name, value]) => sql`set_config(${name}, ${value}, true)`);
+      await tx.execute(sql`select ${sql.join(settings, sql`, `)}`);
       return fn(tx);
     });
   }
@@ -199,6 +221,10 @@ function tenantBindings(context: TenantContext): Record<string, string> {
     'app.agent_run_id': context.actorType === 'agent' ? (context.agentRunId ?? '') : '',
     'app.agent_input_protocol': context.actorType === 'agent' ? 'v1' : '',
     'app.interactive_session_id': interactiveSessionOf(context)?.sessionId ?? '',
+    'app.standing_instruction_kind':
+      context.actorType === 'delegated' ? (context.standingInstruction?.kind ?? '') : '',
+    'app.standing_instruction_ref':
+      context.actorType === 'delegated' ? (context.standingInstruction?.ref ?? '') : '',
   };
 }
 
@@ -285,6 +311,23 @@ export function withInvitationTx<T>(
   return database.transaction({ 'app.invitation_token_hash': tokenHash }, fn);
 }
 
+/**
+ * Binds one tenant and the hash of a cross-organization invitation, which reveals that one proposal to this
+ * tenant while it decides whether to accept (ADR-035 D1). Holding a token grants nothing else, and a person
+ * from another tenant holding the same token sees it only under their own.
+ */
+export async function withGrantInvitationTx<T>(
+  database: AppDatabase,
+  context: TenantContext,
+  tokenHash: string,
+  fn: (tx: Tx) => Promise<T>,
+): Promise<T> {
+  return withTenantTx(database, context, async (tx) => {
+    await tx.execute(sql`select set_config('app.federation_token_hash', ${tokenHash}, true)`);
+    return fn(tx);
+  });
+}
+
 export type WebhookEndpointRow = typeof webhookEndpoints.$inferSelect;
 
 /**
@@ -333,24 +376,31 @@ export async function resolveTenantContext(
   organizationId: string,
 ): Promise<TenantContext> {
   assertUuid(organizationId);
-  const [membership] = await withUserTx(database, userId, (tx) =>
-    tx
-      .select({
-        id: memberships.id,
-        role: memberships.role,
-        organizationId: memberships.organizationId,
-        lifecycle: organizations.lifecycle,
-      })
-      .from(memberships)
-      .innerJoin(organizations, eq(organizations.id, memberships.organizationId))
-      .where(
-        and(
-          eq(memberships.organizationId, organizationId),
-          eq(memberships.userId, userId),
-          eq(memberships.status, 'active'),
-        ),
+  return withUserTx(database, userId, (tx) => readMembershipInTx(tx, userId, organizationId));
+}
+
+/** For this package only: the index does not export it, so a context still comes from one of the helpers here. */
+export async function readMembershipInTx(
+  tx: Tx,
+  userId: string,
+  organizationId: string,
+): Promise<TenantContext> {
+  const [membership] = await tx
+    .select({
+      id: memberships.id,
+      role: memberships.role,
+      organizationId: memberships.organizationId,
+      lifecycle: organizations.lifecycle,
+    })
+    .from(memberships)
+    .innerJoin(organizations, eq(organizations.id, memberships.organizationId))
+    .where(
+      and(
+        eq(memberships.organizationId, organizationId),
+        eq(memberships.userId, userId),
+        eq(memberships.status, 'active'),
       ),
-  );
+    );
   // A tenant that has gone is the same as one that never existed.
   if (!membership || membership.lifecycle === 'deleted') throw new TenantAccessDenied();
   return {
@@ -362,6 +412,24 @@ export async function resolveTenantContext(
     serving: membership.lifecycle === 'active' ? 'full' : (membership.lifecycle as TenantServing),
     [brand]: true,
   };
+}
+
+/** Resolves membership and performs one bounded operation in the same guarded transaction. */
+export function withMemberTenantTx<T>(
+  database: AppDatabase,
+  userId: string,
+  organizationId: string,
+  fn: (tx: Tx, context: TenantContext) => Promise<T>,
+): Promise<T> {
+  assertUuid(organizationId);
+  return withUserTx(database, userId, async (tx) => {
+    const context = await readMembershipInTx(tx, userId, organizationId);
+    for (const [name, value] of Object.entries(tenantBindings(context))) {
+      await tx.execute(sql`select set_config(${name}, ${value}, true)`);
+    }
+    if (context.serving !== 'full') await tx.execute(sql`set transaction read only`);
+    return fn(tx, context);
+  });
 }
 
 /** A readable ID is not a native verified session. Only auth's in-process handoff can bind one. */
@@ -453,6 +521,27 @@ export function withRunLookupTx<T>(
   return database.transaction({ 'app.organization_id': organizationId.toLowerCase() }, fn);
 }
 
+/** The login role a worker must hold (ADR-039 D1). Each worker has its own; the web tier keeps ensemus_app. */
+export type WorkerLoginRole = 'ensemus_worker' | 'ensemus_connector' | 'ensemus_knowledge';
+
+/**
+ * Refuses to go on unless this process logged in as `expected`. A worker started with the web tier's
+ * credentials would pass every shared rule and then fail, one at a time, each rule only its own login
+ * passes (0701), so it stops at the start instead, saying which. Reads no tenant data.
+ */
+export async function assertLoginRole(
+  database: AppDatabase,
+  expected: WorkerLoginRole,
+): Promise<void> {
+  const result = await database.run((tx) =>
+    tx.execute<{ role: string }>(sql`select session_user::text as role`),
+  );
+  if (result.rows[0]?.role !== expected)
+    throw Object.assign(new Error('WORKER_LOGIN_ROLE_MISMATCH'), {
+      code: 'WORKER_LOGIN_ROLE_MISMATCH',
+    });
+}
+
 /** Confirms the database answers. Reads no tenant data. */
 export async function pingDatabase(database: AppDatabase): Promise<void> {
   await database.run((tx) => tx.execute(sql`select 1`));
@@ -492,4 +581,18 @@ export async function createDelegatedContext(
     actorType: 'delegated',
     [brand]: true,
   };
+}
+
+/**
+ * The same delegated person, naming the one instruction of theirs being carried out (ADR-070). The name
+ * grants nothing: the database looks it up, checks it is theirs, live and about this exact piece of work,
+ * and only then lets the worker read that work as them (0914).
+ */
+export function withStandingInstruction(
+  context: TenantContext,
+  instruction: StandingInstruction,
+): TenantContext {
+  if (context[brand] !== true || context.actorType !== 'delegated' || !UUID.test(instruction.ref))
+    throw new TenantAccessDenied();
+  return { ...context, standingInstruction: { kind: instruction.kind, ref: instruction.ref } };
 }

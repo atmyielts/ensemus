@@ -1,17 +1,43 @@
+import {
+  Table,
+  TableCaption,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+} from '@/components/ui/table';
 import { randomUUID } from 'node:crypto';
 import { getCreditSummary } from '@ensemus/application/saas/credits';
 import { listTopUpOffers } from '@ensemus/application/saas/catalog';
 import { listTopUps } from '@ensemus/application/saas/top-ups';
 import { loadSaasConfig } from '@ensemus/config';
 import { quoteHash } from '@ensemus/saas/credits';
-import Link from 'next/link';
 import { ConfirmForm } from '@/components/confirm-form';
 import { BillingMoney } from '@/components/billing-money';
-import { Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
+import { BackLink, Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
+import { creditAmount, creditText } from '@/lib/credits';
 import { requestTopUpAction } from '@/server/credit-actions';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
 
-export const metadata = { title: 'Credits | Ensemus' };
+export const generateMetadata = titled('Credits');
+const orderWords: Record<string, string> = phrases({
+  requested: 'Invoice being prepared',
+  invoiced: 'Waiting for payment',
+  paid: 'Paid, credits on their way',
+  credited: 'Credits added',
+  failed: 'Not completed',
+  cancelled: 'Cancelled',
+});
+const activityWords: Record<string, string> = phrases({
+  allocation: 'Included with your plan',
+  top_up: 'Top-up',
+  consumption: 'AI model use',
+  expiry: 'Expired',
+  correction: 'Correction',
+});
 export default async function CreditsPage({
   params,
   searchParams,
@@ -19,6 +45,7 @@ export default async function CreditsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { error } = await searchParams;
   const { database, context } = await requireAccountTenant(organizationId);
@@ -30,51 +57,67 @@ export default async function CreditsPage({
   const enabled = loadSaasConfig().billingEnabled;
   return (
     <div className="stack">
+      <BackLink href={`/o/${organizationId}/account/billing`}>{t('Billing')}</BackLink>
       <PageHead
-        title="Credits"
-        description="Model capacity and the orders you explicitly request."
-        actions={<Link href={`/o/${organizationId}/account/billing`}>Billing</Link>}
+        title={t('Credits')}
+        description={t(
+          'How much AI model use your plan has left, and top-ups you can order when you need more.',
+        )}
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
       {summary.balanceMicrocredits === null ? (
         <p className="notice">
-          This account has no Ensemus model credit balance. Your own provider bills model usage in
-          BYOM.
+          {t(
+            'Your company has no Ensemus credit balance. You bring your own AI model, so its company bills you for model use directly.',
+          )}
         </p>
       ) : (
         <>
           <dl className="facts">
-            <dt>Remaining microcredits</dt>
-            <dd>{summary.balanceMicrocredits.toString()}</dd>
-            <dt>Included each period</dt>
-            <dd>{summary.includedMicrocredits?.toString() ?? 'No allowance published'}</dd>
+            <dt>{t('Credits left')}</dt>
+            <dd>{creditText(summary.balanceMicrocredits, t.language)}</dd>
+            <dt>{t('Included each period')}</dt>
+            <dd>
+              {summary.includedMicrocredits === null
+                ? t('No allowance published')
+                : creditText(summary.includedMicrocredits, t.language)}
+            </dd>
           </dl>
           {summary.balanceMicrocredits <= 0n && (
             <p className="notice" role="status">
-              Model activity is paused because capacity is exhausted. No top-up is bought
-              automatically.{' '}
+              {t(
+                'AI model use is paused because your credits have run out. No top-up is ever bought automatically.',
+              )}{' '}
               {summary.overagePolicy === 'explicit_top_up'
-                ? 'Review an available top-up below.'
-                : 'Contact the operator about an approved plan change.'}
+                ? t('Review an available top-up below.')
+                : t('Ask Support about changing your plan.')}
             </p>
           )}
         </>
       )}
       <section className="stack" aria-labelledby="top-ups-title">
-        <h2 id="top-ups-title">Available top-ups</h2>
+        <h2 id="top-ups-title">{t('Available top-ups')}</h2>
         {!enabled ? (
-          <p>Purchases are unavailable while hosted billing is disabled.</p>
+          <p className="muted">{t('Buying top-ups online isn’t available for your company.')}</p>
         ) : offers.length === 0 ? (
-          <Empty>No top-up is available for this account’s current plan and standing.</Empty>
+          <Empty title={t('No top-ups available')}>
+            {t('No top-up is available for your current plan and account standing.')}
+          </Empty>
         ) : (
           <ul className="list">
             {offers.map((offer) => (
               <li key={offer.offerId}>
                 <div>
-                  <strong>{offer.microcredits.toString()} microcredits</strong>
+                  <strong>{creditAmount(offer.microcredits, t)}</strong>
                   <p>
-                    <BillingMoney amount={offer.priceMicros} currency={offer.currency} /> before
-                    applicable tax and currency rounding. Review the invoice before payment.
+                    {t.parts(
+                      '{price} before applicable tax and currency rounding. Review the invoice before payment.',
+                      {
+                        price: (
+                          <BillingMoney amount={offer.priceMicros} currency={offer.currency} />
+                        ),
+                      },
+                    )}
                   </p>
                 </div>
                 <ConfirmForm
@@ -87,9 +130,11 @@ export default async function CreditsPage({
                       <input type="hidden" name="requestKey" value={randomUUID()} />
                     </>
                   }
-                  summary="Review top-up"
-                  consequence="I request this top-up at the price shown. Credits arrive only after its invoice is paid."
-                  confirmLabel="Create top-up invoice"
+                  summary={t('Review top-up')}
+                  consequence={t(
+                    'I request this top-up at the price shown. Credits arrive only after its invoice is paid.',
+                  )}
+                  confirmLabel={t('Create top-up invoice')}
                 />
               </li>
             ))}
@@ -97,48 +142,52 @@ export default async function CreditsPage({
         )}
       </section>
       <section className="stack" aria-labelledby="orders-title">
-        <h2 id="orders-title">Top-up orders</h2>
+        <h2 id="orders-title">{t('Top-up orders')}</h2>
         {topUps.length === 0 ? (
-          <Empty>No top-ups have been requested.</Empty>
+          <Empty title={t('No orders yet')}>
+            {t('No top-ups have been requested. Orders you place show here with their status.')}
+          </Empty>
         ) : (
           <ul className="list">
             {topUps.map((order) => (
               <li key={order.id}>
                 <span>
                   <BillingMoney amount={order.priceMicros} currency={order.currency} /> ·{' '}
-                  {order.status}
+                  {t(orderWords[order.status] ?? 'Being worked out')}
                 </span>
-                <span>{formatDateTime(order.createdAt)}</span>
+                <span>{formatDateTime(order.createdAt, t.language)}</span>
               </li>
             ))}
           </ul>
         )}
       </section>
       <section className="stack" aria-labelledby="credit-history-title">
-        <h2 id="credit-history-title">Recent credit activity</h2>
+        <h2 id="credit-history-title">{t('Recent credit activity')}</h2>
         {summary.recent.length === 0 ? (
-          <Empty>No credit activity yet.</Empty>
+          <Empty title={t('No activity yet')}>
+            {t('No credit activity yet. Credits used and added show here, newest first.')}
+          </Empty>
         ) : (
           <div className="table-wrap">
-            <table>
-              <caption>Credit ledger entries, most recent first</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Activity</th>
-                  <th scope="col">Microcredits</th>
-                  <th scope="col">When</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table>
+              <TableCaption>{t('Credits used and added, most recent first')}</TableCaption>
+              <TableHeader>
+                <TableRow>
+                  <TableHead scope="col">{t('Activity', undefined, 'credits')}</TableHead>
+                  <TableHead scope="col">{t('Credits')}</TableHead>
+                  <TableHead scope="col">{t('When')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {summary.recent.map((entry, index) => (
-                  <tr key={index}>
-                    <td>{entry.kind}</td>
-                    <td>{entry.amountMicrocredits.toString()}</td>
-                    <td>{formatDateTime(entry.occurredAt)}</td>
-                  </tr>
+                  <TableRow key={index}>
+                    <TableCell>{t(activityWords[entry.kind] ?? 'Other change')}</TableCell>
+                    <TableCell>{creditText(entry.amountMicrocredits, t.language)}</TableCell>
+                    <TableCell>{formatDateTime(entry.occurredAt, t.language)}</TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         )}
       </section>

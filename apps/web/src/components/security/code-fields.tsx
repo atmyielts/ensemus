@@ -1,20 +1,24 @@
-export function CodeFields({ backup = true }: { backup?: boolean }) {
+import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Input } from '@/components/ui/input';
+import { ENGLISH, type Text } from '@/lib/text';
+export function CodeFields({ t = ENGLISH, backup = true }: { t?: Text; backup?: boolean }) {
   return (
     <>
       {backup ? (
-        <label>
-          Code type
-          <select name="kind" defaultValue="totp">
-            <option value="totp">Authenticator app</option>
-            <option value="backup_code">Recovery code</option>
-          </select>
-        </label>
+        <Label>
+          {t('Code type')}
+          <NativeSelect name="kind" defaultValue="totp">
+            <option value="totp">{t('Authenticator app')}</option>
+            <option value="backup_code">{t('Recovery code')}</option>
+          </NativeSelect>
+        </Label>
       ) : (
         <input type="hidden" name="kind" value="totp" />
       )}
-      <label>
-        Verification code
-        <input
+      <Label>
+        {t('Verification code')}
+        <Input
           name="code"
           type="text"
           autoComplete="one-time-code"
@@ -26,26 +30,30 @@ export function CodeFields({ backup = true }: { backup?: boolean }) {
           spellCheck={false}
           autoCapitalize="none"
         />
-      </label>
+      </Label>
     </>
   );
 }
-export function FactorError({ code }: { code?: string | undefined }) {
+export function FactorError({ code, t = ENGLISH }: { code?: string | undefined; t?: Text }) {
   if (!code) return null;
   const message =
     code === 'rate'
-      ? 'Too many attempts. Wait before trying a new code.'
+      ? t('Too many attempts. Wait before trying a new code.')
       : code === 'setup'
-        ? 'An authenticator setup is already waiting. Finish with the key you saved. If you lost that key, ask the installation operator to reset it before starting again.'
+        ? t(
+            'An authenticator setup is already waiting. Finish with the key you saved. If you lost that key, ask whoever set up Ensemus for your company to reset it before starting again.',
+          )
         : code === 'already'
-          ? 'Your authenticator app is already set up. Reload this page to manage it.'
+          ? t('Your authenticator app is already set up. Reload this page to manage it.')
           : code === 'enroll'
-            ? 'Set up an authenticator app first.'
+            ? t('Set up an authenticator app first.')
             : code === 'primary'
-              ? 'Sign in again, then restart setup. For company sign-in, reauthenticate with your provider first. If it cannot confirm a recent sign-in, ask your installation operator.'
+              ? t(
+                  'Sign in again, then restart setup. If you sign in through your company, sign in there again first. If that still does not work, ask whoever set up Ensemus for your company.',
+                )
               : code === 'unavailable'
-                ? 'We could not confirm this right now. Try again with a new code.'
-                : 'Those details could not be used. Check them, or wait for the next app code.';
+                ? t('We could not check that just now. Try again with a new code.')
+                : t('Those details could not be used. Check them, or wait for the next app code.');
   return (
     <p className="notice error" role="alert">
       {message}

@@ -1,15 +1,19 @@
 // Owned by the context slice (AGENT-15). What an agent can read, loaded under its initiator's context, so
 // every read goes through the same Work Unit access rules a person gets. The tool gateway reads through
 // this as well. Only agent-worker uses it.
+import { CLIENT_BRIEF_SCHEMA_REF } from '@ensemus/contracts/knowledge';
 import { createHash } from 'node:crypto';
 import { agentSpecV1Schema } from '@ensemus/contracts/ai';
 import {
   agentRuns,
   agentVersions,
   artifacts,
+  assistantSettings,
   clients,
   executionSteps,
+  personalAssistants,
   projects,
+  runMessages,
   stepPayloads,
   tombstones,
   withTenantTx,
@@ -24,9 +28,11 @@ import {
   type AiClassification,
   type ModelCapability,
 } from '@ensemus/domain/ai';
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
+import { SKILL_BUNDLE_MAX_BYTES } from '@ensemus/domain/skill';
 import { AppError } from '../errors';
+import { readAgentSkillsInTx, skillAllowsClass, type AgentSkillFacts } from './agent-skills';
 import { canonicalId, idSchema } from '../ids';
 import { loadReadable } from '../work';
 import { lockArtifactInputSources } from '../knowledge/artifact-provenance';
@@ -44,7 +50,15 @@ import {
 } from './read-scope';
 import { currentRunInputClassInTx } from './model-admission';
 import { lockReadAuthorityBeforeBody } from './read-authority';
+import { listOfferedConnectedTools, type OfferedConnectedTool } from '../connected-tools';
+import {
+  listEmailSendConnections,
+  listUsableConnections,
+  type UsableConnection,
+} from '../suite-connections';
 export { loadAgentReadScope } from './read-scope';
+export type { UsableConnection } from '../suite-connections';
+export type { OfferedConnectedTool } from '../connected-tools';
 
 export type LoadedWork = {
   id: string;
@@ -81,6 +95,9 @@ export type TranscriptPart = {
  * What the run's own rows say a turn may use. Read fresh each turn, from the immutable version and the
  * limits no role can raise, so nothing a model did earlier can change it.
  */
+/** The latest messages that reach a run, its own included. Older ones are on the person's chat page. */
+export const MESSAGES_IN_CONTEXT = 10;
+
 export type LoadedRunBrief = {
   objective: string;
   /** The only tenant-written text that may reach role `policy` (FD-17). */
@@ -97,7 +114,113 @@ export type LoadedRunBrief = {
   classification: AiClassification;
   pinned: { profileId: string; profileVersion: number } | null;
   remaining: { tokens: number; activeMs: number };
+  /**
+   * The suite connections the initiator may name (ADR-038 D5): the organization's and their own, active,
+   * with the suite tools each could serve. Never scopes, settings or a credential. Absent means none.
+   */
+  usableConnections?: readonly UsableConnection[];
+  /** Reviewed tools of connected servers that this version names and this run could call now. */
+  connectedTools?: readonly OfferedConnectedTool[];
+  /**
+   * The reviewed instructions of each skill the version names, checked against their signed bundle this
+   * turn (ADR-042). Absent means none, so a run without skills keeps its exact prompt.
+   */
+  skills?: readonly BriefSkill[];
+  /**
+   * What the person who started this run said to assistants on this work, oldest first, the last being this
+   * run's own (ADR-046). Absent unless this run carries a message, so every other run keeps its exact prompt.
+   */
+  messages?: readonly string[];
+  /**
+   * What that person told their own assistant about how they like it to work (ADR-079 D3). Only their own
+   * run of the company's personal assistant, started by a message, ever carries it.
+   */
+  preferences?: string;
 };
+
+export type BriefSkill = {
+  name: string;
+  semver: string;
+  instructions: string;
+  /** The most sensitive class of data this skill may be used with. */
+  maxClassification: 'public' | 'internal' | 'confidential';
+};
+
+/**
+ * Checks a skill's bundle against what was published and returns its instructions, or null for any
+ * mismatch at all. Supplied by the worker, which alone parses packages.
+ */
+export type SkillInstructionReader = (bytes: Buffer, skill: AgentSkillFacts) => string | null;
+
+/**
+ * A run whose data has become more sensitive than one of its skills allows stops, as a refusal (ADR-042
+ * D4). Called with the class a turn would have, before anything is sent.
+ */
+export function assertSkillsAllowClass(
+  skills: readonly BriefSkill[] | undefined,
+  runClass: AiClassification,
+): void {
+  if ((skills ?? []).some((skill) => !skillAllowsClass(skill, runClass)))
+    throw new AppError('SKILL_VERSION_NOT_USABLE');
+}
+
+/**
+ * Reads each skill's bundle and gives its reviewed text, in the order named. All of them or a refusal: a
+ * model is never told part of what a version was published with.
+ */
+async function readSkillTexts(
+  facts: readonly AgentSkillFacts[],
+  deps: {
+    readObject: (objectKey: string, maxBytes: number) => Promise<Buffer>;
+    readSkillInstructions?: SkillInstructionReader | undefined;
+  },
+): Promise<BriefSkill[]> {
+  const skills: BriefSkill[] = [];
+  for (const skill of facts) {
+    const instructions = deps.readSkillInstructions?.(
+      await deps.readObject(skill.bundleObjectKey, SKILL_BUNDLE_MAX_BYTES),
+      skill,
+    );
+    if (!instructions) throw new AppError('SKILL_VERSION_NOT_USABLE');
+    skills.push({
+      name: skill.name,
+      semver: skill.semver,
+      instructions,
+      maxClassification: skill.maxClassification,
+    });
+  }
+  return skills;
+}
+
+/** A skill as a check before publishing uses it: what a run would be told, and exactly which version. */
+export type PinnedSkill = BriefSkill & { skillVersionId: string; digest: string };
+
+/**
+ * The skills a definition names, for its checks before it is published (ADR-074). It reads them exactly as a
+ * run does each turn: usable now, in this organization, with every byte checked against what was signed.
+ */
+export function createPinnedSkillReader(deps: {
+  database: AppDatabase;
+  readObject: (objectKey: string, maxBytes: number) => Promise<Buffer>;
+  readSkillInstructions: SkillInstructionReader;
+}) {
+  return async (
+    context: AgentContext,
+    skillVersionIds: readonly string[],
+  ): Promise<readonly PinnedSkill[]> => {
+    assertAgent(context);
+    if (skillVersionIds.length === 0) return [];
+    const facts = await withTenantTx(deps.database, context, (tx) =>
+      readAgentSkillsInTx(tx, context.organizationId, skillVersionIds, { lockTrust: false }),
+    );
+    const texts = await readSkillTexts(facts, deps);
+    return texts.map((text, index) => ({
+      ...text,
+      skillVersionId: facts[index]!.skillVersionId,
+      digest: facts[index]!.digest,
+    }));
+  };
+}
 
 export interface ContextSource {
   /** Throws NOT_FOUND when the initiator cannot read this work, whatever the agent role could. */
@@ -236,6 +359,8 @@ async function clientClassOf(tx: Tx, projectId: string | null) {
 export function createContextSource(deps: {
   database: AppDatabase;
   readObject: (objectKey: string, maxBytes: number) => Promise<Buffer>;
+  /** Without it, a version that names a skill cannot run. */
+  readSkillInstructions?: SkillInstructionReader;
 }): RunContextSource {
   const { database, readObject } = deps;
   return {
@@ -245,31 +370,95 @@ export function createContextSource(deps: {
       const workUnitId = idSchema.safeParse(run.workUnitId);
       const agentVersionId = idSchema.safeParse(run.agentVersionId);
       if (!workUnitId.success || !agentVersionId.success) throw new AppError('NOT_FOUND');
-      const [row] = await withTenantTx(database, context, async (tx) => {
-        await assertRunInputsOpen(tx, context);
-        return tx
-          .select({ run: agentRuns, spec: agentVersions.spec })
-          .from(agentRuns)
-          .innerJoin(agentVersions, eq(agentVersions.id, agentRuns.agentVersionId))
-          .where(
-            and(
-              eq(agentRuns.id, context.agentRunId),
-              eq(agentRuns.workUnitId, workUnitId.data),
-              eq(agentRuns.agentVersionId, agentVersionId.data),
-              // A context is built from the run's initiator. One that is not has been put together wrong.
-              eq(agentRuns.initiatorMembershipId, context.membershipId),
-            ),
-          );
-      });
+      const [[row], usableConnections, connectedTools, skillFacts, said, preferences] =
+        await withTenantTx(database, context, async (tx) => {
+          await assertRunInputsOpen(tx, context);
+          const rows = await tx
+            .select({ run: agentRuns, spec: agentVersions.spec })
+            .from(agentRuns)
+            .innerJoin(agentVersions, eq(agentVersions.id, agentRuns.agentVersionId))
+            .where(
+              and(
+                eq(agentRuns.id, context.agentRunId),
+                eq(agentRuns.workUnitId, workUnitId.data),
+                eq(agentRuns.agentVersionId, agentVersionId.data),
+                // A context is built from the run's initiator. One that is not has been put together wrong.
+                eq(agentRuns.initiatorMembershipId, context.membershipId),
+              ),
+            );
+          const granted = agentSpecV1Schema.safeParse(rows[0]?.spec);
+          // The database shows an agent only its person's messages on this work, up to this run (0865).
+          const said =
+            rows[0] && rows[0].run.parentRunId === null
+              ? await tx
+                  .select({ runId: runMessages.agentRunId, body: runMessages.body })
+                  .from(runMessages)
+                  .where(
+                    and(
+                      eq(runMessages.workUnitId, workUnitId.data),
+                      eq(runMessages.membershipId, context.membershipId),
+                    ),
+                  )
+                  .orderBy(desc(runMessages.createdAt))
+                  .limit(MESSAGES_IN_CONTEXT)
+              : [];
+          const [own] =
+            said[0]?.runId === context.agentRunId
+              ? await tx
+                  .select({ notes: personalAssistants.notes })
+                  .from(personalAssistants)
+                  .innerJoin(
+                    assistantSettings,
+                    eq(assistantSettings.organizationId, personalAssistants.organizationId),
+                  )
+                  .innerJoin(
+                    agentVersions,
+                    and(
+                      eq(agentVersions.definitionId, assistantSettings.definitionId),
+                      eq(agentVersions.id, agentVersionId.data),
+                    ),
+                  )
+                  .where(eq(personalAssistants.membershipId, context.membershipId))
+              : [];
+          return [
+            rows,
+            [
+              ...(await listUsableConnections(tx, context.membershipId)),
+              // Only for a run that may propose one, so every other run's prompt keeps its exact bytes.
+              ...(granted.success && granted.data.tools.allow.includes('email.send')
+                ? await listEmailSendConnections(tx)
+                : []),
+            ],
+            granted.success
+              ? await listOfferedConnectedTools(
+                  tx,
+                  granted.data.tools.allow,
+                  classOf(rows[0]!.run.effectiveClassification),
+                )
+              : [],
+            // Refuses the run if one is no longer usable: revoked, yanked, untrusted or pulled.
+            granted.success && rows[0]
+              ? await readAgentSkillsInTx(tx, context.organizationId, granted.data.skills ?? [], {
+                  lockTrust: false,
+                })
+              : [],
+            said,
+            own?.notes ?? null,
+          ] as const;
+        });
       if (!row) throw new AppError('NOT_FOUND');
       // Both were checked when written. A row that no longer parses stops the run rather than guessing.
       const spec = agentSpecV1Schema.safeParse(row.spec);
       const scopes = delegatedScopesSchema.safeParse(row.run.delegatedScopes);
       if (!spec.success || !scopes.success) throw new AppError('INVALID_STATE');
       const { run: stored } = row;
+      const skills = await readSkillTexts(skillFacts, deps);
       return {
         objective: spec.data.objective,
-        instructions: spec.data.instructions,
+        instructions:
+          spec.data.id === 'client-brief' && spec.data.output.schema_ref === CLIENT_BRIEF_SCHEMA_REF
+            ? `${spec.data.instructions}\n\nAfter the draft tool succeeds, return one JSON object with artifact_id (the exact tool result ID), summary (one short string) and open_questions (an array of strings). Use no Markdown fences. If the tool has not created a draft, do not invent its ID.`
+            : spec.data.instructions,
         requiredCapabilities: spec.data.model.required_capabilities,
         qualityTier: spec.data.model.quality_tier,
         allowFallback: spec.data.model.fallback === 'approved_profiles_only',
@@ -286,6 +475,16 @@ export function createContextSource(deps: {
           tokens: stored.maxTotalTokens - stored.inputTokens - stored.outputTokens,
           activeMs: stored.timeoutSeconds * 1000 - stored.activeMs,
         },
+        usableConnections,
+        ...(connectedTools.length > 0 ? { connectedTools } : {}),
+        ...(skills.length > 0 ? { skills } : {}),
+        // Only a run started by a message hears any, so a plain run's prompt keeps its exact bytes.
+        ...(said[0]?.runId === context.agentRunId
+          ? {
+              messages: said.map((message) => message.body).reverse(),
+              ...(preferences ? { preferences } : {}),
+            }
+          : {}),
       };
     },
 

@@ -15,7 +15,6 @@ import {
 } from '@ensemus/application/ai-input-ledger';
 import { claimQueuedRun } from '@ensemus/application/ai-runs';
 import {
-  openAppDatabase,
   recordPurgeJobs,
   recordRunClosures,
   agentRuns,
@@ -36,7 +35,7 @@ import {
   seedQueuedRun,
   testAgentSpec,
 } from '../helpers/ai/fixtures';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 function barrier() {
   let resolve: () => void = () => undefined;
@@ -47,7 +46,7 @@ function barrier() {
 }
 
 describe('typed-record purge snapshot and hold authority (0419/0514)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   afterAll(async () => {
     await agent.close();

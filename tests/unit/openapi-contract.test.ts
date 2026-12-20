@@ -93,7 +93,7 @@ describe('the spec and the routes', () => {
     for (const route of routes) expect(inSpec, `${route} is not in the spec`).toContain(route);
   });
 
-  it('has no remaining planned operations after implementing the five actual process handlers', () => {
+  it('has a real handler for every declared operation', () => {
     // The adjacent assertions require every active operation to have a real exported route and
     // every route to have a contract. Runtime successful-response coverage remains a separate gate.
     expect(operations().filter((operation) => operation.status === 'planned')).toEqual([]);
@@ -208,7 +208,7 @@ describe('the busy answer', () => {
 });
 
 describe('how the API says you sign in', () => {
-  it('asks for the session cookie and nothing else', () => {
+  it('asks for the session cookie, and an API key only where ADR-057 allows one', () => {
     expect(spec.security).toEqual([{ sessionCookie: [] }]);
     expect(spec.components.securitySchemes).toEqual({
       sessionCookie: expect.objectContaining({
@@ -216,20 +216,30 @@ describe('how the API says you sign in', () => {
         in: 'cookie',
         name: '__Secure-better-auth.session_token',
       }),
+      apiKey: expect.objectContaining({ type: 'http', scheme: 'bearer' }),
     });
-    for (const scheme of Object.values(spec.components.securitySchemes)) {
-      expect(scheme.type).not.toBe('http');
-    }
   });
 
-  it('does not let any one operation ask for something else', () => {
-    for (const item of Object.values(spec.paths)) {
-      for (const operation of Object.values(item)) {
-        if (operation && typeof operation === 'object' && 'security' in operation) {
+  it('lets an API key do exactly these four things, and nothing else for anything', () => {
+    const withKey: string[] = [];
+    for (const [path, item] of Object.entries(spec.paths)) {
+      for (const [method, operation] of Object.entries(item)) {
+        if (method === 'parameters') continue;
+        if (path.startsWith('/key/')) {
+          withKey.push(`${method} ${path}`);
+          expect(operation).toMatchObject({ security: [{ apiKey: [] }] });
+        } else if (operation && typeof operation === 'object' && 'security' in operation) {
           expect(operation.security).toEqual([{ sessionCookie: [] }]);
         }
       }
     }
+    // Anything more a key may do is a decision of its own (ADR-057, ADR-076).
+    expect(withKey.toSorted()).toEqual([
+      'get /key/organizations/{organization_id}/work-units',
+      'get /key/organizations/{organization_id}/work-units/{work_unit_id}',
+      'post /key/organizations/{organization_id}/work-units',
+      'post /key/organizations/{organization_id}/work-units/{work_unit_id}/comments',
+    ]);
   });
 });
 

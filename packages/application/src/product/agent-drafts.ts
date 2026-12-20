@@ -24,10 +24,15 @@ import {
   type DraftAssessment,
 } from '@ensemus/domain/agent-draft';
 import { canonicalJson } from '@ensemus/domain/approval';
+import {
+  NOTIFY_PUBLISH_REVIEW_REQUESTED,
+  publishReviewTargetRef,
+} from '@ensemus/domain/product-events';
 import { canProduct } from '@ensemus/domain/product-policy';
-import { and, desc, eq, inArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, ne, sql } from 'drizzle-orm';
 import { AppError } from '../errors';
 import { canonicalId } from '../ids';
+import { settleDecisionNotices } from '../decision-notices';
 import { auditAction } from '../work';
 import type { ProductPorts } from './ports';
 import { studioPerson, withStudioTx as withTenantTx } from './studio-authority';
@@ -152,7 +157,10 @@ async function cancelReviews(tx: Tx, context: TenantContext, id: string) {
       ),
     )
     .returning({ id: publishReviews.id });
-  for (const row of rows)
+  for (const row of rows) {
+    await settleDecisionNotices(tx, publishReviewTargetRef(row.id), [
+      NOTIFY_PUBLISH_REVIEW_REQUESTED,
+    ]);
     await auditAction(
       tx,
       context,
@@ -160,6 +168,7 @@ async function cancelReviews(tx: Tx, context: TenantContext, id: string) {
       `publish_review:${row.id}`,
       'DRAFT_CHANGED',
     );
+  }
 }
 
 export type AgentDraftView = {
@@ -304,10 +313,11 @@ export async function createAgentDraftInTx(
   return row;
 }
 
+/** Both kinds unless `archived` asks for only the ones put away, or only the ones that are not. */
 export async function listAgentDrafts(
   database: AppDatabase,
   context: TenantContext,
-  input: { status?: AgentDraftView['status'] } = {},
+  input: { status?: AgentDraftView['status']; archived?: boolean } = {},
 ): Promise<readonly AgentDraftView[]> {
   if (input.status && !['editing', 'in_review', 'published', 'archived'].includes(input.status))
     throw new AppError('INVALID_INPUT');
@@ -317,7 +327,16 @@ export async function listAgentDrafts(
       await tx
         .select()
         .from(agentDrafts)
-        .where(input.status ? eq(agentDrafts.status, input.status) : undefined)
+        .where(
+          and(
+            input.status ? eq(agentDrafts.status, input.status) : undefined,
+            input.archived === undefined
+              ? undefined
+              : input.archived
+                ? eq(agentDrafts.status, 'archived')
+                : ne(agentDrafts.status, 'archived'),
+          ),
+        )
         .orderBy(desc(agentDrafts.updatedAt), desc(agentDrafts.id))
         .limit(200)
     ).map(view);
@@ -388,6 +407,10 @@ export async function updateAgentDraft(
   });
 }
 
+/**
+ * Puts a draft away. An open review of it is closed, and a version already published goes on working. It
+ * can be brought back, so this asks for nothing beyond the version the person was looking at.
+ */
 export async function archiveAgentDraft(
   database: AppDatabase,
   context: TenantContext,
@@ -404,6 +427,25 @@ export async function archiveAgentDraft(
       .set({ status: 'archived', version: row.version + 1, updatedAt: new Date() })
       .where(eq(agentDrafts.id, row.id));
     await auditAction(tx, actor, 'agent_draft.archived', `agent_draft:${row.id}`);
+  });
+}
+
+/** Brings a draft back as one being edited, whatever it was before: its old reviews were closed. */
+export async function restoreAgentDraft(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { draftId: string; expectedVersion: number },
+): Promise<void> {
+  return withTenantTx(database, context, async (tx) => {
+    const actor = await studioPerson(tx, context),
+      row = await load(tx, input.draftId, true);
+    if (row.version !== input.expectedVersion) throw new AppError('VERSION_CONFLICT');
+    if (row.status !== 'archived') throw new AppError('INVALID_STATE');
+    await tx
+      .update(agentDrafts)
+      .set({ status: 'editing', version: row.version + 1, updatedAt: new Date() })
+      .where(eq(agentDrafts.id, row.id));
+    await auditAction(tx, actor, 'agent_draft.restored', `agent_draft:${row.id}`);
   });
 }
 

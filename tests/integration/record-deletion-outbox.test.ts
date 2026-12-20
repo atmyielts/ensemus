@@ -25,7 +25,6 @@ import {
 import {
   delegatedInputReceipts,
   domainEvents,
-  openAppDatabase,
   outboxEvents,
   runInputCheckpoints,
   tombstones,
@@ -44,7 +43,6 @@ import {
 } from '../helpers/ai/fixtures';
 import { makeTwoTenants } from '../helpers/product';
 import { nativeSovereignContext } from '../helpers/sovereign';
-import { urls } from '../helpers/stack';
 import { delegatedChildHarness, noObjects } from '../helpers/delegated-child';
 import { qualifyDelegationForSuite } from '../helpers/delegation-capability';
 import {
@@ -54,9 +52,10 @@ import {
 import { withRawKnowledgeObjects } from '@ensemus/application/knowledge/raw-objects';
 import { createKnowledgePurgePorts } from '../../workers/workflow/src/knowledge-ports';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('ADR-028 typed-record deletion outbox (8a)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   let a: AiTenant, b: AiTenant, profileId: string, rateCardId: string;
   let people: Awaited<ReturnType<typeof makeTwoTenants>>;

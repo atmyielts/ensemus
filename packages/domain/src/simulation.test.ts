@@ -15,11 +15,12 @@ import {
   simulateAgent,
   type SimulationScenario,
 } from './simulation';
+import { TOOL_MANIFESTS } from './ai-tools';
 
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 const HASH = 'c'.repeat(64);
 
-const MANIFESTS = [
+const M4_MANIFESTS = [
   { id: 'work.read', class: 'read_only' },
   { id: 'artifact.read_text', class: 'read_only' },
   { id: 'artifact.draft.create', class: 'draft_only' },
@@ -389,8 +390,36 @@ describe('which scenario a review needs', () => {
 describe('the simulator itself', () => {
   it('knows M4 tool list as M4 does', () => {
     expect(Object.fromEntries(SIMULATED_TOOL_EFFECTS)).toEqual(
-      Object.fromEntries(MANIFESTS.map((manifest) => [manifest.id, manifest.class])),
+      Object.fromEntries(TOOL_MANIFESTS.map((manifest) => [manifest.id, manifest.class])),
     );
+    expect(TOOL_MANIFESTS).toEqual(
+      expect.arrayContaining(M4_MANIFESTS.map((m) => expect.objectContaining(m))),
+    );
+  });
+
+  it('rehearses an agent on its own tools, when they are not the example ones', () => {
+    const reads = `mcp.read.t_${'a'.repeat(32)}`;
+    const changes = `mcp.change.t_${'b'.repeat(32)}`;
+    const run = (allow: string[]) => {
+      const spec = {
+        tools: { allow },
+        context: { allowed_scopes: ['data.internal.read'] },
+        execution: { max_model_turns: 4, max_tool_calls: 4, max_delegation_depth: 0 },
+        output: { verification: ['source_citation_check'] },
+      };
+      return simulateAgent(spec, HASH, agentScenario(requiredAgentScenarioKey(spec))!);
+    };
+    expect(run([reads])).toMatchObject({ scenarioKey: 'standard.read_only', outcome: 'passed' });
+    expect(run(['gmail.search'])).toMatchObject({ outcome: 'passed' });
+    // A change still stops for a person, and it is this agent's change the report names.
+    expect(run([reads, changes])).toMatchObject({
+      scenarioKey: 'standard.external_write',
+      outcome: 'passed',
+      approvalsNeeded: 1,
+      wouldWriteOutside: [changes],
+    });
+    // Anything shaped almost like one is still unknown, and unknown still fails.
+    expect(run(['mcp.read.t_short'])).toMatchObject({ outcome: 'failed' });
   });
 
   it('imports nothing, so it cannot reach anything', () => {

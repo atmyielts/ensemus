@@ -1,15 +1,31 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Input } from '@/components/ui/input';
+
 import { useActionState } from 'react';
-import { DATA_CATEGORIES } from '@ensemus/saas/lifecycle';
+
 import { setRetentionRuleFormAction } from '@/server/lifecycle-actions';
 import { AccountActionNotice } from '@/components/account-action-notice';
 import { SubmitButton } from '@/components/submit-button';
+import { useText } from '@/components/words';
 export type RetentionRuleFormState = {
   values: { dataCategory: string; classification: string; retainDays: string; basisRef: string };
   code?: string;
+  message?: string;
   saved?: boolean;
 };
-export function RetentionRuleForm({ organizationId }: { organizationId: string }) {
+type Choice = { value: string; label: string };
+export function RetentionRuleForm({
+  organizationId,
+  categories,
+  classifications,
+}: {
+  organizationId: string;
+  categories: readonly Choice[];
+  classifications: readonly Choice[];
+}) {
+  const t = useText('retention-rule');
   const [state, action] = useActionState(
     setRetentionRuleFormAction,
     { values: { dataCategory: 'raw_files', classification: '*', retainDays: '', basisRef: '' } },
@@ -21,37 +37,41 @@ export function RetentionRuleForm({ organizationId }: { organizationId: string }
       <input type="hidden" name="organizationId" value={organizationId} />
       <AccountActionNotice
         code={state.code}
+        message={state.message}
         organizationId={organizationId}
         returnTo={`/o/${organizationId}/account/retention`}
       />
       {state.saved && (
         <p className="notice good" role="status">
-          Retention rule saved. It replaces the previous rule for this category and classification.
+          {t(
+            'Retention rule saved. It replaces the previous rule for this category and classification.',
+          )}
         </p>
       )}
-      <label>
-        Data category
-        <select name="dataCategory" defaultValue={values.dataCategory}>
-          {DATA_CATEGORIES.map((value) => (
+      <Label>
+        {t('Data category')}
+        <NativeSelect name="dataCategory" defaultValue={values.dataCategory}>
+          {categories.map(({ value, label }) => (
             <option key={value} value={value}>
-              {value.replaceAll('_', ' ')}
+              {label}
             </option>
           ))}
-        </select>
-      </label>
-      <label>
-        Classification
-        <select name="classification" defaultValue={values.classification}>
-          {['*', 'public', 'internal', 'confidential', 'restricted'].map((value) => (
+        </NativeSelect>
+      </Label>
+      <Label>
+        {t('Classification')}
+        <NativeSelect name="classification" defaultValue={values.classification}>
+          <option value="*">{t('All classifications without their own rule')}</option>
+          {classifications.map(({ value, label }) => (
             <option key={value} value={value}>
-              {value === '*' ? 'All classifications without their own rule' : value}
+              {label}
             </option>
           ))}
-        </select>
-      </label>
-      <label>
-        Retention period in days <small>Optional</small>
-        <input
+        </NativeSelect>
+      </Label>
+      <Label>
+        {t('Retention period in days')} <small>{t('Optional')}</small>
+        <Input
           type="number"
           name="retainDays"
           min={1}
@@ -61,13 +81,14 @@ export function RetentionRuleForm({ organizationId }: { organizationId: string }
           aria-describedby="retention-days-help"
         />
         <small id="retention-days-help">
-          Leave empty to retain indefinitely. Enter only a period approved for this data. Audit logs
-          and transaction records are retained by their own mechanism.
+          {t(
+            'Leave empty to retain indefinitely. Enter only a period approved for this data. Audit logs and transaction records are retained by their own mechanism.',
+          )}
         </small>
-      </label>
-      <label>
-        Sign-off reference
-        <input
+      </Label>
+      <Label>
+        {t('Sign-off reference')}
+        <Input
           name="basisRef"
           required
           maxLength={200}
@@ -75,11 +96,11 @@ export function RetentionRuleForm({ organizationId }: { organizationId: string }
           aria-describedby="retention-basis-help"
         />
         <small id="retention-basis-help">
-          Reference the approved policy or agreement. Do not paste its contents.
+          {t('Reference the approved policy or agreement. Do not paste its contents.')}
         </small>
-      </label>
+      </Label>
       <div>
-        <SubmitButton working="Saving rule">Save retention rule</SubmitButton>
+        <SubmitButton working={t('Saving rule')}>{t('Save retention rule')}</SubmitButton>
       </div>
     </form>
   );

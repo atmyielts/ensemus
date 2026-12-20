@@ -88,6 +88,8 @@ export type ApprovalFacts = {
   approverMembershipId: string;
   requestedByMembershipId: string | null;
   boundHash: string;
+  /** The approver's own assistant wrote this everyday email, and an owner lets people approve those (ADR-079). */
+  ownAssistant?: boolean;
 };
 
 /** Checks a person's decision against exactly what they were shown. */
@@ -100,7 +102,10 @@ export function checkDecision(
   if (decision.actorMembershipId !== approval.approverMembershipId) {
     return { ok: false, reason: 'WRONG_APPROVER' };
   }
-  if (decision.actorMembershipId === approval.requestedByMembershipId) {
+  if (
+    decision.actorMembershipId === approval.requestedByMembershipId &&
+    approval.ownAssistant !== true
+  ) {
     return { ok: false, reason: 'SELF_APPROVAL' };
   }
   if (decision.shownHash !== approval.boundHash) return { ok: false, reason: 'HASH_MISMATCH' };

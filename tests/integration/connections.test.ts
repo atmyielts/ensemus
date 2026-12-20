@@ -37,6 +37,7 @@ import {
 import { storeSecret } from '@ensemus/secrets/seal';
 import { and, eq } from 'drizzle-orm';
 import { secret, urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const code = (name: string) => expect.objectContaining({ code: name });
 const CANARY = `CANARY-credential-${randomUUID()}`;
@@ -111,7 +112,7 @@ describe('connections', () => {
   });
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     ownerA = await newOrg('a');

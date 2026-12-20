@@ -7,12 +7,18 @@ import {
   matchesPortabilityInventory,
   PORTABILITY_INVENTORY_V1,
   LEGACY_PORTABILITY_INVENTORY_VERSION,
+  MEETING_HISTORY_PORTABILITY_INVENTORY,
+  MEETING_HISTORY_PORTABILITY_VERSION,
   PORTABILITY_INVENTORY_V2,
   PORTABILITY_INVENTORY_V2_VERSION,
+  PORTABILITY_INVENTORY_PROFILES,
+  isJoinedPortabilityVersion,
 } from '@ensemus/domain/portability';
 import {
   exportManifestSchema,
   extensionRecordSchema,
+  MANIFEST_INVENTORY_MAX,
+  PROFILE_INVENTORY_MAX,
 } from '@ensemus/contracts/portability-records';
 import { inspectOrganizationArchive, portableDefinitionBindings } from '@ensemus/application';
 import { testRecipient } from '../helpers/sovereign';
@@ -55,10 +61,45 @@ describe('the manifest inventory wire bound', () => {
     expect(PORTABILITY_INVENTORY.length).toBeGreaterThan(200);
     expect(exportManifestSchema.safeParse(manifest).success).toBe(true);
   });
+  it('admits the meeting history profile within its own manifest bound', () => {
+    const history = {
+      ...manifest,
+      inventory_version: MEETING_HISTORY_PORTABILITY_VERSION,
+      inventory: MEETING_HISTORY_PORTABILITY_INVENTORY,
+    };
+    expect(exportManifestSchema.safeParse(history).success).toBe(true);
+    expect(
+      exportManifestSchema.safeParse({
+        ...history,
+        inventory: Array.from(
+          { length: MANIFEST_INVENTORY_MAX + 1 },
+          () => PORTABILITY_INVENTORY[0],
+        ),
+      }).success,
+    ).toBe(false);
+  });
+  // A table added to the base inventory lengthens every profile built on it. An export whose own inventory
+  // breaks the bound is refused at the end, so this has to fail here first.
+  it.each(Object.keys(PORTABILITY_INVENTORY_PROFILES).filter(isJoinedPortabilityVersion))(
+    'fits the %s profile’s own inventory within the manifest bound',
+    (version) => {
+      const result = exportManifestSchema.safeParse({
+        ...manifest,
+        inventory_version: version,
+        sandbox_receipts_excluded: 0,
+        inventory:
+          PORTABILITY_INVENTORY_PROFILES[version as keyof typeof PORTABILITY_INVENTORY_PROFILES],
+      });
+      const inventoryIssues = result.success
+        ? []
+        : result.error.issues.filter((issue) => issue.path[0] === 'inventory');
+      expect(inventoryIssues).toEqual([]);
+    },
+  );
   it('still rejects an oversized inventory before archive processing', () => {
     const result = exportManifestSchema.safeParse({
       ...manifest,
-      inventory: Array.from({ length: 257 }, () => PORTABILITY_INVENTORY[0]),
+      inventory: Array.from({ length: PROFILE_INVENTORY_MAX + 1 }, () => PORTABILITY_INVENTORY[0]),
     });
     expect(result.success).toBe(false);
     if (!result.success)

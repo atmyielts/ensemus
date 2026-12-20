@@ -1,11 +1,16 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+
 import { useActionState } from 'react';
 import { requestOffboardingFormAction } from '@/server/offboarding-actions';
 import { AccountActionNotice } from '@/components/account-action-notice';
 import { SubmitButton } from '@/components/submit-button';
+import { useText } from '@/components/words';
 export type OffboardingFormState = {
   values: { confirmName: string };
   code?: string;
+  message?: string;
   requested?: boolean;
 };
 export function OffboardingRequestForm({
@@ -15,6 +20,7 @@ export function OffboardingRequestForm({
   organizationId: string;
   organizationName: string;
 }) {
+  const t = useText('leave-request');
   const [state, action] = useActionState(
     requestOffboardingFormAction,
     { values: { confirmName: '' } },
@@ -25,17 +31,18 @@ export function OffboardingRequestForm({
       <input type="hidden" name="organizationId" value={organizationId} />
       <AccountActionNotice
         code={state.code}
+        message={state.message}
         organizationId={organizationId}
         returnTo={`/o/${organizationId}/account/leave`}
       />
       {state.requested && (
         <p className="notice" role="status">
-          Your offboarding request is recorded. Review its current status above.
+          {t('Your offboarding request is recorded. Review its current status above.')}
         </p>
       )}
-      <label>
-        Organization name
-        <input
+      <Label>
+        {t('Organization name')}
+        <Input
           name="confirmName"
           required
           maxLength={120}
@@ -43,15 +50,19 @@ export function OffboardingRequestForm({
           defaultValue={state.values.confirmName}
           aria-describedby="leave-name-help"
         />
-      </label>
-      <small id="leave-name-help">Type {organizationName} exactly to confirm.</small>
-      <label className="check">
-        <input type="checkbox" name="confirm" value="yes" required />I understand that new work will
-        stop and offboarding will begin. This request does not erase data automatically.
-      </label>
+      </Label>
+      <small id="leave-name-help">
+        {t('Type {name} exactly to confirm.', { name: organizationName })}
+      </small>
+      <Label className="check">
+        <input type="checkbox" name="confirm" value="yes" required />
+        {t(
+          'I understand that new work will stop and offboarding will begin. This request does not erase data automatically.',
+        )}
+      </Label>
       <div>
-        <SubmitButton className="danger" working="Requesting offboarding">
-          Request offboarding
+        <SubmitButton className="danger" working={t('Requesting offboarding')}>
+          {t('Request offboarding')}
         </SubmitButton>
       </div>
     </form>

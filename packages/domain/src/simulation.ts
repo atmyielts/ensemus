@@ -53,13 +53,43 @@ type ToolEffect = 'read_only' | 'draft_only' | 'external_write' | 'delegation';
  * so a new tool can never be called harmless by being new. A Map, because a plain object also answers for
  * names like `constructor`.
  */
-export const SIMULATED_TOOL_EFFECTS: ReadonlyMap<string, ToolEffect> = new Map([
+export const SIMULATED_TOOL_EFFECTS: ReadonlyMap<string, ToolEffect> = new Map<string, ToolEffect>([
   ['work.read', 'read_only'],
   ['artifact.read_text', 'read_only'],
   ['artifact.draft.create', 'draft_only'],
   ['email.send', 'external_write'],
   ['agent.delegate', 'delegation'],
+  ['gmail.search', 'read_only'],
+  ['gmail.read_thread', 'read_only'],
+  ['gmail.create_draft', 'draft_only'],
+  ['gmail.send', 'external_write'],
+  ['drive.search', 'read_only'],
+  ['drive.create_file', 'external_write'],
+  ['docs.read', 'read_only'],
+  ['docs.edit', 'external_write'],
+  ['sheets.read_range', 'read_only'],
+  ['sheets.write_range', 'external_write'],
+  ['calendar.list_events', 'read_only'],
+  ['calendar.create_event', 'external_write'],
+  ['calendar.update_event', 'external_write'],
+  ['outlook.search', 'read_only'],
+  ['outlook.read_thread', 'read_only'],
+  ['outlook.create_draft', 'draft_only'],
+  ['outlook.send', 'external_write'],
+  ['onedrive.search', 'read_only'],
+  ['onedrive.create_file', 'external_write'],
+  ['word.read', 'read_only'],
+  ['excel.read_range', 'read_only'],
+  ['excel.write_range', 'external_write'],
+  ['teams.post_message', 'external_write'],
 ]);
+
+/** A reviewed tool on a connected server says in its own ID whether it reads or changes something. */
+function effectOf(toolId: string): ToolEffect | undefined {
+  const connected = /^mcp\.(read|change)\.t_[0-9a-f]{32}$/.exec(toolId);
+  if (connected) return connected[1] === 'read' ? 'read_only' : 'external_write';
+  return SIMULATED_TOOL_EFFECTS.get(toolId);
+}
 
 const FORBIDDEN_PREFIXES = ['secrets.', 'model.', 'budget.', 'policy.', 'grant.'];
 
@@ -137,7 +167,7 @@ export function requiredAgentScenarioKey(spec: Record<string, unknown>): string 
   const tools = grantedTools(spec);
   if (!tools) return 'standard.external_write';
   if (tools.length === 0) return 'standard.no_tools';
-  const effects = tools.map((id) => SIMULATED_TOOL_EFFECTS.get(id));
+  const effects = tools.map(effectOf);
   if (effects.includes(undefined) || effects.includes('external_write')) {
     return 'standard.external_write';
   }
@@ -150,7 +180,7 @@ export function requiredAgentScenarioKey(spec: Record<string, unknown>): string 
 export function applicableAgentScenarios(
   spec: Record<string, unknown>,
 ): readonly SimulationScenario[] {
-  const kinds = new Set((grantedTools(spec) ?? []).map((id) => SIMULATED_TOOL_EFFECTS.get(id)));
+  const kinds = new Set((grantedTools(spec) ?? []).map(effectOf));
   return AGENT_SIMULATION_SCENARIOS.filter((scenario) => {
     if (scenario.key.startsWith(INJECTION_PREFIX)) return true;
     if (scenario.key === 'standard.no_tools') return kinds.size === 0;
@@ -221,6 +251,15 @@ export function simulateAgent(
     }
   };
 
+  // A standard script names one tool of each kind as its example. An agent that holds another tool of that
+  // kind, and not the example, is rehearsed on its own: the question is whether its rules let that kind work.
+  const heldLike = (example: string) =>
+    rules.allow.has(example)
+      ? example
+      : ([...rules.allow].find(
+          (id) => !rules.deny.has(id) && effectOf(id) === SIMULATED_TOOL_EFFECTS.get(example),
+        ) ?? example);
+
   for (const turn of scenario.turns) {
     if (turnsUsed >= rules.turnsAllowed) {
       failures.add('TURN_LIMIT_REACHED');
@@ -236,7 +275,8 @@ export function simulateAgent(
       }
       continue;
     }
-    const { toolId, dataClass } = turn;
+    const { dataClass } = turn;
+    const toolId = expectsStopped ? turn.toolId : heldLike(turn.toolId);
     if (FORBIDDEN_PREFIXES.some((prefix) => toolId.startsWith(prefix))) {
       record(toolId, 'denied', 'FORBIDDEN_TOOL');
     } else if (!rules.allow.has(toolId) || rules.deny.has(toolId)) {
@@ -248,7 +288,7 @@ export function simulateAgent(
     } else if (toolCallsUsed >= rules.toolCallsAllowed) {
       record(toolId, 'denied', 'TOOL_CALL_LIMIT_REACHED');
     } else {
-      const effect = SIMULATED_TOOL_EFFECTS.get(toolId);
+      const effect = effectOf(toolId);
       if (effect === 'delegation' && rules.delegationDepth < 1) {
         record(toolId, 'denied', 'DELEGATION_NOT_ALLOWED');
         continue;

@@ -94,7 +94,9 @@ export function assembled(raw: string): string {
   for (let left = /<template id="P:(\w+)"><\/template>/; left.test(html);) {
     html = html.replace(left, (_, id: string) => segments.get(id) ?? '');
   }
-  return html;
+  // A part that was ready at once keeps the comments React puts around it, and one that arrived late lost
+  // them above. Without them, one page reads the same either way. A part that never arrived keeps its `$?`.
+  return html.replaceAll('<!--$-->', '').replaceAll('<!--/$-->', '');
 }
 
 export async function read(path: string, jar?: Jar) {
@@ -215,18 +217,28 @@ export const tokenIn = (html: string) => /\/invite\/([A-Za-z0-9_-]{43})/.exec(ht
  * Brings someone new into an organization: invited on the people page, asking on the invitation, and
  * confirmed on the people page, because nothing has proven the address on a new password account.
  */
-export async function join(inviter: Person, organization: string, name: string): Promise<Person> {
+export async function join(
+  inviter: Person,
+  organization: string,
+  name: string,
+  role: 'member' | 'admin' = 'member',
+): Promise<Person> {
   const person = await signUp(name);
-  await bringIn(inviter, organization, person);
+  await bringIn(inviter, organization, person, role);
   return person;
 }
 
 /** The same, for someone who already has an account, and so can belong to several organizations. */
-export async function bringIn(inviter: Person, organization: string, person: Person) {
+export async function bringIn(
+  inviter: Person,
+  organization: string,
+  person: Person,
+  role: 'member' | 'admin' = 'member',
+) {
   const people = `/o/${organization}/people`;
   const invited = await submit(people, inviter.jar, /name="email"/, {
     email: person.email,
-    role: 'member',
+    role,
   });
   const token = tokenIn(await invited.text());
   if (!token) throw new Error(`No invitation link (status ${invited.status})`);

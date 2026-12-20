@@ -25,6 +25,7 @@ import {
   workArtifacts,
   workAssignments,
   workDependencies,
+  workComments,
   workTransitions,
   workUnits,
   type TenantContext,
@@ -227,6 +228,7 @@ const peopleReader: KindReader = {
         id: memberships.id,
         role: memberships.role,
         status: memberships.status,
+        managerMembershipId: memberships.managerMembershipId,
         createdAt: memberships.createdAt,
         at: timeText(memberships.createdAt),
         name: users.name,
@@ -252,6 +254,7 @@ const peopleReader: KindReader = {
         email: row.email,
         role: row.role,
         status: row.status,
+        ...(row.managerMembershipId ? { manager_membership_id: row.managerMembershipId } : {}),
         created_at: isoDate(row.createdAt),
       })),
     };
@@ -341,6 +344,7 @@ const clientsReader: KindReader = {
         id: clients.id,
         displayName: clients.displayName,
         classification: clients.classification,
+        archivedAt: clients.archivedAt,
         createdAt: clients.createdAt,
         at: timeText(clients.createdAt),
       })
@@ -363,6 +367,7 @@ const clientsReader: KindReader = {
         id: row.id,
         display_name: row.displayName,
         classification: row.classification,
+        ...(row.archivedAt ? { archived_at: isoDate(row.archivedAt) } : {}),
         created_at: isoDate(row.createdAt),
       })),
       ...(excluded ? { excluded } : {}),
@@ -379,6 +384,7 @@ const projectsReader: KindReader = {
         id: projects.id,
         clientId: projects.clientId,
         name: projects.name,
+        archivedAt: projects.archivedAt,
         createdAt: projects.createdAt,
         at: timeText(projects.createdAt),
         clientRestricted: sql<boolean>`${CLIENT_RESTRICTED}`,
@@ -400,6 +406,7 @@ const projectsReader: KindReader = {
         id: row.id,
         client_id: row.clientRestricted ? null : row.clientId,
         name: row.name,
+        ...(row.archivedAt ? { archived_at: isoDate(row.archivedAt) } : {}),
         created_at: isoDate(row.createdAt),
       })),
     };
@@ -822,6 +829,38 @@ const workTransitionsReader: KindReader = {
   },
 };
 
+/** What people said on work that is not restricted. Who was mentioned travels as IDs, like every person. */
+const workCommentsReader: KindReader = {
+  recordKind: 'work_comments',
+  async read(tx, context, { key, limit, snapshot }) {
+    const rows = await tx
+      .select({ comment: workComments, at: timeText(workComments.createdAt) })
+      .from(workComments)
+      .innerJoin(workUnits, workOf(workComments.workUnitId, workComments.organizationId))
+      .where(
+        and(
+          eq(workComments.organizationId, context.organizationId),
+          ne(workUnits.classification, 'restricted'),
+          upTo(workComments.createdAt, snapshot),
+          afterTime(workComments.createdAt, workComments.id, key),
+        ),
+      )
+      .orderBy(asc(workComments.createdAt), asc(workComments.id))
+      .limit(limit);
+    return {
+      nextKey: keyAfter(rows, limit, (row) => [row.at, row.comment.id]),
+      records: rows.map(({ comment }) =>
+        historyRecord('work_comment', comment.id, comment.workUnitId, comment.createdAt, {
+          author_membership_id: comment.authorMembershipId,
+          body: comment.body,
+          mentioned_membership_ids: comment.mentionedMembershipIds,
+          edited_at: comment.editedAt ? isoDate(comment.editedAt) : null,
+        }),
+      ),
+    };
+  },
+};
+
 /** What was sent or tried, as history for work that is not restricted. Never its idempotency key. */
 const externalActionsReader: KindReader = {
   recordKind: 'external_actions',
@@ -1188,6 +1227,7 @@ export const CORE_SECTION_EXPORTERS: Record<CoreExportSection, PortabilitySectio
     approvalsReader,
     approvalDecisionsReader,
     workTransitionsReader,
+    workCommentsReader,
     externalActionsReader,
     externalActionReceiptsReader,
   ]),

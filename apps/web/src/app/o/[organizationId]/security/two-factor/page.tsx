@@ -1,10 +1,11 @@
-import Link from 'next/link';
+import { Card } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 import { headers } from 'next/headers';
-import { PageHead } from '@/components/ui';
+import { BackLink, PageHead } from '@/components/ui';
 import { SubmitButton } from '@/components/submit-button';
 import { CodeFields, FactorError } from '@/components/security/code-fields';
 import { EnrollmentForm, RecoveryCodeForm } from '@/components/security/enrollment-form';
-import styles from '@/components/security/security.module.css';
 import {
   disableSecondFactorAction,
   finishEnrollmentAction,
@@ -13,7 +14,9 @@ import {
 } from '@/server/security-actions';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Authenticator app | Ensemus' };
+import { getText, titled } from '@/server/language';
+import { ClientWords } from '@/components/client-words';
+export const generateMetadata = titled('Authenticator app');
 export const dynamic = 'force-dynamic';
 export default async function SecondFactorPage({
   params,
@@ -22,6 +25,7 @@ export default async function SecondFactorPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { actor } = await requireTenant(organizationId);
   const query = await searchParams;
@@ -31,74 +35,119 @@ export default async function SecondFactorPage({
   );
   return (
     <>
+      <BackLink href={`/o/${organizationId}/security`}>{t('Back to security')}</BackLink>
       <PageHead
-        title="Authenticator app"
-        description="Protect your account across every company you belong to."
-        actions={<Link href={`/o/${organizationId}/security`}>Back to security</Link>}
+        title={t('Authenticator app')}
+        description={t(
+          'Two-step sign-in asks for a code from your phone as well as your password. It protects your account in every company you belong to.',
+        )}
       />
-      <FactorError code={query.error} />
+      <FactorError code={query.error} t={t} />
       {enrolled ? (
-        <>
-          <section className={styles.section}>
-            <h2>Recovery codes</h2>
-            <p>If your saved codes are missing, replace them with a new private set.</p>
-            <RecoveryCodeForm
-              organizationId={organizationId}
-              regenerateAction={regenerateRecoveryCodesAction.bind(null, organizationId)}
-            />
-          </section>
-          <section className={styles.section}>
-            <h2>Turn off two-step sign-in</h2>
-            <p>
-              This removes the app and every recovery code. It also clears recent confirmations from
-              all your sessions.
-            </p>
-            <form className="fields" action={disableSecondFactorAction.bind(null, organizationId)}>
-              <label>
-                Password, if you use one
-                <input
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  maxLength={128}
-                />
-              </label>
-              <CodeFields />
-              <div>
-                <SubmitButton working="Turning off">Turn off two-step sign-in</SubmitButton>
+        <div className="stack">
+          <Card asChild>
+            <section className="card" aria-labelledby="recovery-heading">
+              <h2 id="recovery-heading">{t('Recovery codes')}</h2>
+              <p>
+                {t(
+                  'Recovery codes let you sign in when your phone is not with you. If you can’t find yours, replace them with a new set.',
+                )}
+              </p>
+              <div className="gap-above">
+                <ClientWords t={t} areas={['security']}>
+                  <RecoveryCodeForm
+                    organizationId={organizationId}
+                    regenerateAction={regenerateRecoveryCodesAction.bind(null, organizationId)}
+                  />
+                </ClientWords>
               </div>
-            </form>
-          </section>
-        </>
+            </section>
+          </Card>
+          <Card asChild>
+            <section className="card" aria-labelledby="turn-off-heading">
+              <h2 id="turn-off-heading">{t('Turn off two-step sign-in')}</h2>
+              <p>
+                {t(
+                  'This removes the app and every recovery code. It also clears recent confirmations from all your sessions.',
+                )}
+              </p>
+              <form
+                className="fields gap-above"
+                action={disableSecondFactorAction.bind(null, organizationId)}
+              >
+                <Label>
+                  {t('Password, if you use one')}
+                  <Input
+                    name="password"
+                    type="password"
+                    autoComplete="current-password"
+                    maxLength={128}
+                  />
+                </Label>
+                <CodeFields t={t} />
+                <div>
+                  <SubmitButton className="danger" working={t('Turning off')}>
+                    {t('Turn off two-step sign-in')}
+                  </SubmitButton>
+                </div>
+              </form>
+            </section>
+          </Card>
+        </div>
       ) : (
-        <>
-          <section className={styles.section}>
-            <h2>Set up your app</h2>
-            <EnrollmentForm
-              organizationId={organizationId}
-              enableAction={enableSecondFactorAction.bind(null, organizationId)}
-              finishAction={finishEnrollmentAction.bind(null, organizationId)}
-            />
-          </section>
-          <details className={styles.section}>
-            <summary>Already saved a setup key?</summary>
-            <p>
-              If you prepared your app during this sign-in, enter its current code to finish. An
-              existing setup key is never silently replaced. If you lost it, ask the installation
-              operator to reset it before starting again.
-            </p>
-            <form className="fields" action={finishEnrollmentAction.bind(null, organizationId)}>
-              <CodeFields backup={false} />
-              <div>
-                <SubmitButton working="Checking">Finish setup</SubmitButton>
+        <div className="stack">
+          <Card asChild>
+            <section className="card" aria-labelledby="setup-heading">
+              <h2 id="setup-heading">{t('Set up your app')}</h2>
+              <ol className="setup-steps">
+                <li>
+                  {t(
+                    'Have an authenticator app on your phone. Any app that makes time-based codes works.',
+                  )}
+                </li>
+                <li>{t('Confirm your password below, and Ensemus shows you a setup key.')}</li>
+                <li>
+                  {t(
+                    'Add the key to your app, save your recovery codes, then enter the code your app shows.',
+                  )}
+                </li>
+              </ol>
+              <div className="divided">
+                <ClientWords t={t} areas={['security']}>
+                  <EnrollmentForm
+                    organizationId={organizationId}
+                    enableAction={enableSecondFactorAction.bind(null, organizationId)}
+                    finishAction={finishEnrollmentAction.bind(null, organizationId)}
+                  />
+                </ClientWords>
               </div>
-            </form>
+            </section>
+          </Card>
+          <details>
+            <summary>{t('Already saved a setup key?')}</summary>
+            <div className="gap-above-small">
+              <p>
+                {t(
+                  'If you prepared your app during this sign-in, enter its current code to finish. An existing setup key is never silently replaced. If you lost it, ask whoever set up Ensemus for your company to reset it before starting again.',
+                )}
+              </p>
+              <form
+                className="fields gap-above"
+                action={finishEnrollmentAction.bind(null, organizationId)}
+              >
+                <CodeFields backup={false} t={t} />
+                <div>
+                  <SubmitButton working={t('Checking')}>{t('Finish setup')}</SubmitButton>
+                </div>
+              </form>
+            </div>
           </details>
-        </>
+        </div>
       )}
-      <p>
-        Lost both your app and recovery codes? The installation operator can reset your factor after
-        checking who you are.
+      <p className="muted gap-above-large">
+        {t(
+          'Lost both your app and your recovery codes? Whoever set up Ensemus for your company can reset it, after checking it’s you.',
+        )}
       </p>
     </>
   );

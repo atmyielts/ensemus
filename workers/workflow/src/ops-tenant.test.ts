@@ -3,13 +3,21 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import { AppError } from '@ensemus/application';
-import { readSecret } from '@ensemus/config';
+import { queueInvitationMail } from '@ensemus/application/platform-mail';
+import { loadWebConfig, readSecret } from '@ensemus/config';
 import { openAppDatabase, withTenantTx } from '@ensemus/database';
+import { openOperatorDatabase } from '@ensemus/database/operator';
 import * as standing from '@ensemus/application/saas/standing';
 import { beforeEach, afterAll, describe, it, expect, vi } from 'vitest';
 import { tenantCommand } from './ops-tenant';
 
-vi.mock('@ensemus/config', () => ({ readSecret: vi.fn() }));
+vi.mock('@ensemus/config', () => ({ readSecret: vi.fn(), loadWebConfig: vi.fn() }));
+vi.mock('@ensemus/database/operator', () => ({ openOperatorDatabase: vi.fn() }));
+vi.mock('@ensemus/secrets/seal', () => ({ sealSecret: vi.fn(() => ({ keyId: 'generated' })) }));
+vi.mock('@ensemus/application/platform-mail', async (original) => ({
+  ...(await original<typeof import('@ensemus/application/platform-mail')>()),
+  queueInvitationMail: vi.fn(),
+}));
 vi.mock('@ensemus/database', async (original) => ({
   ...(await original<typeof import('@ensemus/database')>()),
   openAppDatabase: vi.fn(),
@@ -33,6 +41,23 @@ const fileWith = (value: unknown) => {
 const agents = { haltTenantAgents: vi.fn(), releaseTenantAgents: vi.fn() };
 const provisioner = { prepare: vi.fn(), issueOwnerInvitationInTx: vi.fn() };
 const close = vi.fn(async () => undefined);
+const mailIs = (mailEnabled: boolean) =>
+  vi.mocked(loadWebConfig).mockReturnValue({
+    mode: 'cloud',
+    publicUrl: 'https://ensemus.example.invalid',
+    allowSignup: false,
+    connectorsEnabled: false,
+    mailEnabled,
+    alerts: { telegramBot: null, pushPublicKey: null },
+    frontPage: 'website' as const,
+    contacts: { general: null, security: null },
+  });
+const sending = {
+  tx: {},
+  context: {},
+  invitationId: randomUUID(),
+  email: 'owner@example.invalid',
+} as unknown as Parameters<NonNullable<Parameters<typeof standing.provisionTenant>[3]>>[1];
 const provision = {
   organizationName: 'Generated organization',
   commercialMode: 'byom',
@@ -49,6 +74,7 @@ const move = {
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(readSecret).mockReturnValue('generated-test-url');
+  mailIs(false);
   vi.mocked(openAppDatabase).mockReturnValue({
     db: {} as ReturnType<typeof openAppDatabase>['db'],
     close,
@@ -129,7 +155,7 @@ describe('trusted tenant commands', () => {
     const invitationToken = randomUUID();
     vi.mocked(standing.provisionTenant).mockImplementation(async (_db, _input, _port, deliver) => {
       const result = { organizationId: randomUUID(), invitationToken };
-      await deliver?.(result);
+      await deliver?.(result, sending);
       return result;
     });
     expect(
@@ -163,5 +189,82 @@ describe('trusted tenant commands', () => {
     ).toBe(2);
     expect(existsSync(invitationFile)).toBe(false);
     expect(close).toHaveBeenCalledOnce();
+  });
+  it('asks through the operator role when no test port is supplied, and closes both pools', async () => {
+    const operatorClose = vi.fn(async () => undefined);
+    const execute = vi.fn().mockResolvedValue({ rows: [] });
+    vi.mocked(openOperatorDatabase).mockReturnValue({
+      db: { execute },
+      close: operatorClose,
+    } as unknown as ReturnType<typeof openOperatorDatabase>);
+    vi.mocked(standing.provisionTenant).mockImplementation(async (_db, input, port) => {
+      await port!.prepare({
+        ownerEmail: input.ownerEmail,
+        operatorRef: input.operatorRef,
+        requestKey: input.requestKey,
+        requestHash: 'a'.repeat(64),
+      });
+      throw new AppError('NOT_FOUND');
+    });
+    const invitationFile = join(folder, randomUUID());
+    expect(
+      await tenantCommand([
+        'provision',
+        '--file',
+        fileWith(provision),
+        '--invitation-file',
+        invitationFile,
+      ]),
+    ).toBe(2);
+    expect(readSecret).toHaveBeenCalledWith('DATABASE_URL_OPERATOR');
+    expect(execute).toHaveBeenCalledOnce();
+    expect(existsSync(invitationFile)).toBe(false);
+    expect(operatorClose).toHaveBeenCalledOnce();
+    expect(close).toHaveBeenCalledOnce();
+  });
+  it('emails the invitation where mail is on, and writes no second copy', async () => {
+    mailIs(true);
+    vi.mocked(queueInvitationMail).mockResolvedValue(true);
+    const invitationToken = randomUUID();
+    vi.mocked(standing.provisionTenant).mockImplementation(async (_db, _input, _port, deliver) => {
+      const result = { organizationId: randomUUID(), invitationToken };
+      await deliver?.(result, sending);
+      return result;
+    });
+    const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+    expect(await tenantCommand(['provision', '--file', fileWith(provision)], { provisioner })).toBe(
+      0,
+    );
+    const printed = write.mock.calls.map((call) => String(call[0])).join('');
+    write.mockRestore();
+    expect(queueInvitationMail).toHaveBeenCalledWith(
+      sending.tx,
+      sending.context,
+      { invitationId: sending.invitationId, email: sending.email, token: invitationToken },
+      expect.objectContaining({ publicUrl: 'https://ensemus.example.invalid' }),
+    );
+    expect(printed).not.toContain(invitationToken);
+    expect(printed).not.toContain(sending.email);
+    vi.mocked(standing.provisionTenant).mockClear();
+    const file = join(folder, randomUUID());
+    expect(
+      await tenantCommand(['provision', '--file', fileWith(provision), '--invitation-file', file], {
+        provisioner,
+      }),
+    ).toBe(2);
+    expect(existsSync(file)).toBe(false);
+    expect(standing.provisionTenant).not.toHaveBeenCalled();
+  });
+  it('opens no workspace when the email would not go', async () => {
+    mailIs(true);
+    vi.mocked(queueInvitationMail).mockResolvedValue(false);
+    vi.mocked(standing.provisionTenant).mockImplementation(async (_db, _input, _port, deliver) => {
+      const result = { organizationId: randomUUID(), invitationToken: randomUUID() };
+      await deliver?.(result, sending);
+      return result;
+    });
+    expect(await tenantCommand(['provision', '--file', fileWith(provision)], { provisioner })).toBe(
+      2,
+    );
   });
 });

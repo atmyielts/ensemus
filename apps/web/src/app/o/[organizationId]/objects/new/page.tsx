@@ -1,34 +1,42 @@
 import { randomUUID } from 'node:crypto';
 import { listObjectTypes } from '@ensemus/application/custom-objects';
 import { canProduct } from '@ensemus/domain/product-policy';
-import Link from 'next/link';
-import { PageHead, Empty } from '@/components/ui';
+import { PageHead, Empty, BackLink } from '@/components/ui';
 import { ObjectTypeForm } from '@/components/objects/type-form';
+import { ClientWords } from '@/components/client-words';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Create custom type | Ensemus' };
+export const generateMetadata = titled('Create custom type');
 export default async function NewObjectType({
   params,
 }: {
   params: Promise<{ organizationId: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireTenant(organizationId);
   return (
-    <>
-      <Link href={`/o/${organizationId}/objects`}>Back to custom records</Link>
+    <ClientWords t={t} areas={['records']}>
+      <BackLink href={`/o/${organizationId}/objects`}>{t('Back to custom records')}</BackLink>
       <PageHead
-        title="Create type"
-        description="Choose a name and the fields your team needs, such as suppliers, equipment or opportunities. You can add more fields later."
+        title={t('Create record type')}
+        description={t(
+          'Name the kind of record, such as Suppliers or Equipment, and choose the fields your team fills in. You can add more fields later.',
+        )}
       />
       {canProduct(context.role, 'object_type.manage') ? (
         <ObjectTypeForm
           organizationId={organizationId}
-          types={await listObjectTypes(database, context)}
+          types={(await listObjectTypes(database, context)).filter(
+            (type) => type.state === 'active',
+          )}
           requestKey={randomUUID()}
         />
       ) : (
-        <Empty>Your role cannot define custom types. Ask an organization administrator.</Empty>
+        <Empty title={t('Creating record types is not part of your role')}>
+          {t('Ask an administrator in your organization to set up the record type.')}
+        </Empty>
       )}
-    </>
+    </ClientWords>
   );
 }

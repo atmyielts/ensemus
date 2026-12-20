@@ -9,9 +9,23 @@ export const locationOf = (response: Response) => response.headers.get('location
 export const mainOf = (html: string) =>
   (/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? '').replaceAll('<!-- -->', '');
 
-/** Status as the page states it to a person, not as the database holds it. */
-export const statusOn = (html: string) =>
-  /<dt>Status<\/dt><dd><span class="badge[^"]*">([^<]+)</.exec(html)?.[1];
+/**
+ * A page to compare with another, without two things about its forms that React leaves to timing: the number of
+ * each form, by which of the sidebar's and the page's rendered first, and the order of the hidden fields that
+ * carry a Server Action's own arguments, by whether those had loaded. What the fields say stays. For comparing
+ * only: a form is posted back as it came.
+ */
+export const withoutFormTiming = (html: string) =>
+  html
+    .replace(/(?:<input type="hidden" name="\$ACTION_\d+:[^>]*>){2,}/g, (fields) =>
+      fields
+        .split(/(?<=>)/)
+        .sort()
+        .join(''),
+    )
+    .replace(/(\$ACTION_(?:REF_)?)\d+/g, (_, name: string) => `${name}n`);
+
+export { statusOn } from './rendered-status';
 
 /** One card of a page, by the ID of its heading. Empty when the page does not have it. */
 export const sectionOf = (html: string, heading: string) =>

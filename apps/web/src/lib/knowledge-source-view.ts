@@ -1,5 +1,14 @@
-import { grantAllowedFor } from '@ensemus/domain/knowledge';
+import { grantAllowedFor, type ScanState } from '@ensemus/domain/knowledge';
 import type { Classification } from '@ensemus/domain/policy';
+import { ENGLISH, phrases, type Text } from './text';
+
+/** What the malware check of a file found, beside its name on the source page. */
+export const MALWARE_CHECK: Readonly<Record<ScanState, string>> = phrases({
+  not_scanned: 'Not scanned',
+  clean: 'Checked: no malware detected',
+  infected: 'Unsafe: malware found',
+  scan_failed: 'The check did not finish',
+});
 
 export type SharingPerson = { membershipId: string; name: string };
 export type SharingTeam = { id: string; name: string };
@@ -21,15 +30,19 @@ export function sourceSharingChoices(
   classification: Classification,
   people: readonly SharingPerson[],
   teams: readonly SharingTeam[],
+  t: Text = ENGLISH,
 ) {
   return [
-    { value: 'private', label: 'Only me' },
+    { value: 'private', label: t('Only me') },
     ...people.map((person) => ({ value: person.membershipId, label: person.name })),
     ...(grantAllowedFor('team', classification)
-      ? teams.map((team) => ({ value: `team:${team.id}`, label: `Team: ${team.name}` }))
+      ? teams.map((team) => ({
+          value: `team:${team.id}`,
+          label: t('Team: {name}', { name: team.name }),
+        }))
       : []),
     ...(grantAllowedFor('organization', classification)
-      ? [{ value: 'organization', label: 'Everyone in this organization' }]
+      ? [{ value: 'organization', label: t('Everyone in this organization') }]
       : []),
   ];
 }

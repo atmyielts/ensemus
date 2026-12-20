@@ -8,7 +8,9 @@ import {
   artifactLineage,
   blobLifecycle,
   organizations,
+  meetings,
   tombstones,
+  workComments,
   withNewTenantTx,
   withTenantTx,
   type AppDatabase,
@@ -24,12 +26,14 @@ import {
   quarantineKeyFor,
   type LedgerEntry,
 } from '@ensemus/domain/tombstone-ledger';
+import { TOMBSTONE_WORK_COMMENT } from '@ensemus/domain/work-comment';
 import type { DerivedArtifactLifecycle } from './knowledge/artifact-provenance';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { objectKey, type ObjectStore } from './artifacts';
 import { AppError } from './errors';
+import { purgeMeetingContentInTx } from './meeting-manual';
 import { closeOutdatedReviews, loadChangeable } from './work';
-import { reapplyKnowledgeSourceEntry } from './knowledge/purge';
+import { inspectKnowledgeSourceEntry, reapplyKnowledgeSourceEntry } from './knowledge/purge';
 import { observePhysicalAbsence } from './restore-reconcile';
 
 export interface LedgerReader {
@@ -94,9 +98,37 @@ async function countMissing(store: Pick<LedgerReader, 'listPages'>, tenant: Gate
       );
       for (const row of unresolved) found.delete(`artifact/${row.id}`);
     }
+    const meetingIds = named
+      .filter((entry) => entry.targetType === 'meeting')
+      .map((entry) => entry.targetId);
+    if (meetingIds.length) {
+      const live = await tenant.bound((tx) =>
+        meetingsWithContent(tx, tenant.organizationId, meetingIds),
+      );
+      for (const id of live) found.delete(`meeting/${id}`);
+    }
     missing += named.filter((entry) => !found.has(`${entry.targetType}/${entry.targetId}`)).length;
   }
   return missing;
+}
+
+/** Which of these meetings still hold anything a deletion should have removed. */
+async function meetingsWithContent(tx: Tx, organizationId: string, meetingIds: readonly string[]) {
+  const ids = sql.join(
+    meetingIds.map((id) => sql`${id}::uuid`),
+    sql`,`,
+  );
+  const live = await tx.execute<{ id: string }>(sql`
+    select id from meetings.meetings where organization_id=${organizationId}::uuid
+      and id in (${ids}) and status<>'purged'
+    union select meeting_id from meetings.notes where organization_id=${organizationId}::uuid
+      and meeting_id in (${ids}) and body is not null
+    union select meeting_id from meetings.summaries where organization_id=${organizationId}::uuid
+      and meeting_id in (${ids}) and body is not null
+    union select meeting_id from meetings.proposed_items where organization_id=${organizationId}::uuid
+      and meeting_id in (${ids}) and (title is not null or detail is not null or decision_reason is not null)
+  `);
+  return live.rows.map((row) => row.id);
 }
 
 /** How long an answer of "all there" holds, which is the most a running web tier can lag a restore. */
@@ -238,6 +270,8 @@ export type ReapplyResult = {
   unconfirmed: number;
   /** Entries that could not be finished. Running this again picks them up. */
   failed: number;
+  /** Only from a report: entries that applying would act on. Each one is given to `onToApply`. */
+  toApply?: number;
 };
 
 export type ReapplyOptions = {
@@ -248,6 +282,11 @@ export type ReapplyOptions = {
   confirmed?: ReadonlySet<string>;
   /** Called with each entry that is waiting for that decision, so the operator can be told which. */
   onUnconfirmed?: (entry: LedgerEntry) => void;
+  /**
+   * Called by a report, with each entry that applying would act on, of every kind. A meeting or a comment is
+   * never held for a person, so without this nobody would be told of one before it was removed.
+   */
+  onToApply?: (entry: LedgerEntry) => void;
   /** Called with each object that is not a valid entry, with its key if the key names one. */
   onInvalid?: (named: Omit<LedgerEntry, 'deletedAt'> | null) => void;
 };
@@ -291,17 +330,10 @@ async function ordinaryRestoreTarget(
   return result.rows[0];
 }
 
-/** One entry. Blocks access first, in one transaction, and only then touches any bytes. */
-async function reapplyEntry(
-  database: AppDatabase,
-  store: ObjectStore,
-  context: TenantContext,
-  entry: LedgerEntry,
-  result: ReapplyResult,
-  options: ReapplyOptions,
-) {
-  const { organizationId, targetType, targetId } = entry;
-  const generated = await withTenantTx(database, context, async (tx) => {
+/** What this database holds about the file an entry names, wherever row-level security hides the file itself. */
+function readFileState(database: AppDatabase, context: TenantContext, entry: LedgerEntry) {
+  const { targetType, targetId } = entry;
+  return withTenantTx(database, context, async (tx) => {
     const [header] = await tx
       .select()
       .from(artifactLineage)
@@ -320,26 +352,55 @@ async function reapplyEntry(
       .where(eq(blobLifecycle.artifactId, targetId));
     return { header, catalog, tombstoned: Boolean(tombstone), blob };
   });
-  if (generated.header || (generated.catalog && generated.catalog.provenanceState !== 'ordinary')) {
+}
+
+type FileState = Awaited<ReturnType<typeof readFileState>>;
+
+/** A file this product made, or one of unknown origin, which has a lifecycle of its own to go through. */
+const isGenerated = ({ header, catalog }: FileState) =>
+  Boolean(header || (catalog && catalog.provenanceState !== 'ordinary'));
+
+/**
+ * An entry this database already applied changes nothing (ADR-026 D3): the tombstone is here, the
+ * file's metadata is gone, its purge was proven (0508 refuses physical_purged_at without a proven
+ * claim and no open restore debt) and the bytes are absent. A restore that predates the deletion
+ * leaves none of that true, so it still takes the whole path. Absence is the store's own
+ * physical-absence proof, the one restore requalification uses: a HEAD cannot see the older
+ * versions a versioned store keeps, and a store that cannot answer proves nothing here.
+ */
+async function generatedAlreadyApplied(
+  store: ObjectStore,
+  { header, catalog, tombstoned, blob }: FileState,
+  key: string,
+) {
+  return Boolean(
+    header &&
+    tombstoned &&
+    header.objectKey === key &&
+    header.physicalPurgedAt &&
+    !header.restoreReapplyPending &&
+    !header.held &&
+    !catalog?.alive &&
+    blob?.state === 'purged' &&
+    blob.objectKey === header.objectKey &&
+    (await observePhysicalAbsence(store, header.objectKey)) === true,
+  );
+}
+
+/** One entry. Blocks access first, in one transaction, and only then touches any bytes. */
+async function reapplyEntry(
+  database: AppDatabase,
+  store: ObjectStore,
+  context: TenantContext,
+  entry: LedgerEntry,
+  result: ReapplyResult,
+  options: ReapplyOptions,
+) {
+  const { organizationId, targetType, targetId } = entry;
+  const generated = await readFileState(database, context, entry);
+  if (isGenerated(generated)) {
     const header = generated.header;
-    // An entry this database already applied changes nothing (ADR-026 D3): the tombstone is here, the
-    // file's metadata is gone, its purge was proven (0508 refuses physical_purged_at without a proven
-    // claim and no open restore debt) and the bytes are absent. A restore that predates the deletion
-    // leaves none of that true, so it still takes the whole path below. Absence is the store's own
-    // physical-absence proof, the one restore requalification uses: a HEAD cannot see the older
-    // versions a versioned store keeps, and a store that cannot answer proves nothing here.
-    if (
-      header &&
-      generated.tombstoned &&
-      header.objectKey === objectKey(organizationId, targetId) &&
-      header.physicalPurgedAt &&
-      !header.restoreReapplyPending &&
-      !header.held &&
-      !generated.catalog?.alive &&
-      generated.blob?.state === 'purged' &&
-      generated.blob.objectKey === header.objectKey &&
-      (await observePhysicalAbsence(store, header.objectKey)) === true
-    )
+    if (await generatedAlreadyApplied(store, generated, objectKey(organizationId, targetId)))
       return;
     // A missing header is unknown provenance, never an ordinary upload or permission to guess.
     if (!header || header.objectKey !== objectKey(organizationId, targetId))
@@ -548,6 +609,51 @@ async function reapplyEntry(
 }
 
 /**
+ * A comment someone deleted, or retention removed, after the backup was taken. There are no bytes to look
+ * for, so the entry is taken at its word as a meeting's is, and the record says it was put back.
+ */
+async function reapplyCommentEntry(
+  database: AppDatabase,
+  context: TenantContext,
+  entry: LedgerEntry,
+): Promise<number | null> {
+  if (context.actorType !== 'service') throw new AppError('FORBIDDEN');
+  return withTenantTx(database, context, async (tx) => {
+    const [organization] = await tx
+      .select({ id: organizations.id })
+      .from(organizations)
+      .where(eq(organizations.id, entry.organizationId));
+    if (!organization) return null;
+    const added = await tx
+      .insert(tombstones)
+      .values({
+        organizationId: entry.organizationId,
+        targetType: entry.targetType,
+        targetId: entry.targetId,
+        reasonCode: 'USER_DELETED',
+        // When it was really deleted, so a hold placed later does not bring the words back.
+        createdAt: entry.deletedAt,
+      })
+      .onConflictDoNothing()
+      .returning({ id: tombstones.targetId });
+    const removed = await tx
+      .delete(workComments)
+      .where(eq(workComments.id, entry.targetId))
+      .returning({ id: workComments.id });
+    if (added.length > 0 || removed.length > 0)
+      await appendAudit(tx, {
+        organizationId: entry.organizationId,
+        actorType: 'system',
+        action: 'work.comment_deletion_reapplied',
+        targetRef: `${entry.targetType}:${entry.targetId}`,
+        decision: 'allow',
+        safeReason: 'RESTORE_REAPPLY',
+      });
+    return added.length;
+  });
+}
+
+/**
  * Puts back every deletion the ledger knows about (the restore procedure in the runbook). Safe to run
  * as often as needed: an entry already applied changes nothing. One entry failing leaves its row
  * saying the bytes still have to go, so the upkeep sweep or the next run can finish it.
@@ -579,6 +685,56 @@ export async function reapplyTombstoneLedger(
           options.onInvalid?.(parseLedgerKey(key));
           continue;
         }
+        if (entry.targetType === 'meeting') {
+          const context = contextFor(entry.organizationId);
+          const applied = await withTenantTx(database, context, async (tx) => {
+            const native = await tx.execute<{ allowed: boolean }>(
+              sql`select session_user='ensemus_worker' and current_user=session_user as allowed`,
+            );
+            if (context.actorType !== 'service' || native.rows[0]?.allowed !== true)
+              throw new AppError('FORBIDDEN');
+            const [organization] = await tx
+              .select({ id: organizations.id })
+              .from(organizations)
+              .where(eq(organizations.id, entry.organizationId));
+            if (!organization) return null;
+            const [meeting] = await tx
+              .select({ id: meetings.id })
+              .from(meetings)
+              .where(eq(meetings.id, entry.targetId))
+              .for('update');
+            const added = await tx
+              .insert(tombstones)
+              .values({
+                organizationId: entry.organizationId,
+                targetType: 'meeting',
+                targetId: entry.targetId,
+                createdAt: entry.deletedAt,
+                reasonCode: 'CONSENT_WITHDRAWN',
+              })
+              .onConflictDoNothing()
+              .returning({ id: tombstones.targetId });
+            if (meeting)
+              await purgeMeetingContentInTx(tx, context, {
+                meetingId: meeting.id,
+                reasonCode: 'CONSENT_WITHDRAWN',
+              });
+            return added.length;
+          });
+          if (applied === null) result.organizationsMissing++;
+          else result.tombstonesAdded += applied;
+          continue;
+        }
+        if (entry.targetType === TOMBSTONE_WORK_COMMENT) {
+          const applied = await reapplyCommentEntry(
+            database,
+            contextFor(entry.organizationId),
+            entry,
+          );
+          if (applied === null) result.organizationsMissing++;
+          else result.tombstonesAdded += applied;
+          continue;
+        }
         if (entry.targetType === 'knowledge_source') {
           const before = result.tombstonesAdded;
           await reapplyKnowledgeSourceEntry(
@@ -601,6 +757,177 @@ export async function reapplyTombstoneLedger(
           result,
           options,
         );
+      } catch (error) {
+        result.failed += 1;
+        onFailed?.(error);
+      }
+    }
+  }
+  return result;
+}
+
+/** What applying one entry would do. `act` is false for one already applied, and for one with nothing here. */
+type EntryPlan = {
+  act: boolean;
+  unconfirmed?: true;
+  missing?: boolean;
+  tombstone?: boolean;
+  artifact?: boolean;
+  bytes?: boolean;
+};
+
+const UNCONFIRMED: EntryPlan = { act: false, unconfirmed: true };
+
+/** A meeting or a comment: no bytes, so applying takes the entry at its word and nobody is asked. */
+async function planContentEntry(
+  database: AppDatabase,
+  context: TenantContext,
+  entry: LedgerEntry,
+  remains: (tx: Tx) => Promise<boolean>,
+): Promise<EntryPlan> {
+  const { organizationId, targetType, targetId } = entry;
+  return withTenantTx(database, context, async (tx) => {
+    const [organization] = await tx
+      .select({ id: organizations.id })
+      .from(organizations)
+      .where(eq(organizations.id, organizationId));
+    if (!organization) return { act: false, missing: true };
+    const [tombstone] = await tx
+      .select({ id: tombstones.targetId })
+      .from(tombstones)
+      .where(and(eq(tombstones.targetType, targetType), eq(tombstones.targetId, targetId)));
+    return { act: !tombstone || (await remains(tx)), tombstone: !tombstone };
+  });
+}
+
+/** A file, by the same rules and the same questions as `reapplyEntry`. */
+async function planFileEntry(
+  database: AppDatabase,
+  store: ObjectStore,
+  context: TenantContext,
+  entry: LedgerEntry,
+  confirmed: boolean,
+): Promise<EntryPlan> {
+  const { organizationId, targetId } = entry;
+  const ownKey = objectKey(organizationId, targetId);
+  const state = await readFileState(database, context, entry);
+  if (isGenerated(state)) {
+    if (await generatedAlreadyApplied(store, state, ownKey)) return { act: false };
+    // Applying refuses this one, so it is a failure here too and not something applying would do.
+    if (!state.header || state.header.objectKey !== ownKey) throw new AppError('INVALID_STATE');
+    const bytes = await store.exists(ownKey);
+    const artifact = state.catalog?.alive === true;
+    if (artifact && bytes && !confirmed) return UNCONFIRMED;
+    return { act: true, tombstone: !state.tombstoned, artifact, bytes };
+  }
+  const { known, target } = await withTenantTx(database, context, async (tx) => {
+    const [organization] = await tx
+      .select({ id: organizations.id })
+      .from(organizations)
+      .where(eq(organizations.id, organizationId));
+    return { known: Boolean(organization), target: await ordinaryRestoreTarget(tx, targetId) };
+  });
+  const bytes = await store.exists(target?.objectKey ?? ownKey);
+  if (target && bytes && !confirmed) return UNCONFIRMED;
+  const tombstone = known && !state.tombstoned;
+  const artifact = Boolean(target);
+  return { act: tombstone || artifact || bytes, missing: !known, tombstone, artifact, bytes };
+}
+
+async function planEntry(
+  database: AppDatabase,
+  store: ObjectStore,
+  context: TenantContext,
+  entry: LedgerEntry,
+  options: ReapplyOptions,
+): Promise<EntryPlan> {
+  switch (entry.targetType) {
+    case 'meeting':
+      return planContentEntry(
+        database,
+        context,
+        entry,
+        async (tx) =>
+          (await meetingsWithContent(tx, entry.organizationId, [entry.targetId])).length > 0,
+      );
+    case TOMBSTONE_WORK_COMMENT:
+      return planContentEntry(database, context, entry, async (tx) => {
+        const rows = await tx
+          .select({ id: workComments.id })
+          .from(workComments)
+          .where(eq(workComments.id, entry.targetId));
+        return rows.length > 0;
+      });
+    case 'knowledge_source': {
+      const source = await inspectKnowledgeSourceEntry(database, store, context, entry, options);
+      if (source.missing) return { act: false, missing: true };
+      if (source.waiting) return UNCONFIRMED;
+      return { act: !source.tombstoned || source.active, tombstone: !source.tombstoned };
+    }
+    default:
+      return planFileEntry(
+        database,
+        store,
+        context,
+        entry,
+        options.confirmed?.has(ledgerRef(entry)) === true,
+      );
+  }
+}
+
+/**
+ * Says what `reapplyTombstoneLedger` would do, and does none of it: the same entries, the same rules and the
+ * same counts, with every entry it would act on named through `onToApply`. No transaction stays open during a
+ * call to the store.
+ */
+export async function inspectTombstoneLedger(
+  database: AppDatabase,
+  store: ObjectStore & LedgerReader,
+  contextFor: (organizationId: string) => TenantContext,
+  onFailed?: (error: unknown) => void,
+  options: ReapplyOptions = {},
+): Promise<ReapplyResult> {
+  const result: ReapplyResult & { toApply: number } = {
+    entries: 0,
+    tombstonesAdded: 0,
+    artifactsRemoved: 0,
+    bytesRemoved: 0,
+    organizationsMissing: 0,
+    invalid: 0,
+    unconfirmed: 0,
+    failed: 0,
+    toApply: 0,
+  };
+  for await (const page of store.listPages(LEDGER_PREFIX)) {
+    for (const key of page) {
+      result.entries += 1;
+      try {
+        const entry = parseLedgerEntry(key, (await store.get(key)).toString('utf8'));
+        if (!entry) {
+          result.invalid += 1;
+          options.onInvalid?.(parseLedgerKey(key));
+          continue;
+        }
+        const plan = await planEntry(
+          database,
+          store,
+          contextFor(entry.organizationId),
+          entry,
+          options,
+        );
+        if (plan.unconfirmed) {
+          result.unconfirmed += 1;
+          options.onUnconfirmed?.(entry);
+          continue;
+        }
+        if (plan.missing) result.organizationsMissing += 1;
+        if (plan.tombstone) result.tombstonesAdded += 1;
+        if (plan.artifact) result.artifactsRemoved += 1;
+        if (plan.bytes) result.bytesRemoved += 1;
+        if (plan.act) {
+          result.toApply += 1;
+          options.onToApply?.(entry);
+        }
       } catch (error) {
         result.failed += 1;
         onFailed?.(error);

@@ -24,9 +24,16 @@ import {
   type FactOrigin,
   type FactState,
 } from '@ensemus/domain/knowledge';
-import { KNOWLEDGE_FACT_PROPOSED, KNOWLEDGE_FACT_REVIEWED } from '@ensemus/domain/knowledge-events';
+import {
+  KNOWLEDGE_FACT_PROPOSED,
+  KNOWLEDGE_FACT_REVIEWED,
+  knowledgeFactTargetRef,
+  NOTIFY_KNOWLEDGE_FACT_DISPUTED,
+  NOTIFY_KNOWLEDGE_FACT_PROPOSED,
+} from '@ensemus/domain/knowledge-events';
 import { can, type Classification } from '@ensemus/domain/policy';
 import { and, asc, eq, inArray, sql, type SQL } from 'drizzle-orm';
+import { notifyFactReviewers, peopleWhoCan, settleDecisionNotices } from '../decision-notices';
 import { AppError, pgCode } from '../errors';
 import { emit } from '../events';
 import { idSchema } from '../ids';
@@ -220,6 +227,12 @@ export async function proposeFact(
         KNOWLEDGE_FACT_PROPOSED,
         trustState,
       );
+      await askReviewers(
+        tx,
+        context,
+        { id: factId, subjectRef: subject.ref, proposedByMembershipId: context.membershipId },
+        conflict ? NOTIFY_KNOWLEDGE_FACT_DISPUTED : NOTIFY_KNOWLEDGE_FACT_PROPOSED,
+      );
       return { factId, trustState };
     });
   } catch (error) {
@@ -278,6 +291,7 @@ export async function reviewFact(
         KNOWLEDGE_FACT_REVIEWED,
         trustState,
       );
+      await settleDecisionNotices(tx, knowledgeFactTargetRef(fact.id), WAITING_NOTICES);
       return { trustState, version: fact.version + 1 };
     });
   } catch (error) {
@@ -319,6 +333,7 @@ export async function disputeFact(
         KNOWLEDGE_FACT_REVIEWED,
         'disputed',
       );
+      await askReviewers(tx, context, fact, NOTIFY_KNOWLEDGE_FACT_DISPUTED);
       return { version: fact.version + 1 };
     });
   } catch (error) {
@@ -381,6 +396,7 @@ export async function supersedeFact(
         KNOWLEDGE_FACT_REVIEWED,
         'superseded',
       );
+      await settleDecisionNotices(tx, knowledgeFactTargetRef(factId), WAITING_NOTICES);
       return { version: fact.version + 1 };
     });
   } catch (error) {
@@ -574,6 +590,21 @@ export function verifiedFactsFor(
 }
 
 type FactRow = typeof knowledgeFacts.$inferSelect;
+
+const WAITING_NOTICES = [NOTIFY_KNOWLEDGE_FACT_PROPOSED, NOTIFY_KNOWLEDGE_FACT_DISPUTED];
+
+/** Nobody checks their own, so the person who proposed it is never the one asked. */
+async function askReviewers(
+  tx: Tx,
+  context: TenantContext,
+  fact: Pick<FactRow, 'id' | 'subjectRef' | 'proposedByMembershipId'>,
+  kind: string,
+) {
+  const reviewers = await peopleWhoCan(tx, (role) => can(role, 'knowledge.review_fact'), [
+    fact.proposedByMembershipId,
+  ]);
+  await notifyFactReviewers(tx, context, fact, reviewers, kind);
+}
 const identifier = (raw: string) => {
   const parsed = idSchema.safeParse(raw);
   if (!parsed.success) throw new AppError('NOT_FOUND');

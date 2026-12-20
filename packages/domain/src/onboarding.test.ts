@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { onboardingStatus, type OnboardingFacts } from './onboarding';
 const ready: OnboardingFacts = {
   responsibilityAcknowledged: true,
+  residencyRequirements: 0,
+  retentionRules: 0,
   activeMembers: 2,
   pendingInvitations: 0,
   teams: 1,
@@ -49,6 +51,20 @@ describe('company onboarding from actual facts', () => {
         skipped: ['first_knowledge_source'],
       }).steps.find((s) => s.key === 'first_knowledge_source')?.state,
     ).toBe('done');
+  });
+  it('reads where data stays and how long it is kept from their own records, and never waits for them', () => {
+    const stateOf = (facts: Partial<OnboardingFacts>, key: string) =>
+      onboardingStatus({ ...ready, ...facts }).steps.find((s) => s.key === key)?.state;
+    expect(stateOf({}, 'data_region')).toBe('to_do');
+    expect(stateOf({ residencyRequirements: 1 }, 'data_region')).toBe('done');
+    // With no confirmed home region there is nothing to choose, so it is not left as a task.
+    expect(stateOf({ residencyRequirements: null }, 'data_region')).toBe('unavailable');
+    expect(stateOf({}, 'data_retention')).toBe('to_do');
+    expect(stateOf({ retentionRules: 1, skipped: ['data_retention'] }, 'data_retention')).toBe(
+      'done',
+    );
+    expect(stateOf({ skipped: ['data_retention'] }, 'data_retention')).toBe('skipped');
+    expect(onboardingStatus(ready).finished).toBe(true);
   });
   it('counts actual pending invitations or another active person, and actual structure', () => {
     expect(

@@ -1,0 +1,277 @@
+// Home, the work list, the board, the calendar and their filters.
+// Uzbek and Russian follow docs/00-foundation/05-terms-in-three-languages.md, and a native speaker still has to
+// check them (ADR-075).
+import type { Phrases } from '../text';
+
+export const WORK_LIST: Phrases = {
+  'Since you were last here': {
+    uz: 'Oxirgi kirganingizdan beri',
+    ru: 'С вашего последнего визита',
+  },
+  'Nothing new since {when}.': {
+    uz: 'Oxirgi kirişingiz: {when}. Yangilik yóq.',
+    ru: 'Последний визит: {when}. Ничего нового.',
+  },
+  'What is new since {when}.': {
+    uz: 'Oxirgi kirişingiz: {when}. Şundan keyingi yangiliklar:',
+    ru: 'Последний визит: {when}. Вот что изменилось:',
+  },
+  'See all assistants': { uz: 'Barça yordamçilar', ru: 'Все ассистенты' },
+  'Waiting for you': { uz: 'Sizni kutmoqda', ru: 'Ждёт вас' },
+  Finished: { uz: 'Tugadi', ru: 'Завершено' },
+  'Handed to you': { uz: 'Sizga topşirildi', ru: 'Передано вам' },
+  'See all your work': { uz: 'Barça vazifalaringiz', ru: 'Все ваши задачи' },
+  'You own this': { uz: 'Siz mas’ulsiz', ru: 'Вы ответственный' },
+  'You are on this': { uz: 'Siz iştirokçisiz', ru: 'Вы участник' },
+  'due {date}': { uz: 'muddat: {date}', ru: 'срок: {date}' },
+  'Across the company': { uz: 'Kompaniya bóyiça', ru: 'По всей компании' },
+  'Open Company Pulse': { uz: 'Kompaniya holatini oçiş', ru: 'Открыть «Пульс компании»' },
+  'The due date has passed': { uz: 'Muddati ótgan', ru: 'Срок истёк' },
+  'Due within two days': {
+    uz: 'Muddati ikki kun içida tugaydi',
+    ru: 'Срок истекает в ближайшие два дня',
+  },
+  'Waiting for other work that is not finished': {
+    uz: 'Avval boşqa vazifa tugaşi kerak',
+    ru: 'Сначала нужно завершить другую задачу',
+  },
+  'The person accountable for it is no longer active': {
+    uz: 'Mas’ul xodim endi taşkilotda faol emas',
+    ru: 'Ответственный больше не работает в организации',
+  },
+  'An approval runs out soon': {
+    uz: 'Tasdiq sórovining muddati tugayapti',
+    ru: 'Скоро истечёт срок согласования',
+  },
+  'Nobody knows yet whether an email was sent': {
+    uz: 'Xat yuborilgani hali aniq emas',
+    ru: 'Пока неизвестно, отправлено ли письмо',
+  },
+  'An email could not be sent': { uz: 'Xatni yuborib bólmadi', ru: 'Письмо не удалось отправить' },
+  'An automation stopped before it finished': {
+    uz: 'Avtomatik jarayon oxiriga yetmay tóxtadi',
+    ru: 'Автоматический процесс остановился до завершения',
+  },
+  'An assistant stopped before it finished': {
+    uz: 'Yordamçi işni tugatmay tóxtadi',
+    ru: 'Ассистент остановился, не закончив работу',
+  },
+  'Work by status': { uz: 'Holat bóyiça vazifalar', ru: 'Задачи по статусам' },
+  'Nothing here.': { uz: 'Bu yerda hozirça heç narsa yóq.', ru: 'Здесь пока пусто.' },
+  'Owner:': { uz: 'Mas’ul:', ru: 'Ответственный:' },
+  'Owner unknown': { uz: 'Mas’ul xodim noma’lum', ru: 'Ответственный неизвестен' },
+  'Was due {date}': { uz: 'Muddati ótgan: {date}', ru: 'Срок истёк: {date}' },
+  'Who can see this:': { uz: 'Kimga kórinadi:', ru: 'Кому видно:' },
+  'Waiting for other work to finish.': {
+    uz: 'Avval boşqa vazifalar tugaşi kerak.',
+    ru: 'Сначала нужно завершить другие задачи.',
+  },
+  'See all {total} in the list': {
+    uz: 'Hammasini róyxatda kóriş: {total}',
+    ru: 'Показать все в списке: {total}',
+  },
+  'Change month': { uz: 'Oyni tanlaş', ru: 'Выбор месяца' },
+  'Previous month': { uz: 'Oldingi oy', ru: 'Предыдущий месяц' },
+  'This month': { uz: 'Şu oy', ru: 'Текущий месяц' },
+  'Next month': { uz: 'Keyingi oy', ru: 'Следующий месяц' },
+  'Work with no due date is not shown here. It is in the list.': {
+    uz: 'Muddati belgilanmagan vazifalar taqvimda kórinmaydi. Ularni róyxatdan topasiz.',
+    ru: 'Задач без срока в календаре нет. Их можно найти в списке.',
+  },
+  'This month holds more than can be shown at once. Narrow it with a filter to see everything.': {
+    uz: 'Bu oyda vazifalar juda kóp, hammasi siǵmadi. Qolganlarini kóriş uçun filtrdan foydalaning.',
+    ru: 'В этом месяце слишком много задач, показаны не все. Чтобы увидеть остальные, задайте фильтр.',
+  },
+  'Nothing due in these weeks': {
+    uz: 'Bu haftalarda muddati tugaydigan vazifa yóq',
+    ru: 'На эти недели задач со сроком нет',
+  },
+  'Give a piece of work a due date and it appears on that day.': {
+    uz: 'Vazifaga muddat belgilang, u taqvimda óşa kunda kórinadi.',
+    ru: 'Укажите срок задачи, и она появится в календаре на этот день.',
+  },
+  List: { uz: 'Róyxat', ru: 'Список' },
+  Board: { uz: 'Doska', ru: 'Доска' },
+  'Newest first': { uz: 'Avval yangilari', ru: 'Сначала новые' },
+  'Due soonest': { uz: 'Avval muddati yaqinlari', ru: 'Сначала с ближайшим сроком' },
+  'Ways to see this work': { uz: 'Vazifalar kórinişi', ru: 'Вид списка задач' },
+  'Filter work': { uz: 'Vazifalar filtri', ru: 'Фильтр задач' },
+  'Title contains': { uz: 'Nomi bóyiça qidiruv', ru: 'Поиск по названию' },
+  Mine: { uz: 'Mening vazifalarim', ru: 'Мои задачи' },
+  Everyone: { uz: 'Hamma', ru: 'Все' },
+  Status: { uz: 'Holat', ru: 'Статус' },
+  'All statuses': { uz: 'Barça holatlar', ru: 'Все статусы' },
+  Due: { uz: 'Muddat', ru: 'Срок' },
+  'Any time': { uz: 'Istalgan vaqt', ru: 'Любой' },
+  Overdue: { uz: 'Muddati ótgan', ru: 'Просрочено' },
+  'This week': { uz: 'Şu hafta', ru: 'На этой неделе' },
+  Client: { uz: 'Mijoz', ru: 'Клиент' },
+  'All clients': { uz: 'Barça mijozlar', ru: 'Все клиенты' },
+  'All projects': { uz: 'Barça loyihalar', ru: 'Все проекты' },
+  'Sort by': { uz: 'Saralaş', ru: 'Сортировка' },
+  Filter: { uz: 'Filtrlaş', ru: 'Отфильтровать' },
+  'Clear filters': { uz: 'Filtrlarni tozalaş', ru: 'Сбросить фильтры' },
+  'Saved filters': { uz: 'Saqlangan filtrlar', ru: 'Сохранённые фильтры' },
+  Remove: { uz: 'Olib taşlaş', ru: 'Убрать' },
+  'Remove the saved filter {name}': {
+    uz: 'Saqlangan filtrni olib taşlaş: {name}',
+    ru: 'Убрать сохранённый фильтр: {name}',
+  },
+  'Only the saved filter goes. The work it found stays as it is.': {
+    uz: 'Faqat saqlangan filtr olib taşlanadi. Vazifalar óz holiça qoladi.',
+    ru: 'Убрать только сохранённый фильтр. С самими задачами ничего не случится.',
+  },
+  'Remove it': { uz: 'Ha, olib taşlaş', ru: 'Да, убрать' },
+  'Filter the list, then save it here under a name to come back to it in one step.': {
+    uz: 'Róyxatni filtrlang va filtrga nom berib, şu yerda saqlang. Keyin uni bir bosişda oçasiz.',
+    ru: 'Отфильтруйте список и сохраните фильтр здесь под своим названием. Потом его можно будет открыть одним нажатием.',
+  },
+  'Save this filter as': { uz: 'Filtrga nom bering', ru: 'Название фильтра' },
+  'Save filter': { uz: 'Filtrni saqlaş', ru: 'Сохранить фильтр' },
+  'Change several of these at once': {
+    uz: 'Bir neça vazifani birdan ózgartiriş',
+    ru: 'Изменить сразу несколько задач',
+  },
+  'My work': { uz: 'Mening vazifalarim', ru: 'Мои задачи' },
+  'Ready to start': { uz: 'Boşlaşga tayyor', ru: 'Готово к работе' },
+  'Being checked': { uz: 'Tekşirilmoqda', ru: 'На проверке' },
+  'Needs another look': { uz: 'Bajarilmagan', ru: 'Не удалось выполнить' },
+  'New work': { uz: 'Yangi vazifa', ru: 'Новая задача' },
+  'My work views': { uz: 'Vazifalarim bólimlari', ru: 'Разделы моих задач' },
+  'Assigned to you': { uz: 'Sizga biriktirilgan', ru: 'Назначены вам' },
+  'Needs attention': { uz: 'E’tibor kerak', ru: 'Требует внимания' },
+  Reviews: { uz: 'Tekşiruvlar', ru: 'Проверки' },
+  'No reviews waiting': {
+    uz: 'Sizni kutayotgan tekşiruvlar yóq',
+    ru: 'Нет проверок, которые ждут вас',
+  },
+  'Nothing needs your attention': {
+    uz: 'E’tiboringiz kerak bólgan narsa yóq',
+    ru: 'Сейчас ничего не требует вашего внимания',
+  },
+  'No open work assigned': {
+    uz: 'Sizga biriktirilgan oçiq vazifa yóq',
+    ru: 'У вас нет открытых задач',
+  },
+  'Describe an outcome': { uz: 'Kerakli natijani yoziş', ru: 'Описать нужный результат' },
+  'You are not on any open work. Start by describing the outcome you want.': {
+    uz: 'Hozir sizda oçiq vazifa yóq. Qanday natija kerakligini yozişdan boşlang.',
+    ru: 'Сейчас вы не участвуете ни в одной открытой задаче. Начните с описания результата, который вам нужен.',
+  },
+  'This view shows the decisions and work that need you next.': {
+    uz: 'Sizni kutayotgan qarorlar va vazifalar şu yerda kórinadi.',
+    ru: 'Здесь появляются решения и задачи, которые ждут вас.',
+  },
+  'Your decisions': { uz: 'Qaroringiz kutilmoqda', ru: 'Ждут вашего решения' },
+  'Decide by {date}': { uz: 'Qaror muddati: {date}', ru: 'Решить до {date}' },
+  'Your work': { uz: 'Vazifalaringiz', ru: 'Ваши задачи' },
+  'You contribute to this': { uz: 'Siz iştirokçisiz', ru: 'Вы участник' },
+  'More work is available. {link}': {
+    uz: 'Yana vazifalar bor. {link}',
+    ru: 'Здесь показаны не все задачи. {link}',
+  },
+  'Open all work': { uz: 'Barça vazifalarni oçiş', ru: 'Открыть все задачи' },
+  'Selected work': { uz: 'Tanlangan vazifa', ru: 'Выбранная задача' },
+  'Work details': { uz: 'Vazifa haqida', ru: 'О задаче' },
+  'Close work preview': { uz: 'Vazifa oynasini yopiş', ru: 'Закрыть просмотр задачи' },
+  You: { uz: 'Siz', ru: 'Вы' },
+  'Assigned workspace member': { uz: 'Biriktirilgan xodim', ru: 'Назначенный сотрудник' },
+  Visibility: { uz: 'Kimga kórinadi', ru: 'Кому видно' },
+  'Open work details': { uz: 'Vazifani oçiş', ru: 'Открыть задачу' },
+  'Saved. It is in your saved filters below the list.': {
+    uz: 'Filtr saqlandi. Uni róyxat ostidagi “Saqlangan filtrlar” bólimida topasiz.',
+    ru: 'Фильтр сохранён. Он под списком, в разделе «Сохранённые фильтры».',
+  },
+  'Showing work in {project}. {open} or {all}': {
+    uz: 'Faqat şu loyiha vazifalari kórinmoqda: {project}. {open} yoki {all}',
+    ru: 'Показаны задачи только этого проекта: {project}. {open} или {all}',
+  },
+  'Open the project': { uz: 'Loyihani oçiş', ru: 'Открыть проект' },
+  'show all work': { uz: 'barça vazifalarni kórsatiş', ru: 'показать все задачи' },
+  'Showing work in this project. {all}': {
+    uz: 'Faqat bitta loyihaning vazifalari kórinmoqda. {all}',
+    ru: 'Показаны задачи только одного проекта. {all}',
+  },
+  'Show all work': { uz: 'Barça vazifalarni kórsatiş', ru: 'Показать все задачи' },
+  '{name} (no longer active)': { uz: '{name} (kirişi yopilgan)', ru: '{name} (доступ закрыт)' },
+  'Work starts with an outcome': {
+    uz: 'Iş kerakli natijani yozişdan boşlanadi',
+    ru: 'Начните с нужного результата',
+  },
+  'No work yet. Describe the outcome you want, and you can hand it out and follow it here.': {
+    uz: 'Hali vazifa yóq. Qanday natija kerakligini yozing. Keyin vazifani xodimga topşirib, qanday borayotganini şu yerda kuzatasiz.',
+    ru: 'Задач пока нет. Опишите нужный результат, затем передайте задачу сотруднику и следите за её выполнением здесь.',
+  },
+  'Nothing matches': { uz: 'Heç narsa topilmadi', ru: 'Ничего не найдено' },
+  'No work matches this filter. Change it, or show everything.': {
+    uz: 'Bu filtrga mos vazifa yóq. Filtrni ózgartiring yoki barça vazifalarni kórsating.',
+    ru: 'Под этот фильтр не подходит ни одна задача. Измените его или покажите все задачи.',
+  },
+  'Next page': { uz: 'Keyingi sahifa', ru: 'Следующая страница' },
+  '{link}: rules, shared inboxes and more that work by themselves.': {
+    uz: '{link}: qoidalar, umumiy poçta qutilari va ózi işlaydigan boşqa vositalar.',
+    ru: '{link}: правила, общие почтовые ящики и другое, что работает само.',
+  },
+  Automation: { uz: 'Avtomatlaştiriş', ru: 'Автоматизация' },
+  'Done when:': { uz: 'Qaçon bajarilgan hisoblanadi:', ru: 'Готово, когда:' },
+  'Change several at once': {
+    uz: 'Bir neça vazifani birdan ózgartiriş',
+    ru: 'Изменить несколько задач сразу',
+  },
+  'Tick the work to change, then choose one change for all of it. Each piece is changed on its own, with the same checks as on its own page, so anything that can’t be changed is left as it was and counted below.':
+    {
+      uz: 'Vazifalarni belgilang va hammasi uçun bitta ózgariş tanlang. Har bir vazifa alohida ózgaradi va óz sahifasidagi kabi tekşiriladi. Ózgartirib bólmaydiganlari óz holiça qoladi, soni quyida yoziladi.',
+      ru: 'Отметьте задачи и выберите для них одно изменение. Каждая задача меняется отдельно и проходит те же проверки, что и на своей странице. Если какую-то изменить нельзя, она останется прежней, а число таких задач будет показано ниже.',
+    },
+  'Changed {count} pieces of work.': {
+    uz: '{count} ta vazifa ózgartirildi.',
+    ru: {
+      one: 'Изменена {count} задача.',
+      few: 'Изменены {count} задачи.',
+      many: 'Изменено {count} задач.',
+    },
+  },
+  '{count} were left as they were.': {
+    uz: '{count} tasi óz holiça qoldi.',
+    ru: {
+      one: '{count} осталась прежней.',
+      few: '{count} остались прежними.',
+      many: '{count} остались прежними.',
+    },
+  },
+  'Nothing here you can change': {
+    uz: 'Bu yerda siz ózgartira oladigan vazifa yóq',
+    ru: 'Здесь нет задач, которые вы можете изменить',
+  },
+  'Back to the list': { uz: 'Róyxatga qaytiş', ru: 'Вернуться к списку' },
+  'None of the work in this filter is yours to change. Change the filter on the work list and come back.':
+    {
+      uz: 'Bu filtrda siz ózgartira oladigan vazifa yóq. Vazifalar róyxatida filtrni ózgartirib, qaytib keling.',
+      ru: 'Вы не можете изменить ни одну задачу из этого фильтра. Выберите другой фильтр в списке задач и вернитесь сюда.',
+    },
+  'Change {title}': { uz: 'Ózgartiriş: {title}', ru: 'Изменить: {title}' },
+  '{count} more in this filter are not yours to change, so they are not listed.': {
+    uz: 'Bu filtrda yana {count} ta vazifa bor. Ularni siz ózgartira olmaysiz, şuning uçun róyxatda yóq.',
+    ru: {
+      one: 'В этом фильтре есть ещё {count} задача, которую вы не можете изменить. В списке её нет.',
+      few: 'В этом фильтре есть ещё {count} задачи, которые вы не можете изменить. В списке их нет.',
+      many: 'В этом фильтре есть ещё {count} задач, которые вы не можете изменить. В списке их нет.',
+    },
+  },
+  'Change all the ticked work': {
+    uz: 'Belgilangan vazifalarda nima ózgaradi',
+    ru: 'Что изменить в отмеченных задачах',
+  },
+  'Give it to': { uz: 'Xodimga topşiriş', ru: 'Передать сотруднику' },
+  'New owner': { uz: 'Yangi mas’ul', ru: 'Новый ответственный' },
+  'Choose someone': { uz: 'Xodimni tanlang', ru: 'Выберите сотрудника' },
+  '{name} (you)': { uz: '{name} (siz)', ru: '{name} (вы)' },
+  'Set the due date': { uz: 'Muddat belgilaş', ru: 'Назначить срок' },
+  'New due date': { uz: 'Yangi muddat', ru: 'Новый срок' },
+  'Clear it instead': { uz: 'Muddatni olib taşlaş', ru: 'Убрать срок' },
+  Changing: { uz: 'Ózgartirilmoqda', ru: 'Изменяется' },
+  'Change the ticked work': {
+    uz: 'Belgilangan vazifalarni ózgartiriş',
+    ru: 'Изменить отмеченные задачи',
+  },
+};

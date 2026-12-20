@@ -436,6 +436,17 @@ export async function changePlan(
     const to = await loadPlanTerms(tx, id);
     if (!from || !to || !canStartOn(to, org.commercialMode) || from.currency !== to.currency)
       throw new AppError('PLAN_NOT_AVAILABLE');
+    // The period after this one takes the new plan's card and keeps it. A card not in force by then prices
+    // nothing in that period, which would stay open for good.
+    if (to.rateCardId) {
+      const card = await requirePublishedRateCard(tx, to.rateCardId);
+      if (
+        card.status !== 'approved' ||
+        !card.effectiveFrom ||
+        card.effectiveFrom > sub.currentPeriodEnd
+      )
+        throw new AppError('RATE_CARD_NOT_APPROVED');
+    }
     // A change of billing calendar starts at a boundary, so the existing period keeps its terms.
     const effect = planChangeEffect(from, to, await memberCounts(tx, context));
     if (from.billingInterval !== to.billingInterval) effect.effective = 'period_end';

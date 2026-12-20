@@ -17,8 +17,6 @@ import {
   externalActionReceipts,
   externalActions,
   organizationExports,
-  organizations,
-  tombstones,
   withTenantTx,
   workUnits,
   type AppDatabase,
@@ -34,15 +32,9 @@ import {
   NOTIFY_EXTERNAL_ACTION_UNKNOWN,
 } from '@ensemus/domain/integration-events';
 import { EXPORT_OBJECT_PREFIX, isArchivePath } from '@ensemus/domain/portability';
-import {
-  LEDGER_PREFIX,
-  parseLedgerEntry,
-  parseLedgerKey,
-  ledgerRef,
-} from '@ensemus/domain/tombstone-ledger';
 import { and, asc, eq, gt, inArray, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { objectKey, type ObjectStore } from './artifacts';
+import { type ObjectStore } from './artifacts';
 import { AppError, pgCode } from './errors';
 import { emit } from './events';
 import { idSchema } from './ids';
@@ -54,6 +46,7 @@ import {
 import type { ContributorReport, RestoreContributor, RunProbe } from './sovereign-ports';
 import { missingRestoreContributors } from './restore-contributors';
 import {
+  inspectTombstoneLedger,
   reapplyTombstoneLedger,
   type LedgerReader,
   type ReapplyOptions,
@@ -210,7 +203,12 @@ export function countNeedsAttention(
     ledger.unconfirmed +
     report.objectsWithoutTenant +
     (mode === 'report'
-      ? ledger.tombstonesAdded + ledger.artifactsRemoved + ledger.bytesRemoved
+      ? // An entry can need applying and add to none of the three, such as a meeting whose tombstone is here
+        // and whose notes came back.
+        Math.max(
+          ledger.tombstonesAdded + ledger.artifactsRemoved + ledger.bytesRemoved,
+          ledger.toApply ?? 0,
+        )
       : 0);
   for (const tenant of report.tenants) {
     total +=
@@ -265,79 +263,6 @@ const PAGE = 200;
 const EVERY_HELD_RUN_MS = 24 * 60 * 60 * 1000;
 
 const sha256 = (body: Buffer) => createHash('sha256').update(body).digest('hex');
-
-/**
- * Counts what `reapplyTombstoneLedger` would do, without doing it, and by the same rule: a file whose row and
- * bytes both exist waits for a person unless it has been confirmed (ADR-026 D3). No transaction stays open
- * during a call to the store.
- */
-async function inspectLedger(
-  database: AppDatabase,
-  store: ObjectStore & LedgerReader,
-  contextFor: (organizationId: string) => TenantContext,
-  options: ReapplyOptions,
-  onFailed?: (error: unknown) => void,
-): Promise<ReapplyResult> {
-  const result: ReapplyResult = {
-    entries: 0,
-    tombstonesAdded: 0,
-    artifactsRemoved: 0,
-    bytesRemoved: 0,
-    organizationsMissing: 0,
-    invalid: 0,
-    unconfirmed: 0,
-    failed: 0,
-  };
-  for await (const page of store.listPages(LEDGER_PREFIX)) {
-    for (const key of page) {
-      result.entries += 1;
-      try {
-        const entry = parseLedgerEntry(key, (await store.get(key)).toString('utf8'));
-        if (!entry) {
-          result.invalid += 1;
-          options.onInvalid?.(parseLedgerKey(key));
-          continue;
-        }
-        const { organizationId, targetType, targetId } = entry;
-        const found = await withTenantTx(database, contextFor(organizationId), async (tx) => {
-          const [organization] = await tx
-            .select({ id: organizations.id })
-            .from(organizations)
-            .where(eq(organizations.id, organizationId));
-          const [tombstone] = await tx
-            .select({ id: tombstones.targetId })
-            .from(tombstones)
-            .where(and(eq(tombstones.targetType, targetType), eq(tombstones.targetId, targetId)));
-          const [artifact] = await tx
-            .select({ key: artifacts.objectKey })
-            .from(artifacts)
-            .where(eq(artifacts.id, targetId));
-          return {
-            known: Boolean(organization),
-            tombstoned: Boolean(tombstone),
-            artifactKey: artifact?.key ?? null,
-          };
-        });
-        const bytesThere = await store.exists(
-          found.artifactKey ?? objectKey(organizationId, targetId),
-        );
-        if (found.artifactKey && bytesThere && !options.confirmed?.has(ledgerRef(entry))) {
-          result.unconfirmed += 1;
-          options.onUnconfirmed?.(entry);
-          continue;
-        }
-        if (!found.known) result.organizationsMissing += 1;
-        if (found.known && !found.tombstoned) result.tombstonesAdded += 1;
-        if (found.artifactKey) result.artifactsRemoved += 1;
-        if (bytesThere) result.bytesRemoved += 1;
-      } catch (error) {
-        result.failed += 1;
-        onFailed?.(error);
-      }
-    }
-  }
-  return result;
-}
 
 type TenantStep = {
   database: AppDatabase;
@@ -744,7 +669,13 @@ export async function reconcileAfterRestore(
           input.onLedgerFailed,
           ledgerOptions,
         )
-      : await inspectLedger(database, store, contextFor, ledgerOptions, input.onLedgerFailed);
+      : await inspectTombstoneLedger(
+          database,
+          store,
+          contextFor,
+          input.onLedgerFailed,
+          ledgerOptions,
+        );
 
   const tenants: TenantRestoreReport[] = [];
   for (const organizationId of input.organizationIds) {

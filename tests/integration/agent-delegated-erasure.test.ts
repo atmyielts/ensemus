@@ -5,7 +5,7 @@ import pg from 'pg';
 import { afterAll, describe, expect, it } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { createWorkUnit } from '@ensemus/application';
-import { openAppDatabase, runAuthorityCheckpoints, withTenantTx } from '@ensemus/database';
+import { runAuthorityCheckpoints, withTenantTx } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
 import { sealDelegatedErasureInTx } from '../../packages/application/src/knowledge/delegated-erasure';
 import { pgCode } from '../../packages/application/src/errors';
@@ -17,9 +17,10 @@ import {
   testAgentSpec,
 } from '../helpers/ai/fixtures';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('delegated erasure witness native authority (0515)', () => {
-  const app = openAppDatabase(urls.app()),
+  const app = openTieredAppDatabase(),
     agent = openAgentTestDatabase();
   afterAll(async () => {
     await agent.close();

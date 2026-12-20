@@ -1,4 +1,8 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { NativeSelect } from '@/components/ui/native-select';
+
 import { useActionState, useEffect, useId, useRef } from 'react';
 import type { ProcessDraftView } from '@ensemus/application/process-specs';
 import type { ProcessGraph, ProcessGraphNode } from '@ensemus/domain/process-spec';
@@ -14,7 +18,21 @@ import {
 } from '@/server/process-studio-actions';
 import { ErrorNotice } from '../ui';
 import { SubmitButton } from '../submit-button';
+import { useText } from '../words';
+import { phrases } from '@/lib/text';
 import { useWorkflowFields } from './workflow-editor-state';
+
+/** Who can read a workflow, said the way the reading rule works. */
+const CLASSIFICATIONS = phrases([
+  ['public', 'Public', 'Everyone in your organization, and safe to share outside it.'],
+  ['internal', 'Internal', 'Everyone in your organization.'],
+  ['confidential', 'Confidential', 'You, owners and administrators.'],
+  [
+    'restricted',
+    'Restricted',
+    'Only you. It cannot include assistant steps or actions outside Ensemus.',
+  ],
+] as const);
 
 export function WorkflowDetailsForm({
   organizationId,
@@ -25,6 +43,7 @@ export function WorkflowDetailsForm({
   draft?: ProcessDraftView;
   requestKey: string;
 }) {
+  const t = useText('workflow');
   const [state, action] = useActionState<WorkflowFormState, FormData>(
       saveWorkflowDetailsAction,
       {},
@@ -41,6 +60,7 @@ export function WorkflowDetailsForm({
     if (kept.code) notice.current?.focus();
   }, [kept.code]);
   const value = (key: string, initial = '') => kept.values?.[key]?.[0] ?? initial;
+  const classification = value('classification', draft?.classification ?? 'internal');
   return (
     <form
       ref={kept.form}
@@ -51,7 +71,7 @@ export function WorkflowDetailsForm({
       key={state.revision ?? 0}
     >
       <div ref={notice} tabIndex={-1}>
-        <ErrorNotice code={kept.code} />
+        <ErrorNotice code={kept.code} message={state.message} />
       </div>
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="requestKey" value={value('requestKey', requestKey)} />
@@ -61,41 +81,51 @@ export function WorkflowDetailsForm({
           <input type="hidden" name="version" value={kept.version ?? draft.version} />
         </>
       )}
-      <label htmlFor={`${prefix}-name`}>Workflow name</label>
-      <input
-        id={`${prefix}-name`}
-        name="name"
-        required
-        maxLength={120}
-        defaultValue={value('name', draft?.name)}
-      />
-      <label htmlFor={`${prefix}-class`}>Definition sensitivity</label>
-      <select
-        id={`${prefix}-class`}
-        name="classification"
-        defaultValue={value('classification', draft?.classification ?? 'internal')}
-        aria-describedby={`${prefix}-class-help`}
-      >
-        <option value="public">Public</option>
-        <option value="internal">Internal</option>
-        <option value="confidential">Confidential</option>
-        <option value="restricted">Restricted</option>
-      </select>
-      <p id={`${prefix}-class-help`} className="muted">
-        This covers the definition and its step labels. Restricted drafts are readable only by their
-        responsible person, and cannot contain assistant or outside-action steps. Current source
-        access is checked separately when work runs.
-      </p>
-      <p className="muted">
-        {draft
-          ? 'Saving a changed definition cancels open reviews. Existing published versions stay fixed.'
-          : 'You become the responsible person. Start and Finish are included; add the actual steps next. Creating a draft starts no run.'}
-      </p>
-      <div>
-        <SubmitButton working={draft ? 'Saving the definition' : 'Creating the draft'}>
-          {draft ? 'Save workflow details' : 'Create workflow draft'}
+      <Label htmlFor={`${prefix}-name`}>
+        <span id={`${prefix}-name-label`}>{t('Workflow name')}</span>
+        <small id={`${prefix}-name-help`}>
+          {t('What the process is, such as “Approve a new supplier”.')}
+        </small>
+        <Input
+          id={`${prefix}-name`}
+          name="name"
+          required
+          maxLength={120}
+          aria-labelledby={`${prefix}-name-label`}
+          aria-describedby={`${prefix}-name-help`}
+          defaultValue={value('name', draft?.name)}
+        />
+      </Label>
+      <fieldset className="group">
+        <legend>{t('Who can see this')}</legend>
+        <small>{t('This covers the workflow and the names of its steps.')}</small>
+        <div className="choice-list">
+          {CLASSIFICATIONS.map(([key, name, help]) => (
+            <Label className="choice" key={key}>
+              <input
+                type="radio"
+                name="classification"
+                value={key}
+                defaultChecked={classification === key}
+              />
+              <strong>{t(name)}</strong>
+              <small>{t(help)}</small>
+            </Label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="row">
+        <SubmitButton working={draft ? t('Saving the definition') : t('Creating the draft')}>
+          {draft ? t('Save workflow details') : t('Create workflow draft')}
         </SubmitButton>
       </div>
+      <small>
+        {draft
+          ? t('Saving a change closes any open review. Published versions stay as they are.')
+          : t(
+              'You become its responsible person. Start and Finish are added for you; you add the steps in between next. Nothing runs yet.',
+            )}
+      </small>
     </form>
   );
 }
@@ -119,6 +149,7 @@ export function WorkflowPointForm({
   requestKey: string;
   choices: WorkflowChoices;
 }) {
+  const t = useText('workflow');
   const [state, action] = useActionState<WorkflowFormState, FormData>(saveWorkflowPointAction, {}),
     prefix = useId(),
     notice = useRef<HTMLDivElement>(null),
@@ -138,8 +169,8 @@ export function WorkflowPointForm({
   const initialNext = node ? graph.edges.filter((e) => e.from === node.id).map((e) => e.to) : ends;
   const previous = kept.values ? (kept.values.previous ?? []) : initialPrevious,
     next = kept.values ? (kept.values.next ?? []) : initialNext;
-  const previousChoices = workflowConnections(graph, nodeId, previous),
-    nextChoices = workflowConnections(graph, nodeId, next);
+  const previousChoices = workflowConnections(graph, nodeId, previous, t),
+    nextChoices = workflowConnections(graph, nodeId, next, t);
   const selectedAgent = value('agentDefinitionId', node?.agentDefinitionId ?? ''),
     selectedTool = value('toolId', node?.toolId ?? ''),
     selectedApprover = value('approverRole', node?.approverRole ?? ''),
@@ -155,7 +186,7 @@ export function WorkflowPointForm({
       key={state.revision ?? 0}
     >
       <div ref={notice} tabIndex={-1}>
-        <ErrorNotice code={kept.code} />
+        <ErrorNotice code={kept.code} message={state.message} />
       </div>
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="draftId" value={draftId} />
@@ -163,16 +194,16 @@ export function WorkflowPointForm({
       <input type="hidden" name="requestKey" value={value('requestKey', requestKey)} />
       <input type="hidden" name="mode" value={node ? 'update' : 'add'} />
       <input type="hidden" name="nodeId" value={nodeId} />
-      <label htmlFor={`${prefix}-label`}>Point name</label>
-      <input
+      <Label htmlFor={`${prefix}-label`}>{t('Point name')}</Label>
+      <Input
         id={`${prefix}-label`}
         name="label"
         required
         maxLength={120}
         defaultValue={value('label', node?.label)}
       />
-      <label htmlFor={`${prefix}-kind`}>What happens here?</label>
-      <select
+      <Label htmlFor={`${prefix}-kind`}>{t('What happens here?')}</Label>
+      <NativeSelect
         id={`${prefix}-kind`}
         name="kind"
         defaultValue={selectedKind}
@@ -180,63 +211,70 @@ export function WorkflowPointForm({
       >
         {selectedKind && !Object.hasOwn(WORKFLOW_KIND_NAMES, selectedKind) && (
           <option value={selectedKind}>
-            Saved point type is unavailable here — value retained
+            {t('Saved point type is unavailable here — value retained')}
           </option>
         )}
         {Object.entries(WORKFLOW_KIND_NAMES).map(([kind, label]) => (
           <option value={kind} key={kind}>
-            {label}
+            {t(label)}
           </option>
         ))}
-      </select>
+      </NativeSelect>
       <p id={`${prefix}-kind-help`} className="muted">
-        Start and Finish are boundary points. Other points are real work, an approval, a proposed
-        action or an evidence check. Saving an incomplete draft is allowed; only a valid definition
-        can be rehearsed for review.
+        {t(
+          'Start and Finish mark the beginning and the end. Every other point is work for a person, a task for an assistant, an approval, a proposed action or a check. You can save a draft that is not finished yet; only a complete one can be rehearsed.',
+        )}
       </p>
       <details open={node !== undefined && !['start', 'end', 'work_item'].includes(node.kind)}>
-        <summary>Options for the selected point type</summary>
+        <summary>{t('Settings for this kind of point')}</summary>
         <p className="muted">
-          Choose the matching options below. Other options are ignored. These controls also work
-          without JavaScript.
+          {t('Fill in the setting that matches the kind you chose above. The others are ignored.')}
         </p>
-        <label htmlFor={`${prefix}-agent`}>For an assistant point: published assistant</label>
-        <select
+        <Label htmlFor={`${prefix}-agent`}>
+          {t('For an assistant point: published assistant')}
+        </Label>
+        <NativeSelect
           id={`${prefix}-agent`}
           name="agentDefinitionId"
           defaultValue={selectedAgent}
           aria-describedby={`${prefix}-agent-help`}
         >
-          <option value="">Choose a currently offered published assistant</option>
+          <option value="">{t('Choose a currently offered published assistant')}</option>
           {selectedAgent && !choices.agents?.some((a) => a.id === selectedAgent) && (
             <option value={selectedAgent}>
-              Saved assistant is not currently offered — choose another to change it
+              {t('Saved assistant is not currently offered — choose another to change it')}
             </option>
           )}
           {choices.agents?.map((a) => (
             <option key={a.id} value={a.id}>
-              {a.name} · Offered version {a.versionNumber}
+              {t('{name} · Offered version {version}', { name: a.name, version: a.versionNumber })}
             </option>
           ))}
-        </select>
+        </NativeSelect>
         <p id={`${prefix}-agent-help`} className="muted">
           {choices.agents === null
-            ? 'The published assistant catalog is unavailable here. No empty catalog is assumed.'
+            ? t('The list of published assistants cannot be read right now. Try again later.')
             : choices.agents.length
-              ? 'A future run pins an actual permitted published version when this step starts. Editing does not start an assistant.'
-              : 'No active published assistant is currently offered. Publish one separately, or use work for a person.'}
+              ? t(
+                  'When this step starts, it uses the published version of the assistant at that moment. Editing starts nothing.',
+                )
+              : t(
+                  'No published assistant is offered yet. Publish one first, or make this work for a person.',
+                )}
         </p>
-        <label htmlFor={`${prefix}-tool`}>For an outside-action point: action to propose</label>
-        <select
+        <Label htmlFor={`${prefix}-tool`}>
+          {t('For an outside-action point: action to propose')}
+        </Label>
+        <NativeSelect
           id={`${prefix}-tool`}
           name="toolId"
           defaultValue={selectedTool}
           aria-describedby={`${prefix}-tool-help`}
         >
-          <option value="">Choose an available outside action</option>
+          <option value="">{t('Choose an available outside action')}</option>
           {selectedTool && !choices.tools?.some((t) => t.id === selectedTool) && (
             <option value={selectedTool}>
-              Saved outside action is not available — choose another to change it
+              {t('Saved outside action is not available — choose another to change it')}
             </option>
           )}
           {choices.tools?.map((tool) => (
@@ -244,14 +282,16 @@ export function WorkflowPointForm({
               {tool.name}
             </option>
           ))}
-        </select>
+        </NativeSelect>
         <p id={`${prefix}-tool-help`} className="muted">
           {choices.tools === null
-            ? 'The outside-action catalog is unavailable here.'
-            : 'Every path to this point must first pass a person’s approval. A real action also needs its actual connection, payload and separate action approval at runtime. Nothing is sent by editing.'}
+            ? t('The list of outside actions cannot be read right now.')
+            : t(
+                'Every path to this point has to pass an approval first. When it runs, a person still approves the exact action, and it needs a working connection. Editing sends nothing.',
+              )}
         </p>
-        <label htmlFor={`${prefix}-approver`}>For an approval point: who may decide?</label>
-        <select
+        <Label htmlFor={`${prefix}-approver`}>{t('For an approval point: who may decide?')}</Label>
+        <NativeSelect
           id={`${prefix}-approver`}
           name="approverRole"
           defaultValue={selectedApprover}
@@ -263,54 +303,54 @@ export function WorkflowPointForm({
               selectedApprover,
             ) && (
               <option value={selectedApprover}>
-                Saved approval rule is unavailable here — value retained
+                {t('Saved approval rule is unavailable here — value retained')}
               </option>
             )}
-          <option value="">Choose how an eligible person is found</option>
+          <option value="">{t('Choose how an eligible person is found')}</option>
           <option value="process_owner">
-            Workflow publisher, or an eligible organization administrator
+            {t('Workflow publisher, or an eligible organization administrator')}
           </option>
           <option value="named_reviewer">
-            A person assigned as reviewer on the run’s main Work
+            {t('A person assigned as reviewer on the run’s main Work')}
           </option>
-          {selectedApprover === 'starter_manager' && (
-            <option value="starter_manager">Saved manager selection — unavailable here</option>
-          )}
-        </select>
+          <option value="starter_manager">
+            {t('The manager of the person who starts the run')}
+          </option>
+        </NativeSelect>
         <p id={`${prefix}-approver-help`} className="muted">
-          An approver must be a current person who can read the Work and must differ from the person
-          asking. No person is assigned by this dropdown. Manager relationships are not available
-          here.
+          {t(
+            'The approver has to be able to read the work and cannot be the person asking. This chooses how the approver is found; it does not assign anyone. A manager is set on each person’s page. If the person who starts the run has none, the step waits until one is set.',
+          )}
         </p>
-        <label htmlFor={`${prefix}-evidence`}>For an evidence point: what must exist?</label>
-        <select id={`${prefix}-evidence`} name="evidence" defaultValue={selectedEvidence}>
+        <Label htmlFor={`${prefix}-evidence`}>{t('For an evidence point: what must exist?')}</Label>
+        <NativeSelect id={`${prefix}-evidence`} name="evidence" defaultValue={selectedEvidence}>
           {selectedEvidence &&
             !Object.hasOwn(
               { artifact_attached: true, external_receipt: true, reviewer_approved: true },
               selectedEvidence,
             ) && (
               <option value={selectedEvidence}>
-                Saved evidence rule is unavailable here — value retained
+                {t('Saved evidence rule is unavailable here — value retained')}
               </option>
             )}
-          <option value="">Choose required evidence</option>
-          <option value="artifact_attached">A file attached to the work</option>
-          <option value="external_receipt">A verified outside-action receipt</option>
-          <option value="reviewer_approved">The current result has human approval</option>
-        </select>
+          <option value="">{t('Choose required evidence')}</option>
+          <option value="artifact_attached">{t('A file attached to the work')}</option>
+          <option value="external_receipt">{t('A verified outside-action receipt')}</option>
+          <option value="reviewer_approved">{t('The current result has human approval')}</option>
+        </NativeSelect>
       </details>
       <details open={!node}>
-        <summary>Connections and parallel paths</summary>
+        <summary>{t('What comes before and after')}</summary>
         <p className="muted">
-          Connections set execution order. Every selected earlier point must finish before this one.
-          Multiple later points create parallel paths; there is no automatic if/else routing. Save
-          one point at a time.
+          {t(
+            'Every point ticked under “before” has to finish first. If you tick several points under “after”, they all carry on at the same time; there is no either-or routing. Save one point at a time.',
+          )}
         </p>
-        <fieldset>
-          <legend>Earlier points: all must finish first</legend>
+        <fieldset className="group gap-above">
+          <legend>{t('Before this point (all must finish)')}</legend>
           {previousChoices.length ? (
             previousChoices.map((point) => (
-              <label className="check" key={point.id}>
+              <Label className="check" key={point.id}>
                 <input
                   type="checkbox"
                   name="previous"
@@ -318,17 +358,17 @@ export function WorkflowPointForm({
                   defaultChecked={previous.includes(point.id)}
                 />
                 {point.label}
-              </label>
+              </Label>
             ))
           ) : (
-            <p>No other point is available yet.</p>
+            <p className="muted">{t('There are no other points yet.')}</p>
           )}
         </fieldset>
-        <fieldset>
-          <legend>Later points: continue to each selected point</legend>
+        <fieldset className="group gap-above">
+          <legend>{t('After this point (each one carries on)')}</legend>
           {nextChoices.length ? (
             nextChoices.map((point) => (
-              <label className="check" key={point.id}>
+              <Label className="check" key={point.id}>
                 <input
                   type="checkbox"
                   name="next"
@@ -336,28 +376,29 @@ export function WorkflowPointForm({
                   defaultChecked={next.includes(point.id)}
                 />
                 {point.label}
-              </label>
+              </Label>
             ))
           ) : (
-            <p>No other point is available yet.</p>
+            <p className="muted">{t('There are no other points yet.')}</p>
           )}
         </fieldset>
         {!node && (
-          <label className="check">
+          <Label className="check">
             <input
               type="checkbox"
               name="replaceDirect"
               value="yes"
               defaultChecked={kept.values ? value('replaceDirect') === 'yes' : true}
             />
-            Insert between those points: replace their direct connections. Uncheck to keep an
-            additional parallel path.
-          </label>
+            {t(
+              'Put it in between: replace the direct links between those points. Untick to add it as an extra path alongside them.',
+            )}
+          </Label>
         )}
       </details>
       <div>
-        <SubmitButton working={node ? 'Saving this point' : 'Adding this point'}>
-          {node ? 'Save this point' : 'Add this point'}
+        <SubmitButton working={node ? t('Saving this point') : t('Adding this point')}>
+          {node ? t('Save this point') : t('Add this point')}
         </SubmitButton>
       </div>
     </form>

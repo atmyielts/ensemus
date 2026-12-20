@@ -283,6 +283,24 @@ function valueIssue(field: ObjectField, value: unknown): RecordIssue['code'] | n
   }
 }
 
+/**
+ * What someone typed for a field, as it is stored. A blank is absent, never a made-up zero, false or date. The form
+ * and the CSV import both read text with this, so the same words mean the same value in either.
+ */
+export function attributeFromText(
+  field: ObjectField,
+  raw: string,
+): { ok: true; value?: unknown } | { ok: false } {
+  if (raw === '') return { ok: true };
+  if (field.kind === 'number')
+    return PLAIN_NUMBER.test(raw) && Number.isFinite(Number(raw))
+      ? { ok: true, value: Number(raw) }
+      : { ok: false };
+  if (field.kind === 'boolean')
+    return raw === 'true' || raw === 'false' ? { ok: true, value: raw === 'true' } : { ok: false };
+  return { ok: true, value: raw };
+}
+
 const isBlank = (value: unknown) =>
   value === undefined || value === null || (typeof value === 'string' && value.trim() === '');
 

@@ -22,6 +22,7 @@ import { can } from '@ensemus/domain/policy';
 import { and, eq, sql, type SQL } from 'drizzle-orm';
 import { AppError, pgCode } from '../errors';
 import { idSchema } from '../ids';
+import { readableWork } from '../work-access';
 
 export type GraphEdgeView = {
   from: GraphNode;
@@ -209,22 +210,37 @@ export async function traverseGraph(
           sql`, `,
         )})`
       : sql`false`;
+  // Every node on a walk is the one it starts from or of a type asked for, and an edge is shown, followed or
+  // counted only between two such nodes. So nothing else is read: the constants below let PostgreSQL leave
+  // out the parts of the view about other types.
+  const reached = [...new Set<GraphNodeType>([from.type, ...types])];
+  const reachedTypes = sql.join(
+    reached.map((value) => sql`${value}`),
+    sql`, `,
+  );
+  const org = sql`${context.organizationId}::uuid`;
+  const readable: Record<GraphNodeType, SQL> = {
+    client: sql`select 'client'::text as type,c.id,c.display_name as label from work.clients c where c.organization_id=${org} and knowledge.can_read_fact_subject('client:'||c.id::text)`,
+    project: sql`select 'project'::text as type,p.id,p.name as label from work.projects p where p.organization_id=${org} and knowledge.can_read_fact_subject('project:'||p.id::text)`,
+    work_unit: sql`select 'work_unit'::text as type,w.id,w.title as label from work.work_units w where w.organization_id=${org} and ${readableWork(sql`w.id`, sql`app.current_membership_id()`)}`,
+    membership: sql`select 'membership'::text as type,m.id,u.name as label from org.memberships m join identity.users u on u.id=m.user_id where m.organization_id=${org}`,
+    team: sql`select 'team'::text as type,t.id,t.name as label from org.teams t where t.organization_id=${org}`,
+    knowledge_source: sql`select 'knowledge_source'::text as type,s.id,coalesce(d.title,'Document') as label from knowledge.sources s left join lateral(select doc.title from knowledge.documents doc where doc.organization_id=s.organization_id and doc.source_id=s.id order by doc.version_no desc limit 1)d on true where s.organization_id=${org} and s.state='active' and s.id in(select knowledge.readable_source_ids(app.current_membership_id()))`,
+  };
   // Bound recursive work as well as returned nodes. UNION removes repeated paths at each depth; a
   // conservative exploration cap may report truncation sooner than a complete breadth-first expansion.
   const exploration = (depth + 1) * (limit + 1);
   return withTenantTx(database, context, async (tx) => {
     await person(tx, context);
     const result = await tx.execute<GraphTraversal & { rootExists: boolean }>(sql`
-      with recursive visible(type,id,label) as not materialized (
-        select 'client'::text,c.id,c.display_name from work.clients c where c.organization_id=${context.organizationId}::uuid and knowledge.can_read_fact_subject('client:'||c.id::text)
-        union all select 'project',p.id,p.name from work.projects p where p.organization_id=${context.organizationId}::uuid and knowledge.can_read_fact_subject('project:'||p.id::text)
-        union all select 'work_unit',w.id,w.title from work.work_units w where w.organization_id=${context.organizationId}::uuid and knowledge.can_read_work(w.id,app.current_membership_id())
-        union all select 'membership',m.id,u.name from org.memberships m join identity.users u on u.id=m.user_id where m.organization_id=${context.organizationId}::uuid
-        union all select 'team',t.id,t.name from org.teams t where t.organization_id=${context.organizationId}::uuid
-        union all select 'knowledge_source',s.id,coalesce(d.title,'Document') from knowledge.sources s left join lateral(select doc.title from knowledge.documents doc where doc.organization_id=s.organization_id and doc.source_id=s.id order by doc.version_no desc limit 1)d on true where s.organization_id=${context.organizationId}::uuid and s.state='active' and s.id in(select knowledge.readable_source_ids(app.current_membership_id()))
-      ), links as not materialized (
+      with recursive visible(type,id,label) as materialized (
+        ${sql.join(
+          reached.map((type) => readable[type]),
+          sql` union all `,
+        )}
+      ), links as materialized (
         select g.* from knowledge.graph_links g join visible f on f.type=g.from_type and f.id=g.from_id join visible t on t.type=g.to_type and t.id=g.to_id
-        where g.organization_id=${context.organizationId}::uuid and ${includeRelation}
+        where g.organization_id=${context.organizationId}::uuid and g.from_type in (${reachedTypes}) and g.to_type in (${reachedTypes}) and ${includeRelation}
           and (g.origin<>'fact' or exists(select 1 from knowledge.edges e join knowledge.facts f on f.organization_id=e.organization_id and f.id=e.fact_id where e.organization_id=g.organization_id and e.from_type=g.from_type and e.from_id=g.from_id and e.to_type=g.to_type and e.to_id=g.to_id and e.relation=g.relation and e.origin='fact' and f.trust_state='verified' and (f.valid_from is null or f.valid_from<=now()) and (f.valid_until is null or f.valid_until>now())))
       ), walk(type,id,depth) as (
         select v.type,v.id,0 from visible v where v.type=${from.type} and v.id=${from.id}::uuid

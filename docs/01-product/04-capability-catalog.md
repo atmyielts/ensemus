@@ -11,7 +11,7 @@
 | Search and knowledge | Core | Hybrid retrieval, citations, source freshness | Retrieval permission trimming |
 | Document collections | Core | Files, lists, labels, comments | Version and retention awareness |
 | Meetings and summaries | Integration + core artifacts | Import notes, derive proposed decisions/work | Consent and provider approval |
-| Personal assistant | Core | Scoped suggestions and delegated bounded work | Same permissions as principal |
+| Personal assistant | Core | Scoped suggestions and delegated bounded work (ADR-079) | Same permissions as principal |
 | Team agents | Core | Shared approved skills and memory | Service identity and policy |
 | Workflow automation | Core | Triggers, approvals, durable execution | No unbounded loops |
 | Agent Studio | Core builder | Version, simulate, evaluate, publish | Review privileged capabilities |

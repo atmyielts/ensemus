@@ -1,18 +1,23 @@
 'use client';
+import { Card } from '@/components/ui/card';
+
 import { useEffect, useState, type MouseEvent } from 'react';
 import type { ProcessDraftView } from '@ensemus/application/process-specs';
 import type { GraphLayout, MapNode } from '@/lib/graph-layout';
 import { WORKFLOW_KIND_NAMES, WORKFLOW_ISSUES } from '@/lib/process-studio-present';
+import type { Text } from '@/lib/text';
+import { useText } from '../words';
 import { WorkflowIssues } from './workflow-overview';
 import { useWorkflowEditor } from './workflow-editor-state';
 import { RemoveWorkflowConnection } from './workflow-connection-form';
 import styles from './workflow-map.module.css';
-const pointLabel = (node: MapNode) =>
-  node.label.trim().replace(/\s+/gu, ' ') || 'Unnamed saved point';
-const nodeName = (node: MapNode) => `Point ${node.index + 1}: ${pointLabel(node)}`;
+const pointLabel = (node: MapNode, t: Text) =>
+  node.label.trim().replace(/\s+/gu, ' ') || t('Unnamed saved point');
+const nodeName = (node: MapNode, t: Text) =>
+  t('Point {number}: {name}', { number: node.index + 1, name: pointLabel(node, t) });
 // Preserve actual word boundaries in SVG text without inserting spaces into wrapped long words.
-function labelLines(node: MapNode) {
-  const label = pointLabel(node);
+function labelLines(node: MapNode, t: Text) {
+  const label = pointLabel(node, t);
   let cursor = 0;
   return node.lines.map((line) => {
     cursor += line.length;
@@ -21,36 +26,36 @@ function labelLines(node: MapNode) {
     return `${line}${space ? ' ' : ''}`;
   });
 }
-function kindName(node: MapNode) {
+function kindName(node: MapNode, t: Text) {
   return node.kind !== null && Object.hasOwn(WORKFLOW_KIND_NAMES, node.kind)
-    ? WORKFLOW_KIND_NAMES[node.kind as keyof typeof WORKFLOW_KIND_NAMES]
-    : 'Unrecognized point type';
+    ? t(WORKFLOW_KIND_NAMES[node.kind as keyof typeof WORKFLOW_KIND_NAMES])
+    : t('Unrecognized point type');
 }
-function edgeName(layout: GraphLayout, identity: string | null) {
-  if (identity === null) return 'An endpoint needs review';
+function edgeName(layout: GraphLayout, identity: string | null, t: Text) {
+  if (identity === null) return t('An endpoint needs review');
   const nodes = layout.nodes.filter((node) => node.id === identity);
   return nodes.length === 1 && nodes[0]
-    ? nodeName(nodes[0])
+    ? nodeName(nodes[0], t)
     : nodes.length
-      ? 'A duplicated point identity'
-      : 'A missing point';
+      ? t('A duplicated point identity')
+      : t('A missing point');
 }
-const reviewText = (node: MapNode, hasIssue: boolean) =>
+const reviewText = (node: MapNode, hasIssue: boolean, t: Text) =>
   node.duplicate
-    ? 'Review duplicated identity'
+    ? t('Review duplicated identity')
     : node.cyclic
-      ? 'Review looping connections'
+      ? t('Review looping connections')
       : !node.knownKind
-        ? 'Review point type'
+        ? t('Review point type')
         : node.unresolved
-          ? 'Review missing connections'
+          ? t('Review missing connections')
           : hasIssue
-            ? 'Review saved settings'
+            ? t('Review saved settings')
             : new Set(node.incoming).size > 1
-              ? 'Waits for all earlier points'
+              ? t('Waits for all earlier points')
               : new Set(node.outgoing).size > 1
-                ? 'Continues along every path'
-                : 'Go to its edit form';
+                ? t('Continues along every path')
+                : t('Go to its edit form');
 export function WorkflowMap({
   draft,
   layout,
@@ -70,6 +75,7 @@ export function WorkflowMap({
   organizationId: string;
   repairKey?: string;
 }) {
+  const t = useText('workflow');
   const editor = useWorkflowEditor(),
     saved = editor?.draft.id === draft.id ? editor.draft : draft,
     picture = editor?.draft.id === draft.id ? editor.layout : layout,
@@ -120,22 +126,23 @@ export function WorkflowMap({
   return (
     <section className={styles.section} aria-labelledby={heading}>
       <div className={styles.heading}>
-        <Heading id={heading}>Workflow map</Heading>
+        <Heading id={heading}>{t('Workflow map')}</Heading>
         <a href={`#${listId}`} onClick={(event) => choose(event, listId)}>
-          Browse as a point list
+          {t('Browse as a point list')}
         </a>
       </div>
       <p id={description} className="muted">
-        Saved revision {saved.version}. Arrows show the direction of the saved connections. Parallel
-        paths all continue; a join waits for every earlier point.{' '}
-        {readOnly
-          ? 'This archived definition is read-only.'
-          : 'Choose a point to go to its edit form.'}
+        {t(
+          'Version {version}. Arrows show the order. Where a path splits, every branch carries on; where paths meet, the next point waits for all of them.',
+          { version: saved.version },
+        )}{' '}
+        {readOnly ? t('This archived workflow can only be read.') : t('Choose a point to edit it.')}
       </p>
       {needsReview && (
         <p className="notice">
-          Some saved points or connections need review. They remain visible here while you correct
-          the definition.
+          {t(
+            'Some points or links need your attention. They stay visible here, marked with a dashed outline, until you correct them.',
+          )}
         </p>
       )}
       {picture.visual ? (
@@ -144,7 +151,7 @@ export function WorkflowMap({
             className={styles.viewport}
             tabIndex={0}
             role="region"
-            aria-label="Scrollable workflow map"
+            aria-label={t('Scrollable workflow map')}
             aria-describedby={description}
           >
             <svg
@@ -153,7 +160,7 @@ export function WorkflowMap({
               height={picture.height}
               viewBox={`0 0 ${picture.width} ${picture.height}`}
               role="group"
-              aria-label="Saved workflow connections"
+              aria-label={t('Saved workflow connections')}
               aria-describedby={description}
             >
               <defs>
@@ -191,7 +198,12 @@ export function WorkflowMap({
                       className={`${styles.edge}${edge.cyclic ? ` ${styles.loop}` : ''}`}
                       markerEnd={`url(#${edge.cyclic ? loopArrow : arrow})`}
                     >
-                      <title>{`${edgeName(picture, edge.from)} to ${edgeName(picture, edge.to)}${edge.cyclic ? ' — loop needs review' : ''}`}</title>
+                      <title>
+                        {t(edge.cyclic ? '{from} to {to} — loop needs review' : '{from} to {to}', {
+                          from: edgeName(picture, edge.from, t),
+                          to: edgeName(picture, edge.to, t),
+                        })}
+                      </title>
                     </path>
                   ))}
               </g>
@@ -208,7 +220,9 @@ export function WorkflowMap({
                       !node.knownKind ||
                       issues.length > 0,
                     caption =
-                      readOnly && !review ? 'Saved point' : reviewText(node, issues.length > 0);
+                      readOnly && !review
+                        ? t('Saved point')
+                        : reviewText(node, issues.length > 0, t);
                   const contents = (
                     <>
                       <rect
@@ -219,10 +233,10 @@ export function WorkflowMap({
                         height={node.height}
                       />
                       <text className={styles.small} x={node.x + 16} y={node.y + 23}>
-                        {`Point ${node.index + 1} `}
+                        {`${t('Point {number}', { number: node.index + 1 })} `}
                       </text>
                       <text className={styles.label} x={node.x + 16} y={node.y + 46}>
-                        {labelLines(node).map((line, index) => (
+                        {labelLines(node, t).map((line, index) => (
                           <tspan x={node.x + 16} dy={index === 0 ? 0 : 22} key={index}>
                             {`${line}${index === node.lines.length - 1 ? ' ' : ''}`}
                           </tspan>
@@ -233,7 +247,7 @@ export function WorkflowMap({
                         x={node.x + 16}
                         y={node.y + node.lines.length * 22 + 48}
                       >
-                        {`${kindName(node)} `}
+                        {`${kindName(node, t)} `}
                       </text>
                       <text
                         className={`${styles.small}${review ? ` ${styles.reviewLabel}` : ''}`}
@@ -248,7 +262,7 @@ export function WorkflowMap({
                     <g
                       key={node.index}
                       data-workflow-point={node.index}
-                      aria-label={`${nodeName(node)}. ${kindName(node)}. ${caption}.`}
+                      aria-label={`${nodeName(node, t)}. ${kindName(node, t)}. ${caption}.`}
                     >
                       {contents}
                     </g>
@@ -258,7 +272,7 @@ export function WorkflowMap({
                       data-workflow-point={node.index}
                       href={targetHref(node)}
                       className={`${styles.pointLink}${selected === node.editTarget ? ` ${styles.selected}` : ''}`}
-                      aria-label={`Edit ${nodeName(node)}. ${kindName(node)}. ${caption}.`}
+                      aria-label={`${t('Edit {step}', { step: nodeName(node, t) })}. ${kindName(node, t)}. ${caption}.`}
                       aria-current={selected === node.editTarget ? 'location' : undefined}
                       onClick={(event) => choose(event, node.editTarget)}
                     >
@@ -268,15 +282,15 @@ export function WorkflowMap({
                 })}
             </svg>
           </div>
-          <div className={styles.legend} aria-label="Connection legend">
+          <div className={styles.legend} aria-label={t('Connection legend')}>
             <span className={styles.legendItem}>
               <span className={styles.legendLine} aria-hidden="true" />
-              Saved direction →
+              {t('Saved direction →')}
             </span>
             {picture.hasCycles && (
               <span className={styles.legendItem}>
                 <span className={`${styles.legendLine} ${styles.legendLoop}`} aria-hidden="true" />
-                Loop to correct
+                {t('Loop to correct')}
               </span>
             )}
           </div>
@@ -284,16 +298,18 @@ export function WorkflowMap({
       ) : (
         <p className="notice">
           {picture.oversized
-            ? 'This definition is too large for the map view. Every saved point and connection is listed below.'
-            : 'No saved points are available to draw yet. Add the points using the editor below.'}
+            ? t('This workflow is too large to draw. Every point and link is listed below.')
+            : t('There is nothing to draw yet. Add points and they appear here.')}
         </p>
       )}
       <details open={picture.oversized || !picture.nodes.length}>
         <summary>
-          All points and connections ({picture.nodes.length} points, {picture.edges.length}{' '}
-          connections)
+          {t('All points and connections ({points} points, {connections} connections)', {
+            points: picture.nodes.length,
+            connections: picture.edges.length,
+          })}
         </summary>
-        <ul id={listId} tabIndex={-1} className="list" aria-label="Workflow map point list">
+        <ul id={listId} tabIndex={-1} className="list" aria-label={t('Workflow map point list')}>
           {picture.nodes.map((node) => {
             const issues = saved.issues.filter(
               (issue) => issue.nodeId !== null && issue.nodeId === node.id,
@@ -302,56 +318,60 @@ export function WorkflowMap({
               <li key={node.index}>
                 <div className="fields">
                   {readOnly ? (
-                    <strong className={styles.pointName}>{nodeName(node)}</strong>
+                    <strong className={styles.pointName}>{nodeName(node, t)}</strong>
                   ) : (
                     <a
                       className={styles.pointName}
                       href={targetHref(node)}
                       onClick={(event) => choose(event, node.editTarget)}
                     >
-                      {nodeName(node)}
+                      {nodeName(node, t)}
                     </a>
                   )}
-                  <p className="muted">{kindName(node)}</p>
+                  <p className="muted">{kindName(node, t)}</p>
                   <dl className="details">
                     <div>
-                      <dt>Earlier points — all required</dt>
+                      <dt>{t('Before it (all must finish)')}</dt>
                       <dd>
                         {picture.edges
                           .filter((edge) => edge.to === node.id)
-                          .map((edge) => edgeName(picture, edge.from))
-                          .join('; ') || 'None'}
+                          .map((edge) => edgeName(picture, edge.from, t))
+                          .join('; ') || t('None')}
                       </dd>
                     </div>
                     <div>
-                      <dt>Later points — every path continues</dt>
+                      <dt>{t('After it (each carries on)')}</dt>
                       <dd>
                         {picture.edges
                           .filter((edge) => edge.from === node.id)
-                          .map((edge) => edgeName(picture, edge.to))
-                          .join('; ') || 'None'}
+                          .map((edge) => edgeName(picture, edge.to, t))
+                          .join('; ') || t('None')}
                       </dd>
                     </div>
                   </dl>
                   {(node.duplicate || node.cyclic || !node.knownKind || node.unresolved) && (
-                    <p className="notice">{reviewText(node, issues.length > 0)}.</p>
+                    <p className="notice">{reviewText(node, issues.length > 0, t)}.</p>
                   )}
                   {issues.length > 0 && (
                     <ul>
                       {issues.map((issue, index) => (
                         <li key={index}>
-                          {WORKFLOW_ISSUES[issue.code] ?? 'Review this saved point’s settings.'}
+                          {t(WORKFLOW_ISSUES[issue.code] ?? 'Review this saved point’s settings.')}
                         </li>
                       ))}
                     </ul>
                   )}
                   <details>
-                    <summary>Saved point details</summary>
+                    <summary>{t('Technical details')}</summary>
                     <p>
-                      Identity: <code>{node.id ?? 'Not recorded'}</code>
+                      {t.parts('Identity: {identity}', {
+                        identity: <code>{node.id ?? t('Not recorded')}</code>,
+                      })}
                     </p>
                     <p>
-                      Type: <code>{node.kind ?? 'Not recorded'}</code>
+                      {t.parts('Type: {type}', {
+                        type: <code>{node.kind ?? t('Not recorded')}</code>,
+                      })}
                     </p>
                   </details>
                 </div>
@@ -359,25 +379,27 @@ export function WorkflowMap({
             );
           })}
         </ul>
-        <ol className={styles.connectionList} aria-label="Every saved workflow connection">
+        <ol className={styles.connectionList} aria-label={t('Every saved workflow connection')}>
           {picture.edges.map((edge) => (
             <li key={edge.index}>
               <span>
-                {edgeName(picture, edge.from)} → {edgeName(picture, edge.to)}
+                {edgeName(picture, edge.from, t)} → {edgeName(picture, edge.to, t)}
               </span>
               {edge.issue && (
                 <p className="notice">
                   {edge.issue === 'ambiguous'
-                    ? 'A duplicated identity makes this connection ambiguous. Review that point group before choosing the intended path.'
-                    : 'An endpoint is missing. This connection has not been redirected to another point.'}
+                    ? t(
+                        'Two points share an identity, so it is unclear which one this link means. Sort out that group first.',
+                      )
+                    : t('One end of this link is missing. It has not been moved to another point.')}
                 </p>
               )}
               {edge.cyclic && (
                 <p className="notice">
-                  This saved connection loops back. Correct the loop before rehearsing.
+                  {t('This link loops back. Remove the loop before rehearsing.')}
                 </p>
               )}
-              {edge.repeated && <p className="muted">This is a repeated saved connection.</p>}
+              {edge.repeated && <p className="muted">{t('This link is saved twice.')}</p>}
               {editing &&
                 edge.issue === 'missing' &&
                 !picture.nodes.some((node) => node.id === edge.from || node.id === edge.to) &&
@@ -393,12 +415,12 @@ export function WorkflowMap({
                   />
                 )}
               <details>
-                <summary>Connection details</summary>
+                <summary>{t('Technical details')}</summary>
                 <p>
-                  From: <code>{edge.from ?? 'Not recorded'}</code>
+                  {t.parts('From: {step}', { step: <code>{edge.from ?? t('Not recorded')}</code> })}
                 </p>
                 <p>
-                  To: <code>{edge.to ?? 'Not recorded'}</code>
+                  {t.parts('To: {step}', { step: <code>{edge.to ?? t('Not recorded')}</code> })}
                 </p>
               </details>
             </li>
@@ -409,17 +431,18 @@ export function WorkflowMap({
   );
 }
 export function WorkflowMapChecks() {
+  const t = useText('workflow');
   const editor = useWorkflowEditor();
   if (!editor) return null;
   return (
-    <section className="card fields" aria-labelledby="edit-workflow-checks">
-      <h2 id="edit-workflow-checks">Current definition checks</h2>
-      <WorkflowIssues graph={editor.draft.graph} issues={editor.draft.issues} />
-      {!editor.draft.specSha256 && !editor.draft.issues.length && (
-        <p className="notice">
-          Save the definition with its current choices before requesting a rehearsal.
-        </p>
-      )}
-    </section>
+    <Card asChild>
+      <section className="card fields" aria-labelledby="edit-workflow-checks">
+        <h2 id="edit-workflow-checks">{t('Checks')}</h2>
+        <WorkflowIssues graph={editor.draft.graph} issues={editor.draft.issues} t={t} />
+        {!editor.draft.specSha256 && !editor.draft.issues.length && (
+          <p className="notice">{t('Save the workflow again before you rehearse it.')}</p>
+        )}
+      </section>
+    </Card>
   );
 }

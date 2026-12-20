@@ -312,31 +312,53 @@ describe('durable work execution', () => {
     // Held back until the outage has begun, so the run meets it on its first step.
     compose('stop', 'dispatcher');
     let id: string;
+    let loginDisabled = false;
     try {
-      id = await startWork([{ kind: 'artifact_exists' }]);
-      await su.query('alter role ensemus_app nologin');
-      await su.query(
-        `select pg_terminate_backend(pid) from pg_stat_activity where usename = 'ensemus_app'`,
+      try {
+        id = await startWork([{ kind: 'artifact_exists' }]);
+        await su.query('alter role ensemus_worker nologin');
+        loginDisabled = true;
+        await su.query(
+          `select pg_terminate_backend(pid) from pg_stat_activity where usename = 'ensemus_worker'`,
+        );
+      } finally {
+        // Alone. `start` also runs what the dispatcher waits for, and one of those provisions the logins,
+        // which gave this one back and ended the outage before it began.
+        compose('up', '-d', '--no-deps', '--no-recreate', 'dispatcher');
+      }
+      const { rows } = await su.query(
+        `select rolcanlogin from pg_roles where rolname = 'ensemus_worker'`,
       );
-    } finally {
-      compose('start', 'dispatcher');
-    }
-    try {
+      expect(rows, 'the outage is still on').toEqual([{ rolcanlogin: false }]);
       await withTemporal(async (client) => {
+        // What Temporal last said about the run. Codes and counts only, for when this does not pass.
+        let seen = 'no answer';
         // Past the 5 attempts that would otherwise have ended this run within about 15 seconds.
         await expect
           .poll(
             async () => {
-              const { raw } = await workflowOf(client, id).describe();
-              const [activity] = raw.pendingActivities ?? [];
+              const { raw, status, historyLength } = await workflowOf(client, id).describe();
+              const pending = raw.pendingActivities ?? [];
+              seen = JSON.stringify({
+                status: status.name,
+                historyLength,
+                pending: pending.map((one) => [one.activityType?.name, one.attempt]),
+                workflowTaskAttempt: raw.pendingWorkflowTask?.attempt ?? null,
+              });
+              const [activity] = pending;
               return activity?.activityType?.name === 'prepareWork' ? (activity.attempt ?? 0) : 0;
             },
             { timeout: 90_000, interval: 1_000 },
           )
-          .toBeGreaterThan(5);
+          .toBeGreaterThan(5)
+          .catch((error: unknown) => {
+            throw new Error(`The run never retried its first step. Temporal last said ${seen}`, {
+              cause: error,
+            });
+          });
       });
     } finally {
-      await su.query('alter role ensemus_app login');
+      if (loginDisabled) await su.query('alter role ensemus_worker login');
     }
     await waitForStatus(id, 'verifying');
   });
@@ -407,6 +429,7 @@ describe('durable work execution', () => {
   });
 
   it('keeps ordinary edits working through a Temporal outage, then runs the work', async () => {
+    const since = new Date().toISOString();
     compose('stop', 'temporal');
     let id: string;
     try {
@@ -437,7 +460,17 @@ describe('durable work execution', () => {
     } finally {
       compose('start', 'temporal');
     }
-    await waitForStatus(id, 'verifying');
+    await waitForStatus(id, 'verifying').catch((error: unknown) => {
+      // CI keeps only the last lines of the job, long after this. These are the server's own, about how
+      // it came back: no payloads, and the workflow IDs in them are made up for the test.
+      const said = compose('logs', '--no-log-prefix', '--since', since, 'temporal').split('\n');
+      const matching = (what: RegExp) => said.filter((line) => what.test(line)).slice(0, 40);
+      const lines = [
+        ...matching(/membership|bootstrap|ringpop/i),
+        ...matching(/"level":"(warn|error|fatal)"/),
+      ].map((line) => line.slice(0, 400));
+      throw new Error(`The work never ran. Temporal said:\n${lines.join('\n')}`, { cause: error });
+    });
   }, 120_000);
 
   it('does nothing new when an event is delivered twice (WORK-06)', async () => {

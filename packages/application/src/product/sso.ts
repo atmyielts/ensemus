@@ -26,10 +26,11 @@ import {
   AGGREGATE_SSO_CONNECTION,
   AGGREGATE_MEMBERSHIP,
 } from '@ensemus/domain/product-events';
-import { and, asc, eq, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, isNotNull, isNull, ne, sql } from 'drizzle-orm';
 import { AppError } from '../errors';
 import { emit } from '../events';
-import { auditAction, closeReviewsForLostAccess } from '../work';
+import { putAwayFormerAuthority } from '../former-authority';
+import { auditAction } from '../work';
 import { assertRecentMfa, withPrivilegeTx as withTenantTx, type SessionProof } from './privileged';
 
 async function manager(tx: Tx, context: TenantContext) {
@@ -725,17 +726,45 @@ export async function scimGetUser(
   });
 }
 
+/** Someone this very connection turned off, and nobody in the company has since. Null for anyone else. */
+async function returningPerson(tx: Tx, connectionId: string, membershipId: string) {
+  const [row] = await tx
+    .select({ userId: memberships.userId })
+    .from(ssoMemberLinks)
+    .innerJoin(memberships, eq(memberships.id, ssoMemberLinks.membershipId))
+    .where(
+      and(
+        eq(ssoMemberLinks.membershipId, membershipId),
+        eq(ssoMemberLinks.connectionId, connectionId),
+        eq(ssoMemberLinks.state, 'deprovisioned'),
+        isNotNull(ssoMemberLinks.deprovisionedAt),
+        eq(memberships.status, 'disabled'),
+      ),
+    );
+  return row ?? null;
+}
+
+/** Undoes everything the transaction did. The person changed while they were being brought back. */
+class ReturnRefused extends Error {}
+
 async function changeScimUser(
   database: AppDatabase,
   tokenHash: string,
   membershipId: string,
   active: boolean,
+  signedOutUserId: string | null = null,
 ): Promise<'done' | 'not_found' | 'last_owner' | 'refused' | 'unauthorized'> {
   return (
     (await withScimTokenTx(database, tokenHash, async (tx, { token, connection, context }) => {
       await serializeMembers(tx, context.organizationId);
       // Admission and effect share locks with revocation. An earlier helper snapshot is not authority.
       if (!(await currentScimScope(tx, token.id, connection.id))) return 'unauthorized' as const;
+      // Before the membership row is locked: a worker holding a run's row may be waiting to read it.
+      const returning = active ? await returningPerson(tx, connection.id, membershipId) : null;
+      if (returning) {
+        if (returning.userId !== signedOutUserId) throw new ReturnRefused();
+        await putAwayFormerAuthority(tx, context, membershipId);
+      }
       const [member] = await tx
         .select()
         .from(memberships)
@@ -755,8 +784,9 @@ async function changeScimUser(
       if (active) {
         if (link.state === 'active')
           return member.status === 'active' ? ('done' as const) : ('refused' as const);
+        if (!returning) return 'refused' as const;
         if (member.status !== 'disabled' || link.deprovisionedAt === null)
-          return 'refused' as const;
+          throw new ReturnRefused();
         await tx.update(memberships).set({ status: 'active' }).where(eq(memberships.id, member.id));
         await tx
           .update(ssoMemberLinks)
@@ -834,7 +864,8 @@ async function changeScimUser(
             payload: { invitation_id: invitation.id },
           });
         }
-        await closeReviewsForLostAccess(tx, context, { approverMembershipId: member.id });
+        // Approvals waiting on them are closed by the platform worker (closeReviewsOfDepartedMembers). This
+        // runs in the web tier with no person behind it, and reads no work.
         await auditAction(
           tx,
           context,
@@ -870,12 +901,39 @@ export async function scimDeprovisionUser(
   return result === 'refused' ? 'not_found' : result;
 }
 
-/** Reactivates only a link SCIM itself deprovisioned. A membership an admin disabled stays disabled. */
+/**
+ * Reactivates only a link SCIM itself deprovisioned. A membership an admin disabled stays disabled. As when an
+ * administrator brings someone back (`restoreMember`), they are signed out everywhere first, and what could
+ * act for them is put away in the transaction that makes them active (ADR-072).
+ */
 export async function scimReactivateUser(
   database: AppDatabase,
   tokenHash: string,
   input: { membershipId: string },
+  deps: { endSessions: (userId: string) => Promise<void> },
 ): Promise<'done' | 'not_found' | 'refused' | 'unauthorized'> {
-  const result = await changeScimUser(database, tokenHash, input.membershipId, true);
-  return result === 'last_owner' ? 'refused' : result;
+  const person = await withScimTokenTx(
+    database,
+    tokenHash,
+    async (tx, { token, connection, context }) => {
+      await serializeMembers(tx, context.organizationId);
+      if (!(await currentScimScope(tx, token.id, connection.id))) return null;
+      return returningPerson(tx, connection.id, input.membershipId);
+    },
+  );
+  // Sessions belong to another login of the database, so they cannot end in the transaction below.
+  if (person) await deps.endSessions(person.userId);
+  try {
+    const result = await changeScimUser(
+      database,
+      tokenHash,
+      input.membershipId,
+      true,
+      person?.userId,
+    );
+    return result === 'last_owner' ? 'refused' : result;
+  } catch (error) {
+    if (error instanceof ReturnRefused) return 'refused';
+    throw error;
+  }
 }

@@ -2,7 +2,10 @@
 // update that column, so a changed proposal has to become a new approval.
 import { randomUUID } from 'node:crypto';
 import {
+  approvalAllowances,
+  approvalCosigns,
   approvalDecisions,
+  approvalPolicies,
   approvals,
   artifacts,
   memberships,
@@ -22,12 +25,14 @@ import {
   WORK_REVIEW_VERSION,
   type ProposedAction,
 } from '@ensemus/domain/approval';
-import { EMAIL_SEND_TOOL } from '@ensemus/domain/external-action';
+import { businessConnectorTypeForTool } from '@ensemus/domain/business-connector';
+import { isActionTool, toolManifest } from '@ensemus/domain/ai-tools';
 import { isTerminal, type WorkState } from '@ensemus/domain/work-unit';
-import { and, asc, eq, gt, inArray, lte, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray, isNull, lte, ne, sql } from 'drizzle-orm';
 import { AppError, pgCode, type ErrorCode } from './errors';
 import { emit } from './events';
 import { canonicalId } from './ids';
+import { isOwnAssistantApproval } from './ai/self-approval';
 import { assertIntentMatchesApproval, onApprovalClosedInTx } from './external-actions';
 import {
   applyTransition,
@@ -100,6 +105,11 @@ export async function createApprovalInTx(
     requestedByMembershipId?: string | null;
     /** The workflow run asking, so a retry of the same step finds this approval. */
     runId?: string;
+    /**
+     * The caller established, from rows it read in this transaction, that the approver's own assistant wrote
+     * this and they may approve it (ADR-079 D4). Deciding it asks the same question again.
+     */
+    ownAssistant?: boolean;
   },
 ) {
   const work = await loadChangeable(tx, context, input.workUnitId);
@@ -113,7 +123,8 @@ export async function createApprovalInTx(
         ? null
         : context.membershipId;
   // They could never decide it, and with one open at a time nobody else could be asked meanwhile.
-  if (requestedBy === approver) throw new AppError('APPROVAL_SELF_APPROVAL');
+  if (requestedBy === approver && input.ownAssistant !== true)
+    throw new AppError('APPROVAL_SELF_APPROVAL');
 
   // One open decision at a time. A second one could override the first, or be used to replace the
   // person a plan named, so a new request has to wait until the open one is settled.
@@ -222,6 +233,126 @@ export async function decideApproval(
   input: { approvalId: string; decision: 'approve' | 'deny'; shownHash: string; reason?: string },
 ) {
   if (context.actorType !== 'user') throw new AppError('FORBIDDEN');
+  return decideApprovalChecked(database, context, input);
+}
+
+/**
+ * The approver deciding from their own linked Telegram chat (ADR-052 D4). The platform worker acts as them
+ * (delegated), and every check above still runs: they must be the approver, able to read the work, and the
+ * action must still hash to what their chat was shown. On top, only a step that is decidable in a chat:
+ * public or internal work, and nothing sent outside, nothing through a connection and no review of the
+ * work's content, since a chat shows only the work's title and the step's name.
+ */
+export async function decideApprovalFromChat(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { approvalId: string; decision: 'approve' | 'deny'; shownHash: string; reason?: string },
+) {
+  if (context.actorType !== 'delegated') throw new AppError('FORBIDDEN');
+  return decideApprovalChecked(database, context, input, async (tx, approval, work) => {
+    if (!decidableInChat({ toolName: approval.toolName, classification: work.classification }))
+      throw new AppError('DECIDE_IN_APP');
+    await auditAction(
+      tx,
+      context,
+      'approval.decided_in_chat',
+      `approval:${approval.id}`,
+      'TELEGRAM',
+    );
+  });
+}
+
+/** Whether the company's policy asks a second person to co-sign this step (ADR-062 D1). */
+export async function needsSecondPerson(tx: Tx, toolName: string): Promise<boolean> {
+  const [policy] = await tx
+    .select({ tools: approvalPolicies.twoPersonTools })
+    .from(approvalPolicies);
+  if (!policy || policy.tools.length === 0) return false;
+  if (policy.tools.includes(toolName)) return true;
+  // `outside` names every step that changes something outside Ensemus.
+  return (
+    policy.tools.includes('outside') &&
+    (isActionTool(toolManifest(toolName)) || Boolean(businessConnectorTypeForTool(toolName)))
+  );
+}
+
+/**
+ * An approver's own "approve steps like this for a day" (ADR-062 D2), applied by the platform worker acting
+ * as them. Every check above still runs, a second person is still needed where the company asks for one,
+ * and the allowance must be theirs, live, for this tool and target, on public or internal work, and not used
+ * up. Each use is counted in the same transaction.
+ */
+export async function decideApprovalByAllowance(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { approvalId: string; allowanceId: string },
+) {
+  if (context.actorType !== 'delegated') throw new AppError('FORBIDDEN');
+  const [found] = await withTenantTx(database, context, (tx) =>
+    tx
+      .select({ actionHash: approvals.actionHash })
+      .from(approvals)
+      .where(eq(approvals.id, input.approvalId)),
+  );
+  if (!found) throw new AppError('NOT_FOUND');
+  return decideApprovalChecked(
+    database,
+    context,
+    { approvalId: input.approvalId, decision: 'approve', shownHash: found.actionHash },
+    async (tx, approval, work) => {
+      if (work.classification !== 'public' && work.classification !== 'internal')
+        throw new AppError('DECIDE_IN_APP');
+      const used = await tx
+        .update(approvalAllowances)
+        .set({ uses: sql`${approvalAllowances.uses} + 1` })
+        .where(
+          and(
+            eq(approvalAllowances.id, input.allowanceId),
+            eq(approvalAllowances.approverMembershipId, context.membershipId),
+            eq(approvalAllowances.toolName, approval.toolName),
+            approval.targetRef === null
+              ? isNull(approvalAllowances.targetRef)
+              : eq(approvalAllowances.targetRef, approval.targetRef),
+            isNull(approvalAllowances.endedAt),
+            gt(approvalAllowances.expiresAt, sql`now()`),
+            sql`${approvalAllowances.uses} < ${approvalAllowances.maxUses}`,
+          ),
+        )
+        .returning({ id: approvalAllowances.id });
+      if (used.length === 0) throw new AppError('DECIDE_IN_APP');
+      await auditAction(
+        tx,
+        context,
+        'approval.decided_by_allowance',
+        `approval:${approval.id}`,
+        'ALLOWANCE',
+      );
+    },
+  );
+}
+
+/** Whether a step may be decided from a chat (ADR-052 D4). Everything else is decided in Ensemus itself. */
+export function decidableInChat(step: { toolName: string; classification: string }): boolean {
+  if (step.classification !== 'public' && step.classification !== 'internal') return false;
+  if (step.toolName === WORK_REVIEW_TOOL || businessConnectorTypeForTool(step.toolName))
+    return false;
+  const manifest = toolManifest(step.toolName);
+  // Nothing that goes through a connection, whether or not it would become an outside intent.
+  if (!manifest || manifest.connection !== undefined) return false;
+  // Only steps that stay inside Ensemus: reading, or drafting with nothing sent.
+  return manifest.class === 'read_only' || manifest.class === 'draft_only';
+}
+
+async function decideApprovalChecked(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { approvalId: string; decision: 'approve' | 'deny'; shownHash: string; reason?: string },
+  extraCheck?: (
+    tx: Tx,
+    approval: typeof approvals.$inferSelect,
+    work: { classification: string },
+  ) => Promise<void>,
+) {
   return withTenantTx(database, context, async (tx) => {
     const [found] = await tx.select().from(approvals).where(eq(approvals.id, input.approvalId));
     if (!found) throw new AppError('NOT_FOUND');
@@ -235,8 +366,14 @@ export async function decideApproval(
       .for('update');
     if (!approval) throw new AppError('NOT_FOUND');
 
+    // Only the person at their own screen. Not a chat, and not an allowance that decides for them.
+    const ownAssistant =
+      approval.requestedByMembershipId === context.membershipId &&
+      context.actorType === 'user' &&
+      (await isOwnAssistantApproval(tx, approval));
     const check = checkDecision(
       {
+        ownAssistant,
         status: approval.status as 'pending',
         expiresAt: approval.expiresAt,
         approverMembershipId: approval.approverMembershipId,
@@ -247,6 +384,22 @@ export async function decideApproval(
     );
     if (!check.ok) throw new AppError(DENIAL_CODES[check.reason] as ErrorCode);
     if (isTerminal(work.status as WorkState)) throw new AppError('INVALID_STATE');
+    if (extraCheck) await extraCheck(tx, approval, work);
+    // A company may ask for a second person on some steps (ADR-062 D1). Approving then needs someone other
+    // than the approver to have co-signed this exact action first. Refusing never does.
+    if (input.decision === 'approve' && (await needsSecondPerson(tx, approval.toolName))) {
+      const [cosign] = await tx
+        .select({ membershipId: approvalCosigns.membershipId })
+        .from(approvalCosigns)
+        .where(
+          and(
+            eq(approvalCosigns.approvalId, approval.id),
+            eq(approvalCosigns.actionHash, approval.actionHash),
+            ne(approvalCosigns.membershipId, context.membershipId),
+          ),
+        );
+      if (!cosign) throw new AppError('SECOND_PERSON_REQUIRED');
+    }
 
     // What the reviewer was shown has to be what the work holds now. Changing the work closes open
     // reviews, so this only catches what that missed. Reviews bound the older way have no content
@@ -256,8 +409,14 @@ export async function decideApproval(
       const current = await currentReviewAction(tx, work);
       if (actionHash(current) !== approval.actionHash) throw new AppError('APPROVAL_STALE');
     }
-    // The same for a send: what was shown has to be what would go, and it is the intent that would go.
-    if (action.toolName === EMAIL_SEND_TOOL) await assertIntentMatchesApproval(tx, approval);
+    // The same for a send or any other change through a connection (ADR-038 D6): what was shown has to be
+    // what would go, and it is the intent that would go.
+    if (
+      isActionTool(toolManifest(action.toolName)) ||
+      businessConnectorTypeForTool(action.toolName)
+    ) {
+      await assertIntentMatchesApproval(tx, approval);
+    }
 
     const reason = input.reason?.trim().slice(0, MAX_REASON_LENGTH) || undefined;
     const holdingWork = approval.holdsWork && work.status === 'awaiting_approval';
@@ -296,7 +455,13 @@ export async function decideApproval(
       classification: work.classification,
       payload: { approval_id: approval.id, work_unit_id: approval.workUnitId, outcome: status },
     });
-    await auditAction(tx, context, 'approval.decided', `approval:${approval.id}`);
+    await auditAction(
+      tx,
+      context,
+      'approval.decided',
+      `approval:${approval.id}`,
+      ...(ownAssistant ? ['OWN_ASSISTANT'] : []),
+    );
     await notifyDecision(tx, context, work.ownerMembershipId, approval);
     return { status };
   });
@@ -467,6 +632,8 @@ export function listMyPendingApprovals(database: AppDatabase, context: TenantCon
         expiresAt: approvals.expiresAt,
         workUnitId: approvals.workUnitId,
         workTitle: workUnits.title,
+        // Who asked, which the approver already sees on the approval itself; null when the plan asked.
+        requestedByMembershipId: approvals.requestedByMembershipId,
       })
       .from(approvals)
       .innerJoin(workUnits, eq(workUnits.id, approvals.workUnitId))

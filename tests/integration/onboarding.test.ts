@@ -14,13 +14,17 @@ import { BUNDLED_WORKFLOWS } from '@ensemus/packs/bundled';
 import { eq, sql } from 'drizzle-orm';
 import { makeTwoTenants, proveSecondFactor } from '../helpers/product';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 describe('company setup from actual records and explicit confirmation', () => {
+  let worker: ReturnType<typeof openAppDatabase>;
   let app: ReturnType<typeof openAppDatabase>;
   beforeAll(() => {
-    app = openAppDatabase(urls.app(), { max: 3 });
+    app = openTieredAppDatabase({ max: 3 });
+    worker = openAppDatabase(urls.worker());
   });
   afterAll(async () => {
     await app?.close();
+    await worker?.close();
   });
   it('refuses members, service callers and direct SQL completion without actual required facts', async () => {
     const { a } = await makeTwoTenants(app.db),
@@ -60,13 +64,36 @@ describe('company setup from actual records and explicit confirmation', () => {
     expect(state.finished).toBe(false);
     expect(state.completionRecorded).toBe(false);
   });
+  it('lets someone leave where data stays and how long it is kept for later, and nothing else new', async () => {
+    const { a, b } = await makeTwoTenants(app.db),
+      ports = createRuntimeProductPorts(app.db);
+    for (const step of ['data_region', 'data_retention'] as const)
+      await decideOnboardingStep(app.db, a.owner.context, ports, { step, decision: 'skipped' });
+    const stateOf = async (context: typeof a.owner.context) =>
+      (await getOnboarding(app.db, context, ports)).steps
+        .filter((s) => s.key === 'data_region' || s.key === 'data_retention')
+        .map((s) => s.state);
+    expect(await stateOf(a.owner.context)).toEqual(['skipped', 'skipped']);
+    expect(await stateOf(b.owner.context)).toEqual(['unavailable', 'to_do']);
+    // The database holds the same line: neither step can be recorded as done here.
+    await expect(
+      withTenantTx(app.db, a.owner.context, (tx) =>
+        tx.insert(onboardingSteps).values({
+          organizationId: a.organizationId,
+          stepKey: 'invite_team',
+          status: 'skipped',
+          decidedByMembershipId: a.owner.context.membershipId,
+        }),
+      ),
+    ).rejects.toThrow();
+  });
   it('runs an actual immutable catalog rehearsal with no agent, connector effect or model call', async () => {
     const { a, b } = await makeTwoTenants(app.db),
       key = BUNDLED_WORKFLOWS[0]?.key;
     if (!key) throw new Error('ACTUAL_BUNDLED_CATALOG_MISSING');
     const run = await startFirstSimulation(app.db, a.owner.context, { processKey: key });
     expect(run.status).toBe('queued');
-    await runSimulationStep(app.db, createServiceContext(a.organizationId), {
+    await runSimulationStep(worker.db, createServiceContext(a.organizationId), {
       simulationId: run.id,
     });
     const status = await getOnboarding(app.db, a.owner.context, createRuntimeProductPorts(app.db));
@@ -103,13 +130,15 @@ describe('company setup from actual records and explicit confirmation', () => {
     const key = BUNDLED_WORKFLOWS[0]?.key;
     if (!key) throw new Error('ACTUAL_BUNDLED_CATALOG_MISSING');
     const simulation = await startFirstSimulation(app.db, a.owner.context, { processKey: key });
-    await runSimulationStep(app.db, createServiceContext(a.organizationId), {
+    await runSimulationStep(worker.db, createServiceContext(a.organizationId), {
       simulationId: simulation.id,
     });
     const ready = await getOnboarding(app.db, a.owner.context, ports);
     expect(ready.finished).toBe(true);
     expect(ready.completionRecorded).toBe(false);
+    // This installation has no confirmed home region, so there is none to require.
     expect(ready.steps.filter((s) => s.state === 'unavailable').map((s) => s.key)).toEqual([
+      'data_region',
       'first_knowledge_source',
       'model_provider',
     ]);

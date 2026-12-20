@@ -1,8 +1,12 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Input } from '@/components/ui/input';
 
 import { useActionState } from 'react';
 import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice } from '@/components/ui';
+import { useText } from '@/components/words';
 import {
   createConnectionFormAction,
   type ConnectionFormState,
@@ -23,88 +27,114 @@ export function NewConnectionForm({
   connectors: ReadonlyArray<{ type: string; label: string }>;
   requestKey: string;
 }) {
+  const t = useText('connection');
   const [state, action] = useActionState(createConnectionFormAction, INITIAL);
   const values = state.values;
   return (
     <>
-      <ErrorNotice code={state.code} />
+      <ErrorNotice code={state.code} message={state.message} />
       {state.created && (
         <p className="notice good" role="status">
-          Connection added. Any credential you gave is sealed, and cannot be read back.
+          {t('Connection added. Any credential you gave is sealed, and cannot be read back.')}
         </p>
       )}
       <form className="fields" action={action}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <input type="hidden" name="requestKey" value={requestKey} />
-        <label>
-          Kind
-          <select
+        <Label>
+          {t('Kind', undefined, 'connection')}
+          <NativeSelect
             key={values?.connectorType ?? ''}
             name="connectorType"
             required
             defaultValue={values?.connectorType ?? ''}
           >
             <option value="" disabled>
-              Choose a kind
+              {t('Choose a kind')}
             </option>
             {connectors.map((connector) => (
               <option key={connector.type} value={connector.type}>
                 {connector.label}
               </option>
             ))}
-          </select>
-        </label>
-        <label>
-          Name
-          <small>What people choose from. For example, the team or the purpose.</small>
-          <input
+          </NativeSelect>
+        </Label>
+        <Label>
+          {t('Name')}
+          <small>{t('What people choose from. For example, the team or the purpose.')}</small>
+          <Input
             name="displayName"
             required
             maxLength={120}
             autoComplete="off"
             defaultValue={values?.displayName ?? ''}
           />
-        </label>
+        </Label>
         <fieldset className="group">
-          <legend>For email</legend>
-          <label>
-            Sends as
-            <small>The one address this connection may send from.</small>
-            <input
+          <legend>{t('For email')}</legend>
+          <Label>
+            {t('Sends as')}
+            <small>{t('The one address this connection may send from.')}</small>
+            <Input
               name="fromAddress"
               type="email"
               autoComplete="off"
               defaultValue={values?.fromAddress ?? ''}
             />
-          </label>
-          <label>
-            Sender name
-            <small>Optional.</small>
-            <input
+          </Label>
+          <Label>
+            {t('Sender name')}
+            <small>{t('Optional.')}</small>
+            <Input
               name="fromName"
               maxLength={120}
               autoComplete="off"
               defaultValue={values?.fromName ?? ''}
             />
-          </label>
-          <label>
-            Name on your mail server&apos;s certificate
-            <small>Optional. Ensemus checks the certificate against this name.</small>
-            <input
+          </Label>
+        </fieldset>
+        <fieldset className="group">
+          <legend>{t('For email and meeting notes')}</legend>
+          <Label>
+            {t('Name on the server certificate')}
+            <small>{t('Use the certificate name your operator gave you.')}</small>
+            <Input
               name="tlsServerName"
               maxLength={253}
               autoComplete="off"
               defaultValue={values?.tlsServerName ?? ''}
             />
-          </label>
-          <label>
-            Credential
-            <small>Sealed as soon as it arrives. Nobody can read it back, including you.</small>
-            <input name="credential" type="password" maxLength={4096} autoComplete="off" />
-          </label>
+          </Label>
+          <Label>
+            {t('Credential')}
+            <small>
+              {t('Sealed as soon as it arrives. Nobody can read it back, including you.')}
+            </small>
+            <Input name="credential" type="password" maxLength={4096} autoComplete="off" />
+          </Label>
         </fieldset>
+        {connectors.some(({ type }) => type === 'mcp_server') && (
+          <fieldset className="group">
+            <legend>{t('For tools from another system')}</legend>
+            <Label>
+              {t('Where its tools are')}
+              <small>
+                {t(
+                  'The last part of its address, starting with a slash. Leave it empty for /mcp. Whoever set up Ensemus for your company chose which system this is.',
+                )}
+              </small>
+              <Input
+                name="toolPath"
+                maxLength={256}
+                placeholder="/mcp"
+                autoComplete="off"
+                defaultValue={values?.toolPath ?? ''}
+              />
+            </Label>
+          </fieldset>
+        )}
         <div>
-          <SubmitButton>Add connection</SubmitButton>
+          <SubmitButton>{t('Add connection')}</SubmitButton>
         </div>
       </form>
     </>

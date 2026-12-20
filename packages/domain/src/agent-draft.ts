@@ -16,6 +16,12 @@ export type AgentDraftAnswers = {
   knowledgeSourceIds: readonly string[];
   /** Tool IDs from the catalog port. An ID that is not in the catalog fails to compile. */
   toolIds: readonly string[];
+  /**
+   * Skill versions whose reviewed instructions it follows (ADR-042). Whether each is usable is checked when
+   * the version is published and on every turn. Absent, not empty, when there are none, so a draft saved
+   * before skills keeps its fingerprint.
+   */
+  skillVersionIds?: readonly string[] | undefined;
   triggerKind: 'manual';
   /** Micro-USD, because a float cannot be reconciled (M4 FD-6). No default: nothing means no run. */
   maxCostMicros: number | null;
@@ -37,6 +43,9 @@ export type ToolFacts = {
   version: string;
   class: 'read_only' | 'draft_only' | 'external_write' | 'delegation';
   requiresApproval: boolean;
+  /** For a reviewed tool on a connected server: its name there, and the connection's. Words for a person. */
+  label?: string;
+  serverName?: string;
 };
 
 export type DraftIssue = {
@@ -183,6 +192,7 @@ function compileAgentSpec(
   identity: { id: string; version: number },
 ): Record<string, unknown> {
   const toolIds = sortedUnique(answers.toolIds);
+  const skills = sortedUnique((answers.skillVersionIds ?? []).map((id) => id.toLowerCase()));
   return {
     api_version: 'ensemus.ai/v1',
     id: identity.id,
@@ -201,6 +211,7 @@ function compileAgentSpec(
       ]),
       memory_write_policy: answers.memoryWrite,
     },
+    ...(skills.length > 0 ? { skills } : {}),
     tools: { allow: toolIds },
     execution: {
       max_model_turns: answers.maxTurns,
@@ -212,7 +223,9 @@ function compileAgentSpec(
     },
     output: {
       schema_ref: OUTPUT_SCHEMA[answers.outputFormat],
-      verification: ['schema_check', 'source_citation_check', 'organization_policy_check'],
+      // ADR-041 D1. Both formats are text, so the run is held to what it can show: sources, and no refusals.
+      // `schema_check` is for an answer a model was asked to give as JSON, which no guided assistant is.
+      verification: ['source_citation_check', 'organization_policy_check'],
     },
     evaluation: { suite_ref: STUDIO_SUITE_REF, min_pass_rate: 1 },
   };
@@ -221,6 +234,8 @@ function compileAgentSpec(
 // M4 has one delegation tool, and depth is a number on the spec rather than something a tool says about
 // itself. A delegation tool in the catalog under another name still goes through DELEGATES as elevated risk.
 const DELEGATE_TOOL = 'agent.delegate';
+/** As many skills as a published version may name. */
+const MAX_DRAFT_SKILLS = 5;
 
 /** A spec bound to a name and a version, as it will be published. */
 export function compileBoundSpec(
@@ -288,6 +303,11 @@ function issuesIn(
       add(path, 'TOOL_NEEDS_APPROVAL_MODE');
     }
   });
+
+  if (
+    new Set((answers.skillVersionIds ?? []).map((id) => id.toLowerCase())).size > MAX_DRAFT_SKILLS
+  )
+    add('skillVersionIds', 'LIMIT_TOO_HIGH');
 
   if (answers.maxCostMicros === null || answers.maxCostMicros <= 0) {
     add('maxCostMicros', 'NO_BUDGET');

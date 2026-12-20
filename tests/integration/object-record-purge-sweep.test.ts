@@ -31,18 +31,18 @@ import {
 import { placeLegalHold, releaseLegalHold } from '@ensemus/application/saas/legal-holds';
 import { and, eq, sql } from 'drizzle-orm';
 import { pgCode } from '@ensemus/application';
-import { legalHolds, openAppDatabase, withTenantTx, type TenantContext } from '@ensemus/database';
+import { legalHolds, withTenantTx, type TenantContext } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
 import { runRecordPurge } from '../../packages/workflows/src/knowledge-record-purge-step';
 import { createKnowledgePurgePorts } from '../../workers/workflow/src/knowledge-ports';
 import { openAgentTestDatabase, seedAiTenant, type AiTenant } from '../helpers/ai/fixtures';
 import { delegatedChildHarness } from '../helpers/delegated-child';
 import { nativeSovereignContext } from '../helpers/sovereign';
-import { urls } from '../helpers/stack';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('ADR-028 typed-record purge of a deleted custom object record (8a)', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   // A tenant of its own: the claim ranks every dead record of the tenant, so nothing else is listed.
   let tenant: AiTenant, owner: TenantContext;

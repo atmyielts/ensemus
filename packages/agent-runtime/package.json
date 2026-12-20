@@ -7,7 +7,8 @@
     "./reducer": "./src/reducer.ts",
     "./context": "./src/context/index.ts",
     "./tools": "./src/tools/index.ts",
-    "./delegation": "./src/delegation.ts"
+    "./delegation": "./src/delegation.ts",
+    "./assistant-checks": "./src/assistant-checks.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

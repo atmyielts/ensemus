@@ -2,10 +2,34 @@ import { listBreakGlassRequests } from '@ensemus/application/saas/break-glass';
 import { loadSaasConfig } from '@ensemus/config';
 import Link from 'next/link';
 import { ConfirmForm } from '@/components/confirm-form';
-import { Empty, ErrorNotice, PageHead, formatDateTime } from '@/components/ui';
+import {
+  ActionLink,
+  BackLink,
+  Empty,
+  ErrorNotice,
+  formatDateTime,
+  PageHead,
+} from '@/components/ui';
 import { decideBreakGlassAction } from '@/server/support-actions';
 import { orNotFound, requireAccountTenant } from '@/server/tenant';
-export const metadata = { title: 'Support access requests | Ensemus' };
+import { getText, titled } from '@/server/language';
+import { phrases } from '@/lib/text';
+export const generateMetadata = titled('Support access requests');
+
+const subjects: Record<string, string> = phrases({
+  work_unit: 'A piece of work',
+  artifact: 'A file',
+  client: 'A client',
+  project: 'A project',
+});
+const states: Record<string, string> = phrases({
+  requested: 'Waiting for an answer',
+  authorized: 'Agreement recorded',
+  denied: 'Refused',
+  revoked: 'Withdrawn',
+  expired: 'Ended',
+});
+
 export default async function BreakGlassPage({
   params,
   searchParams,
@@ -13,58 +37,74 @@ export default async function BreakGlassPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireAccountTenant(organizationId),
     requests = await orNotFound(listBreakGlassRequests(database, context)),
     config = loadSaasConfig().breakGlass;
   return (
     <div className="stack">
+      <BackLink href={`/o/${organizationId}/account/support`}>{t('Support')}</BackLink>
       <PageHead
-        title="Support access requests"
-        description="Review the exact record, duration and signatures before recording a decision."
-        actions={<Link href={`/o/${organizationId}/account/support`}>Support</Link>}
+        title={t('Support access requests')}
+        description={t(
+          'Support can ask an owner to agree to it looking at one named item for a set time.',
+        )}
       />
-      <ErrorNotice code={(await searchParams).error} />
+      <ErrorNotice code={(await searchParams).error} t={t} />
       <p className="notice">
-        These requests record consent only. This deployment provides no support read path to your
-        work through an authorization.
+        <strong>{t('Agreeing here does not let support see anything.')}</strong>{' '}
+        {t(
+          'Ensemus has no way for support to open your work, so this only keeps a record that you agreed. You never need to agree to get help: write what support needs to know in your ticket.',
+        )}
       </p>
       {!config.enabled && (
         <p className="notice">
-          New authorizations are turned off. You can still refuse a pending request or revoke an
-          existing one.
+          {t(
+            'Support access requests are turned off here, so nobody can agree to a new one. You can still refuse a request that is waiting, or withdraw one you agreed to before.',
+          )}
         </p>
       )}
       {requests.length === 0 ? (
-        <Empty>No support access requests have been recorded.</Empty>
+        <Empty
+          title={t('No requests')}
+          action={
+            <ActionLink href={`/o/${organizationId}/account/support`} variant="secondary">
+              {t('Back to support')}
+            </ActionLink>
+          }
+        >
+          {t('Support has not asked to look at anything.')}
+        </Empty>
       ) : (
         <ul className="list">
           {requests.map((request) => (
             <li key={request.id}>
               <section className="stack">
                 <div>
-                  <h2>{request.scopeLabel ?? 'Record no longer available'}</h2>
+                  <h2>{request.scopeLabel ?? t('Record no longer available')}</h2>
                   <p>
-                    {request.scopeType.replaceAll('_', ' ')} · {request.state}
+                    {t(subjects[request.scopeType] ?? 'An item')} ·{' '}
+                    {t(states[request.state] ?? 'Being worked out')}
                   </p>
                   <Link href={`/o/${organizationId}/account/support/${request.ticketId}`}>
-                    Related ticket
+                    {t('Related ticket')}
                   </Link>
                 </div>
                 <dl className="facts">
-                  <dt>Reason code</dt>
-                  <dd>{request.reasonCode}</dd>
-                  <dt>Requested period</dt>
-                  <dd>{request.requestedMinutes} minutes</dd>
-                  <dt>Operator signature</dt>
-                  <dd>{request.operatorAuthorized ? 'Recorded' : 'Pending'}</dd>
-                  <dt>Customer signature</dt>
-                  <dd>{request.customerAuthorized ? 'Recorded' : 'Pending'}</dd>
-                  <dt>Expiry</dt>
+                  <dt>{t('Why they asked')}</dt>
+                  <dd>{t('See the related ticket')}</dd>
+                  <dt>{t('For how long')}</dt>
+                  <dd>{t.count(request.requestedMinutes, '{count} minutes', '{count} minutes')}</dd>
+                  <dt>{t('Support’s own approval')}</dt>
+                  <dd>{request.operatorAuthorized ? t('Recorded') : t('Not yet')}</dd>
+                  <dt>{t('Your agreement')}</dt>
+                  <dd>{request.customerAuthorized ? t('Recorded') : t('Not yet')}</dd>
+                  <dt>{t('Ends')}</dt>
                   <dd>
                     {request.expiresAt
-                      ? formatDateTime(request.expiresAt)
-                      : 'Starts only after both sides agree'}
+                      ? formatDateTime(request.expiresAt, t.language)
+                      : t('Starts only after both sides agree')}
                   </dd>
                 </dl>
                 {request.state === 'requested' &&
@@ -74,9 +114,11 @@ export default async function BreakGlassPage({
                   request.requestedMinutes <= config.maxMinutes && (
                     <ConfirmForm
                       action={decideBreakGlassAction}
-                      summary="Record consent"
-                      consequence="I approve this exact record and requested period. I understand that this records consent and gives support no read path in this deployment."
-                      confirmLabel="Record consent"
+                      summary={t('Record that you agree')}
+                      consequence={t(
+                        'I agree to this item and length of time. I understand this is only a record, and support still cannot see the item.',
+                      )}
+                      confirmLabel={t('Record my agreement')}
                       fields={
                         <>
                           <input type="hidden" name="organizationId" value={organizationId} />
@@ -90,14 +132,16 @@ export default async function BreakGlassPage({
                 {(request.state === 'requested' || request.state === 'authorized') && (
                   <ConfirmForm
                     action={decideBreakGlassAction}
-                    summary={request.state === 'authorized' ? 'Revoke consent' : 'Refuse request'}
+                    summary={
+                      request.state === 'authorized' ? t('Withdraw agreement') : t('Refuse request')
+                    }
                     consequence={
                       request.state === 'authorized'
-                        ? 'End this authorization immediately.'
-                        : 'Refuse this request. It cannot later be authorized.'
+                        ? t('Withdraw my agreement now.')
+                        : t('Refuse this request. Support would have to ask again.')
                     }
                     confirmLabel={
-                      request.state === 'authorized' ? 'Revoke consent' : 'Refuse request'
+                      request.state === 'authorized' ? t('Withdraw agreement') : t('Refuse request')
                     }
                     fields={
                       <>

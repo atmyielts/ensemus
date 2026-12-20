@@ -1,19 +1,33 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { NativeSelect } from '@/components/ui/native-select';
+
 import { useActionState, useEffect, useId, useRef } from 'react';
 import type { AgentDraftView } from '@ensemus/application/agent-drafts';
+import type { SkillChoice } from '@ensemus/application/ai-agent-skills';
 import type { ToolFacts } from '@ensemus/domain/agent-draft';
 import { usdTextFromMicros } from '@ensemus/domain/agent-draft';
 import type { StudioFormState } from '@/lib/studio-input';
 import { saveAgentDraftAction } from '@/server/studio-actions';
+import { useText } from '@/components/words';
+import { phrase } from '@/lib/text';
 import { ErrorNotice } from '../ui';
 import { SubmitButton } from '../submit-button';
-const TOOL_NAMES: Record<string, string> = {
-  'work.read': 'Read the work details',
-  'artifact.read_text': 'Read an attached file',
-  'artifact.draft.create': 'Prepare a draft file',
-  'email.send': 'Propose an email for approval',
-  'agent.delegate': 'Ask another assistant',
+import { type AbilityWords, toolGroups, toolWords } from './tool-words';
+
+/** A new assistant starts able to leave its result somewhere (ADR-041 D4). Anyone can untick it. */
+const KEEPS_RESULT = ['artifact.draft.create'];
+
+/** Who may see a source, in other languages. In English the stored word reads well as it is. */
+const SOURCE_CLASS: Record<string, string> = {
+  public: phrase('Public'),
+  internal: phrase('Internal'),
+  confidential: phrase('Confidential'),
+  restricted: phrase('Restricted'),
 };
+
 export function AgentForm({
   organizationId,
   draft,
@@ -21,7 +35,9 @@ export function AgentForm({
   people,
   sources,
   tools,
+  skills = [],
   requestKey,
+  abilities,
 }: {
   organizationId: string;
   draft?: AgentDraftView;
@@ -29,8 +45,14 @@ export function AgentForm({
   people: readonly { id: string; name: string }[];
   sources: readonly { id: string; title: string; classification: string }[];
   tools: readonly ToolFacts[];
+  /** Published skills it may follow (ADR-042). The section is left out when there are none. */
+  skills?: readonly SkillChoice[];
   requestKey: string;
+  /** The words of the abilities in the person's language. Absent in English. */
+  abilities?: AbilityWords | undefined;
 }) {
+  const t = useText('assistant-form');
+  const ability = (tool: ToolFacts) => abilities?.tools[tool.id] ?? toolWords(tool);
   const [state, action] = useActionState<StudioFormState, FormData>(saveAgentDraftAction, {}),
     prefix = useId(),
     error = useRef<HTMLDivElement>(null),
@@ -47,11 +69,16 @@ export function AgentForm({
   const missingTools = (state.values?.toolIds ?? a?.toolIds ?? []).filter(
     (id) => !tools.some((tool) => tool.id === id),
   );
+  const missingSkills = (state.values?.skillVersionIds ?? a?.skillVersionIds ?? []).filter(
+    (id) => !skills.some((skill) => skill.skillVersionId === id),
+  );
   const ceiling = a?.dataClasses.includes('confidential')
     ? 'confidential'
     : a?.dataClasses.includes('internal')
       ? 'internal'
       : 'public';
+  const ceilingValue = value('dataCeiling', a ? ceiling : 'internal'),
+    autonomyValue = value('autonomy', a?.autonomy ?? 'suggest_only');
   function number(
     name: string,
     label: string,
@@ -62,9 +89,10 @@ export function AgentForm({
   ) {
     const id = `${prefix}-${name}`;
     return (
-      <label htmlFor={id}>
+      <Label htmlFor={id}>
         <span id={`${id}-label`}>{label}</span>
-        <input
+        {help && <small id={`${id}-help`}>{help}</small>}
+        <Input
           id={id}
           name={name}
           type="number"
@@ -76,12 +104,11 @@ export function AgentForm({
           aria-labelledby={`${id}-label`}
           aria-describedby={help ? `${id}-help` : undefined}
         />
-        {help && <small id={`${id}-help`}>{help}</small>}
-      </label>
+      </Label>
     );
   }
   return (
-    <form action={action} className="card fields">
+    <form action={action} className="card fields form-width">
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="requestKey" value={requestKey} />
       {draft && (
@@ -91,22 +118,25 @@ export function AgentForm({
         </>
       )}
       <div ref={error} tabIndex={-1}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
       </div>
-      <h2>Purpose and responsibility</h2>
-      <label htmlFor={`${prefix}-name`}>
-        Assistant name
-        <input
+      <h2>{t('What it is for', undefined, 'assistant')}</h2>
+      <Label htmlFor={`${prefix}-name`}>
+        <span id={`${prefix}-name-label`}>{t('Assistant name')}</span>
+        <small id={`${prefix}-name-help`}>{t('A short name your team will recognise.')}</small>
+        <Input
           id={`${prefix}-name`}
           name="name"
           required
           maxLength={120}
+          aria-labelledby={`${prefix}-name-label`}
+          aria-describedby={`${prefix}-name-help`}
           defaultValue={value('name', draft?.name)}
         />
-      </label>
-      <label htmlFor={`${prefix}-role`}>
-        What should it help with?
-        <textarea
+      </Label>
+      <Label htmlFor={`${prefix}-role`}>
+        {t('What should it help with?')}
+        <Textarea
           id={`${prefix}-role`}
           name="role"
           required
@@ -114,10 +144,10 @@ export function AgentForm({
           maxLength={2000}
           defaultValue={value('role', a?.role)}
         />
-      </label>
-      <label htmlFor={`${prefix}-outcome`}>
-        What should a good result contain?
-        <textarea
+      </Label>
+      <Label htmlFor={`${prefix}-outcome`}>
+        {t('What should a good result contain?')}
+        <Textarea
           id={`${prefix}-outcome`}
           name="intendedOutcome"
           required
@@ -126,12 +156,17 @@ export function AgentForm({
           maxLength={1000}
           defaultValue={value('intendedOutcome', a?.intendedOutcome)}
         />
-      </label>
-      <label htmlFor={`${prefix}-owner`}>
-        Responsible person
-        <select
+      </Label>
+      <Label htmlFor={`${prefix}-owner`}>
+        <span id={`${prefix}-owner-label`}>{t('Responsible person')}</span>
+        <small id={`${prefix}-owner-help`}>
+          {t('The person who answers for what this assistant does.')}
+        </small>
+        <NativeSelect
           id={`${prefix}-owner`}
           name="ownerMembershipId"
+          aria-labelledby={`${prefix}-owner-label`}
+          aria-describedby={`${prefix}-owner-help`}
           defaultValue={value('ownerMembershipId', a?.ownerMembershipId ?? ownerMembershipId)}
           disabled={Boolean(draft?.agentDefinitionId)}
         >
@@ -140,197 +175,388 @@ export function AgentForm({
               {p.name}
             </option>
           ))}
-        </select>
-      </label>
+        </NativeSelect>
+      </Label>
       {draft?.agentDefinitionId && (
         <>
           <input type="hidden" name="ownerMembershipId" value={a?.ownerMembershipId} />
           <p className="muted">
-            A published assistant keeps its responsible person. Create a separate assistant to
-            choose someone else.
+            {t(
+              'A published assistant keeps its responsible person. To choose someone else, create a separate assistant.',
+            )}
           </p>
         </>
       )}
-      <label htmlFor={`${prefix}-boundaries`}>
-        What must it avoid?
-        <textarea
+      <Label htmlFor={`${prefix}-boundaries`}>
+        <span id={`${prefix}-boundaries-label`}>{t('What must it avoid?')}</span>
+        <small id={`${prefix}-boundaries-help`}>
+          {t('One rule per line, such as “Never promise a delivery date”. Optional.')}
+        </small>
+        <Textarea
           id={`${prefix}-boundaries`}
           name="boundaries"
           rows={3}
           maxLength={10020}
+          aria-labelledby={`${prefix}-boundaries-label`}
+          aria-describedby={`${prefix}-boundaries-help`}
           defaultValue={value('boundaries', a?.boundaries.join('\n'))}
         />
-        <small>
-          One boundary per line. Keep confidential reference material in Knowledge sources.
-        </small>
-      </label>
-      <h2>Company information</h2>
-      <label htmlFor={`${prefix}-ceiling`}>
-        <span id={`${prefix}-ceiling-label`}>Company-data ceiling</span>
-        <select
-          id={`${prefix}-ceiling`}
-          name="dataCeiling"
-          aria-labelledby={`${prefix}-ceiling-label`}
-          aria-describedby={`${prefix}-ceiling-help`}
-          defaultValue={value('dataCeiling', a ? ceiling : 'internal')}
-        >
-          <option value="public">Public only</option>
-          <option value="internal">Up to internal</option>
-          <option value="confidential">Up to confidential — requires another reviewer</option>
-        </select>
-        <small id={`${prefix}-ceiling-help`}>
-          This limits company material it can read. Current sharing rules still apply. Its
-          instructions receive at least internal protection.
-        </small>
-      </label>
-      <details>
-        <summary>Choose Knowledge sources (optional)</summary>
+      </Label>
+
+      <div className="form-section">
+        <h2>{t('What it may see')}</h2>
         <fieldset className="group">
-          <legend>Only selected sources may be searched</legend>
-          {missingSources.map((id, index) => (
-            <label className="check" key={id}>
-              <input type="checkbox" name="knowledgeSourceIds" value={id} defaultChecked />
-              <span>Unavailable saved source {index + 1}. Uncheck to remove it before saving.</span>
-            </label>
-          ))}
-          {sources.length === 0 ? (
-            <p className="muted">No searchable sources you can read are available.</p>
-          ) : (
-            sources.map((source) => (
-              <label className="check" key={source.id}>
-                <input
-                  type="checkbox"
-                  name="knowledgeSourceIds"
-                  value={source.id}
-                  defaultChecked={chosen(
-                    'knowledgeSourceIds',
-                    source.id,
-                    a?.knowledgeSourceIds ?? [],
-                  )}
-                />
-                <span>
-                  {source.title} <small>· {source.classification}</small>
-                </span>
-              </label>
-            ))
-          )}
-          <p className="muted">
-            Up to 200 current readable sources are shown. Sharing and sensitivity are checked again
-            when it runs.
-          </p>
+          <legend>{t('Company information it may read')}</legend>
+          <div className="choice-list">
+            <Label className="choice">
+              <input
+                type="radio"
+                name="dataCeiling"
+                value="public"
+                defaultChecked={ceilingValue === 'public'}
+              />
+              <strong>{t('Public only')}</strong>
+              <small>{t('Material anyone outside the company could see.')}</small>
+            </Label>
+            <Label className="choice">
+              <input
+                type="radio"
+                name="dataCeiling"
+                value="internal"
+                defaultChecked={ceilingValue === 'internal'}
+              />
+              <strong>{t('Up to internal')}</strong>
+              <small>{t('Everyday company material your team shares among itself.')}</small>
+            </Label>
+            <Label className="choice">
+              <input
+                type="radio"
+                name="dataCeiling"
+                value="confidential"
+                defaultChecked={ceilingValue === 'confidential'}
+              />
+              <strong>{t('Up to confidential')}</strong>
+              <small>
+                {t('Sensitive material. Someone other than you has to review this assistant.')}
+              </small>
+            </Label>
+          </div>
+          <small>
+            {t(
+              'Each person’s own access still applies when it runs. Restricted material is not offered here.',
+            )}
+          </small>
         </fieldset>
-      </details>
-      <h2>Actions and review</h2>
-      <fieldset className="group">
-        <legend>Additional tools</legend>
-        {missingTools.map((id) => (
-          <label className="check" key={id}>
-            <input type="checkbox" name="toolIds" value={id} defaultChecked />
-            <span>Unavailable saved tool: {id}. Uncheck to remove it before saving.</span>
-          </label>
-        ))}
-        {tools.map((tool) => (
-          <label className="check" key={tool.id}>
-            <input
-              type="checkbox"
-              name="toolIds"
-              value={tool.id}
-              defaultChecked={chosen('toolIds', tool.id, a?.toolIds ?? [])}
-            />
-            <span>
-              {TOOL_NAMES[tool.id] ?? tool.id}
-              {tool.requiresApproval ? ' · approval required' : ''}
-            </span>
-          </label>
-        ))}
-      </fieldset>
-      <label htmlFor={`${prefix}-autonomy`}>
-        How should it work?
-        <select
-          id={`${prefix}-autonomy`}
-          name="autonomy"
-          defaultValue={value('autonomy', a?.autonomy ?? 'suggest_only')}
-        >
-          <option value="suggest_only">Make suggestions</option>
-          <option value="draft_for_review">Prepare drafts for review</option>
-          <option value="act_with_approval">Propose actions for approval</option>
-        </select>
-      </label>
-      <label htmlFor={`${prefix}-output`}>
-        Result format
-        <select
-          id={`${prefix}-output`}
-          name="outputFormat"
-          defaultValue={value('outputFormat', a?.outputFormat ?? 'markdown_brief')}
-        >
-          <option value="markdown_brief">A brief with citations</option>
-          <option value="structured_report">A structured report with citations</option>
-        </select>
-      </label>
-      <label htmlFor={`${prefix}-memory`}>
-        Company memory
-        <select
-          id={`${prefix}-memory`}
-          name="memoryWrite"
-          defaultValue={value('memoryWrite', a?.memoryWrite ?? 'none')}
-        >
-          <option value="none">Do not propose new memory</option>
-          <option value="propose_only">Propose facts for a person to verify</option>
-        </select>
-      </label>
-      <h2>Limits for each run</h2>
-      <p className="muted">
-        Choose these explicitly. Saving or rehearsing a draft does not make a paid model call.
-      </p>
-      <label htmlFor={`${prefix}-cost`}>
-        Maximum cost per run (USD)
-        <input
-          id={`${prefix}-cost`}
-          name="maxCostUsd"
-          inputMode="decimal"
-          required
-          pattern="[0-9]+([.][0-9]{1,6})?"
-          defaultValue={value(
-            'maxCostUsd',
-            a?.maxCostMicros ? usdTextFromMicros(a.maxCostMicros) : '',
+        <details open={missingSources.length > 0}>
+          <summary>{t('Limit it to chosen Knowledge sources (optional)')}</summary>
+          <fieldset className="group gap-above-small">
+            <legend>{t('Only the sources you tick may be searched')}</legend>
+            {missingSources.map((id, index) => (
+              <Label className="check" key={id}>
+                <input type="checkbox" name="knowledgeSourceIds" value={id} defaultChecked />
+                <span>
+                  {t('A saved source you can no longer see ({number}). Untick it to remove it.', {
+                    number: index + 1,
+                  })}
+                </span>
+              </Label>
+            ))}
+            {sources.length === 0 ? (
+              <p className="muted">{t('There are no searchable sources you can read yet.')}</p>
+            ) : (
+              sources.map((source) => (
+                <Label className="check" key={source.id}>
+                  <input
+                    type="checkbox"
+                    name="knowledgeSourceIds"
+                    value={source.id}
+                    defaultChecked={chosen(
+                      'knowledgeSourceIds',
+                      source.id,
+                      a?.knowledgeSourceIds ?? [],
+                    )}
+                  />
+                  <span>
+                    {source.title}{' '}
+                    <small>
+                      ·{' '}
+                      {t.language === 'en'
+                        ? source.classification
+                        : t(SOURCE_CLASS[source.classification] ?? source.classification)}
+                    </small>
+                  </span>
+                </Label>
+              ))
+            )}
+            <small>{t('Up to 200 sources you can read are listed.')}</small>
+          </fieldset>
+        </details>
+      </div>
+
+      <div className="form-section">
+        <h2>{t('What it may do')}</h2>
+        <fieldset className="group">
+          <legend>{t('Extra abilities')}</legend>
+          <small>
+            {t(
+              'A run’s answer is deleted when the run ends. “Can prepare draft files” keeps the result with the work.',
+            )}
+          </small>
+          {missingTools.length > 0 && (
+            <div className="choice-list">
+              {missingTools.map((id) => (
+                <Label className="choice" key={id}>
+                  <input type="checkbox" name="toolIds" value={id} defaultChecked />
+                  <strong>{t('An ability that is no longer offered')}</strong>
+                  <small>{t('Untick it to remove it before saving.')}</small>
+                </Label>
+              ))}
+            </div>
           )}
-        />
-      </label>
-      {number(
-        'maxTurns',
-        'Maximum model turns',
-        a?.maxTurns,
-        1,
-        100,
-        'A turn is one response from the model.',
-      )}
-      {number('maxToolCalls', 'Maximum tool calls', a?.maxToolCalls, 0, 500)}
-      {number(
-        'maxTotalTokens',
-        'Maximum total tokens',
-        a?.maxTotalTokens,
-        1,
-        100000000,
-        'Tokens measure the text a model reads and writes.',
-      )}
-      {number('timeoutSeconds', 'Maximum running time (seconds)', a?.timeoutSeconds, 1, 86400)}
-      <label htmlFor={`${prefix}-quality`}>
-        Model quality
-        <select
-          id={`${prefix}-quality`}
-          name="qualityTier"
-          defaultValue={value('qualityTier', a?.qualityTier ?? 'balanced')}
-        >
-          <option value="economy">Economy</option>
-          <option value="balanced">Balanced</option>
-          <option value="high">High</option>
-        </select>
-      </label>
-      <SubmitButton working="Saving draft">{draft ? 'Save draft' : 'Create draft'}</SubmitButton>
-      <p className="muted">
-        Next: rehearse with synthetic scenarios, review the exact revision, then publish. Publishing
-        does not start a run.
-      </p>
+          {toolGroups(tools).map((group) => {
+            const choices = (
+              <div className="choice-list">
+                {group.tools.map((tool) => {
+                  const [name, help] = ability(tool);
+                  return (
+                    <Label className="choice" key={tool.id}>
+                      <input
+                        type="checkbox"
+                        name="toolIds"
+                        value={tool.id}
+                        defaultChecked={chosen('toolIds', tool.id, a?.toolIds ?? KEEPS_RESULT)}
+                      />
+                      <strong>{name}</strong>
+                      <small>
+                        {help}
+                        {tool.requiresApproval ? ` ${t('A person approves each use.')}` : ''}
+                      </small>
+                    </Label>
+                  );
+                })}
+              </div>
+            );
+            // Account abilities fold away until wanted; one already chosen keeps its group open.
+            return group.title ? (
+              <details
+                key={group.key}
+                open={group.tools.some((tool) => chosen('toolIds', tool.id, a?.toolIds ?? []))}
+              >
+                <summary>
+                  {abilities?.groups[group.key] ?? group.title} ({group.tools.length})
+                </summary>
+                <div className="gap-above-small">{choices}</div>
+              </details>
+            ) : (
+              <div key={group.key}>{choices}</div>
+            );
+          })}
+          {(tools.length > 0 || missingTools.length > 0) && (
+            <details>
+              <summary>{t('Technical details')}</summary>
+              <ul>
+                {missingTools.map((id) => (
+                  <li key={id}>
+                    {t('No longer offered:')} <code>{id}</code>
+                  </li>
+                ))}
+                {tools.map((tool) => (
+                  <li key={tool.id}>
+                    {ability(tool)[0]}: <code>{tool.id}</code>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </fieldset>
+        {(skills.length > 0 || missingSkills.length > 0) && (
+          <fieldset className="group">
+            <legend>{t('Skills it follows')}</legend>
+            <small>
+              {t(
+                'A skill adds reviewed instructions for how to do the work. It gives no extra ability or access. Up to five.',
+              )}
+            </small>
+            <div className="choice-list">
+              {missingSkills.map((id) => (
+                <Label className="choice" key={id}>
+                  <input type="checkbox" name="skillVersionIds" value={id} defaultChecked />
+                  <strong>{t('A skill version that can no longer be used')}</strong>
+                  <small>{t('Untick it to remove it before saving.')}</small>
+                </Label>
+              ))}
+              {skills.map((skill) => (
+                <Label className="choice" key={skill.skillVersionId}>
+                  <input
+                    type="checkbox"
+                    name="skillVersionIds"
+                    value={skill.skillVersionId}
+                    defaultChecked={chosen(
+                      'skillVersionIds',
+                      skill.skillVersionId,
+                      a?.skillVersionIds ?? [],
+                    )}
+                  />
+                  <strong>
+                    {skill.displayName} {skill.semver}
+                  </strong>
+                  <small>
+                    {skill.summary ? `${skill.summary} ` : ''}
+                    {t(
+                      skill.maxClassification === 'confidential'
+                        ? 'May be used with confidential information.'
+                        : skill.maxClassification === 'internal'
+                          ? 'A run stops if it reads confidential information.'
+                          : 'A run stops if it reads anything but public information.',
+                    )}
+                  </small>
+                </Label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        <fieldset className="group">
+          <legend>{t('How should it work?')}</legend>
+          <div className="choice-list">
+            <Label className="choice">
+              <input
+                type="radio"
+                name="autonomy"
+                value="suggest_only"
+                defaultChecked={autonomyValue === 'suggest_only'}
+              />
+              <strong>{t('Make suggestions')}</strong>
+              <small>{t('It answers and suggests; a person does the rest.')}</small>
+            </Label>
+            <Label className="choice">
+              <input
+                type="radio"
+                name="autonomy"
+                value="draft_for_review"
+                defaultChecked={autonomyValue === 'draft_for_review'}
+              />
+              <strong>{t('Prepare drafts for review')}</strong>
+              <small>{t('It writes a first version for a person to check.')}</small>
+            </Label>
+            <Label className="choice">
+              <input
+                type="radio"
+                name="autonomy"
+                value="act_with_approval"
+                defaultChecked={autonomyValue === 'act_with_approval'}
+              />
+              <strong>{t('Propose actions for approval')}</strong>
+              <small>
+                {t('It lines up an action; nothing happens until a person approves it.')}
+              </small>
+            </Label>
+          </div>
+        </fieldset>
+        <div className="studio-field-grid">
+          <Label htmlFor={`${prefix}-output`}>
+            {t('Result format')}
+            <NativeSelect
+              id={`${prefix}-output`}
+              name="outputFormat"
+              defaultValue={value('outputFormat', a?.outputFormat ?? 'markdown_brief')}
+            >
+              <option value="markdown_brief">{t('A brief with sources')}</option>
+              <option value="structured_report">{t('A structured report with sources')}</option>
+            </NativeSelect>
+          </Label>
+          <Label htmlFor={`${prefix}-memory`}>
+            {t('Company memory')}
+            <NativeSelect
+              id={`${prefix}-memory`}
+              name="memoryWrite"
+              defaultValue={value('memoryWrite', a?.memoryWrite ?? 'none')}
+            >
+              <option value="none">{t('Do not suggest new facts')}</option>
+              <option value="propose_only">{t('Suggest facts for a person to check')}</option>
+            </NativeSelect>
+          </Label>
+        </div>
+      </div>
+
+      <div className="form-section">
+        <h2>{t('Limits for each run')}</h2>
+        <p className="muted">
+          {t(
+            'Each run stops when it reaches any of these. Saving or rehearsing a draft costs nothing.',
+          )}
+        </p>
+        <div className="studio-field-grid">
+          <Label htmlFor={`${prefix}-cost`}>
+            {t('Most it may spend per run (USD)')}
+            <Input
+              id={`${prefix}-cost`}
+              name="maxCostUsd"
+              inputMode="decimal"
+              required
+              pattern="[0-9]+([.][0-9]{1,6})?"
+              defaultValue={value(
+                'maxCostUsd',
+                a?.maxCostMicros ? usdTextFromMicros(a.maxCostMicros) : '',
+              )}
+            />
+          </Label>
+          <Label htmlFor={`${prefix}-quality`}>
+            {t('Model quality')}
+            <NativeSelect
+              id={`${prefix}-quality`}
+              name="qualityTier"
+              defaultValue={value('qualityTier', a?.qualityTier ?? 'balanced')}
+            >
+              <option value="economy">{t('Economy')}</option>
+              <option value="balanced">{t('Balanced')}</option>
+              <option value="high">{t('High', undefined, 'quality')}</option>
+            </NativeSelect>
+          </Label>
+          {number(
+            'maxTurns',
+            t('Most model replies'),
+            a?.maxTurns,
+            1,
+            100,
+            t('One reply from the AI model.'),
+          )}
+          {number(
+            'maxToolCalls',
+            t('Most ability uses'),
+            a?.maxToolCalls,
+            0,
+            500,
+            t('Each time it uses an ability above.'),
+          )}
+          {number(
+            'maxTotalTokens',
+            t('Most text read and written (tokens)'),
+            a?.maxTotalTokens,
+            1,
+            100000000,
+            t('Tokens measure the text a model reads and writes.'),
+          )}
+          {number(
+            'timeoutSeconds',
+            t('Longest running time (seconds)'),
+            a?.timeoutSeconds,
+            1,
+            86400,
+          )}
+        </div>
+      </div>
+      <div className="form-section">
+        <div className="row">
+          <SubmitButton working={t('Saving draft')}>
+            {t(draft ? 'Save changes' : 'Create draft')}
+          </SubmitButton>
+        </div>
+        <small>
+          {t(
+            'Next you rehearse it with made-up examples, then ask a colleague to review it. Publishing it later does not start it.',
+          )}
+        </small>
+      </div>
     </form>
   );
 }

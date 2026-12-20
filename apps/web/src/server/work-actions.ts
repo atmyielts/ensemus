@@ -34,6 +34,7 @@ import {
   removeTeamMember,
   requestExecution,
   requestWorkReview,
+  restoreMember,
   revokeInvitation,
   setMemberRole,
   setOwner,
@@ -50,8 +51,10 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import type { InviteFormState, NewWorkFormState, WorkFormState } from '@/lib/form-state';
 import { stepUpPath } from '@/lib/step-up';
+import { readWorkListAddress, workListHref } from '@/lib/work-list-address';
 import { requireActor } from './actor';
 import { getRestoreGate, getRuntime, getStore } from './runtime';
+import { inWords } from './language';
 import { requireTenant } from './tenant';
 
 const text = (form: FormData, name: string) => {
@@ -157,9 +160,9 @@ export async function createWorkFormAction(
     executionPlan: plan === 'checklist',
   };
   // Named here so the person hears which field it is, with everything they typed still in place.
-  if (!values.title.trim()) return { code: 'INVALID_INPUT', field: 'title', values };
+  if (!values.title.trim()) return inWords({ code: 'INVALID_INPUT', field: 'title', values });
   if (values.dueAt && !validDate(values.dueAt)) {
-    return { code: 'INVALID_INPUT', field: 'dueAt', values };
+    return inWords({ code: 'INVALID_INPUT', field: 'dueAt', values });
   }
   let id: string;
   try {
@@ -175,7 +178,7 @@ export async function createWorkFormAction(
     });
     id = work.id;
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values };
+    return inWords({ code: await codeOf({ context, database }, error), values });
   }
   redirect(`/o/${org}/work/${id}`);
 }
@@ -192,9 +195,9 @@ export async function updateWorkFormAction(
     objective: text(form, 'objective'),
     dueAt: text(form, 'dueAt'),
   };
-  if (!values.title.trim()) return { code: 'INVALID_INPUT', field: 'title', values };
+  if (!values.title.trim()) return inWords({ code: 'INVALID_INPUT', field: 'title', values });
   if (values.dueAt && !validDate(values.dueAt)) {
-    return { code: 'INVALID_INPUT', field: 'dueAt', values };
+    return inWords({ code: 'INVALID_INPUT', field: 'dueAt', values });
   }
   try {
     await updateWorkUnit(database, context, id, int(form, 'version'), {
@@ -204,7 +207,7 @@ export async function updateWorkFormAction(
     });
   } catch (error) {
     const code = await codeOf({ context, database }, error);
-    if (code !== 'VERSION_CONFLICT') return { code, values };
+    if (code !== 'VERSION_CONFLICT') return inWords({ code, values });
     // Hands back what changed, so the person can compare it with their draft and decide.
     const latest = await getWorkUnit(database, context, id);
     return {
@@ -227,7 +230,17 @@ export async function transitionWorkAction(form: FormData) {
   const { context, database } = await requireTenant(org);
   const to = text(form, 'to') as WorkState;
   const reason = orUndefined(text(form, 'reason'));
-  await run({ context, database }, `/o/${org}/work/${id}`, async () => {
+  // A card moved on the board goes back to that board. The address is rebuilt from its known parts, so
+  // what the form sent can only ever lead to this organization's own work list.
+  const board = text(form, 'board');
+  const back = form.has('board')
+    ? workListHref(
+        `/o/${org}`,
+        readWorkListAddress(Object.fromEntries(new URLSearchParams(board.slice(0, 2000)))),
+        { view: 'board' },
+      )
+    : `/o/${org}/work/${id}`;
+  await run({ context, database }, back, async () => {
     if (!WORK_STATES.includes(to)) throw new AppError('INVALID_INPUT');
     if (to === 'cancelled') {
       assertConfirmed(form);
@@ -403,11 +416,21 @@ export async function inviteAction(
   const role = text(form, 'role') === 'admin' ? 'admin' : 'member';
   const email = text(form, 'email');
   try {
-    const { token } = await createInvitation(database, context, { email, role });
+    const { config, invitationMail } = getRuntime();
+    const { token, emailed } = await createInvitation(
+      database,
+      context,
+      { email, role },
+      invitationMail ? { mail: invitationMail } : {},
+    );
     revalidatePath(`/o/${org}/people`);
-    return { link: `${getRuntime().config.publicUrl}/invite/${encodeURIComponent(token)}` };
+    // The link is still handed back when it was emailed, for anyone whose mail does not arrive.
+    return { link: `${config.publicUrl}/invite/${encodeURIComponent(token)}`, emailed };
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values: { email, role } };
+    return inWords({
+      code: await codeOf({ context, database }, error),
+      values: { email, role },
+    });
   }
 }
 
@@ -463,6 +486,21 @@ export async function disableMemberAction(form: FormData) {
   await run({ context, database }, `/o/${org}/people`, async () => {
     assertConfirmed(form);
     await disableMember(database, context, { membershipId: idOf(form, 'membershipId') });
+  });
+}
+
+export async function restoreMemberAction(form: FormData) {
+  const org = orgOf(form);
+  const { context, database } = await requireTenant(org);
+  await run({ context, database }, `/o/${org}/people`, async () => {
+    assertConfirmed(form);
+    await restoreMember(
+      database,
+      context,
+      { membershipId: idOf(form, 'membershipId') },
+      { endSessions: getRuntime().endSessions },
+    );
+    return `/o/${org}/people?notice=restored`;
   });
 }
 

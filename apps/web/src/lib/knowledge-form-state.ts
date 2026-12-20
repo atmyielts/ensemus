@@ -8,6 +8,8 @@ export type KnowledgePassageResult = {
 };
 export type KnowledgeFormState = {
   code?: string;
+  /** What the code means, when the page is not in English. */
+  message?: string;
   values?: Record<string, string>;
   passages?: readonly KnowledgePassageResult[];
   searched?: boolean;
@@ -17,6 +19,9 @@ export type KnowledgeFormState = {
     purpose: string;
     wouldTransmit: boolean;
     reasonCode: string;
+    /** What it is for and why, when the page is not in English. */
+    name?: string;
+    reason?: string;
   }[];
   coverage?: 'knowledge_only' | 'complete';
 };

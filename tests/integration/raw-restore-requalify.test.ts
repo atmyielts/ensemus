@@ -62,6 +62,7 @@ import { urls } from '../helpers/stack';
 import { buildArchive } from './fixtures/archive-builder';
 import { LifecycleMemoryStore } from './saas-lifecycle-fixture';
 import { publishErasureLedger, readyToErase } from './saas-offboarding-fixture';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /** A memory bucket with the single-attempt and physical-absence capabilities the runtime store has. */
 class Bucket implements ObjectStore, LedgerReader {
@@ -116,11 +117,13 @@ const SERVICE_ENTRY_POINTS = [
 
 describe('restore debt requalification (0543, 0545)', () => {
   let app: ReturnType<typeof openAppDatabase>,
+    worker: ReturnType<typeof openAppDatabase>,
     agent: ReturnType<typeof openAgentDatabase>,
     migrator: pg.Client,
     control: pg.Client;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
+    worker = openAppDatabase(urls.worker());
     agent = openAgentDatabase(urls.agent());
     migrator = new pg.Client({ connectionString: urls.migrator() });
     control = new pg.Client({ connectionString: urls.superuser() });
@@ -132,6 +135,7 @@ describe('restore debt requalification (0543, 0545)', () => {
     await control?.end();
     await agent?.close();
     await app?.close();
+    await worker?.close();
   });
 
   const owed = async (context: TenantContext) =>
@@ -578,7 +582,13 @@ describe('restore debt requalification (0543, 0545)', () => {
         workUnitId: work.id,
         runId: randomUUID(),
       };
-      const activities = createActivities({ database: app.db, store: dStore() });
+      const web = openAppDatabase(urls.app(), { max: 1 });
+      await expect(
+        createActivities({ database: web.db, store: dStore() })
+          .prepareWork(run)
+          .finally(() => web.close()),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' });
+      const activities = createActivities({ database: worker.db, store: dStore() });
       expect(await activities.prepareWork(run)).toMatchObject({ status: 'running' });
       d.artifactId = (await activities.produceChecklistArtifact(run)).artifactId;
       d.key = `${dTenant.organizationId}/artifacts/${d.artifactId}`;

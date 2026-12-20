@@ -14,7 +14,6 @@ import {
   agentRuns,
   clients,
   executionSteps,
-  openAppDatabase,
   runInputObservations,
   withTenantTx,
   workUnits,
@@ -33,11 +32,11 @@ import {
 } from '../helpers/ai/fixtures';
 import { seedSearchableSource, knowledgeCanary } from '../helpers/knowledge';
 import { makeTwoTenants, proveSecondFactor } from '../helpers/product';
-import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const limits = { maxInputChars: 100000, maxArtifactBytes: 10000 };
 describe('immutable agent source/company-data scope and rolling protocol', () => {
-  const app = openAppDatabase(urls.app(), { max: 4 }),
+  const app = openTieredAppDatabase({ max: 4 }),
     agent = openAgentTestDatabase(4);
   let a: Awaited<ReturnType<typeof seedAiTenant>>, b: Awaited<ReturnType<typeof seedAiTenant>>;
   beforeAll(async () => {

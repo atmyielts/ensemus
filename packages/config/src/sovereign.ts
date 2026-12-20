@@ -10,7 +10,11 @@ const schema = z.object({
   ENSEMUS_BUNDLE_MANIFEST_FILE: z.string().min(1).optional(),
   ENSEMUS_RELEASE: z.string().min(1).max(64).default('unreleased'),
   /** Hours an archive stays in the store. Not a promise to anyone, and the operator's to set. */
-  ENSEMUS_EXPORT_RETENTION_HOURS: z.coerce.number().int().min(1).max(8760).default(24),
+  ENSEMUS_EXPORT_RETENTION_HOURS: z.preprocess(
+    // Compose passes an unset one as empty.
+    (value) => (value === '' ? undefined : value),
+    z.coerce.number().int().min(1).max(8760).default(24),
+  ),
 });
 
 export type SovereignConfig = {

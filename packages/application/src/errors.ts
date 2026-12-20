@@ -16,12 +16,29 @@ export type ErrorCode =
   | 'INVALID_STATE'
   | 'INVALID_INPUT'
   | 'FILE_TOO_LARGE'
+  | 'MENTION_NO_ACCESS'
+  | 'TOO_MANY_SCHEDULES'
+  | 'TOO_MANY_ALERT_CHANNELS'
+  | 'TOO_MANY_SAVED_VIEWS'
+  | 'TOO_MANY_PAGES'
+  | 'STARTER_ALREADY_ADDED'
   | 'APPROVAL_NOT_PENDING'
   | 'APPROVAL_EXPIRED'
   | 'APPROVAL_WRONG_APPROVER'
   | 'APPROVAL_HASH_MISMATCH'
   | 'APPROVAL_SELF_APPROVAL'
   | 'APPROVAL_STALE'
+  | 'DECIDE_IN_APP'
+  | 'TELEGRAM_CHAT_IN_USE'
+  | 'TOO_MANY_RULES'
+  | 'TOO_MANY_INBOXES'
+  | 'ALREADY_INSTALLED'
+  | 'TOO_MANY_EXAMPLES'
+  | 'TOO_MANY_KEYS'
+  | 'ALREADY_REQUESTED'
+  | 'SECOND_PERSON_REQUIRED'
+  | 'AUDIT_RANGE_TOO_BIG'
+  | 'TOO_MANY_WEBHOOKS'
   | 'REVIEW_ALREADY_OPEN'
   | 'INVITATION_INVALID'
   | 'LAST_OWNER'
@@ -45,6 +62,10 @@ export type ErrorCode =
   | 'POLICY_DENIED'
   | 'AGENT_SPEC_INVALID'
   | 'AGENT_EVALUATION_REQUIRED'
+  | 'AGENT_EVALUATION_UNVERIFIED'
+  | 'AGENT_EVALUATION_STALE'
+  | 'AGENT_EVALUATION_SCRIPTED'
+  | 'AGENT_EVALUATION_MODEL_CHANGED'
   | 'AGENT_RUN_ACTIVE'
   | 'AGENT_RUN_NOT_CONTROLLABLE'
   | 'AI_HALTED'
@@ -53,10 +74,12 @@ export type ErrorCode =
   | 'NO_ELIGIBLE_APPROVER'
   | 'DELEGATION_DENIED'
   | 'KNOWLEDGE_SOURCE_CLOSED'
+  | 'KNOWLEDGE_FILE_INFECTED'
   | 'KNOWLEDGE_FORMAT_UNSUPPORTED'
   | 'KNOWLEDGE_GRANT_TOO_WIDE'
   | 'KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE'
   | 'KNOWLEDGE_NO_MODEL'
+  | 'KNOWLEDGE_MODEL_NOT_CHOSEN'
   | 'KNOWLEDGE_FACT_NEEDS_EVIDENCE'
   | 'KNOWLEDGE_FACT_NEEDS_PERSON'
   | 'KNOWLEDGE_ARTIFACT_NOT_GROUNDED'
@@ -75,6 +98,7 @@ export type ErrorCode =
   | 'OBJECT_SCHEMA_INVALID'
   | 'OBJECT_RECORD_INVALID'
   | 'PACK_INVALID'
+  | 'OBJECT_TYPE_ARCHIVED'
   | 'PACK_CAPABILITY_UNREVIEWED'
   | 'PACK_NOT_ROLLBACKABLE'
   | 'OUTCOME_CHANGED'
@@ -97,6 +121,9 @@ export type ErrorCode =
   | 'TAX_PROVIDER_UNAVAILABLE'
   | 'INVOICE_NOT_PAYABLE'
   | 'PAYMENT_NOT_RESOLVABLE'
+  | 'PAYMENT_DOES_NOT_MATCH'
+  | 'PAYMENT_REFERENCE_USED'
+  | 'PAYMENT_UNDER_WAY'
   | 'PAYMENT_PROCESSOR_NOT_CONFIGURED'
   | 'TENANT_READ_ONLY'
   | 'TENANT_SUSPENDED'
@@ -108,7 +135,72 @@ export type ErrorCode =
   | 'OFFBOARDING_NOT_CANCELLABLE'
   | 'OFFBOARDING_CONFIRMATION_MISMATCH'
   | 'BREAK_GLASS_DISABLED'
-  | 'BREAK_GLASS_NOT_AUTHORIZABLE';
+  | 'BREAK_GLASS_NOT_AUTHORIZABLE'
+  // Workspace suites (ADR-038).
+  | 'OAUTH_STATE_INVALID'
+  | 'OAUTH_DENIED'
+  | 'OAUTH_EXPIRED'
+  | 'OAUTH_EXCHANGE_FAILED'
+  | 'OAUTH_SCOPES_INSUFFICIENT'
+  | 'OAUTH_CLIENT_NOT_CONFIGURED'
+  | 'OAUTH_CAPABILITY_UNAVAILABLE'
+  | 'MEMBER_CAPABILITY_NOT_ALLOWED'
+  | 'DIRECTORY_TEAM_READ_ONLY'
+  | 'RECORD_VERSION_REQUIRED'
+  | 'RECORD_VERSION_STALE'
+  | 'CONNECTION_SCOPE_MISSING'
+  | 'MEETINGS_NOT_ENABLED'
+  | 'CONSENT_INCOMPLETE'
+  | 'CONSENT_NOT_YOURS'
+  | 'CONSENT_NOTICE_NOT_CURRENT'
+  | 'PROVIDER_NOT_APPROVED'
+  | 'PROVIDER_APPROVAL_EXPIRED'
+  | 'CLASSIFICATION_NOT_ALLOWED'
+  | 'MEETING_PURGED'
+  | 'MEETING_NOTES_REQUIRED'
+  | 'MEETING_PARTICIPANTS_FROZEN'
+  | 'PROPOSAL_ALREADY_DECIDED'
+  | 'FEATURE_NOT_ENABLED'
+  | 'SKILL_NAME_TAKEN'
+  | 'SKILL_SIGNER_KEY_INVALID'
+  | 'SKILL_SIGNER_EXISTS'
+  | 'SKILL_BUNDLE_TOO_LARGE'
+  | 'SKILL_UPLOAD_PENDING'
+  | 'SKILL_VERSION_NOT_PUBLISHABLE'
+  | 'SKILL_PUBLISH_SAME_PERSON'
+  | 'SKILL_VERSION_NOT_USABLE'
+  | 'AGENT_LINK_UNAVAILABLE'
+  | 'SANDBOX_INPUT_TOO_LARGE'
+  | 'SANDBOX_CLASSIFICATION_NOT_ALLOWED'
+  | 'SANDBOX_RUN_NOT_CANCELLABLE'
+  | 'MARKETPLACE_PUBLISHER_REQUIRED'
+  | 'MARKETPLACE_PUBLISHER_EXISTS'
+  | 'MARKETPLACE_NOT_PUBLIC'
+  | 'MARKETPLACE_VERSION_NOT_SUBMITTABLE'
+  | 'MARKETPLACE_SUBMISSION_NOT_WITHDRAWABLE'
+  | 'MARKETPLACE_LISTING_NOT_AVAILABLE'
+  | 'MARKETPLACE_ALREADY_INSTALLED'
+  | 'FEDERATION_NOT_AVAILABLE'
+  | 'FEDERATION_DISABLED'
+  | 'FEDERATION_OPEN_GRANTS'
+  | 'FEDERATION_INVITATION_ALREADY_ISSUED'
+  | 'FEDERATION_INVITATION_INVALID'
+  | 'FEDERATION_TERMS_CHANGED'
+  | 'FEDERATION_GRANT_NOT_OPEN'
+  | 'FEDERATION_KIND_NOT_ALLOWED'
+  | 'FEDERATION_CLASSIFICATION_TOO_HIGH'
+  | 'FEDERATION_ITEM_NOT_WITHDRAWABLE'
+  | 'RESIDENCY_REGION_NOT_OFFERED'
+  | 'RESIDENCY_DENIED'
+  | 'TENANCY_SINGLE_ORGANIZATION'
+  | 'CLIENT_HAS_OPEN_WORK'
+  | 'PROJECT_HAS_OPEN_WORK'
+  | 'CLIENT_ARCHIVED'
+  | 'PROJECT_ARCHIVED'
+  | 'ACCESS_CHANGE_UNCONFIRMED'
+  | 'MANAGER_CYCLE'
+  | 'DIRECTORY_TURNED_OFF'
+  | 'PLAN_MEMBER_LIMIT';
 
 const MESSAGES: Record<ErrorCode, string> = {
   IDEMPOTENCY_KEY_REUSED: 'This request key was already used with different details.',
@@ -127,12 +219,37 @@ const MESSAGES: Record<ErrorCode, string> = {
   INVALID_STATE: 'That cannot be done in the current state.',
   INVALID_INPUT: 'Please check the details and try again.',
   FILE_TOO_LARGE: 'That file is larger than 25 MB, so it was not added. Attach a smaller one.',
+  TOO_MANY_SCHEDULES:
+    'You have as much repeating work as one person can have. End some you no longer need.',
+  TOO_MANY_ALERT_CHANNELS:
+    'You already have as many alert channels as one person can. Remove one you no longer use.',
+  TOO_MANY_SAVED_VIEWS:
+    'You already have as many saved filters as one person can. Remove one you no longer use.',
+  TOO_MANY_PAGES: 'You already have as many pages as one person can. Delete one you no longer use.',
+  STARTER_ALREADY_ADDED:
+    'This example company is already in your organization. Remove it first to add it again.',
+  MENTION_NO_ACCESS:
+    'Someone you mentioned cannot see this work, so nothing was posted. Take their name out, or ask for them to be added to the work first.',
   APPROVAL_NOT_PENDING: 'This approval has already been decided.',
   APPROVAL_EXPIRED: 'This approval has expired.',
   APPROVAL_WRONG_APPROVER: 'This approval is assigned to someone else.',
   APPROVAL_HASH_MISMATCH: 'The action changed after you reviewed it. Review it again.',
   APPROVAL_SELF_APPROVAL: 'You cannot approve your own request.',
   APPROVAL_STALE: 'This work changed after the review was requested. Ask for a new review.',
+  DECIDE_IN_APP: 'This step has to be decided in Ensemus itself.',
+  TELEGRAM_CHAT_IN_USE:
+    'This chat already takes commands for another company. Turn that off there first.',
+  TOO_MANY_RULES: 'Your company already has as many rules as it can. Remove one it no longer uses.',
+  ALREADY_INSTALLED: 'This is already installed. Remove it first to install it again.',
+  TOO_MANY_EXAMPLES: 'This assistant already has as many examples as it can. Remove one first.',
+  TOO_MANY_KEYS: 'Your company already has as many API keys as it can. Revoke one first.',
+  ALREADY_REQUESTED: 'This has already been asked for, and is waiting.',
+  AUDIT_RANGE_TOO_BIG: 'That range holds too many entries for one file. Choose fewer days.',
+  SECOND_PERSON_REQUIRED:
+    'Your company asks a second person to agree to this step first. Ask someone to co-sign it.',
+  TOO_MANY_WEBHOOKS: 'Your company already has as many webhooks as it can. Remove one first.',
+  TOO_MANY_INBOXES:
+    'Your company already has as many shared inboxes as it can. Remove one it no longer uses.',
   REVIEW_ALREADY_OPEN: 'A review of this work is already open. It has to be decided first.',
   INVITATION_INVALID: 'This invitation is not valid. Ask for a new one.',
   LAST_OWNER: 'An organization must keep at least one owner.',
@@ -162,6 +279,13 @@ const MESSAGES: Record<ErrorCode, string> = {
   AGENT_SPEC_INVALID: 'This agent definition is not valid.',
   AGENT_EVALUATION_REQUIRED:
     'This agent version needs a passing evaluation before it can be published.',
+  AGENT_EVALUATION_UNVERIFIED:
+    'This evaluation report is not signed by an evaluator this deployment trusts, or it was changed.',
+  AGENT_EVALUATION_STALE: 'This evaluation report is too old. Run the evaluation again.',
+  AGENT_EVALUATION_SCRIPTED:
+    'A scripted evaluation can only publish a sandbox agent. This agent needs an evaluation against a model.',
+  AGENT_EVALUATION_MODEL_CHANGED:
+    'The model has changed since this agent was checked. Run the checks again.',
   AGENT_RUN_ACTIVE: 'An agent is already running on this work.',
   AGENT_RUN_NOT_CONTROLLABLE: 'This run has finished, so it cannot be changed.',
   AI_HALTED: 'Agents are stopped on this deployment right now.',
@@ -170,11 +294,14 @@ const MESSAGES: Record<ErrorCode, string> = {
   NO_ELIGIBLE_APPROVER: 'Nobody else can approve this, so it was not sent.',
   DELEGATION_DENIED: 'An agent cannot give another agent more than it has itself.',
   KNOWLEDGE_SOURCE_CLOSED: 'This source has been removed, and cannot be used again.',
+  KNOWLEDGE_FILE_INFECTED:
+    'The virus check found something unsafe in this file, so it cannot be downloaded.',
   KNOWLEDGE_FORMAT_UNSUPPORTED: 'That kind of file cannot be added to company knowledge yet.',
   KNOWLEDGE_GRANT_TOO_WIDE: 'A source this sensitive cannot be shared that widely.',
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE:
     'Who can see this comes from where it is stored. Change it there.',
   KNOWLEDGE_NO_MODEL: 'No approved model can answer this. Your documents were not sent anywhere.',
+  KNOWLEDGE_MODEL_NOT_CHOSEN: 'Choose a model that is approved for a question this private.',
   KNOWLEDGE_FACT_NEEDS_EVIDENCE:
     'A fact has to rest on a passage from a source that is still open.',
   KNOWLEDGE_FACT_NEEDS_PERSON:
@@ -196,6 +323,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   OBJECT_SCHEMA_INVALID: 'That shape is not allowed. Fix what is marked and try again.',
   OBJECT_RECORD_INVALID: 'That does not fit this type. Fix what is marked and try again.',
   PACK_INVALID: 'This pack cannot be installed.',
+  OBJECT_TYPE_ARCHIVED: 'This record type is archived. Restore it first, then try again.',
   PACK_CAPABILITY_UNREVIEWED: 'Everything this pack asks for has to be decided first.',
   PACK_NOT_ROLLBACKABLE: 'There is no earlier version of this pack to go back to.',
   OUTCOME_CHANGED: 'This preview changed after you read it. Read it again.',
@@ -220,6 +348,9 @@ const MESSAGES: Record<ErrorCode, string> = {
   TAX_PROVIDER_UNAVAILABLE: 'Tax could not be worked out just now. Nothing was charged.',
   INVOICE_NOT_PAYABLE: 'This invoice cannot be paid in its current state.',
   PAYMENT_NOT_RESOLVABLE: 'Only a payment in an unknown state can be resolved.',
+  PAYMENT_DOES_NOT_MATCH: 'The amount or the currency is not what this invoice asks for.',
+  PAYMENT_REFERENCE_USED: 'This payment reference has already settled an invoice.',
+  PAYMENT_UNDER_WAY: 'A payment for this invoice is under way. Wait until it ends.',
   PAYMENT_PROCESSOR_NOT_CONFIGURED: 'Payments are not set up on this deployment.',
   TENANT_READ_ONLY:
     'This organization is read-only, so nothing can be changed. Billing and support still work.',
@@ -236,6 +367,90 @@ const MESSAGES: Record<ErrorCode, string> = {
   OFFBOARDING_CONFIRMATION_MISMATCH: 'That does not match this organization’s name.',
   BREAK_GLASS_DISABLED: 'Support access to content is turned off on this deployment.',
   BREAK_GLASS_NOT_AUTHORIZABLE: 'This request can no longer be decided.',
+  OAUTH_STATE_INVALID:
+    'This sign-in link is not valid or has already been used. Start connecting again from the connections page.',
+  OAUTH_DENIED: 'Access was not granted, so nothing was connected.',
+  OAUTH_EXPIRED: 'This took longer than ten minutes, so nothing was connected. Start again.',
+  OAUTH_EXCHANGE_FAILED:
+    'The provider did not finish connecting, so nothing was connected. Start again. If it was Microsoft 365, an administrator of that directory can remove the app’s consent under Enterprise applications in Microsoft Entra.',
+  OAUTH_SCOPES_INSUFFICIENT:
+    'Some of the access you chose was not granted, so nothing was connected. Start again and allow all of it. If it was Microsoft 365, an administrator of that directory can remove the app’s consent under Enterprise applications in Microsoft Entra.',
+  OAUTH_CLIENT_NOT_CONFIGURED:
+    'The app chosen to connect through is not set up here, so nothing was connected. Start again with your own app’s details, or ask whoever runs Ensemus for you to set up its app.',
+  OAUTH_CAPABILITY_UNAVAILABLE: 'That kind of access cannot be connected yet.',
+  MEMBER_CAPABILITY_NOT_ALLOWED:
+    'Your organization does not let members connect that kind of access, so nothing was connected. Ask an administrator to allow it.',
+  DIRECTORY_TEAM_READ_ONLY:
+    'This team comes from your directory, so it changes only there. Change the group at the provider.',
+  RECORD_VERSION_REQUIRED:
+    'The source did not provide a record version, so this update cannot be safely proposed. Make the change in the source system.',
+  RECORD_VERSION_STALE: 'This record changed at its source. Reload to see the latest version.',
+  CONNECTION_SCOPE_MISSING: 'This connection was not given permission to change records.',
+  MEETINGS_NOT_ENABLED: 'Meetings are not turned on for this organization.',
+  CONSENT_INCOMPLETE: 'Everyone listed has to agree before this can go ahead.',
+  CONSENT_NOT_YOURS: 'Only that person can record this, or the organizer for someone outside.',
+  CONSENT_NOTICE_NOT_CURRENT: 'The notice changed. Read the current one and answer again.',
+  PROVIDER_NOT_APPROVED: 'An administrator has not approved this provider for this use.',
+  PROVIDER_APPROVAL_EXPIRED: 'The approval for this provider expired.',
+  CLASSIFICATION_NOT_ALLOWED:
+    'This provider approval does not cover this meeting’s classification.',
+  MEETING_PURGED: 'This meeting was removed when someone withdrew their consent.',
+  MEETING_NOTES_REQUIRED: 'Add notes before requesting a summary or suggestions.',
+  MEETING_PARTICIPANTS_FROZEN: 'Notes exist, so who was there can no longer change.',
+  PROPOSAL_ALREADY_DECIDED: 'Someone has already decided this.',
+  FEATURE_NOT_ENABLED: 'This is not switched on for this deployment.',
+  SKILL_NAME_TAKEN: 'A skill with that name already exists here. Choose another.',
+  SKILL_SIGNER_KEY_INVALID: 'That is not a valid Ed25519 public key.',
+  SKILL_SIGNER_EXISTS:
+    'That key is already on file. A key that was revoked cannot be trusted again.',
+  SKILL_BUNDLE_TOO_LARGE: 'That bundle is larger than 8 MiB, so it was not stored.',
+  SKILL_UPLOAD_PENDING:
+    'This bundle upload is still being checked. Wait a moment, then select the same file and retry.',
+  SKILL_VERSION_NOT_PUBLISHABLE:
+    'This version cannot be published. It has to be verified, and its signer still trusted.',
+  SKILL_PUBLISH_SAME_PERSON: 'Someone other than whoever uploaded this version has to publish it.',
+  SKILL_VERSION_NOT_USABLE: 'This skill version cannot be used right now.',
+  AGENT_LINK_UNAVAILABLE: 'This agent cannot request a sandbox on this deployment.',
+  SANDBOX_INPUT_TOO_LARGE: 'That input is larger than 1 MiB, so it was not accepted.',
+  SANDBOX_CLASSIFICATION_NOT_ALLOWED: 'This skill cannot be given data of that classification.',
+  SANDBOX_RUN_NOT_CANCELLABLE: 'This run has already finished.',
+  MARKETPLACE_PUBLISHER_REQUIRED: 'This organization has to become a publisher first.',
+  MARKETPLACE_PUBLISHER_EXISTS: 'This organization is already a publisher.',
+  MARKETPLACE_NOT_PUBLIC:
+    'Only a package marked public can be submitted, because other organizations would see it.',
+  MARKETPLACE_VERSION_NOT_SUBMITTABLE:
+    'Only a verified version of your own package, signed by a key you still trust, can be submitted.',
+  MARKETPLACE_SUBMISSION_NOT_WITHDRAWABLE:
+    'This can no longer be withdrawn. If it is listed, ask for it to be delisted.',
+  MARKETPLACE_LISTING_NOT_AVAILABLE: 'That listing is not available.',
+  MARKETPLACE_ALREADY_INSTALLED: 'This organization already has this listing.',
+  FEDERATION_NOT_AVAILABLE: 'Working with other organizations is not available on this deployment.',
+  FEDERATION_DISABLED: 'Your organization has not turned on working with other organizations.',
+  FEDERATION_OPEN_GRANTS: 'End what is shared with other organizations before turning this off.',
+  FEDERATION_INVITATION_ALREADY_ISSUED: 'This request already created an invitation.',
+  FEDERATION_INVITATION_INVALID: 'This invitation is not valid. Ask for a new one.',
+  FEDERATION_TERMS_CHANGED: 'What was shared for review changed. Read it again before agreeing.',
+  FEDERATION_GRANT_NOT_OPEN: 'This arrangement with the other organization is not open.',
+  FEDERATION_KIND_NOT_ALLOWED: 'This arrangement does not cover sending that.',
+  FEDERATION_CLASSIFICATION_TOO_HIGH:
+    'This is more sensitive than this arrangement allows, so it was not sent.',
+  FEDERATION_ITEM_NOT_WITHDRAWABLE: 'This can no longer be withdrawn.',
+  RESIDENCY_REGION_NOT_OFFERED: 'This deployment does not run in that region.',
+  RESIDENCY_DENIED: 'Your organization requires its data to stay in a region this would leave.',
+  TENANCY_SINGLE_ORGANIZATION: 'This deployment is dedicated to one organization.',
+  CLIENT_HAS_OPEN_WORK:
+    'Some of its work is still open. Finish or stop that work first, then archive the client.',
+  PROJECT_HAS_OPEN_WORK:
+    'Some of its work is still open. Finish or stop that work first, then archive the project.',
+  CLIENT_ARCHIVED: 'That client is archived. Bring the client back first.',
+  PROJECT_ARCHIVED: 'That project is archived. Bring the project back first.',
+  ACCESS_CHANGE_UNCONFIRMED:
+    'That would change who can see this. Check who gains or loses sight of it, then confirm.',
+  MANAGER_CYCLE: 'Someone cannot report to themselves, or to anyone who reports to them.',
+  DIRECTORY_TURNED_OFF:
+    'Your company directory turned this person’s access off, so it can only be turned on again there.',
+  PLAN_MEMBER_LIMIT:
+    'Your plan has no room for another active person. Disable someone else or change the plan first.',
 };
 
 export class AppError extends Error {
@@ -273,12 +488,29 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   INVALID_STATE: 409,
   INVALID_INPUT: 400,
   FILE_TOO_LARGE: 413,
+  MENTION_NO_ACCESS: 400,
+  TOO_MANY_SCHEDULES: 409,
+  TOO_MANY_ALERT_CHANNELS: 409,
+  TOO_MANY_SAVED_VIEWS: 409,
+  TOO_MANY_PAGES: 409,
+  STARTER_ALREADY_ADDED: 409,
   APPROVAL_NOT_PENDING: 409,
   APPROVAL_EXPIRED: 409,
   APPROVAL_WRONG_APPROVER: 403,
   APPROVAL_HASH_MISMATCH: 409,
   APPROVAL_SELF_APPROVAL: 403,
   APPROVAL_STALE: 409,
+  DECIDE_IN_APP: 403,
+  TELEGRAM_CHAT_IN_USE: 409,
+  TOO_MANY_RULES: 409,
+  TOO_MANY_INBOXES: 409,
+  ALREADY_INSTALLED: 409,
+  TOO_MANY_EXAMPLES: 409,
+  TOO_MANY_KEYS: 409,
+  ALREADY_REQUESTED: 409,
+  SECOND_PERSON_REQUIRED: 409,
+  AUDIT_RANGE_TOO_BIG: 422,
+  TOO_MANY_WEBHOOKS: 409,
   REVIEW_ALREADY_OPEN: 409,
   INVITATION_INVALID: 400,
   LAST_OWNER: 409,
@@ -302,6 +534,10 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   POLICY_DENIED: 403,
   AGENT_SPEC_INVALID: 400,
   AGENT_EVALUATION_REQUIRED: 409,
+  AGENT_EVALUATION_UNVERIFIED: 409,
+  AGENT_EVALUATION_STALE: 409,
+  AGENT_EVALUATION_SCRIPTED: 409,
+  AGENT_EVALUATION_MODEL_CHANGED: 409,
   AGENT_RUN_ACTIVE: 409,
   AGENT_RUN_NOT_CONTROLLABLE: 409,
   AI_HALTED: 503,
@@ -310,10 +546,12 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   NO_ELIGIBLE_APPROVER: 409,
   DELEGATION_DENIED: 403,
   KNOWLEDGE_SOURCE_CLOSED: 409,
+  KNOWLEDGE_FILE_INFECTED: 403,
   KNOWLEDGE_FORMAT_UNSUPPORTED: 415,
   KNOWLEDGE_GRANT_TOO_WIDE: 403,
   KNOWLEDGE_GRANT_ON_CONNECTOR_SOURCE: 409,
   KNOWLEDGE_NO_MODEL: 409,
+  KNOWLEDGE_MODEL_NOT_CHOSEN: 409,
   KNOWLEDGE_FACT_NEEDS_EVIDENCE: 409,
   KNOWLEDGE_FACT_NEEDS_PERSON: 403,
   KNOWLEDGE_ARTIFACT_NOT_GROUNDED: 409,
@@ -332,6 +570,7 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   OBJECT_SCHEMA_INVALID: 400,
   OBJECT_RECORD_INVALID: 400,
   PACK_INVALID: 400,
+  OBJECT_TYPE_ARCHIVED: 409,
   PACK_CAPABILITY_UNREVIEWED: 409,
   PACK_NOT_ROLLBACKABLE: 409,
   OUTCOME_CHANGED: 409,
@@ -353,6 +592,9 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   TAX_PROVIDER_UNAVAILABLE: 503,
   INVOICE_NOT_PAYABLE: 409,
   PAYMENT_NOT_RESOLVABLE: 409,
+  PAYMENT_DOES_NOT_MATCH: 409,
+  PAYMENT_REFERENCE_USED: 409,
+  PAYMENT_UNDER_WAY: 409,
   PAYMENT_PROCESSOR_NOT_CONFIGURED: 409,
   TENANT_READ_ONLY: 403,
   TENANT_SUSPENDED: 403,
@@ -365,6 +607,70 @@ export const HTTP_STATUS: Record<ErrorCode, number> = {
   OFFBOARDING_CONFIRMATION_MISMATCH: 400,
   BREAK_GLASS_DISABLED: 409,
   BREAK_GLASS_NOT_AUTHORIZABLE: 409,
+  OAUTH_STATE_INVALID: 400,
+  OAUTH_DENIED: 409,
+  OAUTH_EXPIRED: 409,
+  OAUTH_EXCHANGE_FAILED: 409,
+  OAUTH_SCOPES_INSUFFICIENT: 409,
+  OAUTH_CLIENT_NOT_CONFIGURED: 409,
+  OAUTH_CAPABILITY_UNAVAILABLE: 400,
+  MEMBER_CAPABILITY_NOT_ALLOWED: 403,
+  DIRECTORY_TEAM_READ_ONLY: 409,
+  RECORD_VERSION_REQUIRED: 409,
+  RECORD_VERSION_STALE: 409,
+  CONNECTION_SCOPE_MISSING: 409,
+  MEETINGS_NOT_ENABLED: 409,
+  CONSENT_INCOMPLETE: 409,
+  CONSENT_NOT_YOURS: 403,
+  CONSENT_NOTICE_NOT_CURRENT: 409,
+  PROVIDER_NOT_APPROVED: 409,
+  PROVIDER_APPROVAL_EXPIRED: 409,
+  CLASSIFICATION_NOT_ALLOWED: 409,
+  MEETING_PURGED: 409,
+  MEETING_NOTES_REQUIRED: 409,
+  MEETING_PARTICIPANTS_FROZEN: 409,
+  PROPOSAL_ALREADY_DECIDED: 409,
+  FEATURE_NOT_ENABLED: 409,
+  SKILL_NAME_TAKEN: 409,
+  SKILL_SIGNER_KEY_INVALID: 400,
+  SKILL_SIGNER_EXISTS: 409,
+  SKILL_BUNDLE_TOO_LARGE: 413,
+  SKILL_UPLOAD_PENDING: 409,
+  SKILL_VERSION_NOT_PUBLISHABLE: 409,
+  SKILL_PUBLISH_SAME_PERSON: 403,
+  SKILL_VERSION_NOT_USABLE: 409,
+  AGENT_LINK_UNAVAILABLE: 409,
+  SANDBOX_INPUT_TOO_LARGE: 413,
+  SANDBOX_CLASSIFICATION_NOT_ALLOWED: 403,
+  SANDBOX_RUN_NOT_CANCELLABLE: 409,
+  MARKETPLACE_PUBLISHER_REQUIRED: 409,
+  MARKETPLACE_PUBLISHER_EXISTS: 409,
+  MARKETPLACE_NOT_PUBLIC: 409,
+  MARKETPLACE_VERSION_NOT_SUBMITTABLE: 409,
+  MARKETPLACE_SUBMISSION_NOT_WITHDRAWABLE: 409,
+  MARKETPLACE_LISTING_NOT_AVAILABLE: 409,
+  MARKETPLACE_ALREADY_INSTALLED: 409,
+  FEDERATION_NOT_AVAILABLE: 404,
+  FEDERATION_DISABLED: 409,
+  FEDERATION_OPEN_GRANTS: 409,
+  FEDERATION_INVITATION_ALREADY_ISSUED: 409,
+  FEDERATION_INVITATION_INVALID: 400,
+  FEDERATION_TERMS_CHANGED: 409,
+  FEDERATION_GRANT_NOT_OPEN: 409,
+  FEDERATION_KIND_NOT_ALLOWED: 403,
+  FEDERATION_CLASSIFICATION_TOO_HIGH: 403,
+  FEDERATION_ITEM_NOT_WITHDRAWABLE: 409,
+  RESIDENCY_REGION_NOT_OFFERED: 409,
+  RESIDENCY_DENIED: 403,
+  TENANCY_SINGLE_ORGANIZATION: 403,
+  CLIENT_HAS_OPEN_WORK: 409,
+  PROJECT_HAS_OPEN_WORK: 409,
+  CLIENT_ARCHIVED: 409,
+  PROJECT_ARCHIVED: 409,
+  ACCESS_CHANGE_UNCONFIRMED: 409,
+  MANAGER_CYCLE: 409,
+  DIRECTORY_TURNED_OFF: 409,
+  PLAN_MEMBER_LIMIT: 409,
 };
 
 /**
@@ -410,6 +716,9 @@ export const LOCK_NOT_AVAILABLE = '55P03';
 
 /** How long a caller refused as TENANT_BUSY is asked to wait before it sends the same request again. */
 export const TENANT_BUSY_RETRY_AFTER_SECONDS = 1;
+
+/** The same for RESTORE_PENDING: as long as the addresses of rules and webhooks ask a sender to wait. */
+export const RESTORE_PENDING_RETRY_AFTER_SECONDS = 30;
 
 /**
  * Refusals after which the identical request can be sent again: it did nothing, and what stood in its

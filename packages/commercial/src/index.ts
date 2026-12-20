@@ -5,9 +5,10 @@
 // that could allow something a policy denied, and the gateway checks policy after it regardless.
 import { AppError, createSovereignEntitlements } from '@ensemus/application';
 import { createEntitlementChecker, getEntitlements } from '@ensemus/application/saas/entitlements';
+import { admitPrepaidCallInTx } from '@ensemus/application/saas/entitlement-metadata';
 import type { Entitlements, EntitlementResult } from '@ensemus/application/ai-ports';
 import type { EntitlementsView } from '@ensemus/contracts/ai';
-import type { AppDatabase, TenantContext } from '@ensemus/database';
+import { withTenantTx, type AppDatabase, type TenantContext } from '@ensemus/database';
 import { can } from '@ensemus/domain/policy';
 
 export const FEATURE_AGENT_RUN = 'agent.run';
@@ -71,17 +72,31 @@ export function capacitiesOf(grant: EntitlementGrant | null, period: string, mod
  */
 export function createEntitlements(
   database: AppDatabase,
-  options: { now?: () => Date; billingEnabled?: boolean } = {},
+  options: {
+    now?: () => Date;
+    billingEnabled?: boolean;
+    /** The credit held for each hosted model call (ADR-051). Without it, hosted calls stay refused. */
+    prepaidHoldMicrocredits?: bigint | null;
+  } = {},
 ): Entitlements {
-  const hosted = createEntitlementChecker(database, options.billingEnabled ?? false);
+  const billingEnabled = options.billingEnabled ?? false;
+  const hosted = createEntitlementChecker(database, billingEnabled);
   const sovereign = createSovereignEntitlements();
+  const hold = billingEnabled ? (options.prepaidHoldMicrocredits ?? null) : null;
   return {
     async check(context, feature) {
       const result = await hosted.check(context, feature);
-      // Current balance is diagnostic, not atomic dispatch authority. No actual M8 prepaid hold
-      // implementation is bound yet; neither a mode flag nor this compatibility check can replace it.
-      if (result.ok && result.commercialMode === 'cloud')
-        return { ok: false, code: 'ENTITLEMENT_DENIED' };
+      // The balance read above is only diagnostic. A hosted call is admitted only by a hold on prepaid
+      // credit, taken under one lock per organization (ADR-051); without a configured hold, never.
+      if (result.ok && result.commercialMode === 'cloud') {
+        // Without a configured hold, hosted mode stays closed for everything, exactly as before.
+        if (hold === null) return { ok: false, code: 'ENTITLEMENT_DENIED' };
+        if (feature !== FEATURE_MODEL_CALL) return result;
+        const admitted = await withTenantTx(database, context, (tx) =>
+          admitPrepaidCallInTx(tx, context, hold),
+        );
+        return admitted ? result : { ok: false, code: 'ENTITLEMENT_DENIED' };
+      }
       return result.ok && result.commercialMode === 'sovereign'
         ? sovereign.check(context, feature)
         : result;

@@ -46,7 +46,11 @@ async function guard(context: BrowserContext, outside: string[], scriptErrors: s
     },
   );
   context.on('page', (page) => {
-    page.on('pageerror', (error) => scriptErrors.push(error.message));
+    page.on('pageerror', (error) => {
+      scriptErrors.push(error.message);
+      // Where it happened, since a test may open several pages before it looks at the list.
+      console.log(`Script error on ${new URL(page.url()).pathname}: ${error.message}`);
+    });
     page.on('websocket', (socket) => {
       record(socket.url());
     });
@@ -133,6 +137,17 @@ export const test = base.extend<
         // per address are not shared between tests.
         extraHTTPHeaders: { 'x-ensemus-test-client': aClientAddress() },
       });
+      // Theme is an explicit app preference. Emulating only the OS color scheme would silently
+      // audit the light interface twice. Scripting-off pages retain the documented light fallback.
+      if (options.javaScriptEnabled !== false && options.colorScheme)
+        await context.addInitScript(
+          ({ theme, origin }) => {
+            // Audit-created blank/sandboxed frames have no storage and are not app documents.
+            if (window.top === window && location.origin === origin)
+              localStorage.setItem('ensemus.ui.theme', theme);
+          },
+          { theme: options.colorScheme, origin: ORIGIN },
+        );
       contexts.push(context);
       await guard(context, outsideRequests, scriptErrors);
       if (person) await addSession(context, person);

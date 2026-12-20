@@ -5,6 +5,8 @@ import type { ProcessGraph } from '@ensemus/domain/process-spec';
 import { microsFromUsdText, type AgentDraftAnswers } from '@ensemus/domain/agent-draft';
 export type StudioFormState = {
   code?: string;
+  /** The refusal in the person's language, when that is not English. */
+  message?: string;
   values?: Record<string, string[]>;
   revision?: number;
 };
@@ -33,6 +35,7 @@ export function agentFormAnswers(form: FormData): AgentDraftAnswers {
   const money = studioText(form, 'maxCostUsd').trim(),
     maxCostMicros = money ? microsFromUsdText(money) : null;
   if (money && maxCostMicros === null) throw new AppError('INVALID_INPUT');
+  const skillVersionIds = strings(form, 'skillVersionIds').map(identifier);
   const parsed = agentDraftAnswersSchema.safeParse({
     role: studioText(form, 'role'),
     intendedOutcome: studioText(form, 'intendedOutcome'),
@@ -42,6 +45,8 @@ export function agentFormAnswers(form: FormData): AgentDraftAnswers {
       .filter(Boolean),
     knowledgeSourceIds: strings(form, 'knowledgeSourceIds').map(identifier),
     toolIds: strings(form, 'toolIds'),
+    // Left out when none is ticked, so a draft without skills has the answers it always had.
+    ...(skillVersionIds.length > 0 ? { skillVersionIds } : {}),
     triggerKind: 'manual',
     maxCostMicros,
     maxTurns: count(form, 'maxTurns'),
@@ -65,6 +70,7 @@ const RETAIN = [
   'boundaries',
   'knowledgeSourceIds',
   'toolIds',
+  'skillVersionIds',
   'ownerMembershipId',
   'maxCostUsd',
   'maxTurns',

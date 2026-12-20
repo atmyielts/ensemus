@@ -3,6 +3,8 @@ import { startProcessRunSchema } from '@ensemus/contracts/studio';
 import { z } from 'zod';
 export type ProcessRunFormState = {
   code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
   values?: Record<string, string>;
   revision?: number;
 };

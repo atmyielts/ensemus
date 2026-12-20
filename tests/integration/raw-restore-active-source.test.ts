@@ -1,3 +1,4 @@
+import { workerTierPostcondition } from '../helpers/worker-tier-postcondition';
 // An ACTIVE Knowledge source a restore left in raw debt (check finding 6, 0550; its closure and purge,
 // 0551, which raw-restore-active-source-closure.test.ts covers further), against real RLS, the real raw
 // object authority and the native raw object port. FLAGGED FOR HUMAN SECURITY REVIEW, not yet
@@ -36,6 +37,7 @@ import {
 import { seedAiTenant } from '../helpers/ai/fixtures';
 import { nativeKnowledgeStore, runNativeKnowledgePurge } from '../helpers/knowledge-native';
 import { repoRoot, urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 /** A memory bucket with the single-attempt and physical-absence capabilities the runtime store has. */
 class Bucket implements ObjectStore {
@@ -96,7 +98,7 @@ describe('an active source a restore left in raw debt (0550)', () => {
     migrator: pg.Client,
     control: pg.Client;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     agent = openAgentDatabase(urls.agent());
     migrator = new pg.Client({ connectionString: urls.migrator() });
     control = new pg.Client({ connectionString: urls.superuser() });
@@ -445,7 +447,7 @@ describe('an active source a restore left in raw debt (0550)', () => {
       ),
       'utf8',
     ).split('--> statement-breakpoint');
-    const postcondition = statements.at(-1)!;
+    const postcondition = workerTierPostcondition(statements.at(-1)!);
     await migrator.query('begin');
     try {
       await migrator.query(postcondition);

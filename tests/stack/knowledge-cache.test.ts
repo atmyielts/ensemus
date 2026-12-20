@@ -7,6 +7,7 @@ import { openAppDatabase, resolveTenantContext, type TenantContext } from '@ense
 import { BASE, createOrganization, onReplica, signUp, visit, type Person } from '../helpers/forms';
 import { knowledgeCanary, seedSearchableSource } from '../helpers/knowledge';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 describe('Knowledge never serves a stale permission result across replicas', () => {
   let database: ReturnType<typeof openAppDatabase>;
@@ -14,7 +15,7 @@ describe('Knowledge never serves a stale permission result across replicas', () 
   let person: Person;
   let context: TenantContext;
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
     person = await signUp(`Knowledge ${randomUUID()}`);

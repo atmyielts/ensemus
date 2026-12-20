@@ -1,15 +1,19 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 
 import { useActionState } from 'react';
 import type { BillingAccountInput } from '@ensemus/application/saas/subscriptions';
 import { saveBillingAccountFormAction } from '@/server/billing-actions';
 import { SubmitButton } from './submit-button';
 import { AccountActionNotice } from './account-action-notice';
+import { useText } from '@/components/words';
 
 export type BillingAccountFormState = {
   values: BillingAccountInput;
   version: number | null;
   code?: string;
+  message?: string;
   saved?: boolean;
 };
 
@@ -20,6 +24,7 @@ export function BillingAccountForm({
   organizationId: string;
   account: (BillingAccountInput & { version: number }) | null;
 }) {
+  const t = useText('billing-account');
   const [state, action] = useActionState(
     saveBillingAccountFormAction,
     {
@@ -42,27 +47,28 @@ export function BillingAccountForm({
       <input type="hidden" name="version" value={state.version ?? ''} />
       <AccountActionNotice
         code={state.code}
+        message={state.message}
         organizationId={organizationId}
         returnTo={`/o/${organizationId}/account/billing`}
       />
       {state.saved && (
         <p className="notice good" role="status">
-          Billing details saved.
+          {t('Billing details saved.')}
         </p>
       )}
-      <label>
-        Billing name
-        <input
+      <Label>
+        {t('Billing name')}
+        <Input
           name="billingName"
           autoComplete="organization"
           required
           maxLength={200}
           defaultValue={v.billingName}
         />
-      </label>
-      <label>
-        Billing email
-        <input
+      </Label>
+      <Label>
+        {t('Billing email')}
+        <Input
           name="billingEmail"
           type="email"
           autoComplete="email"
@@ -70,10 +76,14 @@ export function BillingAccountForm({
           maxLength={254}
           defaultValue={v.billingEmail}
         />
-      </label>
-      <label>
-        Country code
-        <input
+      </Label>
+      <div className="field-group">
+        <Label htmlFor="billing-country">{t('Country')}</Label>
+        <small id="billing-country-help" className="muted">
+          {t('Its two-letter code in capitals, such as GB, US or DE.')}
+        </small>
+        <Input
+          id="billing-country"
           name="countryCode"
           autoComplete="country"
           required
@@ -82,27 +92,29 @@ export function BillingAccountForm({
           defaultValue={v.countryCode}
           aria-describedby="billing-country-help"
         />
-      </label>
-      <small id="billing-country-help">Use the two-letter uppercase country code.</small>
-      <label>
-        Region code <small>Optional</small>
-        <input name="regionCode" maxLength={16} pattern="[A-Z0-9-]*" defaultValue={v.regionCode} />
-      </label>
-      <label>
-        Postal code <small>Optional</small>
-        <input
+      </div>
+      <Label>
+        {t('Region code')}{' '}
+        <small>{t('Optional. A state or province, as a short code such as CA.')}</small>
+        <Input name="regionCode" maxLength={16} pattern="[A-Z0-9-]*" defaultValue={v.regionCode} />
+      </Label>
+      <Label>
+        {t('Postal code')} <small>{t('Optional')}</small>
+        <Input
           name="postalCode"
           autoComplete="postal-code"
           maxLength={32}
           defaultValue={v.postalCode ?? ''}
         />
-      </label>
-      <label>
-        Tax identification <small>Optional</small>
-        <input name="taxId" autoComplete="off" maxLength={64} defaultValue={v.taxId ?? ''} />
-      </label>
+      </Label>
+      <Label>
+        {t('Tax identification')} <small>{t('Optional. For example, your VAT number.')}</small>
+        <Input name="taxId" autoComplete="off" maxLength={64} defaultValue={v.taxId ?? ''} />
+      </Label>
       <div>
-        <SubmitButton working="Saving billing details">Save billing details</SubmitButton>
+        <SubmitButton working={t('Saving billing details')}>
+          {t('Save billing details')}
+        </SubmitButton>
       </div>
     </form>
   );

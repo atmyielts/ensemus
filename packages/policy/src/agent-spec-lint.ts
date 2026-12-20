@@ -2,7 +2,8 @@
 // immutable version (ADR-028 FD-19, G10). It is here rather than in agent-runtime because the web tier
 // runs this, and it may not import agent-runtime.
 import { usdToMicros } from '@ensemus/domain/ai';
-import { FORBIDDEN_TOOL_PREFIXES, toolManifest } from '@ensemus/domain/ai-tools';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
+import { FORBIDDEN_TOOL_PREFIXES, isActionTool, toolManifest } from '@ensemus/domain/ai-tools';
 
 export type OrgAgentLimits = {
   maxDelegationDepth: number;
@@ -18,7 +19,8 @@ export type SpecLintCode =
   | 'FORBIDDEN_TOOL'
   | 'TOOL_BOTH_ALLOWED_AND_DENIED'
   | 'LIMIT_ABOVE_POLICY'
-  | 'SKILLS_NOT_SUPPORTED'
+  | 'SKILLS_INVALID'
+  | 'SANDBOX_GRANT_TOO_WIDE'
   | 'NOT_LINTED';
 
 export type SpecLintResult = { ok: true } | { ok: false; codes: readonly SpecLintCode[] };
@@ -86,10 +88,49 @@ function lintTools(tools: unknown, codes: Set<SpecLintCode>) {
   if (tools.allow.some((tool) => denied.has(tool))) codes.add('TOOL_BOTH_ALLOWED_AND_DENIED');
 }
 
+const SKILL_VERSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** The most skills a version may name (ADR-042). Whether each is usable is checked against the database. */
+export const MAX_SPEC_SKILLS = 5;
+
 function lintSkills(skills: unknown, codes: Set<SpecLintCode>) {
   if (skills === undefined) return;
-  if (!Array.isArray(skills)) codes.add('NOT_LINTED');
-  else if (skills.length > 0) codes.add('SKILLS_NOT_SUPPORTED');
+  if (!isStringList(skills)) {
+    codes.add('NOT_LINTED');
+    return;
+  }
+  if (
+    skills.length > MAX_SPEC_SKILLS ||
+    skills.some((id) => !SKILL_VERSION_ID.test(id)) ||
+    new Set(skills.map((id) => id.toLowerCase())).size !== skills.length
+  )
+    codes.add('SKILLS_INVALID');
+}
+
+/**
+ * A sandbox agent may publish on a scripted evaluation, which proves nothing about a model. So it may only
+ * read, or draft inside Ensemus: no tool that changes anything through a connection, nothing that needs a
+ * person to approve an effect outside, and no delegation, through which it could reach a wider agent.
+ * The gateway enforces a version's grants on every call, so narrowing them here narrows every run.
+ */
+function lintSandbox(spec: Record<string, unknown>, codes: Set<SpecLintCode>) {
+  if (spec.sandbox === undefined) return;
+  const tools = spec.tools;
+  const execution = spec.execution;
+  if (spec.sandbox !== true || !isRecord(tools) || !isStringList(tools.allow)) {
+    codes.add('NOT_LINTED');
+    return;
+  }
+  if (!isRecord(execution)) return; // lintLimits has already refused it.
+  const tooWide = tools.allow.some((tool) => {
+    const manifest = toolManifest(tool);
+    // An unknown tool is refused by lintTools already. Here it only must not count as narrow.
+    if (!manifest) return true;
+    const inside = manifest.class === 'read_only' || manifest.class === 'draft_only';
+    // Another company's server is outside, even to read from: what is asked of it leaves.
+    const elsewhere = parseConnectedToolId(tool) !== null;
+    return !inside || manifest.requiresApproval || isActionTool(manifest) || elsewhere;
+  });
+  if (tooWide || execution.max_delegation_depth !== 0) codes.add('SANDBOX_GRANT_TOO_WIDE');
 }
 
 /**
@@ -128,6 +169,7 @@ export function lintAgentSpec(spec: unknown, limits: OrgAgentLimits): SpecLintRe
   lintTools(spec.tools, codes);
   lintSkills(spec.skills, codes);
   lintLimits(spec.execution, limits, codes);
+  lintSandbox(spec, codes);
   if (codes.size === 0) return { ok: true };
   return { ok: false, codes: [...codes] };
 }
@@ -174,5 +216,105 @@ export function agentLimitsFromPolicyDocument(document: unknown): OrgAgentLimits
     maxTotalTokens: tightened(block.max_total_tokens, NO_POLICY_AGENT_LIMITS.maxTotalTokens),
     maxCostMicros: cost ?? NO_POLICY_AGENT_LIMITS.maxCostMicros,
     timeoutSeconds: tightened(block.timeout_seconds, NO_POLICY_AGENT_LIMITS.timeoutSeconds),
+  };
+}
+
+/**
+ * The limits a company sets itself (ADR-074), in the units of the document. Null is "not set", which leaves
+ * the platform's own ceiling. Handing work on is never null: not set means none.
+ */
+export type CompanyAgentLimits = {
+  maxDelegationDepth: number;
+  maxModelTurns: number | null;
+  maxToolCalls: number | null;
+  maxTotalTokens: number | null;
+  /** Decimal text, as a spec writes it. */
+  maxCostUsd: string | null;
+  timeoutSeconds: number | null;
+};
+
+/** The least and the most each may be set to. A company can only choose inside what the platform allows. */
+export const COMPANY_LIMIT_RANGES = {
+  maxDelegationDepth: [0, MAX_SPEC_DELEGATION_DEPTH],
+  maxModelTurns: [1, MAX_SPEC_MODEL_TURNS],
+  maxToolCalls: [0, MAX_SPEC_TOOL_CALLS],
+  maxTotalTokens: [1, NO_POLICY_AGENT_LIMITS.maxTotalTokens],
+  timeoutSeconds: [1, MAX_TIMEOUT_SECONDS],
+} as const satisfies Record<
+  Exclude<keyof CompanyAgentLimits, 'maxCostUsd'>,
+  readonly [number, number]
+>;
+
+/**
+ * Whether these can be set. Above the platform's ceiling is refused and never trimmed, so nobody reads a
+ * number on the page that is not the one in force.
+ */
+export function companyLimitsAreValid(limits: CompanyAgentLimits): boolean {
+  const inRange = (value: number | null, [least, most]: readonly [number, number]) =>
+    value === null || (Number.isSafeInteger(value) && value >= least && value <= most);
+  const cost = limits.maxCostUsd === null ? 1 : microsOf(limits.maxCostUsd);
+  return (
+    limits.maxDelegationDepth !== null &&
+    inRange(limits.maxDelegationDepth, COMPANY_LIMIT_RANGES.maxDelegationDepth) &&
+    inRange(limits.maxModelTurns, COMPANY_LIMIT_RANGES.maxModelTurns) &&
+    inRange(limits.maxToolCalls, COMPANY_LIMIT_RANGES.maxToolCalls) &&
+    inRange(limits.maxTotalTokens, COMPANY_LIMIT_RANGES.maxTotalTokens) &&
+    inRange(limits.timeoutSeconds, COMPANY_LIMIT_RANGES.timeoutSeconds) &&
+    cost !== null &&
+    cost > 0 &&
+    cost <= NO_POLICY_AGENT_LIMITS.maxCostMicros
+  );
+}
+
+const agentLimitsBlock = (document: unknown) => {
+  const policy = isRecord(document) ? document.organization_policy : undefined;
+  const block = isRecord(policy) ? policy.agent_limits : undefined;
+  return isRecord(block) ? block : {};
+};
+
+/** What a document itself sets, for showing. Null when publishing would refuse to read it. */
+export function companyLimitsIn(document: unknown): CompanyAgentLimits | null {
+  const effective = agentLimitsFromPolicyDocument(document);
+  if (!effective) return null;
+  const block = agentLimitsBlock(document);
+  const set = (name: string, value: number) => (block[name] === undefined ? null : value);
+  return {
+    maxDelegationDepth: effective.maxDelegationDepth,
+    maxModelTurns: set('max_model_turns', effective.maxModelTurns),
+    maxToolCalls: set('max_tool_calls', effective.maxToolCalls),
+    maxTotalTokens: set('max_total_tokens', effective.maxTotalTokens),
+    maxCostUsd: typeof block.max_cost_usd === 'string' ? block.max_cost_usd : null,
+    timeoutSeconds: set('timeout_seconds', effective.timeoutSeconds),
+  };
+}
+
+/**
+ * The next document: the one in force with its agent limits replaced, and everything else in it kept as it
+ * is. A document may also hold what may be sent to a model (`denyClasses`, `allowedRegions`), and setting
+ * agent limits must never drop that.
+ *
+ * Handing on takes a number at once as well as a depth. A run waits for each assistant it asks before it
+ * asks another, so one is all a run can use, and one is what is written.
+ */
+export function withCompanyLimits(
+  document: unknown,
+  limits: CompanyAgentLimits,
+): Record<string, unknown> {
+  const kept = isRecord(document) ? document : {};
+  const policy = isRecord(kept.organization_policy) ? kept.organization_policy : {};
+  const fields: Record<string, unknown> = {
+    max_delegation_depth: limits.maxDelegationDepth,
+    max_delegation_fan_out: limits.maxDelegationDepth > 0 ? 1 : 0,
+    max_model_turns: limits.maxModelTurns,
+    max_tool_calls: limits.maxToolCalls,
+    max_total_tokens: limits.maxTotalTokens,
+    max_cost_usd: limits.maxCostUsd,
+    timeout_seconds: limits.timeoutSeconds,
+  };
+  const others = Object.entries(agentLimitsBlock(document)).filter(([name]) => !(name in fields));
+  const named = Object.entries(fields).filter(([, value]) => value !== null);
+  return {
+    ...kept,
+    organization_policy: { ...policy, agent_limits: Object.fromEntries([...others, ...named]) },
   };
 }

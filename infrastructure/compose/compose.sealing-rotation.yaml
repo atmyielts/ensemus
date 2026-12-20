@@ -1,0 +1,15 @@
+# Optional. Gives the four services that open stored secrets the key before the current one, while the sealing
+# key is being changed (ADR-073 D2, docs/guides/operator/secrets.md). Use it with compose.yaml, on every
+# command, until `node dist/ops.js sealing status` says that nothing needs the old key. Then leave it out again.
+x-previous-key: &previous-key
+  environment:
+    SECRET_SEALING_PREVIOUS_PRIVATE_KEY_FILE: /run/secrets/sealing_previous_private_key.pem
+  secrets: [sealing_previous_private_key.pem]
+services:
+  worker: *previous-key
+  agent-worker: *previous-key
+  connector-worker: *previous-key
+  mail-worker: *previous-key
+secrets:
+  sealing_previous_private_key.pem:
+    file: ${ENSEMUS_SECRETS_DIR:-../../.local/secrets}/sealing_previous_private_key.pem

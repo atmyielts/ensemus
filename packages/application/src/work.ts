@@ -4,6 +4,7 @@ import {
   actorOf,
   appendAudit,
   artifacts,
+  clients,
   domainEvents,
   externalActions,
   memberships,
@@ -11,9 +12,11 @@ import {
   outboxEvents,
   projects,
   users,
+  withMemberTenantTx,
   withTenantTx,
   workArtifacts,
   workAssignments,
+  workComments,
   workDependencies,
   workTransitions,
   workUnits,
@@ -30,6 +33,7 @@ import {
   workReviewActionFromContentHash,
 } from '@ensemus/domain/approval';
 import { isTerminalWorkControl, type TerminalWorkControl } from './ai/terminal-work-control';
+import { readableWork } from './work-access';
 import { workTitleInput } from './work-title';
 import {
   can,
@@ -55,6 +59,8 @@ import {
   eq,
   exists,
   getTableColumns,
+  gte,
+  ilike,
   inArray,
   isNotNull,
   lt,
@@ -76,6 +82,12 @@ import {
   onApprovalClosedInTx,
 } from './external-actions';
 import { idFromRequest } from './request-id';
+import {
+  decodeSortCursor,
+  decodeTimeCursor,
+  encodeSortCursor,
+  encodeTimeCursor,
+} from './time-cursor';
 import { heldReviewArtifactIdsInTx } from './work-review-control';
 import {
   consumeDelegatedWorkDisposition,
@@ -236,12 +248,26 @@ export async function assertActiveMember(tx: Tx, membershipId: string) {
   if (member.status !== 'active') throw new AppError('INVALID_INPUT');
 }
 
-async function assertProjectInTenant(tx: Tx, projectId: string) {
+/**
+ * Refuses work for a project that is put away, itself or with its client. The row is locked first, so neither
+ * can be put away as empty while work is being added (project-pages.ts). Answers whether this person can see
+ * the project at all, and never says more than that.
+ */
+export async function assertProjectTakesWork(tx: Tx, projectId: string): Promise<boolean> {
   const [project] = await tx
-    .select({ id: projects.id })
+    .select({ archivedAt: projects.archivedAt, clientId: projects.clientId })
     .from(projects)
-    .where(eq(projects.id, projectId));
-  if (!project) throw foreignReference();
+    .where(eq(projects.id, projectId))
+    .for('share');
+  if (!project) return false;
+  const [client] = project.clientId
+    ? await tx
+        .select({ archivedAt: clients.archivedAt })
+        .from(clients)
+        .where(eq(clients.id, project.clientId))
+    : [];
+  if (project.archivedAt || client?.archivedAt) throw new AppError('PROJECT_ARCHIVED');
+  return true;
 }
 
 /**
@@ -264,6 +290,32 @@ export async function createWorkUnitInTx(
   raw: z.input<typeof createWorkInput>,
   hierarchy: { parentId: string } | undefined = undefined,
 ) {
+  const id = await insertWorkUnitInTx(tx, context, raw, hierarchy, 'user');
+  // The AFTER INSERT scope mirror and the contributor assignment now exist. Reading in this
+  // subsequent statement applies the actual Work ACL, including creating Work for another owner.
+  return loadReadable(tx, context, id);
+}
+
+/**
+ * Work a schedule makes for the person it belongs to (ADR-040). It answers with the ID alone: the worker has
+ * no need to read the work back, so the rule on who may read work gives it no way to.
+ */
+export function createScheduledWorkInTx(
+  tx: Tx,
+  context: TenantContext,
+  raw: z.input<typeof createWorkInput>,
+): Promise<string> {
+  if (context.actorType !== 'delegated') throw new AppError('FORBIDDEN');
+  return insertWorkUnitInTx(tx, context, raw, undefined, actorOf(context).actorType);
+}
+
+async function insertWorkUnitInTx(
+  tx: Tx,
+  context: TenantContext,
+  raw: z.input<typeof createWorkInput>,
+  hierarchy: { parentId: string } | undefined,
+  auditActor: 'user' | 'service' | 'agent',
+): Promise<string> {
   if (!can(context.role, 'work.create')) throw new AppError('FORBIDDEN');
   const parsed = createWorkInput.safeParse(raw);
   if (!parsed.success) throw new AppError('INVALID_INPUT');
@@ -285,12 +337,13 @@ export async function createWorkUnitInTx(
     : randomUUID();
   const owner = input.ownerMembershipId ?? context.membershipId;
   await assertActiveMember(tx, owner);
-  if (input.projectId) await assertProjectInTenant(tx, input.projectId);
+  if (input.projectId && !(await assertProjectTakesWork(tx, input.projectId)))
+    throw foreignReference();
   const asksForReceipt = input.completionCriteria.some(
     (criterion) => criterion.kind === 'external_receipt',
   );
   if (asksForReceipt && !(await hasActionConnection(tx))) throw new AppError('INVALID_INPUT');
-  const [row] = await tx
+  const inserted = await tx
     .insert(workUnits)
     .values({
       organizationId: context.organizationId,
@@ -306,9 +359,9 @@ export async function createWorkUnitInTx(
       completionCriteria: input.completionCriteria,
       executionPlan: input.executionPlan ?? null,
     })
-    .onConflictDoNothing()
-    .returning();
-  if (!row) return loadReadable(tx, context, id);
+    .onConflictDoNothing();
+  if (inserted.rowCount === 0) return id;
+  if (inserted.rowCount !== 1) throw new AppError('INVALID_STATE');
   await tx.insert(workAssignments).values({
     organizationId: context.organizationId,
     workUnitId: id,
@@ -326,13 +379,13 @@ export async function createWorkUnitInTx(
   });
   await appendAudit(tx, {
     organizationId: context.organizationId,
-    actorType: 'user',
+    actorType: auditActor,
     actorId: context.membershipId,
     action: 'work.created',
     targetRef: `work_unit:${id}`,
     decision: 'allow',
   });
-  return row as WorkRow;
+  return id;
 }
 
 export function getWorkUnit(database: AppDatabase, context: TenantContext, id: string) {
@@ -355,7 +408,7 @@ function onTheWork(me: string) {
 /** The visibility rule from the policy, expressed in SQL so that filtering happens in the query. */
 export function visibleTo(context: TenantContext) {
   if (context.actorType !== 'service')
-    return sql`knowledge.can_read_work(${workUnits.id},${context.membershipId}::uuid)`;
+    return readableWork(workUnits.id, sql`${context.membershipId}::uuid`);
   const elevated = context.role === 'owner' || context.role === 'admin';
   return or(
     inArray(workUnits.classification, ['public', 'internal']),
@@ -364,45 +417,148 @@ export function visibleTo(context: TenantContext) {
   );
 }
 
+export type WorkSort = 'newest' | 'due' | 'status';
+
+/** What a work list is narrowed to. Each part only ever narrows what the reader can already see. */
+export type WorkFilter = {
+  status?: WorkState;
+  ownerMembershipId?: string;
+  clientId?: string;
+  projectId?: string;
+  due?: 'overdue' | 'week';
+  /** Words in the title, in any case. */
+  text?: string;
+  /** Only work that this member can read as well, by the same rule (ADR-076). */
+  alsoReadableBy?: string;
+};
+
+/** Work still moving comes before work that has ended, and what needs a person comes first of all. */
+const STATUS_ORDER: readonly WorkState[] = [
+  'blocked',
+  'failed',
+  'awaiting_approval',
+  'verifying',
+  'running',
+  'ready',
+  'queued',
+  'completed',
+  'cancelled',
+];
+const statusRank = sql<number>`array_position(array[${sql.join(
+  STATUS_ORDER.map((status) => sql`${status}`),
+  sql`, `,
+)}]::text[], ${workUnits.status})`;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Monday to Sunday around this day. Due dates are whole UTC days, so a week is too. */
+export function weekAround(now: Date): { from: Date; to: Date } {
+  const today = startOfUtcDay(now);
+  const from = new Date(today.getTime() - ((today.getUTCDay() + 6) % 7) * DAY_MS);
+  return { from, to: new Date(from.getTime() + 7 * DAY_MS) };
+}
+
+const likePattern = (text: string) =>
+  `%${text
+    .trim()
+    .slice(0, 200)
+    .replace(/[\\%_]/g, '\\$&')}%`;
+
+/** Always starts from what this person may read, so no list, board, calendar or count can leave that out. */
+function matching(context: TenantContext, filter: WorkFilter, now: Date) {
+  const unfinished = notInArray(workUnits.status, ['completed', 'cancelled']);
+  const week = weekAround(now);
+  return and(
+    visibleTo(context),
+    filter.status ? eq(workUnits.status, filter.status) : undefined,
+    filter.ownerMembershipId
+      ? eq(workUnits.ownerMembershipId, filter.ownerMembershipId)
+      : undefined,
+    filter.projectId ? eq(workUnits.projectId, filter.projectId) : undefined,
+    filter.clientId
+      ? exists(
+          sql`(select 1 from ${projects} where ${projects.id} = ${workUnits.projectId}
+               and ${projects.clientId} = ${filter.clientId}::uuid)`,
+        )
+      : undefined,
+    filter.due === 'overdue'
+      ? and(unfinished, lt(workUnits.dueAt, startOfUtcDay(now)))
+      : filter.due === 'week'
+        ? and(unfinished, gte(workUnits.dueAt, week.from), lt(workUnits.dueAt, week.to))
+        : undefined,
+    filter.text?.trim() ? ilike(workUnits.title, likePattern(filter.text)) : undefined,
+    filter.alsoReadableBy
+      ? readableWork(workUnits.id, sql`${filter.alsoReadableBy}::uuid`)
+      : undefined,
+  );
+}
+
+/** Rows after a cursor, in each order a list offers. Newest keeps the cursor the API has always given. */
+function afterCursor(sort: WorkSort, cursor: string | undefined): SQL | undefined {
+  if (!cursor) return undefined;
+  if (sort === 'newest') {
+    const { at, id } = decodeTimeCursor(cursor);
+    return sql`(${workUnits.createdAt}, ${workUnits.id}) < (${at}::timestamptz, ${id}::uuid)`;
+  }
+  const { key, at, id } = decodeSortCursor(cursor, sort);
+  const older = sql`(${workUnits.createdAt}, ${workUnits.id}) < (${at}::timestamptz, ${id}::uuid)`;
+  if (sort === 'status') {
+    if (key === null || !/^\d+$/.test(key)) throw new AppError('INVALID_INPUT');
+    return sql`(${statusRank} > ${Number(key)} or (${statusRank} = ${Number(key)} and ${older}))`;
+  }
+  if (key === null) return sql`(${workUnits.dueAt} is null and ${older})`;
+  if (/^\d+$/.test(key)) throw new AppError('INVALID_INPUT');
+  return sql`(${workUnits.dueAt} > ${key}::timestamptz or ${workUnits.dueAt} is null
+    or (${workUnits.dueAt} = ${key}::timestamptz and ${older}))`;
+}
+
+const newestFirst = [desc(workUnits.createdAt), desc(workUnits.id)];
+const dueFirst = sql`${workUnits.dueAt} asc nulls last`;
+const ORDERS: Record<WorkSort, SQL[]> = {
+  newest: newestFirst,
+  due: [dueFirst, ...newestFirst],
+  status: [sql`${statusRank} asc`, ...newestFirst],
+};
+
 export async function listWorkUnits(
   database: AppDatabase,
   context: TenantContext,
-  options: { status?: WorkState; cursor?: string; limit?: number; projectId?: string } = {},
+  options: WorkFilter & { sort?: WorkSort; cursor?: string; limit?: number } = {},
+  now = new Date(),
 ) {
-  const limit = Math.min(options.limit ?? PAGE_SIZE, PAGE_SIZE);
-  const cursor = options.cursor ? decodeCursor(options.cursor) : null;
+  const { sort = 'newest', cursor, limit: asked, ...filter } = options;
+  const limit = Math.min(asked ?? PAGE_SIZE, PAGE_SIZE);
+  const after = afterCursor(sort, cursor);
   const rows = await withTenantTx(database, context, (tx) =>
     tx
       .select({
         ...getTableColumns(workUnits),
         // As text, because a JavaScript date would round microseconds away and skip rows.
         cursorAt: sql<string>`${workUnits.createdAt}::text`,
+        cursorDue: sql<string | null>`${workUnits.dueAt}::text`,
+        cursorRank: sql<string>`${statusRank}::text`,
       })
       .from(workUnits)
-      .where(
-        and(
-          visibleTo(context),
-          options.status ? eq(workUnits.status, options.status) : undefined,
-          options.projectId ? eq(workUnits.projectId, options.projectId) : undefined,
-          cursor
-            ? or(
-                sql`${workUnits.createdAt} < ${cursor.at}::timestamptz`,
-                and(
-                  sql`${workUnits.createdAt} = ${cursor.at}::timestamptz`,
-                  lt(workUnits.id, cursor.id),
-                ),
-              )
-            : undefined,
-        ),
-      )
-      .orderBy(desc(workUnits.createdAt), desc(workUnits.id))
+      .where(and(matching(context, filter, now), after))
+      .orderBy(...ORDERS[sort])
       .limit(limit + 1),
   );
-  const items = rows.slice(0, limit).map(({ cursorAt: _unused, ...row }) => row);
-  const last = rows[limit - 1];
+  const items = rows
+    .slice(0, limit)
+    .map(({ cursorAt: _at, cursorDue: _due, cursorRank: _rank, ...row }) => row);
+  const last = rows.length > limit ? rows[limit - 1] : undefined;
   return {
     items,
-    nextCursor: rows.length > limit && last ? encodeCursor(last.cursorAt, last.id) : null,
+    nextCursor: !last
+      ? null
+      : sort === 'newest'
+        ? encodeTimeCursor(last.cursorAt, last.id)
+        : encodeSortCursor(
+            sort,
+            sort === 'due' ? last.cursorDue : last.cursorRank,
+            last.cursorAt,
+            last.id,
+          ),
   };
 }
 
@@ -414,12 +570,22 @@ export async function listWorkOverview(
   database: AppDatabase,
   context: TenantContext,
   options: Parameters<typeof listWorkUnits>[2] = {},
+  now = new Date(),
 ) {
-  const page = await listWorkUnits(database, context, options);
-  const ids = page.items.map((work) => work.id);
-  if (ids.length === 0) return { ...page, items: [] };
-  const now = new Date();
-  const { owners, files, approved, receipts } = await withTenantTx(
+  const page = await listWorkUnits(database, context, options, now);
+  return { ...page, items: await withOverview(database, context, page.items, now) };
+}
+
+/** Adds what a list says about each piece of work, and the facts that decide what its reader may do. */
+async function withOverview(
+  database: AppDatabase,
+  context: TenantContext,
+  rows: readonly WorkRow[],
+  now: Date,
+) {
+  const ids = rows.map((work) => work.id);
+  if (ids.length === 0) return [];
+  const { owners, files, approved, receipts, mine, waiting } = await withTenantTx(
     database,
     context,
     async (tx) => ({
@@ -430,7 +596,7 @@ export async function listWorkOverview(
         .where(
           inArray(
             memberships.id,
-            page.items.map((work) => work.ownerMembershipId),
+            rows.map((work) => work.ownerMembershipId),
           ),
         ),
       files: await tx
@@ -447,40 +613,140 @@ export async function listWorkOverview(
         .from(approvals)
         .where(and(inArray(approvals.workUnitId, ids), eq(approvals.status, 'approved'))),
       receipts: await countVerifiedReceiptsByWork(tx, ids),
+      mine: await tx
+        .select({ workUnitId: workAssignments.workUnitId })
+        .from(workAssignments)
+        .where(
+          and(
+            inArray(workAssignments.workUnitId, ids),
+            eq(workAssignments.membershipId, context.membershipId),
+          ),
+        ),
+      waiting: await tx
+        .selectDistinct({ workUnitId: workDependencies.dependentId })
+        .from(workDependencies)
+        .leftJoin(workUnits, eq(workUnits.id, workDependencies.prerequisiteId))
+        .where(
+          and(
+            inArray(workDependencies.dependentId, ids),
+            sql`${prerequisiteStatus()} is distinct from 'completed'`,
+          ),
+        ),
     }),
   );
   const ownerName = new Map(owners.map((owner) => [owner.membershipId, owner.name]));
-  return {
-    ...page,
-    items: page.items.map((work) => ({
-      ...work,
-      ownerName: ownerName.get(work.ownerMembershipId) ?? null,
-      evidence: countEvidence(
-        work,
-        files.filter((file) => file.workUnitId === work.id),
-        approved.filter((review) => review.workUnitId === work.id),
-        receipts.get(work.id) ?? 0,
-        now,
-      ),
-    })),
-  };
+  const assigned = new Set(mine.map((row) => row.workUnitId));
+  const heldUp = new Set(waiting.map((row) => row.workUnitId));
+  return rows.map((work) => ({
+    ...work,
+    ownerName: ownerName.get(work.ownerMembershipId) ?? null,
+    evidence: countEvidence(
+      work,
+      files.filter((file) => file.workUnitId === work.id),
+      approved.filter((review) => review.workUnitId === work.id),
+      receipts.get(work.id) ?? 0,
+      now,
+    ),
+    canChange: canChangeWork(accessFacts(work, assigned.has(work.id)), viewer(context)),
+    isHeldUp: heldUp.has(work.id),
+  }));
 }
 
-const encodeCursor = (at: string, id: string) =>
-  Buffer.from(JSON.stringify([at, id])).toString('base64url');
+/** Enough of each status to work from. The rest is one link away in the list. */
+const BOARD_COLUMN_SIZE = 20;
 
-// A timestamp exactly as PostgreSQL wrote it, or the ISO form of an older cursor, and nothing else.
-const CURSOR_TIME = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}(:\d{2})?)$/;
+/**
+ * The same list, gathered by status. Each column has its true count, worked out from what this person can
+ * read, and only its first cards, most urgent first.
+ */
+export async function getWorkBoard(
+  database: AppDatabase,
+  context: TenantContext,
+  filter: WorkFilter = {},
+  now = new Date(),
+) {
+  const rows = await withTenantTx(database, context, async (tx) => {
+    const ranked = tx
+      .select({
+        id: workUnits.id,
+        place:
+          sql<number>`(row_number() over (partition by ${workUnits.status} order by ${dueFirst}, ${workUnits.createdAt} desc, ${workUnits.id} desc))::int`.as(
+            'place',
+          ),
+        total: sql<number>`(count(*) over (partition by ${workUnits.status}))::int`.as('total'),
+      })
+      .from(workUnits)
+      .where(matching(context, filter, now))
+      .as('ranked');
+    return tx
+      .select({ work: getTableColumns(workUnits), place: ranked.place, total: ranked.total })
+      .from(ranked)
+      .innerJoin(workUnits, eq(workUnits.id, ranked.id))
+      .where(sql`${ranked.place} <= ${BOARD_COLUMN_SIZE}`)
+      .orderBy(asc(ranked.place));
+  });
+  const items = await withOverview(
+    database,
+    context,
+    rows.map((row) => row.work),
+    now,
+  );
+  const totals = new Map(rows.map((row) => [row.work.status, row.total]));
+  return STATUS_BOARD.map((status) => ({
+    status,
+    total: totals.get(status) ?? 0,
+    items: items.filter((item) => item.status === status),
+  }));
+}
 
-function decodeCursor(cursor: string): { at: string; id: string } {
-  try {
-    const parsed = z
-      .tuple([z.string().regex(CURSOR_TIME), idSchema])
-      .parse(JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')));
-    return { at: parsed[0], id: parsed[1] };
-  } catch {
-    throw new AppError('INVALID_INPUT');
-  }
+/** The order work moves in, which is the order its columns are read in. */
+const STATUS_BOARD: readonly WorkState[] = [
+  'queued',
+  'ready',
+  'running',
+  'blocked',
+  'awaiting_approval',
+  'verifying',
+  'failed',
+  'completed',
+  'cancelled',
+];
+
+/** A busy month is cut here, and the page says so rather than quietly showing part of it. */
+export const CALENDAR_LIMIT = 400;
+
+/** Work due between two days, for a calendar. Only a title and a status, and only what this person can read. */
+export async function listWorkDueBetween(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { from: Date; to: Date; filter?: WorkFilter },
+  now = new Date(),
+) {
+  const rows = await withTenantTx(database, context, (tx) =>
+    tx
+      .select({
+        id: workUnits.id,
+        title: workUnits.title,
+        status: workUnits.status,
+        dueAt: workUnits.dueAt,
+      })
+      .from(workUnits)
+      .where(
+        and(
+          matching(context, input.filter ?? {}, now),
+          gte(workUnits.dueAt, input.from),
+          lt(workUnits.dueAt, input.to),
+        ),
+      )
+      .orderBy(asc(workUnits.dueAt), desc(workUnits.createdAt), desc(workUnits.id))
+      .limit(CALENDAR_LIMIT + 1),
+  );
+  return {
+    items: rows
+      .slice(0, CALENDAR_LIMIT)
+      .flatMap(({ dueAt, ...row }) => (dueAt ? [{ ...row, dueAt }] : [])),
+    isCut: rows.length > CALENDAR_LIMIT,
+  };
 }
 
 const HOME_LIST_SIZE = 12;
@@ -494,7 +760,6 @@ export function listMyWork(database: AppDatabase, context: TenantContext, now = 
     onTheWork(context.membershipId),
     notInArray(workUnits.status, ['completed', 'cancelled']),
   );
-  const dueFirst = sql`${workUnits.dueAt} asc nulls last`;
   return withTenantTx(database, context, async (tx) => {
     const attention = await tx
       .select()
@@ -564,12 +829,22 @@ export async function updateWorkUnit(
   });
 }
 
+// Private prerequisites still block. A missing status is unfinished, never permission to advance.
+function prerequisiteStatus() {
+  return sql<string>`coalesce(${workUnits.status},work.prerequisite_status(${workDependencies.dependentId},${workDependencies.prerequisiteId}))`;
+}
+
 export async function incompletePrerequisites(tx: Tx, id: string) {
   const [row] = await tx
     .select({ n: sql<number>`count(*)::int` })
     .from(workDependencies)
-    .innerJoin(workUnits, eq(workUnits.id, workDependencies.prerequisiteId))
-    .where(and(eq(workDependencies.dependentId, id), ne(workUnits.status, 'completed')));
+    .leftJoin(workUnits, eq(workUnits.id, workDependencies.prerequisiteId))
+    .where(
+      and(
+        eq(workDependencies.dependentId, id),
+        sql`${prerequisiteStatus()} is distinct from 'completed'`,
+      ),
+    );
   return row?.n ?? 0;
 }
 
@@ -933,6 +1208,76 @@ export async function closeReviewsForLostAccess(
       tell: [work.ownerMembershipId, review.requestedBy],
     });
   }
+  // Last, so a notice written just above to someone who has lost the work is closed as well.
+  await closeNoticesForLostAccess(tx, scope);
+}
+
+/** The Work Unit a notice is about, or null. The shape is checked first, so a cast can never fail. */
+export const noticeWorkId = sql`case when ${notifications.targetRef} ~ '^work_unit:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+  then substring(${notifications.targetRef} from 11)::uuid end`;
+
+/**
+ * Closes unread notices about work their reader can no longer see. Opening one would show nothing, and the
+ * mail worker sends nothing about a notice already read, so this is what stops the email as well. With no
+ * scope it covers everyone in the company, for the periodic check: a client's readers can change too.
+ */
+export async function closeNoticesForLostAccess(
+  tx: Tx,
+  scope: { workUnitId: string } | { approverMembershipId: string } | null,
+) {
+  const closed = await tx
+    .update(notifications)
+    .set({ readAt: sql`now()`, remindAt: null })
+    .where(
+      and(
+        sql`${notifications.readAt} is null`,
+        scope === null
+          ? undefined
+          : 'workUnitId' in scope
+            ? eq(notifications.targetRef, `work_unit:${canonicalId(scope.workUnitId)}`)
+            : eq(notifications.recipientMembershipId, scope.approverMembershipId),
+        noticeIsHidden(notifications.recipientMembershipId),
+      ),
+    )
+    .returning({ id: notifications.id });
+  return closed.length;
+}
+
+/**
+ * Whether a notice is about work this person may not see. Only work that exists can be hidden from
+ * someone, so a reference to nothing is left for its own page to answer.
+ */
+export function noticeIsHidden(reader: SQL | typeof notifications.recipientMembershipId) {
+  return sql`exists (
+    select 1 from knowledge.structured_record_catalog about
+    where about.organization_id = ${notifications.organizationId} and about.record_kind = 'work_unit'
+      and about.record_id = ${noticeWorkId}
+      and not ${readableWork(sql`about.record_id`, reader)})`;
+}
+
+/**
+ * Closes what waits on people who have left, for a removal that could not do it itself. An administrator's
+ * removal closes these as it happens. One a company's identity provider sent over SCIM arrives at the web
+ * tier as a service, which reads no work (0741), so the platform worker does it here, on the tenant's next
+ * upkeep pass. Nobody can approve meanwhile: an approval is decided only by its own active approver.
+ */
+export async function closeReviewsOfDepartedMembers(
+  database: AppDatabase,
+  context: TenantContext,
+): Promise<number> {
+  const departed = await withTenantTx(database, context, (tx) =>
+    tx
+      .selectDistinct({ membershipId: approvals.approverMembershipId })
+      .from(approvals)
+      .innerJoin(memberships, eq(memberships.id, approvals.approverMembershipId))
+      .where(and(eq(approvals.status, 'pending'), ne(memberships.status, 'active')))
+      .limit(50),
+  );
+  for (const { membershipId } of departed)
+    await withTenantTx(database, context, (tx) =>
+      closeReviewsForLostAccess(tx, context, { approverMembershipId: membershipId }),
+    );
+  return departed.length;
 }
 
 const MAX_REASON_LENGTH = 2000;
@@ -957,6 +1302,9 @@ export async function applyTransition(
     ...(reason !== undefined ? { reason } : {}),
   });
   if (!decision.ok) throw new AppError(decision.reason);
+  // Going round again is new work, and nothing new goes into something put away.
+  if (current.projectId && (current.status === 'completed' || current.status === 'failed'))
+    await assertProjectTakesWork(tx, current.projectId);
 
   return persistWorkTransition<WorkRow>(
     tx,
@@ -998,6 +1346,7 @@ async function persistWorkTransition<Row extends WorkTransitionMetadata>(
     runId?: string;
     hasExecutionPlan: boolean;
     basis: 'owner_confirmed' | 'evidence' | null;
+    terminalControl?: TerminalWorkControl;
   },
   write: (patch: WorkTransitionPatch) => Promise<Row>,
 ): Promise<Row> {
@@ -1074,7 +1423,16 @@ async function persistWorkTransition<Row extends WorkTransitionMetadata>(
 
   // Finished work has nothing left to decide, so nobody is left being asked.
   if (to === 'cancelled' || to === 'completed' || to === 'failed') {
-    await closeApprovals(tx, context, row, ['pending'], 'WORK_FINISHED');
+    if (options.terminalControl) {
+      if (!isTerminalWorkControl(options.terminalControl, tx, context))
+        throw new AppError('FORBIDDEN');
+      for (const review of await options.terminalControl.closeReviews())
+        await recordApprovalClosed(tx, context, row, review.id, {
+          reason: 'WORK_FINISHED',
+          kind: CLOSED_WITH_THE_WORK.WORK_FINISHED,
+          tell: [review.requestedBy],
+        });
+    } else await closeApprovals(tx, context, row, ['pending'], 'WORK_FINISHED');
   }
   // Going round again starts afresh: a review from an earlier round is not a review of this one.
   if (to === 'ready' && (current.status === 'completed' || current.status === 'failed')) {
@@ -1114,22 +1472,26 @@ export async function releaseTerminalWorkInTx(
       context,
       current,
       to,
-      { hasExecutionPlan: control.hasExecutionPlan, basis: null },
+      { hasExecutionPlan: control.hasExecutionPlan, basis: null, terminalControl: control },
       (patch) => control.write(patch),
     );
   };
   if (control.runStatus === 'completed' || control.runStatus === 'outcome_unverified') {
     if (control.current.status !== 'running') return;
     const checking = await transition('verifying');
-    await closeOutdatedReviewsByHash(tx, context, checking, async () =>
-      actionHash(
-        workReviewActionFromContentHash(
-          checking.id,
-          control.contentSha256,
-          await control.visibleArtifactIds(),
-        ),
+    const hash = actionHash(
+      workReviewActionFromContentHash(
+        checking.id,
+        control.contentSha256,
+        await control.visibleArtifactIds(),
       ),
     );
+    for (const review of await control.closeReviews(hash))
+      await recordApprovalClosed(tx, context, checking, review.id, {
+        reason: 'CONTENT_CHANGED',
+        kind: 'approval.outdated',
+        tell: [review.requestedBy],
+      });
     return;
   }
   if (['ready', 'awaiting_approval', 'verifying'].includes(control.current.status))
@@ -1362,11 +1724,11 @@ export function removeStoppedHiddenPrerequisites(
     const stopped = await tx
       .select({ id: workDependencies.prerequisiteId })
       .from(workDependencies)
-      .innerJoin(workUnits, eq(workUnits.id, workDependencies.prerequisiteId))
+      .leftJoin(workUnits, eq(workUnits.id, workDependencies.prerequisiteId))
       .where(
         and(
           eq(workDependencies.dependentId, input.dependentId),
-          eq(workUnits.status, 'cancelled'),
+          sql`${prerequisiteStatus()} = 'cancelled'`,
           not(visibleTo(context) as SQL),
         ),
       );
@@ -1419,7 +1781,6 @@ async function moveOwner(
   context: TenantContext,
   current: WorkRow,
   input: { id: string; expectedVersion: number; ownerMembershipId: string },
-  auditReason?: string,
 ) {
   if (current.version !== input.expectedVersion) throw new AppError('VERSION_CONFLICT');
   const owner = canonicalId(input.ownerMembershipId);
@@ -1443,7 +1804,7 @@ async function moveOwner(
     classification: current.classification,
     payload: { work_unit_id: input.id, owner_membership_id: owner },
   });
-  await auditAction(tx, context, 'work.owner_changed', `work_unit:${input.id}`, auditReason);
+  await auditAction(tx, context, 'work.owner_changed', `work_unit:${input.id}`);
   await notify(tx, context, [owner], 'work.assigned', `work_unit:${input.id}`);
   // Ownership grants access, so moving it can take access away from a reviewer.
   await closeReviewsForLostAccess(tx, context, { workUnitId: input.id });
@@ -1460,35 +1821,35 @@ const DISABLED_OWNER_LIST_SIZE = 50;
  */
 export async function listWorkWithDisabledOwner(database: AppDatabase, context: TenantContext) {
   if (!can(context.role, 'member.manage')) throw new AppError('FORBIDDEN');
-  const ownerDisabled = ne(memberships.status, 'active');
+  const ownedAndReadable = and(eq(memberships.status, 'disabled'), visibleTo(context));
   const newestFirst = desc(workUnits.updatedAt);
   return withTenantTx(database, context, async (tx) => {
     const visible = await tx
       .select({ id: workUnits.id, title: workUnits.title, status: workUnits.status })
       .from(workUnits)
       .innerJoin(memberships, eq(memberships.id, workUnits.ownerMembershipId))
-      .where(and(ownerDisabled, visibleTo(context)))
+      .where(ownedAndReadable)
       .orderBy(newestFirst)
       .limit(DISABLED_OWNER_LIST_SIZE);
-    const hidden = can(context.role, 'work.recover_owner')
-      ? await tx
-          .select({ id: workUnits.id, version: workUnits.version, status: workUnits.status })
-          .from(workUnits)
-          .innerJoin(memberships, eq(memberships.id, workUnits.ownerMembershipId))
-          .where(and(ownerDisabled, not(visibleTo(context) as SQL)))
-          .orderBy(newestFirst)
-          .limit(DISABLED_OWNER_LIST_SIZE)
-      : [];
-    return { visible, hidden };
+
+    if (!can(context.role, 'work.recover_owner')) return { visible, hidden: [] };
+
+    // Compute exclusions in the caller's normal RLS scope, including inherited and parent access.
+    const readableIds = tx
+      .select({ id: workUnits.id })
+      .from(workUnits)
+      .innerJoin(memberships, eq(memberships.id, workUnits.ownerMembershipId))
+      .where(ownedAndReadable);
+    const { rows } = await tx.execute<{ id: string; version: string; status: string }>(
+      sql`select id, version::text, status from work.list_disabled_owner_recovery(array(${readableIds}))`,
+    );
+    return { visible, hidden: rows.map((row) => ({ ...row, version: Number(row.version) })) };
   });
 }
 
 /**
- * The way back to work nobody can reach (WORK-03). Restricted work is closed to everyone but the people
- * on it, so when its owner is disabled nobody active can read, stop or reassign it, and its files can
- * never be deleted. An organization owner may name a new owner. That is all this does: it shows them
- * nothing, and it grants them nothing unless they name themselves, which goes on the record the same
- * way. Work whose owner is still here gives the same answer as work that does not exist.
+ * Repairs ownership without serving the Work body through the recovery path. The database
+ * admits the exact disabled-owner Work, names an active recipient, and records the change.
  */
 export async function recoverWorkOwner(
   database: AppDatabase,
@@ -1496,33 +1857,40 @@ export async function recoverWorkOwner(
   input: { id: string; expectedVersion: number; ownerMembershipId: string },
 ) {
   if (!can(context.role, 'work.recover_owner')) throw new AppError('FORBIDDEN');
-  return withTenantTx(database, context, async (tx) => {
-    const [current] = await tx
-      .select()
-      .from(workUnits)
-      .where(eq(workUnits.id, input.id))
-      .for('update');
-    if (!current) throw new AppError('NOT_FOUND');
-    const [owner] = await tx
-      .select({ status: memberships.status })
-      .from(memberships)
-      .where(eq(memberships.id, current.ownerMembershipId));
-    if (owner?.status === 'active') throw new AppError('NOT_FOUND');
-    const row = await moveOwner(tx, context, current, input, 'OWNER_DISABLED');
-    const otherOwners = await tx
-      .select({ id: memberships.id })
-      .from(memberships)
-      .where(and(eq(memberships.role, 'owner'), eq(memberships.status, 'active')));
-    // Not a link to the work, which most of them still may not open.
-    await notify(
-      tx,
-      context,
-      otherOwners.map(({ id }) => id),
-      'work.owner_recovered',
-      `membership:${input.ownerMembershipId}`,
-    );
-    return row;
-  });
+  const work = idSchema.safeParse(input.id);
+  const recipient = idSchema.safeParse(input.ownerMembershipId);
+  if (!work.success || !recipient.success || !Number.isSafeInteger(input.expectedVersion))
+    throw new AppError('INVALID_INPUT');
+  try {
+    await withTenantTx(database, context, async (tx) => {
+      const { rows } = await tx.execute<{ outcome: string }>(
+        sql`select work.recover_disabled_owner(${work.data}::uuid,${input.expectedVersion}::bigint,
+          ${recipient.data}::uuid) as outcome`,
+      );
+      const outcome = rows[0]?.outcome;
+      switch (outcome) {
+        case 'RECOVERED':
+          // The old owner was already disabled, so this cannot newly revoke their access.
+          // Preserve the normal review housekeeping where the caller can read the work.
+          await closeReviewsForLostAccess(tx, context, { workUnitId: work.data });
+          return;
+        case 'FOREIGN_REFERENCE':
+          throw foreignReference();
+        case 'FORBIDDEN':
+        case 'INVALID_INPUT':
+        case 'NOT_FOUND':
+        case 'TENANT_READ_ONLY':
+        case 'VERSION_CONFLICT':
+          throw new AppError(outcome);
+        default:
+          throw new AppError('INVALID_STATE');
+      }
+    });
+  } catch (error) {
+    if (pgCode(error) === '55P03') throw new AppError('TENANT_BUSY');
+    if (pgCode(error) === '25006') throw new AppError('TENANT_READ_ONLY');
+    throw error;
+  }
 }
 
 export function assignContributor(
@@ -1628,11 +1996,11 @@ export function getWorkDetail(database: AppDatabase, context: TenantContext, id:
     // Counts only. They hold the work up, so the person has to be told, but never what they are.
     const [hiddenPrerequisites] = await tx
       .select({
-        unfinished: sql<number>`count(*) filter (where ${workUnits.status} <> 'completed')::int`,
-        stopped: sql<number>`count(*) filter (where ${workUnits.status} = 'cancelled')::int`,
+        unfinished: sql<number>`count(*) filter (where ${prerequisiteStatus()} is distinct from 'completed')::int`,
+        stopped: sql<number>`count(*) filter (where ${prerequisiteStatus()} = 'cancelled')::int`,
       })
       .from(workDependencies)
-      .innerJoin(workUnits, eq(workUnits.id, workDependencies.prerequisiteId))
+      .leftJoin(workUnits, eq(workUnits.id, workDependencies.prerequisiteId))
       .where(and(eq(workDependencies.dependentId, id), not(visibleTo(context) as SQL)));
     const dependents = await tx
       .select({ id: workUnits.id, title: workUnits.title, status: workUnits.status })
@@ -1743,8 +2111,8 @@ export function getWorkDetail(database: AppDatabase, context: TenantContext, id:
 }
 
 /**
- * Stands for what a Work Unit's page shows about its files and reviews. A file, or a decision on a
- * review that does not hold the work, leaves the version alone, so a page following the version alone
+ * Stands for what a Work Unit's page shows about its files, reviews and comments. A file, or a decision on
+ * a review that does not hold the work, leaves the version alone, so a page following the version alone
  * would never hear of it. Only ever compared: it says nothing about the work.
  */
 async function evidenceStampFor(tx: Tx, workUnitId: string, now: Date) {
@@ -1768,9 +2136,32 @@ async function evidenceStampFor(tx: Tx, workUnitId: string, now: Date) {
         })
         .from(externalActions)
         .where(eq(externalActions.workUnitId, workUnitId)),
+    )
+    // A comment leaves the version alone as well, and someone reading the thread has to see it arrive.
+    .unionAll(
+      tx
+        .select({
+          fact: sql<string>`${workComments.id}::text || ':' || ${workComments.version}::text`,
+        })
+        .from(workComments)
+        .where(eq(workComments.workUnitId, workUnitId)),
     );
   const facts = rows.map((row) => row.fact).sort();
   return createHash('sha256').update(facts.join(',')).digest('hex').slice(0, 32);
+}
+
+/** What someone following a Work Unit compares, to know whether they have fallen behind. */
+export type WorkFollowState = { version: number; evidence: string | null };
+
+async function readWorkFollowState(
+  tx: Tx,
+  context: TenantContext,
+  id: string,
+  options: { evidence?: boolean },
+): Promise<WorkFollowState> {
+  const work = await loadReadable(tx, context, id);
+  const evidence = options.evidence === false ? null : await evidenceStampFor(tx, id, new Date());
+  return { version: work.version, evidence };
 }
 
 /**
@@ -1782,12 +2173,26 @@ export function getWorkFollowState(
   context: TenantContext,
   id: string,
   options: { evidence?: boolean } = {},
-) {
-  return withTenantTx(database, context, async (tx) => {
-    const work = await loadReadable(tx, context, id);
-    const evidence = options.evidence === false ? null : await evidenceStampFor(tx, id, new Date());
-    return { version: work.version, evidence };
-  });
+): Promise<WorkFollowState> {
+  return withTenantTx(database, context, (tx) => readWorkFollowState(tx, context, id, options));
+}
+
+/**
+ * One transaction: is this person still a member, and what is the state (ADR-037 D5). For a stream that
+ * asks both every second. The context comes back so that a caller can check what must not run inside a
+ * transaction, such as the restore gate, against the membership this just read.
+ */
+export async function getWorkFollowStateAsMember(
+  database: AppDatabase,
+  userId: string,
+  organizationId: string,
+  id: string,
+  options: { evidence?: boolean } = {},
+): Promise<{ context: TenantContext; state: WorkFollowState }> {
+  return withMemberTenantTx(database, userId, organizationId, async (tx, context) => ({
+    context,
+    state: await readWorkFollowState(tx, context, id, options),
+  }));
 }
 
 /** A short title for a browser tab, or nothing if this person may not see the work. */

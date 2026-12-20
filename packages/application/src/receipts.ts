@@ -19,7 +19,7 @@ import {
   type Tx,
 } from '@ensemus/database';
 import {
-  ACTION_CONNECTOR_TYPES,
+  EMAIL_SENDER_CONNECTOR_TYPES,
   MAX_RESOLUTION_REASON_LENGTH,
   RESOLUTIONS,
   type ExternalActionStatus,
@@ -543,7 +543,7 @@ export function listActionConnections(
       .where(
         and(
           eq(connections.state, 'active'),
-          inArray(connections.connectorType, [...ACTION_CONNECTOR_TYPES]),
+          inArray(connections.connectorType, [...EMAIL_SENDER_CONNECTOR_TYPES]),
         ),
       )
       .orderBy(asc(connections.displayName), asc(connections.id));
@@ -562,7 +562,7 @@ async function loadSender(tx: Tx, connectionId: string) {
     .where(eq(connections.id, connectionId));
   if (!connection) throw new AppError('NOT_FOUND');
   if (connection.state !== 'active') throw new AppError('CONNECTION_NOT_ACTIVE');
-  if (!ACTION_CONNECTOR_TYPES.includes(connection.connectorType)) {
+  if (!EMAIL_SENDER_CONNECTOR_TYPES.includes(connection.connectorType)) {
     throw new AppError('INVALID_INPUT');
   }
   const { fromAddress, fromName } = senderOf(connection.config);
@@ -597,17 +597,27 @@ export async function emailPayloadForRevision(
   externalActionId: string,
   email: EmailContent,
 ): Promise<EmailSendPayload> {
+  return withTenantTx(database, context, (tx) =>
+    emailPayloadForRevisionInTx(tx, context, externalActionId, email),
+  );
+}
+
+/** The same inside a larger change. The payload is checked against the tool's schema when it is frozen. */
+export async function emailPayloadForRevisionInTx<Content extends object>(
+  tx: Tx,
+  context: TenantContext,
+  externalActionId: string,
+  email: Content,
+): Promise<Content & { from: EmailSendPayload['from'] }> {
   if (!isUuid(externalActionId)) throw new AppError('NOT_FOUND');
-  return withTenantTx(database, context, async (tx) => {
-    const [action] = await tx
-      .select({
-        workUnitId: externalActions.workUnitId,
-        connectionId: externalActions.connectionId,
-      })
-      .from(externalActions)
-      .where(eq(externalActions.id, externalActionId));
-    if (!action) throw new AppError('NOT_FOUND');
-    await loadReadable(tx, context, action.workUnitId);
-    return { ...email, from: await loadSender(tx, action.connectionId) };
-  });
+  const [action] = await tx
+    .select({
+      workUnitId: externalActions.workUnitId,
+      connectionId: externalActions.connectionId,
+    })
+    .from(externalActions)
+    .where(eq(externalActions.id, externalActionId));
+  if (!action) throw new AppError('NOT_FOUND');
+  await loadReadable(tx, context, action.workUnitId);
+  return { ...email, from: await loadSender(tx, action.connectionId) };
 }

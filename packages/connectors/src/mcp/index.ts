@@ -1,10 +1,25 @@
 // Owned by the mcp slice (CONNECT-03). See docs/06-delivery/m5-slices.md and ADR-029 D11. JSON-RPC over the
 // gateway, and nothing that server says is trusted. Tested against a local fake only.
-import { SyncUnavailable, type Connector, type ConnectorContext } from '../index';
+import {
+  NotSent,
+  SyncUnavailable,
+  type ActionConnector,
+  type Connector,
+  type ConnectorContext,
+} from '../index';
+import { SuiteReadRefused, type SuiteReadConnector, type SuiteReadRefusal } from '../suites';
 import type { McpToolDescription, ProviderHttpClient } from '../knowledge';
 import { MCP_SERVER_MANIFEST } from '../knowledge-manifests';
-import { mcpConnectorConfigSchema } from '@ensemus/contracts/knowledge';
+import { connectedToolPayloadSchema, connectedToolArgsSchema } from '@ensemus/contracts/ai-tools';
+import {
+  mcpConnectionSettingsSchema,
+  mcpConnectorConfigSchema,
+} from '@ensemus/contracts/knowledge';
 import { canonicalJson } from '@ensemus/domain/approval';
+import {
+  CONNECTED_TOOL_MAX_OUTPUT_BYTES,
+  parseConnectedToolId,
+} from '@ensemus/domain/connected-tools';
 import { createHash, randomUUID } from 'node:crypto';
 
 export type McpServerConfig = {
@@ -26,7 +41,14 @@ export interface McpClient {
   /** M4's tool gateway is the only caller, once `loadCallableMcpTool` has allowed it. */
   callTool(
     context: ConnectorContext<McpServerConfig>,
-    call: { name: string; arguments: unknown; timeoutMs: number; definitionSha256?: string },
+    call: {
+      name: string;
+      arguments: unknown;
+      timeoutMs: number;
+      definitionSha256?: string;
+      /** Runs just before the one request that could have an effect. Nothing earlier can have. */
+      beforeCall?: () => void;
+    },
   ): Promise<McpCallResult>;
 }
 
@@ -44,7 +66,11 @@ const CURRENT = '2026-07-28',
  * https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http */
 export function createMcpConnector(deps: {
   http: ProviderHttpClient;
-}): Connector<McpServerConfig> & { readonly mcp: McpClient } {
+}): Connector<McpServerConfig> & {
+  readonly mcp: McpClient;
+  readonly suiteReads: SuiteReadConnector<McpServerConfig>;
+  readonly actions: ActionConnector<McpServerConfig>;
+} {
   const rpc = async (
     context: ConnectorContext<McpServerConfig>,
     session: Session,
@@ -267,79 +293,173 @@ export function createMcpConnector(deps: {
       await close(context, session);
     }
   };
+  const mcp: McpClient = {
+    async listTools(context) {
+      return (await list(context)).tools;
+    },
+    listToolsWithReport: list,
+    async callTool(context, call) {
+      // The root gateway passes the approved definition hash from loadCallableMcpTool. An absent proof
+      // refuses before any network operation; external_write still requires an M3 approved attempt.
+      if (!call.definitionSha256 || !/^[0-9a-f]{64}$/.test(call.definitionSha256))
+        throw new SyncUnavailable('MCP_TOOL_NOT_APPROVED');
+      if (!Number.isInteger(call.timeoutMs) || call.timeoutMs < 1 || call.timeoutMs > 120_000)
+        throw new SyncUnavailable('MCP_REQUEST_INVALID');
+      const args = plain(call.arguments);
+      validateJson(args);
+      if (Buffer.byteLength(canonicalJson(args)) > 65536)
+        throw new SyncUnavailable('MCP_REQUEST_TOO_LARGE');
+      const session = await open(context);
+      try {
+        const listed = await collect(context, session),
+          tool = listed.tools.find((tool) => tool.name === call.name);
+        if (!tool || mcpDefinitionHash(tool.definition) !== call.definitionSha256)
+          throw new SyncUnavailable('MCP_TOOL_NOT_APPROVED');
+        const headers: Record<string, string> = { 'mcp-name': headerValue(call.name) };
+        if (session.version === CURRENT)
+          for (const field of headerFields(plain(tool.definition).inputSchema)) {
+            let value: unknown = args;
+            for (const key of field.path) {
+              if (!value || typeof value !== 'object' || !Object.hasOwn(value, key)) {
+                value = undefined;
+                break;
+              }
+              value = (value as Record<string, unknown>)[key];
+            }
+            if (value === null || value === undefined) continue;
+            if (
+              typeof value !== field.type ||
+              (field.type === 'number' && !Number.isSafeInteger(value))
+            )
+              throw new SyncUnavailable('MCP_ARGUMENT_INVALID');
+            headers[`mcp-param-${field.name}`] = headerValue(String(value));
+          }
+        call.beforeCall?.();
+        const response = result(
+          await rpc(
+            context,
+            session,
+            'tools/call',
+            { name: call.name, arguments: args },
+            call.timeoutMs,
+            headers,
+          ),
+        );
+        if (response.isError !== undefined && typeof response.isError !== 'boolean')
+          throw new SyncUnavailable('MCP_PROTOCOL_INVALID');
+        return {
+          content:
+            response.content !== undefined && response.structuredContent !== undefined
+              ? { content: response.content, structuredContent: response.structuredContent }
+              : (response.content ?? response.structuredContent ?? null),
+          isError: response.isError === true,
+        };
+      } finally {
+        await close(context, session);
+      }
+    },
+  };
   return {
     manifest: MCP_SERVER_MANIFEST,
     parseConfig(raw) {
+      const settings = mcpConnectionSettingsSchema.safeParse(raw);
+      if (settings.success) return { endpointPath: settings.data.path };
       const result = mcpConnectorConfigSchema.safeParse(raw);
       if (!result.success) throw new SyncUnavailable('CONFIG_INVALID');
       return { endpointPath: result.data.endpoint_path };
     },
-    mcp: {
-      async listTools(context) {
-        return (await list(context)).tools;
-      },
-      listToolsWithReport: list,
-      async callTool(context, call) {
-        // The root gateway passes the approved definition hash from loadCallableMcpTool. An absent proof
-        // refuses before any network operation; external_write still requires an M3 approved attempt.
-        if (!call.definitionSha256 || !/^[0-9a-f]{64}$/.test(call.definitionSha256))
-          throw new SyncUnavailable('MCP_TOOL_NOT_APPROVED');
-        if (!Number.isInteger(call.timeoutMs) || call.timeoutMs < 1 || call.timeoutMs > 120_000)
-          throw new SyncUnavailable('MCP_REQUEST_INVALID');
-        const args = plain(call.arguments);
-        validateJson(args);
-        if (Buffer.byteLength(canonicalJson(args)) > 65536)
-          throw new SyncUnavailable('MCP_REQUEST_TOO_LARGE');
-        const session = await open(context);
+    mcp,
+    suiteReads: {
+      /**
+       * One call of a tool an administrator reviewed as reading only. The worker read the review a moment ago
+       * and names the tool here: the arguments cannot. What comes back is kept as one JSON text, so nothing in
+       * it is a message, a tool call or an instruction to anything that reads it next.
+       */
+      async read(context, tool, args) {
+        const asked = parseConnectedToolId(tool.id);
+        if (asked?.kind !== 'read' || tool.version !== '1' || !tool.reviewed)
+          throw new SuiteReadRefused('TOOL_UNKNOWN');
+        const parsed = connectedToolArgsSchema.safeParse(args);
+        if (!parsed.success) throw new SuiteReadRefused('TOOL_ARGS_INVALID');
+        let answer: McpCallResult;
         try {
-          const listed = await collect(context, session),
-            tool = listed.tools.find((tool) => tool.name === call.name);
-          if (!tool || mcpDefinitionHash(tool.definition) !== call.definitionSha256)
-            throw new SyncUnavailable('MCP_TOOL_NOT_APPROVED');
-          const headers: Record<string, string> = { 'mcp-name': headerValue(call.name) };
-          if (session.version === CURRENT)
-            for (const field of headerFields(plain(tool.definition).inputSchema)) {
-              let value: unknown = args;
-              for (const key of field.path) {
-                if (!value || typeof value !== 'object' || !Object.hasOwn(value, key)) {
-                  value = undefined;
-                  break;
-                }
-                value = (value as Record<string, unknown>)[key];
-              }
-              if (value === null || value === undefined) continue;
-              if (
-                typeof value !== field.type ||
-                (field.type === 'number' && !Number.isSafeInteger(value))
-              )
-                throw new SyncUnavailable('MCP_ARGUMENT_INVALID');
-              headers[`mcp-param-${field.name}`] = headerValue(String(value));
-            }
-          const response = result(
-            await rpc(
-              context,
-              session,
-              'tools/call',
-              { name: call.name, arguments: args },
-              call.timeoutMs,
-              headers,
-            ),
-          );
-          if (response.isError !== undefined && typeof response.isError !== 'boolean')
-            throw new SyncUnavailable('MCP_PROTOCOL_INVALID');
-          return {
-            content:
-              response.content !== undefined && response.structuredContent !== undefined
-                ? { content: response.content, structuredContent: response.structuredContent }
-                : (response.content ?? response.structuredContent ?? null),
-            isError: response.isError === true,
-          };
-        } finally {
-          await close(context, session);
+          answer = await mcp.callTool(context, {
+            name: tool.reviewed.toolName,
+            arguments: parsed.data.arguments,
+            timeoutMs: CALL_TIMEOUT_MS,
+            definitionSha256: tool.reviewed.definitionSha256,
+          });
+        } catch (error) {
+          const refusal = error instanceof SyncUnavailable ? CALL_REFUSALS[error.code] : undefined;
+          throw refusal ? new SuiteReadRefused(refusal) : error;
         }
+        if (answer.isError) throw new SuiteReadRefused('PROVIDER_REFUSED');
+        const bytes = Buffer.from(JSON.stringify(answer.content ?? null), 'utf8');
+        if (bytes.length > CONNECTED_TOOL_MAX_OUTPUT_BYTES)
+          throw new SuiteReadRefused('TOOL_OUTPUT_TOO_LARGE');
+        return {
+          bytes,
+          mediaType: 'application/json',
+          classification: 'internal',
+          resourceExternalIds: [],
+        };
       },
     },
+    actions: {
+      /**
+       * One approved change. The definition a person's approval rested on is asked for again first, and
+       * everything up to that point sent nothing. From the call itself on, an answer that is not a plain
+       * success may still have changed something there, so it is left for a person to check.
+       */
+      async send(context, request) {
+        const asked = parseConnectedToolId(request.toolName);
+        const payload = connectedToolPayloadSchema.safeParse(request.payload);
+        if (asked?.kind !== 'change' || request.toolVersion !== '1' || !payload.success)
+          throw new NotSent('PAYLOAD_CHANGED', false);
+        let called = false;
+        try {
+          const answer = await mcp.callTool(context, {
+            name: payload.data.tool_name,
+            arguments: payload.data.arguments,
+            timeoutMs: CALL_TIMEOUT_MS,
+            definitionSha256: payload.data.definition_sha256,
+            beforeCall: () => {
+              called = true;
+            },
+          });
+          if (!answer.isError) return { outcome: 'accepted', code: 'ACCEPTED_BY_PROVIDER' };
+        } catch (error) {
+          if (!called) throw notCalled(error);
+        }
+        return { outcome: 'indeterminate', code: 'CONNECTION_LOST_AFTER_COMMIT' };
+      },
+      /** These servers have no way to ask what became of a call. */
+      reconcile: () => Promise.resolve({ answer: 'cannot_answer' as const }),
+    },
   };
+}
+
+/** Inside both deadlines that hold a call: a read's and a send's are 60 seconds. */
+const CALL_TIMEOUT_MS = 45_000;
+
+/** What asking again would not change. Anything else may be an outage. */
+const CALL_REFUSALS: Readonly<Record<string, SuiteReadRefusal>> = {
+  MCP_TOOL_NOT_APPROVED: 'RESOURCE_NOT_PERMITTED',
+  MCP_ARGUMENT_INVALID: 'TOOL_ARGS_INVALID',
+  MCP_REQUEST_TOO_LARGE: 'TOOL_ARGS_INVALID',
+  MCP_RPC_FAILED: 'PROVIDER_REFUSED',
+  MCP_INPUT_REQUIRED: 'PROVIDER_REFUSED',
+  MCP_RESPONSE_TOO_LARGE: 'TOOL_OUTPUT_TOO_LARGE',
+};
+
+/** Only for a failure before the call. Nothing happened there, whatever stopped it. */
+function notCalled(error: unknown): NotSent {
+  const code = error instanceof SyncUnavailable ? error.code : '';
+  if (code === 'MCP_TOOL_NOT_APPROVED') return new NotSent('CONNECTION_CHANGED', false);
+  if (code === 'MCP_ARGUMENT_INVALID' || code === 'MCP_REQUEST_TOO_LARGE')
+    return new NotSent('PAYLOAD_CHANGED', false);
+  if (code === 'MCP_TIMEOUT') return new NotSent('TIMEOUT_BEFORE_COMMIT', true);
+  return new NotSent('CONNECT_FAILED', true);
 }
 
 /** SHA-256 over canonical JSON of a tool's whole description, so any change at all loses its approval. */

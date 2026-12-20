@@ -15,6 +15,7 @@ import { getRuntime } from './runtime';
 import { requireAccountTenant } from './tenant';
 import { getOffboardingAgents } from './offboarding-bindings';
 import type { OffboardingFormState } from '@/app/o/[organizationId]/account/leave/request-form';
+import { inWords } from './language';
 const text = (form: FormData, key: string) => {
   const value = form.get(key);
   return typeof value === 'string' ? value : '';
@@ -48,7 +49,7 @@ export async function requestOffboardingFormAction(
     revalidatePath(`/o/${organizationId}/account/leave`);
     return { values, requested: true };
   } catch (error) {
-    return { values, code: await codeFor(error, tenant) };
+    return inWords({ values, code: await codeFor(error, tenant) });
   }
 }
 export async function cancelOffboardingAction(form: FormData): Promise<never> {

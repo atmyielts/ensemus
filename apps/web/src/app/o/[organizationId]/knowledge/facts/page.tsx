@@ -1,9 +1,18 @@
+import { Card } from '@/components/ui/card';
 import { AppError } from '@ensemus/application';
 import { listFacts } from '@ensemus/application/knowledge/facts';
 import Link from 'next/link';
-import { PageHead, Empty, ErrorNotice, ClassificationBadge, StatusBadge } from '@/components/ui';
+import {
+  PageHead,
+  Empty,
+  ErrorNotice,
+  ClassificationBadge,
+  StatusBadge,
+  ActionLink,
+} from '@/components/ui';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Company facts | Ensemus' };
+export const generateMetadata = titled('Company facts');
 export default async function FactsPage({
   params,
   searchParams,
@@ -13,7 +22,8 @@ export default async function FactsPage({
 }) {
   const { organizationId } = await params,
     { context, database } = await requireTenant(organizationId),
-    q = await searchParams;
+    q = await searchParams,
+    t = await getText();
   let error: string | undefined;
   const page = await listFacts(database, context, {
     ...(q.cursor ? { after: q.cursor } : {}),
@@ -22,45 +32,74 @@ export default async function FactsPage({
     error = 'INVALID_INPUT';
     return listFacts(database, context, {});
   });
+  const search = `/o/${organizationId}/knowledge/search`,
+    empty = !page.items.length;
   return (
     <>
       <PageHead
-        title="Company facts"
-        description="Claims supported by source passages. Only verified, current facts can be treated as trusted knowledge."
+        title={t('Company facts')}
+        description={t(
+          'Short statements, such as a deadline or a contact, each backed by a passage from your documents. A fact is trusted once a second person has checked it.',
+        )}
         actions={
-          <Link className="button" href={`/o/${organizationId}/knowledge/search`}>
-            Propose from a passage
-          </Link>
+          empty ? undefined : <ActionLink href={search}>{t('Propose from a passage')}</ActionLink>
         }
       />
-      <ErrorNotice code={error} />
-      {!page.items.length ? (
-        <Empty>No facts are available to you. Find a source passage to propose one.</Empty>
+      <ErrorNotice code={error} t={t} />
+      {empty ? (
+        <Empty
+          title={t('No facts yet')}
+          action={<ActionLink href={search}>{t('Find a passage')}</ActionLink>}
+        >
+          {t(
+            'Every fact starts from a passage in one of your documents. Find the passage, then propose the fact from it.',
+          )}
+        </Empty>
       ) : (
-        <div className="stack">
-          {page.items.map((fact) => (
-            <article className="card" key={fact.id}>
-              <h2>
-                <Link href={`/o/${organizationId}/knowledge/facts/${fact.id}`}>
-                  {typeof fact.claim === 'string' ? fact.claim : 'Structured claim'}
-                </Link>
-              </h2>
-              <div className="row">
-                <StatusBadge status={fact.trustState} />
-                <ClassificationBadge value={fact.classification} />
-              </div>
-              <p className="muted">
-                {fact.origin === 'model' ? 'Proposed by an assistant' : 'Proposed by a person'} ·{' '}
-                {fact.evidence.length} source {fact.evidence.length === 1 ? 'passage' : 'passages'}
-              </p>
-              {fact.evidence.some((e) => e.stale) && (
-                <p>A source has a newer version. Review the supporting passage.</p>
-              )}
-            </article>
-          ))}
-        </div>
+        <Card asChild>
+          <section className="card" aria-labelledby="facts-heading">
+            <h2 id="facts-heading" className="visually-hidden">
+              {t('Facts')}
+            </h2>
+            <ul className="list">
+              {page.items.map((fact) => (
+                <li key={fact.id}>
+                  <div>
+                    <Link href={`/o/${organizationId}/knowledge/facts/${fact.id}`}>
+                      {typeof fact.claim === 'string' ? fact.claim : t('Structured claim')}
+                    </Link>
+                    <br />
+                    <small>
+                      {t(
+                        fact.origin === 'model'
+                          ? 'Proposed by an assistant'
+                          : 'Proposed by a person',
+                      )}{' '}
+                      {t.count(
+                        fact.evidence.length,
+                        '· backed by 1 passage',
+                        '· backed by {count} passages',
+                      )}
+                      {fact.evidence.some((e) => e.stale) && (
+                        <> {t('· A document has a newer version. Check the passage again.')}</>
+                      )}
+                    </small>
+                  </div>
+                  <div className="row">
+                    <ClassificationBadge value={fact.classification} t={t} />
+                    <StatusBadge status={fact.trustState} t={t} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Card>
       )}
-      {page.next && <Link href={`?cursor=${encodeURIComponent(page.next)}`}>More facts</Link>}
+      {page.next && (
+        <p className="link-line">
+          <Link href={`?cursor=${encodeURIComponent(page.next)}`}>{t('More facts')}</Link>
+        </p>
+      )}
     </>
   );
 }

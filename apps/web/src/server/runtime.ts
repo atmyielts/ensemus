@@ -1,55 +1,91 @@
 import 'server-only';
-import { createRestoreGate } from '@ensemus/application';
+import { createRestoreGate, withInvitationRegistration } from '@ensemus/application';
 import { withRawKnowledgeObjects } from '@ensemus/application/knowledge/raw-objects';
 import {
   authorizeSsoIdentity,
   completeSsoSignIn,
   isSsoPrimaryCurrent,
 } from '@ensemus/application/sso';
-import { createAuth, type OidcProvider } from '@ensemus/auth';
-import { loadWebConfig, readSecret } from '@ensemus/config';
+import { createAuth } from '@ensemus/auth';
+import { loadSignInProvider, loadWebConfig, readSecret } from '@ensemus/config';
 import { openAppDatabase } from '@ensemus/database';
+import { sealSecret } from '@ensemus/secrets/seal';
 import { S3ObjectStore } from '@ensemus/storage';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { nextCookies } from 'better-auth/next-js';
 
-function loadOidc(): OidcProvider | undefined {
-  const discoveryUrl = process.env.ENSEMUS_OIDC_DISCOVERY_URL;
-  if (!discoveryUrl) return undefined;
-  return {
-    providerId: 'company-sso',
-    discoveryUrl,
-    clientId: readSecret('ENSEMUS_OIDC_CLIENT_ID'),
-    clientSecret: readSecret('ENSEMUS_OIDC_CLIENT_SECRET'),
-  };
+/**
+ * Seals a link in an email to the mail worker's key (0571). Only where the mail worker runs: without it,
+ * nothing queues mail, so nothing is promised that no worker will send.
+ */
+function loadMailSealer(enabled: boolean) {
+  if (!enabled) return null;
+  const publicKeyPem = readSecret('SECRET_SEALING_PUBLIC_KEY');
+  return (input: {
+    organizationId: string;
+    secretId: string;
+    purpose: string;
+    plaintext: string;
+  }) => sealSecret({ ...input, publicKeyPem });
 }
+
+/** Seals a webhook's signing secret to the workers' key (0919). Read when one is made, as for a connection. */
+export const sealSigningSecret = (input: {
+  organizationId: string;
+  secretId: string;
+  purpose: string;
+  plaintext: string;
+}) => sealSecret({ ...input, publicKeyPem: readSecret('SECRET_SEALING_PUBLIC_KEY') });
 
 function build() {
   const config = loadWebConfig();
-  const oidc = loadOidc();
+  const provider = loadSignInProvider();
   const app = openAppDatabase(readSecret('DATABASE_URL_APP')).db;
-  const { auth, mfa, sso, redeemSetupToken, submitCredentials, readInteractiveSession } =
-    createAuth({
-      databaseUrl: readSecret('DATABASE_URL_AUTH'),
-      secret: readSecret('AUTH_SECRET'),
-      baseURL: config.publicUrl,
-      allowSignup: config.allowSignup,
-      ...(oidc ? { oidc } : {}),
-      sso: {
-        authorizeIdentity: (input) => authorizeSsoIdentity(app, input),
-        completeIdentity: async (input) => (await completeSsoSignIn(app, input)).outcome,
-        currentPrimary: (input) => isSsoPrimaryCurrent(app, input),
-      },
-      plugins: [nextCookies()],
-    });
+  const sealMailLink = loadMailSealer(config.mailEnabled);
+  const {
+    auth,
+    mfa,
+    sso,
+    redeemSetupToken,
+    registerInvitedAccount,
+    submitCredentials,
+    readInteractiveSession,
+    endSessions,
+    language,
+    account,
+  } = createAuth({
+    databaseUrl: readSecret('DATABASE_URL_AUTH'),
+    secret: readSecret('AUTH_SECRET'),
+    baseURL: config.publicUrl,
+    allowSignup: config.allowSignup,
+    withInvitationRegistration: (input, create) => withInvitationRegistration(app, input, create),
+    ...(provider ? { oidc: provider.oidc } : {}),
+    sso: {
+      authorizeIdentity: (input) => authorizeSsoIdentity(app, input),
+      completeIdentity: async (input) => (await completeSsoSignIn(app, input)).outcome,
+      currentPrimary: (input) => isSsoPrimaryCurrent(app, input),
+    },
+    plugins: [nextCookies()],
+    ...(sealMailLink ? { mail: { seal: sealMailLink } } : {}),
+  });
   return {
     config,
     auth,
     mfa,
     sso,
     redeemSetupToken,
+    registerInvitedAccount,
     submitCredentials,
     readInteractiveSession,
+    endSessions,
+    /** The language a person chose, kept with them for their emails and their next browser (ADR-075). */
+    language,
+    /** The one provider set up for the whole deployment, for its button on the sign-in page. */
+    signInProvider: provider ? { id: provider.oidc.providerId, name: provider.name } : null,
+    /** Password reset, email verification and change, through Better Auth's router (0571). */
+    account,
+    /** For an invitation's email. Null where the mail worker does not run. */
+    invitationMail: sealMailLink ? { seal: sealMailLink, publicUrl: config.publicUrl } : null,
     app,
     log: createLogger('web'),
   };

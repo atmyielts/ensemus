@@ -9,6 +9,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { decideApproval } from '../approvals';
 import { AppError } from '../errors';
 import type { AgentContext, ExternalActionPort, HaltCheck } from './ports';
+import { NO_SELF_APPROVAL, type SelfApprovalFacts } from './self-approval';
 import {
   binderOver,
   readAgentAction,
@@ -141,6 +142,8 @@ function world() {
       { actorMembershipId: OWNER, decision: 'approve', actionHash: hash },
     ] as DecisionFacts[],
     grants: { allow: ['email.send'], deny: [] as string[] },
+    own: NO_SELF_APPROVAL,
+    twoPeople: false,
     providerKind: 'local_openai_compatible' as const,
     agentRow: {
       toolId: 'email.send',
@@ -156,6 +159,16 @@ function world() {
     } as Awaited<ReturnType<ApprovalStore['agentActionRow']>>,
   };
 }
+
+type World = ReturnType<typeof world>;
+
+/** An owner lets people approve their own assistant's email, and this run is that assistant's. */
+const OWN: SelfApprovalFacts = {
+  selfApproveEmail: true,
+  personalDefinitionId: PROFILE,
+  runDefinitionId: PROFILE,
+  topLevel: true,
+};
 
 /** The store double, which records each call with the transaction it was given. */
 function storeOver(state: ReturnType<typeof world>) {
@@ -192,10 +205,16 @@ function storeOver(state: ReturnType<typeof world>) {
     listAssigned: (t) => seen('listAssigned', t, state.assigned),
     listDecisions: (t) => seen('listDecisions', t, state.decisions),
     readGrants: (t) => seen('readGrants', t, state.grants),
+    readSelfApproval: (t) => seen('readSelfApproval', t, state.own),
+    needsSecondPerson: (t) => seen('needsSecondPerson', t, state.twoPeople),
     readProviderKind: (t) => seen('readProviderKind', t, state.providerKind),
     bindProposal: (t, id, ref) => {
       bound.push({ id, ...ref });
       return seen('bindProposal', t, undefined);
+    },
+    bindDraft: (t, id, externalActionId) => {
+      bound.push({ id, approvalId: '', externalActionId, requestHash: '' });
+      return seen('bindDraft', t, undefined);
     },
     closeForLostAccess: (t, _context, approval) => {
       closed.push(approval.id);
@@ -223,7 +242,7 @@ function binderFor(state: ReturnType<typeof world>) {
   }));
   const assertRunning = vi.fn<HaltCheck['assertRunning']>(async () => undefined);
   const binder = binderOver(doubles.store, {
-    externalActions: { propose, readState: vi.fn() },
+    externalActions: { propose, proposeDraft: vi.fn(), readState: vi.fn() },
     halt: { assertRunning },
   });
   return { binder, propose, assertRunning, ...doubles };
@@ -415,6 +434,36 @@ describe('request: asks one person, through M3, once', () => {
       { id: PROPOSAL, approvalId: APPROVAL, externalActionId: INTENT, requestHash: 'hash-from-m3' },
     ]);
     expect(calls.every((call) => call.tx === tx)).toBe(true);
+  });
+
+  it("asks the person themselves about their own assistant's everyday email, where it is allowed", async () => {
+    const state = world();
+    newProposal(state);
+    state.own = OWN;
+    const { binder, propose } = binderFor(state);
+    await binder.request(tx, agent, requestInput());
+    expect(propose.mock.calls[0]?.[2]).toMatchObject({
+      approverMembershipId: INITIATOR,
+      ownAssistant: true,
+    });
+  });
+
+  it.each([
+    ['another assistant wrote it', (s: World) => (s.own = { ...OWN, runDefinitionId: OTHER_RUN })],
+    ['the company wants two people on email', (s: World) => (s.twoPeople = true)],
+    [
+      'the run read something confidential',
+      (s: World) => (s.run = { ...(s.run as RunFacts), effectiveClassification: 'confidential' }),
+    ],
+  ])('still asks a second person when %s', async (_why, change) => {
+    const state = world();
+    newProposal(state);
+    state.own = OWN;
+    change(state);
+    const { binder, propose } = binderFor(state);
+    await binder.request(tx, agent, requestInput());
+    expect(propose.mock.calls[0]?.[2].approverMembershipId).toBe(OWNER);
+    expect(propose.mock.calls[0]?.[2].ownAssistant).toBeUndefined();
   });
 
   it('takes nothing about the approver from what a model wrote', async () => {
@@ -872,6 +921,25 @@ describe('recheck: the same transaction as the step acting on the approval', () 
       ],
     ];
 
+    it('accepts the initiator as approver only for their own everyday email, while it is allowed', async () => {
+      const own = () => {
+        const state = world();
+        const hash = state.approval!.actionHash;
+        state.approval = { ...state.approval!, approverMembershipId: INITIATOR };
+        state.decisions = [{ actorMembershipId: INITIATOR, decision: 'approve', actionHash: hash }];
+        return state;
+      };
+      await expect(recheck(own())).resolves.toEqual(denied('APPROVAL_NOT_VALID'));
+      await expect(recheck({ ...own(), own: OWN })).resolves.toEqual({ ok: true });
+      // An owner who turns it off stops what was already approved and has not gone.
+      await expect(
+        recheck({ ...own(), own: { ...OWN, selfApproveEmail: false } }),
+      ).resolves.toEqual(denied('APPROVAL_NOT_VALID'));
+      const read = own();
+      read.run = { ...read.run!, effectiveClassification: 'confidential' };
+      await expect(recheck({ ...read, own: OWN })).resolves.toEqual(denied('APPROVAL_NOT_VALID'));
+    });
+
     it.each(unbound)('refuses %s', async (_name, change) => {
       const state = world();
       change(state);
@@ -1191,7 +1259,8 @@ describe('nobody but a person can decide (SEC-014)', () => {
 
   it('gives a model no way to approve: the binder has no such method', () => {
     const { binder } = binderFor(world());
-    expect(Object.keys(binder).sort()).toEqual(['recheck', 'request']);
+    // A draft asks nobody (ADR-038 D6), so recording one approves nothing either.
+    expect(Object.keys(binder).sort()).toEqual(['recheck', 'recordDraft', 'request']);
   });
 });
 
@@ -1222,6 +1291,7 @@ describe('what the approval screen is given', () => {
       requestHash: state.approval?.actionHash,
       action: state.approval?.action,
       email: email(),
+      suite: null,
       consistent: true,
     });
   });

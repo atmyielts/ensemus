@@ -5,6 +5,9 @@ import {
   claimSetupToken,
   openAuthDatabase,
   recordSessionAssurance,
+  endSessions,
+  readPersonLanguage,
+  savePersonLanguage,
   revokeSessionAssurances,
   reserveMfaAttempt,
   readMfaEnrollmentState,
@@ -21,6 +24,7 @@ import { createLogger, errorCode } from '@ensemus/telemetry';
 import { betterAuth, type BetterAuthPlugin } from 'better-auth';
 import { APIError } from 'better-auth/api';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { hashPassword } from 'better-auth/crypto';
 import { genericOAuth } from 'better-auth/plugins';
 import { createMfaOperations, mfaPlugins, MFA_PRIVATE_PATHS, MFA_ACCOUNT_LOCKOUT } from './mfa';
 import { createMfaAdmission } from './mfa-admission';
@@ -33,7 +37,22 @@ import { createIdpChallenges } from './idp-challenge';
 import { createSamlBrowserFlow } from './saml-browser-flow';
 import { createSamlSelfLinkPlugin } from './saml-self-link';
 import { createAuthRestoreAdmission } from './restore-admission';
+import { keepCookiesOnSessionRead } from './session-read';
 import { SAML_BROWSER_COOKIE, samlBrowserCookieValue } from './saml-browser-binding';
+import {
+  accountMailSettings,
+  createAccountRecovery,
+  PASSWORD_LENGTH,
+  type AccountMailOptions,
+} from './account-mail';
+import { closedAuthEndpoint, isPublicAuthRequest } from './endpoints';
+
+export {
+  type AccountMailOptions,
+  type AccountRecovery,
+  type RecoveryOutcome,
+  type VerificationView,
+} from './account-mail';
 
 export type OidcProvider = {
   providerId: string;
@@ -47,11 +66,21 @@ export type AuthOptions = {
   secret: string;
   baseURL: string;
   allowSignup: boolean;
+  /** Binds password registration to a live invitation checked by the application. */
+  withInvitationRegistration?: (
+    input: { token: string; email: string },
+    create: (email: string) => Promise<CredentialOutcome>,
+  ) => Promise<CredentialOutcome | null>;
   oidc?: OidcProvider;
   /** Trusted application bindings, never assertion-supplied roles or organization IDs. */
   sso?: SsoCallbacks;
   /** Framework plugins, such as Next.js cookies. They run last. */
   plugins?: BetterAuthPlugin[];
+  /**
+   * Only where the mail worker runs. With it: password reset by email, verified addresses, email change,
+   * and a notice when a password changes. Without it, none of these is offered.
+   */
+  mail?: AccountMailOptions;
 };
 
 const log = createLogger('auth');
@@ -88,6 +117,7 @@ const TOO_MANY_REQUESTS = 429;
 
 export function createAuth(options: AuthOptions) {
   const { db, close } = openAuthDatabase(options.databaseUrl);
+  const mail = options.mail ? accountMailSettings(db, options.baseURL, options.mail) : null;
   let currentOidcTrust: () => Promise<OidcTrust | null> = async () => null;
   const primary = createPrimaryAuthentication(
     db,
@@ -152,9 +182,18 @@ export function createAuth(options: AuthOptions) {
       database: drizzleAdapter(db, { provider: 'pg', schema: authSchema, transaction: true }),
       emailAndPassword: {
         enabled: true,
-        minPasswordLength: 12,
-        maxPasswordLength: 128,
+        minPasswordLength: PASSWORD_LENGTH.min,
+        maxPasswordLength: PASSWORD_LENGTH.max,
         disableSignUp: !allowSignup,
+        ...(mail ? mail.emailAndPassword : {}),
+      },
+      ...(mail
+        ? { emailVerification: mail.emailVerification, user: { changeEmail: mail.changeEmail } }
+        : {}),
+      // A reset token is kept only as its hash, so a database read finds nothing that would work. Other
+      // identifiers stay as they are, because ADR-031's own code reads them by value.
+      verification: {
+        storeIdentifier: { default: 'plain', overrides: { 'reset-password:': 'hashed' } },
       },
       session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
       databaseHooks: {
@@ -177,6 +216,14 @@ export function createAuth(options: AuthOptions) {
           '/sign-in/email': { window: 60, max: 10 },
           '/sign-up/email': { window: 60, max: 5 },
           '/sso/link-self': { window: 60, max: 5 },
+          // Account recovery and verification (0571). The mail queue also limits each address.
+          '/request-password-reset': { window: 60 * 60, max: 5 },
+          '/reset-password': { window: 60, max: 5 },
+          '/change-password': { window: 60, max: 5 },
+          '/change-email': { window: 60, max: 3 },
+          '/update-user': { window: 60, max: 10 },
+          '/send-verification-email': { window: 5 * 60, max: 3 },
+          '/verify-email': { window: 60, max: 10 },
         },
       },
       advanced: {
@@ -224,6 +271,8 @@ export function createAuth(options: AuthOptions) {
             ]
           : []),
         ...(!privateFactorManagement && options.oidc ? [oidcFlow.plugin] : []),
+        // Before the framework's cookie plugin, which would send the removal on to the browser.
+        keepCookiesOnSessionRead(),
         // Private MFA responses are forwarded only AFTER durable admission and trusted proof.
         // Framework cookie plugins would otherwise mint the browser cookie before that decision.
         ...(privateFactorManagement ? [] : (options.plugins ?? [])),
@@ -241,54 +290,56 @@ export function createAuth(options: AuthOptions) {
         (provider) => provider.id === options.oidc?.providerId,
       ),
     );
+  /** The whole router, for this package's own forms. Never mounted: see `auth.handler` below. */
+  const route = async (request: Request): Promise<Response> => {
+    const checked = await guardSamlRequest(request);
+    if (checked instanceof Response) return checked;
+    try {
+      return await samlBrowser.run(checked.request, checked.envelope, async () =>
+        samlBrowser.bindStart(
+          checked.request,
+          await samlFlow.run(
+            () => oidcFlow.run(() => idpChallenges.run(() => core.handler(checked.request))),
+            checked.envelope,
+          ),
+        ),
+      );
+    } catch (error) {
+      if (isRestoreAdmissionDenied(error))
+        return Response.json(
+          {
+            code: 'RESTORE_PENDING',
+            message: 'This installation is waiting for restore review.',
+          },
+          { status: 503, headers: { 'cache-control': 'no-store' } },
+        );
+      if (/\/api\/auth\/(?:callback\/|sso\/saml2\/sp\/acs\/)/.test(new URL(request.url).pathname)) {
+        log.error('auth.callback_failed', { errorCode: errorCode(error) });
+        return Response.json(
+          { code: 'SIGN_IN_UNAVAILABLE', message: 'Sign-in could not be completed.' },
+          { status: 500, headers: { 'cache-control': 'no-store' } },
+        );
+      }
+      if (new URL(request.url).pathname === '/api/auth/sign-in/sso') {
+        if (error instanceof APIError && error.body?.code === 'SSO_REFUSED')
+          return Response.json(
+            { code: 'SSO_REFUSED', message: 'Company sign-in could not be completed.' },
+            { status: 400, headers: { 'cache-control': 'no-store' } },
+          );
+        log.error('auth.saml_start_failed', { errorCode: errorCode(error) });
+        return Response.json(
+          { code: 'SIGN_IN_UNAVAILABLE', message: 'Sign-in could not be completed.' },
+          { status: 500, headers: { 'cache-control': 'no-store' } },
+        );
+      }
+      throw error;
+    }
+  };
   const auth = {
     ...core,
-    handler: async (request: Request) => {
-      const checked = await guardSamlRequest(request);
-      if (checked instanceof Response) return checked;
-      try {
-        return await samlBrowser.run(checked.request, checked.envelope, async () =>
-          samlBrowser.bindStart(
-            checked.request,
-            await samlFlow.run(
-              () => oidcFlow.run(() => idpChallenges.run(() => core.handler(checked.request))),
-              checked.envelope,
-            ),
-          ),
-        );
-      } catch (error) {
-        if (isRestoreAdmissionDenied(error))
-          return Response.json(
-            {
-              code: 'RESTORE_PENDING',
-              message: 'This installation is waiting for restore review.',
-            },
-            { status: 503, headers: { 'cache-control': 'no-store' } },
-          );
-        if (
-          /\/api\/auth\/(?:callback\/|sso\/saml2\/sp\/acs\/)/.test(new URL(request.url).pathname)
-        ) {
-          log.error('auth.callback_failed', { errorCode: errorCode(error) });
-          return Response.json(
-            { code: 'SIGN_IN_UNAVAILABLE', message: 'Sign-in could not be completed.' },
-            { status: 500, headers: { 'cache-control': 'no-store' } },
-          );
-        }
-        if (new URL(request.url).pathname === '/api/auth/sign-in/sso') {
-          if (error instanceof APIError && error.body?.code === 'SSO_REFUSED')
-            return Response.json(
-              { code: 'SSO_REFUSED', message: 'Company sign-in could not be completed.' },
-              { status: 400, headers: { 'cache-control': 'no-store' } },
-            );
-          log.error('auth.saml_start_failed', { errorCode: errorCode(error) });
-          return Response.json(
-            { code: 'SIGN_IN_UNAVAILABLE', message: 'Sign-in could not be completed.' },
-            { status: 500, headers: { 'cache-control': 'no-store' } },
-          );
-        }
-        throw error;
-      }
-    },
+    /** What /api/auth answers: the endpoints in endpoints.ts marked public, and nothing else. */
+    handler: async (request: Request): Promise<Response> =>
+      isPublicAuthRequest(request) ? route(request) : closedAuthEndpoint(),
   };
 
   /**
@@ -298,6 +349,14 @@ export function createAuth(options: AuthOptions) {
    * someone arrives. The Server Action has already had its origin checked by Next.js.
    */
   async function submitCredentials(
+    form: CredentialForm,
+    incoming: Headers,
+  ): Promise<CredentialOutcome> {
+    return submitCredentialRequest(auth.handler, form, incoming);
+  }
+
+  async function submitCredentialRequest(
+    handle: (request: Request) => Promise<Response>,
     form: CredentialForm,
     incoming: Headers,
   ): Promise<CredentialOutcome> {
@@ -313,7 +372,7 @@ export function createAuth(options: AuthOptions) {
     // password/signup still receives no previous session or arbitrary browser cookies.
     const pendingSaml = samlBrowserCookieValue(incoming.get('cookie'));
     if (pendingSaml) headers.set('cookie', `${SAML_BROWSER_COOKIE}=${pendingSaml}`);
-    const response = await auth.handler(
+    const response = await handle(
       new Request(new URL(`/api/auth${form.path}`, options.baseURL), {
         method: 'POST',
         headers,
@@ -342,9 +401,33 @@ export function createAuth(options: AuthOptions) {
     };
   }
 
-  // Never mounted on any route, so sign-up stays exactly as closed as it was. The only way in here is
-  // through redeemSetupToken, past a code only the operator's command can make.
-  let forSetupCodes: typeof auth | undefined;
+  // This instance is never mounted. Each entry point proves its grant before using its signup route.
+  let privateRegistration: typeof auth | undefined;
+
+  async function registerInvitedAccount(
+    account: SetupAccount,
+    incoming: Headers,
+  ): Promise<CredentialOutcome | null> {
+    const name = account.name.trim();
+    if (!name || name.length > 200 || account.password.length < 12 || account.password.length > 128)
+      return null;
+    return (
+      options.withInvitationRegistration?.(
+        { token: account.token, email: account.email },
+        (email) => {
+          privateRegistration ??= build(true);
+          return submitCredentialRequest(
+            privateRegistration.handler,
+            {
+              path: '/sign-up/email',
+              body: { email, name, password: account.password },
+            },
+            incoming,
+          );
+        },
+      ) ?? null
+    );
+  }
 
   /**
    * Makes the one account a setup code is for, and signs that person in (ID-01). The code is taken
@@ -354,8 +437,8 @@ export function createAuth(options: AuthOptions) {
     const claimed = await claimSetupToken(db, account.token);
     if (!claimed) return 'invalid_token';
     try {
-      forSetupCodes ??= build(true);
-      await forSetupCodes.api.signUpEmail({
+      privateRegistration ??= build(true);
+      await privateRegistration.api.signUpEmail({
         body: { name: account.name, email: account.email, password: account.password },
         headers,
       });
@@ -428,7 +511,41 @@ export function createAuth(options: AuthOptions) {
       },
     };
   }
-  return { auth, close, mfa, redeemSetupToken, sso, submitCredentials, readInteractiveSession };
+  const account = createAccountRecovery({
+    db,
+    baseURL: options.baseURL,
+    secret: options.secret,
+    handler: route,
+    currentSession: async (headers) => {
+      const current = await readInteractiveSession(headers);
+      return current && { userId: current.user.id, sessionId: current.session.id };
+    },
+    verifyPassword: async (password, headers) =>
+      (await auth.api.verifyPassword({ body: { password }, headers })).status === true,
+    hashPassword,
+    mail,
+  });
+  return {
+    auth,
+    close,
+    mfa,
+    redeemSetupToken,
+    registerInvitedAccount,
+    sso,
+    submitCredentials,
+    readInteractiveSession,
+    /** Signs a person out everywhere, before access that was turned off is given back (ADR-072). */
+    endSessions: (userId: string) => endSessions(db, userId),
+    /** The language a person chose, kept with them so messages can be written in it (ADR-075). */
+    language: {
+      read: (userId: string) => readPersonLanguage(db, userId),
+      save: (userId: string, language: 'en' | 'uz' | 'ru', saving?: { onlyIfUnset?: boolean }) =>
+        savePersonLanguage(db, userId, language, saving),
+    },
+    /** Account recovery and verification. Each fails closed where `mail` was not given. */
+    account,
+    mailEnabled: mail !== null,
+  };
 }
 
 export type EnsemusAuth = ReturnType<typeof createAuth>['auth'];

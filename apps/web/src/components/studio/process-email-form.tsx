@@ -1,9 +1,14 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+
 import { useActionState, useEffect, useId, useRef } from 'react';
 import { proposeWorkflowEmailAction } from '@/server/process-run-actions';
 import type { ProcessRunFormState } from '@/lib/process-run-input';
 import { ErrorNotice } from '../ui';
 import { SubmitButton } from '../submit-button';
+import { useText } from '../words';
 export function ProcessEmailForm({
   organizationId,
   runId,
@@ -15,6 +20,7 @@ export function ProcessEmailForm({
   stepKey: string;
   requestKey: string;
 }) {
+  const t = useText('workflow-email');
   const [state, action] = useActionState<ProcessRunFormState, FormData>(
       proposeWorkflowEmailAction,
       {},
@@ -29,18 +35,18 @@ export function ProcessEmailForm({
     <form
       action={action}
       className="fields"
-      aria-label="Propose this step email for approval"
+      aria-label={t('Propose this step email for approval')}
       key={state.revision ?? 0}
     >
       <div ref={error} tabIndex={-1}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
       </div>
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="runId" value={runId} />
       <input type="hidden" name="stepKey" value={stepKey} />
       <input type="hidden" name="requestKey" value={values?.requestKey ?? requestKey} />
-      <label htmlFor={`${prefix}-to`}>Recipients</label>
-      <textarea
+      <Label htmlFor={`${prefix}-to`}>{t('Recipients')}</Label>
+      <Textarea
         id={`${prefix}-to`}
         name="to"
         rows={2}
@@ -50,19 +56,20 @@ export function ProcessEmailForm({
         aria-describedby={`${prefix}-to-help`}
       />
       <p className="muted" id={`${prefix}-to-help`}>
-        Enter up to 50 email addresses, separated by commas or new lines. These exact recipients are
-        shown to the approver.
+        {t(
+          'Enter up to 50 email addresses, separated by commas or new lines. These exact recipients are shown to the approver.',
+        )}
       </p>
-      <label htmlFor={`${prefix}-subject`}>Email subject</label>
-      <input
+      <Label htmlFor={`${prefix}-subject`}>{t('Email subject')}</Label>
+      <Input
         id={`${prefix}-subject`}
         name="subject"
         maxLength={200}
         required
         defaultValue={values?.subject ?? ''}
       />
-      <label htmlFor={`${prefix}-body`}>Email message</label>
-      <textarea
+      <Label htmlFor={`${prefix}-body`}>{t('Email message')}</Label>
+      <Textarea
         id={`${prefix}-body`}
         name="textBody"
         rows={8}
@@ -71,12 +78,14 @@ export function ProcessEmailForm({
         defaultValue={values?.textBody ?? ''}
       />
       <p className="notice">
-        This saves an exact email proposal for a different eligible person to approve. It does not
-        send now. Once proposed, use the outside-action record to follow approval or resolve
-        uncertain delivery.
+        {t(
+          'This saves the exact email for someone else to approve. Nothing is sent yet. Afterwards, follow its approval and delivery from the step’s outside action.',
+        )}
       </p>
       <div>
-        <SubmitButton working="Saving the proposal">Propose email for approval</SubmitButton>
+        <SubmitButton working={t('Saving the proposal')}>
+          {t('Propose email for approval')}
+        </SubmitButton>
       </div>
     </form>
   );

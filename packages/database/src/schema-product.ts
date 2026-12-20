@@ -29,7 +29,7 @@ import {
   sessions,
   users,
 } from './schema';
-import { artifacts, approvals, workUnits } from './schema-work';
+import { artifacts, approvals, projects, workUnits } from './schema-work';
 import { agentDefinitions, agentRuns } from './schema-ai';
 import { externalActions } from './schema-integrations';
 
@@ -136,6 +136,11 @@ export const securityPolicies = orgSchema.table(
     mfaForAdministration: boolean().notNull().default(false),
     mfaMaxAgeSeconds: integer().notNull(),
     ssoEnforcement: text().notNull().default('optional'),
+    /**
+     * Migration 0712, ADR-029 D2 addendum. Off by default. When on, a provider's share with a domain this
+     * organization verified reaches its active members with a verified email in that domain.
+     */
+    knowledgeDomainGrants: boolean().notNull().default(false),
     version: bigint({ mode: 'number' }).notNull().default(1),
     updatedByMembershipId: uuid(),
     updatedAt: updatedAt(),
@@ -699,6 +704,13 @@ export const objectRecords = objectsSchema.table(
       foreignColumns: [memberships.organizationId, memberships.id],
     }),
     index('object_records_type_idx').on(t.organizationId, t.typeId, t.updatedAt),
+    index('object_records_name_idx').on(
+      t.organizationId,
+      t.typeId,
+      sql`lower(${t.displayName})`,
+      t.id,
+    ),
+    index('object_records_created_idx').on(t.organizationId, t.typeId, t.createdAt, t.id),
     classificationCheck('object_records_classification', t.classification),
   ],
 );
@@ -921,6 +933,77 @@ export const pulseSignalStates = experienceSchema.table(
   ],
 );
 
+/** When someone was last on Home, for "since you were last here" (0821). Their own row, and only theirs. */
+export const homeVisits = experienceSchema.table(
+  'home_visits',
+  {
+    organizationId: tenantId(),
+    membershipId: uuid().notNull(),
+    /** Where "since" starts: the end of the visit before this one. */
+    sinceAt: timestamp({ withTimezone: true }).notNull(),
+    seenAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.organizationId, t.membershipId] }),
+    foreignKey({
+      name: 'home_visits_member_fk',
+      columns: [t.organizationId, t.membershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    check('home_visits_order_check', sql`${t.sinceAt} <= ${t.seenAt}`),
+  ],
+);
+
+/** A person's own Home and pages: which blocks, in which order, and a note's text (ADR-077, 0938). */
+export const pages = experienceSchema.table(
+  'pages',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    ownerMembershipId: uuid().notNull(),
+    kind: text().$type<'home' | 'page'>().notNull(),
+    title: text().notNull().default(''),
+    visibility: text().$type<'private' | 'company'>().notNull().default('private'),
+    /** Checked by the service on the way in and out; the database holds the number and the size. */
+    blocks: jsonb().$type<unknown>().notNull(),
+    version: integer().notNull().default(1),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    primaryKey({ name: 'pages_pk', columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'pages_owner_fk',
+      columns: [t.organizationId, t.ownerMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    uniqueIndex('pages_one_home_idx')
+      .on(t.organizationId, t.ownerMembershipId)
+      .where(sql`${t.kind} = 'home'`),
+    index('pages_owner_idx').on(t.organizationId, t.ownerMembershipId),
+    index('pages_company_idx')
+      .on(t.organizationId, t.updatedAt)
+      .where(sql`${t.visibility} = 'company'`),
+    check(
+      'pages_kind_check',
+      sql`${t.kind} in ('home','page')
+		and ${t.visibility} in ('private','company')
+		and (${t.kind} = 'page' or (${t.visibility} = 'private' and ${t.title} = ''))`,
+    ),
+    check(
+      'pages_title_check',
+      sql`${t.kind} = 'home' or char_length(${t.title}) between 1 and 120`,
+    ),
+    check('pages_version_check', sql`${t.version} > 0`),
+    check(
+      'pages_blocks_check',
+      sql`case when jsonb_typeof(${t.blocks}) = 'array'
+		then jsonb_array_length(${t.blocks}) <= 40 and octet_length(${t.blocks}::text) <= 65536
+		else false end`,
+    ),
+  ],
+);
+
 /** An objective, what it was read as, and whether anyone has said yes. Nothing runs from here alone. */
 export const outcomeDrafts = experienceSchema.table(
   'outcome_drafts',
@@ -1060,6 +1143,53 @@ export const onboardingCompletions = experienceSchema.table(
     check(
       'onboarding_completions_first_simulation_sha256_check',
       sql`${t.firstSimulationSha256} ~ '^[0-9a-f]{64}$'`,
+    ),
+  ],
+);
+
+/** A ready-made example company someone added, and what it made, so it can be removed (ADR-047, 0866). */
+export const starterSets = experienceSchema.table(
+  'starter_sets',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    kind: text().notNull(),
+    installedByMembershipId: uuid().notNull(),
+    projectId: uuid().notNull(),
+    clientIds: uuid().array().notNull(),
+    workIds: uuid().array().notNull(),
+    installedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    removedAt: timestamp({ withTimezone: true }),
+    removedByMembershipId: uuid(),
+  },
+  (t) => [
+    primaryKey({ name: 'starter_sets_pk', columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'starter_sets_installer_fk',
+      columns: [t.organizationId, t.installedByMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    foreignKey({
+      name: 'starter_sets_remover_fk',
+      columns: [t.organizationId, t.removedByMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    foreignKey({
+      name: 'starter_sets_project_fk',
+      columns: [t.organizationId, t.projectId],
+      foreignColumns: [projects.organizationId, projects.id],
+    }),
+    uniqueIndex('starter_sets_one_live_idx')
+      .on(t.organizationId, t.kind)
+      .where(sql`${t.removedAt} is null`),
+    check('starter_sets_kind_check', sql`${t.kind} in ('agency','clinic','shop')`),
+    check(
+      'starter_sets_size_check',
+      sql`cardinality(${t.clientIds}) between 1 and 5 and cardinality(${t.workIds}) between 1 and 12`,
+    ),
+    check(
+      'starter_sets_removed_check',
+      sql`(${t.removedAt} is null) = (${t.removedByMembershipId} is null)`,
     ),
   ],
 );

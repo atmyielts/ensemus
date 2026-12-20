@@ -85,7 +85,7 @@ describe('who may do what', () => {
       const main = mainOf(html);
       expect(main).toContain('Mark ready');
       expect(main).toContain('Edit the details');
-      expect(main).toContain('You are on this work, so you can work on it and move it along.');
+      expect(main).toContain('can change the owner, add or remove people, or stop it.');
       expect(main).not.toContain('Change owner');
       expect(main).not.toContain('Add someone');
       expect(main).not.toContain('Stop this work');
@@ -99,7 +99,7 @@ describe('who may do what', () => {
       expect(main).toContain('Add someone');
       expect(main).toContain('Stop this work');
       expect(main).toContain(`Remove ${delegate.name} from this work`);
-      expect(main).not.toContain('You are on this work, so');
+      expect(main).not.toContain('can change the owner, add or remove people, or stop it.');
     });
 
     it('moves it along through its page', async () => {
@@ -257,7 +257,7 @@ describe('who may do what', () => {
     it('shows a team inside its parent', async () => {
       const { top, middle, bottom } = await nested();
       const list = sectionOf((await read(people(), member.jar)).html, 'teams-heading');
-      const at = (name: string) => list.indexOf(`<strong>${name}</strong>`);
+      const at = (name: string) => list.indexOf(`>${name}</a></strong>`);
       expect(at(top)).toBeGreaterThan(-1);
       expect(at(middle)).toBeGreaterThan(at(top));
       expect(at(bottom)).toBeGreaterThan(at(middle));

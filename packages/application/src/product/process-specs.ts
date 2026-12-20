@@ -11,6 +11,7 @@ import { type AppDatabase, type TenantContext, type Tx } from '@ensemus/database
 import { processDrafts, processSpecs, publishReviews } from '@ensemus/database/product';
 import type { ToolFacts } from '@ensemus/domain/agent-draft';
 import { canonicalJson } from '@ensemus/domain/approval';
+import { parseConnectedToolId } from '@ensemus/domain/connected-tools';
 import {
   compileProcessGraph,
   verifyProcessSpec,
@@ -19,10 +20,15 @@ import {
   type ProcessGraph,
   type ProcessSpec,
 } from '@ensemus/domain/process-spec';
+import {
+  NOTIFY_PUBLISH_REVIEW_REQUESTED,
+  publishReviewTargetRef,
+} from '@ensemus/domain/product-events';
 import { canProduct, canReadRecord } from '@ensemus/domain/product-policy';
 import { and, desc, eq, inArray, ne, or, sql } from 'drizzle-orm';
 import { AppError } from '../errors';
 import { canonicalId } from '../ids';
+import { settleDecisionNotices } from '../decision-notices';
 import { auditAction } from '../work';
 import type { AgentVersionSummary, ProductPorts } from './ports';
 import { assertInteractivePrivilege } from './privileged';
@@ -155,8 +161,14 @@ export async function loadProcessCatalog(
   }
   return {
     tools:
-      tools?.filter((tool) => tool.class === 'external_write' && !tool.id.startsWith('secrets.')) ??
-      null,
+      // A connected server's tool takes arguments only its server can explain, so a workflow step, which a
+      // person fills in from a form, does not offer one. An assistant does.
+      tools?.filter(
+        (tool) =>
+          tool.class === 'external_write' &&
+          !tool.id.startsWith('secrets.') &&
+          !parseConnectedToolId(tool.id),
+      ) ?? null,
     agents: versions ? [...newest.values()] : null,
   };
 }
@@ -270,6 +282,8 @@ export async function createProcessDraftInTx(
     classification: ProcessSpec['classification'];
     graph: ProcessGraph;
   },
+  /** Where the graph came from, for the audit record: a pack, or a draft an assistant wrote (ADR-048). */
+  source: 'PACK' | 'DESCRIBED' = 'PACK',
 ): Promise<{ id: string }> {
   assertCanAuthor(context);
   const parsed = createProcessDraftSchema.safeParse({
@@ -292,7 +306,7 @@ export async function createProcessDraftInTx(
     })
     .returning({ id: processDrafts.id });
   if (!row) throw new Error('Insert returned no row');
-  await auditAction(tx, context, 'process_draft.created', `process_draft:${row.id}`, 'PACK');
+  await auditAction(tx, context, 'process_draft.created', `process_draft:${row.id}`, source);
   return { id: row.id };
 }
 
@@ -309,11 +323,12 @@ function issuesOf(
 /**
  * Newest first, and at most the newest 200. This has no catalog, so `issues` holds what the graph's own
  * structure says, and `specSha256` is what was stored when it last compiled. `getProcessDraft` is the answer
- * to whether one can go forward now.
+ * to whether one can go forward now. `archived` narrows it to the ones put away, or to the ones that are not.
  */
 export async function listProcessDrafts(
   database: AppDatabase,
   context: TenantContext,
+  input: { archived?: boolean } = {},
 ): Promise<readonly ProcessDraftView[]> {
   assertCanAuthor(context);
   const rows = await withTenantTx(database, context, (tx) =>
@@ -323,6 +338,11 @@ export async function listProcessDrafts(
       .where(
         and(
           eq(processDrafts.organizationId, context.organizationId),
+          input.archived === undefined
+            ? undefined
+            : input.archived
+              ? eq(processDrafts.status, 'archived')
+              : ne(processDrafts.status, 'archived'),
           // Restricted is limited to the person holding it, so the limit counts only what they may see.
           or(
             ne(processDrafts.classification, 'restricted'),
@@ -422,31 +442,7 @@ export async function updateProcessDraft(
     }
 
     if (moreThanMoved) {
-      const cancelled = await tx
-        .update(publishReviews)
-        .set({
-          status: 'cancelled',
-          version: sql`${publishReviews.version} + 1`,
-          updatedAt: new Date(),
-        })
-        .where(
-          and(
-            eq(publishReviews.organizationId, context.organizationId),
-            eq(publishReviews.subjectKind, 'process_draft'),
-            eq(publishReviews.subjectId, row.id),
-            inArray(publishReviews.status, ['pending', 'approved']),
-          ),
-        )
-        .returning({ id: publishReviews.id });
-      for (const review of cancelled) {
-        await auditAction(
-          tx,
-          context,
-          'publish_review.cancelled',
-          `publish_review:${review.id}`,
-          'DRAFT_CHANGED',
-        );
-      }
+      await closeOpenReviews(tx, context, row.id);
     }
 
     const [saved] = await tx
@@ -481,6 +477,83 @@ export async function updateProcessDraft(
     return toDraftView(saved, compiled.issues, compiled.specSha256);
   });
 }
+
+/** A review binds the exact content someone saw, so it ends with that content, for everyone asked. */
+async function closeOpenReviews(tx: Tx, context: TenantContext, draftId: string) {
+  const cancelled = await tx
+    .update(publishReviews)
+    .set({
+      status: 'cancelled',
+      version: sql`${publishReviews.version} + 1`,
+      updatedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(publishReviews.organizationId, context.organizationId),
+        eq(publishReviews.subjectKind, 'process_draft'),
+        eq(publishReviews.subjectId, draftId),
+        inArray(publishReviews.status, ['pending', 'approved']),
+      ),
+    )
+    .returning({ id: publishReviews.id });
+  for (const review of cancelled) {
+    await settleDecisionNotices(tx, publishReviewTargetRef(review.id), [
+      NOTIFY_PUBLISH_REVIEW_REQUESTED,
+    ]);
+    await auditAction(
+      tx,
+      context,
+      'publish_review.cancelled',
+      `publish_review:${review.id}`,
+      'DRAFT_CHANGED',
+    );
+  }
+}
+
+/**
+ * Puts a workflow draft away, or brings it back as one being edited. Putting it away closes a review still
+ * open on it. A workflow already published, and any run of it, goes on exactly as it was.
+ */
+async function moveProcessDraft(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { draftId: string; expectedVersion: number },
+  to: 'archived' | 'editing',
+): Promise<void> {
+  assertCanAuthor(context);
+  return withTenantTx(database, context, async (tx) => {
+    const row = await loadDraft(tx, context, input.draftId, true);
+    if (row.version !== input.expectedVersion) throw new AppError('VERSION_CONFLICT');
+    if ((row.status === 'archived') === (to === 'archived')) throw new AppError('INVALID_STATE');
+    if (to === 'archived') await closeOpenReviews(tx, context, row.id);
+    await tx
+      .update(processDrafts)
+      .set({ status: to, version: row.version + 1, updatedAt: new Date() })
+      .where(
+        and(eq(processDrafts.organizationId, context.organizationId), eq(processDrafts.id, row.id)),
+      );
+    await auditAction(
+      tx,
+      context,
+      to === 'archived' ? 'process_draft.archived' : 'process_draft.restored',
+      `process_draft:${row.id}`,
+    );
+  });
+}
+
+type DraftMove = { draftId: string; expectedVersion: number };
+
+export const archiveProcessDraft = (
+  database: AppDatabase,
+  context: TenantContext,
+  input: DraftMove,
+) => moveProcessDraft(database, context, input, 'archived');
+
+export const restoreProcessDraft = (
+  database: AppDatabase,
+  context: TenantContext,
+  input: DraftMove,
+) => moveProcessDraft(database, context, input, 'editing');
 
 /**
  * Called by `publishApproved`, in its transaction, with a draft whose hash it has already checked. Writes the

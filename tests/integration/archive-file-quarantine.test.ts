@@ -60,6 +60,7 @@ import {
   PORTABILITY_INVENTORY_V2,
   PORTABILITY_INVENTORY_V2_VERSION,
 } from '@ensemus/domain/portability';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 class PrivateStore {
@@ -112,7 +113,7 @@ describe('inert archive file custody', () => {
     control: pg.Client,
     auth: pg.Client;
   beforeAll(async () => {
-    app = openAppDatabase(urls.app(), { max: 4 });
+    app = openTieredAppDatabase({ max: 4 });
     agent = openAgentDatabase(urls.agent(), { max: 1 });
     control = new pg.Client({ connectionString: urls.superuser() });
     auth = new pg.Client({ connectionString: urls.auth() });
@@ -585,7 +586,7 @@ describe('inert archive file custody', () => {
   });
   it('serializes a concurrent source birth and closure behind the actual uncommitted archive header', async () => {
     const f = await fixture(),
-      driver = new pg.Client({ connectionString: urls.app() }),
+      driver = new pg.Client({ connectionString: urls.worker() }),
       sourceId = randomUUID();
     await driver.connect();
     let holderPid = 0,
@@ -803,7 +804,7 @@ describe('inert archive file custody', () => {
     expect(await s.purge()).toMatchObject({ state: 'completed' });
     await failSourcePurge(app.db, f.service, { sourceId: s.sourceId, reason: 'PURGE_FAILED' });
     f.store.objects.set(key, f.bytes);
-    const driver = new pg.Client({ connectionString: urls.app() });
+    const driver = new pg.Client({ connectionString: urls.worker() });
     await driver.connect();
     let open = false,
       recovery:
@@ -829,7 +830,7 @@ describe('inert archive file custody', () => {
           async () =>
             (
               await control.query<{ blocked: boolean }>(
-                "select exists(select 1 from pg_stat_activity where usename='ensemus_app' and $1=any(pg_blocking_pids(pid))) as blocked",
+                "select exists(select 1 from pg_stat_activity where usename='ensemus_worker' and $1=any(pg_blocking_pids(pid))) as blocked",
                 [pid],
               )
             ).rows[0]?.blocked,
@@ -931,7 +932,7 @@ describe('inert archive file custody', () => {
     await failSourcePurge(app.db, f.service, { sourceId: s.sourceId, reason: 'PURGE_FAILED' });
     expect(await restoreDebts(f)).toEqual([]);
     f.store.objects.set(key, f.bytes);
-    const completer = new pg.Client({ connectionString: urls.app() });
+    const completer = new pg.Client({ connectionString: urls.worker() });
     await completer.connect();
     type Settled = { ok: true; needsAttention: number } | { ok: false; error: unknown };
     let open = false,
@@ -962,7 +963,7 @@ describe('inert archive file custody', () => {
           async () =>
             (
               await control.query<{ waiting: boolean }>(
-                "select exists(select 1 from pg_stat_activity where usename='ensemus_app' and wait_event_type='Lock' and $1=any(pg_blocking_pids(pid))) as waiting",
+                "select exists(select 1 from pg_stat_activity where usename='ensemus_worker' and wait_event_type='Lock' and $1=any(pg_blocking_pids(pid))) as waiting",
                 [pid],
               )
             ).rows[0]?.waiting,

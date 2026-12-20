@@ -1,6 +1,6 @@
 // Owned by the subscriptions slice (OPS-21). A tenant's standing, which is what suspension is. Moving it
 // never deletes anything, and the database refuses a move with no record beside it. See ADR-032 D5.
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import {
   memberships,
   appendAudit,
@@ -22,7 +22,7 @@ import {
   NOTIFY_STANDING_CHANGED,
   organizationTargetRef,
 } from '@ensemus/saas/events';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { emit } from '../events';
 import { notify } from '../work';
 import { AppError } from '../errors';
@@ -241,6 +241,7 @@ export interface TenantProvisioningPort {
       capability: string;
       requestKey: string;
       requestHash: string;
+      invitationId: string;
       invitationTokenHash: string;
       operatorRef: string;
     },
@@ -293,10 +294,10 @@ export async function provisionTenant(
     requestKey: string;
   },
   provisioner?: TenantProvisioningPort,
-  deliverInvitation?: (result: {
-    organizationId: string;
-    invitationToken: string;
-  }) => Promise<void>,
+  deliverInvitation?: (
+    result: { organizationId: string; invitationToken: string },
+    sending: { tx: Tx; context: TenantContext; invitationId: string; email: string },
+  ) => Promise<void>,
 ): Promise<{ organizationId: string; invitationToken: string }> {
   const parsed = tenantCommandInputSchemas.provision.safeParse(input);
   if (
@@ -333,6 +334,10 @@ export async function provisionTenant(
       name: values.organizationName,
       commercialMode: values.commercialMode,
     });
+    // The database lets an invited owner in only beside the grant this names (0831).
+    await tx.execute(
+      sql`select set_config('app.tenant_provisioning_capability',${prepared.capability},true)`,
+    );
     await tx.insert(memberships).values({
       organizationId: prepared.organizationId,
       id: prepared.ownerMembershipId,
@@ -340,6 +345,9 @@ export async function provisionTenant(
       role: 'owner',
       status: 'invited',
     });
+    // From here this is a service's work, not the owner's: they have not accepted anything yet.
+    await tx.execute(sql`select set_config('app.tenant_provisioning_capability','',true),
+      set_config('app.user_id','',true),set_config('app.actor_type','service',true)`);
     await emit(tx, context, {
       eventType: 'organization.created',
       aggregateType: AGGREGATE_ORGANIZATION,
@@ -357,8 +365,10 @@ export async function provisionTenant(
       safeReason: 'OPERATOR_PROVISIONING',
     });
     await startSubscriptionInTx(tx, context, { planVersionId: values.planVersionId });
+    const invitationId = randomUUID();
     await provisioner.issueOwnerInvitationInTx(tx, {
       ...prepared,
+      invitationId,
       requestKey: values.requestKey,
       requestHash,
       invitationTokenHash: createHash('sha256').update(invitationToken).digest('hex'),
@@ -366,7 +376,12 @@ export async function provisionTenant(
     });
     const result = { organizationId: prepared.organizationId, invitationToken };
     // Private delivery succeeds before committing a bootstrap whose token is stored only as a hash.
-    await deliverInvitation?.(result);
+    await deliverInvitation?.(result, {
+      tx,
+      context,
+      invitationId,
+      email: values.ownerEmail,
+    });
     return result;
   });
 }

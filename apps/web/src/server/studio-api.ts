@@ -1,5 +1,6 @@
 import 'server-only';
 import { AppError, idSchema, requestHash, runIdempotent } from '@ensemus/application';
+import type { AgentEvaluationView } from '@ensemus/application/ai-agent-evaluations';
 import type { AgentDraftView } from '@ensemus/application/agent-drafts';
 import type { ProcessDraftView } from '@ensemus/application/process-specs';
 import type { PublishReviewView } from '@ensemus/application/publish-reviews';
@@ -64,6 +65,27 @@ export const publishReviewDto = (row: PublishReviewView) => ({
   published_ref: row.publishedRef,
   version: row.version,
   created_at: row.createdAt.toISOString(),
+});
+
+/** Codes, counts and times. A report holds nothing a model wrote, and its signature stays in the store. */
+export const agentEvaluationDto = (view: AgentEvaluationView) => ({
+  id: view.id,
+  publish_review_id: view.publishReviewId,
+  state: view.state,
+  spec_sha256: view.specSha256,
+  outcome_code: view.outcomeCode,
+  outdated: view.outdated,
+  requested_at: view.requestedAt.toISOString(),
+  finished_at: view.finishedAt?.toISOString() ?? null,
+  report: view.report && {
+    passed: view.report.passed,
+    scripted_model: view.report.scripted_model,
+    model: view.report.model,
+    cost_micros: view.report.cost_micros,
+    latency_ms: view.report.latency_ms,
+    expires_at: view.report.expires_at,
+    cases: view.report.case_results.map(({ id, critical, passed }) => ({ id, critical, passed })),
+  },
 });
 
 /**

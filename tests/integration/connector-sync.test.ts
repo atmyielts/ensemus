@@ -52,6 +52,7 @@ import type { ConnectorActivityDeps } from '@ensemus/workflows/connector-deps';
 import { eq, sql } from 'drizzle-orm';
 import { inFixtureTenant } from '../helpers/fixture-tenant';
 import { secret, urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const code = (name: string) => expect.objectContaining({ code: name });
 const STREAM = 'files';
@@ -220,7 +221,7 @@ describe('connector sync', () => {
   });
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
     secretsDb = openSecretsDatabase(urls.secrets());
     broker = new SecretBroker(
       secretsDb.db,

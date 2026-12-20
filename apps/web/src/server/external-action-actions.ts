@@ -24,6 +24,7 @@ import { errorCode } from '@ensemus/telemetry';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { stepUpPath } from '@/lib/step-up';
+import { connectionDraft, connectionSettings, type ConnectionDraft } from '@/lib/connection-draft';
 import {
   addConnection,
   addWebhookEndpoint,
@@ -33,6 +34,7 @@ import {
   reviseEmail,
 } from './api';
 import { getRuntime } from './runtime';
+import { inWords } from './language';
 import { requireTenant } from './tenant';
 
 const text = (form: FormData, name: string) => {
@@ -96,6 +98,8 @@ export type EmailDraft = {
 
 export type EmailFormState = {
   code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
   field?: keyof EmailDraft;
   values?: EmailDraft;
 };
@@ -168,7 +172,7 @@ export async function proposeEmailFormAction(
     approver_membership_id: values.approverMembershipId,
     email: emailOf(values),
   });
-  if (!parsed.success) return refused(parsed.error.issues, values);
+  if (!parsed.success) return inWords(refused(parsed.error.issues, values));
   let id: string;
   try {
     const workUnitId = idSchema.safeParse(idOf(form, 'workUnitId'));
@@ -181,10 +185,10 @@ export async function proposeEmailFormAction(
       parsed.data,
       text(form, 'requestKey'),
     );
-    if (outcome.kind === 'conflict') return { code: 'INVALID_INPUT', values };
+    if (outcome.kind === 'conflict') return inWords({ code: 'INVALID_INPUT', values });
     id = (outcome.body as { id: string }).id;
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values };
+    return inWords({ code: await codeOf({ context, database }, error), values });
   }
   redirect(actionPage(org, id));
 }
@@ -200,7 +204,7 @@ export async function reviseEmailFormAction(
     approver_membership_id: values.approverMembershipId,
     email: emailOf(values),
   });
-  if (!parsed.success) return refused(parsed.error.issues, values);
+  if (!parsed.success) return inWords(refused(parsed.error.issues, values));
   let id: string;
   try {
     const revised = await reviseEmail(
@@ -212,7 +216,7 @@ export async function reviseEmailFormAction(
     );
     id = revised.externalActionId;
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values };
+    return inWords({ code: await codeOf({ context, database }, error), values });
   }
   redirect(actionPage(org, id));
 }
@@ -250,29 +254,14 @@ export async function retryExternalActionAction(form: FormData) {
 
 // --- Connections
 
-export type ConnectionDraft = {
-  connectorType: string;
-  displayName: string;
-  fromAddress: string;
-  fromName: string;
-  tlsServerName: string;
-};
-
 export type ConnectionFormState = {
   code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
   /** Only ever a credential's absence: what was typed into that box never comes back. */
   values?: ConnectionDraft;
   created?: boolean;
 };
-
-const settingsFrom = (draft: ConnectionDraft) =>
-  draft.connectorType === 'email_smtp'
-    ? {
-        fromAddress: draft.fromAddress.trim(),
-        ...(draft.fromName.trim() ? { fromName: draft.fromName.trim() } : {}),
-        ...(draft.tlsServerName.trim() ? { tlsServerName: draft.tlsServerName.trim() } : {}),
-      }
-    : {};
 
 export async function createConnectionFormAction(
   _previous: ConnectionFormState,
@@ -280,27 +269,21 @@ export async function createConnectionFormAction(
 ): Promise<ConnectionFormState> {
   const org = orgOf(form);
   const { context, database } = await requireTenant(org);
-  const values: ConnectionDraft = {
-    connectorType: text(form, 'connectorType'),
-    displayName: text(form, 'displayName'),
-    fromAddress: text(form, 'fromAddress'),
-    fromName: text(form, 'fromName'),
-    tlsServerName: text(form, 'tlsServerName'),
-  };
+  const values = connectionDraft(form);
   const credential = text(form, 'credential');
   try {
     assertManagesConnections(context);
     const body = createConnectionSchema.safeParse({
       connector_type: values.connectorType,
       display_name: values.displayName,
-      config: settingsFrom(values),
+      config: connectionSettings(values),
       ...(credential ? { credential } : {}),
     });
-    if (!body.success) return { code: 'INVALID_INPUT', values };
+    if (!body.success) return inWords({ code: 'INVALID_INPUT', values });
     const outcome = await addConnection(database, context, body.data, text(form, 'requestKey'));
-    if (outcome.kind === 'conflict') return { code: 'INVALID_INPUT', values };
+    if (outcome.kind === 'conflict') return inWords({ code: 'INVALID_INPUT', values });
   } catch (error) {
-    return { code: await codeOf({ context, database }, error), values };
+    return inWords({ code: await codeOf({ context, database }, error), values });
   }
   revalidatePath(`/o/${org}/connections`);
   return { created: true };
@@ -323,6 +306,8 @@ export async function revokeConnectionAction(form: FormData) {
 
 export type WebhookFormState = {
   code?: string;
+  /** The same refusal in the person's language, when that is not English (ADR-075). */
+  message?: string;
   /** Goes back in this one response and nowhere else, so it is never in a URL or a log. */
   created?: { url: string; signingSecret: string; scheme: string };
 };
@@ -344,6 +329,6 @@ export async function createWebhookEndpointFormAction(
       },
     };
   } catch (error) {
-    return { code: await codeOf({ context, database }, error) };
+    return inWords({ code: await codeOf({ context, database }, error) });
   }
 }

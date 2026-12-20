@@ -40,6 +40,7 @@ const SAFE_FIELDS = new Set([
   'organizationsMissing',
   'invalid',
   'unconfirmed',
+  'toApply',
   'failed',
   // IDs and a type, which an operator needs in order to decide about one entry (ADR-026).
   'ledgerEntry',
@@ -73,6 +74,13 @@ const SAFE_FIELDS = new Set([
   'examined',
   'removed',
   'held',
+  // How long until the last of something that ends by itself has ended.
+  'waitSeconds',
+  // Names from our own code, never from a request. They say which span or activity this is (ADR-037 D3).
+  'eventType',
+  'activityType',
+  // One of the every-minute jobs in application/automation-pass.ts.
+  'job',
 ]);
 
 // Safe values are short and machine-shaped. Free text is refused even under a safe field name.
@@ -81,7 +89,14 @@ const SAFE_VALUE = /^[A-Za-z0-9._:-]{1,128}$/;
 export type Level = 'debug' | 'info' | 'warn' | 'error';
 export type Fields = Record<string, unknown>;
 
-function sanitize(fields: Fields): { kept: Fields; dropped: number } {
+/** Whether a value is short and machine-shaped. A span name has to pass this too (ADR-037 D3). */
+export const isSafeValue = (value: string) => SAFE_VALUE.test(value);
+
+/** Whether a field may leave in a log line, a span or a metric. One list for all three. */
+export const isSafeField = (name: string) => SAFE_FIELDS.has(name);
+
+/** One allowlist for logs, spans and metrics, so that a field cannot be safe in one and not another. */
+export function sanitize(fields: Fields): { kept: Fields; dropped: number } {
   const kept: Fields = {};
   let dropped = 0;
   for (const [key, value] of Object.entries(fields)) {

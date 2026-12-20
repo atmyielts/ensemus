@@ -3,12 +3,14 @@
 // role that could read a row still gets nothing its initiator could not.
 //
 // Role separation is what keeps a poisoned document as data. Only the fixed rules and a published agent's
-// `instructions` become role `policy`. Everything else stays in its own role, fenced, whatever it says.
+// `instructions`, with the reviewed instructions of the skills it names (ADR-042), become role `policy`.
+// Everything else stays in its own role, fenced, whatever it says.
 import type { AgentContext } from '@ensemus/application/ai-ports';
-import type {
-  ArtifactRefusal,
-  RunContextSource,
-  TranscriptPart,
+import {
+  assertSkillsAllowClass,
+  type ArtifactRefusal,
+  type RunContextSource,
+  type TranscriptPart,
 } from '@ensemus/application/ai-context-source';
 import {
   AGENT_TURN_PURPOSE,
@@ -18,6 +20,8 @@ import {
 import { canonicalJson } from '@ensemus/domain/approval';
 import type { CompiledTurn, ContextMessage } from '@ensemus/intelligence';
 import {
+  connectedToolsText,
+  connectionsText,
   coverageText,
   evidenceText,
   policyText,
@@ -150,15 +154,28 @@ export function createMinimalContextCompiler(deps: {
         ),
       );
 
+      // Which connections a suite tool may name (ADR-038 D5). Only for runs that have one, so a run with
+      // none compiles to the same bytes it always did.
+      const offered = offeredTools(brief);
+      const connections = [
+        connectionsText(brief.usableConnections ?? []),
+        connectedToolsText(
+          (brief.connectedTools ?? []).filter((tool) => offered.some(({ id }) => id === tool.id)),
+        ),
+      ]
+        .filter(Boolean)
+        .join('\n\n');
       const task = (coverage: string) =>
         taskText({
           agentObjective: brief.objective,
           workUnitId: work.id,
           title: work.title,
           objective: work.objective,
-          coverage,
+          coverage: connections ? `${coverage}\n\n${connections}` : coverage,
+          messages: brief.messages,
+          preferences: brief.preferences,
         });
-      const policy = policyText(brief.instructions);
+      const policy = policyText(brief.instructions, brief.skills);
       // Room for the counts at their largest, since they are only known once the files have been read.
       const most = artifactIds.length + transcript.length;
       const largestCoverage = coverageText(most, {
@@ -241,6 +258,9 @@ export function createMinimalContextCompiler(deps: {
         classification = strongestClassification(classification, loaded.classification);
       }
 
+      // Nothing is sent with data more sensitive than a skill in use allows.
+      assertSkillsAllowClass(brief.skills, classification);
+
       const messages: readonly ContextMessage[] = [
         // Carries the run's class, so it neither raises the class nor claims to be less than the rest.
         { role: 'policy', partId: 'policy', text: policy, classification },
@@ -257,7 +277,7 @@ export function createMinimalContextCompiler(deps: {
 
       return {
         messages,
-        tools: offeredTools(brief),
+        tools: offered,
         // `output.schema_ref` names a file that nothing can load in M4, so answers are plain text and
         // verification happens after the model, not by asking it for a shape.
         responseSchema: null,

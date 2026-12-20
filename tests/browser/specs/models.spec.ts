@@ -7,7 +7,7 @@ import type { APIRequestContext, Page } from '@playwright/test';
 import { BASE, createOrganization, signUp } from '../../helpers/forms';
 import { enrollAuthenticator } from '../../helpers/native-mfa';
 import { expect, test } from '../support/fixtures';
-import { axeFindings } from '../support/look';
+import { axeFindings, switchTheme, THEMES } from '../support/look';
 
 const PRIVATE_ENDPOINT =
   process.env.ENSEMUS_TEST_PRIVATE_MODEL_ENDPOINT ?? 'http://fake-model:8000/v1';
@@ -123,13 +123,14 @@ test.describe('the model settings', () => {
   }) => {
     const page = await open(world.alice);
     const profile = await createProfile(page.request, world.organization);
-    for (const theme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+    for (const theme of THEMES) {
       await page.goto(`/o/${world.organization}/settings/models`);
       await expect(page.getByRole('heading', { name: 'Approved models' })).toBeVisible();
+      await switchTheme(page, theme);
       expect(await axeFindings(page), `${theme} list`).toEqual([]);
       await page.goto(`/o/${world.organization}/settings/models/${profile.id}`);
       await expect(page.getByRole('heading', { name: 'Where it stands' })).toBeVisible();
+      await switchTheme(page, theme);
       expect(await axeFindings(page), `${theme} profile`).toEqual([]);
     }
   });
@@ -200,7 +201,7 @@ test.describe('the model settings', () => {
     });
     await page.goto(`/o/${world.organization}/settings/models/${profile.id}`);
     await expect(page.locator('input[name="key"]')).toHaveCount(0);
-    await expect(page.getByText('not enabled on this deployment yet')).toBeVisible();
+    await expect(page.getByText('You cannot save a key for this model yet')).toBeVisible();
   });
 
   test('a hosted key is refused without the review setting, with nothing sealed', async ({

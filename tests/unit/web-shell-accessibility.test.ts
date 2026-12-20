@@ -64,7 +64,12 @@ describe('a control name starts with the words on it (WCAG 2.5.3)', () => {
       ...view.matchAll(/<SubmitButton[\s\S]*?label=\{([^}]*)\}[^>]*>\s*([^<]+?)\s*</g),
     ];
     expect(controls).toHaveLength(3);
-    for (const [, label, words] of controls) expect(label).toContain(`controlName('${words}'`);
+    // Both the name and the words on it are the same phrase, asked for in the reader's language.
+    for (const [, label, words] of controls) {
+      const shown = /^\{(t\('[^']+'\))\}$/.exec(words ?? '')?.[1];
+      expect(shown).toBeDefined();
+      expect(label).toContain(`controlName(${shown},`);
+    }
   });
 });
 

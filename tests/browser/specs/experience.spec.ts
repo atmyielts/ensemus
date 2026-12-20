@@ -42,7 +42,7 @@ test.describe('private outcome and company setup native forms', () => {
       ).toBeVisible();
       await page
         .getByLabel(
-          'I have reviewed the saved owner, sensitivity, date and success requirements.',
+          'I have reviewed the saved owner, who can see it, date and success requirements.',
           { exact: true },
         )
         .check();
@@ -74,7 +74,7 @@ test.describe('private outcome and company setup native forms', () => {
     ).toBeVisible();
     await expect(
       page.getByText(
-        'Adding a profile or source does not qualify a provider or prove an external connection.',
+        'Adding a model or a knowledge source does not make it ready to use, or prove that it connects.',
         { exact: false },
       ),
     ).toBeVisible();
@@ -101,6 +101,11 @@ test.describe('private outcome and company setup native forms', () => {
       .getByLabel('What outcome do you want?', { exact: true })
       .fill('Prepare a private report');
     await page.getByRole('button', { name: 'Review a private preview', exact: true }).click();
+    // The scan is of the preview, so wait for it. Between the two pages the document has no title for a moment.
+    await expect(
+      page.getByRole('heading', { name: 'Review your outcome', exact: true }),
+    ).toBeVisible();
+    await expect(page).toHaveTitle('Review an outcome | Ensemus');
     expect(await axeFindings(page)).toEqual([]);
   });
   test('does not confirm a stale saved preview through the public API', async ({ open, world }) => {

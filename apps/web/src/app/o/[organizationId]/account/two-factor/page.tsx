@@ -10,8 +10,10 @@ import {
 } from '@/server/account-security-actions';
 import { getRuntime } from '@/server/runtime';
 import { requireAccountTenant } from '@/server/tenant';
+import { getText, titled } from '@/server/language';
+import { ClientWords } from '@/components/client-words';
 
-export const metadata = { title: 'Set up authenticator app | Ensemus' };
+export const generateMetadata = titled('Set up authenticator app');
 export const dynamic = 'force-dynamic';
 export default async function AccountEnrollmentPage({
   params,
@@ -20,6 +22,7 @@ export default async function AccountEnrollmentPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ next?: string | string[]; error?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params,
     { actor } = await requireAccountTenant(organizationId),
     query = await searchParams,
@@ -30,53 +33,59 @@ export default async function AccountEnrollmentPage({
   );
   return (
     <>
-      <BackLink href={`/o/${organizationId}/account`}>Account</BackLink>
+      <BackLink href={`/o/${organizationId}/account`}>{t('Account')}</BackLink>
       <PageHead
-        title="Set up authenticator app"
-        description="Protect your account and continue your request while service is paused."
+        title={t('Set up authenticator app')}
+        description={t('Protect your account and continue your request while service is paused.')}
       />
-      <section className="sheet fields">
+      <section className="sheet stack form-width">
         <p>
-          Keep your original request open in its tab. Setup does not submit that request or change
-          your organization's service standing.
+          {t(
+            'Keep your original request open in its tab. Setting up your app does not send that request or change your organization’s service standing.',
+          )}
         </p>
-        <FactorError code={query.error} />
+        <FactorError code={query.error} t={t} />
         {enrolled ? (
           <>
-            <p>Your authenticator app is already set up.</p>
-            <ActionLink href={accountStepUpPath(organizationId, next)}>
-              Confirm your identity
-            </ActionLink>
+            <p>{t('Your authenticator app is already set up.')}</p>
+            <div>
+              <ActionLink href={accountStepUpPath(organizationId, next)}>
+                {t('Confirm your identity')}
+              </ActionLink>
+            </div>
           </>
         ) : (
           <>
-            <EnrollmentForm
-              organizationId={organizationId}
-              enableAction={enableAccountSecondFactorAction.bind(null, organizationId, next)}
-              finishAction={finishAccountEnrollmentAction.bind(null, organizationId, next)}
-              permalink={accountEnrollmentPath(organizationId, next)}
-            />
+            <ClientWords t={t} areas={['security']}>
+              <EnrollmentForm
+                organizationId={organizationId}
+                enableAction={enableAccountSecondFactorAction.bind(null, organizationId, next)}
+                finishAction={finishAccountEnrollmentAction.bind(null, organizationId, next)}
+                permalink={accountEnrollmentPath(organizationId, next)}
+              />
+            </ClientWords>
             <details>
-              <summary>Already saved a setup key?</summary>
+              <summary>{t('Already saved a setup key?')}</summary>
               <p>
-                Enter its current code to finish. An existing setup is never replaced. If the key is
-                lost, ask your installation operator to check your identity and reset it.
+                {t(
+                  'Enter its current code to finish. An existing setup is never replaced. If the key is lost, ask whoever set up Ensemus for your company to check it’s you and reset it.',
+                )}
               </p>
               <form
                 className="fields"
                 action={finishAccountEnrollmentAction.bind(null, organizationId, next)}
               >
-                <CodeFields backup={false} />
+                <CodeFields backup={false} t={t} />
                 <div>
-                  <SubmitButton working="Checking">Finish setup</SubmitButton>
+                  <SubmitButton working={t('Checking')}>{t('Finish setup')}</SubmitButton>
                 </div>
               </form>
             </details>
           </>
         )}
-        <p>
+        <p className="divided">
           <ActionLink variant="secondary" href={next}>
-            Back to your account request
+            {t('Back to your account request')}
           </ActionLink>
         </p>
       </section>

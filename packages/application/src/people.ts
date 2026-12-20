@@ -8,6 +8,8 @@ import {
   notifications,
   organizations,
   projects,
+  resolveTenantContext,
+  TenantAccessDenied,
   teamMemberships,
   teams,
   users,
@@ -17,15 +19,22 @@ import {
   type TenantContext,
   type Tx,
 } from '@ensemus/database';
+import { ssoMemberLinks } from '@ensemus/database/product';
 import { can, type Capability } from '@ensemus/domain/policy';
-import { and, asc, eq, isNull, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError, foreignReference, pgCode } from './errors';
 import { emit } from './events';
+import { putAwayFormerAuthority } from './former-authority';
 import { idSchema } from './ids';
+import { clientsFilter, projectsFilter, type ArchivedFilter } from './project-pages';
 import { idFromRequest } from './request-id';
 import { assertActiveMember, closeReviewsForLostAccess } from './work';
 import { assertInteractivePrivilege, withPrivilegeTx as withTenantTx } from './product/privileged';
+import { queueInvitationMail, type InvitationMail } from './platform-mail';
+import { rowLockTarget } from './row-lock';
+import { loadPlanTerms } from './saas/catalog';
+import { loadEntitlementMetadataInTx } from './saas/entitlement-metadata';
 
 const FOREIGN_KEY_VIOLATION = '23503';
 const name = z.string().trim().min(1).max(200);
@@ -81,6 +90,7 @@ function teamWriteError(error: unknown) {
   const code = pgCode(error);
   if (code === 'EN002' || code === '23514') return new AppError('TEAM_CYCLE');
   if (code === FOREIGN_KEY_VIOLATION) return foreignReference();
+  if (code === 'EN123') return new AppError('DIRECTORY_TEAM_READ_ONLY');
   return error;
 }
 
@@ -369,15 +379,152 @@ export async function disableMember(
   });
 }
 
+/** Refuses a person whom the caller may not bring back, or whom a directory or the plan keeps out. */
+async function loadRestorable(tx: Tx, context: TenantContext, membershipId: string) {
+  const [target] = await tx
+    .select({ role: memberships.role, status: memberships.status, userId: memberships.userId })
+    .from(memberships)
+    .where(eq(memberships.id, membershipId))
+    .for('no key update');
+  if (!target) throw new AppError('NOT_FOUND');
+  if (target.role === 'owner' && context.role !== 'owner') throw new AppError('FORBIDDEN');
+  if (target.status !== 'disabled') throw new AppError('INVALID_STATE');
+  // Stands even when an administrator disabled them too: only the directory undoes what it did.
+  const [directory] = await tx
+    .select({ membershipId: ssoMemberLinks.membershipId })
+    .from(ssoMemberLinks)
+    .where(
+      and(eq(ssoMemberLinks.membershipId, membershipId), eq(ssoMemberLinks.state, 'deprovisioned')),
+    );
+  if (directory) throw new AppError('DIRECTORY_TURNED_OFF');
+  await assertPlanTakesAnother(tx, context);
+  return target;
+}
+
+/** The plan's number of active people is checked at renewal too. No plan, or no number on it, is no limit. */
+async function assertPlanTakesAnother(tx: Tx, context: TenantContext) {
+  const [organization] = await tx
+    .select({ commercialMode: organizations.commercialMode })
+    .from(organizations)
+    .where(eq(organizations.id, context.organizationId));
+  if (!organization) throw new AppError('NOT_FOUND');
+  if (organization.commercialMode === 'sovereign') return;
+  const { planVersionId } = await loadEntitlementMetadataInTx(tx, context);
+  const plan = planVersionId ? await loadPlanTerms(tx, planVersionId) : null;
+  if (plan?.maxActiveMembers == null) return;
+  const [active] = await tx
+    .select({ n: sql<number>`count(*)::int` })
+    .from(memberships)
+    .where(eq(memberships.status, 'active'));
+  if ((active?.n ?? 0) >= plan.maxActiveMembers) throw new AppError('PLAN_MEMBER_LIMIT');
+}
+
+/**
+ * Brings back somebody whose access was turned off, with the role, teams and work they had (ADR-072). What
+ * they could act through before stays gone: every session is ended first, so if that fails nothing is
+ * restored, and their keys, rules and repeating work are put away in the same change as their return.
+ */
+export async function restoreMember(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { membershipId: string },
+  deps: { endSessions: (userId: string) => Promise<void> },
+) {
+  requireCapability(context, 'member.manage');
+  const { membershipId } = parse(z.strictObject({ membershipId: identifier }), input);
+  const { userId } = await withTenantTx(database, context, async (tx) => {
+    await serializeMemberChanges(tx, context.organizationId);
+    await assertInteractivePrivilege(tx, context, 'member.manage');
+    return loadRestorable(tx, context, membershipId);
+  });
+  await deps.endSessions(userId);
+  return withTenantTx(database, context, async (tx) => {
+    await serializeMemberChanges(tx, context.organizationId);
+    await assertInteractivePrivilege(tx, context, 'member.manage');
+    // Before the membership row is locked: a worker holding a run's row may be waiting to read it.
+    await putAwayFormerAuthority(tx, context, membershipId);
+    await loadRestorable(tx, context, membershipId);
+    await tx.update(memberships).set({ status: 'active' }).where(eq(memberships.id, membershipId));
+    await appendAudit(tx, {
+      organizationId: context.organizationId,
+      actorType: 'user',
+      actorId: context.membershipId,
+      action: 'member.restored',
+      targetRef: `membership:${membershipId}`,
+      decision: 'allow',
+    });
+  });
+}
+
 // --- Invitations
 const INVITATION_DAYS = 7;
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
 
-/** Returns the token once. Only its hash is stored, so it can never be read back. */
+/**
+ * Admit creation of a password account for the exact address on a live invitation.
+ * The shared lock orders account creation with invitation revocation. This does not claim the
+ * invitation or create a membership. An unverified account still needs an administrator's decision.
+ */
+export function withInvitationRegistration<T>(
+  database: AppDatabase,
+  input: { token: string; email: string },
+  create: (email: string) => Promise<T>,
+): Promise<T | null> {
+  const email = z.email().max(320).safeParse(input.email.trim().toLowerCase());
+  if (!/^[A-Za-z0-9_-]{43}$/.test(input.token) || !email.success) return Promise.resolve(null);
+  const tokenHash = hashToken(input.token);
+  const matches = and(
+    eq(invitations.tokenHash, tokenHash),
+    eq(invitations.email, email.data),
+    isNull(invitations.acceptedAt),
+    isNull(invitations.revokedAt),
+    isNull(invitations.claimedAt),
+    sql`${invitations.expiresAt} > clock_timestamp()`,
+  );
+  return withInvitationTx(database, tokenHash, async (tx) => {
+    const [invite] = await tx
+      .select({ id: invitations.id, organizationId: invitations.organizationId })
+      .from(invitations)
+      .where(matches);
+    if (!invite) return null;
+    // Derive the tenant from the token-selected row. Only the locked matching invite is used.
+    await tx.execute(sql`select set_config('app.organization_id',${invite.organizationId},true)`);
+    const [eligible] = await tx
+      .select({ id: invitations.id })
+      .from(invitations)
+      .innerJoin(organizations, eq(organizations.id, invitations.organizationId))
+      .innerJoin(
+        memberships,
+        and(
+          eq(memberships.organizationId, invitations.organizationId),
+          eq(memberships.id, invitations.invitedByMembershipId),
+        ),
+      )
+      .where(
+        and(
+          matches,
+          eq(invitations.organizationId, invite.organizationId),
+          eq(invitations.id, invite.id),
+          eq(organizations.lifecycle, 'active'),
+          eq(memberships.status, 'active'),
+          inArray(memberships.role, ['owner', 'admin']),
+        ),
+      )
+      .for('share', { of: rowLockTarget(invitations) });
+    return eligible ? create(email.data) : null;
+  });
+}
+
+/**
+ * Returns the token once. Only its hash is stored, so it can never be read back. Where the mail worker
+ * runs, the invitation is also emailed, its link sealed to the worker's key, and `emailed` says whether it
+ * will go; the token is still returned, so the person inviting can copy the link if it does not.
+ */
 export async function createInvitation(
   database: AppDatabase,
   context: TenantContext,
   raw: { email: string; role?: 'admin' | 'member' },
+  options: { mail?: InvitationMail } = {},
 ) {
   requireCapability(context, 'member.invite');
   const input = parse(
@@ -408,7 +555,15 @@ export async function createInvitation(
       targetRef: `invitation:${id}`,
       decision: 'allow',
     });
-    return { id, token };
+    const emailed = options.mail
+      ? await queueInvitationMail(
+          tx,
+          context,
+          { invitationId: id, email: input.email, token },
+          options.mail,
+        )
+      : false;
+    return { id, token, emailed };
   });
 }
 
@@ -466,6 +621,46 @@ export async function revokeInvitation(
 export type InvitationOutcome =
   { status: 'joined'; organizationId: string } | { status: 'awaiting_confirmation' };
 
+/** A claimant can resume from the link after confirmation while they still have access. */
+export async function readClaimedInvitation(
+  database: AppDatabase,
+  input: { token: string; userId: string; email: string },
+): Promise<InvitationOutcome | null> {
+  const tokenHash = hashToken(input.token);
+  const [invitation] = await withInvitationTx(database, tokenHash, (tx) =>
+    tx
+      .select({
+        organizationId: invitations.organizationId,
+        expiresAt: invitations.expiresAt,
+        acceptedAt: invitations.acceptedAt,
+      })
+      .from(invitations)
+      .where(
+        and(
+          eq(invitations.tokenHash, tokenHash),
+          eq(invitations.claimedByUserId, input.userId),
+          eq(invitations.email, input.email.trim().toLowerCase()),
+          isNull(invitations.revokedAt),
+        ),
+      ),
+  );
+  if (!invitation) return null;
+  if (!invitation.acceptedAt) {
+    return invitation.expiresAt > new Date() ? { status: 'awaiting_confirmation' } : null;
+  }
+  try {
+    const { organizationId } = await resolveTenantContext(
+      database,
+      input.userId,
+      invitation.organizationId,
+    );
+    return { status: 'joined', organizationId };
+  } catch (error) {
+    if (error instanceof TenantAccessDenied) return null;
+    throw error;
+  }
+}
+
 /**
  * Accepts an invitation. It grants only the organization and role it names, works once, and only
  * for the person it was sent to, while the person who sent it can still invite. Every failure gives
@@ -504,6 +699,13 @@ export async function acceptInvitation(
     invitation.email === input.email.trim().toLowerCase();
   if (!usable) throw new AppError('INVITATION_INVALID');
   await input.assertServing?.(invitation.organizationId, input.userId);
+  if (invitation.role === 'owner')
+    return acceptOwnerInvitation(database, {
+      organizationId: invitation.organizationId,
+      invitationId: invitation.id,
+      tokenHash,
+      userId: input.userId,
+    });
 
   return withNewTenantTx(database, invitation.organizationId, input.userId, async (tx) => {
     // Re-read under a lock, so two simultaneous accepts cannot both succeed.
@@ -554,6 +756,8 @@ export async function acceptInvitation(
     }
 
     if (!existing && !input.emailVerified) {
+      // The row remains locked from the check above, so simultaneous retries leave one request.
+      if (current.claimedByUserId === input.userId) return { status: 'awaiting_confirmation' };
       await tx
         .update(invitations)
         .set({ claimedByUserId: input.userId, claimedAt: new Date() })
@@ -583,6 +787,35 @@ export async function acceptInvitation(
       existingMembershipId: existing?.id,
     });
     return { status: 'joined', organizationId: current.organizationId };
+  });
+}
+
+/**
+ * A first owner's invitation, from the operator's command (ADR-032 D3). Nobody in the new workspace can
+ * have invited or could confirm them, so the database checks the link and the very account the operator
+ * named together, and activates that one membership. An address nobody has proven is not enough without
+ * the link, and the link is nothing without the account.
+ */
+function acceptOwnerInvitation(
+  database: AppDatabase,
+  input: { organizationId: string; invitationId: string; tokenHash: string; userId: string },
+): Promise<InvitationOutcome> {
+  return withNewTenantTx(database, input.organizationId, input.userId, async (tx) => {
+    const { rows } = await tx.execute<{ id: string | null }>(
+      sql`select operations.accept_owner_invitation(${input.tokenHash}) as id`,
+    );
+    const membershipId = rows[0]?.id;
+    if (!membershipId) throw new AppError('INVITATION_INVALID');
+    await appendAudit(tx, {
+      organizationId: input.organizationId,
+      actorType: 'user',
+      actorId: membershipId,
+      action: 'member.joined',
+      targetRef: `invitation:${input.invitationId}`,
+      decision: 'allow',
+      safeReason: 'FIRST_OWNER',
+    });
+    return { status: 'joined', organizationId: input.organizationId };
   });
 }
 
@@ -704,9 +937,18 @@ export async function createClient(
   });
 }
 
-export async function listClients(database: AppDatabase, context: TenantContext) {
+/** Ones put away are left out unless asked for, so no picker or list offers one by accident. */
+export async function listClients(
+  database: AppDatabase,
+  context: TenantContext,
+  options: { archived?: ArchivedFilter } = {},
+) {
   return withTenantTx(database, context, (tx) =>
-    tx.select().from(clients).orderBy(asc(clients.displayName)),
+    tx
+      .select()
+      .from(clients)
+      .where(clientsFilter(options.archived ?? 'exclude'))
+      .orderBy(asc(clients.displayName)),
   );
 }
 
@@ -722,6 +964,15 @@ export async function createProject(
     ? idFromRequest('project', context.membershipId, input.requestKey, [input.name, clientId])
     : randomUUID();
   return withTenantTx(database, context, async (tx) => {
+    if (clientId) {
+      // Shared with nobody who cannot see it: no row is the same answer as a client that never was.
+      const [client] = await tx
+        .select({ archivedAt: clients.archivedAt })
+        .from(clients)
+        .where(eq(clients.id, clientId))
+        .for('share');
+      if (client?.archivedAt) throw new AppError('CLIENT_ARCHIVED');
+    }
     try {
       const [row] = await tx
         .insert(projects)
@@ -739,7 +990,12 @@ export async function createProject(
   });
 }
 
-export async function listProjects(database: AppDatabase, context: TenantContext) {
+/** A project is put away when it is, or when its client is. Left out unless asked for, as above. */
+export async function listProjects(
+  database: AppDatabase,
+  context: TenantContext,
+  options: { archived?: ArchivedFilter } = {},
+) {
   return withTenantTx(database, context, (tx) =>
     tx
       .select({
@@ -750,6 +1006,7 @@ export async function listProjects(database: AppDatabase, context: TenantContext
       })
       .from(projects)
       .leftJoin(clients, eq(clients.id, projects.clientId))
+      .where(projectsFilter(options.archived ?? 'exclude'))
       .orderBy(asc(projects.name)),
   );
 }

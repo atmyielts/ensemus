@@ -13,15 +13,18 @@ import {
 } from '@ensemus/application';
 import {
   AgentSpecRefused,
+  evaluationTrust,
   getAgentPolicyVersion,
   isPublishGateRefusal,
   publishAgentVersion,
 } from '@ensemus/application/ai-agents';
+import { loadEvaluationTrustSettings } from '@ensemus/config';
 import type { AppDatabase, TenantContext } from '@ensemus/database';
 import { errorCode } from '@ensemus/telemetry';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { stepUpPath } from '@/lib/step-up';
+import { inWords } from '@/server/language';
 import { getRuntime } from '@/server/runtime';
 import { requireTenant } from '@/server/tenant';
 import type { PublishFormState } from './form-state';
@@ -59,13 +62,14 @@ export async function publishAgentVersionAction(
   const { context, database } = await requireTenant(org);
   const values = { manifest: text(form, 'manifest'), report: text(form, 'report') };
   if (values.manifest.length > MAX_PASTED_CHARS || values.report.length > MAX_PASTED_CHARS) {
-    return { code: 'INVALID_INPUT' };
+    return inWords({ code: 'INVALID_INPUT' });
   }
   try {
     const version = await publishAgentVersion(database, context, {
       spec: pasted(values.manifest),
       evaluationReport: pasted(values.report),
       policyVersion: await getAgentPolicyVersion(database, context),
+      evaluationTrust: evaluationTrust(loadEvaluationTrustSettings()),
     });
     revalidatePath(`/o/${org}/settings/agents`);
     return { published: { versionNumber: version.version_number } };
@@ -76,10 +80,15 @@ export async function publishAgentVersionAction(
     if (error instanceof AppError && error.code === 'MFA_REQUIRED')
       redirect(stepUpPath(org, `/o/${org}/settings/agents`));
     if (error instanceof AgentSpecRefused) {
-      return { code: error.code, lintCodes: error.lintCodes, fields: error.fields, values };
+      return inWords({
+        code: error.code,
+        lintCodes: error.lintCodes,
+        fields: error.fields,
+        values,
+      });
     }
-    if (error instanceof AppError) return { code: error.code, values };
+    if (error instanceof AppError) return inWords({ code: error.code, values });
     getRuntime().log.error('action.failed', { errorCode: errorCode(error) });
-    return { code: 'UNEXPECTED', values };
+    return inWords({ code: 'UNEXPECTED', values });
   }
 }

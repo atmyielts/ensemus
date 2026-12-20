@@ -1,16 +1,24 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Textarea } from '@/components/ui/textarea';
+
 import { useActionState, useEffect, useId, useRef } from 'react';
 import type { ObjectRecordView } from '@ensemus/application/custom-objects';
 import type { ObjectField } from '@ensemus/domain/custom-object';
 import type { ObjectFormState } from '@/lib/object-input';
 import { saveObjectRecordAction } from '@/server/object-actions';
 import { SubmitButton } from '../submit-button';
+import { useText } from '@/components/words';
 import { ActionLink, ErrorNotice, ReloadLink } from '../ui';
 import {
   objectRecordEditorScope,
   objectEditorPermalink,
   type ObjectEditorScope,
 } from '@/lib/object-editor';
+import { DescribedChoices } from '../knowledge-view';
+import { useRecordLevels } from './record-levels';
 import { ObjectSignInHold } from './sign-in-hold';
 
 type RecordFormProps = { organizationId: string } & (
@@ -29,6 +37,8 @@ export function ObjectRecordForm(props: RecordFormProps) {
   const { organizationId } = props,
     scope = props.admission === 'sso-required' ? props.scope : objectRecordEditorScope(props),
     record = props.admission === 'sso-required' ? undefined : props.record;
+  const t = useText('records'),
+    levels = useRecordLevels();
   const [state, action] = useActionState<ObjectFormState, FormData>(
       saveObjectRecordAction,
       {},
@@ -44,24 +54,40 @@ export function ObjectRecordForm(props: RecordFormProps) {
   const { typeId, fields, floor, requestKey, canLowerSensitivity = false } = props;
   const classes = ['public', 'internal', 'confidential', 'restricted'],
     value = (key: string, initial = '') => state.values?.[key] ?? initial;
+  // The levels this record may take. A type's minimum can be raised after a record was saved, so a record
+  // may sit below it; then its own level is not offered, and the most open allowed level is chosen for
+  // it, as the old dropdown did, with a sentence saying why.
+  const allowedLevels = classes.filter(
+    (_, i) =>
+      i >=
+      Math.max(
+        classes.indexOf(floor),
+        record && !canLowerSensitivity ? classes.indexOf(record.classification) : 0,
+      ),
+  );
+  const wanted = value('classification', record?.classification ?? 'restricted');
+  const belowFloor = Boolean(record) && !allowedLevels.includes(record?.classification ?? '');
+  const chosenLevel = allowedLevels.includes(wanted) ? wanted : (allowedLevels[0] ?? wanted);
   const contents = (
     <>
       <div tabIndex={-1} ref={notice}>
-        <ErrorNotice code={state.code} />
+        <ErrorNotice code={state.code} message={state.message} />
         {state.code === 'VERSION_CONFLICT' && record && (
           <p className="notice">
-            Your unsaved values are still below. Reload to discard them and open the current record.{' '}
+            {t(
+              'Your unsaved values are still below. Reload to discard them and open the current record.',
+            )}{' '}
             <ReloadLink href={`/o/${organizationId}/objects/records/${record.id}`}>
-              Reload current version
+              {t('Reload current version')}
             </ReloadLink>
           </p>
         )}
         {state.reauthHref && (
           <p className="notice">
             <ActionLink variant="secondary" href={state.reauthHref} target="_blank">
-              Verify identity in another tab
+              {t('Verify identity in another tab')}
             </ActionLink>{' '}
-            Then return here and save. Your typed values stay on this page.
+            {t('Then return here and save. Your typed values stay on this page.')}
           </p>
         )}
       </div>
@@ -76,129 +102,128 @@ export function ObjectRecordForm(props: RecordFormProps) {
         ) : (
           <input type="hidden" name="requestKey" value={value('requestKey', requestKey)} />
         )}
-        <label htmlFor={`${prefix}-name`}>
-          Record name
-          <input
+        <Label htmlFor={`${prefix}-name`}>
+          {t('Record name')}
+          <Input
             id={`${prefix}-name`}
             name="displayName"
             maxLength={120}
             required
             defaultValue={value('displayName', record?.displayName)}
           />
-        </label>
-        <label htmlFor={`${prefix}-class`}>
-          <span id={`${prefix}-class-label`}>Sensitivity</span>
-          <select
-            id={`${prefix}-class`}
-            aria-labelledby={`${prefix}-class-label`}
-            aria-describedby={`${prefix}-class-help`}
-            name="classification"
-            defaultValue={value('classification', record?.classification ?? 'restricted')}
-          >
-            {classes
-              .filter(
-                (_, i) =>
-                  i >=
-                  Math.max(
-                    classes.indexOf(floor),
-                    record && !canLowerSensitivity ? classes.indexOf(record.classification) : 0,
-                  ),
-              )
-              .map((c) => (
-                <option key={c} value={c}>
-                  {c[0]?.toUpperCase() + c.slice(1)}
-                </option>
-              ))}
-          </select>
-          <span className="muted" id={`${prefix}-class-help`}>
-            Restricted records are available only to their owner.{' '}
-            {record && !canLowerSensitivity
-              ? 'Your role can raise sensitivity. Lowering is limited to organization administrators who already have access.'
-              : 'Lowering is limited to organization administrators with access, requires identity confirmation, and cannot go below the type’s minimum.'}
-          </span>
-        </label>
-        {fields.map((f, index) => {
-          const fieldName = `attribute_${f.key}`,
-            fieldId = `${prefix}-attribute-${index}`,
-            raw =
-              record && Object.hasOwn(record.attributes, f.key)
-                ? record.attributes[f.key]
-                : undefined,
-            initial = raw === undefined || raw === null ? '' : String(raw),
-            current = value(fieldName, initial);
-          return (
-            <label key={f.key} htmlFor={fieldId}>
-              <span id={`${fieldId}-label`}>
-                {f.label}
-                {f.required ? ' (required)' : ''}
-              </span>
-              {f.kind === 'boolean' ? (
-                <select
-                  id={fieldId}
-                  aria-labelledby={`${fieldId}-label`}
-                  name={fieldName}
-                  required={f.required}
-                  defaultValue={current}
-                >
-                  <option value="">Not specified</option>
-                  <option value="true">Yes</option>
-                  <option value="false">No</option>
-                </select>
-              ) : f.kind === 'enum' ? (
-                <select
-                  id={fieldId}
-                  aria-labelledby={`${fieldId}-label`}
-                  name={fieldName}
-                  required={f.required}
-                  defaultValue={current}
-                >
-                  <option value="">Choose a value</option>
-                  {f.options?.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              ) : f.kind === 'long_text' ? (
-                <textarea
-                  id={fieldId}
-                  aria-labelledby={`${fieldId}-label`}
-                  name={fieldName}
-                  required={f.required}
-                  maxLength={f.maxLength ?? 50000}
-                  rows={5}
-                  defaultValue={current}
-                />
-              ) : (
-                <input
-                  id={fieldId}
-                  aria-labelledby={`${fieldId}-label`}
-                  aria-describedby={f.kind === 'date' ? `${fieldId}-help` : undefined}
-                  name={fieldName}
-                  type={
-                    f.kind === 'number'
-                      ? 'number'
-                      : f.kind === 'email'
-                        ? 'email'
-                        : f.kind === 'url'
-                          ? 'url'
-                          : 'text'
-                  }
-                  step={f.kind === 'number' ? 'any' : undefined}
-                  maxLength={f.maxLength ?? 2000}
-                  required={f.required}
-                  defaultValue={current}
-                />
-              )}
-              {f.kind === 'date' && (
-                <span className="muted" id={`${fieldId}-help`}>
-                  Use YYYY-MM-DD or an ISO date and time with a timezone.
-                </span>
-              )}
-            </label>
-          );
-        })}
-        <SubmitButton working="Saving">{record ? 'Save record' : 'Create record'}</SubmitButton>
+        </Label>
+        <DescribedChoices
+          id={`${prefix}-class`}
+          name="classification"
+          legend={t('Who can see this')}
+          help={
+            belowFloor
+              ? t(
+                  'This record is less private than its type now asks for, so saving it raises it to at least {level}.',
+                  { level: levels.name(allowedLevels[0] ?? floor) },
+                )
+              : !record
+                ? t('It can be more private than this type asks for, but not less.')
+                : !canLowerSensitivity
+                  ? t(
+                      'You can make it more private. Only an administrator who can see it can make it less private.',
+                    )
+                  : t(
+                      'Making it less private asks you to confirm it is you, and it cannot go below what this type asks for.',
+                    )
+          }
+          options={levels.choices(allowedLevels)}
+          defaultValue={chosenLevel}
+        />
+        {fields.length > 0 && (
+          <div className="form-section">
+            {fields.map((f, index) => {
+              const fieldName = `attribute_${f.key}`,
+                fieldId = `${prefix}-attribute-${index}`,
+                raw =
+                  record && Object.hasOwn(record.attributes, f.key)
+                    ? record.attributes[f.key]
+                    : undefined,
+                initial = raw === undefined || raw === null ? '' : String(raw),
+                current = value(fieldName, initial);
+              return (
+                <Label key={f.key} htmlFor={fieldId}>
+                  <span id={`${fieldId}-label`}>
+                    {f.required ? t('{label} (required)', { label: f.label }) : f.label}
+                  </span>
+                  {f.kind === 'date' && (
+                    <small id={`${fieldId}-help`}>
+                      {t('For example 2026-03-31, or a date and time with its time zone.')}
+                    </small>
+                  )}
+                  {f.kind === 'boolean' ? (
+                    <NativeSelect
+                      id={fieldId}
+                      aria-labelledby={`${fieldId}-label`}
+                      name={fieldName}
+                      required={f.required}
+                      defaultValue={current}
+                    >
+                      <option value="">{t('Not specified')}</option>
+                      <option value="true">{t('Yes')}</option>
+                      <option value="false">{t('No')}</option>
+                    </NativeSelect>
+                  ) : f.kind === 'enum' ? (
+                    <NativeSelect
+                      id={fieldId}
+                      aria-labelledby={`${fieldId}-label`}
+                      name={fieldName}
+                      required={f.required}
+                      defaultValue={current}
+                    >
+                      <option value="">{t('Choose a value')}</option>
+                      {f.options?.map((o) => (
+                        <option key={o} value={o}>
+                          {o}
+                        </option>
+                      ))}
+                    </NativeSelect>
+                  ) : f.kind === 'long_text' ? (
+                    <Textarea
+                      id={fieldId}
+                      aria-labelledby={`${fieldId}-label`}
+                      name={fieldName}
+                      required={f.required}
+                      maxLength={f.maxLength ?? 50000}
+                      rows={5}
+                      defaultValue={current}
+                    />
+                  ) : (
+                    <input
+                      id={fieldId}
+                      aria-labelledby={`${fieldId}-label`}
+                      aria-describedby={f.kind === 'date' ? `${fieldId}-help` : undefined}
+                      name={fieldName}
+                      type={
+                        f.kind === 'number'
+                          ? 'number'
+                          : f.kind === 'email'
+                            ? 'email'
+                            : f.kind === 'url'
+                              ? 'url'
+                              : 'text'
+                      }
+                      step={f.kind === 'number' ? 'any' : undefined}
+                      maxLength={f.maxLength ?? 2000}
+                      required={f.required}
+                      defaultValue={current}
+                    />
+                  )}
+                </Label>
+              );
+            })}
+          </div>
+        )}
+        <div className="row">
+          <SubmitButton working={t('Saving')}>
+            {record ? t('Save record') : t('Create record')}
+          </SubmitButton>
+        </div>
       </form>
     </>
   );
@@ -206,7 +231,7 @@ export function ObjectRecordForm(props: RecordFormProps) {
   // visible. Keeping this disclosure with its action state also avoids a client-only recovery path.
   return record ? (
     <details open={Boolean(state.code)}>
-      <summary>Edit record</summary>
+      <summary>{t('Edit record')}</summary>
       {contents}
     </details>
   ) : (

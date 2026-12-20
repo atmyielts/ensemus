@@ -1,13 +1,16 @@
 // Owned by the agents slice (AGENT-01, AGENT-16). Publishing is an upload with `agent.publish`: the server
 // checks the spec, lints its grants, requires a passing evaluation bound to this exact spec and policy,
 // and then writes a row nobody can change (ADR-028 FD-19, threat SEC-007). "Signer" means the publishing
-// membership plus the SHA-256. See docs/06-delivery/m4-slices.md.
+// membership plus the SHA-256. The report itself must carry an evaluator's signature, which web can check
+// and never make (evaluation-attestation.ts). See docs/06-delivery/m4-slices.md.
 import { createHash, randomUUID } from 'node:crypto';
 import {
   agentSpecV1Schema,
-  evaluationReportSchema,
   type AgentSpecV1,
   type AgentVersionView,
+  type EvaluatedSkill,
+  type EvaluationReportV2,
+  type EvaluationReportV3,
 } from '@ensemus/contracts/ai';
 import {
   actorOf,
@@ -34,9 +37,26 @@ import {
   type SpecLintCode,
 } from '@ensemus/policy/agent-spec-lint';
 import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+import { assertReviewedToolsInTx } from '../connected-tools';
+import { readAgentSkillsInTx } from './agent-skills';
 import { AppError, pgCode } from '../errors';
 import { emit } from '../events';
 import { idSchema } from '../ids';
+import {
+  agentSpecSha256,
+  NO_EVALUATION_TRUST,
+  reportCoversSkills,
+  verifyEvaluationAttestation,
+  type EvaluationTrust,
+} from './evaluation-attestation';
+import { loadStoredEvaluationInTx } from './agent-evaluations';
+
+export {
+  agentSpecSha256,
+  evaluationTrust,
+  NO_EVALUATION_TRUST,
+  type EvaluationTrust,
+} from './evaluation-attestation';
 import {
   assertInteractivePrivilege,
   lockInteractivePolicy,
@@ -65,6 +85,10 @@ export class AgentSpecRefused extends AppError {
 const GATE_CODES: ReadonlySet<string> = new Set([
   'AGENT_SPEC_INVALID',
   'AGENT_EVALUATION_REQUIRED',
+  'AGENT_EVALUATION_UNVERIFIED',
+  'AGENT_EVALUATION_STALE',
+  'AGENT_EVALUATION_SCRIPTED',
+  'AGENT_EVALUATION_MODEL_CHANGED',
   'POLICY_DENIED',
 ]);
 
@@ -90,14 +114,13 @@ function requireRegistryReader(context: TenantContext) {
 
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
-/** What a report binds to. An evaluation harness computes the same over the same parsed spec. */
-export const agentSpecSha256 = (spec: unknown) => sha256(canonicalJson(spec));
-
 export type PreparedPublication = {
   spec: AgentSpecV1;
   specSha256: string;
   reportSha256: string;
   maxCostMicros: number;
+  /** The skills the report was made with. Publishing holds each against the version as it stands now. */
+  checkedSkills: readonly EvaluatedSkill[];
 };
 
 function parseSpec(raw: unknown): AgentSpecV1 {
@@ -113,26 +136,31 @@ function parseSpec(raw: unknown): AgentSpecV1 {
   throw new AgentSpecRefused(lintCodes, fields);
 }
 
+/** What a publish checks a report's signature and age against. */
+export type EvaluationCheck = { trust: EvaluationTrust; now: Date };
+
 /**
- * The gate. A report only counts for the exact spec, suite and policy it was made against, so one that
- * passed for a narrower agent cannot be reused for a wider one, nor survive a change of policy.
+ * The gate. A report counts only when a trusted evaluator signed it, recently, and only for the exact
+ * spec, skills, suite and policy it was made against, so one that passed for a narrower agent cannot be
+ * reused for a wider one, nor survive a change of policy. A scripted model proves the gates and not a model, so
+ * its report can publish only a sandbox agent, whose grants lint has held to reading and drafting.
  */
 function checkEvaluation(
-  raw: unknown,
+  report: EvaluationReportV2 | EvaluationReportV3,
   spec: AgentSpecV1,
   specSha256: string,
   policyVersions: readonly string[],
 ): string {
-  const parsed = evaluationReportSchema.safeParse(raw);
-  if (!parsed.success) throw new AppError('AGENT_EVALUATION_REQUIRED');
-  const report = parsed.data;
   const holds =
     report.passed &&
     report.spec_sha256 === specSha256 &&
     policyVersions.every((version) => version === report.policy_version) &&
     report.suite_ref === spec.evaluation.suite_ref &&
-    report.pass_rate >= spec.evaluation.min_pass_rate;
+    report.pass_rate >= spec.evaluation.min_pass_rate &&
+    reportCoversSkills(report, spec.skills ?? []);
   if (!holds) throw new AppError('AGENT_EVALUATION_REQUIRED');
+  if (report.scripted_model && spec.sandbox !== true)
+    throw new AppError('AGENT_EVALUATION_SCRIPTED');
   return sha256(canonicalJson(report));
 }
 
@@ -142,15 +170,26 @@ function checkEvaluation(
  * along with the old report that matches it.
  */
 export function preparePublication(
-  input: { spec: unknown; evaluationReport: unknown; policyVersion: string },
+  input: {
+    spec: unknown;
+    policyVersion: string;
+    /** As a person pasted it, still to be verified. */
+    evaluationReport?: unknown;
+    /** From `loadStoredEvaluationInTx`, which verified it. It takes the place of a pasted one. */
+    storedReport?: EvaluationReportV3;
+  },
   limits: OrgAgentLimits,
   currentPolicyVersion: string,
+  check: EvaluationCheck,
 ): PreparedPublication {
   const spec = parseSpec(input.spec);
   const lint = lintAgentSpec(spec, limits);
   if (!lint.ok) throw new AgentSpecRefused(lint.codes);
   const specSha256 = agentSpecSha256(spec);
-  const reportSha256 = checkEvaluation(input.evaluationReport, spec, specSha256, [
+  const report =
+    input.storedReport ??
+    verifyEvaluationAttestation(input.evaluationReport, check.trust, check.now);
+  const reportSha256 = checkEvaluation(report, spec, specSha256, [
     input.policyVersion,
     currentPolicyVersion,
   ]);
@@ -160,6 +199,7 @@ export function preparePublication(
     reportSha256,
     // Once, here. From now on a budget only ever sees this integer (FD-6).
     maxCostMicros: usdToMicros(spec.execution.max_cost_usd),
+    checkedSkills: report.skills ?? [],
   };
 }
 
@@ -309,9 +349,19 @@ export async function publishAgentVersion(
   context: TenantContext,
   input: {
     spec: unknown;
-    evaluationReport: unknown;
+    evaluationReport?: unknown;
+    /**
+     * Use the checks this installation's own worker ran for this review, instead of a pasted report. The row
+     * is read, and its signature and every binding checked, in the transaction that publishes.
+     */
+    storedEvaluation?: { publishReviewId: string; agentDraftId: string };
     policyVersion: string;
     ownerMembershipId?: string;
+    /**
+     * The evaluator keys this deployment trusts, from ENSEMUS_EVALUATION_PUBLIC_KEYS. A caller that names
+     * none trusts none, so every report is refused rather than taken on trust.
+     */
+    evaluationTrust?: EvaluationTrust;
   },
 ): Promise<AgentVersionView> {
   requirePublisher(context);
@@ -322,8 +372,32 @@ export async function publishAgentVersion(
       await assertInteractivePrivilege(tx, context, 'agent.publish');
       const bundle = await readActiveBundle(tx, organizationId);
       const policyVersion = policyVersionOf(bundle);
-      const prepared = preparePublication(input, limitsOf(bundle), policyVersion);
+      const check = { trust: input.evaluationTrust ?? NO_EVALUATION_TRUST, now: new Date() };
+      const storedReport = input.storedEvaluation
+        ? await loadStoredEvaluationInTx(tx, {
+            organizationId,
+            ...input.storedEvaluation,
+            ...check,
+          })
+        : undefined;
+      const prepared = preparePublication(
+        {
+          spec: input.spec,
+          policyVersion: input.policyVersion,
+          ...(storedReport ? { storedReport } : { evaluationReport: input.evaluationReport }),
+        },
+        limitsOf(bundle),
+        policyVersion,
+        check,
+      );
       const { spec } = prepared;
+      await assertReviewedToolsInTx(tx, spec.tools.allow);
+      // Each skill is published, declarative and still trusted now (ADR-042), with the text it was checked with.
+      const skills = await readAgentSkillsInTx(tx, context.organizationId, spec.skills ?? [], {
+        lockTrust: true,
+      });
+      if (skills.some((skill, index) => skill.digest !== prepared.checkedSkills[index]?.digest))
+        throw new AppError('AGENT_EVALUATION_REQUIRED');
 
       const ownerInput =
         input.ownerMembershipId === undefined ? null : idSchema.safeParse(input.ownerMembershipId);
@@ -471,6 +545,9 @@ export async function pinAgentVersion(
       const spec = parseSpec(version.spec),
         lint = lintAgentSpec(spec, limitsOf(bundle));
       if (!lint.ok) throw new AgentSpecRefused(lint.codes);
+      await assertReviewedToolsInTx(tx, spec.tools.allow);
+      // Each skill is published, declarative and still trusted now (ADR-042).
+      await readAgentSkillsInTx(tx, context.organizationId, spec.skills ?? [], { lockTrust: true });
       if (
         version.policyVersion !== policyVersionOf(bundle) ||
         agentSpecSha256(spec) !== version.specSha256 ||

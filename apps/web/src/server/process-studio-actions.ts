@@ -31,6 +31,7 @@ import { workflowChoiceData, workflowNeedsIndependentReview } from '@/lib/proces
 import { requireStudio } from './studio-pages';
 import { webProductPorts } from './product-ports';
 import { studioOnce } from './studio-api';
+import { getText, inWords } from './language';
 import { getRuntime } from './runtime';
 import { layoutWorkflowGraph, type GraphLayout } from '@/lib/graph-layout';
 
@@ -58,11 +59,11 @@ async function edit(
       back = raw
         ? `/o/${org}/studio/workflows/${workflowIdentifier(form, 'draftId')}/edit`
         : `/o/${org}/studio/workflows/new`;
-    return {
+    return inWords({
       code: await failure(error, org, back),
       values: workflowFormValues(form),
       revision: (state.revision ?? 0) + 1,
-    };
+    });
   }
   redirect(path);
 }
@@ -252,12 +253,6 @@ export async function reviewWorkflowAction(form: FormData) {
           )
         )
           throw new AppError('INVALID_STATE');
-        if (
-          current.graph.nodes.some(
-            (node) => node.kind === 'human_approval' && node.approverRole === 'starter_manager',
-          )
-        )
-          throw new AppError('CAPABILITY_UNAVAILABLE');
         const catalog = await loadProcessCatalog(context, webProductPorts()),
           choices = workflowChoiceData(
             catalog,
@@ -283,6 +278,7 @@ export async function reviewWorkflowAction(form: FormData) {
 
 export type WorkflowConnectionState = {
   code?: string;
+  message?: string;
   revision?: number;
   receipt?: {
     draft: Awaited<ReturnType<typeof getProcessDraft>>;
@@ -342,13 +338,16 @@ export async function removeWorkflowConnectionAction(
       revision: (previous.revision ?? 0) + 1,
       receipt: {
         draft,
-        layout: layoutWorkflowGraph(draft.graph),
+        layout: layoutWorkflowGraph(draft.graph, await getText()),
         fromVersion: expectedVersion,
         edge,
       },
     };
   } catch (error) {
-    return { code: await failure(error, org, back), revision: (previous.revision ?? 0) + 1 };
+    return inWords({
+      code: await failure(error, org, back),
+      revision: (previous.revision ?? 0) + 1,
+    });
   }
   // The repaired connection's component disappears on the native POST rerender. Put its success
   // notice on the saved editor instead; JavaScript keeps the receipt and other pending entries.

@@ -17,6 +17,14 @@ export {
 export { invalidateRestoredAuthentication, type AuthRestoreInvalidation } from './auth-restore';
 export { createVerifiedInteractiveIdentity } from './interactive-identity';
 export {
+  clearMailSuppression,
+  queueAccountMail,
+  reserveReauthentication,
+  type AccountMailKind,
+} from './auth-mail';
+export { claimMailbox, finishEmailChange, readMailbox, type Mailbox } from './auth-mailbox';
+export type { SealedLink } from './mailer';
+export {
   prepareNativeSamlLinkSource,
   storeNativeSamlBrowserIntent,
   type SamlLinkPrimaryProof,
@@ -159,6 +167,38 @@ export async function revokeSessionAssurances(db: EnsemusDrizzle, userId: string
         eq(sessionAssurances.userId, userId),
         inArray(sessionAssurances.kind, ['mfa_totp', 'mfa_backup_code']),
       ),
+    );
+}
+
+/**
+ * Signs a person out everywhere. Each session's proofs go with it. Used before somebody whose access was
+ * turned off is brought back, so nothing they were signed in on then works again (ADR-072).
+ */
+export async function endSessions(db: EnsemusDrizzle, userId: string) {
+  await db.delete(sessions).where(eq(sessions.userId, userId));
+}
+
+/** The language this person chose last, if they ever chose one (0935). */
+export async function readPersonLanguage(db: EnsemusDrizzle, userId: string) {
+  const [person] = await db
+    .select({ language: users.language })
+    .from(users)
+    .where(eq(users.id, userId));
+  return person?.language ?? null;
+}
+
+/** Keeps it. With `onlyIfUnset`, a choice they made before stays. */
+export async function savePersonLanguage(
+  db: EnsemusDrizzle,
+  userId: string,
+  language: 'en' | 'uz' | 'ru',
+  options: { onlyIfUnset?: boolean } = {},
+) {
+  await db
+    .update(users)
+    .set({ language })
+    .where(
+      and(eq(users.id, userId), options.onlyIfUnset === true ? isNull(users.language) : undefined),
     );
 }
 

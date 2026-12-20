@@ -82,7 +82,18 @@ describe('the same list everywhere', () => {
   });
 
   it('has one list of what is kept as history, in the domain and the table', () => {
-    const check = /imported_records_type_check" CHECK \([^(]*\(([^)]+)\)/.exec(tables)?.[1] ?? '';
+    // A later migration can replace the rule (0820 did, for comments), so the last one written is the rule.
+    const folder = join(repoRoot, 'packages/database/migrations');
+    const journal = JSON.parse(readFileSync(join(folder, 'meta/_journal.json'), 'utf8')) as {
+      entries: { tag: string }[];
+    };
+    const check =
+      journal.entries
+        .map(({ tag }) => readFileSync(join(folder, `${tag}.sql`), 'utf8'))
+        .flatMap((sql) => [
+          ...sql.matchAll(/imported_records_type_check"? CHECK \([^(]*\(([^)]+)\)/g),
+        ])
+        .at(-1)?.[1] ?? '';
     expect(check.split(',').map((s) => s.trim().replaceAll("'", ''))).toEqual([
       ...IMPORTED_RECORD_TYPES,
     ]);

@@ -590,7 +590,10 @@ export async function listDocumentsNeedingEmbedding(
           and exists(select 1 from knowledge.chunks c where c.organization_id=d.organization_id and c.document_id=d.id
             and not exists(select 1 from knowledge.embeddings e where e.organization_id=c.organization_id and e.chunk_id=c.id and e.space_id=sp.id and e.content_sha256=c.content_sha256))))
           or (d.embedding_state in('pending','embedding','failed') and d.updated_at<now()-interval '10 minutes')
-          or (d.embedding_state='denied' and d.updated_at<now()-interval '1 hour'))
+          or (d.embedding_state='denied' and (d.updated_at<now()-interval '1 hour'
+            or exists(select 1 from ai.model_workload_approvals a where a.organization_id=d.organization_id and a.kind='document_embed'
+              and a.revoked_at is null and a.expires_at>now() and a.created_at>d.updated_at
+              and (a.source_id=s.id or (a.scope='connection' and a.connection_id=s.connection_id))))))
       order by d.updated_at,d.id limit ${limit}`);
     return result.rows;
   });

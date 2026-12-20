@@ -97,6 +97,7 @@ export function toolFixture(input: {
       workStopped: false,
       inputsOpen: true,
       classification: 'internal',
+      readCeiling: null,
       maxDelegationDepth: 1,
       allow: [
         'work.read',
@@ -121,6 +122,12 @@ export function toolFixture(input: {
   };
   const transaction = {} as Tx;
   const store: ToolStepStore = {
+    readReviewedTool: () =>
+      Promise.resolve({
+        ok: false,
+        code: 'RESOURCE_NOT_PERMITTED',
+        auditAs: 'CONNECTED_TOOL_NOT_FOUND',
+      }),
     async withTx(_context, fn) {
       const before = structuredClone(state);
       try {
@@ -166,7 +173,26 @@ export function toolFixture(input: {
     async audit(_tx, _context, row) {
       state.audits.push(row);
     },
+    // M3's SMTP connection, which every send in this fixture names (ADR-038 D6's rule, email.send first).
+    readConnectionUse: async (_tx, _context, request) => ({
+      connection: {
+        id: request.connectionId,
+        state: 'active',
+        connectorType: 'email_smtp',
+        ownerMembershipId: null,
+        grantedScopes: [],
+      },
+      resource: null,
+    }),
+    requestSuiteRead: async () => {
+      throw new Error('No suite reads in this fixture.');
+    },
+    readSuiteRead: async () => null,
+    closeSuiteRead: async () => {
+      throw new Error('No suite reads in this fixture.');
+    },
     draftIdFor: () => '00000000-0000-4000-8000-00000000000d',
+    prepareDraft: async (_tx, _context, input) => ({ text: input.text, citations: [] }),
     noteDraftUpload: async (_tx, _context, input) => ({
       artifactId: input.draftId,
       workUnitId: input.workUnitId,
@@ -219,6 +245,10 @@ export function toolFixture(input: {
       calls.externalProposals += 1;
       throw new Error('No test may directly propose or send through the external action port.');
     },
+    async proposeDraft() {
+      calls.externalProposals += 1;
+      throw new Error('No test may directly propose or send through the external action port.');
+    },
     async readState() {
       calls.externalReads += 1;
       return { status: 'awaiting_approval', approvalId: IDS.approval };
@@ -232,6 +262,10 @@ export function toolFixture(input: {
         externalActionId: IDS.action,
         requestHash: 'a'.repeat(64),
       };
+    },
+    async recordDraft() {
+      calls.approvalRequests += 1;
+      throw new Error('No draft tool in this fixture.');
     },
     async recheck() {
       calls.approvalRechecks += 1;

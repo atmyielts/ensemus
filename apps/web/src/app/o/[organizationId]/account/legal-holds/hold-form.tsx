@@ -1,11 +1,17 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { NativeSelect } from '@/components/ui/native-select';
+
 import { useActionState } from 'react';
 import { placeLegalHoldFormAction } from '@/server/lifecycle-actions';
 import { AccountActionNotice } from '@/components/account-action-notice';
 import { SubmitButton } from '@/components/submit-button';
+import { useText } from '@/components/words';
 export type LegalHoldFormState = {
   values: { matterRef: string; scopeTokens: string[] };
   code?: string;
+  message?: string;
   saved?: boolean;
 };
 export function LegalHoldForm({
@@ -13,8 +19,13 @@ export function LegalHoldForm({
   targets,
 }: {
   organizationId: string;
-  targets: readonly { type: string; items: readonly { id: string; label: string }[] }[];
+  targets: readonly {
+    type: string;
+    label: string;
+    items: readonly { id: string; label: string }[];
+  }[];
 }) {
+  const t = useText('legal-hold');
   const [state, action] = useActionState(
     placeLegalHoldFormAction,
     { values: { matterRef: '', scopeTokens: [] } },
@@ -25,17 +36,18 @@ export function LegalHoldForm({
       <input type="hidden" name="organizationId" value={organizationId} />
       <AccountActionNotice
         code={state.code}
+        message={state.message}
         organizationId={organizationId}
         returnTo={`/o/${organizationId}/account/legal-holds`}
       />
       {state.saved && (
         <p className="notice good" role="status">
-          Legal hold placed. Records within its scope must be preserved until it is released.
+          {t('Legal hold placed. Records within its scope must be preserved until it is released.')}
         </p>
       )}
-      <label>
-        Matter reference
-        <input
+      <Label>
+        {t('Matter reference')}
+        <Input
           name="matterRef"
           required
           maxLength={120}
@@ -43,12 +55,12 @@ export function LegalHoldForm({
           aria-describedby="hold-matter-help"
         />
         <small id="hold-matter-help">
-          Use a reference only. Do not enter details of the matter.
+          {t('Use a reference only. Do not enter details of the matter.')}
         </small>
-      </label>
-      <label>
-        Records to preserve
-        <select
+      </Label>
+      <Label>
+        {t('Records to preserve')}
+        <NativeSelect
           name="scopes"
           multiple
           required
@@ -56,9 +68,9 @@ export function LegalHoldForm({
           defaultValue={state.values.scopeTokens}
           aria-describedby="hold-scope-help"
         >
-          <option value="organization:">Entire organization</option>
+          <option value="organization:">{t('Entire organization')}</option>
           {targets.map((group) => (
-            <optgroup key={group.type} label={group.type.replaceAll('_', ' ')}>
+            <optgroup key={group.type} label={group.label}>
               {group.items.map((item) => (
                 <option key={item.id} value={`${group.type}:${item.id}`}>
                   {item.label}
@@ -66,15 +78,15 @@ export function LegalHoldForm({
               ))}
             </optgroup>
           ))}
-        </select>
+        </NativeSelect>
         <small id="hold-scope-help">
-          Select one or more records. A client or project also preserves its related files. This
-          list shows up to 100 records per category; the entire-organization option covers all
-          records.
+          {t(
+            'Select one or more records. A client or project also preserves its related files. This list shows up to 100 records per category; the entire-organization option covers all records.',
+          )}
         </small>
-      </label>
+      </Label>
       <div>
-        <SubmitButton working="Placing hold">Place legal hold</SubmitButton>
+        <SubmitButton working={t('Placing hold')}>{t('Place legal hold')}</SubmitButton>
       </div>
     </form>
   );

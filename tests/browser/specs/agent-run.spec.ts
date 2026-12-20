@@ -233,7 +233,7 @@ test.describe('an agent run, as a person sees it', () => {
     });
     const page = await open(world.bob);
     await page.goto(runPath(world.organization, workUnitId));
-    await expect(page.getByText('No agent has run on this work yet.')).toBeVisible();
+    await expect(page.getByText('No assistant has run on this work yet.')).toBeVisible();
     await expect(page.getByRole('button', { name: /Start/ })).toHaveCount(0);
     expect(await axeFindings(page)).toEqual([]);
   });
@@ -248,10 +248,10 @@ test.describe('an agent run, as a person sees it', () => {
     });
     const page = await open(world.alice);
     await page.goto(runPath(world.organization, workUnitId));
-    await expect(page.getByText('No agent has run on this work yet.')).toBeVisible();
+    await expect(page.getByText('No assistant has run on this work yet.')).toBeVisible();
     expect(await axeFindings(page)).toEqual([]);
 
-    await page.getByLabel('Agent').focus();
+    await page.getByLabel('Assistant').focus();
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Start a run' })).toBeFocused();
     await page.keyboard.press('Enter');
@@ -500,7 +500,10 @@ test.describe('an agent run, as a person sees it', () => {
     await moveRun(world.organization, runId, 'cancelled');
   });
 
-  test('shows a loading line while the page is on its way', async ({ open, world }) => {
+  test('arrives whole and without script errors when the server is slow', async ({
+    open,
+    world,
+  }) => {
     const { workUnitId } = await running(world, {
       path: ['preparing', 'running', 'failed'],
       stopCode: 'INTERNAL_ERROR',
@@ -511,14 +514,6 @@ test.describe('an agent run, as a person sees it', () => {
       await new Promise((resolve) => setTimeout(resolve, 1_000));
       await route.continue();
     });
-    await page.evaluate(
-      (path) => {
-        const link = document.createElement('a');
-        link.href = path;
-        document.querySelector('main')?.append(link);
-      },
-      runPath(world.organization, workUnitId),
-    );
     await page.goto(runPath(world.organization, workUnitId));
     await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Failed');
     await expect(page.getByText('Something went wrong on our side.')).toBeVisible();

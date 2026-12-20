@@ -25,6 +25,7 @@ import { requireStudio } from './studio-pages';
 import { requireTenant } from './tenant';
 import { studioOnce } from './studio-api';
 import { webProductPorts } from './product-ports';
+import { inWords } from './language';
 import { getRuntime } from './runtime';
 async function failure(error: unknown, org: string, path: string) {
   if (error instanceof AppError && error.code === 'SSO_REQUIRED') redirect('/sign-in/sso');
@@ -62,11 +63,11 @@ export async function startWorkflowRunAction(
     await getProcessRun(database, context, webProductPorts(), id);
     revalidatePath(`/o/${org}/studio/runs`);
   } catch (error) {
-    return {
+    return inWords({
       code: await failure(error, org, back),
       values: runFormValues(form, 'start'),
       revision: (state.revision ?? 0) + 1,
-    };
+    });
   }
   redirect(`/o/${org}/studio/runs/${id}`);
 }
@@ -140,11 +141,11 @@ export async function proposeWorkflowEmailAction(
     await getProcessRun(database, context, webProductPorts(), id);
     revalidatePath(back);
   } catch (error) {
-    return {
+    return inWords({
       code: await failure(error, org, back),
       values: runFormValues(form, 'email'),
       revision: (state.revision ?? 0) + 1,
-    };
+    });
   }
   redirect(`${back}?proposal=saved`);
 }

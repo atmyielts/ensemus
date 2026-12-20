@@ -26,6 +26,7 @@ import {
   INGESTIBLE_MEDIA_TYPES,
   knowledgeObjectKey,
   MAX_DOCUMENT_BYTES,
+  originalDownloadable,
   strongestClass,
 } from '@ensemus/domain/knowledge';
 import { can } from '@ensemus/domain/policy';
@@ -72,6 +73,8 @@ export type SourcePage = { items: readonly SourceSummary[]; next: string | null 
 
 export type SourceDetail = SourceSummary & {
   canManage: boolean;
+  /** Why search by meaning was denied or failed, as a fixed code. */
+  embeddingReason: string | null;
   documentId: string | null;
   mediaType: string | null;
   sizeBytes: number | null;
@@ -437,7 +440,12 @@ export function getSource(
   });
 }
 
-/** The original bytes, as a citation's path back to its source. NOT_FOUND through the ACL. */
+/**
+ * The original bytes, as a citation's path back to its source. NOT_FOUND through the ACL, and
+ * KNOWLEDGE_FILE_INFECTED for a reader of a file the malware check found unsafe (ADR-029 D4 addendum).
+ * The one place outside an export that hands an original to a person; an export takes only `searchable`
+ * documents, which the database never lets an infected one be.
+ */
 export async function openDocumentBytes(
   database: AppDatabase,
   store: ObjectStore,
@@ -452,6 +460,8 @@ export async function openDocumentBytes(
       if (!doc.objectKey || doc.state === 'purged') throw new AppError('NOT_FOUND');
       if (doc.objectKey !== knowledgeObjectKey(context.organizationId, id))
         throw new AppError('NOT_FOUND');
+      if (!originalDownloadable(doc.scanState as ScanState))
+        throw new AppError('KNOWLEDGE_FILE_INFECTED');
       const [source] = await tx
         .select({ classification: knowledgeSources.classification })
         .from(knowledgeSources)
@@ -472,7 +482,7 @@ export async function openDocumentBytes(
   } catch {
     throw new AppError('NOT_FOUND');
   }
-  // Revoking while storage was responding is not a right to receive the bytes afterwards.
+  // Revoking, or a scan finding something, while storage was responding still refuses the bytes.
   const current = await load();
   if (digest(body) !== doc.contentSha256) throw new AppError('INVALID_STATE');
   return {
@@ -743,6 +753,7 @@ async function view(
     canRead: !!doc,
     documentState: (doc?.state as DocumentState | undefined) ?? null,
     embeddingState: (doc?.embeddingState as EmbeddingState | undefined) ?? null,
+    embeddingReason: doc?.embeddingReason ?? null,
     searchableAt: doc?.searchableAt ?? null,
     sourceModifiedAt: doc?.sourceModifiedAt ?? null,
     version: source.version,

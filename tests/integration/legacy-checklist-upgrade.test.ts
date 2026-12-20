@@ -31,6 +31,7 @@ import { workReviewAction } from '@ensemus/domain/approval';
 import type { WorkState } from '@ensemus/domain/work-unit';
 import { createActivities } from '@ensemus/workflows/activities';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 class MemoryStore implements ObjectStore {
   readonly objects = new Map<string, Buffer>();
@@ -88,10 +89,11 @@ const code = (name: string) => expect.objectContaining({ code: name });
 
 describe('a checklist written before 0208, on work paused for review', () => {
   let app: ReturnType<typeof openAppDatabase>;
+  let worker: ReturnType<typeof openAppDatabase>;
   let auth: pg.Client;
   const db = () => app.db;
   const store = new MemoryStore();
-  const activities = () => createActivities({ database: db(), store });
+  const activities = () => createActivities({ database: worker.db, store });
 
   async function makeUser(label: string) {
     const id = randomUUID();
@@ -217,7 +219,7 @@ describe('a checklist written before 0208, on work paused for review', () => {
     artifactIds: string[],
   ) {
     const work = await getWorkUnit(db(), owner, run.workUnitId);
-    const requested = await requestApproval(db(), createServiceContext(owner.organizationId), {
+    const requested = await requestApproval(worker.db, createServiceContext(owner.organizationId), {
       workUnitId: run.workUnitId,
       action: workReviewAction(work, artifactIds),
       approverMembershipId: reviewer.membershipId,
@@ -233,12 +235,14 @@ describe('a checklist written before 0208, on work paused for review', () => {
     (await getWorkDetail(db(), context, workUnitId)).files.map((file) => file.id);
 
   beforeAll(async () => {
-    app = openAppDatabase(urls.app());
+    app = openTieredAppDatabase();
+    worker = openAppDatabase(urls.worker());
     auth = new pg.Client({ connectionString: urls.auth() });
     await auth.connect();
   });
 
   afterAll(async () => {
+    await worker?.close();
     await app?.close();
     await auth?.end();
   });

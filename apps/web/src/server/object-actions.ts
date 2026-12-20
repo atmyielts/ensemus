@@ -26,6 +26,7 @@ import { stepUpPath } from '@/lib/step-up';
 import { objectEditorRows, withGeneratedObjectKeys } from '@/lib/object-editor';
 import { OBJECT_LIMITS } from '@ensemus/domain/custom-object';
 import { canProduct } from '@ensemus/domain/product-policy';
+import { inWords } from './language';
 import { requireTenantForAction } from './tenant';
 import { getRuntime } from './runtime';
 import { createObjectOnce } from './object-api';
@@ -64,7 +65,7 @@ async function run(
       (error.code === 'MFA_REQUIRED' || error.code === 'SSO_REQUIRED')
     ) {
       const record = objectText(form, 'recordId');
-      return {
+      return inWords({
         code: error.code,
         values: objectFormValues(form),
         revision: (state.revision ?? 0) + 1,
@@ -77,14 +78,14 @@ async function run(
                   ? `/o/${org}/objects/records/${record}`
                   : `/o/${org}/objects`,
               ),
-      };
+      });
     }
     if (!(error instanceof AppError)) throw error;
-    return {
+    return inWords({
       code: error.code,
       values: objectFormValues(form),
       revision: (state.revision ?? 0) + 1,
-    };
+    });
   }
   redirect(path);
 }
@@ -226,6 +227,42 @@ export async function raiseObjectTypeAction(form: FormData) {
     });
     return `/o/${org}/objects/types/${t.id}`;
   });
+}
+/** A refusal on a type's own page is shown there, beside the form that was refused. */
+async function onType(
+  form: FormData,
+  effect: (t: Tenant, input: { typeId: string; expectedVersion: number }) => Promise<unknown>,
+) {
+  const typeId = identifier(form, 'typeId');
+  const state = await run({}, form, async (t, org) => {
+    await effect(t, { typeId, expectedVersion: version(form) });
+    return `/o/${org}/objects/types/${typeId}`;
+  });
+  if (state.reauthHref) redirect(state.reauthHref);
+  const org = identifier(form, 'organizationId');
+  redirect(
+    `/o/${org}/objects/types/${typeId}?error=${encodeURIComponent(state.code ?? 'INVALID_INPUT')}`,
+  );
+}
+export async function renameObjectTypeAction(form: FormData) {
+  return onType(form, ({ database, context }, input) => {
+    const parsed = createObjectTypeSchema.shape.display_name.safeParse(
+      objectText(form, 'displayName'),
+    );
+    if (!parsed.success) throw new AppError('INVALID_INPUT');
+    return objects.renameObjectType(database, context, { ...input, displayName: parsed.data });
+  });
+}
+export async function archiveObjectTypeAction(form: FormData) {
+  return onType(form, ({ database, context }, input) => {
+    if (objectText(form, 'confirm') !== 'yes') throw new AppError('INVALID_INPUT');
+    return objects.setObjectTypeArchived(database, context, { ...input, archived: true });
+  });
+}
+export async function restoreObjectTypeAction(form: FormData) {
+  return onType(form, ({ database, context }, input) =>
+    objects.setObjectTypeArchived(database, context, { ...input, archived: false }),
+  );
 }
 export async function linkObjectRecordsAction(form: FormData) {
   return native(form, async ({ database, context }, org) => {

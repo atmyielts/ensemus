@@ -1,18 +1,24 @@
 'use client';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+
 import { useActionState } from 'react';
 import { SubmitButton } from '@/components/submit-button';
 import { CodeFields, FactorError } from './code-fields';
 import type { SecretState } from './security-types';
 import styles from './security.module.css';
+import { useText } from '@/components/words';
 
 const INITIAL: SecretState = { status: 'idle' };
 function RecoveryCodes({ codes }: { codes: readonly string[] }) {
+  const t = useText('security');
   return (
     <section aria-labelledby="recovery-codes-heading">
-      <h2 id="recovery-codes-heading">Save your recovery codes</h2>
+      <h2 id="recovery-codes-heading">{t('Save your recovery codes')}</h2>
       <p>
-        Keep these somewhere private, away from this device. Each code works once. They will not be
-        shown again.
+        {t(
+          'If your phone is ever lost, a recovery code lets you sign in. Keep these somewhere private, away from this device. Each code works once, and they will not be shown again.',
+        )}
       </p>
       <ul className={styles.codes}>
         {codes.map((code) => (
@@ -38,6 +44,7 @@ export function EnrollmentForm({
   finishAction: (form: FormData) => Promise<void>;
   permalink?: string;
 }) {
+  const t = useText('security');
   const [state, action] = useActionState(
     enableAction,
     INITIAL,
@@ -46,42 +53,50 @@ export function EnrollmentForm({
   return state.status === 'ready' ? (
     <div className={styles.flow}>
       <section>
-        <h2>Add Ensemus to your authenticator app</h2>
+        <p className="muted">{t('Step 1 of 3')}</p>
+        <h2>{t('Add Ensemus to your authenticator app')}</h2>
         <p>
-          Choose “Enter a setup key” in your app, then enter this key. Choose a time-based code.
+          {t(
+            'In your app, choose “Enter a setup key”, then type this key and choose a time-based code.',
+          )}
         </p>
         <p className={styles.secret}>
           <code>{state.secret}</code>
         </p>
         <p>
-          <a href={state.totpURI}>Open in an authenticator app on this device</a>
+          <a href={state.totpURI}>{t('Open in an authenticator app on this device')}</a>
         </p>
       </section>
-      <RecoveryCodes codes={state.backupCodes ?? []} />
+      <div>
+        <p className="muted">{t('Step 2 of 3')}</p>
+        <RecoveryCodes codes={state.backupCodes ?? []} />
+      </div>
       <section>
-        <h2>Confirm the app is ready</h2>
-        <p>Two-step sign-in stays off until you enter a current app code.</p>
+        <p className="muted">{t('Step 3 of 3')}</p>
+        <h2>{t('Confirm the app is ready')}</h2>
+        <p>{t('Enter the code your app shows now. Two-step sign-in stays off until you do.')}</p>
         <form className="fields" action={finishAction}>
-          <CodeFields backup={false} />
+          <CodeFields backup={false} t={t} />
           <div>
-            <SubmitButton working="Checking">Confirm and turn on</SubmitButton>
+            <SubmitButton working={t('Checking')}>{t('Confirm and turn on')}</SubmitButton>
           </div>
         </form>
       </section>
     </div>
   ) : (
     <form className="fields" action={action}>
-      <FactorError code={state.error} />
-      <label>
-        Password, if you use one
-        <input name="password" type="password" autoComplete="current-password" maxLength={128} />
-      </label>
+      <FactorError code={state.error} t={t} />
+      <Label>
+        {t('Password, if you use one')}
+        <Input name="password" type="password" autoComplete="current-password" maxLength={128} />
+      </Label>
       <p className="muted">
-        Use any authenticator app that makes time-based codes. No text messages or external service
-        are needed.
+        {t(
+          'Any authenticator app that makes time-based codes works. No text messages, and nothing else to sign up for.',
+        )}
       </p>
       <div>
-        <SubmitButton working="Preparing">Set up authenticator app</SubmitButton>
+        <SubmitButton working={t('Preparing')}>{t('Set up authenticator app')}</SubmitButton>
       </div>
     </form>
   );
@@ -93,6 +108,7 @@ export function RecoveryCodeForm({
   organizationId: string;
   regenerateAction: SecretAction;
 }) {
+  const t = useText('security');
   const [state, action] = useActionState(
     regenerateAction,
     INITIAL,
@@ -102,15 +118,17 @@ export function RecoveryCodeForm({
     <RecoveryCodes codes={state.backupCodes ?? []} />
   ) : (
     <form className="fields" action={action}>
-      <FactorError code={state.error} />
-      <label>
-        Password, if you use one
-        <input name="password" type="password" autoComplete="current-password" maxLength={128} />
-      </label>
-      <CodeFields />
-      <p className="muted">The new codes replace every unused recovery code you saved before.</p>
+      <FactorError code={state.error} t={t} />
+      <Label>
+        {t('Password, if you use one')}
+        <Input name="password" type="password" autoComplete="current-password" maxLength={128} />
+      </Label>
+      <CodeFields t={t} />
+      <p className="muted">
+        {t('The new codes replace every unused recovery code you saved before.')}
+      </p>
       <div>
-        <SubmitButton working="Replacing codes">Replace recovery codes</SubmitButton>
+        <SubmitButton working={t('Replacing codes')}>{t('Replace recovery codes')}</SubmitButton>
       </div>
     </form>
   );

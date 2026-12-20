@@ -7,125 +7,104 @@ import {
   workflowPointLabel,
   type WorkflowChoices,
 } from '@/lib/process-studio-present';
+import { ENGLISH, type Text } from '@/lib/text';
 
 export function WorkflowIssues({
   graph,
   issues,
+  t = ENGLISH,
 }: {
   graph: ProcessGraph;
   issues: readonly GraphIssue[];
+  t?: Text;
 }) {
   return issues.length ? (
     <>
-      <ul aria-label="Workflow compilation issues">
+      <p>{t('Fix these before you rehearse it:')}</p>
+      <ul aria-label={t('Workflow compilation issues')}>
         {issues.map((issue, index) => (
           <li key={index}>
-            <strong>{issue.nodeId ? workflowPointLabel(graph, issue.nodeId) : 'Workflow'}: </strong>
-            {WORKFLOW_ISSUES[issue.code]}
+            <strong>
+              {issue.nodeId ? workflowPointLabel(graph, issue.nodeId, t) : t('Workflow')}:{' '}
+            </strong>
+            {t(WORKFLOW_ISSUES[issue.code])}
           </li>
         ))}
       </ul>
-      <details>
-        <summary>Diagnostic rule codes</summary>
-        <ul>
-          {issues.map((issue, index) => (
-            <li key={index}>
-              <code>
-                {issue.nodeId ?? 'workflow'}: {issue.code}
-              </code>
-            </li>
-          ))}
-        </ul>
-      </details>
     </>
   ) : (
     <p>
-      The saved steps and connections pass the available checks. Rehearse the workflow and review
-      its results before requesting publication.
+      {t('The steps and their links pass every check. Rehearse it next, then ask for a review.')}
     </p>
   );
 }
+
+/** The saved points in editing order, each with what it waits for and what it needs. */
 export function WorkflowOverview({
   graph,
   choices,
+  t = ENGLISH,
 }: {
   graph: ProcessGraph;
   choices: WorkflowChoices;
+  t?: Text;
 }) {
+  const names = (ids: readonly string[]) =>
+    ids.map((id) => workflowPointLabel(graph, id, t)).join('; ');
   return (
-    <>
-      <p className="muted">
-        Connections determine execution order. The list below is an editing order; every earlier
-        connection must finish before the point can continue. Multiple later connections are
-        parallel paths, not conditional choices.
-      </p>
-      <ol className="list" aria-label="Saved workflow points">
-        {graph.nodes.map((node, index) => (
-          <li key={`${node.id}-${index}`}>
-            <div className="fields">
-              <h3>{workflowPointLabel(graph, node.id)}</h3>
-              <p>{WORKFLOW_KIND_NAMES[node.kind]}</p>
-              <dl className="details">
-                <div>
-                  <dt>Earlier points</dt>
-                  <dd>
-                    {graph.edges
-                      .filter((e) => e.to === node.id)
-                      .map((e) => workflowPointLabel(graph, e.from))
-                      .join('; ') || 'None'}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Later points</dt>
-                  <dd>
-                    {graph.edges
-                      .filter((e) => e.from === node.id)
-                      .map((e) => workflowPointLabel(graph, e.to))
-                      .join('; ') || 'None'}
-                  </dd>
-                </div>
-                {node.kind === 'agent_task' && (
-                  <div>
-                    <dt>Assistant</dt>
-                    <dd>
-                      {choices.agents?.find((a) => a.id === node.agentDefinitionId)?.name ??
-                        'The saved assistant is not currently offered. Select an active published assistant before moving forward.'}
-                    </dd>
-                  </div>
-                )}
-                {node.kind === 'external_action' && (
-                  <div>
-                    <dt>Outside action</dt>
-                    <dd>
-                      {choices.tools?.find((t) => t.id === node.toolId)?.name ??
-                        'The saved outside action is not currently available.'}{' '}
-                      It will need its own actual connection and action approval later.
-                    </dd>
-                  </div>
-                )}
-                {node.kind === 'human_approval' && (
-                  <div>
-                    <dt>Who may decide</dt>
-                    <dd>
-                      {node.approverRole
-                        ? WORKFLOW_APPROVER_NAMES[node.approverRole]
-                        : 'Not selected yet'}
-                    </dd>
-                  </div>
-                )}
-                {node.kind === 'evidence_check' && (
-                  <div>
-                    <dt>Required evidence</dt>
-                    <dd>
-                      {node.evidence ? WORKFLOW_EVIDENCE_NAMES[node.evidence] : 'Not selected yet'}
-                    </dd>
-                  </div>
-                )}
-              </dl>
-            </div>
+    <ol className="list" aria-label={t('Saved workflow points')}>
+      {graph.nodes.map((node, index) => {
+        const before = graph.edges.filter((e) => e.to === node.id).map((e) => e.from),
+          after = graph.edges.filter((e) => e.from === node.id).map((e) => e.to),
+          assistant = choices.agents?.find((a) => a.id === node.agentDefinitionId)?.name,
+          action = choices.tools?.find((tool) => tool.id === node.toolId)?.name;
+        return (
+          <li key={`${node.id}-${index}`} className="block">
+            <strong>{workflowPointLabel(graph, node.id, t)}</strong>
+            <br />
+            <small>
+              {t(WORKFLOW_KIND_NAMES[node.kind])}
+              {before.length ? ` · ${t('Waits for {steps}', { steps: names(before) })}` : ''}
+              {after.length > 1
+                ? ` · ${t('Then {steps}, at the same time', { steps: names(after) })}`
+                : ''}
+            </small>
+            {node.kind === 'agent_task' && (
+              <p className="gap-above-small">
+                {assistant === undefined
+                  ? t(
+                      'Assistant: the chosen assistant is no longer offered. Choose a published one before moving on.',
+                    )
+                  : t('Assistant: {name}', { name: assistant })}
+              </p>
+            )}
+            {node.kind === 'external_action' && (
+              <p className="gap-above-small">
+                {action === undefined
+                  ? t('Action: the chosen action is no longer available.')
+                  : t('Action: {name}', { name: action })}{' '}
+                <span className="muted">
+                  {t('When it runs, it needs a working connection and a person’s approval.')}
+                </span>
+              </p>
+            )}
+            {node.kind === 'human_approval' && (
+              <p className="gap-above-small">
+                {node.approverRole
+                  ? t('Who decides: {who}', { who: t(WORKFLOW_APPROVER_NAMES[node.approverRole]) })
+                  : t('Who decides: not chosen yet')}
+              </p>
+            )}
+            {node.kind === 'evidence_check' && (
+              <p className="gap-above-small">
+                {node.evidence
+                  ? t('Done when: {check}', { check: t(WORKFLOW_EVIDENCE_NAMES[node.evidence]) })
+                  : t('Done when: not chosen yet')}
+              </p>
+            )}
           </li>
-        ))}
-      </ol>
-    </>
+        );
+      })}
+    </ol>
   );
 }

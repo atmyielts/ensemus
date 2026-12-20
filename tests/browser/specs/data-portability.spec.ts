@@ -4,7 +4,14 @@ import { generateKeyPairSync } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { createOrganization, join, signUp, submit } from '../../helpers/forms';
 import { expect, test } from '../support/fixtures';
-import { axeFindings, openPanels, sidewaysOverflow, THEMES, WIDTHS } from '../support/look';
+import {
+  axeFindings,
+  openPanels,
+  sidewaysOverflow,
+  switchTheme,
+  themesOf,
+  WIDTHS,
+} from '../support/look';
 import { alertIn } from '../support/notices';
 import { makeAdmin } from '../support/people';
 
@@ -27,8 +34,8 @@ async function expectNoProblems(page: Page) {
     const overflow = await sidewaysOverflow(page);
     if (overflow > 0) problems[`${label} overflow`] = `${overflow}px sideways`;
   };
-  for (const theme of THEMES) {
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+  for (const theme of await themesOf(page)) {
+    await switchTheme(page, theme);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: width === 375 ? 812 : 800 });
       await scan(`${theme}-${width}`);
@@ -179,9 +186,10 @@ test.describe('exporting', () => {
     const organization = await createOrganization(person, 'Exported by keyboard');
     const page = await open(person);
     await page.goto(dataPage(organization));
-    await tabTo(page, /Public key/);
+    await tabTo(page, /^Public key$/);
+    await expect(page.getByRole('textbox', { name: 'Public key', exact: true })).toBeFocused();
     await page.keyboard.type(aKeyPair().publicKey);
-    await tabTo(page, /Ask for an export/);
+    await tabTo(page, /^Ask for an export$/);
     await page.keyboard.press('Enter');
     await expect(page.getByRole('status').filter({ hasText: 'has been asked for' })).toBeVisible();
     await expect(page.getByText('Sealed to key')).toBeVisible();
@@ -213,8 +221,9 @@ test.describe('importing', () => {
     await page.getByText('Take an archive into this organization').click();
     await page.getByLabel(/it cannot take a second/).check();
     await page.getByRole('button', { name: 'Get this organization ready' }).click();
-    await expect(page.getByText('Waiting for your operator')).toBeVisible();
-    await expect(page.getByText('organization-import command')).toBeVisible();
+    await expect(page.getByText('Waiting to be brought in')).toBeVisible();
+    await expect(page.getByText('brings the archive in from their own machine')).toBeVisible();
+    await expect(page.getByText('Reference for this import')).toBeVisible();
     await expect(page.getByText(organization)).toBeVisible();
     // Asked once. A second one has nothing to press.
     await expect(page.getByRole('button', { name: 'Get this organization ready' })).toHaveCount(0);
@@ -229,7 +238,7 @@ test.describe('importing', () => {
     await page.getByText('Take an archive into this organization').click();
     await page.getByLabel(/it cannot take a second/).check();
     await page.getByRole('button', { name: 'Get this organization ready' }).click();
-    await expect(page.getByText('Waiting for your operator')).toBeVisible();
+    await expect(page.getByText('Waiting to be brought in')).toBeVisible();
   });
 
   test('sends a box left unticked back with an error, not a change', async ({ open }) => {

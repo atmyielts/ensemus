@@ -38,6 +38,8 @@ export const users = identitySchema.table('users', {
   image: text(),
   /** Set by Better Auth once TOTP is confirmed (ADR-031 D8). Nothing else about MFA is on this row. */
   twoFactorEnabled: boolean().notNull().default(false),
+  /** The language they chose, for messages sent outside the app (0935). Null until they choose one. */
+  language: text({ enum: ['en', 'uz', 'ru'] }),
   createdAt: createdAt(),
   updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
@@ -149,10 +151,21 @@ export const memberships = orgSchema.table(
       .references(() => users.id),
     role: text().notNull().default('member'),
     status: text().notNull().default('active'),
+    /** Who they report to (0811). Set by someone who manages members, and never part of a loop. */
+    managerMembershipId: uuid(),
     createdAt: createdAt(),
   },
   (t) => [
     primaryKey({ columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'memberships_manager_tenant_fk',
+      columns: [t.organizationId, t.managerMembershipId],
+      foreignColumns: [t.organizationId, t.id],
+    }),
+    index('memberships_manager_idx')
+      .on(t.organizationId, t.managerMembershipId)
+      .where(sql`${t.managerMembershipId} is not null`),
+    check('memberships_manager_not_self', sql`${t.managerMembershipId} <> ${t.id}`),
     unique('memberships_org_user_key').on(t.organizationId, t.userId),
     index('memberships_user_idx').on(t.userId),
     check('memberships_status_check', sql`${t.status} in ('invited','active','disabled')`),
@@ -249,6 +262,8 @@ export const auditEvents = governanceSchema.table(
     correlationId: uuid(),
     /** Only on refusals: repeats of the same one in the same hour become no new row. */
     dedupeKey: text(),
+    /** The API key that did it. The database fills it from the key's own transaction (0933), never a caller. */
+    apiKeyId: uuid().default(sql`nullif(current_setting('app.api_key_id', true), '')::uuid`),
     occurredAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

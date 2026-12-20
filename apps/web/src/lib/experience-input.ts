@@ -3,6 +3,7 @@ import type { OutcomePreview } from '@ensemus/domain/outcome-composer';
 import { outcomePreviewSchema } from '@ensemus/contracts/experience';
 export type ExperienceFormState = {
   code?: string;
+  message?: string;
   values?: Record<string, string | string[]>;
   revision?: number;
 };

@@ -206,7 +206,7 @@ test.describe('saved visual workflow map and native editing', () => {
     expect(response.status()).toBe(200);
     expect((await response.json()).graph).toEqual(fork());
   });
-  test('keeps a saved unavailable approval selection instead of falling back to another person rule', async ({
+  test('keeps a saved choice of the starter’s manager instead of falling back to another person rule', async ({
     open,
     world,
   }) => {
@@ -233,7 +233,7 @@ test.describe('saved visual workflow map and native editing', () => {
       point(page, 4)
         .getByLabel('For an approval point: who may decide?', { exact: true })
         .locator('option:checked'),
-    ).toHaveText('Saved manager selection — unavailable here');
+    ).toHaveText('The manager of the person who starts the run');
   });
   test('keeps the map contained and the point alternative accessible in narrow/wide and dark layouts', async ({
     open,

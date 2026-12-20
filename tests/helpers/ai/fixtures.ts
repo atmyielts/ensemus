@@ -211,6 +211,8 @@ export async function seedAgentVersion(
   database: AppDatabase,
   context: TenantContext,
   spec: Record<string, unknown> = testAgentSpec(),
+  /** The company limits it was published under. One that may delegate needs a version that allows it. */
+  policyVersion = 'test',
 ): Promise<SeededAgentVersion> {
   const definitionId = randomUUID();
   const serviceIdentityId = randomUUID();
@@ -240,7 +242,7 @@ export async function seedAgentVersion(
       spec,
       specSha256: sha256Of(body),
       evaluationReportSha256: sha256Of('report'),
-      policyVersion: 'test',
+      policyVersion,
       maxCostMicros: 1_000_000,
       publishedByMembershipId: context.membershipId,
     });

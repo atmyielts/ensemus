@@ -1,22 +1,16 @@
 // Test-owned standing setup through the real service and actual application role. No ready export,
 // epoch, session proof, archive bytes or worker result is fabricated here.
-import {
-  openAppDatabase,
-  organizations,
-  withTenantTx,
-  type Tx,
-  type TenantContext,
-} from '@ensemus/database';
+import { organizations, withTenantTx, type Tx, type TenantContext } from '@ensemus/database';
 import { createServiceContext } from '@ensemus/database/service';
 import { setTenantStandingInTx } from '@ensemus/application/saas/standing';
 import { createStandingAgentHaltPort } from '@ensemus/application/saas/standing-agent-port';
 import { eq, sql } from 'drizzle-orm';
-import { urls } from './stack';
+import { openTieredAppDatabase } from './tiered-database';
 export async function setGeneratedAccountStanding(
   organizationId: string,
   to: 'active' | 'suspended',
 ) {
-  const database = openAppDatabase(urls.app()),
+  const database = openTieredAppDatabase(),
     context = createServiceContext(organizationId);
   try {
     await withTenantTx(database.db, context, async (tx) => {

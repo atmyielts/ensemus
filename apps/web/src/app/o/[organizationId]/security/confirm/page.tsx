@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { PageHead } from '@/components/ui';
+import { ActionLink, PageHead } from '@/components/ui';
 import { FactorError } from '@/components/security/code-fields';
 import { IdentityConfirmationForm } from '@/components/security/identity-confirmation-form';
 import { safeStepUpReturn } from '@/lib/step-up';
 import { confirmIdentityAction } from '@/server/security-actions';
 import { requireTenant } from '@/server/tenant';
-export const metadata = { title: 'Confirm it is you | Ensemus' };
+import { getText, titled } from '@/server/language';
+export const generateMetadata = titled('Confirm it is you');
 export default async function ConfirmIdentityPage({
   params,
   searchParams,
@@ -13,6 +14,7 @@ export default async function ConfirmIdentityPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; next?: string | string[] }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { actor } = await requireTenant(organizationId);
   const query = await searchParams,
@@ -26,27 +28,43 @@ export default async function ConfirmIdentityPage({
   return (
     <>
       <PageHead
-        title="Confirm it is you"
-        description="This change needs a recent code from your authenticator app or a saved recovery code."
+        title={t('Confirm it is you')}
+        description={t(
+          'This change needs a recent code from your authenticator app or a saved recovery code.',
+        )}
       />
-      <section className="sheet">
+      <section className="sheet stack form-width">
         {enrolled ? (
-          <IdentityConfirmationForm
-            action={confirmIdentityAction.bind(null, organizationId)}
-            next={next}
-            error={query.error}
-          />
+          <>
+            <p>
+              {t(
+                'Open your authenticator app and enter the code it shows now. If your phone is not with you, choose Recovery code and use one of the codes you saved.',
+              )}
+            </p>
+            <IdentityConfirmationForm
+              t={t}
+              action={confirmIdentityAction.bind(null, organizationId)}
+              next={next}
+              error={query.error}
+            />
+          </>
         ) : (
           <>
-            <FactorError code={query.error} />
-            <p>Add an authenticator app before making this change.</p>
-            <Link className="button" href={`/o/${organizationId}/security/two-factor`}>
-              Set up authenticator app
-            </Link>
+            <FactorError code={query.error} t={t} />
+            <p>
+              {t(
+                'Add an authenticator app before making this change. It takes about two minutes, and then you can come back here.',
+              )}
+            </p>
+            <div>
+              <ActionLink href={`/o/${organizationId}/security/two-factor`}>
+                {t('Set up authenticator app')}
+              </ActionLink>
+            </div>
           </>
         )}
         <p className="link-line">
-          <Link href={next}>Cancel</Link>
+          <Link href={next}>{t('Cancel')}</Link>
         </p>
       </section>
     </>

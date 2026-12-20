@@ -1,3 +1,7 @@
+import { Card } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { NativeSelect } from '@/components/ui/native-select';
 import { loadSaasConfig } from '@ensemus/config';
 import {
   getStopDiagnostics,
@@ -11,28 +15,32 @@ import { can } from '@ensemus/domain/policy';
 import { notFound } from 'next/navigation';
 import { SubmitButton } from '@/components/submit-button';
 import { Empty, ErrorNotice, PageHead } from '@/components/ui';
+import { creditText } from '@/lib/credits';
+import { sharingReason } from '@/lib/reason-words';
+import { monthText, numberText } from '@/lib/moment-words';
+import { phrases } from '@/lib/text';
+import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { setBudgetAction } from './actions';
 
-export const metadata = { title: 'Budgets and usage | Ensemus' };
+export const generateMetadata = titled('Budgets and usage');
 
-const MODE_WORDS = {
+const MODE_WORDS = phrases({
   cloud: 'Ensemus Cloud',
-  byom: 'Your own model provider',
-  sovereign: 'Your own deployment',
-} as const;
+  byom: 'Ensemus Cloud, with your own AI model',
+  sovereign: 'Ensemus on your own servers',
+} as const);
 
-const FEATURE_WORDS: Record<string, string> = {
-  'agent.run': 'Running agents',
+const FEATURE_WORDS: Record<string, string> = phrases({
+  'agent.run': 'Running assistants',
   'model.call': 'Calling a model',
-};
+});
 
-/** Words the web tier owns. The code goes alongside, so an admin can match it to a run's stop reason. */
-const DENIAL_WORDS: Record<DenialKind, string> = {
+const DENIAL_WORDS: Record<DenialKind, string> = phrases({
   entitlement: 'Not included for this organization. This is about the account, not your rules.',
-  budget: 'Stopped by a spending limit, or by a model with no rate card.',
+  budget: 'Stopped by a spending limit, or by an AI model with no prices set.',
   policy: 'Stopped by your organization’s own policy. The account would have allowed it.',
-};
+});
 
 const isPeriod = (value: string | undefined): value is string =>
   value !== undefined && /^[0-9]{4}-(0[1-9]|1[0-2])$/.test(value);
@@ -44,6 +52,7 @@ export default async function BudgetsPage({
   params: Promise<{ organizationId: string }>;
   searchParams: Promise<{ error?: string; period?: string }>;
 }) {
+  const t = await getText();
   const { organizationId } = await params;
   const { error, period: asked } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
@@ -59,161 +68,209 @@ export default async function BudgetsPage({
     getStopDiagnostics(database, context, { period }),
     canManage ? listBudgetableVersions(database, context) : Promise.resolve([]),
   ]);
-  const spentLabel = summary.is_estimate ? 'Estimated spend' : 'Spend';
+  const spentLabel = summary.is_estimate ? t('Estimated spend') : t('Spend');
+  const english = t.language === 'en';
+  const month = english ? period : monthText(new Date(`${period}-01T00:00:00Z`), t.language);
+  /** A figure written the English way, as the chosen language writes it. */
+  const figure = (written: string) =>
+    english ? written : written.replaceAll(',', '\u00a0').replace('.', ',');
+  const money = (micros: number) =>
+    english
+      ? formatMicrosUsd(micros)
+      : `${figure(formatMicrosUsd(micros).replace('$', ''))}\u00a0$`;
 
   return (
     <>
       <PageHead
-        title="Budgets and usage"
-        description="What agents may spend, and what they have spent. With no budget set, no agent can run."
+        title={t('Budgets and usage')}
+        description={t(
+          'What assistants may spend each month, and what they have spent. Until a budget is set for a month, no assistant can run in it.',
+        )}
       />
-      <ErrorNotice code={error} />
+      <ErrorNotice code={error} t={t} />
+      <form className="inline-form filter" method="get">
+        <Label>
+          {t('Month')}
+          <Input
+            type="month"
+            name="period"
+            defaultValue={period}
+            pattern="[0-9]{4}-[0-9]{2}"
+            required
+          />
+        </Label>
+        <SubmitButton className="secondary">{t('Show month')}</SubmitButton>
+      </form>
       <div className="stack">
-        <section className="card" aria-labelledby="month-heading">
-          <h2 id="month-heading">Month</h2>
-          <form className="inline-form" method="get">
-            <label>
-              Month, in UTC
-              <input
-                type="month"
-                name="period"
-                defaultValue={period}
-                pattern="[0-9]{4}-[0-9]{2}"
-                required
-              />
-            </label>
-            <SubmitButton className="quiet">Show</SubmitButton>
-          </form>
-        </section>
+        <Card asChild>
+          <section className="card" aria-labelledby="usage-heading">
+            <h2 id="usage-heading">{t('Usage in {period}', { period: month })}</h2>
+            <dl>
+              <dt>{spentLabel}</dt>
+              <dd>{money(summary.spent_micros)}</dd>
+              <dt>{t('Held for work in progress')}</dt>
+              <dd>{money(summary.reserved_micros)}</dd>
+              <dt>{t('Company limit')}</dt>
+              <dd>
+                {summary.limit_micros === null
+                  ? t('Not set', undefined, 'budget')
+                  : money(summary.limit_micros)}
+              </dd>
+              <dt>{t('Tokens sent and received')}</dt>
+              <dd>
+                {t('{input} and {output}', {
+                  input: numberText(summary.input_tokens, t.language),
+                  output: numberText(summary.output_tokens, t.language),
+                })}
+              </dd>
+            </dl>
+            {summary.is_estimate && (
+              <p className="gap-above">
+                <small className="muted">
+                  {t(
+                    'These are estimates from your rate cards, and a lost answer counts at the most it could have cost, so they can run higher than the real bill.',
+                  )}
+                  {summary.billable
+                    ? ''
+                    : ` ${t('Ensemus does not bill for this usage: the company behind your AI model does.')}`}
+                </small>
+              </p>
+            )}
+          </section>
+        </Card>
 
-        <section className="card" aria-labelledby="usage-heading">
-          <h2 id="usage-heading">Usage</h2>
-          <dl>
-            <dt>{spentLabel}</dt>
-            <dd>{formatMicrosUsd(summary.spent_micros)}</dd>
-            <dt>Held for calls in progress</dt>
-            <dd>{formatMicrosUsd(summary.reserved_micros)}</dd>
-            <dt>Organization limit</dt>
-            <dd>
-              {summary.limit_micros === null ? 'Not set' : formatMicrosUsd(summary.limit_micros)}
-            </dd>
-            <dt>Tokens sent and received</dt>
-            <dd>
-              {summary.input_tokens.toLocaleString('en-US')} and{' '}
-              {summary.output_tokens.toLocaleString('en-US')}
-            </dd>
-          </dl>
-          {summary.is_estimate && (
-            <p>
-              <small>
-                These are estimates from your rate cards, and a lost answer counts at the most it
-                could have cost, so they can run higher than the real bill.
-                {summary.billable
-                  ? ''
-                  : ' Ensemus does not bill for this usage: your model provider does.'}
-              </small>
+        <Card asChild>
+          <section className="card" aria-labelledby="budgets-heading">
+            <h2 id="budgets-heading">{t('Budgets for {period}', { period: month })}</h2>
+            {rows.length === 0 ? (
+              <Empty title={t('No budget for this month')}>
+                {canManage
+                  ? t('Assistants cannot run this month until it has one. Set a limit below.')
+                  : t('Assistants cannot run this month until an administrator sets a limit.')}
+              </Empty>
+            ) : (
+              <ul className="list">
+                {rows.map((row) => (
+                  <li key={row.id}>
+                    {row.scope === 'organization'
+                      ? t('The whole company')
+                      : t('{name}, version {version}', {
+                          name: row.agentName ?? t('Agent'),
+                          version: row.agentVersionNumber ?? '?',
+                        })}
+                    <small>
+                      {t('{spent} spent and {held} held, of {limit}', {
+                        spent: money(row.spentMicros),
+                        held: money(row.reservedMicros),
+                        limit: money(row.limitMicros),
+                      })}
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {canManage && (
+              <form className="inline-form divided" action={setBudgetAction}>
+                <small className="muted">
+                  {t(
+                    'Set a limit for the whole company, or for one version of an assistant. Setting it again replaces the limit for this month.',
+                  )}
+                </small>
+                <input type="hidden" name="organizationId" value={organizationId} />
+                <input type="hidden" name="period" value={period} />
+                <Label>
+                  {t('Applies to', undefined, 'budget')}
+                  <NativeSelect name="target" defaultValue="organization">
+                    <option value="organization">{t('The whole company')}</option>
+                    {versions.map((version) => (
+                      <option key={version.id} value={version.id}>
+                        {t('{name}, version {version}', {
+                          name: version.name,
+                          version: version.versionNumber,
+                        })}
+                      </option>
+                    ))}
+                  </NativeSelect>
+                </Label>
+                <Label>
+                  {t('Limit in US dollars')}
+                  <Input
+                    name="limitUsd"
+                    required
+                    inputMode="decimal"
+                    pattern="[0-9]{1,9}(\.[0-9]{1,6})?"
+                    autoComplete="off"
+                  />
+                </Label>
+                <SubmitButton>{t('Set budget')}</SubmitButton>
+              </form>
+            )}
+          </section>
+        </Card>
+
+        <Card asChild>
+          <section className="card" aria-labelledby="stops-heading">
+            <h2 id="stops-heading">{t('Why assistants were stopped')}</h2>
+            {stops.length === 0 ? (
+              <Empty title={t('Nothing stopped')}>
+                {t('No assistant was stopped by a limit or a rule this month.')}
+              </Empty>
+            ) : (
+              <ul className="list">
+                {stops.map((stop) => (
+                  <li key={stop.code}>
+                    {t(DENIAL_WORDS[stop.kind])}
+                    <small className="muted">
+                      {t(sharingReason(stop.code))}{' '}
+                      {t.count(stop.count, '{count} run.', '{count} runs.')}
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </Card>
+
+        <Card asChild>
+          <section className="card" aria-labelledby="entitlements-heading">
+            <h2 id="entitlements-heading">{t('What your plan includes')}</h2>
+            <p>{t(MODE_WORDS[entitlements.mode])}</p>
+            <dl className="gap-above">
+              <dt>{t('Credits left')}</dt>
+              <dd>
+                {entitlements.capacity.balanceMicrocredits === undefined
+                  ? t('Unavailable', undefined, 'figure')
+                  : figure(creditText(BigInt(entitlements.capacity.balanceMicrocredits)))}
+              </dd>
+              <dt>{t('Credits included each period')}</dt>
+              <dd>
+                {entitlements.capacity.includedMicrocredits === undefined
+                  ? t('Unavailable', undefined, 'figure')
+                  : figure(creditText(BigInt(entitlements.capacity.includedMicrocredits)))}
+              </dd>
+              <dt>{t('Active member limit')}</dt>
+              <dd>
+                {entitlements.capacity.maxActiveMembers === undefined
+                  ? t('Unavailable', undefined, 'figure')
+                  : numberText(entitlements.capacity.maxActiveMembers, t.language)}
+              </dd>
+            </dl>
+            <p className="muted gap-above">
+              {t('An amount that cannot be read is shown as unavailable, never as zero.')}
             </p>
-          )}
-        </section>
-
-        <section className="card" aria-labelledby="budgets-heading">
-          <h2 id="budgets-heading">Budgets for {period}</h2>
-          {rows.length === 0 ? (
-            <Empty>No budget is set for this month, so agents cannot run in it.</Empty>
-          ) : (
-            <ul className="list">
-              {rows.map((row) => (
-                <li key={row.id}>
-                  {row.scope === 'organization'
-                    ? 'This organization'
-                    : `${row.agentName ?? 'Agent'}, version ${row.agentVersionNumber ?? '?'}`}
-                  <small>
-                    {formatMicrosUsd(row.spentMicros)} spent and{' '}
-                    {formatMicrosUsd(row.reservedMicros)} held, of{' '}
-                    {formatMicrosUsd(row.limitMicros)}
-                  </small>
-                </li>
-              ))}
-            </ul>
-          )}
-          {canManage && (
-            <form className="inline-form divided" action={setBudgetAction}>
-              <input type="hidden" name="organizationId" value={organizationId} />
-              <input type="hidden" name="period" value={period} />
-              <label>
-                Applies to
-                <select name="target" defaultValue="organization">
-                  <option value="organization">This organization</option>
-                  {versions.map((version) => (
-                    <option key={version.id} value={version.id}>
-                      {version.name}, version {version.versionNumber}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Limit in US dollars
-                <input
-                  name="limitUsd"
-                  required
-                  inputMode="decimal"
-                  pattern="[0-9]{1,9}(\.[0-9]{1,6})?"
-                  autoComplete="off"
-                />
-              </label>
-              <SubmitButton className="quiet">Set budget</SubmitButton>
-            </form>
-          )}
-        </section>
-
-        <section className="card" aria-labelledby="stops-heading">
-          <h2 id="stops-heading">Why agents were stopped</h2>
-          {stops.length === 0 ? (
-            <Empty>No agent was stopped by a limit or a policy this month.</Empty>
-          ) : (
-            <ul className="list">
-              {stops.map((stop) => (
-                <li key={stop.code}>
-                  {DENIAL_WORDS[stop.kind]}
-                  <small>
-                    {stop.code}: {stop.count} {stop.count === 1 ? 'run' : 'runs'}
-                  </small>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section className="card" aria-labelledby="entitlements-heading">
-          <h2 id="entitlements-heading">What this organization has</h2>
-          <p>{MODE_WORDS[entitlements.mode]}</p>
-          <dl>
-            <dt>Account balance in microcredits</dt>
-            <dd>
-              {entitlements.capacity.balanceMicrocredits?.toLocaleString('en-US') ?? 'Unavailable'}
-            </dd>
-            <dt>Included microcredits</dt>
-            <dd>
-              {entitlements.capacity.includedMicrocredits?.toLocaleString('en-US') ?? 'Unavailable'}
-            </dd>
-            <dt>Active member limit</dt>
-            <dd>
-              {entitlements.capacity.maxActiveMembers?.toLocaleString('en-US') ?? 'Unavailable'}
-            </dd>
-          </dl>
-          <p className="muted">
-            Unavailable amounts are never shown as zero. Billing shows exact account balances.
-          </p>
-          {entitlements.features.length === 0 ? (
-            <Empty>Nothing is included yet, so agents cannot run.</Empty>
-          ) : (
-            <ul className="list">
-              {entitlements.features.map((feature) => (
-                <li key={feature}>{FEATURE_WORDS[feature] ?? feature}</li>
-              ))}
-            </ul>
-          )}
-        </section>
+            {entitlements.features.length === 0 ? (
+              <Empty title={t('Nothing included yet')}>
+                {t('Until something is, assistants cannot run.')}
+              </Empty>
+            ) : (
+              <ul className="list">
+                {entitlements.features.map((feature) => (
+                  <li key={feature}>{t(FEATURE_WORDS[feature] ?? feature)}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </Card>
       </div>
     </>
   );

@@ -5,15 +5,17 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createWorkUnit } from '@ensemus/application';
+import { createWorkUnit, emit } from '@ensemus/application';
 import {
   createOrganization,
   openAppDatabase,
   resolveTenantContext,
+  withTenantTx,
   type TenantContext,
 } from '@ensemus/database';
 import {
   dispatchDueEvents,
+  listIsolationOrganizationIds,
   listOrganizationIds,
   nextAttemptDelayMs,
   openDispatcherDatabase,
@@ -155,6 +157,32 @@ describe('outbox dispatch', () => {
     const tenants = new Set(seen.map((e) => e.organizationId));
     expect(tenants.has(context.organizationId)).toBe(true);
     expect(tenants.has(organizationId)).toBe(true);
+  });
+
+  it('asks a run to stop before it says the review it waits for was closed', async () => {
+    const work = await createWorkUnit(app.db, context, { title: 'Stopped' });
+    const about = (eventType: string) => ({
+      eventType,
+      aggregateType: 'work_unit',
+      aggregateId: work.id,
+      aggregateVersion: 1,
+      classification: 'internal',
+      payload: { work_unit_id: work.id },
+    });
+    // Whichever was written first, they share their transaction's time.
+    for (const written of [
+      ['approval.resolved', 'work.stop_requested'],
+      ['work.stop_requested', 'approval.resolved'],
+    ]) {
+      await drain();
+      await withTenantTx(app.db, context, async (tx) => {
+        for (const eventType of written) await emit(tx, context, about(eventType));
+      });
+      const { seen } = await collect();
+      expect(
+        seen.filter((event) => event.aggregateId === work.id).map((event) => event.eventType),
+      ).toEqual(['work.stop_requested', 'approval.resolved']);
+    }
   });
 
   it('retries a failed delivery later, and keeps it due', async () => {
@@ -435,6 +463,43 @@ describe('outbox dispatch', () => {
       expect((await stateOf(work.id)).state).toBe('published');
     });
 
+    it('keeps a reclaimed event queued when the older delivery returns late', async () => {
+      await drain();
+      const work = await createWorkUnit(app.db, context, { title: 'Reclaimed delivery' });
+      const second = openDispatcherDatabase(urls.dispatcher());
+      const makeDue = () =>
+        su.query(
+          `update platform.outbox_events o set next_attempt_at = now() - interval '1 second'
+           from platform.domain_events e
+           where e.id = o.event_id and e.organization_id = o.organization_id and e.aggregate_id = $1`,
+          [work.id],
+        );
+      try {
+        const older = await dispatchDueEvents(dispatcher.db, async (event) => {
+          expect(event.aggregateId).toBe(work.id);
+          // Expire this lease while the first handler is still in flight.
+          await makeDue();
+          const newer = await dispatchDueEvents(second.db, async (reclaimed) => {
+            expect(reclaimed.eventId).toBe(event.eventId);
+            throw new Error('Generated retryable failure');
+          });
+          expect(newer).toMatchObject({ handled: 0, failed: 1 });
+        });
+        expect(older.handled).toBe(0);
+        expect(await stateOf(work.id)).toEqual({ state: 'queued', attempts: 1 });
+
+        await makeDue();
+        const retried = await dispatchDueEvents(second.db, async (event) => {
+          expect(event.aggregateId).toBe(work.id);
+          expect(event.attempts).toBe(1);
+        });
+        expect(retried.handled).toBe(1);
+        expect(await stateOf(work.id)).toEqual({ state: 'published', attempts: 2 });
+      } finally {
+        await second.close();
+      }
+    });
+
     it('stops between events when asked to, and hands the rest back at once', async () => {
       await drain();
       for (let i = 0; i < 4; i++) await createWorkUnit(app.db, context, { title: `Stop ${i}` });
@@ -476,6 +541,18 @@ describe('outbox dispatch', () => {
 
     it('can list every tenant from event metadata, to check their schedules', async () => {
       expect(await listOrganizationIds(dispatcher.db)).toContain(context.organizationId);
+    });
+
+    it('requires the dispatcher login for an isolation inventory', async () => {
+      expect(await listIsolationOrganizationIds(dispatcher.db)).toContain(context.organizationId);
+      const scoped = openDispatcherDatabase(urls.app());
+      try {
+        await expect(listIsolationOrganizationIds(scoped.db)).rejects.toThrow(
+          'DISPATCHER_LOGIN_REQUIRED',
+        );
+      } finally {
+        await scoped.close();
+      }
     });
   });
 

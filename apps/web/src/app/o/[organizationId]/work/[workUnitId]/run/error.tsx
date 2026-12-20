@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { PageHead } from '@/components/ui';
+import { useText } from '@/components/words';
 
 /**
  * The page could not be read, which says nothing about the run itself. Someone looking here may be
@@ -16,6 +17,7 @@ export default function RunError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useText('run-error');
   const { organizationId, workUnitId } = useParams<{
     organizationId: string;
     workUnitId: string;
@@ -29,22 +31,25 @@ export default function RunError({
     });
   return (
     <>
-      <PageHead title="This run could not be shown" />
+      <PageHead title={t('This run could not be shown')} />
       <p role="alert">
-        We could not read this run just now, so we cannot say what it is doing. If it was running,
-        it may still be, and nothing on this page stopped it.
+        {t(
+          'We could not read this run just now, so we cannot say what it is doing. If it was running, it may still be, and nothing on this page stopped it.',
+        )}
       </p>
       <div className="row">
         <button type="button" onClick={tryAgain}>
-          Try again
+          {t('Try again')}
         </button>
-        <Link className="button quiet" href={`/o/${organizationId}/work/${workUnitId}`}>
-          Back to the work
+        <Link className="button secondary" href={`/o/${organizationId}/work/${workUnitId}`}>
+          {t('Back to the work')}
         </Link>
       </div>
       {error.digest && (
         <p className="muted gap-above-large">
-          If this keeps happening, give your administrator this reference: {error.digest}
+          {t.parts('If this keeps happening, give your administrator this reference: {code}', {
+            code: error.digest,
+          })}
         </p>
       )}
     </>

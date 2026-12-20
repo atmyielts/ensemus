@@ -32,6 +32,7 @@ import { hashWebhookToken, webhookInboxEventId } from '@ensemus/domain/webhook';
 import { eq, sql } from 'drizzle-orm';
 import { seedConnection, seedExternalAction, testEmailPayload } from '../helpers/integrations';
 import { urls } from '../helpers/stack';
+import { openTieredAppDatabase } from '../helpers/tiered-database';
 
 const client = async (url: string) => {
   const c = new pg.Client({ connectionString: url });
@@ -101,7 +102,7 @@ describe('external action rules in the database', () => {
     );
 
   beforeAll(async () => {
-    database = openAppDatabase(urls.app());
+    database = openTieredAppDatabase();
     auth = await client(urls.auth());
     const alice = await makeUser('alice');
     const bob = await makeUser('bob');

@@ -4,10 +4,11 @@ import {
   objectRelationSchema,
   type ObjectFieldBody,
 } from '@ensemus/contracts/custom-objects';
-import type { ObjectField } from '@ensemus/domain/custom-object';
+import { attributeFromText, type ObjectField } from '@ensemus/domain/custom-object';
 
 export type ObjectFormState = {
   code?: string;
+  message?: string;
   values?: Record<string, string>;
   revision?: number;
   notice?: 'field_added' | 'relation_added';
@@ -119,32 +120,15 @@ export function objectAttributeInput(
     )
       throw new AppError('OBJECT_RECORD_INVALID');
   for (const f of fields) {
-    const raw = objectText(form, `attribute_${f.key}`);
-    if (raw === '') continue;
-    if (f.kind === 'number') {
-      if (!/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(raw) || !Number.isFinite(Number(raw)))
-        throw new AppError('OBJECT_RECORD_INVALID');
-      Object.defineProperty(result, f.key, {
-        value: Number(raw),
-        enumerable: true,
-        writable: true,
-        configurable: true,
-      });
-    } else if (f.kind === 'boolean') {
-      if (raw !== 'true' && raw !== 'false') throw new AppError('OBJECT_RECORD_INVALID');
-      Object.defineProperty(result, f.key, {
-        value: raw === 'true',
-        enumerable: true,
-        writable: true,
-        configurable: true,
-      });
-    } else
-      Object.defineProperty(result, f.key, {
-        value: raw,
-        enumerable: true,
-        writable: true,
-        configurable: true,
-      });
+    const read = attributeFromText(f, objectText(form, `attribute_${f.key}`));
+    if (!read.ok) throw new AppError('OBJECT_RECORD_INVALID');
+    if (read.value === undefined) continue;
+    Object.defineProperty(result, f.key, {
+      value: read.value,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
   return result;
 }
