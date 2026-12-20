@@ -10,7 +10,7 @@ Boş sahifani ózingizga moslaşingiz, **Sahifalar** bólimida esa yangi sahifal
 
 ## Boş sahifani ózgartiriş
 
-1. **Boş sahifa** bólimini oçing va **Sozlaş** tugmasini bosing.
+1. **Boş sahifa** bólimini oçing va **Sozlaş** tugmasini bosing. Telefonda bu tugma **Yangi vazifa** yonida belgi kórinişida turadi.
 2. Blokni suriş uçun strelkalarni, yaşiriş yoki kórsatiş uçun kóz belgisini, olib taşlaş uçun xoç belgisini bosing.
 3. Blok qóşiş uçun uni **Yangi blok** róyxatidan tanlang va **Qóşiş** tugmasini bosing.
 4. **Tayyor** tugmasini bosing.

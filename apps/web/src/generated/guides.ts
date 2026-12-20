@@ -4807,6 +4807,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
+              "v": ". On a phone it is the sliders icon beside "
+            },
+            {
+              "t": "strong",
+              "v": "New work"
+            },
+            {
+              "t": "text",
               "v": "."
             }
           ],
@@ -5445,7 +5453,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing."
+                  "v": " tugmasini bosing. Telefonda bu tugma "
+                },
+                {
+                  "t": "strong",
+                  "v": "Yangi vazifa"
+                },
+                {
+                  "t": "text",
+                  "v": " yonida belgi kórinişida turadi."
                 }
               ],
               [
@@ -6084,6 +6100,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 {
                   "t": "strong",
                   "v": "Настроить"
+                },
+                {
+                  "t": "text",
+                  "v": ". На телефоне это значок с ползунками рядом с кнопкой "
+                },
+                {
+                  "t": "strong",
+                  "v": "Новая задача"
                 },
                 {
                   "t": "text",

@@ -17,7 +17,7 @@ You can arrange **Home** your way, and make more pages of your own under **Pages
 
 ## Change your Home
 
-1. Open **Home** and press **Customize**.
+1. Open **Home** and press **Customize**. On a phone it is the sliders icon beside **New work**.
 2. Use the arrows to move a block, the eye to hide or show it, and the cross to remove it.
 3. To add one, choose it under **New block** and press **Add**.
 4. Press **Done**.

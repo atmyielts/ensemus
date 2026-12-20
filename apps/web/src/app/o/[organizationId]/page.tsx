@@ -1,4 +1,5 @@
 import { getMyHome } from '@ensemus/application/pages';
+import { SlidersHorizontalIcon } from 'lucide-react';
 import { ConfirmForm } from '@/components/confirm-form';
 import { RefreshOnNews } from '@/components/live-workspace';
 import { CustomizeBlocks } from '@/components/pages/customize-blocks';
@@ -68,7 +69,9 @@ export default async function HomePage({
         actions={
           <>
             <ActionLink href={`${base}?customize=1`} variant="quiet">
-              {t('Customize')}
+              {/* An icon on a phone, where both words would push the heading onto a second line. */}
+              <SlidersHorizontalIcon className="min-[768px]:hidden" aria-hidden="true" />
+              <span className="max-[767px]:sr-only">{t('Customize')}</span>
             </ActionLink>
             <ActionLink href={`${base}/work/new`}>{t('New work')}</ActionLink>
           </>
