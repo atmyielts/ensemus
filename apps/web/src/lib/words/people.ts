@@ -5,23 +5,23 @@ import type { Phrases } from '../text';
 
 export const PEOPLE: Phrases = {
   'Everyone in your organization, what they can do here, and the teams they work in.': {
-    uz: 'Taşkilotingizning barça xodimlari, ularning huquqlari va jamoalari.',
+    uz: 'Taşkilotingizdagi barça xodimlar, ularning huquqlari va jamoalari.',
     ru: 'Все сотрудники организации, их права и команды, в которых они работают.',
   },
   'Invite someone': { uz: 'Xodim taklif qiliş', ru: 'Пригласить сотрудника' },
   'They are back and can sign in again. Repeating work that only they can see, if they have any, was left as it was. Ask them to check it.':
     {
-      uz: 'Xodimning kirişi tiklandi, u yana tizimga kira oladi. Faqat uning ózi kóra oladigan takrorlanuvçi vazifalar bólsa, ular ózgarişsiz qoldi. Ularni tekşirib çiqişni sórang.',
+      uz: 'Xodimning kirişi tiklandi, u yana kira oladi. Faqat ózi kóra oladigan takrorlanuvçi vazifalari bólsa, ular ózgarmadi. Ularni tekşirib çiqişini sórang.',
       ru: 'Доступ возвращён, сотрудник снова может войти. Если у него есть регулярные задачи, которые видит только он, они остались без изменений. Попросите его их проверить.',
     },
   Members: { uz: 'Xodimlar', ru: 'Сотрудники' },
   'Owners look after the whole organization, including billing and who else is an owner. Admins invite people and set up teams, clients and connections. Members do their own work and see what is shared with them.':
     {
-      uz: 'Taşkilot egasi butun taşkilotni, jumladan, tólovlarni va yana kim ega bólişini boşqaradi. Administrator xodimlarni taklif qiladi, jamoalar, mijozlar va ulanişlarni sozlaydi. Xodim óz vazifalarini bajaradi va ózi uçun oçilgan ma’lumotlarni kóradi.',
+      uz: 'Taşkilot egasi butun taşkilotni, şu jumladan tólovlarni va boşqa egalarni boşqaradi. Administrator xodimlarni taklif qiladi, jamoalar, mijozlar va ulanişlarni sozlaydi. Xodim óz vazifalarini bajaradi va óziga oçilgan narsalarni kóradi.',
       ru: 'Владелец отвечает за всю организацию, включая оплату и назначение других владельцев. Администратор приглашает сотрудников, настраивает команды, клиентов и подключения. Сотрудник выполняет свои задачи и видит то, к чему ему открыли доступ.',
     },
   'Email addresses are only shown to owners and admins.': {
-    uz: 'Email manzillar faqat taşkilot egalari va administratorlarga kórinadi.',
+    uz: 'Elektron poçta manzillarini faqat taşkilot egalari va administratorlar kóradi.',
     ru: 'Адреса электронной почты видят только владельцы и администраторы.',
   },
   '(you)': { uz: '(siz)', ru: '(вы)' },
@@ -30,21 +30,21 @@ export const PEOPLE: Phrases = {
   'person:Disable {name}': { uz: 'Kirişni yopiş: {name}', ru: 'Закрыть доступ: {name}' },
   'Disable {name} now. They lose access on their next click, the invitations they made stop working, and open reviews they were asked for close.':
     {
-      uz: '{name} uçun kiriş darhol yopiladi. Keyingi harakatidayoq u tizimdan foydalana olmay qoladi, u yuborgan takliflar bekor bóladi va undan kutilayotgan tekşiruvlar yopiladi.',
+      uz: '{name} uçun kiriş darhol yopiladi. Keyingi bosişidayoq u heç narsaga kira olmaydi, yuborgan takliflari işlamay qoladi, undan kutilayotgan tekşiruvlar yopiladi.',
       ru: 'Закрыть доступ прямо сейчас: {name}. Доступ пропадёт при следующем же действии сотрудника, отправленные им приглашения перестанут работать, а проверки, которых от него ждали, закроются.',
     },
   'Bring back': { uz: 'Kirişni tiklaş', ru: 'Вернуть доступ' },
   'Bring back {name}': { uz: 'Kirişni tiklaş: {name}', ru: 'Вернуть доступ: {name}' },
   'Give {name} access again as {role}, with the teams and work they had. They are signed out everywhere and sign in again. Their API keys stay off, and their rules and repeating work wait until someone turns them on.':
     {
-      uz: '{name} uçun kiriş tiklanadi (rol: {role}), avvalgi jamoalari va vazifalari saqlanadi. U barça qurilmalardan çiqarilgan, şuning uçun tizimga qaytadan kiradi. Uning API kalitlari óçirilgan holda qoladi, qoidalari va takrorlanuvçi vazifalari esa kimdir ularni yoqmaguniça işlamaydi.',
+      uz: '{name} uçun kiriş tiklanadi. Roli: {role}. Avvalgi jamoalari va vazifalari saqlanadi. U hamma qurilmalarda hisobdan çiqarilgan, şuning uçun qaytadan kiradi. API kalitlari óçiq qoladi, qoidalari va takrorlanuvçi vazifalari esa kimdir yoqmagunça işlamaydi.',
       ru: 'Вернуть доступ: {name}, роль: {role}. Команды и задачи сотрудника сохранятся. На всех устройствах ему нужно будет войти заново. Его ключи API останутся отключёнными, а правила и регулярные задачи не заработают, пока их кто-нибудь не включит.',
     },
   'Access for {name}': { uz: 'Rol: {name}', ru: 'Роль: {name}' },
   'role:Access': { uz: 'Rol', ru: 'Роль' },
   'Save access for {name}': { uz: 'Saqlaş, rol: {name}', ru: 'Сохранить роль: {name}' },
   'The only owner, so this stays as it is': {
-    uz: 'Yagona egasi, şuning uçun rolini ózgartirib bólmaydi',
+    uz: 'Yagona egasi, şuning uçun roli ózgarmaydi',
     ru: 'Единственный владелец, поэтому роль изменить нельзя',
   },
   'Only an owner can change this': {
@@ -53,7 +53,7 @@ export const PEOPLE: Phrases = {
   },
   'Enter their email address and choose what they can do. Ensemus makes a private link for you to send them, and they join when they open it.':
     {
-      uz: 'Xodimning email manzilini kiriting va rolini tanlang. Ensemus şaxsiy havola yaratadi. Uni xodimga yuboring, havolani oçgaç, u taşkilotga qóşiladi.',
+      uz: 'Xodimning elektron poçta manzilini kiriting va rolini tanlang. Ensemus şaxsiy havola yaratadi. Uni xodimga yuboring, u havolani oçib, taşkilotga qóşiladi.',
       ru: 'Укажите адрес электронной почты сотрудника и выберите его роль. Ensemus создаст личную ссылку. Отправьте её сотруднику: открыв ссылку, он присоединится к организации.',
     },
   'Your invitation is ready': { uz: 'Taklif tayyor', ru: 'Приглашение готово' },
@@ -66,7 +66,7 @@ export const PEOPLE: Phrases = {
   },
   'Copy it now and send it to them privately: it is shown only this once. It works once, for the email address you invited, and expires in 7 days, or as soon as you lose the right to invite people. If their address has not been proven, you confirm them here before they can join.':
     {
-      uz: 'Havolani hozir nusxalang va xodimning şaxsan óziga yuboring: u faqat bir marta kórsatiladi. Havola faqat siz taklif qilgan email manzil uçun bir marta işlaydi. Muddati 7 kundan keyin yoki siz xodim taklif qiliş huquqini yóqotişingiz bilan tugaydi. Agar email manzil egasi tasdiqlanmagan bólsa, u qóşilişidan oldin uni şu yerda siz tasdiqlaysiz.',
+      uz: 'Havolani hozir nusxalang va xodimning óziga yuboring: u faqat bir marta kórsatiladi. Havola faqat siz taklif qilgan elektron poçta manzili uçun, bir marta işlaydi. U 7 kundan keyin yoki xodim taklif qiliş huquqingiz yóqolişi bilan işlamay qoladi. Manzil uniki ekani tasdiqlanmagan bólsa, xodim qóşilişidan oldin uni şu yerda siz tasdiqlaysiz.',
       ru: 'Скопируйте ссылку сейчас и отправьте её сотруднику лично: она показывается только один раз. Ссылка сработает один раз и только для приглашённого адреса. Она перестанет действовать через 7 дней или сразу, если вы потеряете право приглашать сотрудников. Если адрес не подтверждён, сначала вам нужно будет подтвердить сотрудника здесь, и только потом он сможет присоединиться.',
     },
   'Past invitations ({count})': {
@@ -83,7 +83,7 @@ export const PEOPLE: Phrases = {
   'Confirm {email}': { uz: 'Tasdiqlaş: {email}', ru: 'Подтвердить: {email}' },
   'Let {email} join. Someone holding this link signed in with this address, but nothing has proven the address is theirs. Only confirm if you have checked with them.':
     {
-      uz: '{email} manzili bilan qóşilişga ruxsat beriş. Kimdir şu havola orqali kirib, şu manzilni kórsatdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan aniqlagan bólsangizgina tasdiqlang.',
+      uz: '{email} manzili bilan qóşilişga ruxsat beriladi. Kimdir şu havola orqali şu manzil bilan kirdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan sórab bilgan bólsangiz, tasdiqlang.',
       ru: 'Разрешить присоединиться с адресом {email}. Кто-то открыл эту ссылку и вошёл с этим адресом, но ничто не подтверждает, что адрес принадлежит ему. Подтверждайте, только если уточнили это у самого сотрудника.',
     },
   'Withdraw the invitation for {email}': {
@@ -95,7 +95,7 @@ export const PEOPLE: Phrases = {
     ru: 'Задачи без действующего ответственного',
   },
   'Each of these needs someone new to answer for it.': {
-    uz: 'Bu vazifalarning har biriga yangi mas’ul xodim kerak.',
+    uz: 'Har biriga yangi mas’ul xodim kerak.',
     ru: 'Каждой из этих задач нужен новый ответственный.',
   },
   'Restricted work nobody active can open': {
@@ -110,17 +110,17 @@ export const PEOPLE: Phrases = {
   },
   'Make this person its accountable owner. Nobody active can open this work now. They will be able to read everything in it, and you will not, unless you choose yourself. This goes in the audit log, and any other owners are told.':
     {
-      uz: 'Tanlangan xodim bu vazifaga mas’ul bóladi. Hozir bu vazifani heç bir faol xodim oça olmaydi. U vazifadagi hamma narsani óqiy oladi, siz esa yóq, agar ózingizni tanlamasangiz. Bu amal tarixda qayd etiladi va taşkilotning boşqa egalariga xabar beriladi.',
+      uz: 'Tanlangan xodim bu vazifaga mas’ul bóladi. Hozir uni heç bir faol xodim oça olmaydi. Yangi mas’ul vazifadagi hamma narsani óqiy oladi. Siz esa óqiy olmaysiz, agar ózingizni tanlamasangiz. Bu tarixga yoziladi va taşkilotning boşqa egalariga xabar boradi.',
       ru: 'Выбранный сотрудник станет ответственным за задачу. Сейчас её не может открыть ни один действующий сотрудник. Он сможет прочитать в ней всё, а вы нет, если только не выберете себя. Это действие сохранится в истории, а другие владельцы получат уведомление.',
     },
-  'Make them the owner': { uz: 'Mas’ul etib tayinlaş', ru: 'Назначить ответственным' },
+  'Make them the owner': { uz: 'Mas’ul qilib tayinlaş', ru: 'Назначить ответственным' },
   'Teams show who works together. A team can sit inside a larger one.': {
-    uz: 'Jamoalar kim kim bilan işlaşini kórsatadi. Jamoa kattaroq jamoa tarkibiga kirişi mumkin.',
+    uz: 'Jamoalar kim kim bilan işlaşini kórsatadi. Jamoa kattaroq jamoaning içida bólişi mumkin.',
     ru: 'Команды показывают, кто с кем работает. Одна команда может входить в состав другой, более крупной.',
   },
   'No teams yet': { uz: 'Hali jamoa yóq', ru: 'Команд пока нет' },
   'Create the first one below, then add the people who work in it.': {
-    uz: 'Quyida birinçi jamoani yarating, sóng unda işlaydigan xodimlarni qóşing.',
+    uz: 'Quyida birinçi jamoani yarating, keyin unga xodimlarni qóşing.',
     ru: 'Создайте первую команду ниже, а затем добавьте в неё сотрудников.',
   },
   'An owner or admin can create them.': {
@@ -157,7 +157,7 @@ export const PEOPLE: Phrases = {
   },
   'Create team': { uz: 'Jamoa yaratiş', ru: 'Создать команду' },
   '{count} people will no longer be on it. They stay in the workspace.': {
-    uz: '{count} nafar xodim bu jamoadan çiqadi. Ular taşkilotda qoladi.',
+    uz: '{count} xodim bu jamoadan çiqadi, lekin taşkilotda qoladi.',
     ru: {
       one: '{count} сотрудник выйдет из команды, но останется в организации.',
       few: '{count} сотрудника выйдут из команды, но останутся в организации.',
@@ -204,7 +204,7 @@ export const PEOPLE: Phrases = {
   },
   'This team comes from a Google or Microsoft group. Who is on it, its name and whether it exists are decided there, and changes arrive here by themselves.':
     {
-      uz: 'Bu jamoa Google yoki Microsoft guruhidan olingan. Uning tarkibi, nomi va mavjudligi óşa yerda belgilanadi, ózgarişlar bu yerga ózi kelib tuşadi.',
+      uz: 'Bu jamoa Google yoki Microsoft guruhidan olingan. Unda kimlar borligi, nomi va saqlanib qolişi óşa yerda hal bóladi. Ózgarişlar bu yerga ózi keladi.',
       ru: 'Эта команда создана из группы Google или Microsoft. Её состав, название и само существование определяются там, а изменения появляются здесь автоматически.',
     },
   'Add the first person': { uz: 'Birinçi xodimni qóşiş', ru: 'Добавить первого сотрудника' },
@@ -228,30 +228,30 @@ export const PEOPLE: Phrases = {
   },
   'Delete team': { uz: 'Jamoani óçiriş', ru: 'Удалить команду' },
   'This is how your colleagues see you here, plus your own address and private work.': {
-    uz: 'Hamkasblaringiz sizni bu yerda şunday kóradi. Email manzilingiz va maxfiy vazifalaringiz esa faqat ózingizga kórinadi.',
+    uz: 'Hamkasblaringiz sizni bu yerda şunday kóradi. Elektron poçta manzilingiz va maxfiy vazifalaringiz esa faqat ózingizga kórinadi.',
     ru: 'Так вас видят здесь коллеги. Кроме того, вам показаны ваш адрес и ваши личные задачи.',
   },
   'What they answer for and what is waiting on them, as far as you can see it.': {
-    uz: 'Xodim nimalarga mas’ul va undan nima kutilmoqda. Faqat sizga oçiq bólgan qismi kórsatiladi.',
+    uz: 'Xodim nimalarga mas’ul va undan nima kutilmoqda. Faqat siz kóra oladigan qismi çiqadi.',
     ru: 'За что отвечает сотрудник и чего от него ждут. Показано только то, к чему у вас есть доступ.',
   },
   '{name} no longer has access here. What they owned stays under their name until someone else takes it over.':
     {
-      uz: '{name} endi bu yerga kira olmaydi. U mas’ul bólgan hamma narsa boşqa xodimga topşirilguniça uning nomida qoladi.',
+      uz: '{name} endi bu yerga kira olmaydi. U mas’ul bólgan narsalar boşqa xodimga topşirilgunça uning nomida qoladi.',
       ru: '{name}: доступ закрыт. Всё, за что отвечал сотрудник, числится за ним, пока не будет передано другому.',
     },
   'Waiting on you': { uz: 'Sizdan kutilayotgan işlar', ru: 'Ожидается от вас' },
   'Waiting on {name}': { uz: 'Kutilayotgan işlar: {name}', ru: 'Ожидается от сотрудника: {name}' },
   'Nothing is waiting': { uz: 'Kutilayotgan iş yóq', ru: 'Ничего не ожидает' },
   'Decisions somebody asked you for, and finished work only you can confirm, show here.': {
-    uz: 'Sizdan sóralgan qarorlar va faqat siz tasdiqlay oladigan tugallangan vazifalar şu yerda kórinadi.',
+    uz: 'Sizdan sóralgan qarorlar va tugagan, faqat siz tasdiqlay oladigan vazifalar şu yerda kórinadi.',
     ru: 'Здесь появятся решения, которых ждут от вас, и выполненные задачи, подтвердить которые можете только вы.',
   },
   'Decisions somebody asked {name} for, and finished work only {name} can confirm, show here.': {
-    uz: 'Bu xodimdan ({name}) sóralgan qarorlar va faqat u tasdiqlay oladigan tugallangan vazifalar şu yerda kórinadi.',
+    uz: 'Bu xodimdan ({name}) sóralgan qarorlar va tugagan, faqat u tasdiqlay oladigan vazifalar şu yerda kórinadi.',
     ru: 'Здесь появятся решения, которых ждут от этого сотрудника ({name}), и выполненные задачи, подтвердить которые может только он.',
   },
-  'Decisions to make': { uz: 'Qabul qilinadigan qarorlar', ru: 'Решения, которые нужно принять' },
+  'Decisions to make': { uz: 'Kutilayotgan qarorlar', ru: 'Решения, которые нужно принять' },
   'Asked to decide, by {when} at the latest': {
     uz: 'Qaror sóralgan, oxirgi muddat: {when}',
     ru: 'Нужно принять решение, крайний срок: {when}',
@@ -272,7 +272,7 @@ export const PEOPLE: Phrases = {
     ru: 'Здесь показываются незавершённые задачи, за которые отвечаете вы.',
   },
   'Open work they own, and you can see, is listed here.': {
-    uz: 'Bu xodim mas’ul bólgan va sizga oçiq tugallanmagan vazifalar şu yerda kórinadi.',
+    uz: 'Bu xodim mas’ul bólgan tugallanmagan vazifalar şu yerda kórinadi. Faqat siz kóra oladiganlari çiqadi.',
     ru: 'Здесь показываются незавершённые задачи этого сотрудника, к которым у вас есть доступ.',
   },
   'Open work they own': {
@@ -289,12 +289,12 @@ export const PEOPLE: Phrases = {
   Manager: { uz: 'Rahbar', ru: 'Руководитель' },
   'When you start a workflow that asks for your manager’s approval, it goes to this person. It gives nobody access to anything.':
     {
-      uz: 'Rahbaringiz tasdiǵi kerak bólgan jarayonni boşlaganingizda, sórov şu xodimga yuboriladi. Bu heç kimga qóşimça ruxsat bermaydi.',
+      uz: 'Rahbar tasdiǵi kerak bólgan jarayonni boşlasangiz, sórov şu xodimga boradi. Bu heç kimga qóşimça ruxsat bermaydi.',
       ru: 'Когда вы запускаете процесс, в котором нужно согласование вашего руководителя, запрос приходит этому сотруднику. Дополнительного доступа это никому не даёт.',
     },
   'When {name} starts a workflow that asks for their manager’s approval, it goes to this person. It gives nobody access to anything.':
     {
-      uz: '{name} rahbar tasdiǵi kerak bólgan jarayonni boşlaganida, sórov şu yerda kórsatilgan rahbarga yuboriladi. Bu heç kimga qóşimça ruxsat bermaydi.',
+      uz: '{name} rahbar tasdiǵi kerak bólgan jarayonni boşlasa, sórov şu yerda kórsatilgan rahbarga boradi. Bu heç kimga qóşimça ruxsat bermaydi.',
       ru: 'Когда {name} запускает процесс, в котором нужно согласование руководителя, запрос приходит указанному здесь сотруднику. Дополнительного доступа это никому не даёт.',
     },
   'No manager': { uz: 'Rahbarsiz', ru: 'Без руководителя' },
@@ -305,7 +305,7 @@ export const PEOPLE: Phrases = {
   },
   'Organization controls': { uz: 'Taşkilot sozlamalari', ru: 'Управление организацией' },
   'Changes here apply to everyone in your company. Each page explains what it affects.': {
-    uz: 'Bu yerdagi ózgarişlar kompaniyangizdagi barça xodimlarga ta’sir qiladi. Har bir sahifada nimalar ózgarişi tuşuntirilgan.',
+    uz: 'Bu yerdagi ózgarişlar kompaniyangizdagi hammaga ta’sir qiladi. Har bir sahifada nima ózgarişi tuşuntirilgan.',
     ru: 'Изменения здесь касаются всех сотрудников компании. На каждой странице объясняется, на что они влияют.',
   },
   'Company setup': { uz: 'Kompaniyani işga tayyorlaş', ru: 'Подготовка компании к работе' },
@@ -350,11 +350,11 @@ export const PEOPLE: Phrases = {
   },
   'AI safety controls': { uz: 'AI xavfsizligi sozlamalari', ru: 'Управление безопасностью ИИ' },
   'Pause model activity when something needs attention.': {
-    uz: 'E’tibor talab qiladigan holat çiqsa, AI modellari işini vaqtinça tóxtatiş.',
+    uz: 'E’tibor kerak bólgan holat çiqsa, AI modellarini vaqtinça tóxtatiş.',
     ru: 'Приостановка работы моделей ИИ, когда что-то требует внимания.',
   },
   'Set the most any assistant published here may be given.': {
-    uz: 'Bu yerda e’lon qilinadigan har qanday yordamçiga beriladigan huquq va imkoniyatlar çegarasi.',
+    uz: 'Bu yerda e’lon qilinadigan yordamçilarga eng kópi bilan qanday huquqlar beriş mumkinligini belgilaş.',
     ru: 'Предел прав и возможностей для любого ассистента, опубликованного здесь.',
   },
   'Choose which publishers may provide signed skill packages for your company.': {
@@ -362,7 +362,7 @@ export const PEOPLE: Phrases = {
     ru: 'Выбор поставщиков, которые могут предоставлять вашей компании подписанные навыки.',
   },
   'Inspect recorded sharing decisions and compare a proposed provider.': {
-    uz: 'Ma’lumot yuborişga oid qarorlar tarixini kóriş va yangi AI xizmatini soliştiriş.',
+    uz: 'Ma’lumot yuboriş bóyiça qarorlar tarixini kóriş va taklif qilingan AI xizmatini soliştiriş.',
     ru: 'История решений о передаче данных и сравнение с новым поставщиком ИИ.',
   },
   'Review invitations and manage grants with other organizations': {
@@ -384,7 +384,7 @@ export const PEOPLE: Phrases = {
   },
   'An organization owner or administrator manages company setup. You can still create and do your own Work.':
     {
-      uz: 'Kompaniyani taşkilot egasi yoki administrator sozlaydi. Siz esa óz vazifalaringizni yaratib, bajaraverişingiz mumkin.',
+      uz: 'Kompaniyani taşkilot egasi yoki administrator sozlaydi. Siz óz vazifalaringizni yaratib, bajaraverasiz.',
       ru: 'Настройкой компании занимается владелец организации или администратор. Создавать и выполнять свои задачи вы можете уже сейчас.',
     },
   'Set up your company': {
@@ -393,7 +393,7 @@ export const PEOPLE: Phrases = {
   },
   'A few steps to get your company ready. Steps marked optional can wait: everything else works without them.':
     {
-      uz: 'Kompaniyangizni işga tayyorlaş uçun bir neça qadam. Ixtiyoriy deb belgilangan qadamlarni keyinga qoldiriş mumkin: qolgan hamma narsa ularsiz ham işlaydi.',
+      uz: 'Kompaniyangizni işga tayyorlaş uçun bir neça qadam. Ixtiyoriy qadamlarni keyinga qoldiriş mumkin: qolgan hamma narsa ularsiz ham işlaydi.',
       ru: 'Несколько шагов, чтобы подготовить компанию к работе. Необязательные шаги можно отложить: всё остальное работает и без них.',
     },
   'Data and model responsibilities': {
@@ -414,12 +414,12 @@ export const PEOPLE: Phrases = {
   },
   'Your company decides who can see its information, how sensitive each piece is, and which AI models it may be sent to. Before adding sensitive information, review who each source is shared with, how long records are kept, and what each AI model’s company does with data.':
     {
-      uz: 'Ma’lumotlarni kim kóra olişini, ular qançalik maxfiy ekanini va qaysi AI modellariga yuboriş mumkinligini kompaniyangiz hal qiladi. Maxfiy ma’lumot qóşişdan oldin har bir manba kimlarga oçiqligini, yozuvlar qança vaqt saqlanişini va AI modeli egasi bólgan kompaniya ma’lumotlar bilan nima qilişini tekşirib oling.',
+      uz: 'Kim nimani kóra olişini, har bir ma’lumot qançalik maxfiy ekanini va uni qaysi AI modellariga yuboriş mumkinligini kompaniyangiz hal qiladi. Maxfiy ma’lumot qóşişdan oldin tekşiring: har bir manba kimlarga oçiq, yozuvlar qança vaqt saqlanadi va AI modelini taqdim etadigan kompaniya ma’lumotlar bilan nima qiladi.',
       ru: 'Ваша компания сама решает, кто видит её информацию, насколько она конфиденциальна и каким моделям ИИ её можно отправлять. Прежде чем добавлять конфиденциальные данные, проверьте, кому открыт каждый источник, сколько хранятся записи и что делает с данными компания, которой принадлежит модель ИИ.',
     },
   'Adding a model or a knowledge source does not make it ready to use, or prove that it connects. Check its status on its own page. Work needs no AI model, and actions outside Ensemus need their own approval.':
     {
-      uz: 'AI modeli yoki bilimlar bazasiga manba qóşilgani uning tayyorligini yoki ulaniş işlayotganini bildirmaydi. Holatini óz sahifasida tekşiring. Vazifalar bilan işlaş uçun AI modeli kerak emas, Ensemus’dan taşqaridagi amallar esa alohida tasdiq talab qiladi.',
+      uz: 'AI modeli yoki bilimlar bazasiga manba qóşiş u tayyor yoki ulaniş işlayapti degani emas. Holatini óz sahifasida tekşiring. Vazifalar uçun AI modeli kerak emas. Ensemus’dan taşqaridagi amallar esa alohida tasdiqlanadi.',
       ru: 'Если модель или источник для базы знаний добавлены, это ещё не значит, что они готовы к работе и подключение действует. Проверьте состояние на их собственных страницах. Для работы с задачами модель ИИ не нужна, а действия за пределами Ensemus требуют отдельного согласования.',
     },
   'Core setup was confirmed. The required records are currently present.': {
@@ -431,20 +431,26 @@ export const PEOPLE: Phrases = {
     ru: 'Всё необходимое на месте. Подтвердите основную настройку ниже.',
   },
   'Core setup was confirmed earlier. Some required records need attention now.': {
-    uz: 'Asosiy sozlaş avval tasdiqlangan. Hozir esa ba’zi majburiy qadamlar e’tibor talab qiladi.',
+    uz: 'Asosiy sozlaş avval tasdiqlangan. Hozir esa ayrim majburiy qadamlarga e’tibor kerak.',
     ru: 'Основная настройка была подтверждена раньше. Сейчас некоторые обязательные шаги требуют внимания.',
   },
   'Complete the required steps below. The optional ones can wait.': {
-    uz: 'Quyidagi majburiy qadamlarni bajaring. Ixtiyoriylarini keyinga qoldirsa bóladi.',
+    uz: 'Quyidagi majburiy qadamlarni bajaring. Ixtiyoriylarini keyinga qoldirsangiz bóladi.',
     ru: 'Выполните обязательные шаги ниже. Необязательные могут подождать.',
   },
-  'Acknowledge responsibilities': { uz: 'Tanişganimni tasdiqlaş', ru: 'Подтвердить ознакомление' },
+  'Acknowledge responsibilities': {
+    uz: 'Tanişganimni tasdiqlaş',
+    ru: 'Подтвердить ознакомление',
+  },
   'I have read the data and model responsibilities above.': {
-    uz: 'Yuqoridagi ma’lumotlar va AI modellari uçun mas’uliyat haqidagi matnni óqib çiqdim.',
+    uz: 'Ma’lumotlar va AI modellari uçun mas’uliyat haqidagi yuqoridagi matnni óqidim.',
     ru: 'Текст выше об ответственности за данные и модели ИИ мной прочитан.',
   },
   'Rehearse again': { uz: 'Yana sinab kóriş', ru: 'Повторить пробный запуск' },
-  'Run the first rehearsal': { uz: 'Birinçi sinovni boşlaş', ru: 'Начать первый пробный запуск' },
+  'Run the first rehearsal': {
+    uz: 'Birinçi sinovni boşlaş',
+    ru: 'Начать первый пробный запуск',
+  },
   'Latest current rehearsal: {status}.': {
     uz: 'Hozirgi versiyaning oxirgi sinovi: {status}.',
     ru: 'Последний пробный запуск текущей версии: {status}.',
@@ -455,21 +461,21 @@ export const PEOPLE: Phrases = {
   },
   'rehearsal:Waiting for the worker': { uz: 'boşlanişi kutilmoqda', ru: 'ожидает начала' },
   'rehearsal:In progress': { uz: 'davom etmoqda', ru: 'выполняется' },
-  'rehearsal:Needs attention': { uz: 'e’tibor talab qiladi', ru: 'требует внимания' },
+  'rehearsal:Needs attention': { uz: 'e’tibor kerak', ru: 'требует внимания' },
   'Read the rehearsal report': {
     uz: 'Sinov hisobotini óqiş',
     ru: 'Открыть отчёт о пробном запуске',
   },
   'A passed rehearsal verifies the fixed scenario only. No real email, model or external provider was used.':
     {
-      uz: 'Sinov muvaffaqiyatli ótgani faqat tayyor misol tekşirilganini bildiradi. Haqiqiy xat yuborilmagan, AI modeli va taşqi xizmatlardan foydalanilmagan.',
+      uz: 'Sinovdan ótgani faqat tayyor misol tekşirilganini bildiradi. Haqiqiy xat yuborilmadi, AI modeli va taşqi xizmatlar işlatilmadi.',
       ru: 'Успешный пробный запуск проверяет только готовый пример. Настоящие письма не отправлялись, модель ИИ и внешние сервисы не использовались.',
     },
   'Refresh the current status': { uz: 'Holatni yangilaş', ru: 'Обновить состояние' },
   'Confirm core setup': { uz: 'Asosiy sozlaşni tasdiqlaş', ru: 'Подтвердить основную настройку' },
   'This records one historical confirmation. It does not activate a model, start execution or certify an external provider.':
     {
-      uz: 'Bu tasdiq tarixda bir marta qayd etiladi. U AI modelini yoqmaydi, heç narsani işga tuşirmaydi va taşqi xizmat tekşirilganini bildirmaydi.',
+      uz: 'Bu tasdiq tarixga bir marta yoziladi. U AI modelini yoqmaydi, heç narsani işga tuşirmaydi va taşqi xizmat tekşirilgan degani emas.',
       ru: 'Подтверждение один раз сохранится в истории. Оно не включает модель ИИ, ничего не запускает и не означает, что внешний сервис проверен.',
     },
   'I reviewed the current records and responsibility statement.': {
@@ -477,7 +483,7 @@ export const PEOPLE: Phrases = {
     ru: 'Текущее состояние и текст об ответственности мной проверены.',
   },
   'Add an example company to see how it looks': {
-    uz: 'Qanday kórinişini bilmoqçi bólsangiz, namunaviy kompaniya qóşing',
+    uz: 'Qanday kórinişini biliş uçun namunaviy kompaniya qóşing',
     ru: 'Добавьте компанию-пример, чтобы увидеть, как всё выглядит',
   },
   'Example companies': { uz: 'Namunaviy kompaniyalar', ru: 'Компании-примеры' },
@@ -487,7 +493,7 @@ export const PEOPLE: Phrases = {
   },
   "Add a made-up company's clients, project and work to see how Ensemus looks with something in it. Every name starts with “Example”. Nothing is sent to anyone, and no assistant runs.":
     {
-      uz: 'Tóldirilgan Ensemus qanday kórinişini bilmoqçi bólsangiz, óylab topilgan kompaniyaning mijozlari, loyihasi va vazifalarini qóşing. Barça nomlar “Example” sózi bilan boşlanadi. Heç kimga heç narsa yuborilmaydi, yordamçilar işga tuşmaydi.',
+      uz: 'Içi tóldirilgan Ensemus qanday kórinişini biliş uçun óylab topilgan kompaniyaning mijozlari, loyihasi va vazifalarini qóşing. Barça nomlar “Example” sózi bilan boşlanadi. Heç kimga heç narsa yuborilmaydi, yordamçilar işga tuşmaydi.',
       ru: 'Добавьте клиентов, проект и задачи вымышленной компании, чтобы увидеть, как выглядит заполненный Ensemus. Все названия начинаются со слова “Example”. Никому ничего не отправляется, ассистенты не запускаются.',
     },
   'Marketing agency': { uz: 'Marketing agentligi', ru: 'Маркетинговое агентство' },
@@ -507,7 +513,7 @@ export const PEOPLE: Phrases = {
     ru: 'Пример интернет-магазина: новая линейка товаров, складские остатки и ответы покупателям.',
   },
   'Added. Its work is on your work list.': {
-    uz: 'Qóşildi. Vazifalari sizning vazifalaringiz róyxatida.',
+    uz: 'Qóşildi. Vazifalari vazifalaringiz róyxatida turibdi.',
     ru: 'Добавлено. Задачи появились в вашем списке задач.',
   },
   'Removed. Its open work was cancelled and its project and clients were archived.': {
@@ -516,7 +522,7 @@ export const PEOPLE: Phrases = {
   },
   '{count} items were left as they were, because the usual rules refused the change. Open the example project to see what is still open, then try again.':
     {
-      uz: '{count} ta narsa ózgarişsiz qoldi, çunki odatdagi qoidalar ózgartirişga yól qóymadi. Namunaviy loyihani oçib, nimalar tugallanmaganini kóring va qayta urinib kóring.',
+      uz: '{count} ta narsa ózgarmadi, çunki odatdagi qoidalar bunga ruxsat bermadi. Namunaviy loyihani oçib, nima tugallanmaganini kóring, keyin qayta urinib kóring.',
       ru: {
         one: '{count} запись осталась без изменений: обычные правила не позволили её изменить. Откройте проект-пример, посмотрите, что ещё не завершено, и попробуйте снова.',
         few: '{count} записи остались без изменений: обычные правила не позволили их изменить. Откройте проект-пример, посмотрите, что ещё не завершено, и попробуйте снова.',
@@ -532,7 +538,7 @@ export const PEOPLE: Phrases = {
     ru: { one: '{count} задача', few: '{count} задачи', many: '{count} задач' },
   },
   '{clients}, one project and {work}, due over the next two weeks.': {
-    uz: '{clients}, bitta loyiha va {work}, muddatlari yaqin ikki hafta içida.',
+    uz: '{clients}, bitta loyiha va {work}. Muddatlari yaqin ikki hafta içida.',
     ru: '{clients}, один проект и {work} со сроками в ближайшие две недели.',
   },
   'Added {when}.': { uz: 'Qóşilgan vaqti: {when}.', ru: 'Добавлено: {when}.' },
@@ -549,7 +555,7 @@ export const PEOPLE: Phrases = {
   'Add this example': { uz: 'Bu namunani qóşiş', ru: 'Добавить этот пример' },
   'Read how your company controls access, approved destinations and model use before adding sensitive data.':
     {
-      uz: 'Maxfiy ma’lumot qóşişdan oldin kompaniyangiz ruxsatlarni, ma’lumot yuboriş mumkin bólgan joylarni va AI modellaridan foydalanişni qanday nazorat qilişini óqib çiqing.',
+      uz: 'Maxfiy ma’lumot qóşişdan oldin kompaniyangiz ruxsatlarni, ma’lumot yuboriladigan joylarni va AI modellarini qanday nazorat qilişini óqing.',
       ru: 'Прежде чем добавлять конфиденциальные данные, прочитайте, как компания управляет доступом, разрешёнными получателями и использованием моделей ИИ.',
     },
   'Company settings': { uz: 'Kompaniya sozlamalari', ru: 'Настройки компании' },
@@ -559,7 +565,7 @@ export const PEOPLE: Phrases = {
   },
   'An owner can require your home region for all information, or only for the more private kinds. AI models outside that region are then refused. The page also shows where files, backups and everything else are kept.':
     {
-      uz: 'Taşkilot egasi barça ma’lumotlar yoki faqat maxfiyroqlari asosiy hududingizda qolişini talab qilişi mumkin. Şunda bu hududdan taşqaridagi AI modellariga ruxsat berilmaydi. Sahifada fayllar, zaxira nusxalar va boşqa ma’lumotlar qayerda saqlanişi ham kórsatilgan.',
+      uz: 'Taşkilot egasi barça ma’lumotlar yoki faqat maxfiyroqlari asosiy hududingizda qolişini talab qilişi mumkin. Şunda boşqa hududdagi AI modellariga ruxsat berilmaydi. Fayllar, zaxira nusxalar va qolgan hamma narsa qayerda saqlanişi ham şu sahifada kórsatilgan.',
       ru: 'Владелец может потребовать, чтобы вся информация или только более конфиденциальная оставалась в вашем основном регионе. Модели ИИ за его пределами тогда использовать нельзя. На странице также показано, где хранятся файлы, резервные копии и всё остальное.',
     },
   'Skip where data must stay for now': {
@@ -577,7 +583,7 @@ export const PEOPLE: Phrases = {
   },
   'Until you set a rule, everything is kept. If your company has agreed how long to keep something, set that here. Nothing under a legal hold is removed.':
     {
-      uz: 'Siz qoida belgilamaguningizça hamma narsa saqlanadi. Agar kompaniyangizda biror ma’lumotni qança saqlaş kelişilgan bólsa, uni şu yerda belgilang. Óçirişga huquqiy taqiq qóyilgan ma’lumotlar óçirilmaydi.',
+      uz: 'Qoida belgilamaguningizça hamma narsa saqlanadi. Kompaniyangizda biror ma’lumotni qança saqlaş kelişilgan bólsa, şu yerda belgilang. Huquqiy taqiq qóyilgan ma’lumotlar óçirilmaydi.',
       ru: 'Пока вы не зададите правило, хранится всё. Если в компании решено, сколько что-то хранить, укажите это здесь. Данные, на удаление которых действует юридический запрет, не удаляются.',
     },
   'Skip how long records are kept for now': {
@@ -604,7 +610,7 @@ export const PEOPLE: Phrases = {
   },
   'A source has been added. Indexing, freshness and provider authorization are checked on its own page.':
     {
-      uz: 'Kamida bitta manba qóşilgan bólişi kerak. Manba qidiruvga tayyormi, yangilanganmi va ulangan xizmat ruxsat berganmi, bular uning óz sahifasida tekşiriladi.',
+      uz: 'Kamida bitta manba qóşilgan bólişi kerak. U qidiruvga tayyormi, yangilanganmi va ulangan xizmat ruxsat berganmi, óz sahifasida tekşiriladi.',
       ru: 'Нужен хотя бы один добавленный источник. Готов ли он к поиску, актуален ли и разрешил ли доступ подключённый сервис, проверяется на его странице.',
     },
   'Skip a knowledge source for now': {
@@ -628,17 +634,20 @@ export const PEOPLE: Phrases = {
   'Protect your account': { uz: 'Hisobingizni himoyalang', ru: 'Защитите свой аккаунт' },
   'Your current account has a second factor enrolled. Setup adds no new MFA prompt to ordinary work.':
     {
-      uz: 'Hisobingizda ikki bosqiçli kiriş yoqilgan bólişi kerak. Kompaniyani sozlaş kundalik işga qóşimça kod sóraşni qóşmaydi.',
+      uz: 'Hisobingizda ikki bosqiçli kiriş yoqilgan bólişi kerak. Kompaniyani sozlaş kundalik işda qóşimça kod sóramaydi.',
       ru: 'В вашем аккаунте должен быть включён двухэтапный вход. Настройка компании не добавляет новых запросов кода в повседневной работе.',
     },
-  'Set up a second factor': { uz: 'Ikki bosqiçli kirişni yoqiş', ru: 'Включить двухэтапный вход' },
+  'Set up a second factor': {
+    uz: 'Ikki bosqiçli kirişni yoqiş',
+    ru: 'Включить двухэтапный вход',
+  },
   'Rehearse the first workflow': {
     uz: 'Birinçi jarayonni sinab kóring',
     ru: 'Проведите пробный запуск первого процесса',
   },
   'Run the actual bundled client status update as a pure rehearsal. It shows possible steps, approvals and sends without performing them.':
     {
-      uz: 'Ensemus’dagi tayyor jarayonni, ya’ni mijozga iş holati haqida xabar berişni sinab kóring. Sinov mumkin bólgan qadamlar, tasdiqlar va yuborişlarni kórsatadi, lekin ularning heç birini bajarmaydi.',
+      uz: 'Ensemus’dagi tayyor jarayonni sinab kóring: u mijozga iş holati haqida xabar beradi. Sinovda qadamlar, tasdiqlar va yuborişlar faqat kórsatiladi, heç biri bajarilmaydi.',
       ru: 'Попробуйте готовый процесс из Ensemus, который сообщает клиенту о ходе работы. Пробный запуск покажет возможные шаги, согласования и отправки, но ничего из этого не выполнит.',
     },
   'Open Studio': { uz: 'Studiyani oçiş', ru: 'Открыть Студию' },
@@ -649,7 +658,7 @@ export const PEOPLE: Phrases = {
       ru: 'Нужна хотя бы одна задача, к которой у вас есть доступ. Создание задачи не запускает ассистента и не отправляет сообщений.',
     },
   'Skipped for now': { uz: 'Hozirça ótkazib yuborilgan', ru: 'Пока пропущено' },
-  'To do': { uz: 'Bajariliş kerak', ru: 'Нужно сделать' },
+  'To do': { uz: 'Bajariş kerak', ru: 'Нужно сделать' },
   'Not available here': { uz: 'Bu yerda mavjud emas', ru: 'Здесь недоступно' },
   'Start client onboarding': {
     uz: 'Yangi mijoz bilan iş boşlaş',
@@ -684,7 +693,7 @@ export const PEOPLE: Phrases = {
     ru: 'Отправляется приветственное письмо',
   },
   'The same colleague approves the exact recipient and message. Nothing is sent before that.': {
-    uz: 'Óşa hamkasbingiz xatning aniq matni va qabul qiluvçisini tasdiqlaydi. Ungaça heç narsa yuborilmaydi.',
+    uz: 'Óşa hamkasbingiz xatning aniq matnini va u kimga borişini tasdiqlaydi. Ungaça heç narsa yuborilmaydi.',
     ru: 'Тот же коллега согласует получателя и точный текст письма. До этого ничего не отправляется.',
   },
   'Only owners and admins start onboarding': {
@@ -693,27 +702,27 @@ export const PEOPLE: Phrases = {
   },
   'Your role cannot start client onboarding. Ask an owner or admin of your organization to start it for you.':
     {
-      uz: 'Sizning rolingiz yangi mijoz bilan iş boşlaşga ruxsat bermaydi. Taşkilotingiz egasi yoki administratoridan buni siz uçun boşlab berişni sórang.',
+      uz: 'Rolingiz yangi mijoz bilan iş boşlaşga ruxsat bermaydi. Taşkilot egasi yoki administratordan buni siz uçun boşlab berişni sórang.',
       ru: 'Ваша роль не позволяет начать работу с новым клиентом. Попросите об этом владельца или администратора организации.',
     },
   'Welcome a new client in four checked steps. Nothing reaches the client until a second person has approved the exact email.':
     {
-      uz: 'Yangi mijozni tórtta tekşiriladigan qadamda kutib oling. Ikkinçi xodim xatning aniq matnini tasdiqlamaguniça mijozga heç narsa yuborilmaydi.',
+      uz: 'Yangi mijozni tórt qadamda kutib oling, har bir qadam tekşiriladi. Ikkinçi xodim xatning aniq matnini tasdiqlamagunça mijozga heç narsa yuborilmaydi.',
       ru: 'Встретьте нового клиента за четыре проверяемых шага. Клиент ничего не получит, пока другой сотрудник не согласует точный текст письма.',
     },
   'Email sending is switched off for this Ensemus installation, so the welcome email could never go out and onboarding cannot start. Whoever runs Ensemus for your organization can switch it on.':
     {
-      uz: 'Ensemus’ingizda email yuboriş óçirilgan, şuning uçun tanişuv xati yuborilmaydi va yangi mijoz bilan işni boşlab bólmaydi. Uni taşkilotingizda Ensemus’ni boşqaradigan mutaxassis yoqa oladi.',
+      uz: 'Ensemus’ingizda xat yuboriş óçirilgan. Tanişuv xati ketmaydi, şuning uçun yangi mijoz bilan işni boşlab bólmaydi. Uni taşkilotingizda Ensemus’ni boşqaradigan mutaxassis yoqa oladi.',
       ru: 'В вашем Ensemus отключена отправка электронной почты, поэтому приветственное письмо не уйдёт и начать работу с клиентом нельзя. Включить отправку может специалист, который обслуживает Ensemus в вашей организации.',
     },
   'Connect an email account first': {
-    uz: 'Avval email hisobini ulang',
+    uz: 'Avval poçta hisobini ulang',
     ru: 'Сначала подключите почту',
   },
   'Go to Connections': { uz: 'Ulanişlarga ótiş', ru: 'Перейти к подключениям' },
   'The welcome email needs an account to go out from, and none is connected and working yet. Connect one, then come back here to start.':
     {
-      uz: 'Tanişuv xatini yuboriş uçun email hisobi kerak, hozirça işlaydigan ulangan hisob yóq. Hisobni ulang, sóng boşlaş uçun şu yerga qayting.',
+      uz: 'Tanişuv xatini yuboriş uçun poçta hisobi kerak, lekin hali ulangan va işlayotgan hisob yóq. Hisobni ulang, keyin boşlaş uçun şu yerga qayting.',
       ru: 'Приветственное письмо нужно отправить с какого-то почтового ящика, а подключённого и работающего пока нет. Подключите почту и вернитесь сюда, чтобы начать.',
     },
   'Start onboarding': { uz: 'Işni boşlaş', ru: 'Начать работу' },
@@ -745,12 +754,12 @@ export const PEOPLE: Phrases = {
   'Choose a different person': { uz: 'Boşqa xodimni tanlang', ru: 'Выберите другого сотрудника' },
   'Send from': { uz: 'Qaysi manzildan yuboriladi', ru: 'Откуда отправить' },
   'The email account the welcome email goes out from.': {
-    uz: 'Tanişuv xati yuboriladigan email hisobi.',
+    uz: 'Tanişuv xati şu poçta hisobidan yuboriladi.',
     ru: 'Почтовый ящик, с которого уйдёт приветственное письмо.',
   },
-  'Choose an email account': { uz: 'Email hisobini tanlang', ru: 'Выберите почтовый ящик' },
+  'Choose an email account': { uz: 'Poçta hisobini tanlang', ru: 'Выберите почтовый ящик' },
   'Client contact email': {
-    uz: 'Mijoz vakilining email manzili',
+    uz: 'Mijoz vakilining elektron poçta manzili',
     ru: 'Электронная почта контакта у клиента',
   },
   'Who receives the welcome email.': {
@@ -765,12 +774,12 @@ export const PEOPLE: Phrases = {
   },
   'The welcome email is waiting for its approver to check the exact message. Once it is sent, the email service has to confirm it before this onboarding can finish.':
     {
-      uz: 'Tanişuv xati tasdiqlovçi aniq matnni tekşirişini kutmoqda. Xat yuborilgaç, iş yakunlanişi uçun poçta xizmati yuborilganini tasdiqlaşi kerak.',
+      uz: 'Tanişuv xati tasdiqlovçini kutmoqda: u aniq matnni tekşirişi kerak. Xat yuborilgaç, iş tugaşi uçun poçta xizmati buni tasdiqlaşi kerak.',
       ru: 'Приветственное письмо ждёт, пока согласующий проверит точный текст. После отправки почтовый сервис должен её подтвердить, и только тогда работа завершится.',
     },
   'Ensemus could not confirm that the welcome email was delivered. It has not been sent again automatically. Check the email and its receipt before deciding what to do.':
     {
-      uz: 'Ensemus tanişuv xati yetib borganini tasdiqlay olmadi. Xat avtomatik ravişda qayta yuborilmadi. Qaror qilişdan oldin xatni va poçta xizmati tasdiǵini tekşiring.',
+      uz: 'Ensemus tanişuv xati yetib borganini tasdiqlay olmadi. Xat avtomatik qayta yuborilmadi. Qaror qilişdan oldin xatni va poçta xizmati tasdiǵini tekşiring.',
       ru: 'Ensemus не удалось подтвердить, что приветственное письмо доставлено. Автоматически оно повторно не отправлялось. Прежде чем решать, что делать, проверьте письмо и подтверждение от почтового сервиса.',
     },
   'Done. The brief was reviewed, and the email service confirmed the welcome email was sent.': {
@@ -778,11 +787,11 @@ export const PEOPLE: Phrases = {
     ru: 'Готово. Справка проверена, почтовый сервис подтвердил отправку приветственного письма.',
   },
   'Onboarding stopped before it could finish. Open its work to see where it got to.': {
-    uz: 'Iş oxiriga yetmasdan tóxtadi. Qayerda tóxtaganini kóriş uçun tegişli vazifani oçing.',
+    uz: 'Iş oxiriga yetmay tóxtadi. Qayerda tóxtaganini kóriş uçun vazifasini oçing.',
     ru: 'Работа остановилась, не дойдя до конца. Откройте связанную задачу, чтобы увидеть, на каком этапе.',
   },
   'Ensemus is setting up the onboarding work. This page follows along as it moves on.': {
-    uz: 'Ensemus kerakli vazifalarni yaratmoqda. Iş siljigan sari bu sahifa yangilanib boradi.',
+    uz: 'Ensemus kerakli vazifalarni yaratmoqda. Iş borgani sari bu sahifa yangilanadi.',
     ru: 'Ensemus создаёт нужные задачи. Страница обновляется по мере продвижения.',
   },
   'receipt:provider': { uz: 'xizmatning ózi', ru: 'сам сервис' },
@@ -843,17 +852,17 @@ export const PEOPLE: Phrases = {
     },
   'Onboarding stopped because the approved brief agent or its model setup was unavailable. Ask an administrator to check the published client brief agent, active model and budget before starting another onboarding.':
     {
-      uz: 'Iş tóxtadi: ma’lumotnoma tayyorlaydigan tasdiqlangan yordamçi yoki uning AI modeli mavjud emas edi. Qayta boşlaşdan oldin administratordan e’lon qilingan yordamçini, faol AI modelini va byudjetni tekşirişni sórang.',
+      uz: 'Iş tóxtadi, çunki ma’lumotnoma tayyorlaydigan tasdiqlangan yordamçi yoki uning AI modeli işlamadi. Qayta boşlaşdan oldin administratordan e’lon qilingan yordamçini, faol AI modelini va byudjetni tekşirişni sórang.',
       ru: 'Работа остановлена: утверждённый ассистент, который готовит справку, или его модель ИИ были недоступны. Прежде чем начинать заново, попросите администратора проверить опубликованного ассистента, включённую модель и бюджет.',
     },
   'The person who requested this no longer has the access needed to continue. Ask an administrator to review their membership and permissions.':
     {
-      uz: 'Buni boşlagan xodimda davom etiş uçun zarur ruxsat endi yóq. Administratordan uning taşkilotdagi holati va ruxsatlarini tekşirişni sórang.',
+      uz: 'Buni boşlagan xodimning davom etişga ruxsati qolmagan. Administratordan uning taşkilotdagi holati va ruxsatlarini tekşirişni sórang.',
       ru: 'У сотрудника, который это начал, больше нет нужного доступа. Попросите администратора проверить его статус в организации и права.',
     },
   'A named owner or reviewer is no longer available. Check their current membership before starting another onboarding.':
     {
-      uz: 'Tanlangan mas’ul yoki tekşiruvçi endi mavjud emas. Qayta boşlaşdan oldin ularning taşkilotda faol ekanini tekşiring.',
+      uz: 'Tanlangan mas’ul yoki tekşiruvçi endi bu işda qatnaşa olmaydi. Qayta boşlaşdan oldin ularning taşkilotda faol ekanini tekşiring.',
       ru: 'Выбранный ответственный или проверяющий больше недоступен. Прежде чем начинать заново, проверьте, что они по-прежнему работают в организации.',
     },
   'The named reviewer is no longer assigned or eligible to review this brief. Open the brief work to check its owner and contributors.':
@@ -892,7 +901,7 @@ export const PEOPLE: Phrases = {
     },
   'Email delivery could not be confirmed. It has not been automatically sent again. Review the email action and receipt before deciding what to do.':
     {
-      uz: 'Xat yetib borganini tasdiqlab bólmadi. U avtomatik ravişda qayta yuborilmadi. Qaror qilişdan oldin yuboriş amalini va uning tasdiǵini tekşiring.',
+      uz: 'Xat yetib borganini tasdiqlab bólmadi. U avtomatik qayta yuborilmadi. Qaror qilişdan oldin yuboriş amalini va uning tasdiǵini tekşiring.',
       ru: 'Доставку письма подтвердить не удалось. Автоматически оно повторно не отправлялось. Прежде чем решать, что делать, проверьте отправку и её подтверждение.',
     },
   'Onboarding stopped because its saved inputs or permissions could not be confirmed. Open the linked work to review the current details.':

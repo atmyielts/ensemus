@@ -54,6 +54,18 @@ describe('the address of a work list', () => {
     expect(workListHref('/o/org', address)).toBe('/o/org/work');
   });
 
+  it('reads a layout as another name for the view, and the view first', () => {
+    const viewOf = (raw: Record<string, string>) => readWorkListAddress(raw).view;
+    expect(viewOf({ layout: 'table' })).toBe('list');
+    expect(viewOf({ layout: 'board' })).toBe('board');
+    expect(viewOf({ layout: 'calendar', month: '2026-12' })).toBe('calendar');
+    expect(viewOf({ layout: 'calendar', view: 'board' })).toBe('board');
+    for (const layout of ['gallery', 'constructor', '']) expect(viewOf({ layout })).toBe('list');
+    expect(workListHref('/o/org', readWorkListAddress({ layout: 'board' }))).toBe(
+      '/o/org/work?view=board',
+    );
+  });
+
   it('drops a place in the list and a month when they no longer mean anything', () => {
     const address = readWorkListAddress({ view: 'calendar', month: '2026-12', cursor: 'abc' });
     expect(workListHref('/o/org', address)).toBe('/o/org/work?view=calendar&month=2026-12');

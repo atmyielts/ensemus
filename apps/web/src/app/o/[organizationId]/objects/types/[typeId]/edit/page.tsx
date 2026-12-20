@@ -26,11 +26,19 @@ export default async function EditObjectType({
           'Saving creates a new version of the fields. Existing records keep what they hold while they are updated in the background.',
         )}
       />
-      {canProduct(context.role, 'object_type.manage') ? (
+      {type.state !== 'active' ? (
+        <Empty title={t('This type is archived')}>
+          {t('Restore it before you change its fields.')}
+        </Empty>
+      ) : canProduct(context.role, 'object_type.manage') ? (
         <ObjectTypeForm
           organizationId={organizationId}
           type={type}
-          types={await listObjectTypes(database, context)}
+          types={(await listObjectTypes(database, context)).filter(
+            (each) =>
+              each.state === 'active' ||
+              type.relations.some((relation) => relation.toTypeSlug === each.slug),
+          )}
         />
       ) : (
         <Empty title={t('Changing record types is not part of your role')}>

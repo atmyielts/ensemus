@@ -6,7 +6,7 @@ title: Yagona kiriş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Yagona kiriş yoqilgan bólsa, xodimlar Ensemus’ga kompaniyangizning óz kiriş xizmati orqali kiradi. Ensemus’da bu **Korporativ kiriş** deb ataladi. U SAML’ni qóllaydigan xizmatlar bilan işlaydi.
+Yagona kiriş yoqilgan bólsa, xodimlar Ensemus’ga kompaniyangizning óz kiriş xizmati orqali kiradi. Ensemus’da bu **Korporativ hisob orqali kiriş** deb ataladi. Buning uçun kiriş xizmatingiz SAML bilan işlaşi kerak.
 
 Uni bir ózingiz yoqa olmaysiz. Avval Ensemus’ni boşqaradigan mutaxassis elektron poçta domeningiz va kiriş xizmatingizni tekşirişi kerak.
 
@@ -16,9 +16,9 @@ Uni bir ózingiz yoqa olmaysiz. Avval Ensemus’ni boşqaradigan mutaxassis elek
 |---|---|---|
 | Ulanişni qóşiş, yoqiş, óçiriş va ózgartiriş | Ha | Ha |
 | SCIM kalitini yaratiş va bekor qiliş | Ha | Ha |
-| Korporativ kirişni majburiy qiliş | Yóq | Ha |
+| Korporativ hisob orqali kirişni majburiy qiliş | Yóq | Ha |
 
-Bu ózgarişlar uçun autentifikator ilovangizdan yaqinda olingan kod sóraladi. [Muhim amallar uçun kóp bosqiçli kiriş](mfa.md) sahifasiga qarang.
+Bu ózgarişlar uçun autentifikator ilovangizdagi yangi kod sóraladi. [Ikki bosqiçli kiriş](mfa.md) sahifasiga qarang.
 
 ## Kiriş xizmatingizni ulaş
 
@@ -30,21 +30,21 @@ Bu ózgarişlar uçun autentifikator ilovangizdan yaqinda olingan kod sóraladi.
 6. Ensemus’ni boşqaradigan mutaxassisdan domenni tekşirişni sórang. Unga **Ulaniş kodi** va **Sozlamalar nazorat kodi, domen tekşiruvi uçun** qiymatlarini bering.
 7. Holat **Yoqişga tayyor** bólganda **Ulaniş holati** ostida **Faol** qiymatini tanlang va **Ulanişni saqlaş** tugmasini bosing.
 
-**Tasdiqlangan domendagi xodimlar taşkilotga ózi qóşila olsin** katakçasi yangi xodim bilan nima bólişini belgilaydi. Katakça belgilangan bólsa, u birinçi marta kirganda taşkilotga qóşiladi. Belgilanmagan bólsa, u **Taşkilotga qóşiliş uçun taklif sórang** yozuvini kóradi va unga [taklif](members-and-invitations.md) kerak bóladi. Taşkilotdan çiqarilgan odam şunçaki kiriş orqali qayta qóşila olmaydi.
+**Tasdiqlangan domendagi xodimlar taşkilotga ózi qóşila olsin** katakçasi belgilangan bólsa, yangi xodim birinçi marta kirganda taşkilotga ózi qóşiladi. Belgilanmagan bólsa, unda **Taşkilotga qóşiliş uçun taklif sórang** deb çiqadi va [taklif](members-and-invitations.md) kerak bóladi. Taşkilotdan çiqarilgan odam şunçaki kirib, qayta qóşila olmaydi.
 
-**Kiriş xizmati metadata faylini almaştiriş** ulanişni óçiradi, şundan keyin u orqali heç kim kira olmaydi. Sozlamalar ózgargan bólsa, ulanişni qayta yoqişdan oldin ular yana tekşirilişi kerak.
+**Kiriş xizmati metadata faylini almaştiriş** paytida ulaniş óçadi va u orqali heç kim kira olmaydi. Sozlamalar ózgargan bólsa, qayta yoqişdan oldin ularni yana tekşiriş kerak.
 
 ## Kompaniyangiz orqali kiriş
 
 1. Kiriş sahifasida **Korporativ hisob orqali kiriş** havolasini bosing.
-2. **Iş elektron poçtasi** maydonini tóldiring va **Davom etiş** tugmasini bosing.
+2. **Iş poçtasi** maydonini tóldiring va **Davom etiş** tugmasini bosing.
 3. Kompaniyangizning óz sahifasida kiring. Şundan keyin Ensemus’ga qaytasiz.
 
 Ensemus’da autentifikator ilovasini sozlagan bólsangiz, óşa kod ham sóraladi.
 
-### Agar Ensemus’da parolingiz allaqaçon bólsa
+### Ensemus’da parolingiz bor bólsa
 
-Hisobingizni korporativ kirişga bir marta ulang:
+Hisobingizni korporativ hisobga bir marta ulang:
 
 1. Parolingiz bilan kiring, keyin **Korporativ hisob orqali kiriş** sahifasini yana oçing.
 2. **Bu hisobga korporativ kirişni ulaş** ostida parolingizni kiriting va katakçani belgilang.
@@ -54,37 +54,37 @@ Hisobingizni korporativ kirişga bir marta ulang:
 
 **Kimlar korporativ hisob orqali kirişi şart** ostida taşkilot egasi **Xodimlar va administratorlar uçun majburiy** qiymatini tanlaydi va **Kiriş talabini saqlaş** tugmasini bosadi.
 
-Kompaniyangiz orqali kirmagan xodimlar va administratorlar keyingi bosişdayoq korporativ kiriş sahifasiga ótkaziladi. Paroli borlar avval hisobini ulaşi kerak, şuning uçun xodimlarni oldindan ogohlantiring.
+Korporativ hisob orqali kirmagan xodimlar va administratorlarda keyingi bosişdayoq korporativ kiriş sahifasi oçiladi. Paroli borlar avval hisobini ulaşi kerak, şuning uçun xodimlarni oldindan ogohlantiring.
 
-Kiriş xizmati işlamay qolganda hamma taşqarida qolib ketmasligi uçun bu talab egalarga tegişli emas. Birorta ham ulaniş **Faol** bólmasa, talab qóllanmaydi.
+Bu talab taşkilot egalariga tegişli emas: kiriş xizmati işlamay qolsa, hamma taşqarida qolib ketmasin. Birorta ham ulaniş **Faol** bólmasa, talab işlamaydi.
 
-## Kirişni óz kiriş xizmatingiz orqali yopiş
+## Xodim kirişini óz kiriş xizmatingizdan yopiş
 
-SCIM (provisioning) yordamida kiriş xizmatingiz şu ulanişga boǵlangan xodimlar róyxatini kóradi, ularning kirişini yopadi yoki qayta oçadi.
+SCIM (provisioning) yoqilsa, kiriş xizmatingiz şu ulanişdagi xodimlar róyxatini kóradi, ularning kirişini yopadi yoki qayta oçadi.
 
 1. Ulaniş **Faol** bólganda **SCIM kalitini yaratiş** tugmasini bosing. Kalitdan darhol nusxa oling, çunki u faqat bir marta kórsatiladi.
 2. Kalitni va **SCIM manzili (base URL)** qiymatini kiriş xizmatingizga kiriting.
 
-Kirişi yopilgan xodim keyingi bosişdayoq, xuddi uni administrator óçirib qóygandek, kiriş huquqini yóqotadi. U yuborgan takliflar işlamay qoladi. Xizmatingiz egasining kirişini ham yopa oladi, lekin yagona faol egasinikini yopa olmaydi. U faqat ózi yopgan kirişni qayta oça oladi, egasi yoki administrator Ensemus’da yopganini emas. Kirişi qayta oçilgan xodim tizimga qaytadan kiradi, uning nomidan işlaydigan narsalar esa óçiq qoladi: API kalitlari bekor qilinadi, yordamçilarining tugamagan işga tuşirişlari tóxtaydi, qoidalari, umumiy poçta qutilari va takrorlanuvçi vazifalari tóxtatib turiladi.
+Kirişi yopilgan xodim keyingi bosişdayoq taşqarida qoladi, xuddi uni administrator yopgandek. U yuborgan takliflar işlamay qoladi. Xizmatingiz taşkilot egasining kirişini ham yopişi mumkin, lekin yagona faol eganikini emas. U faqat ózi yopgan kirişni qayta oçadi, Ensemus’da taşkilot egasi yoki administrator yopganini oça olmaydi. Kirişi qayta oçilgan xodim tizimga qaytadan kiradi. Uning nomidan işlagan narsalar esa óçiq qoladi: API kalitlari bekor qilinadi, yordamçilarining tugamagan işlari tóxtaydi, qoidalari, umumiy poçta qutilari va takrorlanuvçi vazifalari tóxtatib turiladi.
 
 SCIM’ni tóxtatiş uçun **Kalitni bekor qiliş** tugmasini bosing yoki ulanişni óçiring.
 
 **SCIM nimalarni qila olmaydi:**
 
-- Yangi xodim qóşa olmaydi, xodimlarning ismi yoki rolini ózgartira olmaydi va guruhlarni boşqara olmaydi. Bunga uringan xizmat xato oladi.
+- Yangi xodim qóşa olmaydi, xodimlarning ismi yoki rolini ózgartira olmaydi va guruhlarni boşqara olmaydi. Xizmatingiz bunga urinsa, xato qaytadi.
 - Şu ulaniş orqali biror marta ham kirmagan xodimlarni bilmaydi. Ularning kirişini [Xodimlar va jamoalar](people-and-teams.md) sahifasida yoping.
 
 ## Nimalarni qilib bólmaydi
 
-- Kirişni kiriş xizmatingizning óz ilovalar róyxatidan boşlab bólmaydi.
+- Ensemus’ga kiriş xizmatingizdagi ilovalar róyxatidan kirib bólmaydi.
 - Xodim faqat bitta ulanişga boǵlanişi mumkin va uni boşqasiga ótkazadigan tugma yóq.
-- Ulanişni óçirib taşlaydigan tugma yóq. Uning holatini **Óçirilgan** qilib qóying.
+- Ulanişni butunlay olib taşlaydigan tugma yóq. Uning holatini **Óçirilgan** qilib qóying.
 
-## Rad etilganda
+## Amal bajarilmasa
 
-| Siz kórasiz | Bu nimani anglatadi | Nima qiliş kerak |
+| Ekrandagi yozuv | Bu nima degani | Nima qiliş kerak |
 |---|---|---|
-| “Korporativ hisob orqali kirib bólmadi. Iş elektron poçtangizni tekşiring yoki kompaniya administratoriga murojaat qiling.” | Domen ulanmagan, ulaniş óçirilgan yoki mavjud hisobingiz ulanmagan | Manzilni tekşiring, hisobingizni yuqorida yozilganidek ulang yoki administratordan sórang |
+| “Korporativ hisob orqali kirib bólmadi. Iş poçtangizni tekşiring yoki kompaniya administratoriga murojaat qiling.” | Domen ulanmagan, ulaniş óçirilgan yoki hisobingiz hali ulanmagan | Manzilni tekşiring, hisobingizni yuqorida yozilganidek ulang yoki administratordan sórang |
 | “Korporativ hisob orqali kirib bólmadi” sarlavhasi | Kirişingiz yopilgan yoki ulaniş ózgargan | Administratordan sórang |
-| “Bu metadata faylidan foydalanib bólmadi.” | Fayl tóliq emas yoki juda katta, uning sertifikati eskirgan yoki undagi manzil himoyalanmagan | Kiriş xizmatingizdan yangi fayl yuklab oling |
-| “Yoqişdan oldin Ensemus’ni kompaniyangizda sozlagan mutaxassis domeningiz va kiriş xizmatingizni tekşirişi kerak.” | Tekşiruv ótkazilmagan yoki undan keyin sozlamalar ózgargan | Ensemus’ni boşqaradigan mutaxassisdan sórang |
+| “Bu metadata fayli tóǵri kelmadi.” | Fayl tóliq emas yoki juda katta, uning sertifikati eskirgan yoki undagi manzil himoyalanmagan | Kiriş xizmatingizdan yangi fayl yuklab oling |
+| “Yoqişdan oldin kompaniyangizda Ensemus’ni sozlagan mutaxassis domeningiz va kiriş xizmatingizni tekşirişi kerak.” | Hali tekşirilmagan yoki tekşiruvdan keyin sozlamalar ózgargan | Ensemus’ni boşqaradigan mutaxassisdan sórang |

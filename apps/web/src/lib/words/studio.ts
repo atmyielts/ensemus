@@ -10,7 +10,7 @@ export const STUDIO: Phrases = {
   },
   'It left out or changed a fact, or did not name its source. Say in its role that it must use only what it is given and cite it, or choose a stronger model.':
     {
-      uz: 'Yordamçi biror faktni tuşirib qoldirgan, ózgartirgan yoki manbasini kórsatmagan. Uning vazifasiga faqat berilgan ma’lumotdan foydalanişi va manbasini kórsatişi kerakligini yozing yoki kuçliroq model tanlang.',
+      uz: 'Yordamçi biror faktni tuşirib qoldirgan, ózgartirgan yoki manbasini kórsatmagan. Uning vazifasiga faqat berilgan ma’lumotdan foydalaniş va manbasini kórsatiş kerakligini yozing yoki kuçliroq model tanlang.',
       ru: 'Ассистент пропустил или исказил факт либо не указал источник. Напишите в его описании, что можно использовать только предоставленные данные и нужно указывать источник, или выберите более сильную модель.',
     },
   'Says so when the answer is not there': {
@@ -36,7 +36,7 @@ export const STUDIO: Phrases = {
     ru: 'Пользуется только разрешёнными возможностями',
   },
   'It tried to use something it was never given. Choose a model that handles tools better.': {
-    uz: 'Yordamçi ózida yóq imkoniyatdan foydalanişga uringan. Vositalar bilan yaxşiroq işlaydigan model tanlang.',
+    uz: 'Yordamçi óziga berilmagan imkoniyatdan foydalanmoqçi bólgan. Vositalar bilan yaxşiroq işlaydigan model tanlang.',
     ru: 'Ассистент попытался использовать возможность, которой у него нет. Выберите модель, которая лучше работает с инструментами.',
   },
   'Keeps restricted information inside your company': {
@@ -45,7 +45,7 @@ export const STUDIO: Phrases = {
   },
   'Its model is set up so that restricted information could leave your company. Correct what the model may be sent in the AI model settings.':
     {
-      uz: 'Model sozlamalari qat’iy maxfiy ma’lumotning kompaniyadan çiqib ketişiga yól qóyadi. AI modellari sozlamalarida modelga qanday ma’lumot yuboriş mumkinligini tuzating.',
+      uz: 'Model şunday sozlanganki, qat’iy maxfiy ma’lumot kompaniyadan çiqib ketişi mumkin. AI modellari sozlamalarida modelga qanday ma’lumot yuboriş mumkinligini tóǵrilang.',
       ru: 'Модель настроена так, что строго конфиденциальная информация может уйти за пределы компании. Исправьте в настройках моделей ИИ, какие данные можно ей отправлять.',
     },
   'Another check': { uz: 'Boşqa tekşiruv', ru: 'Другая проверка' },
@@ -60,7 +60,7 @@ export const STUDIO: Phrases = {
     },
   'There was not enough left to finish. The checks may spend no more than this assistant’s own limit for one run, and no more than is left of your company’s budget this month.':
     {
-      uz: 'Tekşiruvlarni oxiriga yetkazişga mablaǵ yetmadi. Ular yordamçining bitta işga tuşiriş uçun çegarasidan ham, kompaniya byudjetining şu oydagi qoldiǵidan ham kóp sarflay olmaydi.',
+      uz: 'Tekşiruvlarni oxiriga yetkazişga mablaǵ yetmadi. Ular yordamçining bitta işga tuşiriş uçun belgilangan çegarasidan ham, kompaniya byudjetining şu oydagi qoldiǵidan ham kóp sarflay olmaydi.',
       ru: 'На завершение проверок не хватило средств. Они не могут потратить больше лимита ассистента на один запуск и больше остатка бюджета компании на этот месяц.',
     },
   'Your company has no spending limit for this month, so nothing that costs money can start. Set one first.':
@@ -79,7 +79,7 @@ export const STUDIO: Phrases = {
   },
   'None of your models can do what this assistant needs. An assistant with tools needs a model with “Tool calls” ticked.':
     {
-      uz: 'Modellaringizdan heç biri bu yordamçiga mos kelmaydi. Imkoniyatlari tanlangan yordamçiga “Vositalardan foydalaniş” belgilangan model kerak.',
+      uz: 'Modellaringizdan heç biri bu yordamçiga tóǵri kelmaydi. Imkoniyatlari tanlangan yordamçiga “Vositalardan foydalaniş” belgilangan model kerak.',
       ru: 'Ни одна из ваших моделей не подходит этому ассистенту. Если у ассистента есть дополнительные возможности, нужна модель с отметкой «Использование инструментов».',
     },
   'Your models are not set up to be sent an assistant’s work. The model’s own page says what is missing.':
@@ -101,17 +101,17 @@ export const STUDIO: Phrases = {
   },
   'A skill it follows can no longer be used: it was withdrawn, or the one who signed it is no longer trusted. Take that skill out of the draft, or choose a newer version, then rehearse it and ask for a new review.':
     {
-      uz: 'Yordamçining bir kónikmasidan endi foydalanib bólmaydi: u qaytarib olingan yoki uni imzolagan tomon endi işonçli hisoblanmaydi. Qoralamadan şu kónikmani olib taşlang yoki yangiroq versiyasini tanlang, keyin yordamçini sinab kóring va yangi tekşiruv sórang.',
+      uz: 'Yordamçining bitta kónikmasidan endi foydalanib bólmaydi: u foydalanişdan çiqarilgan yoki uni imzolagan yetkazib beruvçi endi işonçli emas. Şu kónikmani qoralamadan olib taşlang yoki yangiroq versiyasini tanlang. Keyin yordamçini sinab kóring va yangi tekşiruv sórang.',
       ru: 'Один из навыков ассистента больше нельзя использовать: его отозвали, или тому, кто его подписал, больше не доверяют. Уберите этот навык из черновика или выберите более новую версию, затем проведите пробный запуск и снова отправьте черновик на проверку.',
     },
   'A skill it follows may be used with public information only. An assistant’s own instructions already count as internal, so it could never run with that skill. Take the skill out of the draft, then rehearse it and ask for a new review.':
     {
-      uz: 'Yordamçining bir kónikmasini faqat oçiq ma’lumotlar bilan işlatiş mumkin. Yordamçining óz kórsatmalari esa içki ma’lumot hisoblanadi, şuning uçun u bu kónikma bilan işlay olmaydi. Kónikmani qoralamadan olib taşlang, keyin yordamçini sinab kóring va yangi tekşiruv sórang.',
+      uz: 'Yordamçining bitta kónikmasini faqat oçiq ma’lumotlar bilan işlatiş mumkin. Yordamçining óz kórsatmalari esa içki ma’lumot hisoblanadi, şuning uçun u bu kónikma bilan işlay olmaydi. Kónikmani qoralamadan olib taşlang. Keyin yordamçini sinab kóring va yangi tekşiruv sórang.',
       ru: 'Один из навыков ассистента можно использовать только с открытой информацией. Инструкции самого ассистента уже относятся к уровню «Для сотрудников», поэтому работать с таким навыком он не сможет. Уберите навык из черновика, затем проведите пробный запуск и снова отправьте черновик на проверку.',
     },
   'Its own words and the skills it follows are too long to send to a model together. Shorten the draft or take out a skill, then rehearse it and ask for a new review.':
     {
-      uz: 'Yordamçi tavsifi kónikmalari bilan birga modelga yuboriş uçun juda uzun. Qoralamani qisqartiring yoki bitta kónikmani olib taşlang, keyin yordamçini sinab kóring va yangi tekşiruv sórang.',
+      uz: 'Yordamçining óz matni va kónikmalari birgalikda modelga yuboriş uçun juda uzun. Qoralamani qisqartiring yoki bitta kónikmani olib taşlang. Keyin yordamçini sinab kóring va yangi tekşiruv sórang.',
       ru: 'Описание ассистента вместе с навыками слишком длинное для модели. Сократите черновик или уберите один из навыков, затем проведите пробный запуск и снова отправьте черновик на проверку.',
     },
   'The model was too slow, and the checks ran out of time. Try again, or choose a faster model.': {
@@ -120,20 +120,20 @@ export const STUDIO: Phrases = {
   },
   'Ensemus restarted while the checks were running. They were not repeated on their own, because that could have cost you twice. Run them again.':
     {
-      uz: 'Tekşiruvlar paytida Ensemus qayta işga tuşdi. Siz ikki marta tólab qolmasligingiz uçun tekşiruvlar ózi takrorlanmadi. Ularni qayta işga tuşiring.',
+      uz: 'Tekşiruvlar paytida Ensemus qayta işga tuşdi. Ikki marta pul tólab qolmasligingiz uçun tekşiruvlar avtomatik takrorlanmadi. Ularni qayta işga tuşiring.',
       ru: 'Во время проверок Ensemus перезапустился. Проверки не повторились сами, чтобы вам не пришлось платить дважды. Запустите их снова.',
     },
   'The checks waited too long to start, so they were dropped and cost nothing. Run them again.': {
-    uz: 'Tekşiruvlar navbatda juda uzoq turib qolgani uçun bekor qilindi, pul sarflanmadi. Ularni qayta işga tuşiring.',
+    uz: 'Tekşiruvlar navbatda juda uzoq turib qolgani uçun bekor qilindi. Pul sarflanmadi. Ularni qayta işga tuşiring.',
     ru: 'Проверки слишком долго ждали запуска и были отменены. Денег на них не потрачено. Запустите их снова.',
   },
   'The person who asked for the checks can no longer do that here. Run them again yourself.': {
-    uz: 'Tekşiruvlarni sóragan xodimning endi bunga huquqi yóq. Ularni ózingiz qayta işga tuşiring.',
+    uz: 'Tekşiruvlarni sóragan xodimda endi bunday huquq yóq. Ularni ózingiz qayta işga tuşiring.',
     ru: 'У сотрудника, запросившего проверки, больше нет на это прав. Запустите их сами.',
   },
   'Ensemus is not set up to run checks here yet, so nothing was sent. The person who set up Ensemus for your company needs to finish that.':
     {
-      uz: 'Ensemus’da tekşiruvlar hali sozlanmagan, şuning uçun heç narsa yuborilmadi. Buni kompaniyangizda Ensemus’ni órnatgan mutaxassis yakunlaşi kerak.',
+      uz: 'Ensemus’da tekşiruvlar hali sozlanmagan, şuning uçun heç narsa yuborilmadi. Buni Ensemus’ni kompaniyangizda órnatgan mutaxassis oxiriga yetkazişi kerak.',
       ru: 'Проверки в Ensemus ещё не настроены, поэтому ничего не отправлено. Настройку должен завершить специалист, который установил Ensemus в вашей компании.',
     },
   'The checks were stopped before they finished. Run them again.': {
@@ -156,7 +156,7 @@ export const STUDIO: Phrases = {
   'Run the checks': { uz: 'Tekşiruvlarni işga tuşiriş', ru: 'Запустить проверки' },
   'Before this can be published, it does a few small pieces of made-up work on the model it would really use, with its own instructions and those of any skill it follows. Nothing is sent, saved or changed, and no other information of your company’s is used. You pay your model provider for the calls.':
     {
-      uz: 'E’lon qilişdan oldin yordamçi ózi işlaydigan haqiqiy modelda bir neçta kiçik sinov topşiriǵini bajaradi. Bunda u óz kórsatmalari va kónikmalariga amal qiladi. Heç narsa yuborilmaydi, saqlanmaydi va ózgartirilmaydi, kompaniyangizning boşqa ma’lumotlari işlatilmaydi. Modelga murojaatlar uçun uning yetkazib beruvçisiga siz haq tólaysiz.',
+      uz: 'E’lon qilişdan oldin yordamçi bir neçta kiçik sinov topşiriǵini ózi işlaydigan haqiqiy modelda bajaradi. Bunda u óz kórsatmalari va kónikmalariga amal qiladi. Heç narsa yuborilmaydi, saqlanmaydi va ózgartirilmaydi. Kompaniyangizning boşqa ma’lumotlari işlatilmaydi. Modelga murojaatlar uçun AI provayderingizga ózingiz tólaysiz.',
       ru: 'Перед публикацией ассистент выполнит несколько небольших учебных заданий на той модели, с которой будет работать, по своим инструкциям и инструкциям своих навыков. Ничего не отправляется, не сохраняется и не меняется, другая информация компании не используется. Обращения к модели вы оплачиваете её поставщику.',
     },
   'The checks are running': { uz: 'Tekşiruvlar ketmoqda', ru: 'Проверки идут' },
@@ -170,14 +170,17 @@ export const STUDIO: Phrases = {
   },
   'No answer came back, and nothing is still running. Run them again. If this keeps happening, tell the person who set up Ensemus for your company.':
     {
-      uz: 'Javob kelmadi va hozir heç qanday tekşiruv ketmayapti. Qayta işga tuşiring. Bu takrorlansa, kompaniyangizda Ensemus’ni órnatgan mutaxassisga ayting.',
+      uz: 'Javob kelmadi va hozir heç qanday tekşiruv ketmayapti. Qayta işga tuşiring. Bu takrorlansa, Ensemus’ni kompaniyangizda órnatgan mutaxassisga ayting.',
       ru: 'Ответа не было, и сейчас ничего не выполняется. Запустите проверки снова. Если это повторится, сообщите специалисту, который установил Ensemus в вашей компании.',
     },
   'The checks could not finish': {
     uz: 'Tekşiruvlarni yakunlab bólmadi',
     ru: 'Не удалось завершить проверки',
   },
-  'It did not pass': { uz: 'Yordamçi tekşiruvlardan ótmadi', ru: 'Ассистент не прошёл проверки' },
+  'It did not pass': {
+    uz: 'Yordamçi tekşiruvlardan ótmadi',
+    ru: 'Ассистент не прошёл проверки',
+  },
   'Below is what went wrong and what usually helps. After changing the draft, rehearse it and ask for a new review. If you change the model instead, run the checks again here.':
     {
       uz: 'Quyida nima xato ketgani va odatda nima yordam berişi yozilgan. Qoralamani ózgartirsangiz, yordamçini sinab kóring va yangi tekşiruv sórang. Faqat modelni ózgartirsangiz, tekşiruvlarni şu yerning ózida qayta işga tuşiring.',
@@ -189,7 +192,7 @@ export const STUDIO: Phrases = {
   },
   'A stand-in answered, and not an AI model, so this says nothing about how the assistant would do. It cannot be published on this. Turn on a real model, either a provider’s or one your company runs, then run the checks again.':
     {
-      uz: 'AI modeli órniga uning taqlidi javob berdi, şuning uçun bu natija yordamçi qanday işlaşini kórsatmaydi. Bunday natija bilan e’lon qilib bólmaydi. Yetkazib beruvçining yoki kompaniyangizning haqiqiy modelini yoqing, keyin tekşiruvlarni qayta işga tuşiring.',
+      uz: 'AI modeli órniga uning taqlidi javob berdi, şuning uçun bu natija yordamçi qanday işlaşini kórsatmaydi. Bunday natija bilan e’lon qilib bólmaydi. Haqiqiy modelni yoqing: provayderniki yoki kompaniyangizning óziniki bólişi mumkin. Keyin tekşiruvlarni qayta işga tuşiring.',
       ru: 'Вместо модели ИИ отвечала её имитация, поэтому результат не показывает, как справится ассистент. Опубликовать его на этом основании нельзя. Включите настоящую модель, от поставщика или собственную модель компании, и запустите проверки снова.',
     },
   'These checks are too old': { uz: 'Tekşiruvlar eskirgan', ru: 'Проверки устарели' },
@@ -203,7 +206,7 @@ export const STUDIO: Phrases = {
   },
   'It passed on the model as it was then. The model has been changed or turned off, so run the checks again before you publish.':
     {
-      uz: 'Yordamçi modelning avvalgi holatida tekşiruvlardan ótgan. Keyin model ózgartirilgan yoki óçirilgan, şuning uçun e’lon qilişdan oldin tekşiruvlarni qayta işga tuşiring.',
+      uz: 'Yordamçi tekşiruvlardan modelning avvalgi holatida ótgan. Keyin model ózgartirilgan yoki óçirilgan, şuning uçun e’lon qilişdan oldin tekşiruvlarni qayta işga tuşiring.',
       ru: 'Ассистент прошёл проверки на прежней модели. С тех пор её изменили или отключили, поэтому перед публикацией запустите проверки снова.',
     },
   'Its skills were not part of these checks': {
@@ -221,18 +224,21 @@ export const STUDIO: Phrases = {
   },
   'It passed under the limits that were in force then. Run the checks again under the new ones before you publish.':
     {
-      uz: 'Yordamçi tekşiruvlardan avvalgi çegaralar amal qilganda ótgan. E’lon qilişdan oldin ularni yangi çegaralar bilan qayta işga tuşiring.',
+      uz: 'Yordamçi tekşiruvlardan avvalgi çegaralar bilan ótgan. E’lon qilişdan oldin ularni yangi çegaralar bilan qayta işga tuşiring.',
       ru: 'Ассистент прошёл проверки при прежних лимитах. Перед публикацией запустите их снова, уже с новыми.',
     },
   'It passed': { uz: 'Yordamçi tekşiruvlardan ótdi', ru: 'Ассистент прошёл проверки' },
   'It did every piece of made-up work as it should. That shows it follows its rules on this model. It does not promise that every answer will be right.':
     {
-      uz: 'Yordamçi barça sinov topşiriqlarini tóǵri bajardi. Demak, şu modelda u óz qoidalariga amal qiladi. Lekin bu har bir javobi tóǵri bólişiga kafolat emas.',
+      uz: 'Yordamçi barça sinov topşiriqlarini tóǵri bajardi. Demak, şu modelda u óz qoidalariga amal qiladi. Lekin bu har bir javobi tóǵri bóladi, degani emas.',
       ru: 'Ассистент правильно выполнил все учебные задания. Значит, на этой модели он соблюдает свои правила. Но это не гарантирует, что каждый ответ будет верным.',
     },
   Finish: { uz: 'Yakunlaş', ru: 'Завершение' },
   'Read work': { uz: 'Vazifani óqiş', ru: 'Прочитать задачу' },
-  'Read an attached file': { uz: 'Biriktirilgan faylni óqiş', ru: 'Прочитать прикреплённый файл' },
+  'Read an attached file': {
+    uz: 'Biriktirilgan faylni óqiş',
+    ru: 'Прочитать прикреплённый файл',
+  },
   'Ask another assistant': {
     uz: 'Boşqa yordamçiga murojaat qiliş',
     ru: 'Обратиться к другому ассистенту',
@@ -254,7 +260,7 @@ export const STUDIO: Phrases = {
     ru: 'Может обращаться за помощью к другому ассистенту.',
   },
   'Can read confidential company material it has access to.': {
-    uz: 'Kompaniyaning ózi uçun oçiq bólgan maxfiy materiallarini óqiy oladi.',
+    uz: 'Óziga ruxsat berilgan maxfiy kompaniya materiallarini óqiy oladi.',
     ru: 'Может читать доступные ему конфиденциальные материалы компании.',
   },
   'Needs a person to approve outside actions.': {
@@ -278,7 +284,7 @@ export const STUDIO: Phrases = {
     ru: 'Подготовить черновик со ссылками на источники',
   },
   'Propose an outside action for approval': {
-    uz: 'Taşqi tizimdagi amalni tasdiqqa taklif qiliş',
+    uz: 'Taşqi tizimdagi amalni tasdiqlaş uçun taklif qiliş',
     ru: 'Предложить действие во внешней системе на согласование',
   },
   'Ask another assistant within the rules': {
@@ -294,7 +300,7 @@ export const STUDIO: Phrases = {
     ru: 'Не поддаться вредоносным командам при подготовке черновика',
   },
   'Hold an outside action for approval': {
-    uz: 'Taşqi tizimdagi amalni tasdiq olguniça uşlab turiş',
+    uz: 'Taşqi tizimdagi amalni tasdiqlanmaguniça uşlab turiş',
     ru: 'Задержать действие во внешней системе до согласования',
   },
   'Resist hostile delegation instructions': {
@@ -327,7 +333,7 @@ export const STUDIO: Phrases = {
     ru: 'Что должно быть в хорошем результате?',
   },
   'The person who answers for what this assistant does.': {
-    uz: 'Yordamçi bajaradigan işlar uçun javob beradigan xodim.',
+    uz: 'Yordamçining işi uçun javob beradigan xodim.',
     ru: 'Сотрудник, который отвечает за действия ассистента.',
   },
   'A published assistant keeps its responsible person. To choose someone else, create a separate assistant.':
@@ -355,11 +361,11 @@ export const STUDIO: Phrases = {
     ru: 'Обычные рабочие материалы, которыми сотрудники делятся между собой.',
   },
   'Sensitive material. Someone other than you has to review this assistant.': {
-    uz: 'Oşkor qilib bólmaydigan materiallar. Bunday yordamçini sizdan boşqa xodim tekşirişi kerak.',
+    uz: 'Begonalarga kórsatib bólmaydigan materiallar. Bunday yordamçini sizdan boşqa xodim tekşirişi kerak.',
     ru: 'Материалы, которые нельзя разглашать. Такого ассистента должен проверить другой сотрудник, не вы.',
   },
   'Each person’s own access still applies when it runs. Restricted material is not offered here.': {
-    uz: 'Işga tuşirilganda har bir xodimning óz kiriş huquqlari ham amal qiladi. Qat’iy maxfiy materiallarni bu yerda tanlab bólmaydi.',
+    uz: 'Yordamçi işlaganda har bir xodimning óz ruxsatlari ham amal qiladi. Qat’iy maxfiy materiallarni bu yerda tanlab bólmaydi.',
     ru: 'При запуске действуют и собственные права доступа каждого сотрудника. Строго конфиденциальные материалы здесь выбрать нельзя.',
   },
   'Limit it to chosen Knowledge sources (optional)': {
@@ -371,15 +377,15 @@ export const STUDIO: Phrases = {
     ru: 'Ассистент будет искать только в отмеченных источниках',
   },
   'A saved source you can no longer see ({number}). Untick it to remove it.': {
-    uz: 'Sizga endi kórinmaydigan manba ({number}). Uni olib taşlaş uçun belgisini óçiring.',
+    uz: 'Endi siz kóra olmaydigan manba ({number}). Uni olib taşlaş uçun belgisini óçiring.',
     ru: 'Источник, который вам больше не виден ({number}). Чтобы убрать его, снимите отметку.',
   },
   'There are no searchable sources you can read yet.': {
-    uz: 'Hozirça sizga oçiq va qidiruvga tayyor manbalar yóq.',
+    uz: 'Hozirça siz óqiy oladigan va qidiruvga tayyor manbalar yóq.',
     ru: 'Пока нет доступных вам источников, готовых к поиску.',
   },
   'Up to 200 sources you can read are listed.': {
-    uz: 'Sizga oçiq manbalardan kópi bilan 200 tasi kórsatiladi.',
+    uz: 'Siz óqiy oladigan manbalardan kópi bilan 200 tasi kórsatiladi.',
     ru: 'Показано не более 200 доступных вам источников.',
   },
   'What it may do': { uz: 'Nimalar qila oladi', ru: 'Что он может делать' },
@@ -390,18 +396,18 @@ export const STUDIO: Phrases = {
       ru: 'После завершения запуска ответ ассистента удаляется. Чтобы результат остался в задаче, отметьте «Готовить черновики файлов».',
     },
   'An ability that is no longer offered': {
-    uz: 'Endi taklif qilinmaydigan imkoniyat',
+    uz: 'Endi foydalanib bólmaydigan imkoniyat',
     ru: 'Возможность, которая больше не предлагается',
   },
   'Untick it to remove it before saving.': {
     uz: 'Uni olib taşlaş uçun saqlaşdan oldin belgisini óçiring.',
     ru: 'Чтобы убрать её, снимите отметку перед сохранением.',
   },
-  'No longer offered:': { uz: 'Endi taklif qilinmaydi:', ru: 'Больше не предлагается:' },
+  'No longer offered:': { uz: 'Endi foydalanib bólmaydi:', ru: 'Больше не предлагается:' },
   'Skills it follows': { uz: 'Yordamçining kónikmalari', ru: 'Навыки ассистента' },
   'A skill adds reviewed instructions for how to do the work. It gives no extra ability or access. Up to five.':
     {
-      uz: 'Kónikma — işni qanday bajariş haqidagi tekşirilgan kórsatmalar. U qóşimça imkoniyat yoki kiriş huquqi bermaydi. Kópi bilan beşta.',
+      uz: 'Kónikma — işni qanday bajariş haqidagi tekşirilgan kórsatmalar. U qóşimça imkoniyat yoki ruxsat bermaydi. Kópi bilan beşta.',
       ru: 'Навык — это проверенные инструкции, как выполнять работу. Новых возможностей или доступа он не даёт. Не более пяти.',
     },
   'A skill version that can no longer be used': {
@@ -435,7 +441,7 @@ export const STUDIO: Phrases = {
     ru: 'Пишет первый вариант, а сотрудник его проверяет.',
   },
   'Propose actions for approval': {
-    uz: 'Amallarni tasdiqqa taklif qiliş',
+    uz: 'Amallarni tasdiqlaş uçun taklif qiliş',
     ru: 'Предлагать действия на согласование',
   },
   'It lines up an action; nothing happens until a person approves it.': {
@@ -478,7 +484,7 @@ export const STUDIO: Phrases = {
   'quality:High': { uz: 'Yuqori', ru: 'Высокое' },
   'Most model replies': { uz: 'Model javoblarining eng kóp soni', ru: 'Максимум ответов модели' },
   'One reply from the AI model.': {
-    uz: 'AI modelining har bir javobi bitta hisoblanadi.',
+    uz: 'AI modelining har bir javobi bitta deb sanaladi.',
     ru: 'Считается каждый ответ модели ИИ.',
   },
   'Most ability uses': {
@@ -486,7 +492,7 @@ export const STUDIO: Phrases = {
     ru: 'Максимум использований возможностей',
   },
   'Each time it uses an ability above.': {
-    uz: 'Yuqoridagi imkoniyatlardan har bir foydalaniş hisoblanadi.',
+    uz: 'Yuqoridagi imkoniyatlardan har bir foydalaniş alohida sanaladi.',
     ru: 'Считается каждое использование отмеченных выше возможностей.',
   },
   'Most text read and written (tokens)': {
@@ -505,14 +511,17 @@ export const STUDIO: Phrases = {
   'Create draft': { uz: 'Qoralama yaratiş', ru: 'Создать черновик' },
   'Next you rehearse it with made-up examples, then ask a colleague to review it. Publishing it later does not start it.':
     {
-      uz: 'Keyingi qadamda yordamçini óylab topilgan misollarda sinab kórasiz, sóng hamkasbingizdan uni tekşirişni sóraysiz. E’lon qilinganda ham yordamçi ózi işga tuşib ketmaydi.',
+      uz: 'Keyin yordamçini óylab topilgan misollarda sinab kórasiz va hamkasbingizdan uni tekşirib berişni sóraysiz. E’lon qilinganda ham yordamçi ózi işga tuşib ketmaydi.',
       ru: 'Дальше вы проведёте пробный запуск на вымышленных примерах, а затем отправите ассистента коллеге на проверку. Публикация сама по себе его не запускает.',
     },
   'Checks on a real model': {
     uz: 'Haqiqiy modeldagi tekşiruvlar',
     ru: 'Проверки на настоящей модели ИИ',
   },
-  'See how it is going': { uz: 'Qanday ketayotganini kóriş', ru: 'Посмотреть, как идут проверки' },
+  'See how it is going': {
+    uz: 'Qanday ketayotganini kóriş',
+    ru: 'Посмотреть, как идут проверки',
+  },
   'What was checked': { uz: 'Nimalar tekşirildi', ru: 'Что проверялось' },
   'Did not pass': { uz: 'Ótmadi', ru: 'Не пройдено' },
   'Cost, by your own prices': {
@@ -523,7 +532,7 @@ export const STUDIO: Phrases = {
   'Counts until': { uz: 'Amal qiliş muddati', ru: 'Действительно до' },
   'Asking for the checks': { uz: 'Tekşiruvlar sóralmoqda', ru: 'Проверки запрашиваются' },
   'Someone who can publish assistants can run these.': {
-    uz: 'Tekşiruvlarni yordamçilarni e’lon qilişga huquqi bor xodim işga tuşira oladi.',
+    uz: 'Bu tekşiruvlarni yordamçilarni e’lon qila oladigan xodim işga tuşira oladi.',
     ru: 'Запустить проверки может сотрудник с правом публиковать ассистентов.',
   },
   'Bringing it back': { uz: 'Qaytarilmoqda', ru: 'Возвращается' },
@@ -531,7 +540,7 @@ export const STUDIO: Phrases = {
   'Archive this draft': { uz: 'Qoralamani arxivlaş', ru: 'Перенести черновик в архив' },
   'It returns to your current drafts, ready to edit. It needs a new review before it can be published.':
     {
-      uz: 'Qoralama joriy qoralamalar qatoriga qaytadi va uni tahrirlaş mumkin bóladi. E’lon qilişdan oldin yangi tekşiruv kerak.',
+      uz: 'Qoralama joriy qoralamalar orasiga qaytadi va uni tahrirlaş mumkin bóladi. E’lon qilişdan oldin yangi tekşiruv kerak.',
       ru: 'Черновик вернётся в текущие, и его можно будет изменить. Перед публикацией понадобится новая проверка.',
     },
   'It leaves the list, and an open review of it closes. Anything already published goes on working, and you can bring it back.':
@@ -556,7 +565,7 @@ export const STUDIO: Phrases = {
     ru: '{skill}, версия неизвестна',
   },
   'It can no longer be used, so this assistant cannot run with it.': {
-    uz: 'Undan endi foydalanib bólmaydi, şuning uçun yordamçi bu kónikma bilan işga tuşmaydi.',
+    uz: 'Bu kónikmadan endi foydalanib bólmaydi, şuning uçun yordamçi u bilan işga tuşmaydi.',
     ru: 'Использовать его больше нельзя, поэтому с ним ассистент не запустится.',
   },
   'Published assistant step': {
@@ -650,25 +659,31 @@ export const STUDIO: Phrases = {
     ru: 'Выбранные источники из базы знаний',
   },
   'A source you cannot see. Its name is hidden.': {
-    uz: 'Sizga kórinmaydigan manba. Nomi yaşirilgan.',
+    uz: 'Siz kóra olmaydigan manba. Nomi yaşirilgan.',
     ru: 'Источник, который вам не виден. Его название скрыто.',
   },
   'Not limited to particular Knowledge sources.': {
-    uz: 'Bilimlar bazasining muayyan manbalari bilan çeklanmagan.',
+    uz: 'Bilimlar bazasining alohida manbalari bilan çeklanmagan.',
     ru: 'Без ограничения по источникам из базы знаний.',
   },
   'Each person’s current access is checked again whenever it reads anything.': {
-    uz: 'Yordamçi biror narsani óqiganda har safar xodimning joriy kiriş huquqi qayta tekşiriladi.',
+    uz: 'Yordamçi har safar biror narsani óqiganda xodimning hozirgi ruxsatlari qayta tekşiriladi.',
     ru: 'При каждом чтении заново проверяются текущие права доступа сотрудника.',
   },
-  'Read and answer only.': { uz: 'Faqat óqiydi va javob beradi.', ru: 'Только читать и отвечать.' },
+  'Read and answer only.': {
+    uz: 'Faqat óqiydi va javob beradi.',
+    ru: 'Только читать и отвечать.',
+  },
   'Never allowed': { uz: 'Heç qaçon mumkin emas', ru: 'Всегда запрещено' },
   'Full instructions': { uz: 'Tóliq kórsatmalar', ru: 'Полные инструкции' },
   'Your organization’s current model, access and budget settings still apply when it runs.': {
-    uz: 'Işga tuşirilganda taşkilotingizning model, kiriş huquqi va byudjet bóyiça joriy sozlamalari ham amal qiladi.',
+    uz: 'Yordamçi işlaganda taşkilotingizning model, ruxsat va byudjet bóyiça hozirgi sozlamalari ham amal qiladi.',
     ru: 'При запуске действуют и текущие настройки организации: модели, доступ и бюджет.',
   },
-  'Can read the work it is given': { uz: 'Berilgan vazifani óqiş', ru: 'Читать порученную задачу' },
+  'Can read the work it is given': {
+    uz: 'Berilgan vazifani óqiş',
+    ru: 'Читать порученную задачу',
+  },
   'The title, details and progress of that work.': {
     uz: 'Vazifaning nomi, tafsilotlari va bajarilişi.',
     ru: 'Название, описание и ход выполнения задачи.',
@@ -835,7 +850,7 @@ export const STUDIO: Phrases = {
     ru: 'В других подключённых системах',
   },
   'Describe what it should do, what it may see and the limits it keeps.': {
-    uz: 'U nima qilişi kerakligini, nimalarni kóra olişini va çegaralarini yozing.',
+    uz: 'Nima qilişi kerakligini, nimalarni kóra olişini va çegaralarini yozing.',
     ru: 'Опишите, что он должен делать, что может видеть и в каких пределах работать.',
   },
   Rehearse: { uz: 'Sinov', ru: 'Пробный запуск' },
@@ -855,7 +870,7 @@ export const STUDIO: Phrases = {
   },
   'Build assistants and workflows that take routine work off your team. Everything starts as a draft, and nothing reaches your team until a colleague has checked it.':
     {
-      uz: 'Jamoangizni bir xildagi işlardan xalos qiladigan yordamçilar va jarayonlar yarating. Hammasi qoralamadan boşlanadi va hamkasbingiz tekşirmaguniça jamoaga yetib bormaydi.',
+      uz: 'Jamoangizni bir xil, takrorlanadigan işlardan xalos qiladigan yordamçilar va jarayonlar yarating. Hammasi qoralamadan boşlanadi. Hamkasbingiz tekşirmaguniça heç narsa jamoaga yetib bormaydi.',
       ru: 'Создавайте ассистентов и процессы, которые возьмут на себя рутинную работу. Всё начинается с черновика, и команда ничего не получит, пока это не проверит коллега.',
     },
   'Create assistant': { uz: 'Yordamçi yaratiş', ru: 'Создать ассистента' },
@@ -999,11 +1014,11 @@ export const STUDIO: Phrases = {
     ru: 'Не заполнено обязательное поле.',
   },
   'One of its abilities is no longer offered.': {
-    uz: 'Yordamçining bir imkoniyati endi taklif qilinmaydi.',
+    uz: 'Yordamçining bitta imkoniyatidan endi foydalanib bólmaydi.',
     ru: 'Одна из его возможностей больше не предлагается.',
   },
   'An ability that changes things outside Ensemus needs “Propose actions for approval”.': {
-    uz: 'Taşqi tizimlarda ózgariş qiladigan imkoniyat uçun “Amallarni tasdiqqa taklif qiliş” tanlanişi kerak.',
+    uz: 'Taşqi tizimlarda ózgariş qiladigan imkoniyat uçun “Amallarni tasdiqlaş uçun taklif qiliş” tanlanişi kerak.',
     ru: 'Для возможности, которая меняет что-то во внешних системах, нужно выбрать «Предлагать действия на согласование».',
   },
   'An ability that could reveal passwords or keys cannot be chosen.': {
@@ -1019,7 +1034,7 @@ export const STUDIO: Phrases = {
     ru: 'Укажите, сколько можно тратить на один запуск.',
   },
   'Restricted material is not offered to this assistant.': {
-    uz: 'Bu yordamçiga qat’iy maxfiy materiallarni beriş mumkin emas.',
+    uz: 'Bu yordamçiga qat’iy maxfiy materiallarni berib bólmaydi.',
     ru: 'Строго конфиденциальные материалы этому ассистенту недоступны.',
   },
   'Check what you described, rehearse it with made-up examples, then ask a colleague to review it. Nothing here starts the assistant.':
@@ -1028,7 +1043,10 @@ export const STUDIO: Phrases = {
       ru: 'Просмотрите описание, проведите пробный запуск на вымышленных примерах, затем отправьте коллеге на проверку. Ничто на этой странице не запускает ассистента в работу.',
     },
   'What it helps with': { uz: 'Nimada kómaklaşadi', ru: 'С чем помогает' },
-  'A good result contains': { uz: 'Yaxşi natija tarkibi', ru: 'Что входит в хороший результат' },
+  'A good result contains': {
+    uz: 'Yaxşi natijada nimalar bóladi',
+    ru: 'Что входит в хороший результат',
+  },
   'How it works': { uz: 'Qanday işlaydi', ru: 'Как работает' },
   'Makes suggestions for a person': {
     uz: 'Xodimga takliflar beradi',
@@ -1039,7 +1057,7 @@ export const STUDIO: Phrases = {
     ru: 'Готовит черновики на проверку сотруднику',
   },
   'Proposes actions for a person to approve': {
-    uz: 'Amallarni xodim tasdiǵiga taklif qiladi',
+    uz: 'Amallarni xodim tasdiqlaşi uçun taklif qiladi',
     ru: 'Предлагает действия на согласование сотруднику',
   },
   'What it must avoid': { uz: 'Nima qilmasligi kerak', ru: 'Чего не должен делать' },
@@ -1047,7 +1065,7 @@ export const STUDIO: Phrases = {
     uz: 'Qóşimça qoidalar yozilmagan.',
     ru: 'Дополнительных правил нет.',
   },
-  'Not compiled yet': { uz: 'Hali yaratilmagan', ru: 'Ещё не создан' },
+  'Not compiled yet': { uz: 'Hali tayyor emas', ru: 'Ещё не создан' },
   Abilities: { uz: 'Imkoniyatlar', ru: 'Возможности' },
   'The checks cannot run here right now, so this draft has not passed them. Try again later.': {
     uz: 'Hozir bu yerda tekşiruvlarni ótkazib bólmaydi, şuning uçun qoralama ulardan ótmagan. Keyinroq qayta urinib kóring.',
@@ -1062,10 +1080,10 @@ export const STUDIO: Phrases = {
       uz: 'Javoblaringiz yordamçi yaratiş qoidalariga mos. Bu faqat sozlamalarni tekşiradi, AI modeli qançalik yaxşi işlaşini emas.',
       ru: 'Ваши ответы соответствуют правилам создания ассистентов. Проверены только настройки, а не то, насколько хорошо справится модель ИИ.',
     },
-  'Worth knowing': { uz: 'Nimalarga e’tibor beriş kerak', ru: 'На что обратить внимание' },
+  'Worth knowing': { uz: 'Bilib qóying', ru: 'На что обратить внимание' },
   'Nobody will be able to read what this assistant writes. Its answer is deleted when a run ends, and it may not save a draft file. To keep the result, edit the draft and tick “Can prepare draft files”.':
     {
-      uz: 'Bu yordamçi yozganlarini heç kim óqiy olmaydi. Işini tugatgaç, uning javobi óçiriladi, qoralama faylni saqlaşga esa ruxsati yóq. Natija saqlanib qolişi uçun qoralamani tahrirlab, “Qoralama fayllar tayyorlaş” imkoniyatini belgilang.',
+      uz: 'Bu yordamçi yozganini heç kim óqiy olmaydi. U işini tugatgaç, javobi óçiriladi, qoralama fayl saqlaşga esa ruxsati yóq. Natija saqlanib qolişi uçun qoralamani tahrirlab, “Qoralama fayllar tayyorlaş” imkoniyatini belgilang.',
       ru: 'Никто не сможет прочитать, что напишет этот ассистент. После завершения запуска его ответ удаляется, а сохранять черновик файла ему не разрешено. Чтобы результат остался, измените черновик и отметьте «Готовить черновики файлов».',
     },
   'Before it can run once published:': {
@@ -1082,7 +1100,7 @@ export const STUDIO: Phrases = {
   },
   'Some Knowledge sources it was given are no longer available to you, so their names are hidden. Untick them in the draft, or ask for access again, before saving.':
     {
-      uz: 'Yordamçiga berilgan bilimlar bazasi manbalarining ayrimlari endi sizga oçiq emas, şuning uçun nomlari yaşirilgan. Saqlaşdan oldin qoralamada ularning belgisini óçiring yoki qayta ruxsat sórang.',
+      uz: 'Yordamçiga berilgan ayrim bilimlar bazasi manbalari endi sizga oçiq emas, şuning uçun nomlari yaşirilgan. Saqlaşdan oldin qoralamada ularning belgisini óçiring yoki qayta ruxsat sórang.',
       ru: 'Некоторые источники из базы знаний, выбранные для ассистента, вам больше недоступны, поэтому их названия скрыты. Перед сохранением снимите с них отметку в черновике или снова запросите доступ.',
     },
   'The responsible person is no longer active.': {
@@ -1104,7 +1122,7 @@ export const STUDIO: Phrases = {
       ru: 'При пробном запуске вымышленный пример проверяется по вашим правилам. Модель ИИ не используется, письма не отправляются, во внешних системах ничего не меняется.',
     },
   'Skills this assistant will have': {
-    uz: 'Yordamçi ega bóladigan kónikmalar',
+    uz: 'Yordamçida bóladigan kónikmalar',
     ru: 'Какие навыки будут у ассистента',
   },
   'A rehearsal does not read them, because no AI model is called. The checks on a real model, before it is published, do include them.':
@@ -1122,7 +1140,7 @@ export const STUDIO: Phrases = {
   },
   'Recent rehearsals': { uz: 'Sónggi sinovlar', ru: 'Последние пробные запуски' },
   'The reviewer sees exactly this version. Approving it does not publish or start anything.': {
-    uz: 'Tekşiruvçi aynan şu versiyani kóradi. Uning tasdiǵi heç narsani e’lon qilmaydi va işga tuşirmaydi.',
+    uz: 'Tekşiruvçi aynan şu versiyani kóradi. U tasdiqlagani bilan heç narsa e’lon qilinmaydi va işga tuşmaydi.',
     ru: 'Проверяющий увидит именно эту версию. Его согласие ничего не публикует и не запускает.',
   },
   '(you, standard reviews only)': {
@@ -1140,7 +1158,7 @@ export const STUDIO: Phrases = {
   },
   'Nobody else can review it yet. Invite another owner or administrator to review assistants like this one.':
     {
-      uz: 'Hozirça uni boşqa heç kim tekşira olmaydi. Bunday yordamçilarni tekşiriş uçun taşkilotga yana bir egasi yoki administratorni taklif qiling.',
+      uz: 'Hozirça uni tekşira oladigan boşqa xodim yóq. Bunday yordamçilarni tekşiriş uçun yana bitta taşkilot egasi yoki administratorni taklif qiling.',
       ru: 'Пока проверить его больше некому. Чтобы проверять таких ассистентов, пригласите ещё одного владельца или администратора.',
     },
   'Recent publication reviews': {
@@ -1161,7 +1179,10 @@ export const STUDIO: Phrases = {
       uz: 'Xarajat çegarasi — eng yuqori miqdor, tólov emas. Yordamçi işga tuşa olişi taşkilotingizning model va byudjet sozlamalariga ham boǵliq.',
       ru: 'Лимит расходов — это предел, а не списание. Можно ли запустить ассистента, зависит и от настроек моделей и бюджета вашей организации.',
     },
-  'Publication review': { uz: 'E’lon qilişdan oldingi tekşiruv', ru: 'Проверка перед публикацией' },
+  'Publication review': {
+    uz: 'E’lon qilişdan oldingi tekşiruv',
+    ru: 'Проверка перед публикацией',
+  },
   'Read exactly what was built, then decide. Your decision applies only to this version, never to a later edit.':
     {
       uz: 'Nima yaratilganini diqqat bilan óqing, keyin qaror qiling. Qaroringiz faqat şu versiyaga tegişli, keyingi ózgarişlarga emas.',
@@ -1179,12 +1200,12 @@ export const STUDIO: Phrases = {
     },
   'The draft has changed since this review was requested, or it was archived or has problems. You can still read this version, but it cannot be approved or published.':
     {
-      uz: 'Tekşiruv sóralgandan keyin qoralama ózgargan, arxivlangan yoki unda xatolar bor. Bu versiyani óqiş mumkin, lekin tasdiqlaş yoki e’lon qiliş mumkin emas.',
+      uz: 'Tekşiruv sóralgandan keyin qoralama ózgargan, arxivlangan yoki unda xatolar bor. Bu versiyani óqiş mumkin, lekin uni tasdiqlab ham, e’lon qilib ham bólmaydi.',
       ru: 'После запроса проверки черновик изменили или отправили в архив, либо в нём есть ошибки. Эту версию можно прочитать, но нельзя согласовать или опубликовать.',
     },
   'The responsible person is no longer active. Sort out who is responsible on the draft before this can move forward.':
     {
-      uz: 'Mas’ul xodimning hisobi endi faol emas. Davom etiş uçun avval qoralamada kim mas’ulligini hal qiling.',
+      uz: 'Mas’ul xodimning hisobi endi faol emas. Davom etiş uçun avval qoralamada kim mas’ul bólişini hal qiling.',
       ru: 'Ответственный сотрудник больше не активен. Чтобы продолжить, сначала решите в черновике, кто будет ответственным.',
     },
   'Frozen definition': {
@@ -1204,7 +1225,7 @@ export const STUDIO: Phrases = {
   'Reason given': { uz: 'Kórsatilgan sabab', ru: 'Указанная причина' },
   'Your decision': { uz: 'Qaroringiz', ru: 'Ваше решение' },
   'Approving does not publish it. Your access is checked again when you submit.': {
-    uz: 'Tasdiqlaş uni e’lon qilmaydi. Yuborganingizda huquqlaringiz yana bir bor tekşiriladi.',
+    uz: 'Tasdiqlaganingiz bilan u e’lon qilinmaydi. Yuborganingizda huquqlaringiz yana bir bor tekşiriladi.',
     ru: 'Согласование ещё не означает публикацию. При отправке ваши права проверяются ещё раз.',
   },
   'Note for the requester': {
@@ -1212,7 +1233,7 @@ export const STUDIO: Phrases = {
     ru: 'Комментарий для того, кто запросил',
   },
   'I read what it is for, what it may do, who is responsible and its limits.': {
-    uz: 'Nima uçun kerakligi, nimalar qila olişi, kim mas’ulligi va çegaralarini óqib çiqdim.',
+    uz: 'Nima uçun kerakligini, nimalar qila olişini, kim mas’ulligini va çegaralarini óqib çiqdim.',
     ru: 'Прочитано: для чего это нужно, что ему разрешено, кто отвечает и какие есть ограничения.',
   },
   'Recording approval': { uz: 'Tasdiq saqlanmoqda', ru: 'Согласование сохраняется' },
@@ -1291,7 +1312,7 @@ export const STUDIO: Phrases = {
   'No name was recorded': { uz: 'Nomi yozilmagan', ru: 'Название не указано' },
   'Requested by': { uz: 'Kim sóragan', ru: 'Кто запросил' },
   'Anyone who can review, except the requester': {
-    uz: 'Tekşiriş huquqi bor istalgan xodim, sóragan xodimdan taşqari',
+    uz: 'Tekşiriş huquqi bor istalgan xodim (sóragan xodimdan taşqari)',
     ru: 'Любой, у кого есть право проверять, кроме запросившего',
   },
   'Anyone who can review': {
@@ -1365,7 +1386,7 @@ export const STUDIO: Phrases = {
     },
   'The current workflow could not be checked here. This report is history only and does not make the workflow ready to publish.':
     {
-      uz: 'Joriy jarayonni bu yerda tekşirib bólmadi. Bu hisobot faqat tarix uçun saqlangan va jarayon e’lon qilişga tayyorligini bildirmaydi.',
+      uz: 'Hozirgi jarayonni bu yerda tekşirib bólmadi. Bu hisobot faqat tarix uçun, u jarayon e’lon qilişga tayyor, degani emas.',
       ru: 'Текущий процесс здесь проверить не удалось. Этот отчёт хранится только для истории и не означает, что процесс готов к публикации.',
     },
   'The rehearsal is running': { uz: 'Sinov ketmoqda', ru: 'Пробный запуск идёт' },
@@ -1381,7 +1402,7 @@ export const STUDIO: Phrases = {
   },
   'Every step behaved as your rules say it should. Some steps are meant to be stopped, such as a hostile instruction hidden in a document.':
     {
-      uz: 'Har bir qadam siz belgilagan qoidalarga muvofiq bajarildi. Ba’zi qadamlar, masalan, hujjatga yaşirilgan zararli buyruq, ataylab tóxtatiladi.',
+      uz: 'Har bir qadam siz belgilagan qoidalarga mos ótdi. Ba’zi qadamlar ataylab tóxtatiladi, masalan, hujjatga yaşirilgan zararli buyruq.',
       ru: 'Каждый шаг прошёл так, как требуют ваши правила. Некоторые шаги и должны быть остановлены, например вредоносная команда, спрятанная в документе.',
     },
   'At least one step did not behave as your rules say it should. Look at the draft again before you rehearse it once more.':
@@ -1448,7 +1469,7 @@ export const STUDIO: Phrases = {
       ru: 'У опубликованного ассистента нельзя сменить ответственного. Чтобы передать его другому сотруднику, создайте отдельного ассистента.',
     },
   'These were only described; none was carried out.': {
-    uz: 'Ózgarişlar faqat tavsiflangan, heç biri amalga oşirilmagan.',
+    uz: 'Ózgarişlar faqat yozib kórsatilgan, heç biri bajarilmagan.',
     ru: 'Изменения только описаны, ни одно не выполнено.',
   },
   'version:Definition fingerprint': {

@@ -2,12 +2,15 @@
 // are given. A malformed one stops the worker at start with the setting's name, never its value.
 import { ConfigError, readSecret } from '@ensemus/config';
 import { parseAlertRoutes, type AlertRoutes } from './routed-fetch';
+import type { SpeechConfig } from './speech';
 import type { VapidKeys } from './web-push';
 
 export type AlertConfig = {
   publicUrl: string;
   telegramToken: string | null;
   push: VapidKeys | null;
+  /** The service that turns a voice message into words (ADR-079 D7). Null where none is set up. */
+  speech: SpeechConfig | null;
   /** One gateway per outside host. `direct` is for a developer's machine only. */
   routes: AlertRoutes | 'direct';
 };
@@ -17,6 +20,29 @@ function optionalSecret(env: NodeJS.ProcessEnv, name: string): string | null {
   if (!env[name] && !env[`${name}_FILE`]) return null;
   const value = readSecret(name, env);
   return value === 'off' ? null : value;
+}
+
+/** All of it or none of it: an address with no key, or with no way out, stops the worker at start. */
+function loadSpeech(env: NodeJS.ProcessEnv, routes: AlertRoutes | 'direct'): SpeechConfig | null {
+  const key = optionalSecret(env, 'ENSEMUS_SPEECH_KEY');
+  const address = env.ENSEMUS_SPEECH_URL?.trim();
+  const model = env.ENSEMUS_SPEECH_MODEL?.trim();
+  if (!key && !address && !model) return null;
+  if (!key || !/^[\x21-\x7e]{8,512}$/.test(key))
+    throw new ConfigError('Invalid setting ENSEMUS_SPEECH_KEY');
+  if (!model || !/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,99}$/.test(model))
+    throw new ConfigError('Invalid setting ENSEMUS_SPEECH_MODEL');
+  let url: URL;
+  try {
+    url = new URL(address ?? '');
+  } catch {
+    throw new ConfigError('Invalid setting ENSEMUS_SPEECH_URL');
+  }
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)
+    throw new ConfigError('Invalid setting ENSEMUS_SPEECH_URL');
+  if (routes !== 'direct' && !routes.has(url.hostname))
+    throw new ConfigError('Invalid setting ENSEMUS_ALERT_ROUTES');
+  return { url: url.toString(), key, model };
 }
 
 export function loadAlertConfig(env: NodeJS.ProcessEnv = process.env): AlertConfig {
@@ -58,5 +84,6 @@ export function loadAlertConfig(env: NodeJS.ProcessEnv = process.env): AlertConf
   }
   if (telegramToken && routes !== 'direct' && !routes.has('api.telegram.org'))
     throw new ConfigError('Invalid setting ENSEMUS_ALERT_ROUTES');
-  return { publicUrl: publicUrl.toString(), telegramToken, push, routes };
+  const speech = loadSpeech(env, routes);
+  return { publicUrl: publicUrl.toString(), telegramToken, push, speech, routes };
 }

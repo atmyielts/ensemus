@@ -32,6 +32,7 @@ import { and, asc, eq, gt, inArray, isNull, lte, ne, sql } from 'drizzle-orm';
 import { AppError, pgCode, type ErrorCode } from './errors';
 import { emit } from './events';
 import { canonicalId } from './ids';
+import { isOwnAssistantApproval } from './ai/self-approval';
 import { assertIntentMatchesApproval, onApprovalClosedInTx } from './external-actions';
 import {
   applyTransition,
@@ -104,6 +105,11 @@ export async function createApprovalInTx(
     requestedByMembershipId?: string | null;
     /** The workflow run asking, so a retry of the same step finds this approval. */
     runId?: string;
+    /**
+     * The caller established, from rows it read in this transaction, that the approver's own assistant wrote
+     * this and they may approve it (ADR-079 D4). Deciding it asks the same question again.
+     */
+    ownAssistant?: boolean;
   },
 ) {
   const work = await loadChangeable(tx, context, input.workUnitId);
@@ -117,7 +123,8 @@ export async function createApprovalInTx(
         ? null
         : context.membershipId;
   // They could never decide it, and with one open at a time nobody else could be asked meanwhile.
-  if (requestedBy === approver) throw new AppError('APPROVAL_SELF_APPROVAL');
+  if (requestedBy === approver && input.ownAssistant !== true)
+    throw new AppError('APPROVAL_SELF_APPROVAL');
 
   // One open decision at a time. A second one could override the first, or be used to replace the
   // person a plan named, so a new request has to wait until the open one is settled.
@@ -359,8 +366,14 @@ async function decideApprovalChecked(
       .for('update');
     if (!approval) throw new AppError('NOT_FOUND');
 
+    // Only the person at their own screen. Not a chat, and not an allowance that decides for them.
+    const ownAssistant =
+      approval.requestedByMembershipId === context.membershipId &&
+      context.actorType === 'user' &&
+      (await isOwnAssistantApproval(tx, approval));
     const check = checkDecision(
       {
+        ownAssistant,
         status: approval.status as 'pending',
         expiresAt: approval.expiresAt,
         approverMembershipId: approval.approverMembershipId,
@@ -442,7 +455,13 @@ async function decideApprovalChecked(
       classification: work.classification,
       payload: { approval_id: approval.id, work_unit_id: approval.workUnitId, outcome: status },
     });
-    await auditAction(tx, context, 'approval.decided', `approval:${approval.id}`);
+    await auditAction(
+      tx,
+      context,
+      'approval.decided',
+      `approval:${approval.id}`,
+      ...(ownAssistant ? ['OWN_ASSISTANT'] : []),
+    );
     await notifyDecision(tx, context, work.ownerMembershipId, approval);
     return { status };
   });

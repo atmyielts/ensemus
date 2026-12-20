@@ -91,6 +91,20 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
     any: ['ai.halt'],
   },
   {
+    path: 'settings/assistant',
+    label: 'Personal assistants',
+    description: 'Choose the assistant everyone gets, and who approves its email.',
+    icon: 'assistants',
+    any: ['agent.publish'],
+  },
+  {
+    path: 'settings/conversations',
+    label: 'Assistant conversations',
+    description: 'Read what people ask their assistants, and what came of it.',
+    icon: 'inbox',
+    any: ['agent.stop'],
+  },
+  {
     path: 'settings/agents/limits',
     label: 'Company limits for assistants',
     description: 'Set the most any assistant published here may be given.',

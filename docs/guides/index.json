@@ -9,6 +9,7 @@
       "pages": [
         "user/getting-started.md",
         "user/home.md",
+        "user/pages.md",
         "user/members-and-invitations.md",
         "user/people-and-teams.md"
       ]
@@ -105,6 +106,7 @@
         "user/agent-output.md",
         "user/agent-studio.md",
         "user/assistants.md",
+        "user/my-assistant.md",
         "user/assistant-chat.md",
         "user/assistant-value-report.md",
         "user/assistant-track-record.md",

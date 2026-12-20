@@ -6,7 +6,7 @@ title: Amallar tarixini eksport qiliş
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Taşkilot egalari va administratorlari kompaniyadagi amallar tarixini tanlangan davr uçun bitta fayl qilib yuklab olişi va auditorga berişi mumkin.
+Taşkilot egalari va administratorlar tanlangan davrdagi amallar tarixini bitta fayl qilib yuklab oladi, masalan, auditorga beriş uçun.
 
 ## Yuklab oliş
 
@@ -16,7 +16,7 @@ Taşkilot egalari va administratorlari kompaniyadagi amallar tarixini tanlangan 
 
 ## Faylda nima bor
 
-- CSV kórinişidagi yozuvlar: qaçon, kim, nima qilgani yoki qilişga uringani, bu nimaga tegişli bólgani va unga ruxsat berilgan-berilmagani. Amalni API kaliti bajargan bólsa, oxirgi ustunda kalit kodi (ID) turadi.
-- Fayl haqidagi ma’lumotnoma: davr, yozuvlar soni, faylni kim va qaçon tayyorlagani hamda CSV faylining SHA-256 qiymati. SHA-256 qiymatini istalgan odam qayta hisoblab, CSV ózgartirilmaganini tekşira oladi.
+- CSV kórinişidagi yozuvlar: kim, qaçon, nima ustida nima qilgani yoki qilişga uringani va bunga ruxsat berilgan-berilmagani. Amalni API kaliti bajargan bólsa, oxirgi ustunda kalitning ID raqami turadi.
+- Fayl haqidagi ma’lumotnoma: davr, yozuvlar soni, faylni kim va qaçon tayyorlagani hamda CSV faylining SHA-256 qiymati. Istalgan odam bu qiymatni qayta hisoblab, CSV ózgartirilmaganini tekşira oladi.
 
-50 000 dan ortiq yozuvi bor davr rad etiladi. Bunda kamroq kun tanlang. Faylni tayyorlaşning ózi ham amallar tarixiga yoziladi.
+Davrda 50 000 dan ortiq yozuv bólsa, fayl tayyorlanmaydi. Kamroq kun tanlang. Faylni tayyorlaşning ózi ham amallar tarixiga yoziladi.

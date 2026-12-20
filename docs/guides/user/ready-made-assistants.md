@@ -13,7 +13,7 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-Owners and admins can install a ready-made assistant for a department: an accountant, HR onboarding, sales follow-up, support triage or procurement assistant. Each comes with its skills and a starter workflow of rules.
+Owners and admins can install a ready-made assistant for a department: an accountant, HR onboarding, sales follow-up, support triage or procurement assistant. There is also a personal assistant, to give everyone as [their own](my-assistant.md). Each comes with its skills and a starter workflow of rules.
 
 ## Install one
 

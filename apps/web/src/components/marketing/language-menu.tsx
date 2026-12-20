@@ -1,5 +1,5 @@
 'use client';
-// The language choice: English, Oʻzbekcha or Русский, each named in itself. A small form, so it works without
+// The language choice: English, Ózbekça or Русский, each named in itself. A small form, so it works without
 // JavaScript; the choice is remembered for the whole site and the product, and the visitor stays on this page.
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';

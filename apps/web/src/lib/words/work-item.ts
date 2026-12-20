@@ -14,11 +14,11 @@ export const WORK_ITEM: Phrases = {
   },
   'Change your comment': { uz: 'Izohingizni tahrirlang', ru: 'Измените комментарий' },
   'Write a comment': { uz: 'Izoh yozing', ru: 'Напишите комментарий' },
-  'Mention someone': { uz: 'Xodimni tilga oliş', ru: 'Упомянуть сотрудника' },
+  'Mention someone': { uz: 'Xodimni belgilaş', ru: 'Упомянуть сотрудника' },
   'Who should hear about this?': { uz: 'Kimga xabar berilsin?', ru: 'Кому сообщить?' },
   'They get a notice in their inbox, and an email if they have asked for one. You can also write @ and their full name in the comment.':
     {
-      uz: 'Ularga “Xabarlar” bólimida bildirişnoma keladi. Elektron poçtaga xabar olişni yoqqan bólsa, xat ham boradi. Izohning ózida @ belgisi va xodimning tóliq ismini yozsangiz ham bóladi.',
+      uz: 'Ularga “Xabarlar” bólimida bildirişnoma boradi. Xat olişni yoqqanlarga xat ham yuboriladi. Izohda @ belgisi bilan tóliq ismini yozsangiz ham bóladi.',
       ru: 'Они получат уведомление во «Входящих», а если включили письма, то и по почте. Можно также написать @ и полное имя прямо в комментарии.',
     },
   'Saving your comment': { uz: 'Izoh saqlanmoqda', ru: 'Комментарий сохраняется' },
@@ -27,7 +27,7 @@ export const WORK_ITEM: Phrases = {
   'Your comment was added.': { uz: 'Izoh qóşildi.', ru: 'Комментарий добавлен.' },
   'This changed while you were editing. Your text is still below. Saving replaces what is there now:':
     {
-      uz: 'Siz tahrirlayotganda kimdir vazifani ózgartirdi. Sizning matningiz quyida turibdi. Saqlasangiz, u hozirgi variantning órniga yoziladi. Hozirgi variant:',
+      uz: 'Siz tahrirlayotganda bu yerda ózgariş bóldi. Matningiz quyida turibdi. Saqlasangiz, u hozirgisining órniga yoziladi. Hozirgisi:',
       ru: 'Пока вы редактировали, кто-то изменил задачу. Ваш текст остался ниже. Если сохранить его, он заменит текущий вариант. Сейчас в задаче указано:',
     },
   Title: { uz: 'Nomi', ru: 'Название' },
@@ -79,12 +79,12 @@ export const WORK_ITEM: Phrases = {
   Subject: { uz: 'Mavzu', ru: 'Тема' },
   Message: { uz: 'Xabar', ru: 'Сообщение' },
   'Plain text. It is sent exactly as written.': {
-    uz: 'Bezaksiz oddiy matn. Qanday yozilgan bólsa, şundayligiça yuboriladi.',
+    uz: 'Oddiy matn. Qanday yozsangiz, şundayligiça yuboriladi.',
     ru: 'Простой текст без оформления. Будет отправлен ровно так, как написан.',
   },
   'Who approves it?': { uz: 'Kim tasdiqlaydi?', ru: 'Кто согласует?' },
   'Someone other than you, who can see this work. They see exactly this.': {
-    uz: 'Vazifani kóra oladigan boşqa xodim. U xatni aynan şu kórinişda kóradi.',
+    uz: 'Sizdan boşqa, vazifani kóra oladigan xodim. U xatni aynan şunday kóradi.',
     ru: 'Другой сотрудник, которому доступна задача. Он увидит письмо именно в таком виде.',
   },
   'Choose a person': { uz: 'Xodimni tanlang', ru: 'Выберите сотрудника' },
@@ -94,12 +94,12 @@ export const WORK_ITEM: Phrases = {
   },
   'This closes the current version and its approval, even if it was already approved, and asks for a new one.':
     {
-      uz: 'Hozirgi variant va uning tasdiǵi bekor bóladi, hatto u allaqaçon tasdiqlangan bólsa ham. Yangi variant uçun yana tasdiq sóraladi.',
+      uz: 'Hozirgi variant va uning tasdiǵi bekor bóladi, u allaqaçon tasdiqlangan bólsa ham. Yangi variant uçun yana tasdiq sóraladi.',
       ru: 'Текущий вариант и его согласование будут закрыты, даже если письмо уже согласовали. Для нового варианта будет запрошено новое согласование.',
     },
   'Ask for approval': { uz: 'Tasdiq sóraş', ru: 'Запросить согласование' },
   'Replace it and ask again': {
-    uz: 'Almaştiriş va qayta tasdiq sóraş',
+    uz: 'Almaştirib, qayta tasdiq sóraş',
     ru: 'Заменить и запросить снова',
   },
   Public: { uz: 'Oçiq', ru: 'Открыто' },
@@ -142,13 +142,13 @@ export const WORK_ITEM: Phrases = {
   'No project': { uz: 'Loyihasiz', ru: 'Без проекта' },
   'Who can see this': { uz: 'Kimga kórinadi', ru: 'Кому видно' },
   'This covers the work and its files, and it cannot be changed afterwards.': {
-    uz: 'Bu vazifaga ham, uning fayllariga ham tegişli. Keyin ózgartirib bólmaydi.',
+    uz: 'Bu tanlov vazifaga ham, uning fayllariga ham tegişli. Keyin ózgartirib bólmaydi.',
     ru: 'Это относится и к задаче, и к её файлам. Изменить выбор потом нельзя.',
   },
   'Done when': { uz: 'Qaçon bajarilgan hisoblanadi', ru: 'Готово, когда' },
   'It cannot be marked done until what you tick is true. Tick nothing, and its owner confirms it themselves.':
     {
-      uz: 'Belgilangan şartlar bajarilmaguniça vazifani “Bajarildi” deb belgilab bólmaydi. Heç narsa belgilanmasa, bajarilganini mas’ul xodim ózi tasdiqlaydi.',
+      uz: 'Belgilangan şartlar bajarilmagunça vazifani “Bajarildi” deb belgilab bólmaydi. Heç narsa belgilamasangiz, bajarilganini mas’ul xodimning ózi tasdiqlaydi.',
       ru: 'Задачу нельзя отметить выполненной, пока не соблюдены отмеченные условия. Если ничего не отметить, выполнение подтверждает сам ответственный.',
     },
   'Someone attaches a file': { uz: 'Fayl biriktirilgan', ru: 'Прикреплён файл' },
@@ -164,14 +164,14 @@ export const WORK_ITEM: Phrases = {
   },
   'Leave this off and people do the work and update it. Turn it on and, once someone presses Run the plan, Ensemus adds a checklist, asks for any review and sends the work for checking. A person still marks it done.':
     {
-      uz: 'Yoqilmasa, vazifani xodimlar bajaradi va holatini ózlari yangilaydi. Yoqilsa, kimdir “Rejani işga tuşiriş” tugmasini bosgandan keyin Ensemus tekşiruv róyxatini qóşadi, kerak bólsa tekşiruvçidan qaror sóraydi va vazifani tekşiruvga yuboradi. Vazifani “Bajarildi” deb baribir xodim belgilaydi.',
+      uz: 'Yoqilmasa, vazifani xodimlar bajaradi va holatini ózlari yangilaydi. Yoqilsa, kimdir “Rejani işga tuşiriş” tugmasini bosgaç, Ensemus tekşiruv róyxatini qóşadi, kerak bólsa tekşiruv sóraydi va vazifani tekşiruvga yuboradi. “Bajarildi” deb baribir xodim belgilaydi.',
       ru: 'Если не включать, задачу выполняют сотрудники и сами обновляют её статус. Если включить, то после нажатия кнопки «Запустить план» Ensemus добавит чек-лист, при необходимости запросит решение проверяющего и отправит задачу на проверку. Отметить задачу выполненной всё равно должен сотрудник.',
     },
   'Create work': { uz: 'Vazifa yaratiş', ru: 'Создать задачу' },
   Cancel: { uz: 'Bekor qiliş', ru: 'Отмена' },
   Comments: { uz: 'Izohlar', ru: 'Комментарии' },
   'Everyone who can see this work can read these. Assistants are never shown them.': {
-    uz: 'Izohlarni vazifani kóra oladigan hamma xodimlar óqiy oladi. Yordamçilarga izohlar heç qaçon kórsatilmaydi.',
+    uz: 'Izohlarni vazifani kóra oladigan hamma óqiydi. Yordamçilarga ular heç qaçon kórsatilmaydi.',
     ru: 'Комментарии видят все, кому доступна задача. Ассистентам они никогда не показываются.',
   },
   'Show earlier comments': {
@@ -179,17 +179,17 @@ export const WORK_ITEM: Phrases = {
     ru: 'Показать предыдущие комментарии',
   },
   'No comments yet. Ask a question or say what changed, and it stays with the work.': {
-    uz: 'Hali izoh yóq. Savol bering yoki nima ózgarganini yozing, izoh vazifada saqlanadi.',
+    uz: 'Hali izoh yóq. Savol bering yoki nima ózgarganini yozing. Izoh vazifada saqlanib qoladi.',
     ru: 'Комментариев пока нет. Задайте вопрос или напишите, что изменилось: комментарий сохранится в задаче.',
   },
   'Comments, oldest first': { uz: 'Izohlar, avval eskilari', ru: 'Комментарии, сначала старые' },
   'edited {when}': { uz: 'tahrirlangan: {when}', ru: 'изменено: {when}' },
-  'Mentioned: {names}': { uz: 'Tilga olinganlar: {names}', ru: 'Упомянуты: {names}' },
+  'Mentioned: {names}': { uz: 'Belgilanganlar: {names}', ru: 'Упомянуты: {names}' },
   Edit: { uz: 'Tahrirlaş', ru: 'Изменить' },
   Delete: { uz: 'Óçiriş', ru: 'Удалить' },
   'Delete your comment': { uz: 'Izohingizni óçiriş', ru: 'Удалить свой комментарий' },
   'Delete this comment for good. It cannot be recovered.': {
-    uz: 'Izoh butunlay óçirilsin. Uni qayta tiklab bólmaydi.',
+    uz: 'Izoh butunlay óçiriladi. Uni qayta tiklab bólmaydi.',
     ru: 'Удалить комментарий навсегда. Восстановить его будет нельзя.',
   },
   'Delete comment': { uz: 'Izohni óçiriş', ru: 'Удалить комментарий' },
@@ -204,7 +204,7 @@ export const WORK_ITEM: Phrases = {
     },
   'Describe the outcome you want. Saving it starts nothing: it records the work, with you as its owner, and you can hand it to someone else later.':
     {
-      uz: 'Qanday natija kerakligini yozing. Saqlaganingizda vazifa yaratiladi, lekin heç narsa işga tuşmaydi. Mas’ul xodim siz bólasiz, keyin vazifani boşqa xodimga topşirişingiz mumkin.',
+      uz: 'Qanday natija kerakligini yozing. Saqlasangiz, vazifa yaratiladi, lekin heç narsa işga tuşmaydi. Mas’ul siz bólasiz, keyin uni boşqa xodimga topşirişingiz mumkin.',
       ru: 'Опишите, какой результат нужен. При сохранении задача будет создана, но ничего не запустится. Ответственным станете вы, позже задачу можно передать другому сотруднику.',
     },
   'Does this come round again? {link}': {
@@ -215,22 +215,22 @@ export const WORK_ITEM: Phrases = {
     uz: 'Takrorlanuvçi vazifa yaratiş',
     ru: 'Настроить регулярную задачу',
   },
-  'This has not started, and nothing runs until someone starts it.': {
-    uz: 'Vazifa hali boşlanmagan. Uni kimdir boşlamaguniça heç narsa işga tuşmaydi.',
-    ru: 'Задача ещё не начата. Пока её кто-нибудь не начнёт, ничего не запустится.',
+  'Not started. Nothing runs until someone starts it.': {
+    uz: 'Hali boşlanmagan. Kimdir boşlamagunça heç narsa işga tuşmaydi.',
+    ru: 'Ещё не начата. Пока её не начнут, ничего не запустится.',
   },
-  'This is ready, and nothing runs until someone starts it.': {
-    uz: 'Vazifa boşlaşga tayyor. Uni kimdir boşlamaguniça heç narsa işga tuşmaydi.',
-    ru: 'Задача готова к работе. Пока её кто-нибудь не начнёт, ничего не запустится.',
+  'Ready. Nothing runs until someone starts it.': {
+    uz: 'Boşlaşga tayyor. Kimdir boşlamagunça heç narsa işga tuşmaydi.',
+    ru: 'Готова к работе. Пока её не начнут, ничего не запустится.',
   },
   'This is in progress.': { uz: 'Vazifa bajarilmoqda.', ru: 'Задача в работе.' },
-  'This is blocked until someone clears the way and marks it ready.': {
-    uz: 'Vazifaga tósiq bor. Tósiq bartaraf etilgaç, vazifani boşlaşga tayyor deb belgilaş kerak.',
-    ru: 'У задачи есть препятствие. Когда его устранят, задачу нужно будет отметить готовой к работе.',
+  'Blocked until someone marks it ready.': {
+    uz: 'Tósiq bor. Davom etişi uçun uni boşlaşga tayyor deb belgilaş kerak.',
+    ru: 'Есть препятствие. Чтобы продолжить, отметьте задачу готовой к работе.',
   },
-  'This is paused while someone reviews it.': {
-    uz: 'Vazifa tekşiruvçi qaror qilguniça tóxtatib turilgan.',
-    ru: 'Задача приостановлена до решения проверяющего.',
+  'Paused while someone reviews it.': {
+    uz: 'Tekşiruv tugagunça tóxtatib turilgan.',
+    ru: 'Приостановлена на время проверки.',
   },
   'This is being checked.': { uz: 'Vazifa tekşirilmoqda.', ru: 'Задача на проверке.' },
   'This is done.': { uz: 'Vazifa bajarildi.', ru: 'Задача выполнена.' },
@@ -256,9 +256,9 @@ export const WORK_ITEM: Phrases = {
     uz: 'Taşkilotdagi barça xodimlar.',
     ru: 'Все сотрудники организации.',
   },
-  'Only the people on this work, plus organization owners and admins.': {
-    uz: 'Faqat mas’ul xodim va iştirokçilar hamda taşkilot egalari va administratorlari.',
-    ru: 'Только ответственный и участники задачи, а также владельцы и администраторы организации.',
+  'The people on this work, and organization owners and admins.': {
+    uz: 'Mas’ul xodim, iştirokçilar, taşkilot egalari va administratorlar.',
+    ru: 'Ответственный, участники, владельцы и администраторы организации.',
   },
   'Only the people on this work. Owners and admins cannot see it.': {
     uz: 'Faqat mas’ul xodim va iştirokçilar. Taşkilot egalari va administratorlari kóra olmaydi.',
@@ -273,9 +273,9 @@ export const WORK_ITEM: Phrases = {
     uz: 'Nega yana urinib kóriş kerak?',
     ru: 'Почему стоит попробовать ещё раз?',
   },
-  'This is kept in its history. Any earlier review stops counting, so it will need a new one.': {
-    uz: 'Javobingiz vazifa tarixida saqlanadi. Oldingi tekşiruvlar kuçini yóqotadi, yangi tekşiruv kerak bóladi.',
-    ru: 'Ваш ответ сохранится в истории задачи. Прежние проверки перестанут действовать, понадобится новая.',
+  'Kept in its history. Earlier reviews stop counting.': {
+    uz: 'Tarixda saqlanadi. Oldingi tekşiruvlar kuçini yóqotadi.',
+    ru: 'Сохранится в истории. Прежние проверки перестанут действовать.',
   },
   Reopen: { uz: 'Qayta oçiş', ru: 'Открыть снова' },
   Summary: { uz: 'Qisqaça mazmuni', ru: 'Краткое описание' },
@@ -285,9 +285,9 @@ export const WORK_ITEM: Phrases = {
     ru: { one: '{count} комментарий', few: '{count} комментария', many: '{count} комментариев' },
   },
   'Newest {when}': { uz: 'Oxirgisi: {when}', ru: 'Последний: {when}' },
-  'You are asked to review this. You have until {when}.': {
-    uz: 'Sizdan vazifani tekşiriş sóralgan. Muddat: {when}.',
-    ru: 'Вас просят проверить задачу. Срок: {when}.',
+  'Your review is needed by {when}.': {
+    uz: 'Tekşirişingiz kerak. Muddat: {when}.',
+    ru: 'Нужна ваша проверка. Срок: {when}.',
   },
   'Review and decide': { uz: 'Tekşiriş va qaror qiliş', ru: 'Проверить и принять решение' },
   'Next step': { uz: 'Keyingi qadam', ru: 'Следующий шаг' },
@@ -295,12 +295,12 @@ export const WORK_ITEM: Phrases = {
     uz: '“Avval bajarilişi kerak” bólimidagi vazifalar tugagandan keyingina bu vazifani boşlaşga tayyor deb belgilaş mumkin.',
     ru: 'Эту задачу можно отметить готовой к работе, только когда завершены задачи из раздела «Сначала нужно завершить».',
   },
-  'This cannot be marked done until everything under Checks and reviews is in place.': {
-    uz: '“Tasdiqlovçi ma’lumotlar va tekşiruvlar” bólimidagi hamma narsa yiǵilmaguniça vazifani “Bajarildi” deb belgilab bólmaydi.',
-    ru: 'Задачу нельзя отметить выполненной, пока в разделе «Подтверждения и проверки» собрано не всё.',
+  'Something under Checks and reviews is still needed.': {
+    uz: '“Tasdiqlovçi ma’lumotlar va tekşiruvlar” bólimida hali yetişmayotgan narsa bor.',
+    ru: 'В разделе «Подтверждения и проверки» ещё не всё собрано.',
   },
   'Your word as owner is the only check on this work, and its history will say so.': {
-    uz: 'Bu vazifada boşqa tekşiruv yóq: mas’ul sifatida sizning tasdiǵingiz kifoya. Vazifa tarixida şunday deb yoziladi.',
+    uz: 'Bu vazifada boşqa tekşiruv yóq, mas’ul sifatida siz tasdiqlasangiz kifoya. Vazifa tarixida ham şunday yoziladi.',
     ru: 'Других проверок у задачи нет: достаточно вашего подтверждения как ответственного. Так и будет указано в истории.',
   },
   'Only {ownerName}, as owner, can confirm this is done.': {
@@ -308,20 +308,20 @@ export const WORK_ITEM: Phrases = {
     ru: 'Подтвердить выполнение может только {ownerName}: за задачу отвечает этот сотрудник.',
   },
   'its owner': { uz: 'mas’ul xodim', ru: 'ответственный' },
-  'Running the plan adds a checklist file, asks the person you choose for a review, and sends the work for checking. It does not do the work, and it does not mark it done.':
+  'Adds a checklist, asks for a review and sends the work for checking. It does not do the work, and it does not mark it done.':
     {
-      uz: 'Reja tekşiruv róyxati faylini qóşadi, siz tanlagan xodimdan tekşirişni sóraydi va vazifani tekşiruvga yuboradi. Vazifani ózi bajarmaydi va “Bajarildi” deb belgilamaydi.',
-      ru: 'План добавит файл с чек-листом, попросит выбранного вами сотрудника принять решение и отправит задачу на проверку. Сам он задачу не выполняет и не отмечает выполненной.',
+      uz: 'Tekşiruv róyxatini qóşadi, tekşiruv sóraydi va vazifani tekşiruvga yuboradi. Vazifani ózi bajarmaydi va “Bajarildi” deb belgilamaydi.',
+      ru: 'Добавит чек-лист, запросит проверку и отправит задачу на проверку. Сам план задачу не выполняет и не отмечает выполненной.',
     },
-  'Running the plan adds a checklist file and sends the work for checking. It does not do the work, and it does not mark it done.':
+  'Adds a checklist and sends the work for checking. It does not do the work, and it does not mark it done.':
     {
-      uz: 'Reja tekşiruv róyxati faylini qóşadi va vazifani tekşiruvga yuboradi. Vazifani ózi bajarmaydi va “Bajarildi” deb belgilamaydi.',
-      ru: 'План добавит файл с чек-листом и отправит задачу на проверку. Сам он задачу не выполняет и не отмечает выполненной.',
+      uz: 'Tekşiruv róyxatini qóşadi va vazifani tekşiruvga yuboradi. Vazifani ózi bajarmaydi va “Bajarildi” deb belgilamaydi.',
+      ru: 'Добавит чек-лист и отправит задачу на проверку. Сам план задачу не выполняет и не отмечает выполненной.',
     },
   'Who should review it?': { uz: 'Vazifani kim tekşiradi?', ru: 'Кто проверит задачу?' },
-  'Someone other than you. They have 3 days to decide.': {
-    uz: 'Sizdan boşqa xodim. Qaror uçun 3 kun beriladi.',
-    ru: 'Любой сотрудник, кроме вас. На решение даётся 3 дня.',
+  'They have 3 days to decide.': {
+    uz: 'Qaror uçun 3 kun beriladi.',
+    ru: 'На решение даётся 3 дня.',
   },
   'This plan needs a review, and nobody else who can see this work can give one.': {
     uz: 'Bu reja uçun tekşiruv kerak, lekin vazifani kóra oladiganlar orasida uni tekşira oladigan boşqa xodim yóq.',
@@ -341,11 +341,15 @@ export const WORK_ITEM: Phrases = {
   },
   'Run the plan': { uz: 'Rejani işga tuşiriş', ru: 'Запустить план' },
   'Reopen this work': { uz: 'Vazifani qayta oçiş', ru: 'Открыть задачу снова' },
-  'Stopped work cannot be edited or restarted. Its files can still be deleted, people can still be taken off it, and it can be handed to a new owner.':
-    {
-      uz: 'Tóxtatilgan vazifani tahrirlab yoki qayta boşlab bólmaydi. Lekin fayllarini óçiriş, iştirokçilarni çiqariş va mas’ul xodimni almaştiriş mumkin.',
-      ru: 'Остановленную задачу нельзя изменить или возобновить. Но можно удалить её файлы, убрать участников и сменить ответственного.',
-    },
+  'Stopped work cannot be edited or restarted.': {
+    uz: 'Tóxtatilgan vazifani tahrirlab ham, qayta boşlab ham bólmaydi.',
+    ru: 'Остановленную задачу нельзя изменить или возобновить.',
+  },
+  'What you can still do': { uz: 'Nima qilsa bóladi', ru: 'Что ещё можно сделать' },
+  'Its files can be deleted, people can be taken off it, and it can be handed to a new owner.': {
+    uz: 'Fayllarini óçiriş, iştirokçilarni çiqariş va mas’ulni almaştiriş mumkin.',
+    ru: 'Можно удалить её файлы, убрать участников и сменить ответственного.',
+  },
   'Your decision lets this carry on, or stops it for good.': {
     uz: 'Vazifa davom etişi yoki butunlay tóxtaşi sizning qaroringizga boǵliq.',
     ru: 'От вашего решения зависит, продолжится задача или остановится окончательно.',
@@ -361,57 +365,57 @@ export const WORK_ITEM: Phrases = {
   },
   'Stop this work for good. It cannot be restarted, and any running plan and open review end too.':
     {
-      uz: 'Vazifa butunlay tóxtatilsin. Uni qayta boşlab bólmaydi. Işga tuşgan reja va oçiq tekşiruv ham tóxtaydi.',
+      uz: 'Vazifa butunlay tóxtaydi. Uni qayta boşlab bólmaydi. Işlayotgan reja va oçiq tekşiruv ham tóxtaydi.',
       ru: 'Остановить задачу окончательно. Возобновить её будет нельзя. Запущенный план и открытая проверка тоже прекратятся.',
     },
   Purpose: { uz: 'Maqsad', ru: 'Цель' },
   'No details were written.': { uz: 'Tafsilotlar yozilmagan.', ru: 'Описание не добавлено.' },
   'Edit the details': { uz: 'Vazifani tahrirlaş', ru: 'Изменить задачу' },
-  'The details cannot change while this is paused, because they are what is being reviewed.': {
-    uz: 'Vazifa tóxtatib turilganda uni tahrirlab bólmaydi, çunki aynan şu holati tekşirilmoqda.',
-    ru: 'Пока задача приостановлена, изменить её нельзя: проверяется именно этот вариант.',
+  'Locked while it is being reviewed.': {
+    uz: 'Tekşiruv tugagunça ózgartirib bólmaydi.',
+    ru: 'Пока идёт проверка, изменить нельзя.',
   },
   Progress: { uz: 'Bajarilişi', ru: 'Ход выполнения' },
   'Assistant activity': { uz: 'Yordamçilar faoliyati', ru: 'Действия ассистентов' },
   'The reviewer': { uz: 'Tekşiruvçi', ru: 'Проверяющий' },
-  'has until {when} to decide. Approving lets it carry on. If they deny it, or nobody decides in time, it stops for good.':
-    {
-      uz: 'qaror qiladi. Muddat: {when}. Tasdiqlansa, vazifa davom etadi. Rad etilsa yoki muddatida qaror bólmasa, vazifa butunlay tóxtaydi.',
-      ru: 'принимает решение. Срок: {when}. Если задачу согласуют, она продолжится. Если её отклонят или решения не будет вовремя, она остановится окончательно.',
-    },
+  'has until {when} to decide. If they deny it, or time runs out, it stops for good.': {
+    uz: 'qaror qiladi. Muddat: {when}. Rad etilsa yoki muddat ótsa, vazifa butunlay tóxtaydi.',
+    ru: 'принимает решение. Срок: {when}. Если задачу отклонят или срок истечёт, она остановится окончательно.',
+  },
   'The time for its review has run out, so it stops at the next periodic check, usually within 15 minutes.':
     {
       uz: 'Tekşiruv muddati tugadi. Vazifa avtomatik tóxtaydi, odatda 15 daqiqa içida.',
       ru: 'Срок проверки истёк. Задача остановится автоматически, обычно в течение 15 минут.',
     },
-  'The person asked to review it can no longer decide. It stays paused until someone decides.': {
-    uz: 'Tekşiriş topşirilgan xodim endi qaror qila olmaydi. Boşqa xodim qaror qilmaguniça vazifa tóxtatib turiladi.',
-    ru: 'Сотрудник, которого просили проверить задачу, больше не может принять решение. Задача останется приостановленной, пока решение не примет кто-то другой.',
+  'The reviewer can no longer decide. It stays paused until someone decides.': {
+    uz: 'Tekşiruvçi endi qaror qila olmaydi. Kimdir qaror qilgunça vazifa tóxtab turadi.',
+    ru: 'Проверяющий больше не может принять решение. Пока решения нет, задача приостановлена.',
   },
   'To keep it going, ask someone else under Checks and reviews before then.': {
-    uz: 'Vazifa tóxtamasligi uçun ungaça “Tasdiqlovçi ma’lumotlar va tekşiruvlar” bólimida boşqa xodimdan tekşiruv sórang.',
+    uz: 'Vazifa tóxtab qolmasligi uçun ungaça “Tasdiqlovçi ma’lumotlar va tekşiruvlar” bólimida boşqa xodimdan tekşiruv sórang.',
     ru: 'Чтобы этого не произошло, запросите проверку у другого сотрудника в разделе «Подтверждения и проверки».',
   },
   'Ask someone else under Checks and reviews.': {
     uz: '“Tasdiqlovçi ma’lumotlar va tekşiruvlar” bólimida boşqa xodimdan tekşiruv sórang.',
     ru: 'Запросите проверку у другого сотрудника в разделе «Подтверждения и проверки».',
   },
-  'Nothing beyond the owner’s word was asked for, so {ownerName} confirms when it is done.': {
-    uz: 'Mas’ul xodimning tasdiǵi kifoya, boşqa şart yóq. Bajarilganini {ownerName} tasdiqlaydi.',
-    ru: 'Достаточно подтверждения ответственного, других условий нет. Выполнение подтверждает {ownerName}.',
+  '{ownerName} confirms when it is done.': {
+    uz: 'Bajarilganini tasdiqlaydi: {ownerName}.',
+    ru: 'Выполнение подтверждает {ownerName}.',
   },
-  'Everything it needs is in place, so it can now be marked done.': {
-    uz: 'Kerakli hamma narsa bor, vazifani “Bajarildi” deb belgilaş mumkin.',
-    ru: 'Всё необходимое собрано, задачу можно отметить выполненной.',
+  'Everything it needs is in place.': {
+    uz: 'Kerakli hamma narsa bor.',
+    ru: 'Всё необходимое собрано.',
   },
-  'It can be marked done once everything under Checks and reviews is in place.': {
-    uz: '“Tasdiqlovçi ma’lumotlar va tekşiruvlar” bólimidagi hamma narsa yiǵilgaç, vazifani “Bajarildi” deb belgilaş mumkin.',
-    ru: 'Задачу можно будет отметить выполненной, когда в разделе «Подтверждения и проверки» всё будет собрано.',
+  'The plan was asked to run. Starting by hand instead cancels that.': {
+    uz: 'Rejani işga tuşiriş sóralgan. Qólda boşlasangiz, bu bekor bóladi.',
+    ru: 'Запуск плана уже запрошен. Если начать вручную, он отменится.',
   },
-  'Someone asked the plan to run. The status changes here when it actually starts. If nothing has picked it up after a few minutes, Ensemus asks again at its periodic check, about every 15 minutes. Starting by hand instead cancels that request.':
+  'How this works': { uz: 'Bu qanday işlaydi', ru: 'Как это работает' },
+  'The status changes here when the plan starts. If nothing picks it up, Ensemus asks again about every 15 minutes.':
     {
-      uz: 'Rejani işga tuşiriş sóralgan. U amalda boşlanganda bu yerdagi holat ózgaradi. Reja bir neça daqiqada boşlanmasa, Ensemus uni ózi yana işga tuşirişga urinadi, bu taxminan har 15 daqiqada bóladi. Vazifani qólda boşlasangiz, rejani işga tuşiriş bekor qilinadi.',
-      ru: 'Запуск плана уже запрошен. Статус здесь изменится, когда план действительно начнётся. Если он не начнётся за несколько минут, Ensemus сам повторит попытку: это происходит примерно раз в 15 минут. Если начать задачу вручную, запуск плана отменится.',
+      uz: 'Reja boşlanganda bu yerdagi holat ózgaradi. Boşlanmasa, Ensemus taxminan har 15 daqiqada qayta urinadi.',
+      ru: 'Когда план начнётся, статус здесь изменится. Если он не начинается, Ensemus повторяет попытку примерно раз в 15 минут.',
     },
   'Checks and reviews': {
     uz: 'Tasdiqlovçi ma’lumotlar va tekşiruvlar',
@@ -421,24 +425,23 @@ export const WORK_ITEM: Phrases = {
     uz: 'Vazifa bajarildi. Natijalari “Fayllar” bólimida.',
     ru: 'Задача выполнена. Результаты в разделе «Файлы».',
   },
-  'Owner confirms: no file or review was asked for, so its owner says when it is done.': {
-    uz: 'Mas’ul tasdiqlaydi: fayl ham, tekşiruv ham talab qilinmagan, şuning uçun bajarilganini mas’ul xodim bildiradi.',
-    ru: 'Подтверждает ответственный: ни файл, ни проверка не требуются, поэтому о выполнении сообщает он.',
+  'Owner confirms: no file or review was asked for.': {
+    uz: 'Mas’ul tasdiqlaydi: fayl ham, tekşiruv ham sóralmagan.',
+    ru: 'Подтверждает ответственный: ни файл, ни проверка не требуются.',
   },
   'Still needed': { uz: 'Hali yóq', ru: 'Пока нет' },
-  'The checklist the plan added does not count: someone has to attach the result.': {
-    uz: 'Reja qóşgan tekşiruv róyxati hisobga olinmaydi. Natija faylini xodim biriktirişi kerak.',
-    ru: 'Чек-лист, который добавил план, не засчитывается. Файл с результатом должен прикрепить сотрудник.',
+  'The plan’s checklist does not count. Attach the result.': {
+    uz: 'Rejaning tekşiruv róyxati hisobga olinmaydi. Natija faylini biriktiring.',
+    ru: 'Чек-лист плана не засчитывается. Прикрепите результат.',
   },
-  'This asks for a receipt from an outside system, and this organization has no active connection that can give one. It stays unmet until an organization owner or admin connects one again.':
+  'No active connection can confirm this. An organization owner or admin has to add one.': {
+    uz: 'Buni tasdiqlay oladigan faol ulaniş yóq. Uni taşkilot egasi yoki administrator qóşişi kerak.',
+    ru: 'Нет активного подключения, которое может это подтвердить. Его должен добавить владелец или администратор организации.',
+  },
+  'An email below counts once your mail server accepts it, or once someone who answers for this work says it went. The email shows whose word it rests on.':
     {
-      uz: 'Bu vazifa uçun taşqi tizim tasdiǵi kerak, lekin taşkilotda uni bera oladigan faol ulaniş yóq. Taşkilot egasi yoki administratori bunday tizimni qayta ulamaguniça şart bajarilmay turadi.',
-      ru: 'Для этой задачи нужно подтверждение из внешней системы, но у организации нет активного подключения, которое может его дать. Условие не будет выполнено, пока владелец или администратор организации снова не подключит такую систему.',
-    },
-  'This counts an email below once your mail server has accepted it, or once someone who answers for this work has looked and said it went. That second case rests on their word, and the email shows it.':
-    {
-      uz: 'Quyidagi xat ikki holatda hisobga olinadi: poçta serveringiz uni qabul qilganda yoki vazifaga mas’ul xodim tekşirib, xat ketganini tasdiqlaganda. Ikkinçi holatda faqat xodimning sóziga tayaniladi, bu xat sahifasida kórsatiladi.',
-      ru: 'Письмо из раздела ниже засчитывается, если его принял ваш почтовый сервер или если сотрудник, отвечающий за задачу, проверил и подтвердил отправку. Во втором случае есть только слова сотрудника, и на странице письма это указано.',
+      uz: 'Quyidagi xat poçta serveri uni qabul qilganda yoki vazifaga javob beradigan xodim xat ketganini aytganda hisobga olinadi. Kimning sóziga tayanilgani xatda kórinadi.',
+      ru: 'Письмо ниже засчитывается, когда его примет почтовый сервер или когда отвечающий за задачу сотрудник подтвердит отправку. В письме видно, на чьём слове это основано.',
     },
   'Nobody was asked to review this.': {
     uz: 'Bu vazifa uçun tekşiruv sóralmagan.',
@@ -450,14 +453,13 @@ export const WORK_ITEM: Phrases = {
   },
   'Review by {name}': { uz: 'Tekşiruvçi: {name}', ru: 'Проверяющий: {name}' },
   'Until {when}': { uz: 'Muddat: {when}', ru: 'Срок: {when}' },
-  'An approval covers exactly what it was asked about. This work has changed since, or the approval has run out, so it needs a new review.':
-    {
-      uz: 'Tekşiruvçining qarori faqat unga kórsatilgan variantga tegişli. Şundan keyin vazifa ózgargan yoki qarorning muddati tugagan, şuning uçun yangi tekşiruv kerak.',
-      ru: 'Согласование относится только к тому варианту, который видел проверяющий. С тех пор задача изменилась или срок согласования истёк, поэтому нужна новая проверка.',
-    },
-  'One review at a time. A new one can be asked for once this one is decided.': {
-    uz: 'Bir vaqtda faqat bitta tekşiruv bóladi. Hozirgisi bóyiça qaror qilingaç, yangisini sóraş mumkin.',
-    ru: 'Одновременно может идти только одна проверка. Новую можно запросить, когда по текущей будет решение.',
+  'This work has changed since, or the approval has run out. It needs a new review.': {
+    uz: 'Vazifa şundan keyin ózgargan yoki tasdiq muddati ótgan. Yangi tekşiruv kerak.',
+    ru: 'С тех пор задача изменилась или срок согласования истёк. Нужна новая проверка.',
+  },
+  'One review at a time.': {
+    uz: 'Bir vaqtda bitta tekşiruv bóladi.',
+    ru: 'Одновременно идёт только одна проверка.',
   },
   'Nobody else who can see this work is able to review it.': {
     uz: 'Vazifani kóra oladiganlar orasida uni tekşira oladigan boşqa xodim yóq.',
@@ -465,26 +467,20 @@ export const WORK_ITEM: Phrases = {
   },
   'Ask for a review from': { uz: 'Kim tekşiradi', ru: 'Кто проверит' },
   'Request review': { uz: 'Tekşiruv sóraş', ru: 'Запросить проверку' },
-  'They have 3 days to decide. The review covers this work as it stands now, so changing it afterwards needs a new one.':
-    {
-      uz: 'Qaror uçun 3 kun beriladi. Vazifaning hozirgi holati tekşiriladi. Keyin uni ózgartirsangiz, yangi tekşiruv kerak bóladi.',
-      ru: 'На решение даётся 3 дня. Проверяется текущий вариант задачи. Если потом её изменить, понадобится новая проверка.',
-    },
-  'This work stays paused until they do. If they deny it or the time runs out, it stops for good.':
-    {
-      uz: 'Qaror qilinguniça vazifa tóxtatib turiladi. Rad etilsa yoki muddat tugasa, u butunlay tóxtaydi.',
-      ru: 'До решения задача будет приостановлена. Если её отклонят или срок истечёт, она остановится окончательно.',
-    },
-  Files: { uz: 'Fayllar', ru: 'Файлы' },
-  'No files yet. Attach briefs, source material or the finished result below.': {
-    uz: 'Hali fayl yóq. Quyida topşiriq, kerakli materiallar yoki tayyor natijani biriktiring.',
-    ru: 'Файлов пока нет. Ниже можно прикрепить задание, исходные материалы или готовый результат.',
+  'They have 3 days. Changing this work afterwards needs a new review.': {
+    uz: 'Qaror uçun 3 kun bor. Keyin vazifa ózgarsa, yangi tekşiruv kerak bóladi.',
+    ru: 'На решение 3 дня. Если потом изменить задачу, понадобится новая проверка.',
   },
+  'It is paused until then. If they deny it or the time runs out, it stops for good.': {
+    uz: 'Şu paytgaça vazifa tóxtab turadi. Rad etilsa yoki muddat ótsa, butunlay tóxtaydi.',
+    ru: 'До решения задача приостановлена. Если её отклонят или срок истечёт, она остановится окончательно.',
+  },
+  Files: { uz: 'Fayllar', ru: 'Файлы' },
   'No files yet.': { uz: 'Hali fayl yóq.', ru: 'Файлов пока нет.' },
   '{size}, added {date}': { uz: '{size}, qóşilgan: {date}', ru: '{size}, добавлен: {date}' },
   'Delete {name}': { uz: 'Óçiriş: {name}', ru: 'Удалить: {name}' },
   'Delete {name} for good. It cannot be recovered.': {
-    uz: '{name} fayli butunlay óçirilsin. Uni qayta tiklab bólmaydi.',
+    uz: '{name} fayli butunlay óçiriladi. Uni qayta tiklab bólmaydi.',
     ru: 'Удалить файл {name} навсегда. Восстановить его будет нельзя.',
   },
   'Delete permanently': { uz: 'Butunlay óçiriş', ru: 'Удалить навсегда' },
@@ -493,9 +489,9 @@ export const WORK_ITEM: Phrases = {
     ru: 'Задача завершена, и её файлы хранятся как часть истории. Чтобы изменить их, откройте задачу снова.',
   },
   'Attach a file': { uz: 'Fayl biriktiriş', ru: 'Прикрепить файл' },
-  'Up to 25 MB. Anyone who can see this work can see it. Deleting a file later is permanent.': {
-    uz: '25 MB gaça. Faylni vazifani kóra oladigan hamma kóradi. Óçirilgan faylni qayta tiklab bólmaydi.',
-    ru: 'До 25 МБ. Файл увидят все, кому доступна задача. Восстановить удалённый файл нельзя.',
+  'Up to 25 MB. Anyone who can see this work can see it.': {
+    uz: '25 MB gaça. Vazifani kóra oladigan hamma faylni ham kóradi.',
+    ru: 'До 25 МБ. Файл увидят все, кому доступна задача.',
   },
   Uploading: { uz: 'Yuklanmoqda', ru: 'Загружается' },
   Upload: { uz: 'Yuklaş', ru: 'Загрузить' },
@@ -503,11 +499,10 @@ export const WORK_ITEM: Phrases = {
     uz: 'Taşqi tizimlardagi amallar',
     ru: 'Действия во внешних системах',
   },
-  'Nothing has been proposed from this work. An external change goes out only after someone else approves it.':
-    {
-      uz: 'Bu vazifada hali taşqi tizimlar uçun heç narsa taklif qilinmagan. Bunday amal faqat boşqa xodim tasdiqlagandan keyin bajariladi.',
-      ru: 'По этой задаче ещё не предлагали действий во внешних системах. Такое действие выполняется только после согласования другим сотрудником.',
-    },
+  'Nothing proposed yet. Someone else approves each change before it goes out.': {
+    uz: 'Hali heç narsa taklif qilinmagan. Har bir amalni avval boşqa xodim tasdiqlaydi.',
+    ru: 'Пока ничего не предложено. Каждое действие сначала согласует другой сотрудник.',
+  },
   'An action outside Ensemus': { uz: 'Taşqi tizimdagi amal', ru: 'Действие во внешней системе' },
   'Showing only the 50 most recent.': {
     uz: 'Faqat oxirgi 50 tasi kórsatilmoqda.',
@@ -547,11 +542,14 @@ export const WORK_ITEM: Phrases = {
   },
   People: { uz: 'Xodimlar', ru: 'Сотрудники' },
   'Accountable owner': { uz: 'Mas’ul xodim', ru: 'Ответственный' },
-  'Hand over to someone else': { uz: 'Boşqa xodimga topşiriş', ru: 'Передать другому сотруднику' },
+  'Hand over to someone else': {
+    uz: 'Boşqa xodimga topşiriş',
+    ru: 'Передать другому сотруднику',
+  },
   'Hand over to': { uz: 'Kimga topşiriladi', ru: 'Кому передать' },
-  'They become its owner and answer for it from then on.': {
-    uz: 'U mas’ul xodim bóladi va şu paytdan vazifaga javob beradi.',
-    ru: 'С этого момента этот сотрудник становится ответственным за задачу.',
+  'They answer for it from then on.': {
+    uz: 'Vazifaga endi şu xodim javob beradi.',
+    ru: 'Теперь за задачу отвечает этот сотрудник.',
   },
   'Change owner': { uz: 'Mas’ulni almaştiriş', ru: 'Сменить ответственного' },
   'Also on this work': { uz: 'Boşqa iştirokçilar', ru: 'Также участвуют' },
@@ -562,10 +560,10 @@ export const WORK_ITEM: Phrases = {
     uz: 'Vazifadan olib taşlaş: {name}',
     ru: 'Убрать из задачи: {name}',
   },
-  'You are on this work, so you can work on it and move it along. Changing the owner, adding or removing other people and stopping it are for {ownerName} or an organization admin.':
+  'Only {ownerName} or an organization admin can change the owner, add or remove people, or stop it.':
     {
-      uz: 'Siz iştirokçisiz: vazifani bajarişingiz va holatini ózgartirişingiz mumkin. Mas’ulni faqat {ownerName} yoki taşkilot administratori almaştira oladi. Iştirokçilarni qóşiş yoki çiqariş va vazifani tóxtatiş ham faqat ularning qólida.',
-      ru: 'Вы участник: можете работать над задачей и менять её статус. Сменить ответственного, добавить или убрать других участников и остановить задачу может только {ownerName} или администратор организации.',
+      uz: 'Mas’ulni almaştiriş, xodim qóşiş yoki çiqariş va vazifani tóxtatiş huquqi bor: {ownerName} va taşkilot administratori.',
+      ru: 'Сменить ответственного, добавить или убрать участников и остановить задачу может только {ownerName} или администратор организации.',
     },
   'Add someone': { uz: 'Xodim qóşiş', ru: 'Добавить сотрудника' },
   Add: { uz: 'Qóşiş', ru: 'Добавить' },
@@ -575,10 +573,10 @@ export const WORK_ITEM: Phrases = {
     ru: 'Задач, которые вам видны, здесь нет.',
   },
   'Nothing.': { uz: 'Bunday vazifa yóq.', ru: 'Таких задач нет.' },
-  'Stop waiting on {title}': { uz: 'Kutmaslik: {title}', ru: 'Не ждать: {title}' },
-  'Stop waiting': { uz: 'Kutmaslik', ru: 'Не ждать' },
+  'Stop waiting on {title}': { uz: 'Róyxatdan olib taşlaş: {title}', ru: 'Не ждать: {title}' },
+  'Stop waiting': { uz: 'Róyxatdan olib taşlaş', ru: 'Не ждать' },
   'This is also waiting on {count} pieces of work you do not have access to.': {
-    uz: 'Avval bajarilişi kerak bólgan yana {count} ta vazifa bor, lekin ularni kóriş huquqingiz yóq.',
+    uz: 'Avval bajarilişi kerak bólgan yana {count} ta vazifa bor, lekin siz ularni kóra olmaysiz.',
     ru: {
       one: 'Нужно завершить ещё {count} задачу, к которой у вас нет доступа.',
       few: 'Нужно завершить ещё {count} задачи, к которым у вас нет доступа.',
@@ -590,19 +588,19 @@ export const WORK_ITEM: Phrases = {
     ru: 'Подробности можно узнать у тех, у кого есть доступ.',
   },
   '{count} of these were stopped, so they can never finish.': {
-    uz: 'Ulardan {count} tasi tóxtatilgan, demak, endi heç qaçon tugamaydi.',
+    uz: 'Ulardan {count} tasi tóxtatilgan, ular endi tugamaydi.',
     ru: {
       one: '{count} из них остановлена и уже никогда не завершится.',
       few: '{count} из них остановлены и уже никогда не завершатся.',
       many: '{count} из них остановлены и уже никогда не завершатся.',
     },
   },
-  'You can stop waiting on what was stopped. This does not show you what it was, or change it.': {
-    uz: 'Tóxtatilgan vazifalarni endi kutmaslik mumkin. Bunda ular ózgarmaydi va sizga kórsatilmaydi.',
-    ru: 'Остановленные задачи можно больше не ждать. Сами они при этом не изменятся и вам не откроются.',
+  'You can stop waiting on stopped work. This does not show it to you, or change it.': {
+    uz: 'Tóxtatilgan vazifalarni bu róyxatdan olib taşlaş mumkin. Bunda ular sizga kórinmaydi va ózgarmaydi.',
+    ru: 'Остановленную задачу можно больше не ждать. Она при этом вам не откроется и не изменится.',
   },
   'Stop waiting on stopped work': {
-    uz: 'Tóxtatilgan vazifalarni kutmaslik',
+    uz: 'Tóxtatilganlarini róyxatdan olib taşlaş',
     ru: 'Не ждать остановленные задачи',
   },
   'Add work it waits for': {
@@ -619,11 +617,14 @@ export const WORK_ITEM: Phrases = {
     uz: 'Bu róyxatni faqat vazifa boşlaşga tayyor bólguniça yoki unga tósiq bor paytda ózgartiriş mumkin.',
     ru: 'Этот список можно изменить, только пока задача не готова к работе или пока у неё есть препятствие.',
   },
-  'Waiting on this': { uz: 'Şu vazifa tugaşini kutayotganlar', ru: 'Ждут завершения этой задачи' },
+  'Waiting on this': {
+    uz: 'Şu vazifani kutayotganlar',
+    ru: 'Ждут завершения этой задачи',
+  },
   History: { uz: 'Tarix', ru: 'История' },
-  'The status has not changed since this was created.': {
-    uz: 'Vazifa yaratilganidan beri holati ózgarmagan.',
-    ru: 'С момента создания задачи статус не менялся.',
+  'No status changes yet.': {
+    uz: 'Holati hali ózgarmagan.',
+    ru: 'Статус ещё не менялся.',
   },
   to: { uz: '→', ru: '→' },
   'changed to': { uz: 'keyingi holat:', ru: 'новый статус:' },
@@ -640,7 +641,7 @@ export const WORK_ITEM: Phrases = {
   },
   'Say what you need on “{title}”. Each message starts a run, and the assistant reads your earlier messages here.':
     {
-      uz: '“{title}” vazifasi bóyiça nima kerakligini yozing. Har bir xabar yordamçini işga tuşiradi. Yordamçi bu yerdagi oldingi xabarlaringizni ham óqiydi.',
+      uz: '“{title}” vazifasi bóyiça nima kerakligini yozing. Har bir xabaringiz yordamçini işga tuşiradi, u bu yerdagi oldingi xabarlaringizni ham óqiydi.',
       ru: 'Напишите, что нужно сделать по задаче «{title}». Каждое сообщение запускает ассистента. Он читает и ваши прежние сообщения на этой странице.',
     },
   'Sent. The assistant is working on it.': {
@@ -648,10 +649,10 @@ export const WORK_ITEM: Phrases = {
     ru: 'Отправлено. Ассистент работает над этим.',
   },
   'Your messages': { uz: 'Xabarlaringiz', ru: 'Ваши сообщения' },
-  'Only you see these. An assistant reads them only on runs you start on this work. Its answer is what it saves to the work’s files; what the model wrote along the way is deleted when the run ends.':
+  'Owners and admins can also read what you send from now on. An assistant reads these messages only on runs you start on this work. Its answer is what it saves to the work’s files; what the model wrote along the way is deleted when the run ends.':
     {
-      uz: 'Bu xabarlarni faqat siz kórasiz. Yordamçi ularni faqat şu vazifada ózingiz işga tuşirganingizda óqiydi. U javobini vazifa fayllariga saqlaydi. AI modeli iş davomida yozgan oraliq matnlar işga tuşiriş tugagaç óçiriladi.',
-      ru: 'Эти сообщения видите только вы. Ассистент читает их, только когда вы сами запускаете его в этой задаче. Ответ он сохраняет в файлы задачи. Промежуточные тексты модели ИИ удаляются, когда запуск завершается.',
+      uz: 'Endi yuboradigan xabarlaringizni egalar va administratorlar ham óqiy oladi. Yordamçi ularni faqat siz uni şu vazifada işga tuşirganingizda óqiydi. Javobini vazifa fayllariga saqlaydi. AI modeli iş davomida yozgan matnlar yordamçi işini tugatgaç óçiriladi.',
+      ru: 'То, что вы отправите отныне, смогут прочитать также владельцы и администраторы. Ассистент читает эти сообщения, только когда вы сами запускаете его в этой задаче. Ответ он сохраняет в файлы задачи. Промежуточные тексты модели ИИ удаляются, когда запуск завершается.',
     },
   'You have not said anything to an assistant on this work yet.': {
     uz: 'Bu vazifada yordamçiga hali heç narsa yozmagansiz.',
@@ -680,7 +681,7 @@ export const WORK_ITEM: Phrases = {
     ru: 'Новое сообщение ассистенту можно отправить, только когда задача в статусе «В работе».',
   },
   'No assistant has been published yet. Someone who manages assistants has to publish one first.': {
-    uz: 'Hali birorta yordamçi e’lon qilinmagan. Avval buni yordamçilarni boşqaradigan xodim qilişi kerak.',
+    uz: 'Hali birorta yordamçi e’lon qilinmagan. Avval yordamçilarni boşqaradigan xodim uni e’lon qilişi kerak.',
     ru: 'Ещё ни один ассистент не опубликован. Сначала это должен сделать сотрудник, который управляет ассистентами.',
   },
   '{name} (version {versionNumber})': {
@@ -689,7 +690,7 @@ export const WORK_ITEM: Phrases = {
   },
   'It works with your access and no more, within the limits set when it was published. Anything it wants to send outside Ensemus needs someone’s approval first.':
     {
-      uz: 'Yordamçi faqat sizga oçiq ma’lumotlar bilan va e’lon qilinganda belgilangan çegaralar içida işlaydi. U Ensemus’dan taşqariga nimadir yubormoqçi bólsa, avval buni xodim tasdiqlaşi kerak.',
+      uz: 'Yordamçi faqat siz kóra oladigan ma’lumotlar bilan va e’lon qilinganda belgilangan çegaralarda işlaydi. Ensemus’dan taşqariga biror narsa yubormoqçi bólsa, avval xodim tasdiqlaşi kerak.',
       ru: 'Ассистенту доступно только то, что доступно вам, и работает он в пределах, заданных при публикации. Всё, что он хочет отправить за пределы Ensemus, сначала должен согласовать сотрудник.',
     },
   Send: { uz: 'Yuboriş', ru: 'Отправить' },
@@ -704,23 +705,23 @@ export const WORK_ITEM: Phrases = {
   'Stopped by policy': { uz: 'Qoida bóyiça tóxtatildi', ru: 'Остановлено по правилу' },
   'Outcome unknown': { uz: 'Natija noma’lum', ru: 'Результат неизвестен' },
   'It reached the most steps this agent is allowed.': {
-    uz: 'Yordamçi uçun ruxsat etilgan qadamlar soni tugadi.',
+    uz: 'Yordamçi qadamlar soni çegarasiga yetdi.',
     ru: 'Ассистент сделал все шаги, которые ему разрешены за один запуск.',
   },
   'It reached the most tool uses this agent is allowed.': {
-    uz: 'Yordamçi vositalardan ruxsat etilgan marta foydalanib bóldi.',
+    uz: 'Yordamçi vositalardan foydalaniş çegarasiga yetdi.',
     ru: 'Ассистент использовал инструменты максимально разрешённое число раз.',
   },
   'It reached the most text this agent is allowed to process.': {
-    uz: 'Yordamçi ruxsat etilgan hajmdagi matnni qayta işlab bóldi.',
+    uz: 'Yordamçi qayta işlanadigan matn hajmi çegarasiga yetdi.',
     ru: 'Ассистент обработал максимально разрешённый объём текста.',
   },
   'The information needed for the next step did not fit the approved model.': {
-    uz: 'Keyingi qadam uçun ma’lumot juda kóp, u tasdiqlangan AI modeliga siǵmadi.',
+    uz: 'Keyingi qadam uçun kerakli ma’lumot tasdiqlangan AI modeliga siǵmadi.',
     ru: 'Для следующего шага нужно слишком много данных: они не поместились в одобренную модель ИИ.',
   },
   'It reached the most this agent is allowed to spend on one run.': {
-    uz: 'Yordamçi bir marta işga tuşişdagi xarajat çegarasiga yetdi.',
+    uz: 'Yordamçi bir marta işga tuşiriş uçun belgilangan xarajat çegarasiga yetdi.',
     ru: 'Ассистент исчерпал лимит расходов на один запуск.',
   },
   'It reached this agent’s time limit.': {
@@ -760,25 +761,28 @@ export const WORK_ITEM: Phrases = {
     ru: 'Ключ доступа к модели ИИ не сработал.',
   },
   'The model’s answer could not be used.': {
-    uz: 'AI modeli bergan javob yaroqsiz çiqdi.',
+    uz: 'AI modelining javobidan foydalanib bólmadi.',
     ru: 'Ответ модели ИИ оказался непригоден.',
   },
   'Agents were stopped on this deployment.': {
     uz: 'Ensemus’da barça yordamçilar tóxtatilgan.',
     ru: 'Работа всех ассистентов в Ensemus остановлена.',
   },
-  'Someone stopped it.': { uz: 'Yordamçini kimdir tóxtatdi.', ru: 'Ассистента кто-то остановил.' },
+  'Someone stopped it.': {
+    uz: 'Yordamçini kimdir tóxtatdi.',
+    ru: 'Ассистента кто-то остановил.',
+  },
   'The work it was on was stopped.': {
     uz: 'Yordamçi işlayotgan vazifa tóxtatildi.',
     ru: 'Задачу, над которой работал ассистент, остановили.',
   },
   'The person who started it no longer has access.': {
-    uz: 'Yordamçini işga tuşirgan xodimda endi kiriş huquqi yóq.',
+    uz: 'Yordamçini işga tuşirgan xodimning endi ruxsati yóq.',
     ru: 'У сотрудника, который запустил ассистента, больше нет доступа.',
   },
   'We do not know whether something outside Ensemus took effect. A person has to find out and record it.':
     {
-      uz: 'Taşqi tizimdagi amal bajarilgan-bajarilmagani noma’lum. Buni xodim aniqlab, belgilab qóyişi kerak.',
+      uz: 'Taşqi tizimda amal bajarildimi yoki yóqmi, bilmaymiz. Buni xodim aniqlab, yozib qóyişi kerak.',
       ru: 'Неизвестно, выполнено ли действие во внешней системе. Сотрудник должен выяснить это и отметить.',
     },
   'The person asked did not approve it.': {
@@ -836,12 +840,12 @@ export const WORK_ITEM: Phrases = {
   },
   'No assistant has been published yet, so there is nothing to start. Someone who manages assistants has to publish one first.':
     {
-      uz: 'Hali birorta yordamçi e’lon qilinmagan, şuning uçun işga tuşiradigan yordamçi yóq. Avval buni yordamçilarni boşqaradigan xodim qilişi kerak.',
+      uz: 'Hali birorta yordamçi e’lon qilinmagan, şuning uçun işga tuşirib bólmaydi. Avval yordamçilarni boşqaradigan xodim uni e’lon qilişi kerak.',
       ru: 'Ещё ни один ассистент не опубликован, поэтому запускать пока некого. Сначала это должен сделать сотрудник, который управляет ассистентами.',
     },
   'Back to the work': { uz: 'Vazifaga qaytiş', ru: 'Вернуться к задаче' },
   'What assistants have done on “{title}”, and starting a new run.': {
-    uz: 'Yordamçilar “{title}” vazifasida nima qilgani. Yordamçini şu yerdan işga tuşiriş ham mumkin.',
+    uz: '“{title}” vazifasida yordamçilar nima qilgani. Yordamçini şu yerdan işga tuşiriş ham mumkin.',
     ru: 'Что ассистенты сделали по задаче «{title}». Здесь же можно запустить ассистента.',
   },
   'This run': { uz: 'Hozirgi işga tuşiriş', ru: 'Текущий запуск' },
@@ -878,7 +882,7 @@ export const WORK_ITEM: Phrases = {
   },
   'This shows what kind of step each one was. What the model read and wrote is not kept here, and it is deleted when the run ends.':
     {
-      uz: 'Bu yerda faqat qadamlarning turi kórsatiladi. AI modeli óqigan va yozgan matnlar bu yerda saqlanmaydi, işga tuşiriş tugagaç ular óçiriladi.',
+      uz: 'Bu yerda faqat qadamlarning turi kórsatiladi. AI modeli óqigan va yozgan matnlar bu yerda saqlanmaydi, yordamçi işini tugatgaç ular óçiriladi.',
       ru: 'Здесь показано только, какими были шаги. Тексты, которые модель ИИ прочитала и написала, здесь не хранятся и удаляются, когда запуск завершается.',
     },
   'No steps yet.': { uz: 'Hali qadamlar yóq.', ru: 'Шагов пока нет.' },
@@ -925,7 +929,7 @@ export const WORK_ITEM: Phrases = {
   },
   'The agent finished and its result passed the checks. That does not mark the work done: a person still does that.':
     {
-      uz: 'Yordamçi işni tugatdi, natijasi tekşiruvdan ótdi. Bu bilan vazifa bajarilgan hisoblanmaydi: uni “Bajarildi” deb xodim belgilaydi.',
+      uz: 'Yordamçi işni tugatdi, natijasi tekşiruvdan ótdi. Bu vazifa bajarildi degani emas: uni “Bajarildi” deb xodim belgilaydi.',
       ru: 'Ассистент закончил работу, результат прошёл проверку. Сама задача от этого не считается выполненной: отметить это должен сотрудник.',
     },
   'This run did not finish, and it stays that way. To try again, start a new run.': {
@@ -951,7 +955,7 @@ export const WORK_ITEM: Phrases = {
     },
   'We could not confirm what happened. Something may or may not have taken effect outside Ensemus, and Ensemus will not retry it. Check before trying again.':
     {
-      uz: 'Nima bólganini aniqlay olmadik. Taşqi tizimdagi amal bajarilgan bólişi ham, bajarilmagan bólişi ham mumkin. Ensemus uni takrorlamaydi. Qayta urinişdan oldin tekşirib kóring.',
+      uz: 'Nima bólganini aniqlay olmadik. Taşqi tizimda amal bajarilgan ham, bajarilmagan ham bólişi mumkin. Ensemus uni takrorlamaydi. Qayta urinişdan oldin tekşirib kóring.',
       ru: 'Не удалось установить, что произошло. Действие во внешней системе могло выполниться, а могло и нет. Ensemus не будет его повторять. Прежде чем пробовать снова, проверьте это.',
     },
   'This run is in a state this page does not recognise, so it cannot say what the run is doing.': {
@@ -1035,7 +1039,7 @@ export const WORK_ITEM: Phrases = {
     ru: 'Эта модель ИИ не прошла проверку.',
   },
   'This model cannot do what the agent needs.': {
-    uz: 'Yordamçiga kerakli iş bu AI modelining qólidan kelmaydi.',
+    uz: 'Bu AI modeli yordamçiga kerakli işni qila olmaydi.',
     ru: 'Эта модель ИИ не умеет того, что нужно ассистенту.',
   },
   'Falling back to another model was not allowed.': {
@@ -1059,13 +1063,16 @@ export const WORK_ITEM: Phrases = {
     uz: 'Matnda parol yoki kalitga óxşagan ma’lumot topildi, şuning uçun u yuborilmadi.',
     ru: 'В тексте нашлось что-то похожее на пароль или ключ, поэтому он не отправлен.',
   },
-  'Agents were stopped.': { uz: 'Yordamçilar tóxtatilgan.', ru: 'Работа ассистентов остановлена.' },
+  'Agents were stopped.': {
+    uz: 'Yordamçilar tóxtatilgan.',
+    ru: 'Работа ассистентов остановлена.',
+  },
   'The policy could not be read, so this was refused.': {
     uz: 'Qoidalarni óqib bólmadi, şuning uçun ruxsat berilmadi.',
     ru: 'Не удалось прочитать правила, поэтому в действии отказано.',
   },
   'This was refused because something about it was not recognised.': {
-    uz: 'Sórovdagi ma’lumotning bir qismi tizimga noma’lum, şuning uçun ruxsat berilmadi.',
+    uz: 'Sórovda tizimga noma’lum narsa bor, şuning uçun ruxsat berilmadi.',
     ru: 'В действии отказано: часть запроса не распознана.',
   },
   'This agent has not been given that tool.': {
@@ -1077,7 +1084,7 @@ export const WORK_ITEM: Phrases = {
     ru: 'Этому ассистенту запрещено использовать такой инструмент.',
   },
   'The agent asked for a tool that does not exist.': {
-    uz: 'Yordamçi mavjud bólmagan vositani sóradi.',
+    uz: 'Yordamçi sóragan vosita yóq.',
     ru: 'Ассистент запросил инструмент, которого не существует.',
   },
   'The agent’s request to a tool was not valid.': {
@@ -1097,7 +1104,7 @@ export const WORK_ITEM: Phrases = {
     ru: 'Сначала нужно согласование сотрудника.',
   },
   'The person who started this no longer has access.': {
-    uz: 'Yordamçini işga tuşirgan xodimning kiriş huquqi bekor qilingan.',
+    uz: 'Yordamçini işga tuşirgan xodimning endi ruxsati yóq.',
     ru: 'Сотрудник, который запустил ассистента, больше не имеет доступа.',
   },
   'It asked another agent to have more than it has itself.': {
@@ -1129,7 +1136,7 @@ export const WORK_ITEM: Phrases = {
     ru: 'Решение принято по правилу, точная причина неизвестна.',
   },
   'We do not know whether this took effect outside Ensemus, and it will not be retried.': {
-    uz: 'Taşqi tizimdagi amal bajarilgan-bajarilmagani noma’lum. U takrorlanmaydi.',
+    uz: 'Taşqi tizimda amal bajarildimi yoki yóqmi, bilmaymiz. U takrorlanmaydi.',
     ru: 'Неизвестно, выполнено ли это действие во внешней системе. Повторяться оно не будет.',
   },
   'This was refused.': { uz: 'Ruxsat berilmadi.', ru: 'В действии отказано.' },
@@ -1160,7 +1167,7 @@ export const WORK_ITEM: Phrases = {
   'Estimated cost': { uz: 'Taxminiy xarajat', ru: 'Примерная стоимость' },
   Cost: { uz: 'Xarajat', ru: 'Стоимость' },
   'This is an estimate, not a bill. Your model provider’s own figure may differ.': {
-    uz: 'Bu taxminiy summa, tólov uçun hisob emas. AI modeli yetkazib beruvçisining hisobida boşqaça bólişi mumkin.',
+    uz: 'Bu taxminiy summa, tólov uçun hisob emas. AI modeli provayderining hisobida summa boşqaça bólişi mumkin.',
     ru: 'Это примерная сумма, а не счёт. У поставщика модели ИИ она может отличаться.',
   },
   'We have lost contact with Ensemus, so what you see here may be out of date. The run itself is not affected. Trying again.':
@@ -1188,27 +1195,27 @@ export const WORK_ITEM: Phrases = {
   'Review this deliverable': { uz: 'Natijani tekşiring', ru: 'Проверьте результат' },
   'Read the file in its work, check the passages it relies on, and compare it with what the work asks for. Then record your decision.':
     {
-      uz: 'Faylni vazifa sahifasida óqing, u tayangan parçalarni tekşiring va vazifada sóralgan natija bilan soliştiring. Keyin qaroringizni saqlang.',
+      uz: 'Faylni vazifa sahifasida óqing, u asoslangan parçalarni tekşiring va vazifada sóralgan natija bilan soliştiring. Keyin qaroringizni saqlang.',
       ru: 'Прочитайте файл на странице задачи, проверьте фрагменты, на которые он опирается, и сравните его с тем, что требуется в задаче. Затем сохраните своё решение.',
     },
   'Every claim points to a real passage. That does not prove the claims are true, so a person still has to read them.':
     {
-      uz: 'Har bir fikr haqiqiy parçaga tayanadi. Lekin bu fikrlar tóǵri ekanini isbotlamaydi, şuning uçun ularni xodim óqib çiqişi kerak.',
+      uz: 'Har bir fikr haqiqiy parçaga asoslangan. Bu fikrlar tóǵri degani emas, şuning uçun ularni xodim óqib çiqişi kerak.',
       ru: 'Каждое утверждение опирается на реальный фрагмент. Это ещё не доказывает, что утверждения верны, поэтому их должен прочитать сотрудник.',
     },
   'Some claims do not point to a real passage, so this cannot be accepted until a new check passes.':
     {
-      uz: 'Ayrim fikrlar haqiqiy parçaga tayanmaydi. Yangi tekşiruv muvaffaqiyatli ótmaguniça natijani qabul qilib bólmaydi.',
+      uz: 'Ayrim fikrlar haqiqiy parçaga asoslanmagan. Yangi tekşiruvdan ótmagunça natijani qabul qilib bólmaydi.',
       ru: 'Некоторые утверждения не опираются на реальный фрагмент. Принять результат нельзя, пока не пройдена новая проверка.',
     },
   'The check that each claim points to a real passage has not run yet. It can be accepted once that check passes.':
     {
-      uz: 'Fikrlar haqiqiy parçalarga tayanişi hali tekşirilmagan. Bu tekşiruv muvaffaqiyatli ótgandan keyin natijani qabul qiliş mumkin.',
+      uz: 'Fikrlar haqiqiy parçalarga asoslanganmi, hali tekşirilmagan. Tekşiruvdan ótgaç, natijani qabul qiliş mumkin.',
       ru: 'Ещё не проверено, что каждое утверждение опирается на реальный фрагмент. Принять результат можно будет, когда эта проверка будет пройдена.',
     },
   'Latest human decision:': { uz: 'Xodimning oxirgi qarori:', ru: 'Последнее решение сотрудника:' },
   'Passages it relies on': {
-    uz: 'Natija tayangan parçalar',
+    uz: 'Natija asoslangan parçalar',
     ru: 'Фрагменты, на которые опирается результат',
   },
   'No passages are recorded for this deliverable.': {
@@ -1218,7 +1225,7 @@ export const WORK_ITEM: Phrases = {
   'Source passage': { uz: 'Manbadan parça', ru: 'Фрагмент источника' },
   'Source unavailable': { uz: 'Manba mavjud emas', ru: 'Источник недоступен' },
   'This passage is no longer available to you. It cannot support acceptance.': {
-    uz: 'Bu parçani endi kóra olmaysiz. Unga tayanib natijani qabul qilib bólmaydi.',
+    uz: 'Endi bu parçani kóra olmaysiz. Unga asoslanib natijani qabul qilib bólmaydi.',
     ru: 'Этот фрагмент вам больше не доступен. Принять результат на его основании нельзя.',
   },
   'Record my decision': { uz: 'Qarorimni saqlaş', ru: 'Сохранить решение' },

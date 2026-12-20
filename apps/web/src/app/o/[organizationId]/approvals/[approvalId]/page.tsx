@@ -53,34 +53,28 @@ const SENSITIVE = new Set(['confidential', 'restricted']);
 /** What is at stake, said plainly. An action nobody described is treated as a warning, not as safe. */
 function riskOf(toolName: string, classification: string, holdsWork: boolean, t: Text) {
   if (toolName === EMAIL_SEND_TOOL) {
-    const leaves = t(
-      'This leaves your organization, and it cannot be taken back once it goes. Your approval covers exactly what is shown here, so changing any of it needs a new approval.',
-    );
+    const leaves = t('This leaves your organization and cannot be taken back.');
     return SENSITIVE.has(classification)
       ? `${leaves} ${t('This work is sensitive, so check that nothing here should stay inside.')}`
       : leaves;
   }
   if (businessActionWords(toolName))
     return (
-      t(
-        'Approval lets Ensemus attempt exactly the change shown below in the connected system. Changing the proposal needs a new approval.',
-      ) +
+      t('Ensemus attempts exactly the change shown below in the connected system.') +
       (toolName === 'accounting.invoice_draft.create'
         ? ` ${t('Invoice drafts post and pay nothing.')}`
         : '')
     );
   if (toolName !== 'work.review') {
     return t(
-      'Not assessed. Ensemus has no description of this action, so read its technical details before deciding.',
+      'Not assessed: Ensemus does not know this action. Read its technical details before deciding.',
     );
   }
   const stakes = holdsWork
     ? t(
         'This work is paused until you decide. Approving lets it carry on, and denying stops it for good.',
       )
-    : t(
-        'Your decision is recorded as a review of this work, and it does not start or stop anything.',
-      );
+    : t('Recorded as a review of this work: it does not start or stop anything.');
   const sensitivity = SENSITIVE.has(classification)
     ? ` ${t('This work is sensitive, so check that nothing here should stay with fewer people.')}`
     : '';
@@ -224,7 +218,7 @@ export default async function ApprovalPage({
 
   const ifApproved = businessWords
     ? t(
-        'If you approve, Ensemus queues the change. Check its receipt on the Work page to learn whether the connected system accepted it.',
+        'If you approve, Ensemus queues the change. The Work page shows whether the connected system accepted it.',
       )
     : isEmail
       ? t('If you approve, Ensemus sends exactly this, once, through your mail server.')
@@ -238,16 +232,14 @@ export default async function ApprovalPage({
     isMine && pending && requestedByMe ? (
       <p className="notice warn flush">
         {t(
-          'You asked for this approval, so someone else has to decide it. Ask for a new review from another person once this one has closed.',
+          'You asked for this, so someone else has to decide. Once it closes, ask another person.',
         )}
       </p>
     ) : status === 'expired' ? (
       <p className="notice warn flush">
         {t('The time to decide has passed, so this can no longer be approved.')}{' '}
         {holdingWork
-          ? t(
-              'The work it paused stops at the next periodic check, unless someone asks for a new review first.',
-            )
+          ? t('The work it paused stops soon, unless someone asks for a new review first.')
           : approval.holdsWork && work.status === 'cancelled'
             ? t('The work it paused has stopped.')
             : t('Ask for a new review if it is still needed.')}
@@ -256,10 +248,10 @@ export default async function ApprovalPage({
       <p className="notice flush">
         {isEmail
           ? t(
-              'This was closed, so it cannot be spent. Someone changed what would be sent, the work stopped, or the person asked lost access to it.',
+              'This was closed and can no longer be used: the email changed, the work stopped, or the person asked lost access to it.',
             )
           : t(
-              'This was closed without a decision, because the work changed, finished or was reopened, or the person asked lost access to it.',
+              'This was closed without a decision: the work changed, finished or was reopened, or the person asked lost access to it.',
             )}
       </p>
     ) : !isMine && pending ? (
@@ -361,7 +353,7 @@ export default async function ApprovalPage({
                 <h2 id="covers-heading">{t('What this review covers')}</h2>
                 <p>
                   {t.parts(
-                    'The title and objective of {link}, as they stood when this was asked for. The work last changed on {when}.',
+                    'The title and objective of {link} when this was asked for. Last changed on {when}.',
                     {
                       link: <Link href={`${base}/work/${work.id}`}>{work.title}</Link>,
                       when: formatDateTime(work.updatedAt, t.language),
@@ -419,9 +411,7 @@ export default async function ApprovalPage({
                   <p>
                     {ifApproved}{' '}
                     <span className="muted">
-                      {t(
-                        'Your approval covers exactly what is shown here. If anything changes, it needs a new approval.',
-                      )}
+                      {t('This covers only what is shown here. Any change needs a new approval.')}
                     </span>
                   </p>
                   <Label>

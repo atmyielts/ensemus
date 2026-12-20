@@ -6,12 +6,12 @@ import type { Phrases } from '../text';
 export const OUTSIDE: Phrases = {
   'If someone sent you this link, check that it is complete, or ask them to share it with you again.':
     {
-      uz: 'Agar havolani kimdir yuborgan bólsa, u tóliq ekanini tekşiring yoki qayta yuborişni sórang.',
+      uz: 'Havolani kimdir yuborgan bólsa, u tóliqmi, tekşiring yoki qayta yuborişni sórang.',
       ru: 'Если ссылку вам прислали, проверьте, что она скопирована целиком, или попросите прислать её ещё раз.',
     },
   'More help': { uz: 'Qóşimça yordam', ru: 'Дополнительная помощь' },
   'Not signed in yet? {link} and try the link again.': {
-    uz: 'Hali kirmadingizmi? {link} va havolani qayta oçing.',
+    uz: 'Hali hisobingizga kirmadingizmi? {link} va havolani qayta oçing.',
     ru: 'Ещё не вошли? {link} и откройте ссылку снова.',
   },
   'Table: {columns}': { uz: 'Jadval: {columns}', ru: 'Таблица: {columns}' },
@@ -49,7 +49,7 @@ export const OUTSIDE: Phrases = {
   'What happens next': { uz: 'Keyin nima bóladi', ru: 'Что будет дальше' },
   'The person responsible records your report privately, confirms they have it through the channel you agreed, judges how serious it is, and coordinates a fix and anything that needs to be announced. The public status page shows only approved service updates.':
     {
-      uz: 'Mas’ul xodim xabaringizni yopiq tarzda qayd etadi, kelişilgan aloqa kanali orqali uni olganini tasdiqlaydi, muammo qançalik jiddiyligini baholaydi, uni bartaraf etişni va zarur e’lonlarni muvofiqlaştiradi. Xizmat holati sahifasida faqat tasdiqlangan xabarlar çiqadi.',
+      uz: 'Mas’ul xodim xabaringizni yopiq saqlaydi va uni olganini siz bilan kelişilgan yól orqali tasdiqlaydi. Muammo qançalik jiddiyligini baholaydi, uni tuzatiş va kerakli e’lonlarni taşkil qiladi. Xizmat holati sahifasida faqat tasdiqlangan yangiliklar çiqadi.',
       ru: 'Ответственный сотрудник зафиксирует ваше сообщение в закрытом порядке, подтвердит получение по согласованному каналу, оценит серьёзность проблемы, организует её устранение и, если нужно, публичное сообщение. На странице состояния сервиса появляются только согласованные новости.',
     },
   'No response deadline or certification is claimed on this page.': {
@@ -59,12 +59,12 @@ export const OUTSIDE: Phrases = {
   'Testing boundaries': { uz: 'Tekşiriş çegaralari', ru: 'Что нельзя делать при проверке' },
   'Do not access another organization’s data, disrupt the service, take secrets, or try anything with real consequences. Agree the limits of any test with whoever runs Ensemus for your company first.':
     {
-      uz: 'Boşqa taşkilot ma’lumotlariga kirmang, xizmat işiga xalaqit bermang, maxfiy ma’lumotlarni olmang va real oqibatga olib keladigan işlarni qilmang. Har qanday tekşiriş çegaralarini avval kompaniyangizda Ensemus’ni boşqaradigan mutaxassis bilan kelişib oling.',
+      uz: 'Boşqa taşkilot ma’lumotlariga kirmang, xizmat işiga xalaqit bermang, maxfiy ma’lumotlarni olmang va haqiqiy oqibati bóladigan işni qilmang. Har qanday tekşirişning çegarasini avval kompaniyangizda Ensemus’ni boşqaradigan mutaxassis bilan kelişib oling.',
       ru: 'Не открывайте данные других организаций, не нарушайте работу сервиса, не забирайте секретные данные и не делайте ничего с реальными последствиями. Границы любой проверки заранее согласуйте со специалистом, который обслуживает Ensemus в вашей компании.',
     },
   'Safe harbor terms require legal review and have not been approved. This page does not grant testing authorization or promise legal protection.':
     {
-      uz: 'Tekşiruvçilarni huquqiy himoya qiliş şartlari yuridik ekspertizadan ótişi kerak va hali tasdiqlanmagan. Bu sahifa tekşiriş ótkazişga ruxsat bermaydi va huquqiy himoyani va’da qilmaydi.',
+      uz: 'Tekşiruvçilarni huquqiy himoya qiliş şartlarini yuristlar kórib çiqişi kerak, ular hali tasdiqlanmagan. Bu sahifa tekşirişga ruxsat bermaydi va huquqiy himoyani va’da qilmaydi.',
       ru: 'Условия правовой защиты исследователей должны пройти юридическую проверку и пока не утверждены. Эта страница не даёт разрешения на проверку и не обещает правовой защиты.',
     },
   'AI model service': { uz: 'AI modeli xizmati', ru: 'Сервис модели ИИ' },
@@ -126,7 +126,7 @@ export const OUTSIDE: Phrases = {
     },
   'The link may have run out. Choose what we email you from your notification settings in Ensemus instead.':
     {
-      uz: 'Havola muddati tugagan bólişi mumkin. Qaysi xatlarni olişni Ensemus’dagi bildirişnoma sozlamalarida tanlang.',
+      uz: 'Havolaning muddati ótgan bólişi mumkin. Qaysi xatlar kelişini Ensemus’dagi bildirişnoma sozlamalarida tanlang.',
       ru: 'Возможно, срок действия ссылки истёк. Выбрать, какие письма получать, можно в настройках уведомлений в Ensemus.',
     },
   'Your work with us': { uz: 'Siz uçun bajarayotgan işlarimiz', ru: 'Наша работа для вас' },
@@ -135,7 +135,7 @@ export const OUTSIDE: Phrases = {
   'Hello, {name}': { uz: 'Assalomu alaykum, {name}', ru: 'Здравствуйте, {name}' },
   'This is the work we have shared with you. You can comment on it here; the person responsible will see it.':
     {
-      uz: 'Bu yerda siz bilan ulaşilgan vazifalar kórinadi. Şu yerning ózida izoh qoldirişingiz mumkin, uni mas’ul xodim kóradi.',
+      uz: 'Bu yerda sizga oçilgan vazifalar kórinadi. Izohni şu yerda yozişingiz mumkin, uni mas’ul xodim kóradi.',
       ru: 'Здесь собраны задачи, которыми мы с вами поделились. Вы можете оставить комментарий, и ответственный сотрудник его увидит.',
     },
   'Sent.': { uz: 'Yuborildi.', ru: 'Отправлено.' },
@@ -144,25 +144,25 @@ export const OUTSIDE: Phrases = {
     ru: 'Не удалось отправить. Проверьте сообщение и попробуйте ещё раз.',
   },
   'Nothing is shared with you yet.': {
-    uz: 'Hozirça siz bilan heç narsa ulaşilmagan.',
+    uz: 'Sizga hali heç narsa oçilmagan.',
     ru: 'Пока вам ничего не открыли.',
   },
   '{status}, due {date}.': { uz: '{status}. Muddat: {date}.', ru: '{status}. Срок: {date}.' },
   '{status}.': { uz: '{status}.', ru: '{status}.' },
   Us: { uz: 'Biz', ru: 'Мы' },
   'Your comment': { uz: 'Izohingiz', ru: 'Ваш комментарий' },
-  'Stop these emails': { uz: 'Bunday xatlarni olmaslik', ru: 'Не получать такие письма' },
+  'Stop these emails': { uz: 'Bunday xatlarni tóxtatiş', ru: 'Не получать такие письма' },
   'Stop these emails?': {
-    uz: 'Bunday xatlar kelmasinmi?',
+    uz: 'Bunday xatlar tóxtatilsinmi?',
     ru: 'Больше не присылать такие письма?',
   },
   'We’ll stop emailing you about {topic} for this company. You’ll still see everything in your Ensemus inbox, and you can turn emails back on whenever you like.':
     {
-      uz: 'Bu kompaniya bóyiça şu mavzudagi xatlar kelmaydi: {topic}. Barçasi Ensemus’dagi “Xabarlar” bólimida qoladi, xatlarni istalgan vaqtda qayta yoqişingiz mumkin.',
+      uz: 'Bu kompaniya bóyiça şu mavzudagi xatlar endi kelmaydi: {topic}. Hammasi Ensemus’dagi “Xabarlar” bólimida kórinadi. Xatlarni istalgan vaqtda qayta yoqişingiz mumkin.',
       ru: 'По этой компании больше не будут приходить письма на тему: {topic}. Всё по-прежнему будет в разделе «Входящие» в Ensemus, а письма можно снова включить в любой момент.',
     },
   'Choose what we email you from your notification settings in Ensemus instead.': {
-    uz: 'Qaysi xatlarni olişni Ensemus’dagi bildirişnoma sozlamalarida tanlang.',
+    uz: 'Qaysi xatlar kelişini Ensemus’dagi bildirişnoma sozlamalarida tanlang.',
     ru: 'Выбрать, какие письма получать, можно в настройках уведомлений в Ensemus.',
   },
   'problem:Resolved': { uz: 'Bartaraf etildi', ru: 'Устранено' },

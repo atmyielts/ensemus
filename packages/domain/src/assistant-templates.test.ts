@@ -3,13 +3,14 @@ import { ASSISTANT_TEMPLATES, TEMPLATE_TOOLS, templateRole } from './assistant-t
 import { parseRuleDefinition } from './automation-rules';
 
 describe('ready-made department assistants', () => {
-  it('ships the five departments, each once', () => {
+  it('ships the five departments and one for everyone, each once', () => {
     expect(ASSISTANT_TEMPLATES.map((t) => t.key)).toEqual([
       'accountant',
       'hr_onboarding',
       'sales_follow_up',
       'support_triage',
       'procurement',
+      'personal_assistant',
     ]);
   });
 

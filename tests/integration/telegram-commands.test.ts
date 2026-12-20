@@ -32,6 +32,7 @@ import {
   gatherTelegramReplies,
   openAlertDatabase,
   queueTelegramCommand,
+  telegramVoiceAllowed,
 } from '@ensemus/database/alerts';
 import {
   createDelegatedContext,
@@ -292,5 +293,32 @@ describe('working from Telegram', () => {
   it('stops taking commands when the company stops allowing them', async () => {
     await setWorkInTelegram(web.db, owner, false);
     expect(await queueTelegramCommand(mailer.db, chatId, { kind: 'list' }, 60)).toBe('not_enabled');
+  });
+
+  it('says back what was heard, does it once on /yes, and not without an assistant', async () => {
+    const run = async (command: Parameters<typeof queueTelegramCommand>[2]) => {
+      expect(await queueTelegramCommand(mailer.db, chatId, command, 60)).toBe('queued');
+      await runTelegramCommands(worker.db, service, new Date());
+      const [last] = await withTenantTx(worker.db, service, (tx) =>
+        tx.select().from(telegramCommands).orderBy(desc(telegramCommands.receivedAt)).limit(1),
+      );
+      return last?.resultCode;
+    };
+    await setWorkInTelegram(web.db, owner, true);
+    await setTelegramCommands(web.db, owner, { channelId, on: true });
+    expect(await run({ kind: 'yes' })).toBe('NOTHING_HEARD');
+    expect(await run({ kind: 'heard', body: 'Reply to the supplier.' })).toBe('HEARD');
+    // This company has chosen no assistant, so the words are found and nothing is made of them.
+    expect(await run({ kind: 'yes' })).toBe('NO_ASSISTANT');
+    expect(await run({ kind: 'ask', body: 'Reply to the supplier.' })).toBe('NO_ASSISTANT');
+    const made = await withTenantTx(web.db, owner, (tx) =>
+      tx.select().from(workUnits).where(eq(workUnits.title, 'Reply to the supplier.')),
+    );
+    expect(made).toEqual([]);
+  });
+
+  it('listens to voice only where the company allows it', async () => {
+    expect(await telegramVoiceAllowed(mailer.db, chatId, 1000)).toBe('off');
+    expect(await telegramVoiceAllowed(mailer.db, '999999999999', 1000)).toBe('not_enabled');
   });
 });

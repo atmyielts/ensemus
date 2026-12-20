@@ -28,12 +28,21 @@ import {
   ErrorNotice,
   ActionLink,
   BackLink,
+  formatDate,
 } from '@/components/ui';
+import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
 import { OneActionAtATime } from '@/components/one-action-at-a-time';
-import { raiseObjectTypeAction, retryObjectMigrationAction } from '@/server/object-actions';
+import {
+  archiveObjectTypeAction,
+  raiseObjectTypeAction,
+  renameObjectTypeAction,
+  restoreObjectTypeAction,
+  retryObjectMigrationAction,
+} from '@/server/object-actions';
+import { readRecordSort, recordSortChoices, writeRecordSort } from '@/lib/record-sort';
 import { getText, titled } from '@/server/language';
-import { phrases } from '@/lib/text';
+import { phrases, type Text } from '@/lib/text';
 import { requireTenant, orNotFound } from '@/server/tenant';
 export const generateMetadata = titled('Custom type');
 const LEVEL: Record<string, string> = phrases({
@@ -42,6 +51,13 @@ const LEVEL: Record<string, string> = phrases({
   confidential: 'Confidential',
   restricted: 'Restricted',
 });
+/** One value in the list. A record without it, or saved before the field existed, shows a dash. */
+function shown(t: Text, attributes: Record<string, unknown>, key: string) {
+  const value = Object.hasOwn(attributes, key) ? attributes[key] : undefined;
+  if (typeof value === 'boolean') return value ? t('Yes') : t('No');
+  return value === undefined || value === null || value === '' ? '–' : String(value);
+}
+
 export default async function TypePage({
   params,
   searchParams,
@@ -51,8 +67,10 @@ export default async function TypePage({
     after?: string;
     field?: string;
     equals?: string;
+    sort?: string;
     error?: string;
     saved?: string;
+    imported?: string;
   }>;
 }) {
   const t = await getText();
@@ -67,18 +85,31 @@ export default async function TypePage({
     query.field && query.equals !== undefined
       ? { fieldKey: query.field, equals: query.equals }
       : undefined;
+  // A list nobody sorted reads A to Z. An order the type no longer has is refused below, with the rest.
+  const sort = readRecordSort(query.sort) ?? { by: 'name' as const, descending: false };
+  const sorted = writeRecordSort(sort);
   const page = await listObjectRecords(database, context, {
     typeId,
+    sort,
     ...(query.after ? { after: query.after } : {}),
     ...(filter ? { filter } : {}),
   }).catch((e: unknown) => {
     if (!(e instanceof AppError) || e.code !== 'INVALID_INPUT') throw e;
     error = e.code;
-    return listObjectRecords(database, context, { typeId });
+    return listObjectRecords(database, context, {
+      typeId,
+      sort: { by: 'name', descending: false },
+    });
   });
   const manager = canProduct(context.role, 'object_type.manage'),
     migrations = manager ? await listObjectMigrations(database, context, typeId) : [],
-    classes = ['public', 'internal', 'confidential', 'restricted'];
+    classes = ['public', 'internal', 'confidential', 'restricted'],
+    active = type.state === 'active',
+    imported = /^[1-9]\d{0,3}$/.test(query.imported ?? '') ? Number(query.imported) : null,
+    // The field a person sorts by is shown, so the order can be seen.
+    sortKey = typeof sort.by === 'string' ? undefined : sort.by.fieldKey,
+    sortField = type.fields.find((f) => f.key === sortKey),
+    byCreated = sort.by === 'created';
   return (
     <OneActionAtATime>
       <BackLink href={base}>{t('Back to custom records')}</BackLink>
@@ -87,10 +118,13 @@ export default async function TypePage({
         description={t('Each record here follows the same fields. Open one to see or change it.')}
         actions={
           <>
-            {type.state === 'active' && (
-              <ActionLink href={`${path}/new`}>{t('Create record')}</ActionLink>
+            {active && <ActionLink href={`${path}/new`}>{t('Create record')}</ActionLink>}
+            {active && (
+              <ActionLink variant="secondary" href={`${path}/import`}>
+                {t('Import CSV')}
+              </ActionLink>
             )}
-            {manager && (
+            {manager && active && (
               <ActionLink variant="secondary" href={`${path}/edit`}>
                 {t('Edit type fields')}
               </ActionLink>
@@ -99,6 +133,24 @@ export default async function TypePage({
         }
       />
       <ErrorNotice code={error} t={t} />
+      {!active && (
+        <div className="notice">
+          <p>{t('This type is archived. Its records can be read, but not added or changed.')}</p>
+          {manager && (
+            <form action={restoreObjectTypeAction} className="gap-above-small">
+              <input type="hidden" name="organizationId" value={organizationId} />
+              <input type="hidden" name="typeId" value={type.id} />
+              <input type="hidden" name="version" value={type.version} />
+              <SubmitButton className="secondary">{t('Restore this type')}</SubmitButton>
+            </form>
+          )}
+        </div>
+      )}
+      {imported !== null && !error && (
+        <p className="notice good" role="status">
+          {t.count(imported, '{count} record was imported.', '{count} records were imported.')}
+        </p>
+      )}
       {query.saved && (
         <p className="notice good" role="status">
           {t(
@@ -125,8 +177,30 @@ export default async function TypePage({
       <Card asChild>
         <section className="card" aria-labelledby="records-heading">
           <h2 id="records-heading">{t('Records')}</h2>
+          <form method="get" className="inline-form filter">
+            {filter && (
+              <>
+                <input type="hidden" name="field" value={filter.fieldKey} />
+                <input type="hidden" name="equals" value={filter.equals} />
+              </>
+            )}
+            <Label htmlFor="object-sort">
+              {t('Sort by')}
+              <NativeSelect id="object-sort" name="sort" defaultValue={sorted}>
+                {recordSortChoices(type.fields).map((choice) => (
+                  <option key={choice.value} value={choice.value}>
+                    {t(choice.label, choice.field ? { field: choice.field } : undefined)}
+                  </option>
+                ))}
+              </NativeSelect>
+            </Label>
+            <button type="submit" className="secondary">
+              {t('Sort records')}
+            </button>
+          </form>
           {type.fields.some((f) => f.indexed) && (
             <form method="get" className="inline-form filter">
+              {query.sort && <input type="hidden" name="sort" value={sorted} />}
               <Label htmlFor="object-filter-field">
                 {t('Filter by')}
                 <NativeSelect id="object-filter-field" name="field" defaultValue={query.field}>
@@ -153,7 +227,9 @@ export default async function TypePage({
               </button>
               {filter && (
                 <span className="link-line">
-                  <Link href={path}>{t('Clear filter')}</Link>
+                  <Link href={query.sort ? `${path}?sort=${sorted}` : path}>
+                    {t('Clear filter')}
+                  </Link>
                 </span>
               )}
             </form>
@@ -167,6 +243,10 @@ export default async function TypePage({
                 <TableHeader>
                   <TableRow>
                     <TableHead scope="col">{t('Record')}</TableHead>
+                    {sortField && <TableHead scope="col">{sortField.label}</TableHead>}
+                    <TableHead scope="col">
+                      {byCreated ? t('Date created') : t('Last changed')}
+                    </TableHead>
                     <TableHead scope="col">{t('Who can see this')}</TableHead>
                     <TableHead scope="col">{t('Field layout')}</TableHead>
                   </TableRow>
@@ -176,6 +256,10 @@ export default async function TypePage({
                     <TableRow key={r.id}>
                       <TableCell>
                         <Link href={`${base}/records/${r.id}`}>{r.displayName}</Link>
+                      </TableCell>
+                      {sortField && <TableCell>{shown(t, r.attributes, sortField.key)}</TableCell>}
+                      <TableCell>
+                        {formatDate(byCreated ? r.createdAt : r.updatedAt, t.language)}
                       </TableCell>
                       <TableCell>
                         <ClassificationBadge value={r.classification} t={t} />
@@ -197,7 +281,7 @@ export default async function TypePage({
             <Empty title={filter ? t('No records match this filter') : t('No records yet')}>
               {filter
                 ? t('Try another value, or clear the filter to see every record you can read.')
-                : type.state === 'active'
+                : active
                   ? t('Records you create, and records others share with you, appear here.')
                   : t('This type has been archived, so it no longer takes new records.')}
             </Empty>
@@ -205,7 +289,7 @@ export default async function TypePage({
           {page.next && (
             <p className="link-line gap-above">
               <Link
-                href={`${path}?${new URLSearchParams({ after: page.next, ...(filter ? { field: filter.fieldKey, equals: filter.equals } : {}) })}`}
+                href={`${path}?${new URLSearchParams({ after: page.next, sort: sorted, ...(filter ? { field: filter.fieldKey, equals: filter.equals } : {}) })}`}
               >
                 {t('Next records')}
               </Link>
@@ -266,7 +350,7 @@ export default async function TypePage({
           ) : (
             <p className="muted">{t('The fields have not changed since this type was created.')}</p>
           )}
-          {classes.indexOf(type.classification) < 3 && (
+          {active && classes.indexOf(type.classification) < 3 && (
             <details className="gap-above-large">
               <summary>{t('Make records of this type more private')}</summary>
               <p className="gap-above-small">
@@ -294,6 +378,51 @@ export default async function TypePage({
               </form>
             </details>
           )}
+        </section>
+      )}
+      {manager && active && (
+        <section className="settings-section" aria-labelledby="type-heading">
+          <div className="section-intro">
+            <h2 id="type-heading">{t('This type')}</h2>
+          </div>
+          <div className="stack">
+            <details>
+              <summary>{t('Rename this type')}</summary>
+              <form action={renameObjectTypeAction} className="fields gap-above-small">
+                <input type="hidden" name="organizationId" value={organizationId} />
+                <input type="hidden" name="typeId" value={type.id} />
+                <input type="hidden" name="version" value={type.version} />
+                <Label htmlFor="object-type-name">
+                  {t('Type name')}
+                  <Input
+                    id="object-type-name"
+                    name="displayName"
+                    required
+                    maxLength={120}
+                    defaultValue={type.displayName}
+                  />
+                </Label>
+                <div>
+                  <SubmitButton>{t('Save name')}</SubmitButton>
+                </div>
+              </form>
+            </details>
+            <ConfirmForm
+              action={archiveObjectTypeAction}
+              summary={t('Archive this type')}
+              consequence={t(
+                'It takes no new records and leaves the list. Nothing is deleted, and it can be restored.',
+              )}
+              confirmLabel={t('Archive')}
+              fields={
+                <>
+                  <input type="hidden" name="organizationId" value={organizationId} />
+                  <input type="hidden" name="typeId" value={type.id} />
+                  <input type="hidden" name="version" value={type.version} />
+                </>
+              }
+            />
+          </div>
         </section>
       )}
     </OneActionAtATime>

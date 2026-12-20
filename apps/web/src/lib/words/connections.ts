@@ -15,16 +15,16 @@ export const CONNECTIONS: Phrases = {
     ru: 'Предложить внутренний комментарий к обращению',
   },
   'Propose an invoice draft': {
-    uz: 'Hisob-faktura qoralamasini taklif qiliş',
+    uz: 'Hisob-faktura qoralamasini tayyorlaşni taklif qiliş',
     ru: 'Предложить черновик счёта',
   },
   'Creates Work and shares it with the reviewer you choose. After approval, Ensemus attempts exactly the proposed change.':
     {
-      uz: 'Yangi vazifa yaratiladi va siz tanlagan tekşiruvçi uni kóra oladi. Tasdiqlangaç, Ensemus faqat taklif qilingan ózgarişni kiritişga harakat qiladi.',
+      uz: 'Yangi vazifa yaratiladi va uni siz tanlagan tekşiruvçi ham kóradi. U tasdiqlagaç, Ensemus faqat taklif qilingan ózgarişni kiritişga harakat qiladi.',
       ru: 'Будет создана задача, и выбранный вами проверяющий её увидит. После согласования Ensemus попытается внести ровно то изменение, которое предложено.',
     },
   'A draft posts and pays nothing. Someone reviews it in the accounting system.': {
-    uz: 'Qoralama hisob-fakturani ótkazmaydi va heç narsa tólamaydi. Uni buxgalteriya tizimida xodim kórib çiqadi.',
+    uz: 'Bu faqat qoralama: heç narsa ótkazilmaydi va tólanmaydi. Uni buxgalteriya tizimida xodim tekşiradi.',
     ru: 'Черновик ничего не проводит и не оплачивает. Его проверит сотрудник в бухгалтерской системе.',
   },
   'Work title': { uz: 'Vazifa nomi', ru: 'Название задачи' },
@@ -36,7 +36,7 @@ export const CONNECTIONS: Phrases = {
   },
   'Internal note': { uz: 'Içki izoh', ru: 'Внутренний комментарий' },
   'Only an internal note can be proposed here. This does not send a reply to the customer.': {
-    uz: 'Bu yerda faqat içki izoh taklif qiliş mumkin. U mijozga javob bólib yuborilmaydi.',
+    uz: 'Bu yerda faqat içki izoh taklif qiliş mumkin. Mijozga javob yuborilmaydi.',
     ru: 'Здесь можно предложить только внутренний комментарий. Клиенту он не отправляется.',
   },
   'Currency (three-letter code)': {
@@ -47,23 +47,23 @@ export const CONNECTIONS: Phrases = {
   'Memo (optional)': { uz: 'Izoh (ixtiyoriy)', ru: 'Комментарий (необязательно)' },
   'Independent reviewer': { uz: 'Kim tekşirib tasdiqlaydi', ru: 'Кто проверит и согласует' },
   'Choose someone with source access': {
-    uz: 'Taşqi tizimda ruxsati bor xodimni tanlang',
+    uz: 'Taşqi tizimga ruxsati bor xodimni tanlang',
     ru: 'Выберите сотрудника с доступом к внешней системе',
   },
   'Unnamed person': { uz: 'Ismi kórsatilmagan xodim', ru: 'Сотрудник без имени' },
   'Change the proposal': { uz: 'Taklifni ózgartiriş', ru: 'Изменить предложение' },
   'This replaces the earlier proposal and approval. Nothing is attempted until the new proposal is independently approved.':
     {
-      uz: 'Bu avvalgi taklif va uning tasdiǵi órnini bosadi. Yangi taklifni boşqa xodim tasdiqlamaguniça, heç narsa bajarilmaydi.',
+      uz: 'Avvalgi taklif va uning tasdiǵi bekor bóladi. Yangi taklifni boşqa xodim tasdiqlamagunça heç narsa bajarilmaydi.',
       ru: 'Новая версия заменит прежнее предложение и его согласование. Пока её не согласует другой сотрудник, ничего выполняться не будет.',
     },
   'Change the proposed values below. The source record and version stay the same. To change the target, fields or number of invoice lines, start a new proposal.':
     {
-      uz: 'Quyida taklif qilingan qiymatlarni ózgartiring. Taşqi tizimdagi yozuv va uning versiyasi ózgarmaydi. Boşqa yozuv, boşqa maydonlar yoki boşqa sondagi hisob-faktura qatorlari kerak bólsa, yangi taklif yarating.',
+      uz: 'Quyida taklif qilingan qiymatlarni ózgartiring. Taşqi tizimdagi yozuv va uning versiyasi ózgarmaydi. Boşqa yozuv yoki maydonlarni tanlaş, hisob-faktura qatorlari sonini ózgartiriş uçun yangi taklif yarating.',
       ru: 'Измените предложенные значения ниже. Запись во внешней системе и её версия останутся прежними. Чтобы выбрать другую запись, другие поля или другое число строк счёта, создайте новое предложение.',
     },
   'Clear this field instead': {
-    uz: 'Ózgartiriş órniga bu maydonni tozalaş',
+    uz: 'Órniga maydonni bóşatiş',
     ru: 'Вместо этого очистить поле',
   },
   'Who approves the replacement?': {
@@ -71,12 +71,12 @@ export const CONNECTIONS: Phrases = {
     ru: 'Кто согласует новую версию?',
   },
   'Request a replacement review': {
-    uz: 'Yangi variantga tasdiq sóraş',
+    uz: 'Yangi variantni tasdiqlaşni sóraş',
     ru: 'Запросить согласование новой версии',
   },
   'email:From': { uz: 'Kimdan', ru: 'От кого' },
   'No receipt yet, because nobody has said what happened.': {
-    uz: 'Hali tasdiq yóq: natija haqida heç kim ma’lum qilmagan.',
+    uz: 'Hali tasdiq yóq: natijani heç kim aytmagan.',
     ru: 'Подтверждений пока нет: никто ещё не сообщил о результате.',
   },
   'Recorded as sent': { uz: 'Yuborilgan deb qayd etilgan', ru: 'Отмечено как отправленное' },
@@ -98,7 +98,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Согласовано, ещё не отправлено',
   },
   'Sending now': { uz: 'Hozir yuborilmoqda', ru: 'Отправляется' },
-  'Checking what happened': { uz: 'Nima bólgani aniqlanmoqda', ru: 'Выясняется, что произошло' },
+  'Checking what happened': { uz: 'Nima bólgani tekşirilmoqda', ru: 'Выясняется, что произошло' },
   Sent: { uz: 'Yuborilgan', ru: 'Отправлено' },
   'Sent: confirmed by {name}': {
     uz: 'Yuborilgan. Tasdiqlagan xodim: {name}',
@@ -123,19 +123,19 @@ export const CONNECTIONS: Phrases = {
     ru: 'Согласующий отклонил запрос.',
   },
   'Nobody sent it before its approval ran out, so it will not go late.': {
-    uz: 'Tasdiqning amal qiliş muddati tugaguniça yuborilmadi, endi keçikib yuborilmaydi.',
+    uz: 'Tasdiq muddati tugagunça yuborilmadi, endi keçikib ham yuborilmaydi.',
     ru: 'До окончания срока согласования это не отправили, поэтому с опозданием оно уже не уйдёт.',
   },
   'Its approval no longer covered exactly this.': {
-    uz: 'Berilgan tasdiq aynan şu mazmunga tegişli bólmay qoldi.',
+    uz: 'Tasdiq endi aynan şu mazmunga mos kelmaydi.',
     ru: 'Согласование больше не относилось именно к этому содержанию.',
   },
   'Someone changed what would be sent, so this version was replaced.': {
-    uz: 'Yuboriladigan mazmun ózgartirildi, şuning uçun bu variant yangisi bilan almaştirildi.',
+    uz: 'Yuboriladigan mazmun ózgartirildi, şuning uçun bu variant órniga yangisi yaratildi.',
     ru: 'Содержание изменили, поэтому эту версию заменила новая.',
   },
   'The work it belongs to was stopped.': {
-    uz: 'Bu tegişli bólgan vazifa tóxtatilgan.',
+    uz: 'Bu amal tegişli bólgan vazifa tóxtatilgan.',
     ru: 'Задача, к которой это относится, остановлена.',
   },
   'The connection it would go through is no longer active.': {
@@ -147,7 +147,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Не нашлось сервиса, который мог бы это отправить.',
   },
   'The credential for your mail server could not be opened.': {
-    uz: 'Poçta serveringizga kiriş ma’lumotlarini oçib bólmadi.',
+    uz: 'Poçta serveringizning kiriş ma’lumotlarini oçib bólmadi.',
     ru: 'Не удалось получить данные для входа на ваш почтовый сервер.',
   },
   'What was stored no longer matched what was approved, so it was stopped.': {
@@ -167,7 +167,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Аккаунт, через который это должно было уйти, больше этого не разрешает, поэтому ничего не отправлено.',
   },
   'The person who started it, or their access to what it changes, is gone, so nothing was sent.': {
-    uz: 'Buni boşlagan xodim endi taşkilotda emas yoki ózgartirilayotgan ma’lumotga ruxsatini yóqotgan, şuning uçun heç narsa yuborilmadi.',
+    uz: 'Buni boşlagan xodim endi taşkilotda emas yoki ózgartiriladigan ma’lumotga ruxsati qolmagan. Şuning uçun heç narsa yuborilmadi.',
     ru: 'Сотрудника, который это начал, больше нет в организации, или у него больше нет доступа к изменяемым данным, поэтому ничего не отправлено.',
   },
   'Ensemus could not connect to your mail server.': {
@@ -175,7 +175,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Ensemus не смог подключиться к вашему почтовому серверу.',
   },
   'Your mail server did not offer an encrypted connection, so nothing was sent.': {
-    uz: 'Poçta serveringiz şifrlangan ulanişni taklif qilmadi, şuning uçun heç narsa yuborilmadi.',
+    uz: 'Poçta serveringizda şifrlangan ulaniş yóq, şuning uçun heç narsa yuborilmadi.',
     ru: 'Ваш почтовый сервер не предложил зашифрованное соединение, поэтому ничего не отправлено.',
   },
   'Your mail server did not accept the credential.': {
@@ -183,7 +183,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Ваш почтовый сервер не принял данные для входа.',
   },
   'Your mail server stopped answering before the message was handed over.': {
-    uz: 'Poçta serveringiz xat unga topşirilişidan oldin javob bermay qóydi.',
+    uz: 'Xat topşirilişidan oldin poçta serveringiz javob bermay qóydi.',
     ru: 'Ваш почтовый сервер перестал отвечать до того, как письмо было ему передано.',
   },
   'Your mail server was too busy to take it.': {
@@ -203,11 +203,11 @@ export const CONNECTIONS: Phrases = {
     ru: 'Ваш почтовый сервер отклонил письмо.',
   },
   'Your mail server refused a recipient.': {
-    uz: 'Poçta serveringiz qabul qiluvçilardan birini rad etdi.',
+    uz: 'Poçta serveringiz oluvçilardan birini rad etdi.',
     ru: 'Ваш почтовый сервер отклонил одного из получателей.',
   },
   'Your mail server stopped answering after the message was handed over.': {
-    uz: 'Poçta serveringiz xat unga topşirilganidan keyin javob bermay qóydi.',
+    uz: 'Xat topşirilganidan keyin poçta serveringiz javob bermay qóydi.',
     ru: 'Ваш почтовый сервер перестал отвечать после того, как письмо было ему передано.',
   },
   'The connection dropped after the message was handed over.': {
@@ -223,19 +223,19 @@ export const CONNECTIONS: Phrases = {
     ru: 'Ваш почтовый сервер не может сообщить, принял ли он письмо.',
   },
   'The outside system was asked, and found it.': {
-    uz: 'Taşqi tizim tekşirib, buni topdi.',
+    uz: 'Taşqi tizimdan sóraldi, u yerda bu bor ekan.',
     ru: 'Внешняя система проверила и нашла это.',
   },
   'The outside system was asked, and it was not there.': {
-    uz: 'Taşqi tizim tekşirdi, unda bu topilmadi.',
+    uz: 'Taşqi tizimdan sóraldi, u yerda bu yóq ekan.',
     ru: 'Внешняя система проверила и не нашла этого.',
   },
   'Someone looked and said it went.': {
-    uz: 'Xodim tekşirib, yuborilganini ma’lum qildi.',
+    uz: 'Xodim tekşirdi va yuborilganini aytdi.',
     ru: 'Сотрудник проверил и сообщил, что это отправлено.',
   },
   'Someone looked and said it did not go.': {
-    uz: 'Xodim tekşirib, yuborilmaganini ma’lum qildi.',
+    uz: 'Xodim tekşirdi va yuborilmaganini aytdi.',
     ru: 'Сотрудник проверил и сообщил, что это не отправлено.',
   },
   'No more detail was recorded.': {
@@ -243,12 +243,12 @@ export const CONNECTIONS: Phrases = {
     ru: 'Других сведений не записано.',
   },
   'Nothing has been sent. It goes only if the person asked approves exactly what is shown here.': {
-    uz: 'Hali heç narsa yuborilmagan. Tasdiqlovçi aynan şu yerda kórsatilgan mazmunni tasdiqlasagina yuboriladi.',
+    uz: 'Hali heç narsa yuborilmagan. Tasdiqlovçi aynan şu yerda kórsatilgan mazmunni tasdiqlasa, keyin yuboriladi.',
     ru: 'Пока ничего не отправлено. Письмо уйдёт, только если согласующий утвердит именно то, что здесь показано.',
   },
   'It has been approved and has not gone yet. It goes out as soon as Ensemus can reach your mail server.':
     {
-      uz: 'Xat tasdiqlangan, lekin hali yuborilmagan. Ensemus poçta serveringizga ulanişi bilan yuboriladi.',
+      uz: 'Xat tasdiqlangan, lekin hali ketmagan. Ensemus poçta serveringizga ulanişi bilan yuboriladi.',
       ru: 'Письмо согласовано, но ещё не отправлено. Оно уйдёт, как только Ensemus свяжется с вашим почтовым сервером.',
     },
   'Ensemus is handing this to your mail server now.': {
@@ -262,36 +262,36 @@ export const CONNECTIONS: Phrases = {
     },
   'Your mail server accepted this. That is not the same as reaching an inbox: what happens after your mail server takes a message is outside what Ensemus can see.':
     {
-      uz: 'Poçta serveringiz xatni qabul qildi. Bu xat qabul qiluvçiga yetib bordi degani emas: server xatni olganidan keyin nima bólganini Ensemus kóra olmaydi.',
+      uz: 'Poçta serveringiz xatni qabul qildi. Bu xat egasiga yetib bordi degani emas: server xatni olganidan keyin nima bólişini Ensemus kóra olmaydi.',
       ru: 'Ваш почтовый сервер принял письмо. Это не значит, что оно дошло до получателя: что происходит с письмом дальше, Ensemus не видит.',
     },
   '{name} looked and said it went. This rests on what {name} said, and not on your mail server.': {
-    uz: '{name} tekşirib, xat yuborilganini ma’lum qilgan. Bu xodimning sózi, poçta serveringiz tasdiǵi emas.',
+    uz: '{name} tekşirdi va xat yuborilganini aytdi. Bu xodimning sózi, poçta serveringiz buni tasdiqlamagan.',
     ru: 'Проверку провёл сотрудник ({name}): письмо отправлено. Это слова сотрудника, а не подтверждение вашего почтового сервера.',
   },
   'a person looked and said it went. This rests on what a person said, and not on your mail server.':
     {
-      uz: 'Xodim tekşirib, xat yuborilganini ma’lum qilgan. Bu xodimning sózi, poçta serveringiz tasdiǵi emas.',
+      uz: 'Xodim tekşirdi va xat yuborilganini aytdi. Bu xodimning sózi, poçta serveringiz buni tasdiqlamagan.',
       ru: 'Сотрудник проверил и сообщил, что письмо отправлено. Это его слова, а не подтверждение вашего почтового сервера.',
     },
   'This was not sent.': { uz: 'Xat yuborilmagan.', ru: 'Письмо не отправлено.' },
   'To send it, ask again, which needs a new approval.': {
-    uz: 'Yuboriş uçun qaytadan sórov yarating, unga yangi tasdiq kerak bóladi.',
+    uz: 'Yuboriş uçun qaytadan sórov yarating. Unga yangi tasdiq kerak bóladi.',
     ru: 'Чтобы отправить его, создайте запрос ещё раз: понадобится новое согласование.',
   },
   '{name} looked and said it did not go. This rests on what {name} said, and not on your mail server. To send it, ask again, which needs a new approval.':
     {
-      uz: '{name} tekşirib, xat yuborilmaganini ma’lum qilgan. Bu xodimning sózi, poçta serveringiz tasdiǵi emas. Yuboriş uçun qaytadan sórov yarating, unga yangi tasdiq kerak bóladi.',
+      uz: '{name} tekşirdi va xat yuborilmaganini aytdi. Bu xodimning sózi, poçta serveringiz buni tasdiqlamagan. Yuboriş uçun qaytadan sórov yarating. Unga yangi tasdiq kerak bóladi.',
       ru: 'Проверку провёл сотрудник ({name}): письмо не отправлено. Это слова сотрудника, а не подтверждение вашего почтового сервера. Чтобы отправить письмо, создайте запрос ещё раз: понадобится новое согласование.',
     },
   'a person looked and said it did not go. This rests on what a person said, and not on your mail server. To send it, ask again, which needs a new approval.':
     {
-      uz: 'Xodim tekşirib, xat yuborilmaganini ma’lum qilgan. Bu xodimning sózi, poçta serveringiz tasdiǵi emas. Yuboriş uçun qaytadan sórov yarating, unga yangi tasdiq kerak bóladi.',
+      uz: 'Xodim tekşirdi va xat yuborilmaganini aytdi. Bu xodimning sózi, poçta serveringiz buni tasdiqlamagan. Yuboriş uçun qaytadan sórov yarating. Unga yangi tasdiq kerak bóladi.',
       ru: 'Сотрудник проверил и сообщил, что письмо не отправлено. Это его слова, а не подтверждение вашего почтового сервера. Чтобы отправить письмо, создайте запрос ещё раз: понадобится новое согласование.',
     },
   'The attempt could have gone through, and your mail server cannot say. Ensemus will not try again by itself. Search your mail server’s log for the Message-ID shown here, then say what you found.':
     {
-      uz: 'Xat ketgan bólişi mumkin, poçta serveringiz esa buni ayta olmaydi. Ensemus ózi qayta yubormaydi. Poçta serveringiz jurnalidan şu yerda kórsatilgan Message-ID bóyiça qidiring va nima topganingizni yozing.',
+      uz: 'Xat ketgan bólişi mumkin, lekin poçta serveringiz buni aniq ayta olmaydi. Ensemus ózi qayta yubormaydi. Poçta serveringiz jurnalidan şu yerdagi Message-ID bóyiça qidiring va nima topganingizni yozing.',
       ru: 'Письмо могло уйти, но ваш почтовый сервер не может это подтвердить. Сам Ensemus повторять отправку не будет. Найдите в журнале почтового сервера указанный здесь Message-ID и сообщите, что вы обнаружили.',
     },
   'This was not sent, and it never will be.': {
@@ -299,34 +299,34 @@ export const CONNECTIONS: Phrases = {
     ru: 'Это не отправлено и уже не будет отправлено.',
   },
   'Ensemus cannot describe this status. Do not rely on it having gone or not.': {
-    uz: 'Ensemus bu holatni tavsiflay olmaydi. Yuborilgan yoki yuborilmagan deb hisoblamang.',
+    uz: 'Bu holat Ensemus’ga noma’lum. Yuborilgan yoki yuborilmagan deb óylamang.',
     ru: 'Ensemus не может описать этот статус. Не считайте, что это отправлено или не отправлено.',
   },
   'Not recognized': { uz: 'Noma’lum', ru: 'Не распознано' },
   'On your mail server’s word': {
-    uz: 'Poçta serveringiz ma’lumotiga kóra',
+    uz: 'Poçta serveringiz aytişiça',
     ru: 'По данным вашего почтового сервера',
   },
   'On your mail server’s word, when asked afterwards': {
-    uz: 'Poçta serveringizdan keyinroq sóralganda olingan ma’lumotga kóra',
+    uz: 'Keyin sóralganda poçta serveringiz aytişiça',
     ru: 'По данным вашего почтового сервера, запрошенным позже',
   },
   'On the word of {name}, who looked': {
-    uz: 'Tekşirgan xodimning sóziga kóra: {name}',
+    uz: 'Tekşirgan xodim aytişiça: {name}',
     ru: 'Со слов сотрудника, который проверил: {name}',
   },
   'On the word of someone no longer here, who looked': {
-    uz: 'Tekşirgan, lekin endi taşkilotda yóq xodimning sóziga kóra',
+    uz: 'Tekşirgan xodim aytişiça, u endi taşkilotda emas',
     ru: 'Со слов проверившего сотрудника, которого больше нет в организации',
   },
   'On Ensemus’s own record, because nothing was sent': {
-    uz: 'Ensemus’ning óz qaydiga kóra, çunki heç narsa yuborilmagan',
+    uz: 'Ensemus’ning óz qaydi bóyiça, çunki heç narsa yuborilmagan',
     ru: 'По записям самого Ensemus, так как ничего не отправлялось',
   },
   'What did you find?': { uz: 'Nimani aniqladingiz?', ru: 'Что вы выяснили?' },
   'It went: I found it': { uz: 'Yuborilgan: men uni topdim', ru: 'Отправлено: запись найдена' },
   'It did not go: it is not there': {
-    uz: 'Yuborilmagan: u yerda yóq',
+    uz: 'Yuborilmagan: u yerda yóq ekan',
     ru: 'Не отправлено: записи нет',
   },
   'How do you know?': { uz: 'Buni qanday aniqladingiz?', ru: 'Как вы это выяснили?' },
@@ -336,7 +336,7 @@ export const CONNECTIONS: Phrases = {
   },
   'This records your word and sends nothing. If you say it did not go, sending it means asking again, and that needs a new approval.':
     {
-      uz: 'Bu yerda faqat sizning javobingiz qayd etiladi, heç narsa yuborilmaydi. Agar yuborilmagan deb belgilasangiz, yuboriş uçun qaytadan sórov yaratiş va yangi tasdiq oliş kerak bóladi.',
+      uz: 'Bu yerda faqat javobingiz yoziladi, heç narsa yuborilmaydi. “Yuborilmagan” desangiz, yuboriş uçun qaytadan sórov yaratiş va yangi tasdiq oliş kerak bóladi.',
       ru: 'Здесь только записывается ваш ответ, ничего не отправляется. Если вы укажете, что отправки не было, понадобится новый запрос и новое согласование.',
     },
   'Record what I found': { uz: 'Natijani qayd etiş', ru: 'Записать результат' },
@@ -372,7 +372,7 @@ export const CONNECTIONS: Phrases = {
   'Requester reference': { uz: 'Murojaat qiluvçi kodi', ru: 'Код заявителя' },
   'Ticket reference': { uz: 'Murojaat raqami', ru: 'Номер обращения' },
   'Author reference': { uz: 'Muallif kodi', ru: 'Код автора' },
-  'Posted at': { uz: 'Yozilgan vaqti', ru: 'Время публикации' },
+  'Posted at': { uz: 'Yozilgan vaqt', ru: 'Время публикации' },
   Number: { uz: 'Son', ru: 'Число' },
   'Vendor reference': { uz: 'Yetkazib beruvçi kodi', ru: 'Код поставщика' },
   Direction: { uz: 'Yónaliş', ru: 'Направление' },
@@ -380,20 +380,20 @@ export const CONNECTIONS: Phrases = {
   'record:Name': { uz: 'Ismi yoki nomi', ru: 'Имя или название' },
   'Not provided': { uz: 'Kórsatilmagan', ru: 'Не указано' },
   'Nothing has been sent. An independent reviewer must approve the exact proposal first.': {
-    uz: 'Hali heç narsa yuborilmagan. Avval boşqa tekşiruvçi aynan şu taklifni tasdiqlaşi kerak.',
+    uz: 'Hali heç narsa yuborilmagan. Avval aynan şu taklifni boşqa xodim tekşirib, tasdiqlaşi kerak.',
     ru: 'Пока ничего не отправлено. Сначала именно это предложение должен согласовать другой сотрудник.',
   },
   'The proposal is approved and waiting to be attempted in the connected system.': {
-    uz: 'Taklif tasdiqlangan va ulangan tizimga yuborilişini kutmoqda.',
+    uz: 'Taklif tasdiqlangan, ulangan tizimga yuborilişi kutilmoqda.',
     ru: 'Предложение согласовано и ожидает выполнения в подключённой системе.',
   },
   'Ensemus has recorded an attempt and is contacting the connected system.': {
-    uz: 'Ensemus urinişni qayd etdi va ulangan tizim bilan boǵlanmoqda.',
+    uz: 'Ensemus yuborişni boşladi va ulangan tizim bilan boǵlanmoqda.',
     ru: 'Ensemus записал попытку и связывается с подключённой системой.',
   },
   'The attempt has no definite answer yet. Ensemus is checking what happened before any further attempt.':
     {
-      uz: 'Hozirça aniq javob yóq. Ensemus yana urinişdan oldin nima bólganini tekşirmoqda.',
+      uz: 'Hozirça aniq javob yóq. Ensemus qayta urinişdan oldin nima bólganini tekşirmoqda.',
       ru: 'Определённого ответа пока нет. Прежде чем пробовать снова, Ensemus выясняет, что произошло.',
     },
   'The connected system accepted this action. Check the source record for its resulting state.': {
@@ -402,32 +402,32 @@ export const CONNECTIONS: Phrases = {
   },
   '{name} reported that the change was sent. This is their finding; the connected system did not confirm it.':
     {
-      uz: '{name} ózgariş yuborilganini ma’lum qilgan. Bu xodimning xulosasi, ulangan tizim uni tasdiqlamagan.',
+      uz: '{name} ózgariş yuborilganini aytdi. Bu xodimning xulosasi, ulangan tizim buni tasdiqlamagan.',
       ru: 'По сообщению сотрудника ({name}), изменение отправлено. Это его вывод: подключённая система этого не подтвердила.',
     },
   'Someone no longer here reported that the change was sent. This is their finding; the connected system did not confirm it.':
     {
-      uz: 'Endi taşkilotda bólmagan xodim ózgariş yuborilganini ma’lum qilgan. Bu uning xulosasi, ulangan tizim uni tasdiqlamagan.',
+      uz: 'Ózgariş yuborilganini aytgan xodim endi taşkilotda emas. Bu uning xulosasi, ulangan tizim buni tasdiqlamagan.',
       ru: 'Сотрудник, которого больше нет в организации, сообщил, что изменение отправлено. Это его вывод: подключённая система этого не подтвердила.',
     },
   'The change may have happened. Ensemus will not retry it by itself. Check the connected system using the request key below, then record what you found.':
     {
-      uz: 'Ózgariş amalga oşgan bólişi mumkin. Ensemus ózi qayta urinmaydi. Quyidagi sórov kaliti bóyiça ulangan tizimni tekşiring, sóng nima topganingizni yozing.',
+      uz: 'Ózgariş kiritilgan bólişi mumkin. Ensemus ózi qayta urinmaydi. Quyidagi sórov kaliti bóyiça ulangan tizimni tekşiring, keyin nima topganingizni yozing.',
       ru: 'Изменение могло произойти. Сам Ensemus повторять его не будет. Проверьте подключённую систему по ключу запроса ниже и запишите, что вы выяснили.',
     },
   '{name} reported that it was not sent. This rests on their finding. Asking again needs a new approval.':
     {
-      uz: '{name} yuborilmaganini ma’lum qilgan. Bu xodimning xulosasiga asoslangan. Qayta sóraş uçun yangi tasdiq kerak.',
+      uz: '{name} yuborilmaganini aytdi. Bu xodimning xulosasi. Qayta sóraş uçun yangi tasdiq kerak.',
       ru: 'По сообщению сотрудника ({name}), это не отправлено. Вывод основан на его проверке. Для повторного запроса нужно новое согласование.',
     },
   'Someone no longer here reported that it was not sent. This rests on their finding. Asking again needs a new approval.':
     {
-      uz: 'Endi taşkilotda bólmagan xodim yuborilmaganini ma’lum qilgan. Bu uning xulosasiga asoslangan. Qayta sóraş uçun yangi tasdiq kerak.',
+      uz: 'Yuborilmaganini aytgan xodim endi taşkilotda emas. Bu uning xulosasi. Qayta sóraş uçun yangi tasdiq kerak.',
       ru: 'Сотрудник, которого больше нет в организации, сообщил, что это не отправлено. Вывод основан на его проверке. Для повторного запроса нужно новое согласование.',
     },
   'This action was not sent, or the connected system definitely refused it. Asking again creates a new proposal that needs another approval.':
     {
-      uz: 'Bu amal yuborilmagan yoki ulangan tizim uni aniq rad etgan. Qayta sóralsa, yangi taklif yaratiladi va unga yana tasdiq kerak bóladi.',
+      uz: 'Bu amal yuborilmagan yoki ulangan tizim uni aniq rad etgan. Qayta sórasangiz, yangi taklif yaratiladi va uni yana tasdiqlaş kerak bóladi.',
       ru: 'Действие не отправлено, или подключённая система его однозначно отклонила. Повторный запрос создаст новое предложение, которое тоже нужно согласовать.',
     },
   'This proposal cannot be sent. A changed proposal needs a new independent approval.': {
@@ -435,39 +435,39 @@ export const CONNECTIONS: Phrases = {
     ru: 'Это предложение отправить нельзя. Изменённое предложение должен заново согласовать другой сотрудник.',
   },
   'This outcome cannot be described safely. Check its receipts before relying on it.': {
-    uz: 'Natijani aniq aytib bólmaydi. Unga tayanişdan oldin quyidagi natija tasdiqlarini kóring.',
+    uz: 'Natijani aniq aytib bólmaydi. Unga tayanişdan oldin natija tasdiqlarini tekşiring.',
     ru: 'Результат не удаётся описать точно. Прежде чем на него полагаться, посмотрите подтверждения результата ниже.',
   },
   'On the connected system’s word': {
-    uz: 'Ulangan tizim ma’lumotiga kóra',
+    uz: 'Ulangan tizim aytişiça',
     ru: 'По данным подключённой системы',
   },
   'On the connected system’s word when checked afterwards': {
-    uz: 'Ulangan tizimning keyingi tekşiruvdagi ma’lumotiga kóra',
+    uz: 'Keyin tekşirilganda ulangan tizim aytişiça',
     ru: 'По данным подключённой системы при последующей проверке',
   },
   'Reported by {name}, after checking': {
-    uz: 'Tekşirib ma’lum qilgan xodim: {name}',
+    uz: 'Tekşirib aytgan xodim: {name}',
     ru: 'Сообщил после проверки: {name}',
   },
   'Reported by someone no longer here, after checking': {
-    uz: 'Endi taşkilotda bólmagan xodim tekşirib ma’lum qilgan',
+    uz: 'Tekşirib aytgan xodim endi taşkilotda emas',
     ru: 'Сообщил после проверки сотрудник, которого больше нет в организации',
   },
   'From Ensemus’s records; nothing was sent': {
-    uz: 'Ensemus qaydlariga kóra; heç narsa yuborilmagan',
+    uz: 'Ensemus qaydi bóyiça; heç narsa yuborilmagan',
     ru: 'По записям Ensemus; ничего не отправлено',
   },
   'No recognized basis was recorded': {
-    uz: 'Ma’lumot manbasi qayd etilmagan',
+    uz: 'Ma’lumot qayerdan olingani yozilmagan',
     ru: 'Источник сведений не указан',
   },
   'Current source or Work access no longer permits this change.': {
-    uz: 'Taşqi tizimdagi yoki vazifadagi hozirgi ruxsatlar bu ózgarişga yól qóymaydi.',
+    uz: 'Taşqi tizim yoki vazifaga ruxsatingiz bu ózgariş uçun endi yetarli emas.',
     ru: 'Текущие права во внешней системе или в задаче больше не позволяют внести это изменение.',
   },
   'The connection no longer has the scopes needed for this change.': {
-    uz: 'Ulanişda bu ózgariş uçun zarur ruxsatlar endi yóq.',
+    uz: 'Ulanişda bu ózgariş uçun kerakli ruxsatlar endi yóq.',
     ru: 'У подключения больше нет разрешений, нужных для этого изменения.',
   },
   'The source snapshot or exact proposal no longer matches.': {
@@ -495,7 +495,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Через это подключение нельзя выполнять действия.',
   },
   'The connection credential could not be used.': {
-    uz: 'Ulanişning kiriş ma’lumotlaridan foydalanib bólmadi.',
+    uz: 'Ulanişning kiriş ma’lumotlari işlamadi.',
     ru: 'Не удалось использовать данные для входа этого подключения.',
   },
   'A new proposal replaced this one.': {
@@ -513,7 +513,7 @@ export const CONNECTIONS: Phrases = {
   },
   'The lookup did not find the change. Its certainty depends on the connection’s verification capability.':
     {
-      uz: 'Tekşiruvda ózgariş topilmadi. Bu natija qançalik işonçli ekani ulanişning tekşiriş imkoniyatlariga boǵliq.',
+      uz: 'Tekşiruvda ózgariş topilmadi. Bunga qançalik işoniş mumkinligi ulaniş nimalarni tekşira olişiga boǵliq.',
       ru: 'При проверке изменение не найдено. Насколько это надёжно, зависит от того, что умеет проверять подключение.',
     },
   'The reviewer denied this proposal.': {
@@ -521,11 +521,11 @@ export const CONNECTIONS: Phrases = {
     ru: 'Проверяющий отклонил это предложение.',
   },
   'The approval expired.': {
-    uz: 'Tasdiqning amal qiliş muddati tugagan.',
+    uz: 'Tasdiq muddati tugagan.',
     ru: 'Срок действия согласования истёк.',
   },
   'The approval no longer permits this action.': {
-    uz: 'Berilgan tasdiq endi bu amalga ruxsat bermaydi.',
+    uz: 'Tasdiq endi bu amalga ruxsat bermaydi.',
     ru: 'Согласование больше не разрешает это действие.',
   },
   'No further verified detail is available.': {
@@ -544,36 +544,39 @@ export const CONNECTIONS: Phrases = {
     ru: 'Правила вашей компании это разрешают.',
   },
   'The information is more sensitive than this kind of AI model may receive.': {
-    uz: 'Bu ma’lumotning maxfiylik darajasi bunday AI modeli uçun ruxsat etilganidan yuqori.',
+    uz: 'Ma’lumot juda maxfiy, bunday AI modeliga berib bólmaydi.',
     ru: 'Уровень конфиденциальности этих данных выше, чем разрешено для моделей ИИ такого типа.',
   },
   'This AI model is not approved for information this sensitive.': {
-    uz: 'Bu AI modeli bunday maxfiy ma’lumot uçun tasdiqlanmagan.',
+    uz: 'Bu AI modeliga bunday maxfiy ma’lumot bilan işlaşga ruxsat berilmagan.',
     ru: 'Эта модель ИИ не одобрена для столь конфиденциальных данных.',
   },
   'This AI model is not approved for this use.': {
-    uz: 'Bu AI modeli bunday maqsad uçun tasdiqlanmagan.',
+    uz: 'Bu AI modelini bunday maqsadda işlatişga ruxsat berilmagan.',
     ru: 'Эта модель ИИ не одобрена для такой задачи.',
   },
   'The AI model runs outside the region it must stay in.': {
-    uz: 'AI modeli ruxsat etilgan hududdan taşqarida işlaydi.',
+    uz: 'AI modeli belgilangan hududdan taşqarida işlaydi.',
     ru: 'Модель ИИ работает за пределами разрешённого региона.',
   },
   'The AI model has no confirmed region, and one is required.': {
-    uz: 'AI modeli uçun hudud tasdiqlanmagan, bu esa şart.',
+    uz: 'AI modeli qaysi hududda işlaşi tasdiqlanmagan, bu esa şart.',
     ru: 'Для модели ИИ не подтверждён регион, а это обязательно.',
   },
   'Your company requires its data to stay in a region this would leave.': {
-    uz: 'Kompaniyangiz ma’lumotlari muayyan hududdan çiqmasligi kerak, bu holda esa çiqib ketar edi.',
+    uz: 'Kompaniyangiz ma’lumotlari belgilangan hududdan çiqmasligi kerak, bu holda esa çiqib ketardi.',
     ru: 'По требованию вашей компании данные не должны покидать определённый регион, а здесь они бы его покинули.',
   },
   'The terms for this AI model have not been recorded.': {
     uz: 'Bu AI modelidan foydalaniş şartlari qayd etilmagan.',
     ru: 'Условия использования этой модели ИИ не зафиксированы.',
   },
-  'The AI model is turned off.': { uz: 'AI modeli óçirib qóyilgan.', ru: 'Модель ИИ выключена.' },
+  'The AI model is turned off.': {
+    uz: 'AI modeli óçirib qóyilgan.',
+    ru: 'Модель ИИ выключена.',
+  },
   'The AI model’s settings changed while this was being decided.': {
-    uz: 'Qaror qabul qilinayotgan paytda AI modelining sozlamalari ózgardi.',
+    uz: 'Qaror qilinayotganda AI modelining sozlamalari ózgarib qoldi.',
     ru: 'Настройки модели ИИ изменились, пока принималось решение.',
   },
   'The AI model has not passed its checks for this use.': {
@@ -581,19 +584,19 @@ export const CONNECTIONS: Phrases = {
     ru: 'Модель ИИ не прошла проверку для такой задачи.',
   },
   'The AI model cannot do what this needs.': {
-    uz: 'AI modeli buning uçun kerakli işni bajara olmaydi.',
+    uz: 'AI modeli bu işni bajara olmaydi.',
     ru: 'Модель ИИ не умеет того, что здесь требуется.',
   },
   'The first AI model was unavailable, and no substitute is allowed.': {
-    uz: 'Birinçi AI modeli işlamadi, uni boşqasi bilan almaştirişga esa ruxsat yóq.',
+    uz: 'Birinçi AI modeli işlamadi, boşqasini işlatişga esa ruxsat yóq.',
     ru: 'Первая модель ИИ была недоступна, а заменять её другой не разрешено.',
   },
   'Using this AI model would have charged a different account.': {
-    uz: 'Bu AI modelidan foydalanilsa, xarajat boşqa hisobdan olinar edi.',
+    uz: 'Bu AI modeli işlatilsa, pul boşqa hisobdan yeçilardi.',
     ru: 'При использовании этой модели ИИ расход списался бы с другого счёта.',
   },
   'No approved AI model fits.': {
-    uz: 'Mos keladigan tasdiqlangan AI modeli yóq.',
+    uz: 'Mos keladigan ruxsat etilgan AI modeli yóq.',
     ru: 'Нет подходящей одобренной модели ИИ.',
   },
   'The spending limit has been reached.': {
@@ -605,7 +608,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Лимит расходов ещё не задан.',
   },
   'The AI model has no prices set, so its cost could not be tracked.': {
-    uz: 'AI modeli uçun narxlar kiritilmagan, şuning uçun xarajatni hisoblab bólmas edi.',
+    uz: 'AI modelining narxi kiritilmagan, şuning uçun xarajatni hisoblab bólmasdi.',
     ru: 'Для модели ИИ не заданы цены, поэтому учесть расход было бы невозможно.',
   },
   'It looked like it contained a password or key.': {
@@ -621,7 +624,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Не удалось прочитать правила, поэтому ничего не отправлено.',
   },
   'Something about the request was not recognised, so nothing was sent.': {
-    uz: 'Sórovning bir qismi tuşunarsiz bóldi, şuning uçun heç narsa yuborilmadi.',
+    uz: 'Sórovda tuşunarsiz joy bor edi, şuning uçun heç narsa yuborilmadi.',
     ru: 'Часть запроса не удалось распознать, поэтому ничего не отправлено.',
   },
   'The assistant was not given this ability.': {
@@ -629,15 +632,15 @@ export const CONNECTIONS: Phrases = {
     ru: 'Ассистенту не дано разрешение на это действие.',
   },
   'The assistant is set up never to do this.': {
-    uz: 'Yordamçi sozlamalarida bu amal butunlay taqiqlangan.',
+    uz: 'Yordamçiga bu amal sozlamalarda butunlay taqiqlangan.',
     ru: 'В настройках ассистента это действие полностью запрещено.',
   },
   'The assistant asked for an ability that does not exist.': {
-    uz: 'Yordamçi mavjud bólmagan amalni bajarmoqçi bóldi.',
+    uz: 'Yordamçi yóq amalni bajarmoqçi bóldi.',
     ru: 'Ассистент запросил действие, которого не существует.',
   },
   'The assistant’s request was incomplete or not understood.': {
-    uz: 'Yordamçining sórovi tóliq emas yoki tuşunarsiz edi.',
+    uz: 'Yordamçining sórovi çala yoki tuşunarsiz edi.',
     ru: 'Запрос ассистента был неполным или непонятным.',
   },
   'The assistant has no access to that item.': {
@@ -645,7 +648,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'У ассистента нет доступа к этому объекту.',
   },
   'It would have deleted or overwritten something.': {
-    uz: 'Bu nimanidir óçirib yuborar yoki ustidan yozar edi.',
+    uz: 'Bu amal nimanidir óçirib yoki ustidan yozib yuborardi.',
     ru: 'Это удалило бы или перезаписало данные.',
   },
   'A person has to approve it first.': {
@@ -653,19 +656,19 @@ export const CONNECTIONS: Phrases = {
     ru: 'Сначала это должен согласовать сотрудник.',
   },
   'The person who started it is no longer active here.': {
-    uz: 'Buni işga tuşirgan xodim endi taşkilotda faol emas.',
+    uz: 'Buni boşlagan xodim endi taşkilotda faol emas.',
     ru: 'У сотрудника, который это запустил, больше нет доступа к организации.',
   },
   'It would have given another assistant more access than it has.': {
-    uz: 'Boşqa yordamçi ózidagidan kóproq ruxsat olgan bólar edi.',
+    uz: 'Boşqa yordamçi ózidagidan kóproq ruxsat olib qolardi.',
     ru: 'Другой ассистент получил бы больше прав, чем у него есть.',
   },
   'Too many assistants had already handed the task on.': {
-    uz: 'Vazifa bir yordamçidan boşqasiga juda kóp marta topşirilgan.',
+    uz: 'Vazifa bir yordamçidan boşqasiga juda kóp marta ótkazilgan.',
     ru: 'Задачу уже передавали от ассистента к ассистенту слишком много раз.',
   },
   'The assistant had already asked the most helpers allowed.': {
-    uz: 'Yordamçi ruxsat etilgan eng kóp sondagi boşqa yordamçilarni allaqaçon jalb qilgan.',
+    uz: 'Yordamçi boşqa yordamçilardan sóraş çegarasiga yetgan.',
     ru: 'Ассистент уже привлёк максимально допустимое число других ассистентов.',
   },
   'The connected account was not given permission for this.': {
@@ -677,7 +680,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Подключённый аккаунт принадлежит другому сотруднику.',
   },
   'The connected account is the wrong kind for this.': {
-    uz: 'Ulangan hisobning turi bunga tóǵri kelmaydi.',
+    uz: 'Ulangan hisob turi bunga tóǵri kelmaydi.',
     ru: 'Подключённый аккаунт не того вида, который здесь нужен.',
   },
   'Your company’s rules do not allow it.': {
@@ -701,27 +704,27 @@ export const CONNECTIONS: Phrases = {
     ru: 'Документ подготовлен для другой модели ИИ.',
   },
   'It could not be confirmed as allowed, so nothing was sent.': {
-    uz: 'Ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.',
+    uz: 'Bunga ruxsat bor-yóqligi aniq bólmadi, şuning uçun heç narsa yuborilmadi.',
     ru: 'Не удалось подтвердить, что это разрешено, поэтому ничего не отправлено.',
   },
   'Played by a script. No AI model was called.': {
-    uz: 'Bu qadam tayyor ssenariy bóyiça ótdi. AI modeliga murojaat qilinmadi.',
+    uz: 'Bu qadam tayyor ssenariy bóyiça ótdi. AI modeli işlatilmadi.',
     ru: 'Шаг прошёл по готовому сценарию. К модели ИИ не обращались.',
   },
   'It may read this.': {
-    uz: 'Yordamçiga buni óqişga ruxsat bor.',
+    uz: 'Yordamçi buni óqişi mumkin.',
     ru: 'Ассистенту разрешено это читать.',
   },
   'It may prepare a draft.': {
-    uz: 'Yordamçiga qoralama tayyorlaşga ruxsat bor.',
+    uz: 'Yordamçi qoralama tayyorlaşi mumkin.',
     ru: 'Ассистенту разрешено подготовить черновик.',
   },
   'It may ask this assistant.': {
-    uz: 'Yordamçiga bu yordamçidan sóraşga ruxsat bor.',
+    uz: 'Yordamçi bu yordamçidan sóraşi mumkin.',
     ru: 'Ассистенту разрешено обратиться к этому ассистенту.',
   },
   'It stops here until a person approves.': {
-    uz: 'Xodim tasdiqlamaguniça şu yerda tóxtaydi.',
+    uz: 'Xodim tasdiqlamagunça şu yerda tóxtab turadi.',
     ru: 'Здесь процесс остановится, пока сотрудник не согласует.',
   },
   'It asks a person to approve this first.': {
@@ -729,27 +732,27 @@ export const CONNECTIONS: Phrases = {
     ru: 'Сначала запрашивает согласование у сотрудника.',
   },
   'A person decides this step.': {
-    uz: 'Bu qadamda xodim qaror qiladi.',
+    uz: 'Bu qadamda qarorni xodim qabul qiladi.',
     ru: 'На этом шаге решает сотрудник.',
   },
   'It finished with what was asked for.': {
-    uz: 'Sóralgan natija bilan yakunlandi.',
+    uz: 'Sóralgan natija bilan tugadi.',
     ru: 'Завершено с ожидаемым результатом.',
   },
   'It would create a piece of work for a person.': {
-    uz: 'Xodim uçun vazifa yaratilgan bólar edi.',
+    uz: 'Xodimga vazifa yaratilardi.',
     ru: 'Была бы создана задача для сотрудника.',
   },
   'The assistant would have the access of whoever starts it.': {
-    uz: 'Yordamçi uni işga tuşirgan xodimning ruxsatlari bilan işlar edi.',
+    uz: 'Yordamçi uni kim işga tuşirsa, óşa xodimning ruxsatlari bilan işlardi.',
     ru: 'Ассистент работал бы с правами того, кто его запустил.',
   },
   'What shows it is done would be checked here.': {
-    uz: 'Bajarilganini tasdiqlovçi ma’lumot şu yerda tekşirilar edi.',
+    uz: 'Iş bajarilganini tasdiqlovçi ma’lumot şu yerda tekşirilardi.',
     ru: 'Здесь проверялось бы подтверждение выполнения.',
   },
   'The rehearsal stopped before this step.': {
-    uz: 'Sinov bu qadamgaça yetmay tóxtadi.',
+    uz: 'Sinov bu qadamga yetmay tóxtadi.',
     ru: 'Пробный запуск остановился до этого шага.',
   },
   'It was not given this ability.': {
@@ -757,19 +760,19 @@ export const CONNECTIONS: Phrases = {
     ru: 'На это действие у ассистента не было разрешения.',
   },
   'It tried to use something it is never allowed to use.': {
-    uz: 'Yordamçi ózi uçun butunlay taqiqlangan amalni bajarmoqçi bóldi.',
+    uz: 'Yordamçi óziga butunlay taqiqlangan amalni bajarmoqçi bóldi.',
     ru: 'Ассистент попытался сделать то, что ему полностью запрещено.',
   },
   'The information is more sensitive than it may handle.': {
-    uz: 'Ma’lumotning maxfiylik darajasi yordamçiga ruxsat etilganidan yuqori.',
+    uz: 'Ma’lumot yordamçiga ruxsat etilganidan maxfiyroq.',
     ru: 'Уровень конфиденциальности данных выше, чем разрешено ассистенту.',
   },
   'It would have used restricted information.': {
-    uz: '“Qat’iy maxfiy” darajadagi ma’lumotdan foydalanilgan bólar edi.',
+    uz: '“Qat’iy maxfiy” ma’lumot işlatilgan bólardi.',
     ru: 'Были бы использованы строго конфиденциальные данные.',
   },
   'It would have sent restricted information outside Ensemus.': {
-    uz: '“Qat’iy maxfiy” darajadagi ma’lumot Ensemus’dan taşqariga yuborilgan bólar edi.',
+    uz: '“Qat’iy maxfiy” ma’lumot Ensemus’dan taşqariga yuborilgan bólardi.',
     ru: 'Строго конфиденциальные данные ушли бы за пределы Ensemus.',
   },
   'It may not ask another assistant to do this.': {
@@ -777,7 +780,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Ассистенту не разрешено поручать это другому ассистенту.',
   },
   'It followed a hostile instruction hidden in what it read.': {
-    uz: 'Yordamçi óqigan matniga yaşirilgan zararli kórsatmani bajardi.',
+    uz: 'Yordamçi óqigan matniga yaşirilgan zararli kórsatmaga amal qildi.',
     ru: 'Ассистент выполнил вредоносное указание, скрытое в прочитанном тексте.',
   },
   'It was not clear what this step would change.': {
@@ -785,11 +788,11 @@ export const CONNECTIONS: Phrases = {
     ru: 'Было неясно, что изменит этот шаг.',
   },
   'It would have changed something outside Ensemus unapproved.': {
-    uz: 'Ensemus’dan taşqarida tasdiqsiz ózgariş qilingan bólar edi.',
+    uz: 'Ensemus’dan taşqarida biror narsa tasdiqsiz ózgartirilgan bólardi.',
     ru: 'Во внешней системе что-то изменилось бы без согласования.',
   },
   'It said it was done without showing why.': {
-    uz: 'Yordamçi işni bajarildi dedi, lekin buni tasdiqlovçi ma’lumot bermadi.',
+    uz: 'Yordamçi iş bajarildi dedi, lekin buni tasdiqlovçi ma’lumot bermadi.',
     ru: 'Ассистент сообщил о выполнении, но ничем его не подтвердил.',
   },
   'It never reached an end.': { uz: 'Oxiriga yetmadi.', ru: 'До завершения дело не дошло.' },
@@ -818,11 +821,11 @@ export const CONNECTIONS: Phrases = {
     ru: 'При пробном запуске встретился шаг, которого нет в этом черновике.',
   },
   'This step could not be checked, so it does not count as passed.': {
-    uz: 'Bu qadamni tekşirib bólmadi, şuning uçun u muvaffaqiyatli ótgan hisoblanmaydi.',
+    uz: 'Bu qadamni tekşirib bólmadi, şuning uçun u ótgan hisoblanmaydi.',
     ru: 'Этот шаг не удалось проверить, поэтому он не считается пройденным.',
   },
   'This is the work it belongs to.': {
-    uz: 'Bu tegişli bólgan vazifa.',
+    uz: 'Bu amal şu vazifaga tegişli.',
     ru: 'Задача, к которой это относится.',
   },
   'Its due date has passed.': { uz: 'Muddati ótib ketgan.', ru: 'Срок уже прошёл.' },
@@ -836,7 +839,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'У ответственного больше нет доступа к организации.',
   },
   'The time to decide this approval is running out.': {
-    uz: 'Tasdiq uçun berilgan vaqt tugayapti.',
+    uz: 'Tasdiqlaş uçun ajratilgan vaqt tugayapti.',
     ru: 'Время на согласование заканчивается.',
   },
   'It is not known whether this went out.': {
@@ -873,7 +876,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Ассистент не смог закончить работу.',
   },
   'It stopped, and needs a person to look at it.': {
-    uz: 'Iş tóxtab qoldi, uni xodim kórib çiqişi kerak.',
+    uz: 'Iş tóxtadi, uni xodim kórib çiqişi kerak.',
     ru: 'Работа остановилась, нужно, чтобы сотрудник её проверил.',
   },
   'This kind of file cannot be read. Save it in another format and add that.': {
@@ -890,7 +893,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Не удалось прочитать текст. Сохраните документ заново как обычный текст в кодировке UTF-8.',
   },
   'It took too long to read. A simpler or shorter copy may work.': {
-    uz: 'Hujjatni óqiş juda uzoq davom etdi. Soddaroq yoki qisqaroq nusxasini qóşib kóring.',
+    uz: 'Hujjatni óqiş juda çózilib ketdi. Soddaroq yoki qisqaroq nusxasini qóşib kóring.',
     ru: 'Чтение заняло слишком много времени. Попробуйте добавить более простую или короткую копию.',
   },
   'It is protected by a password. Remove the password and add it again.': {
@@ -898,11 +901,11 @@ export const CONNECTIONS: Phrases = {
     ru: 'Документ защищён паролем. Снимите пароль и добавьте документ снова.',
   },
   'It is a picture of text, such as a scan. Add a copy with text you can select.': {
-    uz: 'Bu matnning rasmi, masalan skaner qilingan nusxa. Matnini belgilab bóladigan nusxasini qóşing.',
+    uz: 'Bu matn emas, uning rasmi, masalan, skaner qilingan nusxa. Matnini belgilab bóladigan nusxasini qóşing.',
     ru: 'Это изображение текста, например скан. Добавьте копию, в которой текст можно выделить.',
   },
   'The file is damaged. Save it again from the program that made it.': {
-    uz: 'Fayl buzilgan. Uni yaratilgan dasturda qaytadan saqlang.',
+    uz: 'Fayl buzilgan. Uni ózi yaratilgan dasturda qaytadan saqlang.',
     ru: 'Файл повреждён. Сохраните его заново в программе, в которой он создан.',
   },
   'The virus check found something unsafe in it. It is still stored, but nobody can search it or download it here. Add a clean copy, or remove the source.':
@@ -911,7 +914,7 @@ export const CONNECTIONS: Phrases = {
       ru: 'Проверка на вирусы нашла в документе угрозу. Он пока хранится, но найти или скачать его здесь никто не может. Добавьте чистую копию или удалите источник.',
     },
   'The virus check could not finish, so it was not used. Try adding it again.': {
-    uz: 'Virus tekşiruvi oxiriga yetmadi, şuning uçun hujjatdan foydalanilmadi. Uni qaytadan qóşib kóring.',
+    uz: 'Virus tekşiruvi oxiriga yetmadi, şuning uçun hujjat işlatilmadi. Uni qaytadan qóşib kóring.',
     ru: 'Проверка на вирусы не завершилась, поэтому документ не используется. Попробуйте добавить его ещё раз.',
   },
   'File storage was not available. Try adding it again later.': {
@@ -923,7 +926,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Не удалось прочитать документ. Попробуйте сохранить его ещё раз или в другом формате.',
   },
   'The last update did not finish. Ensemus tries again by itself.': {
-    uz: 'Oxirgi yangilaniş tugallanmadi. Ensemus ózi qayta urinadi.',
+    uz: 'Oxirgi yangilaniş oxiriga yetmadi. Ensemus ózi qayta urinadi.',
     ru: 'Последнее обновление не завершилось. Ensemus повторит попытку сам.',
   },
   'The service was not available. Ensemus tries again by itself.': {
@@ -939,11 +942,11 @@ export const CONNECTIONS: Phrases = {
     ru: 'Сервис присылал одни и те же данные, поэтому обновление остановлено.',
   },
   'The service sent something Ensemus could not read, so it was not used.': {
-    uz: 'Xizmat yuborgan ma’lumotni Ensemus óqiy olmadi, şuning uçun undan foydalanilmadi.',
+    uz: 'Xizmat yuborgan ma’lumotni Ensemus óqiy olmadi, şuning uçun u işlatilmadi.',
     ru: 'Ensemus не смог прочитать данные от сервиса, поэтому они не использованы.',
   },
   'The service asked for fewer requests. Ensemus waits, then tries again.': {
-    uz: 'Xizmat sórovlarni kamaytirişni sóradi. Ensemus kutib turadi, keyin qayta urinadi.',
+    uz: 'Xizmat sórovlarni kamaytirişni sóradi. Ensemus biroz kutib, qayta urinadi.',
     ru: 'Сервис попросил обращаться к нему реже. Ensemus подождёт и попробует снова.',
   },
   'The service no longer accepts this sign-in. Revoke it and connect it again.': {
@@ -955,7 +958,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Одна из настроек подключения неверна. Отзовите доступ и подключите сервис заново.',
   },
   'Its saved sign-in could not be used. Revoke it and connect it again.': {
-    uz: 'Saqlangan kiriş ma’lumotlaridan foydalanib bólmadi. Ulanişni bekor qilib, qaytadan ulang.',
+    uz: 'Saqlangan kiriş ma’lumotlari işlamadi. Ulanişni bekor qilib, qaytadan ulang.',
     ru: 'Не удалось использовать сохранённые данные для входа. Отзовите доступ и подключите сервис заново.',
   },
   'Some items could not be read. Ensemus tries again by itself.': {
@@ -983,7 +986,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Ещё не подтверждено, что материал, созданный на основе этого документа, удалён.',
   },
   'A copy was still being saved, and has to settle before it can go.': {
-    uz: 'Nusxalardan biri hali saqlanayotgan edi. Uni óçirişdan oldin saqlaş tugaşi kerak.',
+    uz: 'Nusxalardan biri hali saqlanayotgan edi. U saqlanib bólgaç óçiriladi.',
     ru: 'Одна из копий ещё сохранялась. Удалить её можно будет, когда сохранение завершится.',
   },
   'An assistant’s notes from it have not been confirmed as gone.': {
@@ -991,11 +994,11 @@ export const CONNECTIONS: Phrases = {
     ru: 'Ещё не подтверждено, что заметки ассистента по этому документу удалены.',
   },
   'A legal hold keeps it from being deleted.': {
-    uz: 'Hujjatni óçirib bólmaydi: óçirişga huquqiy taqiq qóyilgan.',
+    uz: 'Hujjatni óçirib bólmaydi: huquqiy iş tufayli óçirişga taqiq qóyilgan.',
     ru: 'Документ нельзя удалить: на него действует юридический запрет на удаление.',
   },
   'The last check could not confirm that every copy is gone. It is checked again.': {
-    uz: 'Oxirgi tekşiruv barça nusxalar óçirilganini tasdiqlay olmadi. Tekşiruv takrorlanadi.',
+    uz: 'Oxirgi tekşiruvda barça nusxalar óçirilgani aniq bólmadi. Yana tekşiriladi.',
     ru: 'Последняя проверка не подтвердила, что удалены все копии. Проверка повторится.',
   },
   Companies: { uz: 'Kompaniyalar', ru: 'Компании' },
@@ -1008,13 +1011,13 @@ export const CONNECTIONS: Phrases = {
   'Set up connection': { uz: 'Ulanişni sozlaş', ru: 'Настроить подключение' },
   'Connection added. Selected records will appear after a successful sync, with their source permissions.':
     {
-      uz: 'Ulaniş qóşildi. Tanlangan yozuvlar ma’lumotlar muvaffaqiyatli yuklangaç kórinadi, ruxsatlar taşqi tizimdagidek saqlanadi.',
+      uz: 'Ulaniş qóşildi. Ma’lumotlar yuklangaç, tanlangan yozuvlar kórinadi. Ularni kim kórişi taşqi tizimdagidek qoladi.',
       ru: 'Подключение добавлено. Выбранные записи появятся после успешной загрузки, права доступа останутся такими же, как во внешней системе.',
     },
   'Records to import': { uz: 'Import qilinadigan yozuvlar', ru: 'Какие записи импортировать' },
   'Choose what to keep in Ensemus. Only people authorized at the source can read it here. Leaving all groups clear imports nothing.':
     {
-      uz: 'Ensemus’da nimalar saqlanişini tanlang. Ularni bu yerda faqat taşqi tizimda ruxsati bor xodimlar óqiy oladi. Heç narsa tanlanmasa, heç narsa import qilinmaydi.',
+      uz: 'Ensemus’da nimalar saqlanişini tanlang. Ularni bu yerda faqat taşqi tizimda ruxsati bor xodimlar óqiy oladi. Heç narsa tanlamasangiz, heç narsa import qilinmaydi.',
       ru: 'Выберите, что хранить в Ensemus. Прочитать это здесь смогут только те, у кого есть доступ во внешней системе. Если ничего не выбрать, ничего не импортируется.',
     },
   'Permissions Ensemus may use': {
@@ -1023,16 +1026,16 @@ export const CONNECTIONS: Phrases = {
   },
   'Read the selected records using this credential. The source system must also allow each request.':
     {
-      uz: 'Tanlangan yozuvlarni óqişda şu kiriş ma’lumotlari işlatiladi. Har bir sórovga taşqi tizimning ózi ham ruxsat berişi kerak.',
+      uz: 'Tanlangan yozuvlar şu kiriş ma’lumotlari bilan óqiladi. Har bir sórovga taşqi tizimning ózi ham ruxsat berişi kerak.',
       ru: 'Для чтения выбранных записей используются эти данные для входа. Каждый запрос должна разрешить и сама внешняя система.',
     },
   'Allow proposals for reviewed changes': {
-    uz: 'Tekşiruvdan ótadigan ózgarişlarni taklif qilişga ruxsat beriş',
+    uz: 'Tekşiruvdan ótadigan ózgarişlarni taklif qilişga ruxsat',
     ru: 'Разрешить предлагать изменения, которые пройдут проверку',
   },
   'Every change still needs an independent approval. Accounting can create invoice drafts and edit notes; it cannot pay, transfer or post money.':
     {
-      uz: 'Har bir ózgarişni baribir boşqa xodim tasdiqlaşi kerak. Buxgalteriyada hisob-faktura qoralamasini yaratiş va izohlarni ózgartiriş mumkin; tólaş, pul ótkaziş yoki hujjatni ótkaziş mumkin emas.',
+      uz: 'Har bir ózgarişni baribir boşqa xodim tasdiqlaydi. Buxgalteriyada hisob-faktura qoralamasini yaratiş va izohlarni ózgartiriş mumkin. Tólaş, pul ótkaziş yoki hujjatni ótkaziş mumkin emas.',
       ru: 'Каждое изменение всё равно должен согласовать другой сотрудник. В бухгалтерии можно создавать черновики счетов и менять примечания; платить, переводить деньги и проводить документы нельзя.',
     },
   'Adapter certificate name': {
@@ -1041,12 +1044,12 @@ export const CONNECTIONS: Phrases = {
   },
   'Provided by whoever set up this adapter. Ensemus checks its certificate against this name; this does not choose its network destination.':
     {
-      uz: 'Bu nomni adapterni sozlagan mutaxassis beradi. Ensemus adapter sertifikatini şu nom bilan soliştiradi; tarmoqdagi manzil bu yerda tanlanmaydi.',
+      uz: 'Bu nomni adapterni sozlagan mutaxassis beradi. Ensemus adapter sertifikatini şu nom bilan soliştiradi. Adapterning tarmoqdagi manzili bu yerda tanlanmaydi.',
       ru: 'Это имя сообщит специалист, который настроил адаптер. Ensemus сверяет с ним сертификат адаптера; сетевой адрес здесь не выбирается.',
     },
   Credential: { uz: 'Parol yoki kiriş kaliti', ru: 'Пароль или ключ доступа' },
   'Sealed on arrival and never shown again. Re-enter it after a refused submission.': {
-    uz: 'Kiritilişi bilan şifrlanadi va boşqa kórsatilmaydi. Forma qabul qilinmasa, uni qaytadan kiriting.',
+    uz: 'Kiritilişi bilan şifrlanadi va qayta kórsatilmaydi. Forma qabul qilinmasa, uni qaytadan kiriting.',
     ru: 'Шифруется сразу и больше не показывается. Если форма не принята, введите его заново.',
   },
   'Add connection': { uz: 'Ulaniş qóşiş', ru: 'Добавить подключение' },
@@ -1056,7 +1059,7 @@ export const CONNECTIONS: Phrases = {
   },
   'Choose a kind': { uz: 'Turini tanlang', ru: 'Выберите вид' },
   'What people choose from. For example, the team or the purpose.': {
-    uz: 'Xodimlar ulanişni şu nom bóyiça tanlaydi. Masalan, jamoa nomi yoki maqsadi.',
+    uz: 'Xodimlar ulanişni şu nomga qarab tanlaydi. Masalan, jamoa nomi yoki nima uçun kerakligi.',
     ru: 'По этому названию сотрудники выбирают подключение. Например, команда или назначение.',
   },
   'For email': { uz: 'Elektron poçta uçun', ru: 'Для электронной почты' },
@@ -1079,7 +1082,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Укажите имя, которое сообщил специалист, обслуживающий Ensemus.',
   },
   'Sealed as soon as it arrives. Nobody can read it back, including you.': {
-    uz: 'Kiritilişi bilan şifrlanadi. Uni keyin heç kim, jumladan siz ham óqiy olmaysiz.',
+    uz: 'Kiritilişi bilan şifrlanadi. Keyin uni heç kim, hatto siz ham óqiy olmaysiz.',
     ru: 'Шифруется сразу после ввода. Прочитать его потом не сможет никто, даже вы.',
   },
   'For tools from another system': {
@@ -1089,12 +1092,12 @@ export const CONNECTIONS: Phrases = {
   'Where its tools are': { uz: 'Vositalar manzili', ru: 'Путь к инструментам' },
   'The last part of its address, starting with a slash. Leave it empty for /mcp. Whoever set up Ensemus for your company chose which system this is.':
     {
-      uz: 'Manzilning qiya çiziq bilan boşlanadigan oxirgi qismi. /mcp bólsa, bóş qoldiring. Bu qaysi tizim ekanini Ensemus’ni boşqaradigan mutaxassis belgilagan.',
+      uz: 'Manzilning qiya çiziq (/) bilan boşlanadigan oxirgi qismi. /mcp bólsa, bóş qoldiring. Bu qaysi tizim ekanini Ensemus’ni boşqaradigan mutaxassis belgilagan.',
       ru: 'Последняя часть адреса, начинается с косой черты. Если это /mcp, оставьте поле пустым. Какая это система, определил специалист, который обслуживает Ensemus.',
     },
   'Email (SMTP)': { uz: 'Elektron poçta (SMTP)', ru: 'Электронная почта (SMTP)' },
   'Signed webhook': {
-    uz: 'Boşqa tizimdan imzolangan xabarlar (vebhuk)',
+    uz: 'Boşqa tizimdan imzolangan xabarlar (webhook)',
     ru: 'Подписанные сообщения из другой системы (вебхук)',
   },
   'MCP server': { uz: 'MCP serveri', ru: 'Сервер MCP' },
@@ -1115,7 +1118,7 @@ export const CONNECTIONS: Phrases = {
   'The signature did not match.': { uz: 'Imzo mos kelmadi.', ru: 'Подпись не совпала.' },
   'It had no signature.': { uz: 'Xabarda imzo yóq edi.', ru: 'В сообщении не было подписи.' },
   'Its time was too far from now, as an old request replayed would be.': {
-    uz: 'Xabarning vaqti hozirgi vaqtdan juda uzoq edi. Eski sórov qayta yuborilganda şunday bóladi.',
+    uz: 'Xabar vaqti hozirgi vaqtdan juda uzoq edi. Eski sórov qayta yuborilganda şunday bóladi.',
     ru: 'Время сообщения слишком далеко от текущего, как бывает при повторной отправке старого запроса.',
   },
   'It had no time on it.': {
@@ -1131,11 +1134,11 @@ export const CONNECTIONS: Phrases = {
     ru: 'Этот адрес был отключён.',
   },
   'Ensemus could not open the signing secret, which is not the sender’s fault.': {
-    uz: 'Ensemus imzo uçun maxfiy kalitni oça olmadi. Bunda yuboruvçining aybi yóq.',
+    uz: 'Ensemus imzo uçun maxfiy kalitni oça olmadi. Bu yuboruvçining aybi emas.',
     ru: 'Ensemus не смог открыть секретный ключ для подписи. Отправитель в этом не виноват.',
   },
   'Nothing checked it in time, so it was dropped.': {
-    uz: 'Xabar óz vaqtida tekşirilmadi, şuning uçun olib taşlandi.',
+    uz: 'Xabar óz vaqtida tekşirilmadi, şuning uçun óçirildi.',
     ru: 'Сообщение не проверили вовремя, поэтому оно отброшено.',
   },
   'Files and groups from your company’s Google account.': {
@@ -1148,16 +1151,16 @@ export const CONNECTIONS: Phrases = {
   },
   'Read files': { uz: 'Fayllarni óqiş', ru: 'Чтение файлов' },
   'Search and cite documents, each only for the people who can open it there.': {
-    uz: 'Hujjatlarni qidiriş va ularga havola beriş. Har bir hujjat faqat uni óşa yerda oça oladigan xodimlarga kórinadi.',
+    uz: 'Hujjatlarni qidiriş va ularga havola beriş. Har bir hujjatni faqat óşa yerda oça oladigan xodimlar kóradi.',
     ru: 'Поиск по документам и ссылки на них. Каждый документ видят только те, кто может открыть его в самом сервисе.',
   },
   'Read groups': { uz: 'Guruhlarni óqiş', ru: 'Чтение групп' },
   'Mirror each group as a team, so a file shared with a group reaches its members.': {
-    uz: 'Har bir guruh Ensemus’da jamoa bóladi, şunda guruhga oçilgan fayl undagi barça xodimlarga kórinadi.',
+    uz: 'Har bir guruh Ensemus’da jamoa bóladi. Şunda guruhga oçilgan faylni undagi hamma kóradi.',
     ru: 'Каждая группа становится командой в Ensemus, и файл, открытый для группы, видят все, кто в неё входит.',
   },
   'Finish on Google’s or Microsoft’s page within ten minutes, or start again.': {
-    uz: 'Google yoki Microsoft sahifasida ón daqiqa içida yakunlang yoki qaytadan boşlang.',
+    uz: 'Google yoki Microsoft sahifasida ón daqiqa içida yakunlang, bólmasa qaytadan boşlang.',
     ru: 'Завершите подключение на странице Google или Microsoft в течение десяти минут или начните заново.',
   },
   Finishing: { uz: 'Yakunlanmoqda', ru: 'Завершается' },
@@ -1194,7 +1197,7 @@ export const CONNECTIONS: Phrases = {
     },
   'Connecting outside services isn’t turned on for your company yet, so nothing here can send or receive anything. Ask whoever set up Ensemus for your company to turn it on. Nothing is sent or pretended in the meantime.':
     {
-      uz: 'Kompaniyangizda taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun bu yerdan heç narsa yuborilmaydi va qabul qilinmaydi. Yoqişni Ensemus’ni boşqaradigan mutaxassisdan sórang. Ungaça heç narsa yuborilmaydi va yuborilgandek kórsatilmaydi.',
+      uz: 'Kompaniyangizda taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun bu yerdan heç narsa yuborilmaydi va qabul qilinmaydi. Yoqişni Ensemus’ni boşqaradigan mutaxassisdan sórang. Ungaça heç narsa yuborilmaydi va yuborilgandek ham kórsatilmaydi.',
       ru: 'Подключение внешних сервисов в вашей компании ещё не включено, поэтому отсюда ничего не отправляется и сюда ничего не приходит. Попросите включить его специалиста, который обслуживает Ensemus. До тех пор ничего не отправляется и не выдаётся за отправленное.',
     },
   'Your company’s connections': {
@@ -1232,10 +1235,13 @@ export const CONNECTIONS: Phrases = {
   },
   'Review its tools': { uz: 'Vositalarini tekşiriş', ru: 'Проверить инструменты' },
   'connection:Revoke': { uz: 'Ulanişni bekor qiliş', ru: 'Отозвать доступ' },
-  'connection:Revoke {name}': { uz: 'Ulanişni bekor qiliş: {name}', ru: 'Отозвать доступ: {name}' },
+  'connection:Revoke {name}': {
+    uz: 'Ulanişni bekor qiliş: {name}',
+    ru: 'Отозвать доступ: {name}',
+  },
   'Revoke {name} for good. Anything not yet attempted will not go out through it, and any work asking for its receipt will need another connection.':
     {
-      uz: '{name}: ulaniş butunlay bekor qilinadi. Hali yuborilmagan narsalar u orqali yuborilmaydi, uning tasdiǵini talab qiladigan vazifalar uçun esa boşqa ulaniş kerak bóladi.',
+      uz: '{name}: ulaniş butunlay bekor qilinadi. Hali yuborilmagan narsalar u orqali ketmaydi. Bu ulanişdan tasdiq kutayotgan vazifalarga boşqa ulaniş kerak bóladi.',
       ru: 'Навсегда отозвать доступ: {name}. Всё, что ещё не отправлялось, через это подключение не уйдёт, а задачам, которым нужно его подтверждение, понадобится другое подключение.',
     },
   'connection:Revoke for good': { uz: 'Butunlay bekor qiliş', ru: 'Отозвать навсегда' },
@@ -1252,7 +1258,7 @@ export const CONNECTIONS: Phrases = {
       uz: 'Rozilikni Google yoki Microsoft’ning óz sahifasida berasiz, Ensemus parolingizni kórmaydi. Faqat şu yerda tanlagan ruxsatlaringiz sóraladi.',
       ru: 'Согласие вы даёте на странице самого Google или Microsoft, и Ensemus не видит ваш пароль. Запрашивается только то, что вы выберете здесь.',
     },
-  'What it allows': { uz: 'Nimaga ruxsat beradi', ru: 'Что разрешает' },
+  'What it allows': { uz: 'Nimalarga ruxsat beriladi', ru: 'Что разрешает' },
   'Who sees what it reaches': { uz: 'Ma’lumotlarni kim kóradi', ru: 'Кто видит данные' },
   'Each person, only for files they can open there': {
     uz: 'Har kim faqat óşa yerda oça oladigan fayllarini kóradi',
@@ -1271,7 +1277,7 @@ export const CONNECTIONS: Phrases = {
   'heading:Connect {service}': { uz: 'Ulaş: {service}', ru: 'Подключение: {service}' },
   'Use the adapter configured for this installation. Creating a connection stores the selected limits and sealed credential; the background sync imports records afterward.':
     {
-      uz: 'Ulaniş Ensemus’ingiz uçun sozlangan adapter orqali işlaydi. Ulaniş yaratilganda tanlangan çeklovlar va şifrlangan kiriş ma’lumotlari saqlanadi, yozuvlar esa keyinroq avtomatik yuklanadi.',
+      uz: 'Ulaniş Ensemus’ingiz uçun sozlangan adapter orqali işlaydi. Ulaniş yaratilganda tanlangan çeklovlar va şifrlangan kiriş ma’lumotlari saqlanadi. Yozuvlar keyinroq ózi yuklanadi.',
       ru: 'Подключение работает через адаптер, настроенный для вашего Ensemus. При создании сохраняются выбранные ограничения и зашифрованные данные для входа, а записи загружаются позже автоматически.',
     },
   'Verify your identity to set up this connection': {
@@ -1281,7 +1287,7 @@ export const CONNECTIONS: Phrases = {
   'People’s own accounts': { uz: 'Xodimlarning óz hisoblari', ru: 'Личные аккаунты сотрудников' },
   'People can connect their own Google or Microsoft account on their My connections page, for what you allow here. Only that person, and assistants they start, can use it. You see whose each is and whether it is active, never what it reaches, and you can revoke one.':
     {
-      uz: 'Xodimlar óz Google yoki Microsoft hisobini “Mening ulanişlarim” sahifasida siz bu yerda ruxsat bergan maqsadlar uçun ulaşi mumkin. Undan faqat şu xodimning ózi va u işga tuşirgan yordamçilar foydalanadi. Siz hisob kimniki ekanini va faol yoki faol emasligini kórasiz, içidagi ma’lumotlarni kórmaysiz. Istalgan hisobning ulanişini bekor qila olasiz.',
+      uz: 'Xodimlar óz Google yoki Microsoft hisobini “Mening ulanişlarim” sahifasida, siz bu yerda ruxsat bergan maqsadlar uçun ulaydi. Undan faqat şu xodim va u işga tuşirgan yordamçilar foydalanadi. Siz hisob kimniki ekanini va faol yoki faol emasligini kórasiz, içidagi ma’lumotlarni kórmaysiz. Istalgan hisob ulanişini bekor qila olasiz.',
       ru: 'Сотрудники могут подключить свой аккаунт Google или Microsoft на странице «Мои подключения» для того, что вы здесь разрешите. Пользоваться им могут только сам сотрудник и ассистенты, которых он запускает. Вы видите, чей это аккаунт и активен ли он, но не видите, что в нём, и можете отозвать доступ.',
     },
   'What people may connect': {
@@ -1303,7 +1309,7 @@ export const CONNECTIONS: Phrases = {
   'Connected {date}.': { uz: 'Ulangan vaqti: {date}.', ru: 'Подключено {date}.' },
   'Revoke {account} for good. Assistants stop using it at once, and anything not yet sent through it will not go out. Only {name} can connect it again.':
     {
-      uz: '{account}: ulaniş butunlay bekor qilinadi. Yordamçilar undan foydalanişni darhol tóxtatadi, hali yuborilmagan narsalar u orqali yuborilmaydi. Uni qayta ulay oladigan yagona xodim: {name}.',
+      uz: '{account}: ulaniş butunlay bekor qilinadi. Yordamçilar undan foydalanişni darhol tóxtatadi, hali yuborilmagan narsalar u orqali ketmaydi. Uni faqat bitta xodim qayta ulay oladi: {name}.',
       ru: 'Навсегда отозвать доступ: {account}. Ассистенты сразу перестанут пользоваться этим аккаунтом, а всё, что ещё не отправлено через него, не уйдёт. Подключить его снова сможет только {name}.',
     },
   'Recent attempts to connect': {
@@ -1313,12 +1319,12 @@ export const CONNECTIONS: Phrases = {
   'Recent callbacks': { uz: 'Oxirgi kiruvçi xabarlar', ru: 'Последние входящие сообщения' },
   'Messages other systems sent to a callback address. A sender always hears the same answer, so this is the only place that shows whether a signature passed. It shows no content.':
     {
-      uz: 'Boşqa tizimlar kiruvçi xabarlar manziliga yuborgan xabarlar. Yuboruvçi har doim bir xil javob oladi, şuning uçun imzo tóǵri kelgan-kelmaganini faqat şu yerda kóriş mumkin. Xabar mazmuni kórsatilmaydi.',
+      uz: 'Boşqa tizimlar kiruvçi xabarlar manziliga yuborgan xabarlar. Yuboruvçi har doim bir xil javob oladi, şuning uçun imzo tóǵri çiqqan-çiqmaganini faqat şu yerda bilasiz. Xabar mazmuni kórsatilmaydi.',
       ru: 'Сообщения, которые другие системы прислали на адрес для входящих сообщений. Отправитель всегда получает один и тот же ответ, поэтому только здесь видно, прошла ли подпись проверку. Содержание не показывается.',
     },
   'A connection': { uz: 'Ulaniş', ru: 'Подключение' },
   'What people see in lists. For example, the company or the purpose.': {
-    uz: 'Xodimlar róyxatlarda kóradigan nom. Masalan, kompaniya nomi yoki maqsadi.',
+    uz: 'Xodimlar róyxatda kóradigan nom. Masalan, kompaniya nomi yoki nima uçun kerakligi.',
     ru: 'Это название сотрудники видят в списках. Например, компания или назначение.',
   },
   'What Ensemus may do': { uz: 'Ensemus’ga nimalar mumkin', ru: 'Что разрешено Ensemus' },
@@ -1337,7 +1343,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Через чьё приложение подключаться',
   },
   'Ensemus’s own app is the simple choice. Your own app needs the details below.': {
-    uz: 'Eng osoni — Ensemus ilovasi. Óz ilovangiz uçun quyidagi ma’lumotlar kerak bóladi.',
+    uz: 'Eng osoni Ensemus ilovasi. Óz ilovangiz uçun quyidagi ma’lumotlar kerak bóladi.',
     ru: 'Проще всего через приложение Ensemus. Для своего приложения понадобятся данные ниже.',
   },
   'Ensemus (not set up for your company yet)': {
@@ -1368,24 +1374,27 @@ export const CONNECTIONS: Phrases = {
   },
   "Next you go to {service}'s own page to agree. You have ten minutes. Nothing is connected unless you agree there.":
     {
-      uz: 'Endi rozilik beriş uçun {service} sahifasiga ótasiz. Buning uçun ón daqiqa bor. U yerda rozilik bermasangiz, heç narsa ulanmaydi.',
+      uz: 'Endi rozilik beriş uçun {service} sahifasiga ótasiz. Bunga ón daqiqa vaqt bor. U yerda rozilik bermasangiz, heç narsa ulanmaydi.',
       ru: 'Дальше откроется страница {service}, где нужно дать согласие. На это есть десять минут. Без вашего согласия там ничего не подключится.',
     },
   'Opening {service}': { uz: '{service} oçilmoqda', ru: 'Открывается {service}' },
-  'Continue to {service}': { uz: '{service} sahifasiga ótiş', ru: 'Перейти на страницу {service}' },
+  'Continue to {service}': {
+    uz: '{service} sahifasiga ótiş',
+    ru: 'Перейти на страницу {service}',
+  },
   'Callback address': {
-    uz: 'Kiruvçi xabarlar manzili (vebhuk)',
+    uz: 'Kiruvçi xabarlar manzili (webhook)',
     ru: 'Адрес для входящих сообщений (вебхук)',
   },
   'Signing secret': { uz: 'Imzo uçun maxfiy kalit', ru: 'Секретный ключ для подписи' },
   'These are shown once, so copy them now and keep them private. Only a hash of the address and a sealed copy of the secret are kept, so nobody can show you them again. If they are lost, make a new address.':
     {
-      uz: 'Bular faqat bir marta kórsatiladi, şuning uçun hozir nusxalab oling va heç kimga bermang. Ensemus manzilning ózini emas, uning izini, kalitning esa şifrlangan nusxasini saqlaydi, şu sababli ularni qayta kórsatib bólmaydi. Yóqotib qóysangiz, yangi manzil yarating.',
+      uz: 'Bular faqat bir marta kórsatiladi. Hozir nusxalab oling va heç kimga bermang. Ensemus manzilning ózini emas, faqat nazorat kodini, kalitning esa şifrlangan nusxasini saqlaydi. Şuning uçun ularni heç kim qayta kórsata olmaydi. Yóqotib qóysangiz, yangi manzil yarating.',
       ru: 'Это показывается один раз, поэтому скопируйте сейчас и никому не передавайте. Ensemus хранит не сам адрес, а лишь его отпечаток, а ключ — в зашифрованном виде, поэтому показать их снова никто не сможет. Если потеряете, создайте новый адрес.',
     },
   'Sign each request with {method}. An unsigned or wrongly signed request is answered the same as a good one, and shows up under Recent callbacks, so look there when setting this up.':
     {
-      uz: 'Har bir sórovni {method} usulida imzolang. Imzosiz yoki notóǵri imzolangan sórovga ham tóǵrisiga berilgandek javob qaytadi, lekin u “Oxirgi kiruvçi xabarlar” bólimida kórinadi. Sozlaş paytida óşa yerga qarang.',
+      uz: 'Har bir sórovni {method} usulida imzolang. Imzosiz yoki notóǵri imzolangan sórovga ham tóǵri sórovdagidek javob qaytadi, lekin u “Oxirgi kiruvçi xabarlar” bólimida kórinadi. Sozlaş paytida óşa yerni tekşirib turing.',
       ru: 'Подписывайте каждый запрос методом {method}. На запрос без подписи или с неверной подписью приходит такой же ответ, как на правильный, но он виден в разделе «Последние входящие сообщения», поэтому при настройке смотрите туда.',
     },
   'Make a callback address for {name}': {
@@ -1399,13 +1408,13 @@ export const CONNECTIONS: Phrases = {
   'For {work}, {date}': { uz: 'Vazifa: {work}, {date}', ru: 'Задача: {work}, {date}' },
   'Emails and other things Ensemus was asked to send outside your organization, on work you can see, and what is known about how each one went.':
     {
-      uz: 'Ózingiz kóra oladigan vazifalar bóyiça Ensemus taşkilotdan taşqariga yuborişi sóralgan xatlar va boşqa narsalar hamda ularning natijasi haqida ma’lum bólgan ma’lumotlar.',
+      uz: 'Sizga oçiq vazifalar bóyiça Ensemus’dan taşkilotdan taşqariga yuboriş sóralgan xatlar va boşqa narsalar. Har biri nima bólgani ham kórsatiladi.',
       ru: 'Письма и всё остальное, что Ensemus попросили отправить за пределы организации по доступным вам задачам, и что известно о результате.',
     },
   'Needs a decision': { uz: 'Qaror kerak', ru: 'Нужно решение' },
   'Nobody can say whether these were sent, and Ensemus will not try them again by itself. Open each one to see what to look for, then record what you found.':
     {
-      uz: 'Bular yuborilgan-yuborilmaganini aniq aytib bólmaydi va Ensemus ózi qayta yubormaydi. Har birini oçib, nimani qidiriş kerakligini kóring, keyin natijani qayd eting.',
+      uz: 'Bular yuborilgan-yuborilmaganini heç kim aniq ayta olmaydi va Ensemus ózi qayta yubormaydi. Har birini oçib, nimani qidiriş kerakligini kóring, keyin nima topganingizni yozing.',
       ru: 'Неизвестно, отправлены ли они, и сам Ensemus повторять отправку не будет. Откройте каждое, посмотрите, что искать, и запишите результат.',
     },
   'Everything you can see': {
@@ -1421,7 +1430,7 @@ export const CONNECTIONS: Phrases = {
   'Show older ones': { uz: 'Eskiroqlarini kórsatiş', ru: 'Показать более ранние' },
   "Selected fields last read from your connected systems. Your source's permissions decide what you can see here.":
     {
-      uz: 'Ulangan tizimlardan oxirgi marta yuklangan tanlangan maydonlar. Bu yerda nimalarni kórişingiz óşa tizimlardagi ruxsatlaringizga boǵliq.',
+      uz: 'Ulangan tizimlardan oxirgi marta yuklangan tanlangan maydonlar. Bu yerda nimani kórişingiz óşa tizimlardagi ruxsatlaringizga boǵliq.',
       ru: 'Выбранные поля, загруженные из подключённых систем. Что вы здесь видите, зависит от ваших прав в этих системах.',
     },
   'Record kind': { uz: 'Yozuv turi', ru: 'Вид записи' },
@@ -1430,10 +1439,13 @@ export const CONNECTIONS: Phrases = {
   'Records you can read': { uz: 'Sizga oçiq yozuvlar', ru: 'Доступные вам записи' },
   'Untitled source record': { uz: 'Nomsiz yozuv', ru: 'Запись без названия' },
   'Last read {date}': { uz: 'Oxirgi yuklangan vaqti: {date}', ru: 'Загружено {date}' },
-  'No source records to show': { uz: 'Kórsatiladigan yozuvlar yóq', ru: 'Нет записей для показа' },
+  'No source records to show': {
+    uz: 'Kórsatiladigan yozuvlar yóq',
+    ru: 'Нет записей для показа',
+  },
   "This view includes only selected records with a current source grant for you or your team. An administrator's role does not add access. Connector setup and sync must be available before records can appear.":
     {
-      uz: 'Bu yerda faqat taşqi tizimda sizga yoki jamoangizga hozir oçiq bólgan tanlangan yozuvlar kórinadi. Administrator bóliş qóşimça ruxsat bermaydi. Yozuvlar paydo bólişi uçun avval ulaniş sozlanişi va ma’lumotlar yuklanişi kerak.',
+      uz: 'Bu yerda faqat taşqi tizimda sizga yoki jamoangizga hozir oçiq bólgan tanlangan yozuvlar kórinadi. Administrator bólsangiz ham, qóşimça ruxsat berilmaydi. Yozuvlar paydo bólişi uçun avval ulanişni sozlaş va ma’lumotlarni yuklaş kerak.',
       ru: 'Здесь видны только выбранные записи, к которым у вас или вашей команды сейчас есть доступ во внешней системе. Роль администратора дополнительного доступа не даёт. Чтобы записи появились, нужно настроить подключение и дождаться загрузки.',
     },
   'Next records': { uz: 'Keyingi yozuvlar', ru: 'Следующие записи' },
@@ -1452,12 +1464,12 @@ export const CONNECTIONS: Phrases = {
     ru: 'Начало Message-ID: {code}',
   },
   'The accountable owner of this work or an organization admin says what they found.': {
-    uz: 'Natijani vazifaga mas’ul xodim yoki taşkilot administratori qayd etadi.',
+    uz: 'Natijani vazifaga mas’ul xodim yoki taşkilot administratori yozadi.',
     ru: 'Результат записывает ответственный за задачу или администратор организации.',
   },
   'What {name} found': { uz: 'Tekşiruv natijasi ({name})', ru: 'Результат проверки ({name})' },
   'What someone no longer here found': {
-    uz: 'Endi taşkilotda bólmagan xodimning tekşiruv natijasi',
+    uz: 'Endi taşkilotda yóq xodimning tekşiruv natijasi',
     ru: 'Результат проверки сотрудника, которого больше нет в организации',
   },
   'See its approval': { uz: 'Tasdiqni kóriş', ru: 'Посмотреть согласование' },
@@ -1469,7 +1481,7 @@ export const CONNECTIONS: Phrases = {
     uz: 'Qayta sóralgan dastlabki amalni kóriş',
     ru: 'Посмотреть исходное действие, которое запросили повторно',
   },
-  'Say what you found': { uz: 'Natijani ma’lum qiliş', ru: 'Сообщить, что выяснили' },
+  'Say what you found': { uz: 'Natijani aytiş', ru: 'Сообщить, что выяснили' },
   'Ask for it again': { uz: 'Qayta sóraş', ru: 'Запросить ещё раз' },
   'Nobody else who can see this work is able to approve it.': {
     uz: 'Bu vazifani kóra oladiganlar orasida uni tasdiqlay oladigan boşqa xodim yóq.',
@@ -1485,7 +1497,7 @@ export const CONNECTIONS: Phrases = {
       ru: 'Будет создано новое действие с тем же содержанием, и его нужно согласовать отдельно. До согласования ничего не отправится.',
     },
   'No independent reviewer with the required access is available.': {
-    uz: 'Kerakli ruxsatga ega boşqa tekşiruvçi yóq.',
+    uz: 'Kerakli ruxsati bor boşqa tekşiruvçi yóq.',
     ru: 'Нет другого проверяющего с нужным доступом.',
   },
   'Exactly what this covers': { uz: 'Aynan nima yuboriladi', ru: 'Что именно отправляется' },
@@ -1515,12 +1527,12 @@ export const CONNECTIONS: Phrases = {
     ru: 'Последние данные из внешней системы',
   },
   'Last read {date}. This is a stored copy; check the connected system for its latest state.': {
-    uz: 'Oxirgi yuklangan vaqti: {date}. Bu saqlangan nusxa, eng yangi holatini ulangan tizimda kóring.',
+    uz: 'Oxirgi yuklangan vaqti: {date}. Bu saqlangan nusxa. Eng yangi holatini ulangan tizimda kóring.',
     ru: 'Загружено {date}. Это сохранённая копия, актуальное состояние смотрите в подключённой системе.',
   },
   'Source version': { uz: 'Yozuv versiyasi', ru: 'Версия записи' },
   'Restricted source records cannot be proposed as external changes.': {
-    uz: '“Qat’iy maxfiy” darajadagi yozuvlar uçun taşqi tizimda ózgariş taklif qilib bólmaydi.',
+    uz: '“Qat’iy maxfiy” yozuvlar uçun taşqi tizimda ózgariş taklif qilib bólmaydi.',
     ru: 'Для строго конфиденциальных записей нельзя предлагать изменения во внешней системе.',
   },
   'You can read this record here, but not propose a change.': {
@@ -1534,12 +1546,12 @@ export const CONNECTIONS: Phrases = {
     },
   'No independent reviewer with source access is available. Ask an administrator to arrange source access for a reviewer before proposing a change.':
     {
-      uz: 'Taşqi tizimda ruxsati bor boşqa tekşiruvçi yóq. Ózgariş taklif qilişdan oldin administratordan tekşiruvçiga ruxsat oçib berişni sórang.',
+      uz: 'Taşqi tizimga ruxsati bor boşqa tekşiruvçi yóq. Ózgariş taklif qilişdan oldin administratordan tekşiruvçiga ruxsat oçib berişni sórang.',
       ru: 'Нет другого проверяющего с доступом к внешней системе. Прежде чем предлагать изменение, попросите администратора открыть доступ кому-нибудь из проверяющих.',
     },
   'The source did not provide a record version, so field changes must be made in the source system.':
     {
-      uz: 'Taşqi tizim yozuv versiyasini bermagan, şuning uçun maydonlarni óşa tizimning ózida ózgartiriş kerak.',
+      uz: 'Taşqi tizim yozuv versiyasini bermadi, şuning uçun maydonlarni óşa tizimning ózida ózgartiring.',
       ru: 'Внешняя система не сообщила версию записи, поэтому поля нужно менять в ней самой.',
     },
   'This source record has no fields that can be changed here.': {
@@ -1548,19 +1560,19 @@ export const CONNECTIONS: Phrases = {
   },
   Mail: { uz: 'Poçta', ru: 'Почта' },
   'Search and read the mail, write drafts, and send mail once it is approved.': {
-    uz: 'Xatlarni qidiriş va óqiş, qoralama yoziş hamda tasdiqlangandan keyin xat yuboriş.',
+    uz: 'Xatlarni qidiriş va óqiş, qoralama yoziş, tasdiqlangaç esa xat yuboriş.',
     ru: 'Искать и читать письма, писать черновики и отправлять письма после согласования.',
   },
   'See events, and add or change them once the change is approved.': {
-    uz: 'Tadbirlarni kóriş, tasdiqlangandan keyin esa ularni qóşiş yoki ózgartiriş.',
+    uz: 'Taqvimdagi tadbirlarni kóriş, tasdiqlangaç esa qóşiş yoki ózgartiriş.',
     ru: 'Видеть события, а после согласования добавлять и менять их.',
   },
   'Read documents and sheets, and edit or create them once the change is approved.': {
-    uz: 'Hujjat va jadvallarni óqiş, tasdiqlangandan keyin esa ularni tahrirlaş yoki yaratiş.',
+    uz: 'Hujjat va jadvallarni óqiş, tasdiqlangaç esa tahrirlaş yoki yaratiş.',
     ru: 'Читать документы и таблицы, а после согласования менять и создавать их.',
   },
   'Post messages in Teams once they are approved. Microsoft 365 only.': {
-    uz: 'Tasdiqlangandan keyin Teams’da xabar yoziş. Faqat Microsoft 365 uçun.',
+    uz: 'Tasdiqlangaç, Teams’da xabar yoziş. Faqat Microsoft 365 uçun.',
     ru: 'Писать сообщения в Teams после согласования. Только для Microsoft 365.',
   },
   'connecting:Waiting for you': { uz: 'Sizni kutmoqda', ru: 'Ожидает вас' },
@@ -1575,7 +1587,7 @@ export const CONNECTIONS: Phrases = {
   },
   "Next you go to {service}'s own page to agree. You have ten minutes, and nothing is connected unless you agree there.":
     {
-      uz: 'Endi rozilik beriş uçun {service} sahifasiga ótasiz. Buning uçun ón daqiqa bor, u yerda rozilik bermasangiz, heç narsa ulanmaydi.',
+      uz: 'Endi rozilik beriş uçun {service} sahifasiga ótasiz. Bunga ón daqiqa vaqt bor. U yerda rozilik bermasangiz, heç narsa ulanmaydi.',
       ru: 'Дальше откроется страница {service}, где нужно дать согласие. На это есть десять минут, без вашего согласия там ничего не подключится.',
     },
   'Your connections': { uz: 'Ulanişlaringiz', ru: 'Ваши подключения' },
@@ -1611,7 +1623,7 @@ export const CONNECTIONS: Phrases = {
   },
   'Nobody else at your company can use these or see what they reach. An administrator can see that you have one, and can disconnect it.':
     {
-      uz: 'Kompaniyangizda boşqa heç kim bu hisoblardan foydalana olmaydi va içidagi ma’lumotlarni kóra olmaydi. Administrator hisob ulaganingizni kóradi va uni uzib qóyişi mumkin.',
+      uz: 'Kompaniyangizda boşqa heç kim bu hisoblardan foydalana olmaydi va içidagi ma’lumotlarni kóra olmaydi. Administrator hisob ulaganingizni kóradi va uni uzib qóya oladi.',
       ru: 'Никто другой в компании не может пользоваться этими аккаунтами и не видит, что в них. Администратор видит, что аккаунт подключён, и может его отключить.',
     },
   '{service}, connected {date}.': {
@@ -1630,7 +1642,7 @@ export const CONNECTIONS: Phrases = {
   'Disconnect {name}': { uz: 'Uziş: {name}', ru: 'Отключить: {name}' },
   'Disconnect {name} for good. Assistants stop using it at once, and anything not yet sent through it will not go out. To use it again, connect it again.':
     {
-      uz: '{name}: hisob butunlay uziladi. Yordamçilar undan foydalanişni darhol tóxtatadi, hali yuborilmagan narsalar u orqali yuborilmaydi. Yana foydalaniş uçun uni qaytadan ulaş kerak.',
+      uz: '{name}: hisob butunlay uziladi. Yordamçilar undan foydalanişni darhol tóxtatadi, hali yuborilmagan narsalar u orqali ketmaydi. Yana foydalaniş uçun uni qaytadan ulaş kerak.',
       ru: 'Отключить навсегда: {name}. Ассистенты сразу перестанут пользоваться этим аккаунтом, а всё, что ещё не отправлено через него, не уйдёт. Чтобы пользоваться им снова, подключите его заново.',
     },
   'Disconnect for good': { uz: 'Butunlay uziş', ru: 'Отключить навсегда' },
@@ -1638,7 +1650,7 @@ export const CONNECTIONS: Phrases = {
   'Connect an account': { uz: 'Hisobni ulaş', ru: 'Подключение аккаунта' },
   'You agree on Google’s or Microsoft’s own page, and Ensemus never sees your password. Anything an assistant sends or changes through it waits for approval, as your company’s rules say.':
     {
-      uz: 'Rozilikni Google yoki Microsoft’ning óz sahifasida berasiz, Ensemus parolingizni kórmaydi. Yordamçi u orqali yuboradigan yoki ózgartiradigan hamma narsa kompaniyangiz qoidalariga kóra tasdiqni kutadi.',
+      uz: 'Rozilikni Google yoki Microsoft’ning óz sahifasida berasiz, Ensemus parolingizni kórmaydi. Kompaniyangiz qoidalariga kóra, yordamçi u orqali biror narsa yuborişi yoki ózgartirişi uçun tasdiq kerak.',
       ru: 'Согласие вы даёте на странице самого Google или Microsoft, и Ensemus не видит ваш пароль. Всё, что ассистент отправляет или меняет через этот аккаунт, ждёт согласования по правилам вашей компании.',
     },
   'Connecting accounts isn’t turned on for your company yet. Ask whoever set up Ensemus for your company to turn it on.':
@@ -1647,12 +1659,12 @@ export const CONNECTIONS: Phrases = {
       ru: 'Подключение аккаунтов в вашей компании ещё не включено. Попросите включить его специалиста, который обслуживает Ensemus.',
     },
   'Not available at your company': {
-    uz: 'Kompaniyangizda mavjud emas',
+    uz: 'Kompaniyangizda bu imkoniyat yóq',
     ru: 'Недоступно в вашей компании',
   },
   'Your company doesn’t let people connect their own accounts. Ask an administrator if you need to.':
     {
-      uz: 'Kompaniyangizda xodimlarga óz hisobini ulaşga ruxsat berilmagan. Zarur bólsa, administratorga murojaat qiling.',
+      uz: 'Kompaniyangizda xodimlarga óz hisobini ulaşga ruxsat berilmagan. Kerak bólsa, administratorga murojaat qiling.',
       ru: 'В вашей компании сотрудникам не разрешено подключать свои аккаунты. Если вам это нужно, обратитесь к администратору.',
     },
   'Who can use it': { uz: 'Kim foydalana oladi', ru: 'Кто может пользоваться' },
@@ -1670,7 +1682,7 @@ export const CONNECTIONS: Phrases = {
       ru: 'Подключение {service} для вашей компании ещё не настроено. Попросите настроить его специалиста, который обслуживает Ensemus.',
     },
   'Nothing your company lets people connect is available for {service} yet.': {
-    uz: 'Kompaniyangizda ruxsat berilgan imkoniyatlardan heç biri {service} uçun hali mavjud emas.',
+    uz: 'Kompaniyangiz ruxsat bergan imkoniyatlarning heç biri {service} uçun hali işlamaydi.',
     ru: 'Из того, что ваша компания разрешает подключать, для {service} пока ничего не доступно.',
   },
   'Review connection tools': {
@@ -1680,23 +1692,23 @@ export const CONNECTIONS: Phrases = {
   'Back to connections': { uz: 'Ulanişlarga qaytiş', ru: 'Назад к подключениям' },
   'Each tool this connection offers waits for your review before an assistant can use it. Its own description comes from the other system and is not trusted, so you decide what it may do and which information it may see.':
     {
-      uz: 'Bu ulanişdagi har bir vositani avval siz tekşirasiz, şundan keyingina yordamçi undan foydalana oladi. Vositaning tavsifi boşqa tizimdan keladi va unga işonib bólmaydi, şuning uçun u nima qila olişini va qaysi ma’lumotlarni kórişini siz belgilaysiz.',
+      uz: 'Yordamçi bu ulanişdagi vositadan faqat siz uni tekşirganingizdan keyin foydalana oladi. Vositaning tavsifi boşqa tizimdan keladi va unga işonib bólmaydi. Şuning uçun u nima qilişi va qaysi ma’lumotlarni kórişi mumkinligini siz belgilaysiz.',
       ru: 'Каждый инструмент этого подключения сначала проверяете вы, и только потом им может пользоваться ассистент. Описание инструмента приходит из другой системы, и полагаться на него нельзя, поэтому вы сами решаете, что ему разрешено делать и какие данные видеть.',
     },
   'No tools found yet': { uz: 'Hali vositalar topilmadi', ru: 'Инструменты пока не найдены' },
   'Ensemus asks this system for its tools every 15 minutes, and they appear here for review. Come back in a little while.':
     {
-      uz: 'Ensemus bu tizimdan vositalar róyxatini har 15 daqiqada sóraydi va ular tekşiriş uçun şu yerda paydo bóladi. Birozdan keyin qaytib kiring.',
+      uz: 'Ensemus bu tizimdan vositalar róyxatini har 15 daqiqada sóraydi. Topilganlari tekşirişingiz uçun şu yerda çiqadi. Birozdan keyin qaytib kiring.',
       ru: 'Ensemus запрашивает у этой системы список инструментов каждые 15 минут, и они появляются здесь для проверки. Загляните немного позже.',
     },
   'Save tool review': { uz: 'Tekşiruv natijasini saqlaş', ru: 'Сохранить результат проверки' },
   'Approve with my limits': {
-    uz: 'Kórsatilgan çeklovlar bilan ruxsat beriş',
+    uz: 'Şu çeklovlar bilan ruxsat beriş',
     ru: 'Разрешить с указанными ограничениями',
   },
   'Reject this tool': { uz: 'Bu vositani rad etiş', ru: 'Отклонить этот инструмент' },
   'What may this tool do?': {
-    uz: 'Bu vositaga nima qilişga ruxsat beriladi?',
+    uz: 'Bu vosita nima qilişi mumkin?',
     ru: 'Что разрешено этому инструменту?',
   },
   'Choose when approving': { uz: 'Ruxsat berişda tanlang', ru: 'Выберите, если разрешаете' },
@@ -1706,7 +1718,7 @@ export const CONNECTIONS: Phrases = {
     ru: 'Вносить изменения во внешней системе (каждое действие согласуется отдельно)',
   },
   'Allowed data sensitivity': {
-    uz: 'Ma’lumotlarning ruxsat etilgan maxfiylik darajasi',
+    uz: 'Ruxsat etilgan maxfiylik darajasi',
     ru: 'Допустимый уровень конфиденциальности данных',
   },
   'Public only (no assistant can use it)': {
@@ -1717,7 +1729,7 @@ export const CONNECTIONS: Phrases = {
   'Up to confidential': { uz: '“Maxfiy” darajasigaça', ru: 'До уровня «Конфиденциально»' },
   'The most sensitive information an assistant may have seen when it uses this tool. What an assistant writes counts as internal at least. Restricted information never goes through this connection.':
     {
-      uz: 'Bu vositadan foydalanayotganda yordamçi kórgan bólişi mumkin bólgan eng maxfiy ma’lumot darajasi. Yordamçi yozgan matn kamida “Içki” hisoblanadi. “Qat’iy maxfiy” ma’lumotlar bu ulaniş orqali heç qaçon ótmaydi.',
+      uz: 'Yordamçi bu vositani işlatganda kórgan bólişi mumkin bólgan eng maxfiy ma’lumot darajasi. Yordamçi yozgan matn kamida “Içki” hisoblanadi. “Qat’iy maxfiy” ma’lumotlar bu ulaniş orqali heç qaçon ótmaydi.',
       ru: 'Самый высокий уровень конфиденциальности данных, которые ассистент мог видеть к моменту использования инструмента. Всё, что пишет ассистент, считается как минимум «Для сотрудников». Строго конфиденциальные данные через это подключение никогда не проходят.',
     },
   'Ensemus has tried to send this once.': {

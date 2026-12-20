@@ -20,4 +20,4 @@ Ensemus’ni telefoningizning boş ekraniga qóşib qóysangiz, u ilova kabi oç
 
 ## Telefonda nima saqlanadi
 
-Ensemus’da kórgan narsalaringiz telefonda saqlanmaydi. Har bir sahifa har safar kompaniyangizning Ensemus’idan, sizning ruxsatlaringizga qarab oçiladi. Telefonga bildirişnoma kelişi uçun **Xabarlar** sahifasidan **Elektron poçta sozlamalari**, keyin **Telegram va telefonga bildirişnomalar** sahifasini oçing va ularni şu yerda yoqing.
+Ensemus’da kórgan narsalaringiz telefonda saqlanmaydi. Sahifalar har safar kompaniyangizning Ensemus tizimidan, ruxsatlaringizga qarab oçiladi. Telefonga bildirişnoma kelişi uçun **Xabarlar** sahifasidan **Elektron poçta sozlamalari**, keyin **Telegram va telefonga bildirişnomalar** sahifasini oçing va ularni şu yerda yoqing.

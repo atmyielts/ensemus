@@ -272,11 +272,41 @@ export async function pruneAlerts(db: MailerDb): Promise<number> {
 // worker's replies. It reads no work, no approval and no code: only which company a chat sends to.
 
 export type QueuedCommand = {
-  kind: 'new' | 'list' | 'reply' | 'approve' | 'reject' | 'help';
+  kind: 'new' | 'list' | 'reply' | 'approve' | 'reject' | 'help' | 'ask' | 'heard' | 'yes';
   refCode?: string | undefined;
   body?: string | undefined;
 };
 export type QueueOutcome = 'queued' | 'not_enabled' | 'rate_limited';
+
+/**
+ * Whether a voice message from this chat may be listened to: the chat is set up for commands, its company
+ * allows voice, and it is within its hour. Asked before the sound is fetched or goes anywhere.
+ */
+export async function telegramVoiceAllowed(
+  db: MailerDb,
+  chatId: string,
+  perHour: number,
+): Promise<'yes' | 'off' | 'not_enabled' | 'rate_limited'> {
+  if (!/^[0-9]{1,20}$/.test(chatId)) return 'not_enabled';
+  const found = await inAlertTx(db, async (tx) => {
+    const result = (await tx.execute(sql`
+      select s.voice,
+             (select count(*) from platform.telegram_commands q
+               where q.channel_id = chat.channel_id and q.received_at > now() - interval '1 hour')::int as recent
+        from platform.telegram_command_chats chat
+        join platform.alert_channels c on c.organization_id = chat.organization_id and c.id = chat.channel_id
+        join platform.telegram_settings s on s.organization_id = chat.organization_id
+       where chat.telegram_chat_id = ${chatId} and c.status = 'active'
+         and c.telegram_chat_id = chat.telegram_chat_id and s.work_in_telegram`)) as unknown as Rows<{
+      voice: boolean;
+      recent: number;
+    }>;
+    return result.rows[0] ?? null;
+  });
+  if (!found) return 'not_enabled';
+  if (Number(found.recent) >= perHour) return 'rate_limited';
+  return found.voice ? 'yes' : 'off';
+}
 
 /** Queues one command for the company the chat is set up for, if it is set up right now. */
 export async function queueTelegramCommand(

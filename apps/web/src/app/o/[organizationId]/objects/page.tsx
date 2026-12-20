@@ -16,7 +16,9 @@ export default async function ObjectsPage({
   const t = await getText();
   const { organizationId } = await params,
     { database, context } = await requireTenant(organizationId),
-    types = await listObjectTypes(database, context),
+    all = await listObjectTypes(database, context),
+    types = all.filter((type) => type.state === 'active'),
+    archived = all.filter((type) => type.state === 'archived'),
     base = `/o/${organizationId}/objects`,
     manager = canProduct(context.role, 'object_type.manage');
   return (
@@ -78,6 +80,22 @@ export default async function ObjectsPage({
                 'An administrator can set up record types, such as Suppliers or Equipment, for your team to fill in.',
               )}
         </Empty>
+      )}
+      {archived.length > 0 && (
+        <details>
+          <summary>{t('Archived types ({count})', { count: archived.length })}</summary>
+          <p className="muted gap-above-small">
+            {t('They take no new records. The records they have can still be read.')}
+          </p>
+          <ul className="list">
+            {archived.map((type) => (
+              <li key={type.id}>
+                <Link href={`${base}/types/${type.id}`}>{type.displayName}</Link>
+                <ClassificationBadge value={type.classification} t={t} />
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </div>
   );

@@ -18,10 +18,16 @@ A rule acts on work by itself. Owners and admins make rules. A rule acts as the 
 ## Make a rule
 
 1. On **Work**, follow **Automation** at the bottom of the page, then **Open rules**.
-2. In **New rule**, say what should happen, such as "If overdue 2 days, reassign to Aziz and alert".
-3. Press **Draft the rule**, check the draft, and press **Save rule**.
+2. In **New rule**, enter a name. Under **When this happens**, choose what sets it off.
+3. Under **Do this**, choose up to five steps.
+4. Under **Ask me first**, choose **Yes, ask me first** to save the rule paused, or **No, start it now**.
+5. Press **Save rule**. If it is paused, read it in **Your company's rules** and press **Turn on**.
 
-Other sentences the rules page reads:
+**Ask me first** is about starting the rule. Once it is on, it acts without asking each time. To hear about each time, add a step that alerts you.
+
+You can also open **Or write it as a sentence**, write one in English, press **Draft the rule**, check it and press **Save rule**. A rule saved this way starts at once. Sentences it reads:
+
+- If overdue 2 days, reassign to Aziz and alert
 
 - When due in 3 days, alert the owner
 - When status changes to blocked, alert me

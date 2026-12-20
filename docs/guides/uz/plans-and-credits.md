@@ -6,57 +6,57 @@ title: Tariflar va AI kreditlari
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Tarif taşkilotingiz nimalardan foydalana olişini belgilaydi. AI modelini Ensemus taqdim etsa, undan foydalaniş haqi AI kreditlari bilan tólanadi. Bu qóllanmada narxlar kórsatilmagan.
+Taşkilotingiz nimalardan foydalana olişi tarifga boǵliq. AI modelini Ensemus bersa, undan foydalaniş haqi AI kreditlari bilan tólanadi. Bu qóllanmada narxlar yozilmagan.
 
-**Sizning Ensemus’ingizda bular óçirilgan bólişi mumkin.** Ensemus’ni boşqaradigan mutaxassis yoqmaguniça tariflar, qóşimça kreditlar va Ensemus taqdim etadigan AI modellari óçirilgan turadi. Kreditli tarifda AI modelidan foydalaniş alohida yoqiladi, óz kalitingiz bilan işlasangiz ham.
+**Ensemus’ingizda bular óçiq bólişi mumkin.** Tariflar, qóşimça kreditlar va Ensemus beradigan AI modellari Ensemus’ni boşqaradigan mutaxassis yoqmagunça óçiq turadi. Kreditli tarifda AI modelidan foydalaniş alohida yoqiladi, óz kalitingiz bilan işlasangiz ham.
 
-**Yordamçilar uçun amaldagi tarif kerak.** Usiz ular AI modelidan foydalana olmaydi, óz modelingizni ulagan bólsangiz ham.
+**Yordamçilar işlaşi uçun faol tarif kerak.** Usiz ular AI modelidan foydalana olmaydi, óz modelingiz ulangan bólsa ham.
 
 ## Kim foydalana oladi
 
-Tarif va kreditlarni taşkilot egalari va administratorlari kóradi va ózgartiradi. Boşqa xodimlar bu sahifalarni oçsa, **Sahifa topilmadi** yozuvini kóradi.
+Tarif va kreditlarni taşkilot egalari va administratorlar kóradi va ózgartiradi. Boşqa xodimlar oçsa, **Sahifa topilmadi** deb çiqadi.
 
 **Hisob va yordam** bólimini, keyin **Tólovlar va obuna** sahifasini oçing. **AI kreditlari va ularni tóldiriş** şu sahifada.
 
 ## Tarif tanlaş yoki almaştiriş
 
-**Mavjud tariflar** bólimida hisobingiz turiga mos tariflar kórsatiladi. **Hozirça tanlaş uçun tariflar yóq** deb yozilgan bólsa, yordam xizmatiga murojaat qiling. Quyidagi tugmalar faqat tólovlar bólimi yoqilgan bólsa kórinadi.
+**Tariflar** bólimida hisobingiz turiga mos tariflar turadi. **Hozirça tanlaş uçun tarif yóq** deb yozilgan bólsa, yordam xizmatiga murojaat qiling. Quyidagi tugmalar faqat tólovlar bólimi yoqilgan bólsa kórinadi.
 
 1. Tarifga nimalar kirişini óqing: tólov şartlari, xodimlar soni çegarasi, kreditlar va imkoniyatlar.
 2. **Obuna bóliş** tugmasini bosing. Tarifingiz allaqaçon bólsa, boşqa tarifdagi **Tarifni almaştiriş** tugmasini bosing.
-3. Almaştirganingizdan keyin sahifa boşidagi xabarni óqing. Unda yangi tarif hozirdan amal qilişi yoki joriy davr oxiriga belgilangani yozilgan.
+3. Almaştirganingizdan keyin sahifa boşidagi xabarni óqing. Unda yangi tarif hozirdan yoki şu davr tugagaç boşlanişi yoziladi.
 
 Obuna qóşimça savolsiz darhol boşlanadi. Şu paytdan hisob-faktura yoziladigan tólov davri ham boşlanadi. [Tólovlar va hisob-fakturalar](billing-and-invoices.md) sahifasiga qarang.
 
-Yangi tarifda imkoniyatlar yoki kreditlar kamroq bólsa, xodimlar soni çegarasi pastroq bólsa, tólov davri boşqaça bólsa yoki hozirgi xodimlaringiz soni unga siǵmasa, ózgariş joriy davr oxirida kuçga kiradi.
+Quyidagi hollarda yangi tarif şu davr tugagaç boşlanadi: unda imkoniyat yoki kredit kamroq, xodimlar soni çegarasi pastroq, tólov davri boşqaça yoki hozirgi xodimlaringiz unga siǵmaydi.
 
-**Kiçikroq tarifga ótişdan oldin xodimlar sonini tekşiring.** Yangi tarif boşlanganda faol xodimlar soni undagi çegaradan kóp bólsa, butun taşkilot faqat óqiş rejimiga ótadi. Heç narsa óçirilmaydi, lekin uni faqat yordam xizmati qayta oça oladi. Óşa kungaça faol xodimlar sonini kamaytiring.
+**Kiçikroq tarifga ótişdan oldin xodimlar sonini tekşiring.** Yangi tarif boşlanganda faol xodimlar soni undagi çegaradan kóp bólsa, butun taşkilotda faqat óqiş mumkin bólib qoladi. Heç narsa óçmaydi, lekin taşkilotni faqat yordam xizmati qayta oça oladi. Óşa kungaça faol xodimlar sonini kamaytiring.
 
 ## Tarifni bekor qiliş
 
 1. **Obuna** ostida **Obunani bekor qiliş** qismini oçing.
 2. Katakçani belgilang va **Davr oxirida bekor qiliş** tugmasini bosing.
 
-Tarif joriy davr oxirigaça amal qiladi. Ungaça **Obunani qoldiriş** tugmasi bilan bekor qilişdan voz keçişingiz mumkin. Davr tugagaç, yordamçilar AI modelidan boşqa foydalana olmaydi, ma’lumotlaringiz esa saqlanadi. Tarifni bekor qiliş taşkilotingizni yopmaydi. [Taşkilotni yopiş](closing-your-account.md) sahifasiga qarang.
+Tarif şu davr oxirigaça amal qiladi. Fikringiz ózgarsa, ungaça **Obunani qoldiriş** tugmasini bosing. Davr tugagaç, yordamçilar AI modelidan foydalana olmaydi, ma’lumotlaringiz esa saqlanadi. Tarifni bekor qilsangiz, taşkilotingiz yopilmaydi. [Taşkilotni yopiş](closing-your-account.md) sahifasiga qarang.
 
 ## Kreditlar hisobi
 
-| Siz kórasiz | Bu nimani anglatadi |
+| Ekrandagi yozuv | Bu nima degani |
 |---|---|
-| **Qolgan kreditlar** | Sarf oxirgi marta hisoblanganda qolgan miqdor. Oxirgi iş qolgan kreditdan qimmatroq tuşgan bólsa, u noldan past bólişi mumkin |
+| **Qolgan kreditlar** | Sarf oxirgi marta hisoblanganda qolgan miqdor. Oxirgi iş qolgan kreditdan qimmatroq tuşsa, u noldan past bólişi ham mumkin |
 | **Har bir davrga kiradi** | Har bir tólov davri boşida tarif bóyiça qóşiladigan miqdor |
 | **Kreditlar bóyiça sónggi amallar** | Qóşilgan va sarflangan kreditlar, yangisi tepada, kópi bilan 100 qator |
 
-Sarf orqa fonda, taxminan soatiga bir marta hisoblanadi, şuning uçun hozirgina bajarilgan iş hali kórinmasligi mumkin.
+Sarf taxminan soatiga bir marta hisoblanadi, şuning uçun hozirgina bajarilgan iş hali kórinmasligi mumkin.
 
-Óz AI modeli bilan işlaydigan taşkilotda kreditlar hisobi yuritilmaydi. Bu sahifada yozib qóyiladi, haqni esa sizdan modelni taqdim etuvçi kompaniya oladi.
+Taşkilot óz AI modeli bilan işlasa, kreditlar hisobi yuritilmaydi. Sahifada şunday yoziladi, haqni esa model provayderiga tólaysiz.
 
 ## Qóşimça kredit sotib oliş
 
-Qóşimça kreditni faqat tarifingiz bunga yól qóysa va taşkilotingiz faol bólsa oliş mumkin. Avval tólov ma’lumotlaringizni tóldiring.
+Qóşimça kreditni faqat tarifingizda şunday imkoniyat bólsa va taşkilotingiz faol bólsa oliş mumkin. Avval tólov ma’lumotlaringizni tóldiring.
 
 1. **Tóldiriş variantlari** ostida **Tóldirişni kórib çiqiş** qismini oçing.
-2. Kórsatilgan narxga rozilik bildirib katakçani belgilang va **Hisob-faktura yaratiş** tugmasini bosing.
+2. Narxga rozi bólsangiz, katakçani belgilang va **Hisob-faktura yaratiş** tugmasini bosing.
 3. Hisob-faktura qoralama holatida oçiladi. U **Tólov kutilmoqda** holatiga ótgaç, uni tólang.
 4. Kreditlar tólov tasdiqlangandan keyin qóşiladi. Şunda **Tóldiriş buyurtmalari** bólimida **Kreditlar qóşildi** deb yoziladi.
 
@@ -64,18 +64,18 @@ Qóşimça kredit heç qaçon avtomatik sotib olinmaydi.
 
 ## Kreditlar tugaganda
 
-Kreditli tarifda AI modeliga har bir murojaatdan oldin belgilangan miqdorda kredit band qilib qóyiladi. **Bunga óz kalitingiz bilan ulangan modelga murojaatlar ham kiradi.** Bóş kredit yetmasa, murojaat rad etiladi, şuning uçun iş **Qolgan kreditlar** nolga yetmasdan oldin ham tóxtaşi mumkin. Band qilingan har bir miqdor 15 daqiqadan keyin boşatiladi.
+Kreditli tarifda AI modeliga har bir murojaatdan oldin ma’lum miqdorda kredit band qilib qóyiladi. **Bunga óz kalitingiz bilan ulangan modelga murojaatlar ham kiradi.** Bóş kredit yetmasa, murojaat rad etiladi, şuning uçun iş **Qolgan kreditlar** nolga yetmasdan oldin ham tóxtaşi mumkin. Band qilingan har bir miqdor 15 daqiqadan keyin boşatiladi.
 
-Şundan keyin kreditlar faqat Ensemus taqdim etadigan modellardan foydalanganlik uçun yeçiladi. [Óz modellaringizdan foydalaniş](your-own-models.md) sahifasiga qarang.
+Kredit esa faqat Ensemus beradigan modeldan foydalanganingizda yeçiladi. [Óz modellaringizdan foydalaniş](your-own-models.md) sahifasiga qarang.
 
-Kreditlar tugasa, tarifingiz yól qóyganda qóşimça kredit sotib olişingiz, tarifni almaştirişingiz yoki keyingi davrni kutişingiz mumkin. Byudjet bundan alohida: [Foydalaniş va byudjetlar](usage-and-budgets.md) sahifasiga qarang.
+Kreditlar tugasa, qóşimça kredit sotib oling (tarifingizda şunday imkoniyat bólsa), tarifni almaştiring yoki keyingi davrni kuting. Byudjet bundan alohida: [Foydalaniş va byudjetlar](usage-and-budgets.md) sahifasiga qarang.
 
-## Rad etilsa
+## Amal bajarilmasa
 
-| Siz kórasiz | Bu nimani anglatadi |
+| Ekrandagi yozuv | Bu nima degani |
 |---|---|
-| **Bu yerda tólovlar bólimi mavjud emas.** | Sizning Ensemus’ingizda tólovlar bólimi óçirilgan |
+| **Bu yerda tólovlar bólimi yóq.** | Ensemus’ingizda tólovlar bólimi óçiq |
 | **Siz kórganingizdan keyin narx ózgardi, şuning uçun heç narsa sotib olinmadi. Yangi narxni tekşiring va qayta urinib kóring.** | Sahifani qayta oçing va yangi narxni óqing |
-| **Bu tarifda qóşimça foydalaniş hajmini sotib olib bólmaydi.** | Tarifingizda qóşimça kredit nazarda tutilmagan yoki taşkilotingiz faol emas |
-| **Avval boşqa vazifa bajarilişi kerak. Óşani yakunlang, keyin qayta urinib kóring.** | Qóşimça kreditga buyurtma berayotganda bu tólov ma’lumotlaringiz tóldirilmaganini bildiradi |
-| **Bu hudud uçun soliq sozlanmagan, şuning uçun hozirça hisob-faktura çiqarib bólmaydi.** | Yordam xizmatiga murojaat qiling. Heç narsa sotib olinmadi |
+| **Bu tarifda qóşimça hajm sotib olib bólmaydi.** | Tarifingizda qóşimça kredit yóq yoki taşkilotingiz faol emas |
+| **Avval boşqa vazifa bajarilişi kerak. Óşani yakunlang, keyin qayta urinib kóring.** | Qóşimça kreditga buyurtma berayotganda çiqsa, tólov ma’lumotlaringiz tóldirilmagan |
+| **Bu hudud uçun soliq sozlanmagan, şuning uçun hozirça hisob-faktura çiqarib bólmaydi.** | Yordam xizmatiga murojaat qiling. Heç narsa sotib olinmagan |

@@ -7,7 +7,7 @@ export const MODELS: Phrases = {
   Models: { uz: 'AI modellari', ru: 'Модели ИИ' },
   'The AI models your company has approved. An assistant can only use a model that is active here.':
     {
-      uz: 'Kompaniyangiz tasdiqlagan AI modellari. Yordamçilar faqat şu yerda faol bólgan modellardan foydalana oladi.',
+      uz: 'Kompaniyangiz tasdiqlagan AI modellari. Yordamçilar faqat şu yerda yoqilgan modeldan foydalana oladi.',
       ru: 'Модели ИИ, одобренные в вашей компании. Ассистенты могут использовать только те модели, которые здесь включены.',
     },
   'Knowledge workload approvals': {
@@ -67,7 +67,7 @@ export const MODELS: Phrases = {
     ru: 'Извлечение нужных данных',
   },
   'Working things out': { uz: 'Mulohaza yuritiş', ru: 'Рассуждение' },
-  Research: { uz: 'Tadqiq qiliş', ru: 'Исследование' },
+  Research: { uz: 'Tadqiqot', ru: 'Исследование' },
   Writing: { uz: 'Matn yoziş', ru: 'Написание текстов' },
   'Embedding knowledge': {
     uz: 'Bilimlar bazasini ma’no bóyiça qidiruvga tayyorlaş',
@@ -89,7 +89,7 @@ export const MODELS: Phrases = {
   Address: { uz: 'Manzil', ru: 'Адрес' },
   'Changing this removes the key and sends the model back to be tested, because a key is only ever good for the address it was given for.':
     {
-      uz: 'Manzil ózgarsa, kalit óçiriladi va model qayta sinaladi, çunki kalit faqat ózi berilgan manzilda işlaydi.',
+      uz: 'Manzilni ózgartirsangiz, kalit óçiriladi va model qayta sinaladi, çunki kalit faqat ózi berilgan manzilda işlaydi.',
       ru: 'Если изменить адрес, ключ будет удалён, а модель придётся проверить заново: ключ действует только для того адреса, для которого его выдали.',
     },
   'Leave this empty for OpenAI, Anthropic and Google Gemini. For any other, use the address your provider or your own team gave you.':
@@ -100,13 +100,13 @@ export const MODELS: Phrases = {
   'Region (optional)': { uz: 'Hudud (ixtiyoriy)', ru: 'Регион (необязательно)' },
   'Where the provider processes what it is sent, such as eu or us-east-1. A provider outside your company needs one before it can be sent internal information.':
     {
-      uz: 'Provayder yuborilgan ma’lumotni qaysi hududda qayta işlaydi, masalan, eu yoki us-east-1. Hudud kórsatilmaguniça taşqi provayderga içki ma’lumot yuborilmaydi.',
+      uz: 'Provayder unga yuborilgan ma’lumotni qaysi hududda qayta işlaydi, masalan, eu yoki us-east-1. Hududi kórsatilmagan taşqi provayderga içki ma’lumot yuborib bólmaydi.',
       ru: 'Где поставщик обрабатывает полученные данные, например eu или us-east-1. Пока регион не указан, внутренние данные внешнему поставщику не отправляются.',
     },
   'model:Limits': { uz: 'Hajm çegaralari', ru: 'Ограничения по объёму' },
   'Measured in tokens, the pieces of text a model reads and writes. A token is roughly three-quarters of a word. The model’s own documentation gives these numbers.':
     {
-      uz: 'Hajm tokenlarda ólçanadi: model matnni şunday bólaklar bilan óqiydi va yozadi. Bitta token taxminan sózning tórtdan uç qismiga teng. Bu sonlar model hujjatlarida kórsatilgan.',
+      uz: 'Hajm tokenlarda ólçanadi. Token — model óqiydigan va yozadigan matn bólagi, taxminan sózning tórtdan uç qismi. Bu sonlar modelning óz hujjatlarida yozilgan.',
       ru: 'Объём измеряется в токенах: такими частями модель читает и пишет. Один токен — примерно три четверти слова. Эти числа указаны в документации модели.',
     },
   'Longest input, in tokens': {
@@ -167,7 +167,7 @@ export const MODELS: Phrases = {
   },
   'A test is waiting for its result. Refresh to check its progress. A test that may have been paid for is never repeated automatically.':
     {
-      uz: 'Sinov natijasi kutilmoqda. Holatni biliş uçun sahifani yangilang. Pul olingan bólişi mumkin bólgan sinov heç qaçon óz-ózidan takrorlanmaydi.',
+      uz: 'Sinov natijasi kutilmoqda. Holatni biliş uçun sahifani yangilang. Pul yeçilgan bólişi mumkin bólgan sinov heç qaçon avtomatik takrorlanmaydi.',
       ru: 'Ожидается результат проверки. Чтобы узнать, как она идёт, обновите страницу. Проверка, за которую могли взять деньги, никогда не повторяется автоматически.',
     },
   'The last test failed, so nothing is being sent to this model. Check the address and the key, then test it again.':
@@ -196,7 +196,7 @@ export const MODELS: Phrases = {
   'Test this model': { uz: 'Modelni sinaş', ru: 'Проверить модель' },
   Key: { uz: 'Kalit', ru: 'Ключ' },
   'A key is on file. Nobody can see it again, here or anywhere. To change it, enter a new one.': {
-    uz: 'Kalit saqlangan. Uni endi heç kim heç qayerda kóra olmaydi. Almaştiriş uçun yangisini kiriting.',
+    uz: 'Kalit saqlangan. Endi uni heç kim, heç qayerda kóra olmaydi. Almaştiriş uçun yangisini kiriting.',
     ru: 'Ключ сохранён. Посмотреть его больше нельзя нигде и никому. Чтобы заменить ключ, введите новый.',
   },
   'No key is on file, so this model cannot be tested yet.': {
@@ -216,7 +216,7 @@ export const MODELS: Phrases = {
   'Save key': { uz: 'Kalitni saqlaş', ru: 'Сохранить ключ' },
   'You cannot save a key for this model yet. The person who set up Ensemus for your company decides when keys for models outside it may be kept here, and turns that on. Nothing on this page can. Once they have, come back and add the key.':
     {
-      uz: 'Bu model uçun hozirça kalit saqlab bólmaydi. Taşqi modellar kalitlarini bu yerda qaçondan saqlaş mumkinligini Ensemus’ni kompaniyangizda órnatgan mutaxassis hal qiladi va bu imkoniyatni ózi yoqadi. Bu sahifada uni yoqib bólmaydi. U yoqilgaç, şu yerga qaytib, kalitni qóşing.',
+      uz: 'Bu model uçun hozirça kalit saqlab bólmaydi. Taşqi modellarning kalitlarini bu yerda qaçondan saqlaş mumkinligini Ensemus’ni kompaniyangizda órnatgan mutaxassis hal qiladi va buni ózi yoqadi. Bu sahifadan yoqib bólmaydi. U yoqqaç, şu yerga qaytib, kalitni qóşing.',
       ru: 'Сохранить ключ для этой модели пока нельзя. Когда здесь можно будет хранить ключи внешних моделей, решает специалист, который настроил Ensemus в вашей компании, он же включает эту возможность. На этой странице включить её нельзя. Когда он это сделает, вернитесь и добавьте ключ.',
     },
   'What it costs': { uz: 'Narxi', ru: 'Стоимость' },
@@ -259,17 +259,17 @@ export const MODELS: Phrases = {
     },
   'Saving keys for models outside your company is turned off. The person who set up Ensemus for your company turns it on, once they are happy with how keys are protected.':
     {
-      uz: 'Taşqi modellar kalitlarini saqlaş óçirilgan. Uni Ensemus’ni kompaniyangizda órnatgan mutaxassis kalitlar yetarliça himoyalanganiga işonç hosil qilgaç yoqadi.',
+      uz: 'Taşqi modellarning kalitlarini saqlaş óçirilgan. Ensemus’ni kompaniyangizda órnatgan mutaxassis kalitlar yaxşi himoyalanganiga işonç hosil qilgaç, uni yoqadi.',
       ru: 'Сохранение ключей для внешних моделей отключено. Его включает специалист, который настроил Ensemus в вашей компании, когда убедится, что ключи надёжно защищены.',
     },
   'Ensemus has no way out to {provider} from here yet, so a test will not get an answer. The person who set up Ensemus for your company can open one, for {provider} alone.':
     {
-      uz: 'Ensemus hali {provider} xizmati bilan boǵlana olmaydi, şuning uçun sinovga javob kelmaydi. Ensemus’ni kompaniyangizda órnatgan mutaxassis aloqani oçib berişi mumkin, bunda faqat {provider} bilan aloqa oçiladi.',
+      uz: 'Ensemus hali {provider} xizmatiga ulana olmaydi, şuning uçun sinovga javob kelmaydi. Ensemus’ni kompaniyangizda órnatgan mutaxassis aloqani faqat {provider} uçun oçib berişi mumkin.',
       ru: 'Ensemus пока не может связаться с сервисом {provider}, поэтому проверка останется без ответа. Открыть доступ может специалист, который настроил Ensemus в вашей компании, причём только к {provider}.',
     },
   'Ensemus has no way out to this provider from here yet, so a test will not get an answer. The person who set up Ensemus for your company can open one, for this provider alone.':
     {
-      uz: 'Ensemus hali bu provayder bilan boǵlana olmaydi, şuning uçun sinovga javob kelmaydi. Ensemus’ni kompaniyangizda órnatgan mutaxassis aloqani oçib berişi mumkin, bunda faqat şu provayder bilan aloqa oçiladi.',
+      uz: 'Ensemus hali bu provayderga ulana olmaydi, şuning uçun sinovga javob kelmaydi. Ensemus’ni kompaniyangizda órnatgan mutaxassis aloqani faqat şu provayder uçun oçib berişi mumkin.',
       ru: 'Ensemus пока не может связаться с этим поставщиком, поэтому проверка останется без ответа. Открыть доступ может специалист, который настроил Ensemus в вашей компании, причём только к этому поставщику.',
     },
   'It has no key. Add the one your provider gave you, under Key.': {
@@ -295,7 +295,7 @@ export const MODELS: Phrases = {
     ru: 'Модели не разрешено выполнять работу ассистента. Отметьте «{purpose}» в разделе «Настройки модели».',
   },
   'Spending and execution limits': {
-    uz: 'Xarajat va bajariş çegaralari',
+    uz: 'Xarajat va iş çegaralari',
     ru: 'Лимиты расходов и выполнения',
   },
   'Limits apply to each job and remain subject to the organization budget and model policy. One US dollar is 1,000,000 micro-USD.':
@@ -331,7 +331,10 @@ export const MODELS: Phrases = {
     uz: 'Ma’no bóyiça qidiruvga tayyorlaş',
     ru: 'Подготовка к поиску по смыслу',
   },
-  'Search ranking': { uz: 'Qidiruv natijalarini saralaş', ru: 'Упорядочивание результатов поиска' },
+  'Search ranking': {
+    uz: 'Qidiruv natijalarini saralaş',
+    ru: 'Упорядочивание результатов поиска',
+  },
   'Grounded answers': { uz: 'Hujjatlarga asoslangan javoblar', ru: 'Ответы на основе документов' },
   'Index documents': {
     uz: 'Hujjatlarni qidiruvga tayyorlaş',
@@ -339,12 +342,15 @@ export const MODELS: Phrases = {
   },
   'Semantic search': { uz: 'Ma’no bóyiça qidiruv', ru: 'Поиск по смыслу' },
   'Answer a question': { uz: 'Savolga javob beriş', ru: 'Ответ на вопрос' },
-  'Agent evidence': { uz: 'Yordamçi uçun ma’lumot topiş', ru: 'Подбор материалов для ассистента' },
+  'Agent evidence': {
+    uz: 'Yordamçi uçun ma’lumot topiş',
+    ru: 'Подбор материалов для ассистента',
+  },
   'The whole company': { uz: 'Butun kompaniya', ru: 'Вся компания' },
   'One source': { uz: 'Bitta manba', ru: 'Один источник' },
   'One connection': { uz: 'Bitta ulaniş', ru: 'Одно подключение' },
   'A paid attempt has no confirmed outcome. It is not retried automatically.': {
-    uz: 'Pullik urinişning natijasi tasdiqlanmagan. U avtomatik takrorlanmaydi.',
+    uz: 'Pullik uriniş qanday tugagani aniq emas. U avtomatik takrorlanmaydi.',
     ru: 'Результат платной попытки не подтверждён. Автоматически она не повторяется.',
   },
   'Earlier profile version': {
@@ -366,17 +372,17 @@ export const MODELS: Phrases = {
     ru: 'Проверка пройдена, но модель не включена.',
   },
   'No qualification was granted. Review the recorded refusal before making a new request.': {
-    uz: 'Sinov tasdiqlanmadi. Yangi sórov yuborişdan oldin rad etiş sababini kórib çiqing.',
+    uz: 'Sinov natijasi qabul qilinmadi. Yangi sórov yuborişdan oldin rad etiş sababini kórib çiqing.',
     ru: 'Проверка не засчитана. Прежде чем отправлять новый запрос, посмотрите причину отказа.',
   },
   'test:Failed': { uz: 'Sinovdan ótmadi', ru: 'Проверка не пройдена' },
   'The capability did not pass. No workload is authorized by this evidence.': {
-    uz: 'Model bu imkoniyat bóyiça sinovdan ótmadi. Bu natija asosida heç qanday işga ruxsat berilmaydi.',
+    uz: 'Model bu imkoniyat bóyiça sinovdan ótmadi. Bu natija heç qanday işga ruxsat bermaydi.',
     ru: 'Модель не прошла проверку по этой возможности. На основании этого результата ничего не разрешается.',
   },
   'test:In progress': { uz: 'Sinov ketmoqda', ru: 'Проверка идёт' },
   'Waiting for a confirmed worker result. Queueing is not qualification.': {
-    uz: 'Sinovning tasdiqlangan natijasi kutilmoqda. Navbatda turgani sinovdan ótganini bildirmaydi.',
+    uz: 'Sinovning tasdiqlangan natijasi kutilmoqda. Navbatda turiş sinovdan ótdi, degani emas.',
     ru: 'Ожидается подтверждённый результат. Место в очереди ещё не значит, что проверка пройдена.',
   },
   'Model evidence unavailable': {
@@ -393,7 +399,7 @@ export const MODELS: Phrases = {
   },
   'A connection test does not qualify semantic indexing, ranking or answers. Each capability needs a confirmed test for this exact profile version. Tests use fixed synthetic material and may incur the explicit cost below. Workload approval is a separate step.':
     {
-      uz: 'Ulaniş sinovi modelning ma’no bóyiça qidiruvga tayyorlaş, natijalarni saralaş yoki savollarga javob berişga yaroqliligini kórsatmaydi. Har bir imkoniyat model sozlamalarining aynan şu versiyasida alohida sinovdan ótişi kerak. Sinovda oldindan tuzilgan namunaviy matnlar işlatiladi. Sinov pullik bólişi mumkin, uning çegarasi quyida kórsatiladi. Foydalanişga ruxsat alohida beriladi.',
+      uz: 'Ulaniş sinovi model ma’no bóyiça qidiruvga tayyorlaş, natijalarni saralaş yoki javob berişni uddalaşini kórsatmaydi. Har bir imkoniyat model sozlamalarining aynan şu versiyasida alohida sinovdan ótişi kerak. Sinovda oldindan tuzilgan namunaviy matnlar işlatiladi. Sinov pullik bólişi mumkin, xarajat çegarasi quyida kórsatilgan. Foydalanişga ruxsat alohida beriladi.',
       ru: 'Проверка подключения не показывает, годится ли модель для подготовки к поиску по смыслу, упорядочивания результатов или ответов. Каждую возможность нужно отдельно проверить именно с этой версией настроек. Для проверки берутся заранее составленные учебные тексты. Проверка может стоить денег, её лимит указывается ниже. Разрешение на использование выдаётся отдельно.',
     },
   'No capability evidence yet.': {
@@ -425,12 +431,12 @@ export const MODELS: Phrases = {
     ru: 'Проверить модель для базы знаний',
   },
   'Enable a Knowledge purpose in this model’s details before requesting qualification.': {
-    uz: 'Avval model sozlamalarida undan bilimlar bazasi uçun foydalanişga ruxsat bering, keyin sinov sórang.',
+    uz: 'Avval model sozlamalarida uni bilimlar bazasi uçun işlatişga ruxsat bering, keyin sinov sórang.',
     ru: 'Сначала разрешите в настройках модели использовать её для базы знаний, затем запросите проверку.',
   },
   'Requesting a test pauses this profile while it is checked. This request is pinned to profile version {version}; changing its configuration invalidates the evidence.':
     {
-      uz: 'Sinov sóralgaç, u tugaguniça modeldan foydalaniş tóxtatib turiladi. Sórov sozlamalarning {version}-versiyasiga tegişli: sozlamalar ózgarsa, sinov natijasi óz kuçini yóqotadi.',
+      uz: 'Sinov sórasangiz, u tugaguniça model tóxtatib turiladi. Sórov sozlamalarning {version}-versiyasiga tegişli: sozlamalar ózgarsa, sinov natijasi óz kuçini yóqotadi.',
       ru: 'Пока идёт проверка, использование модели приостановлено. Запрос относится к версии настроек {version}: если изменить настройки, результат проверки перестанет действовать.',
     },
   Capability: { uz: 'Nima sinaladi', ru: 'Что проверяется' },
@@ -446,23 +452,23 @@ export const MODELS: Phrases = {
   },
   'Your explicit space identifier, required only for indexing. The exact profile, dimension and space version stay bound together.':
     {
-      uz: 'Siz ózingiz beradigan belgi, faqat qidiruvga tayyorlaş uçun kerak. Model sozlamalari, vektor ólçami va fazo versiyasi bir-biriga boǵlangan holda saqlanadi.',
+      uz: 'Ózingiz tanlaydigan belgi, faqat qidiruvga tayyorlaş uçun kerak. Model sozlamalari, vektor ólçami va fazo versiyasi bir-biriga boǵlab saqlanadi.',
       ru: 'Обозначение, которое вы задаёте сами; нужно только для подготовки к поиску. Настройки модели, размерность и версия пространства остаются связаны между собой.',
     },
   'Native sign-in and the organization’s SSO policy apply. Recent second-factor verification is checked again when the request is saved.':
     {
-      uz: 'Buning uçun Ensemus’ga ózingiz kirgan bólişingiz kerak, taşkilotning yagona kiriş (SSO) qoidalari ham amal qiladi. Sórov saqlanayotganda ikki bosqiçli kiriş yaqinda tasdiqlangani yana bir bor tekşiriladi.',
+      uz: 'Buning uçun Ensemus’ga ózingiz kirgan bólişingiz kerak. Taşkilotning yagona kiriş (SSO) qoidalari ham amal qiladi. Sórov saqlanayotganda ikki bosqiçli kirişdan yaqinda ótganingiz yana tekşiriladi.',
       ru: 'Для этого нужно самостоятельно войти в Ensemus; действуют и правила единого входа (SSO) организации. При сохранении запроса ещё раз проверяется, что двухэтапный вход подтверждён недавно.',
     },
   'Request capability test': { uz: 'Sinov sóraş', ru: 'Запросить проверку' },
   'Let one kind of Knowledge work (a workload, such as search indexing or answering questions) use models that passed their tests, within limits you set and until a date you choose.':
     {
-      uz: 'Bilimlar bazasidagi ma’lum bir iş turiga (masalan, hujjatlarni qidiruvga tayyorlaş yoki savollarga javob beriş) sinovdan ótgan modellardan foydalanişga ruxsat bering. Ruxsat siz belgilagan çegaralar doirasida va siz tanlagan sanagaça amal qiladi.',
+      uz: 'Bilimlar bazasidagi bitta iş turiga (masalan, hujjatlarni qidiruvga tayyorlaş yoki savollarga javob beriş) sinovdan ótgan modellardan foydalanişga ruxsat bering. Ruxsat siz belgilagan çegaralar doirasida va siz tanlagan sanagaça amal qiladi.',
       ru: 'Разрешите использовать проверенные модели для отдельного вида работы с базой знаний, например для подготовки документов к поиску или ответов на вопросы. Разрешение действует в пределах ваших лимитов и до выбранной даты.',
     },
   'Without a usable approval, search matches words only and paid AI generation is refused. An approval is a ceiling, not a promise to spend: access, model rules, the company budget and the model’s availability are still checked on every call.':
     {
-      uz: 'Amaldagi ruxsat bólmasa, qidiruv faqat sózlar bóyiça işlaydi va AI’dan pullik javob olib bólmaydi. Ruxsat eng yuqori çegarani belgilaydi, pul albatta sarflanadi degani emas: har bir murojaatda kiriş huquqi, model qoidalari, kompaniya byudjeti va modelning işlab turgani baribir tekşiriladi.',
+      uz: 'Amaldagi ruxsat bólmasa, qidiruv faqat sózlar bóyiça işlaydi va AI’dan pullik javob olib bólmaydi. Ruxsat — yuqori çegara, pul albatta sarflanadi, degani emas. Har bir murojaatda kiriş huquqi, model qoidalari, kompaniya byudjeti va model işlab turgani baribir tekşiriladi.',
       ru: 'Без действующего разрешения поиск идёт только по словам, а платные ответы ИИ недоступны. Разрешение задаёт верхний предел, а не обязывает тратить: доступ, правила для модели, бюджет компании и доступность модели всё равно проверяются при каждом обращении.',
     },
   'Recorded approvals': { uz: 'Berilgan ruxsatlar', ru: 'Выданные разрешения' },
@@ -500,7 +506,7 @@ export const MODELS: Phrases = {
   },
   'Stop new model calls under this approval. Calls already sent may still settle. Revocation does not erase usage or retry an unknown outcome.':
     {
-      uz: 'Bu ruxsat bóyiça modelga yangi murojaatlar tóxtatiladi. Yuborib bólingan murojaatlar yakunlanişi va hisobga olinişi mumkin. Bekor qiliş foydalaniş ma’lumotlarini óçirmaydi va natijasi noma’lum murojaatni takrorlamaydi.',
+      uz: 'Bu ruxsat bóyiça modelga yangi murojaatlar tóxtatiladi. Yuborib bólingan murojaatlar yakunlanişi va hisobga olinişi mumkin. Ruxsatni bekor qiliş sarf ma’lumotlarini óçirmaydi va natijasi noma’lum murojaatni takrorlamaydi.',
       ru: 'Новых обращений к модели по этому разрешению не будет. Уже отправленные могут завершиться и быть учтены. Отзыв не удаляет данные об использовании и не повторяет обращения с неизвестным результатом.',
     },
   'Confirm revocation of {reference}': {
@@ -514,7 +520,7 @@ export const MODELS: Phrases = {
   },
   'Only current, passed capability evidence (a model’s test result for one use) can be chosen. Approving needs a recent sign-in that meets your company sign-in rules, and a fresh code from your authenticator app. Revoking does not need a new code.':
     {
-      uz: 'Faqat model muvaffaqiyatli ótgan va hozir amalda bólgan sinov natijalarini tanlaş mumkin. Ruxsat beriş uçun yaqinda kompaniyangizning kiriş qoidalariga muvofiq kirgan bólişingiz va autentifikator ilovasidagi yangi kodni kiritişingiz kerak. Bekor qiliş uçun yangi kod kerak emas.',
+      uz: 'Faqat model muvaffaqiyatli ótgan va hozir ham amalda bólgan sinov natijalarini tanlaş mumkin. Ruxsat beriş uçun yaqinda kompaniyangizning kiriş qoidalariga mos tarzda kirgan bólişingiz kerak. Autentifikator ilovasidagi yangi kod ham kerak bóladi. Bekor qiliş uçun yangi kod kerak emas.',
       ru: 'Выбрать можно только действующие результаты успешных проверок. Чтобы выдать разрешение, нужно недавно войти по правилам вашей компании и ввести новый код из приложения-аутентификатора. Для отзыва новый код не нужен.',
     },
   'No tested models to choose from': {
@@ -584,7 +590,7 @@ export const MODELS: Phrases = {
   'Budgets and usage': { uz: 'Byudjet va foydalaniş', ru: 'Бюджет и использование' },
   'What assistants may spend each month, and what they have spent. Until a budget is set for a month, no assistant can run in it.':
     {
-      uz: 'Yordamçilar har oy qança sarflaşi mumkin va qança sarflagan. Oy uçun byudjet belgilanmaguniça, óşa oyda heç qaysi yordamçi işlamaydi.',
+      uz: 'Yordamçilar har oy qança sarflaşi mumkinligi va qança sarflagani. Oy uçun byudjet belgilanmaguniça, óşa oyda heç bir yordamçi işlamaydi.',
       ru: 'Сколько ассистенты могут тратить в месяц и сколько уже потратили. Пока на месяц не задан бюджет, ни один ассистент в этом месяце работать не будет.',
     },
   'Ensemus Cloud': { uz: 'Ensemus Cloud', ru: 'Ensemus Cloud' },
@@ -603,7 +609,7 @@ export const MODELS: Phrases = {
     ru: 'Для вашей организации это не включено. Дело в аккаунте, а не в ваших правилах.',
   },
   'Stopped by a spending limit, or by an AI model with no prices set.': {
-    uz: 'Xarajat çegarasi yoki AI modeli narxlari kiritilmagani sababli tóxtatildi.',
+    uz: 'Xarajat çegarasi sababli yoki AI modeli narxlari kiritilmagani uçun tóxtatildi.',
     ru: 'Остановлено из-за лимита расходов или из-за того, что для модели ИИ не указаны цены.',
   },
   'Stopped by your organization’s own policy. The account would have allowed it.': {
@@ -655,7 +661,7 @@ export const MODELS: Phrases = {
   },
   'Set a limit for the whole company, or for one version of an assistant. Setting it again replaces the limit for this month.':
     {
-      uz: 'Butun kompaniya yoki yordamçining bitta versiyasi uçun çegara belgilang. Qayta belgilansa, bu oyning avvalgi çegarasi órnini yangisi egallaydi.',
+      uz: 'Butun kompaniya yoki yordamçining bitta versiyasi uçun çegara belgilang. Qayta belgilasangiz, bu oyning avvalgi çegarasi yangisiga almaşadi.',
       ru: 'Задайте лимит для всей компании или для одной версии ассистента. Новый лимит заменит прежний на этот месяц.',
     },
   'Limit in US dollars': {
@@ -694,15 +700,18 @@ export const MODELS: Phrases = {
     uz: 'Biror imkoniyat qóşilmaguniça yordamçilar işlay olmaydi.',
     ru: 'Пока здесь ничего нет, ассистенты работать не могут.',
   },
-  'Model data sharing': { uz: 'AI modellariga ma’lumot yuboriş', ru: 'Передача данных моделям ИИ' },
+  'Model data sharing': {
+    uz: 'AI modellariga ma’lumot yuboriş',
+    ru: 'Передача данных моделям ИИ',
+  },
   'Your role cannot inspect model data-sharing policy. Ask an organization administrator.': {
-    uz: 'Sizning rolingiz AI modellariga ma’lumot yuboriş qoidalarini kórişga ruxsat bermaydi. Taşkilot administratoriga murojaat qiling.',
+    uz: 'Rolingiz AI modellariga ma’lumot yuboriş qoidalarini kórişga ruxsat bermaydi. Taşkilot administratoriga murojaat qiling.',
     ru: 'Ваша роль не позволяет смотреть правила передачи данных моделям ИИ. Обратитесь к администратору организации.',
   },
   'Back to administration': { uz: 'Boşqaruvga qaytiş', ru: 'Вернуться к администрированию' },
   'Each time company information was sent to an AI model, or held back, and why. You can also check a proposed AI model arrangement without sending anything.':
     {
-      uz: 'Kompaniya ma’lumoti AI modeliga qaçon yuborilgani yoki yuborilmagani va buning sababi. Yangi AI provayderini ham heç narsa yubormasdan oldindan tekşirib kóriş mumkin.',
+      uz: 'Kompaniya ma’lumoti AI modeliga qaçon yuborilgani yoki yuborilmagani va nima uçun. Yangi AI provayderini ham heç narsa yubormasdan oldindan tekşirib kóriş mumkin.',
       ru: 'Когда данные компании передавались модели ИИ или не были переданы и почему. Здесь же можно заранее оценить нового поставщика ИИ, ничего ему не отправляя.',
     },
   'This record covers knowledge (search and answers) only for now. Assistant runs are not included yet, so a comparison cannot confirm what would be sent for them.':
@@ -732,7 +741,7 @@ export const MODELS: Phrases = {
   'Compare proposal': { uz: 'Taqqoslaş', ru: 'Сравнить' },
   'Compare data-sharing policy for this proposal. This sends no company text and changes no settings. A compatible result still needs an approved model, budget and permitted connection before a real call can run.':
     {
-      uz: 'Bu provayder ma’lumot yuboriş qoidalaringizga mos keladimi, şuni bilib oling. Bunda kompaniya matnlari yuborilmaydi va sozlamalar ózgarmaydi. Natija ijobiy bólsa ham, amalda foydalaniş uçun tasdiqlangan model, byudjet va ruxsat etilgan ulaniş kerak.',
+      uz: 'Bu provayder ma’lumot yuboriş qoidalaringizga mos keladimi, tekşirib kóring. Bunda kompaniya matnlari yuborilmaydi va sozlamalar ózgarmaydi. Natija ijobiy bólsa ham, amalda foydalaniş uçun tasdiqlangan model, byudjet va ruxsat etilgan ulaniş kerak.',
       ru: 'Узнайте, подходит ли поставщик под ваши правила передачи данных. Тексты компании при этом никуда не отправляются, настройки не меняются. Даже если поставщик подходит, для реальной работы понадобятся одобренная модель, бюджет и разрешённое подключение.',
     },
   'Provider arrangement': { uz: 'Modeldan foydalaniş usuli', ru: 'Как используется модель' },
@@ -760,7 +769,10 @@ export const MODELS: Phrases = {
   'Contract recorded': { uz: 'Şartnoma qayd etilgan', ru: 'Договор зафиксирован' },
   'Self-hosted': { uz: 'Óz serverlarimizda', ru: 'На своих серверах' },
   Region: { uz: 'Hudud', ru: 'Регион' },
-  'Approved use to compare': { uz: 'Nima uçun foydalaniladi', ru: 'Для чего будет использоваться' },
+  'Approved use to compare': {
+    uz: 'Nima uçun foydalaniladi',
+    ru: 'Для чего будет использоваться',
+  },
   'Classify information': { uz: 'Ma’lumotni turlarga ajratiş', ru: 'Распределение по категориям' },
   'Extract information': { uz: 'Ma’lumotni ajratib oliş', ru: 'Извлечение данных' },
   'Reason over work': { uz: 'Vazifa ustida mulohaza yuritiş', ru: 'Рассуждение над задачей' },
@@ -780,7 +792,7 @@ export const MODELS: Phrases = {
   Safety: { uz: 'AI xavfsizligi', ru: 'Безопасность ИИ' },
   'An emergency stop for your AI agents (the assistants built in Automation Studio). People’s own work carries on, and only agents stop.':
     {
-      uz: 'Avtomatlaştiriş studiyasida yaratilgan AI yordamçilarni favqulodda tóxtatiş. Faqat yordamçilar tóxtaydi, xodimlar işini davom ettiradi.',
+      uz: 'AI yordamçilarni (Avtomatlaştiriş studiyasida yaratilganlarini) favqulodda tóxtatiş. Faqat yordamçilar tóxtaydi, xodimlar işini davom ettiradi.',
       ru: 'Экстренная остановка ИИ-ассистентов, созданных в Студии автоматизации. Останавливаются только ассистенты, сотрудники продолжают работать.',
     },
   'For owners and administrators': {
@@ -812,7 +824,7 @@ export const MODELS: Phrases = {
   },
   'Let agents covered by this stop run again. Runs it already ended stay ended. Lifting it goes in the audit log.':
     {
-      uz: 'Tóxtatilgan yordamçilar yana işlay oladi. Tóxtab qolgan işga tuşirişlar davom etmaydi. Tóxtatiş bekor qilingani tarixga yoziladi.',
+      uz: 'Tóxtatilgan yordamçilar yana işlay oladi. Tóxtab qolgan işlari ózi davom etmaydi. Tóxtatiş bekor qilingani tarixga yoziladi.',
       ru: 'Остановленные ассистенты снова смогут работать. Уже прерванные запуски не возобновятся. Снятие остановки записывается в историю.',
     },
   'Stop every agent in your company': {
@@ -821,7 +833,7 @@ export const MODELS: Phrases = {
   },
   'A model call in flight is cut off, and no queued run, model call or tool action can start until this is lifted. Anything an agent already sent stays sent.':
     {
-      uz: 'AI modeliga yuborilgan joriy murojaat uziladi. Tóxtatiş bekor qilinmaguniça navbatdagi işga tuşirişlar, modelga yangi murojaatlar va vositalar yordamidagi amallar boşlanmaydi. Yordamçi yuborib bólgan narsalar qaytarib olinmaydi.',
+      uz: 'AI modeliga ketayotgan murojaat uziladi. Tóxtatiş bekor qilinmaguniça navbatdagi yordamçilar işga tuşmaydi, modelga yangi murojaatlar va vositalar bilan amallar boşlanmaydi. Yordamçi yuborib bólgan narsalar qaytarib olinmaydi.',
       ru: 'Текущее обращение к модели ИИ прерывается. Пока остановка не снята, не начнётся ни один запуск из очереди, ни одно обращение к модели или действие с инструментом. То, что ассистент уже отправил, отозвать нельзя.',
     },
   'A stop like this is already in force.': {
@@ -857,7 +869,7 @@ export const MODELS: Phrases = {
   'Choose a version': { uz: 'Versiyani tanlang', ru: 'Выберите версию' },
   'A security incident': { uz: 'Xavfsizlik hodisasi', ru: 'Инцидент безопасности' },
   'An agent may have been manipulated by something it read': {
-    uz: 'Yordamçi óqigan matnidagi yaşirin kórsatmaga aldangan bólişi mumkin',
+    uz: 'Yordamçi óqigan matnidagi yaşirin buyruqqa aldangan bólişi mumkin',
     ru: 'Ассистента могло ввести в заблуждение то, что он прочитал',
   },
   'An agent is doing something it should not': {

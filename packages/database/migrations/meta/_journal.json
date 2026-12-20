@@ -1793,6 +1793,34 @@
       "when": 1797571151000,
       "tag": "0935_person_language",
       "breakpoints": true
+    },
+    {
+      "idx": 256,
+      "version": "7",
+      "when": 1797657551000,
+      "tag": "0936_personal_assistants",
+      "breakpoints": true
+    },
+    {
+      "idx": 257,
+      "version": "7",
+      "when": 1797743951000,
+      "tag": "0937_telegram_ask",
+      "breakpoints": true
+    },
+    {
+      "idx": 258,
+      "version": "7",
+      "when": 1797830351000,
+      "tag": "0938_own_pages",
+      "breakpoints": true
+    },
+    {
+      "idx": 259,
+      "version": "7",
+      "when": 1797916751000,
+      "tag": "0939_record_types_and_views",
+      "breakpoints": true
     }
   ]
 }

@@ -92,7 +92,11 @@ async function editor(
   return (
     <>
       <PageHead title={t('Create record type')} />
-      <ObjectTypeForm organizationId={scope.organizationId} types={types} requestKey={scope.id} />
+      <ObjectTypeForm
+        organizationId={scope.organizationId}
+        types={types.filter((type) => type.state === 'active')}
+        requestKey={scope.id}
+      />
     </>
   );
 }

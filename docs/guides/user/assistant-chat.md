@@ -32,11 +32,11 @@ An assistant's answer is what it saves to the work's files. Each of your message
 
 ## Who sees your messages
 
-Only you. An assistant reads them only on runs you start on that work. Other people's comments on the work are never given to an assistant.
+You, and your company's owners and admins, on work they can open. Each time one of them opens your conversation, it is recorded in the audit log. Messages you sent before this was introduced stay yours alone. An assistant reads them only on runs you start on that work. Other people's comments on the work are never given to an assistant.
 
 ## What you need
 
-- You have to be an owner or admin, and able to see the work.
+- You have to be an owner or admin, and able to see the work. Anyone else can ask [their own assistant](my-assistant.md).
 - The work has to be in progress or not started yet, as for any run.
 - At least one published assistant.
 

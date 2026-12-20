@@ -6,65 +6,65 @@ title: Foydalaniş va byudjetlar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-**Byudjet va foydalaniş** sahifasida yordamçilar qança sarflaşi mumkinligi, qança sarflagani va ba’zilari nima uçun tóxtatilgani kórinadi. Byudjet belgilanmagan bólsa, heç bir yordamçi işga tuşa olmaydi. Byudjet óz-ózidan paydo bólmaydi, uni ózingiz belgilaysiz.
+Yordamçilar qança sarflaşi mumkin, qança sarflagan va ba’zilari nega tóxtatilgan — hammasi **Byudjet va foydalaniş** sahifasida kórinadi. Byudjet belgilanmasa, heç bir yordamçi iş boşlamaydi. Byudjet ózi paydo bólmaydi, uni siz belgilaysiz.
 
-Sahifa taşkilotingiz manzilidagi `/settings/budgets` yólida joylaşgan. Unga ótiş uçun **Boşqaruv** bólimini, keyin **Byudjet va foydalaniş** sahifasini oçing.
+Sahifa manzili taşkilotingiz manzilidan keyin `/settings/budgets` bilan tugaydi. Oçiş uçun **Boşqaruv** bólimini, keyin **Byudjet va foydalaniş** sahifasini oçing.
 
 ## Kim foydalana oladi
 
-Sahifani taşkilot egalari va administratorlari kóradi, byudjetlarni ham ular belgilaydi. Boşqalar uçun mavjud bólmagan sahifadagi kabi **Sahifa topilmadi** javobi çiqadi.
+Sahifani taşkilot egalari va administratorlar kóradi, byudjetlarni ham ular belgilaydi. Boşqalarda **Sahifa topilmadi** deb çiqadi, xuddi bunday sahifa umuman yóqdagi kabi.
 
 ## Byudjet belgilaş
 
-1. **Oy** ostida oyni tanlang va **Oyni kórsatiş** tugmasini bosing. Oylar UTC vaqti bóyiça hisoblanadi, sahifa joriy oy bilan oçiladi.
-2. **Byudjet:** sózi va óşa oy kórsatilgan bólimda **Kimga taalluqli** maydonini tóldiring: **Butun kompaniya** yoki yordamçining e’lon qilingan bitta versiyasi.
+1. **Oy** ostida oyni tanlang va **Oyni kórsatiş** tugmasini bosing. Oylar UTC vaqti bóyiça hisoblanadi, sahifa oçilganda şu oy kórinadi.
+2. Nomi **Byudjet:** bilan boşlanadigan óşa oy bólimida **Kimga taalluqli** maydonini tóldiring: **Butun kompaniya** yoki yordamçining e’lon qilingan bitta versiyasi.
 3. **Çegara, AQŞ dollarida (masalan, 50.25)** maydonini tóldiring va **Byudjetni belgilaş** tugmasini bosing.
 
-Byudjet bir oyga amal qiladi, şuning uçun har bir yangi oyga alohida byudjet kerak. Qayta belgilasangiz, çegara almaşadi, allaqaçon sarflangan va band qilingan summalar esa óz holiça qoladi. Çegarani sarflangan summadan past qilib belgilaş ham mumkin: bunda modelga yangi murojaatlar tóxtaydi, lekin sarflangan pul qaytmaydi.
+Byudjet bir oyga amal qiladi, şuning uçun har oy yangi byudjet kerak. Qayta belgilasangiz, faqat çegara ózgaradi, sarflangan va band qilingan summalar óz holiça qoladi. Çegarani sarflangan summadan past qóysa ham bóladi: modelga yangi murojaatlar tóxtaydi, lekin sarflangan pul qaytmaydi.
 
 Yordamçi versiyasining byudjeti taşkilot byudjeti içida turadi. Modelga har bir murojaat ikkalasiga ham siǵişi kerak.
 
 ## Foydalaniş kórsatkiçlarini óqiş
 
-| Siz kórasiz | Bu nimani anglatadi |
+| Ekrandagi yozuv | Bu nima degani |
 |---|---|
-| **Xarajat** yoki **Taxminiy xarajat** | Óşa oyda modelga qilingan murojaatlar narxi. Uning biror qismi taxminiy bólsa, **Taxminiy xarajat** deb yoziladi |
-| **Bajarilayotgan işlar uçun band qilingan** | Hali tugamagan murojaatlar uçun ajratib qóyilgan summa. Şu tufayli ikkita murojaat byudjetning oxirgi qoldiǵini bir vaqtda ola olmaydi |
+| **Xarajat** yoki **Taxminiy xarajat** | Óşa oyda modelga murojaatlar narxi. Uning biror qismi taxminiy bólsa, **Taxminiy xarajat** deb yoziladi |
+| **Bajarilayotgan işlar uçun band qilingan** | Hali tugamagan murojaatlarga ajratib qóyilgan summa. Şunda ikkita murojaat byudjetning oxirgi qoldiǵini bir vaqtda sarflab yubormaydi |
 | **Kompaniya çegarasi** | Taşkilotning óşa oydagi byudjeti yoki **Belgilanmagan** |
-| **Yuborilgan va olingan tokenlar** | Har bir yónaliş bóyiça ólçangan tokenlar soni |
+| **Yuborilgan va olingan tokenlar** | Modelga yuborilgan va undan olingan tokenlarning ólçangan soni |
 
-**Taxminiy summalar haqiqiy hisobdan yuqori bólişi mumkin.** Ular siz kiritgan narxlar jadvalidan hisoblanadi, javobi yetib kelmagan murojaat esa eng yuqori narxda hisobga olinadi. Şuning uçun kórsatilgan summa provayderingiz hisob-fakturasidagidan kóp bólişi mumkin. Bu ataylab şunday qilingan: byudjet murojaatni ortiqça hisoblaşi mumkin, lekin birortasini ham qoldirib ketmasligi kerak.
+**Taxminiy summalar haqiqiy hisobdan yuqori bólişi mumkin.** Ular siz kiritgan narxlar jadvalidan hisoblanadi, javobi kelmagan murojaat esa eng yuqori narxda hisoblanadi. Şuning uçun summa provayder hisob-fakturasidagidan kóp çiqişi mumkin. Bu ataylab şunday: byudjet ortiqça hisoblasa ham mayli, lekin birorta murojaatni ótkazib yubormasligi kerak.
 
-Óşa oyda modelga birinçi murojaat qilinmaguniça xarajat va tokenlar soni nolda turadi. [Yordamçilar va ularni işga tuşiriş](agents-and-runs.md) sahifasiga qarang.
+Óşa oyda modelga birinçi murojaat bólmagunça xarajat va tokenlar soni nolda turadi. [Yordamçilar va ularni işga tuşiriş](agents-and-runs.md) sahifasiga qarang.
 
 ## Rejimlar órtasidagi farqlar
 
 | | Ensemus Cloud | Óz AI provayderingiz yoki óz serveringizdagi Ensemus |
 |---|---|---|
-| **Tarifingizga nimalar kiradi** | Tarifingizga kiritilmaguniça heç narsa. Siz **Hali heç narsa kirmagan** yozuvini kórasiz va yordamçilar işga tuşa olmaydi | Óz serveringizda **Yordamçilarni işga tuşiriş** va **AI modelidan foydalaniş**. Ensemus Cloud’da óz AI provayderingiz bilan işlasangiz, tarifingizga nima kirsa, óşa |
+| **Tarifingizga nimalar kiradi** | Tarifingizga biror narsa qóşilmagunça heç narsa. **Hali heç narsa kirmagan** deb yoziladi va yordamçilar iş boşlay olmaydi | Óz serveringizda **Yordamçilarni işga tuşiriş** va **AI modelidan foydalaniş**. Ensemus Cloud’da óz AI provayderingiz bilan işlasangiz, tarifingizga nima kirsa, óşa |
 | **Raqamlar** | **Xarajat**, uning biror qismi taxminiy bólmasa | Har doim taxminiy va şu qator bilan: **Buning uçun Ensemus pul olmaydi: hisobni AI modelingiz provayderi çiqaradi.** |
 
 Bu sahifada narxlar kórsatilmaydi. **Tarifingizga nimalar kiradi** ostida **Qolgan kreditlar**, **Har bir davr uçun kreditlar** va **Faol xodimlarning eng kóp soni** kórsatiladi. Raqamni aniqlab bólmasa, **Ma’lumot yóq** deb yoziladi.
 
-## Rad etilganda
+## Amal bajarilmasa
 
-- **“Bu oy uçun byudjet belgilanmagan”.** Byudjetlar róyxati bóş. Óşa oy uçun byudjet belgilang.
-- **“Kiritilgan ma’lumotlarni tekşiring va qayta urinib kóring.”** Çegara oddiy son bólişi, kasr qismi kópi bilan olti xonali bólişi va valyuta belgisisiz yozilişi kerak. Yordamçi versiyasi boşqa taşkilotga tegişli bólsa ham şuni kórasiz: byudjetni faqat óz yordamçingizga belgilay olasiz.
-- **“Sahifa topilmadi”.** Siz taşkilot egasi yoki administratori emassiz yoxud rolingiz ózgargan. Ulardan biriga murojaat qiling.
+- **“Bu oy uçun byudjet belgilanmagan”.** Byudjetlar róyxati bóş. Şu oyga byudjet belgilang.
+- **“Ma’lumotlarni tekşirib, qayta urinib kóring.”** Çegara oddiy son bólişi, kasr qismi kópi bilan olti xonali bólişi va valyuta belgisisiz yozilişi kerak. Yordamçi versiyasi boşqa taşkilotga tegişli bólsa ham şuni kórasiz: byudjetni faqat óz yordamçingizga belgilay olasiz.
+- **“Sahifa topilmadi”.** Siz taşkilot egasi yoki administrator emassiz yoki rolingiz ózgargan. Ulardan biriga murojaat qiling.
 
-Yordamçi heç qaçon byudjet belgilay olmaydi va uni oşira olmaydi. Buni faqat inson qila oladi.
+Yordamçi byudjetni heç qaçon belgilay ham, oşira ham olmaydi. Buni faqat inson qiladi.
 
 ## Yordamçilar nega tóxtatilgan
 
-Bu bólimda óşa oydagi tóxtatişlar sababi va işga tuşirişlar soni bilan kórsatiladi, vazifaning mazmuni esa kórsatilmaydi. Uç xil sabab bir-biridan ajratilgan, çunki har birini boşqa joyda hal qiliş kerak:
+Bu bólimda óşa oyda yordamçilar neça marta va nima sababdan tóxtatilgani kórinadi, vazifaning mazmuni kórinmaydi. Uç xil sabab alohida turadi, çunki har biri boşqa joyda hal qilinadi:
 
-| Siz kórasiz | Uning ostidagi qator | Nima qiliş kerak |
+| Ekrandagi yozuv | Uning ostidagi qator | Nima qiliş kerak |
 |---|---|---|
-| **Taşkilotingiz uçun bu imkoniyat yoqilmagan. Sabab qoidalaringizda emas, hisobingizda.** | “Bu sizning tarifingizga kirmaydi.” | Hisobingizni tekşiring. Ensemus Cloud’da óz AI provayderingizsiz işlasangiz, modelga keyingi murojaat uçun kredit yetmay qolganda ham şuni kórasiz, şuning uçun **Qolgan kreditlar** qiymatini ham tekşiring. Bunga qoidalaringiz sabab bólmagan |
-| **Xarajat çegarasi yoki AI modeli narxlari kiritilmagani sababli tóxtatildi.** | “Xarajat çegarasiga yetildi.”, “Xarajat çegarasi hali belgilanmagan.”, “AI modeli uçun narxlar kiritilmagan, şuning uçun xarajatni hisoblab bólmas edi.” yoki “Ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.” | Byudjetni oşiring yoki belgilang yoxud model uçun narxlar jadvalini kiriting |
-| **Taşkilotingizning óz qoidasi bóyiça tóxtatildi. Hisobingiz bunga ruxsat bergan bólardi.** | “Ruxsat borligini tasdiqlab bólmadi, şuning uçun heç narsa yuborilmadi.” yoki “Qaror qabul qilinayotgan paytda AI modelining sozlamalari ózgardi.” | Óz qoidalaringiz va AI modeli sozlamalarini tekşiring |
+| **Taşkilotingiz uçun bu imkoniyat yoqilmagan. Sabab qoidalaringizda emas, hisobingizda.** | “Bu sizning tarifingizga kirmaydi.” | Hisobingizni tekşiring. Ensemus Cloud’da óz AI provayderingizsiz işlasangiz, modelga keyingi murojaat uçun kredit yetmay qolganda ham şu yozuv çiqadi, şuning uçun **Qolgan kreditlar** qiymatini ham kóring. Bunga qoidalaringiz sabab emas |
+| **Xarajat çegarasi sababli yoki AI modeli narxlari kiritilmagani uçun tóxtatildi.** | “Xarajat çegarasiga yetildi.”, “Xarajat çegarasi hali belgilanmagan.”, “AI modelining narxi kiritilmagan, şuning uçun xarajatni hisoblab bólmasdi.” yoki “Bunga ruxsat bor-yóqligi aniq bólmadi, şuning uçun heç narsa yuborilmadi.” | Byudjetni oşiring yoki belgilang yoki model uçun narxlar jadvalini kiriting |
+| **Taşkilotingizning óz qoidasi bóyiça tóxtatildi. Hisobingiz bunga ruxsat bergan bólardi.** | “Bunga ruxsat bor-yóqligi aniq bólmadi, şuning uçun heç narsa yuborilmadi.” yoki “Qaror qilinayotganda AI modelining sozlamalari ózgarib qoldi.” | Óz qoidalaringiz va AI modeli sozlamalarini tekşiring |
 
-Tarifdagi huquq murojaatni faqat tóxtata oladi. U qoidalaringiz taqiqlagan narsaga heç qaçon ruxsat bera olmaydi.
+Tarif murojaatni faqat tóxtatişi mumkin. Qoidalaringiz taqiqlagan narsaga u heç qaçon ruxsat bermaydi.
 
 ## Oçiq API orqali
 

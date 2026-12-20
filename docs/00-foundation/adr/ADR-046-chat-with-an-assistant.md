@@ -2,6 +2,7 @@
 
 **Status:** Accepted for build, not yet seen on a running system. FLAGGED FOR HUMAN SECURITY REVIEW: a person's own words become a model's input, in a new table the agent reads (migration 0865).
 **Date:** 2026-12-18
+**Changed by:** ADR-079 D5. Owners and admins can read messages written from 0936 on, each reading is on the record, and any employee may ask the one assistant their company chose.
 **Extends:** ADR-028 (governed AI), ADR-041 (assistants that finish)
 
 ## Context

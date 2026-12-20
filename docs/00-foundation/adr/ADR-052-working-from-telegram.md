@@ -3,6 +3,7 @@
 **Status:** Accepted for build, not yet seen on a running system. FLAGGED FOR HUMAN SECURITY REVIEW: new tables a person writes, a queue the alert sender writes across tenants, and the platform worker deciding approvals as the approver (migration 0900).
 **Date:** 2026-12-18
 **Extends:** ADR-044 (alerts on Telegram)
+**Extended by:** ADR-079 D7 (`/ask`, voice messages and `/yes`, migration 0937)
 
 ## Context
 

@@ -6,7 +6,7 @@ title: Yordamçilar xotirasi
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Yordamçilar faqat kompaniyangizning tasdiqlangan faktlarini eslab qoladi. Faktlarni xodimlar **Bilimlar bazasi** bólimida taklif qiladi va tekşiradi. Taşkilot egalari va administratorlari bu xotirani bitta sahifada kórişi va faktni undan óçirişi mumkin.
+Yordamçilar faqat kompaniyangizning tasdiqlangan faktlarini eslab qoladi. Faktlarni xodimlar **Bilimlar bazasi** bólimida taklif qiladi va tekşiradi. Taşkilot egalari va administratorlar bu xotirani bitta sahifada kóradi va undan faktni óçira oladi.
 
 ## Yordamçilarga nima berilişini kóriş
 
@@ -21,4 +21,4 @@ Taxminan bir daqiqa içida fakt óçiriladi va yordamçilarga boşqa berilmaydi.
 
 ## Fakt óçirilmasa
 
-Sahifada sababi yoziladi. Óçirişga huquqiy taqiq qóyilgan fakt taqiq bekor qilinguniça saqlanadi. Órniga yangisi kelgan eski fakt ham yangi fakt unga havola qilib turgunça qoladi.
+Sahifada sababi yoziladi. Óçirişga huquqiy taqiq qóyilgan fakt taqiq bekor qilinguniça saqlanadi. Órniga yangisi yozilgan eski fakt ham, yangi fakt unga boǵlangan ekan, saqlanadi.

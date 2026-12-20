@@ -704,6 +704,13 @@ export const objectRecords = objectsSchema.table(
       foreignColumns: [memberships.organizationId, memberships.id],
     }),
     index('object_records_type_idx').on(t.organizationId, t.typeId, t.updatedAt),
+    index('object_records_name_idx').on(
+      t.organizationId,
+      t.typeId,
+      sql`lower(${t.displayName})`,
+      t.id,
+    ),
+    index('object_records_created_idx').on(t.organizationId, t.typeId, t.createdAt, t.id),
     classificationCheck('object_records_classification', t.classification),
   ],
 );
@@ -944,6 +951,56 @@ export const homeVisits = experienceSchema.table(
       foreignColumns: [memberships.organizationId, memberships.id],
     }),
     check('home_visits_order_check', sql`${t.sinceAt} <= ${t.seenAt}`),
+  ],
+);
+
+/** A person's own Home and pages: which blocks, in which order, and a note's text (ADR-077, 0938). */
+export const pages = experienceSchema.table(
+  'pages',
+  {
+    organizationId: tenantId(),
+    id: uuid().notNull().defaultRandom(),
+    ownerMembershipId: uuid().notNull(),
+    kind: text().$type<'home' | 'page'>().notNull(),
+    title: text().notNull().default(''),
+    visibility: text().$type<'private' | 'company'>().notNull().default('private'),
+    /** Checked by the service on the way in and out; the database holds the number and the size. */
+    blocks: jsonb().$type<unknown>().notNull(),
+    version: integer().notNull().default(1),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    primaryKey({ name: 'pages_pk', columns: [t.organizationId, t.id] }),
+    foreignKey({
+      name: 'pages_owner_fk',
+      columns: [t.organizationId, t.ownerMembershipId],
+      foreignColumns: [memberships.organizationId, memberships.id],
+    }),
+    uniqueIndex('pages_one_home_idx')
+      .on(t.organizationId, t.ownerMembershipId)
+      .where(sql`${t.kind} = 'home'`),
+    index('pages_owner_idx').on(t.organizationId, t.ownerMembershipId),
+    index('pages_company_idx')
+      .on(t.organizationId, t.updatedAt)
+      .where(sql`${t.visibility} = 'company'`),
+    check(
+      'pages_kind_check',
+      sql`${t.kind} in ('home','page')
+		and ${t.visibility} in ('private','company')
+		and (${t.kind} = 'page' or (${t.visibility} = 'private' and ${t.title} = ''))`,
+    ),
+    check(
+      'pages_title_check',
+      sql`${t.kind} = 'home' or char_length(${t.title}) between 1 and 120`,
+    ),
+    check('pages_version_check', sql`${t.version} > 0`),
+    check(
+      'pages_blocks_check',
+      sql`case when jsonb_typeof(${t.blocks}) = 'array'
+		then jsonb_array_length(${t.blocks}) <= 40 and octet_length(${t.blocks}::text) <= 65536
+		else false end`,
+    ),
   ],
 );
 

@@ -74,7 +74,7 @@ export default async function AssistantChatPage({
             <h2 id="chat-heading">{t('Your messages')}</h2>
             <p className="muted">
               {t(
-                'Only you see these. An assistant reads them only on runs you start on this work. Its answer is what it saves to the work’s files; what the model wrote along the way is deleted when the run ends.',
+                'Owners and admins can also read what you send from now on. An assistant reads these messages only on runs you start on this work. Its answer is what it saves to the work’s files; what the model wrote along the way is deleted when the run ends.',
               )}
             </p>
             {turns.length === 0 ? (

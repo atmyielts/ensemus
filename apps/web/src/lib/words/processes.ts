@@ -12,7 +12,7 @@ export const PROCESSES: Phrases = {
   'Evidence check': { uz: 'Tasdiqlovçi ma’lumotni tekşiriş', ru: 'Проверка подтверждения' },
   'A person requested a stop. The worker will stop further steps; an outside action already in progress may need reconciliation.':
     {
-      uz: 'Jarayonni tóxtatiş sóralgan. Keyingi qadamlar boşlanmaydi. Taşqi tizimda amal boşlangan bólsa, uning natijasini tekşiriş kerak bólişi mumkin.',
+      uz: 'Jarayonni tóxtatiş sóralgan. Keyingi qadamlar boşlanmaydi. Taşqi tizimda amal boşlanib bólgan bólsa, uning natijasini tekşiriş kerak bólişi mumkin.',
       ru: 'Поступил запрос на остановку процесса. Следующие шаги не начнутся. Если действие во внешней системе уже началось, его результат, возможно, придётся проверить.',
     },
   'Every step is recorded as done. Open the workflow work and confirm its completion as the accountable owner.':
@@ -26,7 +26,7 @@ export const PROCESSES: Phrases = {
   },
   'A person must write the proposed email. The saved reviewer rule selects a currently eligible independent approver.':
     {
-      uz: 'Xat matnini xodim yozişi kerak. Tasdiqlovçi jarayonda belgilangan qoida bóyiça tanlanadi va bu xatni yozgan xodim bólmaydi.',
+      uz: 'Xat matnini xodim yozişi kerak. Tasdiqlovçi jarayonda belgilangan qoida bóyiça tanlanadi. U xatni yozgan xodimning ózi bólmaydi.',
       ru: 'Текст письма должен написать сотрудник. Согласующий выбирается по правилу, заданному в процессе, и это не может быть автор письма.',
     },
   'Name an eligible reviewer on the workflow work before this step can ask for a decision.': {
@@ -35,12 +35,12 @@ export const PROCESSES: Phrases = {
   },
   'The person who started this has no manager set. Someone who manages members can choose one on that person’s page, and this step then asks them.':
     {
-      uz: 'Jarayonni işga tuşirgan xodimning rahbari kórsatilmagan. Xodimlarni boşqaradigan kişi rahbarni óşa xodimning sahifasida tanlaşi mumkin, şundan keyin sórov rahbarga yuboriladi.',
+      uz: 'Jarayonni işga tuşirgan xodimning rahbari kórsatilmagan. Xodimlarni boşqaradigan kişi óşa xodimning sahifasida rahbarni tanlasa, sórov rahbarga yuboriladi.',
       ru: 'У сотрудника, который запустил процесс, не указан руководитель. Его может выбрать на странице сотрудника тот, кто управляет сотрудниками, и тогда запрос уйдёт этому руководителю.',
     },
   'The manager of the person who started this is no longer active here. Someone who manages members can choose a new one on that person’s page, and this step then asks them.':
     {
-      uz: 'Jarayonni işga tuşirgan xodimning rahbari endi taşkilotda faol emas. Xodimlarni boşqaradigan kişi óşa xodimning sahifasida yangi rahbarni tanlaşi mumkin, şundan keyin sórov unga yuboriladi.',
+      uz: 'Jarayonni işga tuşirgan xodimning rahbari endi taşkilotda faol emas. Xodimlarni boşqaradigan kişi óşa xodimning sahifasida yangi rahbarni tanlasa, sórov unga yuboriladi.',
       ru: 'Руководитель сотрудника, который запустил процесс, больше не активен в организации. Нового может выбрать на странице сотрудника тот, кто управляет сотрудниками, и тогда запрос уйдёт новому руководителю.',
     },
   'The manager who was asked left before deciding, so the workflow stopped. Set a new manager for the person who started it, then start it again.':
@@ -57,20 +57,20 @@ export const PROCESSES: Phrases = {
     ru: 'Нужный файл, решение или подтверждение доставки ещё не проверены.',
   },
   'The recorded approval cannot currently be verified for this exact step.': {
-    uz: 'Saqlangan tasdiq aynan şu qadamga tegişli ekanini hozir tekşirib bólmayapti.',
+    uz: 'Saqlangan tasdiq aynan şu qadamniki ekanini hozir tekşirib bólmayapti.',
     ru: 'Сейчас не удаётся проверить, что сохранённое согласование относится именно к этому шагу.',
   },
   'A sent status alone does not establish delivery. The exact action receipt is still required.': {
-    uz: '“Yuborilgan” holati xat yetib borganini anglatmaydi. Taşqi tizimdan aynan şu amal bóyiça tasdiq kerak.',
+    uz: '“Yuborilgan” holati xat yetib borganini bildirmaydi. Taşqi tizimning aynan şu amal bóyiça tasdiǵi kerak.',
     ru: 'Статус «Отправлено» ещё не означает, что письмо доставлено. Нужно подтверждение из внешней системы именно по этому действию.',
   },
   'Delivery is uncertain. Open the outside action for reconciliation; do not send it again.': {
-    uz: 'Yetkazilgani noma’lum. Taşqi tizimdagi amalni oçib, natijasini tekşiring, qayta yubormang.',
+    uz: 'Yetib borgani noma’lum. Taşqi tizimdagi amalni oçib, natijasini tekşiring. Qayta yubormang.',
     ru: 'Неизвестно, доставлено ли письмо. Откройте действие во внешней системе и проверьте результат. Не отправляйте письмо повторно.',
   },
   'Evidence or access for a completed step changed. The workflow stopped before relying on it for another effect.':
     {
-      uz: 'Bajarilgan qadamning tasdiqlovçi ma’lumoti yoki unga ruxsat ózgargan. Keyingi amal eskirgan ma’lumotga tayanmasligi uçun jarayon tóxtadi.',
+      uz: 'Bajarilgan qadamning tasdiqlovçi ma’lumoti yoki unga ruxsat ózgargan. Eskirgan ma’lumot asosida yangi amal bajarilmasligi uçun jarayon tóxtadi.',
       ru: 'У выполненного шага изменились подтверждения или доступ. Процесс остановился, чтобы следующее действие не опиралось на устаревшие данные.',
     },
   'This outside tool has no active supported connection.': {
@@ -78,7 +78,7 @@ export const PROCESSES: Phrases = {
     ru: 'Для этой внешней системы нет активного подходящего подключения.',
   },
   'The selected assistant has no current eligible publication.': {
-    uz: 'Tanlangan yordamçining işlatsa bóladigan e’lon qilingan versiyasi yóq.',
+    uz: 'Tanlangan yordamçining hozir işlatsa bóladigan e’lon qilingan versiyasi yóq.',
     ru: 'У выбранного ассистента нет опубликованной версии, которую можно использовать.',
   },
   'The person who started the workflow is no longer active here.': {
@@ -107,11 +107,11 @@ export const PROCESSES: Phrases = {
     ru: 'Нужно активное подходящее подключение почты.',
   },
   'The accounting connector required by this workflow is not available here.': {
-    uz: 'Bu jarayon uçun buxgalteriya tizimiga ulaniş kerak, lekin u bu yerda mavjud emas.',
+    uz: 'Bu jarayon uçun buxgalteriya tizimiga ulaniş kerak, lekin bu yerda bunday ulaniş yóq.',
     ru: 'Процессу нужно подключение к бухгалтерской системе, но здесь оно недоступно.',
   },
   'The meeting notes input required by this workflow is not available here.': {
-    uz: 'Bu jarayon uçun uçraşuv qaydlari kerak, lekin ular bu yerda mavjud emas.',
+    uz: 'Bu jarayon uçun uçraşuv qaydlari kerak, lekin bu yerda ular yóq.',
     ru: 'Процессу нужны заметки со встречи, но здесь они недоступны.',
   },
   'This step needs attention. Open its work for the current details.': {
@@ -124,12 +124,12 @@ export const PROCESSES: Phrases = {
   },
   'Estimate from available recorded entries: USD {amount}. This covers the available work cost entries; it is not a price promise.':
     {
-      uz: 'Mavjud yozuvlar bóyiça taxminiy hisob: {amount} AQŞ dollari. Bunga vazifalar bóyiça mavjud xarajat yozuvlari kiradi, u yakuniy narx emas.',
+      uz: 'Yozuvlar bóyiça taxminiy hisob: {amount} AQŞ dollari. Bunga vazifalar bóyiça bizda bor xarajat yozuvlari kiradi. Bu yakuniy narx emas.',
       ru: 'Примерная сумма по имеющимся записям: {amount} долл. США. Учтены доступные записи о расходах по задачам, это не окончательная цена.',
     },
   'Recorded cost: USD {amount}. This covers the available work cost entries; it is not a price promise.':
     {
-      uz: 'Qayd etilgan xarajat: {amount} AQŞ dollari. Bunga vazifalar bóyiça mavjud xarajat yozuvlari kiradi, u yakuniy narx emas.',
+      uz: 'Hisobga olingan xarajat: {amount} AQŞ dollari. Bunga vazifalar bóyiça bizda bor xarajat yozuvlari kiradi. Bu yakuniy narx emas.',
       ru: 'Учтённые расходы: {amount} долл. США. Сюда вошли доступные записи о расходах по задачам, это не окончательная цена.',
     },
   'Ready for the worker': { uz: 'Işga tuşişga tayyor', ru: 'Готово к запуску' },
@@ -155,10 +155,13 @@ export const PROCESSES: Phrases = {
   'Confirm it was sent': { uz: 'Yuborilganini tasdiqlaş', ru: 'Подтвердить отправку' },
   'Turns a meeting summary into actions, each with an owner and a due date, and closes when a reviewer has checked they were done.':
     {
-      uz: 'Uçraşuv xulosasidan vazifalar tuzadi. Har birining mas’uli va muddati bóladi. Tekşiruvçi hammasi bajarilganini tekşirgaç, jarayon yakunlanadi.',
+      uz: 'Uçraşuv xulosasidan vazifalar tuzadi. Har birining mas’uli va muddati bóladi. Tekşiruvçi ular bajarilganini tekşirgaç, jarayon yakunlanadi.',
       ru: 'Превращает итоги встречи в задачи, у каждой есть ответственный и срок. Процесс завершается, когда проверяющий убедится, что всё выполнено.',
     },
-  'Bring in the meeting summary': { uz: 'Uçraşuv xulosasini qóşiş', ru: 'Добавить итоги встречи' },
+  'Bring in the meeting summary': {
+    uz: 'Uçraşuv xulosasini qóşiş',
+    ru: 'Добавить итоги встречи',
+  },
   'List the actions': { uz: 'Vazifalar róyxatini tuziş', ru: 'Составить список задач' },
   'Give each action an owner': {
     uz: 'Har bir vazifaga mas’ul belgilaş',
@@ -175,7 +178,7 @@ export const PROCESSES: Phrases = {
   },
   'When a project finishes, its deliverables are reviewed and handed to finance, and an invoice draft is asked for in the accounting system. It is a draft, and nothing here finalizes an invoice.':
     {
-      uz: 'Loyiha tugagaç, uning natijalari tekşirilib, moliya bólimiga topşiriladi va buxgalteriya tizimida hisob-faktura qoralamasini yaratiş sóraladi. Bu faqat qoralama: jarayon hisob-fakturani yakuniy rasmiylaştirmaydi.',
+      uz: 'Loyiha tugagaç, natijalari tekşiriladi va moliya bólimiga topşiriladi. Keyin buxgalteriya tizimida hisob-faktura qoralamasini yaratiş sóraladi. Bu faqat qoralama, jarayon hisob-fakturani ózi rasmiylaştirmaydi.',
       ru: 'Когда проект завершён, его результаты проверяют и передают финансистам, а в бухгалтерской системе запрашивают черновик счёта. Это только черновик: сам процесс окончательный счёт не выставляет.',
     },
   'Attach the deliverables': {
@@ -188,7 +191,7 @@ export const PROCESSES: Phrases = {
   },
   'Hand over to finance': { uz: 'Moliya bólimiga topşiriş', ru: 'Передать финансистам' },
   'Approve asking for the invoice draft': {
-    uz: 'Hisob-faktura qoralamasi sóralişini tasdiqlaş',
+    uz: 'Hisob-faktura qoralamasini sóraşni tasdiqlaş',
     ru: 'Согласовать запрос черновика счёта',
   },
   'Ask for an invoice draft in the accounting system': {
@@ -197,7 +200,7 @@ export const PROCESSES: Phrases = {
   },
   'Shares the policy pack, sets first tasks, files an access request for someone to approve, and finishes with the checklist. No access is granted by this workflow.':
     {
-      uz: 'Yangi xodim kompaniya qoidalari bilan tanişadi va birinçi vazifalarini oladi, uning uçun ruxsatlarga sórov tuzilib, tasdiqlaşga yuboriladi. Oxirida tekşiruv róyxati tóldiriladi. Jarayonning ózi heç qanday ruxsat bermaydi.',
+      uz: 'Yangi xodim kompaniya qoidalari bilan tanişadi va birinçi vazifalarini oladi. Unga kerakli ruxsatlar uçun sórov tuzilib, tasdiqlaşga yuboriladi. Oxirida tekşiruv róyxati tóldiriladi. Jarayonning ózi heç qanday ruxsat bermaydi.',
       ru: 'Новый сотрудник знакомится с правилами компании и получает первые задачи, для него оформляют заявку на доступ и отправляют её на согласование. В конце заполняют чек-лист. Сам процесс никакого доступа не выдаёт.',
     },
   'Share the policy pack': {
@@ -205,9 +208,9 @@ export const PROCESSES: Phrases = {
     ru: 'Ознакомить с правилами компании',
   },
   'Set the first tasks': { uz: 'Birinçi vazifalarni beriş', ru: 'Поставить первые задачи' },
-  'File the access request': { uz: 'Ruxsatlarga sórov tuziş', ru: 'Оформить заявку на доступ' },
+  'File the access request': { uz: 'Ruxsat sórovini tuziş', ru: 'Оформить заявку на доступ' },
   'Approve the access request': {
-    uz: 'Ruxsatlarga sórovni tasdiqlaş',
+    uz: 'Ruxsat sórovini tasdiqlaş',
     ru: 'Согласовать заявку на доступ',
   },
   'Complete the onboarding checklist': {
@@ -235,7 +238,7 @@ export const PROCESSES: Phrases = {
     ru: 'Эти переходы возвращают процесс назад. Уберите возврат: процесс идёт только вперёд.',
   },
   'Connect this point to a path from Start to Finish.': {
-    uz: 'Bu qadamni boşlanişdan yakungaça boradigan yólga ulang.',
+    uz: 'Bu qadamni boşlaniş va yakun orasidagi yólga ulang.',
     ru: 'Свяжите этот шаг с путём от начала процесса до завершения.',
   },
   'A connection refers to a point that is missing. Explicitly remove or correct that connection.': {
@@ -259,7 +262,7 @@ export const PROCESSES: Phrases = {
     ru: 'Выберите для шага один из доступных типов.',
   },
   'Choose an assistant currently offered by the published catalog.': {
-    uz: 'E’lon qilingan yordamçilardan hozir mavjud birini tanlang.',
+    uz: 'Hozir foydalansa bóladigan e’lon qilingan yordamçini tanlang.',
     ru: 'Выберите одного из опубликованных ассистентов, доступных сейчас.',
   },
   'Choose an available outside-action tool.': {
@@ -294,19 +297,19 @@ export const PROCESSES: Phrases = {
     ru: 'Переход, связанный с шагом, которого нет (снимите отметку, чтобы удалить)',
   },
   'The workflow publisher or an eligible organization administrator': {
-    uz: 'Jarayonni e’lon qilgan xodim yoki ruxsati bor taşkilot administratori',
+    uz: 'Jarayonni e’lon qilgan xodim yoki bunga ruxsati bor administrator',
     ru: 'Сотрудник, который опубликовал процесс, или администратор организации с нужными правами',
   },
   'Workflow publisher, or an eligible organization administrator': {
-    uz: 'Jarayonni e’lon qilgan xodim yoki ruxsati bor taşkilot administratori',
+    uz: 'Jarayonni e’lon qilgan xodim yoki bunga ruxsati bor administrator',
     ru: 'Сотрудник, который опубликовал процесс, или администратор организации с нужными правами',
   },
   'An eligible person assigned as reviewer on the run’s main Work': {
-    uz: 'Jarayonning asosiy vazifasida tekşiruvçi etib belgilangan va ruxsati bor xodim',
+    uz: 'Jarayonning asosiy vazifasida tekşiruvçi qilib belgilangan, ruxsati bor xodim',
     ru: 'Проверяющий с нужными правами, назначенный в основной задаче процесса',
   },
   'A person assigned as reviewer on the run’s main Work': {
-    uz: 'Jarayonning asosiy vazifasida tekşiruvçi etib belgilangan xodim',
+    uz: 'Jarayonning asosiy vazifasida tekşiruvçi qilib belgilangan xodim',
     ru: 'Проверяющий, назначенный в основной задаче процесса',
   },
   'The manager of the person who starts the run': {
@@ -340,14 +343,14 @@ export const PROCESSES: Phrases = {
   Recipients: { uz: 'Qabul qiluvçilar', ru: 'Получатели' },
   'Enter up to 50 email addresses, separated by commas or new lines. These exact recipients are shown to the approver.':
     {
-      uz: 'Vergul bilan yoki yangi qatordan 50 tagaça elektron manzil kiriting. Tasdiqlovçi aynan şu qabul qiluvçilarni kóradi.',
+      uz: 'Kópi bilan 50 ta elektron manzil kiriting. Ularni vergul bilan yoki yangi qatordan ajrating. Tasdiqlovçi aynan şu qabul qiluvçilarni kóradi.',
       ru: 'Укажите до 50 адресов эл. почты через запятую или с новой строки. Согласующий увидит именно этих получателей.',
     },
   'Email subject': { uz: 'Xat mavzusi', ru: 'Тема письма' },
   'Email message': { uz: 'Xat matni', ru: 'Текст письма' },
   'This saves the exact email for someone else to approve. Nothing is sent yet. Afterwards, follow its approval and delivery from the step’s outside action.':
     {
-      uz: 'Xat aynan şu kórinişda saqlanadi va boşqa xodim tasdiqlaşi uçun yuboriladi. Hozirça heç kimga xat ketmaydi. Keyin tasdiqlaniş va yetkazilişni şu qadamning taşqi tizimdagi amalida kuzatiş mumkin.',
+      uz: 'Xat aynan şu kórinişda saqlanadi va boşqa xodimga tasdiqlaş uçun boradi. Hozirça heç kimga xat yuborilmaydi. Keyin u tasdiqlangani va yetib borganini şu qadamning taşqi tizimdagi amalida kuzatasiz.',
       ru: 'Письмо сохранится именно в таком виде, и его должен будет согласовать другой сотрудник. Пока ничего не отправляется. Потом следите за согласованием и доставкой в действии во внешней системе, связанном с этим шагом.',
     },
   'Saving the proposal': { uz: 'Xat saqlanmoqda', ru: 'Письмо сохраняется' },
@@ -376,7 +379,7 @@ export const PROCESSES: Phrases = {
   'Name this work': { uz: 'Vazifa nomi', ru: 'Название задачи' },
   'Starting creates real work for the people in this workflow. They still confirm their own steps, and any email waits for someone to approve the exact message before it is sent.':
     {
-      uz: 'Jarayon işga tuşgaç, undagi xodimlarga haqiqiy vazifalar beriladi. Har kim óz qadamini ózi tasdiqlaydi. Har bir xat esa kimdir uning aniq matnini tasdiqlamaguniça yuborilmaydi.',
+      uz: 'Jarayon boşlangaç, undagi xodimlarga haqiqiy vazifalar beriladi. Har kim óz qadamini ózi tasdiqlaydi. Xat esa kimdir uning aniq matnini tasdiqlagandan keyingina yuboriladi.',
       ru: 'После запуска участвующие в процессе сотрудники получат настоящие задачи. Выполнение своих шагов они подтверждают сами, а любое письмо уйдёт, только когда кто-то согласует его точный текст.',
     },
   'Requesting the workflow': { uz: 'Jarayon işga tuşirilmoqda', ru: 'Процесс запускается' },
@@ -395,7 +398,10 @@ export const PROCESSES: Phrases = {
     uz: 'Bu qadam uçun vazifa yaratilmagan.',
     ru: 'Для этого шага задача не создавалась.',
   },
-  'Open the exact approval': { uz: 'Tasdiq sórovini oçiş', ru: 'Открыть запрос на согласование' },
+  'Open the exact approval': {
+    uz: 'Tasdiq sórovini oçiş',
+    ru: 'Открыть запрос на согласование',
+  },
   'Open the outside action and its delivery': {
     uz: 'Taşqi tizimdagi amalni va yetkaziliş holatini oçiş',
     ru: 'Открыть действие во внешней системе и статус доставки',
@@ -412,7 +418,7 @@ export const PROCESSES: Phrases = {
   'The connection removal was recorded.': { uz: 'Ótiş olib taşlandi.', ru: 'Переход удалён.' },
   'The definition changed again. Your other form entries keep their earlier version checks; review the latest saved workflow before continuing.':
     {
-      uz: 'Şu orada jarayon yana ózgartirilgan. Boşqa formalarga kiritganlaringiz saqlanib turibdi, lekin ular oldingi versiyaga tegişli. Davom etişdan oldin jarayonning oxirgi saqlangan holatini kórib çiqing.',
+      uz: 'Şu orada jarayon yana ózgardi. Boşqa formalarga yozganlaringiz saqlanib turibdi, lekin ular oldingi versiyaga tegişli. Davom etişdan oldin jarayonning oxirgi saqlangan holatini kórib çiqing.',
       ru: 'За это время процесс снова изменили. То, что вы ввели в других формах, сохранилось, но относится к более ранней версии. Прежде чем продолжить, посмотрите последнюю сохранённую версию процесса.',
     },
   'Remove this orphan connection': {
@@ -430,18 +436,18 @@ export const PROCESSES: Phrases = {
       ru: 'Сначала сохраните изменения в других открытых формах: после отправки страница перезагрузится.',
     },
   'Remove only this connection to missing points.': {
-    uz: 'Mavjud bólmagan qadamlarga boǵlangan faqat şu ótişni olib taşlaş.',
+    uz: 'Faqat mavjud bólmagan qadamlarga boǵlangan şu ótişni olib taşlaş.',
     ru: 'Удалить только этот переход между несуществующими шагами.',
   },
   'Removing the saved connection': { uz: 'Ótiş olib taşlanmoqda', ru: 'Переход удаляется' },
   'Remove this connection': { uz: 'Ótişni olib taşlaş', ru: 'Удалить переход' },
   'The connection was removed. Your other form entries are still here.': {
-    uz: 'Ótiş olib taşlandi. Boşqa formalarga kiritganlaringiz óz joyida.',
+    uz: 'Ótiş olib taşlandi. Boşqa formalarga yozganlaringiz óz joyida.',
     ru: 'Переход удалён. То, что вы ввели в других формах, сохранилось.',
   },
   'Your form entries are kept from an earlier revision. Their original version checks still apply.':
     {
-      uz: 'Formani jarayonning oldingi versiyasi bóyiça tóldirgansiz. Kiritganlaringiz saqlanib turibdi, lekin yuborganingizda jarayon ózgargan-ózgarmagani tekşiriladi.',
+      uz: 'Formani jarayonning oldingi versiyasi bóyiça tóldirgansiz. Yozganlaringiz saqlanib turibdi. Yuborganingizda jarayon ózgargan-ózgarmagani baribir tekşiriladi.',
       ru: 'Вы заполняли форму по более ранней версии процесса. Введённое сохранилось, но при отправке система проверит, не изменился ли процесс.',
     },
   'Review the latest saved values': {
@@ -450,11 +456,11 @@ export const PROCESSES: Phrases = {
   },
   'Reloading replaces the kept form entries in this tab with the saved workflow. Copy any text you still need first.':
     {
-      uz: 'Sahifa qayta yuklansa, bu yerga kiritganlaringiz órnida saqlangan jarayon ma’lumotlari çiqadi. Kerakli matnni avval nusxalab oling.',
+      uz: 'Sahifani qayta yuklasangiz, bu yerga yozganlaringiz órniga saqlangan jarayon ma’lumotlari çiqadi. Kerakli matnni avval nusxalab oling.',
       ru: 'После перезагрузки вместо введённых здесь данных появятся данные сохранённого процесса. Сначала скопируйте текст, который вам ещё нужен.',
     },
   'Discard kept entries and reload saved workflow': {
-    uz: 'Kiritilganlardan voz keçib, saqlangan jarayonni yuklaş',
+    uz: 'Yozganlarimdan voz keçib, saqlangan jarayonni yuklaş',
     ru: 'Отменить введённое и загрузить сохранённый процесс',
   },
   'Everyone in your organization, and safe to share outside it.': {
@@ -475,12 +481,15 @@ export const PROCESSES: Phrases = {
     ru: 'Что это за процесс, например «Согласование нового поставщика».',
   },
   'This covers the workflow and the names of its steps.': {
-    uz: 'Bu jarayonga va uning qadamlari nomiga tegişli.',
+    uz: 'Bu jarayonning óziga va qadamlari nomiga tegişli.',
     ru: 'Это относится к процессу и названиям его шагов.',
   },
   'Saving the definition': { uz: 'Jarayon saqlanmoqda', ru: 'Процесс сохраняется' },
   'Creating the draft': { uz: 'Qoralama yaratilmoqda', ru: 'Черновик создаётся' },
-  'Save workflow details': { uz: 'Jarayon ma’lumotlarini saqlaş', ru: 'Сохранить данные процесса' },
+  'Save workflow details': {
+    uz: 'Jarayon ma’lumotlarini saqlaş',
+    ru: 'Сохранить данные процесса',
+  },
   'Create workflow draft': { uz: 'Jarayon qoralamasini yaratiş', ru: 'Создать черновик процесса' },
   'Saving a change closes any open review. Published versions stay as they are.': {
     uz: 'Ózgariş saqlansa, oçiq tekşiruv yopiladi. E’lon qilingan versiyalar ózgarmaydi.',
@@ -494,12 +503,12 @@ export const PROCESSES: Phrases = {
   'Point name': { uz: 'Qadam nomi', ru: 'Название шага' },
   'What happens here?': { uz: 'Bu qadamda nima bóladi?', ru: 'Что происходит на этом шаге?' },
   'Saved point type is unavailable here — value retained': {
-    uz: 'Saqlangan qadam turi bu yerda mavjud emas, lekin óz holiça qoldirildi',
+    uz: 'Saqlangan qadam turi bu yerda yóq, lekin ózgarişsiz qoldirildi',
     ru: 'Сохранённый тип шага здесь недоступен, он оставлен как есть',
   },
   'Start and Finish mark the beginning and the end. Every other point is work for a person, a task for an assistant, an approval, a proposed action or a check. You can save a draft that is not finished yet; only a complete one can be rehearsed.':
     {
-      uz: 'Jarayonning boşlanişi va yakuni alohida qadamlar bilan belgilanadi. Qolgan har bir qadam — xodim yoki yordamçi uçun vazifa, tasdiqlaş, taşqi tizimdagi amal yoki tekşiruv. Tugallanmagan qoralamani ham saqlaş mumkin, lekin faqat tóliq tayyor jarayonni sinab kórsa bóladi.',
+      uz: 'Boşlaniş va yakun qadamlari jarayonning boşi va oxirini bildiradi. Qolgan har bir qadam — xodim yoki yordamçi uçun vazifa, tasdiqlaş, taşqi tizimdagi amal yoki tekşiruv. Tugallanmagan qoralamani ham saqlaş mumkin, lekin faqat tóliq tayyor jarayonni sinab kórsa bóladi.',
       ru: 'Начало и завершение процесса отмечаются отдельными шагами. Каждый другой шаг — это задача для сотрудника или ассистента, согласование, действие во внешней системе или проверка. Можно сохранить и незаконченный черновик, но пробный запуск доступен только для готового процесса.',
     },
   'Settings for this kind of point': {
@@ -519,7 +528,7 @@ export const PROCESSES: Phrases = {
     ru: 'Выберите опубликованного ассистента',
   },
   'Saved assistant is not currently offered — choose another to change it': {
-    uz: 'Saqlangan yordamçi hozir mavjud emas. Almaştiriş uçun boşqasini tanlang',
+    uz: 'Saqlangan yordamçidan hozir foydalanib bólmaydi. Almaştiriş uçun boşqasini tanlang',
     ru: 'Сохранённый ассистент сейчас недоступен. Выберите другого, чтобы заменить его',
   },
   '{name} · Offered version {version}': {
@@ -548,7 +557,7 @@ export const PROCESSES: Phrases = {
     ru: 'Выберите действие во внешней системе',
   },
   'Saved outside action is not available — choose another to change it': {
-    uz: 'Saqlangan amal hozir mavjud emas. Almaştiriş uçun boşqasini tanlang',
+    uz: 'Saqlangan amaldan hozir foydalanib bólmaydi. Almaştiriş uçun boşqasini tanlang',
     ru: 'Сохранённое действие недоступно. Выберите другое, чтобы заменить его',
   },
   'The list of outside actions cannot be read right now.': {
@@ -557,7 +566,7 @@ export const PROCESSES: Phrases = {
   },
   'Every path to this point has to pass an approval first. When it runs, a person still approves the exact action, and it needs a working connection. Editing sends nothing.':
     {
-      uz: 'Bu qadamga olib boradigan har bir yólda avval tasdiqlaş qadami bólişi kerak. Jarayon davomida aynan şu amalni xodim alohida tasdiqlaydi, buning uçun işlab turgan ulaniş ham zarur. Tahrirlaşda heç narsa yuborilmaydi.',
+      uz: 'Bu qadamga olib boradigan har bir yólda avval tasdiqlaş qadami bólişi kerak. Jarayon şu qadamga yetganda aynan şu amalni xodim alohida tasdiqlaydi. Işlab turgan ulaniş ham kerak. Tahrirlaş paytida heç narsa yuborilmaydi.',
       ru: 'На каждом пути к этому шагу сначала должно быть согласование. Когда дойдёт очередь, сотрудник отдельно согласует само действие, и для него нужно работающее подключение. При редактировании ничего не отправляется.',
     },
   'For an approval point: who may decide?': {
@@ -565,7 +574,7 @@ export const PROCESSES: Phrases = {
     ru: 'Для согласования: кто принимает решение?',
   },
   'Saved approval rule is unavailable here — value retained': {
-    uz: 'Saqlangan tasdiqlaş qoidasi bu yerda mavjud emas, lekin óz holiça qoldirildi',
+    uz: 'Saqlangan tasdiqlaş qoidasi bu yerda yóq, lekin ózgarişsiz qoldirildi',
     ru: 'Сохранённое правило согласования здесь недоступно, оно оставлено как есть',
   },
   'Choose how an eligible person is found': {
@@ -582,7 +591,7 @@ export const PROCESSES: Phrases = {
     ru: 'Для проверки: что должно быть в наличии?',
   },
   'Saved evidence rule is unavailable here — value retained': {
-    uz: 'Saqlangan tekşiruv qoidasi bu yerda mavjud emas, lekin óz holiça qoldirildi',
+    uz: 'Saqlangan tekşiruv qoidasi bu yerda yóq, lekin ózgarişsiz qoldirildi',
     ru: 'Сохранённое правило проверки здесь недоступно, оно оставлено как есть',
   },
   'Choose required evidence': {
@@ -612,7 +621,7 @@ export const PROCESSES: Phrases = {
   },
   'Put it in between: replace the direct links between those points. Untick to add it as an extra path alongside them.':
     {
-      uz: 'Şu qadamlar orasiga qóyiş: ular orasidagi tóǵridan-tóǵri ótişlar órnini egallaydi. Belgini olsangiz, qadam ularning yonida qóşimça yól bólib qóşiladi.',
+      uz: 'Şu qadamlar orasiga qóyiş: ular orasidagi tóǵridan-tóǵri ótişlar órniga şu qadam turadi. Belgini olsangiz, qadam ularning yonida qóşimça yól bólib qóşiladi.',
       ru: 'Вставить между этими шагами вместо прямых переходов между ними. Снимите отметку, чтобы добавить шаг как ещё один, параллельный путь.',
     },
   'Saving this point': { uz: 'Qadam saqlanmoqda', ru: 'Шаг сохраняется' },
@@ -629,7 +638,10 @@ export const PROCESSES: Phrases = {
     ru: 'Шаг с повторяющимся внутренним кодом',
   },
   'A missing point': { uz: 'Mavjud bólmagan qadam', ru: 'Шаг, которого нет' },
-  'Review duplicated identity': { uz: 'Takroriy qadamni tekşiring', ru: 'Проверьте дубликат шага' },
+  'Review duplicated identity': {
+    uz: 'Takroriy qadamni tekşiring',
+    ru: 'Проверьте дубликат шага',
+  },
   'Review looping connections': { uz: 'Orqaga ótişni tekşiring', ru: 'Проверьте переход назад' },
   'Review point type': { uz: 'Qadam turini tekşiring', ru: 'Проверьте тип шага' },
   'Review missing connections': {
@@ -663,7 +675,7 @@ export const PROCESSES: Phrases = {
   },
   'Some points or links need your attention. They stay visible here, marked with a dashed outline, until you correct them.':
     {
-      uz: 'Ba’zi qadam yoki ótişlarga e’tibor bering. Tuzatmaguningizça, ular sxemada uzuq çiziqli hoşiya bilan kórsatiladi.',
+      uz: 'Ba’zi qadam yoki ótişlarni tekşiriş kerak. Tuzatmaguningizça, ular sxemada uzuq çiziq bilan ajratib kórsatiladi.',
       ru: 'Некоторые шаги или переходы требуют внимания. Пока вы их не исправите, они видны на схеме с пунктирной рамкой.',
     },
   'Scrollable workflow map': {
@@ -685,7 +697,7 @@ export const PROCESSES: Phrases = {
   'Connection legend': { uz: 'Şartli belgilar', ru: 'Условные обозначения' },
   'Saved direction →': { uz: 'Ótiş yónalişi →', ru: 'Направление перехода →' },
   'Loop to correct': {
-    uz: 'Tuzatiş kerak bólgan orqaga qaytiş',
+    uz: 'Orqaga qaytiş, tuzatiş kerak',
     ru: 'Возврат назад, нужно исправить',
   },
   'This workflow is too large to draw. Every point and link is listed below.': {
@@ -726,7 +738,7 @@ export const PROCESSES: Phrases = {
       ru: 'У двух шагов одинаковый внутренний код, поэтому непонятно, к какому из них относится переход. Сначала разберитесь с этими шагами.',
     },
   'One end of this link is missing. It has not been moved to another point.': {
-    uz: 'Bu ótişning bir tomonidagi qadam mavjud emas. Ótiş boşqa qadamga kóçirilmagan.',
+    uz: 'Bu ótişning bir tomonidagi qadam yóq. Ótiş boşqa qadamga kóçirilmagan.',
     ru: 'С одной стороны этого перехода нет шага. К другому шагу переход не перенесён.',
   },
   'This link loops back. Remove the loop before rehearsing.': {
@@ -762,12 +774,12 @@ export const PROCESSES: Phrases = {
   },
   'Assistant: the chosen assistant is no longer offered. Choose a published one before moving on.':
     {
-      uz: 'Yordamçi: tanlangan yordamçi endi mavjud emas. Davom etişdan oldin e’lon qilingan boşqa yordamçini tanlang.',
+      uz: 'Yordamçi: tanlangan yordamçidan endi foydalanib bólmaydi. Davom etişdan oldin e’lon qilingan boşqa yordamçini tanlang.',
       ru: 'Ассистент: выбранный ассистент больше недоступен. Прежде чем продолжить, выберите опубликованного.',
     },
   'Assistant: {name}': { uz: 'Yordamçi: {name}', ru: 'Ассистент: {name}' },
   'Action: the chosen action is no longer available.': {
-    uz: 'Amal: tanlangan amal endi mavjud emas.',
+    uz: 'Amal: tanlangan amaldan endi foydalanib bólmaydi.',
     ru: 'Действие: выбранное действие больше недоступно.',
   },
   'Action: {name}': { uz: 'Amal: {name}', ru: 'Действие: {name}' },
@@ -780,9 +792,12 @@ export const PROCESSES: Phrases = {
     uz: 'Kim qaror qiladi: hali tanlanmagan',
     ru: 'Кто принимает решение: ещё не выбрано',
   },
-  'Done when: {check}': { uz: 'Bajarilganlik şarti: {check}', ru: 'Условие выполнения: {check}' },
+  'Done when: {check}': {
+    uz: 'Qaçon bajarilgan hisoblanadi: {check}',
+    ru: 'Условие выполнения: {check}',
+  },
   'Done when: not chosen yet': {
-    uz: 'Bajarilganlik şarti: hali tanlanmagan',
+    uz: 'Qaçon bajarilgan hisoblanadi: hali tanlanmagan',
     ru: 'Условие выполнения: ещё не выбрано',
   },
   'Choose a valid workflow filter': { uz: 'Boşqa filtr tanlang', ru: 'Выберите другой фильтр' },
@@ -800,7 +815,7 @@ export const PROCESSES: Phrases = {
   },
   'Each run is a published workflow doing real work. Follow its steps, the people deciding and anything sent outside Ensemus. You see the runs you have access to.':
     {
-      uz: 'Bu yerda e’lon qilingan jarayonlarning amalda qanday bajarilayotgani kórinadi: qadamlar, qaror qiluvçi xodimlar va Ensemus’dan taşqariga yuborilgan narsalar. Siz faqat ózingizga oçiq jarayonlarni kórasiz.',
+      uz: 'Bu yerda e’lon qilingan jarayonlar amalda qanday ketayotgani kórinadi: qadamlar, qaror qiluvçi xodimlar va Ensemus’dan taşqariga yuborilgan narsalar. Siz faqat ózingizga oçiq jarayonlarni kórasiz.',
       ru: 'Здесь видно, как выполняются опубликованные процессы: шаги, сотрудники, которые принимают решения, и всё, что отправлено за пределы Ensemus. Вы видите только доступные вам процессы.',
     },
   'Start workflow': { uz: 'Jarayonni işga tuşiriş', ru: 'Запустить процесс' },
@@ -816,7 +831,7 @@ export const PROCESSES: Phrases = {
       ru: 'Не удалось проверить сохранённую историю запущенных процессов. Прежде чем продолжить, попросите администратора разобраться.',
     },
   'Readable workflow runs': {
-    uz: 'Sizga oçiq işga tuşirilgan jarayonlar',
+    uz: 'Siz kóra oladigan işga tuşirilgan jarayonlar',
     ru: 'Доступные вам запущенные процессы',
   },
   '{name} · Started {date}': { uz: '{name} · Boşlangan: {date}', ru: '{name} · Начато: {date}' },
@@ -858,7 +873,7 @@ export const PROCESSES: Phrases = {
     ru: 'Здесь хранятся черновики из архива, их можно вернуть в любое время.',
   },
   'Readable workflow drafts': {
-    uz: 'Sizga oçiq jarayon qoralamalari',
+    uz: 'Siz kóra oladigan jarayon qoralamalari',
     ru: 'Доступные вам черновики процессов',
   },
   'Version {version} · Updated {date}': {
@@ -867,7 +882,7 @@ export const PROCESSES: Phrases = {
   },
   'The 200 most recent drafts you can read are shown. Open one to see whether it is ready to rehearse.':
     {
-      uz: 'Sizga oçiq oxirgi 200 ta qoralama kórsatilgan. Qoralama sinab kórişga tayyormi yoki yóqmi, biliş uçun uni oçing.',
+      uz: 'Siz kóra oladigan oxirgi 200 ta qoralama kórsatilgan. Sinab kórişga tayyorligini biliş uçun qoralamani oçing.',
       ru: 'Показаны последние 200 доступных вам черновиков. Откройте черновик, чтобы узнать, готов ли он к пробному запуску.',
     },
   'No workflow drafts yet': {
@@ -896,7 +911,7 @@ export const PROCESSES: Phrases = {
     },
   'Installing publishes the workflow for your organization, so it asks you to confirm with your second sign-in step if you have not done so recently. Starting one that is already installed does not.':
     {
-      uz: 'Órnatilgan jarayon butun taşkilot uçun e’lon qilinadi. Şuning uçun kirişning ikkinçi bosqiçini yaqinda ótmagan bólsangiz, uni yana tasdiqlaş sóraladi. Órnatilgan jarayonni işga tuşirişda bu talab qilinmaydi.',
+      uz: 'Órnatilgan jarayon butun taşkilot uçun e’lon qilinadi. Şuning uçun kirişning ikkinçi bosqiçidan yaqinda ótmagan bólsangiz, undan yana ótiş sóraladi. Órnatib bólingan jarayonni işga tuşirişda bu kerak emas.',
       ru: 'При установке процесс публикуется для всей организации, поэтому нужно пройти второй этап входа, если вы давно этого не делали. Чтобы запустить уже установленный процесс, это не требуется.',
     },
   'No ready-made workflows in this release': {
@@ -989,7 +1004,7 @@ export const PROCESSES: Phrases = {
   'Its steps: {name}': { uz: 'Jarayon qadamlari: {name}', ru: 'Шаги процесса: {name}' },
   'Version {version}. Each step waits for the ones listed with it; steps that do not wait for each other can happen at the same time.':
     {
-      uz: '{version}-versiya. Har bir qadam ózi bilan birga kórsatilgan qadamlar tugaşini kutadi. Bir-birini kutmaydigan qadamlar bir vaqtda bajarilişi mumkin.',
+      uz: '{version}-versiya. Har bir qadam yonida kórsatilgan qadamlar tugaşini kutadi. Bir-birini kutmaydigan qadamlar bir vaqtda bajarilişi mumkin.',
       ru: 'Версия {version}. Каждый шаг ждёт завершения шагов, указанных рядом с ним. Шаги, которые друг друга не ждут, могут идти одновременно.',
     },
   'Definition fingerprint: {fingerprint}': {
@@ -1014,7 +1029,7 @@ export const PROCESSES: Phrases = {
   },
   'The email was saved and is waiting for approval. Open the step’s outside action to follow its approval and delivery.':
     {
-      uz: 'Xat saqlandi va tasdiqlanişini kutmoqda. Tasdiqlaniş va yetkazilişni kuzatiş uçun şu qadamning taşqi tizimdagi amalini oçing.',
+      uz: 'Xat saqlandi va tasdiqlanişini kutmoqda. Tasdiqlangani va yetib borganini kuzatiş uçun şu qadamning taşqi tizimdagi amalini oçing.',
       ru: 'Письмо сохранено и ожидает согласования. Чтобы следить за согласованием и доставкой, откройте действие во внешней системе, связанное с этим шагом.',
     },
   'Your stop request is recorded. Refresh to see when the workflow has stopped; an action already under way outside Ensemus may still need checking.':
@@ -1025,7 +1040,7 @@ export const PROCESSES: Phrases = {
   'Stop further steps': { uz: 'Keyingi qadamlarni tóxtatiş', ru: 'Остановить следующие шаги' },
   'No new step will start. Something already under way outside Ensemus is not called back, and an unclear delivery is never marked as failed.':
     {
-      uz: 'Yangi qadamlar boşlanmaydi. Ensemus’dan taşqarida boşlangan amal qaytarib olinmaydi, yetkazilgani noaniq xat esa “Bajarilmadi” deb belgilanmaydi.',
+      uz: 'Yangi qadam boşlanmaydi. Ensemus’dan taşqarida boşlangan amal qaytarib olinmaydi. Yetib borgani noaniq xat “Bajarilmadi” deb belgilanmaydi.',
       ru: 'Новые шаги не начнутся. То, что уже началось за пределами Ensemus, не отзывается, а отправка с неизвестным результатом не отмечается как невыполненная.',
     },
   'I want to stop further steps and review any action already in progress.': {
@@ -1046,7 +1061,7 @@ export const PROCESSES: Phrases = {
   'Describe a workflow': { uz: 'Jarayonni tasvirlaş', ru: 'Описание процесса' },
   'Say how the process goes in your own words. An assistant writes the steps as a draft file, and you choose whether to make it a workflow draft.':
     {
-      uz: 'Jarayon qanday keçişini óz sózlaringiz bilan yozing. Yordamçi qadamlarni qoralama faylga yozadi, uni jarayon qoralamasiga aylantiriş-aylantirmaslikni ózingiz hal qilasiz.',
+      uz: 'Jarayon qanday borişini óz sózlaringiz bilan yozing. Yordamçi qadamlarni qoralama faylga yozadi. Undan jarayon qoralamasi yaratiş yoki yaratmaslikni ózingiz hal qilasiz.',
       ru: 'Опишите своими словами, как проходит процесс. Ассистент запишет шаги в файл-черновик, а вы решите, делать ли из него черновик процесса.',
     },
   'The process': { uz: 'Jarayon', ru: 'Процесс' },
@@ -1060,7 +1075,7 @@ export const PROCESSES: Phrases = {
       uz: 'Hali birorta yordamçi e’lon qilinmagan. Avval yordamçilarni boşqaradigan xodim qoralama fayl saqlay oladigan yordamçini e’lon qilişi kerak.',
       ru: 'Ни один ассистент пока не опубликован. Сначала тот, кто управляет ассистентами, должен опубликовать ассистента, который умеет сохранять файлы-черновики.',
     },
-  'How the process goes': { uz: 'Jarayon qanday keçadi', ru: 'Как проходит процесс' },
+  'How the process goes': { uz: 'Jarayon qanday boradi', ru: 'Как проходит процесс' },
   'For example: a client sends a brief, we draft a quote, the account lead approves it, and the signed quote is attached before we start.':
     {
       uz: 'Masalan: mijoz buyurtma tavsifini yuboradi, biz narx taklifini tayyorlaymiz, mijoz uçun mas’ul menejer uni tasdiqlaydi, iş boşlanişidan oldin imzolangan taklif biriktiriladi.',
@@ -1072,7 +1087,7 @@ export const PROCESSES: Phrases = {
   },
   'This makes a piece of work holding your description and starts the assistant on it, with the same limits and approvals as any run. It drafts steps for people, approvals and checks only. Nothing becomes a workflow until you choose to use the draft, and it is then reviewed and published like any other.':
     {
-      uz: 'Tavsifingiz bilan vazifa yaratiladi va yordamçi uning ustida iş boşlaydi. Unga odatdagi çegara va tasdiqlaş qoidalari amal qiladi. Yordamçi faqat xodimlar vazifalari, tasdiqlaşlar va tekşiruvlarni taklif qiladi. Siz qoralamadan foydalanişni tanlamaguningizça jarayon yaratilmaydi, keyin u boşqalari kabi tekşiriladi va e’lon qilinadi.',
+      uz: 'Yozganlaringiz bilan vazifa oçiladi va yordamçi uning ustida iş boşlaydi. Odatdagi çegaralar va tasdiqlaş qoidalari amal qiladi. Yordamçi faqat xodimlar vazifalari, tasdiqlaşlar va tekşiruvlarni taklif qiladi. Siz qoralamadan foydalanişni tanlamaguningizça jarayon yaratilmaydi. Keyin u boşqalari kabi tekşiriladi va e’lon qilinadi.',
       ru: 'Будет создана задача с вашим описанием, и ассистент начнёт над ней работать с обычными ограничениями и согласованиями. Он предлагает только задачи для сотрудников, согласования и проверки. Процесс появится, только если вы решите использовать черновик, а затем его проверят и опубликуют как любой другой.',
     },
   'Ask for a draft': { uz: 'Qoralama sóraş', ru: 'Запросить черновик' },
@@ -1090,12 +1105,12 @@ export const PROCESSES: Phrases = {
     },
   Steps: { uz: 'Qadamlar', ru: 'Шаги' },
   'Something it relies on has changed since it was saved. Save it again before you rehearse it.': {
-    uz: 'Jarayon saqlangandan keyin u foydalanadigan narsalardan biri ózgargan. Sinab kórişdan oldin uni qayta saqlang.',
+    uz: 'Jarayon saqlangandan keyin unda işlatiladigan narsalardan biri ózgargan. Sinab kórişdan oldin uni qayta saqlang.',
     ru: 'После сохранения изменилось что-то, от чего зависит этот процесс. Перед пробным запуском сохраните его ещё раз.',
   },
   'An assistant or outside action in this workflow is no longer offered. It stays selected so you can see it; choose one that is available before moving on.':
     {
-      uz: 'Jarayondagi yordamçi yoki taşqi tizimdagi amal endi mavjud emas. Nima tanlangani kórinib turişi uçun u óz holiça qoldirildi. Davom etişdan oldin mavjud bólganini tanlang.',
+      uz: 'Jarayondagi yordamçi yoki taşqi tizimdagi amaldan endi foydalanib bólmaydi. Nima tanlangani kórinib turişi uçun u óz holiça qoldirildi. Davom etişdan oldin boşqasini tanlang.',
       ru: 'Ассистент или действие во внешней системе, выбранные в процессе, больше недоступны. Они оставлены, чтобы вы видели, что было выбрано. Прежде чем продолжить, выберите доступный вариант.',
     },
   'One approval goes to the manager of whoever starts the run. Managers are set on each person’s page. If the person starting it has none, that step waits until one is set.':
@@ -1115,7 +1130,7 @@ export const PROCESSES: Phrases = {
   'Rehearse it': { uz: 'Sinab kóriş', ru: 'Пробный запуск' },
   'A rehearsal walks through the saved steps with made-up facts. No AI model is called, nothing is sent and nothing outside Ensemus changes. It does not check that real connections are set up.':
     {
-      uz: 'Sinovda saqlangan qadamlar óylab topilgan ma’lumotlar bilan birma-bir ótiladi. AI modeli işlatilmaydi, heç narsa yuborilmaydi va Ensemus’dan taşqarida heç narsa ózgarmaydi. Haqiqiy ulanişlar sozlangani sinovda tekşirilmaydi.',
+      uz: 'Sinovda saqlangan qadamlar óylab topilgan ma’lumotlar bilan birma-bir ótiladi. AI modeli işlatilmaydi, heç narsa yuborilmaydi va Ensemus’dan taşqarida heç narsa ózgarmaydi. Sinov haqiqiy ulanişlar sozlangan-sozlanmaganini tekşirmaydi.',
       ru: 'При пробном запуске сохранённые шаги проходятся на вымышленных данных. Модель ИИ не используется, ничего не отправляется и за пределами Ensemus ничего не меняется. Настроены ли реальные подключения, пробный запуск не проверяет.',
     },
   'Requesting the fixed rehearsal': { uz: 'Sinov boşlanmoqda', ru: 'Пробный запуск начинается' },
@@ -1142,7 +1157,7 @@ export const PROCESSES: Phrases = {
     },
   'Because of who can see it, or because it uses assistants or outside actions, someone other than you has to review it. They need to be able to read this draft.':
     {
-      uz: 'Jarayonni kóriş çeklangani yoki unda yordamçilar yoxud taşqi tizimdagi amallar borligi sababli uni siz emas, boşqa xodim tekşirişi kerak. U bu qoralamani kóra olişi lozim.',
+      uz: 'Bu jarayonni kóriş çeklangan yoki unda yordamçilar yoki taşqi tizimdagi amallar bor. Şuning uçun uni siz emas, boşqa xodim tekşirişi kerak. U bu qoralamani kóra olişi kerak.',
       ru: 'Доступ к процессу ограничен, или в нём есть ассистенты либо действия во внешних системах, поэтому его должен проверить кто-то другой, а не вы. У этого сотрудника должен быть доступ к черновику.',
     },
   'A review is already open. {link} to read or close it before asking again.': {
@@ -1175,11 +1190,14 @@ export const PROCESSES: Phrases = {
   },
   'Nobody else who can review it is able to read this draft yet. Keep it private until someone can.':
     {
-      uz: 'Tekşirişga haqli boşqa xodimlarning heç biriga bu qoralama hali oçiq emas. Şunday xodim paydo bólmaguniça uni yopiq saqlang.',
+      uz: 'Bu jarayonni tekşira oladigan boşqa xodimlarning heç biri qoralamani hali kóra olmaydi. Şunday xodim topilmaguniça uni yopiq saqlang.',
       ru: 'Пока этот черновик не виден никому из тех, кто мог бы его проверить. Держите его закрытым, пока такой сотрудник не появится.',
     },
   'Recent workflow reviews': { uz: 'Oxirgi tekşiruvlar', ru: 'Последние проверки' },
-  'Review requested {date}': { uz: 'Tekşiruv sóralgan: {date}', ru: 'Проверка запрошена: {date}' },
+  'Review requested {date}': {
+    uz: 'Tekşiruv sóralgan: {date}',
+    ru: 'Проверка запрошена: {date}',
+  },
   'Responsible person': { uz: 'Mas’ul xodim', ru: 'Ответственный' },
   'No longer listed': { uz: 'Endi róyxatda yóq', ru: 'Больше нет в списке' },
   Version: { uz: 'Versiya', ru: 'Версия' },
@@ -1203,7 +1221,7 @@ export const PROCESSES: Phrases = {
   },
   'This file uses steps or settings the Studio does not accept, so it cannot be used. Try asking again with more detail.':
     {
-      uz: 'Fayldagi qadam yoki sozlamalar Studiyaga tóǵri kelmaydi, şuning uçun undan foydalanib bólmaydi. Batafsilroq yozib, qaytadan sórab kóring.',
+      uz: 'Fayldagi qadam yoki sozlamalar studiyaga tóǵri kelmaydi, şuning uçun undan foydalanib bólmaydi. Batafsilroq yozib, qaytadan sórab kóring.',
       ru: 'В файле есть шаги или настройки, которые Студия не принимает, поэтому использовать его нельзя. Попробуйте запросить ещё раз и описать процесс подробнее.',
     },
   'This file is too large to be a workflow.': {
@@ -1213,10 +1231,10 @@ export const PROCESSES: Phrases = {
   'Described workflow': { uz: 'Tavsif asosidagi jarayon', ru: 'Процесс по описанию' },
   'When the assistant has saved its draft, check the steps here and choose whether to make it a workflow draft.':
     {
-      uz: 'Yordamçi qoralamani saqlagaç, qadamlarni şu yerda tekşiring va uni jarayon qoralamasiga aylantiriş-aylantirmaslikni hal qiling.',
+      uz: 'Yordamçi qoralamani saqlagaç, qadamlarni şu yerda tekşiring. Keyin undan jarayon qoralamasi yaratiş yoki yaratmaslikni hal qiling.',
       ru: 'Когда ассистент сохранит черновик, проверьте здесь шаги и решите, делать ли из него черновик процесса.',
     },
-  'What you asked for': { uz: 'Siz nima sóragansiz', ru: 'Ваш запрос' },
+  'What you asked for': { uz: 'Sórovingiz', ru: 'Ваш запрос' },
   'The assistant did not start. You can ask again from {link}.': {
     uz: 'Yordamçi işga tuşmadi. Qaytadan sóraş uçun {link} bólimiga óting.',
     ru: 'Ассистент не запустился. Запросить ещё раз можно здесь: {link}.',

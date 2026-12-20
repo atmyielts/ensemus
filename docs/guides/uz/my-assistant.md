@@ -1,0 +1,71 @@
+---
+title: Şaxsiy yordamçingiz
+---
+
+# Şaxsiy yordamçingiz
+
+> **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
+
+Kompaniyada har kimning óz yordamçisi bólişi mumkin. Nima kerakligini aytasiz, u tayyorlab beradi. Odam tasdiqlamagunça taşqariga heç narsa çiqmaydi.
+
+## Biror narsa sóraş
+
+1. **Boş sahifa** yoki **Yordamçim** bólimini oçing.
+2. Nima kerakligini yozing, masalan: "mijozga buyurtmasi haqida javob yoz".
+3. Kim kóra olişini tanlang va **Yuboriş** tugmasini bosing.
+
+Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni şu yerga yozing. Boşqa heç narsa kerak bólmasa, **Bajarildi deb belgilaş** tugmasini bosing.
+
+## Yuboriladigan xatni tasdiqlaş
+
+Yordamçingiz yozgan xat tóliq kórsatiladi. Uçta yól bor:
+
+| Tanlov | Nima bóladi |
+|---|---|
+| **Tasdiqlaş va yuboriş** | Xat aynan kórsatilganidek, bir marta yuboriladi |
+| **Tahrirlaş** | Xatni ózgartirasiz. Ózgargan xat yangidan tasdiqlanadi, eskisi endi heç qaçon yuborilmaydi |
+| **Rad etiş** | Xat yuborilmaydi va suhbat tugaydi |
+
+Keyin şu joyda xatni kim va qaçon tasdiqlagani hamda kvitansiyaga havola çiqadi.
+
+Xatni ózingiz tasdiqlay olasizmi yoki yóqmi, buni kompaniya hal qiladi. Tasdiqlay olmasangiz, kimdan sóralgani yoziladi. Maxfiy işlardagi xatni har doim boşqa odam tasdiqlaydi.
+
+## Ózingizga moslaş
+
+**Ózingizga moslang** bólimida yordamçingizga ism qóying va qanday işlaşini yozing: qisqa javob bersinmi, qaysi tilda yozsin, xat oxirida nima tursin. Bu yozuvni faqat ózingiz óqiysiz. U yordamçining yoziş uslubini ózgartiradi, huquqlarini emas.
+
+## Yordamçi nimani kóradi
+
+Faqat siz kóra oladigan narsalarni. U sizning ruxsatingiz bilan işlaydi: sizda ruxsat qolmasa, unda ham qolmaydi.
+
+## Suhbatlaringizni kim óqiy oladi
+
+Ózingiz, taşkilot egalari va administratorlar. Ular faqat ózlari oça oladigan vazifalardagi suhbatni óqiydi. Har safar oçgani audit jurnaliga yoziladi. Bu imkoniyat paydo bólişidan oldin yozgan xabarlaringizni esa faqat ózingiz kórasiz.
+
+## Yoziş órniga gapiriş
+
+Kompaniya ovozga ruxsat bergan bólsa, maydon ostida **Gapiriş** tugmasi çiqadi. Aytganingiz maydonga yoziladi, óqib çiqib, keyin **Yuboriş** tugmasini bosasiz. Ovozni matnga brauzeringizni işlab çiqqan kompaniya aylantiradi. Bu hamma brauzerda ham işlamaydi.
+
+Telegramda suhbatingiz uçun buyruqlar yoqilgan bólsa, `/ask` deb yozing va nima kerakligini qóşing. Serverga nutqni taniş xizmati ulangan bólsa, ikki daqiqagaça ovozli xabar yuborişingiz ham mumkin. Bot nima eşitganini yozib beradi va siz ón daqiqa içida `/yes` deb javob bermaguningizça heç narsa qilmaydi. Javoblar Ensemus’da qoladi, Telegramga heç qaçon yuborilmaydi.
+
+## Taşkilot egalari va administratorlar uçun
+
+**Boşqaruv** bólimida **Şaxsiy yordamçilar** sahifasini oçing:
+
+- **Hammaning yordamçisi** — har bir xodimga beriladigan, e’lon qilingan yordamçi. E’lon qilingan versiyasiga xat yuboriş vositasi berilgan bólsagina, u xat yoza oladi.
+- **Yordamçisi yozgan oddiy xatlarni xodimning ózi tasdiqlaydi** — buni faqat taşkilot egasi yoqa oladi. Maxfiy işlardagi va ikki kişi tasdiqlaşi şart bólgan xatlar avvalgidek boşqa odamga boradi.
+- **Ovoz bilan sóraşga ruxsat beriş** — mikrofonga ham, Telegramga ham tegişli.
+
+**Boşqaruv** bólimidagi **Yordamçilar bilan suhbatlar** sahifasida kim nima sóragani va natijasi kórinadi.
+
+## Rad etilsa
+
+| Ekrandagi yozuv | Bu nima degani | Nima qiliş kerak |
+|---|---|---|
+| Kompaniyangiz şaxsiy yordamçilarni hali yoqmagan. | Hali yordamçi tanlanmagan | Taşkilot egasi yoki administratordan sórang |
+| Xarajat çegarasi hali belgilanmagan, şuning uçun yordamçilar iş boşlay olmaydi. Administrator uni byudjet sozlamalarida belgilaşi mumkin. | Xarajat çegarasi belgilanmagan | Administratordan sórang |
+| Bu vazifada hozir yordamçi işlayapti. U tugatişini kuting yoki avval uni tóxtating. | Yordamçi oldingi xabaringiz ustida işlayapti | Kuting |
+
+## Boşqa taşkilot nimani kóradi
+
+Heç narsani. Yordamçingiz va suhbatlaringiz bitta taşkilotga tegişli.

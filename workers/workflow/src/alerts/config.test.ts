@@ -66,4 +66,26 @@ describe('the alert worker’s settings', () => {
       expect(String(error)).not.toContain('secret-but-wrong');
     }
   });
+
+  it('takes a speech service whole or not at all, and only with a way out to it', () => {
+    const speech = {
+      ENSEMUS_SPEECH_URL: 'https://speech.test/v1/audio/transcriptions',
+      ENSEMUS_SPEECH_MODEL: 'any-model',
+      ENSEMUS_SPEECH_KEY: 'k'.repeat(40),
+    };
+    const with_ = (over: Record<string, string>) =>
+      loadAlertConfig({ ...base, ENSEMUS_TELEGRAM_BOT_TOKEN: token, ...over });
+    expect(with_({}).speech).toBeNull();
+    const routed = `${base.ENSEMUS_ALERT_ROUTES},speech.test=egress-speech:2525`;
+    expect(with_({ ...speech, ENSEMUS_ALERT_ROUTES: routed }).speech).toEqual({
+      url: speech.ENSEMUS_SPEECH_URL,
+      model: 'any-model',
+      key: speech.ENSEMUS_SPEECH_KEY,
+    });
+    expect(() => with_(speech)).toThrow('ENSEMUS_ALERT_ROUTES');
+    expect(() => with_({ ...speech, ENSEMUS_SPEECH_KEY: '' })).toThrow('ENSEMUS_SPEECH_KEY');
+    expect(() =>
+      with_({ ...speech, ENSEMUS_ALERT_ROUTES: routed, ENSEMUS_SPEECH_URL: 'http://speech.test/' }),
+    ).toThrow('ENSEMUS_SPEECH_URL');
+  });
 });

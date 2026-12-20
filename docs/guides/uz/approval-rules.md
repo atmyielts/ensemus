@@ -6,24 +6,24 @@ title: Tasdiqlaş qoidalari
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Har bir qadamni avvalgidek óz tasdiqlovçisi tasdiqlaydi. Kompaniyangiz ayrim qadamlar uçun ikkinçi xodim roziligini ham talab qilişi mumkin. Tasdiqlovçi esa hozirgina tasdiqlagan qadamiga óxşaş qadamlarni bir kunga oldindan tasdiqlab qóyişi mumkin.
+Har bir qadamning óz tasdiqlovçisi bor, bu ózgarmaydi. Bundan taşqari, kompaniyangiz ayrim qadamlar uçun ikkinçi xodim roziligini talab qilişi mumkin. Tasdiqlovçi esa hozirgina tasdiqlagan qadamiga óxşaşlarini bir kunga oldindan tasdiqlab qóya oladi.
 
-## Ikkinçi xodim roziligini talab qiliş (taşkilot egalari va administratorlari)
+## Ikkinçi xodim roziligini talab qiliş (taşkilot egalari va administratorlar)
 
 1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Tasdiqlaş qoidalarini oçiş** havolasini bosing.
 2. **Ikkinçi xodim roziligi kerak bólgan qadamlar** bólimida **Ensemus’dan taşqariga yuboriladigan yoki taşqi tizimlarda ózgartiriladigan hamma narsa** bandini belgilang yoki qadamlarning nomini yozing.
 3. **Saqlaş** tugmasini bosing.
 
-Şundan keyin tasdiqlovçi qadamni faqat boşqa xodim aynan şu qadamga rozilik berganidan keyin tasdiqlay oladi.
+Şundan sóng tasdiqlovçi qadamni faqat boşqa xodim unga rozilik bergaç tasdiqlay oladi.
 
 ## Ikkinçi xodim sifatida rozilik beriş
 
-**Ikkinçi xodim roziligini kutayotgan qadamlar** bólimida qadamni óqing va **Aynan şunga rozilik beriş** tugmasini bosing. Qadam keyin ózgarsa, roziligingiz hisobga olinmaydi.
+**Ikkinçi xodim roziligini kutayotgan qadamlar** bólimida qadamni óqing va **Aynan şunga rozilik beriş** tugmasini bosing. Qadam keyin ózgarsa, bergan roziligingiz hisobga olinmaydi.
 
 ## Óxşaş qadamlarni bir kunga tasdiqlaş
 
-**Óxşaş qadamlarni bir kunga tasdiqlaş** bólimida ózingiz tasdiqlagan qadam yonidagi **Óxşaşlarini bir kunga tasdiqlaş** tugmasini bosing. Keyingi bir kun davomida oçiq yoki içki ma’lumotli vazifalarda, óşa ulaniş orqali bajariladigan şu turdagi yana kópi bilan 20 ta qadam tasdiqlanadi. Buni tóxtatiş uçun **Hozir yakunlaş** tugmasini bosing.
+**Óxşaş qadamlarni bir kunga tasdiqlaş** bólimida ózingiz tasdiqlagan qadam yonidagi **Óxşaşlarini bir kunga tasdiqlaş** tugmasini bosing. Bir kun davomida óşa ulaniş orqali bajariladigan şu turdagi qadamlar ózi tasdiqlanadi, kópi bilan 20 ta. Bu faqat oçiq va içki vazifalarda işlaydi. Buni tóxtatiş uçun **Hozir yakunlaş** tugmasini bosing.
 
 ## Ózgartirib tasdiqlaş
 
-Xat yuborilişidan oldin uning matnini ózgartiriş uçun uni vazifaning ózida tahrirlang. Bunda yangi versiya yaratiladi va uni qaytadan tasdiqlaş kerak.
+Xat matnini yuborişdan oldin ózgartirmoqçi bólsangiz, uni vazifaning ózida tahrirlang. Yangi versiya yaratiladi va uni qaytadan tasdiqlaş kerak bóladi.

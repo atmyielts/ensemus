@@ -32,7 +32,7 @@ function Group({
   );
 }
 
-const Row = ({ href, title, meta }: { href: string; title: string; meta: ReactNode }) => (
+export const Row = ({ href, title, meta }: { href: string; title: string; meta: ReactNode }) => (
   <li className="queue-item">
     <Link className="queue-row" href={href}>
       <span className="queue-title">{title}</span>
@@ -40,6 +40,26 @@ const Row = ({ href, title, meta }: { href: string; title: string; meta: ReactNo
     </Link>
   </li>
 );
+
+/** What the company's signals are about, each leading to its work. */
+export function SignalRows({
+  t,
+  base,
+  signals,
+}: {
+  t: Text;
+  base: string;
+  signals: readonly PulseSignalView[];
+}) {
+  return signals.map((signal) => (
+    <Row
+      key={signal.key}
+      href={`${base}/work/${signal.work.id}`}
+      title={signal.work.title}
+      meta={<small>{t(pulseWords[signal.kind])}</small>}
+    />
+  ));
+}
 
 /** What is new, shortest first and never more than a screenful. Nothing new is one line, not four boxes. */
 export function HomeNews({
@@ -117,14 +137,7 @@ export function HomeNews({
           title={t('Across the company')}
           more={{ href: `${base}/pulse`, words: t('Open Company Pulse') }}
         >
-          {signals.map((signal) => (
-            <Row
-              key={signal.key}
-              href={`${base}/work/${signal.work.id}`}
-              title={signal.work.title}
-              meta={<small>{t(pulseWords[signal.kind])}</small>}
-            />
-          ))}
+          <SignalRows t={t} base={base} signals={signals} />
         </Group>
       )}
     </section>

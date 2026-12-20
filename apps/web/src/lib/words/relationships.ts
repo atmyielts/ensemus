@@ -10,12 +10,12 @@ export const RELATIONSHIPS: Phrases = {
   },
   'Put away, and left out of lists and choices. Open one to read what it holds, or to bring it back.':
     {
-      uz: 'Arxivdagi mijoz va loyihalar róyxatlarda va tanlaş uçun çiqmaydi. Ma’lumotlarini kóriş yoki arxivdan qaytariş uçun kerakligini oçing.',
+      uz: 'Arxivdagi mijoz va loyihalar róyxatlarda kórinmaydi, ularni tanlab ham bólmaydi. Kóriş yoki arxivdan qaytariş uçun keraklisini oçing.',
       ru: 'Клиенты и проекты из архива не показываются в списках и при выборе. Откройте нужный, чтобы посмотреть его данные или вернуть из архива.',
     },
   'The companies you do work for, and the projects that group that work, so everyone can see what belongs together and who may see it.':
     {
-      uz: 'Siz xizmat kórsatadigan kompaniyalar va ular bóyiça loyihalar. Qaysi vazifa qayerga tegişli ekani va uni kim kóra olişi hammaga aniq bóladi.',
+      uz: 'Siz xizmat kórsatadigan kompaniyalar va ular bóyiça loyihalar. Qaysi vazifa qayerga tegişli va uni kim kóra oladi, hammaga aniq bóladi.',
       ru: 'Компании, для которых вы работаете, и проекты, по которым сгруппированы задачи. Сразу видно, что к чему относится и кому доступно.',
     },
   'Back to current ones': { uz: 'Amaldagilariga qaytiş', ru: 'Вернуться к действующим' },
@@ -23,22 +23,22 @@ export const RELATIONSHIPS: Phrases = {
   Clients: { uz: 'Mijozlar', ru: 'Клиенты' },
   'A client keeps its projects and work together. Each client has an owner, who decides who else can see it.':
     {
-      uz: 'Mijoz sahifasida uning loyihalari va vazifalari jamlanadi. Har bir mijozning mas’uli bor, uni yana kim kóra olişini mas’ul belgilaydi.',
+      uz: 'Mijozning loyihalari va vazifalari bir joyda turadi. Har bir mijozning mas’uli bor, uni yana kim kóra olişini u hal qiladi.',
       ru: 'На странице клиента собраны его проекты и задачи. У каждого клиента есть ответственный, он решает, кому ещё виден клиент.',
     },
   'No archived clients': { uz: 'Arxivda mijozlar yóq', ru: 'В архиве нет клиентов' },
   'No clients yet': { uz: 'Hali mijozlar yóq', ru: 'Клиентов пока нет' },
   'A client’s owner can archive it from its own page. It then appears here.': {
-    uz: 'Mijozni uning sahifasida mas’ul xodim arxivlay oladi. Şundan keyin mijoz şu yerda kórinadi.',
+    uz: 'Mijozni mas’ul xodim uning sahifasida arxivlaşi mumkin. Şundan keyin u şu yerda kórinadi.',
     ru: 'Отправить клиента в архив может ответственный на странице клиента. После этого клиент появится здесь.',
   },
   'Add the first company you do work for below. You can then group its work into projects and choose who can see it.':
     {
-      uz: 'Quyida birinçi mijoz kompaniyani qóşing. Keyin vazifalarini loyihalarga ajratib, uni kim kóra olişini tanlaysiz.',
+      uz: 'Quyida birinçi mijozingizni qóşing. Keyin vazifalarini loyihalarga ajratasiz va uni kim kóra olişini tanlaysiz.',
       ru: 'Добавьте ниже первую компанию, для которой вы работаете. Затем можно распределить её задачи по проектам и выбрать, кому она видна.',
     },
   'An owner or admin adds clients. Once they do, the ones you can see appear here.': {
-    uz: 'Mijozlarni taşkilot egasi yoki administrator qóşadi. Qóşilgaç, sizga oçiqlari şu yerda kórinadi.',
+    uz: 'Mijozlarni taşkilot egasi yoki administrator qóşadi. Qóşilgaç, siz kóra oladiganlari şu yerda çiqadi.',
     ru: 'Клиентов добавляет владелец организации или администратор. После этого здесь появятся те, кто доступен вам.',
   },
   'Who can see it is not known': {
@@ -59,7 +59,7 @@ export const RELATIONSHIPS: Phrases = {
   'Add client': { uz: 'Mijoz qóşiş', ru: 'Добавить клиента' },
   Projects: { uz: 'Loyihalar', ru: 'Проекты' },
   'A project groups the work for one job, such as a website refresh. Open one to see its work.': {
-    uz: 'Loyihada bitta buyurtma bóyiça vazifalar jamlanadi, masalan, saytni yangilaş. Vazifalarni kóriş uçun loyihani oçing.',
+    uz: 'Loyihada bitta iş bóyiça vazifalar turadi, masalan, saytni yangilaş. Vazifalarni kóriş uçun loyihani oçing.',
     ru: 'В проекте собраны задачи по одному заказу, например обновлению сайта. Откройте проект, чтобы увидеть его задачи.',
   },
   'No archived projects': { uz: 'Arxivda loyihalar yóq', ru: 'В архиве нет проектов' },
@@ -88,7 +88,7 @@ export const RELATIONSHIPS: Phrases = {
   'Choose named people': { uz: 'Xodimlarni tanlaş', ru: 'Выбрать сотрудников' },
   'This client was archived on {when}. It is left out of lists and choices, and everything it holds can still be read here.':
     {
-      uz: 'Mijoz arxivlangan: {when}. U róyxatlarda va tanlaş uçun çiqmaydi, lekin barça ma’lumotlarini şu yerda kóriş mumkin.',
+      uz: 'Mijoz arxivlangan: {when}. U róyxatlarda kórinmaydi va uni tanlab bólmaydi, lekin barça ma’lumotlarini şu yerda óqiş mumkin.',
       ru: 'Клиент отправлен в архив: {when}. Его нет в списках и при выборе, но все его данные по-прежнему доступны здесь.',
     },
   'You can bring it back below.': {
@@ -120,7 +120,7 @@ export const RELATIONSHIPS: Phrases = {
   'Open work': { uz: 'Tugallanmagan vazifalar', ru: 'Незавершённые задачи' },
   'Add a project': { uz: 'Loyiha qóşiş', ru: 'Добавить проект' },
   'A project groups the work for one job you do for this client.': {
-    uz: 'Loyihada şu mijoz uçun bitta buyurtma bóyiça vazifalar jamlanadi.',
+    uz: 'Loyihada şu mijoz uçun bitta iş bóyiça vazifalar turadi.',
     ru: 'В проекте собраны задачи по одному заказу этого клиента.',
   },
   'Nothing open': { uz: 'Tugallanmagan vazifalar yóq', ru: 'Незавершённых задач нет' },
@@ -154,13 +154,16 @@ export const RELATIONSHIPS: Phrases = {
     ru: 'Изменить данные клиента может только {name}.',
   },
   'Change this client': { uz: 'Mijozni tahrirlaş', ru: 'Изменить клиента' },
-  'Change who can see it': { uz: 'Kim kóra olişini ózgartiriş', ru: 'Изменить, кому виден клиент' },
+  'Change who can see it': {
+    uz: 'Kim kóra olişini ózgartiriş',
+    ru: 'Изменить, кому виден клиент',
+  },
   'Nothing changes until you have checked who it affects.': {
-    uz: 'Bu kimlarga taalluqli ekanini tekşirmaguningizça heç narsa ózgarmaydi.',
+    uz: 'Bu kimlarga ta’sir qilişini tekşirmaguningizça heç narsa ózgarmaydi.',
     ru: 'Ничего не изменится, пока вы не проверите, кого это коснётся.',
   },
   'See who this affects': {
-    uz: 'Kimlarga taalluqli ekanini kóriş',
+    uz: 'Kimlarga ta’sir qilişini kóriş',
     ru: 'Посмотреть, кого это коснётся',
   },
   'this client and its projects': { uz: 'Mijoz va uning loyihalari', ru: 'Клиент и его проекты' },
@@ -171,7 +174,7 @@ export const RELATIONSHIPS: Phrases = {
   'Choose an owner': { uz: 'Mas’ulni tanlang', ru: 'Выберите ответственного' },
   'Nobody active here owns this client, so nobody can change it. You can choose who answers for it from now on.':
     {
-      uz: 'Hozir bu mijozga heç kim mas’ul emas, şuning uçun uning ma’lumotlarini heç kim ózgartira olmaydi. Yangi mas’ul tayinlaşingiz mumkin.',
+      uz: 'Hozir bu mijozning faol mas’uli yóq, şuning uçun uni heç kim ózgartira olmaydi. Yangi mas’ulni siz tanlaşingiz mumkin.',
       ru: 'Сейчас за этого клиента никто не отвечает, поэтому изменить его данные некому. Вы можете назначить нового ответственного.',
     },
   'They decide who can see it from then on.': {
@@ -184,17 +187,17 @@ export const RELATIONSHIPS: Phrases = {
   },
   'You will no longer be able to change it. You go on seeing it as a named person, until the new owner removes you.':
     {
-      uz: 'Siz endi mijoz ma’lumotlarini ózgartira olmaysiz. Yangi mas’ul sizni tanlangan xodimlar róyxatidan çiqarmaguniça, mijoz sizga kórinaveradi.',
+      uz: 'Siz endi mijoz ma’lumotlarini ózgartira olmaysiz. Yangi mas’ul sizni tanlangan xodimlar róyxatidan çiqarmagunça mijoz sizga kórinaveradi.',
       ru: 'Вы больше не сможете менять данные клиента. Он останется виден вам, пока новый ответственный не уберёт вас из списка выбранных сотрудников.',
     },
   'Make {name} the owner': {
-    uz: 'Mas’ul etib tayinlaş: {name}',
+    uz: 'Mas’ul qilib tayinlaş: {name}',
     ru: 'Назначить ответственным: {name}',
   },
   'Bring it back': { uz: 'Arxivdan qaytariş', ru: 'Вернуть из архива' },
   Archive: { uz: 'Arxivlaş', ru: 'Отправить в архив' },
   'It returns to lists and choices, with the projects that were not archived themselves.': {
-    uz: 'Mijoz alohida arxivlanmagan loyihalari bilan birga yana róyxatlarda va tanlaş uçun çiqadi.',
+    uz: 'Mijoz yana róyxatlarda kórinadi va uni tanlaş mumkin bóladi. Alohida arxivlanmagan loyihalari ham qaytadi.',
     ru: 'Клиент снова появится в списках и при выборе вместе с проектами, которые не отправляли в архив отдельно.',
   },
   'Bring this client back': { uz: 'Mijozni arxivdan qaytariş', ru: 'Вернуть клиента из архива' },
@@ -212,7 +215,7 @@ export const RELATIONSHIPS: Phrases = {
   },
   'It leaves lists and choices, along with its projects. Nothing is deleted, the same people can still read it, and you can bring it back.':
     {
-      uz: 'Mijoz loyihalari bilan birga róyxatlarda va tanlaş uçun çiqmaydigan bóladi. Heç narsa óçirilmaydi: uni avvalgi xodimlar kóraveradi va siz uni arxivdan qaytara olasiz.',
+      uz: 'Mijoz va uning loyihalari róyxatlarda kórinmaydi, ularni tanlab ham bólmaydi. Heç narsa óçirilmaydi: avval kóra olgan xodimlar kóraveradi, siz esa uni arxivdan qaytara olasiz.',
       ru: 'Клиент и его проекты исчезнут из списков и вариантов выбора. Ничего не удаляется: те же сотрудники смогут открывать данные клиента, а вы сможете вернуть его из архива.',
     },
   'Archive this client': { uz: 'Mijozni arxivlaş', ru: 'Отправить клиента в архив' },
@@ -224,7 +227,7 @@ export const RELATIONSHIPS: Phrases = {
   'See all its work': { uz: 'Loyihaning barça vazifalari', ru: 'Все задачи проекта' },
   'This project was archived on {when}. It is left out of lists and choices, and its work can still be read here.':
     {
-      uz: 'Loyiha arxivlangan: {when}. U róyxatlarda va tanlaş uçun çiqmaydi, lekin vazifalarini şu yerda kóriş mumkin.',
+      uz: 'Loyiha arxivlangan: {when}. U róyxatlarda kórinmaydi va uni tanlab bólmaydi, lekin vazifalarini şu yerda óqiş mumkin.',
       ru: 'Проект отправлен в архив: {when}. Его нет в списках и при выборе, но его задачи по-прежнему доступны здесь.',
     },
   'This project is put away with its client, {displayName}. It comes back when the client does.': {
@@ -280,7 +283,7 @@ export const RELATIONSHIPS: Phrases = {
   'Move it to': { uz: 'Qaysi mijozga', ru: 'К какому клиенту' },
   'Whoever can see the new client can see this project. Nothing changes until you have checked who it affects.':
     {
-      uz: 'Loyihani yangi mijozni kóra oladiganlar kóradi. Bu kimlarga taalluqli ekanini tekşirmaguningizça heç narsa ózgarmaydi.',
+      uz: 'Yangi mijozni kim kóra olsa, loyihani ham kóra oladi. Bu kimlarga ta’sir qilişini tekşirmaguningizça heç narsa ózgarmaydi.',
       ru: 'Проект увидят все, кому виден новый клиент. Ничего не изменится, пока вы не проверите, кого это коснётся.',
     },
   'Choose a client': { uz: 'Mijozni tanlang', ru: 'Выберите клиента' },
@@ -306,13 +309,13 @@ export const RELATIONSHIPS: Phrases = {
     ru: 'Клиент проекта тоже в архиве. Сначала верните его: {link}.',
   },
   'It returns to lists and choices, with its work.': {
-    uz: 'Loyiha vazifalari bilan birga yana róyxatlarda va tanlaş uçun çiqadi.',
+    uz: 'Loyiha vazifalari bilan birga yana róyxatlarda kórinadi va uni tanlaş mumkin bóladi.',
     ru: 'Проект вместе с задачами снова появится в списках и при выборе.',
   },
   'Bring this project back': { uz: 'Loyihani arxivdan qaytariş', ru: 'Вернуть проект из архива' },
   'It leaves lists and choices. Nothing is deleted, the same people can still read it, and you can bring it back.':
     {
-      uz: 'Loyiha róyxatlarda va tanlaş uçun çiqmaydigan bóladi. Heç narsa óçirilmaydi: uni avvalgi xodimlar kóraveradi va siz uni arxivdan qaytara olasiz.',
+      uz: 'Loyiha róyxatlarda kórinmaydi va uni tanlab bólmaydi. Heç narsa óçirilmaydi: avval kóra olgan xodimlar kóraveradi, siz esa uni arxivdan qaytara olasiz.',
       ru: 'Проект исчезнет из списков и вариантов выбора. Ничего не удаляется: те же сотрудники смогут его открывать, а вы сможете вернуть его из архива.',
     },
   'Archive this project': { uz: 'Loyihani arxivlaş', ru: 'Отправить проект в архив' },
@@ -332,7 +335,7 @@ export const RELATIONSHIPS: Phrases = {
     },
   'Everyone in this workspace can see this client. Named access also remains if the client becomes more restricted.':
     {
-      uz: 'Mijozni taşkilotdagi barça xodimlar kóra oladi. Keyinçalik kóriş çeklansa ham, quyida tanlangan xodimlarning ruxsati saqlanadi.',
+      uz: 'Mijozni taşkilotdagi barça xodimlar kóra oladi. Keyin kóriş çeklansa ham, tanlangan xodimlarning ruxsati qoladi.',
       ru: 'Клиента видят все сотрудники организации. Если позже ограничить доступ, у выбранных ниже сотрудников он сохранится.',
     },
   'Named people': { uz: 'Tanlangan xodimlar', ru: 'Выбранные сотрудники' },

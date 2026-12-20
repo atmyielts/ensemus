@@ -141,12 +141,15 @@ export function workspaceNavigation(input: {
     groups[0]!.items.splice(
       3,
       0,
+      // Apart from Assistants, which is everyone's runs: this is the one that is yours (ADR-079).
+      { href: `${base}/assistant`, label: 'My assistant', icon: 'assistants' },
       {
         href: `${base}/knowledge`,
         label: 'Knowledge',
         icon: 'knowledge',
         matches: [`${base}/search`],
       },
+      { href: `${base}/pages`, label: 'Pages', icon: 'knowledge' },
       { href: `${base}/objects`, label: 'Custom records', icon: 'records' },
       { href: `${base}/records`, label: 'Source records', icon: 'records' },
       { href: `${base}/assistants`, label: 'Assistants', icon: 'assistants' },

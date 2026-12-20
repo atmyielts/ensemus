@@ -20,6 +20,8 @@ tests: []
 
 Your saved filters are listed there by name. Press one to open the list filtered that way again. It shows the work as it is now, and only what you can see.
 
+The **Board** and the **Calendar** are kept too, with or without a filter. A saved calendar opens on the current month. In an address, `?layout=table`, `board` or `calendar` opens the same three.
+
 Saving under a name you already used replaces that filter. You can keep up to 20. To remove one, press **Remove** beside it. Only the filter goes; the work stays as it is.
 
 Your saved filters are yours alone. Nobody else in your company sees them.

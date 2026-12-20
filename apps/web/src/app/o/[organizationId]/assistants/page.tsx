@@ -11,7 +11,7 @@ import { can } from '@ensemus/domain/policy';
 
 export const generateMetadata = titled('Assistants');
 
-// Only runs that really exist are listed. There is no "my assistant" or "team assistants" heading, because
+// Only runs that really exist are listed. A person's own assistant has its own page (ADR-079). There is no "team assistants" heading, because
 // nothing behind them exists yet (UX-19).
 export default async function AssistantsPage({
   params,

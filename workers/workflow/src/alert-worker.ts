@@ -19,11 +19,13 @@ import {
   settleStuckAlerts,
   settleTelegramReply,
   skipAlert,
+  telegramVoiceAllowed,
 } from '@ensemus/database/alerts';
 import { createLogger, errorCode } from '@ensemus/telemetry';
 import { loadAlertConfig } from './alerts/config';
 import { COMMANDS_PER_HOUR, runAlertPass, type AlertDeps } from './alerts/loop';
 import { routedFetch } from './alerts/routed-fetch';
+import { createSpeechReader, VOICE_BYTES_MAX } from './alerts/speech';
 import { createTelegramApi } from './alerts/telegram';
 import { createPushSender } from './alerts/web-push';
 
@@ -36,6 +38,9 @@ async function main() {
   const config = loadAlertConfig();
   const { db, close } = openAlertDatabase(readSecret('DATABASE_URL_MAILER'));
   const outside = config.routes === 'direct' ? fetch : routedFetch(config.routes);
+  // A sound is larger and slower than any other answer, so it has a connection of its own.
+  const voice =
+    config.routes === 'direct' ? fetch : routedFetch(config.routes, 30_000, VOICE_BYTES_MAX);
   const deps: AlertDeps = {
     store: {
       readTelegramCursor: () => readTelegramCursor(db),
@@ -47,10 +52,19 @@ async function main() {
       recordAlertOutcome: (key, outcome) => recordAlertOutcome(db, key, outcome),
       queueTelegramCommand: (chatId, command) =>
         queueTelegramCommand(db, chatId, command, COMMANDS_PER_HOUR),
+      telegramVoiceAllowed: (chatId) => telegramVoiceAllowed(db, chatId, COMMANDS_PER_HOUR),
       gatherTelegramReplies: (limit) => gatherTelegramReplies(db, limit),
       settleTelegramReply: (reply, outcome) => settleTelegramReply(db, reply, outcome),
     },
-    telegram: config.telegramToken ? createTelegramApi(config.telegramToken, outside) : undefined,
+    telegram: config.telegramToken
+      ? createTelegramApi(
+          config.telegramToken,
+          outside,
+          undefined,
+          config.speech ? voice : undefined,
+        )
+      : undefined,
+    hear: config.speech ? createSpeechReader(config.speech, voice) : undefined,
     push: config.push ? createPushSender(config.push, outside) : undefined,
     publicUrl: config.publicUrl,
     log: { info: (event, fields) => log.info(event, fields ?? {}) },
@@ -69,6 +83,7 @@ async function main() {
   log.info('alert_worker.started', {
     telegram: Boolean(config.telegramToken),
     push: Boolean(config.push),
+    speech: Boolean(config.speech),
   });
   let lastPrune = 0;
   while (!stopping) {

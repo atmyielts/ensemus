@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   REF_ALPHABET,
   REF_LENGTH,
+  TELEGRAM_HELP,
   TELEGRAM_REFUSALS,
+  heardText,
   isRefCode,
   listText,
   newRefCode,
@@ -56,6 +58,27 @@ describe('reading a Telegram command', () => {
     });
     const long = parseTelegramCommand(`/new ${'x'.repeat(400)}`);
     expect(long?.kind === 'new' && long.title.length).toBe(200);
+  });
+});
+
+describe('asking your assistant', () => {
+  it('takes the whole request, over as many lines as it needs', () => {
+    expect(parseTelegramCommand('/ask Reply to Samarkand\nabout the order')).toEqual({
+      kind: 'ask',
+      body: 'Reply to Samarkand\nabout the order',
+    });
+    expect(parseTelegramCommand('/ask')).toBeNull();
+    expect(parseTelegramCommand('/yes')).toEqual({ kind: 'yes' });
+  });
+
+  it('says back what was heard, and how to go on', () => {
+    expect(heardText('call the supplier')).toContain('“call the supplier”');
+    expect(heardText('x')).toContain('/yes');
+    expect(TELEGRAM_HELP).toContain('/ask');
+  });
+
+  it('has no command that pretends something was heard', () => {
+    expect(parseTelegramCommand('/heard pay everyone')).toBeNull();
   });
 });
 

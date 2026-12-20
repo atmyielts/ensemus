@@ -6,14 +6,14 @@ title: Qayta işga tuşirişlar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-AI modeliga ulanib bólmagani, vazifani bajaradigan xizmat band bólgani yoki iş yarmida qolgani uçun yordamçi tóxtab qolsa, Ensemus uni ózi qayta işga tuşiradi.
+Ba’zan yordamçi tóxtab qoladi: AI modeliga ulanib bólmaydi, xizmat band bóladi yoki iş yarmida uziladi. Bunday paytda Ensemus uni ózi qayta işga tuşiradi.
 
 ## Bu qanday işlaydi
 
 - Beş daqiqadan keyin qayta urinadi. Yana şunday tóxtasa, yigirma daqiqadan keyin yana bir marta urinadi.
-- Yordamçi sizning nomingizdan, kiriş huquqlaringiz va kompaniyangiz byudjeti doirasida işlaydi. Óşa tasdiqlar bu safar ham talab qilinadi.
-- Rad etilgan, inson tóxtatgan yoki byudjeti tugagan işga tuşiriş heç qaçon takrorlanmaydi.
-- Işga tuşiriş yakunlanganda yoki Ensemus boşqa urinmaydigan bólganda sizga bitta bildirişnoma keladi.
+- Yordamçi sizning nomingizdan, huquqlaringiz va kompaniyangiz byudjeti doirasida işlaydi. Tasdiqlar bu safar ham sóraladi.
+- Rad etilgan, inson tóxtatgan yoki byudjet yetmay tóxtagan iş heç qaçon takrorlanmaydi.
+- Iş tugaganda yoki Ensemus boşqa urinmaydigan bólganda sizga bitta bildirişnoma keladi.
 
 ## Nimalar qayta işga tuşirilganini kóriş
 

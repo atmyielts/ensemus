@@ -27,7 +27,7 @@ const shape = {
 };
 const draftWhere = `t.classification<>'restricted' AND t.status<>'archived'`;
 const itemVisible = `CASE t.item_kind
- WHEN 'object_type' THEN EXISTS(SELECT 1 FROM objects.types subject WHERE subject.organization_id=t.organization_id AND subject.id=t.item_id AND subject.state='active' AND subject.classification<>'restricted')
+ WHEN 'object_type' THEN EXISTS(SELECT 1 FROM objects.types subject WHERE subject.organization_id=t.organization_id AND subject.id=t.item_id AND subject.classification<>'restricted')
  WHEN 'agent_draft' THEN EXISTS(SELECT 1 FROM studio.agent_drafts subject WHERE subject.organization_id=t.organization_id AND subject.id=t.item_id AND studio.agent_draft_class(subject.answers)<>'restricted' AND subject.status<>'archived' AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements_text(subject.answers->'knowledgeSourceIds') wanted(id) WHERE NOT (${sourceReadable('wanted.id::uuid', 'studio.agent_draft_class(subject.answers)')})))
  WHEN 'process_draft' THEN EXISTS(SELECT 1 FROM studio.process_drafts subject WHERE subject.organization_id=t.organization_id AND subject.id=t.item_id AND subject.classification<>'restricted' AND subject.status<>'archived')
  WHEN 'process_spec' THEN EXISTS(SELECT 1 FROM studio.process_specs subject WHERE subject.organization_id=t.organization_id AND subject.id=t.item_id AND subject.classification<>'restricted')
@@ -129,6 +129,7 @@ export const M7_PORTABLE_READERS: Readonly<
     },
   ],
   'custom-objects': [
+    // An archived type is still the company's data, so it and its records are in the copy (ADR-078 D3).
     {
       table: 'objects.types',
       kind: 'custom_object_type',
@@ -139,7 +140,7 @@ export const M7_PORTABLE_READERS: Readonly<
         classification: 't.classification',
         current_version_number: 't.current_version_number',
       },
-      where: `t.state='active' AND t.classification<>'restricted'`,
+      where: `t.classification<>'restricted'`,
     },
     {
       table: 'objects.type_versions',
@@ -156,7 +157,7 @@ export const M7_PORTABLE_READERS: Readonly<
         schema_sha256: 't.schema_sha256',
         created_at: instant('t.created_at'),
       },
-      where: `typ.state='active' AND typ.classification<>'restricted'`,
+      where: `typ.classification<>'restricted'`,
       oneAtATime: true,
     },
     {
@@ -176,7 +177,7 @@ export const M7_PORTABLE_READERS: Readonly<
         ...shape,
         attributes: 't.attributes',
       },
-      where: `${objectReadable('t.id')} AND typ.state='active' AND t.deleted_at IS NULL`,
+      where: `${objectReadable('t.id')} AND t.deleted_at IS NULL`,
       oneAtATime: true,
     },
     {

@@ -2,7 +2,7 @@
 
 Every Uzbek and Russian phrase in the app and the guides follows this list (ADR-075). The words were chosen from what people see in the office software they already use: task managers, document approval, accounting. **Nobody who speaks the languages from birth has checked it yet.** To change a word, change it here first, then everywhere.
 
-Uzbek is in the 2021 alphabet (ó, ǵ, ş, ç), as the owner decided (ADR-050 D4).
+Uzbek is in the 2021 alphabet (ó, ǵ, ş, ç), as the owner decided (ADR-050 D4). Its wording is what an educated colleague in Tashkent would say: short, verb last, and never a word-for-word copy of the English.
 
 ## People and roles
 
@@ -94,6 +94,8 @@ Uzbek is in the 2021 alphabet (ó, ǵ, ş, ç), as the owner decided (ADR-050 D4
 | English | Uzbek | Russian | Avoid |
 |---|---|---|---|
 | organization, and workspace where it means the company | taşkilot | организация | tenant; тенант |
+| page (a person’s own), block | sahifa, blok | страница, блок | |
+| note (on a page) | qayd | заметка | izoh; примечание |
 | workspace (the menu heading) | iş maydoni | рабочее пространство | |
 | company | kompaniya | компания | |
 | client | mijoz | клиент | |

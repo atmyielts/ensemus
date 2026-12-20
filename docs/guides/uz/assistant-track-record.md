@@ -6,7 +6,7 @@ title: Yordamçi natijalari
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Yordamçilarni e’lon qiladigan bólsangiz, har biriga qançalik işonsa bólişini uning haqiqiy işlariga qarab kórişingiz mumkin.
+Yordamçilarni siz e’lon qilsangiz, har biriga qançalik işonsa bólişini uning haqiqiy işlaridan bilib olasiz.
 
 ## Uni oçiş
 
@@ -15,7 +15,7 @@ Yordamçilarni e’lon qiladigan bólsangiz, har biriga qançalik işonsa bóli�
 
 ## Nimani kórsatadi
 
-Har bir e’lon qilingan versiya uçun, oxirgi 90 kun bóyiça, siz kóra oladigan vazifalarda:
+Har bir e’lon qilingan versiya bóyiça, oxirgi 90 kun uçun va faqat siz kóra oladigan vazifalarda:
 
 - yordamçi neça marta işga tuşirilgani va bu qanday tugagani
 - xodimlar uning neçta sórovini rad etgani va uni neça marta tóxtatgani
@@ -26,11 +26,11 @@ Yangi versiyaning natijalari boşidan hisoblanadi, çunki u oldingisidan boşqa�
 
 ## Bosqiçlar
 
-- **Yangi**: 10 tadan kam işga tuşiriş tugagan. Xulosa qiliş uçun ma’lumot hali yetarli emas.
-- **Natijalar tóplanmoqda**: asosan yaxşi işlayapti, lekin barqaror deyiş uçun hali yetarliça uzoq yoki yetarliça yaxşi işlamagan.
-- **Barqaror**: kamida 25 ta işga tuşiriş tugagan, ularning kamida 80%i tekşiruvlardan ótgan javob bilan yakunlangan va heç kim rad etmagan.
-- **E’tibor talab qiladi**: kamida 10 ta işga tuşiriş tugagan va kimdir yordamçining sórovlaridan birini rad etgan yoki uni işlayotgan paytda tóxtatgan. Avval óşa işga tuşirişlarni kórib çiqing.
+- **Yangi**: 10 tadan kam iş tugagan. Xulosa qilişga hali erta.
+- **Natijalar tóplanmoqda**: asosan yaxşi işlayapti, lekin barqaror deyiş uçun işlari hali kam yoki natijasi hali yetarli emas.
+- **Barqaror**: kamida 25 ta iş tugagan, ularning kamida 80 foizida javob tekşiruvlardan ótgan va heç kim heç narsani rad etmagan.
+- **E’tibor kerak**: kamida 10 ta iş tugagan va kimdir yordamçining sórovini rad etgan yoki uni iş paytida tóxtatgan. Avval óşa işlarni kórib çiqing.
 
 ## Nima qilmaydi
 
-Bosqiç — faqat maslahat. U yordamçi nima qila olişini heç qaçon ózgartirmaydi: natijalari qanday bólmasin, tasdiq kerak bólgan har bir narsa uçun tasdiq baribir kerak. Unga kóproq iş topşirişni yoki undan kóproq xodim foydalanişini ózingiz hal qilasiz.
+Bosqiç — faqat maslahat. Yordamçi nima qila olişi undan heç qaçon ózgarmaydi: natijalari qanday bólmasin, tasdiq kerak bólgan işga baribir tasdiq kerak. Unga kóproq iş topşirişni yoki undan kóproq xodim foydalanişini ózingiz hal qilasiz.

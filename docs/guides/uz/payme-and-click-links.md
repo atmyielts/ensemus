@@ -6,23 +6,23 @@ title: Payme va Click havolalari
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Hisob-faktura uçun Payme yoki Click tólov havolasini u tegişli bólgan vazifa bóyiça tayyorlab, mijozingizga yuborişingiz mumkin.
+Vazifaga oid hisob-faktura uçun Payme yoki Click tólov havolasini tayyorlab, mijozga yuborasiz.
 
-## Kompaniyangiz identifikatorlarini qóşiş (taşkilot egalari va administratorlari uçun)
+## Kompaniyangizning ID raqamlarini qóşiş (taşkilot egalari va administratorlar uçun)
 
 1. **Vazifalar** sahifasi pastidagi **Avtomatlaştiriş** havolasini, keyin **Payme va Click havolalarini oçiş** havolasini bosing.
-2. Payme’dagi savdogar (merchant) identifikatoringizni yoki Click’dagi xizmat va savdogar identifikatorlaringizni óz kabinetingizdan olib kiriting. Mijoz tólovdan keyin qaytadigan sahifani ham kórsating.
+2. Payme’dagi merchant ID’ni yoki Click’dagi xizmat va merchant ID’larini kabinetingizdan olib kiriting. Mijoz tólovdan keyin qaysi sahifaga qaytişini ham yozing.
 3. **Saqlaş** tugmasini bosing.
 
-Bu identifikatorlar har qanday tólov sahifasida kórinadi va sir hisoblanmaydi.
+Bu raqamlar sir emas, ular har bir tólov sahifasida kórinadi.
 
 ## Havola tayyorlaş
 
-1. **Yangi tólov havolasi** ostida vazifa identifikatorini kiriting, Payme yoki Click’ni tanlang, summani sómda va tólov nima uçun ekanini yozing.
-2. **Havola tayyorlaş** tugmasini bosing, havoladan nusxa oling va uni mijozingizga yuboring.
+1. **Yangi tólov havolasi** ostida vazifaning ID raqamini kiriting, Payme yoki Click’ni tanlang, summani sómda va tólov nima uçun ekanini yozing.
+2. **Havola tayyorlaş** tugmasini bosing, havolani nusxalab, mijozga yuboring.
 
 Havola endi kerak bólmasa, **Havolani bekor qiliş** tugmasini bosing.
 
 ## Tólanganini tekşiriş
 
-Ensemus Payme yoki Click bilan boǵlanmaydi va havola bóyiça tólov qilingan-qilinmaganini kórmaydi. Buni Payme yoki Click kabinetingizda tekşiring.
+Ensemus Payme yoki Click bilan boǵlanmagan, şuning uçun tólov tuşgan-tuşmaganini bilmaydi. Buni Payme yoki Click kabinetingizda tekşiring.
