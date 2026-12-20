@@ -115,7 +115,7 @@ export async function PageBlocks({
   const draw = (block: PageBlock, index: number): ReactNode => {
     switch (block.kind) {
       case 'assistant':
-        return <AssistantHome organizationId={organizationId} />;
+        return <AssistantHome organizationId={organizationId} chosen={page.id !== null} />;
       case 'work':
         return (
           mine && (

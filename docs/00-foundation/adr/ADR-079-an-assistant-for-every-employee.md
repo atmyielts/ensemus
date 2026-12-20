@@ -38,6 +38,8 @@ The last check is the application's. The database holds that only an owner can t
 
 **D9. An ordinary piece of work.** A request makes a work item, named by its first line. It is found, shared, exported and erased like any other, and "everyone in the company" or "only me, owners and admins" is its existing privacy level.
 
+**D10. Home says nothing about it until it is there.** On the standard Home the box appears once the company has chosen an assistant. Until then that Home is as it was, and a decision waiting for someone still comes first. "My assistant" in the menu says what is missing and, to an owner or admin, where to set it up.
+
 ## What it cannot do
 
 - A person cannot have two assistants, or change what theirs may do.

@@ -42,7 +42,7 @@ for (const javaScriptEnabled of [true, false])
     await file.setInputFiles(csv('Name;Price;Other\nNut;10;x\nBolt;cheap;y\nWasher;9;z\n'));
     await page.getByRole('button', { name: 'Show what it holds', exact: true }).click();
     await expect(page.getByText('3 rows found. Nothing is imported yet.')).toBeVisible();
-    await expect(page.getByLabel('Price (required)', { exact: true })).toHaveValue('1');
+    await expect(page.getByLabel(/^Price \(required\)/)).toHaveValue('1');
     await expect(page.getByRole('cell', { name: 'cheap', exact: true })).toBeVisible();
     await expect(page.getByRole('radio', { name: /^Restricted\b/ })).toBeChecked();
     if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
@@ -58,7 +58,7 @@ for (const javaScriptEnabled of [true, false])
     await expect(page.getByText('2 records were imported.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Bolt', exact: true })).toHaveCount(0);
 
-    await page.getByLabel('Sort by', { exact: true }).selectOption('field.price');
+    await page.getByLabel(/^Sort by/).selectOption('field.price');
     await page.getByRole('button', { name: 'Sort records', exact: true }).click();
     await expect(page.getByRole('row').nth(1)).toContainText('Washer');
     await expect(page.getByRole('row').nth(2)).toContainText('Nut');
@@ -111,7 +111,10 @@ for (const javaScriptEnabled of [true, false])
     const name = `Late work ${randomUUID()}`.slice(0, 80);
     const form = page.locator('form', { has: page.getByRole('heading', { name: 'Ask me first' }) });
     await form.getByLabel('Name', { exact: true }).fill(name);
-    await form.getByLabel('What it does', { exact: true }).first().selectOption('alert');
+    await form
+      .getByLabel(/^What it does/)
+      .first()
+      .selectOption('alert');
     await expect(form.getByRole('radio', { name: /^Yes, ask me first/ })).toBeChecked();
     if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
     await form.getByRole('button', { name: 'Save rule', exact: true }).click();

@@ -12,9 +12,16 @@ const RECENT = 3;
 
 /**
  * Your own assistant on Home (ADR-079): one box to ask in, and whatever it wrote that waits for you, ready to
- * approve where you already are.
+ * approve where you already are. On a Home nobody has arranged, a company that has not set assistants up sees
+ * nothing of it, so what waits for a decision stays first; someone who put the block there is told why.
  */
-export async function AssistantHome({ organizationId }: { organizationId: string }) {
+export async function AssistantHome({
+  organizationId,
+  chosen,
+}: {
+  organizationId: string;
+  chosen: boolean;
+}) {
   const t = await getText();
   const { context, database } = await requireTenant(organizationId);
   const base = `/o/${organizationId}`;
@@ -31,6 +38,7 @@ export async function AssistantHome({ organizationId }: { organizationId: string
         action.approverMembershipId === context.membershipId,
     );
   const rows = recent.filter((each) => !draft || each !== waiting).slice(0, RECENT);
+  if (assistant.unavailable && !chosen && recent.length === 0) return null;
   return (
     <section className="grid gap-4" aria-labelledby="my-assistant-heading">
       <h2 id="my-assistant-heading" className="m-0">

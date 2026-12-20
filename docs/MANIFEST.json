@@ -312,8 +312,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-079-an-assistant-for-every-employee.md",
-      "size_bytes": 6150,
-      "sha256": "a74f88ef35c954a81263ce7f63c3cf9c13d615ce198408ce536b6e3e74b41703"
+      "size_bytes": 6469,
+      "sha256": "354eebd7ada32a7e52df496dee6fc387fce86323658a44ed9368156bf5ed9ffa"
     },
     {
       "path": "01-product/01-product-requirements.md",
