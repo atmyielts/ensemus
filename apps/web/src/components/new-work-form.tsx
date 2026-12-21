@@ -160,7 +160,7 @@ export function NewWorkForm({
         )}
         <details open={chosenOtherwise || undefined}>
           <summary>{t('Who can see it, and when it counts as done')}</summary>
-          <p className="muted gap-above-small">
+          <p className="mt-2 text-sm text-muted-foreground">
             {t(
               'Unless you change this, everyone in your company can see it, and whoever does it says when it is done.',
             )}

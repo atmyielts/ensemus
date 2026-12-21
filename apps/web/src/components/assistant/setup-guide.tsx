@@ -112,7 +112,7 @@ export function SetupGuide({
             'It answers questions and writes drafts, using only what the person asking can see. It cannot send, pay or sign anything.',
           )}
         </p>
-        <ul>
+        <ul className="m-0 grid list-disc gap-1 pl-5 wrap-anywhere">
           {draft.answers.boundaries.map((rule) => (
             <li key={rule}>{templateWords(rule, t)}</li>
           ))}
@@ -172,7 +172,7 @@ export function SetupGuide({
             count: STEPS.length,
           })}
         </p>
-        <ol className="m-0 mt-4 grid list-none gap-4 p-0">
+        <ol className="m-0 mt-4 grid list-none grid-cols-1 gap-4 p-0">
           {STEPS.map(({ key, title }, index) => {
             const isNext = index === at;
             // A limit or a model can be missing again later, so each is told by its own record.
@@ -181,7 +181,7 @@ export function SetupGuide({
             return (
               <li
                 key={key}
-                className="grid gap-3 border-t border-border pt-4"
+                className="grid min-w-0 grid-cols-1 gap-3 border-t border-border pt-4"
                 aria-current={isNext ? 'step' : undefined}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -189,7 +189,7 @@ export function SetupGuide({
                     {index + 1}. {t(title)}
                   </h3>
                   {isDone && !isNext && (
-                    <span className="badge done">{t('Done', undefined, 'step')}</span>
+                    <span className="badge done shrink-0">{t('Done', undefined, 'step')}</span>
                   )}
                 </div>
                 {isNext && body[key]}

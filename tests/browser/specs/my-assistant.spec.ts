@@ -56,7 +56,8 @@ test('only owners and admins reach the settings and other people’s conversatio
   await page.goto(`/o/${organization}/settings/conversations`);
   await expect(page.getByRole('main').getByRole('table')).toHaveCount(0);
 
-  const admin = await open(owner);
+  // As narrow as a phone gets, where a long step or limit would push the page sideways.
+  const admin = await open(owner, { width: 320 });
   await admin.goto(`/o/${organization}/settings/assistant`);
   await expect(admin.getByLabel('Allow voice')).not.toBeChecked();
   // The steps to switch it on, with only the next one asking for anything.
@@ -64,6 +65,7 @@ test('only owners and admins reach the settings and other people’s conversatio
   await expect(steps.getByRole('listitem')).toHaveCount(6);
   await expect(steps.getByRole('link', { name: 'Open AI models' })).toBeVisible();
   await expect(steps.getByRole('button')).toHaveCount(0);
+  expect(await sidewaysOverflow(admin)).toBeLessThanOrEqual(0);
   for (const theme of THEMES) {
     await switchTheme(admin, theme);
     expect(await axeFindings(admin)).toEqual([]);
