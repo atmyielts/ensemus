@@ -99,9 +99,24 @@ export function SetupGuide({
               'Ensemus adds a ready-made personal assistant and rehearses it. Nobody can use it yet.',
             )}
           </p>
-          <form action={prepareAssistantAction}>
+          <form className="fields" action={prepareAssistantAction}>
             {hidden}
-            <SubmitButton working={t('Preparing')}>{t('Prepare it')}</SubmitButton>
+            {!draft?.answers.maxCostMicros && (
+              <Label>
+                {t('The most one request may cost, in US dollars')}
+                <small>{t('It stops at this amount. You can change it later.')}</small>
+                <Input
+                  name="limitUsd"
+                  required
+                  inputMode="decimal"
+                  autoComplete="off"
+                  defaultValue="0.50"
+                />
+              </Label>
+            )}
+            <div>
+              <SubmitButton working={t('Preparing')}>{t('Prepare it')}</SubmitButton>
+            </div>
           </form>
         </>
       ),

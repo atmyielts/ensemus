@@ -165,17 +165,23 @@ describe('giving new work to somebody', () => {
 
 describe('switching assistants on from one page', () => {
   const ports = () => createRuntimeProductPorts(web.db, { evaluationTrust: TEST_TRUST });
+  const limit = { maxCostMicros: 500_000 };
 
   it('is for whoever may publish an assistant, and only in their own company', async () => {
     await refusedWith('FORBIDDEN', getAssistantSetup(web.db, member, ports()));
-    await refusedWith('FORBIDDEN', prepareEveryonesAssistant(web.db, member, ports()));
+    await refusedWith('FORBIDDEN', prepareEveryonesAssistant(web.db, member, ports(), limit));
   });
 
   it('starts at the AI model, and prepares only one assistant however often it is asked', async () => {
     const before = await getAssistantSetup(web.db, owner, ports());
     expect([before.ready, before.next, before.draft]).toEqual([false, 'model', null]);
-    await prepareEveryonesAssistant(web.db, owner, ports());
+    // What one request may cost is a person's to say, and nothing is made until somebody has.
+    await refusedWith('INVALID_INPUT', prepareEveryonesAssistant(web.db, owner, ports()));
+    expect((await getAssistantSetup(web.db, owner, ports())).draft).toBeNull();
+    await prepareEveryonesAssistant(web.db, owner, ports(), limit);
     const first = await getAssistantSetup(web.db, owner, ports());
+    expect(first.draft?.answers.maxCostMicros).toBe(limit.maxCostMicros);
+    // Asked once. After that, pressing again needs no limit and changes nothing.
     await prepareEveryonesAssistant(web.db, owner, ports());
     const again = await getAssistantSetup(web.db, owner, ports());
     expect(again.draft?.id).toBe(first.draft?.id);
@@ -223,7 +229,7 @@ describe('switching assistants on from one page', () => {
     expect([changed.rehearsal, changed.review]).toEqual([null, null]);
     await removeAssistantTemplate(web.db, owner, 'personal_assistant');
     expect((await getAssistantSetup(web.db, owner, ports())).draft).toBeNull();
-    await prepareEveryonesAssistant(web.db, owner, ports());
+    await prepareEveryonesAssistant(web.db, owner, ports(), limit);
     expect((await getAssistantSetup(web.db, owner, ports())).draft?.id).not.toBe(draft!.id);
   });
 });

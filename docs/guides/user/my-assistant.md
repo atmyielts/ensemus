@@ -67,7 +67,7 @@ Until assistants are on, **Switch assistants on** shows the six steps on that pa
 
 1. **Connect an AI model.** Opens the AI models page, where the key goes.
 2. **Set a monthly spending limit.** Assistants stop when it is reached. A limit covers one calendar month, so set the next one before the month ends.
-3. **Prepare the assistant.** Ensemus adds its ready-made personal assistant and rehearses it on a made-up example.
+3. **Prepare the assistant.** Ensemus adds its ready-made personal assistant and rehearses it on a made-up example. You choose the most one request may cost.
 4. **Read what it may do, and approve it.** If it may do more than read and draft, a colleague has to approve it.
 5. **Try it on your AI model.** The checks use your model and cost a little.
 6. **Give it to everyone.** It is published, and each employee has their own.

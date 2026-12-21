@@ -101776,7 +101776,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " Ensemus adds its ready-made personal assistant and rehearses it on a made-up example."
+              "v": " Ensemus adds its ready-made personal assistant and rehearses it on a made-up example. You choose the most one request may cost."
             }
           ],
           [
@@ -102431,7 +102431,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Ensemus tayyor şaxsiy yordamçini qóşadi va uni óylab topilgan misolda sinab kóradi."
+                  "v": " Ensemus tayyor şaxsiy yordamçini qóşadi va uni óylab topilgan misolda sinab kóradi. Bitta sórov kópi bilan qança turişini siz belgilaysiz."
                 }
               ],
               [
@@ -103106,7 +103106,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " Ensemus добавит готового личного ассистента и проверит его на вымышленном примере."
+                  "v": " Ensemus добавит готового личного ассистента и проверит его на вымышленном примере. Вы укажете, сколько может стоить один запрос."
                 }
               ],
               [

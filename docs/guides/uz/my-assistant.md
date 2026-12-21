@@ -60,7 +60,7 @@ Yordamçilar yoqilmagunça, sahifada **Yordamçilarni yoqiş** bólimi oltita qa
 
 1. **AI modelini ulang.** AI modellari sahifasini oçadi, kalit óşa yerga yoziladi.
 2. **Oylik xarajat çegarasini belgilang.** Çegaraga yetganda yordamçilar tóxtaydi. Çegara bitta taqvim oyi uçun amal qiladi, şuning uçun keyingisini oy tugamasdan belgilang.
-3. **Yordamçini tayyorlang.** Ensemus tayyor şaxsiy yordamçini qóşadi va uni óylab topilgan misolda sinab kóradi.
+3. **Yordamçini tayyorlang.** Ensemus tayyor şaxsiy yordamçini qóşadi va uni óylab topilgan misolda sinab kóradi. Bitta sórov kópi bilan qança turişini siz belgilaysiz.
 4. **U nima qila olişini óqib, tasdiqlang.** U faqat óqiş va qoralama yozişdan kópini qila olsa, uni hamkasbingiz tasdiqlaydi.
 5. **Uni AI modelingizda sinab kóring.** Tekşiruvlar modelingizdan foydalanadi va biroz pul sarflaydi.
 6. **Uni hammaga bering.** Yordamçi e’lon qilinadi va har bir xodimning óz yordamçisi bóladi.

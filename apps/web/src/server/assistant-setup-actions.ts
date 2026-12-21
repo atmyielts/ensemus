@@ -69,26 +69,34 @@ async function step(form: FormData, change: (tenant: Tenant) => Promise<string |
   redirect(target);
 }
 
+const amountIn = (form: FormData) => {
+  try {
+    return usdToMicros(text(form, 'limitUsd').trim());
+  } catch {
+    throw new AppError('INVALID_INPUT');
+  }
+};
+
 export async function setMonthlyLimitAction(form: FormData) {
   await step(form, async ({ context, database }) => {
-    let limit: number;
-    try {
-      limit = usdToMicros(text(form, 'limitUsd').trim());
-    } catch {
-      throw new AppError('INVALID_INPUT');
-    }
     await setBudget(database, context, {
       scope: 'organization',
       agent_version_id: null,
       period: new Date().toISOString().slice(0, 7),
-      limit_micros: limit,
+      limit_micros: amountIn(form),
     });
   });
 }
 
 export async function prepareAssistantAction(form: FormData) {
   await step(form, ({ context, database }) =>
-    prepareEveryonesAssistant(database, context, webProductPorts()),
+    prepareEveryonesAssistant(
+      database,
+      context,
+      webProductPorts(),
+      // Not asked again once the assistant has one.
+      form.has('limitUsd') ? { maxCostMicros: amountIn(form) } : {},
+    ),
   );
 }
 

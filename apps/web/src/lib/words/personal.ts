@@ -202,6 +202,14 @@ export const PERSONAL: Phrases = {
     uz: 'Ensemus tayyor şaxsiy yordamçini qóşadi va sinab kóradi. Hozirça undan heç kim foydalana olmaydi.',
     ru: 'Ensemus добавит готового личного ассистента и сделает пробный запуск. Пользоваться им пока никто не сможет.',
   },
+  'The most one request may cost, in US dollars': {
+    uz: 'Bitta sórov kópi bilan qança turişi mumkin (AQŞ dollarida)',
+    ru: 'Сколько может стоить один запрос, в долларах США',
+  },
+  'It stops at this amount. You can change it later.': {
+    uz: 'Yordamçi şu summaga yetganda tóxtaydi. Keyin ózgartirsangiz bóladi.',
+    ru: 'На этой сумме ассистент остановится. Её можно изменить позже.',
+  },
   'Prepare it': { uz: 'Tayyorlaş', ru: 'Подготовить' },
   'It answers questions and writes drafts, using only what the person asking can see. It cannot send, pay or sign anything.':
     {

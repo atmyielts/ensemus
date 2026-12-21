@@ -1772,8 +1772,8 @@
     },
     {
       "path": "guides/ru/my-assistant.md",
-      "size_bytes": 9493,
-      "sha256": "f314d62cfc84cc7445f13efe10463ae815bcaaa083c98882323c4c242699fb06"
+      "size_bytes": 9576,
+      "sha256": "fc2bf1f55218038a4e3380f348b01faab3ede21ad454094e1879d596e033a4ba"
     },
     {
       "path": "guides/ru/notifications.md",
@@ -2197,8 +2197,8 @@
     },
     {
       "path": "guides/user/my-assistant.md",
-      "size_bytes": 5812,
-      "sha256": "a08df7a6240840fe51dbca407538af644c91e8b55b8c0a7172d965d70ef6b0a8"
+      "size_bytes": 5854,
+      "sha256": "bcbffd3db028c942fb929313304bdddbc6f8f8eb1861ace2148d7b2d74461fec"
     },
     {
       "path": "guides/user/notifications.md",
@@ -2622,8 +2622,8 @@
     },
     {
       "path": "guides/uz/my-assistant.md",
-      "size_bytes": 5798,
-      "sha256": "344e9135d630b6e253dba0d0434d9edf654636acec3236efa48b87ad8b58b5c5"
+      "size_bytes": 5857,
+      "sha256": "20450777e6dab7240028114a996b2b1ff7bc955180ca59205c6cd5faebf27083"
     },
     {
       "path": "guides/uz/notifications.md",

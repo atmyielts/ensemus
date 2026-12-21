@@ -20,7 +20,12 @@ import {
   removeAssistantTemplate,
 } from './assistant-templates';
 import { AppError } from './errors';
-import { assessAgentDraft, getAgentDraft, type AgentDraftView } from './product/agent-drafts';
+import {
+  assessAgentDraft,
+  getAgentDraft,
+  updateAgentDraft,
+  type AgentDraftView,
+} from './product/agent-drafts';
 import type { ProductPorts } from './product/ports';
 import {
   decidePublishReview,
@@ -163,21 +168,34 @@ export async function getAssistantSetup(
   };
 }
 
-/** Adds the ready-made personal assistant, unpublished, and rehearses it. Pressing twice does no harm. */
+/**
+ * Adds the ready-made personal assistant, unpublished, and rehearses it. Pressing twice does no harm. A ready-made
+ * assistant comes with no limit on what one request may cost, and only a person sets that, so it is asked for here.
+ */
 export async function prepareEveryonesAssistant(
   database: AppDatabase,
   context: TenantContext,
   ports: ProductPorts,
+  input: { maxCostMicros?: number } = {},
 ): Promise<void> {
   assertMaySetUp(context);
   const found = await personalDraft(database, context);
   let { draft } = found;
+  // Asked before anything is made, so a missing limit leaves nothing half done.
+  if (!draft?.answers.maxCostMicros && !((input.maxCostMicros ?? 0) > 0))
+    throw new AppError('INVALID_INPUT');
   if (!draft) {
     // Installed once, and its draft put away since: the old install goes, and a fresh one takes its place.
     if (found.isInstalled) await removeAssistantTemplate(database, context, TEMPLATE);
     const { agentDraftId } = await installAssistantTemplate(database, context, ports, TEMPLATE);
     draft = await getAgentDraft(database, context, agentDraftId);
   }
+  if (!draft.answers.maxCostMicros)
+    draft = await updateAgentDraft(database, context, ports, {
+      draftId: draft.id,
+      expectedVersion: draft.version,
+      answers: { ...draft.answers, maxCostMicros: input.maxCostMicros! },
+    });
   const scenarioKey = await scenarioFor(context, ports, draft);
   if (!scenarioKey) throw new AppError('DRAFT_INVALID');
   const subject = { kind: 'agent_draft' as const, draftId: draft.id };
