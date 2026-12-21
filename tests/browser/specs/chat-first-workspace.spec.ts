@@ -20,7 +20,7 @@ test('makes a ready-made table, changes a cell, puts it back, and narrows the ro
 }) => {
   const page = await open(owner);
   await page.goto(`/o/${organization}/objects`);
-  await page.getByRole('button', { name: 'Make the table Orders', exact: true }).click();
+  await page.getByRole('button', { name: 'Make this table: Orders', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Orders', exact: true })).toBeVisible();
   for (const name of ['A-114', 'A-115']) {
     await page.getByLabel('Add a row', { exact: true }).fill(name);

@@ -29,7 +29,8 @@ export function TableTemplates({ t, organizationId }: { t: Text; organizationId:
               <input type="hidden" name="requestKey" value={randomUUID()} />
               <SubmitButton
                 className="secondary"
-                label={t('Make the table {name}', { name: t(template.name) })}
+                // It begins with the words on the button, so it can be asked for by what is seen.
+                label={`${t('Make this table')}: ${t(template.name)}`}
               >
                 {t('Make this table')}
               </SubmitButton>

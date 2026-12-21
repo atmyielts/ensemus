@@ -104,7 +104,7 @@ for (const theme of ['light', 'dark'] as const)
           )
           .toBe(true);
         const menu = page.locator('details.mobile-navigation');
-        await menu.locator('summary').focus();
+        await menu.locator(':scope > summary').focus();
         await page.keyboard.press('Enter');
         await expect(menu).toHaveAttribute('open', '');
         const nav = page.getByRole('navigation', { name: 'Mobile main', exact: true });
@@ -135,7 +135,7 @@ test('the grouped workspace navigation works without JavaScript on a narrow scre
   await shortcuts.getByRole('link', { name: 'Work', exact: true }).click();
   await expect(page).toHaveURL(`${base}/work`);
   const menu = page.locator('details.mobile-navigation');
-  await menu.locator('summary').focus();
+  await menu.locator(':scope > summary').focus();
   await page.keyboard.press('Enter');
   await expect(menu).toHaveAttribute('open', '');
   await menu.getByRole('link', { name: 'Administration', exact: true }).click();
@@ -174,7 +174,7 @@ for (const [width, javaScriptEnabled] of [
 
     if (width < 768) {
       const menu = page.locator('details.mobile-navigation');
-      await menu.locator('summary').click();
+      await menu.locator(':scope > summary').click();
       await expect(menu).toHaveAttribute('open', '');
     }
     await page

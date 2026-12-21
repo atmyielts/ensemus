@@ -22,7 +22,7 @@ test('someone new can sign up, create an organization, and sign out and back in'
 
   await page.getByLabel('Organization name').fill('No Script Ltd');
   await page.getByRole('button', { name: 'Create organization' }).click();
-  await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /How can I help\?/ })).toBeVisible();
 
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('heading', { name: 'Sign in to Ensemus' })).toBeVisible();
@@ -35,7 +35,7 @@ test('someone new can sign up, create an organization, and sign out and back in'
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /How can I help\?/ })).toBeVisible();
 });
 
 test('new work is created, and a refused one comes back with what was typed', async ({

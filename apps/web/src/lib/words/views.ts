@@ -297,7 +297,6 @@ export const VIEWS: Phrases = {
     uz: 'U sizniki bóladi: nomini ózgartiring, ustunlarini qóşing, ózgartiring yoki olib taşlang.',
     ru: 'Она станет вашей: переименуйте её, добавьте, измените или уберите столбцы.',
   },
-  'Make the table {name}': { uz: '{name} jadvalini yaratiş', ru: 'Создать таблицу «{name}»' },
   'Make this table': { uz: 'Şu jadvalni yaratiş', ru: 'Создать эту таблицу' },
   'Total of {count}': { uz: 'Jami: {count}', ru: 'Итого: {count}' },
   'Press a cell to change it, or a name to open the whole record.': {
