@@ -43,6 +43,16 @@ const RECENT_CHATS = 20;
 /** As many tables as leave room for the rest of the menu. The heading leads to all of them. */
 const MENU_TABLES = 8;
 
+/**
+ * A list the menu can do without. When it cannot be read, the menu is shorter and every page still opens: the page
+ * the list belongs to is the one that says something went wrong.
+ */
+const orNothing = <T,>(list: Promise<readonly T[]>): Promise<readonly T[]> =>
+  list.catch((error: unknown) => {
+    console.error(error);
+    return [];
+  });
+
 export default async function OrganizationLayout({
   children,
   params,
@@ -59,8 +69,8 @@ export default async function OrganizationLayout({
     getWorkspaceFollowState(database, context),
     hasOtherAccessibleOrganization(database, actor.userId, organizationId),
     cookies(),
-    member ? listMyConversations(database, context, RECENT_CHATS + 1) : [],
-    member ? listTableNames(database, context, MENU_TABLES) : [],
+    member ? orNothing(listMyConversations(database, context, RECENT_CHATS + 1)) : [],
+    member ? orNothing(listTableNames(database, context, MENU_TABLES)) : [],
   ]);
   if (!organization) notFound();
   const base = `/o/${organizationId}`;

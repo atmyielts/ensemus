@@ -92,6 +92,8 @@ for (const javaScriptEnabled of [true, false])
         expect(text.scroll).toBeGreaterThan(text.width);
         // Native focus scrolls the navigation, while its siblings stay in place. Tab then reaches the
         // real account and Sign out controls without scrolling the whole sidebar or changing the URL.
+        // What is not used every day is folded under More, and open when this page is one of them.
+        if (path !== base) await main.locator('summary').filter({ hasText: 'More' }).click();
         const last = main.getByRole('link').last();
         await expect(last).toHaveText('Help');
         await last.focus();

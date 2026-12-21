@@ -23,7 +23,7 @@ test('makes a ready-made table, changes a cell, puts it back, and narrows the ro
   await page.getByRole('button', { name: 'Make the table Orders', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Orders', exact: true })).toBeVisible();
   for (const name of ['A-114', 'A-115']) {
-    await page.getByLabel('Name of the new record', { exact: true }).fill(name);
+    await page.getByLabel('Add a row', { exact: true }).fill(name);
     await page.getByRole('button', { name: 'Add', exact: true }).click();
     await expect(page.getByRole('row').getByRole('link', { name, exact: true })).toBeVisible();
   }
@@ -47,11 +47,14 @@ test('makes a ready-made table, changes a cell, puts it back, and narrows the ro
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect(amount('–')).toBeVisible();
 
-  await page.getByText('Filter, group and hide columns', { exact: true }).click();
+  await page.locator('summary').filter({ hasText: 'Filter' }).click();
   await page.getByLabel('Column, line 1', { exact: true }).selectOption({ label: 'Record' });
   await page.getByLabel('Question, line 1', { exact: true }).selectOption('has');
   await page.getByLabel('Value, line 1', { exact: true }).fill('115');
-  await page.getByRole('button', { name: 'Show these records', exact: true }).click();
+  await page
+    .getByRole('group', { name: 'Show only records where', exact: true })
+    .getByRole('button', { name: 'Show these records', exact: true })
+    .click();
   await expect(page.getByRole('link', { name: 'A-115', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'A-114', exact: true })).toHaveCount(0);
   await page.setViewportSize({ width: 320, height: 800 });
@@ -66,7 +69,9 @@ test('sends a question to a colleague, and brings the answer back', async ({ ope
     has: asking.getByRole('heading', { name: 'Ask a colleague', exact: true }),
   });
   await form.getByLabel('Your question', { exact: true }).fill(question);
-  await form.getByLabel('Who may know', { exact: true }).selectOption({ label: 'Mira Member' });
+  await form
+    .getByRole('combobox', { name: 'Who may know', exact: true })
+    .selectOption({ label: 'Mira Member' });
   await form.getByRole('button', { name: 'Send the question', exact: true }).click();
   await expect(asking.getByRole('heading', { level: 1 })).toContainText('What is our notice');
 

@@ -10,7 +10,7 @@ ADR-083 took ideas from the second version of the product. The owner then asked 
 
 ## Decisions
 
-**D1. The menu.** At the top, New chat and Search. Then what people do every day, the company's tables by their own names, the company itself, and conversations by day at the bottom, which scroll by themselves. What the other version does not have is under More, so nothing of ours is lost.
+**D1. The menu.** At the top, New chat and Search. Then what people do every day, the company's tables by their own names, the company itself, and conversations by day at the bottom, which scroll by themselves. What the other version does not have is under More, so nothing of ours is lost. If the tables or the conversations cannot be read, the menu leaves them out and every other page still opens.
 
 **D2. An area's pages are tabs under its title.** They come from the same list as the menu, the header's path and the search, so the four cannot disagree. No area opens inside the menu any more, and Knowledge has one row of tabs instead of two.
 
