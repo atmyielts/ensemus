@@ -1,6 +1,7 @@
 import { getWorkDetail } from '@ensemus/application';
 import { getMyConversation } from '@ensemus/application/assistant-conversations';
 import { getMyAssistant, listMyConversations } from '@ensemus/application/personal-assistant';
+import { canChangeContent, type WorkState } from '@ensemus/domain/work-unit';
 import { ReplyForm } from '@/components/assistant/ask-form';
 import { Chats } from '@/components/assistant/chats';
 import { Conversation } from '@/components/assistant/conversation';
@@ -9,8 +10,10 @@ import { AssistantNotReady } from '@/components/assistant/unavailable';
 import { LiveStatus } from '@/components/live-status';
 import { SubmitButton } from '@/components/submit-button';
 import { ActionLink, BackLink, ErrorNotice, PageHead } from '@/components/ui';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { getText, titled } from '@/server/language';
-import { finishConversationAction } from '@/server/my-assistant-actions';
+import { finishConversationAction, renameConversationAction } from '@/server/my-assistant-actions';
 import { orNotFound, requireTenant } from '@/server/tenant';
 import { isLiveStatus } from '../../work/[workUnitId]/run/run-view';
 
@@ -33,6 +36,9 @@ export default async function ConversationPage({
   const work = await orNotFound(getWorkDetail(database, context, view.work.id));
   const live = view.turns.some((turn) => isLiveStatus(turn.status));
   const ended = view.work.status === 'cancelled';
+  // What somebody approves carries the title, so it stays as it is while a decision is open.
+  const deciding = conversations.some((each) => each.workUnitId === view.work.id && each.waiting);
+  const mayRename = !live && !deciding && canChangeContent(view.work.status as WorkState);
   return (
     <>
       <LiveStatus
@@ -40,7 +46,31 @@ export default async function ConversationPage({
         version={work.work.version}
         evidence={work.evidenceStamp}
       />
-      <Chats t={t} base={base} conversations={conversations} current={view.work.id}>
+      <Chats
+        t={t}
+        base={base}
+        conversations={conversations}
+        current={view.work.id}
+        below={
+          mayRename && (
+            <details>
+              <summary>{t('Rename this conversation')}</summary>
+              <form className="fields gap-above" action={renameConversationAction}>
+                <input type="hidden" name="organizationId" value={organizationId} />
+                <input type="hidden" name="workUnitId" value={view.work.id} />
+                <input type="hidden" name="version" value={work.work.version} />
+                <Label>
+                  {t('Name')}
+                  <Input name="title" required maxLength={200} defaultValue={view.work.title} />
+                </Label>
+                <div>
+                  <SubmitButton working={t('Saving')}>{t('Save name')}</SubmitButton>
+                </div>
+              </form>
+            </details>
+          )
+        }
+      >
         <div className="grid min-h-[calc(100dvh-12rem)] grid-rows-[auto_1fr_auto]">
           <div>
             <BackLink href={`${base}/assistant`}>{assistant.name ?? t('My assistant')}</BackLink>

@@ -331,6 +331,11 @@
       "sha256": "525161466e405a993c8aeaa7a1798f913e3cd00edf54f9921eb5cc21e6d20a0c"
     },
     {
+      "path": "00-foundation/adr/ADR-083-conversations-first-and-tables-you-can-edit.md",
+      "size_bytes": 2834,
+      "sha256": "2a3f0270dd7d977de3d0d4eaea7ad8e5c2fcf90f1881fb2eb3730f910956d997"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -362,8 +367,8 @@
     },
     {
       "path": "01-product/07-interface-system.md",
-      "size_bytes": 7353,
-      "sha256": "ef25e3224d35c3b94e5efe0d4ff4ae2c9a0a12df3e714f1395317cefcc7aac65"
+      "size_bytes": 7574,
+      "sha256": "c2cb6a40f4e3c04aeeba4c75adc8a5a5b4f03b9fc9774998989b1bfefe283dd9"
     },
     {
       "path": "02-architecture/01-system-architecture.md",
@@ -1647,8 +1652,8 @@
     },
     {
       "path": "guides/ru/custom-objects.md",
-      "size_bytes": 14312,
-      "sha256": "f45a2cd0f34f25789268bde023cec7b8189d7368e5c393a8cad1877d88b6b199"
+      "size_bytes": 16828,
+      "sha256": "3b8f6bf64b2118e1a65b2b2593127afab4e4081c28c7df5c8e3e29cffbbd4d51"
     },
     {
       "path": "guides/ru/data-classes-and-egress.md",
@@ -1727,8 +1732,8 @@
     },
     {
       "path": "guides/ru/knowledge-and-citations.md",
-      "size_bytes": 12687,
-      "sha256": "d6111b18fca0083a3d107eb6c6aa441661468e3ff05d678d27e007f8324b354d"
+      "size_bytes": 13585,
+      "sha256": "153e06597d77548e47c604154bba399cc9b4b68cb36fa941e67087042b50cfdb"
     },
     {
       "path": "guides/ru/language.md",
@@ -1782,8 +1787,8 @@
     },
     {
       "path": "guides/ru/my-assistant.md",
-      "size_bytes": 10073,
-      "sha256": "3ac43c8e006b3bcd88fff35db0b03c4be2524757d347378e04fe4bf48e434e8e"
+      "size_bytes": 10258,
+      "sha256": "79e305ab7a43fb274a5254210eba6cd0acdb9f0d629924bce19348351a37c852"
     },
     {
       "path": "guides/ru/notifications.md",
@@ -1867,8 +1872,8 @@
     },
     {
       "path": "guides/ru/search.md",
-      "size_bytes": 2603,
-      "sha256": "d1863c891d2030c6f0dcd814ad7bd86f5291a27bc93b298f0a44d2593b397351"
+      "size_bytes": 2965,
+      "sha256": "74ba43324cd3cb238e342d356d210e954e57fa09b964472fb5459d80b765af5d"
     },
     {
       "path": "guides/ru/sending-email.md",
@@ -1932,8 +1937,8 @@
     },
     {
       "path": "guides/ru/work-units.md",
-      "size_bytes": 18775,
-      "sha256": "5c77f4d4a85df32f286f063c74b2ea29fabe22ab368667700ea8e676968db937"
+      "size_bytes": 19428,
+      "sha256": "7c1d240fe9f4ec7ee9ef5c200169bff4e2dcd8cabb4f94b4ce3258232283bc22"
     },
     {
       "path": "guides/ru/workflow-from-words.md",
@@ -2072,8 +2077,8 @@
     },
     {
       "path": "guides/user/custom-objects.md",
-      "size_bytes": 9039,
-      "sha256": "2210c7d112cf8b8758d9239151f6411fb258d92f76ce12af932658b6aba76d16"
+      "size_bytes": 10709,
+      "sha256": "babcc98669b3e5d97ad8f91f2e00bdd6935e8552f3d7e69ada24e3d8b9244e5d"
     },
     {
       "path": "guides/user/data-classes-and-egress.md",
@@ -2152,8 +2157,8 @@
     },
     {
       "path": "guides/user/knowledge-and-citations.md",
-      "size_bytes": 8604,
-      "sha256": "65d195e4d9824ffd4fdef67cdd15a10d8068d6a27320fdb13a6d43a814d2c6da"
+      "size_bytes": 9156,
+      "sha256": "d5398e22bc8a54545f1fad137d4e383aa71abd447fada41fb459c2de27dec0ff"
     },
     {
       "path": "guides/user/language.md",
@@ -2207,8 +2212,8 @@
     },
     {
       "path": "guides/user/my-assistant.md",
-      "size_bytes": 6218,
-      "sha256": "1746465d98dbd59776398cf07c30dbd24078a785f65ec0e04905814ae62dd6a0"
+      "size_bytes": 6418,
+      "sha256": "a0e0ba2b6c99ed0894bb8825e4c5ce519124f91ecc73e538e6b942656f52144a"
     },
     {
       "path": "guides/user/notifications.md",
@@ -2292,8 +2297,8 @@
     },
     {
       "path": "guides/user/search.md",
-      "size_bytes": 1789,
-      "sha256": "963462631e5ed65c883f1850de578a46e41691a63428d9cfd96aba49aeaeacac"
+      "size_bytes": 2056,
+      "sha256": "dc6d925776d5c2d2f2775a036076b1df2f4228e7a1fe96beb5f1e4ee9ee67bb5"
     },
     {
       "path": "guides/user/sending-email.md",
@@ -2357,8 +2362,8 @@
     },
     {
       "path": "guides/user/work-units.md",
-      "size_bytes": 10083,
-      "sha256": "b36403963531d528f9afb34bb1c29841d868d147571a89c6da48d1828a0e9b6b"
+      "size_bytes": 10513,
+      "sha256": "481325479038caf13fabbb2af5ec069c103c8cc4b7276ea573b1a669d17e4162"
     },
     {
       "path": "guides/user/workflow-from-words.md",
@@ -2497,8 +2502,8 @@
     },
     {
       "path": "guides/uz/custom-objects.md",
-      "size_bytes": 9232,
-      "sha256": "18148794ea38f1028ef81c03127bda72bee926571ab3880c36adc0fa7a9d6bdf"
+      "size_bytes": 10785,
+      "sha256": "3357f41dcd6ac4c1def03107c7892753ee0647c6df27696d527c3844772083cf"
     },
     {
       "path": "guides/uz/data-classes-and-egress.md",
@@ -2577,8 +2582,8 @@
     },
     {
       "path": "guides/uz/knowledge-and-citations.md",
-      "size_bytes": 7697,
-      "sha256": "1f96fb175a1309231985cbfd33ae9ca6cab87e382fc8661c1dd264972655b525"
+      "size_bytes": 8209,
+      "sha256": "7b42f59cf5cbe1d62dbc644bf2a14bd9d2f3419e2f9eb811163aaa8f517be4ed"
     },
     {
       "path": "guides/uz/language.md",
@@ -2632,8 +2637,8 @@
     },
     {
       "path": "guides/uz/my-assistant.md",
-      "size_bytes": 6190,
-      "sha256": "fb67dd1eabb9a66a19dd302cb3b726c2b90744d44b678c7c0b65214a4c85152d"
+      "size_bytes": 6326,
+      "sha256": "ca066aa7b84de9d9d0eeaaeb7a8fb08b8f41e6ca7a140fdcd764666338782b70"
     },
     {
       "path": "guides/uz/notifications.md",
@@ -2717,8 +2722,8 @@
     },
     {
       "path": "guides/uz/search.md",
-      "size_bytes": 1559,
-      "sha256": "67eae116255ba03ed363fa778f63d3aef7bf84600d61e8bac80ea72cbe84da71"
+      "size_bytes": 1780,
+      "sha256": "d5657907df5513d30ef6191d248fd3fe6e7d6dcfc3ba78c729ec65456b0a777c"
     },
     {
       "path": "guides/uz/sending-email.md",
@@ -2782,8 +2787,8 @@
     },
     {
       "path": "guides/uz/work-units.md",
-      "size_bytes": 11443,
-      "sha256": "c51ecec99486ec801f86d09e87f53a2fbe6c91bb57e202f0ec13ffcccec5981a"
+      "size_bytes": 11818,
+      "sha256": "7e340e6e2836ae4add1a677312bb0986740964b3068c00c303fba84a7aa82810"
     },
     {
       "path": "guides/uz/workflow-from-words.md",

@@ -28,6 +28,7 @@ import {
 } from '@/components/ui';
 import { PersonLink } from '@/components/relationship-parts';
 import { WorkBoard } from '@/components/work/board';
+import { MyTasks } from '@/components/work/my-tasks';
 import { WorkCalendar } from '@/components/work/calendar';
 import { WorkFilters, WorkViewTabs } from '@/components/work/filters';
 import { SavedViews } from '@/components/work/saved-views';
@@ -87,7 +88,8 @@ export default async function WorkPage({
     });
   };
   const month = calendarMonth(address.month, now);
-  const [people, clients, projects, page, columns, due, views] = await Promise.all([
+  const own = address.view === 'mine';
+  const [people, clients, projects, page, columns, due, views, mine, given] = await Promise.all([
     listDirectory(database, context),
     listClients(database, context),
     listProjects(database, context),
@@ -97,6 +99,20 @@ export default async function WorkPage({
       ? listWorkDueBetween(database, context, { from: month.from, to: month.to, filter }, now)
       : null,
     listMySavedViews(database, context),
+    own
+      ? listWorkOverview(database, context, {
+          ownerMembershipId: context.membershipId,
+          open: true,
+          sort: 'due',
+        })
+      : null,
+    own
+      ? listWorkOverview(database, context, {
+          givenBy: context.membershipId,
+          open: true,
+          sort: 'due',
+        })
+      : null,
   ]);
   // An archived project is offered by no picker, and a link to its work still says which one it is.
   const shown =
@@ -146,26 +162,28 @@ export default async function WorkPage({
       {!bare && (
         <>
           <WorkViewTabs t={t} base={base} address={address} />
-          <WorkFilters
-            t={t}
-            base={base}
-            address={address}
-            // Someone who has left can still own work, and that is when finding it matters most.
-            people={people
-              .filter((person) => person.membershipId !== context.membershipId)
-              .map((person) => ({
-                id: person.membershipId,
-                name:
-                  person.status === 'active'
-                    ? person.name
-                    : t('{name} (no longer active)', { name: person.name }),
+          {!own && (
+            <WorkFilters
+              t={t}
+              base={base}
+              address={address}
+              // Someone who has left can still own work, and that is when finding it matters most.
+              people={people
+                .filter((person) => person.membershipId !== context.membershipId)
+                .map((person) => ({
+                  id: person.membershipId,
+                  name:
+                    person.status === 'active'
+                      ? person.name
+                      : t('{name} (no longer active)', { name: person.name }),
+                }))}
+              clients={clients.map((client) => ({ id: client.id, name: client.displayName }))}
+              projects={offered.map((project) => ({
+                id: project.id,
+                name: project.clientName ? `${project.name} (${project.clientName})` : project.name,
               }))}
-            clients={clients.map((client) => ({ id: client.id, name: client.displayName }))}
-            projects={offered.map((project) => ({
-              id: project.id,
-              name: project.clientName ? `${project.name} (${project.clientName})` : project.name,
-            }))}
-          />
+            />
+          )}
         </>
       )}
       {bare ? (
@@ -195,6 +213,8 @@ export default async function WorkPage({
         >
           {t('No work matches this filter. Change it, or show everything.')}
         </Empty>
+      ) : mine && given ? (
+        <MyTasks t={t} base={base} now={now} mine={mine} given={given} />
       ) : columns ? (
         <WorkBoard
           t={t}
@@ -226,7 +246,7 @@ export default async function WorkPage({
           </ActionLink>
         </p>
       )}
-      {!bare && (
+      {!bare && !own && (
         <SavedViews
           t={t}
           organizationId={organizationId}

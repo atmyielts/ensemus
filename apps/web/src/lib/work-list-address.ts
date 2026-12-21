@@ -5,7 +5,7 @@ import { WORK_STATES, type WorkState } from '@ensemus/domain/work-unit';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MONTH = /^(20\d{2})-(0[1-9]|1[0-2])$/;
 
-export const WORK_VIEWS = ['list', 'board', 'calendar'] as const;
+export const WORK_VIEWS = ['list', 'mine', 'board', 'calendar'] as const;
 export type WorkView = (typeof WORK_VIEWS)[number];
 export const WORK_SORTS = ['newest', 'due', 'status'] as const;
 export type WorkSortChoice = (typeof WORK_SORTS)[number];
@@ -92,6 +92,8 @@ export function workListHref(
   const { cursor: _cursor, ...kept } = address;
   const next = { ...kept, ...change };
   if (next.view !== 'calendar') delete next.month;
+  // One person's own tasks have no filters, so none is carried into an address that would not use them.
+  if (next.view === 'mine') return `${base}/work?view=mine`;
   const query = new URLSearchParams();
   for (const [name, value] of Object.entries(next)) {
     const isDefault =

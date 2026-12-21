@@ -653,10 +653,6 @@ export const MEETINGS: Phrases = {
     ru: 'Новые записи в него больше не добавляются.',
   },
   'Custom type': { uz: 'Reyestr', ru: 'Реестр' },
-  'Each record here follows the same fields. Open one to see or change it.': {
-    uz: 'Bu yerdagi barça yozuvlarning maydonlari bir xil. Kóriş yoki ózgartiriş uçun yozuvni oçing.',
-    ru: 'У всех записей здесь одинаковые поля. Откройте запись, чтобы посмотреть или изменить её.',
-  },
   'Edit type fields': { uz: 'Maydonlarni ózgartiriş', ru: 'Изменить поля' },
   'The new version is saved. Existing records are updated in the background; a record that cannot be updated keeps its earlier version.':
     {
@@ -670,10 +666,6 @@ export const MEETINGS: Phrases = {
   Fields: { uz: 'Maydonlar', ru: 'Поля' },
   'Field layout version': { uz: 'Maydonlar tóplami versiyasi', ru: 'Версия набора полей' },
   Records: { uz: 'Yozuvlar', ru: 'Записи' },
-  'Filter by': { uz: 'Qaysi maydon bóyiça', ru: 'Поле для отбора' },
-  Equals: { uz: 'Qiymati', ru: 'Значение' },
-  'Filter records': { uz: 'Yozuvlarni filtrlaş', ru: 'Отобрать записи' },
-  'Clear filter': { uz: 'Filtrni tozalaş', ru: 'Сбросить фильтр' },
   'Readable {name} records': {
     uz: '“{name}” reyestridagi sizga oçiq yozuvlar',
     ru: 'Доступные вам записи реестра «{name}»',

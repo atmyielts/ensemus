@@ -9,6 +9,9 @@ export const SHELL: Phrases = {
     ru: 'На этой странице есть обновления. Их можно посмотреть, когда вы закончите.',
   },
   'Show it now': { uz: 'Hozir kórsatiş', ru: 'Показать сейчас' },
+  Today: { uz: 'Bugun', ru: 'Сегодня' },
+  Yesterday: { uz: 'Keça', ru: 'Вчера' },
+  Earlier: { uz: 'Avvalroq', ru: 'Раньше' },
   Loading: { uz: 'Yuklanmoqda', ru: 'Загрузка' },
   '{count} waiting': { uz: 'Kutmoqda: {count}', ru: 'Ожидают: {count}' },
   'Workspace shortcuts': { uz: 'Tezkor havolalar', ru: 'Быстрые ссылки' },
@@ -96,4 +99,5 @@ export const SHELL: Phrases = {
     uz: 'Bunday vazifa, xodim yoki hujjat topilmadi.',
     ru: 'Задач, сотрудников и документов по этому запросу нет.',
   },
+  'Go straight to': { uz: 'Tóǵridan-tóǵri ótiş', ru: 'Перейти сразу' },
 };

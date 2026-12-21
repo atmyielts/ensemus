@@ -12,6 +12,8 @@ title: Kompaniya bóyiça qidiruv
 
 Istalgan sahifa yuqorisidagi **Qidiruv** tugmasini bosing, nom, sóz yoki ibora yozing va yana **Qidiruv** tugmasini bosing. Har bir natija yonida uning nima ekani yoziladi. Natijani bossangiz, sahifasi oçiladi.
 
+Yozayotganingizda **Tóǵridan-tóǵri ótiş** ostida nomi mos menyu sahifalari va oxirgi suhbatlaringiz çiqadi. Oçiş uçun kerakligini bosing. Qidiruvni klaviaturadan Ctrl+K, Mac’da esa Cmd+K bilan oçiş mumkin.
+
 Vazifalar, mijozlar, loyihalar, xodimlar, jamoalar, reyestr yozuvlari, faktlar va hujjatlardagi parçalarni topiş mumkin. Arxivlangan mijoz yoki loyiha ham topiladi va **Arxivda** deb belgilanadi.
 
 ## Nimalar kórinadi

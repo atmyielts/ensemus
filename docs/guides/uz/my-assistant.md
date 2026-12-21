@@ -14,7 +14,7 @@ Kompaniyada har kimning óz yordamçisi bólişi mumkin. Nima kerakligini aytasi
 2. Nima kerakligini yozing, masalan: "mijozga buyurtmasi haqida javob yoz". **Yordamçim** sahifasida maydon ostidagi takliflardan birini bossangiz, dastlabki sózlar ózi yoziladi.
 3. Matn ostida kim kóra olişini tanlang va **Yuboriş** tugmasini (strelkani) bosing. Kompyuterda Enter ham yuboradi, Shift+Enter esa yangi qator oçadi.
 
-Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oldingi suhbatlar yon tomonda, telefonda esa pastda turadi. Boşqasini boşlaş uçun **Yangi suhbat** tugmasini bosing. Boşqa heç narsa kerak bólmasa, **Bajarildi deb belgilaş** tugmasini bosing.
+Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oxirgi suhbatlar menyuda kunlar bóyiça turadi, hammasi esa joriy suhbat ostida. Boşqasini boşlaş uçun menyu tepasidagi **Yangi suhbat** tugmasini bosing. Suhbatga boşqa nom beriş uçun uning içidagi **Suhbat nomini ózgartiriş** bólimini oçing. Boşqa heç narsa kerak bólmasa, **Bajarildi deb belgilaş** tugmasini bosing.
 
 ## Yuboriladigan xatni tasdiqlaş
 

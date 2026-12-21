@@ -232,4 +232,15 @@ export const KNOWLEDGE: Phrases = {
   'Ask another question': { uz: 'Yana savol beriş', ru: 'Задать ещё один вопрос' },
   'Ask question': { uz: 'Savol beriş', ru: 'Задать вопрос' },
   'Find passages': { uz: 'Parçalarni topiş', ru: 'Найти фрагменты' },
+  'Ask a colleague': { uz: 'Hamkasbdan sóraş', ru: 'Спросить коллегу' },
+  'They get it as a task and can answer in its comments. You are told when they do.': {
+    uz: 'Savol hamkasbingizga vazifa bólib boradi, u izohlarda javob yozadi. Javob kelganda sizga xabar beramiz.',
+    ru: 'Коллега получит вопрос как задачу и сможет ответить в комментариях. Мы сообщим вам об ответе.',
+  },
+  'Who may know': { uz: 'Kim bilişi mumkin', ru: 'Кто может знать' },
+  'Send the question': { uz: 'Savolni yuboriş', ru: 'Отправить вопрос' },
+  'When you have the answer, add it to Knowledge as a document, so nobody has to ask again.': {
+    uz: 'Javobni olgaç, uni bilimlar bazasiga hujjat qilib qóşing. Şunda boşqalar qayta sóramaydi.',
+    ru: 'Получив ответ, добавьте его в базу знаний как документ, чтобы никому не пришлось спрашивать снова.',
+  },
 };

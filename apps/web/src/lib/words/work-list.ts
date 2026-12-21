@@ -266,4 +266,24 @@ export const WORK_LIST: Phrases = {
     uz: 'Qiliş kerak bólgan birinçi işni qóşing. Uni xodimga topşirib, şu yerda kuzatasiz.',
     ru: 'Добавьте первое дело. Его можно поручить сотруднику и следить за ним здесь.',
   },
+  'My tasks': { uz: 'Vazifalarim', ru: 'Мои задачи' },
+  'Due today': { uz: 'Bugun tugatiladi', ru: 'Срок сегодня' },
+  Later: { uz: 'Keyinroq', ru: 'Позже' },
+  'No date': { uz: 'Muddatsiz', ru: 'Без срока' },
+  'Tasks for you, and tasks you give to others, are listed here until they are done.': {
+    uz: 'Sizga berilgan va siz boşqalarga bergan vazifalar bajarilguniça şu yerda turadi.',
+    ru: 'Здесь ваши задачи и те, что вы поручили другим, пока они не выполнены.',
+  },
+  'For me': { uz: 'Menga berilgan', ru: 'Мне' },
+  'Nothing is waiting for you.': {
+    uz: 'Sizni kutayotgan vazifa yóq.',
+    ru: 'Для вас сейчас нет задач.',
+  },
+  'From me': { uz: 'Men bergan', ru: 'От меня' },
+  'You have not asked anyone for anything.': {
+    uz: 'Siz hali heç kimga vazifa bermagansiz.',
+    ru: 'Вы пока никому ничего не поручали.',
+  },
+  'What I have finished': { uz: 'Bajargan vazifalarim', ru: 'Что я выполнил(а)' },
+  'All my tasks': { uz: 'Barça vazifalarim', ru: 'Все мои задачи' },
 };

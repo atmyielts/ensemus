@@ -56,6 +56,11 @@ export const PERSONAL: Phrases = {
   '{name}, {when}': { uz: '{name}, {when}', ru: '{name}, {when}' },
   'All conversations': { uz: 'Barça suhbatlar', ru: 'Все разговоры' },
   Conversations: { uz: 'Suhbatlar', ru: 'Разговоры' },
+  'Other conversations': { uz: 'Boşqa suhbatlar', ru: 'Другие разговоры' },
+  'Rename this conversation': {
+    uz: 'Suhbat nomini ózgartiriş',
+    ru: 'Переименовать разговор',
+  },
   Conversation: { uz: 'Suhbat', ru: 'Разговор' },
   'Make it yours': { uz: 'Ózingizga moslang', ru: 'Настроить под себя' },
   'What you call it': { uz: 'Ismi', ru: 'Как вы его называете' },

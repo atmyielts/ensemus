@@ -15,6 +15,7 @@ import {
 import { errorCode } from '@ensemus/telemetry';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { z } from 'zod';
 import {
   objectText,
   objectFormValues,
@@ -22,11 +23,13 @@ import {
   objectAttributeInput,
   type ObjectFormState,
 } from '@/lib/object-input';
+import { messageFor } from '@/lib/messages';
 import { stepUpPath } from '@/lib/step-up';
 import { objectEditorRows, withGeneratedObjectKeys } from '@/lib/object-editor';
-import { OBJECT_LIMITS } from '@ensemus/domain/custom-object';
+import { OBJECT_LIMITS, attributeFromText } from '@ensemus/domain/custom-object';
 import { canProduct } from '@ensemus/domain/product-policy';
-import { inWords } from './language';
+import { TABLE_TEMPLATES, templateShape } from '@/lib/table-templates';
+import { getText, inWords } from './language';
 import { requireTenantForAction } from './tenant';
 import { getRuntime } from './runtime';
 import { createObjectOnce } from './object-api';
@@ -196,6 +199,105 @@ export async function saveObjectRecordAction(state: ObjectFormState, form: FormD
           ),
         );
     return `/o/${org}/objects/records/${r.id}`;
+  });
+}
+const cellInput = z.strictObject({
+  organizationId: idSchema,
+  recordId: idSchema,
+  fieldKey: z.string().max(63),
+  version: z.number().int().min(1).max(2147483647),
+  value: z.string().max(OBJECT_LIMITS.maxTextLength),
+});
+/**
+ * One value, changed in its cell (ADR-083). It is the same change as the record's own form makes: the service checks
+ * the person, the version they read and the whole record again, so a cell can do nothing the form cannot.
+ */
+export async function saveRecordCellAction(
+  raw: z.input<typeof cellInput>,
+): Promise<{ ok: true; version: number } | { ok: false; code: string; message: string }> {
+  const parsed = cellInput.safeParse(raw);
+  const refuse = async (code: string) => ({
+    ok: false as const,
+    code,
+    message: (await getText())(messageFor(code)),
+  });
+  if (!parsed.success) return refuse('OBJECT_RECORD_INVALID');
+  const { organizationId, recordId, fieldKey, version: expectedVersion, value } = parsed.data;
+  let tenant: Tenant | undefined;
+  try {
+    tenant = await requireTenantForAction(organizationId);
+    const { database, context } = tenant;
+    const [record, { fields }] = await Promise.all([
+      objects.getObjectRecord(database, context, recordId),
+      objects.getObjectRecordShape(database, context, recordId),
+    ]);
+    const field = fields.find(({ key }) => key === fieldKey);
+    const read = field && attributeFromText(field, value.trim());
+    if (!field || !read?.ok) throw new AppError('OBJECT_RECORD_INVALID');
+    const { [field.key]: _before, ...others } = record.attributes;
+    const saved = await objects.updateObjectRecord(database, context, {
+      recordId,
+      expectedVersion,
+      attributes: read.value === undefined ? others : { ...others, [field.key]: read.value },
+    });
+    revalidatePath(`/o/${organizationId}/objects`, 'layout');
+    return { ok: true, version: saved.version };
+  } catch (error) {
+    if (!(error instanceof AppError)) throw error;
+    if (tenant && isAuditedRefusal(error))
+      await auditRefusal(tenant.database, tenant.context, {
+        surface: 'web',
+        code: refusalCode(error),
+      }).catch((e) => getRuntime().log.error('audit.refusal_failed', { errorCode: errorCode(e) }));
+    // Somebody else was first: the page behind the message shows what they wrote.
+    if (error.code === 'VERSION_CONFLICT') revalidatePath(`/o/${organizationId}/objects`, 'layout');
+    return refuse(error.code);
+  }
+}
+/** A new row with only its name, for a table that asks for nothing more. */
+export async function addRecordRowAction(form: FormData) {
+  const typeId = identifier(form, 'typeId');
+  const org = identifier(form, 'organizationId');
+  const path = `/o/${org}/objects/types/${typeId}`;
+  const state = await run({}, form, async ({ database, context }) => {
+    const type = await objects.getObjectType(database, context, typeId);
+    const input = {
+      typeId,
+      displayName: objectText(form, 'displayName'),
+      attributes: {},
+      classification: type.classification,
+    };
+    await createObjectOnce(
+      database,
+      context,
+      identifier(form, 'requestKey'),
+      'object-record',
+      input,
+      (db) => objects.createObjectRecord(db, context, input),
+    );
+    return `${path}?sort=-created`;
+  });
+  if (state.reauthHref) redirect(state.reauthHref);
+  redirect(`${path}?error=${encodeURIComponent(state.code ?? 'INVALID_INPUT')}`);
+}
+/** One of the ready-made tables, made as the company's own type in the language of whoever asked for it. */
+export async function createFromTemplateAction(form: FormData) {
+  return native(form, async ({ database, context }, org) => {
+    const template = TABLE_TEMPLATES.find(({ id }) => id === objectText(form, 'template'));
+    if (!template) throw new AppError('INVALID_INPUT');
+    const t = await getText();
+    const requestKey = identifier(form, 'requestKey');
+    const input = {
+      slug: `record_${requestKey.replaceAll('-', '')}`,
+      displayName: t(template.name),
+      classification: 'internal' as const,
+      fields: templateShape(template, t),
+      relations: [],
+    };
+    const made = await createObjectOnce(database, context, requestKey, 'object-type', input, (db) =>
+      objects.createObjectType(db, context, input),
+    );
+    return `/o/${org}/objects/types/${made}`;
   });
 }
 async function native(form: FormData, effect: (t: Tenant, org: string) => Promise<string>) {

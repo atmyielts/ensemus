@@ -5,8 +5,8 @@ area: agents
 tickets: [UX-19]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/assistant/page.tsx, apps/web/src/app/o/[organizationId]/assistant/[workUnitId]/page.tsx, apps/web/src/app/o/[organizationId]/settings/assistant/page.tsx, apps/web/src/app/o/[organizationId]/settings/conversations/page.tsx, apps/web/src/components/assistant/draft-card.tsx, apps/web/src/components/assistant/ask-field.tsx, apps/web/src/components/assistant/chats.tsx, packages/application/src/ai/personal-assistant.ts, packages/application/src/ai/conversations.ts, packages/application/src/ai/self-approval.ts, packages/domain/src/personal-assistant.ts, packages/domain/src/telegram-commands.ts, workers/workflow/src/alerts/speech.ts, packages/database/migrations/0936_personal_assistants.sql, packages/database/migrations/0937_telegram_ask.sql]
-tests: []
+sources: [apps/web/src/app/o/[organizationId]/assistant/page.tsx, apps/web/src/app/o/[organizationId]/assistant/[workUnitId]/page.tsx, apps/web/src/app/o/[organizationId]/settings/assistant/page.tsx, apps/web/src/app/o/[organizationId]/settings/conversations/page.tsx, apps/web/src/components/assistant/draft-card.tsx, apps/web/src/components/assistant/ask-field.tsx, apps/web/src/components/assistant/chats.tsx, packages/application/src/ai/personal-assistant.ts, packages/application/src/ai/conversations.ts, packages/application/src/ai/self-approval.ts, packages/domain/src/personal-assistant.ts, packages/domain/src/telegram-commands.ts, workers/workflow/src/alerts/speech.ts, packages/database/migrations/0936_personal_assistants.sql, packages/database/migrations/0937_telegram_ask.sql, apps/web/src/components/chat-list.tsx]
+tests: [tests/unit/chat-first-workspace.test.ts]
 ---
 
 # Your own assistant
@@ -21,7 +21,7 @@ Everyone in the company can have an assistant of their own. You say what you nee
 2. Write what you need, for example "reply to the customer about their order". On **My assistant**, the ideas under the box put the first words in for you.
 3. Under the text, choose who can see it, and press **Send** (the arrow). On a computer, Enter sends too, and Shift+Enter starts a new line.
 
-The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your earlier conversations are listed beside it, or below it on a phone, and **New conversation** starts another. When you need nothing more, press **Mark as done**.
+The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your latest conversations are in the menu, by day, and all of them are under the current one. **New conversation**, at the top of the menu, starts another. To call a conversation something else, open **Rename this conversation** in it. When you need nothing more, press **Mark as done**.
 
 ## Approve what it wants to send
 

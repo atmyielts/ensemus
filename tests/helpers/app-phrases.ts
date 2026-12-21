@@ -117,7 +117,16 @@ export function phrasesIn(file: string, source: string): { asked: Asked[]; areas
       } else if (called === 'titled' || called === 'phrase') {
         for (const each of first ? literals(first) : []) add(each, called === 'titled' ? [] : null);
       } else if (called === 'phrases' && first) {
-        marked(first);
+        // A flat list of labels has no codes among its values, so a short word in it is a phrase too: "is".
+        const labels = ts.isObjectLiteralExpression(first)
+          ? first.properties.map((each) =>
+              ts.isPropertyAssignment(each) ? each.initializer : each,
+            )
+          : [];
+        const flat = labels.length > 0 && labels.every((each) => isText(each as ts.Expression));
+        if (flat && labels.some((each) => isPhrase((each as ts.StringLiteral).text)))
+          for (const each of labels) add(each as ts.StringLiteral, null);
+        else marked(first);
       } else if (called === 'useText' && first && isText(first)) areas.add(first.text);
     }
     ts.forEachChild(node, visit);

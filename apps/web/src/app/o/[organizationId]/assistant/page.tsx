@@ -172,8 +172,8 @@ export default async function MyAssistantPage({
             {t('You check what it writes. Nothing is sent until someone approves it.')}
           </p>
           {conversations.length > 0 && (
-            <p className="m-0 text-center min-[1100px]:hidden">
-              <a href="#conversations">{t('Conversations')}</a>
+            <p className="m-0 text-center">
+              <a href="#conversations">{t('All conversations')}</a>
             </p>
           )}
         </div>

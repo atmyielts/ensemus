@@ -11,6 +11,7 @@ import {
   getApproval,
   isAuditedRefusal,
   refusalCode,
+  updateWorkUnit,
 } from '@ensemus/application';
 import {
   askMyAssistant,
@@ -119,6 +120,16 @@ export async function finishConversationAction(form: FormData) {
   await act({ context, database }, `${base}/assistant/${workUnitId}`, () =>
     finishMyConversation(database, context, workUnitId),
   );
+}
+
+/** The title only. The service refuses it while the work can no longer be changed, or has changed since. */
+export async function renameConversationAction(form: FormData) {
+  const { context, database, base } = await tenantOf(form);
+  const workUnitId = idOf(form, 'workUnitId');
+  await act({ context, database }, `${base}/assistant/${workUnitId}`, async () => {
+    const version = Number.parseInt(text(form, 'version'), 10);
+    await updateWorkUnit(database, context, workUnitId, version, { title: text(form, 'title') });
+  });
 }
 
 /** Approve or reject, from the card. Rejecting ends the work for good, so the form has to say it is meant. */

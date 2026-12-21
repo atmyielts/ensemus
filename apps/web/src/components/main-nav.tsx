@@ -11,6 +11,7 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
 } from '@/components/ui/sidebar';
+import type { ChatLink } from '@/components/chat-list';
 import { LanguageSwitch } from '@/components/language-switch';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ import { ChevronRightIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import {
   createContext,
+  Fragment,
   useCallback,
   useContext,
   useEffect,
@@ -195,20 +197,34 @@ function NavigationArea({ item, trail, pathname }: NavigationAreaProps) {
 }
 type NavigationAreaProps = { item: NavItem; trail: NavTrail | null; pathname: string };
 
-export function MainNav({ groups, label = 'Main' }: { groups: NavGroup[]; label?: string }) {
+export function MainNav({
+  groups,
+  label = 'Main',
+  children,
+}: {
+  groups: NavGroup[];
+  label?: string;
+  /** What stands after what somebody uses every day. */
+  children?: ReactNode;
+}) {
   const pathname = usePathname();
   const trail = currentTrail(groups, pathname);
   return (
     <nav className="nav" aria-label={label}>
-      {groups.map((group) => (
-        <SidebarGroup className="nav-group p-0" key={group.label}>
-          <SidebarGroupLabel className="nav-group-label h-6 px-3">{group.label}</SidebarGroupLabel>
-          <SidebarMenu className="nav-items">
-            {group.items.map((item) => (
-              <NavigationArea key={item.href} item={item} trail={trail} pathname={pathname} />
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
+      {groups.map((group, index) => (
+        <Fragment key={group.label}>
+          <SidebarGroup className="nav-group p-0">
+            <SidebarGroupLabel className="nav-group-label h-6 px-3">
+              {group.label}
+            </SidebarGroupLabel>
+            <SidebarMenu className="nav-items">
+              {group.items.map((item) => (
+                <NavigationArea key={item.href} item={item} trail={trail} pathname={pathname} />
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+          {index === 0 && children}
+        </Fragment>
       ))}
     </nav>
   );
@@ -281,10 +297,13 @@ export function WorkspaceContext({
   groups,
   organizationName,
   base,
+  chats,
 }: {
   groups: NavGroup[];
   organizationName: string;
   base: string;
+  /** The latest conversations, which search can open directly. */
+  chats: readonly ChatLink[];
 }) {
   const t = useText('shell');
   const pathname = usePathname();
@@ -332,7 +351,7 @@ export function WorkspaceContext({
         )}
       </div>
       <div className="workspace-tools">
-        <WorkspaceSearch base={base} />
+        <WorkspaceSearch base={base} groups={groups} chats={chats} />
         <LanguageSwitch current={t.language} label={t('Language')} />
         <ThemeToggle
           {...(t.language !== 'en' && {

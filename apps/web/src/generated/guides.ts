@@ -13839,6 +13839,52 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         ]
       },
       {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "My tasks"
+          },
+          {
+            "t": "text",
+            "v": " shows only what is still open and concerns you. "
+          },
+          {
+            "t": "strong",
+            "v": "For me"
+          },
+          {
+            "t": "text",
+            "v": " is what you own, and "
+          },
+          {
+            "t": "strong",
+            "v": "From me"
+          },
+          {
+            "t": "text",
+            "v": " is what you asked others to do. What is late comes first, then what is due today. What you have finished is one link below."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "When someone you gave work to comments on it, you are told in your "
+          },
+          {
+            "t": "strong",
+            "v": "Inbox"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
         "b": "h",
         "level": 2,
         "inline": [
@@ -15475,6 +15521,52 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": " tugmasini bosing."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Vazifalarim"
+              },
+              {
+                "t": "text",
+                "v": " bólimida faqat sizga tegişli, hali tugamagan vazifalar turadi. "
+              },
+              {
+                "t": "strong",
+                "v": "Menga berilgan"
+              },
+              {
+                "t": "text",
+                "v": " ostida ózingiz mas’ul bólganlari, "
+              },
+              {
+                "t": "strong",
+                "v": "Men bergan"
+              },
+              {
+                "t": "text",
+                "v": " ostida boşqalarga topşirganlaringiz. Avval muddati ótganlari, keyin bugungilari keladi. Bajarganlaringizga pastdagi havola orqali ótasiz."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Siz vazifa bergan xodim unga izoh yozsa, "
+              },
+              {
+                "t": "strong",
+                "v": "Xabarlar"
+              },
+              {
+                "t": "text",
+                "v": " bólimida xabar olasiz."
               }
             ]
           },
@@ -17155,6 +17247,52 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": " показывает остальное."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Мои задачи"
+              },
+              {
+                "t": "text",
+                "v": " показывают только то, что ещё не закончено и касается вас. "
+              },
+              {
+                "t": "strong",
+                "v": "Мне"
+              },
+              {
+                "t": "text",
+                "v": " — задачи, за которые отвечаете вы, "
+              },
+              {
+                "t": "strong",
+                "v": "От меня"
+              },
+              {
+                "t": "text",
+                "v": " — то, что вы поручили другим. Сначала идут просроченные, затем те, у которых срок сегодня. Выполненные открываются по ссылке внизу."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Когда тот, кому вы поручили задачу, оставит в ней комментарий, вам придёт сообщение в раздел "
+              },
+              {
+                "t": "strong",
+                "v": "Входящие"
+              },
+              {
+                "t": "text",
+                "v": "."
               }
             ]
           },
@@ -69552,6 +69690,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
+            "v": "While you type, pages of the menu and your latest conversations with that name are listed under "
+          },
+          {
+            "t": "strong",
+            "v": "Go straight to"
+          },
+          {
+            "t": "text",
+            "v": ". Press one to open it. Ctrl+K, or Cmd+K on a Mac, opens the search from the keyboard."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
             "v": "It finds work, clients, projects, people, teams, custom records, facts and passages in documents. An archived client or project is still found, and is marked "
           },
           {
@@ -69723,6 +69878,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
+                "v": "Yozayotganingizda "
+              },
+              {
+                "t": "strong",
+                "v": "Tóǵridan-tóǵri ótiş"
+              },
+              {
+                "t": "text",
+                "v": " ostida nomi mos menyu sahifalari va oxirgi suhbatlaringiz çiqadi. Oçiş uçun kerakligini bosing. Qidiruvni klaviaturadan Ctrl+K, Mac’da esa Cmd+K bilan oçiş mumkin."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
                 "v": "Vazifalar, mijozlar, loyihalar, xodimlar, jamoalar, reyestr yozuvlari, faktlar va hujjatlardagi parçalarni topiş mumkin. Arxivlangan mijoz yoki loyiha ham topiladi va "
               },
               {
@@ -69886,6 +70058,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": ". В каждом результате указано, что это такое, и каждый ведёт на свою страницу."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Пока вы печатаете, под надписью "
+              },
+              {
+                "t": "strong",
+                "v": "Перейти сразу"
+              },
+              {
+                "t": "text",
+                "v": " появляются подходящие страницы меню и последние разговоры. Нажмите нужное, чтобы открыть. С клавиатуры поиск открывается через Ctrl+K, а на Mac через Cmd+K."
               }
             ]
           },
@@ -70765,6 +70954,57 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
       },
       {
         "b": "h",
+        "level": 3,
+        "inline": [
+          {
+            "t": "text",
+            "v": "When there is no answer"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Under an answer that could not be written, choose a person under "
+          },
+          {
+            "t": "strong",
+            "v": "Who may know"
+          },
+          {
+            "t": "text",
+            "v": " and press "
+          },
+          {
+            "t": "strong",
+            "v": "Send the question"
+          },
+          {
+            "t": "text",
+            "v": ". It becomes work they own, with the same privacy as your question, so whoever can see that work can read the question. They answer in its comments, and you are told in your "
+          },
+          {
+            "t": "strong",
+            "v": "Inbox"
+          },
+          {
+            "t": "text",
+            "v": ". Then add the answer as a document, so the next person finds it. While no model is approved, the same form is on "
+          },
+          {
+            "t": "strong",
+            "v": "Ask a question"
+          },
+          {
+            "t": "text",
+            "v": "."
+          }
+        ]
+      },
+      {
+        "b": "h",
         "level": 2,
         "inline": [
           {
@@ -71618,6 +71858,57 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Savol va javoblaringizni faqat ózingiz kórasiz. Javobda işlatilgan hujjat siz uçun yopilsa, javob ham yóqoladi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 3,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Javob topilmasa"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Javob yozib bólmagan sahifada "
+              },
+              {
+                "t": "strong",
+                "v": "Kim bilişi mumkin"
+              },
+              {
+                "t": "text",
+                "v": " róyxatidan xodimni tanlang va "
+              },
+              {
+                "t": "strong",
+                "v": "Savolni yuboriş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing. Savol óşa xodimning vazifasiga aylanadi va maxfiyligi saqlanib qoladi. Demak, vazifani kóra oladigan odam savolni ham óqiydi. Xodim izohlarda javob yozadi, sizga esa "
+              },
+              {
+                "t": "strong",
+                "v": "Xabarlar"
+              },
+              {
+                "t": "text",
+                "v": " bólimida xabar keladi. Keyin javobni hujjat qilib qóşing, şunda keyingi odam uni ózi topadi. Tasdiqlangan model bólmasa, xuddi şu şakl "
+              },
+              {
+                "t": "strong",
+                "v": "Savol beriş"
+              },
+              {
+                "t": "text",
+                "v": " sahifasida ham turadi."
               }
             ]
           },
@@ -72520,6 +72811,57 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Ваши вопросы и ответы видны только вам. Ответ исчезает, если вы теряете доступ к документу, который в нём использован."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 3,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Если ответа нет"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Под ответом, который не удалось составить, выберите сотрудника в поле "
+              },
+              {
+                "t": "strong",
+                "v": "Кто может знать"
+              },
+              {
+                "t": "text",
+                "v": " и нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Отправить вопрос"
+              },
+              {
+                "t": "text",
+                "v": ". Вопрос станет его задачей с тем же уровнем конфиденциальности, поэтому прочитать его сможет каждый, кому видна эта задача. Сотрудник ответит в комментариях, и вам придёт сообщение в раздел "
+              },
+              {
+                "t": "strong",
+                "v": "Входящие"
+              },
+              {
+                "t": "text",
+                "v": ". Затем добавьте ответ как документ, чтобы следующий человек нашёл его сам. Пока ни одна модель не разрешена, та же форма есть на странице "
+              },
+              {
+                "t": "strong",
+                "v": "Задать вопрос"
+              },
+              {
+                "t": "text",
+                "v": "."
               }
             ]
           },
@@ -80686,6 +81028,65 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
+            "v": "Start from a ready-made table"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "On "
+          },
+          {
+            "t": "strong",
+            "v": "Custom records"
+          },
+          {
+            "t": "text",
+            "v": ", owners and admins can press "
+          },
+          {
+            "t": "strong",
+            "v": "Make this table"
+          },
+          {
+            "t": "text",
+            "v": " under "
+          },
+          {
+            "t": "strong",
+            "v": "Orders"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "strong",
+            "v": "Materials"
+          },
+          {
+            "t": "text",
+            "v": " or "
+          },
+          {
+            "t": "strong",
+            "v": "Income and expenses"
+          },
+          {
+            "t": "text",
+            "v": ". It is an ordinary type from then on, in the language you made it in, and everyone in the company can see its records. Rename it, and add, change or archive what you like."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
             "v": "Add and find records"
           }
         ]
@@ -80744,55 +81145,145 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "To narrow the list, choose a field under "
+            "v": "To add a record with only a name, type it under "
           },
           {
             "t": "strong",
-            "v": "Filter by"
+            "v": "Add a row"
           },
           {
             "t": "text",
-            "v": ", type the whole value under "
+            "v": " below the table. It gets the type's own level."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "To change a value, press its cell, write the new one and press Enter. Escape leaves it as it was, and "
           },
           {
             "t": "strong",
-            "v": "Equals"
+            "v": "Undo"
           },
           {
             "t": "text",
-            "v": " and press "
+            "v": " puts the last change back. Long notes, records that still have earlier fields and records you may not change are opened by their name instead."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Open "
           },
           {
             "t": "strong",
-            "v": "Filter records"
+            "v": "Filter, group and hide columns"
           },
           {
             "t": "text",
-            "v": ". For a yes or no field, type "
+            "v": " to choose what the table shows, then press "
           },
           {
-            "t": "code",
-            "v": "true"
-          },
-          {
-            "t": "text",
-            "v": " or "
-          },
-          {
-            "t": "code",
-            "v": "false"
+            "t": "strong",
+            "v": "Show these records"
           },
           {
             "t": "text",
-            "v": ". For a date, type it like "
-          },
-          {
-            "t": "code",
-            "v": "2026-03-31"
-          },
+            "v": ":"
+          }
+        ]
+      },
+      {
+        "b": "ul",
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "Under "
+            },
+            {
+              "t": "strong",
+              "v": "Show only records where"
+            },
+            {
+              "t": "text",
+              "v": ", choose a column, a question such as "
+            },
+            {
+              "t": "strong",
+              "v": "is"
+            },
+            {
+              "t": "text",
+              "v": " or "
+            },
+            {
+              "t": "strong",
+              "v": "is more than, or after"
+            },
+            {
+              "t": "text",
+              "v": ", and a value. Each time you press the button there is a line for one more, up to 6. For a yes or no column, type "
+            },
+            {
+              "t": "code",
+              "v": "true"
+            },
+            {
+              "t": "text",
+              "v": " or "
+            },
+            {
+              "t": "code",
+              "v": "false"
+            },
+            {
+              "t": "text",
+              "v": ". For a date, type it like "
+            },
+            {
+              "t": "code",
+              "v": "2026-03-31"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Split into groups by"
+            },
+            {
+              "t": "text",
+              "v": " puts the records under each choice of one column, with the total of each group."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Columns to hide"
+            },
+            {
+              "t": "text",
+              "v": " leaves columns out for you. Nobody else's table changes, and it does not protect the values: anyone who can see a record can see them all."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
           {
             "t": "text",
-            "v": ". "
+            "v": "Number columns are added up under the table. The totals count every record you can see that fits, not only the ones on the page. The address of the page holds your choices, so you can save it or send it to a colleague. "
           },
           {
             "t": "link",
@@ -81843,6 +82334,61 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
+                "v": "Tayyor jadvaldan boşlaş"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Reyestrlar"
+              },
+              {
+                "t": "text",
+                "v": " sahifasida taşkilot egalari va administratorlar "
+              },
+              {
+                "t": "strong",
+                "v": "Buyurtmalar"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "Materiallar"
+              },
+              {
+                "t": "text",
+                "v": " yoki "
+              },
+              {
+                "t": "strong",
+                "v": "Kirim va çiqim"
+              },
+              {
+                "t": "text",
+                "v": " ostidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Şu jadvalni yaratiş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosişi mumkin. Şundan keyin u oddiy reyestr bóladi: qaysi tilda yaratsangiz, şu tilda qoladi, yozuvlarini esa kompaniyadagi hamma kóradi. Nomini ózgartiring, kerakli maydonlarni qóşing yoki arxivlang."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
                 "v": "Yozuv qóşiş va topiş"
               }
             ]
@@ -81901,55 +82447,141 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Róyxatni qisqartiriş uçun "
+                "v": "Faqat nomi bor yozuv qóşiş uçun uni jadval ostidagi "
               },
               {
                 "t": "strong",
-                "v": "Qaysi maydon bóyiça"
+                "v": "Qator qóşiş"
               },
               {
                 "t": "text",
-                "v": " róyxatidan maydonni tanlang, "
+                "v": " maydoniga yozing. Yozuv reyestrning óz darajasini oladi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Qiymatni ózgartiriş uçun katakni bosing, yangisini yozing va Enter tugmasini bosing. Escape avvalgi holiça qoldiradi, "
               },
               {
                 "t": "strong",
-                "v": "Qiymati"
+                "v": "Bekor qiliş"
               },
               {
                 "t": "text",
-                "v": " maydoniga qiymatni tóliq yozing va "
+                "v": " esa oxirgi ózgarişni ortga qaytaradi. Uzun matnlar, eski maydonli yozuvlar va siz ózgartira olmaydigan yozuvlar nomi orqali oçiladi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Jadvalda nima kórinişini tanlaş uçun "
               },
               {
                 "t": "strong",
-                "v": "Yozuvlarni filtrlaş"
+                "v": "Filtr, guruhlaş va ustunlarni yaşiriş"
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. “Ha yoki yóq” turidagi maydon uçun "
+                "v": " bólimini oçing, keyin "
               },
               {
-                "t": "code",
-                "v": "true"
-              },
-              {
-                "t": "text",
-                "v": " yoki "
-              },
-              {
-                "t": "code",
-                "v": "false"
+                "t": "strong",
+                "v": "Yozuvlarni kórsatiş"
               },
               {
                 "t": "text",
-                "v": " deb yozing. Sanani "
-              },
-              {
-                "t": "code",
-                "v": "2026-03-31"
-              },
+                "v": " tugmasini bosing:"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Faqat şu şartlarga mos yozuvlar"
+                },
+                {
+                  "t": "text",
+                  "v": " ostida ustunni, şartni (masalan, "
+                },
+                {
+                  "t": "strong",
+                  "v": "teng"
+                },
+                {
+                  "t": "text",
+                  "v": " yoki "
+                },
+                {
+                  "t": "strong",
+                  "v": "katta yoki keyin"
+                },
+                {
+                  "t": "text",
+                  "v": ") va qiymatni tanlang. Tugmani har bosganda yana bitta şart uçun qator çiqadi, jami 6 tagaça. “Ha yoki yóq” ustuni uçun "
+                },
+                {
+                  "t": "code",
+                  "v": "true"
+                },
+                {
+                  "t": "text",
+                  "v": " yoki "
+                },
+                {
+                  "t": "code",
+                  "v": "false"
+                },
+                {
+                  "t": "text",
+                  "v": " deb yozing. Sanani "
+                },
+                {
+                  "t": "code",
+                  "v": "2026-03-31"
+                },
+                {
+                  "t": "text",
+                  "v": " kórinişida yozing."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Guruhlarga ajratiş"
+                },
+                {
+                  "t": "text",
+                  "v": " yozuvlarni bitta ustundagi variantlar bóyiça ajratadi va har bir guruhning jamini kórsatadi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Yaşiriladigan ustunlar"
+                },
+                {
+                  "t": "text",
+                  "v": " ustunlarni faqat siz uçun olib qóyadi. Boşqalarning jadvali ózgarmaydi. Bu qiymatlarni himoya qilmaydi: yozuvni kóra oladigan odam uning hammasini kóradi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
               {
                 "t": "text",
-                "v": " kórinişida yozing. Yozuvlarni nomi bóyiça "
+                "v": "Sonli ustunlarning yiǵindisi jadval ostida turadi. Unga faqat sahifadagilar emas, siz kóra oladigan barça mos yozuvlar kiradi. Tanlaganlaringiz sahifa manzilida saqlanadi, şuning uçun uni saqlab qóyiş yoki hamkasbingizga yuboriş mumkin. Yozuvlarni nomi bóyiça "
               },
               {
                 "t": "link",
@@ -82992,6 +83624,65 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
+                "v": "Начать с готовой таблицы"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "На странице "
+              },
+              {
+                "t": "strong",
+                "v": "Реестры"
+              },
+              {
+                "t": "text",
+                "v": " владельцы и администраторы могут нажать "
+              },
+              {
+                "t": "strong",
+                "v": "Создать эту таблицу"
+              },
+              {
+                "t": "text",
+                "v": " под "
+              },
+              {
+                "t": "strong",
+                "v": "Заказы"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "Материалы"
+              },
+              {
+                "t": "text",
+                "v": " или "
+              },
+              {
+                "t": "strong",
+                "v": "Доходы и расходы"
+              },
+              {
+                "t": "text",
+                "v": ". Дальше это обычный реестр на том языке, на котором вы его создали, и его записи видят все в компании. Переименуйте его, добавьте поля, измените их или отправьте реестр в архив."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
                 "v": "Как добавить и найти записи"
               }
             ]
@@ -83050,55 +83741,145 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Чтобы сузить список, выберите нужное в поле "
+                "v": "Чтобы добавить запись только с названием, впишите его в поле "
               },
               {
                 "t": "strong",
-                "v": "Поле для отбора"
+                "v": "Добавить строку"
               },
               {
                 "t": "text",
-                "v": ", введите значение целиком в поле "
+                "v": " под таблицей. Запись получит уровень самого реестра."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чтобы изменить значение, нажмите на ячейку, введите новое и нажмите Enter. Escape оставит всё как было, а "
               },
               {
                 "t": "strong",
-                "v": "Значение"
+                "v": "Отменить"
               },
               {
                 "t": "text",
-                "v": " и нажмите "
+                "v": " вернёт последнее изменение. Длинные тексты, записи с прежними полями и записи, которые вам нельзя менять, открываются по названию."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Чтобы выбрать, что показывает таблица, откройте "
               },
               {
                 "t": "strong",
-                "v": "Отобрать записи"
+                "v": "Отбор, группы и скрытие столбцов"
               },
               {
                 "t": "text",
-                "v": ". Для поля «да или нет» введите "
+                "v": ", а затем нажмите "
               },
               {
-                "t": "code",
-                "v": "true"
-              },
-              {
-                "t": "text",
-                "v": " или "
-              },
-              {
-                "t": "code",
-                "v": "false"
+                "t": "strong",
+                "v": "Показать записи"
               },
               {
                 "t": "text",
-                "v": ". Дату вводите в виде "
-              },
-              {
-                "t": "code",
-                "v": "2026-03-31"
-              },
+                "v": ":"
+              }
+            ]
+          },
+          {
+            "b": "ul",
+            "items": [
+              [
+                {
+                  "t": "text",
+                  "v": "В разделе "
+                },
+                {
+                  "t": "strong",
+                  "v": "Показать только записи, где"
+                },
+                {
+                  "t": "text",
+                  "v": " выберите столбец, условие, например "
+                },
+                {
+                  "t": "strong",
+                  "v": "равно"
+                },
+                {
+                  "t": "text",
+                  "v": " или "
+                },
+                {
+                  "t": "strong",
+                  "v": "больше или позже"
+                },
+                {
+                  "t": "text",
+                  "v": ", и значение. После каждого нажатия появляется строка для ещё одного условия, всего до 6. Для столбца «да или нет» введите "
+                },
+                {
+                  "t": "code",
+                  "v": "true"
+                },
+                {
+                  "t": "text",
+                  "v": " или "
+                },
+                {
+                  "t": "code",
+                  "v": "false"
+                },
+                {
+                  "t": "text",
+                  "v": ". Дату вводите в виде "
+                },
+                {
+                  "t": "code",
+                  "v": "2026-03-31"
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Разбить на группы по столбцу"
+                },
+                {
+                  "t": "text",
+                  "v": " раскладывает записи по вариантам одного столбца и показывает итог каждой группы."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Какие столбцы скрыть"
+                },
+                {
+                  "t": "text",
+                  "v": " убирает столбцы только для вас. У других таблица не меняется, и значения это не защищает: кто видит запись, тот видит её всю."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
               {
                 "t": "text",
-                "v": ". "
+                "v": "Числовые столбцы суммируются под таблицей. В итог входят все подходящие записи, которые вам видны, а не только те, что на странице. Ваш выбор хранится в адресе страницы, поэтому его можно сохранить или отправить коллеге. "
               },
               {
                 "t": "link",
@@ -101186,7 +101967,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your earlier conversations are listed beside it, or below it on a phone, and "
+            "v": "The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your latest conversations are in the menu, by day, and all of them are under the current one. "
           },
           {
             "t": "strong",
@@ -101194,7 +101975,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " starts another. When you need nothing more, press "
+            "v": ", at the top of the menu, starts another. To call a conversation something else, open "
+          },
+          {
+            "t": "strong",
+            "v": "Rename this conversation"
+          },
+          {
+            "t": "text",
+            "v": " in it. When you need nothing more, press "
           },
           {
             "t": "strong",
@@ -101861,7 +102650,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oldingi suhbatlar yon tomonda, telefonda esa pastda turadi. Boşqasini boşlaş uçun "
+                "v": "Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oxirgi suhbatlar menyuda kunlar bóyiça turadi, hammasi esa joriy suhbat ostida. Boşqasini boşlaş uçun menyu tepasidagi "
               },
               {
                 "t": "strong",
@@ -101869,7 +102658,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Boşqa heç narsa kerak bólmasa, "
+                "v": " tugmasini bosing. Suhbatga boşqa nom beriş uçun uning içidagi "
+              },
+              {
+                "t": "strong",
+                "v": "Suhbat nomini ózgartiriş"
+              },
+              {
+                "t": "text",
+                "v": " bólimini oçing. Boşqa heç narsa kerak bólmasa, "
               },
               {
                 "t": "strong",
@@ -102544,11 +103341,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "В разговоре появятся ответ и документы компании, которые дали ассистенту. Чтобы продолжить, напишите следующее сообщение в поле внизу. Прежние разговоры стоят рядом, а на телефоне ниже. Чтобы начать другой, нажмите "
+                "v": "В разговоре появятся ответ и документы компании, которые дали ассистенту. Чтобы продолжить, напишите следующее сообщение в поле внизу. Последние разговоры стоят в меню по дням, а все сразу — под текущим. Чтобы начать другой, нажмите "
               },
               {
                 "t": "strong",
                 "v": "Новый разговор"
+              },
+              {
+                "t": "text",
+                "v": " вверху меню. Чтобы назвать разговор иначе, откройте в нём "
+              },
+              {
+                "t": "strong",
+                "v": "Переименовать разговор"
               },
               {
                 "t": "text",

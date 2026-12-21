@@ -1,3 +1,6 @@
+import { listMyConversations } from '@ensemus/application/personal-assistant';
+import { isRole } from '@ensemus/domain/policy';
+import { ChatList, NewChat } from '@/components/chat-list';
 import { ClientWords } from '@/components/client-words';
 import { BrandIdentity, BrandMark } from '@/components/brand-identity';
 import { OrganizationSwitcher } from '@/components/organization-switcher';
@@ -31,6 +34,9 @@ import { requireAccountTenant } from '@/server/tenant';
 
 export const viewport: Viewport = { viewportFit: 'cover' };
 
+/** As many as fit beside the rest of the menu. */
+const RECENT_CHATS = 8;
+
 export default async function OrganizationLayout({
   children,
   params,
@@ -41,11 +47,13 @@ export default async function OrganizationLayout({
   const { organizationId } = await params;
   // Around the account pages too, which a suspended tenant keeps, so the pages inside make the core check.
   const { actor, context, database } = await requireAccountTenant(organizationId);
-  const [organization, live, hasOtherWorkspace, cookieStore] = await Promise.all([
+  const member = isRole(context.role);
+  const [organization, live, hasOtherWorkspace, cookieStore, recent] = await Promise.all([
     getOrganization(database, context),
     getWorkspaceFollowState(database, context),
     hasOtherAccessibleOrganization(database, actor.userId, organizationId),
     cookies(),
+    member ? listMyConversations(database, context, RECENT_CHATS + 1) : [],
   ]);
   if (!organization) notFound();
   const base = `/o/${organizationId}`;
@@ -60,6 +68,19 @@ export default async function OrganizationLayout({
       hidden: hiddenAreas(),
     }),
     t,
+  );
+  const latest = recent.slice(0, RECENT_CHATS).map(({ workUnitId, title, lastMessageAt }) => ({
+    id: workUnitId,
+    title,
+    at: lastMessageAt.toISOString(),
+  }));
+  const chats = member && (
+    <ChatList
+      base={base}
+      chats={latest}
+      now={new Date().toISOString()}
+      more={recent.length > RECENT_CHATS}
+    />
   );
   const workspaceSwitcher = hasOtherWorkspace && <OrganizationSwitcher current={organizationId} />;
   const account = (
@@ -118,8 +139,11 @@ export default async function OrganizationLayout({
                     </Link>
                     {workspaceSwitcher}
                   </div>
+                  {member && <NewChat base={base} />}
                   <div className="desktop-navigation">
-                    <MainNav groups={navigation} label={t('Main')} />
+                    <MainNav groups={navigation} label={t('Main')}>
+                      {chats}
+                    </MainNav>
                   </div>
                   {account}
                 </div>
@@ -129,6 +153,7 @@ export default async function OrganizationLayout({
                   groups={navigation}
                   organizationName={organization.name}
                   base={base}
+                  chats={latest}
                 />
                 {/* On a phone the open menu covers the page, so nothing under it stays reachable. */}
                 <main
@@ -146,8 +171,11 @@ export default async function OrganizationLayout({
                       </Link>
                       {workspaceSwitcher}
                     </div>
-                    <div className="mobile-navigation-scroll">
-                      <MainNav groups={navigation} label={t('Mobile main')} />
+                    <div className="mobile-navigation-scroll grid content-start gap-4">
+                      {member && <NewChat base={base} />}
+                      <MainNav groups={navigation} label={t('Mobile main')}>
+                        {chats}
+                      </MainNav>
                     </div>
                     {account}
                   </MobileWorkspaceMenu>

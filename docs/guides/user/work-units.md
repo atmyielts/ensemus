@@ -5,8 +5,8 @@ area: work
 tickets: [WORK-01, WORK-03, UX-13]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/work/page.tsx, apps/web/src/app/o/[organizationId]/work/new/page.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/page.tsx, apps/web/src/components/new-work-form.tsx, apps/web/src/components/edit-work-form.tsx, apps/web/src/components/ui.tsx, apps/web/src/lib/work-view.ts, apps/web/src/lib/messages.ts, apps/web/src/server/work-actions.ts, packages/application/src/work.ts, packages/domain/src/work-unit.ts, packages/domain/src/policy.ts, tests/stack/product-flows.test.ts, tests/stack/pages.test.ts, apps/web/src/components/work-comments.tsx, packages/application/src/work-comments.ts, apps/web/src/app/o/[organizationId]/work/[workUnitId]/run/page.tsx]
-tests: []
+sources: [apps/web/src/app/o/[organizationId]/work/page.tsx, apps/web/src/app/o/[organizationId]/work/new/page.tsx, apps/web/src/app/o/[organizationId]/work/[workUnitId]/page.tsx, apps/web/src/components/new-work-form.tsx, apps/web/src/components/edit-work-form.tsx, apps/web/src/components/ui.tsx, apps/web/src/lib/work-view.ts, apps/web/src/lib/messages.ts, apps/web/src/server/work-actions.ts, packages/application/src/work.ts, packages/domain/src/work-unit.ts, packages/domain/src/policy.ts, tests/stack/product-flows.test.ts, tests/stack/pages.test.ts, apps/web/src/components/work-comments.tsx, packages/application/src/work-comments.ts, apps/web/src/app/o/[organizationId]/work/[workUnitId]/run/page.tsx, apps/web/src/components/work/my-tasks.tsx]
+tests: [tests/unit/chat-first-workspace.test.ts, tests/integration/record-grid.test.ts]
 ---
 
 # Work Units
@@ -101,6 +101,10 @@ The status changes when the plan actually starts. If nothing has picked it up af
 ## Find work
 
 **Work** lists everything you have access to, newest first, with **Status**, **Done when** and **Due**. The owner is under the title, with the sensitivity unless it is **Internal**. Choose a **Status** and press **Filter** to narrow it. **Next page** shows more.
+
+**My tasks** shows only what is still open and concerns you. **For me** is what you own, and **From me** is what you asked others to do. What is late comes first, then what is due today. What you have finished is one link below.
+
+When someone you gave work to comments on it, you are told in your **Inbox**.
 
 ## What it will not do
 

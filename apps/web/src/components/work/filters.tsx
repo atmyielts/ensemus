@@ -6,6 +6,7 @@ import { WORK_STATES } from '@ensemus/domain/work-unit';
 import Link from 'next/link';
 import {
   isFiltered,
+  WORK_VIEWS,
   workListHref,
   type WorkListAddress,
   type WorkSortChoice,
@@ -16,6 +17,7 @@ import { phrases, type Text } from '@/lib/text';
 
 const VIEW_WORDS: Record<WorkView, string> = phrases({
   list: 'List',
+  mine: 'My tasks',
   board: 'Board',
   calendar: 'Calendar',
 });
@@ -37,7 +39,7 @@ export function WorkViewTabs({
 }) {
   return (
     <nav className="workbench-tabs" aria-label={t('Ways to see this work')}>
-      {(['list', 'board', 'calendar'] as const).map((view) => (
+      {WORK_VIEWS.map((view) => (
         <Link
           key={view}
           className="workbench-tab"

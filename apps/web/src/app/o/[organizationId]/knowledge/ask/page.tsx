@@ -8,6 +8,7 @@ import {
   highestAnswerLevel,
   questionLevelChoices,
 } from '@/components/knowledge-view';
+import { AskColleague } from '@/components/knowledge/ask-colleague';
 import { PageHead } from '@/components/ui';
 import { askKnowledgeAction } from '@/server/knowledge-actions';
 import { requireTenant } from '@/server/tenant';
@@ -108,6 +109,9 @@ export default async function AskPage({ params }: { params: Promise<{ organizati
           ]}
         />
       </ClientWords>
+      {!models.length && (
+        <AskColleague t={t} database={database} context={context} classification="internal" />
+      )}
     </>
   );
 }

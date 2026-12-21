@@ -72,6 +72,7 @@ vi.mock('../../apps/web/src/server/knowledge-ports', () => ({ getKnowledgeReadPo
 vi.mock('@/lib/knowledge-input', () => ({ uploadMediaType: () => 'text/plain' }));
 vi.mock('@/server/tenant', () => ({ requireTenant: async () => tenant() }));
 vi.mock('@/server/knowledge-actions', () => ({ askKnowledgeAction: () => undefined }));
+vi.mock('@/components/knowledge/ask-colleague', () => ({ AskColleague: () => null }));
 vi.mock('@/components/knowledge-form', () => ({ KnowledgeForm: seen.form }));
 vi.mock('@/components/ui', () => ({ PageHead: () => null }));
 vi.mock('@/components/ui/label', () => ({ Label: () => null }));

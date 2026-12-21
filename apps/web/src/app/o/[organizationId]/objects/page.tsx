@@ -3,6 +3,7 @@ import { listObjectTypes } from '@ensemus/application/custom-objects';
 import { canProduct } from '@ensemus/domain/product-policy';
 import Link from 'next/link';
 import { PageHead, Empty, ClassificationBadge, ErrorNotice, ActionLink } from '@/components/ui';
+import { TableTemplates } from '@/components/objects/table-templates';
 import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 export const generateMetadata = titled('Custom records');
@@ -85,6 +86,7 @@ export default async function ObjectsPage({
               )}
         </Empty>
       )}
+      {manager && <TableTemplates t={t} organizationId={organizationId} />}
       {archived.length > 0 && (
         <details>
           <summary>{t('Archived types ({count})', { count: archived.length })}</summary>
