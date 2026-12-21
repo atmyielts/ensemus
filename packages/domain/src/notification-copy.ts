@@ -17,6 +17,7 @@ const TITLES: Readonly<Record<string, string>> = {
   'work.failed': 'Work you own did not finish',
   'work.assigned': 'You were put on some work',
   'work.mentioned': 'Someone mentioned you in a comment',
+  'work.answered': 'Someone commented on work you gave them',
   'work.owner_recovered':
     'Another owner chose a new owner for restricted work whose owner was disabled',
   'work_schedule.paused': 'Some repeating work was paused, and needs you to look',

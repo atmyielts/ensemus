@@ -183,6 +183,7 @@ const TOPIC_BY_KIND: Readonly<Record<string, NotificationTopic>> = {
   'knowledge.fact_disputed': 'answers',
   // Someone is waiting to hear back, so it comes as promptly as an answer does.
   'work.mentioned': 'answers',
+  'work.answered': 'answers',
   'invoice.issued': 'billing',
   'payment.failed': 'billing',
   'payment.unknown': 'billing',

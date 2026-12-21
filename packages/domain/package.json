@@ -35,6 +35,7 @@
     "./process-spec": "./src/process-spec.ts",
     "./process-run": "./src/process-run.ts",
     "./custom-object": "./src/custom-object.ts",
+    "./record-grid": "./src/record-grid.ts",
     "./record-import": "./src/record-import.ts",
     "./pack": "./src/pack.ts",
     "./onboarding": "./src/onboarding.ts",

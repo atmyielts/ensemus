@@ -434,6 +434,10 @@ export type WorkFilter = {
   clientId?: string;
   projectId?: string;
   due?: 'overdue' | 'week';
+  /** Only work that has not ended. */
+  open?: boolean;
+  /** Only work this person made for somebody else (ADR-083). */
+  givenBy?: string;
   /** Words in the title, in any case. */
   text?: string;
   /** Only work that this member can read as well, by the same rule (ADR-076). */
@@ -481,6 +485,13 @@ function matching(context: TenantContext, filter: WorkFilter, now: Date) {
     filter.status ? eq(workUnits.status, filter.status) : undefined,
     filter.ownerMembershipId
       ? eq(workUnits.ownerMembershipId, filter.ownerMembershipId)
+      : undefined,
+    filter.open ? unfinished : undefined,
+    filter.givenBy
+      ? and(
+          eq(workUnits.createdByMembershipId, filter.givenBy),
+          ne(workUnits.ownerMembershipId, filter.givenBy),
+        )
       : undefined,
     filter.projectId ? eq(workUnits.projectId, filter.projectId) : undefined,
     filter.clientId
