@@ -18,7 +18,7 @@ async function insideViewport(page: Page, target: Locator) {
 }
 for (const javaScriptEnabled of [true, false])
   for (const colorScheme of javaScriptEnabled ? (['light', 'dark'] as const) : (['light'] as const))
-    test(`sidebar keeps account controls visible at720px with long profile (${javaScriptEnabled ? 'JavaScript' : 'no JavaScript'}, ${colorScheme})`, async ({
+    test(`sidebar keeps account controls visible at 480px with long profile (${javaScriptEnabled ? 'JavaScript' : 'no JavaScript'}, ${colorScheme})`, async ({
       open,
     }) => {
       const person = await generatedHttpPerson(
@@ -29,7 +29,7 @@ for (const javaScriptEnabled of [true, false])
           person,
           'Generated workspace with a deliberately long company name for sidebar layout',
         ),
-        page = await open(person, { javaScriptEnabled, width: 1440, height: 720, colorScheme }),
+        page = await open(person, { javaScriptEnabled, width: 1440, height: 480, colorScheme }),
         base = `/o/${organization}`;
       for (const path of [base, `${base}/work`]) {
         await page.goto(path);
@@ -119,7 +119,7 @@ for (const javaScriptEnabled of [true, false])
         expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(1);
       }
       if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
-      await page.setViewportSize({ width: 390, height: 720 });
+      await page.setViewportSize({ width: 390, height: 560 });
       await page.goto(base);
       const menu = page.locator('details.mobile-navigation'),
         summary = menu.locator(':scope > summary'),
@@ -209,3 +209,44 @@ test('the desktop navigation still works without scripts after a collapsed prefe
     .click();
   await expect(page).toHaveURL(`${base}/work`);
 });
+
+test('an area opens to show its pages without leaving the page, and says so', async ({
+  open,
+  world,
+}) => {
+  const page = await open(world.alice, { width: 1280, height: 900 });
+  const base = `/o/${world.organization}`;
+  await page.goto(`${base}/work`);
+  const menu = page.getByRole('navigation', { name: 'Main', exact: true });
+  // The area somebody is in is open already.
+  await expect(menu.getByRole('link', { name: 'Repeating work', exact: true })).toBeVisible();
+  const clients = menu.getByRole('button', { name: 'Pages in Clients and projects' });
+  await expect(clients).toHaveAttribute('aria-expanded', 'false');
+  await expect(menu.getByRole('link', { name: 'Client portal', exact: true })).toBeHidden();
+  await clients.focus();
+  await page.keyboard.press('Enter');
+  await expect(clients).toHaveAttribute('aria-expanded', 'true');
+  await expect(page).toHaveURL(`${base}/work`);
+  await menu.getByRole('link', { name: 'Client portal', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Client portal' })).toBeVisible();
+  await expect(menu.locator('[aria-current="page"]')).toHaveText('Client portal');
+  await expect(page.locator('.workspace-location')).toContainText('Clients and projects');
+  expect(await axeFindings(page)).toEqual([]);
+});
+
+for (const [width, javaScriptEnabled] of [
+  [1280, true],
+  [320, false],
+] as const)
+  test(`everything in Ensemus is on one page at ${width}px`, async ({ open, world }) => {
+    const page = await open(world.alice, { width, javaScriptEnabled });
+    await page.goto(`/o/${world.organization}/what-you-can-do`);
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 1, name: 'What you can do' })).toBeVisible();
+    for (const name of ['Payme and Click links', 'Budgets and usage', 'Workflow drafts'])
+      await expect(main.getByRole('link', { name, exact: true })).toBeVisible();
+    expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(1);
+    if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
+    await main.getByRole('link', { name: 'Give someone a task', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'New work' })).toBeVisible();
+  });

@@ -17,7 +17,7 @@ If you publish assistants, you can see how far each one has earned your trust, f
 
 ## Open it
 
-1. Open **Assistant work**, then **What assistants did this month**.
+1. In the menu, open **Assistants**, then **What assistants did this month**.
 2. Select an assistant's name.
 
 ## What it shows

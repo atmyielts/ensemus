@@ -17,7 +17,7 @@ When one assistant finishes some work, the person who started it can hand the wo
 
 ## Plan a handoff (owners and admins)
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open handoffs between assistants**.
+1. In the menu, open **Automation**, then **Handoffs between assistants**.
 2. In **New handoff**, choose the assistant that finishes first and the one that takes over.
 3. Press **Save handoff**.
 

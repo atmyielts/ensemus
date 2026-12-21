@@ -17,7 +17,7 @@ Owners and admins can see, for each assistant, what it spent and how well it did
 
 ## Open the scorecards
 
-On **Work**, follow **Automation** at the bottom of the page, then **Open assistant cost and quality**. Choose the last 7, 30 or 90 days.
+In the menu, open **Assistants**, then **Assistant cost and quality**. Choose the last 7, 30 or 90 days.
 
 ## What each scorecard shows
 

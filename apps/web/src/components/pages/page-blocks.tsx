@@ -3,6 +3,7 @@ import { getObjectType, listObjectRecords } from '@ensemus/application/custom-ob
 import { listWaitingOnMe } from '@ensemus/application/decisions';
 import { getHomeNews } from '@ensemus/application/home';
 import { refOf, type PageView } from '@ensemus/application/pages';
+import { getMyAssistant } from '@ensemus/application/personal-assistant';
 import { getCompanyPulse } from '@ensemus/application/pulse';
 import { createPulseMetadataReaders } from '@ensemus/application/pulse-metadata';
 import type { PageBlock } from '@ensemus/domain/pages';
@@ -85,7 +86,15 @@ export async function PageBlocks({
   const path = isHome ? base : `${base}/pages/${pageRef}`;
   const now = new Date();
   const view = queueView(query);
-  const blocks = blocksOnScreen(page.blocks, query, isHome);
+  const onScreen = blocksOnScreen(page.blocks, query, isHome);
+  // On a Home nobody has arranged, the assistant comes first once it can answer. Until then it follows the work.
+  const helper = isHome && !page.id && onScreen.find((block) => block.kind === 'assistant');
+  const isWaiting = helper && (await getMyAssistant(database, context)).unavailable;
+  const blocks = isWaiting
+    ? onScreen
+        .filter((block) => block !== helper)
+        .flatMap((block) => (block.kind === 'work' ? [block, helper] : [block]))
+    : onScreen;
   const has = (kind: PageBlock['kind']) => blocks.some((block) => block.kind === kind);
   const hasQueue = has('work');
   const [pending, mine, news, pulse, clients] = await Promise.all([

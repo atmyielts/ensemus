@@ -30,6 +30,7 @@ import { MEETINGS } from './meetings';
 import { OUTSIDE } from './outside';
 import { PAGES } from './pages';
 import { PERSONAL } from './personal';
+import { PLACES } from './places';
 import { VIEWS } from './views';
 import { CLIENT_WORDS, type ClientArea } from './client';
 
@@ -61,6 +62,7 @@ export const DICTIONARIES: Readonly<Record<string, Phrases>> = {
   outside: OUTSIDE,
   pages: PAGES,
   personal: PERSONAL,
+  places: PLACES,
   views: VIEWS,
 };
 

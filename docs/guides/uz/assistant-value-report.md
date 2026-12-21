@@ -10,7 +10,7 @@ Yordamçilarni e’lon qiladigan xodimlar uçun oylik sahifa: har bir yordamçi 
 
 ## U qayerda
 
-**Yordamçilar işi** sahifasini oçing. Pastda **Yordamçilar bu oyda nimalar qildi** havolasini bosing. Havolani taşkilot egalari va administratorlar kóradi. Boşqa oyni kóriş uçun **Oldingi oy** yoki **Keyingi oy** tugmasini bosing.
+Menyuda **Yordamçilar** bólimini oçing. Pastda **Yordamçilar bu oyda nimalar qildi** havolasini bosing. Havolani taşkilot egalari va administratorlar kóradi. Boşqa oyni kóriş uçun **Oldingi oy** yoki **Keyingi oy** tugmasini bosing.
 
 ## Nimani hisoblaydi
 

@@ -79,7 +79,10 @@ export const PEOPLE: Phrases = {
     uz: 'Taklif qilingan rol: {role}, amal qiliş muddati: {date}',
     ru: 'Приглашение с ролью «{role}», действует до {date}',
   },
-  'Confirm {email}': { uz: 'Tasdiqlaş: {email}', ru: 'Подтвердить: {email}' },
+  'Let them join: {email}': {
+    uz: 'Qóşilişiga ruxsat beriş: {email}',
+    ru: 'Впустить: {email}',
+  },
   'Let {email} join. Someone holding this link signed in with this address, but nothing has proven the address is theirs. Only confirm if you have checked with them.':
     {
       uz: '{email} manzili bilan qóşilişga ruxsat beriladi. Kimdir şu havola orqali şu manzil bilan kirdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan sórab bilgan bólsangiz, tasdiqlang.',

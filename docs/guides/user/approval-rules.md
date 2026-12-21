@@ -17,7 +17,7 @@ Every step still needs its own approver. Your company can also ask a second pers
 
 ## Ask a second person (owners and admins)
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open approval rules**.
+1. In the menu, open **Approvals**, then **Approval rules**.
 2. In **Steps that need a second person**, tick **Everything sent or changed outside Ensemus**, or name steps.
 3. Press **Save**.
 

@@ -1,10 +1,13 @@
+import Link from 'next/link';
 import { DestinationList, PageHead } from '@/components/ui';
-import { AUTOMATION_GROUPS, automationAreas } from '@/lib/automation-areas';
+import { workspaceMap } from '@/lib/workspace-map';
 import { getText, titled } from '@/server/language';
+import { hiddenAreas } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
 
 export const generateMetadata = titled('Automation');
 
+/** The pages of this area, which the menu lists too. What automates one thing lives with that thing (ADR-081). */
 export default async function AutomationPage({
   params,
 }: {
@@ -13,7 +16,10 @@ export default async function AutomationPage({
   const t = await getText();
   const { organizationId } = await params;
   const { context } = await requireTenant(organizationId);
-  const areas = automationAreas(context.role);
+  const base = `/o/${organizationId}`;
+  const area = workspaceMap(t, { base, role: context.role, hidden: hiddenAreas() })
+    .flatMap((group) => group.areas)
+    .find(({ href }) => href === `${base}/automation`);
   return (
     <>
       <PageHead
@@ -22,30 +28,16 @@ export default async function AutomationPage({
           'What can work by itself in your company, always within what people may do and with approvals where they apply.',
         )}
       />
-      {AUTOMATION_GROUPS.map((group) => {
-        const items = areas
-          .filter((area) => area.group === group.key)
-          .map((area) => ({
-            href: `/o/${organizationId}/automation/${area.path}`,
-            label: t(area.title),
-            description: t(area.text),
-            icon: area.icon,
-          }));
-        return (
-          items.length > 0 && (
-            <section
-              key={group.key}
-              className="settings-section"
-              aria-labelledby={`automation-${group.key}`}
-            >
-              <div className="section-intro">
-                <h2 id={`automation-${group.key}`}>{t(group.title)}</h2>
-              </div>
-              <DestinationList label={t(group.title)} items={items} />
-            </section>
-          )
-        );
-      })}
+      <DestinationList label={t('Automation')} items={area?.pages ?? []} />
+      <p className="muted gap-above">
+        {t.parts(
+          'Client links, contracts and shared inboxes are under {clients}. Ready-made assistants are under {assistants}.',
+          {
+            clients: <Link href={`${base}/clients`}>{t('Clients and projects')}</Link>,
+            assistants: <Link href={`${base}/assistants`}>{t('Assistants')}</Link>,
+          },
+        )}
+      </p>
     </>
   );
 }

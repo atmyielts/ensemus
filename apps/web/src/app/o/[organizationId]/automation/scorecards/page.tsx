@@ -28,7 +28,7 @@ export default async function ScorecardsPage({
   const rate = (value: number | null) => (value === null ? t('not yet') : percent(value));
   return (
     <>
-      <BackLink href={`/o/${organizationId}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`/o/${organizationId}/assistants`}>{t('Assistant work')}</BackLink>
       <PageHead
         title={t('Assistant cost and quality')}
         description={t(

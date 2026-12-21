@@ -17,7 +17,7 @@ Assistants remember your company's verified facts, and nothing else. People prop
 
 ## See what assistants are given
 
-On **Work**, follow **Automation** at the bottom of the page, then **Open assistant memory**.
+In the menu, open **Assistants**, then **Assistant memory**.
 
 ## Have a fact forgotten
 

@@ -56,7 +56,7 @@ describe('Slice 1 by someone who joined', () => {
       people(),
       owner.jar,
       (form: Form) =>
-        form.html.includes(`Confirm ${person.email}`) && form.hidden.has('invitationId'),
+        form.html.includes(`Let them join: ${person.email}`) && form.hidden.has('invitationId'),
       { confirm: 'yes' },
     );
     expect(locationOf(confirmed)).toBe(people());

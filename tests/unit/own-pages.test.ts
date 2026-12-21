@@ -106,6 +106,11 @@ describe('Home before anyone changes it', () => {
   });
   it('keeps what is new to the first view, and gives a preview the page to itself', () => {
     expect(ids(blocksOnScreen(STANDARD_HOME, { view: 'attention' }, true))).toEqual([
+      'work',
+      'assistant',
+    ]);
+    // A page somebody made keeps its own order.
+    expect(ids(blocksOnScreen(STANDARD_HOME, { view: 'attention' }, false))).toEqual([
       'assistant',
       'work',
     ]);

@@ -1,6 +1,7 @@
 import type { NavigationIcon } from './navigation-model';
 
 const PATHS: Record<NavigationIcon, string[]> = {
+  all: ['M4 4h6v6H4z', 'M14 4h6v6h-6z', 'M4 14h6v6H4z', 'M14 14h6v6h-6z'],
   home: ['m3 10 9-7 9 7', 'M5 9v11h5v-6h4v6h5V9'],
   work: ['M9 5V3h6v2', 'M4 5h16v15H4z', 'M4 10h16', 'M10 10v3h4v-3'],
   approvals: ['M8 3h8v4H8z', 'M8 5H5v16h14V5h-3', 'm8 14 3 3 5-6'],

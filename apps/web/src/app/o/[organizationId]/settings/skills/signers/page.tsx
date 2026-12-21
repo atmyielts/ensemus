@@ -28,7 +28,7 @@ export default async function SignersPage({
   const error = (await searchParams).error;
   return (
     <>
-      <BackLink href={`/o/${organizationId}/settings`}>{t('Settings')}</BackLink>
+      <BackLink href={`/o/${organizationId}/settings`}>{t('Administration')}</BackLink>
       <PageHead
         title={t('Publisher keys')}
         description={t(

@@ -195,10 +195,6 @@ export const WORK_LIST: Phrases = {
     ru: 'Под этот фильтр не подходит ни одна задача. Измените его или покажите все задачи.',
   },
   'Next page': { uz: 'Keyingi sahifa', ru: 'Следующая страница' },
-  '{link}: rules, shared inboxes and more that work by themselves.': {
-    uz: '{link}: qoidalar, umumiy poçta qutilari va ózi işlaydigan boşqa vositalar.',
-    ru: '{link}: правила, общие почтовые ящики и другое, что работает само.',
-  },
   'Done when:': { uz: 'Qaçon bajarilgan hisoblanadi:', ru: 'Готово, когда:' },
   'Change several at once': {
     uz: 'Bir neça vazifani birdan ózgartiriş',

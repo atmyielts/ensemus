@@ -260,7 +260,7 @@ describe('a first owner on a default install (ID-01)', () => {
       const confirmed = await submit(
         people,
         inviter.person.jar,
-        (form) => form.html.includes(`Confirm ${email}`),
+        (form) => form.html.includes(`Let them join: ${email}`),
         {
           confirm: 'yes',
         },

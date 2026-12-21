@@ -3,6 +3,7 @@
 **Status:** Accepted for build, not yet seen on a running system.
 **Date:** 2026-12-21
 **Extends:** ADR-079 (an assistant for every employee)
+**Changed by:** ADR-081, which regroups the menu in D1
 
 ## Context
 

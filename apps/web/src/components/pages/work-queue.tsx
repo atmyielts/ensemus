@@ -167,6 +167,9 @@ export function WorkQueue({
                     <ActionLink href={`${base}/work/new`}>{t('New work')}</ActionLink>{' '}
                     <ActionLink href={`${base}/compose`} variant="secondary">
                       {t('Write it in your own words')}
+                    </ActionLink>{' '}
+                    <ActionLink href={`${base}/what-you-can-do`} variant="quiet">
+                      {t('What you can do')}
                     </ActionLink>
                   </>
                 ) : undefined

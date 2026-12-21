@@ -1,17 +1,9 @@
-// Finding a feature by the word somebody has for it (ADR-080): the menu, Administration and Automation, searched by
-// name and by what each is for. Only places in this reader's own menu are here, and each page checks again.
-import { visibleSettings, type NavigationIcon } from '../components/navigation-model';
-import { automationAreas } from './automation-areas';
-import type { HiddenArea } from './feature-off';
-import { placesFor } from './page-places';
-import type { Text } from './text';
+// Finding a feature by the word somebody has for it (ADR-080): every place in this reader's own menu, searched by name
+// and by what it is for. Each page checks again.
+import { ENGLISH, type Text } from './text';
+import { firstSteps, workspaceMap, type MapInput, type MapPage } from './workspace-map';
 
-export type FoundPlace = {
-  href: string;
-  label: string;
-  description: string;
-  icon: NavigationIcon;
-};
+export type FoundPlace = MapPage;
 
 const MOST = 6;
 /** Uzbek is typed with several apostrophes and two alphabets, and nobody should have to know which one is ours. */
@@ -25,38 +17,30 @@ const plain = (text: string) =>
     .replace(/ç/g, 'ch')
     .replace(/ё/g, 'е');
 
-export function findPlaces(
-  t: Text,
-  input: { base: string; role: string; hidden: ReadonlySet<HiddenArea> },
-  query: string,
-): FoundPlace[] {
+const everyPlace = (t: Text, input: MapInput): FoundPlace[] => [
+  ...workspaceMap(t, input)
+    .flatMap(({ areas }) => areas.flatMap(({ pages, ...area }) => [area, ...pages]))
+    // A part of the Administration page is found by the pages in it.
+    .filter(({ href }) => !href.includes('#')),
+  { href: `${input.base}/work/new`, label: t('New work'), description: '', icon: 'work' },
+  // Said as doing it, for whoever types "invite" or "add".
+  ...firstSteps(t, input).map(({ href, label, icon }) => ({ href, label, icon, description: '' })),
+];
+
+export function findPlaces(t: Text, input: MapInput, query: string): FoundPlace[] {
   const words = plain(query)
     .split(/\s+/)
     .filter((word) => word.length > 1);
   if (words.length === 0) return [];
-  const all = [
-    ...placesFor(t, input).map(({ place, label, icon }) => ({
-      href: `${input.base}/${place}`,
-      english: '',
-      label,
-      description: '',
-      icon,
-    })),
-    ...automationAreas(input.role).map((area) => ({
-      href: `${input.base}/automation/${area.path}`,
-      english: area.title,
-      label: t(area.title),
-      description: t(area.text),
-      icon: area.icon,
-    })),
-    ...visibleSettings(input.role, input.hidden).map((item) => ({
-      href: `${input.base}/${item.path}`,
-      english: item.label,
-      label: t(item.label),
-      description: t(item.description),
-      icon: item.icon,
-    })),
-  ];
+  const english = new Map(
+    everyPlace(ENGLISH, input)
+      .reverse()
+      .map(({ href, label }) => [href, label] as const),
+  );
+  const all = everyPlace(t, input).map((place) => ({
+    ...place,
+    english: english.get(place.href) ?? '',
+  }));
   const seen = new Set<string>();
   return all
     .map((place) => {

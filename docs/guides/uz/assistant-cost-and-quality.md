@@ -10,7 +10,7 @@ Taşkilot egalari va administratorlar har bir yordamçi qança sarflagani va iş
 
 ## Kórsatkiçlarni oçiş
 
-**Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Xarajat va sifatni oçiş** havolasini bosing. Oxirgi 7, 30 yoki 90 kunni tanlang.
+Menyuda **Yordamçilar** bólimini, keyin **Yordamçilar xarajati va sifati** sahifasini oçing. Oxirgi 7, 30 yoki 90 kunni tanlang.
 
 ## Har bir yordamçi uçun nima kórsatiladi
 

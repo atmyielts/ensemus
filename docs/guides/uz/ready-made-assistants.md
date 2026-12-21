@@ -10,7 +10,7 @@ Taşkilot egalari va administratorlar bólimga tayyor yordamçi órnatişi mumki
 
 ## Yordamçini órnatiş
 
-1. **Vazifalar** sahifasi pastidagi **Avtomatlaştiriş** havolasini, keyin **Tayyor yordamçilarni oçiş** havolasini bosing.
+1. Menyuda **Yordamçilar** bólimini, keyin **Tayyor yordamçilar** sahifasini oçing.
 2. Kerakli yordamçi yonidagi **Órnatiş** tugmasini bosing.
 3. **Qoralamani tekşiriş** havolasini bosing. Avtomatlaştiriş studiyasida nima yozilganini tekşiring, yordamçiga byudjet belgilang va odatdagidek e’lon qiling.
 4. **qoidalarini yoqiş** havolasini bosing va kerakli qoidalarni yoqing.

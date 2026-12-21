@@ -42,7 +42,7 @@ export default async function DocumentsPage({
   const sample = renderDocument(kind, language, {});
   return (
     <>
-      <BackLink href={`/o/${organizationId}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`/o/${organizationId}/clients`}>{t('Clients and projects')}</BackLink>
       <PageHead
         title={t('Document templates')}
         description={t(

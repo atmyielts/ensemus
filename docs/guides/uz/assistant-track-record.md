@@ -10,7 +10,7 @@ Yordamçilarni siz e’lon qilsangiz, har biriga qançalik işonsa bólişini un
 
 ## Uni oçiş
 
-1. **Yordamçilar işi** sahifasini, keyin **Yordamçilar bu oyda nimalar qildi** sahifasini oçing.
+1. Menyuda **Yordamçilar** bólimini, keyin **Yordamçilar bu oyda nimalar qildi** sahifasini oçing.
 2. Yordamçining nomini tanlang.
 
 ## Nimani kórsatadi

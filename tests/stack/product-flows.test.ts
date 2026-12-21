@@ -263,7 +263,7 @@ describe('the product through its forms', () => {
       // Holding the link and the address got them nothing yet.
       expect((await read(`/o/${org}`, person.jar)).status).toBe(404);
 
-      const confirming = (form: Form) => form.html.includes(`Confirm ${person.email}`);
+      const confirming = (form: Form) => form.html.includes(`Let them join: ${person.email}`);
       // Confirming has to be meant.
       const unticked = await submit(people(org), owner.jar, confirming);
       expect(locationOf(unticked)).toBe(`${people(org)}?error=INVALID_INPUT`);

@@ -17,7 +17,7 @@ A rule acts on work by itself. Owners and admins make rules. A rule acts as the 
 
 ## Make a rule
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open rules**.
+1. In the menu, open **Automation**, then **Rules**.
 2. In **New rule**, enter a name. Under **When this happens**, choose what sets it off.
 3. Under **Do this**, choose up to five steps.
 4. Under **Ask me first**, choose **Yes, ask me first** to save the rule paused, or **No, start it now**.

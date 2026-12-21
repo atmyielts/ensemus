@@ -2,7 +2,7 @@
 // where a feature is found by the word somebody has for it, and which work a pasted address names.
 import { allowedTransitions, stepsTo, WORK_STATES } from '@ensemus/domain/work-unit';
 import { describe, expect, it } from 'vitest';
-import { AUTOMATION_GROUPS, automationAreas } from '../../apps/web/src/lib/automation-areas';
+import { automationAreas } from '../../apps/web/src/lib/automation-areas';
 import { findPlaces } from '../../apps/web/src/lib/find-places';
 import { pickedWork } from '../../apps/web/src/lib/picked-work';
 import { ENGLISH } from '../../apps/web/src/lib/text';
@@ -62,12 +62,13 @@ describe('when finishing in one press is offered', () => {
   });
 });
 
+const base = '/o/00000000-0000-4000-8000-000000000001';
+const find = (query: string, role = 'owner', t = ENGLISH) =>
+  findPlaces(t, { base, role, hidden: new Set() }, query).map(({ href }) =>
+    href.slice(base.length + 1),
+  );
+
 describe('finding a feature by its name or what it is for', () => {
-  const base = '/o/00000000-0000-4000-8000-000000000001';
-  const find = (query: string, role = 'owner', t = ENGLISH) =>
-    findPlaces(t, { base, role, hidden: new Set() }, query).map(({ href }) =>
-      href.slice(base.length + 1),
-    );
   it('finds every automation and administration page by its own name, in all three languages', () => {
     for (const t of [ENGLISH, textIn('uz'), textIn('ru')]) {
       for (const area of automationAreas('owner'))
@@ -88,13 +89,16 @@ describe('finding a feature by its name or what it is for', () => {
 });
 
 describe('the groups', () => {
-  it('leave no automation or administration page out', () => {
-    const groups = (list: ReadonlyArray<{ key: string }>) => list.map(({ key }) => key);
-    for (const area of automationAreas('owner'))
-      expect(groups(AUTOMATION_GROUPS)).toContain(area.group);
-    for (const item of SETTINGS_DESTINATIONS) expect(groups(SETTINGS_GROUPS)).toContain(item.group);
-    expect(automationAreas('owner')).toHaveLength(15);
-    expect(SETTINGS_DESTINATIONS).toHaveLength(15);
+  it('leave no administration page out', () => {
+    const groups = SETTINGS_GROUPS.map(({ key }) => key);
+    for (const item of SETTINGS_DESTINATIONS) expect(groups).toContain(item.group);
+    expect(automationAreas('owner')).toHaveLength(13);
+    expect(SETTINGS_DESTINATIONS).toHaveLength(17);
+  });
+  it('are found by what somebody wants to do, too', () => {
+    expect(find('invite')).toContain('people');
+    expect(find('taklif', 'owner', textIn('uz'))).toContain('people');
+    expect(find('invite', 'member')).toEqual([]);
   });
 });
 

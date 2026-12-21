@@ -46,7 +46,7 @@ export default async function PaymentLinksPage({
   ];
   return (
     <>
-      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`${base}/clients`}>{t('Clients and projects')}</BackLink>
       <PageHead
         title={t('Payme and Click links')}
         description={t(

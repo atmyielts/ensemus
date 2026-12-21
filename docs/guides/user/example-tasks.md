@@ -17,7 +17,7 @@ Owners and admins can save example tasks for an assistant draft, and check befor
 
 ## Save an example
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open example tasks**.
+1. In the menu, open **Assistants**, then **Example tasks**.
 2. Pick the assistant draft.
 3. In **New example**, give it a name and describe the task.
 4. Choose the steps the task takes, and the kind of data each step touches.

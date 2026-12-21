@@ -235,13 +235,6 @@ export default async function WorkPage({
           hasWork={!nothing}
         />
       )}
-      {!bare && (
-        <p className="muted gap-above-small">
-          {t.parts('{link}: rules, shared inboxes and more that work by themselves.', {
-            link: <Link href={`/o/${organizationId}/automation`}>{t('Automation')}</Link>,
-          })}
-        </p>
-      )}
     </>
   );
 }

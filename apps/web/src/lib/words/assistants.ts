@@ -1491,7 +1491,6 @@ export const ASSISTANTS: Phrases = {
   'Withdrawing version': { uz: 'Versiya foydalanişdan çiqarilmoqda', ru: 'Отзыв версии' },
   'Confirm withdrawal': { uz: 'Tasdiqlaş', ru: 'Подтвердить отзыв' },
   'Publisher keys': { uz: 'Kónikma yetkazib beruvçilar', ru: 'Поставщики навыков' },
-  Settings: { uz: 'Sozlamalar', ru: 'Настройки' },
   'Choose whose signed skill packages this company may verify. A key identifies a publisher; it grants no tools or access to company data.':
     {
       uz: 'Kompaniya kimlarning kónikmalarini qabul qilişini tanlang. Har bir yetkazib beruvçi óz kónikmalarini maxsus kalit bilan imzolaydi. Kalit kónikma kimdan kelganini tasdiqlaydi, lekin vositalarga yoki kompaniya ma’lumotlariga yól oçmaydi.',

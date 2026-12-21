@@ -8,6 +8,7 @@ import {
   translateNavigation,
   translatedPhrases,
 } from '../../apps/web/src/lib/i18n';
+import { textIn } from '../../apps/web/src/lib/words';
 
 const everything = workspaceNavigation({
   base: '/o/00000000-0000-4000-8000-000000000000',
@@ -34,14 +35,14 @@ describe('languages (ADR-050)', () => {
   });
 
   it.each(['uz', 'ru'] as const)('translates every sidebar label into %s', (language) => {
-    const missing = labels(everything).filter((label) => say(language, label) === label);
+    const missing = labels(everything).filter((label) => textIn(language)(label) === label);
     expect(missing).toEqual([]);
   });
 
   it.each(['uz', 'ru'] as const)(
     'changes only the words in %s, never a link or count',
     (language) => {
-      const translated = translateNavigation(everything, language);
+      const translated = translateNavigation(everything, textIn(language));
       expect(shape(translated)).toBe(shape(everything));
       expect(labels(translated)).not.toEqual(labels(everything));
     },
@@ -61,6 +62,6 @@ describe('languages (ADR-050)', () => {
   });
 
   it('leaves English as it is', () => {
-    expect(translateNavigation(everything, 'en')).toEqual(everything);
+    expect(translateNavigation(everything, textIn('en'))).toEqual(everything);
   });
 });

@@ -59,7 +59,7 @@ export default async function OrganizationLayout({
       pending: live.waiting,
       hidden: hiddenAreas(),
     }),
-    language,
+    t,
   );
   const workspaceSwitcher = hasOtherWorkspace && <OrganizationSwitcher current={organizationId} />;
   const account = (

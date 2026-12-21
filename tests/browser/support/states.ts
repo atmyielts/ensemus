@@ -194,7 +194,7 @@ export const STATES: PageState[] = [
     name: 'work-list-empty',
     who: (w) => w.quiet,
     path: (w) => `${quiet(w)}/work`,
-    shows: headed('Work', 'No work yet.'),
+    shows: headed('Work', 'No work yet'),
   },
   {
     name: 'work-list',

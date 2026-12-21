@@ -29,7 +29,7 @@ Publishing needs passing checks for that exact version under the policy in force
 
 A version is one agent definition, fixed for good. It cannot be edited or deleted. To change an agent, you publish a new version, and new runs will use that one. **Assistant versions** marks it **Used for new runs**. Each version shows when it was published. Its **Technical details** show the policy version and its SHA-256, which identifies its exact content.
 
-Open **Automation Studio**, then **Assistant versions**. The page is at `/settings/agents` under your organization's address.
+In the menu, open **Assistants**, then **Assistant versions**. The page is at `/settings/agents` under your organization's address.
 
 ## Who can use it
 

@@ -447,7 +447,7 @@ export async function invite(by: Person, organization: string, email: string) {
 }
 
 export const confirming = (person: Person) => (form: Form) =>
-  form.html.includes(`Confirm ${person.email}`) && form.hidden.has('invitationId');
+  form.html.includes(`Let them join: ${person.email}`) && form.hidden.has('invitationId');
 
 export async function membershipsOf(su: pg.Client, person: Person) {
   const { rows } = await su.query(

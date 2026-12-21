@@ -4,9 +4,12 @@ import { can, isRole } from '@ensemus/domain/policy';
 import { canProduct } from '@ensemus/domain/product-policy';
 import type { HiddenArea } from '../lib/feature-off';
 import { ENGLISH, type Text } from '../lib/text';
-import { SETTINGS_DESTINATIONS } from './settings-destinations';
+import { accountDestinations } from '../lib/account-destinations';
+import { automationAreas, type AutomationHome } from '../lib/automation-areas';
+import { SETTINGS_DESTINATIONS, SETTINGS_GROUPS } from './settings-destinations';
 
 export type NavigationIcon =
+  | 'all'
   | 'home'
   | 'work'
   | 'approvals'
@@ -31,7 +34,6 @@ export type NavItem = {
   count?: number;
   exact?: boolean;
   matches?: string[];
-  excludes?: string[];
   children?: NavItem[];
 };
 export type NavGroup = { label: string; items: NavItem[] };
@@ -47,20 +49,47 @@ export const visibleSettings = (role: string, hidden = NOTHING_HIDDEN) =>
 
 const matchesPath = (pathname: string, href: string) =>
   pathname === href || pathname.startsWith(`${href}/`);
-export function isNavigationCurrent(item: NavItem, pathname: string) {
-  if (item.excludes?.some((path) => matchesPath(pathname, path))) return false;
-  if (item.exact && pathname === item.href) return true;
+export function isNavigationCurrent(
+  item: Pick<NavItem, 'href' | 'exact' | 'matches'>,
+  pathname: string,
+) {
   return (
-    (!item.exact && matchesPath(pathname, item.href)) ||
+    (item.exact ? pathname === item.href : matchesPath(pathname, item.href)) ||
     (item.matches?.some((path) => matchesPath(pathname, path)) ?? false)
   );
 }
 
-export function navigationCurrentState(item: NavItem, pathname: string) {
-  if (!isNavigationCurrent(item, pathname)) return undefined;
-  return pathname === item.href ? 'page' : 'location';
+/** Where a page sits: its area, and the page of that area it belongs to. */
+export type NavTrail = { item: NavItem; child?: NavItem };
+
+/** How closely an entry names this address. The longest address wins, so every page has exactly one place. */
+const closeness = (item: NavItem, pathname: string) =>
+  [...(item.exact ? [] : [item.href]), ...(item.matches ?? [])]
+    .filter((path) => matchesPath(pathname, path))
+    .reduce((most, path) => Math.max(most, path.length), pathname === item.href ? Infinity : 0);
+
+export function currentTrail(groups: readonly NavGroup[], pathname: string): NavTrail | null {
+  let best: { trail: NavTrail; near: number } | null = null;
+  for (const item of groups.flatMap((group) => group.items)) {
+    // The area first, so a page of it that is just as close is the one named.
+    for (const trail of [{ item }, ...(item.children ?? []).map((child) => ({ item, child }))]) {
+      const near = closeness('child' in trail ? trail.child : trail.item, pathname);
+      const isCloser =
+        !best || near > best.near || (near === best.near && best.trail.item === item);
+      if (near > 0 && isCloser) best = { trail, near };
+    }
+  }
+  return best?.trail ?? null;
 }
 
+export const currentNavigation = (groups: readonly NavGroup[], pathname: string) =>
+  currentTrail(groups, pathname)?.item ?? null;
+
+/**
+ * Everything in Ensemus, in the order people look for it (ADR-081): a few areas by what they are about, and in each
+ * area its own pages. A page has one place here, whatever part of the product it was built in. Search, the header's
+ * path, the shortcuts on a person's page and "What you can do" all read this, so they cannot disagree.
+ */
 export function workspaceNavigation(input: {
   base: string;
   role: string;
@@ -71,169 +100,156 @@ export function workspaceNavigation(input: {
 }): NavGroup[] {
   const { base, role, hidden = NOTHING_HIDDEN } = input;
   const member = isRole(role);
-  const home: NavItem = {
-    href: base,
-    label: 'Home',
-    exact: true,
-    icon: 'home',
-    ...(member
-      ? {
-          matches: [`${base}/pulse`],
-          children: [
-            { href: base, label: 'Overview', icon: 'home', exact: true },
-            { href: `${base}/pulse`, label: 'Company Pulse', icon: 'usage' },
-          ],
-        }
-      : {}),
-  };
-  const work: NavItem = {
-    href: `${base}/work`,
-    label: 'Work',
-    icon: 'work',
-    matches: [`${base}/compose`, `${base}/studio/runs`],
-    children: [
-      { href: `${base}/work`, label: 'All work', icon: 'work' },
-      { href: `${base}/compose`, label: 'Work drafts', icon: 'arrow' },
-      { href: `${base}/studio/runs`, label: 'Workflow runs', icon: 'arrow' },
-    ],
-  };
-  const approvals: NavItem = {
-    href: `${base}/approvals`,
-    label: 'Approvals',
-    icon: 'approvals',
-    count: input.pending,
-    matches: [`${base}/external-actions`],
-    children: [
-      { href: `${base}/approvals`, label: 'Review requests', icon: 'approvals' },
-      { href: `${base}/external-actions`, label: 'External actions', icon: 'arrow' },
-    ],
-  };
-  const clients: NavItem = {
-    href: `${base}/clients`,
-    label: 'Clients and projects',
-    icon: 'clients',
-    matches: [`${base}/projects`],
-    ...(can(role, 'client_onboarding.start')
-      ? {
-          matches: [`${base}/projects`, `${base}/onboarding`],
-          children: [
-            {
-              href: `${base}/clients`,
-              label: 'Clients and projects',
-              icon: 'clients',
-              matches: [`${base}/projects`],
-            },
-            { href: `${base}/onboarding`, label: 'Client onboarding', icon: 'arrow' },
-          ],
-        }
-      : {}),
-  };
-  // Grouped by what someone came to do, not by how the product is built (ADR-080). Nothing is left out of
-  // the menu: a feature that is only linked from inside another page is one that nobody finds.
-  const groups: NavGroup[] = [
-    {
-      label: 'Every day',
-      items: [
-        home,
-        // Apart from Assistant work, which is everyone's: this is the one that is yours (ADR-079).
-        ...(member
-          ? [
-              {
-                href: `${base}/assistant`,
-                label: 'My assistant',
-                icon: 'assistants' as const,
-              },
-            ]
-          : []),
-        work,
-        approvals,
-        { href: `${base}/inbox`, label: 'Inbox', icon: 'inbox', count: input.unread },
-        { href: `${base}/meetings`, label: 'Meetings', icon: 'people' },
-      ],
-    },
-    {
-      label: 'Your company',
-      items: [
-        clients,
-        { href: `${base}/people`, label: 'People and teams', icon: 'people' },
-        ...(member
-          ? ([
-              {
-                href: `${base}/knowledge`,
-                label: 'Knowledge',
-                icon: 'knowledge',
-                matches: [`${base}/search`],
-              },
-              { href: `${base}/pages`, label: 'Pages', icon: 'knowledge' },
-              { href: `${base}/objects`, label: 'Custom records', icon: 'records' },
-              { href: `${base}/records`, label: 'Records from other tools', icon: 'records' },
-            ] satisfies NavItem[])
-          : []),
-      ],
-    },
-  ];
-  const helpers: NavItem[] = member
-    ? [
-        { href: `${base}/automation`, label: 'Automation', icon: 'studio' },
-        { href: `${base}/assistants`, label: 'Assistant work', icon: 'assistants' },
-        ...(hidden.has('skills')
-          ? []
-          : [{ href: `${base}/skills`, label: 'Skill catalog', icon: 'models' as const }]),
-      ]
-    : [];
-  if (can(role, 'agent.publish') || can(role, 'agent.run'))
-    helpers.push({
-      href: `${base}/studio`,
-      label: 'Automation Studio',
-      icon: 'studio',
-      excludes: [`${base}/studio/runs`],
-      matches: [
-        `${base}/settings/agents`,
-        ...(canProduct(role, 'pack.manage') ? [`${base}/packs`] : []),
-      ],
-      ...(canProduct(role, 'pack.manage')
-        ? {
-            children: [
-              { href: `${base}/studio`, label: 'Overview', icon: 'studio', exact: true },
-              { href: `${base}/studio/agents`, label: 'Assistant drafts', icon: 'arrow' },
-              { href: `${base}/studio/workflows`, label: 'Workflow drafts', icon: 'arrow' },
-              { href: `${base}/studio/reviews`, label: 'Publication reviews', icon: 'approvals' },
-              { href: `${base}/settings/agents`, label: 'Assistant versions', icon: 'arrow' },
-              { href: `${base}/packs`, label: 'Packs', icon: 'arrow' },
-            ],
-          }
-        : {}),
-    });
-  if (helpers.length > 0) groups.push({ label: 'Assistants and automation', items: helpers });
-  if (visibleSettings(role, hidden).length > 0)
-    groups.push({
-      label: 'Organization',
-      items: [
-        {
-          href: `${base}/settings`,
-          label: 'Administration',
-          icon: 'settings',
-          matches: [
-            `${base}/connections`,
-            `${base}/security`,
-            `${base}/license`,
-            `${base}/data`,
-            `${base}/get-started`,
-            `${base}/deployment`,
-          ],
-          excludes: [`${base}/settings/agents`, `${base}/settings/connections`],
-        },
-      ],
-    });
-  // Every member may connect their own mail and calendar (ADR-038 D5), so every member sees where.
-  const account: NavItem[] =
-    isRole(role) && !hidden.has('connections')
-      ? [{ href: `${base}/settings/connections`, label: 'My connections', icon: 'connections' }]
+  const page = (path: string, label: string, icon: NavigationIcon, matches: string[] = []) => ({
+    href: `${base}/${path}`,
+    label,
+    icon,
+    ...(matches.length > 0 ? { matches: matches.map((each) => `${base}/${each}`) } : {}),
+  });
+  /** The features of an area that work by themselves or save typing, which one list describes. */
+  const features = (home: AutomationHome) =>
+    member
+      ? automationAreas(role)
+          .filter((area) => area.home === home)
+          .map((area) => page(`automation/${area.path}`, area.title, area.icon))
       : [];
-  if (can(role, 'support.use'))
-    account.push({ href: `${base}/account`, label: 'Account and support', icon: 'usage' });
-  if (isRole(role)) account.push({ href: '/help', label: 'Help', icon: 'arrow' });
-  if (account.length > 0) groups.push({ label: 'Account', items: account });
+  const only = (allowed: boolean, ...items: NavItem[]) => (allowed ? items : []);
+  /** An area with nothing in it but itself is simply a page. */
+  const area = (item: NavItem, children: NavItem[]): NavItem =>
+    children.some((child) => child.href !== item.href) ? { ...item, children } : item;
+  const builds = can(role, 'agent.publish') || can(role, 'agent.run');
+  const packs = canProduct(role, 'pack.manage');
+
+  const daily: NavItem[] = [
+    area(
+      { href: base, label: 'Home', icon: 'home', exact: true },
+      only(member, page('pulse', 'Company Pulse', 'usage')),
+    ),
+    ...only(member, page('what-you-can-do', 'What you can do', 'all')),
+    // Apart from Assistants, which is everyone's: this is the one that is yours (ADR-079).
+    ...only(member, page('assistant', 'My assistant', 'assistants')),
+    area(page('work', 'Work', 'work'), [
+      page('work/repeating', 'Repeating work', 'work'),
+      page('compose', 'Work drafts', 'arrow'),
+      page('studio/runs', 'Workflow runs', 'arrow'),
+    ]),
+    {
+      ...area(page('approvals', 'Approvals', 'approvals'), [
+        page('external-actions', 'External actions', 'arrow'),
+        ...features('approvals'),
+      ]),
+      count: input.pending,
+    },
+    {
+      ...area(page('inbox', 'Inbox', 'inbox'), [
+        ...features('inbox'),
+        ...only(
+          member,
+          page('notifications', 'Email notifications', 'inbox'),
+          page('notifications/alerts', 'Telegram and phone alerts', 'inbox'),
+        ),
+      ]),
+      count: input.unread,
+    },
+    page('meetings', 'Meetings', 'people'),
+  ];
+  const company: NavItem[] = [
+    area(page('clients', 'Clients and projects', 'clients', ['projects']), [
+      ...only(
+        can(role, 'client_onboarding.start'),
+        page('onboarding', 'Client onboarding', 'arrow'),
+      ),
+      ...features('clients'),
+    ]),
+    page('people', 'People and teams', 'people'),
+    ...only(
+      member,
+      area(page('knowledge', 'Knowledge', 'knowledge', ['search']), [
+        page('knowledge/ask', 'Ask company knowledge', 'search'),
+        page('pages', 'Pages', 'knowledge'),
+        page('objects', 'Custom records', 'records'),
+        page('records', 'Records from other tools', 'records'),
+      ]),
+    ),
+  ];
+  const helpers: NavItem[] = only(
+    member,
+    area(page('assistants', 'Assistants', 'assistants'), [
+      // Under its own name, because the page is about their work and the area is about all of them.
+      page('assistants', 'Assistant work', 'assistants'),
+      ...only(
+        builds,
+        ...only(packs, page('studio/agents', 'Assistant drafts', 'arrow')),
+        page('settings/agents', 'Assistant versions', 'arrow'),
+      ),
+      ...features('assistants'),
+      ...only(
+        !hidden.has('skills'),
+        page('skills', 'Skill catalog', 'models', ['marketplace', 'sandbox']),
+      ),
+    ]),
+    area(page('automation', 'Automation', 'studio'), [
+      ...features('automation'),
+      ...only(builds, page('studio', 'Automation Studio', 'studio')),
+      ...only(
+        builds && packs,
+        page('studio/workflows', 'Workflow drafts', 'arrow'),
+        page('studio/reviews', 'Publication reviews', 'approvals'),
+        page('packs', 'Packs', 'arrow'),
+      ),
+    ]),
+  );
+  const groups: NavGroup[] = [
+    { label: 'Every day', items: daily },
+    { label: 'Your company', items: company },
+  ];
+  if (helpers.length > 0) groups.push({ label: 'Assistants and automation', items: helpers });
+
+  const settings: NavItem[] = [];
+  const administration = visibleSettings(role, hidden);
+  if (administration.length > 0)
+    settings.push(
+      area(
+        page('settings', 'Administration', 'settings'),
+        // The parts of one page. Each also names the place of the pages listed in it.
+        SETTINGS_GROUPS.flatMap(({ key, title }) => {
+          const inside = administration.filter((item) => item.group === key);
+          return inside.length > 0
+            ? [
+                {
+                  ...page(`settings#settings-${key}`, title, inside[0]!.icon),
+                  // People has its own place in the menu, and is linked from here too.
+                  matches: [
+                    ...inside.map((item) => item.path).filter((path) => path !== 'people'),
+                    ...(key === 'tools' ? ['collaboration'] : []),
+                  ].map((path) => `${base}/${path}`),
+                },
+              ]
+            : [];
+        }),
+      ),
+    );
+  // Every member may connect their own mail and calendar (ADR-038 D5), so every member sees where.
+  settings.push(
+    ...only(
+      member && !hidden.has('connections'),
+      page('settings/connections', 'My connections', 'connections'),
+    ),
+    ...only(
+      can(role, 'support.use'),
+      area(
+        page('account', 'Account and support', 'usage'),
+        accountDestinations(base.slice('/o/'.length), role).map(({ description: _, ...item }) => ({
+          ...item,
+          ...(item.href.endsWith('/billing')
+            ? { matches: [`${base}/account/invoices`, `${base}/account/credits`] }
+            : {}),
+        })),
+      ),
+    ),
+    ...only(member, { href: '/help', label: 'Help', icon: 'arrow' }),
+  );
+  if (settings.length > 0) groups.push({ label: 'Settings and help', items: settings });
   return groups;
 }
 
@@ -248,11 +264,3 @@ export function pendingDestination(current: string | null, label: string, pendin
 
 export const pendingDestinationText = (label: string | null, t: Text = ENGLISH) =>
   label ? t('Loading {label}', { label }) : '';
-
-export function currentNavigation(groups: readonly NavGroup[], pathname: string) {
-  for (const group of groups)
-    for (const item of group.items) {
-      if (isNavigationCurrent(item, pathname)) return item;
-    }
-  return null;
-}

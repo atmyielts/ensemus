@@ -2,7 +2,6 @@
 // A page keeps only a place's path, so a shared page shows each reader the ones they can open.
 import { workspaceNavigation, type NavigationIcon } from '../components/navigation-model';
 import type { HiddenArea } from './feature-off';
-import { say } from './i18n';
 import type { Text } from './text';
 
 export type Place = { place: string; label: string; icon: NavigationIcon };
@@ -19,10 +18,10 @@ export function placesFor(
   for (const item of menu.flatMap((group) =>
     group.items.flatMap((each) => [each, ...(each.children ?? [])]),
   )) {
-    if (!item.href.startsWith(start)) continue;
+    // A part of a page is a place in the menu, and not one to keep a shortcut to.
+    if (!item.href.startsWith(start) || item.href.includes('#')) continue;
     const place = item.href.slice(start.length);
-    if (!found.has(place))
-      found.set(place, { place, label: say(t.language, item.label), icon: item.icon });
+    if (!found.has(place)) found.set(place, { place, label: t(item.label), icon: item.icon });
   }
   return [...found.values()];
 }

@@ -264,13 +264,13 @@ function InvitationList({
                     }
                     tone="plain"
                     summary={t('Let them join')}
-                    summaryLabel={t('Confirm {email}', { email: invitation.email })}
+                    summaryLabel={t('Let them join: {email}', { email: invitation.email })}
                     consequence={t(
                       'Let {email} join. Someone holding this link signed in with this address, but nothing has proven the address is theirs. Only confirm if you have checked with them.',
                       { email: invitation.email },
                     )}
                     confirmLabel={t('Let them join')}
-                    confirmFullLabel={t('Confirm {email}', { email: invitation.email })}
+                    confirmFullLabel={t('Let them join: {email}', { email: invitation.email })}
                   />
                 )}
                 {open && (

@@ -22,7 +22,7 @@ Instead of placing every step by hand, you can say how a process goes and let an
 
 ## Ask for a draft
 
-1. Open **Automation Studio**, then **Workflow drafts**.
+1. In the menu, open **Automation**, then **Workflow drafts**.
 2. Under the list, choose **Describe a workflow in your own words**.
 3. Write how the process goes: who does what, who approves, and what proves it is done.
 4. Choose the assistant and select **Ask for a draft**.

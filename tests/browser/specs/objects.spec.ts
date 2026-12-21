@@ -167,7 +167,7 @@ test.describe('custom record native forms', () => {
       .check();
     await page.getByRole('button', { name: 'Save record', exact: true }).click();
     await expect(page.getByRole('alert')).toHaveText(
-      'Confirm it is you with your authenticator app, then try again.',
+      'Confirm it is you with your authenticator app, then try again. No app yet? Add one under Account security.',
     );
     await expect(page.getByLabel('Record name', { exact: true })).toHaveValue(
       'My retained record name',

@@ -33,7 +33,7 @@ export default async function ClientPortalPage({
   const base = `/o/${organizationId}`;
   return (
     <>
-      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`${base}/clients`}>{t('Clients and projects')}</BackLink>
       <PageHead
         title={t('Client portal')}
         description={t(

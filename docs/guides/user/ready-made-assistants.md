@@ -17,7 +17,7 @@ Owners and admins can install a ready-made assistant for a department: an accoun
 
 ## Install one
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open ready-made assistants**.
+1. In the menu, open **Assistants**, then **Ready-made assistants**.
 2. Press **Install** on the one you want.
 3. Follow **Review the draft**. In the Studio, check what it says, give it a budget, and publish it as you would any assistant.
 4. Follow **turn its rules on** and turn on the rules you want.

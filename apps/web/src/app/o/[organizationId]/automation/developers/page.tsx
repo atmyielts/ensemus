@@ -81,7 +81,7 @@ export default async function DevelopersPage({
   const nameOf = (id: string) => members.find((m) => m.id === id)?.name ?? t('a former member');
   return (
     <>
-      <BackLink href={`/o/${organizationId}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`/o/${organizationId}/settings`}>{t('Administration')}</BackLink>
       <PageHead
         title={t('API keys and webhooks')}
         description={t(

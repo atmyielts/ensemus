@@ -1581,10 +1581,6 @@ export const AUTOMATION: Phrases = {
     uz: 'Róyxatda yóqmi? Vazifa sahifasining manzilini qóying',
     ru: 'Нет в списке? Вставьте адрес страницы задачи',
   },
-  'For your clients': { uz: 'Mijozlar uçun', ru: 'Для клиентов' },
-  'Done for you': { uz: 'Óz-ózidan bajariladigan işlar', ru: 'Делается само' },
-  'Your assistants': { uz: 'Yordamçilaringiz', ru: 'Ваши ассистенты' },
-  'Checks and other systems': { uz: 'Nazorat va boşqa tizimlar', ru: 'Контроль и другие системы' },
   'Copy this address now and send it to your contact. It is shown only once, and works for 90 days.':
     {
       uz: 'Bu manzilni hozir nusxalab, mijoz vakiliga yuboring. U faqat bir marta kórsatiladi va 90 kun amal qiladi.',

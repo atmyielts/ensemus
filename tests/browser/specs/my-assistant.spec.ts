@@ -37,7 +37,7 @@ test('says who can switch it on, and keeps a name to the person who gave it', as
   await expect(main).toContainText('Olga Owner can switch it on.');
   await main.getByText('Make it yours').click();
   await main.getByLabel('What you call it').fill('Dilnoza');
-  await main.getByRole('button', { name: 'Save' }).click();
+  await main.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Dilnoza' })).toBeVisible();
   expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(0);
 

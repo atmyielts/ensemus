@@ -27623,27 +27623,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Approvals"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open approval rules"
+              "v": "Approval rules"
             },
             {
               "t": "text",
@@ -27836,28 +27828,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasining pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Tasdiqlaş"
                 },
                 {
                   "t": "text",
-                  "v": ", keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Tasdiqlaş qoidalarini oçiş"
+                  "v": "Tasdiqlaş qoidalari"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -28031,19 +28019,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Согласования"
                 },
                 {
                   "t": "text",
@@ -28051,7 +28031,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть правила согласования"
+                  "v": "Правила согласования"
                 },
                 {
                   "t": "text",
@@ -32383,27 +32363,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Inbox"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open your digests"
+              "v": "Your digests"
             },
             {
               "t": "text",
@@ -32556,28 +32528,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasining pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Xabarlar"
                 },
                 {
                   "t": "text",
-                  "v": ", keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Xulosalarni oçiş"
+                  "v": "Xulosalaringiz"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -32735,19 +32703,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Входящие"
                 },
                 {
                   "t": "text",
@@ -32755,7 +32715,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть сводки"
+                  "v": "Ваши сводки"
                 },
                 {
                   "t": "text",
@@ -32919,15 +32879,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
-            },
-            {
-              "t": "strong",
-              "v": "Work"
-            },
-            {
-              "t": "text",
-              "v": ", follow "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
@@ -32935,11 +32887,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " at the bottom of the page, then "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Open rules"
+              "v": "Rules"
             },
             {
               "t": "text",
@@ -33357,12 +33309,8 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasi pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
@@ -33370,15 +33318,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " havolasini, keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Qoidalarni oçiş"
+                  "v": "Qoidalar"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -33773,15 +33721,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
-                },
-                {
-                  "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
@@ -33793,7 +33733,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть правила"
+                  "v": "Правила"
                 },
                 {
                   "t": "text",
@@ -34222,27 +34162,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Clients and projects"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open shared inboxes"
+              "v": "Shared inboxes"
             },
             {
               "t": "text",
@@ -34455,28 +34387,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasining pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Mijozlar va loyihalar"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini, keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Umumiy poçta qutilarini oçiş"
+                  "v": "Umumiy poçta qutilari"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -34674,19 +34602,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Клиенты и проекты"
                 },
                 {
                   "t": "text",
@@ -34694,7 +34614,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть общие почтовые ящики"
+                  "v": "Общие почтовые ящики"
                 },
                 {
                   "t": "text",
@@ -34927,27 +34847,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Assistants"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open ready-made assistants"
+              "v": "Ready-made assistants"
             },
             {
               "t": "text",
@@ -35118,28 +35030,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasi pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Yordamçilar"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini, keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Tayyor yordamçilarni oçiş"
+                  "v": "Tayyor yordamçilar"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -35295,19 +35203,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Ассистенты"
                 },
                 {
                   "t": "text",
@@ -35315,7 +35215,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть готовых ассистентов"
+                  "v": "Готовые ассистенты"
                 },
                 {
                   "t": "text",
@@ -35488,27 +35388,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Assistants"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open example tasks"
+              "v": "Example tasks"
             },
             {
               "t": "text",
@@ -35645,28 +35537,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasining pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Yordamçilar"
                 },
                 {
                   "t": "text",
-                  "v": ", keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Namunaviy topşiriqlarni oçiş"
+                  "v": "Namunaviy topşiriqlar"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -35792,19 +35680,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Ассистенты"
                 },
                 {
                   "t": "text",
@@ -35812,7 +35692,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть примеры заданий"
+                  "v": "Примеры заданий"
                 },
                 {
                   "t": "text",
@@ -35960,27 +35840,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Administration"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open API keys and webhooks"
+              "v": "API keys and webhooks"
             },
             {
               "t": "text",
@@ -36445,28 +36317,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasining pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Boşqaruv"
                 },
                 {
                   "t": "text",
-                  "v": ", keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "API kalitlari va webhooklarni oçiş"
+                  "v": "API kalitlari va webhooklar"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -36924,19 +36792,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Администрирование"
                 },
                 {
                   "t": "text",
@@ -36944,7 +36804,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть ключи API и вебхуки"
+                  "v": "Ключи API и вебхуки"
                 },
                 {
                   "t": "text",
@@ -37419,27 +37279,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "On "
+            "v": "In the menu, open "
           },
           {
             "t": "strong",
-            "v": "Work"
+            "v": "Assistants"
           },
           {
             "t": "text",
-            "v": ", follow "
+            "v": ", then "
           },
           {
             "t": "strong",
-            "v": "Automation"
-          },
-          {
-            "t": "text",
-            "v": " at the bottom of the page, then "
-          },
-          {
-            "t": "strong",
-            "v": "Open assistant memory"
+            "v": "Assistant memory"
           },
           {
             "t": "text",
@@ -37559,28 +37411,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
-                "t": "strong",
-                "v": "Vazifalar"
-              },
-              {
                 "t": "text",
-                "v": " sahifasining pastidagi "
+                "v": "Menyuda "
               },
               {
                 "t": "strong",
-                "v": "Avtomatlaştiriş"
+                "v": "Yordamçilar"
               },
               {
                 "t": "text",
-                "v": ", keyin "
+                "v": " bólimini, keyin "
               },
               {
                 "t": "strong",
-                "v": "Yordamçilar xotirasini oçiş"
+                "v": "Yordamçilar xotirasi"
               },
               {
                 "t": "text",
-                "v": " havolasini bosing."
+                "v": " sahifasini oçing."
               }
             ]
           },
@@ -37697,19 +37545,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Внизу страницы "
+                "v": "В меню откройте раздел "
               },
               {
                 "t": "strong",
-                "v": "Задачи"
-              },
-              {
-                "t": "text",
-                "v": " нажмите "
-              },
-              {
-                "t": "strong",
-                "v": "Автоматизация"
+                "v": "Ассистенты"
               },
               {
                 "t": "text",
@@ -37717,7 +37557,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Открыть память ассистентов"
+                "v": "Память ассистентов"
               },
               {
                 "t": "text",
@@ -37840,27 +37680,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "On "
+            "v": "In the menu, open "
           },
           {
             "t": "strong",
-            "v": "Work"
+            "v": "Assistants"
           },
           {
             "t": "text",
-            "v": ", follow "
+            "v": ", then "
           },
           {
             "t": "strong",
-            "v": "Automation"
-          },
-          {
-            "t": "text",
-            "v": " at the bottom of the page, then "
-          },
-          {
-            "t": "strong",
-            "v": "Open assistant cost and quality"
+            "v": "Assistant cost and quality"
           },
           {
             "t": "text",
@@ -37973,28 +37805,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
-                "t": "strong",
-                "v": "Vazifalar"
-              },
-              {
                 "t": "text",
-                "v": " sahifasining pastidagi "
+                "v": "Menyuda "
               },
               {
                 "t": "strong",
-                "v": "Avtomatlaştiriş"
+                "v": "Yordamçilar"
               },
               {
                 "t": "text",
-                "v": ", keyin "
+                "v": " bólimini, keyin "
               },
               {
                 "t": "strong",
-                "v": "Xarajat va sifatni oçiş"
+                "v": "Yordamçilar xarajati va sifati"
               },
               {
                 "t": "text",
-                "v": " havolasini bosing. Oxirgi 7, 30 yoki 90 kunni tanlang."
+                "v": " sahifasini oçing. Oxirgi 7, 30 yoki 90 kunni tanlang."
               }
             ]
           },
@@ -38104,19 +37932,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Внизу страницы "
+                "v": "В меню откройте раздел "
               },
               {
                 "t": "strong",
-                "v": "Задачи"
-              },
-              {
-                "t": "text",
-                "v": " нажмите "
-              },
-              {
-                "t": "strong",
-                "v": "Автоматизация"
+                "v": "Ассистенты"
               },
               {
                 "t": "text",
@@ -38124,7 +37944,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Открыть расходы и качество"
+                "v": "Расходы и качество работы ассистентов"
               },
               {
                 "t": "text",
@@ -38249,15 +38069,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
-            },
-            {
-              "t": "strong",
-              "v": "Work"
-            },
-            {
-              "t": "text",
-              "v": ", follow "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
@@ -38265,11 +38077,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": " at the bottom of the page, then "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Open handoffs between assistants"
+              "v": "Handoffs between assistants"
             },
             {
               "t": "text",
@@ -38392,12 +38204,8 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasining pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
@@ -38405,15 +38213,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": ", keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Topşirişlarni oçiş"
+                  "v": "Vazifani yordamçidan yordamçiga topşiriş"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -38525,15 +38333,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
-                },
-                {
-                  "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
@@ -38545,7 +38345,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть передачу задач"
+                  "v": "Передача задач между ассистентами"
                 },
                 {
                   "t": "text",
@@ -38717,15 +38517,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "On "
-          },
-          {
-            "t": "strong",
-            "v": "Work"
-          },
-          {
-            "t": "text",
-            "v": ", follow "
+            "v": "In the menu, open "
           },
           {
             "t": "strong",
@@ -38733,11 +38525,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " at the bottom of the page, then "
+            "v": ", then "
           },
           {
             "t": "strong",
-            "v": "Open retried runs"
+            "v": "Retried runs"
           },
           {
             "t": "text",
@@ -38825,12 +38617,8 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
-                "t": "strong",
-                "v": "Vazifalar"
-              },
-              {
                 "t": "text",
-                "v": " sahifasi pastidagi "
+                "v": "Menyuda "
               },
               {
                 "t": "strong",
@@ -38838,15 +38626,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " havolasini, keyin "
+                "v": " bólimini, keyin "
               },
               {
                 "t": "strong",
-                "v": "Qayta işga tuşirişlarni oçiş"
+                "v": "Qayta işga tuşirişlar"
               },
               {
                 "t": "text",
-                "v": " havolasini bosing."
+                "v": " sahifasini oçing."
               }
             ]
           }
@@ -38931,15 +38719,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Внизу страницы "
-              },
-              {
-                "t": "strong",
-                "v": "Задачи"
-              },
-              {
-                "t": "text",
-                "v": " нажмите "
+                "v": "В меню откройте раздел "
               },
               {
                 "t": "strong",
@@ -38951,7 +38731,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Открыть повторные запуски"
+                "v": "Повторные запуски"
               },
               {
                 "t": "text",
@@ -40914,27 +40694,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Clients and projects"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open client portal"
+              "v": "Client portal"
             },
             {
               "t": "text",
@@ -41103,28 +40875,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasining pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Mijozlar va loyihalar"
                 },
                 {
                   "t": "text",
-                  "v": ", keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Mijoz sahifasini oçiş"
+                  "v": "Mijoz sahifasi"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " bólimini oçing."
                 }
               ],
               [
@@ -41278,19 +41046,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Клиенты и проекты"
                 },
                 {
                   "t": "text",
@@ -41298,7 +41058,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть страницу клиента"
+                  "v": "Страница клиента"
                 },
                 {
                   "t": "text",
@@ -41478,27 +41238,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Clients and projects"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open document templates"
+              "v": "Document templates"
             },
             {
               "t": "text",
@@ -41600,28 +41352,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasining pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Mijozlar va loyihalar"
                 },
                 {
                   "t": "text",
-                  "v": ", keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Hujjat şablonlarini oçiş"
+                  "v": "Hujjat şablonlari"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -41716,19 +41464,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Клиенты и проекты"
                 },
                 {
                   "t": "text",
@@ -41736,7 +41476,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть шаблоны документов"
+                  "v": "Шаблоны документов"
                 },
                 {
                   "t": "text",
@@ -41849,27 +41589,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Administration"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open audit export"
+              "v": "Audit export"
             },
             {
               "t": "text",
@@ -41976,28 +41708,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasining pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Boşqaruv"
                 },
                 {
                   "t": "text",
-                  "v": ", keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Tarix eksportini oçiş"
+                  "v": "Amallar tarixi eksporti"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -42097,19 +41825,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Администрирование"
                 },
                 {
                   "t": "text",
@@ -42117,7 +41837,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть экспорт истории"
+                  "v": "Экспорт истории действий"
                 },
                 {
                   "t": "text",
@@ -42235,27 +41955,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Work"
+              "v": "Clients and projects"
             },
             {
               "t": "text",
-              "v": ", follow "
+              "v": ", then "
             },
             {
               "t": "strong",
-              "v": "Automation"
-            },
-            {
-              "t": "text",
-              "v": " at the bottom of the page, then "
-            },
-            {
-              "t": "strong",
-              "v": "Open Payme and Click links"
+              "v": "Payme and Click links"
             },
             {
               "t": "text",
@@ -42414,28 +42126,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Vazifalar"
-                },
-                {
                   "t": "text",
-                  "v": " sahifasi pastidagi "
+                  "v": "Menyuda "
                 },
                 {
                   "t": "strong",
-                  "v": "Avtomatlaştiriş"
+                  "v": "Mijozlar va loyihalar"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini, keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
-                  "v": "Payme va Click havolalarini oçiş"
+                  "v": "Payme va Click havolalari"
                 },
                 {
                   "t": "text",
-                  "v": " havolasini bosing."
+                  "v": " sahifasini oçing."
                 }
               ],
               [
@@ -42579,19 +42287,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Внизу страницы "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Задачи"
-                },
-                {
-                  "t": "text",
-                  "v": " нажмите "
-                },
-                {
-                  "t": "strong",
-                  "v": "Автоматизация"
+                  "v": "Клиенты и проекты"
                 },
                 {
                   "t": "text",
@@ -42599,7 +42299,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Открыть ссылки Payme и Click"
+                  "v": "Ссылки Payme и Click"
                 },
                 {
                   "t": "text",
@@ -93479,11 +93179,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Open "
+            "v": "In the menu, open "
           },
           {
             "t": "strong",
-            "v": "Automation Studio"
+            "v": "Assistants"
           },
           {
             "t": "text",
@@ -104104,11 +103804,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Open "
+            "v": "In the menu, open "
           },
           {
             "t": "strong",
-            "v": "Assistant work"
+            "v": "Assistants"
           },
           {
             "t": "text",
@@ -104312,12 +104012,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "text",
+                "v": "Menyuda "
+              },
+              {
                 "t": "strong",
-                "v": "Yordamçilar işi"
+                "v": "Yordamçilar"
               },
               {
                 "t": "text",
-                "v": " sahifasini oçing. Pastda "
+                "v": " bólimini oçing. Pastda "
               },
               {
                 "t": "strong",
@@ -104518,11 +104222,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Откройте раздел "
+                "v": "В меню откройте раздел "
               },
               {
                 "t": "strong",
-                "v": "Работа ассистентов"
+                "v": "Ассистенты"
               },
               {
                 "t": "text",
@@ -104738,11 +104442,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "Open "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Assistant work"
+              "v": "Assistants"
             },
             {
               "t": "text",
@@ -104938,12 +104642,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
+                  "t": "text",
+                  "v": "Menyuda "
+                },
+                {
                   "t": "strong",
-                  "v": "Yordamçilar işi"
+                  "v": "Yordamçilar"
                 },
                 {
                   "t": "text",
-                  "v": " sahifasini, keyin "
+                  "v": " bólimini, keyin "
                 },
                 {
                   "t": "strong",
@@ -105136,11 +104844,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Откройте раздел "
+                  "v": "В меню откройте раздел "
                 },
                 {
                   "t": "strong",
-                  "v": "Работа ассистентов"
+                  "v": "Ассистенты"
                 },
                 {
                   "t": "text",
@@ -105374,11 +105082,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "Open "
+              "v": "In the menu, open "
             },
             {
               "t": "strong",
-              "v": "Automation Studio"
+              "v": "Automation"
             },
             {
               "t": "text",
@@ -108363,7 +108071,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Automation Studio"
+            "v": "Automation"
           },
           {
             "t": "text",

@@ -40,5 +40,6 @@ export function blocksOnScreen(
   const work: PageBlock = queue ?? { id: 'work', kind: 'work' };
   if (selected) return [work];
   const rest = shown.filter((block) => block.kind !== 'news' && block.kind !== 'pulse');
-  return queue ? rest : [work, ...rest];
+  // On Home, whoever asked for the queue sees it first. A page somebody made keeps the order they gave it.
+  return isHome ? [work, ...rest.filter((block) => block !== work)] : rest;
 }

@@ -17,7 +17,7 @@ Owners and admins can let another system read work with an API key, and make wor
 
 ## Make an API key
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open API keys and webhooks**.
+1. In the menu, open **Administration**, then **API keys and webhooks**.
 2. In **New API key**, give it a name. Under **Reads work as**, choose a member.
 3. Tick **It may also make work and comments, as me** only if the system needs that. The key then acts as you, and the member you chose does not count.
 4. Press **Make API key** and copy the key. It is shown only once.

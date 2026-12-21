@@ -27,7 +27,7 @@ export default async function AgentDraftsPage({
     base = `/o/${organizationId}/studio`;
   return (
     <>
-      <BackLink href={base}>{t('Automation Studio')}</BackLink>
+      <BackLink href={`/o/${organizationId}/assistants`}>{t('Assistant work')}</BackLink>
       <PageHead
         title={t('Assistant drafts')}
         description={t(

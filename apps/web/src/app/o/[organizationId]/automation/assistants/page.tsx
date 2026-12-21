@@ -28,7 +28,7 @@ export default async function AssistantTemplatesPage({
   const base = `/o/${organizationId}`;
   return (
     <>
-      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`${base}/assistants`}>{t('Assistant work')}</BackLink>
       <PageHead
         title={t('Ready-made assistants')}
         description={t(

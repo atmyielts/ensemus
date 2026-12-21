@@ -14,16 +14,24 @@ import {
 import { LanguageSwitch } from '@/components/language-switch';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
+import { ChevronRightIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import {
-  currentNavigation,
-  isNavigationCurrent,
-  navigationCurrentState,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useState,
+  type ReactNode,
+} from 'react';
+import {
+  currentTrail,
   pendingDestination,
   pendingDestinationText,
   type NavGroup,
   type NavItem,
+  type NavTrail,
 } from './navigation-model';
 import { useLiveCount } from './live-workspace';
 import { NavigationIcon } from './navigation-icon';
@@ -75,15 +83,14 @@ function Pending({ label, showLabel = true }: { label: string; showLabel?: boole
 
 function NavigationLink({
   item,
-  pathname,
+  current,
   child = false,
 }: {
   item: NavItem;
-  pathname: string;
+  current: 'page' | 'location' | undefined;
   child?: boolean;
 }) {
   const t = useText('shell');
-  const current = navigationCurrentState(item, pathname);
   const { hydrated, open, isMobile } = useSidebar();
   const live = useLiveCount(item.icon, item.count);
   // A child link repeats its parent's place, and has never carried the number twice.
@@ -92,7 +99,7 @@ function NavigationLink({
     <SidebarMenuButton
       asChild
       isActive={Boolean(current)}
-      className="h-auto min-h-8 w-full whitespace-normal font-normal"
+      className="h-auto min-h-8 w-full min-w-0 flex-1 whitespace-normal font-normal"
     >
       <Link
         href={item.href}
@@ -130,8 +137,67 @@ function NavigationLink({
   );
 }
 
+/**
+ * One area and, when it is open, its pages (ADR-081). The area somebody is in is open by itself, so this works
+ * without scripts; with them, any other can be opened to see what is inside without leaving the page.
+ */
+function NavigationArea({ item, trail, pathname }: NavigationAreaProps) {
+  const t = useText('shell');
+  const { hydrated, open, isMobile } = useSidebar();
+  const id = useId();
+  const isHere = trail?.item === item;
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const isOpen = chosen ?? isHere;
+  const children = item.children ?? [];
+  // The narrow sidebar has icons only, so there the area itself stands for its first page.
+  const listsItself =
+    isOpen && (open || isMobile) && children.some(({ href }) => href === item.href);
+  const at = (href: string) => (pathname === href ? 'page' : 'location');
+  return (
+    <SidebarMenuItem>
+      <div className="flex items-center">
+        <NavigationLink
+          item={item}
+          current={!isHere ? undefined : listsItself ? 'location' : at(item.href)}
+        />
+        {children.length > 0 && hydrated && (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="shrink-0 text-muted-foreground max-[767px]:size-11 min-[768px]:in-data-[sidebar-state=collapsed]:hidden"
+            aria-expanded={isOpen}
+            aria-controls={id}
+            aria-label={t('Pages in {label}', { label: item.label })}
+            onClick={() => setChosen(!isOpen)}
+          >
+            <ChevronRightIcon
+              aria-hidden="true"
+              className={`transition-transform duration-150 ease-out motion-reduce:transition-none ${isOpen ? 'rotate-90' : ''}`}
+            />
+          </Button>
+        )}
+      </div>
+      {children.length > 0 && (
+        <ul className="nav-children" id={id} hidden={!isOpen}>
+          {children.map((child) => (
+            <li key={child.href}>
+              <NavigationLink
+                item={child}
+                current={trail?.child === child ? at(child.href) : undefined}
+                child
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </SidebarMenuItem>
+  );
+}
+type NavigationAreaProps = { item: NavItem; trail: NavTrail | null; pathname: string };
+
 export function MainNav({ groups, label = 'Main' }: { groups: NavGroup[]; label?: string }) {
   const pathname = usePathname();
+  const trail = currentTrail(groups, pathname);
   return (
     <nav className="nav" aria-label={label}>
       {groups.map((group) => (
@@ -139,20 +205,7 @@ export function MainNav({ groups, label = 'Main' }: { groups: NavGroup[]; label?
           <SidebarGroupLabel className="nav-group-label h-6 px-3">{group.label}</SidebarGroupLabel>
           <SidebarMenu className="nav-items">
             {group.items.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <NavigationLink item={item} pathname={pathname} />
-                {item.children && isNavigationCurrent(item, pathname) && (
-                  <ul className="nav-children">
-                    {item.children
-                      .filter((child) => child.href !== item.href)
-                      .map((child) => (
-                        <li key={child.href}>
-                          <NavigationLink item={child} pathname={pathname} child />
-                        </li>
-                      ))}
-                  </ul>
-                )}
-              </SidebarMenuItem>
+              <NavigationArea key={item.href} item={item} trail={trail} pathname={pathname} />
             ))}
           </SidebarMenu>
         </SidebarGroup>
@@ -162,7 +215,13 @@ export function MainNav({ groups, label = 'Main' }: { groups: NavGroup[]; label?
 }
 
 /** One shortcut, with the same live count as the full navigation. */
-function MobileShortcut({ item, pathname }: { item: NavItem; pathname: string }) {
+function MobileShortcut({
+  item,
+  current,
+}: {
+  item: NavItem;
+  current: 'page' | 'location' | undefined;
+}) {
   const t = useText('shell');
   const count = useLiveCount(item.icon, item.count);
   return (
@@ -171,7 +230,7 @@ function MobileShortcut({ item, pathname }: { item: NavItem; pathname: string })
       variant="ghost"
       className="mobile-destination text-[11px] text-muted-foreground"
     >
-      <Link href={item.href} aria-current={navigationCurrentState(item, pathname)}>
+      <Link href={item.href} aria-current={current}>
         <span className="mobile-destination-icon">
           <NavigationIcon name={item.icon} />
           {count ? (
@@ -199,6 +258,7 @@ export function MobileWorkspaceNavigation({
   const t = useText('shell');
   const pathname = usePathname();
   const items = groups.flatMap((group) => group.items);
+  const here = currentTrail(groups, pathname)?.item;
   const shortcuts = ['home', 'work', 'approvals', 'inbox'] as const;
 
   return (
@@ -206,7 +266,9 @@ export function MobileWorkspaceNavigation({
       <nav className="mobile-shortcuts" aria-label={t('Workspace shortcuts')}>
         {shortcuts.map((icon) => {
           const item = items.find((entry) => entry.icon === icon);
-          return item ? <MobileShortcut key={item.href} item={item} pathname={pathname} /> : null;
+          if (!item) return null;
+          const current = item !== here ? undefined : pathname === item.href ? 'page' : 'location';
+          return <MobileShortcut key={item.href} item={item} current={current} />;
         })}
       </nav>
       {children}
@@ -226,7 +288,10 @@ export function WorkspaceContext({
 }) {
   const t = useText('shell');
   const pathname = usePathname();
-  const current = currentNavigation(groups, pathname);
+  const trail = currentTrail(groups, pathname);
+  const current = trail?.item;
+  // The page of the area, unless that is the area's own first page.
+  const inside = trail?.child?.href === current?.href ? undefined : trail?.child;
   const { open, hydrated } = useSidebar();
   return (
     <header className="workspace-context" aria-label={t('Workspace header')}>
@@ -254,6 +319,16 @@ export function WorkspaceContext({
           <Link href={current.href}>{current.label}</Link>
         ) : (
           <span>{current?.label ?? t('Workspace')}</span>
+        )}
+        {inside && (
+          <>
+            <span aria-hidden="true">/</span>
+            {pathname === inside.href ? (
+              <span>{inside.label}</span>
+            ) : (
+              <Link href={inside.href}>{inside.label}</Link>
+            )}
+          </>
         )}
       </div>
       <div className="workspace-tools">

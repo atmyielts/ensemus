@@ -17,7 +17,7 @@ You can fill in a service contract, an act of completed work or an invoice, in U
 
 ## Make a document
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open document templates**.
+1. In the menu, open **Clients and projects**, then **Document templates**.
 2. Choose the document and the language.
 3. Fill in the fields you know. Empty ones become blanks to fill by hand.
 4. Enter the ID of the work to save it on, from the work's page.

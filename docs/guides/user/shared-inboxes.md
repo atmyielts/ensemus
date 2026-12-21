@@ -17,7 +17,7 @@ Mail to a shared address, such as your support address, becomes work. A reply is
 
 ## Set up a shared inbox (owners and admins)
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open shared inboxes**.
+1. In the menu, open **Clients and projects**, then **Shared inboxes**.
 2. Fill in **New shared inbox**: its name, the address people write to, and who it files work as.
 3. To get drafted replies, also pick who approves replies and the email connection they go out through.
 4. Press **Set up inbox**, and copy the forwarding address it shows. It is shown only once.

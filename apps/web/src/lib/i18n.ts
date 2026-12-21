@@ -1,6 +1,7 @@
 // Languages a person can choose (ADR-050). English is the source; anything without a translation stays in
 // English rather than being guessed. Translations are a first pass and need a native speaker's review.
 import type { NavGroup, NavItem } from '../components/navigation-model';
+import type { Text } from './text';
 import type { Language } from './languages';
 
 export {
@@ -18,16 +19,16 @@ const UZ: Dictionary = {
   'Every day': 'Kundalik işlar',
   'Your company': 'Kompaniya',
   'Assistants and automation': 'Yordamçilar va avtomatlaştiriş',
+  'Settings and help': 'Sozlamalar va yordam',
+  'What you can do': 'Nimalar qilsa bóladi',
   Workspace: 'Iş maydoni',
   Home: 'Boş sahifa',
-  Overview: 'Umumiy kóriniş',
   'Company Pulse': 'Kompaniya holati',
   Work: 'Vazifalar',
   'All work': 'Barça vazifalar',
   'Work drafts': 'Vazifa qoralamalari',
   'Workflow runs': 'Işga tuşirilgan jarayonlar',
   Approvals: 'Tasdiqlaş',
-  'Review requests': 'Tasdiq sórovlari',
   'External actions': 'Taşqi tizimlardagi amallar',
   Meetings: 'Uçraşuvlar',
   'People and teams': 'Xodimlar va jamoalar',
@@ -68,16 +69,16 @@ const RU: Dictionary = {
   'Every day': 'Каждый день',
   'Your company': 'Компания',
   'Assistants and automation': 'Ассистенты и автоматизация',
+  'Settings and help': 'Настройки и помощь',
+  'What you can do': 'Что здесь можно сделать',
   Workspace: 'Рабочее пространство',
   Home: 'Главная',
-  Overview: 'Обзор',
   'Company Pulse': 'Пульс компании',
   Work: 'Задачи',
   'All work': 'Все задачи',
   'Work drafts': 'Черновики задач',
   'Workflow runs': 'Запущенные процессы',
   Approvals: 'Согласования',
-  'Review requests': 'Запросы на согласование',
   'External actions': 'Действия во внешних системах',
   Meetings: 'Встречи',
   'People and teams': 'Сотрудники и команды',
@@ -121,20 +122,21 @@ export function say(language: Language, english: string): string {
   return language === 'en' ? english : (DICTIONARIES[language][english] ?? english);
 }
 
-const translateItem = (language: Language, item: NavItem): NavItem => ({
+const translateItem = (t: Text, item: NavItem): NavItem => ({
   ...item,
-  label: say(language, item.label),
-  ...(item.children
-    ? { children: item.children.map((child) => translateItem(language, child)) }
-    : {}),
+  label: t(item.label),
+  ...(item.children ? { children: item.children.map((child) => translateItem(t, child)) } : {}),
 });
 
-/** Only the words change: every destination, count and match stays exactly as built. */
-export function translateNavigation(groups: readonly NavGroup[], language: Language): NavGroup[] {
-  if (language === 'en') return [...groups];
+/**
+ * Only the words change: every destination, count and match stays exactly as built. The words come with the page's
+ * own, because the menu names many pages by their title and no phrase is written twice.
+ */
+export function translateNavigation(groups: readonly NavGroup[], t: Text): NavGroup[] {
+  if (t.language === 'en') return [...groups];
   return groups.map((group) => ({
-    label: say(language, group.label),
-    items: group.items.map((item) => translateItem(language, item)),
+    label: t(group.label),
+    items: group.items.map((item) => translateItem(t, item)),
   }));
 }
 

@@ -10,7 +10,7 @@ Har bir qadamning óz tasdiqlovçisi bor, bu ózgarmaydi. Bundan taşqari, kompa
 
 ## Ikkinçi xodim roziligini talab qiliş (taşkilot egalari va administratorlar)
 
-1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Tasdiqlaş qoidalarini oçiş** havolasini bosing.
+1. Menyuda **Tasdiqlaş** bólimini, keyin **Tasdiqlaş qoidalari** sahifasini oçing.
 2. **Ikkinçi xodim roziligi kerak bólgan qadamlar** bólimida **Ensemus’dan taşqariga yuboriladigan yoki taşqi tizimlarda ózgartiriladigan hamma narsa** bandini belgilang yoki qadamlarning nomini yozing.
 3. **Saqlaş** tugmasini bosing.
 

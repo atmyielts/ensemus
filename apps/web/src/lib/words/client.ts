@@ -912,6 +912,7 @@ export const CLIENT_WORDS = {
     'No workspaces available.',
     'Nothing you saved has been lost, and the rest of Ensemus should still work. Try this page again, or go back to Home and carry on from there.',
     'Open workspace list',
+    'Pages in {label}',
     'Search',
     'Search the company',
     'Show it now',

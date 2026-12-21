@@ -61,9 +61,7 @@ export default async function ProcessRunsPage({
   }
   return (
     <>
-      <BackLink href={builder ? `/o/${organizationId}/studio` : `/o/${organizationId}/work`}>
-        {builder ? t('Automation Studio') : t('Work')}
-      </BackLink>
+      <BackLink href={`/o/${organizationId}/work`}>{t('Work')}</BackLink>
       <PageHead
         title={t('Workflow runs')}
         description={t(

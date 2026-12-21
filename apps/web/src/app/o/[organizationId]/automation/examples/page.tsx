@@ -18,7 +18,7 @@ export default async function ExampleTasksPage({
   const base = `/o/${organizationId}`;
   return (
     <>
-      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`${base}/assistants`}>{t('Assistant work')}</BackLink>
       <PageHead
         title={t('Example tasks')}
         description={t(

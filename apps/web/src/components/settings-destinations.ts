@@ -170,4 +170,21 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
     icon: 'safety',
     any: ['egress.view'],
   },
+  {
+    path: 'automation/developers',
+    group: 'tools',
+    icon: 'connections',
+    label: 'API keys and webhooks',
+    description: 'Let another system read work with a key, and tell it when work changes.',
+    any: ['member.manage'],
+  },
+  {
+    path: 'automation/audit',
+    group: 'company',
+    icon: 'safety',
+    label: 'Audit export',
+    description:
+      'Download a range of your company’s audit log as one file, with a checksum an auditor can verify.',
+    any: ['member.manage'],
+  },
 ]);

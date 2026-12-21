@@ -249,7 +249,8 @@ export async function bringIn(
   const confirmed = await submit(
     people,
     inviter.jar,
-    (form) => form.html.includes(`Confirm ${person.email}`) && form.hidden.has('invitationId'),
+    (form) =>
+      form.html.includes(`Let them join: ${person.email}`) && form.hidden.has('invitationId'),
     { confirm: 'yes' },
   );
   if (confirmed.headers.get('location') !== people) {

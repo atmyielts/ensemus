@@ -1,20 +1,14 @@
-// Everything that works by itself, or saves typing (ADR-053 on), in the groups people look for it in (ADR-080). The
-// Automation page and the search both read this list, so a feature added here can be found in either.
+// Everything that works by itself, or saves typing (ADR-053 on), and the area of the menu people look for it in
+// (ADR-081). The menu, the search and "What you can do" read this list, so a feature added here is found in each.
 import type { NavigationIcon } from '@/components/navigation-model';
 import { phrases } from './text';
 
-export type AutomationGroup = 'clients' | 'itself' | 'helpers' | 'control';
-
-export const AUTOMATION_GROUPS: ReadonlyArray<{ key: AutomationGroup; title: string }> = phrases([
-  { key: 'clients', title: 'For your clients' },
-  { key: 'itself', title: 'Done for you' },
-  { key: 'helpers', title: 'Your assistants' },
-  { key: 'control', title: 'Checks and other systems' },
-]);
+/** The area of the menu each one lives in (ADR-081). Its address does not say, and does not change. */
+export type AutomationHome = 'clients' | 'assistants' | 'automation' | 'approvals' | 'inbox';
 
 export type AutomationArea = {
   path: string;
-  group: AutomationGroup;
+  home: AutomationHome;
   icon: NavigationIcon;
   title: string;
   text: string;
@@ -24,7 +18,7 @@ export type AutomationArea = {
 const AREAS: readonly AutomationArea[] = phrases([
   {
     path: 'rules',
-    group: 'itself',
+    home: 'automation',
     icon: 'studio',
     title: 'Rules',
     text: 'Act on work by itself when it is overdue, due soon, changes, or when an email or a call arrives.',
@@ -32,7 +26,7 @@ const AREAS: readonly AutomationArea[] = phrases([
   },
   {
     path: 'assistants',
-    group: 'helpers',
+    home: 'assistants',
     icon: 'assistants',
     title: 'Ready-made assistants',
     text: 'Install an accountant, HR onboarding, sales follow-up, support triage or procurement assistant, with its skills and a starter workflow.',
@@ -40,7 +34,7 @@ const AREAS: readonly AutomationArea[] = phrases([
   },
   {
     path: 'examples',
-    group: 'helpers',
+    home: 'assistants',
     icon: 'work',
     title: 'Example tasks',
     text: 'Save example tasks for an assistant and check, before publishing, whether a change makes each one better or worse.',
@@ -48,35 +42,35 @@ const AREAS: readonly AutomationArea[] = phrases([
   },
   {
     path: 'digests',
-    group: 'itself',
+    home: 'inbox',
     icon: 'inbox',
     title: 'Your digests',
     text: 'A daily or weekly summary of what waits for you, by email or on Telegram.',
   },
   {
     path: 'approvals',
-    group: 'control',
+    home: 'approvals',
     icon: 'approvals',
     title: 'Approval rules',
     text: 'Ask a second person to agree to some steps, and approve steps like one you just approved for a day.',
   },
   {
     path: 'handoffs',
-    group: 'itself',
+    home: 'automation',
     icon: 'arrow',
     title: 'Handoffs between assistants',
     text: 'When one assistant finishes, offer the work to the next. Accepting starts it with the usual approvals.',
   },
   {
     path: 'retries',
-    group: 'itself',
+    home: 'automation',
     icon: 'work',
     title: 'Retried runs',
     text: 'Assistant runs that stopped on a passing problem are tried again, at most twice, and you hear how it ended.',
   },
   {
     path: 'scorecards',
-    group: 'helpers',
+    home: 'assistants',
     icon: 'usage',
     title: 'Assistant cost and quality',
     text: 'What each assistant spent, how often it finished well, and how often people refused its steps.',
@@ -84,52 +78,36 @@ const AREAS: readonly AutomationArea[] = phrases([
   },
   {
     path: 'memory',
-    group: 'helpers',
+    home: 'assistants',
     icon: 'knowledge',
     title: 'Assistant memory',
     text: 'See the company facts assistants are given, and have one forgotten.',
     admin: true,
   },
   {
-    path: 'audit',
-    group: 'control',
-    icon: 'safety',
-    title: 'Audit export',
-    text: 'Download a range of your company’s audit log as one file, with a checksum an auditor can verify.',
-    admin: true,
-  },
-  {
-    path: 'developers',
-    group: 'control',
-    icon: 'connections',
-    title: 'API keys and webhooks',
-    text: 'Let another system read work with a key, and tell it when work changes.',
-    admin: true,
-  },
-  {
     path: 'payments',
-    group: 'clients',
+    home: 'clients',
     icon: 'usage',
     title: 'Payme and Click links',
     text: 'Draft a Payme or Click payment link for an invoice on a piece of work, to send to your client.',
   },
   {
     path: 'documents',
-    group: 'clients',
+    home: 'clients',
     icon: 'knowledge',
     title: 'Document templates',
     text: 'A contract, an act of completed work or an invoice, in Uzbek or Russian, saved as a file on the work.',
   },
   {
     path: 'portal',
-    group: 'clients',
+    home: 'clients',
     icon: 'clients',
     title: 'Client portal',
     text: 'Give a client a link to see and comment on the work you share with them, and nothing else.',
   },
   {
     path: 'inboxes',
-    group: 'clients',
+    home: 'clients',
     icon: 'inbox',
     title: 'Shared inboxes',
     text: 'Mail to a shared address is filed as work, with a reply drafted for a second person to approve.',
