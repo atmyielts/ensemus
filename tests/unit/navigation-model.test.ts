@@ -45,12 +45,13 @@ describe('working workspace navigation', () => {
   it('groups routine work, the builder and administration without future or dead destinations', () => {
     const groups = navigation('owner');
     expect(groups.map((group) => group.label)).toEqual([
-      'Workspace',
-      'Build',
+      'Every day',
+      'Your company',
+      'Assistants and automation',
       'Organization',
       'Account',
     ]);
-    expect(groups.flatMap((group) => group.items)).toHaveLength(19);
+    expect(groups.flatMap((group) => group.items)).toHaveLength(20);
     expect(groups.flatMap((group) => group.items)).toContainEqual(
       expect.objectContaining({ href: `${base}/pages`, label: 'Pages' }),
     );
@@ -107,7 +108,9 @@ describe('working workspace navigation', () => {
   it('does not advertise privileged pages to members or unknown roles', () => {
     for (const role of ['member', 'not-a-role']) {
       expect(navigation(role).map((group) => group.label)).toEqual(
-        role === 'member' ? ['Workspace', 'Account'] : ['Workspace'],
+        role === 'member'
+          ? ['Every day', 'Your company', 'Assistants and automation', 'Account']
+          : ['Every day', 'Your company'],
       );
       expect(visibleSettings(role)).toEqual([]);
       expect(
@@ -124,7 +127,7 @@ describe('working workspace navigation', () => {
     ['/pulse/work_overdue:a', 'Home'],
     ['/objects/types/a/records/b', 'Custom records'],
     ['/pages/a', 'Pages'],
-    ['/records/a', 'Source records'],
+    ['/records/a', 'Records from other tools'],
     ['/get-started', 'Administration'],
     ['/approvals/a', 'Approvals'],
     ['/external-actions/a', 'Approvals'],
@@ -134,7 +137,9 @@ describe('working workspace navigation', () => {
     ['/studio/runs/new', 'Work'],
     ['/settings/agents', 'Automation Studio'],
     ['/packs/installations/a', 'Automation Studio'],
-    ['/assistants/a', 'Assistants'],
+    ['/assistants/a', 'Assistant work'],
+    ['/automation', 'Automation'],
+    ['/automation/rules', 'Automation'],
     ['/security/sso', 'Administration'],
     ['/settings/models/a', 'Administration'],
     ['/connections', 'Administration'],

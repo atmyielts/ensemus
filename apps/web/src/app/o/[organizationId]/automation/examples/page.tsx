@@ -27,7 +27,10 @@ export default async function ExampleTasksPage({
       />
       <section className="card fields">
         {drafts.length === 0 ? (
-          <p className="muted">{t('No assistant drafts yet. Make one in the Studio first.')}</p>
+          <p className="muted">
+            {t('No assistant drafts yet.')}{' '}
+            <Link href={`${base}/automation/assistants`}>{t('Add a ready-made one')}</Link>
+          </p>
         ) : (
           <ul>
             {drafts.map((draft) => (

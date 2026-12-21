@@ -30,12 +30,16 @@ An email your assistant wrote is shown whole, with three choices:
 | Choice | What happens |
 |---|---|
 | **Approve and send** | It is sent once, exactly as shown |
-| **Edit** | You change it. The changed email needs its own approval, and the old one can never be sent |
+| **Edit this email** | You change it. The changed email needs its own approval, and the old one can never be sent |
 | **Reject** | It is not sent, and the conversation ends |
 
 Afterwards the same card says who approved it and when, with a link to the receipt.
 
 Whether you can approve it yourself is the company's choice. If not, the card says who is asked. Confidential work always goes to someone else.
+
+## While assistants are off
+
+The box still takes what you write. Press **Save as a task** and it becomes your own piece of work.
 
 ## Make it yours
 
@@ -59,6 +63,17 @@ In Telegram, with commands turned on for your chat, send `/ask` and what you nee
 
 **Administration**, then **Personal assistants**:
 
+Until assistants are on, **Switch assistants on** shows the six steps on that page, one at a time, and keeps what is done:
+
+1. **Connect an AI model.** Opens the AI models page, where the key goes.
+2. **Set a monthly spending limit.** Assistants stop when it is reached. A limit covers one calendar month, so set the next one before the month ends.
+3. **Prepare the assistant.** Ensemus adds its ready-made personal assistant and rehearses it on a made-up example.
+4. **Read what it may do, and approve it.** If it may do more than read and draft, a colleague has to approve it.
+5. **Try it on your AI model.** The checks use your model and cost a little.
+6. **Give it to everyone.** It is published, and each employee has their own.
+
+Nothing is skipped: these are the same rehearsal, review and checks as in the Automation Studio, and you may be asked for your authenticator app. If you have already published an assistant, you can choose it below instead.
+
 - **Everyone's assistant** is the published assistant each person gets. It can write email only if its published version may use the email tool.
 - **People approve their own assistant's everyday email** can be turned on by an owner only. Email in confidential work, and email where you require two people, still goes to someone else.
 - **Allow voice** covers the microphone and Telegram.
@@ -69,7 +84,8 @@ In Telegram, with commands turned on for your chat, send `/ask` and what you nee
 
 | You see | What it means | What to do |
 |---|---|---|
-| Your company has not set up personal assistants yet. | Nobody has chosen one | Ask an owner or admin |
+| Your company’s assistant is not switched on yet. | Nobody has chosen one | The page names who can switch it on. Until then, what you write is saved as a task for you |
+| Assistants are paused: no spending limit is set for this month. | A limit covers one month | Ask an owner or admin to set this month's |
 | No spending limit is set yet, so assistants cannot start. An administrator can set one in the budget settings. | There is no budget | Ask an administrator |
 | An assistant is already working on this. Wait for it to finish, or stop it first. | Your last message is still being worked on | Wait |
 

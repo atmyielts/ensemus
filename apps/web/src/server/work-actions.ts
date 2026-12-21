@@ -40,6 +40,7 @@ import {
   setOwner,
   setTeamParent,
   setClientReaders,
+  carryWorkForward,
   transitionWorkUnit,
   unassign,
   updateWorkUnit,
@@ -155,6 +156,7 @@ export async function createWorkFormAction(
     objective: text(form, 'objective'),
     dueAt: text(form, 'dueAt'),
     projectId: idOf(form, 'projectId'),
+    ownerMembershipId: idOf(form, 'ownerMembershipId'),
     classification: text(form, 'classification'),
     criteria,
     executionPlan: plan === 'checklist',
@@ -173,6 +175,9 @@ export async function createWorkFormAction(
       ...(orUndefined(values.objective) ? { objective: values.objective } : {}),
       ...(values.dueAt ? { dueAt: new Date(values.dueAt) } : {}),
       ...(orUndefined(values.projectId) ? { projectId: values.projectId } : {}),
+      ...(orUndefined(values.ownerMembershipId)
+        ? { ownerMembershipId: values.ownerMembershipId }
+        : {}),
       ...(values.executionPlan ? { executionPlan: 'checklist' as const } : {}),
       ...requestKeyOf(form),
     });
@@ -251,6 +256,20 @@ export async function transitionWorkAction(form: FormData) {
       expectedVersion: int(form, 'version'),
       to,
       ...(reason ? { reason } : {}),
+    });
+  });
+}
+
+/** "Start now" and "This is done": the steps between are taken for the person, and each is recorded. */
+export async function carryWorkAction(form: FormData) {
+  const org = orgOf(form);
+  const id = idOf(form, 'id');
+  const { context, database } = await requireTenant(org);
+  await run({ context, database }, `/o/${org}/work/${id}`, async () => {
+    await carryWorkForward(database, context, {
+      id,
+      expectedVersion: int(form, 'version'),
+      to: text(form, 'to') === 'completed' ? 'completed' : 'running',
     });
   });
 }

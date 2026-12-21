@@ -155,7 +155,11 @@ export default async function ProcessRunsPage({
               <ActionLink href={`${base}/new`} variant="secondary">
                 {t('Start a workflow')}
               </ActionLink>
-            ) : undefined
+            ) : (
+              <ActionLink href={`/o/${organizationId}/work`} variant="secondary">
+                {t('Go to your work')}
+              </ActionLink>
+            )
           }
         >
           {builder

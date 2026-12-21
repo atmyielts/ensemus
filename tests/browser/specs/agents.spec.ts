@@ -126,7 +126,7 @@ test.describe('publishing an agent', () => {
     const { owner, organization } = await team();
     const page = await open(owner);
     await page.goto(agentsPath(organization));
-    await expect(page.getByText('No assistant has been published yet')).toBeVisible();
+    await expect(page.getByText('There is no assistant to start yet.')).toBeVisible();
 
     const spec = testSpec();
     await fillAndPublish(page, spec, reportFor(spec));
@@ -201,7 +201,7 @@ test.describe('what publishing refuses', () => {
       page.getByText('It allows a tool no agent may have', { exact: false }),
     ).toBeVisible();
     await expect(page.getByLabel('Agent manifest')).toHaveValue(pretty(spec));
-    await expect(page.getByText('No assistant has been published yet')).toBeVisible();
+    await expect(page.getByText('There is no assistant to start yet.')).toBeVisible();
   });
 
   test('a report for another spec', async ({ open }) => {
@@ -213,7 +213,7 @@ test.describe('what publishing refuses', () => {
 
     await expect(alertIn(page)).toContainText('has to pass its checks before it can be published');
     await expect(page.getByLabel('Evaluation report')).toHaveValue(pretty(report));
-    await expect(page.getByText('No assistant has been published yet')).toBeVisible();
+    await expect(page.getByText('There is no assistant to start yet.')).toBeVisible();
   });
 
   test('text that is not JSON', async ({ open }) => {

@@ -12,8 +12,10 @@ import {
   unsharePortalWork,
 } from '@ensemus/application/client-portal';
 import { redirect } from 'next/navigation';
+import { pickedWork } from '@/lib/picked-work';
 import { inWords } from './language';
 import { commentThroughPortal } from './portal-door';
+import { getRuntime } from './runtime';
 import { requireTenant } from './tenant';
 
 const page = (organizationId: string) => `/o/${organizationId}/automation/portal`;
@@ -24,7 +26,7 @@ const text = (form: FormData, name: string) => {
 const idOf = (form: FormData, name: string) => canonicalId(text(form, name));
 const codeOf = (error: unknown) => (error instanceof AppError ? error.code : 'INVALID_INPUT');
 
-export type PortalLinkState = { code?: string; message?: string; token?: string };
+export type PortalLinkState = { code?: string; message?: string; link?: string };
 
 export async function createPortalLinkAction(
   organizationId: string,
@@ -37,7 +39,7 @@ export async function createPortalLinkAction(
       clientId: idOf(form, 'clientId'),
       contactName: text(form, 'contactName'),
     });
-    return { token };
+    return { link: `${getRuntime().config.publicUrl}/portal/${token}` };
   } catch (error) {
     return inWords({ code: codeOf(error) });
   }
@@ -63,7 +65,9 @@ export async function revokePortalLinkAction(organizationId: string, form: FormD
 
 export async function sharePortalWorkAction(organizationId: string, form: FormData) {
   const { context, database } = await requireTenant(organizationId);
-  await act(organizationId, () => sharePortalWork(database, context, idOf(form, 'workUnitId')));
+  await act(organizationId, () =>
+    sharePortalWork(database, context, canonicalId(pickedWork(form))),
+  );
 }
 
 export async function unsharePortalWorkAction(organizationId: string, form: FormData) {

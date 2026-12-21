@@ -15,6 +15,7 @@ import {
 } from '@ensemus/domain/document-templates';
 import { errorCode } from '@ensemus/telemetry';
 import { redirect } from 'next/navigation';
+import { pickedWork } from '@/lib/picked-work';
 import { getRuntime, getStore } from './runtime';
 import { requireTenant } from './tenant';
 
@@ -22,7 +23,6 @@ const text = (form: FormData, name: string) => {
   const value = form.get(name);
   return typeof value === 'string' ? value : '';
 };
-const idOf = (form: FormData, name: string) => canonicalId(text(form, name));
 
 export async function saveDocumentAction(organizationId: string, form: FormData) {
   const { context, database } = await requireTenant(organizationId);
@@ -34,7 +34,7 @@ export async function saveDocumentAction(organizationId: string, form: FormData)
       throw new AppError('INVALID_INPUT');
     const values: DocumentValues = {};
     for (const field of DOCUMENT_FIELDS) values[field] = text(form, field);
-    const workUnitId = idOf(form, 'workUnitId');
+    const workUnitId = canonicalId(pickedWork(form));
     const { text: body } = renderDocument(kind, language, values);
     await addArtifact(database, getStore(), context, {
       workUnitId,

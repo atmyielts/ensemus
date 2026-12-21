@@ -130,7 +130,7 @@ It also says how many times Ensemus tried. "Ensemus has tried 3 times, and every
 |---|---|---|
 | "Only an action in an unknown state can be resolved." | It is no longer waiting, because someone else answered or your mail server did | Reload the page and read what it says now |
 | "Only something that was not sent can be tried again." | It is not **Not sent**, or an earlier ask for it again is still open or went through | Look at the newer action it links to |
-| "You do not have permission to do that." | You can read this work, and you cannot answer for it | Ask its accountable owner or an organization admin |
+| "You do not have permission to do that. An owner or admin can change what you may do." | You can read this work, and you cannot answer for it | Ask its accountable owner or an organization admin |
 | "Please give a reason, so others know why." | **How do you know?** was empty | Say what you checked |
 | "Someone else changed this first. Check the latest version and try again." | It changed while you had the page open | Reload the page |
 | "This connection is not working right now. Reconnect it, then try again." | The connection was revoked, so **Ask for it again** is no longer offered | Propose a new email through another connection |

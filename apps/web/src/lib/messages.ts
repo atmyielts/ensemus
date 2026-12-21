@@ -98,7 +98,10 @@ const MESSAGE_FOR = new Map<string, string>([
     'This was already sent once with different details. Reload the page before you try again.',
   ],
   ['NOT_FOUND', 'We could not find that. It may have been removed, or it is not shared with you.'],
-  ['FORBIDDEN', 'You do not have permission to do that.'],
+  [
+    'FORBIDDEN',
+    'You do not have permission to do that. An owner or admin can change what you may do.',
+  ],
   [
     'TOO_MANY_SCHEDULES',
     'You have as much repeating work as one person can have. End some you no longer need.',
@@ -274,8 +277,11 @@ const MESSAGE_FOR = new Map<string, string>([
   ],
   ['MCP_TOOL_NOT_APPROVED', 'An administrator has not approved this tool yet.'],
   ['CLIENT_ONBOARDING_EXISTS', 'This deal already has an onboarding. Open that one instead.'],
-  ['CAPABILITY_UNAVAILABLE', 'This is not available here yet.'],
-  ['MFA_REQUIRED', 'Confirm it is you with your authenticator app, then try again.'],
+  ['CAPABILITY_UNAVAILABLE', 'This is not turned on here yet. Ask an owner or admin about it.'],
+  [
+    'MFA_REQUIRED',
+    'Confirm it is you with your authenticator app, then try again. No app yet? Add one under Account security.',
+  ],
   [
     'SSO_REQUIRED',
     'This organization asks you to sign in with your company account. On the sign-in page, choose “Sign in through your company”.',
@@ -288,7 +294,7 @@ const MESSAGE_FOR = new Map<string, string>([
   ['SIMULATION_STALE', 'This changed after it was simulated. Run the simulation again.'],
   [
     'REVIEW_SELF_DECISION',
-    'This can do something risky, so someone other than you has to review it.',
+    'Because of what this can do, a second person has to review it. Ask another owner or admin, or invite one from People.',
   ],
   ['REVIEW_NOT_APPROVED', 'This has not been approved for publishing yet.'],
   ['GRAPH_INVALID', 'This workflow cannot be run as drawn. Fix what is marked and try again.'],

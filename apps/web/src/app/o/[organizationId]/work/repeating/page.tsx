@@ -42,7 +42,14 @@ export default async function RepeatingWorkPage({
         actions={<ActionLink href={`${base}/repeating/new`}>{t('New repeating work')}</ActionLink>}
       />
       {items.length === 0 ? (
-        <Empty title={t('Nothing repeats yet')}>
+        <Empty
+          title={t('Nothing repeats yet')}
+          action={
+            <ActionLink href={`${base}/repeating/new`} variant="secondary">
+              {t('Set up repeating work')}
+            </ActionLink>
+          }
+        >
           {t('Set up work that comes round, such as a weekly report, and it appears on time.')}
         </Empty>
       ) : (

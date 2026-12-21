@@ -1,12 +1,16 @@
+import { assessAgentDraft } from '@ensemus/application/agent-drafts';
+import { getAssistantSetup } from '@ensemus/application/assistant-setup';
 import { getAssistantSettings } from '@ensemus/application/personal-assistant';
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
+import { SetupGuide } from '@/components/assistant/setup-guide';
 import { SubmitButton } from '@/components/submit-button';
-import { BackLink, Empty, ErrorNotice, PageHead } from '@/components/ui';
+import { ActionLink, BackLink, Empty, ErrorNotice, PageHead } from '@/components/ui';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import { getText, titled } from '@/server/language';
 import { saveAssistantSettingsAction } from '@/server/my-assistant-actions';
+import { webProductPorts } from '@/server/product-ports';
 import { requireTenant } from '@/server/tenant';
 
 export const generateMetadata = titled('Personal assistants');
@@ -36,20 +40,46 @@ export default async function AssistantSettingsPage({
     return (
       <>
         {head}
-        <Empty>{t('Only owners and admins can change this.')}</Empty>
+        <Empty
+          action={
+            <ActionLink variant="secondary" href={`${base}/assistant`}>
+              {t('Open My assistant')}
+            </ActionLink>
+          }
+        >
+          {t('Only owners and admins can change this.')}
+        </Empty>
       </>
     );
   const settings = await getAssistantSettings(database, context);
+  const ports = webProductPorts();
+  const setup = await getAssistantSetup(database, context, ports);
+  // A named reviewer, or a stronger assistant, means somebody else decides. The service checks this again.
+  const { draft, review } = setup;
+  const isElevated =
+    review?.riskLevel === 'elevated' ||
+    (draft !== null &&
+      (await assessAgentDraft(context, ports, draft.answers)).riskLevel === 'elevated');
+  const mayReview =
+    !isElevated &&
+    (!review?.reviewerMembershipId || review.reviewerMembershipId === context.membershipId);
   const chosen = settings.choices.find((each) => each.definitionId === settings.definitionId);
   return (
     <>
       {head}
       {query.saved && (
         <p className="notice good" role="status">
-          {t('Saved.')}
+          {setup.ready
+            ? t.parts('Everyone in your company has an assistant now. {link}', {
+                link: <Link href={`${base}/assistant`}>{t('Try yours')}</Link>,
+              })
+            : t('Saved.')}
         </p>
       )}
-      <form className="card fields" action={saveAssistantSettingsAction}>
+      {!setup.ready && (
+        <SetupGuide t={t} organizationId={organizationId} setup={setup} mayReview={mayReview} />
+      )}
+      <form className="card fields gap-above-large" action={saveAssistantSettingsAction}>
         <input type="hidden" name="organizationId" value={organizationId} />
         <Label>
           {t('Everyone’s assistant')}
@@ -67,7 +97,7 @@ export default async function AssistantSettingsPage({
         </Label>
         {settings.choices.length === 0 && (
           <p className="muted">
-            {t.parts('Publish an assistant first. {link}', {
+            {t.parts('Assistants you have published appear here. {link}', {
               link: <Link href={`${base}/studio/agents`}>{t('Open assistant drafts')}</Link>,
             })}
           </p>

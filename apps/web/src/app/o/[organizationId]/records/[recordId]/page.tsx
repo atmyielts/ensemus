@@ -45,7 +45,7 @@ export default async function SourceRecordPage({
       <PageHead
         title={row.displayName ?? t('Untitled source record')}
         description={`${row.connectionDisplayName} · ${t(sourceStreamLabels[row.stream] ?? row.stream)}`}
-        actions={<Link href={`/o/${organizationId}/records`}>{t('Source records')}</Link>}
+        actions={<Link href={`/o/${organizationId}/records`}>{t('Records from other tools')}</Link>}
       />
       <Card asChild>
         <section className="card stack" aria-labelledby="source-snapshot-heading">

@@ -19,14 +19,14 @@ You can stop one run, one published version of an assistant, or every assistant 
 
 | You want to stop | Where | Who can |
 |---|---|---|
-| One run | The run's page in **Assistants**, or **Assistant activity** on the work | The person who started it. Owners and admins can also do it from the work, if they can see it |
+| One run | The run's page in **Assistant work**, or **Assistant activity** on the work | The person who started it. Owners and admins can also do it from the work, if they can see it |
 | A workflow's next steps | The workflow's run page | The person accountable for its work, or an owner or admin who can see it |
 | One version of an assistant | **AI safety controls** | Owners and admins |
 | Every assistant in the company | **AI safety controls** | Owners and admins |
 
 ## Stop one run
 
-From **Assistants**, choose **Review and stop** beside the run. Under **Stop it**, open **Stop this assistant**, tick the box and choose **Ask it to stop**. This list shows only runs you started.
+From **Assistant work**, choose **Review and stop** beside the run. Under **Stop it**, open **Stop this assistant**, tick the box and choose **Ask it to stop**. This list shows only runs you started.
 
 From the work, open **Assistant activity** and choose **Stop this run**. It does not ask you to confirm. **Pause** is there too, if you want to carry on later.
 

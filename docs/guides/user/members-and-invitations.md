@@ -43,7 +43,7 @@ Someone who holds a link and has an account with the invited address has not pro
 
 1. The person who invited them sees **Someone is asking to join, and needs confirming** in their **Inbox**. Their invitation says **Asking to join** on **People and teams**.
 2. Check with that person directly. Any owner or admin can confirm.
-3. Press **Confirm**, tick the box, and press **Confirm** again. The box names their address and says: "Someone holding this link signed in with this address, but nothing has proven the address is theirs. Only confirm if you have checked with them."
+3. Press **Let them join**, tick the box, and press **Let them join** again. The box names their address and says: "Someone holding this link signed in with this address, but nothing has proven the address is theirs. Only confirm if you have checked with them."
 
 Once confirmed, the person selects **Check access** on the invitation page to open the organization. If they closed the page, they can reopen the link and sign in to the same account. An invitation can admit a person only once.
 
@@ -54,7 +54,7 @@ Each invitation shows its address, its access and one state. Those no longer ope
 | State | What it means |
 |---|---|
 | **Waiting** | Sent, and not used. **Withdraw** cancels it |
-| **Asking to join** | Someone used it, and needs confirming. **Confirm** or **Withdraw** |
+| **Asking to join** | Someone used it, and needs confirming. **Let them join** or **Withdraw** |
 | **Accepted** | They joined. Withdrawing cannot undo this. See [People and teams](people-and-teams.md) to disable someone |
 | **Withdrawn** | Someone withdrew it, or the person who sent it lost the right to invite |
 | **Expired** | The 7 days ran out |
@@ -71,7 +71,7 @@ Each invitation shows its address, its access and one state. Those no longer ope
 | You see | What it means | What to do |
 |---|---|---|
 | This invitation is not valid. It may have been used already, run out, or been sent to a different email address. Ask the person who invited you for a new one. | The link is used, withdrawn, expired or guessed, or it was sent to a different address. The person who sent it may have lost the right to invite, or you may be disabled in this organization. The answer is the same for all of these, so a link tells a stranger nothing | Check you are signed in with the invited address. If you are, ask for a new invitation |
-| You do not have permission to do that. | Your role cannot invite, withdraw or confirm | Ask an owner or admin |
+| You do not have permission to do that. An owner or admin can change what you may do. | Your role cannot invite, withdraw or confirm | Ask an owner or admin |
 | Please check the details and try again. | The email address was not usable, or the box was not ticked when confirming | Fix it, and press the button again |
 | Page not found. This page does not exist, or you do not have access to it. | The link is damaged, or you are not in that organization yet. Waiting for confirmation does not give you access | Ask for the link again, or ask them to confirm you |
 

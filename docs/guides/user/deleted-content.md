@@ -61,7 +61,7 @@ When Ensemus finds the restored organization is behind that record, you see **Th
 | You see | What it means | What to do |
 |---|---|---|
 | That cannot be done while the work has this status. Reload to see where it stands. | The work is paused or **Done**, so its files cannot change | Wait for the decision, or reopen it |
-| You do not have permission to do that. | You can see this work, but cannot change it | Ask its accountable owner, or an owner or admin |
+| You do not have permission to do that. An owner or admin can change what you may do. | You can see this work, but cannot change it | Ask its accountable owner, or an owner or admin |
 | Please check the details and try again. | The box was not ticked. Nothing was deleted | Tick it, and press the button again |
 | We could not find that. It may have been removed, or it is not shared with you. | The file has already gone, or it is not on this work | Reload the page |
 | This organization is being restored | Your organization is unavailable until the restore is finished | Try again later |

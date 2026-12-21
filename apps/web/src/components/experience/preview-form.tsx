@@ -132,16 +132,12 @@ export function PreviewForm({
         ))}
       </NativeSelect>
       <p id={`${prefix}-process-help`} className="muted">
-        {t(
-          'A suggestion for later. Confirming this preview creates ordinary Work and does not start this workflow.',
-        )}
+        {t('A suggestion for later. It does not start when you create the work.')}
       </p>
       <fieldset className="group">
         <legend>{t('Success requirements')}</legend>
         <p className="muted">
-          {t(
-            'File attached; a person checks the requested name and content. Approval is required only if you select reviewer approval. A manual check adds no automatic completion test.',
-          )}
+          {t('Say what must be true before this counts as done, and who or what checks it.')}
         </p>
         {criteria.map((c, i) => (
           <div key={i} className="fields">
@@ -186,7 +182,7 @@ export function PreviewForm({
         <legend>{t('Work that must finish first')}</legend>
         <p className="muted">
           {t(
-            'Browse 50 readable items at a time. Saved selections remain shown on every page. Save changes before browsing; access is checked again when you save and confirm.',
+            'Choose work that has to be finished before this can start. Save your changes before you go to the next page.',
           )}
         </p>
         {dependencies.length ? (
@@ -202,11 +198,11 @@ export function PreviewForm({
             </Label>
           ))
         ) : (
-          <p>{t('No readable Work is available to select.')}</p>
+          <p>{t('There is no other work to choose.')}</p>
         )}
         {nextDependenciesHref && (
           <Link href={nextDependenciesHref}>
-            {t('Browse the next prerequisites (save changes first)')}
+            {t('More work to choose from (save changes first)')}
           </Link>
         )}
       </fieldset>

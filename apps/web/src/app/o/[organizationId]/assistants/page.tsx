@@ -9,7 +9,7 @@ import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { can } from '@ensemus/domain/policy';
 
-export const generateMetadata = titled('Assistants');
+export const generateMetadata = titled('Assistant work');
 
 // Only runs that really exist are listed. A person's own assistant has its own page (ADR-079). There is no "team assistants" heading, because
 // nothing behind them exists yet (UX-19).
@@ -33,7 +33,7 @@ export default async function AssistantsPage({
   return (
     <>
       <PageHead
-        title={t('Assistants')}
+        title={t('Assistant work')}
         description={t(
           'An assistant can read your work and write drafts for you. Anything that would send, share or change something outside Ensemus waits for a person to approve it, and you can ask an assistant to stop while it works.',
         )}
@@ -60,10 +60,12 @@ export default async function AssistantsPage({
             ) : (
               <Empty
                 title={t('No assistant work yet')}
-                action={<ActionLink href={`${base}/work`}>{t('Go to your work')}</ActionLink>}
+                action={
+                  <ActionLink href={`${base}/assistant`}>{t('Ask your assistant')}</ActionLink>
+                }
               >
                 {t(
-                  'You have not handed anything to an assistant yet. Open a piece of work and start one from there. You can then follow it step by step here, and stop it if you need to.',
+                  'You have not handed anything to an assistant yet. Ask yours, or start one from a piece of work. You can then follow it step by step here, and stop it if you need to.',
                 )}
               </Empty>
             )

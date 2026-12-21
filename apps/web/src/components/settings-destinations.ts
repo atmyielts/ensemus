@@ -6,8 +6,36 @@ import type { HiddenArea } from '../lib/feature-off';
 import { phrases } from '../lib/text';
 import type { NavigationIcon } from './navigation-model';
 
+export type SettingsGroup = 'people' | 'assistants' | 'tools' | 'company';
+
+/** What each part of Administration is for, in the order shown (ADR-080). */
+export const SETTINGS_GROUPS: ReadonlyArray<{ key: SettingsGroup; title: string; text: string }> =
+  phrases([
+    {
+      key: 'people',
+      title: 'People and sign-in',
+      text: 'Who works here, what they may do and how they sign in.',
+    },
+    {
+      key: 'assistants',
+      title: 'Assistants and AI',
+      text: 'Everyone’s assistant, the AI model behind it, what it may spend and its limits.',
+    },
+    {
+      key: 'tools',
+      title: 'Other tools and companies',
+      text: 'Email, calendars and other services your company works with.',
+    },
+    {
+      key: 'company',
+      title: 'Your company and its data',
+      text: 'First setup, where data is kept, and taking a copy of it.',
+    },
+  ]);
+
 export type SettingsDestination = {
   path: string;
+  group: SettingsGroup;
   label: string;
   description: string;
   icon: NavigationIcon;
@@ -19,6 +47,7 @@ export type SettingsDestination = {
 export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
   {
     path: 'get-started',
+    group: 'company',
     label: 'Company setup',
     description: 'Follow the steps to prepare your workspace and rehearse your first workflow.',
     icon: 'home',
@@ -27,6 +56,7 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
   },
   {
     path: 'license',
+    group: 'company',
     label: 'License and support',
     description: 'Read installed license documents and maintenance notices.',
     icon: 'usage',
@@ -34,13 +64,23 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
   },
   {
     path: 'data',
+    group: 'company',
     label: 'Export and import',
     description: 'Prepare an encrypted archive or review data imported into a new organization.',
     icon: 'arrow',
     any: ['organization.export', 'organization.import'],
   },
   {
+    path: 'people',
+    group: 'people',
+    label: 'People and access',
+    description: 'Invite teammates and manage who can work in this organization.',
+    icon: 'people',
+    any: ['member.manage', 'member.invite'],
+  },
+  {
     path: 'security',
+    group: 'people',
     label: 'Security and sign-in',
     description: 'Protect your account and manage company sign-in and provisioning.',
     icon: 'safety',
@@ -48,14 +88,8 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
     productAny: ['security_policy.manage', 'sso.manage'],
   },
   {
-    path: 'people',
-    label: 'People and access',
-    description: 'Invite teammates and manage who can work in this organization.',
-    icon: 'people',
-    any: ['member.manage', 'member.invite'],
-  },
-  {
     path: 'connections',
+    group: 'tools',
     label: 'Connected tools',
     description: 'Connect your tools and review their access to company work.',
     icon: 'connections',
@@ -64,13 +98,23 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
   },
   {
     path: 'deployment',
+    group: 'company',
     label: 'Where your data is kept',
     description: 'See which regions handle your data, and how it is kept apart from others.',
     icon: 'safety',
     any: ['tenancy.view'],
   },
   {
+    path: 'settings/assistant',
+    group: 'assistants',
+    label: 'Personal assistants',
+    description: 'Choose the assistant everyone gets, and who approves its email.',
+    icon: 'assistants',
+    any: ['agent.publish'],
+  },
+  {
     path: 'settings/models',
+    group: 'assistants',
     label: 'Models',
     description: 'Choose which models may receive company information.',
     icon: 'models',
@@ -78,6 +122,7 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
   },
   {
     path: 'settings/budgets',
+    group: 'assistants',
     label: 'Budgets and usage',
     description: 'See model usage and set spending limits before work runs.',
     icon: 'usage',
@@ -85,20 +130,15 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
   },
   {
     path: 'settings/safety',
+    group: 'assistants',
     label: 'AI safety controls',
     description: 'Pause model activity when something needs attention.',
     icon: 'safety',
     any: ['ai.halt'],
   },
   {
-    path: 'settings/assistant',
-    label: 'Personal assistants',
-    description: 'Choose the assistant everyone gets, and who approves its email.',
-    icon: 'assistants',
-    any: ['agent.publish'],
-  },
-  {
     path: 'settings/conversations',
+    group: 'assistants',
     label: 'Assistant conversations',
     description: 'Read what people ask their assistants, and what came of it.',
     icon: 'inbox',
@@ -106,6 +146,7 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
   },
   {
     path: 'settings/agents/limits',
+    group: 'assistants',
     label: 'Company limits for assistants',
     description: 'Set the most any assistant published here may be given.',
     icon: 'safety',
@@ -114,6 +155,7 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
   },
   {
     path: 'settings/skills/signers',
+    group: 'assistants',
     label: 'Publisher keys',
     description: 'Choose which publishers may provide signed skill packages for your company.',
     icon: 'safety',
@@ -122,6 +164,7 @@ export const SETTINGS_DESTINATIONS: readonly SettingsDestination[] = phrases([
   },
   {
     path: 'settings/egress',
+    group: 'assistants',
     label: 'Model data sharing',
     description: 'Inspect recorded sharing decisions and compare a proposed provider.',
     icon: 'safety',

@@ -20,6 +20,7 @@ export default async function AskPage({ params }: { params: Promise<{ organizati
   const { database, context } = await requireTenant(organizationId);
   const models = await listAnswerModels(database, context);
   const highest = highestAnswerLevel(models);
+  const approved = questionLevelChoices().find(({ label }) => label === highest)?.value;
   const canApprove = can(context.role, 'model.activate') && can(context.role, 'budget.manage');
   return (
     <>
@@ -78,7 +79,8 @@ export default async function AskPage({ params }: { params: Promise<{ organizati
               kind: 'choices',
               label: t('How private is your question?'),
               required: true,
-              value: 'restricted',
+              // The most private level that can be answered. Nothing above it would be sent anywhere.
+              value: approved ?? 'restricted',
               options: questionLevelChoices(t),
               help: [
                 t(

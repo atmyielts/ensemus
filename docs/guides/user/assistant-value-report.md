@@ -17,7 +17,7 @@ A monthly page for people who publish assistants: what each assistant did, what 
 
 ## Where it is
 
-Open **Assistants**. At the bottom, choose **What assistants did this month**. Owners and admins see the link. Use **Month before** and **Month after** to move between months.
+Open **Assistant work**. At the bottom, choose **What assistants did this month**. Owners and admins see the link. Use **Month before** and **Month after** to move between months.
 
 ## What it counts
 

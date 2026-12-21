@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
 import { Label } from '@/components/ui/label';
+import { WorkPicker } from '@/components/work-picker';
 import type { Text } from '@/lib/text';
 import {
   cancelPaymentLinkAction,
@@ -91,8 +92,13 @@ export default async function PaymentLinksPage({
           {providers.length > 0 ? (
             <form action={draftPaymentLinkAction.bind(null, organizationId)} className="fields">
               <h3>{t('New payment link')}</h3>
-              <Label htmlFor="pay-work">{t('For this work (its ID, from its page)')}</Label>
-              <input id="pay-work" name="workUnitId" required />
+              <WorkPicker
+                t={t}
+                id="pay-work"
+                label={t('For this work')}
+                database={database}
+                context={context}
+              />
               <Label htmlFor="pay-provider">{t('Paid through')}</Label>
               <select id="pay-provider" name="provider">
                 {providers.map((p) => (

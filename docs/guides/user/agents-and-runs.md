@@ -80,7 +80,7 @@ The other answers:
 - **"This assistant has to pass its checks before it can be published. Run the checks on its review page, then publish again."** The report did not pass, is below the manifest's pass rate, or names another manifest, suite or policy version. A report does not carry over, so if the policy changed, you need a new one. A missing or unsigned report says **"That result could not be confirmed as genuine, so nothing was published. Run the checks again on the review page."**
 - **"Someone else changed this first. Check the latest version and try again."** Your `version` is not higher than the newest, or someone published at the same moment. Use a higher number.
 - **"Your organization’s rules do not allow this. Ask an administrator if you think they should."** Your organization's agent policy could not be read, so nothing can be published against it. Ask whoever manages that policy.
-- **"You do not have permission to do that."** You are not an owner or admin. An agent cannot publish, whoever started it.
+- **"You do not have permission to do that. An owner or admin can change what you may do."** You are not an owner or admin. An agent cannot publish, whoever started it.
 
 Another organization's agents never appear here, and asking for one by ID answers **Not found**, the same as an ID that does not exist.
 

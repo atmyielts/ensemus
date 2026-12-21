@@ -44,8 +44,9 @@ test('new work is created, and a refused one comes back with what was typed', as
 }) => {
   const page = await open(world.alice, off);
   await page.goto(`/o/${world.organization}/work/new`);
-  await page.getByLabel('What should be true when this is done?').fill('   ');
+  await page.getByLabel('What needs to be done?').fill('   ');
   await page.getByLabel('Details').fill('Kept without any scripts.');
+  await page.getByText('Who can see it, and when it counts as done').click();
   await page.getByLabel('A reviewer approves').check();
   await page.getByRole('button', { name: 'Create work' }).click();
 
@@ -56,7 +57,7 @@ test('new work is created, and a refused one comes back with what was typed', as
   await expect(page.getByLabel('A reviewer approves')).toBeChecked();
 
   const title = `No script work ${randomUUID()}`;
-  await page.getByLabel('What should be true when this is done?').fill(title);
+  await page.getByLabel('What needs to be done?').fill(title);
   await page.getByRole('button', { name: 'Create work' }).click();
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
 });
@@ -66,6 +67,7 @@ test('work moves through its statuses, and the page shows the new one', async ({
   const id = await createWork(alice, organization, { title: `No script moves ${randomUUID()}` });
   const page = await open(alice, off);
   await page.goto(workPath(organization, id));
+  await page.getByText('Other steps').click();
   await page.getByRole('button', { name: 'Mark ready' }).click();
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await page.getByRole('button', { name: 'Send for checking' }).click();

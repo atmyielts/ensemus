@@ -34,11 +34,13 @@ export function AskField({
   placeholder,
   voice,
   rows = 3,
+  start,
 }: {
   label: string;
   placeholder?: string;
   voice: boolean;
   rows?: number;
+  start?: string | undefined;
 }) {
   const t = useText('ask');
   const box = useRef<HTMLTextAreaElement>(null);
@@ -89,6 +91,7 @@ export function AskField({
         name="message"
         aria-label={label}
         placeholder={placeholder}
+        defaultValue={start}
         required
         maxLength={4000}
         rows={rows}

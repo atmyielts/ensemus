@@ -69,7 +69,11 @@ export default async function ObjectsPage({
           action={
             manager ? (
               <ActionLink href={`${base}/new`}>{t('Create record type')}</ActionLink>
-            ) : undefined
+            ) : (
+              <ActionLink href={`/o/${organizationId}/people`} variant="secondary">
+                {t('See who to ask')}
+              </ActionLink>
+            )
           }
         >
           {manager
@@ -77,7 +81,7 @@ export default async function ObjectsPage({
                 'Create a type, such as Suppliers or Equipment, and choose the fields your team fills in for each one.',
               )
             : t(
-                'An administrator can set up record types, such as Suppliers or Equipment, for your team to fill in.',
+                'Record types, such as Suppliers or Equipment, are lists your team fills in. An owner or admin can add one.',
               )}
         </Empty>
       )}

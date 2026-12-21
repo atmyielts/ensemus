@@ -1156,11 +1156,6 @@ export const STUDIO: Phrases = {
     uz: 'Avval şu versiyada “tekşiruv uçun kerak” deb belgilangan sinovni ótkazing.',
     ru: 'Сначала проведите на этой версии пробный запуск с пометкой «нужен для проверки».',
   },
-  'Nobody else can review it yet. Invite another owner or administrator to review assistants like this one.':
-    {
-      uz: 'Hozirça uni tekşira oladigan boşqa xodim yóq. Bunday yordamçilarni tekşiriş uçun yana bitta taşkilot egasi yoki administratorni taklif qiling.',
-      ru: 'Пока проверить его больше некому. Чтобы проверять таких ассистентов, пригласите ещё одного владельца или администратора.',
-    },
   'Recent publication reviews': {
     uz: 'E’lon qilişdan oldingi sónggi tekşiruvlar',
     ru: 'Последние проверки перед публикацией',
@@ -1478,4 +1473,8 @@ export const STUDIO: Phrases = {
   },
   'assistant:What it does': { uz: 'Yordamçi nima qiladi', ru: 'Что делает ассистент' },
   'assistant:What it is for': { uz: 'Nima uçun kerak', ru: 'Для чего он нужен' },
+  'Because of what it may do, a second owner or admin has to check this one.': {
+    uz: 'Uning vakolati kattaroq bólgani uçun uni ikkinçi taşkilot egasi yoki administrator tekşirişi kerak.',
+    ru: 'Из-за его полномочий проверить его должен второй владелец или администратор.',
+  },
 };

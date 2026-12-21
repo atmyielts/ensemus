@@ -262,13 +262,14 @@ function InvitationList({
                         <input type="hidden" name="invitationId" value={invitation.id} />
                       </>
                     }
-                    summary={t('Confirm')}
+                    tone="plain"
+                    summary={t('Let them join')}
                     summaryLabel={t('Confirm {email}', { email: invitation.email })}
                     consequence={t(
                       'Let {email} join. Someone holding this link signed in with this address, but nothing has proven the address is theirs. Only confirm if you have checked with them.',
                       { email: invitation.email },
                     )}
-                    confirmLabel={t('Confirm')}
+                    confirmLabel={t('Let them join')}
                     confirmFullLabel={t('Confirm {email}', { email: invitation.email })}
                   />
                 )}
@@ -471,6 +472,7 @@ export default async function PeoplePage({
                               />
                             </>
                           }
+                          tone="plain"
                           summary={t('Bring back')}
                           summaryLabel={t('Bring back {name}', { name: member.name })}
                           consequence={t(
@@ -562,6 +564,7 @@ export default async function PeoplePage({
                             <input type="hidden" name="version" value={work.version} />
                           </>
                         }
+                        tone="plain"
                         summary={t('Choose a new owner')}
                         summaryLabel={t('Choose a new owner for restricted work {id}', {
                           id: work.id,

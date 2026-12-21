@@ -23,12 +23,16 @@ Yordamçingiz yozgan xat tóliq kórsatiladi. Uçta yól bor:
 | Tanlov | Nima bóladi |
 |---|---|
 | **Tasdiqlaş va yuboriş** | Xat aynan kórsatilganidek, bir marta yuboriladi |
-| **Tahrirlaş** | Xatni ózgartirasiz. Ózgargan xat yangidan tasdiqlanadi, eskisi endi heç qaçon yuborilmaydi |
+| **Xatni tahrirlaş** | Xatni ózgartirasiz. Ózgargan xat yangidan tasdiqlanadi, eskisi endi heç qaçon yuborilmaydi |
 | **Rad etiş** | Xat yuborilmaydi va suhbat tugaydi |
 
 Keyin şu joyda xatni kim va qaçon tasdiqlagani hamda kvitansiyaga havola çiqadi.
 
 Xatni ózingiz tasdiqlay olasizmi yoki yóqmi, buni kompaniya hal qiladi. Tasdiqlay olmasangiz, kimdan sóralgani yoziladi. Maxfiy işlardagi xatni har doim boşqa odam tasdiqlaydi.
+
+## Yordamçilar yoqilmagan paytda
+
+Maydonga baribir yozişingiz mumkin. **Vazifa qilib saqlaş** tugmasini bosing, yozganingiz ózingizning vazifangizga aylanadi.
 
 ## Ózingizga moslaş
 
@@ -52,6 +56,17 @@ Telegramda suhbatingiz uçun buyruqlar yoqilgan bólsa, `/ask` deb yozing va nim
 
 **Boşqaruv** bólimida **Şaxsiy yordamçilar** sahifasini oçing:
 
+Yordamçilar yoqilmagunça, sahifada **Yordamçilarni yoqiş** bólimi oltita qadamni birma-bir kórsatadi. Bajarilgan qadamlar saqlanib qoladi:
+
+1. **AI modelini ulang.** AI modellari sahifasini oçadi, kalit óşa yerga yoziladi.
+2. **Oylik xarajat çegarasini belgilang.** Çegaraga yetganda yordamçilar tóxtaydi. Çegara bitta taqvim oyi uçun amal qiladi, şuning uçun keyingisini oy tugamasdan belgilang.
+3. **Yordamçini tayyorlang.** Ensemus tayyor şaxsiy yordamçini qóşadi va uni óylab topilgan misolda sinab kóradi.
+4. **U nima qila olişini óqib, tasdiqlang.** U faqat óqiş va qoralama yozişdan kópini qila olsa, uni hamkasbingiz tasdiqlaydi.
+5. **Uni AI modelingizda sinab kóring.** Tekşiruvlar modelingizdan foydalanadi va biroz pul sarflaydi.
+6. **Uni hammaga bering.** Yordamçi e’lon qilinadi va har bir xodimning óz yordamçisi bóladi.
+
+Heç qaysi tekşiruv taşlab ketilmaydi: bular **Avtomatlaştiriş studiyasi** bólimidagi sinov, kórib çiqiş va tekşiruvlarning ózi. Kod beradigan ilovangizdan foydalaniş sóralişi mumkin. Yordamçini allaqaçon e’lon qilgan bólsangiz, uni pastda tanlang.
+
 - **Hammaning yordamçisi** — har bir xodimga beriladigan, e’lon qilingan yordamçi. E’lon qilingan versiyasiga xat yuboriş vositasi berilgan bólsagina, u xat yoza oladi.
 - **Yordamçisi yozgan oddiy xatlarni xodimning ózi tasdiqlaydi** — buni faqat taşkilot egasi yoqa oladi. Maxfiy işlardagi va ikki kişi tasdiqlaşi şart bólgan xatlar avvalgidek boşqa odamga boradi.
 - **Ovoz bilan sóraşga ruxsat beriş** — mikrofonga ham, Telegramga ham tegişli.
@@ -62,7 +77,8 @@ Telegramda suhbatingiz uçun buyruqlar yoqilgan bólsa, `/ask` deb yozing va nim
 
 | Ekrandagi yozuv | Bu nima degani | Nima qiliş kerak |
 |---|---|---|
-| Kompaniyangiz şaxsiy yordamçilarni hali yoqmagan. | Hali yordamçi tanlanmagan | Taşkilot egasi yoki administratordan sórang |
+| Kompaniyangizda yordamçi hali yoqilmagan. | Hali yordamçi tanlanmagan | Sahifada uni kim yoqa olişi yozilgan. Ungaça yozganlaringiz ózingiz uçun vazifa bólib saqlanadi |
+| Yordamçilar tóxtab turibdi: bu oy uçun xarajat çegarasi belgilanmagan. | Çegara bir oy amal qiladi | Taşkilot egasi yoki administratordan bu oy uçun çegara belgilaşni sórang |
 | Xarajat çegarasi hali belgilanmagan, şuning uçun yordamçilar iş boşlay olmaydi. Administrator uni byudjet sozlamalarida belgilaşi mumkin. | Xarajat çegarasi belgilanmagan | Administratordan sórang |
 | Bu vazifada hozir yordamçi işlayapti. U tugatişini kuting yoki avval uni tóxtating. | Yordamçi oldingi xabaringiz ustida işlayapti | Kuting |
 

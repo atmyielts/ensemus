@@ -140,7 +140,10 @@ export default async function ClientPage({
                   action={
                     !archived &&
                     page.projects.some((project) => !project.archivedAt) && (
-                      <ActionLink href={`${base}/work/new`} variant="secondary">
+                      <ActionLink
+                        href={`${base}/work/new?project=${page.projects.find((project) => !project.archivedAt)?.id}`}
+                        variant="secondary"
+                      >
                         {t('Start some work')}
                       </ActionLink>
                     )
@@ -162,7 +165,10 @@ export default async function ClientPage({
                   title={t('No projects yet')}
                   action={
                     !archived && (
-                      <ActionLink href={`${base}/clients#projects-heading`} variant="secondary">
+                      <ActionLink
+                        href={`${base}/clients?client=${clientId}#projects-heading`}
+                        variant="secondary"
+                      >
                         {t('Add a project')}
                       </ActionLink>
                     )

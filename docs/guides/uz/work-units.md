@@ -10,17 +10,20 @@ Vazifada qanday natija kutilayotgani, kim mas’ul ekani, bajarilgani qanday bil
 
 ## Vazifa yaratiş
 
-**Yangi vazifa** tugmasini bosing. Bunda faqat kutilayotgan natija yoziladi va siz mas’ul bólasiz. Kimdir boşlamagunça heç narsa işga tuşmaydi.
+**Yangi vazifa** tugmasini bosing. Nima qiliş kerakligini va uni kim bajarişini yozing. Heç narsa óz-ózidan boşlanmaydi.
 
 | Maydon | Nima yoziş kerak |
 |---|---|
-| **Qanday natija kerak?** | Kutilayotgan natija. Majburiy, kópi bilan 300 ta belgi |
+| **Nima qiliş kerak?** | Qisqa nom. Majburiy, kópi bilan 300 ta belgi |
 | **Tafsilotlar** | Ixtiyoriy. Vazifani yaxşi bajariş uçun biliş kerak bólgan hamma narsa |
 | **Muddat** | Ixtiyoriy. Muddat óşa kunning oxirigaça (UTC bóyiça) |
+| **Kim bajaradi?** | Boşqa xodimni tanlamasangiz, ózingiz. Tanlangan xodimga darrov xabar boradi va vazifa uçun u javob beradi, siz ham iştirokçi bólib qolasiz |
 | **Loyiha** | Ixtiyoriy. Loyihalar bólsa kórinadi |
 | **Kimga kórinadi** | Vazifa va fayllarining maxfiylik darajasi, quyida tuşuntirilgan. **Uni keyin ózgartirib bólmaydi** |
 | **Qaçon bajarilgan hisoblanadi** | **Fayl biriktirilgan**, **Tekşiruvçi tasdiqlagan** yoki heç biri. [Tasdiqlovçi ma’lumotlar va vazifani yakunlaş](evidence-and-completion.md) sahifasiga qarang |
-| **Qanday bajariladi** | Xohlasangiz, **Ensemus vazifani tekşiruv róyxatli reja bóyiça yuritadi** |
+| **Qanday bajariladi** | Xohlasangiz, **Tekşiruv róyxatini qóşib, tekşirişni ózi taşkil qilsin** |
+
+Oxirgi uçta maydon **Vazifani kim kóradi va u qaçon bajarilgan hisoblanadi** ostida turadi. Ularni ózgartirmasangiz, vazifani kompaniyangizdagi hamma kóradi va bajarilganini uni bajargan xodim belgilaydi.
 
 **Vazifa yaratiş** tugmasini bosing. Vazifa yaratilmasa, yozganlaringiz şaklda qoladi va qaysi maydonda xato borligi kórsatiladi.
 
@@ -48,15 +51,19 @@ Vazifada qanday natija kutilayotgani, kim mas’ul ekani, bajarilgani qanday bil
 
 | Holat | Bu nima degani | Qaysi tugmalarni bosiş mumkin |
 |---|---|---|
-| **Navbatda** | Hali boşlanmagan | **Boşlaşga tayyor deb belgilaş**, **Vazifani tóxtatiş** |
-| **Boşlaşga tayyor** | Tayyor, lekin kimdir boşlamagunça heç narsa işga tuşmaydi | **Boşlaş** yoki, rejasi bólsa, **Rejani işga tuşiriş** va **Qólda boşlaş**; **Vazifani tóxtatiş** |
-| **Bajarilmoqda** | Vazifa bajarilyapti | **Tekşiruvga yuboriş**, **Tósiq bor deb belgilaş**, **Bajarilmadi deb belgilaş**, **Vazifani tóxtatiş** |
-| **Tósiq bor** | Tósiq bartaraf etilmagunça tóxtab turadi | **Boşlaşga tayyor deb belgilaş**, **Vazifani tóxtatiş** |
+| **Navbatda** | Hali boşlanmagan | **Hozir boşlaş**, **Bajarildi**, **Boşqa amallar** ostida **Boşlaşga tayyor deb belgilaş**, **Vazifani tóxtatiş** |
+| **Boşlaşga tayyor** | Tayyor, lekin kimdir boşlamagunça heç narsa işga tuşmaydi | **Bajarildi**, **Boşlaş** yoki, rejasi bólsa, **Rejani işga tuşiriş** va **Qólda boşlaş**; **Vazifani tóxtatiş** |
+| **Bajarilmoqda** | Vazifa bajarilyapti | **Bajarildi**, **Tekşiruvga yuboriş**, **Tósiq bor deb belgilaş**, **Bajarilmadi deb belgilaş**, **Vazifani tóxtatiş** |
+| **Tósiq bor** | Tósiq bartaraf etilmagunça tóxtab turadi | **Hozir boşlaş**, **Bajarildi**, **Boşqa amallar** ostida **Boşlaşga tayyor deb belgilaş**, **Vazifani tóxtatiş** |
 | **Tasdiq kutilmoqda** | Tekşiruv uçun tóxtatib turilgan | Vazifa faqat tekşiruvçi qaroridan keyin davom etadi. **Vazifani tóxtatiş** tugmasi işlayveradi |
 | **Tekşirilmoqda** | Natija tekşirilmoqda | **Bajarildi deb belgilaş**, **Işga qaytariş** |
 | **Bajarildi** | Yakunlangan | **Qayta oçiş**, sababini yozib |
 | **Bajarilmadi** | Oxiriga yetkazilmagan | **Qayta uriniş**, sababini yozib |
 | **Tóxtatilgan** | Butunlay tóxtatilgan | Heç qaysi. Uni tahrirlab ham, qayta boşlab ham bólmaydi |
+
+**Bajarildi** va **Hozir boşlaş** tugmalari oradagi qadamlarni ózi bosib ótadi va har bir qadam yozib qóyiladi. **Bajarildi** tugmasi boşqa heç narsa kerak bólmaganda çiqadi: **Qaçon bajarilgan hisoblanadi** bandida sóralgan narsalar joyida, vazifa boşqa vazifani kutmayapti, oçiq tekşiruvi va rejasi yóq. Heç narsa sóralmagan bólsa, bu tugmani faqat mas’ul xodim kóradi.
+
+**Yordamçimdan yordam sóraş** tugmasi **Yordamçim** sahifasini oçadi, vazifa u yerda tanlangan bóladi. Qat’iy maxfiy vazifalarda bu tugma yóq.
 
 Holatning har bir ózgarişi **Tarix** ostida kórinadi: uni kim, qaçon ózgartirgani va yozilgan bólsa, sababi.
 
@@ -78,7 +85,7 @@ Siz yozayotganingizda kimdir vazifani ózgartirsa, matningiz saqlanib qoladi va 
 
 ## Rejani işga tuşiriş
 
-**Ensemus vazifani tekşiruv róyxatli reja bóyiça yuritadi** katakçasini belgilagan bólsangiz, vazifa **Boşlaşga tayyor** holatiga ótganda **Rejani işga tuşiriş** tugmasi paydo bóladi. Vazifa uçun tekşiruvçi kerak bólsa, uni şu yerda tanlaysiz. Ózingizni tanlay olmaysiz.
+**Tekşiruv róyxatini qóşib, tekşirişni ózi taşkil qilsin** katakçasini belgilagan bólsangiz, vazifa **Boşlaşga tayyor** holatiga ótganda **Rejani işga tuşiriş** tugmasi paydo bóladi. Vazifa uçun tekşiruvçi kerak bólsa, uni şu yerda tanlaysiz. Ózingizni tanlay olmaysiz.
 
 Reja tekşiruv róyxati faylini qóşadi, kerak bólsa tekşiruv sóraydi va vazifani tekşiruvga yuboradi. Vazifaning ózini bajarmaydi va uni bajarilgan deb ham belgilamaydi. Tasdiqlovçi ma’lumotlar yiǵilgaç, buni xodim qiladi.
 

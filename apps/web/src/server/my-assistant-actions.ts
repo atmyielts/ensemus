@@ -6,6 +6,7 @@ import {
   AppError,
   auditRefusal,
   canonicalId,
+  createWorkUnit,
   decideApproval,
   getApproval,
   isAuditedRefusal,
@@ -20,6 +21,7 @@ import {
   setMyAssistant,
 } from '@ensemus/application/personal-assistant';
 import type { AppDatabase, TenantContext } from '@ensemus/database';
+import { audienceClass, titleOfRequest } from '@ensemus/domain/personal-assistant';
 import { errorCode } from '@ensemus/telemetry';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -82,6 +84,24 @@ export async function askAssistantAction(form: FormData) {
       requestKey: idOf(form, 'requestKey'),
     });
     return `${base}/assistant/${workUnitId}`;
+  });
+}
+
+/** Nobody can answer yet, so what was asked for is kept as the person's own work, ready to be done. */
+export async function saveRequestAsWorkAction(form: FormData) {
+  const { context, database, base } = await tenantOf(form);
+  const back = text(form, 'from') === 'assistant' ? `${base}/assistant` : base;
+  await act({ context, database }, back, async () => {
+    const message = text(form, 'message').trim();
+    const title = titleOfRequest(message);
+    const work = await createWorkUnit(database, context, {
+      title,
+      // A short request is its own title, and saying it twice on one page helps nobody.
+      ...(message === title ? {} : { objective: message }),
+      classification: audienceClass(text(form, 'audience') === 'private' ? 'private' : 'company'),
+      requestKey: idOf(form, 'requestKey'),
+    });
+    return `${base}/work/${work.id}`;
   });
 }
 

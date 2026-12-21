@@ -68,7 +68,7 @@ To look through work, people and clients as well, see [Searching your company](s
 Asking needs an AI model that an owner or admin has approved for answers. See [Model providers and routing](model-providers.md). If there is none, the page says **No AI model is approved to answer questions right now**. You can still use **Find a passage**.
 
 1. Open **Ask a question** and type **Your question**.
-2. Under **How private is your question?**, choose the level of the most private detail in it. It starts on **Restricted**. If the page names the most private level with an approved model, a question above that level is not saved or sent.
+2. Under **How private is your question?**, choose the level of the most private detail in it. It starts on the most private level that can be answered. If the page names the most private level with an approved model, a question above that level is not saved or sent.
 3. If your company has approved more than one model, choose one under **Which AI model should answer?**. With only one, there is nothing to choose.
 4. Press **Ask question**. The answer appears on the page that opens, and stays under **My answers**.
 

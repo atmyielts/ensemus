@@ -41,6 +41,26 @@ export function allowedTransitions(from: WorkState): readonly WorkState[] {
   return TRANSITIONS[from];
 }
 
+/** The ordinary way from start to finish. Every step of it is one `canTransition` allows. */
+const STRAIGHT_THROUGH: readonly WorkState[] = [
+  'queued',
+  'ready',
+  'running',
+  'verifying',
+  'completed',
+];
+
+/**
+ * Every status work passes through on its way to being under way or done, or null when it cannot go straight
+ * there: it waits for somebody's decision, or it already ended. One press may take several steps (ADR-080),
+ * and each of them is still decided and recorded on its own.
+ */
+export function stepsTo(from: WorkState, to: 'running' | 'completed'): readonly WorkState[] | null {
+  const start = from === 'blocked' ? 0 : STRAIGHT_THROUGH.indexOf(from);
+  const end = STRAIGHT_THROUGH.indexOf(to);
+  return start < 0 || start >= end ? null : STRAIGHT_THROUGH.slice(start + 1, end + 1);
+}
+
 export type DenialReason =
   | 'INVALID_TRANSITION'
   | 'PREREQUISITES_INCOMPLETE'

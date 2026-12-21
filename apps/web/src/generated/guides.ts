@@ -989,7 +989,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You do not have permission to do that."
+                "v": "You do not have permission to do that. An owner or admin can change what you may do."
               }
             ],
             [
@@ -3287,7 +3287,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You are not on any open work. Start by describing the outcome you want."
+                "v": "You are not on any open work. Add the first thing you need to do."
               }
             ],
             [
@@ -3297,11 +3297,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Describe an outcome"
+                "v": "New work"
               },
               {
                 "t": "text",
-                "v": " starts some"
+                "v": " adds some, and "
+              },
+              {
+                "t": "strong",
+                "v": "Write it in your own words"
+              },
+              {
+                "t": "text",
+                "v": " does it from a sentence"
               }
             ]
           ],
@@ -3852,7 +3860,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Hozir sizda oçiq vazifa yóq. Qanday natija kerakligini yozişdan boşlang."
+                    "v": "Hozir sizda oçiq vazifa yóq. Qiladigan birinçi işingizni qóşing."
                   }
                 ],
                 [
@@ -3862,7 +3870,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Kerakli natijani yoziş"
+                    "v": "Yangi vazifa"
+                  },
+                  {
+                    "t": "text",
+                    "v": " yoki "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Óz sózlaringiz bilan yoziş"
                   },
                   {
                     "t": "text",
@@ -4429,7 +4445,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Сейчас вы не участвуете ни в одной открытой задаче. Начните с описания результата, который вам нужен."
+                    "v": "Сейчас вы не участвуете ни в одной открытой задаче. Добавьте первое дело."
                   }
                 ],
                 [
@@ -4439,7 +4455,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Описать нужный результат"
+                    "v": "Новая задача"
+                  },
+                  {
+                    "t": "text",
+                    "v": " или "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Описать своими словами"
                   }
                 ]
               ],
@@ -7038,7 +7062,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Confirm"
+              "v": "Let them join"
             },
             {
               "t": "text",
@@ -7046,7 +7070,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Confirm"
+              "v": "Let them join"
             },
             {
               "t": "text",
@@ -7152,7 +7176,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Confirm"
+                "v": "Let them join"
               },
               {
                 "t": "text",
@@ -7330,7 +7354,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You do not have permission to do that."
+                "v": "You do not have permission to do that. An owner or admin can change what you may do."
               }
             ],
             [
@@ -7721,7 +7745,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Tasdiqlaş"
+                  "v": "Qóşilişiga ruxsat beriş"
                 },
                 {
                   "t": "text",
@@ -7729,7 +7753,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Tasdiqlaş"
+                  "v": "Qóşilişiga ruxsat beriş"
                 },
                 {
                   "t": "text",
@@ -7835,7 +7859,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Tasdiqlaş"
+                    "v": "Qóşilişiga ruxsat beriş"
                   },
                   {
                     "t": "text",
@@ -8436,7 +8460,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Подтвердить"
+                  "v": "Впустить"
                 },
                 {
                   "t": "text",
@@ -8444,7 +8468,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Подтвердить"
+                  "v": "Впустить"
                 },
                 {
                   "t": "text",
@@ -8546,7 +8570,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Подтвердить"
+                    "v": "Впустить"
                   },
                   {
                     "t": "text",
@@ -9824,7 +9848,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You do not have permission to do that."
+                "v": "You do not have permission to do that. An owner or admin can change what you may do."
               }
             ],
             [
@@ -12522,7 +12546,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ". Creating it only records the outcome, with you as the accountable owner. Nothing runs until someone starts it."
+            "v": ". Say what needs to be done and who does it. Nothing starts by itself."
           }
         ]
       },
@@ -12547,13 +12571,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "What should be true when this is done?"
+                "v": "What needs to be done?"
               }
             ],
             [
               {
                 "t": "text",
-                "v": "The outcome. Required, up to 300 characters"
+                "v": "A short title. Required, up to 300 characters"
               }
             ]
           ],
@@ -12582,6 +12606,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Optional. The whole of that day, in UTC"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "Who does it?"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "You, unless you choose someone else. They are told at once and answer for it, and you stay on the work"
               }
             ]
           ],
@@ -12658,7 +12696,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Ensemus runs the checklist plan"
+                "v": "Add a checklist and arrange the checking for me"
               },
               {
                 "t": "text",
@@ -12666,6 +12704,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               }
             ]
           ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The last three are under "
+          },
+          {
+            "t": "strong",
+            "v": "Who can see it, and when it counts as done"
+          },
+          {
+            "t": "text",
+            "v": ". Unless you change them, everyone in your company can see the work, and whoever does it says when it is done."
+          }
         ]
       },
       {
@@ -12952,7 +13007,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
+                "v": "Start now"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "This is done"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
                 "v": "Mark ready"
+              },
+              {
+                "t": "text",
+                "v": " under "
+              },
+              {
+                "t": "strong",
+                "v": "Other steps"
               },
               {
                 "t": "text",
@@ -12981,6 +13060,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "strong",
                 "v": "Start"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "This is done"
               },
               {
                 "t": "text",
@@ -13022,6 +13109,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               }
             ],
             [
+              {
+                "t": "strong",
+                "v": "This is done"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
               {
                 "t": "strong",
                 "v": "Send for checking"
@@ -13068,7 +13163,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
+                "v": "Start now"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "This is done"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
                 "v": "Mark ready"
+              },
+              {
+                "t": "text",
+                "v": " under "
+              },
+              {
+                "t": "strong",
+                "v": "Other steps"
               },
               {
                 "t": "text",
@@ -13204,6 +13323,64 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               }
             ]
           ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "This is done"
+          },
+          {
+            "t": "text",
+            "v": " and "
+          },
+          {
+            "t": "strong",
+            "v": "Start now"
+          },
+          {
+            "t": "text",
+            "v": " take the steps in between for you, and each step is recorded. "
+          },
+          {
+            "t": "strong",
+            "v": "This is done"
+          },
+          {
+            "t": "text",
+            "v": " appears once nothing else is needed: what "
+          },
+          {
+            "t": "strong",
+            "v": "Done when"
+          },
+          {
+            "t": "text",
+            "v": " asks for is in place, the work waits for nothing, no review is open and no plan is attached. With nothing asked for, only the accountable owner sees it."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "strong",
+            "v": "Ask my assistant to help"
+          },
+          {
+            "t": "text",
+            "v": " opens "
+          },
+          {
+            "t": "strong",
+            "v": "My assistant"
+          },
+          {
+            "t": "text",
+            "v": " with the work already named. It is not offered on restricted work."
+          }
         ]
       },
       {
@@ -13498,7 +13675,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Ensemus runs the checklist plan"
+            "v": "Add a checklist and arrange the checking for me"
           },
           {
             "t": "text",
@@ -13770,7 +13947,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You do not have permission to do that."
+                "v": "You do not have permission to do that. An owner or admin can change what you may do."
               }
             ],
             [
@@ -14029,7 +14206,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Bunda faqat kutilayotgan natija yoziladi va siz mas’ul bólasiz. Kimdir boşlamagunça heç narsa işga tuşmaydi."
+                "v": " tugmasini bosing. Nima qiliş kerakligini va uni kim bajarişini yozing. Heç narsa óz-ózidan boşlanmaydi."
               }
             ]
           },
@@ -14054,13 +14231,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Qanday natija kerak?"
+                    "v": "Nima qiliş kerak?"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Kutilayotgan natija. Majburiy, kópi bilan 300 ta belgi"
+                    "v": "Qisqa nom. Majburiy, kópi bilan 300 ta belgi"
                   }
                 ]
               ],
@@ -14089,6 +14266,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "text",
                     "v": "Ixtiyoriy. Muddat óşa kunning oxirigaça (UTC bóyiça)"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Kim bajaradi?"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Boşqa xodimni tanlamasangiz, ózingiz. Tanlangan xodimga darrov xabar boradi va vazifa uçun u javob beradi, siz ham iştirokçi bólib qolasiz"
                   }
                 ]
               ],
@@ -14173,10 +14364,27 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Ensemus vazifani tekşiruv róyxatli reja bóyiça yuritadi"
+                    "v": "Tekşiruv róyxatini qóşib, tekşirişni ózi taşkil qilsin"
                   }
                 ]
               ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Oxirgi uçta maydon "
+              },
+              {
+                "t": "strong",
+                "v": "Vazifani kim kóradi va u qaçon bajarilgan hisoblanadi"
+              },
+              {
+                "t": "text",
+                "v": " ostida turadi. Ularni ózgartirmasangiz, vazifani kompaniyangizdagi hamma kóradi va bajarilganini uni bajargan xodim belgilaydi."
+              }
             ]
           },
           {
@@ -14455,6 +14663,30 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
+                    "v": "Hozir boşlaş"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Bajarildi"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Boşqa amallar"
+                  },
+                  {
+                    "t": "text",
+                    "v": " ostida "
+                  },
+                  {
+                    "t": "strong",
                     "v": "Boşlaşga tayyor deb belgilaş"
                   },
                   {
@@ -14481,6 +14713,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   }
                 ],
                 [
+                  {
+                    "t": "strong",
+                    "v": "Bajarildi"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
                   {
                     "t": "strong",
                     "v": "Boşlaş"
@@ -14527,6 +14767,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
+                    "v": "Bajarildi"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
                     "v": "Tekşiruvga yuboriş"
                   },
                   {
@@ -14569,6 +14817,30 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   }
                 ],
                 [
+                  {
+                    "t": "strong",
+                    "v": "Hozir boşlaş"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Bajarildi"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Boşqa amallar"
+                  },
+                  {
+                    "t": "text",
+                    "v": " ostida "
+                  },
                   {
                     "t": "strong",
                     "v": "Boşlaşga tayyor deb belgilaş"
@@ -14707,6 +14979,64 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   }
                 ]
               ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Bajarildi"
+              },
+              {
+                "t": "text",
+                "v": " va "
+              },
+              {
+                "t": "strong",
+                "v": "Hozir boşlaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmalari oradagi qadamlarni ózi bosib ótadi va har bir qadam yozib qóyiladi. "
+              },
+              {
+                "t": "strong",
+                "v": "Bajarildi"
+              },
+              {
+                "t": "text",
+                "v": " tugmasi boşqa heç narsa kerak bólmaganda çiqadi: "
+              },
+              {
+                "t": "strong",
+                "v": "Qaçon bajarilgan hisoblanadi"
+              },
+              {
+                "t": "text",
+                "v": " bandida sóralgan narsalar joyida, vazifa boşqa vazifani kutmayapti, oçiq tekşiruvi va rejasi yóq. Heç narsa sóralmagan bólsa, bu tugmani faqat mas’ul xodim kóradi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "strong",
+                "v": "Yordamçimdan yordam sóraş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasi "
+              },
+              {
+                "t": "strong",
+                "v": "Yordamçim"
+              },
+              {
+                "t": "text",
+                "v": " sahifasini oçadi, vazifa u yerda tanlangan bóladi. Qat’iy maxfiy vazifalarda bu tugma yóq."
+              }
             ]
           },
           {
@@ -14985,7 +15315,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Ensemus vazifani tekşiruv róyxatli reja bóyiça yuritadi"
+                "v": "Tekşiruv róyxatini qóşib, tekşirişni ózi taşkil qilsin"
               },
               {
                 "t": "text",
@@ -15520,7 +15850,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". При создании только записывается ожидаемый результат, а ответственным становитесь вы. Ничего не запускается, пока кто-нибудь не начнёт задачу."
+                "v": ". Напишите, что нужно сделать и кто это сделает. Само по себе ничего не начинается."
               }
             ]
           },
@@ -15545,13 +15875,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Какой результат нужен?"
+                    "v": "Что нужно сделать?"
                   }
                 ],
                 [
                   {
                     "t": "text",
-                    "v": "Ожидаемый результат. Обязательно, до 300 символов"
+                    "v": "Короткое название. Обязательно, до 300 символов"
                   }
                 ]
               ],
@@ -15580,6 +15910,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "text",
                     "v": "Необязательно. Весь указанный день, по UTC"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Кто выполняет?"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Вы, если не выбрать другого сотрудника. Он сразу получит уведомление и будет отвечать за задачу, а вы останетесь её участником"
                   }
                 ]
               ],
@@ -15656,7 +16000,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Ensemus ведёт задачу по плану с чек-листом"
+                    "v": "Добавить чек-лист и организовать проверку за меня"
                   },
                   {
                     "t": "text",
@@ -15664,6 +16008,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   }
                 ]
               ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Последние три поля находятся в разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Кто видит задачу и когда она считается выполненной"
+              },
+              {
+                "t": "text",
+                "v": ". Если их не менять, задачу видят все в компании, а о выполнении сообщает тот, кто её выполняет."
+              }
             ]
           },
           {
@@ -15950,7 +16311,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
+                    "v": "Начать сейчас"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Готово"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
                     "v": "Отметить готовой к работе"
+                  },
+                  {
+                    "t": "text",
+                    "v": " в разделе "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Другие действия"
                   },
                   {
                     "t": "text",
@@ -15976,6 +16361,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   }
                 ],
                 [
+                  {
+                    "t": "strong",
+                    "v": "Готово"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
                   {
                     "t": "strong",
                     "v": "Начать"
@@ -16022,6 +16415,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
+                    "v": "Готово"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
                     "v": "Отправить на проверку"
                   },
                   {
@@ -16066,7 +16467,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
+                    "v": "Начать сейчас"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Готово"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "strong",
                     "v": "Отметить готовой к работе"
+                  },
+                  {
+                    "t": "text",
+                    "v": " в разделе "
+                  },
+                  {
+                    "t": "strong",
+                    "v": "Другие действия"
                   },
                   {
                     "t": "text",
@@ -16202,6 +16627,72 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   }
                 ]
               ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Кнопки "
+              },
+              {
+                "t": "strong",
+                "v": "Готово"
+              },
+              {
+                "t": "text",
+                "v": " и "
+              },
+              {
+                "t": "strong",
+                "v": "Начать сейчас"
+              },
+              {
+                "t": "text",
+                "v": " сами проходят промежуточные шаги, и каждый шаг записывается. "
+              },
+              {
+                "t": "strong",
+                "v": "Готово"
+              },
+              {
+                "t": "text",
+                "v": " появляется, когда больше ничего не требуется: есть всё, что указано в поле "
+              },
+              {
+                "t": "strong",
+                "v": "Готово, когда"
+              },
+              {
+                "t": "text",
+                "v": ", задача не ждёт другую, у неё нет открытой проверки и плана. Если ничего не требовалось, эту кнопку видит только ответственный."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Кнопка "
+              },
+              {
+                "t": "strong",
+                "v": "Попросить помощи у моего ассистента"
+              },
+              {
+                "t": "text",
+                "v": " открывает страницу "
+              },
+              {
+                "t": "strong",
+                "v": "Мой ассистент"
+              },
+              {
+                "t": "text",
+                "v": ", где задача уже указана. В строго конфиденциальных задачах её нет."
+              }
             ]
           },
           {
@@ -16500,7 +16991,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Ensemus ведёт задачу по плану с чек-листом"
+                "v": "Добавить чек-лист и организовать проверку за меня"
               },
               {
                 "t": "text",
@@ -20326,7 +20817,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You do not have permission to do that."
+                "v": "You do not have permission to do that. An owner or admin can change what you may do."
               }
             ],
             [
@@ -42719,7 +43210,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You do not have permission to do that."
+                "v": "You do not have permission to do that. An owner or admin can change what you may do."
               }
             ],
             [
@@ -44172,7 +44663,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Assistants"
+              "v": "Assistant work"
             },
             {
               "t": "text",
@@ -44550,7 +45041,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Yordamçilar"
+                  "v": "Yordamçilar işi"
                 },
                 {
                   "t": "text",
@@ -44932,7 +45423,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Ассистенты"
+                  "v": "Работа ассистентов"
                 },
                 {
                   "t": "text",
@@ -52533,7 +53024,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Source records"
+            "v": "Records from other tools"
           },
           {
             "t": "text",
@@ -52871,7 +53362,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"You do not have permission to do that.\""
+                "v": "\"You do not have permission to do that. An owner or admin can change what you may do.\""
               }
             ],
             [
@@ -53667,7 +54158,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Taşqi tizim yozuvlari"
+                "v": "Boşqa dasturlardagi yozuvlar"
               },
               {
                 "t": "text",
@@ -54809,7 +55300,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Записи из внешних систем"
+                "v": "Записи из других программ"
               },
               {
                 "t": "text",
@@ -55371,7 +55862,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Source records"
+            "v": "Records from other tools"
           },
           {
             "t": "text",
@@ -55664,7 +56155,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Taşqi tizim yozuvlari"
+                "v": "Boşqa dasturlardagi yozuvlar"
               },
               {
                 "t": "text",
@@ -55953,7 +56444,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Записи из внешних систем"
+                "v": "Записи из других программ"
               },
               {
                 "t": "text",
@@ -56944,7 +57435,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"Sending email is not turned on here.\""
+                "v": "\"Sending email is not turned on here. Whoever set up Ensemus for you can turn it on.\""
               }
             ],
             [
@@ -58050,7 +58541,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Bu yerda xat yuboriş yoqilmagan."
+                    "v": "Bu yerda xat yuboriş yoqilmagan. Uni Ensemus’ni sozlab bergan mutaxassis yoqa oladi."
                   }
                 ],
                 [
@@ -60764,7 +61255,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"You do not have permission to do that.\""
+                "v": "\"You do not have permission to do that. An owner or admin can change what you may do.\""
               }
             ],
             [
@@ -64805,7 +65296,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "\"You do not have permission to do that.\""
+                "v": "\"You do not have permission to do that. An owner or admin can change what you may do.\""
               }
             ],
             [
@@ -70393,15 +70884,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ", choose the level of the most private detail in it. It starts on "
-            },
-            {
-              "t": "strong",
-              "v": "Restricted"
-            },
-            {
-              "t": "text",
-              "v": ". If the page names the most private level with an approved model, a question above that level is not saved or sent."
+              "v": ", choose the level of the most private detail in it. It starts on the most private level that can be answered. If the page names the most private level with an approved model, a question above that level is not saved or sent."
             }
           ],
           [
@@ -81250,7 +81733,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Confirm it is you with your authenticator app, then try again."
+                "v": "Confirm it is you with your authenticator app, then try again. No app yet? Add one under Account security."
               }
             ],
             [
@@ -93626,7 +94109,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "\"You do not have permission to do that.\""
+              "v": "\"You do not have permission to do that. An owner or admin can change what you may do.\""
             },
             {
               "t": "text",
@@ -96887,7 +97370,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Assistants"
+                "v": "Assistant work"
               },
               {
                 "t": "text",
@@ -96990,7 +97473,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Assistants"
+            "v": "Assistant work"
           },
           {
             "t": "text",
@@ -97667,7 +98150,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Yordamçilar"
+                    "v": "Yordamçilar işi"
                   },
                   {
                     "t": "text",
@@ -97762,7 +98245,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Yordamçilar"
+                "v": "Yordamçilar işi"
               },
               {
                 "t": "text",
@@ -98431,7 +98914,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   },
                   {
                     "t": "strong",
-                    "v": "Ассистенты"
+                    "v": "Работа ассистентов"
                   },
                   {
                     "t": "text",
@@ -98534,7 +99017,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Ассистенты"
+                "v": "Работа ассистентов"
               },
               {
                 "t": "text",
@@ -100614,7 +101097,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "strong",
-            "v": "Assistants"
+            "v": "Assistant work"
           },
           {
             "t": "text",
@@ -100703,7 +101186,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Yordamçilar"
+                "v": "Yordamçilar işi"
               },
               {
                 "t": "text",
@@ -100792,7 +101275,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Ассистенты"
+                "v": "Работа ассистентов"
               },
               {
                 "t": "text",
@@ -101019,7 +101502,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Edit"
+                "v": "Edit this email"
               }
             ],
             [
@@ -101060,6 +101543,33 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           {
             "t": "text",
             "v": "Whether you can approve it yourself is the company's choice. If not, the card says who is asked. Confidential work always goes to someone else."
+          }
+        ]
+      },
+      {
+        "b": "h",
+        "level": 2,
+        "inline": [
+          {
+            "t": "text",
+            "v": "While assistants are off"
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "The box still takes what you write. Press "
+          },
+          {
+            "t": "strong",
+            "v": "Save as a task"
+          },
+          {
+            "t": "text",
+            "v": " and it becomes your own piece of work."
           }
         ]
       },
@@ -101220,6 +101730,97 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         ]
       },
       {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Until assistants are on, "
+          },
+          {
+            "t": "strong",
+            "v": "Switch assistants on"
+          },
+          {
+            "t": "text",
+            "v": " shows the six steps on that page, one at a time, and keeps what is done:"
+          }
+        ]
+      },
+      {
+        "b": "ol",
+        "items": [
+          [
+            {
+              "t": "strong",
+              "v": "Connect an AI model."
+            },
+            {
+              "t": "text",
+              "v": " Opens the AI models page, where the key goes."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Set a monthly spending limit."
+            },
+            {
+              "t": "text",
+              "v": " Assistants stop when it is reached. A limit covers one calendar month, so set the next one before the month ends."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Prepare the assistant."
+            },
+            {
+              "t": "text",
+              "v": " Ensemus adds its ready-made personal assistant and rehearses it on a made-up example."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Read what it may do, and approve it."
+            },
+            {
+              "t": "text",
+              "v": " If it may do more than read and draft, a colleague has to approve it."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Try it on your AI model."
+            },
+            {
+              "t": "text",
+              "v": " The checks use your model and cost a little."
+            }
+          ],
+          [
+            {
+              "t": "strong",
+              "v": "Give it to everyone."
+            },
+            {
+              "t": "text",
+              "v": " It is published, and each employee has their own."
+            }
+          ]
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "Nothing is skipped: these are the same rehearsal, review and checks as in the Automation Studio, and you may be asked for your authenticator app. If you have already published an assistant, you can choose it below instead."
+          }
+        ]
+      },
+      {
         "b": "ul",
         "items": [
           [
@@ -101312,7 +101913,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Your company has not set up personal assistants yet."
+                "v": "Your company’s assistant is not switched on yet."
               }
             ],
             [
@@ -101324,7 +101925,27 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "Ask an owner or admin"
+                "v": "The page names who can switch it on. Until then, what you write is saved as a task for you"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "text",
+                "v": "Assistants are paused: no spending limit is set for this month."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A limit covers one month"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Ask an owner or admin to set this month's"
               }
             ]
           ],
@@ -101540,7 +102161,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Tahrirlaş"
+                    "v": "Xatni tahrirlaş"
                   }
                 ],
                 [
@@ -101581,6 +102202,33 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Xatni ózingiz tasdiqlay olasizmi yoki yóqmi, buni kompaniya hal qiladi. Tasdiqlay olmasangiz, kimdan sóralgani yoziladi. Maxfiy işlardagi xatni har doim boşqa odam tasdiqlaydi."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçilar yoqilmagan paytda"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Maydonga baribir yozişingiz mumkin. "
+              },
+              {
+                "t": "strong",
+                "v": "Vazifa qilib saqlaş"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing, yozganingiz ózingizning vazifangizga aylanadi."
               }
             ]
           },
@@ -101737,6 +102385,105 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             ]
           },
           {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Yordamçilar yoqilmagunça, sahifada "
+              },
+              {
+                "t": "strong",
+                "v": "Yordamçilarni yoqiş"
+              },
+              {
+                "t": "text",
+                "v": " bólimi oltita qadamni birma-bir kórsatadi. Bajarilgan qadamlar saqlanib qoladi:"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "AI modelini ulang."
+                },
+                {
+                  "t": "text",
+                  "v": " AI modellari sahifasini oçadi, kalit óşa yerga yoziladi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Oylik xarajat çegarasini belgilang."
+                },
+                {
+                  "t": "text",
+                  "v": " Çegaraga yetganda yordamçilar tóxtaydi. Çegara bitta taqvim oyi uçun amal qiladi, şuning uçun keyingisini oy tugamasdan belgilang."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Yordamçini tayyorlang."
+                },
+                {
+                  "t": "text",
+                  "v": " Ensemus tayyor şaxsiy yordamçini qóşadi va uni óylab topilgan misolda sinab kóradi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "U nima qila olişini óqib, tasdiqlang."
+                },
+                {
+                  "t": "text",
+                  "v": " U faqat óqiş va qoralama yozişdan kópini qila olsa, uni hamkasbingiz tasdiqlaydi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Uni AI modelingizda sinab kóring."
+                },
+                {
+                  "t": "text",
+                  "v": " Tekşiruvlar modelingizdan foydalanadi va biroz pul sarflaydi."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Uni hammaga bering."
+                },
+                {
+                  "t": "text",
+                  "v": " Yordamçi e’lon qilinadi va har bir xodimning óz yordamçisi bóladi."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Heç qaysi tekşiruv taşlab ketilmaydi: bular "
+              },
+              {
+                "t": "strong",
+                "v": "Avtomatlaştiriş studiyasi"
+              },
+              {
+                "t": "text",
+                "v": " bólimidagi sinov, kórib çiqiş va tekşiruvlarning ózi. Kod beradigan ilovangizdan foydalaniş sóralişi mumkin. Yordamçini allaqaçon e’lon qilgan bólsangiz, uni pastda tanlang."
+              }
+            ]
+          },
+          {
             "b": "ul",
             "items": [
               [
@@ -101829,7 +102576,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Kompaniyangiz şaxsiy yordamçilarni hali yoqmagan."
+                    "v": "Kompaniyangizda yordamçi hali yoqilmagan."
                   }
                 ],
                 [
@@ -101841,7 +102588,27 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Taşkilot egasi yoki administratordan sórang"
+                    "v": "Sahifada uni kim yoqa olişi yozilgan. Ungaça yozganlaringiz ózingiz uçun vazifa bólib saqlanadi"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Yordamçilar tóxtab turibdi: bu oy uçun xarajat çegarasi belgilanmagan."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Çegara bir oy amal qiladi"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Taşkilot egasi yoki administratordan bu oy uçun çegara belgilaşni sórang"
                   }
                 ]
               ],
@@ -102061,7 +102828,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "strong",
-                    "v": "Изменить"
+                    "v": "Изменить письмо"
                   }
                 ],
                 [
@@ -102102,6 +102869,33 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               {
                 "t": "text",
                 "v": "Можете ли вы согласовать письмо сами, решает компания. Если нет, будет указано, кого спросили. Письма по конфиденциальным задачам всегда согласует другой человек."
+              }
+            ]
+          },
+          {
+            "b": "h",
+            "level": 2,
+            "inline": [
+              {
+                "t": "text",
+                "v": "Пока ассистенты не включены"
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "В поле всё равно можно писать. Нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Сохранить как задачу"
+              },
+              {
+                "t": "text",
+                "v": ", и написанное станет вашей задачей."
               }
             ]
           },
@@ -102266,6 +103060,105 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             ]
           },
           {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Пока ассистенты не включены, раздел "
+              },
+              {
+                "t": "strong",
+                "v": "Включить ассистентов"
+              },
+              {
+                "t": "text",
+                "v": " показывает на этой странице шесть шагов по одному и сохраняет сделанное:"
+              }
+            ]
+          },
+          {
+            "b": "ol",
+            "items": [
+              [
+                {
+                  "t": "strong",
+                  "v": "Подключите модель ИИ."
+                },
+                {
+                  "t": "text",
+                  "v": " Открывает страницу моделей ИИ, ключ вводится там."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Задайте лимит расходов на месяц."
+                },
+                {
+                  "t": "text",
+                  "v": " Когда он исчерпан, ассистенты останавливаются. Лимит действует один календарный месяц, поэтому задайте следующий до конца месяца."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Подготовьте ассистента."
+                },
+                {
+                  "t": "text",
+                  "v": " Ensemus добавит готового личного ассистента и проверит его на вымышленном примере."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Прочитайте, что ему можно, и согласуйте."
+                },
+                {
+                  "t": "text",
+                  "v": " Если ему можно больше, чем читать и готовить черновики, согласовать должен коллега."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Проверьте его на своей модели ИИ."
+                },
+                {
+                  "t": "text",
+                  "v": " Проверки используют вашу модель и немного стоят."
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "v": "Дайте его всем."
+                },
+                {
+                  "t": "text",
+                  "v": " Ассистент публикуется, и у каждого сотрудника появляется свой."
+                }
+              ]
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Ни одна проверка не пропускается: это те же пробный запуск, рассмотрение и проверки, что и в разделе "
+              },
+              {
+                "t": "strong",
+                "v": "Студия автоматизации"
+              },
+              {
+                "t": "text",
+                "v": ". Может понадобиться код из приложения. Если ассистент у вас уже опубликован, выберите его ниже."
+              }
+            ]
+          },
+          {
             "b": "ul",
             "items": [
               [
@@ -102362,7 +103255,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Ваша компания ещё не включила личных ассистентов."
+                    "v": "Ассистент вашей компании ещё не включён."
                   }
                 ],
                 [
@@ -102374,7 +103267,27 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 [
                   {
                     "t": "text",
-                    "v": "Обратитесь к владельцу или администратору"
+                    "v": "На странице указано, кто может его включить. Пока написанное сохраняется как ваша задача"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "Ассистенты приостановлены: на этот месяц не задан лимит расходов."
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Лимит действует один месяц"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Попросите владельца или администратора задать лимит на этот месяц"
                   }
                 ]
               ],
@@ -103195,7 +104108,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Assistants"
+            "v": "Assistant work"
           },
           {
             "t": "text",
@@ -103400,7 +104313,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Yordamçilar"
+                "v": "Yordamçilar işi"
               },
               {
                 "t": "text",
@@ -103609,7 +104522,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Ассистенты"
+                "v": "Работа ассистентов"
               },
               {
                 "t": "text",
@@ -103829,7 +104742,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Assistants"
+              "v": "Assistant work"
             },
             {
               "t": "text",
@@ -104026,7 +104939,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Yordamçilar"
+                  "v": "Yordamçilar işi"
                 },
                 {
                   "t": "text",
@@ -104227,7 +105140,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "strong",
-                  "v": "Ассистенты"
+                  "v": "Работа ассистентов"
                 },
                 {
                   "t": "text",
@@ -105193,7 +106106,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Outcome drafts"
+            "v": "Work drafts"
           },
           {
             "t": "text",
@@ -105201,7 +106114,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Describe an outcome"
+            "v": "Write it in your own words"
           },
           {
             "t": "text",
@@ -105625,15 +106538,23 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " once more. Changes you have not saved are not included. Tick the box and press "
+            "v": " once more. Under "
           },
           {
             "t": "strong",
-            "v": "Confirm and create Work"
+            "v": "Does this look right?"
           },
           {
             "t": "text",
-            "v": ". The new work opens."
+            "v": ", tick the box and press "
+          },
+          {
+            "t": "strong",
+            "v": "Create this work"
+          },
+          {
+            "t": "text",
+            "v": ". Changes you have not saved are not included. The new work opens."
           }
         ]
       },
@@ -105960,7 +106881,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Kerakli natijani yoziş"
+                "v": "Óz sózlaringiz bilan yoziş"
               },
               {
                 "t": "text",
@@ -106352,11 +107273,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " bólimini yana bir marta óqing. Saqlanmagan ózgarişlar vazifaga kirmaydi. Katakçani belgilang va "
+                "v": " bólimini yana bir marta óqing. Saqlanmagan ózgarişlar vazifaga kirmaydi. "
               },
               {
                 "t": "strong",
-                "v": "Tasdiqlaş va vazifa yaratiş"
+                "v": "Hammasi tóǵrimi?"
+              },
+              {
+                "t": "text",
+                "v": " ostidagi katakçani belgilang va "
+              },
+              {
+                "t": "strong",
+                "v": "Vazifani yaratiş"
               },
               {
                 "t": "text",
@@ -106687,7 +107616,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Описать нужный результат"
+                "v": "Описать своими словами"
               },
               {
                 "t": "text",
@@ -107099,11 +108028,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Несохранённые изменения в задачу не войдут. Поставьте галочку и нажмите "
+                "v": ". Несохранённые изменения в задачу не войдут. В разделе "
               },
               {
                 "t": "strong",
-                "v": "Подтвердить и создать задачу"
+                "v": "Всё верно?"
+              },
+              {
+                "t": "text",
+                "v": " поставьте галочку и нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Создать задачу"
               },
               {
                 "t": "text",
@@ -109298,7 +110235,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Rehearse the first workflow."
+              "v": "Try a practice run."
             },
             {
               "t": "text",
@@ -109308,16 +110245,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Create your first Work."
+              "v": "Add your first piece of work."
             },
             {
               "t": "text",
-              "v": " One piece of work you can see is enough. The link opens "
+              "v": " One piece of work you can see is enough. The link opens the new work form. See "
             },
             {
               "t": "link",
-              "v": "Describing an outcome",
-              "href": "outcome-composer"
+              "v": "Work Units",
+              "href": "work-units"
             },
             {
               "t": "text",
@@ -109385,7 +110322,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "strong",
-              "v": "Add a model profile (optional)."
+              "v": "Connect an AI model (optional)."
             },
             {
               "t": "text",
@@ -109523,7 +110460,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Confirm core setup"
+            "v": "Finish setup"
           },
           {
             "t": "text",
@@ -109531,7 +110468,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Confirm core setup"
+            "v": "Finish setup"
           },
           {
             "t": "text",
@@ -109548,7 +110485,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Core setup was confirmed earlier. Some required records need attention now."
+            "v": "Setup was finished earlier, and some steps need another look now."
           }
         ]
       },
@@ -109658,7 +110595,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You do not have permission to do that."
+                "v": "You do not have permission to do that. An owner or admin can change what you may do."
               }
             ],
             [
@@ -109999,20 +110936,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Birinçi vazifangizni yarating"
+                  "v": "Birinçi vazifani qóşing"
                 },
                 {
                   "t": "text",
-                  "v": ". Siz kóra oladigan bitta vazifa yetarli. Havola "
+                  "v": ". Siz kóra oladigan bitta vazifa yetarli. Havola yangi vazifa şaklini oçadi. "
                 },
                 {
                   "t": "link",
-                  "v": "Kerakli natijani yozib, vazifa yaratiş",
-                  "href": "outcome-composer"
+                  "v": "Vazifalar",
+                  "href": "work-units"
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida tuşuntirilgan şaklni oçadi."
+                  "v": " sahifasiga qarang."
                 }
               ]
             ]
@@ -110214,7 +111151,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Asosiy sozlaşni tasdiqlaş"
+                "v": "Sozlaşni yakunlaş"
               },
               {
                 "t": "text",
@@ -110222,7 +111159,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Asosiy sozlaşni tasdiqlaş"
+                "v": "Sozlaşni yakunlaş"
               },
               {
                 "t": "text",
@@ -110702,16 +111639,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "strong",
-                  "v": "Создайте первую задачу"
+                  "v": "Добавьте первую задачу"
                 },
                 {
                   "t": "text",
-                  "v": ". Достаточно одной задачи, которая вам видна. Ссылка открывает форму, о которой рассказывает страница "
+                  "v": ". Достаточно одной задачи, которая вам видна. Ссылка открывает форму новой задачи. См. "
                 },
                 {
                   "t": "link",
-                  "v": "Описание нужного результата",
-                  "href": "outcome-composer"
+                  "v": "Задачи",
+                  "href": "work-units"
                 },
                 {
                   "t": "text",
@@ -110921,7 +111858,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Подтвердить основную настройку"
+                "v": "Завершить настройку"
               },
               {
                 "t": "text",
@@ -110929,7 +111866,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Подтвердить основную настройку"
+                "v": "Завершить настройку"
               },
               {
                 "t": "text",
@@ -132953,7 +133890,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "text",
-                "v": "You do not have permission to do that."
+                "v": "You do not have permission to do that. An owner or admin can change what you may do."
               }
             ],
             [

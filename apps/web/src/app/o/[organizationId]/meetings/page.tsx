@@ -59,10 +59,12 @@ export default async function MeetingsPage({
         />
       ) : (
         <p className="notice">
-          {t('New meetings are switched off.')}{' '}
-          {admin
-            ? t('Choose a notice reference in meeting settings to get started.')
-            : t('An administrator can turn them on.')}
+          {t('Meetings are not turned on yet.')}{' '}
+          {admin ? (
+            <a href="#meeting-settings">{t('Turn them on in Meeting settings, below.')}</a>
+          ) : (
+            t('Ask an owner or admin to turn them on.')
+          )}
         </p>
       )}
       <section aria-label={t('Meetings list')}>
@@ -95,32 +97,34 @@ export default async function MeetingsPage({
           <Link href={`?cursor=${encodeURIComponent(page.nextCursor)}`}>{t('More meetings')}</Link>
         )}
       </section>
-      {admin &&
-        (ready ? (
-          <MeetingForm
-            summary={t('Meeting settings')}
-            disclosureClassName="group"
-            key={actor.userId + '-settings'}
-            kind="settings"
-            organizationId={organizationId}
-            version={settings.version}
-            noticeRef={settings.noticeRef}
-            enabled={settings.enabled}
-          />
-        ) : (
-          <details className="group">
-            <summary>{t('Meeting settings')}</summary>
-            <p>
-              {t.parts('{link} to change meeting settings.', {
-                link: (
-                  <Link href={stepUpPath(organizationId, `/o/${organizationId}/meetings`)}>
-                    {t('Confirm your identity', undefined, 'first')}
-                  </Link>
-                ),
-              })}
-            </p>
-          </details>
-        ))}
+      <div id="meeting-settings">
+        {admin &&
+          (ready ? (
+            <MeetingForm
+              summary={t('Meeting settings')}
+              disclosureClassName="group"
+              key={actor.userId + '-settings'}
+              kind="settings"
+              organizationId={organizationId}
+              version={settings.version}
+              noticeRef={settings.noticeRef}
+              enabled={settings.enabled}
+            />
+          ) : (
+            <details className="group">
+              <summary>{t('Meeting settings')}</summary>
+              <p>
+                {t.parts('{link} to change meeting settings.', {
+                  link: (
+                    <Link href={stepUpPath(organizationId, `/o/${organizationId}/meetings`)}>
+                      {t('Confirm your identity', undefined, 'first')}
+                    </Link>
+                  ),
+                })}
+              </p>
+            </details>
+          ))}
+      </div>
     </ClientWords>
   );
 }

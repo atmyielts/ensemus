@@ -70,142 +70,141 @@ export function workspaceNavigation(input: {
   hidden?: ReadonlySet<HiddenArea>;
 }): NavGroup[] {
   const { base, role, hidden = NOTHING_HIDDEN } = input;
+  const member = isRole(role);
+  const home: NavItem = {
+    href: base,
+    label: 'Home',
+    exact: true,
+    icon: 'home',
+    ...(member
+      ? {
+          matches: [`${base}/pulse`],
+          children: [
+            { href: base, label: 'Overview', icon: 'home', exact: true },
+            { href: `${base}/pulse`, label: 'Company Pulse', icon: 'usage' },
+          ],
+        }
+      : {}),
+  };
+  const work: NavItem = {
+    href: `${base}/work`,
+    label: 'Work',
+    icon: 'work',
+    matches: [`${base}/compose`, `${base}/studio/runs`],
+    children: [
+      { href: `${base}/work`, label: 'All work', icon: 'work' },
+      { href: `${base}/compose`, label: 'Work drafts', icon: 'arrow' },
+      { href: `${base}/studio/runs`, label: 'Workflow runs', icon: 'arrow' },
+    ],
+  };
+  const approvals: NavItem = {
+    href: `${base}/approvals`,
+    label: 'Approvals',
+    icon: 'approvals',
+    count: input.pending,
+    matches: [`${base}/external-actions`],
+    children: [
+      { href: `${base}/approvals`, label: 'Review requests', icon: 'approvals' },
+      { href: `${base}/external-actions`, label: 'External actions', icon: 'arrow' },
+    ],
+  };
+  const clients: NavItem = {
+    href: `${base}/clients`,
+    label: 'Clients and projects',
+    icon: 'clients',
+    matches: [`${base}/projects`],
+    ...(can(role, 'client_onboarding.start')
+      ? {
+          matches: [`${base}/projects`, `${base}/onboarding`],
+          children: [
+            {
+              href: `${base}/clients`,
+              label: 'Clients and projects',
+              icon: 'clients',
+              matches: [`${base}/projects`],
+            },
+            { href: `${base}/onboarding`, label: 'Client onboarding', icon: 'arrow' },
+          ],
+        }
+      : {}),
+  };
+  // Grouped by what someone came to do, not by how the product is built (ADR-080). Nothing is left out of
+  // the menu: a feature that is only linked from inside another page is one that nobody finds.
   const groups: NavGroup[] = [
     {
-      label: 'Workspace',
+      label: 'Every day',
       items: [
-        {
-          href: base,
-          label: 'Home',
-          exact: true,
-          icon: 'home',
-          ...(isRole(role)
-            ? {
-                matches: [`${base}/pulse`],
-                children: [
-                  { href: base, label: 'Overview', icon: 'home' as const, exact: true },
-                  { href: `${base}/pulse`, label: 'Company Pulse', icon: 'usage' as const },
-                ],
-              }
-            : {}),
-        },
-        {
-          href: `${base}/work`,
-          label: 'Work',
-          icon: 'work',
-          matches: [`${base}/compose`, `${base}/studio/runs`],
-          children: [
-            { href: `${base}/work`, label: 'All work', icon: 'work' },
-            { href: `${base}/compose`, label: 'Outcome drafts', icon: 'arrow' },
-            { href: `${base}/studio/runs`, label: 'Workflow runs', icon: 'arrow' },
-          ],
-        },
-        {
-          href: `${base}/approvals`,
-          label: 'Approvals',
-          icon: 'approvals',
-          count: input.pending,
-          matches: [`${base}/external-actions`],
-          children: [
-            { href: `${base}/approvals`, label: 'Review requests', icon: 'approvals' },
-            { href: `${base}/external-actions`, label: 'External actions', icon: 'arrow' },
-          ],
-        },
-        { href: `${base}/meetings`, label: 'Meetings', icon: 'people' },
-        { href: `${base}/people`, label: 'People and teams', icon: 'people' },
-        {
-          href: `${base}/clients`,
-          label: 'Clients and projects',
-          icon: 'clients',
-          matches: [`${base}/projects`],
-          ...(can(role, 'client_onboarding.start')
-            ? {
-                matches: [`${base}/projects`, `${base}/onboarding`],
-                children: [
-                  {
-                    href: `${base}/clients`,
-                    label: 'Clients and projects',
-                    icon: 'clients',
-                    matches: [`${base}/projects`],
-                  },
-                  { href: `${base}/onboarding`, label: 'Client onboarding', icon: 'arrow' },
-                ],
-              }
-            : {}),
-        },
+        home,
+        // Apart from Assistant work, which is everyone's: this is the one that is yours (ADR-079).
+        ...(member
+          ? [
+              {
+                href: `${base}/assistant`,
+                label: 'My assistant',
+                icon: 'assistants' as const,
+              },
+            ]
+          : []),
+        work,
+        approvals,
         { href: `${base}/inbox`, label: 'Inbox', icon: 'inbox', count: input.unread },
+        { href: `${base}/meetings`, label: 'Meetings', icon: 'people' },
+      ],
+    },
+    {
+      label: 'Your company',
+      items: [
+        clients,
+        { href: `${base}/people`, label: 'People and teams', icon: 'people' },
+        ...(member
+          ? ([
+              {
+                href: `${base}/knowledge`,
+                label: 'Knowledge',
+                icon: 'knowledge',
+                matches: [`${base}/search`],
+              },
+              { href: `${base}/pages`, label: 'Pages', icon: 'knowledge' },
+              { href: `${base}/objects`, label: 'Custom records', icon: 'records' },
+              { href: `${base}/records`, label: 'Records from other tools', icon: 'records' },
+            ] satisfies NavItem[])
+          : []),
       ],
     },
   ];
-  if (isRole(role))
-    groups[0]!.items.splice(
-      3,
-      0,
-      // Apart from Assistants, which is everyone's runs: this is the one that is yours (ADR-079).
-      { href: `${base}/assistant`, label: 'My assistant', icon: 'assistants' },
-      {
-        href: `${base}/knowledge`,
-        label: 'Knowledge',
-        icon: 'knowledge',
-        matches: [`${base}/search`],
-      },
-      { href: `${base}/pages`, label: 'Pages', icon: 'knowledge' },
-      { href: `${base}/objects`, label: 'Custom records', icon: 'records' },
-      { href: `${base}/records`, label: 'Source records', icon: 'records' },
-      { href: `${base}/assistants`, label: 'Assistants', icon: 'assistants' },
-      ...(hidden.has('skills')
-        ? []
-        : [{ href: `${base}/skills`, label: 'Skill catalog', icon: 'models' as const }]),
-    );
+  const helpers: NavItem[] = member
+    ? [
+        { href: `${base}/automation`, label: 'Automation', icon: 'studio' },
+        { href: `${base}/assistants`, label: 'Assistant work', icon: 'assistants' },
+        ...(hidden.has('skills')
+          ? []
+          : [{ href: `${base}/skills`, label: 'Skill catalog', icon: 'models' as const }]),
+      ]
+    : [];
   if (can(role, 'agent.publish') || can(role, 'agent.run'))
-    groups.push({
-      label: 'Build',
-      items: [
-        {
-          href: `${base}/studio`,
-          label: 'Automation Studio',
-          icon: 'studio',
-          excludes: [`${base}/studio/runs`],
-          matches: [
-            `${base}/settings/agents`,
-            ...(canProduct(role, 'pack.manage') ? [`${base}/packs`] : []),
-          ],
-          ...(canProduct(role, 'pack.manage')
-            ? {
-                children: [
-                  {
-                    href: `${base}/studio`,
-                    label: 'Overview',
-                    icon: 'studio' as const,
-                    exact: true,
-                  },
-                  {
-                    href: `${base}/studio/agents`,
-                    label: 'Assistant drafts',
-                    icon: 'arrow' as const,
-                  },
-                  {
-                    href: `${base}/studio/workflows`,
-                    label: 'Workflow drafts',
-                    icon: 'arrow' as const,
-                  },
-                  {
-                    href: `${base}/studio/reviews`,
-                    label: 'Publication reviews',
-                    icon: 'approvals' as const,
-                  },
-                  {
-                    href: `${base}/settings/agents`,
-                    label: 'Assistant versions',
-                    icon: 'arrow' as const,
-                  },
-                  { href: `${base}/packs`, label: 'Packs', icon: 'arrow' as const },
-                ],
-              }
-            : {}),
-        },
+    helpers.push({
+      href: `${base}/studio`,
+      label: 'Automation Studio',
+      icon: 'studio',
+      excludes: [`${base}/studio/runs`],
+      matches: [
+        `${base}/settings/agents`,
+        ...(canProduct(role, 'pack.manage') ? [`${base}/packs`] : []),
       ],
+      ...(canProduct(role, 'pack.manage')
+        ? {
+            children: [
+              { href: `${base}/studio`, label: 'Overview', icon: 'studio', exact: true },
+              { href: `${base}/studio/agents`, label: 'Assistant drafts', icon: 'arrow' },
+              { href: `${base}/studio/workflows`, label: 'Workflow drafts', icon: 'arrow' },
+              { href: `${base}/studio/reviews`, label: 'Publication reviews', icon: 'approvals' },
+              { href: `${base}/settings/agents`, label: 'Assistant versions', icon: 'arrow' },
+              { href: `${base}/packs`, label: 'Packs', icon: 'arrow' },
+            ],
+          }
+        : {}),
     });
+  if (helpers.length > 0) groups.push({ label: 'Assistants and automation', items: helpers });
   if (visibleSettings(role, hidden).length > 0)
     groups.push({
       label: 'Organization',

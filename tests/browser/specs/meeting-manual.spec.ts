@@ -19,7 +19,9 @@ for (const javascript of [true, false])
       .filter({ hasText: /^Meeting settings$/ })
       .click();
     await page.getByLabel('Allow new meetings').check();
-    await page.getByLabel('Notice reference', { exact: false }).fill('generated-browser-notice');
+    await page
+      .getByLabel('Name of your privacy notice', { exact: false })
+      .fill('generated-browser-notice');
     await page.getByRole('button', { name: 'Save meeting settings', exact: true }).click();
     await expect(
       page.getByRole('status').filter({ hasText: 'Meeting settings saved.' }),

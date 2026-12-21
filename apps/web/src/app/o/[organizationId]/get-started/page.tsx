@@ -31,7 +31,7 @@ export default async function CompanySetupPage({
           title={t('Setup is for owners and administrators')}
           action={
             <ActionLink variant="secondary" href={`${base}/compose`}>
-              {t('Describe an outcome')}
+              {t('Write it in your own words')}
             </ActionLink>
           }
         >
@@ -75,11 +75,11 @@ export default async function CompanySetupPage({
       <p role="status" className="notice gap-above-large">
         {view.finished
           ? view.completionRecorded
-            ? t('Core setup was confirmed. The required records are currently present.')
-            : t('The required records are present. Confirm core setup below.')
+            ? t('Setup is finished.')
+            : t('Every step you need is done. Finish setup at the bottom of this page.')
           : view.completionRecorded
-            ? t('Core setup was confirmed earlier. Some required records need attention now.')
-            : t('Complete the required steps below. The optional ones can wait.')}
+            ? t('Setup was finished earlier, and some steps need another look now.')
+            : t('Do these steps in any order. The optional ones can wait.')}
       </p>
       <div className="stack">
         {view.steps.map((step) => {
@@ -150,7 +150,7 @@ export default async function CompanySetupPage({
                     )}
                     <p className="muted">
                       {t(
-                        'A passed rehearsal verifies the fixed scenario only. No real email, model or external provider was used.',
+                        'A practice run uses a made-up example. No real email, AI model or outside service is used.',
                       )}
                     </p>
                     {view.latestSimulation && !view.latestSimulation.usable && (
@@ -168,12 +168,8 @@ export default async function CompanySetupPage({
       {view.finished && !view.completionRecorded && (
         <Card asChild>
           <section className="card stack gap-above-large" aria-labelledby="confirm-setup">
-            <h2 id="confirm-setup">{t('Confirm core setup')}</h2>
-            <p>
-              {t(
-                'This records one historical confirmation. It does not activate a model, start execution or certify an external provider.',
-              )}
-            </p>
+            <h2 id="confirm-setup">{t('Finish setup')}</h2>
+            <p>{t('This only notes that setup is finished. Nothing starts or changes.')}</p>
             <ExperienceActionForm
               action={decideSetupAction}
               hidden={{
@@ -181,11 +177,11 @@ export default async function CompanySetupPage({
                 step: 'responsibility_statement',
                 decision: 'acknowledged',
               }}
-              label={t('Confirm core setup')}
+              label={t('Finish setup')}
             >
               <Label className="check">
                 <input type="checkbox" name="confirmed" value="yes" required />
-                {t('I reviewed the current records and responsibility statement.')}
+                {t('I have checked the steps above.')}
               </Label>
             </ExperienceActionForm>
           </section>

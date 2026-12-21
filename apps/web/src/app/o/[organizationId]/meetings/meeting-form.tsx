@@ -111,10 +111,10 @@ export function MeetingForm({
               {t('Allow new meetings')}
             </Label>
             <Label>
-              {t('Notice reference')}
+              {t('Name of your privacy notice')}
               <small>
                 {t(
-                  'Your organization holds the notice itself. Enter its document name or version; Ensemus supplies no legal terms.',
+                  'The document people read before you keep notes about them. Write its name or version. Ensemus does not write it for you.',
                 )}
               </small>
               <Input

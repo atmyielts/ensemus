@@ -170,15 +170,18 @@ export default async function WorkPage({
       )}
       {bare ? (
         <Empty
-          title={t('Work starts with an outcome')}
+          title={t('No work yet')}
           action={
-            <ActionLink href={`${base}/compose`} variant="secondary">
-              {t('Describe an outcome')}
-            </ActionLink>
+            <>
+              <ActionLink href={`${base}/work/new`}>{t('New work')}</ActionLink>{' '}
+              <ActionLink href={`${base}/compose`} variant="secondary">
+                {t('Write it in your own words')}
+              </ActionLink>
+            </>
           }
         >
           {t(
-            'No work yet. Describe the outcome you want, and you can hand it out and follow it here.',
+            'Add the first thing that needs doing. You can give it to someone and follow it here.',
           )}
         </Empty>
       ) : nothing ? (

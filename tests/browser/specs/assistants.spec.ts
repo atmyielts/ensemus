@@ -23,7 +23,7 @@ test('says plainly that nothing has been handed to an assistant, and offers no c
   const page = await open(world.quiet);
   const response = await page.goto(`/o/${world.quietOrganization}/assistants`);
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole('heading', { level: 1, name: 'Assistants' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Assistant work' })).toBeVisible();
   await expect(page.getByText(EMPTY_WORDS)).toBeVisible();
   // The port answers here, so the page does not claim that it cannot read what assistants are doing.
   await expect(page.getByRole('heading', { name: UNAVAILABLE })).toHaveCount(0);
@@ -93,9 +93,9 @@ test('reads the same with scripts off', async ({ open, world }) => {
 test('can be reached and left with the keyboard, and focus shows', async ({ open, world }) => {
   const page = await open(world.bob);
   await page.goto(`/o/${world.organization}`);
-  await page.getByRole('link', { name: 'Assistants' }).first().focus();
+  await page.getByRole('link', { name: 'Assistant work' }).first().focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { level: 1, name: 'Assistants' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Assistant work' })).toBeVisible();
 
   const onward = page.getByRole('link', { name: 'Go to your work' });
   for (let presses = 0; presses < 60; presses += 1) {

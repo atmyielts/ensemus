@@ -29,6 +29,8 @@ export type NewWorkFormState = {
   field?: 'title' | 'dueAt';
   values?: WorkDraft & {
     projectId: string;
+    /** Empty when the person does it themselves. */
+    ownerMembershipId: string;
     classification: string;
     criteria: string[];
     executionPlan: boolean;

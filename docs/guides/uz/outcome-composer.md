@@ -8,7 +8,7 @@ title: Kerakli natijani yozib, vazifa yaratiş
 
 Sizga nima kerakligini bir jumlada yozing, Ensemus undan vazifa qoralamasini tuzadi. Siz qoralamani óqiysiz, kerakli joyini ózgartirasiz va vazifa yaratiş yoki yaratmaslikni hal qilasiz. Bundan taşkilotdagi hamma foydalana oladi.
 
-Menyuda **Vazifalar** bólimini, keyin **Vazifa qoralamalari** sahifasini oçing. **Boş sahifa** yoki **Vazifalar** sahifangiz bóş bólsa, **Kerakli natijani yoziş** tugmasini bosişingiz ham mumkin.
+Menyuda **Vazifalar** bólimini, keyin **Vazifa qoralamalari** sahifasini oçing. **Boş sahifa** yoki **Vazifalar** sahifangiz bóş bólsa, **Óz sózlaringiz bilan yoziş** tugmasini bosişingiz ham mumkin.
 
 Qoralama AI modeli bilan emas, oddiy, ózgarmas qoidalar asosida tuziladi. Qoralamalaringizni taşkilotingizdagi boşqa heç kim, hatto taşkilot egalari va administratorlar ham óqiy olmaydi.
 
@@ -48,7 +48,7 @@ Matningizning birinçi qatori vazifa nomi bóladi. Boşida mas’ul xodim ózing
 
 ## Vazifani yaratiş
 
-**Saqlangan qoralama** bólimini yana bir marta óqing. Saqlanmagan ózgarişlar vazifaga kirmaydi. Katakçani belgilang va **Tasdiqlaş va vazifa yaratiş** tugmasini bosing. Yangi vazifa oçiladi.
+**Saqlangan qoralama** bólimini yana bir marta óqing. Saqlanmagan ózgarişlar vazifaga kirmaydi. **Hammasi tóǵrimi?** ostidagi katakçani belgilang va **Vazifani yaratiş** tugmasini bosing. Yangi vazifa oçiladi.
 
 U **Navbatda** holatida turadi. Heç qanday yordamçi, jarayon yoki AI modeli işga tuşmaydi va heç narsa yuborilmaydi. Natijaga qóygan talablaringiz vazifa tafsilotlariga qóşiladi. Ensemus ózi faqat fayl biriktirilgan-biriktirilmaganini va tekşiruvçi tasdiqlagan-tasdiqlamaganini tekşiradi. Qolganini xodim tekşiradi. [Tasdiqlovçi ma’lumotlar va vazifani yakunlaş](evidence-and-completion.md) sahifasiga qarang.
 

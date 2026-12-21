@@ -139,7 +139,7 @@ Nothing on the page closes one address, or replaces a secret. **Making a new add
 | What you see | What it means | What to do |
 |---|---|---|
 | No **Make a callback address** button | Connectors are off, the connection is not active, or it is a kind that takes no callbacks, such as an email connection | Check the connection's kind and state |
-| "You do not have permission to do that." | Only owners and admins can make an address | Ask one of them |
+| "You do not have permission to do that. An owner or admin can change what you may do." | Only owners and admins can make an address | Ask one of them |
 | "This connection is not working right now. Reconnect it, then try again." | It was revoked | Add a new one |
 | "That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on." | Connectors are off | Ask your operator |
 

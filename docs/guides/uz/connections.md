@@ -60,7 +60,7 @@ Ensemus’ni boşqaradigan mutaxassis adapterni sozlagan bólsa, uning **Ulaş: 
 
 Parol yoki kalit şifrlanadi va qayta kórsatilmaydi. Şakl qabul qilinmasa, boşqa tanlovlaringiz joyida qoladi, parol yoki kalitni esa qayta yozasiz. Şaxsingizni tasdiqlab, óşa oynaga qaytganingizda ham tanlovlar qisqa vaqt saqlanib turişi mumkin (brauzerda JavaScript yoqilgan bólsa). Parol yoki kalit bunda saqlanmaydi. Sahifani yangilasangiz yoki hisobdan çiqsangiz, tanlovlar óçadi.
 
-Ulaniş qóşilgaç, Ensemus tanlangan yozuvlarni fonda óqiydi. Ulaniş róyxatda turgani manba bilan aloqa bor yoki import ruxsat etilgan degani emas. Yozuvlar **Taşqi tizim yozuvlari** sahifasida faqat muvaffaqiyatli yuklangandan keyin va faqat manbaning ózida ruxsati bor xodimlarga kórinadi. Administrator bólişning ózi ularni kóriş huquqini bermaydi. **Faol** holati ulaniş yoqilganini bildiradi, xizmat bilan aloqa tekşirilganini emas.
+Ulaniş qóşilgaç, Ensemus tanlangan yozuvlarni fonda óqiydi. Ulaniş róyxatda turgani manba bilan aloqa bor yoki import ruxsat etilgan degani emas. Yozuvlar **Boşqa dasturlardagi yozuvlar** sahifasida faqat muvaffaqiyatli yuklangandan keyin va faqat manbaning ózida ruxsati bor xodimlarga kórinadi. Administrator bólişning ózi ularni kóriş huquqini bermaydi. **Faol** holati ulaniş yoqilganini bildiradi, xizmat bilan aloqa tekşirilganini emas.
 
 ## Róyxatda nima kórinadi
 

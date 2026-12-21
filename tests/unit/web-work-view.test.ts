@@ -45,7 +45,7 @@ describe('the sentence about a plan', () => {
 
   it('says people do the work when there is no plan', () => {
     expect(planNote('running', { ...plan, hasPlan: false })).toBe(
-      'People do this work and update its status.',
+      'People do this work and say here how it is going.',
     );
   });
 });

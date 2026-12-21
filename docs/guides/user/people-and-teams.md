@@ -101,7 +101,7 @@ Everyone sees which teams there are, how they nest, and how many people each has
 | You see | What it means | What to do |
 |---|---|---|
 | An organization must keep at least one owner. | This would leave no active owner | Make someone else an owner first |
-| You do not have permission to do that. | Your role cannot do this. An admin cannot change an owner, for example | Ask an owner |
+| You do not have permission to do that. An owner or admin can change what you may do. | Your role cannot do this. An admin cannot change an owner, for example | Ask an owner |
 | A team cannot sit inside itself or inside one of its own teams. Choose a different parent. | This would make a loop of teams | Choose a different parent |
 | Someone cannot report to themselves, or to anyone who reports to them. | This would make a loop | Choose a different manager |
 | This team comes from your directory, so it changes only there. | It mirrors a Google or Microsoft group | Change the group at the provider |

@@ -82,7 +82,7 @@ Vazifa yaratayotganda uning bajarilganini nima tasdiqlaşini tanlaysiz. Ulardan 
 
 | Ekrandagi yozuv | Bu nima degani | Nima qiliş kerak |
 |---|---|---|
-| Bu yerda xat yuboriş yoqilmagan. | Ensemus’ni boşqaradigan mutaxassis taşqi ulanişlarni yoqmagan | Óşa mutaxassisga murojaat qiling |
+| Bu yerda xat yuboriş yoqilmagan. Uni Ensemus’ni sozlab bergan mutaxassis yoqa oladi. | Ensemus’ni boşqaradigan mutaxassis taşqi ulanişlarni yoqmagan | Óşa mutaxassisga murojaat qiling |
 | “Qat’iy maxfiy” vazifa bóyiça Ensemus’dan taşqariga xat yuborib bólmaydi. | Qat’iy maxfiy vazifadan heç narsa taşqariga çiqmaydi, rolingiz qanday bólmasin | Bu yerdan xat yuborib bólmaydi. Xat boşqa vazifaga tegişli bólişi kerakmi, buni taşkilotingiz hal qiladi |
 | Taşkilotda xat yuboradigan ulaniş yóq. | Faol poçta ulanişi yóq | Taşkilot egasi yoki administrator uni **Ulanişlar** sahifasida qóşadi |
 | Xatni boşqa xodim tasdiqlaşi kerak, lekin vazifani kóra oladiganlar orasida buni qila oladigan boşqa xodim yóq. | Uni faqat siz kóra olasiz, óz sórovingizni esa ózingiz tasdiqlay olmaysiz | Vazifaga yana bir xodimni qóşing |

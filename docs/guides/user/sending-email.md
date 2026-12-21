@@ -89,7 +89,7 @@ When you create work, you can tick **The outside system confirms it happened** a
 
 | What you see | What it means | What to do |
 |---|---|---|
-| "Sending email is not turned on here." | Your operator has not turned connectors on | Ask your operator |
+| "Sending email is not turned on here. Whoever set up Ensemus for you can turn it on." | Your operator has not turned connectors on | Ask your operator |
 | "Restricted work cannot be emailed outside Ensemus." | Nothing leaves from restricted work, and no role changes that | Nothing here will send it. Whether the message belongs on other work is for your organization to decide |
 | "This organization has no connection that can send email." | There is no active email connection | An owner or admin adds one under **Connections** |
 | "An email needs someone else to approve it, and nobody else who can see this work is able to." | You are the only person who could see it, and you cannot approve your own | Add someone to the work |

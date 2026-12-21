@@ -91,4 +91,9 @@ export const SHELL: Phrases = {
       ru: 'Возможно, страницу перенесли, удалили или не открыли для вас. Если ссылку вам прислали, попросите отправителя её проверить.',
     },
   Close: { uz: 'Yopiş', ru: 'Закрыть' },
+  'Go to': { uz: 'Bólimlar', ru: 'Разделы' },
+  'No work, people or documents match that search.': {
+    uz: 'Bunday vazifa, xodim yoki hujjat topilmadi.',
+    ru: 'Задач, сотрудников и документов по этому запросу нет.',
+  },
 };

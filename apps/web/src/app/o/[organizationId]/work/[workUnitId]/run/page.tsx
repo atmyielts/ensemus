@@ -14,6 +14,7 @@ import { getRunTimeline, type RunSummary } from '@ensemus/application/ai-timelin
 import { RUN_CONTROL_KINDS, type RunControlKind } from '@ensemus/domain/ai';
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
+import { NoAssistantYet } from '@/components/assistant/no-assistant-yet';
 import { notFound } from 'next/navigation';
 import { SubmitButton } from '@/components/submit-button';
 import {
@@ -24,7 +25,6 @@ import {
   formatDateTime,
   PageHead,
 } from '@/components/ui';
-import { messageFor } from '@/lib/messages';
 import { orNotFound, requireTenant } from '@/server/tenant';
 import { controlRunAction, startRunAction } from './actions';
 import {
@@ -235,7 +235,14 @@ export default async function AgentRunPage({
   const start = mayStart ? (
     agents.length > 0 ? (
       <>
-        {readiness && <p className="notice warn">{t(messageFor(readiness))}</p>}
+        {readiness && (
+          <NoAssistantYet
+            t={t}
+            base={`/o/${organizationId}`}
+            role={context.role}
+            readiness={readiness}
+          />
+        )}
         <StartForm
           t={t}
           organizationId={organizationId}
@@ -245,11 +252,7 @@ export default async function AgentRunPage({
         />
       </>
     ) : (
-      <p className="muted">
-        {t(
-          'No assistant has been published yet, so there is nothing to start. Someone who manages assistants has to publish one first.',
-        )}
-      </p>
+      <NoAssistantYet t={t} base={`/o/${organizationId}`} role={context.role} />
     )
   ) : null;
 

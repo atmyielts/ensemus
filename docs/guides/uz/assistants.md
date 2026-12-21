@@ -6,7 +6,7 @@ title: Yordamçilar
 
 > **Hali boşidan oxirigaça sinovdan ótmagan.** Bu sahifa kod asosida yozilgan, hali heç kim uni işlab turgan tizimda qadamma-qadam bajarib kórmagan.
 
-Sizning nomingizdan işga tuşirilgan yordamçilarning hammasi **Yordamçilar** sahifasida turadi: işlayotganlari ham, işini tugatganlari ham. Birini tanlasangiz, qadamlari kórsatilgan sahifa oçiladi. Yordamçi işlayotgan bólsa, uni şu yerda tóxtatiş mumkin.
+Sizning nomingizdan işga tuşirilgan yordamçilarning hammasi **Yordamçilar işi** sahifasida turadi: işlayotganlari ham, işini tugatganlari ham. Birini tanlasangiz, qadamlari kórsatilgan sahifa oçiladi. Yordamçi işlayotgan bólsa, uni şu yerda tóxtatiş mumkin.
 
 ## Işga tuşiriş
 

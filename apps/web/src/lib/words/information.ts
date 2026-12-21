@@ -606,4 +606,10 @@ export const INFORMATION: Phrases = {
     },
   'source:Kind': { uz: 'Manba turi', ru: 'Вид источника' },
   'removed:Answers': { uz: 'Javoblar', ru: 'Ответы' },
+  'See who to ask': { uz: 'Kimdan sóraşni kóriş', ru: 'Посмотреть, к кому обратиться' },
+  'Record types, such as Suppliers or Equipment, are lists your team fills in. An owner or admin can add one.':
+    {
+      uz: 'Reyestr jamoangiz tóldiradigan róyxat, masalan, “Yetkazib beruvçilar” yoki “Uskunalar”. Uni taşkilot egasi yoki administrator qóşadi.',
+      ru: 'Реестр — это список, который заполняет ваша команда, например «Поставщики» или «Оборудование». Добавить его может владелец или администратор.',
+    },
 };

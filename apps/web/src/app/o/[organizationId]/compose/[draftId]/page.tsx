@@ -104,7 +104,7 @@ export default async function OutcomePage({
         />
         {(await searchParams).saved === '1' && (
           <p role="status" className="notice">
-            {t('Changes saved. Review this version before creating Work.')}
+            {t('Changes saved. Check it once more, then create the work.')}
           </p>
         )}
         <Card asChild>
@@ -187,6 +187,37 @@ export default async function OutcomePage({
         </Card>
         {draft.status === 'draft' ? (
           <>
+            <Card asChild>
+              <section className="card fields" aria-labelledby="confirm-outcome">
+                <h2 id="confirm-outcome">{t('Does this look right?')}</h2>
+                <p>
+                  {t(
+                    'This creates the work as shown above. To change something first, edit it below and save.',
+                  )}
+                </p>
+                <ExperienceActionForm
+                  action={confirmOutcomeAction}
+                  hidden={{
+                    organizationId,
+                    draftId: draft.id,
+                    version: draft.version,
+                    previewSha256: draft.previewSha256,
+                  }}
+                  label={t('Create this work')}
+                >
+                  <Label className="check">
+                    <input type="checkbox" name="confirmed" value="yes" required />
+                    {t('Yes: the owner, the date, who can see it and what done means are right.')}
+                  </Label>
+                </ExperienceActionForm>
+                <ExperienceActionForm
+                  action={discardOutcomeAction}
+                  hidden={{ organizationId, draftId: draft.id, version: draft.version }}
+                  label={t('Discard this draft')}
+                  buttonClass="secondary"
+                />
+              </section>
+            </Card>
             <PreviewForm
               organizationId={organizationId}
               draft={{ ...draft, preview: p }}
@@ -202,39 +233,6 @@ export default async function OutcomePage({
                   : null
               }
             />
-            <Card asChild>
-              <section className="card fields" aria-labelledby="confirm-outcome">
-                <h2 id="confirm-outcome">{t('Create this Work')}</h2>
-                <p>
-                  {t(
-                    'This creates the work exactly as the saved preview above shows it. Save any edits first: changes you have not saved are not included.',
-                  )}
-                </p>
-                <ExperienceActionForm
-                  action={confirmOutcomeAction}
-                  hidden={{
-                    organizationId,
-                    draftId: draft.id,
-                    version: draft.version,
-                    previewSha256: draft.previewSha256,
-                  }}
-                  label={t('Confirm and create Work')}
-                >
-                  <Label className="check">
-                    <input type="checkbox" name="confirmed" value="yes" required />
-                    {t(
-                      'I have reviewed the saved owner, who can see it, date and success requirements.',
-                    )}
-                  </Label>
-                </ExperienceActionForm>
-                <ExperienceActionForm
-                  action={discardOutcomeAction}
-                  hidden={{ organizationId, draftId: draft.id, version: draft.version }}
-                  label={t('Discard this draft')}
-                  buttonClass="secondary"
-                />
-              </section>
-            </Card>
           </>
         ) : draft.status === 'authorized' && draft.workUnitId ? (
           <p className="notice">

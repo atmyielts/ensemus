@@ -67,7 +67,7 @@ When your operator has configured an adapter, its **Connect CRM (adapter)**, **C
 
 The credential is sealed and never returned. If the form is refused, your other choices stay and you must enter the credential again. With JavaScript enabled, those choices can also stay for a short while when you leave to verify your identity and come back in the same tab. The credential is never kept. Reloading the page or signing out clears them.
 
-Adding a connection saves your choices, and Ensemus then reads the selected records in the background. A connection in the list does not show that the source can be reached or that it allows the import. Selected records appear under **Source records** only after a successful sync, and only to people the source gives access to. Company administration alone grants no access to their contents. **Active** means the connection is enabled, not that a provider test succeeded.
+Adding a connection saves your choices, and Ensemus then reads the selected records in the background. A connection in the list does not show that the source can be reached or that it allows the import. Selected records appear under **Records from other tools** only after a successful sync, and only to people the source gives access to. Company administration alone grants no access to their contents. **Active** means the connection is enabled, not that a provider test succeeded.
 
 ## What the list shows
 
@@ -105,7 +105,7 @@ This cannot be undone. The connection stays on the list as **Revoked**, so you c
 | What you see | What it means | What to do |
 |---|---|---|
 | **Page not found** | You are not an owner or admin of this organization, or the address is not one of its pages | Ask an owner or admin |
-| "You do not have permission to do that." | Your role does not let you manage connections | Ask an owner or admin |
+| "You do not have permission to do that. An owner or admin can change what you may do." | Your role does not let you manage connections | Ask an owner or admin |
 | "That service cannot be connected here. Ask whoever runs Ensemus for you to turn it on." | Connectors are off, so no connection can be added | Ask your operator |
 | "Please check the details and try again." | Something in the form did not fit. For email, **Sends as** and **Credential** are both needed. For a signed callback, a credential is refused. The certificate name has to be a plain host name | Fix the field, and type the credential again, because it is never put back in the form |
 | "This connection is not working right now. Reconnect it, then try again." | It has been revoked | Add a new one |

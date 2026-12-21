@@ -1,15 +1,16 @@
 import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
+import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
 import { AppError, listBusinessRecords, type BusinessRecordList } from '@ensemus/application';
-import { PageHead, Empty, ClassificationBadge, ErrorNotice } from '@/components/ui';
+import { ActionLink, PageHead, Empty, ClassificationBadge, ErrorNotice } from '@/components/ui';
 import { LocalTime } from '@/components/local-time';
 import { sourceStreamLabels } from '@/components/source-record-fields';
 import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
 import { businessRecordQuery } from '@/server/business-record-api';
-export const generateMetadata = titled('Source records');
+export const generateMetadata = titled('Records from other tools');
 export default async function SourceRecordsPage({
   params,
   searchParams,
@@ -50,7 +51,7 @@ export default async function SourceRecordsPage({
   return (
     <div className="stack">
       <PageHead
-        title={t('Source records')}
+        title={t('Records from other tools')}
         description={t(
           "Selected fields last read from your connected systems. Your source's permissions decide what you can see here.",
         )}
@@ -102,9 +103,22 @@ export default async function SourceRecordsPage({
           </section>
         </Card>
       ) : result ? (
-        <Empty title={t('No source records to show')}>
+        <Empty
+          title={t('Nothing here yet')}
+          action={
+            can(context.role, 'connection.manage') ? (
+              <ActionLink href={`/o/${organizationId}/connections`} variant="secondary">
+                {t('Connect a tool')}
+              </ActionLink>
+            ) : (
+              <ActionLink href={`/o/${organizationId}/objects`} variant="secondary">
+                {t('See custom records')}
+              </ActionLink>
+            )
+          }
+        >
           {t(
-            "This view includes only selected records with a current source grant for you or your team. An administrator's role does not add access. Connector setup and sync must be available before records can appear.",
+            'Records from the tools your company connects appear here once they are shared with you or your team. Being an administrator does not add access.',
           )}
         </Empty>
       ) : null}

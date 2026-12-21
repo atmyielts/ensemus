@@ -68,7 +68,7 @@ export default async function ConversationPage({
         {ended ? (
           <p className="muted">{t('This conversation has ended.')}</p>
         ) : live ? null : assistant.unavailable ? (
-          <AssistantNotReady t={t} base={base} role={context.role} why={assistant.unavailable} />
+          <AssistantNotReady t={t} organizationId={organizationId} why={assistant.unavailable} />
         ) : (
           <ReplyForm
             t={t}

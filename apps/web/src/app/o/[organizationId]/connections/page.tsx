@@ -3,6 +3,7 @@ import { interactiveSessionOf } from '@ensemus/database';
 import { stepUpPath } from '@/lib/step-up';
 import { isBusinessConnectorType } from '@ensemus/domain/business-connector';
 import { BusinessConnectionForm } from './business-connection-form';
+import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { randomUUID } from 'node:crypto';
@@ -251,7 +252,7 @@ export default async function ConnectionsPage({
 
   return (
     <>
-      <BackLink href={`${base}/external-actions`}>{t('Back to external actions')}</BackLink>
+      <BackLink href={`${base}/settings`}>{t('Administration')}</BackLink>
       <PageHead
         title={t('Connections')}
         description={t(
@@ -274,8 +275,9 @@ export default async function ConnectionsPage({
         {!enabled && (
           <p className="notice warn flush">
             {t(
-              'Connecting outside services isn’t turned on for your company yet, so nothing here can send or receive anything. Ask whoever set up Ensemus for your company to turn it on. Nothing is sent or pretended in the meantime.',
-            )}
+              'Connecting outside services isn’t turned on for your company yet, so nothing is sent or received. Ask whoever set up Ensemus for your company to turn it on.',
+            )}{' '}
+            <Link href={`${base}/account/support`}>{t('Ask support')}</Link>
           </p>
         )}
         <Card asChild>

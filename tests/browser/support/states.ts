@@ -232,7 +232,7 @@ export const STATES: PageState[] = [
     who: alice,
     path: (w) => `${org(w)}/work/new`,
     then: async (page) => {
-      await page.getByLabel('What should be true when this is done?').fill('   ');
+      await page.getByLabel('What needs to be done?').fill('   ');
       await page.getByRole('button', { name: 'Create work' }).click();
       await page.getByText('It cannot be only spaces.').waitFor();
     },

@@ -28,7 +28,7 @@ Bu yerda barça oçiq vazifalaringiz, jumladan e’tibor talab qiladiganlari ham
 
 | Ekrandagi yozuv | Bu nima degani |
 |---|---|
-| Hozir sizda oçiq vazifa yóq. Qanday natija kerakligini yozişdan boşlang. | Siz mas’ul bólgan yoki qatnaşayotgan oçiq vazifa yóq. Yangisini boşlaş uçun **Kerakli natijani yoziş** tugmasini bosing |
+| Hozir sizda oçiq vazifa yóq. Qiladigan birinçi işingizni qóşing. | Siz mas’ul bólgan yoki qatnaşayotgan oçiq vazifa yóq. Yangisini boşlaş uçun **Yangi vazifa** yoki **Óz sózlaringiz bilan yoziş** tugmasini bosing |
 | E’tiboringiz kerak bólgan narsa yóq | Sizdan qaror kutilmayapti. Keçikkan, tósiq bor yoki bajarilmay qolgan vazifangiz ham yóq |
 | Yana vazifalar bor. | Róyxat tóliq emas. Qolganlarini **Barça vazifalarni oçiş** kórsatadi |
 | Oxirgi kirişingiz: sana va vaqt. Yangilik yóq. | Oxirgi kirganingizdan beri sizga yangi vazifa topşirilmagan, siz işga tuşirgan yordamçilar ham işini tugatmagan. Heç bir yordamçi sizdan javob kutmayapti, **Kompaniya bóyiça** bólimida ham yangilik yóq |

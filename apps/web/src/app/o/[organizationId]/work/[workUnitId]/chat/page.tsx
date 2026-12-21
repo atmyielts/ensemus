@@ -12,10 +12,10 @@ import {
 import { getRunTimeline } from '@ensemus/application/ai-timeline';
 import { can } from '@ensemus/domain/policy';
 import Link from 'next/link';
+import { NoAssistantYet } from '@/components/assistant/no-assistant-yet';
 import { notFound } from 'next/navigation';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, Empty, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
-import { messageFor } from '@/lib/messages';
 import { orNotFound, requireTenant } from '@/server/tenant';
 import { isLiveStatus, runStatusWords, stopReason } from '../run/run-view';
 import { sendMessageAction } from './actions';
@@ -140,17 +140,16 @@ export default async function AssistantChatPage({
               </p>
             ) : !maySend ? (
               <p className="muted">
-                {t('The work has to be in progress before an assistant can take another message.')}
+                {t('The work has to be in progress before an assistant can take another message.')}{' '}
+                <Link href={`${base}/work/${work.id}`}>{t('Back to the work')}</Link>
               </p>
             ) : agents.length === 0 ? (
-              <p className="muted">
-                {t(
-                  'No assistant has been published yet. Someone who manages assistants has to publish one first.',
-                )}
-              </p>
+              <NoAssistantYet t={t} base={base} role={context.role} />
             ) : (
               <form className="fields" action={sendMessageAction}>
-                {readiness && <p className="notice warn">{t(messageFor(readiness))}</p>}
+                {readiness && (
+                  <NoAssistantYet t={t} base={base} role={context.role} readiness={readiness} />
+                )}
                 <input type="hidden" name="organizationId" value={organizationId} />
                 <input type="hidden" name="workUnitId" value={work.id} />
                 <input type="hidden" name="requestKey" value={randomUUID()} />

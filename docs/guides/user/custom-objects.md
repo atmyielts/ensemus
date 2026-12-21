@@ -102,4 +102,4 @@ The messages say "what is marked", but the form does not mark the field.
 | That does not fit this kind of record. Fix what is marked and try again. | A value has the wrong form, is too long or is missing | Check each value. A web address starts with `http://` or `https://` |
 | Someone else changed this first. Check the latest version and try again. | Another change was saved first, earlier field changes are still being applied, or a connection set to **One record** already has one | Reload, wait for the update, or unlink the first record |
 | This record type is archived. Restore it first, then try again. | The type takes no new records or changes | Ask an owner or admin to restore it |
-| Confirm it is you with your authenticator app, then try again. | You are making a record less private | Choose **Verify identity in another tab**, then come back and save |
+| Confirm it is you with your authenticator app, then try again. No app yet? Add one under Account security. | You are making a record less private | Choose **Verify identity in another tab**, then come back and save |

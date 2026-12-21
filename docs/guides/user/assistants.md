@@ -13,7 +13,7 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-**Assistants** lists the runs started on your behalf, those still going and those that have ended. Each opens a page with its steps, and a way to stop it while it runs.
+**Assistant work** lists the runs started on your behalf, those still going and those that have ended. Each opens a page with its steps, and a way to stop it while it runs.
 
 ## Starting one
 

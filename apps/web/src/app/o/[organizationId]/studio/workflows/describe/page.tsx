@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { listRunnableAgents } from '@ensemus/application/ai-run-control';
 import { can } from '@ensemus/domain/policy';
 import { SubmitButton } from '@/components/submit-button';
+import { NoAssistantYet } from '@/components/assistant/no-assistant-yet';
 import { BackLink, ErrorNotice, PageHead } from '@/components/ui';
 import { getText, titled } from '@/server/language';
 import { requireStudio } from '@/server/studio-pages';
@@ -46,11 +47,12 @@ export default async function DescribeWorkflowPage({
               )}
             </p>
           ) : agents.length === 0 ? (
-            <p className="muted">
-              {t(
-                'No assistant has been published yet. Someone who manages assistants has to publish one that can save draft files first.',
-              )}
-            </p>
+            <>
+              <p className="muted">
+                {t('An assistant that can save draft files writes the workflow from your words.')}
+              </p>
+              <NoAssistantYet t={t} base={`/o/${organizationId}`} role={context.role} />
+            </>
           ) : (
             <form className="fields" action={describeWorkflowAction}>
               <input type="hidden" name="organizationId" value={organizationId} />

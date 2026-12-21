@@ -9,6 +9,7 @@ import {
   setPaymentLinkSettings,
 } from '@ensemus/application/invoice-payment-drafts';
 import { redirect } from 'next/navigation';
+import { pickedWork } from '@/lib/picked-work';
 import { requireTenant } from './tenant';
 
 const page = (organizationId: string) => `/o/${organizationId}/automation/payments`;
@@ -46,7 +47,7 @@ export async function draftPaymentLinkAction(organizationId: string, form: FormD
   const { context, database } = await requireTenant(organizationId);
   await act(organizationId, () =>
     draftPaymentLink(database, context, {
-      workUnitId: idOf(form, 'workUnitId'),
+      workUnitId: canonicalId(pickedWork(form)),
       provider: text(form, 'provider'),
       amountSom: text(form, 'amount'),
       description: text(form, 'description'),

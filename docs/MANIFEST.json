@@ -316,6 +316,11 @@
       "sha256": "354eebd7ada32a7e52df496dee6fc387fce86323658a44ed9368156bf5ed9ffa"
     },
     {
+      "path": "00-foundation/adr/ADR-080-simpler-to-use-with-nothing-removed.md",
+      "size_bytes": 3448,
+      "sha256": "8f03006254def246d5c7dbf84e1f08b3e102a547bfee408fb37bf42447badb1b"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1577,18 +1582,18 @@
     },
     {
       "path": "guides/ru/assistant-track-record.md",
-      "size_bytes": 3046,
-      "sha256": "7c5c3fe62ebb820044c9f9080c78840cb5bd65e0b32116f1a423327fc1293664"
+      "size_bytes": 3061,
+      "sha256": "22bc9ee734f112339ea8d9a666674f83a4e0df64ff4920654283ef897e3e7c51"
     },
     {
       "path": "guides/ru/assistant-value-report.md",
-      "size_bytes": 3362,
-      "sha256": "40cec1127657263b090a1f799c4a3b56175fdca83fe96445449759c8445526bd"
+      "size_bytes": 3377,
+      "sha256": "640256a6d5a8c4e986594432f307e0aebd07347cd6bc5d5a5858eae4c01306fb"
     },
     {
       "path": "guides/ru/assistants.md",
-      "size_bytes": 1888,
-      "sha256": "8855b7a904bbafda3b1938507b20560a7ff7b390d9aa8f8fafc1311d66abc218"
+      "size_bytes": 1903,
+      "sha256": "690241831089201731291f31ca3ca328b9485658c22d5a88bc38a49a8dff620c"
     },
     {
       "path": "guides/ru/audit-export.md",
@@ -1627,8 +1632,8 @@
     },
     {
       "path": "guides/ru/connections.md",
-      "size_bytes": 18335,
-      "sha256": "25e09020baced2c83246421d6bc59419fccd45cfd4b5972bf8b3c2f8e5d76fa4"
+      "size_bytes": 18337,
+      "sha256": "39c7cdce848f3337e889d15d12b992ee3728b65818daa04d3b694e6f9bb54d3b"
     },
     {
       "path": "guides/ru/custom-objects.md",
@@ -1702,8 +1707,8 @@
     },
     {
       "path": "guides/ru/home.md",
-      "size_bytes": 7102,
-      "sha256": "5c1eef0b2c9e7380ccd17591ae1e200333a8c61c2513f697ba060fbefc1a4d08"
+      "size_bytes": 7082,
+      "sha256": "64d0a8f084064d0a4ea73d06b62eaf28170467eb8f7e9613a9649fb6c9aac743"
     },
     {
       "path": "guides/ru/install-on-your-phone.md",
@@ -1727,8 +1732,8 @@
     },
     {
       "path": "guides/ru/live-status.md",
-      "size_bytes": 6047,
-      "sha256": "d61e13d88ab2f98d503b4cd5a7df728b2e207012404024c1498f36d6167e8104"
+      "size_bytes": 6062,
+      "sha256": "056caf23236be6fb9b94d7a5eae22102d4d1c85ca405fd7cee613f97aa013fc2"
     },
     {
       "path": "guides/ru/mcp-tools.md",
@@ -1742,8 +1747,8 @@
     },
     {
       "path": "guides/ru/members-and-invitations.md",
-      "size_bytes": 10305,
-      "sha256": "0b730b9dcfa9348753a1a6bb39eb184f2257bab7246a936b5e5727083a5a426d"
+      "size_bytes": 10287,
+      "sha256": "abb4090ff152798c8e0d68f2a44b94d11fcf95fcd6d02246da01205447107678"
     },
     {
       "path": "guides/ru/memory-and-facts.md",
@@ -1767,8 +1772,8 @@
     },
     {
       "path": "guides/ru/my-assistant.md",
-      "size_bytes": 7043,
-      "sha256": "3d54fa042eadca600442302ed6051188206fd48ae67ef93f0f27c91e47ea33ac"
+      "size_bytes": 9493,
+      "sha256": "f314d62cfc84cc7445f13efe10463ae815bcaaa083c98882323c4c242699fb06"
     },
     {
       "path": "guides/ru/notifications.md",
@@ -1777,13 +1782,13 @@
     },
     {
       "path": "guides/ru/onboarding.md",
-      "size_bytes": 9534,
-      "sha256": "39bd921c487abc855aafc69925e62fe7a56b0e124754e4c71a544115846ac196"
+      "size_bytes": 9416,
+      "sha256": "da899362eefe17c42e5d12519dcb45faca6e6d76bb17e7d8e818034fb9a41c4e"
     },
     {
       "path": "guides/ru/outcome-composer.md",
-      "size_bytes": 9829,
-      "sha256": "89f8507f0a234e8ed938760b1e21381d0ad7e8d9a8790995c58ea0f4c143f23f"
+      "size_bytes": 9840,
+      "sha256": "134013fd9e8679564d683a1de7326d43e96f96c7816b68f3ca11cdd7d6f22ef8"
     },
     {
       "path": "guides/ru/pages.md",
@@ -1877,8 +1882,8 @@
     },
     {
       "path": "guides/ru/source-records.md",
-      "size_bytes": 9982,
-      "sha256": "1f643cd238c3a40c46334c338e3a080d84e620f98a4c240b287dcacc21209c38"
+      "size_bytes": 9984,
+      "sha256": "3a087ced10203c7488fcc7e6d5bf067f184468f553a4ec562d69588e7bc60401"
     },
     {
       "path": "guides/ru/sovereign-license-status.md",
@@ -1892,8 +1897,8 @@
     },
     {
       "path": "guides/ru/stopping-agents.md",
-      "size_bytes": 10436,
-      "sha256": "f7827a8148d49dbd6622bfdbb8ed8523b8d7756a1a65091c0170589fd638b6d2"
+      "size_bytes": 10466,
+      "sha256": "5753982a35ec8819f8d347dc4ce3cdc6cf1180582f73e629cdab6291bfe72629"
     },
     {
       "path": "guides/ru/support.md",
@@ -1917,8 +1922,8 @@
     },
     {
       "path": "guides/ru/work-units.md",
-      "size_bytes": 17154,
-      "sha256": "084399b998066b5c38778e2bfb1e6e893202fec17b20db7629ee22e5d9334fa8"
+      "size_bytes": 18775,
+      "sha256": "5c77f4d4a85df32f286f063c74b2ea29fabe22ab368667700ea8e676968db937"
     },
     {
       "path": "guides/ru/workflow-from-words.md",
@@ -1957,8 +1962,8 @@
     },
     {
       "path": "guides/user/agents-and-runs.md",
-      "size_bytes": 7962,
-      "sha256": "91d834b887c6213c85a726276713094e6355add48c43cc1ccf45c619d5ba1fd4"
+      "size_bytes": 8008,
+      "sha256": "15f8d472e30e11af2fac9bb047c2577d0233291e1bd0fc679b3543c608d74aa0"
     },
     {
       "path": "guides/user/alerts.md",
@@ -2002,18 +2007,18 @@
     },
     {
       "path": "guides/user/assistant-track-record.md",
-      "size_bytes": 1947,
-      "sha256": "56c710f5d2ee69a9b0e80ecebd578f356080fb90d1b66227773d79d26109a618"
+      "size_bytes": 1951,
+      "sha256": "2e19e8975e20bf045536f0696e53a7592d43c96107d1bd4a90aa0c1dc87d7c89"
     },
     {
       "path": "guides/user/assistant-value-report.md",
-      "size_bytes": 1944,
-      "sha256": "d66f19c955be09a9134fc4b51e29f91e5674024ff40b83ed158c90d9894533cc"
+      "size_bytes": 1948,
+      "sha256": "4a670602fb2d9bc629d830b86964e6d636f9fa30d12f094ea378e3a358494dba"
     },
     {
       "path": "guides/user/assistants.md",
-      "size_bytes": 1335,
-      "sha256": "ad9b41759f776f9e60e10aec1deaced8ede92b3097a87c7a3ac98f2663ac3bc7"
+      "size_bytes": 1339,
+      "sha256": "7f6ef0f629388b1e938882bb2e0cf75618b2c87d181cc8f085e8f687e5de8280"
     },
     {
       "path": "guides/user/audit-export.md",
@@ -2052,13 +2057,13 @@
     },
     {
       "path": "guides/user/connections.md",
-      "size_bytes": 9990,
-      "sha256": "6a0939f33f041d3af5cef4f4278a5e6772127da68012fa1e893311815bbe4fe4"
+      "size_bytes": 10046,
+      "sha256": "2eab6702f2c4dcaf34186566520ae0429785b5cdda18c9fca32e240756ee4532"
     },
     {
       "path": "guides/user/custom-objects.md",
-      "size_bytes": 8995,
-      "sha256": "8c075012cb79f65907727298e779ac595c72563adcd4ec864ccc2d74250f374f"
+      "size_bytes": 9039,
+      "sha256": "2210c7d112cf8b8758d9239151f6411fb258d92f76ce12af932658b6aba76d16"
     },
     {
       "path": "guides/user/data-classes-and-egress.md",
@@ -2072,13 +2077,13 @@
     },
     {
       "path": "guides/user/deleted-content.md",
-      "size_bytes": 5455,
-      "sha256": "43477acb5939533f1527730155a765685528bd9012d88903ceb4440841d00e25"
+      "size_bytes": 5501,
+      "sha256": "e3bb0ec02c81698755bb3fce6c50967df78cde205ec15517b25801186c305d14"
     },
     {
       "path": "guides/user/dependencies.md",
-      "size_bytes": 4478,
-      "sha256": "393bb92a84d6240573fbe9b649c254e0e3f9fd4cc11639cd3a6b5d37f57c34e1"
+      "size_bytes": 4524,
+      "sha256": "8ef928d2caf54cf9a836be2821e318daf8f383bd9a5f5d5094cd4d1e14e032df"
     },
     {
       "path": "guides/user/digests.md",
@@ -2117,8 +2122,8 @@
     },
     {
       "path": "guides/user/getting-started.md",
-      "size_bytes": 7070,
-      "sha256": "a2e819a6c7657565e211be7696a72eb355759815aedbf91c301288df81aa0464"
+      "size_bytes": 7116,
+      "sha256": "b79e30b21e599a93d19ebb364d5c32c18316f6c6d74954153cbcb4b04815ad0f"
     },
     {
       "path": "guides/user/google-workspace.md",
@@ -2127,8 +2132,8 @@
     },
     {
       "path": "guides/user/home.md",
-      "size_bytes": 3969,
-      "sha256": "2a22e63d4ed4fd863b77556c1c364d6e4af523aa522d832d8d0c22363581d488"
+      "size_bytes": 4010,
+      "sha256": "02fc834e96248968dcdd43f3a4b4751cb59c0aa389344b7ff39ce9b12495e821"
     },
     {
       "path": "guides/user/install-on-your-phone.md",
@@ -2137,8 +2142,8 @@
     },
     {
       "path": "guides/user/knowledge-and-citations.md",
-      "size_bytes": 8575,
-      "sha256": "a5b4d1c1443a95a4669ac7b541974ee4f4303bb05127fbb3096dcbe7760b6044"
+      "size_bytes": 8604,
+      "sha256": "65d195e4d9824ffd4fdef67cdd15a10d8068d6a27320fdb13a6d43a814d2c6da"
     },
     {
       "path": "guides/user/language.md",
@@ -2152,8 +2157,8 @@
     },
     {
       "path": "guides/user/live-status.md",
-      "size_bytes": 3553,
-      "sha256": "5885ac73fcd8a782f3a4d104a1ff2d90fe76edd650f71cf204879390b7b0a193"
+      "size_bytes": 3557,
+      "sha256": "51380be0785edce1c29b02458174f20a9e44a939acf06d073c2daae8b814e70e"
     },
     {
       "path": "guides/user/mcp-tools.md",
@@ -2167,8 +2172,8 @@
     },
     {
       "path": "guides/user/members-and-invitations.md",
-      "size_bytes": 5613,
-      "sha256": "50347172c158b40322ab9852f16d115a635d94cb97ba8127f3f99c295b2b8d5b"
+      "size_bytes": 5677,
+      "sha256": "70b33507f32e3b46d6bbfa6e6706d45bee3cef0fe85ad0bbb21ff753e58b301f"
     },
     {
       "path": "guides/user/memory-and-facts.md",
@@ -2192,8 +2197,8 @@
     },
     {
       "path": "guides/user/my-assistant.md",
-      "size_bytes": 4506,
-      "sha256": "2618bb6ecc835534caa1e1464d267dbd2c03fda5cf8cc2430a1e4b180b83c05d"
+      "size_bytes": 5812,
+      "sha256": "a08df7a6240840fe51dbca407538af644c91e8b55b8c0a7172d965d70ef6b0a8"
     },
     {
       "path": "guides/user/notifications.md",
@@ -2202,13 +2207,13 @@
     },
     {
       "path": "guides/user/onboarding.md",
-      "size_bytes": 5830,
-      "sha256": "dbdad059ad8863bc0efb4ab88f5d5b86f09c51b7f625b813b37a67b872d568af"
+      "size_bytes": 5857,
+      "sha256": "554964b39821d091dbd3183bd37061d268a69b192eb58969cb0143373659ea90"
     },
     {
       "path": "guides/user/outcome-composer.md",
-      "size_bytes": 5983,
-      "sha256": "5a60fc401225e4e9140f369755d1509cff627fda1c193813e7cf556d872913ff"
+      "size_bytes": 6013,
+      "sha256": "b388af0716dec3a7ff54ad7b08b0c551ac296f4b93a107677ebf4d97e5927d98"
     },
     {
       "path": "guides/user/pages.md",
@@ -2222,8 +2227,8 @@
     },
     {
       "path": "guides/user/people-and-teams.md",
-      "size_bytes": 8208,
-      "sha256": "38d127e99fa762d2b2f40b32b65fe45ac8ba6a4186134d846885b03c8701d3a6"
+      "size_bytes": 8254,
+      "sha256": "b3473b87f0f237789c8ce9b25317f9a5bc034b2b7b7731277a76d63587612fc5"
     },
     {
       "path": "guides/user/plans-and-credits.md",
@@ -2282,13 +2287,13 @@
     },
     {
       "path": "guides/user/sending-email.md",
-      "size_bytes": 8773,
-      "sha256": "f88d2e4f51e225ccfbbc93b75bd256e7e54794affcfce51f452fab76c8ae682a"
+      "size_bytes": 8820,
+      "sha256": "11db2298783ba1cb2fa0076695de257ce26deabf8a8e16cb005432c8e65293a9"
     },
     {
       "path": "guides/user/sent-failed-unknown.md",
-      "size_bytes": 11183,
-      "sha256": "f1f762d900b0db7138ed7baf21aabfab828c095afa42750470c305ac20e09ed1"
+      "size_bytes": 11229,
+      "sha256": "04fcffcdd7b91985632cf53e63a5bac50cefd11f6fe8a0092bf16a07ac37844b"
     },
     {
       "path": "guides/user/shared-inboxes.md",
@@ -2302,8 +2307,8 @@
     },
     {
       "path": "guides/user/source-records.md",
-      "size_bytes": 5473,
-      "sha256": "5cabbab016a4599dbab00181e6d33b08da549466893854c42aba7e29eea5fd76"
+      "size_bytes": 5483,
+      "sha256": "559592e549c692a9a82ff260d96cb53b8cee55602d93a8b297a8d3dd0811fed6"
     },
     {
       "path": "guides/user/sovereign-license-status.md",
@@ -2317,13 +2322,13 @@
     },
     {
       "path": "guides/user/stopping-agents.md",
-      "size_bytes": 6742,
-      "sha256": "20f7bca83608935a6115752ffdbd45d4281d4bb5e967bcb4db88cd0c07100b7e"
+      "size_bytes": 6750,
+      "sha256": "edd679ba450681c26d7efd0dd0391770ce7318f95b9442e1dbb878c6ff175494"
     },
     {
       "path": "guides/user/support.md",
-      "size_bytes": 4160,
-      "sha256": "c7502690805eb8bdc5179ab9ea0a838cce4deae44d0a69e36d400759e8136059"
+      "size_bytes": 4206,
+      "sha256": "6f8b63ee0c484fb5407833a72fd32613148acab71843c01e09db8c54dd034feb"
     },
     {
       "path": "guides/user/telegram-commands.md",
@@ -2337,13 +2342,13 @@
     },
     {
       "path": "guides/user/webhooks.md",
-      "size_bytes": 9040,
-      "sha256": "866ca15b88fb82aeb6ac8c4d6884504e69892b35eb215792615ecc7dfae1620a"
+      "size_bytes": 9086,
+      "sha256": "aca88477272713e6cdfe9378cc650a632d6d255774d3e9ae9a9ce4293ff12af4"
     },
     {
       "path": "guides/user/work-units.md",
-      "size_bytes": 9162,
-      "sha256": "e26bf17590d65189943433133c78dc458ef7fcef1bea6724254ee13385cab519"
+      "size_bytes": 10083,
+      "sha256": "b36403963531d528f9afb34bb1c29841d868d147571a89c6da48d1828a0e9b6b"
     },
     {
       "path": "guides/user/workflow-from-words.md",
@@ -2427,18 +2432,18 @@
     },
     {
       "path": "guides/uz/assistant-track-record.md",
-      "size_bytes": 1693,
-      "sha256": "3efe22412be8c16e43d507b166ac15ecfc113b2a2384c7b0f1e99962c9cfef65"
+      "size_bytes": 1698,
+      "sha256": "a33140fd8e87e54cfd94e15f72202f50b37eae864b4b428d89f3ef50d296ac72"
     },
     {
       "path": "guides/uz/assistant-value-report.md",
-      "size_bytes": 1894,
-      "sha256": "659bc40256e3bdd44d7a485f12f38ac7cac6f03e9b9befd21fcc3d3385dda548"
+      "size_bytes": 1899,
+      "sha256": "12ecf96d21de0ccf5712b8062787f0eb338f7573460bca1287c408d1b4edc30f"
     },
     {
       "path": "guides/uz/assistants.md",
-      "size_bytes": 1168,
-      "sha256": "41f5b1cd6a70a11e0a3efa6b27a86a1f94e76678032a8b4a8f69d1136f748a49"
+      "size_bytes": 1173,
+      "sha256": "ac680a21ac355c11244d1cf1c7a5af90383a96cb7dbc999de7ede7b8aa78fd2e"
     },
     {
       "path": "guides/uz/audit-export.md",
@@ -2477,8 +2482,8 @@
     },
     {
       "path": "guides/uz/connections.md",
-      "size_bytes": 10317,
-      "sha256": "3b6555873135640ae227483c2fd361a3a3ae78418e5d8b29e960d840bedca98b"
+      "size_bytes": 10324,
+      "sha256": "b1e26dba0daa2494fa7c948e182e1d1ee19c9c142d7df55b56bed4857d9db60d"
     },
     {
       "path": "guides/uz/custom-objects.md",
@@ -2552,8 +2557,8 @@
     },
     {
       "path": "guides/uz/home.md",
-      "size_bytes": 4392,
-      "sha256": "950494ebe3bee9ea7c2b3f34dfdd7b2375466bbe8bd1d74e6bf538c5c2a806ff"
+      "size_bytes": 4414,
+      "sha256": "546183c00274f8b5e4dc91a69164491bcd9348157e3c3b664018f947752c77a7"
     },
     {
       "path": "guides/uz/install-on-your-phone.md",
@@ -2577,8 +2582,8 @@
     },
     {
       "path": "guides/uz/live-status.md",
-      "size_bytes": 3487,
-      "sha256": "2cc2bc5a4444fe5c34be9801b2067c40ba89424f0cb018d75570a2721f09e2cd"
+      "size_bytes": 3492,
+      "sha256": "db45a5e6616668d0f6219eea7c0acd27d8c8e3f8f45d55fb9645b45014ddea1f"
     },
     {
       "path": "guides/uz/mcp-tools.md",
@@ -2592,8 +2597,8 @@
     },
     {
       "path": "guides/uz/members-and-invitations.md",
-      "size_bytes": 6325,
-      "sha256": "3ca927239cb90c26bdbca408f764e5caa9646d030d37bf302fb008a86e8873fc"
+      "size_bytes": 6376,
+      "sha256": "d5ce450b81279cc09ca5ca97d00b044ff213bf5ce06372500659b5745cc728c4"
     },
     {
       "path": "guides/uz/memory-and-facts.md",
@@ -2617,8 +2622,8 @@
     },
     {
       "path": "guides/uz/my-assistant.md",
-      "size_bytes": 4252,
-      "sha256": "337063208d6ca688a64097a267a83b6ce9e5a8a2775972144a1fff96d8f8afb2"
+      "size_bytes": 5798,
+      "sha256": "344e9135d630b6e253dba0d0434d9edf654636acec3236efa48b87ad8b58b5c5"
     },
     {
       "path": "guides/uz/notifications.md",
@@ -2627,13 +2632,13 @@
     },
     {
       "path": "guides/uz/onboarding.md",
-      "size_bytes": 5890,
-      "sha256": "ed3bf77fee7c00d8f38686e4cd2d4fedb3b9dfe40cfb60b60403df92d03f0809"
+      "size_bytes": 5841,
+      "sha256": "f7ea5d134260bea08c8fa25251bf21d330fc63e51ec227099f6ebcbce1a4ce71"
     },
     {
       "path": "guides/uz/outcome-composer.md",
-      "size_bytes": 6119,
-      "sha256": "233fae01ee5ac1bb0a9954300b1fef234e2f680d4654bcfdcacb97f1f6d5bc96"
+      "size_bytes": 6145,
+      "sha256": "e33c43836245749f2cb183b025588b129c06a2def808fc4b74637620bdbfb94b"
     },
     {
       "path": "guides/uz/pages.md",
@@ -2707,8 +2712,8 @@
     },
     {
       "path": "guides/uz/sending-email.md",
-      "size_bytes": 8983,
-      "sha256": "8d0f64446e561145231ea5d45414f9435ff7aba857c757ee3006615e7602796a"
+      "size_bytes": 9037,
+      "sha256": "05184efe88918474234174dcbc9f7934eda56e7e55806234199633690ad24498"
     },
     {
       "path": "guides/uz/sent-failed-unknown.md",
@@ -2727,8 +2732,8 @@
     },
     {
       "path": "guides/uz/source-records.md",
-      "size_bytes": 5464,
-      "sha256": "c8d704929aaa51a069f9a316bea4d7f7d380fc07d1a6476eaba4cbb1de79e943"
+      "size_bytes": 5471,
+      "sha256": "2ebb4ccfeb1fe8abac2b6357b24473649e182a2e168729628e95a6640a821b1a"
     },
     {
       "path": "guides/uz/sovereign-license-status.md",
@@ -2742,8 +2747,8 @@
     },
     {
       "path": "guides/uz/stopping-agents.md",
-      "size_bytes": 6662,
-      "sha256": "e67cde0ccd2c06ee10b80f44c2efa261ea8e1de972defea4f2a7ba91d2526a58"
+      "size_bytes": 6672,
+      "sha256": "cd5e355d511900d9f8266a419c582c70355495301ebbee19751872f92c170b2a"
     },
     {
       "path": "guides/uz/support.md",
@@ -2767,8 +2772,8 @@
     },
     {
       "path": "guides/uz/work-units.md",
-      "size_bytes": 10395,
-      "sha256": "1d4d98b0c84639e7abe9ecb487c5b6762b6643e5b9309892094f27987cbbcc50"
+      "size_bytes": 11443,
+      "sha256": "c51ecec99486ec801f86d09e87f53a2fbe6c91bb57e202f0ec13ffcccec5981a"
     },
     {
       "path": "guides/uz/workflow-from-words.md",

@@ -163,14 +163,17 @@ export function WorkQueue({
               }
               action={
                 view === 'assigned' ? (
-                  <ActionLink href={`${base}/compose`} variant="secondary">
-                    {t('Describe an outcome')}
-                  </ActionLink>
+                  <>
+                    <ActionLink href={`${base}/work/new`}>{t('New work')}</ActionLink>{' '}
+                    <ActionLink href={`${base}/compose`} variant="secondary">
+                      {t('Write it in your own words')}
+                    </ActionLink>
+                  </>
                 ) : undefined
               }
             >
               {view === 'assigned'
-                ? t('You are not on any open work. Start by describing the outcome you want.')
+                ? t('You are not on any open work. Add the first thing you need to do.')
                 : t('This view shows the decisions and work that need you next.')}
             </Empty>
           )}

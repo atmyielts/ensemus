@@ -47,6 +47,7 @@ import {
   completionBasis,
   decideTransition,
   isApprovalOnlyTransition,
+  stepsTo,
   isTerminal,
   startOfUtcDay,
   type CompletionCriterion,
@@ -280,7 +281,10 @@ export async function createWorkUnit(
   context: TenantContext,
   raw: z.input<typeof createWorkInput>,
 ) {
-  return withTenantTx(database, context, (tx) => createWorkUnitInTx(tx, context, raw));
+  return withTenantTx(database, context, async (tx) => {
+    const id = await insertWorkUnitInTx(tx, context, raw, undefined, 'user', true);
+    return loadReadable(tx, context, id);
+  });
 }
 
 /** The same kernel operation, for an atomic company workflow hierarchy. */
@@ -315,6 +319,8 @@ async function insertWorkUnitInTx(
   raw: z.input<typeof createWorkInput>,
   hierarchy: { parentId: string } | undefined,
   auditActor: 'user' | 'service' | 'agent',
+  /** Tells whoever it is given to. Flows that make work for others in steps send their own notices. */
+  tellOwner = false,
 ): Promise<string> {
   if (!can(context.role, 'work.create')) throw new AppError('FORBIDDEN');
   const parsed = createWorkInput.safeParse(raw);
@@ -385,6 +391,8 @@ async function insertWorkUnitInTx(
     targetRef: `work_unit:${id}`,
     decision: 'allow',
   });
+  if (tellOwner && owner !== context.membershipId)
+    await notify(tx, context, [owner], 'work.assigned', `work_unit:${id}`);
   return id;
 }
 
@@ -1559,6 +1567,26 @@ export function transitionWorkUnit(
     return applyTransition(tx, context, current, input.to, {
       ...(input.reason !== undefined ? { reason: input.reason } : {}),
     });
+  });
+}
+
+/**
+ * Starts work, or says it is done, in one press (ADR-080). It takes the same steps one at a time, each with
+ * its own check, history and audit entry, and all of them or none: what a single step refuses, this refuses.
+ */
+export function carryWorkForward(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { id: string; expectedVersion: number; to: 'running' | 'completed' },
+): Promise<WorkRow> {
+  return withTenantTx(database, context, async (tx) => {
+    let current = await loadChangeable(tx, context, input.id);
+    if (current.version !== input.expectedVersion) throw new AppError('VERSION_CONFLICT');
+    const steps = stepsTo(current.status as WorkState, input.to);
+    // A plan that was asked to run, or is running, does this itself.
+    if (!steps || current.runId || current.runRequestedAt) throw new AppError('INVALID_TRANSITION');
+    for (const step of steps) current = await applyTransition(tx, context, current, step);
+    return current;
   });
 }
 

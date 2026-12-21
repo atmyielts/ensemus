@@ -119,11 +119,13 @@ describe('experience boundaries and truthful copy', () => {
   });
   it('labels configuration separately from provider qualification', () => {
     expect(SETUP_COPY.model_provider.description).toContain('does not prove');
-    expect(SETUP_COPY.first_knowledge_source.description).toContain('Indexing');
+    expect(SETUP_COPY.first_knowledge_source.description).toContain(
+      'once its own page says it is ready',
+    );
     for (const key of SKIPPABLE_STEPS) expect(SETUP_COPY[key].skip, key).toBeTruthy();
     expect(SETUP_COPY.data_region.unavailable).toContain('No home region has been confirmed');
     expect(SETUP_COPY.data_retention.description).toContain('everything is kept');
-    expect(setupStateLabel('done')).toBe('Recorded');
+    expect(setupStateLabel('done')).toBe('Done');
     expect(setupStateLabel('unavailable')).toBe('Not available here');
   });
 });
