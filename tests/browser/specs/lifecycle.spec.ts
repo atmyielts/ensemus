@@ -5,13 +5,19 @@ import { createOrganization, join, signUp, submit } from '../../helpers/forms';
 test('retention rules and legal holds work without JavaScript', async ({ open, world }) => {
   const page = await open(world.alice, { javaScriptEnabled: false });
   await page.goto(`/o/${world.organization}/account`);
-  await page.getByRole('link', { name: /^Data retention\b/ }).click();
+  await page
+    .locator('#main')
+    .getByRole('link', { name: /^Data retention\b/ })
+    .click();
   await expect(page.getByRole('heading', { name: 'Data retention', exact: true })).toBeVisible();
   await page.getByLabel('Sign-off reference').fill(randomUUID());
   await page.getByRole('button', { name: 'Save retention rule' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Retention rule saved.' })).toBeVisible();
   await page.getByRole('link', { name: 'Account', exact: true }).click();
-  await page.getByRole('link', { name: /^Legal holds\b/ }).click();
+  await page
+    .locator('#main')
+    .getByRole('link', { name: /^Legal holds\b/ })
+    .click();
   await page.getByLabel('Matter reference').fill(randomUUID());
   await page.getByLabel('Records to preserve').selectOption('organization:');
   await page.getByRole('button', { name: 'Place legal hold' }).click();
@@ -51,7 +57,10 @@ test('administrators can discover retention but not owner-only legal holds', asy
   const page = await open(admin, { javaScriptEnabled: false });
   await page.goto(`/o/${organization}/account`);
   await expect(page.getByRole('link', { name: /^Legal holds\b/ })).toHaveCount(0);
-  await page.getByRole('link', { name: /^Data retention\b/ }).click();
+  await page
+    .locator('#main')
+    .getByRole('link', { name: /^Data retention\b/ })
+    .click();
   await expect(page.getByRole('heading', { name: 'Data retention', exact: true })).toBeVisible();
   expect((await page.goto(`/o/${organization}/account/legal-holds`))?.status()).toBe(404);
 });

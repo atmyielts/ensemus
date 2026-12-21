@@ -283,7 +283,7 @@ test.describe('a refused save keeps what was typed', () => {
     await page.getByLabel('What needs to be done?').fill('   ');
     await page.getByLabel('Details').fill('Everything I typed, kept.');
     await page.getByLabel('Due date').fill('2031-03-04');
-    await page.getByLabel('Project').selectOption({ label: 'Spring campaign' });
+    await page.getByLabel('Project', { exact: true }).selectOption({ label: 'Spring campaign' });
     await page.getByText('Who can see it, and when it counts as done').click();
     await page.getByRole('radio', { name: /^Confidential/ }).check();
     await page.getByLabel('A reviewer approves').check();
@@ -297,7 +297,7 @@ test.describe('a refused save keeps what was typed', () => {
     await expect(page.getByLabel('What needs to be done?')).toBeFocused();
     await expect(page.getByLabel('Details')).toHaveValue('Everything I typed, kept.');
     await expect(page.getByLabel('Due date')).toHaveValue('2031-03-04');
-    await expect(page.getByLabel('Project')).toHaveValue(/.+/);
+    await expect(page.getByLabel('Project', { exact: true })).toHaveValue(/.+/);
     await expect(page.getByRole('radio', { name: /^Confidential/ })).toBeChecked();
     await expect(page.getByLabel('A reviewer approves')).toBeChecked();
     await expect(page.getByLabel('Add a checklist and arrange the checking for me')).toBeChecked();

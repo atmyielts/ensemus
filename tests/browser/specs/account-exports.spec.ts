@@ -122,7 +122,9 @@ test.describe('real account exports in paused service', () => {
     const administered = await organizationWithAdmin('Generated account destinations');
     const admin = await open(administered.admin);
     await admin.goto(`/o/${administered.organization}/account`);
-    await expect(admin.getByRole('link', destination('Billing and subscription'))).toBeVisible();
+    await expect(
+      admin.locator('#main').getByRole('link', destination('Billing and subscription')),
+    ).toBeVisible();
     await expect(admin.getByRole('link', destination('Export your data'))).toHaveCount(0);
     await expect(admin.getByRole('link', destination('Leave Ensemus'))).toHaveCount(0);
     expect((await admin.goto(`/o/${administered.organization}/account/exports`))?.status()).toBe(

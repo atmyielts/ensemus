@@ -219,7 +219,7 @@ export const STATES: PageState[] = [
     name: 'work-new',
     who: alice,
     path: (w) => `${org(w)}/work/new`,
-    shows: (page) => [...heading('New work')(page), page.getByLabel('Project')],
+    shows: (page) => [...heading('New work')(page), page.getByLabel('Project', { exact: true })],
   },
   {
     name: 'work-new-no-projects',

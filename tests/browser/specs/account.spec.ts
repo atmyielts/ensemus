@@ -4,7 +4,7 @@ test('account navigation and billing details work without JavaScript', async ({ 
   const page = await open(world.alice, { javaScriptEnabled: false });
   await page.goto(`/o/${world.organization}/account`);
   await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Billing and subscription' }).click();
+  await page.locator('#main').getByRole('link', { name: 'Billing and subscription' }).click();
   await page.getByLabel('Billing name', { exact: true }).fill('Test account');
   await page.getByLabel('Billing email', { exact: true }).fill('billing@example.invalid');
   await page.getByLabel('Country', { exact: true }).fill('XX');
