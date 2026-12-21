@@ -184,7 +184,7 @@ describe('the product through its forms', () => {
         post('/', person.jar, form, { name }),
       ]);
       const third = await post('/', person.jar, form, { name });
-      expect(locationOf(first)).toMatch(/^\/o\/[0-9a-f-]{36}$/);
+      expect(locationOf(first)).toMatch(/^\/o\/[0-9a-f-]{36}\/assistant$/);
       expect(locationOf(second)).toBe(locationOf(first));
       expect(locationOf(third)).toBe(locationOf(first));
       const { rows } = await su.query(

@@ -200,7 +200,9 @@ export async function signUp(name: string, next?: string): Promise<Person> {
   return person;
 }
 
-const ORGANIZATION_PATH = /^\/o\/([0-9a-f-]{36})\/assistant$/;
+// A new company opens on its chat, and before ADR-084 it opened on Home. The upgrade gate drives both releases.
+// Which one this release uses is held by tests/stack/product-flows.test.ts.
+const ORGANIZATION_PATH = /^\/o\/([0-9a-f-]{36})(?:\/assistant)?$/;
 
 /** Creates the first organization through the setup form on the home page, and returns its ID. */
 export async function createOrganization(person: Person, name: string): Promise<string> {
