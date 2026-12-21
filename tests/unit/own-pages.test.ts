@@ -26,6 +26,7 @@ describe('what a page may hold', () => {
       ...STANDARD_HOME,
       { id: 'decisions', kind: 'decisions', hidden: true },
       { id: 'clients', kind: 'clients' },
+      { id: 'start', kind: 'start' },
       { id: 'a', kind: 'shortcuts', places: ['work', 'studio/runs'] },
       { id: 'b', kind: 'records', typeId },
       { id: 'c', kind: 'note', text: 'One\r\nTwo\r\n' },

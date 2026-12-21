@@ -5,7 +5,7 @@ area: agents
 tickets: [UX-19]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/assistant/page.tsx, apps/web/src/app/o/[organizationId]/assistant/[workUnitId]/page.tsx, apps/web/src/app/o/[organizationId]/settings/assistant/page.tsx, apps/web/src/app/o/[organizationId]/settings/conversations/page.tsx, apps/web/src/components/assistant/draft-card.tsx, apps/web/src/components/assistant/ask-field.tsx, packages/application/src/ai/personal-assistant.ts, packages/application/src/ai/conversations.ts, packages/application/src/ai/self-approval.ts, packages/domain/src/personal-assistant.ts, packages/domain/src/telegram-commands.ts, workers/workflow/src/alerts/speech.ts, packages/database/migrations/0936_personal_assistants.sql, packages/database/migrations/0937_telegram_ask.sql]
+sources: [apps/web/src/app/o/[organizationId]/assistant/page.tsx, apps/web/src/app/o/[organizationId]/assistant/[workUnitId]/page.tsx, apps/web/src/app/o/[organizationId]/settings/assistant/page.tsx, apps/web/src/app/o/[organizationId]/settings/conversations/page.tsx, apps/web/src/components/assistant/draft-card.tsx, apps/web/src/components/assistant/ask-field.tsx, apps/web/src/components/assistant/chats.tsx, packages/application/src/ai/personal-assistant.ts, packages/application/src/ai/conversations.ts, packages/application/src/ai/self-approval.ts, packages/domain/src/personal-assistant.ts, packages/domain/src/telegram-commands.ts, workers/workflow/src/alerts/speech.ts, packages/database/migrations/0936_personal_assistants.sql, packages/database/migrations/0937_telegram_ask.sql]
 tests: []
 ---
 
@@ -18,10 +18,10 @@ Everyone in the company can have an assistant of their own. You say what you nee
 ## Ask for something
 
 1. Open **Home** or **My assistant**.
-2. Write what you need, for example "reply to the customer about their order".
-3. Choose who can see it, and press **Send**.
+2. Write what you need, for example "reply to the customer about their order". On **My assistant**, the ideas under the box put the first words in for you.
+3. Under the text, choose who can see it, and press **Send** (the arrow). On a computer, Enter sends too, and Shift+Enter starts a new line.
 
-The conversation shows the answer and the company documents your assistant was given. To go on, write your next message there. When you need nothing more, press **Mark as done**.
+The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your earlier conversations are listed beside it, or below it on a phone, and **New conversation** starts another. When you need nothing more, press **Mark as done**.
 
 ## Approve what it wants to send
 
@@ -55,7 +55,7 @@ You, and your company's owners and admins. They can read a conversation only on 
 
 ## Speak instead of typing
 
-If the company allows voice, **Speak** appears under the box. What you say is written there, and you read it before you press **Send**. Your browser's maker turns the sound into text. Not every browser can do it.
+If the company allows voice, **Speak** (the microphone) appears in the box. What you say is written there, and you read it before you press **Send**. Your browser's maker turns the sound into text. Not every browser can do it.
 
 In Telegram, with commands turned on for your chat, send `/ask` and what you need. Where the server has a speech service, you can send a voice message of up to two minutes. The bot writes back what it heard and does nothing until you answer `/yes`, within ten minutes. Answers stay in Ensemus and are never sent to Telegram.
 

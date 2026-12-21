@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fragment, type ReactNode } from 'react';
 import { AssistantHome } from '@/components/assistant-home';
+import { FirstSteps } from '@/components/first-steps';
 import { HomeNews, Row, SignalRows } from '@/components/home/news';
 import { NavigationIcon } from '@/components/navigation-icon';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ import { formatDateTime } from '@/components/ui';
 import { placesFor } from '@/lib/page-places';
 import { BLOCK_NAME, blocksOnScreen, queueView, type PageQuery } from '@/lib/page-view';
 import type { Text } from '@/lib/text';
+import { firstSteps } from '@/lib/workspace-map';
 import { hiddenAreas } from '@/server/skill-runtime';
 import { orNotFound, requireTenant } from '@/server/tenant';
 import { Note } from './note';
@@ -204,6 +206,22 @@ export async function PageBlocks({
                 ))}
             </ul>
           </Section>
+        );
+      case 'start':
+        return (
+          <section aria-labelledby="start-heading" className="grid gap-3">
+            <h2 id="start-heading" className="m-0 wrap-anywhere">
+              {t('Welcome, {name}', { name: actor.name.split(' ')[0] || actor.name })}
+            </h2>
+            {page.isMine && (
+              <p className="m-0">
+                {t('Start with any of these. To take this off your page, press Customize.')}
+              </p>
+            )}
+            <FirstSteps
+              steps={firstSteps(t, { base, role: context.role, hidden: hiddenAreas() })}
+            />
+          </section>
         );
       case 'shortcuts': {
         const places = placesFor(t, { base, role: context.role, hidden: hiddenAreas() }).filter(

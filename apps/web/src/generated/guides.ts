@@ -5049,6 +5049,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 "v": "The five newest clients you can open"
               }
             ]
+          ],
+          [
+            [
+              {
+                "t": "strong",
+                "v": "First steps"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A welcome by name, and buttons for what people most often come to do. It is written in the language you chose"
+              }
+            ]
           ]
         ]
       },
@@ -5689,6 +5703,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "text",
                     "v": "Siz oça oladigan eng yangi beşta mijoz"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Dastlabki qadamlar"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Ismingiz bilan kutib oliş va eng kóp qilinadigan işlar uçun tugmalar. Siz tanlagan tilda yoziladi"
                   }
                 ]
               ]
@@ -6343,6 +6371,20 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                   {
                     "t": "text",
                     "v": "Пять самых новых клиентов, которых вы можете открыть"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "strong",
+                    "v": "Первые шаги"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "Приветствие по имени и кнопки для самых частых дел. Показывается на выбранном вами языке"
                   }
                 ]
               ]
@@ -101112,13 +101154,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "Write what you need, for example \"reply to the customer about their order\"."
+              "v": "Write what you need, for example \"reply to the customer about their order\". On "
+            },
+            {
+              "t": "strong",
+              "v": "My assistant"
+            },
+            {
+              "t": "text",
+              "v": ", the ideas under the box put the first words in for you."
             }
           ],
           [
             {
               "t": "text",
-              "v": "Choose who can see it, and press "
+              "v": "Under the text, choose who can see it, and press "
             },
             {
               "t": "strong",
@@ -101126,7 +101176,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": "."
+              "v": " (the arrow). On a computer, Enter sends too, and Shift+Enter starts a new line."
             }
           ]
         ]
@@ -101136,7 +101186,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The conversation shows the answer and the company documents your assistant was given. To go on, write your next message there. When you need nothing more, press "
+            "v": "The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your earlier conversations are listed beside it, or below it on a phone, and "
+          },
+          {
+            "t": "strong",
+            "v": "New conversation"
+          },
+          {
+            "t": "text",
+            "v": " starts another. When you need nothing more, press "
           },
           {
             "t": "strong",
@@ -101361,7 +101419,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " appears under the box. What you say is written there, and you read it before you press "
+            "v": " (the microphone) appears in the box. What you say is written there, and you read it before you press "
           },
           {
             "t": "strong",
@@ -101771,13 +101829,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Nima kerakligini yozing, masalan: \"mijozga buyurtmasi haqida javob yoz\"."
+                  "v": "Nima kerakligini yozing, masalan: \"mijozga buyurtmasi haqida javob yoz\". "
+                },
+                {
+                  "t": "strong",
+                  "v": "Yordamçim"
+                },
+                {
+                  "t": "text",
+                  "v": " sahifasida maydon ostidagi takliflardan birini bossangiz, dastlabki sózlar ózi yoziladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Kim kóra olişini tanlang va "
+                  "v": "Matn ostida kim kóra olişini tanlang va "
                 },
                 {
                   "t": "strong",
@@ -101785,7 +101851,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing."
+                  "v": " tugmasini (strelkani) bosing. Kompyuterda Enter ham yuboradi, Shift+Enter esa yangi qator oçadi."
                 }
               ]
             ]
@@ -101795,7 +101861,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni şu yerga yozing. Boşqa heç narsa kerak bólmasa, "
+                "v": "Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oldingi suhbatlar yon tomonda, telefonda esa pastda turadi. Boşqasini boşlaş uçun "
+              },
+              {
+                "t": "strong",
+                "v": "Yangi suhbat"
+              },
+              {
+                "t": "text",
+                "v": " tugmasini bosing. Boşqa heç narsa kerak bólmasa, "
               },
               {
                 "t": "strong",
@@ -102008,7 +102082,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Kompaniya ovozga ruxsat bergan bólsa, maydon ostida "
+                "v": "Kompaniya ovozga ruxsat bergan bólsa, maydonda "
               },
               {
                 "t": "strong",
@@ -102016,7 +102090,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasi çiqadi. Aytganingiz maydonga yoziladi, óqib çiqib, keyin "
+                "v": " tugmasi (mikrofon) çiqadi. Aytganingiz maydonga yoziladi, óqib çiqib, keyin "
               },
               {
                 "t": "strong",
@@ -102438,13 +102512,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Напишите, что нужно, например: «ответь клиенту о его заказе»."
+                  "v": "Напишите, что нужно, например: «ответь клиенту о его заказе». На странице "
+                },
+                {
+                  "t": "strong",
+                  "v": "Мой ассистент"
+                },
+                {
+                  "t": "text",
+                  "v": " подсказки под полем сами вписывают первые слова."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Выберите, кто это видит, и нажмите "
+                  "v": "Под текстом выберите, кто это видит, и нажмите "
                 },
                 {
                   "t": "strong",
@@ -102452,7 +102534,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": "."
+                  "v": " (стрелку). На компьютере отправляет и Enter, а Shift+Enter начинает новую строку."
                 }
               ]
             ]
@@ -102462,7 +102544,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "В разговоре появятся ответ и документы компании, которые дали ассистенту. Чтобы продолжить, напишите следующее сообщение там же. Когда больше ничего не нужно, нажмите "
+                "v": "В разговоре появятся ответ и документы компании, которые дали ассистенту. Чтобы продолжить, напишите следующее сообщение в поле внизу. Прежние разговоры стоят рядом, а на телефоне ниже. Чтобы начать другой, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Новый разговор"
+              },
+              {
+                "t": "text",
+                "v": ". Когда больше ничего не нужно, нажмите "
               },
               {
                 "t": "strong",
@@ -102679,7 +102769,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Если компания разрешила голос, под полем появится кнопка "
+                "v": "Если компания разрешила голос, в поле появится кнопка "
               },
               {
                 "t": "strong",
@@ -102687,7 +102777,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ". Сказанное записывается в поле, вы читаете его и нажимаете "
+                "v": " (микрофон). Сказанное записывается в поле, вы читаете его и нажимаете "
               },
               {
                 "t": "strong",

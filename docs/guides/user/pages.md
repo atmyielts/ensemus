@@ -36,6 +36,7 @@ To undo everything, open **Customize**, choose **Back to the standard Home** and
 | **Note** | Your own text |
 | **Custom records** | The latest records of one type |
 | **Recent clients** | The five newest clients you can open |
+| **First steps** | A welcome by name, and buttons for what people most often come to do. It is written in the language you chose |
 
 ## Write a note
 

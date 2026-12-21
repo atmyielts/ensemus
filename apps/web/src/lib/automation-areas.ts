@@ -1,6 +1,6 @@
 // Everything that works by itself, or saves typing (ADR-053 on), and the area of the menu people look for it in
 // (ADR-081). The menu, the search and "What you can do" read this list, so a feature added here is found in each.
-import type { NavigationIcon } from '@/components/navigation-model';
+import type { NavigationIcon } from '../components/navigation-model';
 import { phrases } from './text';
 
 /** The area of the menu each one lives in (ADR-081). Its address does not say, and does not change. */

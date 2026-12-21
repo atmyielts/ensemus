@@ -158,6 +158,48 @@ export const PERSONAL: Phrases = {
     uz: 'Ungaça şu yerga yozganingiz ózingiz uçun vazifa bólib saqlanadi.',
     ru: 'А пока то, что вы здесь напишете, сохранится как ваша задача.',
   },
+  'Hello, {name}. How can I help?': {
+    uz: 'Assalomu alaykum, {name}. Qanday yordam beray?',
+    ru: 'Здравствуйте, {name}. Чем помочь?',
+  },
+  'New conversation': { uz: 'Yangi suhbat', ru: 'Новый разговор' },
+  'Ideas to start with': { uz: 'Nimadan boşlaş mumkin', ru: 'С чего можно начать' },
+  'You check what it writes. Nothing is sent until someone approves it.': {
+    uz: 'Yozganini ózingiz tekşirasiz. Tasdiqlanmagunça heç narsa yuborilmaydi.',
+    ru: 'Вы проверяете то, что он написал. Без согласования ничего не отправляется.',
+  },
+  'You can write again when it has answered.': {
+    uz: 'Javob kelgaç, yana yozişingiz mumkin.',
+    ru: 'Когда он ответит, можно будет написать снова.',
+  },
+  'Write a reply to this message:': {
+    uz: 'Şu xabarga javob yozib ber:',
+    ru: 'Напиши ответ на это сообщение:',
+  },
+  'Make a text shorter': { uz: 'Matnni qisqartiriş', ru: 'Сократить текст' },
+  'Say this in five short lines:': {
+    uz: 'Buni beşta qisqa satrda yozib ber:',
+    ru: 'Изложи это в пяти коротких строках:',
+  },
+  'Find an answer in our documents': {
+    uz: 'Hujjatlarimizdan javob topiş',
+    ru: 'Найти ответ в наших документах',
+  },
+  'What do our documents say about': {
+    uz: 'Hujjatlarimizda şu haqda nima deyilgan:',
+    ru: 'Что в наших документах сказано про',
+  },
+  'Prepare for a meeting': { uz: 'Uçraşuvga tayyorlaniş', ru: 'Подготовиться к встрече' },
+  'Write the questions I should ask at a meeting about': {
+    uz: 'Uçraşuvda beradigan savollarimni yozib ber. Mavzu:',
+    ru: 'Напиши вопросы, которые мне стоит задать на встрече. Тема:',
+  },
+  'Welcome, {name}': { uz: 'Xuş kelibsiz, {name}', ru: 'Добро пожаловать, {name}' },
+  'First steps': { uz: 'Dastlabki qadamlar', ru: 'Первые шаги' },
+  'Start with any of these. To take this off your page, press Customize.': {
+    uz: 'Şulardan istalganidan boşlang. Bu bólimni sahifangizdan olib taşlaş uçun “Sozlaş” tugmasini bosing.',
+    ru: 'Начните с любого из этих дел. Чтобы убрать этот блок со страницы, нажмите «Настроить».',
+  },
   'Save as a task': { uz: 'Vazifa qilib saqlaş', ru: 'Сохранить как задачу' },
   'Edit this email': { uz: 'Xatni tahrirlaş', ru: 'Изменить письмо' },
   'Connect an AI model': { uz: 'AI modelini ulang', ru: 'Подключите модель ИИ' },
@@ -264,11 +306,6 @@ export const PERSONAL: Phrases = {
     uz: 'Uni yoqa oladi: {names}.',
     ru: 'Включить его может: {names}.',
   },
-  'Ask in your own words for an answer, a draft or a reply. You check it, and nothing is sent until someone approves it.':
-    {
-      uz: 'Savol, qoralama yoki javob xati kerakmi, óz sózlaringiz bilan yozing. Natijani ózingiz tekşirasiz, tasdiqlanmagunça heç narsa yuborilmaydi.',
-      ru: 'Попросите своими словами ответить, составить черновик или письмо. Результат проверяете вы, и без согласования ничего не отправляется.',
-    },
   'Help me with this task: {title}': {
     uz: 'Şu vazifada yordam ber: {title}',
     ru: 'Помоги мне с этой задачей: {title}',

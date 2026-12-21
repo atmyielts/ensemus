@@ -326,6 +326,11 @@
       "sha256": "f44034b3daf59672b607415e3c2bb2a19fa32cfbf5ca017f9d65f98d57506f4a"
     },
     {
+      "path": "00-foundation/adr/ADR-082-an-assistant-you-talk-to.md",
+      "size_bytes": 2663,
+      "sha256": "525161466e405a993c8aeaa7a1798f913e3cd00edf54f9921eb5cc21e6d20a0c"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -1777,8 +1782,8 @@
     },
     {
       "path": "guides/ru/my-assistant.md",
-      "size_bytes": 9576,
-      "sha256": "fc2bf1f55218038a4e3380f348b01faab3ede21ad454094e1879d596e033a4ba"
+      "size_bytes": 10073,
+      "sha256": "3ac43c8e006b3bcd88fff35db0b03c4be2524757d347378e04fe4bf48e434e8e"
     },
     {
       "path": "guides/ru/notifications.md",
@@ -1797,8 +1802,8 @@
     },
     {
       "path": "guides/ru/pages.md",
-      "size_bytes": 5809,
-      "sha256": "738614b6d657f2c3b6c984b93fbb6eb5bc591e407e3aa966d47abe2f47010cb6"
+      "size_bytes": 6004,
+      "sha256": "d198e0cd7320f81be650873561b84e2172b62d296b7f60b3584b635cd05418b9"
     },
     {
       "path": "guides/ru/payme-and-click-links.md",
@@ -2202,8 +2207,8 @@
     },
     {
       "path": "guides/user/my-assistant.md",
-      "size_bytes": 5854,
-      "sha256": "bcbffd3db028c942fb929313304bdddbc6f8f8eb1861ace2148d7b2d74461fec"
+      "size_bytes": 6218,
+      "sha256": "1746465d98dbd59776398cf07c30dbd24078a785f65ec0e04905814ae62dd6a0"
     },
     {
       "path": "guides/user/notifications.md",
@@ -2222,8 +2227,8 @@
     },
     {
       "path": "guides/user/pages.md",
-      "size_bytes": 3607,
-      "sha256": "9a027dbac4894c12e793706eb8476b8b8f130382866f308050b0c6bab238d0c7"
+      "size_bytes": 3739,
+      "sha256": "581b8e204c942e830a85386dea3dd76796daed8db950a88e909e0517eaeb5387"
     },
     {
       "path": "guides/user/payme-and-click-links.md",
@@ -2627,8 +2632,8 @@
     },
     {
       "path": "guides/uz/my-assistant.md",
-      "size_bytes": 5857,
-      "sha256": "20450777e6dab7240028114a996b2b1ff7bc955180ca59205c6cd5faebf27083"
+      "size_bytes": 6190,
+      "sha256": "fb67dd1eabb9a66a19dd302cb3b726c2b90744d44b678c7c0b65214a4c85152d"
     },
     {
       "path": "guides/uz/notifications.md",
@@ -2647,8 +2652,8 @@
     },
     {
       "path": "guides/uz/pages.md",
-      "size_bytes": 3811,
-      "sha256": "1b8b0ad219c0ffd0ff763caf73d215839e75fb930cf8b05739abb419c313bf48"
+      "size_bytes": 3942,
+      "sha256": "878bdca87707b9de7bd19b6472a0397bd0e4c806f2330a1de97f20832c66a65b"
     },
     {
       "path": "guides/uz/payme-and-click-links.md",

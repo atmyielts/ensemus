@@ -11,6 +11,7 @@ export const BLOCK_NAME: Readonly<Record<Exclude<BlockKind, 'note'>, string>> = 
   shortcuts: 'Shortcuts',
   records: 'Custom records',
   clients: 'Recent clients',
+  start: 'First steps',
 });
 
 export type QueueView = 'assigned' | 'attention' | 'reviews';

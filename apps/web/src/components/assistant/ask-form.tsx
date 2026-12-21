@@ -1,7 +1,5 @@
 import { randomUUID } from 'node:crypto';
 import { ClientWords } from '@/components/client-words';
-import { SubmitButton } from '@/components/submit-button';
-import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import type { Text } from '@/lib/text';
 import {
@@ -13,7 +11,7 @@ import { AskField } from './ask-field';
 
 /** Said under every box, because it is true of every box (ADR-079 D5). */
 const WhoReads = ({ t }: { t: Text }) => (
-  <small className="text-muted-foreground">
+  <small className="text-center text-muted-foreground">
     {t('Owners and admins can read this conversation.')}
   </small>
 );
@@ -40,30 +38,32 @@ export function AskForm({
   about?: { message: string; isPrivate: boolean } | undefined;
 }) {
   return (
-    <form className="fields" action={answers ? askAssistantAction : saveRequestAsWorkAction}>
+    <form className="grid gap-2" action={answers ? askAssistantAction : saveRequestAsWorkAction}>
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="from" value={from} />
       <input type="hidden" name="requestKey" value={randomUUID()} />
       <ClientWords t={t} areas={['ask']}>
         <AskField
+          // Other words to start from are another box, not an edit of what somebody typed.
+          key={about?.message}
           label={t('What do you need?')}
           placeholder={t('For example: reply to the customer about their order')}
           voice={voice}
+          answers={answers}
           start={about?.message}
-        />
-      </ClientWords>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <Label>
-          {t('Who can see it')}
-          <NativeSelect name="audience" defaultValue={about?.isPrivate ? 'private' : 'company'}>
+        >
+          <NativeSelect
+            name="audience"
+            aria-label={t('Who can see it')}
+            title={t('Who can see it')}
+            defaultValue={about?.isPrivate ? 'private' : 'company'}
+            className="w-auto max-w-full min-w-0 [&>select]:h-11 [&>select]:border-transparent [&>select]:hover:bg-secondary"
+          >
             <option value="company">{t('Everyone in the company')}</option>
             <option value="private">{t('Only me, owners and admins')}</option>
           </NativeSelect>
-        </Label>
-        <SubmitButton working={answers ? t('Sending') : t('Saving')}>
-          {answers ? t('Send') : t('Save as a task')}
-        </SubmitButton>
-      </div>
+        </AskField>
+      </ClientWords>
       {answers && <WhoReads t={t} />}
     </form>
   );
@@ -82,15 +82,16 @@ export function ReplyForm({
   voice: boolean;
 }) {
   return (
-    <form className="fields" action={replyAssistantAction}>
+    <form className="grid gap-2" action={replyAssistantAction}>
       <input type="hidden" name="organizationId" value={organizationId} />
       <input type="hidden" name="workUnitId" value={workUnitId} />
       <ClientWords t={t} areas={['ask']}>
-        <AskField label={t('Your next message')} voice={voice} />
+        <AskField
+          label={t('Your next message')}
+          placeholder={t('Your next message')}
+          voice={voice}
+        />
       </ClientWords>
-      <div>
-        <SubmitButton working={t('Sending')}>{t('Send')}</SubmitButton>
-      </div>
       <WhoReads t={t} />
     </form>
   );

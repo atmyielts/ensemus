@@ -11,10 +11,10 @@ Kompaniyada har kimning óz yordamçisi bólişi mumkin. Nima kerakligini aytasi
 ## Biror narsa sóraş
 
 1. **Boş sahifa** yoki **Yordamçim** bólimini oçing.
-2. Nima kerakligini yozing, masalan: "mijozga buyurtmasi haqida javob yoz".
-3. Kim kóra olişini tanlang va **Yuboriş** tugmasini bosing.
+2. Nima kerakligini yozing, masalan: "mijozga buyurtmasi haqida javob yoz". **Yordamçim** sahifasida maydon ostidagi takliflardan birini bossangiz, dastlabki sózlar ózi yoziladi.
+3. Matn ostida kim kóra olişini tanlang va **Yuboriş** tugmasini (strelkani) bosing. Kompyuterda Enter ham yuboradi, Shift+Enter esa yangi qator oçadi.
 
-Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni şu yerga yozing. Boşqa heç narsa kerak bólmasa, **Bajarildi deb belgilaş** tugmasini bosing.
+Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oldingi suhbatlar yon tomonda, telefonda esa pastda turadi. Boşqasini boşlaş uçun **Yangi suhbat** tugmasini bosing. Boşqa heç narsa kerak bólmasa, **Bajarildi deb belgilaş** tugmasini bosing.
 
 ## Yuboriladigan xatni tasdiqlaş
 
@@ -48,7 +48,7 @@ Faqat siz kóra oladigan narsalarni. U sizning ruxsatingiz bilan işlaydi: sizda
 
 ## Yoziş órniga gapiriş
 
-Kompaniya ovozga ruxsat bergan bólsa, maydon ostida **Gapiriş** tugmasi çiqadi. Aytganingiz maydonga yoziladi, óqib çiqib, keyin **Yuboriş** tugmasini bosasiz. Ovozni matnga brauzeringizni işlab çiqqan kompaniya aylantiradi. Bu hamma brauzerda ham işlamaydi.
+Kompaniya ovozga ruxsat bergan bólsa, maydonda **Gapiriş** tugmasi (mikrofon) çiqadi. Aytganingiz maydonga yoziladi, óqib çiqib, keyin **Yuboriş** tugmasini bosasiz. Ovozni matnga brauzeringizni işlab çiqqan kompaniya aylantiradi. Bu hamma brauzerda ham işlamaydi.
 
 Telegramda suhbatingiz uçun buyruqlar yoqilgan bólsa, `/ask` deb yozing va nima kerakligini qóşing. Serverga nutqni taniş xizmati ulangan bólsa, ikki daqiqagaça ovozli xabar yuborişingiz ham mumkin. Bot nima eşitganini yozib beradi va siz ón daqiqa içida `/yes` deb javob bermaguningizça heç narsa qilmaydi. Javoblar Ensemus’da qoladi, Telegramga heç qaçon yuborilmaydi.
 
