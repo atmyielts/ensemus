@@ -14,7 +14,7 @@ ADR-083 took ideas from the second version of the product. The owner then asked 
 
 **D2. An area's pages are tabs under its title.** They come from the same list as the menu, the header's path and the search, so the four cannot disagree. No area opens inside the menu any more, and Knowledge has one row of tabs instead of two.
 
-**D3. Everybody starts in the chat.** Signing in, creating a company and joining one all lead there. Home, with its blocks, is under More.
+**D3. Everybody starts in the chat.** Signing in, creating a company, joining one and switching between them all lead there. Home, with its blocks, is under More.
 
 **D4. Work opens on what is on you.** For me, From me and All work are tabs. An address that already asks for a filter opens the whole list, so saved links keep working.
 

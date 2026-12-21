@@ -54,8 +54,11 @@ for (const javaScriptEnabled of [true, false])
       page.getByRole('heading', { name: 'Search the company', exact: true }),
     ).toBeVisible();
     await page.goto(`${base}/clients`);
-    await menu.locator(':scope > summary').click();
-    await menu.getByRole('link', { name: 'Client onboarding', exact: true }).click();
+    await page
+      .getByRole('main')
+      .getByRole('link', { name: 'Client onboarding', exact: true })
+      .first()
+      .click();
     await expect(
       page.getByRole('heading', { name: 'Start client onboarding', exact: true }),
     ).toBeVisible();

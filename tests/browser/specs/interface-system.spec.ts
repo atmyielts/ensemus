@@ -188,7 +188,7 @@ for (const [width, javaScriptEnabled] of [
       : page.getByRole('link', { name: /Ito & Sons/ });
     await expect(destination).toBeVisible();
     const href = await destination.getAttribute('href');
-    expect(href).toMatch(/^\/o\/[a-f\d-]+$/);
+    expect(href).toMatch(/^\/o\/[a-f\d-]+\/assistant$/);
     expect(html.includes(href!)).toBe(false);
     await destination.click();
     await expect(page).toHaveURL(href!);

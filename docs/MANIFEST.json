@@ -337,8 +337,8 @@
     },
     {
       "path": "00-foundation/adr/ADR-084-the-other-versions-layout-with-our-elements.md",
-      "size_bytes": 2785,
-      "sha256": "99481238f0df44d27f31844c3f7737c2792dad44e94b823bd6d35f24746ec16c"
+      "size_bytes": 2809,
+      "sha256": "6fe86f360735cd6dff2a28d99ece2bebf73fd95f59eab431a60083a996343787"
     },
     {
       "path": "01-product/01-product-requirements.md",
