@@ -1,12 +1,12 @@
-import { Card } from '@/components/ui/card';
 import { listObjectTypes } from '@ensemus/application/custom-objects';
 import { canProduct } from '@ensemus/domain/product-policy';
+import { Table2Icon } from 'lucide-react';
 import Link from 'next/link';
 import { PageHead, Empty, ClassificationBadge, ErrorNotice, ActionLink } from '@/components/ui';
 import { TableTemplates } from '@/components/objects/table-templates';
 import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const generateMetadata = titled('Custom records');
+export const generateMetadata = titled('Tables');
 export default async function ObjectsPage({
   params,
   searchParams,
@@ -25,7 +25,7 @@ export default async function ObjectsPage({
   return (
     <div className="stack">
       <PageHead
-        title={t('Custom records')}
+        title={t('Tables')}
         description={t(
           'A custom record is a list your company keeps in its own shape, such as suppliers or equipment, with the fields your team chooses.',
         )}
@@ -37,33 +37,36 @@ export default async function ObjectsPage({
       />
       <ErrorNotice code={(await searchParams).error} t={t} />
       {types.length ? (
-        <Card asChild>
-          <section className="card" aria-labelledby="types-heading">
-            <div className="section-heading">
-              <h2 id="types-heading">{t('Record types')}</h2>
-              <p>{t('Open a type to see its records or add one.')}</p>
-            </div>
-            <ul className="list">
-              {types.map((type) => (
-                <li key={type.id}>
-                  <div>
-                    <Link href={`${base}/types/${type.id}`}>{type.displayName}</Link>
-                    <br />
-                    <small>
-                      {t.count(
-                        type.fields.length,
-                        '{count} field · field layout version {version}',
-                        '{count} fields · field layout version {version}',
-                        { version: type.currentVersionNumber },
-                      )}
-                    </small>
-                  </div>
+        <ul
+          className="m-0 grid min-w-0 list-none grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-3 p-0"
+          aria-label={t('Record types')}
+        >
+          {types.map((type) => (
+            <li key={type.id} className="min-w-0">
+              <Link
+                href={`${base}/types/${type.id}`}
+                className="grid h-full min-w-0 content-start gap-3 rounded-xl border border-border bg-card p-5 text-foreground no-underline hover:border-primary/40 hover:shadow-md"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"
+                  >
+                    <Table2Icon className="size-4.5" />
+                  </span>
+                  <strong className="min-w-0 font-medium wrap-anywhere">{type.displayName}</strong>
+                </span>
+                <span className="line-clamp-2 text-sm wrap-anywhere text-muted-foreground">
+                  {t.list(type.fields.slice(0, 4).map(({ label }) => label))}
+                </span>
+                <span className="mt-auto flex flex-wrap items-center justify-between gap-2">
+                  <small>{t.count(type.fields.length, '{count} column', '{count} columns')}</small>
                   <ClassificationBadge value={type.classification} t={t} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        </Card>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       ) : (
         <Empty
           title={t('No record types yet')}

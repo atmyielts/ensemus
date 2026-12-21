@@ -1745,7 +1745,7 @@ export const CONNECTIONS: Phrases = {
   'Ask support': { uz: 'Yordam xizmatiga yoziş', ru: 'Написать в поддержку' },
   'Nothing here yet': { uz: 'Bu yerda hali heç narsa yóq', ru: 'Здесь пока ничего нет' },
   'Connect a tool': { uz: 'Dastur ulaş', ru: 'Подключить программу' },
-  'See custom records': { uz: 'Reyestrlarni kóriş', ru: 'Посмотреть реестры' },
+  'See your tables': { uz: 'Reyestrlarni kóriş', ru: 'Посмотреть реестры' },
   'Records from the tools your company connects appear here once they are shared with you or your team. Being an administrator does not add access.':
     {
       uz: 'Kompaniyangiz ulagan dasturlardagi yozuvlar sizga yoki jamoangizga oçilgaç, şu yerda kórinadi. Administrator bóliş qóşimça ruxsat bermaydi.',

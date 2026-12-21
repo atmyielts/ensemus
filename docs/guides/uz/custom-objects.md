@@ -46,7 +46,9 @@ Faqat nomi bor yozuv qóşiş uçun uni jadval ostidagi **Qator qóşiş** maydo
 
 Qiymatni ózgartiriş uçun katakni bosing, yangisini yozing va Enter tugmasini bosing. Escape avvalgi holiça qoldiradi, **Bekor qiliş** esa oxirgi ózgarişni ortga qaytaradi. Uzun matnlar, eski maydonli yozuvlar va siz ózgartira olmaydigan yozuvlar nomi orqali oçiladi.
 
-Jadvalda nima kórinişini tanlaş uçun **Filtr, guruhlaş va ustunlarni yaşiriş** bólimini oçing, keyin **Yozuvlarni kórsatiş** tugmasini bosing:
+Jadval ustida **Filtrlaş**, **Tartib**, **Guruhlaş**, **Yaşirilgan ustunlar** va **Nomi bóyiça qidiriş** turadi. Birini oçing, keraklisini tanlang va **Yozuvlarni kórsatiş** tugmasini bosing. **Hammasini qayta kórsatiş** tanlaganlaringizni bekor qiladi.
+
+Har biri nima qiladi:
 
 - **Faqat şu şartlarga mos yozuvlar** ostida ustunni, şartni (masalan, **teng** yoki **katta yoki keyin**) va qiymatni tanlang. Tugmani har bosganda yana bitta şart uçun qator çiqadi, jami 6 tagaça. “Ha yoki yóq” ustuni uçun `true` yoki `false` deb yozing. Sanani `2026-03-31` kórinişida yozing.
 - **Guruhlarga ajratiş** yozuvlarni bitta ustundagi variantlar bóyiça ajratadi va har bir guruhning jamini kórsatadi.
@@ -54,11 +56,11 @@ Jadvalda nima kórinişini tanlaş uçun **Filtr, guruhlaş va ustunlarni yaşir
 
 Sonli ustunlarning yiǵindisi jadval ostida turadi. Unga faqat sahifadagilar emas, siz kóra oladigan barça mos yozuvlar kiradi. Tanlaganlaringiz sahifa manzilida saqlanadi, şuning uçun uni saqlab qóyiş yoki hamkasbingizga yuboriş mumkin. Yozuvlarni nomi bóyiça [Kompaniya bóyiça qidiruv](search.md) ham topadi.
 
-Tartibni ózgartiriş uçun **Saralaş** róyxatidan birini tanlang va **Yozuvlarni saralaş** tugmasini bosing: nomi bóyiça, avval yangilari yoki eskilari, yaqinda ózgarganlari yoki filtrlaş mumkin bólgan istalgan maydon bóyiça. Şu maydoni bóş yozuvlar oxirida turadi.
+Tartibni ózgartiriş uçun **Tartib** bólimini oçing, **Saralaş** róyxatidan birini tanlang va **Yozuvlarni kórsatiş** tugmasini bosing: nomi bóyiça, avval yangilari yoki eskilari, yaqinda ózgarganlari yoki filtrlaş mumkin bólgan istalgan maydon bóyiça. Şu maydoni bóş yozuvlar oxirida turadi.
 
 ## Yozuvlarni CSV fayldan import qiliş
 
-1. Reyestrni oçing va **CSV import qiliş** tugmasini bosing.
+1. Reyestrni oçing, jadval ustidagi qator oxiridagi uç nuqtani (**Reyestr bilan boşqa amallar**) bosing va **CSV import qiliş** bandini tanlang.
 2. Faylni tanlang va **Içini kórsatiş** tugmasini bosing. Hali heç narsa import qilinmaydi.
 3. **Ustunlarni moslang** bólimida **Yozuv nomi** va har bir maydon uçun ustunni tekşiring. Faylda yóq maydon uçun **Bóş qoldiriş** bandini tanlang.
 4. **Bu yozuvlarni kim kóradi** maydonida darajani tanlang. **Qat’iy maxfiy** oldindan tanlangan, reyestr darajasidan oçiqroq qilib bólmaydi.

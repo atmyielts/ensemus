@@ -27,7 +27,7 @@ import {
   formatDate,
 } from '@/components/ui';
 import { ClientWords } from '@/components/client-words';
-import { GridChoices } from '@/components/objects/grid-choices';
+import { TableTools } from '@/components/objects/table-tools';
 import { RecordGrid, type GridCell, type GridRow } from '@/components/objects/record-grid';
 import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
@@ -41,7 +41,7 @@ import {
   retryObjectMigrationAction,
 } from '@/server/object-actions';
 import { gridQuery, readGridAddress } from '@/lib/record-grid';
-import { readRecordSort, recordSortChoices, writeRecordSort } from '@/lib/record-sort';
+import { readRecordSort, writeRecordSort } from '@/lib/record-sort';
 import { getText, titled } from '@/server/language';
 import { phrases, type Text } from '@/lib/text';
 import { requireTenant, orNotFound } from '@/server/tenant';
@@ -199,25 +199,11 @@ export default async function TypePage({
   );
   return (
     <OneActionAtATime>
-      <BackLink href={base}>{t('Back to custom records')}</BackLink>
+      <BackLink href={base}>{t('Back to tables')}</BackLink>
       <PageHead
         title={type.displayName}
         description={t('Press a cell to change it, or a name to open the whole record.')}
-        actions={
-          <>
-            {active && <ActionLink href={`${path}/new`}>{t('Create record')}</ActionLink>}
-            {active && (
-              <ActionLink variant="secondary" href={`${path}/import`}>
-                {t('Import CSV')}
-              </ActionLink>
-            )}
-            {manager && active && (
-              <ActionLink variant="secondary" href={`${path}/edit`}>
-                {t('Edit type fields')}
-              </ActionLink>
-            )}
-          </>
-        }
+        actions={active && <ActionLink href={`${path}/new`}>{t('Create record')}</ActionLink>}
       />
       <ErrorNotice code={error} t={t} />
       {!active && (
@@ -245,136 +231,126 @@ export default async function TypePage({
           )}
         </p>
       )}
-      <dl className="facts type-summary">
-        <div>
-          <dt>{t('Who can see records, at the least')}</dt>
-          <dd>
+      <section
+        className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3"
+        aria-labelledby="records-heading"
+      >
+        <h2 id="records-heading" className="visually-hidden">
+          {t('Records')}
+        </h2>
+        <TableTools
+          t={t}
+          path={path}
+          fields={type.fields}
+          address={address}
+          sort={sorted}
+          menu={[
+            ...(active ? [{ href: `${path}/import`, label: t('Import CSV') }] : []),
+            ...(manager && active
+              ? [
+                  { href: `${path}/edit`, label: t('Edit type fields') },
+                  { href: '#type-heading', label: t('Rename or archive') },
+                ]
+              : []),
+            ...(manager
+              ? [{ href: '#updates-heading', label: t('Updates to existing records') }]
+              : []),
+          ]}
+        />
+        <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          <span>{t.count(totals.count, '{count} record', '{count} records')}</span>
+          <span className="flex items-center gap-1.5">
+            {t('Who can see records, at the least')}:{' '}
             <ClassificationBadge value={type.classification} t={t} />
-          </dd>
-        </div>
-        <div>
-          <dt>{t('Fields')}</dt>
-          <dd>{type.fields.length}</dd>
-        </div>
-        <div>
-          <dt>{t('Field layout version')}</dt>
-          <dd>{type.currentVersionNumber}</dd>
-        </div>
-      </dl>
-      <Card asChild>
-        <section className="card" aria-labelledby="records-heading">
-          <h2 id="records-heading">{t('Records')}</h2>
-          <form method="get" className="inline-form filter">
-            {[...new URLSearchParams(gridQuery(address))].map(([name, value], index) => (
-              <input key={index} type="hidden" name={name} value={value} />
-            ))}
-            <Label htmlFor="object-sort">
-              {t('Sort by')}
-              <NativeSelect id="object-sort" name="sort" defaultValue={sorted}>
-                {recordSortChoices(type.fields).map((choice) => (
-                  <option key={choice.value} value={choice.value}>
-                    {t(choice.label, choice.field ? { field: choice.field } : undefined)}
-                  </option>
-                ))}
-              </NativeSelect>
-            </Label>
-            <button type="submit" className="secondary">
-              {t('Sort records')}
-            </button>
-          </form>
-          <GridChoices
-            t={t}
-            path={path}
-            fields={type.fields}
-            address={address}
-            sort={query.sort ? sorted : undefined}
-          />
-          <p className="muted m-0">{t.count(totals.count, '{count} record', '{count} records')}</p>
-          {page.items.length ? (
-            <ClientWords t={t} areas={['records']}>
-              {group ? (
-                <div className="grid gap-6">
-                  {groups.map((each) => {
-                    const name =
-                      each.value === null
-                        ? t('Not specified')
-                        : group.kind === 'boolean'
-                          ? each.value === 'true'
-                            ? t('Yes')
-                            : t('No')
-                          : each.value;
-                    return (
-                      <section key={each.value ?? ''} className="grid min-w-0 gap-2">
-                        <h3 className="m-0 flex min-w-0 items-center gap-2">
-                          <span className="min-w-0 wrap-anywhere">{name}</span>
-                          <span className="count">{each.count}</span>
-                        </h3>
-                        {table(`${type.displayName}, ${group.label}: ${name}`, each.items, each)}
-                        {each.count > each.items.length && (
-                          <Link
-                            href={`${path}${gridQuery({ ...address, where: each.inside, groupBy: '' }, { sort: sorted })}`}
-                          >
-                            {t('Show all {count} in this group', { count: each.count })}
-                          </Link>
-                        )}
-                      </section>
-                    );
-                  })}
-                </div>
-              ) : (
-                table(t('Readable {name} records', { name: type.displayName }), page.items, totals)
-              )}
-            </ClientWords>
-          ) : (
-            <Empty
-              title={narrowed ? t('No records match this filter') : t('No records yet')}
-              action={
-                narrowed ? (
-                  <ActionLink href={path} variant="secondary">
-                    {t('Show everything again')}
-                  </ActionLink>
-                ) : undefined
-              }
-            >
-              {narrowed
-                ? t('Try another value, or clear the filter to see every record you can read.')
-                : active
-                  ? t('Records you create, and records others share with you, appear here.')
-                  : t('This type has been archived, so it no longer takes new records.')}
-            </Empty>
-          )}
-          {active && !type.fields.some((field) => field.required) && (
-            <form action={addRecordRowAction} className="flex flex-wrap items-end gap-2">
-              <input type="hidden" name="organizationId" value={organizationId} />
-              <input type="hidden" name="typeId" value={type.id} />
-              <input type="hidden" name="requestKey" value={randomUUID()} />
-              <Label className="min-w-0 grow basis-52" htmlFor="object-new-row">
-                {t('Add a row')}
-                <Input
-                  id="object-new-row"
-                  name="displayName"
-                  required
-                  maxLength={120}
-                  placeholder={t('Name of the new record')}
-                />
-              </Label>
-              <SubmitButton className="secondary">{t('Add')}</SubmitButton>
-              <small className="basis-full">
-                {t('Who can see it: {level}. To choose another level, use Create record.', {
-                  level: t(LEVEL[type.classification] ?? type.classification),
+          </span>
+          <span>
+            {t('Field layout version')}: {type.currentVersionNumber}
+          </span>
+        </p>
+        {page.items.length ? (
+          <ClientWords t={t} areas={['records']}>
+            {group ? (
+              <div className="grid gap-6">
+                {groups.map((each) => {
+                  const name =
+                    each.value === null
+                      ? t('Not specified')
+                      : group.kind === 'boolean'
+                        ? each.value === 'true'
+                          ? t('Yes')
+                          : t('No')
+                        : each.value;
+                  return (
+                    <section key={each.value ?? ''} className="grid min-w-0 gap-2">
+                      <h3 className="m-0 flex min-w-0 items-center gap-2">
+                        <span className="min-w-0 wrap-anywhere">{name}</span>
+                        <span className="count">{each.count}</span>
+                      </h3>
+                      {table(`${type.displayName}, ${group.label}: ${name}`, each.items, each)}
+                      {each.count > each.items.length && (
+                        <Link
+                          href={`${path}${gridQuery({ ...address, where: each.inside, groupBy: '' }, { sort: sorted })}`}
+                        >
+                          {t('Show all {count} in this group', { count: each.count })}
+                        </Link>
+                      )}
+                    </section>
+                  );
                 })}
-              </small>
-            </form>
-          )}
-          {page.next && !group && (
-            <p className="link-line gap-above">
-              <Link href={`${path}${gridQuery(address, { after: page.next, sort: sorted })}`}>
-                {t('Next records')}
-              </Link>
-            </p>
-          )}
-        </section>
-      </Card>
+              </div>
+            ) : (
+              table(t('Readable {name} records', { name: type.displayName }), page.items, totals)
+            )}
+          </ClientWords>
+        ) : (
+          <Empty
+            title={narrowed ? t('No records match this filter') : t('No records yet')}
+            action={
+              narrowed ? (
+                <ActionLink href={path} variant="secondary">
+                  {t('Show everything again')}
+                </ActionLink>
+              ) : undefined
+            }
+          >
+            {narrowed
+              ? t('Try another value, or clear the filter to see every record you can read.')
+              : active
+                ? t('Records you create, and records others share with you, appear here.')
+                : t('This type has been archived, so it no longer takes new records.')}
+          </Empty>
+        )}
+        {active && !type.fields.some((field) => field.required) && (
+          <form action={addRecordRowAction} className="flex flex-wrap items-end gap-2">
+            <input type="hidden" name="organizationId" value={organizationId} />
+            <input type="hidden" name="typeId" value={type.id} />
+            <input type="hidden" name="requestKey" value={randomUUID()} />
+            <Label className="min-w-0 grow basis-52" htmlFor="object-new-row">
+              {t('Add a row')}
+              <Input
+                id="object-new-row"
+                name="displayName"
+                required
+                maxLength={120}
+                placeholder={t('Name of the new record')}
+              />
+            </Label>
+            <SubmitButton className="secondary">{t('Add')}</SubmitButton>
+            <small className="basis-full">
+              {t('Who can see it: {level}. To choose another level, use Create record.', {
+                level: t(LEVEL[type.classification] ?? type.classification),
+              })}
+            </small>
+          </form>
+        )}
+        {page.next && !group && (
+          <p className="link-line gap-above">
+            <Link href={`${path}${gridQuery(address, { after: page.next, sort: sorted })}`}>
+              {t('Next records')}
+            </Link>
+          </p>
+        )}
+      </section>
       {manager && (
         <section className="settings-section" aria-labelledby="updates-heading">
           <div className="section-intro">

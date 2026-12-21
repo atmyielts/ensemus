@@ -72,10 +72,15 @@ test('sends a question to a colleague, and brings the answer back', async ({ ope
 
   const answering = await open(member, { width: 320 });
   await answering.goto(`/o/${organization}/work?view=mine`);
-  const mine = answering.locator('section', {
-    has: answering.getByRole('heading', { name: /^For me/ }),
-  });
-  await mine.getByRole('link', { name: /^What is our notice/ }).click();
+  await expect(
+    answering
+      .getByRole('navigation', { name: 'Work', exact: true })
+      .getByRole('link', { name: 'For me', exact: true }),
+  ).toHaveAttribute('aria-current', 'page');
+  await answering
+    .getByRole('main')
+    .getByRole('link', { name: /^What is our notice/ })
+    .click();
   await answering.getByRole('main').getByRole('textbox').last().fill('Thirty days.');
   await answering
     .getByRole('button', { name: /comment/i })
@@ -85,10 +90,10 @@ test('sends a question to a colleague, and brings the answer back', async ({ ope
 
   await asking.goto(`/o/${organization}/inbox`);
   await expect(asking.getByRole('main')).toContainText('Someone commented on work you gave them');
-  await asking.goto(`/o/${organization}/work?view=mine`);
-  const given = asking.locator('section', {
-    has: asking.getByRole('heading', { name: /^From me/ }),
-  });
+  await asking.goto(`/o/${organization}/work`);
+  await expect(asking.getByRole('main')).not.toContainText('What is our notice');
+  await asking.getByRole('link', { name: 'From me', exact: true }).click();
+  const given = asking.getByRole('main').getByRole('listitem').filter({ hasText: question });
   await expect(given).toContainText('Mira Member');
   expect(await axeFindings(asking)).toEqual([]);
 });
@@ -99,10 +104,10 @@ test('goes straight to a page from search', async ({ open }) => {
   await page.getByRole('button', { name: 'Switch to dark theme' }).waitFor();
   await page.keyboard.press('Control+k');
   const dialog = page.getByRole('dialog', { name: 'Search the company' });
-  await dialog.getByRole('searchbox', { name: 'Search' }).fill('custom rec');
+  await dialog.getByRole('searchbox', { name: 'Search' }).fill('tabl');
   await dialog
     .getByRole('navigation', { name: 'Go straight to', exact: true })
-    .getByRole('link', { name: /^Custom records/ })
+    .getByRole('link', { name: /^Tables/ })
     .click();
   await expect(page).toHaveURL(new RegExp(`/o/${organization}/objects$`));
   await expect(dialog).toHaveCount(0);

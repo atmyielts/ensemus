@@ -51,7 +51,7 @@ test('when one page fails, the navigation stays and the page offers a way on', a
   }
   // Try again really asks the server again, now that the failure is over.
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('heading', { name: 'Custom records' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tables', exact: true })).toBeVisible();
   // React reports the error it caught. That is the failure this test caused, not a new one.
   scriptErrors.length = 0;
 });

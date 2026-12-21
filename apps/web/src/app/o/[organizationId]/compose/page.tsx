@@ -19,7 +19,7 @@ export default async function ComposePage({
     base = `/o/${organizationId}`;
   return (
     <ClientWords t={t} areas={['outcome']}>
-      <BackLink href={`${base}/work`}>{t('All work')}</BackLink>
+      <BackLink href={`${base}/work?view=list`}>{t('All work')}</BackLink>
       <PageHead
         title={t('Write it in your own words')}
         description={t(

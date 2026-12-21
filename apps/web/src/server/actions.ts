@@ -183,7 +183,8 @@ export async function createOrganizationAction(form: FormData) {
       ...(requestKey.success ? { requestKey: requestKey.data } : {}),
     });
     log.info('organization.created', { organizationId, userId: actor.userId });
-    target = `/o/${organizationId}`;
+    // Everybody starts in the chat, as signing in does (ADR-084).
+    target = `/o/${organizationId}/assistant`;
   } catch (error) {
     if (error instanceof DedicatedOrganizationClaimRefused || pgCode(error) === 'EN701') {
       target = '/?error=TENANCY_SINGLE_ORGANIZATION';

@@ -14,6 +14,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ConfirmForm } from '@/components/confirm-form';
 import { InviteForm } from '@/components/invite-form';
+import { ListSearch } from '@/components/list-search';
 import { SubmitButton } from '@/components/submit-button';
 import { ActionLink, Empty, ErrorNotice, formatDate, PageHead, StatusBadge } from '@/components/ui';
 import { ClientWords } from '@/components/client-words';
@@ -299,14 +300,16 @@ export default async function PeoplePage({
   searchParams,
 }: {
   params: Promise<{ organizationId: string }>;
-  searchParams: Promise<{ error?: string; notice?: string }>;
+  searchParams: Promise<{ error?: string; notice?: string; show?: string }>;
 }) {
   const t = await getText();
   const { organizationId } = await params;
-  const { error, notice } = await searchParams;
+  const { error, notice, show: asked } = await searchParams;
   const { context, database } = await requireTenant(organizationId);
   const canManage = can(context.role, 'member.manage');
   const canInvite = can(context.role, 'member.invite');
+  // One list at a time (ADR-084). Each has an address of its own, and works without scripts.
+  const show = asked === 'teams' || (asked === 'invitations' && canInvite) ? asked : 'people';
   const canManageTeams = can(context.role, 'team.manage');
   const seesEmail = can(context.role, 'member.view_email');
   const [members, teams, invitations, ownerless] = await Promise.all([
@@ -344,9 +347,11 @@ export default async function PeoplePage({
         description={t(
           'Everyone in your organization, what they can do here, and the teams they work in.',
         )}
+        tab={`/o/${organizationId}/people${show === 'people' ? '' : `?show=${show}`}`}
         actions={
-          canInvite && (
-            <ActionLink href="#invite-heading" variant="secondary">
+          canInvite &&
+          show !== 'invitations' && (
+            <ActionLink href={`/o/${organizationId}/people?show=invitations`}>
               {t('Invite someone')}
             </ActionLink>
           )
@@ -361,7 +366,7 @@ export default async function PeoplePage({
           )}
         </p>
       )}
-      <div className="stack">
+      <div className="stack" hidden={show !== 'people'}>
         <Card asChild>
           <section className="card" aria-labelledby="members-heading">
             <header className="section-heading">
@@ -375,156 +380,135 @@ export default async function PeoplePage({
                 {!seesEmail && <p>{t('Email addresses are only shown to owners and admins.')}</p>}
               </div>
             </header>
-            <ul className="list people-list">
-              {members.map((member) => (
-                <li key={member.membershipId} className="block">
-                  <div className="person">
-                    <span className="person-avatar" aria-hidden="true">
-                      {initialOf(member.name)}
-                    </span>
-                    <span className="person-who">
-                      <span className="person-name">
-                        <Link href={`/o/${organizationId}/people/${member.membershipId}`}>
-                          {member.name}
-                        </Link>
-                        {member.membershipId === context.membershipId && (
-                          <>
-                            {' '}
-                            <small>{t('(you)')}</small>
-                          </>
-                        )}
+            <ListSearch
+              className="list people-list"
+              label={t('Find a person')}
+              nothing={t('Nobody here has that name.')}
+              rows={members.map((member) => ({
+                key: member.membershipId,
+                words: `${member.name} ${seesEmail ? member.email : ''}`,
+                row: (
+                  <li key={member.membershipId} className="block">
+                    <div className="person">
+                      <span className="person-avatar" aria-hidden="true">
+                        {initialOf(member.name)}
                       </span>
-                      {seesEmail && <small className="email">{member.email}</small>}
-                    </span>
-                    <div className="person-access">
-                      {member.status !== 'active' && (
-                        <span className="badge">{t('Disabled', undefined, 'person')}</span>
-                      )}
-                      {canManage && canChange(member) ? (
-                        <>
-                          <form className="access-form" action={setRoleAction}>
-                            {org}
-                            <input type="hidden" name="membershipId" value={member.membershipId} />
-                            <NativeSelect
-                              name="role"
-                              defaultValue={member.role}
-                              aria-label={t('Access for {name}', { name: member.name })}
-                            >
-                              {roleChoices.map((role) => (
-                                <option key={role} value={role}>
-                                  {t(ROLE_LABEL[role] ?? role)}
-                                </option>
-                              ))}
-                            </NativeSelect>
-                            <SubmitButton
-                              className="secondary"
-                              label={t('Save access for {name}', { name: member.name })}
-                            >
-                              {t('Save')}
-                            </SubmitButton>
-                          </form>
-                          {/* Disabling yourself would lock you out at once. */}
-                          {member.membershipId !== context.membershipId && (
-                            <ConfirmForm
-                              action={disableMemberAction}
-                              fields={
-                                <>
-                                  {org}
-                                  <input
-                                    type="hidden"
-                                    name="membershipId"
-                                    value={member.membershipId}
-                                  />
-                                </>
-                              }
-                              summary={t('Disable', undefined, 'person')}
-                              summaryLabel={t('Disable {name}', { name: member.name }, 'person')}
-                              consequence={t(
-                                'Disable {name} now. They lose access on their next click, the invitations they made stop working, and open reviews they were asked for close.',
-                                { name: member.name },
-                              )}
-                              confirmLabel={t('Disable', undefined, 'person')}
-                            />
-                          )}
-                        </>
-                      ) : (
-                        <span className="person-role">
-                          <span>{t(ROLE_LABEL[member.role] ?? member.role)}</span>
-                          {canManage && member.status === 'active' && (
-                            <small>
-                              {member.role === 'owner' && activeOwners.length === 1
-                                ? t('The only owner, so this stays as it is')
-                                : t('Only an owner can change this')}
-                            </small>
+                      <span className="person-who">
+                        <span className="person-name">
+                          <Link href={`/o/${organizationId}/people/${member.membershipId}`}>
+                            {member.name}
+                          </Link>
+                          {member.membershipId === context.membershipId && (
+                            <>
+                              {' '}
+                              <small>{t('(you)')}</small>
+                            </>
                           )}
                         </span>
-                      )}
-                      {canRestore(member) && (
-                        <ConfirmForm
-                          action={restoreMemberAction}
-                          fields={
-                            <>
+                        {seesEmail && <small className="email">{member.email}</small>}
+                      </span>
+                      <div className="person-access">
+                        {member.status !== 'active' && (
+                          <span className="badge">{t('Disabled', undefined, 'person')}</span>
+                        )}
+                        {canManage && canChange(member) ? (
+                          <>
+                            <form className="access-form" action={setRoleAction}>
                               {org}
                               <input
                                 type="hidden"
                                 name="membershipId"
                                 value={member.membershipId}
                               />
-                            </>
-                          }
-                          tone="plain"
-                          summary={t('Bring back')}
-                          summaryLabel={t('Bring back {name}', { name: member.name })}
-                          consequence={t(
-                            'Give {name} access again as {role}, with the teams and work they had. They are signed out everywhere and sign in again. Their API keys stay off, and their rules and repeating work wait until someone turns them on.',
-                            {
-                              name: member.name,
-                              role: t(ROLE_LABEL[member.role] ?? member.role),
-                            },
-                          )}
-                          confirmLabel={t('Bring back')}
-                          confirmFullLabel={t('Bring back {name}', { name: member.name })}
-                        />
-                      )}
+                              <NativeSelect
+                                name="role"
+                                defaultValue={member.role}
+                                aria-label={t('Access for {name}', { name: member.name })}
+                              >
+                                {roleChoices.map((role) => (
+                                  <option key={role} value={role}>
+                                    {t(ROLE_LABEL[role] ?? role)}
+                                  </option>
+                                ))}
+                              </NativeSelect>
+                              <SubmitButton
+                                className="secondary"
+                                label={t('Save access for {name}', { name: member.name })}
+                              >
+                                {t('Save')}
+                              </SubmitButton>
+                            </form>
+                            {/* Disabling yourself would lock you out at once. */}
+                            {member.membershipId !== context.membershipId && (
+                              <ConfirmForm
+                                action={disableMemberAction}
+                                fields={
+                                  <>
+                                    {org}
+                                    <input
+                                      type="hidden"
+                                      name="membershipId"
+                                      value={member.membershipId}
+                                    />
+                                  </>
+                                }
+                                summary={t('Disable', undefined, 'person')}
+                                summaryLabel={t('Disable {name}', { name: member.name }, 'person')}
+                                consequence={t(
+                                  'Disable {name} now. They lose access on their next click, the invitations they made stop working, and open reviews they were asked for close.',
+                                  { name: member.name },
+                                )}
+                                confirmLabel={t('Disable', undefined, 'person')}
+                              />
+                            )}
+                          </>
+                        ) : (
+                          <span className="person-role">
+                            <span>{t(ROLE_LABEL[member.role] ?? member.role)}</span>
+                            {canManage && member.status === 'active' && (
+                              <small>
+                                {member.role === 'owner' && activeOwners.length === 1
+                                  ? t('The only owner, so this stays as it is')
+                                  : t('Only an owner can change this')}
+                              </small>
+                            )}
+                          </span>
+                        )}
+                        {canRestore(member) && (
+                          <ConfirmForm
+                            action={restoreMemberAction}
+                            fields={
+                              <>
+                                {org}
+                                <input
+                                  type="hidden"
+                                  name="membershipId"
+                                  value={member.membershipId}
+                                />
+                              </>
+                            }
+                            tone="plain"
+                            summary={t('Bring back')}
+                            summaryLabel={t('Bring back {name}', { name: member.name })}
+                            consequence={t(
+                              'Give {name} access again as {role}, with the teams and work they had. They are signed out everywhere and sign in again. Their API keys stay off, and their rules and repeating work wait until someone turns them on.',
+                              {
+                                name: member.name,
+                                role: t(ROLE_LABEL[member.role] ?? member.role),
+                              },
+                            )}
+                            confirmLabel={t('Bring back')}
+                            confirmFullLabel={t('Bring back {name}', { name: member.name })}
+                          />
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ),
+              }))}
+            />
           </section>
         </Card>
-
-        {canInvite && (
-          <Card asChild>
-            <section className="card" aria-labelledby="invite-heading">
-              <header className="section-heading">
-                <div>
-                  <h2 id="invite-heading">{t('Invite someone')}</h2>
-                  <p>
-                    {t(
-                      'Enter their email address and choose what they can do. Ensemus makes a private link for you to send them, and they join when they open it.',
-                    )}
-                  </p>
-                </div>
-              </header>
-              <ClientWords t={t} areas={['invite']}>
-                <InviteForm organizationId={organizationId} />
-              </ClientWords>
-              {open.length > 0 && (
-                <div className="divided">
-                  <h3>{t('Waiting for an answer', undefined, 'invitations')}</h3>
-                  <InvitationList t={t} invitations={open} org={org} />
-                </div>
-              )}
-              {past.length > 0 && (
-                <details className={open.length > 0 ? 'gap-above' : 'divided'}>
-                  <summary>{t('Past invitations ({count})', { count: past.length })}</summary>
-                  <InvitationList t={t} invitations={past} org={org} />
-                </details>
-              )}
-            </section>
-          </Card>
-        )}
 
         {ownerless.visible.length + ownerless.hidden.length > 0 && (
           <Card asChild>
@@ -595,7 +579,41 @@ export default async function PeoplePage({
             </section>
           </Card>
         )}
-
+      </div>
+      <div hidden={show !== 'invitations'}>
+        {canInvite && (
+          <Card asChild>
+            <section className="card" aria-labelledby="invite-heading">
+              <header className="section-heading">
+                <div>
+                  <h2 id="invite-heading">{t('Invite someone')}</h2>
+                  <p>
+                    {t(
+                      'Enter their email address and choose what they can do. Ensemus makes a private link for you to send them, and they join when they open it.',
+                    )}
+                  </p>
+                </div>
+              </header>
+              <ClientWords t={t} areas={['invite']}>
+                <InviteForm organizationId={organizationId} />
+              </ClientWords>
+              {open.length > 0 && (
+                <div className="divided">
+                  <h3>{t('Waiting for an answer', undefined, 'invitations')}</h3>
+                  <InvitationList t={t} invitations={open} org={org} />
+                </div>
+              )}
+              {past.length > 0 && (
+                <details className={open.length > 0 ? 'gap-above' : 'divided'}>
+                  <summary>{t('Past invitations ({count})', { count: past.length })}</summary>
+                  <InvitationList t={t} invitations={past} org={org} />
+                </details>
+              )}
+            </section>
+          </Card>
+        )}
+      </div>
+      <div hidden={show !== 'teams'}>
         <Card asChild>
           <section className="card" aria-labelledby="teams-heading">
             <header className="section-heading">

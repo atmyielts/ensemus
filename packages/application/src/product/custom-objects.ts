@@ -317,6 +317,27 @@ export function listObjectTypes(
     return Promise.all(rows.map((row) => viewType(tx, context, row)));
   });
 }
+/** The names of the first tables, for the menu on every page. Whoever may see none is given none, and no error. */
+export function listTableNames(
+  database: AppDatabase,
+  context: TenantContext,
+  limit: number,
+): Promise<readonly { id: string; name: string }[]> {
+  if (context.actorType !== 'user') return Promise.resolve([]);
+  return withTenantTx(database, context, (tx) =>
+    tx
+      .select({ id: objectTypes.id, name: objectTypes.displayName })
+      .from(objectTypes)
+      .where(
+        and(
+          eq(objectTypes.organizationId, context.organizationId),
+          eq(objectTypes.state, 'active'),
+        ),
+      )
+      .orderBy(asc(objectTypes.slug))
+      .limit(limit),
+  );
+}
 export function getObjectType(
   database: AppDatabase,
   context: TenantContext,

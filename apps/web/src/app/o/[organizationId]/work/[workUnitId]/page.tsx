@@ -301,7 +301,7 @@ export default async function WorkDetailPage({
   ) : newContributors.length > 0 ? (
     <a href="#owner-heading">{t('Add someone to this work first.')}</a>
   ) : can(context.role, 'member.manage') ? (
-    <Link href={`${base}/people#invite-heading`}>{t('Invite a colleague first.')}</Link>
+    <Link href={`${base}/people?show=invitations`}>{t('Invite a colleague first.')}</Link>
   ) : (
     t('Ask an owner or admin to invite a colleague first.')
   );

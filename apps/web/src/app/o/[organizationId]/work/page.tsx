@@ -36,6 +36,7 @@ import { listMySavedViews } from '@ensemus/application/saved-views';
 import {
   calendarMonth,
   isFiltered,
+  isOwn,
   readWorkListAddress,
   workListHref,
 } from '@/lib/work-list-address';
@@ -88,8 +89,11 @@ export default async function WorkPage({
     });
   };
   const month = calendarMonth(address.month, now);
-  const own = address.view === 'mine';
-  const [people, clients, projects, page, columns, due, views, mine, given] = await Promise.all([
+  const own = isOwn(address);
+  // The two sides of one person's tasks: what is on them, and what they asked of others.
+  const mine = { ownerMembershipId: context.membershipId };
+  const side = address.view === 'given' ? { givenBy: context.membershipId } : mine;
+  const [people, clients, projects, page, columns, due, views, tasks, done] = await Promise.all([
     listDirectory(database, context),
     listClients(database, context),
     listProjects(database, context),
@@ -99,20 +103,8 @@ export default async function WorkPage({
       ? listWorkDueBetween(database, context, { from: month.from, to: month.to, filter }, now)
       : null,
     listMySavedViews(database, context),
-    own
-      ? listWorkOverview(database, context, {
-          ownerMembershipId: context.membershipId,
-          open: true,
-          sort: 'due',
-        })
-      : null,
-    own
-      ? listWorkOverview(database, context, {
-          givenBy: context.membershipId,
-          open: true,
-          sort: 'due',
-        })
-      : null,
+    own ? listWorkOverview(database, context, { ...side, open: true, sort: 'due' }) : null,
+    own ? listWorkOverview(database, context, { ...side, status: 'completed' }) : null,
   ]);
   // An archived project is offered by no picker, and a link to its work still says which one it is.
   const shown =
@@ -136,6 +128,12 @@ export default async function WorkPage({
     <>
       <PageHead
         title={t('Work')}
+        description={t('What is on you, and what you asked others to do.')}
+        tab={
+          address.view === 'mine'
+            ? `${base}/work`
+            : `${base}/work?view=${address.view === 'given' ? 'given' : 'list'}`
+        }
         actions={<ActionLink href={`${base}/work/new`}>{t('New work')}</ActionLink>}
       />
       <ErrorNotice code={notice} t={t} />
@@ -152,38 +150,36 @@ export default async function WorkPage({
                 open: (
                   <Link href={`${base}/projects/${address.project}`}>{t('Open the project')}</Link>
                 ),
-                all: <Link href={`${base}/work`}>{t('show all work')}</Link>,
+                all: <Link href={`${base}/work?view=list`}>{t('show all work')}</Link>,
               })
             : t.parts('Showing work in this project. {all}', {
-                all: <Link href={`${base}/work`}>{t('Show all work')}</Link>,
+                all: <Link href={`${base}/work?view=list`}>{t('Show all work')}</Link>,
               })}
         </p>
       )}
-      {!bare && (
+      {!bare && !own && (
         <>
           <WorkViewTabs t={t} base={base} address={address} />
-          {!own && (
-            <WorkFilters
-              t={t}
-              base={base}
-              address={address}
-              // Someone who has left can still own work, and that is when finding it matters most.
-              people={people
-                .filter((person) => person.membershipId !== context.membershipId)
-                .map((person) => ({
-                  id: person.membershipId,
-                  name:
-                    person.status === 'active'
-                      ? person.name
-                      : t('{name} (no longer active)', { name: person.name }),
-                }))}
-              clients={clients.map((client) => ({ id: client.id, name: client.displayName }))}
-              projects={offered.map((project) => ({
-                id: project.id,
-                name: project.clientName ? `${project.name} (${project.clientName})` : project.name,
+          <WorkFilters
+            t={t}
+            base={base}
+            address={address}
+            // Someone who has left can still own work, and that is when finding it matters most.
+            people={people
+              .filter((person) => person.membershipId !== context.membershipId)
+              .map((person) => ({
+                id: person.membershipId,
+                name:
+                  person.status === 'active'
+                    ? person.name
+                    : t('{name} (no longer active)', { name: person.name }),
               }))}
-            />
-          )}
+            clients={clients.map((client) => ({ id: client.id, name: client.displayName }))}
+            projects={offered.map((project) => ({
+              id: project.id,
+              name: project.clientName ? `${project.name} (${project.clientName})` : project.name,
+            }))}
+          />
         </>
       )}
       {bare ? (
@@ -206,15 +202,22 @@ export default async function WorkPage({
         <Empty
           title={t('Nothing matches')}
           action={
-            <ActionLink href={`${base}/work`} variant="secondary">
+            <ActionLink href={`${base}/work?view=list`} variant="secondary">
               {t('Show all work')}
             </ActionLink>
           }
         >
           {t('No work matches this filter. Change it, or show everything.')}
         </Empty>
-      ) : mine && given ? (
-        <MyTasks t={t} base={base} now={now} mine={mine} given={given} />
+      ) : tasks && done ? (
+        <MyTasks
+          t={t}
+          base={base}
+          now={now}
+          tasks={tasks}
+          done={done.items}
+          given={address.view === 'given'}
+        />
       ) : columns ? (
         <WorkBoard
           t={t}

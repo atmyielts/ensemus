@@ -56,7 +56,6 @@ export const PERSONAL: Phrases = {
   '{name}, {when}': { uz: '{name}, {when}', ru: '{name}, {when}' },
   'All conversations': { uz: 'Barça suhbatlar', ru: 'Все разговоры' },
   Conversations: { uz: 'Suhbatlar', ru: 'Разговоры' },
-  'Other conversations': { uz: 'Boşqa suhbatlar', ru: 'Другие разговоры' },
   'Rename this conversation': {
     uz: 'Suhbat nomini ózgartiriş',
     ru: 'Переименовать разговор',
@@ -167,7 +166,7 @@ export const PERSONAL: Phrases = {
     uz: 'Assalomu alaykum, {name}. Qanday yordam beray?',
     ru: 'Здравствуйте, {name}. Чем помочь?',
   },
-  'New conversation': { uz: 'Yangi suhbat', ru: 'Новый разговор' },
+  'New chat': { uz: 'Yangi suhbat', ru: 'Новый чат' },
   'Ideas to start with': { uz: 'Nimadan boşlaş mumkin', ru: 'С чего можно начать' },
   'You check what it writes. Nothing is sent until someone approves it.': {
     uz: 'Yozganini ózingiz tekşirasiz. Tasdiqlanmagunça heç narsa yuborilmaydi.',
@@ -324,5 +323,34 @@ export const PERSONAL: Phrases = {
   'Assistants you have published appear here. {link}': {
     uz: 'E’lon qilingan yordamçilar şu yerda kórinadi. {link}',
     ru: 'Здесь появятся опубликованные ассистенты. {link}',
+  },
+  'Get your company ready': {
+    uz: 'Kompaniyangizni işga tayyorlang',
+    ru: 'Подготовьте компанию к работе',
+  },
+  '{done} of {all} done': { uz: '{all} tadan {done} tasi bajarildi', ru: 'Готово {done} из {all}' },
+  'Switch on the assistant': { uz: 'Yordamçini yoqing', ru: 'Включите ассистента' },
+  'Until then, what people write is saved as tasks.': {
+    uz: 'Unga qadar yozilgan sórovlar vazifa sifatida saqlanadi.',
+    ru: 'До этого написанное сохраняется как задачи.',
+  },
+  'Make your first table': { uz: 'Birinçi reyestringizni tuzing', ru: 'Создайте первый реестр' },
+  'Customers, stock, orders: start from a ready one.': {
+    uz: 'Mijozlar, ombor, buyurtmalar: tayyor namunadan boşlang.',
+    ru: 'Клиенты, склад, заказы: начните с готового.',
+  },
+  'They get an assistant of their own.': {
+    uz: 'Unga óz yordamçisi beriladi.',
+    ru: 'У него появится свой ассистент.',
+  },
+  'Make it yours: {name}': { uz: 'Ózingizga moslang: {name}', ru: 'Настройте под себя: {name}' },
+  'It cannot be renamed while a draft waits for a decision, or after it has ended.': {
+    uz: 'Qoralama qaror kutayotganda yoki suhbat tugagaç, nomini ózgartirib bólmaydi.',
+    ru: 'Нельзя переименовать, пока черновик ждёт решения или когда разговор завершён.',
+  },
+  'Back to everyone': { uz: 'Barça xodimlarga qaytiş', ru: 'Назад ко всем сотрудникам' },
+  'Choose a person to see what they asked.': {
+    uz: 'Nima sóraganini kóriş uçun xodimni tanlang.',
+    ru: 'Выберите сотрудника, чтобы увидеть его запросы.',
   },
 };

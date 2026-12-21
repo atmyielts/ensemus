@@ -40,6 +40,32 @@ export default async function AdministrationPage({
           'Your company’s sign-in and security, connected tools, and how AI is used and paid for.',
         )}
       />
+      {organization && (
+        <section className="settings-section" aria-labelledby="company-name">
+          <div className="section-intro">
+            <h2 id="company-name">{t('Company name')}</h2>
+            <p>
+              {canRename ? t('Everyone here sees this name.') : t('Only an owner can change it.')}
+            </p>
+          </div>
+          <p>
+            <strong>{organization.name}</strong>
+          </p>
+          {canRename && (
+            <ClientWords key={organization.name} t={t} areas={['rename']}>
+              <RenameForm
+                action={renameOrganizationAction}
+                organizationId={organizationId}
+                id={organization.id}
+                version={organization.name}
+                name={organization.name}
+                label={t('Company name')}
+                maxLength={120}
+              />
+            </ClientWords>
+          )}
+        </section>
+      )}
       {SETTINGS_GROUPS.map((group) => {
         const items = [
           ...destinations
@@ -77,32 +103,6 @@ export default async function AdministrationPage({
           )
         );
       })}
-      {organization && (
-        <section className="settings-section" aria-labelledby="company-name">
-          <div className="section-intro">
-            <h2 id="company-name">{t('Company name')}</h2>
-            <p>
-              {canRename ? t('Everyone here sees this name.') : t('Only an owner can change it.')}
-            </p>
-          </div>
-          <p>
-            <strong>{organization.name}</strong>
-          </p>
-          {canRename && (
-            <ClientWords key={organization.name} t={t} areas={['rename']}>
-              <RenameForm
-                action={renameOrganizationAction}
-                organizationId={organizationId}
-                id={organization.id}
-                version={organization.name}
-                name={organization.name}
-                label={t('Company name')}
-                maxLength={120}
-              />
-            </ClientWords>
-          )}
-        </section>
-      )}
     </>
   );
 }

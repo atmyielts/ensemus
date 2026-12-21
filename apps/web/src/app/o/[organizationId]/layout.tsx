@@ -1,6 +1,8 @@
+import { listTableNames } from '@ensemus/application/custom-objects';
 import { listMyConversations } from '@ensemus/application/personal-assistant';
 import { isRole } from '@ensemus/domain/policy';
-import { ChatList, NewChat } from '@/components/chat-list';
+import { ChatList, MenuStart } from '@/components/chat-list';
+import { NavigationAreas } from '@/components/area-tabs';
 import { ClientWords } from '@/components/client-words';
 import { BrandIdentity, BrandMark } from '@/components/brand-identity';
 import { OrganizationSwitcher } from '@/components/organization-switcher';
@@ -21,10 +23,12 @@ import {
   MainNav,
   MobileWorkspaceNavigation,
   NavigationPendingRegion,
+  SidebarToggle,
   WorkspaceContext,
 } from '@/components/main-nav';
 import { MobileWorkspaceMenu } from '@/components/mobile-workspace-menu';
 import { workspaceNavigation } from '@/components/navigation-model';
+import { WorkspaceSearch } from '@/components/workspace-search';
 import { say, translateNavigation } from '@/lib/i18n';
 import { getText } from '@/server/language';
 import { SubmitButton } from '@/components/submit-button';
@@ -34,8 +38,10 @@ import { requireAccountTenant } from '@/server/tenant';
 
 export const viewport: Viewport = { viewportFit: 'cover' };
 
-/** As many as fit beside the rest of the menu. */
-const RECENT_CHATS = 8;
+/** The latest ones. The list scrolls by itself, and leads to all of them. */
+const RECENT_CHATS = 20;
+/** As many tables as leave room for the rest of the menu. The heading leads to all of them. */
+const MENU_TABLES = 8;
 
 export default async function OrganizationLayout({
   children,
@@ -48,15 +54,18 @@ export default async function OrganizationLayout({
   // Around the account pages too, which a suspended tenant keeps, so the pages inside make the core check.
   const { actor, context, database } = await requireAccountTenant(organizationId);
   const member = isRole(context.role);
-  const [organization, live, hasOtherWorkspace, cookieStore, recent] = await Promise.all([
+  const [organization, live, hasOtherWorkspace, cookieStore, recent, tables] = await Promise.all([
     getOrganization(database, context),
     getWorkspaceFollowState(database, context),
     hasOtherAccessibleOrganization(database, actor.userId, organizationId),
     cookies(),
     member ? listMyConversations(database, context, RECENT_CHATS + 1) : [],
+    member ? listTableNames(database, context, MENU_TABLES) : [],
   ]);
   if (!organization) notFound();
   const base = `/o/${organizationId}`;
+  // Everybody starts in a conversation. Home, and the rest, are one press away.
+  const start = member ? `${base}/assistant` : base;
   const t = await getText();
   const { language } = t;
   const navigation = translateNavigation(
@@ -66,6 +75,7 @@ export default async function OrganizationLayout({
       unread: live.unread,
       pending: live.waiting,
       hidden: hiddenAreas(),
+      tables,
     }),
     t,
   );
@@ -124,64 +134,75 @@ export default async function OrganizationLayout({
       <ClientWords t={t} areas={['shell']}>
         <LiveWorkspace url={`/api/v1/organizations/${organizationId}/events`} initial={live}>
           <NavigationPendingRegion>
-            <div className="shell">
-              <a className="skip" href="#main">
-                {say(language, 'Skip to content')}
-              </a>
-              <aside className="sidebar" id="workspace-sidebar" aria-label={t('Workspace sidebar')}>
-                <div className="sidebar-inner">
-                  <div className="workspace-brand">
-                    <Link className="workspace-identity" href={base}>
-                      <BrandMark />
-                      <span className="workspace-name" title={organization.name}>
-                        {organization.name}
-                      </span>
-                    </Link>
-                    {workspaceSwitcher}
-                  </div>
-                  {member && <NewChat base={base} />}
-                  <div className="desktop-navigation">
-                    <MainNav groups={navigation} label={t('Main')}>
-                      {chats}
-                    </MainNav>
-                  </div>
-                  {account}
-                </div>
-              </aside>
-              <div className="content">
-                <WorkspaceContext
-                  groups={navigation}
-                  organizationName={organization.name}
-                  base={base}
-                  chats={latest}
-                />
-                {/* On a phone the open menu covers the page, so nothing under it stays reachable. */}
-                <main
-                  id="main"
-                  tabIndex={0}
-                  className="max-[28rem]:[.content:has(.mobile-navigation[open])_&]:invisible"
-                >
-                  <DraftScope account={actor.userId}>{children}</DraftScope>
-                </main>
-                <MobileWorkspaceNavigation groups={navigation}>
-                  <MobileWorkspaceMenu>
-                    <div className="mobile-navigation-brand">
-                      <Link className="brand" href={base}>
-                        <BrandIdentity />
-                      </Link>
-                      {workspaceSwitcher}
-                    </div>
-                    <div className="mobile-navigation-scroll grid content-start gap-4">
-                      {member && <NewChat base={base} />}
-                      <MainNav groups={navigation} label={t('Mobile main')}>
+            <NavigationAreas groups={navigation}>
+              <WorkspaceSearch base={base} groups={navigation} chats={latest}>
+                <div className="shell">
+                  <a className="skip" href="#main">
+                    {say(language, 'Skip to content')}
+                  </a>
+                  <aside
+                    className="sidebar"
+                    id="workspace-sidebar"
+                    aria-label={t('Workspace sidebar')}
+                  >
+                    <div className="sidebar-inner">
+                      <div className="workspace-brand">
+                        <Link className="workspace-identity" href={start}>
+                          <BrandMark />
+                          <span className="workspace-name" title={organization.name}>
+                            {organization.name}
+                          </span>
+                        </Link>
+                        {workspaceSwitcher}
+                        <SidebarToggle />
+                      </div>
+                      {member && <MenuStart base={base} />}
+                      {/* The menu keeps its place, and only the conversations under it scroll. On a short window the
+                      menu scrolls too, so both keep a height they can be used at. */}
+                      <div className="desktop-navigation flex-[0_1_auto]!">
+                        <MainNav groups={navigation} label={t('Main')} />
+                      </div>
+                      <div className="-me-1 min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1 [scrollbar-width:thin] has-[section]:min-h-32">
                         {chats}
-                      </MainNav>
+                      </div>
+                      {account}
                     </div>
-                    {account}
-                  </MobileWorkspaceMenu>
-                </MobileWorkspaceNavigation>
-              </div>
-            </div>
+                  </aside>
+                  <div className="content">
+                    <WorkspaceContext
+                      groups={navigation}
+                      organizationName={organization.name}
+                      base={base}
+                      start={start}
+                    />
+                    {/* On a phone the open menu covers the page, so nothing under it stays reachable. */}
+                    <main
+                      id="main"
+                      tabIndex={0}
+                      className="max-[28rem]:[.content:has(.mobile-navigation[open])_&]:invisible"
+                    >
+                      <DraftScope account={actor.userId}>{children}</DraftScope>
+                    </main>
+                    <MobileWorkspaceNavigation groups={navigation}>
+                      <MobileWorkspaceMenu>
+                        <div className="mobile-navigation-brand">
+                          <Link className="brand" href={start}>
+                            <BrandIdentity />
+                          </Link>
+                          {workspaceSwitcher}
+                        </div>
+                        <div className="mobile-navigation-scroll grid content-start gap-4">
+                          {member && <MenuStart base={base} />}
+                          <MainNav groups={navigation} label={t('Mobile main')} />
+                          {chats}
+                        </div>
+                        {account}
+                      </MobileWorkspaceMenu>
+                    </MobileWorkspaceNavigation>
+                  </div>
+                </div>
+              </WorkspaceSearch>
+            </NavigationAreas>
           </NavigationPendingRegion>
         </LiveWorkspace>
       </ClientWords>

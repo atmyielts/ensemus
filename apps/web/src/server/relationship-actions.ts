@@ -261,6 +261,6 @@ export async function deleteTeamAction(form: FormData) {
         impact: text(form, 'impact'),
       });
     },
-    { done: (org) => `/o/${org}/people` },
+    { done: (org) => `/o/${org}/people?show=teams` },
   );
 }

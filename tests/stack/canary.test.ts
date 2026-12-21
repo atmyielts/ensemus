@@ -99,6 +99,9 @@ describe('what the browser receives (NEXT-02)', () => {
     '/',
     `/o/${org}`,
     `/o/${org}/work`,
+    `/o/${org}/work?view=given`,
+    `/o/${org}/work?view=list`,
+    `/o/${org}/assistant`,
     `/o/${org}/work/new`,
     workPage(org, restricted),
     `/o/${org}/approvals`,
@@ -236,7 +239,13 @@ describe('what the browser receives (NEXT-02)', () => {
     expect(payload.type).toContain('text/x-component');
     expect(payload.body).toContain(actionField);
 
-    const lists = [`/o/${org}/approvals`, `/o/${org}`, `/o/${org}/inbox`, `/o/${org}/work`];
+    const lists = [
+      `/o/${org}/approvals`,
+      `/o/${org}`,
+      `/o/${org}/inbox`,
+      `/o/${org}/work`,
+      `/o/${org}/work?view=list`,
+    ];
     for (const path of lists) {
       for (const [mode, headers] of REQUESTS) {
         const { body } = await receive(path, reviewer.jar, headers);

@@ -84,7 +84,7 @@ export default async function TeamPage({
         }
         actions={
           team.canManage && (
-            <ActionLink href={`${base}/people#teams-heading`} variant="secondary">
+            <ActionLink href={`${base}/people?show=teams`} variant="secondary">
               {t('Add or move people')}
             </ActionLink>
           )
@@ -112,7 +112,7 @@ export default async function TeamPage({
                 title={t('Nobody on it yet')}
                 action={
                   team.canManage && (
-                    <ActionLink href={`${base}/people#teams-heading`} variant="secondary">
+                    <ActionLink href={`${base}/people?show=teams`} variant="secondary">
                       {t('Add the first person')}
                     </ActionLink>
                   )

@@ -336,6 +336,11 @@
       "sha256": "2a3f0270dd7d977de3d0d4eaea7ad8e5c2fcf90f1881fb2eb3730f910956d997"
     },
     {
+      "path": "00-foundation/adr/ADR-084-the-other-versions-layout-with-our-elements.md",
+      "size_bytes": 2675,
+      "sha256": "bd36f4c28ed614f6e4a3fae92d2f435d55c18681840315956bded6db8714b5c0"
+    },
+    {
       "path": "01-product/01-product-requirements.md",
       "size_bytes": 7752,
       "sha256": "209c3c7ed09b4d2d3c818309b8c573816ed904a5ccc18b20bad11950bf3c49d7"
@@ -367,8 +372,8 @@
     },
     {
       "path": "01-product/07-interface-system.md",
-      "size_bytes": 7574,
-      "sha256": "c2cb6a40f4e3c04aeeba4c75adc8a5a5b4f03b9fc9774998989b1bfefe283dd9"
+      "size_bytes": 7583,
+      "sha256": "14390497754cc79d275ccc0f1b945a030f5b2cbc5c863140284fd99317abe4e5"
     },
     {
       "path": "02-architecture/01-system-architecture.md",
@@ -1652,8 +1657,8 @@
     },
     {
       "path": "guides/ru/custom-objects.md",
-      "size_bytes": 16828,
-      "sha256": "3b8f6bf64b2118e1a65b2b2593127afab4e4081c28c7df5c8e3e29cffbbd4d51"
+      "size_bytes": 17192,
+      "sha256": "eb3452b380447469f96b7eed61c0afa2c656f50937a1659aca4d645e220851d2"
     },
     {
       "path": "guides/ru/data-classes-and-egress.md",
@@ -1712,8 +1717,8 @@
     },
     {
       "path": "guides/ru/getting-started.md",
-      "size_bytes": 12046,
-      "sha256": "d3756e145ed5e1a022f7804dbcd87bf69018fa53e7a2412488e4273d1bf5f3bb"
+      "size_bytes": 12371,
+      "sha256": "f099f81a99ed7e53184805bc8f726981ea893fb45e2b409d2cf208746fb6e769"
     },
     {
       "path": "guides/ru/google-workspace.md",
@@ -1722,8 +1727,8 @@
     },
     {
       "path": "guides/ru/home.md",
-      "size_bytes": 7082,
-      "sha256": "64d0a8f084064d0a4ea73d06b62eaf28170467eb8f7e9613a9649fb6c9aac743"
+      "size_bytes": 7170,
+      "sha256": "56ac6fd744039ffac3d8cdccfafd09a2273965f7bf955226f510071ae682ef31"
     },
     {
       "path": "guides/ru/install-on-your-phone.md",
@@ -1762,8 +1767,8 @@
     },
     {
       "path": "guides/ru/members-and-invitations.md",
-      "size_bytes": 10287,
-      "sha256": "abb4090ff152798c8e0d68f2a44b94d11fcf95fcd6d02246da01205447107678"
+      "size_bytes": 10336,
+      "sha256": "53a066990a7dd6d97e9297a489721fbfc2f0a6d7a6d722e9378a9023f3387902"
     },
     {
       "path": "guides/ru/memory-and-facts.md",
@@ -1787,8 +1792,8 @@
     },
     {
       "path": "guides/ru/my-assistant.md",
-      "size_bytes": 10258,
-      "sha256": "79e305ab7a43fb274a5254210eba6cd0acdb9f0d629924bce19348351a37c852"
+      "size_bytes": 10397,
+      "sha256": "292ed2cbea4f624b5cb6bb0d0a308b8c9aa50e0aac22fa153e984f0c002b2642"
     },
     {
       "path": "guides/ru/notifications.md",
@@ -1817,8 +1822,8 @@
     },
     {
       "path": "guides/ru/people-and-teams.md",
-      "size_bytes": 16333,
-      "sha256": "d117250b0931a09120faa25f77f34d44dd1445d033058cc1a52354d0ae7124ee"
+      "size_bytes": 16385,
+      "sha256": "d6579fbcd3b89e62c635c86c3ae8d94f5defcd8197807772dcb102b5f9418653"
     },
     {
       "path": "guides/ru/plans-and-credits.md",
@@ -1867,8 +1872,8 @@
     },
     {
       "path": "guides/ru/saved-filters-and-bulk-changes.md",
-      "size_bytes": 3671,
-      "sha256": "f06d07614bd76703a96f84793bbc64f777b2e07d6e2053357c018c079cabd8e8"
+      "size_bytes": 3735,
+      "sha256": "bab04a9cda55be4260f02b4a25f7e29807faa6a05da2408456ac1711c21865e5"
     },
     {
       "path": "guides/ru/search.md",
@@ -1937,8 +1942,8 @@
     },
     {
       "path": "guides/ru/work-units.md",
-      "size_bytes": 19428,
-      "sha256": "7c1d240fe9f4ec7ee9ef5c200169bff4e2dcd8cabb4f94b4ce3258232283bc22"
+      "size_bytes": 19409,
+      "sha256": "9add6a87c868a525c4a81d0ef9431e24b67396d87721f1ef835c0467b7d52de2"
     },
     {
       "path": "guides/ru/workflow-from-words.md",
@@ -2077,8 +2082,8 @@
     },
     {
       "path": "guides/user/custom-objects.md",
-      "size_bytes": 10709,
-      "sha256": "babcc98669b3e5d97ad8f91f2e00bdd6935e8552f3d7e69ada24e3d8b9244e5d"
+      "size_bytes": 10991,
+      "sha256": "3977de87e47a39ce8256fe97d6caf84fbf1a3612aac1103787d071a09e3d0fa2"
     },
     {
       "path": "guides/user/data-classes-and-egress.md",
@@ -2137,8 +2142,8 @@
     },
     {
       "path": "guides/user/getting-started.md",
-      "size_bytes": 7116,
-      "sha256": "b79e30b21e599a93d19ebb364d5c32c18316f6c6d74954153cbcb4b04815ad0f"
+      "size_bytes": 7266,
+      "sha256": "85245842d04a1c57137a23f316655a42b7924ab690e12623237aeff3b4d6f5d1"
     },
     {
       "path": "guides/user/google-workspace.md",
@@ -2147,8 +2152,8 @@
     },
     {
       "path": "guides/user/home.md",
-      "size_bytes": 4010,
-      "sha256": "02fc834e96248968dcdd43f3a4b4751cb59c0aa389344b7ff39ce9b12495e821"
+      "size_bytes": 4048,
+      "sha256": "3fd15ac87143f97f3faaf21ebb03f612b6da819e240a8112d6479a0635f0030e"
     },
     {
       "path": "guides/user/install-on-your-phone.md",
@@ -2187,8 +2192,8 @@
     },
     {
       "path": "guides/user/members-and-invitations.md",
-      "size_bytes": 5677,
-      "sha256": "70b33507f32e3b46d6bbfa6e6706d45bee3cef0fe85ad0bbb21ff753e58b301f"
+      "size_bytes": 5700,
+      "sha256": "5ff5ee3cf27b05d76e8c2ceca535c2c30c2298bf9169016a04313aeaa9a99788"
     },
     {
       "path": "guides/user/memory-and-facts.md",
@@ -2212,8 +2217,8 @@
     },
     {
       "path": "guides/user/my-assistant.md",
-      "size_bytes": 6418,
-      "sha256": "a0e0ba2b6c99ed0894bb8825e4c5ce519124f91ecc73e538e6b942656f52144a"
+      "size_bytes": 6468,
+      "sha256": "bf5dea02ba8287e79a1ebb433cb91912cf84285635c69c09f8ca173bbe86e951"
     },
     {
       "path": "guides/user/notifications.md",
@@ -2232,8 +2237,8 @@
     },
     {
       "path": "guides/user/pages.md",
-      "size_bytes": 3739,
-      "sha256": "581b8e204c942e830a85386dea3dd76796daed8db950a88e909e0517eaeb5387"
+      "size_bytes": 3732,
+      "sha256": "394d3eb6b79a69a8abac0bcb64145ba7c452ed70d673d1e7d094faaf889f49a1"
     },
     {
       "path": "guides/user/payme-and-click-links.md",
@@ -2242,8 +2247,8 @@
     },
     {
       "path": "guides/user/people-and-teams.md",
-      "size_bytes": 8254,
-      "sha256": "b3473b87f0f237789c8ce9b25317f9a5bc034b2b7b7731277a76d63587612fc5"
+      "size_bytes": 8358,
+      "sha256": "61f2496719666ba860e31ffe2f3d8174d216b5dd2568efcbdd8c36511bdfb02b"
     },
     {
       "path": "guides/user/plans-and-credits.md",
@@ -2292,8 +2297,8 @@
     },
     {
       "path": "guides/user/saved-filters-and-bulk-changes.md",
-      "size_bytes": 2460,
-      "sha256": "0167317f9e4e4f8664b5ec632d6395d5d2bbb4dafc4c4f520f2f7d4f662f47b4"
+      "size_bytes": 2502,
+      "sha256": "bee47be0d93ec3c6c56ee5ce3a212f2a408b4a8f3500b7a86ccf551038b3111f"
     },
     {
       "path": "guides/user/search.md",
@@ -2362,8 +2367,8 @@
     },
     {
       "path": "guides/user/work-units.md",
-      "size_bytes": 10513,
-      "sha256": "481325479038caf13fabbb2af5ec069c103c8cc4b7276ea573b1a669d17e4162"
+      "size_bytes": 10518,
+      "sha256": "bafe6167d926ef079c490ecaa53eeec4c2bbc212d5776c29f1473ff691cdf5a4"
     },
     {
       "path": "guides/user/workflow-from-words.md",
@@ -2502,8 +2507,8 @@
     },
     {
       "path": "guides/uz/custom-objects.md",
-      "size_bytes": 10785,
-      "sha256": "3357f41dcd6ac4c1def03107c7892753ee0647c6df27696d527c3844772083cf"
+      "size_bytes": 11036,
+      "sha256": "3dbda44e8b04be5fbf35bdc36223f97924cf87dc5f4f80de0541e5e101a22de7"
     },
     {
       "path": "guides/uz/data-classes-and-egress.md",
@@ -2562,8 +2567,8 @@
     },
     {
       "path": "guides/uz/getting-started.md",
-      "size_bytes": 7533,
-      "sha256": "5722d5d909cdc51c91585ae62e7b922ece0efbf55b3ad9cbac9f2022b5572bde"
+      "size_bytes": 7728,
+      "sha256": "ee57e21ddb97255d4c20c799b8d25964135d0713e32f3e17360e2e01b250cb78"
     },
     {
       "path": "guides/uz/google-workspace.md",
@@ -2572,8 +2577,8 @@
     },
     {
       "path": "guides/uz/home.md",
-      "size_bytes": 4414,
-      "sha256": "546183c00274f8b5e4dc91a69164491bcd9348157e3c3b664018f947752c77a7"
+      "size_bytes": 4480,
+      "sha256": "2d609acd8c1f78d3ea8325a84afe9d573a430fc48f0dcc6bad7b4029422f668b"
     },
     {
       "path": "guides/uz/install-on-your-phone.md",
@@ -2612,8 +2617,8 @@
     },
     {
       "path": "guides/uz/members-and-invitations.md",
-      "size_bytes": 6376,
-      "sha256": "d5ce450b81279cc09ca5ca97d00b044ff213bf5ce06372500659b5745cc728c4"
+      "size_bytes": 6402,
+      "sha256": "e3c127082812ab98dccb281278699260ad0bdb7a4c488479a218e22e1ca1d4e7"
     },
     {
       "path": "guides/uz/memory-and-facts.md",
@@ -2637,8 +2642,8 @@
     },
     {
       "path": "guides/uz/my-assistant.md",
-      "size_bytes": 6326,
-      "sha256": "ca066aa7b84de9d9d0eeaaeb7a8fb08b8f41e6ca7a140fdcd764666338782b70"
+      "size_bytes": 6428,
+      "sha256": "fd79c2b70c1e58e299f9e1383019c64c41f607fe1eddae260356840c3e169310"
     },
     {
       "path": "guides/uz/notifications.md",
@@ -2667,8 +2672,8 @@
     },
     {
       "path": "guides/uz/people-and-teams.md",
-      "size_bytes": 9585,
-      "sha256": "b3e7a5bb3e612df54b20e50f1bf130522b032374153df1a5e945583f8e127428"
+      "size_bytes": 9616,
+      "sha256": "e1b2080ad048e7b4ce1ba2ef4d37d8442f172dcb89be6e930e1b354b6dd61e2c"
     },
     {
       "path": "guides/uz/plans-and-credits.md",
@@ -2717,8 +2722,8 @@
     },
     {
       "path": "guides/uz/saved-filters-and-bulk-changes.md",
-      "size_bytes": 2302,
-      "sha256": "373925d2d626465549bf67fdf621e0abd2aa132bdc86160b59c650e94787e7c7"
+      "size_bytes": 2380,
+      "sha256": "52dd90ab3a567c881d01e1cf71529bf1526ce84d0e338f936e0640a7013a3d4d"
     },
     {
       "path": "guides/uz/search.md",
@@ -2787,8 +2792,8 @@
     },
     {
       "path": "guides/uz/work-units.md",
-      "size_bytes": 11818,
-      "sha256": "7e340e6e2836ae4add1a677312bb0986740964b3068c00c303fba84a7aa82810"
+      "size_bytes": 11848,
+      "sha256": "c6696386804a68e9371010abec8b0544e095cbba233045c140acedbe4b630d65"
     },
     {
       "path": "guides/uz/workflow-from-words.md",

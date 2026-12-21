@@ -18,8 +18,6 @@ type Dictionary = Readonly<Record<string, string>>;
 const UZ: Dictionary = {
   'Every day': 'Kundalik işlar',
   'Your company': 'Kompaniya',
-  'Assistants and automation': 'Yordamçilar va avtomatlaştiriş',
-  'Settings and help': 'Sozlamalar va yordam',
   'What you can do': 'Nimalar qilsa bóladi',
   Workspace: 'Iş maydoni',
   Home: 'Boş sahifa',
@@ -37,7 +35,11 @@ const UZ: Dictionary = {
   Inbox: 'Xabarlar',
   Knowledge: 'Bilimlar bazasi',
   Pages: 'Sahifalar',
-  'Custom records': 'Reyestrlar',
+  Tables: 'Reyestrlar',
+  Activity: 'Faollik',
+  Invitations: 'Takliflar',
+  'For me': 'Menga berilgan',
+  'From me': 'Men bergan',
   'Records from other tools': 'Boşqa dasturlardagi yozuvlar',
   'My assistant': 'Yordamçim',
   Automation: 'Avtomatlaştiriş',
@@ -68,8 +70,6 @@ const UZ: Dictionary = {
 const RU: Dictionary = {
   'Every day': 'Каждый день',
   'Your company': 'Компания',
-  'Assistants and automation': 'Ассистенты и автоматизация',
-  'Settings and help': 'Настройки и помощь',
   'What you can do': 'Что здесь можно сделать',
   Workspace: 'Рабочее пространство',
   Home: 'Главная',
@@ -87,7 +87,11 @@ const RU: Dictionary = {
   Inbox: 'Входящие',
   Knowledge: 'База знаний',
   Pages: 'Страницы',
-  'Custom records': 'Реестры',
+  Tables: 'Реестры',
+  Activity: 'Активность',
+  Invitations: 'Приглашения',
+  'For me': 'Мне',
+  'From me': 'От меня',
   'Records from other tools': 'Записи из других программ',
   'My assistant': 'Мой ассистент',
   Automation: 'Автоматизация',
@@ -124,8 +128,9 @@ export function say(language: Language, english: string): string {
 
 const translateItem = (t: Text, item: NavItem): NavItem => ({
   ...item,
-  label: t(item.label),
+  label: item.named ? item.label : t(item.label),
   ...(item.children ? { children: item.children.map((child) => translateItem(t, child)) } : {}),
+  ...(item.tabs ? { tabs: item.tabs.map((tab) => translateItem(t, tab)) } : {}),
 });
 
 /**
@@ -135,6 +140,7 @@ const translateItem = (t: Text, item: NavItem): NavItem => ({
 export function translateNavigation(groups: readonly NavGroup[], t: Text): NavGroup[] {
   if (t.language === 'en') return [...groups];
   return groups.map((group) => ({
+    key: group.key,
     label: t(group.label),
     items: group.items.map((item) => translateItem(t, item)),
   }));

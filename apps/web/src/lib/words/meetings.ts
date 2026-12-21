@@ -585,18 +585,6 @@ export const MEETINGS: Phrases = {
     },
   'Create record type': { uz: 'Reyestr yaratiş', ru: 'Создать реестр' },
   'Record types': { uz: 'Reyestrlar róyxati', ru: 'Список реестров' },
-  'Open a type to see its records or add one.': {
-    uz: 'Yozuvlarni kóriş yoki yangisini qóşiş uçun reyestrni oçing.',
-    ru: 'Откройте реестр, чтобы посмотреть записи или добавить новую.',
-  },
-  '{count} fields · field layout version {version}': {
-    uz: '{count} ta maydon · maydonlar tóplami, {version}-versiya',
-    ru: {
-      one: '{count} поле · набор полей, версия {version}',
-      few: '{count} поля · набор полей, версия {version}',
-      many: '{count} полей · набор полей, версия {version}',
-    },
-  },
   'No record types yet': { uz: 'Hali reyestrlar yóq', ru: 'Реестров пока нет' },
   'Create a type, such as Suppliers or Equipment, and choose the fields your team fills in for each one.':
     {
@@ -604,7 +592,7 @@ export const MEETINGS: Phrases = {
       ru: 'Создайте реестр, например «Поставщики» или «Оборудование», и выберите поля, которые команда будет заполнять в каждой записи.',
     },
   'Create custom type': { uz: 'Yangi reyestr', ru: 'Новый реестр' },
-  'Back to custom records': { uz: 'Reyestrlarga qaytiş', ru: 'Назад к реестрам' },
+  'Back to tables': { uz: 'Reyestrlarga qaytiş', ru: 'Назад к реестрам' },
   'Name the kind of record, such as Suppliers or Equipment, and choose the fields your team fills in. You can add more fields later.':
     {
       uz: 'Reyestrga nom bering, masalan, “Yetkazib beruvçilar” yoki “Uskunalar”, va jamoangiz tóldiradigan maydonlarni tanlang. Maydonlarni keyin ham qóşiş mumkin.',
@@ -1078,4 +1066,21 @@ export const MEETINGS: Phrases = {
   'They agreed': { uz: 'Rozi bóldi', ru: 'Человек согласен' },
   'They said no': { uz: 'Rozi bólmadi', ru: 'Человек отказался' },
   'They changed their mind': { uz: 'Fikridan qaytdi', ru: 'Человек передумал' },
+  'Filter: {count}': { uz: 'Filtr: {count}', ru: 'Фильтр: {count}' },
+  Sort: { uz: 'Tartib', ru: 'Сортировка' },
+  Group: { uz: 'Guruhlaş', ru: 'Группировка' },
+  'Group: {column}': { uz: 'Guruh: {column}', ru: 'Группа: {column}' },
+  'A table is grouped by a column with set choices, or yes and no. This one has none.': {
+    uz: 'Reyestr tayyor variantli yoki “ha/yóq” ustuni bóyiça guruhlanadi. Bu reyestrda bunday ustun yóq.',
+    ru: 'Реестр группируется по столбцу с готовыми вариантами или «да/нет». Здесь такого столбца нет.',
+  },
+  'Hidden columns': { uz: 'Yaşirilgan ustunlar', ru: 'Скрытые столбцы' },
+  'Hidden columns: {count}': { uz: 'Yaşirilgan ustunlar: {count}', ru: 'Скрытые столбцы: {count}' },
+  'Find by name': { uz: 'Nomi bóyiça qidiriş', ru: 'Поиск по названию' },
+  'More for this table': { uz: 'Reyestr bilan boşqa amallar', ru: 'Другие действия с реестром' },
+  'Rename or archive': { uz: 'Nomini ózgartiriş yoki arxivlaş', ru: 'Переименовать или в архив' },
+  '{count} columns': {
+    uz: '{count} ta ustun',
+    ru: { one: '{count} столбец', few: '{count} столбца', many: '{count} столбцов' },
+  },
 };

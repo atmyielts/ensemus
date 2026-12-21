@@ -200,7 +200,7 @@ export async function signUp(name: string, next?: string): Promise<Person> {
   return person;
 }
 
-const ORGANIZATION_PATH = /^\/o\/([0-9a-f-]{36})$/;
+const ORGANIZATION_PATH = /^\/o\/([0-9a-f-]{36})\/assistant$/;
 
 /** Creates the first organization through the setup form on the home page, and returns its ID. */
 export async function createOrganization(person: Person, name: string): Promise<string> {
@@ -253,7 +253,7 @@ export async function bringIn(
       form.html.includes(`Let them join: ${person.email}`) && form.hidden.has('invitationId'),
     { confirm: 'yes' },
   );
-  if (confirmed.headers.get('location') !== people) {
+  if (confirmed.headers.get('location') !== `${people}?show=invitations`) {
     throw new Error(`Invitation not confirmed (status ${confirmed.status})`);
   }
 }

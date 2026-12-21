@@ -42,6 +42,11 @@ const ABOUT = new Map<string, string>(
     ['knowledge/ask', 'Ask a question and get an answer from your documents, with its source.'],
     ['pages', 'Your own pages of notes, lists and shortcuts. Share the ones you want to.'],
     ['objects', 'Your own lists: equipment, contracts, vehicles, anything you keep track of.'],
+    ['knowledge/facts', 'What was found in your documents, checked by a person.'],
+    ['knowledge/answers', 'The questions you asked, and the answers you got.'],
+    ['knowledge/search', 'Look for the exact words in your documents.'],
+    ['knowledge/graph', 'How your clients, work, people and documents are connected.'],
+    ['settings/conversations', 'What people ask their assistants, and what comes of it.'],
     ['records', 'Contacts, deals and other data brought in from your other tools.'],
     ['assistants', 'What assistants are doing now and what they finished. Stop one here.'],
     ['studio/agents', 'Make your own assistant: say what it helps with and its limits.'],
@@ -119,6 +124,13 @@ export function workspaceMap(t: Text, input: MapInput): MapGroup[] {
   }));
 }
 
+/** The other pages of an area, each with its line, for the cards on its first page (ADR-084). */
+export const pagesBeside = (t: Text, input: MapInput, path: string): MapPage[] =>
+  workspaceMap(t, input)
+    .flatMap(({ areas }) => areas)
+    .filter(({ href }) => href === `${input.base}/${path}`)
+    .flatMap(({ href, pages }) => pages.filter((page) => page.href !== href));
+
 /** What people most often come to do, said as doing it. Each leads straight to the form or the box for it. */
 export function firstSteps(t: Text, { base, role, hidden }: MapInput) {
   const steps: { href: string; label: string; icon: NavigationIcon; allowed: boolean }[] = [
@@ -153,7 +165,7 @@ export function firstSteps(t: Text, { base, role, hidden }: MapInput) {
       allowed: can(role, 'client.manage'),
     },
     {
-      href: `${base}/people`,
+      href: `${base}/people?show=invitations`,
       label: t('Invite a colleague'),
       icon: 'people',
       allowed: can(role, 'member.invite'),

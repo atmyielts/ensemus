@@ -42,8 +42,8 @@ Your open work, including anything that also needs attention, grouped by status.
 
 ## What it will not do
 
-- The work in its tabs is only work you own or are on. Other work you are allowed to see is under **Work**, and **Across the company** can name some of it.
-- It does not show **Done** or **Stopped** work. Find those under **Work**, with the **Status** filter.
+- The work in its tabs is only work you own or are on. Other work you are allowed to see is under **Work**, then **All work**, and **Across the company** can name some of it.
+- It does not show **Done** or **Stopped** work. Find those under **Work**, then **All work**, with the **Status** filter.
 - It does not show everything that is going wrong. **Across the company** names at most three things, and **Open Company Pulse** shows the rest.
 - It does not follow everything. It updates by itself when something of yours changes. Reload it to see changes to work you are not on. See [Live status and reconnecting](live-status.md).
 

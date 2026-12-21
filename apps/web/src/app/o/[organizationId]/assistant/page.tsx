@@ -1,15 +1,23 @@
-import { AppError, getWorkDetail, idSchema } from '@ensemus/application';
+import { AppError, getWorkDetail, idSchema, listDirectory } from '@ensemus/application';
+import { listTableNames } from '@ensemus/application/custom-objects';
 import { getMyAssistant, listMyConversations } from '@ensemus/application/personal-assistant';
 import { ASSISTANT_NAME_MAX, ASSISTANT_NOTES_MAX } from '@ensemus/domain/personal-assistant';
+import { can } from '@ensemus/domain/policy';
+import {
+  CalendarDaysIcon,
+  FileSearchIcon,
+  ListCollapseIcon,
+  MessageSquareReplyIcon,
+} from 'lucide-react';
 import Link from 'next/link';
 import { AskForm } from '@/components/assistant/ask-form';
 import { Chats } from '@/components/assistant/chats';
-import { AssistantMark, AssistantSaid } from '@/components/assistant/said';
+import { FirstSteps } from '@/components/assistant/first-steps';
+import { AssistantSaid } from '@/components/assistant/said';
 import { AssistantNotReady } from '@/components/assistant/unavailable';
 import { RefreshOnNews } from '@/components/live-workspace';
 import { SubmitButton } from '@/components/submit-button';
 import { ErrorNotice } from '@/components/ui';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -22,13 +30,19 @@ export const generateMetadata = titled('My assistant');
 
 /** Ways to begin, for somebody who does not know what to ask. Each only fills the box, to be finished and sent. */
 const STARTERS = [
-  { key: 'reply', ...phrases({ label: 'Write a reply', words: 'Write a reply to this message:' }) },
+  {
+    key: 'reply',
+    icon: MessageSquareReplyIcon,
+    ...phrases({ label: 'Write a reply', words: 'Write a reply to this message:' }),
+  },
   {
     key: 'shorten',
+    icon: ListCollapseIcon,
     ...phrases({ label: 'Make a text shorter', words: 'Say this in five short lines:' }),
   },
   {
     key: 'answer',
+    icon: FileSearchIcon,
     ...phrases({
       label: 'Find an answer in our documents',
       words: 'What do our documents say about',
@@ -36,6 +50,7 @@ const STARTERS = [
   },
   {
     key: 'meeting',
+    icon: CalendarDaysIcon,
     ...phrases({
       label: 'Prepare for a meeting',
       words: 'Write the questions I should ask at a meeting about',
@@ -55,7 +70,12 @@ export default async function MyAssistantPage({
   const { actor, context, database } = await requireTenant(organizationId);
   const base = `/o/${organizationId}`;
   const assistant = await getMyAssistant(database, context);
-  const conversations = await listMyConversations(database, context, 100);
+  const manager = can(context.role, 'agent.publish');
+  const [conversations, tables, people] = await Promise.all([
+    listMyConversations(database, context, 100),
+    manager ? listTableNames(database, context, 1) : [],
+    manager ? listDirectory(database, context) : [],
+  ]);
   // Work somebody came from to ask for help with. Read with their own access, and only its ID is in the address.
   const aboutId = idSchema.safeParse(query.about);
   const about = aboutId.success
@@ -82,7 +102,11 @@ export default async function MyAssistantPage({
         conversations={conversations}
         below={
           <details open={query.saved !== undefined}>
-            <summary>{t('Make it yours')}</summary>
+            <summary>
+              {assistant.name
+                ? t('Make it yours: {name}', { name: assistant.name })
+                : t('Make it yours')}
+            </summary>
             <form className="fields gap-above" action={saveMyAssistantAction}>
               <input type="hidden" name="organizationId" value={organizationId} />
               <Label>
@@ -112,16 +136,10 @@ export default async function MyAssistantPage({
           </details>
         }
       >
-        <div className="grid min-h-[calc(100dvh-12rem)] content-center gap-6">
-          <div className="grid justify-items-center gap-2 text-center">
-            <AssistantMark className="size-12 [&_svg]:size-6" />
-            <h1 className="m-0 text-base font-medium text-muted-foreground">
-              {assistant.name ?? t('My assistant')}
-            </h1>
-            <p className="m-0 text-2xl font-semibold text-balance wrap-anywhere">
-              {t('Hello, {name}. How can I help?', { name: firstName || actor.name })}
-            </p>
-          </div>
+        <div className="grid min-h-[calc(100dvh-12rem)] min-w-0 grid-cols-[minmax(0,1fr)] content-center gap-6">
+          <h1 className="m-0 text-2xl leading-tight font-medium text-balance wrap-anywhere md:text-[2rem]">
+            {t('Hello, {name}. How can I help?', { name: firstName || actor.name })}
+          </h1>
           {assistant.unavailable && (
             <AssistantSaid>
               <AssistantNotReady t={t} organizationId={organizationId} why={assistant.unavailable}>
@@ -150,32 +168,41 @@ export default async function MyAssistantPage({
                 : starter && { message: `${t(starter.words)} `, isPrivate: false }
             }
           />
+          {manager && (
+            <FirstSteps
+              t={t}
+              base={base}
+              answers={!assistant.unavailable}
+              hasTable={tables.length > 0}
+              hasPeople={people.length > 1}
+            />
+          )}
           <ul
-            className="m-0 flex list-none flex-wrap justify-center gap-2 p-0"
+            className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 md:grid-cols-4"
             aria-label={t('Ideas to start with')}
           >
-            {STARTERS.map(({ key, label }) => (
-              <li key={key}>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-auto min-h-11 rounded-full px-4 whitespace-normal"
+            {STARTERS.map(({ key, label, icon: Icon }) => (
+              <li key={key} className="min-w-0">
+                <Link
+                  href={`${base}/assistant?ask=${key}`}
+                  scroll={false}
+                  className="flex h-full min-w-0 items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-3 text-sm text-muted-foreground no-underline hover:bg-muted hover:text-foreground sm:flex-col sm:items-start"
                 >
-                  <Link href={`${base}/assistant?ask=${key}`} scroll={false}>
-                    {t(label)}
-                  </Link>
-                </Button>
+                  <span
+                    aria-hidden="true"
+                    className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"
+                  >
+                    <Icon className="size-4" />
+                  </span>
+                  <span className="max-w-full min-w-0 wrap-break-word">{t(label)}</span>
+                </Link>
               </li>
             ))}
           </ul>
-          <p className="m-0 text-center text-sm text-muted-foreground">
-            {t('You check what it writes. Nothing is sent until someone approves it.')}
+          <p className="m-0 text-sm text-muted-foreground">
+            {t('You check what it writes. Nothing is sent until someone approves it.')}{' '}
+            {conversations.length > 0 && <a href="#conversations">{t('All conversations')}</a>}
           </p>
-          {conversations.length > 0 && (
-            <p className="m-0 text-center">
-              <a href="#conversations">{t('All conversations')}</a>
-            </p>
-          )}
         </div>
       </Chats>
     </>

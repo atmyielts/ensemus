@@ -24,25 +24,25 @@ export async function saveWorkViewAction(organizationId: string, form: FormData)
   const query = savedQueryOf(
     readWorkListAddress(Object.fromEntries(new URLSearchParams(text(form, 'query')))),
   );
-  let target = `${savedViewHref(base, query)}${query ? '&' : '?'}saved=1`;
+  let target = `${savedViewHref(base, query)}&saved=1`;
   try {
     await saveWorkView(database, context, { name: text(form, 'name'), query });
   } catch (error) {
     getRuntime().log.info('work.saved_view_refused', { errorCode: errorCode(error) });
-    target = `${savedViewHref(base, query)}${query ? '&' : '?'}error=${codeOf(error)}`;
+    target = `${savedViewHref(base, query)}&error=${codeOf(error)}`;
   }
   redirect(target);
 }
 
 export async function removeSavedViewAction(organizationId: string, form: FormData) {
   const { context, database } = await requireTenant(organizationId);
-  let target = `/o/${organizationId}/work`;
+  let target = `/o/${organizationId}/work?view=list`;
   try {
     // The browser asks for the box to be ticked, and so does this.
     if (form.get('confirm') !== 'yes') throw new AppError('INVALID_INPUT');
     await removeSavedView(database, context, idOf(form, 'id'));
   } catch (error) {
-    target = `${target}?error=${codeOf(error)}`;
+    target = `${target}&error=${codeOf(error)}`;
   }
   redirect(target);
 }

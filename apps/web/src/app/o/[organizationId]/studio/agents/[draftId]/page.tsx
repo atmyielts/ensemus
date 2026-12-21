@@ -479,7 +479,7 @@ export default async function AgentDraftPage({
                       {t(
                         'Because of what it may do, a second owner or admin has to check this one.',
                       )}{' '}
-                      <Link href={`/o/${organizationId}/people#invite-heading`}>
+                      <Link href={`/o/${organizationId}/people?show=invitations`}>
                         {t('Invite someone')}
                       </Link>
                     </>

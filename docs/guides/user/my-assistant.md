@@ -17,11 +17,11 @@ Everyone in the company can have an assistant of their own. You say what you nee
 
 ## Ask for something
 
-1. Open **Home** or **My assistant**.
-2. Write what you need, for example "reply to the customer about their order". On **My assistant**, the ideas under the box put the first words in for you.
+1. Press **New chat** at the top of the menu. This page also opens when you sign in.
+2. Write what you need, for example "reply to the customer about their order". The ideas under the box put the first words in for you.
 3. Under the text, choose who can see it, and press **Send** (the arrow). On a computer, Enter sends too, and Shift+Enter starts a new line.
 
-The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your latest conversations are in the menu, by day, and all of them are under the current one. **New conversation**, at the top of the menu, starts another. To call a conversation something else, open **Rename this conversation** in it. When you need nothing more, press **Mark as done**.
+The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your latest conversations are in the menu, by day, and **All conversations** opens the rest. **New chat** starts another. To call a conversation something else, open the three dots beside it in the menu and choose **Rename**, or open **Rename this conversation** in it. When you need nothing more, press **Mark as done**.
 
 ## Approve what it wants to send
 
@@ -78,7 +78,7 @@ Nothing is skipped: these are the same rehearsal, review and checks as in the Au
 - **People approve their own assistant's everyday email** can be turned on by an owner only. Email in confidential work, and email where you require two people, still goes to someone else.
 - **Allow voice** covers the microphone and Telegram.
 
-**Administration**, then **Assistant conversations** shows who has asked what, and what came of it.
+**Activity** in the menu shows owners and admins who has asked what, and what came of it.
 
 ## When something is refused
 

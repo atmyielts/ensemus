@@ -128,10 +128,15 @@ for (const [name, language] of [
     const problems: Record<string, unknown> = {};
     for (const path of [
       '',
+      '/assistant',
       '/work',
+      '/work?view=list',
       '/approvals',
       '/inbox',
       '/people',
+      '/people?show=teams',
+      '/people?show=invitations',
+      '/objects',
       '/clients',
       '/knowledge',
       '/assistants',

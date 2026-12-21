@@ -33,7 +33,7 @@ for (const javaScriptEnabled of [true, false])
         });
       }),
     ).toBe(true);
-    await expect(sections.getByRole('link', { name: 'Sources', exact: true })).toHaveAttribute(
+    await expect(sections.getByRole('link', { name: 'Documents', exact: true })).toHaveAttribute(
       'aria-current',
       'page',
     );

@@ -26,7 +26,11 @@ export function jumpTo(
   const places: Place[] = groups.flatMap((group) =>
     group.items.flatMap((item) => [
       { href: item.href, label: item.label, within: group.label },
-      ...(item.children ?? []).map(({ href, label }) => ({ href, label, within: item.label })),
+      ...[...(item.children ?? []), ...(item.tabs ?? [])].map(({ href, label }) => ({
+        href,
+        label,
+        within: item.label,
+      })),
     ]),
   );
   for (const { id, title } of chats) places.push({ href: `${base}/assistant/${id}`, label: title });

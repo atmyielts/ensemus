@@ -9,7 +9,7 @@ export const BLOCK_NAME: Readonly<Record<Exclude<BlockKind, 'note'>, string>> = 
   pulse: 'Across the company',
   decisions: 'Your decisions',
   shortcuts: 'Shortcuts',
-  records: 'Custom records',
+  records: 'Tables',
   clients: 'Recent clients',
   start: 'First steps',
 });

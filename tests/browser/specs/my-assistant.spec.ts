@@ -57,12 +57,13 @@ test('says who can switch it on, and keeps a name to the person who gave it', as
   await main.getByText('Make it yours').click();
   await main.getByLabel('What you call it').fill('Dilnoza');
   await main.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Dilnoza' })).toBeVisible();
+  await expect(main.getByText('Make it yours: Dilnoza', { exact: true })).toBeVisible();
   expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(0);
 
   const other = await open(owner);
   await other.goto(mine);
-  await expect(other.getByRole('heading', { level: 1, name: 'My assistant' })).toBeVisible();
+  await expect(other.getByText('Make it yours', { exact: true })).toBeVisible();
+  await expect(other.getByRole('main')).not.toContainText('Dilnoza');
 });
 
 test('only owners and admins reach the settings and other people’s conversations', async ({

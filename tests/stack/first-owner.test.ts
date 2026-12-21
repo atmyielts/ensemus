@@ -265,9 +265,9 @@ describe('a first owner on a default install (ID-01)', () => {
           confirm: 'yes',
         },
       );
-      expect(confirmed.headers.get('location')).toBe(people);
+      expect(confirmed.headers.get('location')).toBe(`${people}?show=invitations`);
       expect((await visit(`${here}?state=waiting`, jar)).headers.get('location')).toBe(
-        `/o/${organization}`,
+        `/o/${organization}/assistant`,
       );
       expect((await read(`/o/${organization}`, jar)).status).toBe(200);
     });

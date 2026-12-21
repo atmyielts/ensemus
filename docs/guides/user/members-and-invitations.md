@@ -41,7 +41,7 @@ If you are signed in with the wrong account, choose **Use a different account**.
 
 Someone who holds a link and has an account with the invited address has not proven the address is theirs. So they wait.
 
-1. The person who invited them sees **Someone is asking to join, and needs confirming** in their **Inbox**. Their invitation says **Asking to join** on **People and teams**.
+1. The person who invited them sees **Someone is asking to join, and needs confirming** in their **Inbox**. Their invitation says **Asking to join** on **People and teams**, under **Invitations**.
 2. Check with that person directly. Any owner or admin can confirm.
 3. Press **Let them join**, tick the box, and press **Let them join** again. The box names their address and says: "Someone holding this link signed in with this address, but nothing has proven the address is theirs. Only confirm if you have checked with them."
 

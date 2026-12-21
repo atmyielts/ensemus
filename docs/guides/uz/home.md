@@ -35,8 +35,8 @@ Bu yerda barça oçiq vazifalaringiz, jumladan e’tibor talab qiladiganlari ham
 
 ## Nimalar kórsatilmaydi
 
-- Bu bólimlarda faqat siz mas’ul bólgan yoki qatnaşayotgan vazifalar turadi. Kórişga ruxsatingiz bor boşqa vazifalar **Vazifalar** sahifasida turadi. Ayrimlarining nomi **Kompaniya bóyiça** bólimida ham çiqişi mumkin.
-- **Bajarildi** va **Tóxtatilgan** holatidagi vazifalar kórsatilmaydi. Ularni **Vazifalar** sahifasida **Holat** filtri bilan toping.
+- Bu bólimlarda faqat siz mas’ul bólgan yoki qatnaşayotgan vazifalar turadi. Kórişga ruxsatingiz bor boşqa vazifalar **Vazifalar** sahifasining **Barça vazifalar** bólimida turadi. Ayrimlarining nomi **Kompaniya bóyiça** bólimida ham çiqişi mumkin.
+- **Bajarildi** va **Tóxtatilgan** holatidagi vazifalar kórsatilmaydi. Ularni **Vazifalar** sahifasining **Barça vazifalar** bólimida **Holat** filtri bilan toping.
 - Muammolarning hammasi kórsatilmaydi. **Kompaniya bóyiça** bólimida kópi bilan uçtasi yoziladi, qolganini **Kompaniya holatini oçiş** havolasi orqali kórasiz.
 - Hamma ózgariş darhol kórinmaydi. Ózingizga tegişli biror narsa ózgarsa, sahifa ózi yangilanadi. Siz qatnaşmayotgan vazifalardagi ózgarişlarni kóriş uçun sahifani yangilang. [Sahifaning óz-ózidan yangilanişi va qayta ulaniş](live-status.md) sahifasiga qarang.
 

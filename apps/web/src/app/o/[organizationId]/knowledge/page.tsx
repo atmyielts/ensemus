@@ -2,6 +2,7 @@ import { Card } from '@/components/ui/card';
 import { AppError } from '@ensemus/application';
 import { listSources } from '@ensemus/application/knowledge/sources';
 import { can } from '@ensemus/domain/policy';
+import { FileTextIcon } from 'lucide-react';
 import Link from 'next/link';
 import {
   PageHead,
@@ -75,7 +76,13 @@ export default async function KnowledgePage({
             <ul className="list">
               {page.items.map((source) => (
                 <li key={source.id}>
-                  <div>
+                  <span
+                    aria-hidden="true"
+                    className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"
+                  >
+                    <FileTextIcon className="size-4.5" />
+                  </span>
+                  <div className="min-w-0 flex-1">
                     <Link href={`${base}/sources/${source.id}`}>
                       {source.title ?? t('Source with limited access')}
                     </Link>

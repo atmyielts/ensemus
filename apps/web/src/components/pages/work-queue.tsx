@@ -243,7 +243,7 @@ export function WorkQueue({
             : view === 'attention' && mine.attentionHasMore) && (
             <p className="queue-more">
               {t.parts('More work is available. {link}', {
-                link: <Link href={`${base}/work`}>{t('Open all work')}</Link>,
+                link: <Link href={`${base}/work?view=list`}>{t('Open all work')}</Link>,
               })}
             </p>
           )}

@@ -100,9 +100,9 @@ The status changes when the plan actually starts. If nothing has picked it up af
 
 ## Find work
 
-**Work** lists everything you have access to, newest first, with **Status**, **Done when** and **Due**. The owner is under the title, with the sensitivity unless it is **Internal**. Choose a **Status** and press **Filter** to narrow it. **Next page** shows more.
+**Work** opens on what is on you. **All work** lists everything you have access to, newest first, with **Status**, **Done when** and **Due**. The owner is under the title, with the sensitivity unless it is **Internal**. Choose a **Status** and press **Filter** to narrow it. **Next page** shows more.
 
-**My tasks** shows only what is still open and concerns you. **For me** is what you own, and **From me** is what you asked others to do. What is late comes first, then what is due today. What you have finished is one link below.
+**For me** is what you own, and **From me** is what you asked others to do. What is late comes first, then what is due today, later, and without a date. What you finished lately is at the bottom.
 
 When someone you gave work to comments on it, you are told in your **Inbox**.
 

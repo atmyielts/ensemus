@@ -1,5 +1,14 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import Link from 'next/link';
 import { SearchIcon, XIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -16,26 +25,86 @@ import { Label } from '@/components/ui/label';
 import { useText } from '@/components/words';
 import type { NavGroup } from '@/components/navigation-model';
 import { jumpTo } from '@/lib/jump';
+import { cn } from '@/lib/utils';
 import type { ChatLink } from '@/components/chat-list';
-/** The real search page remains the native link target; the dialog is an optional keyboard shortcut. */
+type Search = {
+  open: boolean;
+  start: (trigger: HTMLAnchorElement) => void;
+  register: (trigger: HTMLAnchorElement | null) => (() => void) | undefined;
+};
+const SearchBox = createContext<Search | null>(null);
+
+/** Opens the search box. The real search page stays the link's own target, for whoever has no scripts. */
+export function SearchTrigger({
+  base,
+  className,
+  children,
+}: {
+  base: string;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const t = useText('shell');
+  const search = useContext(SearchBox);
+  return (
+    <Button
+      asChild
+      variant="outline"
+      className={cn(
+        'workspace-search-trigger h-8 gap-2 border-transparent bg-transparent px-2 text-xs text-muted-foreground',
+        className,
+      )}
+    >
+      <Link
+        ref={search?.register}
+        href={`${base}/search`}
+        title={t('Search')}
+        aria-haspopup="dialog"
+        aria-expanded={search?.open ?? false}
+        onClick={(event) => {
+          if (
+            !search ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+          )
+            return;
+          event.preventDefault();
+          search.start(event.currentTarget);
+        }}
+      >
+        <SearchIcon aria-hidden="true" />
+        {children ?? <span className="workspace-search-label">{t('Search')}</span>}
+      </Link>
+    </Button>
+  );
+}
+
+/** One search box for the whole workspace, opened by any trigger inside it or by the keyboard. */
 export function WorkspaceSearch({
   base,
   groups,
   chats,
+  children,
 }: {
   base: string;
   groups: readonly NavGroup[];
   chats: readonly ChatLink[];
+  children: ReactNode;
 }) {
   const t = useText('shell');
   const [open, setOpen] = useState(false),
     [words, setWords] = useState(''),
     first = useRef<HTMLAnchorElement>(null),
-    trigger = useRef<HTMLAnchorElement>(null);
+    triggers = useRef(new Set<HTMLAnchorElement>()),
+    opener = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
+        opener.current = null;
         setWords('');
         setOpen((value) => !value);
       }
@@ -43,6 +112,18 @@ export function WorkspaceSearch({
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
   }, []);
+  const register = useCallback((trigger: HTMLAnchorElement | null) => {
+    if (!trigger) return;
+    triggers.current.add(trigger);
+    return () => {
+      triggers.current.delete(trigger);
+    };
+  }, []);
+  const start = useCallback((trigger: HTMLAnchorElement) => {
+    opener.current = trigger;
+    setOpen(true);
+  }, []);
+  const search = useMemo(() => ({ open, start, register }), [open, start, register]);
   const found = jumpTo(words, groups, chats, base);
   return (
     <Dialog
@@ -52,45 +133,15 @@ export function WorkspaceSearch({
         setWords('');
       }}
     >
-      <Button
-        asChild
-        variant="outline"
-        className="workspace-search-trigger h-8 gap-2 border-transparent bg-transparent px-2 text-xs text-muted-foreground"
-      >
-        <Link
-          ref={trigger}
-          href={`${base}/search`}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          onClick={(event) => {
-            if (
-              event.button !== 0 ||
-              event.metaKey ||
-              event.ctrlKey ||
-              event.shiftKey ||
-              event.altKey
-            )
-              return;
-            event.preventDefault();
-            setOpen(true);
-          }}
-        >
-          <SearchIcon aria-hidden="true" />
-          <span className="workspace-search-label">{t('Search')}</span>
-          <kbd
-            aria-hidden="true"
-            className="workspace-search-shortcut rounded border border-border px-1 font-mono text-[10px]"
-          >
-            ⌘ K
-          </kbd>
-        </Link>
-      </Button>
+      <SearchBox.Provider value={search}>{children}</SearchBox.Provider>
       <DialogContent
         className="sm:max-w-xl"
         showCloseButton={false}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
-          trigger.current?.focus();
+          // The one that opened it, or after the keyboard the one that is on the screen.
+          const shown = [...triggers.current].find((each) => each.offsetParent !== null);
+          (opener.current ?? shown)?.focus();
         }}
       >
         <DialogHeader>
@@ -145,7 +196,9 @@ export function WorkspaceSearch({
             </nav>
           )}
           <div className="flex items-center justify-between gap-4">
-            <span className="font-mono text-xs text-muted-foreground">{t('Esc to close')}</span>
+            <span className="font-mono text-xs text-muted-foreground">
+              {t('Esc to close')} · ⌘ K
+            </span>
             <Button type="submit">{t('Search')}</Button>
           </div>
         </form>

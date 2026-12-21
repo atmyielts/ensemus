@@ -27,7 +27,9 @@ for (const theme of ['light', 'dark'] as const)
       const base = `/o/${world.organization}`;
       const destinations = [
         ['home', base],
-        ['work-list', `${base}/work`],
+        ['my-tasks', `${base}/work`],
+        ['work-list', `${base}/work?view=list`],
+        ['chat', `${base}/assistant`],
         ['long-work-detail', `${base}/work/${world.work.long}`],
         ['approvals', `${base}/approvals`],
         ['approval', `${base}/approvals/${world.approvals.holding}`],
@@ -124,9 +126,9 @@ test('the grouped workspace navigation works without JavaScript on a narrow scre
 }) => {
   const page = await open(world.alice, { javaScriptEnabled: false, width: 320, height: 900 });
   const base = `/o/${world.organization}`;
-  await page.goto(base);
+  await page.goto(`${base}/assistant`);
   const shortcuts = page.getByRole('navigation', { name: 'Workspace shortcuts' });
-  await expect(shortcuts.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute(
+  await expect(shortcuts.getByRole('link', { name: 'My assistant', exact: true })).toHaveAttribute(
     'aria-current',
     'page',
   );

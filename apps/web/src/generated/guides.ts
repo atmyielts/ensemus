@@ -561,11 +561,35 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "On wider screens, use the menu on the left to move between workspace pages. On phones, "
+            "v": "On wider screens, use the menu on the left. "
           },
           {
             "t": "strong",
-            "v": "Home"
+            "v": "New chat"
+          },
+          {
+            "t": "text",
+            "v": " is at the top, then what you do every day, your "
+          },
+          {
+            "t": "strong",
+            "v": "Tables"
+          },
+          {
+            "t": "text",
+            "v": ", your company, and everything else under "
+          },
+          {
+            "t": "strong",
+            "v": "More"
+          },
+          {
+            "t": "text",
+            "v": ". The pages inside an area are tabs under its title. On phones, "
+          },
+          {
+            "t": "strong",
+            "v": "My assistant"
           },
           {
             "t": "text",
@@ -1517,11 +1541,35 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Katta ekranda sahifalarni çap tomondagi menyudan oçasiz. Telefonda "
+                "v": "Katta ekranda sahifalarni çap tomondagi menyudan oçasiz. Tepada "
               },
               {
                 "t": "strong",
-                "v": "Boş sahifa"
+                "v": "Yangi suhbat"
+              },
+              {
+                "t": "text",
+                "v": ", undan keyin har kungi işlar, "
+              },
+              {
+                "t": "strong",
+                "v": "Reyestrlar"
+              },
+              {
+                "t": "text",
+                "v": ", kompaniyangiz bólimlari va "
+              },
+              {
+                "t": "strong",
+                "v": "Yana"
+              },
+              {
+                "t": "text",
+                "v": " ostida qolgan hammasi turadi. Bólim içidagi sahifalar uning sarlavhasi ostida turadi. Telefonda "
+              },
+              {
+                "t": "strong",
+                "v": "Yordamçim"
               },
               {
                 "t": "text",
@@ -2485,11 +2533,35 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "На широких экранах переходите между страницами через меню слева. На телефоне "
+                "v": "На широких экранах переходите между страницами через меню слева. Вверху "
               },
               {
                 "t": "strong",
-                "v": "Главная"
+                "v": "Новый чат"
+              },
+              {
+                "t": "text",
+                "v": ", затем ежедневные дела, "
+              },
+              {
+                "t": "strong",
+                "v": "Реестры"
+              },
+              {
+                "t": "text",
+                "v": ", разделы компании, а остальное под заголовком "
+              },
+              {
+                "t": "strong",
+                "v": "Ещё"
+              },
+              {
+                "t": "text",
+                "v": ". Страницы внутри раздела открываются вкладками под его названием. На телефоне "
+              },
+              {
+                "t": "strong",
+                "v": "Мой ассистент"
               },
               {
                 "t": "text",
@@ -3393,6 +3465,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "All work"
+            },
+            {
+              "t": "text",
               "v": ", and "
             },
             {
@@ -3428,6 +3508,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             {
               "t": "strong",
               "v": "Work"
+            },
+            {
+              "t": "text",
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "All work"
             },
             {
               "t": "text",
@@ -3970,7 +4058,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida turadi. Ayrimlarining nomi "
+                  "v": " sahifasining "
+                },
+                {
+                  "t": "strong",
+                  "v": "Barça vazifalar"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimida turadi. Ayrimlarining nomi "
                 },
                 {
                   "t": "strong",
@@ -4004,7 +4100,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida "
+                  "v": " sahifasining "
+                },
+                {
+                  "t": "strong",
+                  "v": "Barça vazifalar"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimida "
                 },
                 {
                   "t": "strong",
@@ -4559,6 +4663,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
+                  "v": " на вкладке "
+                },
+                {
+                  "t": "strong",
+                  "v": "Все задачи"
+                },
+                {
+                  "t": "text",
                   "v": ", а некоторые из них могут быть названы в разделе "
                 },
                 {
@@ -4594,6 +4706,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 {
                   "t": "strong",
                   "v": "Задачи"
+                },
+                {
+                  "t": "text",
+                  "v": " на вкладке "
+                },
+                {
+                  "t": "strong",
+                  "v": "Все задачи"
                 },
                 {
                   "t": "text",
@@ -5026,13 +5146,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             [
               {
                 "t": "strong",
-                "v": "Custom records"
+                "v": "Tables"
               }
             ],
             [
               {
                 "t": "text",
-                "v": "The latest records of one type"
+                "v": "The latest records of one table"
               }
             ]
           ],
@@ -7088,6 +7208,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
+              "v": ", under "
+            },
+            {
+              "t": "strong",
+              "v": "Invitations"
+            },
+            {
+              "t": "text",
               "v": "."
             }
           ],
@@ -7767,7 +7895,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida taklif yonida "
+                  "v": " sahifasining "
+                },
+                {
+                  "t": "strong",
+                  "v": "Takliflar"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimida taklif yonida "
                 },
                 {
                   "t": "strong",
@@ -8478,7 +8614,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " у приглашения указано "
+                  "v": ", на вкладке "
+                },
+                {
+                  "t": "strong",
+                  "v": "Приглашения"
+                },
+                {
+                  "t": "text",
+                  "v": ", у приглашения указано "
                 },
                 {
                   "t": "strong",
@@ -8900,7 +9044,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " shows who is here, and how they are organized."
+            "v": " shows who is here, and how they are organized. Its tabs are "
+          },
+          {
+            "t": "strong",
+            "v": "People"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "strong",
+            "v": "Teams"
+          },
+          {
+            "t": "text",
+            "v": " and, for owners and admins, "
+          },
+          {
+            "t": "strong",
+            "v": "Invitations"
+          },
+          {
+            "t": "text",
+            "v": "."
           }
         ]
       },
@@ -9608,7 +9776,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Owners and admins can create and arrange teams."
+            "v": "Open the "
+          },
+          {
+            "t": "strong",
+            "v": "Teams"
+          },
+          {
+            "t": "text",
+            "v": " tab. Owners and admins can create and arrange teams."
           }
         ]
       },
@@ -10828,8 +11004,12 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
+                "t": "strong",
+                "v": "Jamoalar"
+              },
+              {
                 "t": "text",
-                "v": "Jamoalarni taşkilot egalari va administratorlar yaratadi va tartibga soladi."
+                "v": " bólimini oçing. Jamoalarni taşkilot egalari va administratorlar yaratadi va tartibga soladi."
               }
             ]
           },
@@ -12050,7 +12230,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Создавать команды и менять их структуру могут владельцы и администраторы."
+                "v": "Откройте вкладку "
+              },
+              {
+                "t": "strong",
+                "v": "Команды"
+              },
+              {
+                "t": "text",
+                "v": ". Создавать команды и менять их структуру могут владельцы и администраторы."
               }
             ]
           },
@@ -13778,6 +13966,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
+            "v": " opens on what is on you. "
+          },
+          {
+            "t": "strong",
+            "v": "All work"
+          },
+          {
+            "t": "text",
             "v": " lists everything you have access to, newest first, with "
           },
           {
@@ -13843,14 +14039,6 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "strong",
-            "v": "My tasks"
-          },
-          {
-            "t": "text",
-            "v": " shows only what is still open and concerns you. "
-          },
-          {
-            "t": "strong",
             "v": "For me"
           },
           {
@@ -13863,7 +14051,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": " is what you asked others to do. What is late comes first, then what is due today. What you have finished is one link below."
+            "v": " is what you asked others to do. What is late comes first, then what is due today, later, and without a date. What you finished lately is at the bottom."
           }
         ]
       },
@@ -15464,7 +15652,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " sahifasida siz kóra oladigan barça vazifalar turadi, eng yangisi birinçi. Ustunlari: "
+                "v": " sahifasi sizga berilgan vazifalar bilan oçiladi. "
+              },
+              {
+                "t": "strong",
+                "v": "Barça vazifalar"
+              },
+              {
+                "t": "text",
+                "v": " bólimida siz kóra oladigan hammasi turadi, eng yangisi birinçi. Ustunlari: "
               },
               {
                 "t": "strong",
@@ -15529,19 +15725,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Vazifalarim"
-              },
-              {
-                "t": "text",
-                "v": " bólimida faqat sizga tegişli, hali tugamagan vazifalar turadi. "
-              },
-              {
-                "t": "strong",
                 "v": "Menga berilgan"
               },
               {
                 "t": "text",
-                "v": " ostida ózingiz mas’ul bólganlari, "
+                "v": " bólimida ózingiz mas’ul bólgan, "
               },
               {
                 "t": "strong",
@@ -15549,7 +15737,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " ostida boşqalarga topşirganlaringiz. Avval muddati ótganlari, keyin bugungilari keladi. Bajarganlaringizga pastdagi havola orqali ótasiz."
+                "v": " bólimida boşqalarga topşirgan vazifalaringiz turadi. Avval muddati ótganlari, keyin bugungilari, undan keyin qolganlari va muddatsizlari keladi. Yaqinda bajarganlaringiz eng pastda turadi."
               }
             ]
           },
@@ -17182,11 +17370,19 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "В списке "
+                "v": "Раздел "
               },
               {
                 "t": "strong",
                 "v": "Задачи"
+              },
+              {
+                "t": "text",
+                "v": " открывается на ваших задачах. На вкладке "
+              },
+              {
+                "t": "strong",
+                "v": "Все задачи"
               },
               {
                 "t": "text",
@@ -17255,14 +17451,6 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "strong",
-                "v": "Мои задачи"
-              },
-              {
-                "t": "text",
-                "v": " показывают только то, что ещё не закончено и касается вас. "
-              },
-              {
-                "t": "strong",
                 "v": "Мне"
               },
               {
@@ -17275,7 +17463,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " — то, что вы поручили другим. Сначала идут просроченные, затем те, у которых срок сегодня. Выполненные открываются по ссылке внизу."
+                "v": " — то, что вы поручили другим. Сначала идут просроченные, затем со сроком сегодня, позже и без срока. Недавно выполненные стоят в самом низу."
               }
             ]
           },
@@ -19114,7 +19302,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "Open "
             },
             {
               "t": "strong",
@@ -19122,7 +19310,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ", filter the list the way you want it, and press "
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "All work"
+            },
+            {
+              "t": "text",
+              "v": ". Filter the list the way you want it, and press "
             },
             {
               "t": "strong",
@@ -19257,7 +19453,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "On "
+              "v": "Open "
             },
             {
               "t": "strong",
@@ -19265,7 +19461,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "text",
-              "v": ", filter the list to the work you want to change."
+              "v": ", then "
+            },
+            {
+              "t": "strong",
+              "v": "All work"
+            },
+            {
+              "t": "text",
+              "v": ". Filter the list to the work you want to change."
             }
           ],
           [
@@ -19398,7 +19602,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida róyxat uçun kerakli filtrlarni tanlang va "
+                  "v": " sahifasida "
+                },
+                {
+                  "t": "strong",
+                  "v": "Barça vazifalar"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimini oçing. Róyxat uçun kerakli filtrlarni tanlang va "
                 },
                 {
                   "t": "strong",
@@ -19533,7 +19745,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " sahifasida ózgartirmoqçi bólgan vazifalarni filtr bilan ajratib oling."
+                  "v": " sahifasida "
+                },
+                {
+                  "t": "strong",
+                  "v": "Barça vazifalar"
+                },
+                {
+                  "t": "text",
+                  "v": " bólimini oçing. Ózgartirmoqçi bólgan vazifalarni filtr bilan ajratib oling."
                 }
               ],
               [
@@ -19654,7 +19874,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "На странице "
+                  "v": "Откройте "
                 },
                 {
                   "t": "strong",
@@ -19662,7 +19882,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " настройте фильтр списка так, как вам нужно, и нажмите "
+                  "v": ", затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Все задачи"
+                },
+                {
+                  "t": "text",
+                  "v": ". Настройте фильтр списка так, как вам нужно, и нажмите "
                 },
                 {
                   "t": "strong",
@@ -19793,7 +20021,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "На странице "
+                  "v": "Откройте "
                 },
                 {
                   "t": "strong",
@@ -19801,7 +20029,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " отфильтруйте список так, чтобы в нём были задачи, которые вы хотите изменить."
+                  "v": ", затем "
+                },
+                {
+                  "t": "strong",
+                  "v": "Все задачи"
+                },
+                {
+                  "t": "text",
+                  "v": ". Отфильтруйте список так, чтобы в нём были задачи, которые вы хотите изменить."
                 }
               ],
               [
@@ -80697,11 +80933,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Custom records"
+            "v": "Tables"
           },
           {
             "t": "text",
-            "v": ". A record type says which fields there are. A record is one entry, such as one supplier."
+            "v": ", and each one is in the menu under its own name. A record type says which fields there are. A record is one entry, such as one supplier."
           }
         ]
       },
@@ -80837,11 +81073,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             },
             {
               "t": "strong",
-              "v": "Custom records"
+              "v": "Tables"
             },
             {
               "t": "text",
-              "v": " and press "
+              "v": " in the menu and press "
             },
             {
               "t": "strong",
@@ -81041,7 +81277,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Custom records"
+            "v": "Tables"
           },
           {
             "t": "text",
@@ -81179,15 +81415,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "Open "
+            "v": "Above the table are "
           },
           {
             "t": "strong",
-            "v": "Filter, group and hide columns"
+            "v": "Filter"
           },
           {
             "t": "text",
-            "v": " to choose what the table shows, then press "
+            "v": ", "
+          },
+          {
+            "t": "strong",
+            "v": "Sort"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "strong",
+            "v": "Group"
+          },
+          {
+            "t": "text",
+            "v": ", "
+          },
+          {
+            "t": "strong",
+            "v": "Hidden columns"
+          },
+          {
+            "t": "text",
+            "v": " and "
+          },
+          {
+            "t": "strong",
+            "v": "Find by name"
+          },
+          {
+            "t": "text",
+            "v": ". Open one, choose, and press "
           },
           {
             "t": "strong",
@@ -81195,7 +81463,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "text",
-            "v": ":"
+            "v": ". "
+          },
+          {
+            "t": "strong",
+            "v": "Show everything again"
+          },
+          {
+            "t": "text",
+            "v": " clears all of it."
+          }
+        ]
+      },
+      {
+        "b": "p",
+        "inline": [
+          {
+            "t": "text",
+            "v": "What each one does:"
           }
         ]
       },
@@ -81301,7 +81586,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "To change the order, choose one under "
+            "v": "To change the order, open "
+          },
+          {
+            "t": "strong",
+            "v": "Sort"
+          },
+          {
+            "t": "text",
+            "v": ", choose one under "
           },
           {
             "t": "strong",
@@ -81313,7 +81606,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           },
           {
             "t": "strong",
-            "v": "Sort records"
+            "v": "Show these records"
           },
           {
             "t": "text",
@@ -81337,7 +81630,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "Open the type and press "
+              "v": "Open the table, press the three dots at the end of the row above it ("
+            },
+            {
+              "t": "strong",
+              "v": "More for this table"
+            },
+            {
+              "t": "text",
+              "v": "), and choose "
             },
             {
               "t": "strong",
@@ -82481,15 +82782,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Jadvalda nima kórinişini tanlaş uçun "
+                "v": "Jadval ustida "
               },
               {
                 "t": "strong",
-                "v": "Filtr, guruhlaş va ustunlarni yaşiriş"
+                "v": "Filtrlaş"
               },
               {
                 "t": "text",
-                "v": " bólimini oçing, keyin "
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "Tartib"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "Guruhlaş"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "Yaşirilgan ustunlar"
+              },
+              {
+                "t": "text",
+                "v": " va "
+              },
+              {
+                "t": "strong",
+                "v": "Nomi bóyiça qidiriş"
+              },
+              {
+                "t": "text",
+                "v": " turadi. Birini oçing, keraklisini tanlang va "
               },
               {
                 "t": "strong",
@@ -82497,7 +82830,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing:"
+                "v": " tugmasini bosing. "
+              },
+              {
+                "t": "strong",
+                "v": "Hammasini qayta kórsatiş"
+              },
+              {
+                "t": "text",
+                "v": " tanlaganlaringizni bekor qiladi."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Har biri nima qiladi:"
               }
             ]
           },
@@ -82603,6 +82953,14 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
+                "v": "Tartib"
+              },
+              {
+                "t": "text",
+                "v": " bólimini oçing, "
+              },
+              {
+                "t": "strong",
                 "v": "Saralaş"
               },
               {
@@ -82611,7 +82969,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "strong",
-                "v": "Yozuvlarni saralaş"
+                "v": "Yozuvlarni kórsatiş"
               },
               {
                 "t": "text",
@@ -82635,7 +82993,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Reyestrni oçing va "
+                  "v": "Reyestrni oçing, jadval ustidagi qator oxiridagi uç nuqtani ("
+                },
+                {
+                  "t": "strong",
+                  "v": "Reyestr bilan boşqa amallar"
+                },
+                {
+                  "t": "text",
+                  "v": ") bosing va "
                 },
                 {
                   "t": "strong",
@@ -82643,7 +83009,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
                 },
                 {
                   "t": "text",
-                  "v": " tugmasini bosing."
+                  "v": " bandini tanlang."
                 }
               ],
               [
@@ -83775,15 +84141,47 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Чтобы выбрать, что показывает таблица, откройте "
+                "v": "Над таблицей расположены "
               },
               {
                 "t": "strong",
-                "v": "Отбор, группы и скрытие столбцов"
+                "v": "Отфильтровать"
               },
               {
                 "t": "text",
-                "v": ", а затем нажмите "
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "Сортировка"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "Группировка"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "strong",
+                "v": "Скрытые столбцы"
+              },
+              {
+                "t": "text",
+                "v": " и "
+              },
+              {
+                "t": "strong",
+                "v": "Поиск по названию"
+              },
+              {
+                "t": "text",
+                "v": ". Откройте нужное, сделайте выбор и нажмите "
               },
               {
                 "t": "strong",
@@ -83791,7 +84189,24 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": ":"
+                "v": ". "
+              },
+              {
+                "t": "strong",
+                "v": "Снова показать всё"
+              },
+              {
+                "t": "text",
+                "v": " сбрасывает выбор."
+              }
+            ]
+          },
+          {
+            "b": "p",
+            "inline": [
+              {
+                "t": "text",
+                "v": "Что делает каждый пункт:"
               }
             ]
           },
@@ -83897,7 +84312,7 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Чтобы изменить порядок, выберите его в поле "
+                "v": "Чтобы изменить порядок, откройте "
               },
               {
                 "t": "strong",
@@ -83905,11 +84320,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " и нажмите "
+                "v": ", выберите его и нажмите "
               },
               {
                 "t": "strong",
-                "v": "Сортировать записи"
+                "v": "Показать записи"
               },
               {
                 "t": "text",
@@ -83933,7 +84348,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Откройте реестр и нажмите "
+                  "v": "Откройте реестр, нажмите три точки в конце строки над таблицей ("
+                },
+                {
+                  "t": "strong",
+                  "v": "Другие действия с реестром"
+                },
+                {
+                  "t": "text",
+                  "v": ") и выберите "
                 },
                 {
                   "t": "strong",
@@ -101913,37 +102336,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
           [
             {
               "t": "text",
-              "v": "Open "
+              "v": "Press "
             },
             {
               "t": "strong",
-              "v": "Home"
+              "v": "New chat"
             },
             {
               "t": "text",
-              "v": " or "
-            },
-            {
-              "t": "strong",
-              "v": "My assistant"
-            },
-            {
-              "t": "text",
-              "v": "."
+              "v": " at the top of the menu. This page also opens when you sign in."
             }
           ],
           [
             {
               "t": "text",
-              "v": "Write what you need, for example \"reply to the customer about their order\". On "
-            },
-            {
-              "t": "strong",
-              "v": "My assistant"
-            },
-            {
-              "t": "text",
-              "v": ", the ideas under the box put the first words in for you."
+              "v": "Write what you need, for example \"reply to the customer about their order\". The ideas under the box put the first words in for you."
             }
           ],
           [
@@ -101967,15 +102374,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "text",
-            "v": "The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your latest conversations are in the menu, by day, and all of them are under the current one. "
+            "v": "The conversation shows the answer and the company documents your assistant was given. To go on, write your next message in the box at the bottom. Your latest conversations are in the menu, by day, and "
           },
           {
             "t": "strong",
-            "v": "New conversation"
+            "v": "All conversations"
           },
           {
             "t": "text",
-            "v": ", at the top of the menu, starts another. To call a conversation something else, open "
+            "v": " opens the rest. "
+          },
+          {
+            "t": "strong",
+            "v": "New chat"
+          },
+          {
+            "t": "text",
+            "v": " starts another. To call a conversation something else, open the three dots beside it in the menu and choose "
+          },
+          {
+            "t": "strong",
+            "v": "Rename"
+          },
+          {
+            "t": "text",
+            "v": ", or open "
           },
           {
             "t": "strong",
@@ -102407,19 +102830,11 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
         "inline": [
           {
             "t": "strong",
-            "v": "Administration"
+            "v": "Activity"
           },
           {
             "t": "text",
-            "v": ", then "
-          },
-          {
-            "t": "strong",
-            "v": "Assistant conversations"
-          },
-          {
-            "t": "text",
-            "v": " shows who has asked what, and what came of it."
+            "v": " in the menu shows owners and admins who has asked what, and what came of it."
           }
         ]
       },
@@ -102599,34 +103014,22 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "items": [
               [
                 {
-                  "t": "strong",
-                  "v": "Boş sahifa"
-                },
-                {
                   "t": "text",
-                  "v": " yoki "
+                  "v": "Menyu tepasidagi "
                 },
                 {
                   "t": "strong",
-                  "v": "Yordamçim"
+                  "v": "Yangi suhbat"
                 },
                 {
                   "t": "text",
-                  "v": " bólimini oçing."
+                  "v": " tugmasini bosing. Tizimga kirganingizda ham şu sahifa oçiladi."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Nima kerakligini yozing, masalan: \"mijozga buyurtmasi haqida javob yoz\". "
-                },
-                {
-                  "t": "strong",
-                  "v": "Yordamçim"
-                },
-                {
-                  "t": "text",
-                  "v": " sahifasida maydon ostidagi takliflardan birini bossangiz, dastlabki sózlar ózi yoziladi."
+                  "v": "Nima kerakligini yozing, masalan: \"mijozga buyurtmasi haqida javob yoz\". Maydon ostidagi takliflardan birini bossangiz, dastlabki sózlar ózi yoziladi."
                 }
               ],
               [
@@ -102650,7 +103053,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oxirgi suhbatlar menyuda kunlar bóyiça turadi, hammasi esa joriy suhbat ostida. Boşqasini boşlaş uçun menyu tepasidagi "
+                "v": "Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oxirgi suhbatlar menyuda kunlar bóyiça turadi, qolganlarini "
+              },
+              {
+                "t": "strong",
+                "v": "Barça suhbatlar"
+              },
+              {
+                "t": "text",
+                "v": " oçadi. Boşqasini boşlaş uçun "
               },
               {
                 "t": "strong",
@@ -102658,7 +103069,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               },
               {
                 "t": "text",
-                "v": " tugmasini bosing. Suhbatga boşqa nom beriş uçun uning içidagi "
+                "v": " tugmasini bosing. Suhbatga boşqa nom beriş uçun menyuda uning yonidagi uç nuqtani bosib, "
+              },
+              {
+                "t": "strong",
+                "v": "Nomini ózgartiriş"
+              },
+              {
+                "t": "text",
+                "v": " bandini tanlang yoki suhbat içidagi "
               },
               {
                 "t": "strong",
@@ -103093,20 +103512,16 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "b": "p",
             "inline": [
               {
-                "t": "strong",
-                "v": "Boşqaruv"
-              },
-              {
                 "t": "text",
-                "v": " bólimidagi "
+                "v": "Menyudagi "
               },
               {
                 "t": "strong",
-                "v": "Yordamçilar bilan suhbatlar"
+                "v": "Faollik"
               },
               {
                 "t": "text",
-                "v": " sahifasida kim nima sóragani va natijasi kórinadi."
+                "v": " sahifasida taşkilot egalari va administratorlarga kim nima sóragani va natijasi kórinadi."
               }
             ]
           },
@@ -103287,37 +103702,21 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
               [
                 {
                   "t": "text",
-                  "v": "Откройте раздел "
+                  "v": "Нажмите "
                 },
                 {
                   "t": "strong",
-                  "v": "Главная"
+                  "v": "Новый чат"
                 },
                 {
                   "t": "text",
-                  "v": " или "
-                },
-                {
-                  "t": "strong",
-                  "v": "Мой ассистент"
-                },
-                {
-                  "t": "text",
-                  "v": "."
+                  "v": " вверху меню. Эта же страница открывается при входе."
                 }
               ],
               [
                 {
                   "t": "text",
-                  "v": "Напишите, что нужно, например: «ответь клиенту о его заказе». На странице "
-                },
-                {
-                  "t": "strong",
-                  "v": "Мой ассистент"
-                },
-                {
-                  "t": "text",
-                  "v": " подсказки под полем сами вписывают первые слова."
+                  "v": "Напишите, что нужно, например: «ответь клиенту о его заказе». Подсказки под полем сами вписывают первые слова."
                 }
               ],
               [
@@ -103341,15 +103740,31 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
             "inline": [
               {
                 "t": "text",
-                "v": "В разговоре появятся ответ и документы компании, которые дали ассистенту. Чтобы продолжить, напишите следующее сообщение в поле внизу. Последние разговоры стоят в меню по дням, а все сразу — под текущим. Чтобы начать другой, нажмите "
+                "v": "В разговоре появятся ответ и документы компании, которые дали ассистенту. Чтобы продолжить, напишите следующее сообщение в поле внизу. Последние разговоры стоят в меню по дням, остальные открывает пункт "
               },
               {
                 "t": "strong",
-                "v": "Новый разговор"
+                "v": "Все разговоры"
               },
               {
                 "t": "text",
-                "v": " вверху меню. Чтобы назвать разговор иначе, откройте в нём "
+                "v": ". Чтобы начать другой, нажмите "
+              },
+              {
+                "t": "strong",
+                "v": "Новый чат"
+              },
+              {
+                "t": "text",
+                "v": ". Чтобы назвать разговор иначе, нажмите три точки рядом с ним в меню и выберите "
+              },
+              {
+                "t": "strong",
+                "v": "Переименовать"
+              },
+              {
+                "t": "text",
+                "v": " или откройте в самом разговоре "
               },
               {
                 "t": "strong",

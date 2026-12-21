@@ -93,9 +93,9 @@ Holat reja haqiqatan boşlanganda ózgaradi. Reja bir neça daqiqada boşlanmasa
 
 ## Vazifani topiş
 
-**Vazifalar** sahifasida siz kóra oladigan barça vazifalar turadi, eng yangisi birinçi. Ustunlari: **Holat**, **Qaçon bajarilgan hisoblanadi** va **Muddat**. Vazifa nomi ostida mas’ul xodim va maxfiylik darajasi yoziladi (**Içki** bólsa, yozilmaydi). Róyxatni qisqartiriş uçun **Holat** maydonidan tanlang va **Filtrlaş** tugmasini bosing. Davomini kóriş uçun **Keyingi sahifa** tugmasini bosing.
+**Vazifalar** sahifasi sizga berilgan vazifalar bilan oçiladi. **Barça vazifalar** bólimida siz kóra oladigan hammasi turadi, eng yangisi birinçi. Ustunlari: **Holat**, **Qaçon bajarilgan hisoblanadi** va **Muddat**. Vazifa nomi ostida mas’ul xodim va maxfiylik darajasi yoziladi (**Içki** bólsa, yozilmaydi). Róyxatni qisqartiriş uçun **Holat** maydonidan tanlang va **Filtrlaş** tugmasini bosing. Davomini kóriş uçun **Keyingi sahifa** tugmasini bosing.
 
-**Vazifalarim** bólimida faqat sizga tegişli, hali tugamagan vazifalar turadi. **Menga berilgan** ostida ózingiz mas’ul bólganlari, **Men bergan** ostida boşqalarga topşirganlaringiz. Avval muddati ótganlari, keyin bugungilari keladi. Bajarganlaringizga pastdagi havola orqali ótasiz.
+**Menga berilgan** bólimida ózingiz mas’ul bólgan, **Men bergan** bólimida boşqalarga topşirgan vazifalaringiz turadi. Avval muddati ótganlari, keyin bugungilari, undan keyin qolganlari va muddatsizlari keladi. Yaqinda bajarganlaringiz eng pastda turadi.
 
 Siz vazifa bergan xodim unga izoh yozsa, **Xabarlar** bólimida xabar olasiz.
 

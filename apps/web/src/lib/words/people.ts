@@ -935,4 +935,9 @@ export const PEOPLE: Phrases = {
     ru: 'Номер или название из ваших документов по продажам. Каждое можно использовать один раз.',
   },
   'Let them join': { uz: 'Qóşilişiga ruxsat beriş', ru: 'Впустить' },
+  'Find a person': { uz: 'Xodimni qidiriş', ru: 'Найти сотрудника' },
+  'Nobody here has that name.': {
+    uz: 'Bunday ismli xodim topilmadi.',
+    ru: 'Сотрудника с таким именем нет.',
+  },
 };

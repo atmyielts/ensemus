@@ -14,7 +14,6 @@ export const PLACES = {
   },
   'Connect your email': { uz: 'Poçtangizni ulaş', ru: 'Подключить свою почту' },
   'Give everyone an assistant': { uz: 'Hammaga yordamçi beriş', ru: 'Дать каждому ассистента' },
-  'Pages in {label}': { uz: '{label}: sahifalari', ru: '{label}: страницы' },
   'Client links, contracts and shared inboxes are under {clients}. Ready-made assistants are under {assistants}.':
     {
       uz: 'Mijozlar uçun havolalar, şartnomalar va umumiy poçta qutilari {clients} bólimida. Tayyor yordamçilar {assistants} bólimida.',
@@ -27,6 +26,18 @@ export const PLACES = {
   'What is late, stuck or needs somebody across the company.': {
     uz: 'Kompaniyada nima keçikyapti, nima tóxtab qoldi va nimaga e’tibor kerak.',
     ru: 'Что в компании опаздывает, застряло или требует внимания.',
+  },
+  'Assistants and their skills': {
+    uz: 'Yordamçilar va ularning kónikmalari',
+    ru: 'Ассистенты и их навыки',
+  },
+  'Look for the exact words in your documents.': {
+    uz: 'Hujjatlardan kerakli sózlarni topasiz.',
+    ru: 'Найдите нужные слова в документах.',
+  },
+  'How your clients, work, people and documents are connected.': {
+    uz: 'Mijozlar, vazifalar, xodimlar va hujjatlar ózaro qanday boǵlangani.',
+    ru: 'Как связаны между собой клиенты, задачи, сотрудники и документы.',
   },
   'Everything Ensemus does, on one page.': {
     uz: 'Ensemusning barça imkoniyatlari bitta sahifada.',
@@ -163,5 +174,17 @@ export const PLACES = {
   'How to do each thing, step by step.': {
     uz: 'Har bir işni qanday qiliş kerakligi, qadamma-qadam.',
     ru: 'Как сделать каждую вещь, шаг за шагом.',
+  },
+  'What was found in your documents, checked by a person.': {
+    uz: 'Hujjatlaringizdan topilgan va xodim tekşirgan faktlar.',
+    ru: 'Факты из ваших документов, проверенные человеком.',
+  },
+  'The questions you asked, and the answers you got.': {
+    uz: 'Siz bergan savollar va olgan javoblaringiz.',
+    ru: 'Вопросы, которые вы задали, и полученные ответы.',
+  },
+  'What people ask their assistants, and what comes of it.': {
+    uz: 'Xodimlar yordamçilaridan nima sóraydi va natijasi qanday.',
+    ru: 'О чём сотрудники просят ассистентов и что из этого выходит.',
   },
 } satisfies Phrases;

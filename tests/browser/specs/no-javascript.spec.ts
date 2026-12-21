@@ -139,7 +139,7 @@ test('a file goes up, and an approval is decided', async ({ open, world }) => {
 
 test('the invitation link appears, and only there', async ({ open, world }) => {
   const page = await open(world.quiet, off);
-  await page.goto(`/o/${world.quietOrganization}/people`);
+  await page.goto(`/o/${world.quietOrganization}/people?show=invitations`);
   await page.getByLabel('Email address').fill(`invitee-${randomUUID()}@example.invalid`);
   await page.getByRole('button', { name: 'Create invitation' }).click();
   await expect(page.getByLabel('Invitation link')).toHaveValue(/\/invite\/[A-Za-z0-9_-]{43}$/);
@@ -157,6 +157,8 @@ test('every section of an organization shows its content, not a loading message'
     ['/work/new', 'New work'],
     ['/approvals', 'Approvals'],
     ['/people', 'People and teams'],
+    ['/people?show=teams', 'People and teams'],
+    ['/objects', 'Tables'],
     ['/clients', 'Clients and projects'],
     ['/inbox', 'Inbox'],
   ];
@@ -169,7 +171,7 @@ test('every section of an organization shows its content, not a loading message'
 
 test('the status filter works', async ({ open, world }) => {
   const page = await open(world.alice, off);
-  await page.goto(`/o/${world.organization}/work`);
+  await page.goto(`/o/${world.organization}/work?view=list`);
   await page
     .getByRole('combobox', { name: 'Status', exact: true })
     .selectOption({ label: 'Failed' });

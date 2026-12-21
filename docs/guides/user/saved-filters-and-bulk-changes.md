@@ -15,7 +15,7 @@ tests: []
 
 ## Save a filter
 
-1. On **Work**, filter the list the way you want it, and press **Filter**.
+1. Open **Work**, then **All work**. Filter the list the way you want it, and press **Filter**.
 2. Under the list, in **Saved filters**, type a name and press **Save filter**.
 
 Your saved filters are listed there by name. Press one to open the list filtered that way again. It shows the work as it is now, and only what you can see.
@@ -28,7 +28,7 @@ Your saved filters are yours alone. Nobody else in your company sees them.
 
 ## Change several pieces of work at once
 
-1. On **Work**, filter the list to the work you want to change.
+1. Open **Work**, then **All work**. Filter the list to the work you want to change.
 2. Under the list, press **Change several of these at once**.
 3. Tick the work to change. Only work you may change is listed.
 4. Choose **Give it to** and a person, or **Set the due date** and a date. To take the due date away, tick **Clear it instead**.

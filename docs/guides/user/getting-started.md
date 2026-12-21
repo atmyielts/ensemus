@@ -62,7 +62,7 @@ AI features use models approved for your organization. Your organization’s pol
 
 ## Find your way around
 
-On wider screens, use the menu on the left to move between workspace pages. On phones, **Home**, **Work**, **Approvals** and **Inbox** stay in the bottom bar. Open **More** for the full menu and your account. **Approvals** and **Inbox** show a number when something is waiting for you.
+On wider screens, use the menu on the left. **New chat** is at the top, then what you do every day, your **Tables**, your company, and everything else under **More**. The pages inside an area are tabs under its title. On phones, **My assistant**, **Work**, **Approvals** and **Inbox** stay in the bottom bar. Open **More** for the full menu and your account. **Approvals** and **Inbox** show a number when something is waiting for you.
 
 Next steps:
 

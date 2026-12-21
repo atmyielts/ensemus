@@ -35,7 +35,6 @@ export const VIEWS: Phrases = {
   },
 
   // Sorting
-  'Sort records': { uz: 'Yozuvlarni saralaş', ru: 'Сортировать записи' },
   'Name, A to Z': { uz: 'Nomi: A dan Z gaça', ru: 'Название: от А до Я' },
   'Name, Z to A': { uz: 'Nomi: Z dan A gaça', ru: 'Название: от Я до А' },
   'Oldest first': { uz: 'Avval eskilari', ru: 'Сначала старые' },
@@ -254,14 +253,6 @@ export const VIEWS: Phrases = {
   'Income or expense': { uz: 'Kirim yoki çiqim', ru: 'Доход или расход' },
   Income: { uz: 'Kirim', ru: 'Доход' },
   Expense: { uz: 'Çiqim', ru: 'Расход' },
-  'Filter, group and hide columns ({count} chosen)': {
-    uz: 'Filtr, guruhlaş va ustunlar (tanlangan: {count})',
-    ru: 'Отбор, группы и столбцы (выбрано: {count})',
-  },
-  'Filter, group and hide columns': {
-    uz: 'Filtr, guruhlaş va ustunlarni yaşiriş',
-    ru: 'Отбор, группы и скрытие столбцов',
-  },
   'A filter was left out, because it does not fit its column. Check its value below.': {
     uz: 'Bitta şart hisobga olinmadi: qiymati ustunga tóǵri kelmaydi. Uni quyida tekşiring.',
     ru: 'Одно условие не учтено: значение не подходит к столбцу. Проверьте его ниже.',

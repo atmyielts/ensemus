@@ -27,7 +27,7 @@ The shared implementation lives in `apps/web/src/app/design-system.css`, `global
 | Spacing | A shared scale for gaps, padding, rows, fields and page sections. Content density can vary by documented component size. |
 | Buttons and links | Shared primary, secondary, quiet and destructive variants. Links navigate; buttons act. One clearly dominant action in each decision region. |
 | Forms | Visible labels, consistent field height and spacing, associated helper/error text, required/optional wording, preserved safe input and explicit pending behavior. |
-| Editable tables | One pattern (ADR-083): a cell opens in place, Enter saves, Escape leaves, a refused save can always be left, and the last change can be undone. Filters, groups and hidden columns are in the address. |
+| Editable tables | One pattern (ADR-083, ADR-084): a cell opens in place, Enter saves, Escape leaves, a refused save can always be left, and the last change can be undone. Filters, groups and hidden columns are in the address. |
 | Tables and lists | Shared header, row, cell, selection, sorting, empty, loading and overflow patterns. Preserve semantic tables and readable labels on small screens. |
 | Status | Shared label, icon where useful, color and tone for each meaning. Unknown delivery remains distinct from success, failure and waiting. Never rely on color alone. |
 | Panels and cards | Reuse the same border, radius and padding rules. Use rows and sections for related information; a new box does not replace information hierarchy. |

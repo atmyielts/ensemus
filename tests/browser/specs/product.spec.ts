@@ -203,7 +203,7 @@ test.describe('what the pages say', () => {
 
   test('past invitations are tucked away, and open ones are not', async ({ open, world }) => {
     const page = await open(world.alice);
-    await page.goto(`/o/${world.organization}/people`);
+    await page.goto(`/o/${world.organization}/people?show=invitations`);
     await expect(page.getByText('Accepted').first()).toBeHidden();
     await expect(page.getByText('Asking to join')).toBeVisible();
     await page.getByText(/^Past invitations/).click();
@@ -435,7 +435,7 @@ test.describe('a refused save keeps what was typed', () => {
     await expect(page.getByRole('button', { name: 'Create invitation' })).toHaveCount(0);
 
     const owner = await open(world.quiet);
-    await owner.goto(`/o/${world.quietOrganization}/people`);
+    await owner.goto(`/o/${world.quietOrganization}/people?show=invitations`);
     // Past the browser's own check, to stand for any refusal from the server.
     await owner.locator('form:has(input[name="email"])').evaluate((form) => {
       (form as HTMLFormElement).noValidate = true;
@@ -618,9 +618,11 @@ test.describe('submitting', () => {
     await slowPosts(page, 500);
     await page.getByLabel('Organization name').fill('Only One Ltd');
     await page.getByRole('button', { name: 'Create organization' }).dblclick();
-    await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
+    const greeting = page.getByRole('heading', { level: 1, name: /How can I help\?/ });
+    await expect(greeting).toBeVisible();
+    // With a second organization this would be the list to choose from.
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
+    await expect(greeting).toBeVisible();
   });
 
   test('stale work gives a plain message, not a crash', async ({ open, world }) => {

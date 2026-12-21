@@ -1,5 +1,5 @@
 'use client';
-import { WorkspaceSearch } from '@/components/workspace-search';
+import { SearchTrigger } from '@/components/workspace-search';
 
 import Link, { useLinkStatus } from 'next/link';
 import {
@@ -11,22 +11,12 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
 } from '@/components/ui/sidebar';
-import type { ChatLink } from '@/components/chat-list';
 import { LanguageSwitch } from '@/components/language-switch';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
-import { ChevronRightIcon } from 'lucide-react';
+import { EllipsisIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import {
-  createContext,
-  Fragment,
-  useCallback,
-  useContext,
-  useEffect,
-  useId,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import {
   currentTrail,
   pendingDestination,
@@ -86,27 +76,23 @@ function Pending({ label, showLabel = true }: { label: string; showLabel?: boole
 function NavigationLink({
   item,
   current,
-  child = false,
 }: {
   item: NavItem;
   current: 'page' | 'location' | undefined;
-  child?: boolean;
 }) {
   const t = useText('shell');
   const { hydrated, open, isMobile } = useSidebar();
-  const live = useLiveCount(item.icon, item.count);
-  // A child link repeats its parent's place, and has never carried the number twice.
-  const count = child ? item.count : live;
+  const count = useLiveCount(item.icon, item.count);
   return (
     <SidebarMenuButton
       asChild
       isActive={Boolean(current)}
-      className="h-auto min-h-8 w-full min-w-0 flex-1 whitespace-normal font-normal"
+      className="h-auto min-h-8 w-full min-w-0 flex-1 font-normal"
     >
       <Link
         href={item.href}
-        className={child ? 'nav-child-link' : 'nav-link'}
-        title={hydrated && !open && !isMobile && !child ? item.label : undefined}
+        className="nav-link"
+        title={item.named || (hydrated && !open && !isMobile) ? item.label : undefined}
         onClick={(event) => {
           if (
             event.button !== 0 ||
@@ -126,8 +112,8 @@ function NavigationLink({
         }}
         aria-current={current}
       >
-        {!child && <NavigationIcon name={item.icon} />}
-        <span className="nav-label">{item.label}</span>
+        <NavigationIcon name={item.icon} />
+        <span className={item.named ? 'nav-label truncate' : 'nav-label'}>{item.label}</span>
         {count ? (
           <span className="count" aria-label={t('{count} waiting', { count })}>
             {count}
@@ -139,93 +125,87 @@ function NavigationLink({
   );
 }
 
-/**
- * One area and, when it is open, its pages (ADR-081). The area somebody is in is open by itself, so this works
- * without scripts; with them, any other can be opened to see what is inside without leaving the page.
- */
-function NavigationArea({ item, trail, pathname }: NavigationAreaProps) {
-  const t = useText('shell');
-  const { hydrated, open, isMobile } = useSidebar();
-  const id = useId();
-  const isHere = trail?.item === item;
-  const [chosen, setChosen] = useState<boolean | null>(null);
-  const isOpen = chosen ?? isHere;
-  const children = item.children ?? [];
-  // The narrow sidebar has icons only, so there the area itself stands for its first page.
-  const listsItself =
-    isOpen && (open || isMobile) && children.some(({ href }) => href === item.href);
-  const at = (href: string) => (pathname === href ? 'page' : 'location');
+/** The rows of one group. */
+function NavigationItems({ items, trail, pathname }: NavigationItemsProps) {
   return (
-    <SidebarMenuItem>
-      <div className="flex items-center">
-        <NavigationLink
-          item={item}
-          current={!isHere ? undefined : listsItself ? 'location' : at(item.href)}
-        />
-        {children.length > 0 && hydrated && (
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="shrink-0 text-muted-foreground max-[767px]:size-11 min-[768px]:in-data-[sidebar-state=collapsed]:hidden"
-            aria-expanded={isOpen}
-            aria-controls={id}
-            aria-label={t('Pages in {label}', { label: item.label })}
-            onClick={() => setChosen(!isOpen)}
-          >
-            <ChevronRightIcon
-              aria-hidden="true"
-              className={`transition-transform duration-150 ease-out motion-reduce:transition-none ${isOpen ? 'rotate-90' : ''}`}
+    <SidebarMenu className="nav-items">
+      {items
+        .filter(({ quiet }) => !quiet)
+        .map((item) => (
+          <SidebarMenuItem key={item.href}>
+            <NavigationLink
+              item={item}
+              current={
+                trail?.item !== item ? undefined : pathname === item.href ? 'page' : 'location'
+              }
             />
-          </Button>
-        )}
-      </div>
-      {children.length > 0 && (
-        <ul className="nav-children" id={id} hidden={!isOpen}>
-          {children.map((child) => (
-            <li key={child.href}>
-              <NavigationLink
-                item={child}
-                current={trail?.child === child ? at(child.href) : undefined}
-                child
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-    </SidebarMenuItem>
+          </SidebarMenuItem>
+        ))}
+    </SidebarMenu>
   );
 }
-type NavigationAreaProps = { item: NavItem; trail: NavTrail | null; pathname: string };
+type NavigationItemsProps = {
+  items: readonly NavItem[];
+  trail: NavTrail | null;
+  pathname: string;
+};
 
-export function MainNav({
-  groups,
-  label = 'Main',
-  children,
-}: {
-  groups: NavGroup[];
-  label?: string;
-  /** What stands after what somebody uses every day. */
-  children?: ReactNode;
-}) {
+const HEADING = 'nav-group-label h-6 px-3';
+
+/**
+ * One short list (ADR-084): what somebody does every day, the company's tables, the company, and the rest folded
+ * under More. The pages of an area are tabs under its title. More is open by itself on a page that is in it, and it
+ * is the browser's own disclosure, so it works without scripts.
+ */
+export function MainNav({ groups, label = 'Main' }: { groups: NavGroup[]; label?: string }) {
   const pathname = usePathname();
   const trail = currentTrail(groups, pathname);
   return (
     <nav className="nav" aria-label={label}>
-      {groups.map((group, index) => (
-        <Fragment key={group.label}>
-          <SidebarGroup className="nav-group p-0">
-            <SidebarGroupLabel className="nav-group-label h-6 px-3">
-              {group.label}
-            </SidebarGroupLabel>
-            <SidebarMenu className="nav-items">
-              {group.items.map((item) => (
-                <NavigationArea key={item.href} item={item} trail={trail} pathname={pathname} />
-              ))}
-            </SidebarMenu>
+      {groups.map((group) => {
+        const rows = <NavigationItems items={group.items} trail={trail} pathname={pathname} />;
+        if (group.key === 'more')
+          return (
+            <details
+              key={group.key}
+              className="nav-group border-0 p-0"
+              open={trail ? group.items.includes(trail.item) : false}
+            >
+              <summary className="nav-group-label flex min-h-8 items-center gap-1 rounded-md px-3 hover:bg-secondary max-[767px]:min-h-11 min-[768px]:in-data-[sidebar-state=collapsed]:justify-center min-[768px]:in-data-[sidebar-state=collapsed]:px-0">
+                <EllipsisIcon
+                  aria-hidden="true"
+                  className="hidden min-[768px]:in-data-[sidebar-state=collapsed]:block"
+                />
+                <span className="min-[768px]:in-data-[sidebar-state=collapsed]:sr-only">
+                  {group.label}
+                </span>
+              </summary>
+              {rows}
+            </details>
+          );
+        const all = group.key === 'tables' ? group.items[0] : undefined;
+        return (
+          <SidebarGroup key={group.key} className="nav-group p-0">
+            {all ? (
+              <Link
+                href={all.href}
+                className={`${HEADING} flex items-center no-underline hover:text-foreground max-[767px]:min-h-11 min-[768px]:in-data-[sidebar-state=collapsed]:hidden`}
+                aria-current={
+                  trail?.item !== all ? undefined : pathname === all.href ? 'page' : 'location'
+                }
+              >
+                {group.label}
+                <Pending label={group.label} />
+              </Link>
+            ) : (
+              <SidebarGroupLabel className={group.key === 'daily' ? 'sr-only' : HEADING}>
+                {group.label}
+              </SidebarGroupLabel>
+            )}
+            {rows}
           </SidebarGroup>
-          {index === 0 && children}
-        </Fragment>
-      ))}
+        );
+      })}
     </nav>
   );
 }
@@ -275,7 +255,7 @@ export function MobileWorkspaceNavigation({
   const pathname = usePathname();
   const items = groups.flatMap((group) => group.items);
   const here = currentTrail(groups, pathname)?.item;
-  const shortcuts = ['home', 'work', 'approvals', 'inbox'] as const;
+  const shortcuts = ['assistants', 'work', 'approvals', 'inbox'] as const;
 
   return (
     <div className="mobile-tabbar">
@@ -292,18 +272,35 @@ export function MobileWorkspaceNavigation({
   );
 }
 
+/** Beside the company's name, as the menu it folds. Only with scripts, which is all it could work with. */
+export function SidebarToggle() {
+  const t = useText('shell');
+  const { open, hydrated } = useSidebar();
+  if (!hydrated) return null;
+  const label = open ? t('Collapse sidebar') : t('Expand sidebar');
+  return (
+    <SidebarTrigger
+      className="shrink-0 text-muted-foreground"
+      aria-controls="workspace-sidebar"
+      aria-expanded={open}
+      aria-label={label}
+      title={label}
+    />
+  );
+}
+
 /** Position and workspace tools share the same header across desktop and mobile. */
 export function WorkspaceContext({
   groups,
   organizationName,
   base,
-  chats,
+  start,
 }: {
   groups: NavGroup[];
   organizationName: string;
   base: string;
-  /** The latest conversations, which search can open directly. */
-  chats: readonly ChatLink[];
+  /** Where the company's name leads on a phone, which is where everybody starts. */
+  start: string;
 }) {
   const t = useText('shell');
   const pathname = usePathname();
@@ -311,19 +308,9 @@ export function WorkspaceContext({
   const current = trail?.item;
   // The page of the area, unless that is the area's own first page.
   const inside = trail?.child?.href === current?.href ? undefined : trail?.child;
-  const { open, hydrated } = useSidebar();
   return (
     <header className="workspace-context" aria-label={t('Workspace header')}>
-      {hydrated && (
-        <SidebarTrigger
-          className="-ms-1.5 hidden shrink-0 text-muted-foreground min-[768px]:inline-flex"
-          aria-controls="workspace-sidebar"
-          aria-expanded={open}
-          aria-label={open ? t('Collapse sidebar') : t('Expand sidebar')}
-          title={open ? t('Collapse sidebar') : t('Expand sidebar')}
-        />
-      )}
-      <Link className="mobile-workspace-home" href={base}>
+      <Link className="mobile-workspace-home" href={start}>
         <BrandMark />
         <span className="workspace-name" title={organizationName}>
           {organizationName}
@@ -351,7 +338,7 @@ export function WorkspaceContext({
         )}
       </div>
       <div className="workspace-tools">
-        <WorkspaceSearch base={base} groups={groups} chats={chats} />
+        <SearchTrigger base={base} className="min-[768px]:hidden" />
         <LanguageSwitch current={t.language} label={t('Language')} />
         <ThemeToggle
           {...(t.language !== 'en' && {

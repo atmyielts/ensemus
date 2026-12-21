@@ -72,7 +72,7 @@ describe('tasks by when they are due', () => {
   it('has an address of its own, which carries no filter it would not use', () => {
     const address = readWorkListAddress({ view: 'mine', status: 'blocked' });
     expect(address.view).toBe('mine');
-    expect(workListHref('/o/1', address)).toBe('/o/1/work?view=mine');
+    expect(workListHref('/o/1', address)).toBe('/o/1/work');
     expect(workListHref('/o/1', { ...address, view: 'board' })).toContain('status=blocked');
   });
 });

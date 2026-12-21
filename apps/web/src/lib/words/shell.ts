@@ -100,4 +100,8 @@ export const SHELL: Phrases = {
     ru: 'Задач, сотрудников и документов по этому запросу нет.',
   },
   'Go straight to': { uz: 'Tóǵridan-tóǵri ótiş', ru: 'Перейти сразу' },
+  'Options for {title}': {
+    uz: '“{title}” suhbati amallari',
+    ru: 'Действия с разговором «{title}»',
+  },
 };

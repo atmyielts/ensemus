@@ -10,11 +10,11 @@ Kompaniyada har kimning óz yordamçisi bólişi mumkin. Nima kerakligini aytasi
 
 ## Biror narsa sóraş
 
-1. **Boş sahifa** yoki **Yordamçim** bólimini oçing.
-2. Nima kerakligini yozing, masalan: "mijozga buyurtmasi haqida javob yoz". **Yordamçim** sahifasida maydon ostidagi takliflardan birini bossangiz, dastlabki sózlar ózi yoziladi.
+1. Menyu tepasidagi **Yangi suhbat** tugmasini bosing. Tizimga kirganingizda ham şu sahifa oçiladi.
+2. Nima kerakligini yozing, masalan: "mijozga buyurtmasi haqida javob yoz". Maydon ostidagi takliflardan birini bossangiz, dastlabki sózlar ózi yoziladi.
 3. Matn ostida kim kóra olişini tanlang va **Yuboriş** tugmasini (strelkani) bosing. Kompyuterda Enter ham yuboradi, Shift+Enter esa yangi qator oçadi.
 
-Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oxirgi suhbatlar menyuda kunlar bóyiça turadi, hammasi esa joriy suhbat ostida. Boşqasini boşlaş uçun menyu tepasidagi **Yangi suhbat** tugmasini bosing. Suhbatga boşqa nom beriş uçun uning içidagi **Suhbat nomini ózgartiriş** bólimini oçing. Boşqa heç narsa kerak bólmasa, **Bajarildi deb belgilaş** tugmasini bosing.
+Suhbatda javob va yordamçiga berilgan kompaniya hujjatlari kórinadi. Davom etiş uçun keyingi xabarni pastdagi maydonga yozing. Oxirgi suhbatlar menyuda kunlar bóyiça turadi, qolganlarini **Barça suhbatlar** oçadi. Boşqasini boşlaş uçun **Yangi suhbat** tugmasini bosing. Suhbatga boşqa nom beriş uçun menyuda uning yonidagi uç nuqtani bosib, **Nomini ózgartiriş** bandini tanlang yoki suhbat içidagi **Suhbat nomini ózgartiriş** bólimini oçing. Boşqa heç narsa kerak bólmasa, **Bajarildi deb belgilaş** tugmasini bosing.
 
 ## Yuboriladigan xatni tasdiqlaş
 
@@ -71,7 +71,7 @@ Heç qaysi tekşiruv taşlab ketilmaydi: bular **Avtomatlaştiriş studiyasi** b
 - **Yordamçisi yozgan oddiy xatlarni xodimning ózi tasdiqlaydi** — buni faqat taşkilot egasi yoqa oladi. Maxfiy işlardagi va ikki kişi tasdiqlaşi şart bólgan xatlar avvalgidek boşqa odamga boradi.
 - **Ovoz bilan sóraşga ruxsat beriş** — mikrofonga ham, Telegramga ham tegişli.
 
-**Boşqaruv** bólimidagi **Yordamçilar bilan suhbatlar** sahifasida kim nima sóragani va natijasi kórinadi.
+Menyudagi **Faollik** sahifasida taşkilot egalari va administratorlarga kim nima sóragani va natijasi kórinadi.
 
 ## Rad etilsa
 

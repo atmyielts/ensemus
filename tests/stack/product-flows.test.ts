@@ -229,7 +229,7 @@ describe('the product through its forms', () => {
 
       const response = await accept(person, token);
       expect(response.status).toBe(303);
-      expect(locationOf(response)).toBe(`/o/${org}`);
+      expect(locationOf(response)).toBe(`/o/${org}/assistant`);
       const home = await read(`/o/${org}`, person.jar);
       expect(home.status).toBe(200);
       expect(home.html).toContain(tenantName);
@@ -266,11 +266,11 @@ describe('the product through its forms', () => {
       const confirming = (form: Form) => form.html.includes(`Let them join: ${person.email}`);
       // Confirming has to be meant.
       const unticked = await submit(people(org), owner.jar, confirming);
-      expect(locationOf(unticked)).toBe(`${people(org)}?error=INVALID_INPUT`);
+      expect(locationOf(unticked)).toBe(`${people(org)}?show=invitations&error=INVALID_INPUT`);
       expect((await read(`/o/${org}`, person.jar)).status).toBe(404);
 
       const confirmed = await submit(people(org), owner.jar, confirming, { confirm: 'yes' });
-      expect(locationOf(confirmed)).toBe(people(org));
+      expect(locationOf(confirmed)).toBe(`${people(org)}?show=invitations`);
       expect((await read(`/o/${org}`, person.jar)).status).toBe(200);
     });
 
@@ -341,7 +341,7 @@ describe('the product through its forms', () => {
       expect(locationOf(created)).toBe(here(forNewcomer));
       await verifyEmail(newcomer);
       const joined = await submit(here(forNewcomer), jar, /Accept invitation/);
-      expect(locationOf(joined)).toBe(`/o/${org}`);
+      expect(locationOf(joined)).toBe(`/o/${org}/assistant`);
 
       const person = await signUp('Back Again');
       const forPerson = await invite(owner, org, person.email);
@@ -404,7 +404,7 @@ describe('the product through its forms', () => {
       );
       expect((await read(`/o/${org}`, stranger.jar)).status).toBe(404);
 
-      expect(locationOf(await accept(person, token))).toBe(`/o/${org}`);
+      expect(locationOf(await accept(person, token))).toBe(`/o/${org}/assistant`);
       const again = await accept(person, token);
       expect(locationOf(again)).toBe(`/invite/${token}?error=INVITATION_INVALID`);
     });
@@ -460,7 +460,7 @@ describe('the product through its forms', () => {
       expect(start.html).toContain(title);
       expect(start.html).toContain('Move through each status.');
       expect(statusOn(start.html)).toBe('Waiting to start');
-      expect((await read(`/o/${org}/work`, member.jar)).html).toContain(title);
+      expect((await read(`/o/${org}/work?view=list`, member.jar)).html).toContain(title);
 
       for (const [to, label] of [
         ['ready', 'Ready'],
@@ -976,15 +976,17 @@ describe('the product through its forms', () => {
       expect((await read(page, reviewer.jar)).html).toContain(secret);
       expect((await read(approval, reviewer.jar)).html).toContain(secret);
       expect((await read(`/o/${org}/approvals`, reviewer.jar)).html).toContain(secret);
-      expect((await read(`/o/${org}/work`, owner.jar)).html).toContain(secret);
+      expect((await read(`/o/${org}/work?view=list`, owner.jar)).html).toContain(secret);
       expect((await visit(file, owner.jar)).status).toBe(200);
 
-      const list = await read(`/o/${org}/work`, member.jar);
+      const list = await read(`/o/${org}/work?view=list`, member.jar);
       expect(list.status).toBe(200);
       expect(list.html).toContain(visible);
       for (const path of [
         `/o/${org}`,
         `/o/${org}/work`,
+        `/o/${org}/work?view=given`,
+        `/o/${org}/work?view=list`,
         `/o/${org}/approvals`,
         `/o/${org}/inbox`,
         `/o/${org}/people`,
@@ -1016,7 +1018,7 @@ describe('the product through its forms', () => {
     it('stays hidden from an organization owner who is not on it', async () => {
       const secret = `Restricted ${randomUUID()}`;
       const id = await createWork(member, { title: secret, classification: 'restricted' });
-      expect((await read(`/o/${org}/work`, owner.jar)).html).not.toContain(secret);
+      expect((await read(`/o/${org}/work?view=list`, owner.jar)).html).not.toContain(secret);
       expect((await read(workPage(id), owner.jar)).status).toBe(404);
     });
   });
@@ -1406,7 +1408,7 @@ describe('the product through its forms', () => {
       const added = await submit(people(org), owner.jar, (f) => f.html.includes(`Add to ${team}`), {
         membershipId: await membershipOf(member),
       });
-      expect(locationOf(added)).toBe(people(org));
+      expect(locationOf(added)).toBe(`${people(org)}?show=teams`);
       const removing = (f: Form) => f.html.includes(`Remove ${member.name} from ${team}`);
       expect((await formOn(people(org), owner.jar, removing)).hidden.size).toBeGreaterThan(0);
       await submit(people(org), owner.jar, removing);
@@ -1449,7 +1451,7 @@ describe('the product through its forms', () => {
       expect((await read(page, leaver.jar)).status).toBe(200);
       const form = await formOn(page, leaver.jar, toStatus('ready'));
       const home = await visit('/', leaver.jar);
-      expect(home.headers.get('location')).toBe(`/o/${org}`);
+      expect(home.headers.get('location')).toBe(`/o/${org}/assistant`);
 
       const target = await membershipOf(leaver);
       // Disabling has to be meant, so a form sent without the box ticked changes nothing.

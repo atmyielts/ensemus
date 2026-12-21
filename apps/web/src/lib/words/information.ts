@@ -266,7 +266,6 @@ export const INFORMATION: Phrases = {
   'Source versions': { uz: 'Hujjat versiyalari', ru: 'Версии документа' },
   'Source-backed fact': { uz: 'Manbasi kórsatilgan fakt', ru: 'Факт со ссылкой на источник' },
   'Source: {title}': { uz: 'Manba: {title}', ru: 'Источник: {title}' },
-  Sources: { uz: 'Manbalar', ru: 'Источники' },
   'Start from': { uz: 'Boşlanǵiç yozuv', ru: 'Начать с записи' },
   'Start from a passage': { uz: 'Parçadan boşlang', ru: 'Начните с фрагмента' },
   'Structured claim': { uz: 'Bir neça qiymatdan iborat fakt', ru: 'Факт из нескольких значений' },

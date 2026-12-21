@@ -158,7 +158,7 @@ test('the tablet sidebar opens up the work table and keeps the preference after 
   world,
 }) => {
   const page = await open(world.alice, { width: 768, height: 820 });
-  const work = `/o/${world.organization}/work`;
+  const work = `/o/${world.organization}/work?view=list`;
   await page.goto(work);
   const sidebar = page.getByRole('complementary', { name: 'Workspace sidebar' });
   const hide = page.getByRole('button', { name: 'Collapse sidebar' });
@@ -210,29 +210,33 @@ test('the desktop navigation still works without scripts after a collapsed prefe
   await expect(page).toHaveURL(`${base}/work`);
 });
 
-test('an area opens to show its pages without leaving the page, and says so', async ({
-  open,
-  world,
-}) => {
-  const page = await open(world.alice, { width: 1280, height: 900 });
-  const base = `/o/${world.organization}`;
-  await page.goto(`${base}/work`);
-  const menu = page.getByRole('navigation', { name: 'Main', exact: true });
-  // The area somebody is in is open already.
-  await expect(menu.getByRole('link', { name: 'Repeating work', exact: true })).toBeVisible();
-  const clients = menu.getByRole('button', { name: 'Pages in Clients and projects' });
-  await expect(clients).toHaveAttribute('aria-expanded', 'false');
-  await expect(menu.getByRole('link', { name: 'Client portal', exact: true })).toBeHidden();
-  await clients.focus();
-  await page.keyboard.press('Enter');
-  await expect(clients).toHaveAttribute('aria-expanded', 'true');
-  await expect(page).toHaveURL(`${base}/work`);
-  await menu.getByRole('link', { name: 'Client portal', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Client portal' })).toBeVisible();
-  await expect(menu.locator('[aria-current="page"]')).toHaveText('Client portal');
-  await expect(page.locator('.workspace-location')).toContainText('Clients and projects');
-  expect(await axeFindings(page)).toEqual([]);
-});
+for (const [width, javaScriptEnabled] of [
+  [1280, true],
+  [320, false],
+] as const)
+  test(`the pages of an area are tabs under its title, at ${width}px`, async ({ open, world }) => {
+    const page = await open(world.alice, { width, height: 900, javaScriptEnabled });
+    const base = `/o/${world.organization}`;
+    await page.goto(`${base}/clients`);
+    const tabs = page.getByRole('navigation', { name: 'Clients and projects', exact: true });
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText('Clients and projects');
+    await tabs.getByRole('link', { name: 'Client portal', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Client portal' })).toBeVisible();
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText('Client portal');
+    if (width > 768)
+      await expect(page.locator('.workspace-location')).toContainText('Clients and projects');
+    // The way back to the first page of the area is where it was.
+    await tabs.getByRole('link', { name: 'Clients and projects', exact: true }).click();
+    await expect(page).toHaveURL(`${base}/clients`);
+    // Two of the people tabs are the same address with a different part of the page.
+    await page.goto(`${base}/people`);
+    await expect(page.getByLabel('Email address')).toBeHidden();
+    await page.getByRole('main').getByRole('link', { name: 'Invitations', exact: true }).click();
+    await expect(page.getByLabel('Email address')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Members', exact: true })).toBeHidden();
+    expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(1);
+    if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
+  });
 
 for (const [width, javaScriptEnabled] of [
   [1280, true],

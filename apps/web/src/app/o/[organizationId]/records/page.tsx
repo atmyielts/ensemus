@@ -112,7 +112,7 @@ export default async function SourceRecordsPage({
               </ActionLink>
             ) : (
               <ActionLink href={`/o/${organizationId}/objects`} variant="secondary">
-                {t('See custom records')}
+                {t('See your tables')}
               </ActionLink>
             )
           }

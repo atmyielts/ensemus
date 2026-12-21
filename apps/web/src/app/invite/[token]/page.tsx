@@ -129,7 +129,7 @@ export default async function InvitationPage({
 
   const { id: userId, email, emailVerified } = session.user;
   const invitation = await readClaimedInvitation(app, { token, userId, email });
-  if (invitation?.status === 'joined') redirect(`/o/${invitation.organizationId}`);
+  if (invitation?.status === 'joined') redirect(`/o/${invitation.organizationId}/assistant`);
 
   if (!error && invitation?.status === 'awaiting_confirmation' && !emailVerified) {
     return (

@@ -4,8 +4,11 @@ import { readAssistantsPage } from '@/components/assistants/read';
 import { AssistantsUnavailable, RunList } from '@/components/assistants/run-views';
 import { RefreshOnNews } from '@/components/live-workspace';
 import { ActionLink, Empty, ErrorNotice, PageHead } from '@/components/ui';
+import { PageCards } from '@/components/page-cards';
+import { pagesBeside } from '@/lib/workspace-map';
 import { webProductPorts } from '@/server/product-ports';
 import { getText, titled } from '@/server/language';
+import { hiddenAreas } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
 import { can } from '@ensemus/domain/policy';
 
@@ -30,6 +33,15 @@ export default async function AssistantsPage({
 
   const state = await readAssistantsPage(context, webProductPorts(), after ? { after } : {}, t);
 
+  // What is still going comes first, because it can be stopped here. What assistants can do is next.
+  const cards = (
+    <PageCards
+      id="assistant-parts"
+      title={t('Assistants and their skills')}
+      pages={pagesBeside(t, { base, role: context.role, hidden: hiddenAreas() }, 'assistants')}
+    />
+  );
+
   return (
     <>
       <PageHead
@@ -41,10 +53,14 @@ export default async function AssistantsPage({
       <ErrorNotice code={error} t={t} />
       <RefreshOnNews />
       {state.kind === 'unavailable' ? (
-        <AssistantsUnavailable t={t} subject="list" workHref={`${base}/work`} />
+        <div className="stack">
+          <AssistantsUnavailable t={t} subject="list" workHref={`${base}/work`} />
+          {cards}
+        </div>
       ) : (
         <>
           <ErrorNotice code={state.brokenLink ? 'INVALID_INPUT' : undefined} t={t} />
+          {state.running.length === 0 && state.finished.length === 0 && cards}
           {state.running.length === 0 && state.finished.length === 0 ? (
             after && !state.brokenLink ? (
               <Empty
@@ -80,6 +96,7 @@ export default async function AssistantsPage({
                   runs={state.running}
                 />
               )}
+              {cards}
               {state.finished.length > 0 && (
                 <RunList
                   t={t}

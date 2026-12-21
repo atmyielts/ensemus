@@ -10,12 +10,14 @@ export function savedQueryOf(address: WorkListAddress): string {
   const { month: _month, ...kept } = address;
   const href = workListHref('', kept);
   const mark = href.indexOf('?');
-  return mark === -1 ? '' : href.slice(mark + 1);
+  const query = mark === -1 ? '' : href.slice(mark + 1);
+  // The whole list, in its usual order, is what a filter that says nothing opens.
+  return query === 'view=list' ? '' : query;
 }
 
 /** Where a saved filter opens. Its query is read again there, as any address is. */
 export function savedViewHref(base: string, query: string): string {
-  return query ? `${base}/work?${query}` : `${base}/work`;
+  return `${base}/work?${query || 'view=list'}`;
 }
 
 /** The same filtered list, to change several of its items at once. Only the list's filters and order go. */

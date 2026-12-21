@@ -108,7 +108,7 @@ test('can be reached and left with the keyboard, and focus shows', async ({ open
   const outline = await onward.evaluate((element) => getComputedStyle(element).outlineStyle);
   expect(outline).not.toBe('none');
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { level: 1, name: 'My assistant' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /How can I help\?/ })).toBeVisible();
 });
 
 test('has no accessibility findings, at either width, in either theme', async ({ open, world }) => {

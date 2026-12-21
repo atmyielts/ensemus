@@ -102,7 +102,7 @@ export default async function StartOnboardingPage({
             {t(
               'A second person has to check the brief and the email, and you are the only one here.',
             )}{' '}
-            <Link href={`/o/${organizationId}/people#invite-heading`}>
+            <Link href={`/o/${organizationId}/people?show=invitations`}>
               {t('Invite a colleague first.')}
             </Link>
           </p>

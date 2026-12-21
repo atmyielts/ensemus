@@ -3,6 +3,7 @@
 import type { ObjectField } from '@ensemus/domain/custom-object';
 import {
   GRID_LIMITS,
+  NAME_COLUMN_KEY,
   RECORD_TESTS,
   canGroupBy,
   conditionField,
@@ -35,6 +36,9 @@ export function readGridAddress(raw: Raw, fields: readonly ObjectField[]): GridA
   // The one filter this list used to have, so an address somebody saved still opens the same records.
   if (typeof raw.field === 'string' && typeof raw.equals === 'string')
     asked.push({ fieldKey: raw.field, test: 'is', value: raw.equals.trim() });
+  // The search box above the table is a filter on the name, and is written into addresses as one.
+  if (typeof raw.search === 'string' && raw.search.trim())
+    asked.unshift({ fieldKey: NAME_COLUMN_KEY, test: 'has', value: raw.search.trim() });
   const where = asked
     .filter((condition) => conditionField(fields, condition))
     .slice(0, GRID_LIMITS.conditions);

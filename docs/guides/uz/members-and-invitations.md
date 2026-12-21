@@ -34,7 +34,7 @@ Boşqa hisob bilan kirib qolgan bólsangiz, **Boşqa hisob bilan kiriş** havola
 
 Havolani oçgan odam taklif qilingan manzil bilan kirgan bólişi mumkin, lekin manzil haqiqatan uniki ekani hali tasdiqlanmagan. Şuning uçun u kutib turadi.
 
-1. Uni taklif qilgan xodim **Xabarlar** sahifasida **Taşkilotga qóşiliş uçun sórov keldi, uni tasdiqlaş kerak** degan xabarni kóradi. **Xodimlar va jamoalar** sahifasida taklif yonida **Qóşilişni sóramoqda** deb yoziladi.
+1. Uni taklif qilgan xodim **Xabarlar** sahifasida **Taşkilotga qóşiliş uçun sórov keldi, uni tasdiqlaş kerak** degan xabarni kóradi. **Xodimlar va jamoalar** sahifasining **Takliflar** bólimida taklif yonida **Qóşilişni sóramoqda** deb yoziladi.
 2. Óşa odamning ózidan sórab aniqlang. Taşkilot egasi ham, istalgan administrator ham tasdiqlay oladi.
 3. **Qóşilişiga ruxsat beriş** tugmasini bosing, katakçani belgilang va yana **Qóşilişiga ruxsat beriş** tugmasini bosing. Katakça yonida odamning manzili va şunday matn turadi: “Kimdir şu havola orqali şu manzil bilan kirdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan sórab bilgan bólsangiz, tasdiqlang.”
 
