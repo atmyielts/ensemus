@@ -18,6 +18,7 @@ import {
   MAX_COMMENT_LENGTH,
   MAX_COMMENT_MENTIONS,
   mentionedIn,
+  NOTIFY_WORK_ANSWERED,
   NOTIFY_WORK_MENTIONED,
   TOMBSTONE_WORK_COMMENT,
   WORK_COMMENT_ADDED,
@@ -106,6 +107,28 @@ async function recordChange(
   await auditAction(tx, context, eventType, targetRef(commentId), safeReason);
 }
 
+/**
+ * Work somebody gave to a colleague is often a question, and the colleague's comment is its answer (ADR-083). So
+ * whoever gave it is told, once: not when they are named anyway, and only while they can still read the work.
+ */
+async function tellWhoAsked(
+  tx: Tx,
+  context: TenantContext,
+  work: WorkRow,
+  mentioned: readonly string[],
+) {
+  const asker = work.createdByMembershipId;
+  if (!asker || asker === context.membershipId || mentioned.includes(asker)) return;
+  if (work.ownerMembershipId !== context.membershipId) return;
+  const [person] = await tx
+    .select({ membershipId: memberships.id, role: memberships.role, name: users.name })
+    .from(memberships)
+    .innerJoin(users, eq(users.id, memberships.userId))
+    .where(and(eq(memberships.id, asker), eq(memberships.status, 'active')));
+  if (!person || !(await memberCanRead(tx, work, person))) return;
+  await notify(tx, context, [asker], NOTIFY_WORK_ANSWERED, `work_unit:${work.id}`);
+}
+
 /** One rendered form sent twice writes one comment, and one since deleted does not come back. */
 export function addWorkComment(
   database: AppDatabase,
@@ -143,6 +166,7 @@ export function addWorkComment(
     if (inserted.length === 0) return { id };
     await recordChange(tx, context, work, id, WORK_COMMENT_ADDED);
     await notify(tx, context, mentioned, NOTIFY_WORK_MENTIONED, `work_unit:${work.id}`);
+    await tellWhoAsked(tx, context, work, mentioned);
     return { id };
   });
 }

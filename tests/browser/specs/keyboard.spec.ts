@@ -114,7 +114,7 @@ test('someone can sign in, reach an approval and approve it with only the keyboa
 
   const page = await open(null);
   await signInByKeyboard(page, bob);
-  await expect(page).toHaveURL(new RegExp(`/o/${organization}$`));
+  await expect(page).toHaveURL(new RegExp(`/o/${organization}/assistant$`));
 
   await tabTo(page, /^Approvals/);
   await page.keyboard.press('Enter');
@@ -209,10 +209,14 @@ test('focus is never trapped: every page can be walked through and out, both way
   const { organization, work, approvals, alice, bob } = world;
   const pages: Array<[Person, string]> = [
     [alice, `/o/${organization}`],
+    [alice, `/o/${organization}/assistant`],
     [alice, `/o/${organization}/work`],
+    [alice, `/o/${organization}/work?view=list`],
     [alice, `/o/${organization}/work/new`],
     [alice, `/o/${organization}/work/${work.running}`],
     [alice, `/o/${organization}/people`],
+    [alice, `/o/${organization}/people?show=teams`],
+    [alice, `/o/${organization}/people?show=invitations`],
     [bob, `/o/${organization}/approvals/${approvals.holding}`],
   ];
   for (const [person, path] of pages) {
@@ -285,5 +289,5 @@ test('a brand-new person can sign up and create an organization with only the ke
   await page.keyboard.type('Lane Studio');
   await tabTo(page, /^Create organization$/);
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /How can I help\?/ })).toBeVisible();
 });

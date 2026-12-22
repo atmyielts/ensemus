@@ -44,7 +44,10 @@ export function PulsePartialNotice({
         'Pulse could not check all of the {parts} this time, so some signals may be missing. A missing signal does not mean all is well there.',
         { parts: partial.map((part) => t(parts[part])).join(', ') },
       )}{' '}
-      <Link href={`/o/${organizationId}/work`}>{t('Open Work to check individual records')}</Link>.
+      <Link href={`/o/${organizationId}/work?view=list`}>
+        {t('Open Work to check individual records')}
+      </Link>
+      .
     </p>
   );
 }

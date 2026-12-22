@@ -10,7 +10,7 @@ Taşkilot egalari va administratorlar yordamçi qoralamasi uçun namunaviy topş
 
 ## Namunani saqlaş
 
-1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Namunaviy topşiriqlarni oçiş** havolasini bosing.
+1. Menyuda **Yordamçilar** bólimini, keyin **Namunaviy topşiriqlar** sahifasini oçing.
 2. Yordamçi qoralamasini tanlang.
 3. **Yangi namuna** bólimida nom bering va topşiriqni yozing.
 4. Yordamçi qaysi qadamlarni bajarişini va har bir qadamda qanday ma’lumot işlatilişini tanlang.

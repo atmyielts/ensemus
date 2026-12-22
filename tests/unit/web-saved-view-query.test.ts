@@ -50,7 +50,7 @@ describe('saved work filters', () => {
   });
 
   it('opens on the work list, and the bulk page keeps the same filter as a list', () => {
-    expect(savedViewHref('/o/x', '')).toBe('/o/x/work');
+    expect(savedViewHref('/o/x', '')).toBe('/o/x/work?view=list');
     expect(savedViewHref('/o/x', 'due=week')).toBe('/o/x/work?due=week');
     const address = readWorkListAddress({ view: 'board', due: 'overdue', month: '2026-12' });
     expect(bulkWorkHref('/o/x', address)).toBe('/o/x/work/bulk?due=overdue');

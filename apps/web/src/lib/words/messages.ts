@@ -119,10 +119,6 @@ export const MESSAGES: Phrases = {
     uz: 'Topilmadi. Óçirilgan yoki sizga oçilmagan bólişi mumkin.',
     ru: 'Не удалось ничего найти. Возможно, это удалили или вам не открыли доступ.',
   },
-  'You do not have permission to do that.': {
-    uz: 'Bu amal uçun ruxsatingiz yóq.',
-    ru: 'У вас нет прав на это действие.',
-  },
   'You have as much repeating work as one person can have. End some you no longer need.': {
     uz: 'Takrorlanuvçi vazifalaringiz soni çegaraga yetdi. Keraksizlarini yakunlang.',
     ru: 'У вас уже максимальное число регулярных задач. Завершите те, что больше не нужны.',
@@ -360,14 +356,6 @@ export const MESSAGES: Phrases = {
     uz: 'Bu bitim bóyiça yangi mijoz bilan iş avval boşlangan. Óşani oçing.',
     ru: 'По этой сделке работа с новым клиентом уже начата. Откройте её.',
   },
-  'This is not available here yet.': {
-    uz: 'Bu imkoniyat hozirça yóq.',
-    ru: 'Эта возможность пока недоступна.',
-  },
-  'Confirm it is you with your authenticator app, then try again.': {
-    uz: 'Autentifikator ilovasi orqali şaxsingizni tasdiqlang va qayta urinib kóring.',
-    ru: 'Подтвердите, что это вы, с помощью приложения-аутентификатора и попробуйте ещё раз.',
-  },
   'This organization asks you to sign in with your company account. On the sign-in page, choose “Sign in through your company”.':
     {
       uz: 'Bu taşkilotga korporativ hisob orqali kiriladi. Kiriş sahifasida “Korporativ hisob orqali kiriş” havolasini bosing.',
@@ -385,10 +373,6 @@ export const MESSAGES: Phrases = {
   'This changed after it was simulated. Run the simulation again.': {
     uz: 'Sinovdan keyin bu ózgargan. Yana bir marta sinab kóring.',
     ru: 'После пробного запуска были изменения. Выполните его ещё раз.',
-  },
-  'This can do something risky, so someone other than you has to review it.': {
-    uz: 'Bu xavfli iş qilişi mumkin, şuning uçun uni sizdan boşqa xodim tekşirişi kerak.',
-    ru: 'Здесь возможны рискованные действия, поэтому проверить это должен другой сотрудник.',
   },
   'This has not been approved for publishing yet.': {
     uz: 'Buni e’lon qilişga hali ruxsat berilmagan.',
@@ -856,4 +840,22 @@ export const MESSAGES: Phrases = {
     uz: 'Xatolik yuz berdi. Qayta urinib kóring.',
     ru: 'Произошла ошибка. Попробуйте ещё раз.',
   },
+  'You do not have permission to do that. An owner or admin can change what you may do.': {
+    uz: 'Bu amal uçun ruxsatingiz yóq. Ruxsatlaringizni taşkilot egasi yoki administrator ózgartira oladi.',
+    ru: 'У вас нет прав на это действие. Изменить их может владелец или администратор.',
+  },
+  'This is not turned on here yet. Ask an owner or admin about it.': {
+    uz: 'Bu imkoniyat bu yerda hali yoqilmagan. Taşkilot egasi yoki administratordan sórang.',
+    ru: 'Эта возможность здесь ещё не включена. Спросите владельца или администратора.',
+  },
+  'Confirm it is you with your authenticator app, then try again. No app yet? Add one under Account security.':
+    {
+      uz: 'Autentifikator ilovasi orqali şaxsingizni tasdiqlang va qayta urinib kóring. Ilova hali yóqmi? Uni “Hisobingiz xavfsizligi” bólimida qóşing.',
+      ru: 'Подтвердите личность в приложении-аутентификаторе и попробуйте снова. Приложения ещё нет? Добавьте его в разделе безопасности аккаунта.',
+    },
+  'Because of what this can do, a second person has to review it. Ask another owner or admin, or invite one from People.':
+    {
+      uz: 'Bu işning ta’siri katta bólişi mumkin, şuning uçun uni ikkinçi xodim tekşirişi kerak. Boşqa taşkilot egasi yoki administratordan sórang yoki “Xodimlar” bólimidan taklif qiling.',
+      ru: 'Из-за возможных последствий это должен проверить второй человек. Попросите другого владельца или администратора или пригласите его в разделе сотрудников.',
+    },
 };

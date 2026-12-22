@@ -70,9 +70,7 @@ describe('what the pages say', () => {
       expect(status).toBe(200);
       const main = mainOf(html);
       expect(main).toContain('My work');
-      expect(main).toContain(
-        'You are not on any open work. Start by describing the outcome you want.',
-      );
+      expect(main).toContain('You are not on any open work. Add the first thing you need to do.');
       expect(main).toContain(`href="/o/${own}/work/new"`);
       expect(main).not.toContain('Needs you');
       expect(main).not.toContain('Waiting for your approval');

@@ -178,7 +178,7 @@ export default async function MeetingPage({
             <h2 id="participants-heading">{t('Participants and consent')}</h2>
             <p className="muted">
               {t(
-                'Notice reference: {reference}. Your organization holds the notice. Agreement covers storing notes and processing by any separately approved providers, not general administrator access.',
+                'Privacy notice: {reference}. Your organization holds the notice. Agreement covers storing notes and processing by any separately approved providers, not general administrator access.',
                 { reference: settings.noticeRef ?? t('Not set') },
               )}
             </p>
@@ -218,8 +218,8 @@ export default async function MeetingPage({
                             <SubmitButton working={t('Recording')}>
                               {p.kind === 'external'
                                 ? askedAgain(p)
-                                  ? t('Attest agreement to the new notice')
-                                  : t('Attest agreement')
+                                  ? t('They agreed to the new notice')
+                                  : t('They agreed')
                                 : askedAgain(p)
                                   ? t('I agree to the new notice')
                                   : t('I agree')}
@@ -232,7 +232,7 @@ export default async function MeetingPage({
                             <input type="hidden" name="decision" value="declined" />
                             <SubmitButton working={t('Recording')}>
                               {p.kind === 'external'
-                                ? t('Attest refusal')
+                                ? t('They said no')
                                 : t('Decline', undefined, 'consent')}
                             </SubmitButton>
                           </form>
@@ -246,7 +246,9 @@ export default async function MeetingPage({
                             </>
                           }
                           summary={
-                            p.kind === 'external' ? t('Attest withdrawal') : t('Withdraw consent')
+                            p.kind === 'external'
+                              ? t('They changed their mind')
+                              : t('Withdraw consent')
                           }
                           summaryLabel={t('Withdraw consent: {name}', { name: p.displayName })}
                           consequence={t(

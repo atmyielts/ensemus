@@ -34,7 +34,7 @@ test('when one page fails, the navigation stays and the page offers a way on', a
   scriptErrors,
 }) => {
   const page = await open(world.alice);
-  // A table only this page reads. The counts in the navigation ask about work, and so about its clients.
+  // This page cannot do without it. The menu names the company's tables too, and goes on without them (ADR-084).
   await world.sql.query('alter table objects.types rename to types_broken_by_test');
   try {
     await page.goto(`/o/${world.organization}/objects`);
@@ -51,7 +51,7 @@ test('when one page fails, the navigation stays and the page offers a way on', a
   }
   // Try again really asks the server again, now that the failure is over.
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('heading', { name: 'Custom records' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tables', exact: true })).toBeVisible();
   // React reports the error it caught. That is the failure this test caused, not a new one.
   scriptErrors.length = 0;
 });

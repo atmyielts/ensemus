@@ -21,11 +21,11 @@ export default async function ClientsPage({
   searchParams,
 }: {
   params: Promise<{ organizationId: string }>;
-  searchParams: Promise<{ error?: string; show?: string }>;
+  searchParams: Promise<{ error?: string; show?: string; client?: string }>;
 }) {
   const t = await getText();
   const { organizationId } = await params;
-  const { error, show } = await searchParams;
+  const { error, show, client: chosenClient } = await searchParams;
   const archived = show === 'archived';
   const { context, database } = await requireTenant(organizationId);
   const [clients, projects] = await Promise.all([
@@ -188,7 +188,10 @@ export default async function ClientsPage({
                 {clients.length > 0 && (
                   <Label>
                     {t('Client (optional)')}
-                    <NativeSelect name="clientId" defaultValue="">
+                    <NativeSelect
+                      name="clientId"
+                      defaultValue={clients.find(({ id }) => id === chosenClient)?.id ?? ''}
+                    >
                       <option value="">{t('No client')}</option>
                       {clients.map((client) => (
                         <option key={client.id} value={client.id}>

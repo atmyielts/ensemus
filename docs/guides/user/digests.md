@@ -17,7 +17,7 @@ You can get a summary of what waits for you, every day or once a week, at the ho
 
 ## Turn on a digest
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open your digests**.
+1. In the menu, open **Inbox**, then **Your digests**.
 2. Choose **By email** or **On Telegram**. Telegram appears once you have linked a chat on your alerts page.
 3. Choose how often, the day for a weekly one, the hour and your time zone.
 4. Press **Turn on**.

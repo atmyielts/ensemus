@@ -66,12 +66,31 @@ export function offeredMoves(
   );
 }
 
+/**
+ * The whole way in one press (ADR-080), for the ordinary case where nothing stands between here and there. A
+ * plan is left out, because starting by hand would put it aside without saying so, and so is an open review.
+ */
+export function straightMoves(
+  status: WorkState,
+  facts: Parameters<typeof offeredMoves>[1] & { hasPlan: boolean; isUnderReview: boolean },
+): { start: boolean; done: boolean } {
+  if (facts.isHeldUp || facts.isUnderReview || facts.hasPlan) return { start: false, done: false };
+  const maySayDone = facts.criteria.length > 0 || facts.isOwner;
+  return {
+    start: status === 'queued' || status === 'blocked',
+    done:
+      ['queued', 'blocked', 'ready', 'running'].includes(status) &&
+      maySayDone &&
+      unmetCriteria(facts.criteria, facts.evidence).length === 0,
+  };
+}
+
 /** Who actually does the work, in words true of where it stands now. Null when a notice covers it. */
 export function planNote(
   status: WorkState,
   plan: { hasPlan: boolean; planHolds: boolean; runRequested: boolean },
 ): string | null {
-  if (!plan.hasPlan) return phrase('People do this work and update its status.');
+  if (!plan.hasPlan) return phrase('People do this work and say here how it is going.');
   if (plan.planHolds) {
     return phrase(
       'The plan is running. It does not mark this work done: a person does that once the evidence is in place.',

@@ -40,7 +40,7 @@ export default async function AssistantMemoryPage({
   );
   return (
     <>
-      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`${base}/assistants`}>{t('Assistant work')}</BackLink>
       <PageHead
         title={t('Assistant memory')}
         description={t(

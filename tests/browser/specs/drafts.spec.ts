@@ -32,6 +32,8 @@ async function openWorkFromList(page: Page, organization: string, id: string, ti
   await page.getByRole('link', { name: 'Work', exact: true }).click();
   // Home also shows a link with this title, but it opens an inline preview.
   await expect(page.getByRole('heading', { level: 1, name: 'Work', exact: true })).toBeVisible();
+  // Work opens on what is yours to do. The table of all work is its own tab.
+  await page.getByRole('link', { name: 'All work', exact: true }).click();
   await page.getByRole('table').getByRole('link', { name: title, exact: true }).click();
   await expect(page).toHaveURL(workPath(organization, id));
   await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
@@ -93,7 +95,7 @@ test.describe('the next person in the same tab', () => {
     await page.goto('/sign-in');
     await markDocument(page);
     await signIn(page, first);
-    await expect(page.getByRole('heading', { level: 1, name: 'My work' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /How can I help\?/ })).toBeVisible();
 
     await page.getByRole('button', { name: 'Sign out' }).click();
     await expect(page.getByRole('heading', { name: 'Sign in to Ensemus' })).toBeVisible();
@@ -111,6 +113,7 @@ test.describe('editing the details', () => {
     await page.getByText('Edit the details').click();
     await page.getByLabel('Details').fill('Half an objective that must survive');
 
+    await page.getByText('Other steps').click();
     await page.getByRole('button', { name: 'Mark ready' }).click();
     await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Ready');
 
@@ -133,6 +136,7 @@ test.describe('editing the details', () => {
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(savedObjective(page)).toHaveText('Saved and finished with');
 
+    await page.getByText('Other steps').click();
     await page.getByRole('button', { name: 'Mark ready' }).click();
     await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Ready');
     await expect(page.locator('details', { hasText: 'Edit the details' })).not.toHaveAttribute(
@@ -146,7 +150,7 @@ test.describe('editing the details', () => {
     const page = await open(alice);
     await page.goto(workPath(organization, id));
     await page.getByText('Edit the details').click();
-    await page.getByLabel('Details').fill('Saved before it was marked ready');
+    await page.getByLabel('Details').fill('Saved before it was started');
 
     // The save waits here for as long as the test says, so this happens inside it every time.
     let letItLand: () => void = () => undefined;
@@ -158,13 +162,13 @@ test.describe('editing the details', () => {
       await route.fallback();
     });
     await page.getByRole('button', { name: 'Save changes' }).click();
-    const markReady = page.getByRole('button', { name: 'Mark ready' });
-    await expect(markReady).toBeDisabled();
+    const start = page.getByRole('button', { name: 'Start now' });
+    await expect(start).toBeDisabled();
 
     letItLand();
-    await markReady.click();
-    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('Ready');
-    await expect(savedObjective(page)).toHaveText('Saved before it was marked ready');
+    await start.click();
+    await expect(page.locator('dt:text-is("Status") + dd .badge')).toHaveText('In progress');
+    await expect(savedObjective(page)).toHaveText('Saved before it was started');
     await expect(page.getByRole('main').getByRole('alert')).toHaveCount(0);
     await expect(page).not.toHaveURL(/error=/);
   });
@@ -256,7 +260,7 @@ test('going back and typing something else makes that, and keeps the first', asy
   const page = await open(alice);
   await page.goto(`/o/${organization}`);
   await page.getByRole('link', { name: 'New work' }).click();
-  const title = page.getByLabel('What should be true when this is done?');
+  const title = page.getByLabel('What needs to be done?');
   await title.fill(first);
   await page.getByRole('button', { name: 'Create work' }).click();
   await expect(page.getByRole('heading', { name: first })).toBeVisible();

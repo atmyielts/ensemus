@@ -14,7 +14,7 @@ for (const javaScriptEnabled of [true, false])
     const base = `/o/${world.organization}`;
     await page.goto(base);
     const menu = page.locator('details.mobile-navigation');
-    await menu.locator('summary').click();
+    await menu.locator(':scope > summary').click();
     await menu.getByRole('link', { name: 'Knowledge', exact: true }).click();
     await expect(
       page.getByRole('heading', { name: 'Company knowledge', exact: true }),
@@ -33,7 +33,7 @@ for (const javaScriptEnabled of [true, false])
         });
       }),
     ).toBe(true);
-    await expect(sections.getByRole('link', { name: 'Sources', exact: true })).toHaveAttribute(
+    await expect(sections.getByRole('link', { name: 'Documents', exact: true })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -54,8 +54,11 @@ for (const javaScriptEnabled of [true, false])
       page.getByRole('heading', { name: 'Search the company', exact: true }),
     ).toBeVisible();
     await page.goto(`${base}/clients`);
-    await menu.locator('summary').click();
-    await menu.getByRole('link', { name: 'Client onboarding', exact: true }).click();
+    await page
+      .getByRole('main')
+      .getByRole('link', { name: 'Client onboarding', exact: true })
+      .first()
+      .click();
     await expect(
       page.getByRole('heading', { name: 'Start client onboarding', exact: true }),
     ).toBeVisible();

@@ -29,6 +29,7 @@ Hammasini qaytariş uçun **Sozlaş** tugmasini bosing, **Boş sahifani asl holi
 | **Qayd** | Ózingiz yozgan matn |
 | **Reyestrlar** | Bitta reyestrning eng sónggi yozuvlari |
 | **Sónggi mijozlar** | Siz oça oladigan eng yangi beşta mijoz |
+| **Dastlabki qadamlar** | Ismingiz bilan kutib oliş va eng kóp qilinadigan işlar uçun tugmalar. Siz tanlagan tilda yoziladi |
 
 ## Qayd yoziş
 

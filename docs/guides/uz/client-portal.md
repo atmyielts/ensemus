@@ -10,7 +10,7 @@ Mijozga ózingiz tanlagan vazifalarni kórsatib, ular haqida yozişasiz. Buning 
 
 ## Vazifani mijozga oçiş
 
-1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Mijoz sahifasini oçiş** havolasini bosing.
+1. Menyuda **Mijozlar va loyihalar** bólimini, keyin **Mijoz sahifasi** bólimini oçing.
 2. **Mijozga oçilgan vazifalar** bólimida vazifaning ID raqamini yozing va **Mijozga oçiş** tugmasini bosing. Vazifa şu mijozning loyihalaridan birida, maxfiylik darajasi esa “Oçiq” yoki “Içki” bólişi kerak.
 
 Mijoz vazifaning hozirgi nomi, holati va muddatini kóradi. Içki izohlar, fayllar va maxfiy vazifalar unga heç qaçon kórinmaydi.

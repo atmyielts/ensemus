@@ -4,10 +4,12 @@ import { Input } from '@/components/ui/input';
 import { AppError } from '@ensemus/application';
 import { searchCompany } from '@ensemus/application/knowledge/company-search';
 import Link from 'next/link';
-import { PageHead, Empty, ErrorNotice } from '@/components/ui';
+import { DestinationList, PageHead, Empty, ErrorNotice } from '@/components/ui';
 import { SubmitButton } from '@/components/submit-button';
+import { findPlaces } from '@/lib/find-places';
 import { phrases } from '@/lib/text';
 import { getText, titled } from '@/server/language';
+import { hiddenAreas } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
 export const generateMetadata = titled('Search the company');
 const KIND: Record<string, string> = phrases({
@@ -39,6 +41,11 @@ export default async function SearchPage({
         return [];
       })
     : [];
+  const places = findPlaces(
+    t,
+    { base: `/o/${organizationId}`, role: context.role, hidden: hiddenAreas() },
+    q,
+  );
   const kindName = (kind: string) =>
     kind === 'work_unit' ? t('Work', undefined, 'one') : t(KIND[kind] ?? 'Record');
   return (
@@ -64,8 +71,16 @@ export default async function SearchPage({
         </Label>
         <SubmitButton>{t('Search')}</SubmitButton>
       </form>
+      {places.length > 0 && (
+        <section aria-labelledby="places-heading">
+          <h2 id="places-heading">{t('Go to')}</h2>
+          <DestinationList label={t('Go to')} items={places} />
+        </section>
+      )}
       {q.trim() &&
-        (!hits.length ? (
+        (!hits.length && places.length > 0 ? (
+          <p className="muted">{t('No work, people or documents match that search.')}</p>
+        ) : !hits.length ? (
           <Empty title={t('Nothing matches that search')}>
             {t(
               'Try a shorter word, or part of a name. Results only include things you have access to.',

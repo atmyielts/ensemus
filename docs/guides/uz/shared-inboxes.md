@@ -10,7 +10,7 @@ Umumiy manzilga, masalan, mijozlar yozadigan poçtaga kelgan xat vazifaga aylana
 
 ## Umumiy poçta qutisini sozlaş (egalar va administratorlar)
 
-1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş** havolasini, keyin **Umumiy poçta qutilarini oçiş** havolasini bosing.
+1. Menyuda **Mijozlar va loyihalar** bólimini, keyin **Umumiy poçta qutilari** sahifasini oçing.
 2. **Yangi umumiy poçta qutisi** şaklini tóldiring: qutining nomi, odamlar yozadigan manzil va vazifalar kimning nomidan yaratilişi.
 3. Javob qoralamalari ham kerak bólsa, javoblarni kim tasdiqlaşini va javoblar qaysi poçta ulanişidan yuborilişini tanlang.
 4. **Poçta qutisini sozlaş** tugmasini bosing va ekranda çiqqan yónaltiriş manzilini nusxalab oling. U faqat bir marta kórsatiladi.

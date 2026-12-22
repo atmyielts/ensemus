@@ -17,7 +17,7 @@ export default async function NewObjectType({
     { database, context } = await requireTenant(organizationId);
   return (
     <ClientWords t={t} areas={['records']}>
-      <BackLink href={`/o/${organizationId}/objects`}>{t('Back to custom records')}</BackLink>
+      <BackLink href={`/o/${organizationId}/objects`}>{t('Back to tables')}</BackLink>
       <PageHead
         title={t('Create record type')}
         description={t(

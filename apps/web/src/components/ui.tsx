@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { BrandIdentity } from '@/components/brand-identity';
+import { AreaTabs } from './area-tabs';
 import { LanguageSwitch } from '@/components/language-switch';
 import { ThemeToggle } from '@/components/theme-toggle';
 // Shared display pieces (UX-11). Copy follows the spec's employee-facing terms: "work", "approval"
@@ -158,19 +159,25 @@ export function PageHead({
   title,
   description,
   actions,
+  tab,
 }: {
   title: string;
   description?: ReactNode;
   actions?: ReactNode;
+  /** The address of the tab this is, on a page that has several. */
+  tab?: string;
 }) {
   return (
-    <header className="page-head">
-      <div>
-        <h1>{title}</h1>
-        {description && <p>{description}</p>}
-      </div>
-      {actions && <div className="row">{actions}</div>}
-    </header>
+    <>
+      <header className="page-head">
+        <div>
+          <h1>{title}</h1>
+          {description && <p>{description}</p>}
+        </div>
+        {actions && <div className="row">{actions}</div>}
+      </header>
+      <AreaTabs here={tab} />
+    </>
   );
 }
 

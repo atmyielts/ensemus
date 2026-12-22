@@ -1,6 +1,7 @@
 // Languages a person can choose (ADR-050). English is the source; anything without a translation stays in
 // English rather than being guessed. Translations are a first pass and need a native speaker's review.
 import type { NavGroup, NavItem } from '../components/navigation-model';
+import type { Text } from './text';
 import type { Language } from './languages';
 
 export {
@@ -15,16 +16,17 @@ type Dictionary = Readonly<Record<string, string>>;
 
 /** The workspace navigation and the words around it, keyed by their English. */
 const UZ: Dictionary = {
+  'Every day': 'Kundalik işlar',
+  'Your company': 'Kompaniya',
+  'What you can do': 'Nimalar qilsa bóladi',
   Workspace: 'Iş maydoni',
   Home: 'Boş sahifa',
-  Overview: 'Umumiy kóriniş',
   'Company Pulse': 'Kompaniya holati',
   Work: 'Vazifalar',
   'All work': 'Barça vazifalar',
-  'Outcome drafts': 'Vazifa qoralamalari',
+  'Work drafts': 'Vazifa qoralamalari',
   'Workflow runs': 'Işga tuşirilgan jarayonlar',
   Approvals: 'Tasdiqlaş',
-  'Review requests': 'Tasdiq sórovlari',
   'External actions': 'Taşqi tizimlardagi amallar',
   Meetings: 'Uçraşuvlar',
   'People and teams': 'Xodimlar va jamoalar',
@@ -33,12 +35,17 @@ const UZ: Dictionary = {
   Inbox: 'Xabarlar',
   Knowledge: 'Bilimlar bazasi',
   Pages: 'Sahifalar',
-  'Custom records': 'Reyestrlar',
-  'Source records': 'Taşqi tizim yozuvlari',
+  Tables: 'Reyestrlar',
+  Activity: 'Faollik',
+  Invitations: 'Takliflar',
+  'For me': 'Menga berilgan',
+  'From me': 'Men bergan',
+  'Records from other tools': 'Boşqa dasturlardagi yozuvlar',
   'My assistant': 'Yordamçim',
+  Automation: 'Avtomatlaştiriş',
   Assistants: 'Yordamçilar',
+  'Assistant work': 'Yordamçilar işi',
   'Skill catalog': 'Kónikmalar katalogi',
-  Build: 'Yaratiş',
   'Automation Studio': 'Avtomatlaştiriş studiyasi',
   'Assistant drafts': 'Yordamçi qoralamalari',
   'Workflow drafts': 'Jarayon qoralamalari',
@@ -61,16 +68,17 @@ const UZ: Dictionary = {
 };
 
 const RU: Dictionary = {
+  'Every day': 'Каждый день',
+  'Your company': 'Компания',
+  'What you can do': 'Что здесь можно сделать',
   Workspace: 'Рабочее пространство',
   Home: 'Главная',
-  Overview: 'Обзор',
   'Company Pulse': 'Пульс компании',
   Work: 'Задачи',
   'All work': 'Все задачи',
-  'Outcome drafts': 'Черновики задач',
+  'Work drafts': 'Черновики задач',
   'Workflow runs': 'Запущенные процессы',
   Approvals: 'Согласования',
-  'Review requests': 'Запросы на согласование',
   'External actions': 'Действия во внешних системах',
   Meetings: 'Встречи',
   'People and teams': 'Сотрудники и команды',
@@ -79,12 +87,17 @@ const RU: Dictionary = {
   Inbox: 'Входящие',
   Knowledge: 'База знаний',
   Pages: 'Страницы',
-  'Custom records': 'Реестры',
-  'Source records': 'Записи из внешних систем',
+  Tables: 'Реестры',
+  Activity: 'Активность',
+  Invitations: 'Приглашения',
+  'For me': 'Мне',
+  'From me': 'От меня',
+  'Records from other tools': 'Записи из других программ',
   'My assistant': 'Мой ассистент',
+  Automation: 'Автоматизация',
   Assistants: 'Ассистенты',
+  'Assistant work': 'Работа ассистентов',
   'Skill catalog': 'Каталог навыков',
-  Build: 'Создание',
   'Automation Studio': 'Студия автоматизации',
   'Assistant drafts': 'Черновики ассистентов',
   'Workflow drafts': 'Черновики процессов',
@@ -113,20 +126,23 @@ export function say(language: Language, english: string): string {
   return language === 'en' ? english : (DICTIONARIES[language][english] ?? english);
 }
 
-const translateItem = (language: Language, item: NavItem): NavItem => ({
+const translateItem = (t: Text, item: NavItem): NavItem => ({
   ...item,
-  label: say(language, item.label),
-  ...(item.children
-    ? { children: item.children.map((child) => translateItem(language, child)) }
-    : {}),
+  label: item.named ? item.label : t(item.label),
+  ...(item.children ? { children: item.children.map((child) => translateItem(t, child)) } : {}),
+  ...(item.tabs ? { tabs: item.tabs.map((tab) => translateItem(t, tab)) } : {}),
 });
 
-/** Only the words change: every destination, count and match stays exactly as built. */
-export function translateNavigation(groups: readonly NavGroup[], language: Language): NavGroup[] {
-  if (language === 'en') return [...groups];
+/**
+ * Only the words change: every destination, count and match stays exactly as built. The words come with the page's
+ * own, because the menu names many pages by their title and no phrase is written twice.
+ */
+export function translateNavigation(groups: readonly NavGroup[], t: Text): NavGroup[] {
+  if (t.language === 'en') return [...groups];
   return groups.map((group) => ({
-    label: say(language, group.label),
-    items: group.items.map((item) => translateItem(language, item)),
+    key: group.key,
+    label: t(group.label),
+    items: group.items.map((item) => translateItem(t, item)),
   }));
 }
 

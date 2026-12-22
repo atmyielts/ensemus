@@ -8,7 +8,7 @@ title: Taşqi tizim yozuvlari va tasdiqlanadigan ózgarişlar
 
 Biznes tizimlarini BYOM va Sovereign’da ulaş mumkin. Buning uçun Ensemus’ni boşqaradigan mutaxassis kerakli adapterni sozlagan bólişi kerak. [Boşqa tizimlarni ulaş](connections.md) sahifasiga qarang.
 
-Menyuda **Taşqi tizim yozuvlari** sahifasini oçing. **Yozuv turi** maydonida kerakli turni tanlang va **Filtrni qóllaş** tugmasini bosing. Barça turlarni yana kóriş uçun **Filtrlarni tozalaş** tugmasini bosing. Yozuvlar kóp bólsa, davomi **Keyingi yozuvlar** tugmasi bilan oçiladi. Filtr va sahifalar JavaScript’siz ham işlaydi.
+Menyuda **Boşqa dasturlardagi yozuvlar** sahifasini oçing. **Yozuv turi** maydonida kerakli turni tanlang va **Filtrni qóllaş** tugmasini bosing. Barça turlarni yana kóriş uçun **Filtrlarni tozalaş** tugmasini bosing. Yozuvlar kóp bólsa, davomi **Keyingi yozuvlar** tugmasi bilan oçiladi. Filtr va sahifalar JavaScript’siz ham işlaydi.
 
 Bu yerda ulangan CRM, murojaatlar yoki buxgalteriya tizimidan oxirgi marta óqilgan maydonlar turadi, hammasi emas, faqat tanlanganlari. Ularni kóriş uçun óşa tizimda sizga yoki jamoangizga ruxsat berilgan bólişi kerak. Administrator bóliş qóşimça huquq bermaydi. Róyxat bóş bólsa, yozuvlar hali kelmagan, óşa tizimda sizga ruxsat berilmagan yoki ulaniş işlamayotgan bólişi mumkin. Neçta yozuv yaşirilgani aytilmaydi.
 

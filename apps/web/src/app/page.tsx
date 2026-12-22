@@ -113,7 +113,7 @@ export default async function HomePage({
   const actor = await requireActor();
   const organizations = await organizationsWithAccess(actor.userId);
   const [only] = organizations;
-  if (only && organizations.length === 1) redirect(`/o/${only.id}`);
+  if (only && organizations.length === 1) redirect(`/o/${only.id}/assistant`);
 
   if (only) {
     return (
@@ -130,7 +130,7 @@ export default async function HomePage({
         >
           {organizations.map((organization) => (
             <li key={organization.id}>
-              <Link className="destination-row" href={`/o/${organization.id}`}>
+              <Link className="destination-row" href={`/o/${organization.id}/assistant`}>
                 <span className="destination-icon organization-initial" aria-hidden="true">
                   {Array.from(organization.name.trim())[0]?.toUpperCase() ?? ''}
                 </span>

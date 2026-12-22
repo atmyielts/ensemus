@@ -36,7 +36,7 @@ Do not send a password, an API key, a setup code or an invitation link. Nobody h
 
 | What you see | What it means | What to do |
 |---|---|---|
-| You do not have permission to do that. | Your role does not allow this. | Ask an owner or admin of your organization. |
+| You do not have permission to do that. An owner or admin can change what you may do. | Your role does not allow this. | Ask an owner or admin of your organization. |
 | We could not find that. It may have been removed, or it is not shared with you. | It does not exist, or you cannot see it. Both get the same answer. | Ask someone who can see it to check. |
 | **Page not found** | The same, for a whole page. | Check the address, then ask an owner or admin. |
 | Someone else changed this first. Check the latest version and try again. | Another person saved a change before you. | Reload the page, read it again, then redo your change. |

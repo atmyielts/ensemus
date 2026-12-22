@@ -10,7 +10,7 @@ Xizmat kórsatiş şartnomasi, bajarilgan işlar dalolatnomasi yoki hisob-faktur
 
 ## Hujjat tayyorlaş
 
-1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Hujjat şablonlarini oçiş** havolasini bosing.
+1. Menyuda **Mijozlar va loyihalar** bólimini, keyin **Hujjat şablonlari** sahifasini oçing.
 2. Hujjat turini va tilni tanlang.
 3. Bilgan ma’lumotlaringizni kiriting. Bóş qolgan maydonlar órniga keyin qólda yozasiz.
 4. Hujjat qaysi vazifada saqlansa, óşa vazifaning kodini yozing. Kod vazifa sahifasida turadi.

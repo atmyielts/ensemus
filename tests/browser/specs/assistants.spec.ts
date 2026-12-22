@@ -23,14 +23,16 @@ test('says plainly that nothing has been handed to an assistant, and offers no c
   const page = await open(world.quiet);
   const response = await page.goto(`/o/${world.quietOrganization}/assistants`);
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole('heading', { level: 1, name: 'Assistants' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Assistant work' })).toBeVisible();
   await expect(page.getByText(EMPTY_WORDS)).toBeVisible();
   // The port answers here, so the page does not claim that it cannot read what assistants are doing.
   await expect(page.getByRole('heading', { name: UNAVAILABLE })).toHaveCount(0);
   // Not an error: nothing here announces itself as one, and nothing pretends to be a working control.
   await expect(page.getByRole('main').getByRole('alert')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /stop/i })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Go to your work' })).toBeVisible();
+  await expect(
+    page.getByRole('main').getByRole('link', { name: 'Ask your assistant' }),
+  ).toBeVisible();
 });
 
 test('a run that is not there is the usual 404, and claims nothing about stopping', async ({
@@ -93,11 +95,11 @@ test('reads the same with scripts off', async ({ open, world }) => {
 test('can be reached and left with the keyboard, and focus shows', async ({ open, world }) => {
   const page = await open(world.bob);
   await page.goto(`/o/${world.organization}`);
-  await page.getByRole('link', { name: 'Assistants' }).first().focus();
+  await page.getByRole('link', { name: 'Assistants', exact: true }).first().focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { level: 1, name: 'Assistants' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Assistant work' })).toBeVisible();
 
-  const onward = page.getByRole('link', { name: 'Go to your work' });
+  const onward = page.getByRole('main').getByRole('link', { name: 'Ask your assistant' });
   for (let presses = 0; presses < 60; presses += 1) {
     await page.keyboard.press('Tab');
     if (await onward.evaluate((element) => element === document.activeElement)) break;
@@ -106,7 +108,7 @@ test('can be reached and left with the keyboard, and focus shows', async ({ open
   const outline = await onward.evaluate((element) => getComputedStyle(element).outlineStyle);
   expect(outline).not.toBe('none');
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { level: 1, name: 'Work' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /How can I help\?/ })).toBeVisible();
 });
 
 test('has no accessibility findings, at either width, in either theme', async ({ open, world }) => {

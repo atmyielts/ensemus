@@ -37,7 +37,11 @@ export function ImportedArchiveFiles({
       <p>
         {t.parts(
           "Download a ready file to review it. If appropriate, attach it yourself using Files on the {link}. This creates a new human upload; it does not approve the archive's original provenance.",
-          { link: <Link href={`/o/${organizationId}/work`}>{t('right piece of work')}</Link> },
+          {
+            link: (
+              <Link href={`/o/${organizationId}/work?view=list`}>{t('right piece of work')}</Link>
+            ),
+          },
         )}
       </p>
       {files.length === 0 ? (

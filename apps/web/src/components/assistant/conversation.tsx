@@ -14,6 +14,8 @@ import { formatDateTime } from '@/components/ui';
 import type { Text } from '@/lib/text';
 import { getStore } from '@/server/runtime';
 import { DraftCard } from './draft-card';
+import { AssistantSaid, AtWork, PersonSaid } from './said';
+import { Written } from './written';
 
 const ANSWERS_SHOWN = 6;
 const ANSWER_BYTES = 40_000;
@@ -70,26 +72,29 @@ export async function Conversation({
   const mine = view.person.membershipId === context.membershipId;
   const answers = await readAnswers(database, context, view.work.id, view.turns);
   return (
-    <ol className="grid list-none gap-8 p-0">
+    <ol className="m-0 grid list-none gap-10 p-0">
       {view.turns.map((turn) => {
         const words = runStatusWords(turn.status);
         const live = isLiveStatus(turn.status);
         return (
-          <li key={turn.agentRunId} className="grid gap-4">
-            <div className="grid gap-1">
-              <small className="text-muted-foreground">
-                {t.parts('{name}, {when}', {
-                  name: <strong>{mine ? t('You') : view.person.name}</strong>,
-                  when: formatDateTime(turn.sentAt, t.language),
-                })}
-              </small>
-              <p className="pre-wrap m-0">{turn.message}</p>
-            </div>
-            <div className="grid gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <strong>{assistantName}</strong>
-                <span className={`badge ${words.tone}`}>{t(words.label)}</span>
-              </div>
+          <li key={turn.agentRunId} className="grid gap-6">
+            <PersonSaid
+              who={t.parts('{name}, {when}', {
+                name: <strong>{mine ? t('You') : view.person.name}</strong>,
+                when: formatDateTime(turn.sentAt, t.language),
+              })}
+            >
+              {turn.message}
+            </PersonSaid>
+            <AssistantSaid>
+              <p className="visually-hidden">{assistantName}</p>
+              {live ? (
+                <AtWork words={t(words.label)} />
+              ) : (
+                turn.status !== 'completed' && (
+                  <span className={`badge ${words.tone} justify-self-start`}>{t(words.label)}</span>
+                )
+              )}
               {turn.files.map((file) => {
                 const answer = answers.get(file.id);
                 const href = `${base}/work/${view.work.id}/files/${file.id}`;
@@ -99,7 +104,7 @@ export async function Conversation({
                   </a>
                 ) : (
                   <div key={file.id} className="grid gap-1">
-                    <p className="pre-wrap m-0">{answer}</p>
+                    <Written text={answer} />
                     <small>
                       <a href={href}>{file.name}</a>
                     </small>
@@ -142,7 +147,7 @@ export async function Conversation({
                   {t('What it did')}
                 </Link>
               </small>
-            </div>
+            </AssistantSaid>
           </li>
         );
       })}

@@ -251,7 +251,7 @@ test.describe('an agent run, as a person sees it', () => {
     await expect(page.getByText('No assistant has run on this work yet.')).toBeVisible();
     expect(await axeFindings(page)).toEqual([]);
 
-    await page.getByLabel('Assistant').focus();
+    await page.getByRole('combobox', { name: /^Assistant/ }).focus();
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Start a run' })).toBeFocused();
     await page.keyboard.press('Enter');

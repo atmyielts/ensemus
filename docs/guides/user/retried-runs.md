@@ -24,4 +24,4 @@ When an assistant run stops because the model could not be reached, no worker wa
 
 ## See what was retried
 
-On **Work**, follow **Automation** at the bottom of the page, then **Open retried runs**.
+In the menu, open **Automation**, then **Retried runs**.

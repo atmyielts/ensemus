@@ -27,7 +27,9 @@ for (const theme of ['light', 'dark'] as const)
       const base = `/o/${world.organization}`;
       const destinations = [
         ['home', base],
-        ['work-list', `${base}/work`],
+        ['my-tasks', `${base}/work`],
+        ['work-list', `${base}/work?view=list`],
+        ['chat', `${base}/assistant`],
         ['long-work-detail', `${base}/work/${world.work.long}`],
         ['approvals', `${base}/approvals`],
         ['approval', `${base}/approvals/${world.approvals.holding}`],
@@ -102,7 +104,7 @@ for (const theme of ['light', 'dark'] as const)
           )
           .toBe(true);
         const menu = page.locator('details.mobile-navigation');
-        await menu.locator('summary').focus();
+        await menu.locator(':scope > summary').focus();
         await page.keyboard.press('Enter');
         await expect(menu).toHaveAttribute('open', '');
         const nav = page.getByRole('navigation', { name: 'Mobile main', exact: true });
@@ -124,16 +126,16 @@ test('the grouped workspace navigation works without JavaScript on a narrow scre
 }) => {
   const page = await open(world.alice, { javaScriptEnabled: false, width: 320, height: 900 });
   const base = `/o/${world.organization}`;
-  await page.goto(base);
+  await page.goto(`${base}/assistant`);
   const shortcuts = page.getByRole('navigation', { name: 'Workspace shortcuts' });
-  await expect(shortcuts.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute(
+  await expect(shortcuts.getByRole('link', { name: 'My assistant', exact: true })).toHaveAttribute(
     'aria-current',
     'page',
   );
   await shortcuts.getByRole('link', { name: 'Work', exact: true }).click();
   await expect(page).toHaveURL(`${base}/work`);
   const menu = page.locator('details.mobile-navigation');
-  await menu.locator('summary').focus();
+  await menu.locator(':scope > summary').focus();
   await page.keyboard.press('Enter');
   await expect(menu).toHaveAttribute('open', '');
   await menu.getByRole('link', { name: 'Administration', exact: true }).click();
@@ -172,7 +174,7 @@ for (const [width, javaScriptEnabled] of [
 
     if (width < 768) {
       const menu = page.locator('details.mobile-navigation');
-      await menu.locator('summary').click();
+      await menu.locator(':scope > summary').click();
       await expect(menu).toHaveAttribute('open', '');
     }
     await page
@@ -186,7 +188,7 @@ for (const [width, javaScriptEnabled] of [
       : page.getByRole('link', { name: /Ito & Sons/ });
     await expect(destination).toBeVisible();
     const href = await destination.getAttribute('href');
-    expect(href).toMatch(/^\/o\/[a-f\d-]+$/);
+    expect(href).toMatch(/^\/o\/[a-f\d-]+\/assistant$/);
     expect(html.includes(href!)).toBe(false);
     await destination.click();
     await expect(page).toHaveURL(href!);

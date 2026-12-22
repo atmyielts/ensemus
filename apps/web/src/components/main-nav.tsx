@@ -1,5 +1,5 @@
 'use client';
-import { WorkspaceSearch } from '@/components/workspace-search';
+import { SearchTrigger } from '@/components/workspace-search';
 
 import Link, { useLinkStatus } from 'next/link';
 import {
@@ -14,16 +14,16 @@ import {
 import { LanguageSwitch } from '@/components/language-switch';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
+import { EllipsisIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import {
-  currentNavigation,
-  isNavigationCurrent,
-  navigationCurrentState,
+  currentTrail,
   pendingDestination,
   pendingDestinationText,
   type NavGroup,
   type NavItem,
+  type NavTrail,
 } from './navigation-model';
 import { useLiveCount } from './live-workspace';
 import { NavigationIcon } from './navigation-icon';
@@ -75,29 +75,24 @@ function Pending({ label, showLabel = true }: { label: string; showLabel?: boole
 
 function NavigationLink({
   item,
-  pathname,
-  child = false,
+  current,
 }: {
   item: NavItem;
-  pathname: string;
-  child?: boolean;
+  current: 'page' | 'location' | undefined;
 }) {
   const t = useText('shell');
-  const current = navigationCurrentState(item, pathname);
   const { hydrated, open, isMobile } = useSidebar();
-  const live = useLiveCount(item.icon, item.count);
-  // A child link repeats its parent's place, and has never carried the number twice.
-  const count = child ? item.count : live;
+  const count = useLiveCount(item.icon, item.count);
   return (
     <SidebarMenuButton
       asChild
       isActive={Boolean(current)}
-      className="h-auto min-h-8 w-full whitespace-normal font-normal"
+      className="h-auto min-h-8 w-full min-w-0 flex-1 font-normal"
     >
       <Link
         href={item.href}
-        className={child ? 'nav-child-link' : 'nav-link'}
-        title={hydrated && !open && !isMobile && !child ? item.label : undefined}
+        className="nav-link"
+        title={item.named || (hydrated && !open && !isMobile) ? item.label : undefined}
         onClick={(event) => {
           if (
             event.button !== 0 ||
@@ -117,8 +112,8 @@ function NavigationLink({
         }}
         aria-current={current}
       >
-        {!child && <NavigationIcon name={item.icon} />}
-        <span className="nav-label">{item.label}</span>
+        <NavigationIcon name={item.icon} />
+        <span className={item.named ? 'nav-label truncate' : 'nav-label'}>{item.label}</span>
         {count ? (
           <span className="count" aria-label={t('{count} waiting', { count })}>
             {count}
@@ -130,39 +125,99 @@ function NavigationLink({
   );
 }
 
+/** The rows of one group. */
+function NavigationItems({ items, trail, pathname }: NavigationItemsProps) {
+  return (
+    <SidebarMenu className="nav-items">
+      {items
+        .filter(({ quiet }) => !quiet)
+        .map((item) => (
+          <SidebarMenuItem key={item.href}>
+            <NavigationLink
+              item={item}
+              current={
+                trail?.item !== item ? undefined : pathname === item.href ? 'page' : 'location'
+              }
+            />
+          </SidebarMenuItem>
+        ))}
+    </SidebarMenu>
+  );
+}
+type NavigationItemsProps = {
+  items: readonly NavItem[];
+  trail: NavTrail | null;
+  pathname: string;
+};
+
+const HEADING = 'nav-group-label h-6 px-3';
+
+/**
+ * One short list (ADR-084): what somebody does every day, the company's tables, the company, and the rest folded
+ * under More. The pages of an area are tabs under its title. More is open by itself on a page that is in it, and it
+ * is the browser's own disclosure, so it works without scripts.
+ */
 export function MainNav({ groups, label = 'Main' }: { groups: NavGroup[]; label?: string }) {
   const pathname = usePathname();
+  const trail = currentTrail(groups, pathname);
   return (
     <nav className="nav" aria-label={label}>
-      {groups.map((group) => (
-        <SidebarGroup className="nav-group p-0" key={group.label}>
-          <SidebarGroupLabel className="nav-group-label h-6 px-3">{group.label}</SidebarGroupLabel>
-          <SidebarMenu className="nav-items">
-            {group.items.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <NavigationLink item={item} pathname={pathname} />
-                {item.children && isNavigationCurrent(item, pathname) && (
-                  <ul className="nav-children">
-                    {item.children
-                      .filter((child) => child.href !== item.href)
-                      .map((child) => (
-                        <li key={child.href}>
-                          <NavigationLink item={child} pathname={pathname} child />
-                        </li>
-                      ))}
-                  </ul>
-                )}
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
-      ))}
+      {groups.map((group) => {
+        const rows = <NavigationItems items={group.items} trail={trail} pathname={pathname} />;
+        if (group.key === 'more')
+          return (
+            <details
+              key={group.key}
+              className="nav-group border-0 p-0"
+              open={trail ? group.items.includes(trail.item) : false}
+            >
+              <summary className="nav-group-label flex min-h-8 items-center gap-1 rounded-md px-3 hover:bg-secondary max-[767px]:min-h-11 min-[768px]:in-data-[sidebar-state=collapsed]:justify-center min-[768px]:in-data-[sidebar-state=collapsed]:px-0">
+                <EllipsisIcon
+                  aria-hidden="true"
+                  className="hidden min-[768px]:in-data-[sidebar-state=collapsed]:block"
+                />
+                <span className="min-[768px]:in-data-[sidebar-state=collapsed]:sr-only">
+                  {group.label}
+                </span>
+              </summary>
+              {rows}
+            </details>
+          );
+        const all = group.key === 'tables' ? group.items[0] : undefined;
+        return (
+          <SidebarGroup key={group.key} className="nav-group p-0">
+            {all ? (
+              <Link
+                href={all.href}
+                className={`${HEADING} flex items-center no-underline hover:text-foreground max-[767px]:min-h-11 min-[768px]:in-data-[sidebar-state=collapsed]:hidden`}
+                aria-current={
+                  trail?.item !== all ? undefined : pathname === all.href ? 'page' : 'location'
+                }
+              >
+                {group.label}
+                <Pending label={group.label} />
+              </Link>
+            ) : (
+              <SidebarGroupLabel className={group.key === 'daily' ? 'sr-only' : HEADING}>
+                {group.label}
+              </SidebarGroupLabel>
+            )}
+            {rows}
+          </SidebarGroup>
+        );
+      })}
     </nav>
   );
 }
 
 /** One shortcut, with the same live count as the full navigation. */
-function MobileShortcut({ item, pathname }: { item: NavItem; pathname: string }) {
+function MobileShortcut({
+  item,
+  current,
+}: {
+  item: NavItem;
+  current: 'page' | 'location' | undefined;
+}) {
   const t = useText('shell');
   const count = useLiveCount(item.icon, item.count);
   return (
@@ -171,7 +226,7 @@ function MobileShortcut({ item, pathname }: { item: NavItem; pathname: string })
       variant="ghost"
       className="mobile-destination text-[11px] text-muted-foreground"
     >
-      <Link href={item.href} aria-current={navigationCurrentState(item, pathname)}>
+      <Link href={item.href} aria-current={current}>
         <span className="mobile-destination-icon">
           <NavigationIcon name={item.icon} />
           {count ? (
@@ -199,18 +254,38 @@ export function MobileWorkspaceNavigation({
   const t = useText('shell');
   const pathname = usePathname();
   const items = groups.flatMap((group) => group.items);
-  const shortcuts = ['home', 'work', 'approvals', 'inbox'] as const;
+  const here = currentTrail(groups, pathname)?.item;
+  const shortcuts = ['assistants', 'work', 'approvals', 'inbox'] as const;
 
   return (
     <div className="mobile-tabbar">
       <nav className="mobile-shortcuts" aria-label={t('Workspace shortcuts')}>
         {shortcuts.map((icon) => {
           const item = items.find((entry) => entry.icon === icon);
-          return item ? <MobileShortcut key={item.href} item={item} pathname={pathname} /> : null;
+          if (!item) return null;
+          const current = item !== here ? undefined : pathname === item.href ? 'page' : 'location';
+          return <MobileShortcut key={item.href} item={item} current={current} />;
         })}
       </nav>
       {children}
     </div>
+  );
+}
+
+/** Beside the company's name, as the menu it folds. Only with scripts, which is all it could work with. */
+export function SidebarToggle() {
+  const t = useText('shell');
+  const { open, hydrated } = useSidebar();
+  if (!hydrated) return null;
+  const label = open ? t('Collapse sidebar') : t('Expand sidebar');
+  return (
+    <SidebarTrigger
+      className="shrink-0 text-muted-foreground"
+      aria-controls="workspace-sidebar"
+      aria-expanded={open}
+      aria-label={label}
+      title={label}
+    />
   );
 }
 
@@ -219,27 +294,23 @@ export function WorkspaceContext({
   groups,
   organizationName,
   base,
+  start,
 }: {
   groups: NavGroup[];
   organizationName: string;
   base: string;
+  /** Where the company's name leads on a phone, which is where everybody starts. */
+  start: string;
 }) {
   const t = useText('shell');
   const pathname = usePathname();
-  const current = currentNavigation(groups, pathname);
-  const { open, hydrated } = useSidebar();
+  const trail = currentTrail(groups, pathname);
+  const current = trail?.item;
+  // The page of the area, unless that is the area's own first page.
+  const inside = trail?.child?.href === current?.href ? undefined : trail?.child;
   return (
     <header className="workspace-context" aria-label={t('Workspace header')}>
-      {hydrated && (
-        <SidebarTrigger
-          className="-ms-1.5 hidden shrink-0 text-muted-foreground min-[768px]:inline-flex"
-          aria-controls="workspace-sidebar"
-          aria-expanded={open}
-          aria-label={open ? t('Collapse sidebar') : t('Expand sidebar')}
-          title={open ? t('Collapse sidebar') : t('Expand sidebar')}
-        />
-      )}
-      <Link className="mobile-workspace-home" href={base}>
+      <Link className="mobile-workspace-home" href={start}>
         <BrandMark />
         <span className="workspace-name" title={organizationName}>
           {organizationName}
@@ -255,9 +326,19 @@ export function WorkspaceContext({
         ) : (
           <span>{current?.label ?? t('Workspace')}</span>
         )}
+        {inside && (
+          <>
+            <span aria-hidden="true">/</span>
+            {pathname === inside.href ? (
+              <span>{inside.label}</span>
+            ) : (
+              <Link href={inside.href}>{inside.label}</Link>
+            )}
+          </>
+        )}
       </div>
       <div className="workspace-tools">
-        <WorkspaceSearch base={base} />
+        <SearchTrigger base={base} className="min-[768px]:hidden" />
         <LanguageSwitch current={t.language} label={t('Language')} />
         <ThemeToggle
           {...(t.language !== 'en' && {

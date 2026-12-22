@@ -262,10 +262,6 @@ export const AUTOMATION: Phrases = {
   'Signature on replies': { uz: 'Javob ostidagi imzo', ru: 'Подпись в ответах' },
   'Support team': { uz: 'Yordam xizmati jamoasi', ru: 'Команда поддержки' },
   'Set up inbox': { uz: 'Poçta qutisini sozlaş', ru: 'Настроить почтовый ящик' },
-  'Send this link to the contact. It is shown only now, and works for 90 days.': {
-    uz: 'Bu havolani mijoz vakiliga yuboring. U faqat hozir kórsatiladi va 90 kun amal qiladi.',
-    ru: 'Отправьте эту ссылку контактному лицу. Она показывается только сейчас и действует 90 дней.',
-  },
   'Contact’s name': { uz: 'Mijoz vakilining ismi', ru: 'Имя контактного лица' },
   Making: { uz: 'Yaratilmoqda', ru: 'Создание' },
   'Make link': { uz: 'Havola yaratiş', ru: 'Создать ссылку' },
@@ -647,40 +643,29 @@ export const AUTOMATION: Phrases = {
     ru: 'Сохранить регулярную задачу',
   },
   Rules: { uz: 'Qoidalar', ru: 'Правила' },
-  'Open rules': { uz: 'Qoidalarni oçiş', ru: 'Открыть правила' },
   'Act on work by itself when it is overdue, due soon, changes, or when an email or a call arrives.':
     {
       uz: 'Vazifa muddati ótsa yoki yaqinlaşsa, vazifa ózgarsa, xat yoki taşqi tizimdan sórov kelsa, kerakli amallar ózi bajariladi.',
       ru: 'Нужные действия выполняются сами, когда задача просрочена, приближается её срок, она меняется либо приходит письмо или запрос из другой системы.',
     },
   'Ready-made assistants': { uz: 'Tayyor yordamçilar', ru: 'Готовые ассистенты' },
-  'Open ready-made assistants': {
-    uz: 'Tayyor yordamçilarni oçiş',
-    ru: 'Открыть готовых ассистентов',
-  },
   'Install an accountant, HR onboarding, sales follow-up, support triage or procurement assistant, with its skills and a starter workflow.':
     {
       uz: 'Buxgalteriya, yangi xodimlar, savdo, murojaatlar yoki xaridlar bóyiça yordamçini órnating. Kónikmalari va boşlanǵiç qoidalari birga qóşiladi.',
       ru: 'Установите ассистента для бухгалтерии, адаптации сотрудников, продаж, разбора обращений или закупок вместе с навыками и начальным набором правил.',
     },
   'Example tasks': { uz: 'Namunaviy topşiriqlar', ru: 'Примеры заданий' },
-  'Open example tasks': { uz: 'Namunaviy topşiriqlarni oçiş', ru: 'Открыть примеры заданий' },
   'Save example tasks for an assistant and check, before publishing, whether a change makes each one better or worse.':
     {
       uz: 'Yordamçi uçun namunaviy topşiriqlarni saqlang. Keyin e’lon qilişdan oldin ózgariş har birining natijasini yaxşilagan yoki yomonlaştirganini tekşiring.',
       ru: 'Сохраните примеры заданий для ассистента и перед публикацией проверьте, стал ли после изменений результат каждого лучше или хуже.',
     },
   'Your digests': { uz: 'Xulosalaringiz', ru: 'Ваши сводки' },
-  'Open your digests': { uz: 'Xulosalarni oçiş', ru: 'Открыть сводки' },
   'A daily or weekly summary of what waits for you, by email or on Telegram.': {
     uz: 'Sizni kutayotgan işlar haqida kunlik yoki haftalik xulosa. Poçtangizga yoki Telegram’ga keladi.',
     ru: 'Ежедневная или еженедельная сводка о том, что вас ждёт, по почте или в Telegram.',
   },
   'Approval rules': { uz: 'Tasdiqlaş qoidalari', ru: 'Правила согласования' },
-  'Open approval rules': {
-    uz: 'Tasdiqlaş qoidalarini oçiş',
-    ru: 'Открыть правила согласования',
-  },
   'Ask a second person to agree to some steps, and approve steps like one you just approved for a day.':
     {
       uz: 'Ayrim qadamlar uçun ikkinçi xodim ham rozi bólişini talab qiling. Hozirgina tasdiqlagan qadamingizga óxşaşlarini bir kunga oldindan tasdiqlang.',
@@ -690,17 +675,12 @@ export const AUTOMATION: Phrases = {
     uz: 'Vazifani yordamçidan yordamçiga topşiriş',
     ru: 'Передача задач между ассистентами',
   },
-  'Open handoffs between assistants': {
-    uz: 'Topşirişlarni oçiş',
-    ru: 'Открыть передачу задач',
-  },
   'When one assistant finishes, offer the work to the next. Accepting starts it with the usual approvals.':
     {
       uz: 'Bir yordamçi işini tugatgaç, vazifani keyingisiga topşiriş taklif qilinadi. Taklifni qabul qilsangiz, keyingi yordamçi odatdagi tasdiqlar bilan iş boşlaydi.',
       ru: 'Когда один ассистент заканчивает работу, задачу предлагается передать следующему. Если принять предложение, он начнёт работу с обычными согласованиями.',
     },
   'Retried runs': { uz: 'Qayta işga tuşirişlar', ru: 'Повторные запуски' },
-  'Open retried runs': { uz: 'Qayta işga tuşirişlarni oçiş', ru: 'Открыть повторные запуски' },
   'Assistant runs that stopped on a passing problem are tried again, at most twice, and you hear how it ended.':
     {
       uz: 'Vaqtinçalik nosozlik sababli tóxtagan yordamçi kópi bilan ikki marta qayta işga tuşiriladi. Natijasi sizga xabar qilinadi.',
@@ -710,71 +690,45 @@ export const AUTOMATION: Phrases = {
     uz: 'Yordamçilar xarajati va sifati',
     ru: 'Расходы и качество работы ассистентов',
   },
-  'Open assistant cost and quality': {
-    uz: 'Xarajat va sifatni oçiş',
-    ru: 'Открыть расходы и качество',
-  },
   'What each assistant spent, how often it finished well, and how often people refused its steps.':
     {
       uz: 'Har bir yordamçi qança sarflagani, işini neça marta yaxşi tugatgani va xodimlar uning qadamlarini neça marta rad etgani.',
       ru: 'Сколько потратил каждый ассистент, как часто он успешно завершал работу и как часто сотрудники отклоняли его шаги.',
     },
   'Assistant memory': { uz: 'Yordamçilar xotirasi', ru: 'Память ассистентов' },
-  'Open assistant memory': {
-    uz: 'Yordamçilar xotirasini oçiş',
-    ru: 'Открыть память ассистентов',
-  },
   'See the company facts assistants are given, and have one forgotten.': {
     uz: 'Yordamçilarga kompaniya haqida qaysi faktlar berilişini kóring va keraksizini óçiring.',
     ru: 'Посмотрите, какие факты о компании получают ассистенты, и удалите лишние.',
   },
   'Audit export': { uz: 'Amallar tarixi eksporti', ru: 'Экспорт истории действий' },
-  'Open audit export': { uz: 'Tarix eksportini oçiş', ru: 'Открыть экспорт истории' },
   'Download a range of your company’s audit log as one file, with a checksum an auditor can verify.':
     {
       uz: 'Kompaniyangizdagi amallar tarixini tanlangan davr uçun bitta fayl qilib yuklab oling. Auditor uni nazorat kodi orqali tekşira oladi.',
       ru: 'Скачайте историю действий в компании за выбранный период одним файлом. Аудитор сможет проверить его по контрольной сумме.',
     },
   'API keys and webhooks': { uz: 'API kalitlari va webhooklar', ru: 'Ключи API и вебхуки' },
-  'Open api keys and webhooks': {
-    uz: 'API kalitlari va webhooklarni oçiş',
-    ru: 'Открыть ключи API и вебхуки',
-  },
   'Let another system read work with a key, and tell it when work changes.': {
     uz: 'Boşqa tizimga kalit orqali vazifalarni óqişga ruxsat bering. Vazifalar ózgarganda unga xabar boradi.',
     ru: 'Дайте другой системе читать задачи с помощью ключа и сообщайте ей об изменениях в задачах.',
   },
   'Payme and Click links': { uz: 'Payme va Click havolalari', ru: 'Ссылки Payme и Click' },
-  'Open payme and click links': {
-    uz: 'Payme va Click havolalarini oçiş',
-    ru: 'Открыть ссылки Payme и Click',
-  },
   'Draft a Payme or Click payment link for an invoice on a piece of work, to send to your client.':
     {
       uz: 'Vazifadagi hisob-faktura uçun mijozga yuboriladigan Payme yoki Click tólov havolasini tayyorlang.',
       ru: 'Подготовьте для счёта из задачи ссылку на оплату через Payme или Click, чтобы отправить её клиенту.',
     },
   'Document templates': { uz: 'Hujjat şablonlari', ru: 'Шаблоны документов' },
-  'Open document templates': {
-    uz: 'Hujjat şablonlarini oçiş',
-    ru: 'Открыть шаблоны документов',
-  },
   'A contract, an act of completed work or an invoice, in Uzbek or Russian, saved as a file on the work.':
     {
       uz: 'Ózbek yoki rus tilidagi şartnoma, bajarilgan işlar dalolatnomasi yoki tólov uçun hisob-varaq vazifaga fayl sifatida saqlanadi.',
       ru: 'Договор, акт выполненных работ или счёт на узбекском или русском языке сохраняется файлом в задаче.',
     },
   'Client portal': { uz: 'Mijoz sahifasi', ru: 'Страница клиента' },
-  'Open client portal': { uz: 'Mijoz sahifasini oçiş', ru: 'Открыть страницу клиента' },
   'Give a client a link to see and comment on the work you share with them, and nothing else.': {
     uz: 'Mijozga havola bering. U faqat siz oçgan vazifalarni kóradi va ularga izoh yoza oladi.',
     ru: 'Дайте клиенту ссылку: он увидит и сможет комментировать только те задачи, которые вы для него открыли.',
   },
   'Shared inboxes': { uz: 'Umumiy poçta qutilari', ru: 'Общие почтовые ящики' },
-  'Open shared inboxes': {
-    uz: 'Umumiy poçta qutilarini oçiş',
-    ru: 'Открыть общие почтовые ящики',
-  },
   'Mail to a shared address is filed as work, with a reply drafted for a second person to approve.':
     {
       uz: 'Umumiy manzilga kelgan xatdan vazifa yaratiladi. Javob qoralamasi ham tayyorlanadi, uni ikkinçi xodim tasdiqlaydi.',
@@ -997,7 +951,6 @@ export const AUTOMATION: Phrases = {
   },
   'Off.': { uz: 'Óçirilgan.', ru: 'Отключено.' },
   Chat: { uz: 'Suhbat', ru: 'Чат' },
-  'Every day': { uz: 'Har kuni', ru: 'Каждый день' },
   'Once a week': { uz: 'Haftada bir marta', ru: 'Раз в неделю' },
   'Day, for once a week': {
     uz: 'Hafta kuni (haftada bir marta kelsa)',
@@ -1010,10 +963,6 @@ export const AUTOMATION: Phrases = {
       ru: 'Договор, акт выполненных работ или счёт на узбекском или русском языке можно заполнить и сохранить файлом в задаче. Это предварительный черновик, который нужно проверить: никаких расчётов в нём не делается.',
     },
   'Which document': { uz: 'Hujjat turi', ru: 'Какой документ' },
-  'Save it on this work (its ID, from its page)': {
-    uz: 'Qaysi vazifaga saqlansin (vazifa ID raqami, u sahifa manzilining oxirida)',
-    ru: 'В какой задаче сохранить (идентификатор из адреса её страницы)',
-  },
   'Empty fields are left as blanks to fill by hand.': {
     uz: 'Tóldirilmagan maydonlar órnida qólda yoziş uçun bóş joy qoladi.',
     ru: 'На месте незаполненных полей останутся пропуски, чтобы вписать данные от руки.',
@@ -1026,10 +975,6 @@ export const AUTOMATION: Phrases = {
   'Pick an assistant draft to save example tasks for it and check them before publishing.': {
     uz: 'Yordamçi qoralamasini tanlang, unga namunaviy topşiriqlar saqlang va e’lon qilişdan oldin ularni tekşiring.',
     ru: 'Выберите черновик ассистента, чтобы сохранить для него примеры заданий и проверить их перед публикацией.',
-  },
-  'No assistant drafts yet. Make one in the Studio first.': {
-    uz: 'Hali yordamçi qoralamalari yóq. Avval Avtomatlaştiriş studiyasida qoralama yarating.',
-    ru: 'Черновиков ассистентов пока нет. Сначала создайте черновик в Студии автоматизации.',
   },
   'Removed.': { uz: 'Olib taşlandi.', ru: 'Удалено.' },
   'Started. The next assistant is now working on it.': {
@@ -1195,10 +1140,6 @@ export const AUTOMATION: Phrases = {
   Cancelling: { uz: 'Bekor qilinmoqda', ru: 'Отмена' },
   'Cancel this link': { uz: 'Havolani bekor qiliş', ru: 'Отменить ссылку' },
   'New payment link': { uz: 'Yangi tólov havolasi', ru: 'Новая ссылка на оплату' },
-  'For this work (its ID, from its page)': {
-    uz: 'Qaysi vazifa uçun (vazifa ID raqami, u sahifa manzilining oxirida)',
-    ru: 'Для какой задачи (идентификатор из адреса её страницы)',
-  },
   'Paid through': { uz: 'Tólov tizimi', ru: 'Платёжная система' },
   'Amount in so’m': { uz: 'Summa, sóm', ru: 'Сумма в сумах' },
   'What it is for': { uz: 'Tólov maqsadi', ru: 'Назначение платежа' },
@@ -1243,10 +1184,6 @@ export const AUTOMATION: Phrases = {
   'Reply to the client': { uz: 'Mijozga javob', ru: 'Ответ клиенту' },
   'Send reply': { uz: 'Javobni yuboriş', ru: 'Отправить ответ' },
   'Stop sharing': { uz: 'Mijozdan yopiş', ru: 'Закрыть для клиента' },
-  'Share a piece of work (its ID, from its page)': {
-    uz: 'Vazifani mijozga oçiş (vazifa ID raqami, u sahifa manzilining oxirida)',
-    ru: 'Открыть задачу клиенту (идентификатор из адреса её страницы)',
-  },
   'The work must belong to a client’s project, and be public or internal.': {
     uz: 'Vazifa mijoz loyihasiga tegişli bólişi va “Oçiq” yoki “Içki” deb belgilangan bólişi kerak.',
     ru: 'Задача должна относиться к проекту клиента и иметь доступ «Открыто» или «Для сотрудников».',
@@ -1639,4 +1576,22 @@ export const AUTOMATION: Phrases = {
   'access:Revoke': { uz: 'Bekor qiliş', ru: 'Отозвать' },
   'access:Revoke {name}': { uz: 'Bekor qiliş: {name}', ru: 'Отозвать: {name}' },
   'working:Reading': { uz: 'Óqilmoqda', ru: 'Читаем' },
+  'Choose the work': { uz: 'Vazifani tanlang', ru: 'Выберите задачу' },
+  'Not in the list? Paste the address of its page': {
+    uz: 'Róyxatda yóqmi? Vazifa sahifasining manzilini qóying',
+    ru: 'Нет в списке? Вставьте адрес страницы задачи',
+  },
+  'Copy this address now and send it to your contact. It is shown only once, and works for 90 days.':
+    {
+      uz: 'Bu manzilni hozir nusxalab, mijoz vakiliga yuboring. U faqat bir marta kórsatiladi va 90 kun amal qiladi.',
+      ru: 'Скопируйте этот адрес сейчас и отправьте представителю клиента. Он показывается один раз и действует 90 дней.',
+    },
+  'Save it on this work': { uz: 'Qaysi vazifaga saqlansin', ru: 'В какой задаче сохранить' },
+  'No assistant drafts yet.': {
+    uz: 'Hali yordamçi qoralamalari yóq.',
+    ru: 'Черновиков ассистентов пока нет.',
+  },
+  'Add a ready-made one': { uz: 'Tayyorini qóşiş', ru: 'Добавить готового' },
+  'For this work': { uz: 'Qaysi vazifa uçun', ru: 'Для какой задачи' },
+  'Share a piece of work': { uz: 'Mijozga oçiladigan vazifa', ru: 'Какую задачу открыть клиенту' },
 };

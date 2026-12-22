@@ -1,7 +1,9 @@
 // Choosing a language (ADR-075): from any page, with a keyboard, on a phone and with scripts off, and staying on the
 // same page. What a translation says is held by tests/unit/app-words.test.ts; here it only has to reach the screen.
+import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { textIn } from '../../../apps/web/src/lib/words';
+import { createOrganization, signUp } from '../../helpers/forms';
 import { expect, test } from '../support/fixtures';
 import { axeFindings, sidewaysOverflow } from '../support/look';
 
@@ -47,6 +49,29 @@ test('a signed-in page changes language and stays the same page, and the choice 
   await choose(page, 'Ózbekça', 'English');
   await expect(
     page.getByRole('heading', { level: 1, name: 'Approvals', exact: true }),
+  ).toBeVisible();
+});
+
+test('the welcome on Home is said in the language chosen, and not in the one it was added in', async ({
+  open,
+}) => {
+  const person = await signUp('Zuhra Reader');
+  const organization = await createOrganization(person, `Welcome ${randomUUID()}`);
+  const page = await open(person);
+  await page.goto(`/o/${organization}`);
+  await page.getByRole('link', { name: 'Customize' }).click();
+  await page.getByLabel('New block').selectOption({ label: 'First steps' });
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(page.getByRole('list', { name: 'Blocks' })).toContainText('First steps');
+  await page.getByRole('link', { name: 'Done' }).click();
+  const welcome = (name: string) => page.getByRole('heading', { level: 2, name, exact: true });
+  await expect(welcome('Welcome, Zuhra')).toBeVisible();
+  await choose(page, 'English', 'Ózbekça');
+  await expect(welcome(uz('Welcome, {name}', { name: 'Zuhra' }))).toBeVisible();
+  await choose(page, 'Ózbekça', 'Русский');
+  await expect(welcome(ru('Welcome, {name}', { name: 'Zuhra' }))).toBeVisible();
+  await expect(
+    page.getByRole('main').getByRole('link', { name: ru('Add a document') }),
   ).toBeVisible();
 });
 
@@ -103,10 +128,15 @@ for (const [name, language] of [
     const problems: Record<string, unknown> = {};
     for (const path of [
       '',
+      '/assistant',
       '/work',
+      '/work?view=list',
       '/approvals',
       '/inbox',
       '/people',
+      '/people?show=teams',
+      '/people?show=invitations',
+      '/objects',
       '/clients',
       '/knowledge',
       '/assistants',

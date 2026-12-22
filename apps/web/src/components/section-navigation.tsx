@@ -20,7 +20,7 @@ export function SectionNavigation({
           href={item.href}
           key={item.href}
           aria-current={
-            isNavigationCurrent({ ...item, icon: 'arrow' }, pathname)
+            isNavigationCurrent(item, pathname)
               ? pathname === item.href
                 ? 'page'
                 : 'location'

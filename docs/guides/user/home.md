@@ -35,15 +35,15 @@ Your open work, including anything that also needs attention, grouped by status.
 
 | You see | What it means |
 |---|---|
-| You are not on any open work. Start by describing the outcome you want. | You own nothing open and are on nothing open. **Describe an outcome** starts some |
+| You are not on any open work. Add the first thing you need to do. | You own nothing open and are on nothing open. **New work** adds some, and **Write it in your own words** does it from a sentence |
 | Nothing needs your attention | No decision is waiting for you, and none of your work is late, blocked or failed |
 | More work is available. | The list is not complete. **Open all work** shows the rest |
 | Nothing new since, with a date and time | Since your last visit, nothing has been handed to you and no assistant you started has finished. None is waiting for you, and there is nothing to show under **Across the company** |
 
 ## What it will not do
 
-- The work in its tabs is only work you own or are on. Other work you are allowed to see is under **Work**, and **Across the company** can name some of it.
-- It does not show **Done** or **Stopped** work. Find those under **Work**, with the **Status** filter.
+- The work in its tabs is only work you own or are on. Other work you are allowed to see is under **Work**, then **All work**, and **Across the company** can name some of it.
+- It does not show **Done** or **Stopped** work. Find those under **Work**, then **All work**, with the **Status** filter.
 - It does not show everything that is going wrong. **Across the company** names at most three things, and **Open Company Pulse** shows the rest.
 - It does not follow everything. It updates by itself when something of yours changes. Reload it to see changes to work you are not on. See [Live status and reconnecting](live-status.md).
 

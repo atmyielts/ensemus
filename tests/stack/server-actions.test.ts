@@ -185,12 +185,12 @@ describe('Server Actions through real forms', () => {
     const response = await submit('/', jar, /Create organization/, { name });
     expect(response.status).toBe(303);
     const location = response.headers.get('location') ?? '';
-    expect(location).toMatch(/^\/o\/[0-9a-f-]{36}$/);
+    expect(location).toMatch(/^\/o\/[0-9a-f-]{36}\/assistant$/);
     const page = await fetch(`${BASE}${location}`, { headers: { cookie: jar.cookie } });
     const html = await page.text();
     expect(page.status).toBe(200);
     expect(html).toContain(name);
-    expect(html).toContain('My work');
+    expect(html).toContain('How can I help?');
     expect(html).toMatch(/class="account-name"[^>]*>Form/);
   });
 

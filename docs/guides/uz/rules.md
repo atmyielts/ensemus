@@ -10,7 +10,7 @@ Qoida vazifalarda takrorlanadigan mayda işlarni ózi bajaradi. Qoidalarni taşk
 
 ## Qoida yaratiş
 
-1. **Vazifalar** sahifasi pastidagi **Avtomatlaştiriş** havolasini, keyin **Qoidalarni oçiş** havolasini bosing.
+1. Menyuda **Avtomatlaştiriş** bólimini, keyin **Qoidalar** sahifasini oçing.
 2. **Yangi qoida** bólimida nom yozing. **Qaçon** ostida qoidani nima işga tuşirişini tanlang.
 3. **Nima qilinsin** ostida kópi bilan beşta qadam tanlang.
 4. **Avval mendan sóralsin** ostida **Ha, avval mendan sóralsin** bandini tanlasangiz, qoida tóxtatilgan holda saqlanadi. Darhol işlaşi uçun **Yóq, hozir işga tuşsin** bandini tanlang.

@@ -11,18 +11,6 @@ export const MEETINGS: Phrases = {
   },
   'Provider approvals': { uz: 'Ruxsat etilgan xizmatlar', ru: 'Разрешённые сервисы' },
   'New meeting': { uz: 'Yangi uçraşuv', ru: 'Новая встреча' },
-  'New meetings are switched off.': {
-    uz: 'Yangi uçraşuvlar yaratiş óçirilgan.',
-    ru: 'Создание новых встреч отключено.',
-  },
-  'Choose a notice reference in meeting settings to get started.': {
-    uz: 'Boşlaş uçun uçraşuv sozlamalarida rozilik matni yozilgan hujjatni kórsating.',
-    ru: 'Чтобы начать, укажите в настройках встреч документ с текстом согласия.',
-  },
-  'An administrator can turn them on.': {
-    uz: 'Ularni administrator yoqişi mumkin.',
-    ru: 'Его может включить администратор.',
-  },
   'Meetings list': { uz: 'Uçraşuvlar róyxati', ru: 'Список встреч' },
   'Private meeting': { uz: 'Yopiq uçraşuv', ru: 'Закрытая встреча' },
   'No meetings to show': { uz: 'Hozirça uçraşuvlar yóq', ru: 'Встреч пока нет' },
@@ -55,12 +43,6 @@ export const MEETINGS: Phrases = {
     ru: 'Настройки встреч сохранены.',
   },
   'Allow new meetings': { uz: 'Yangi uçraşuvlarga ruxsat beriş', ru: 'Разрешить новые встречи' },
-  'Notice reference': { uz: 'Rozilik matni yozilgan hujjat', ru: 'Документ с текстом согласия' },
-  'Your organization holds the notice itself. Enter its document name or version; Ensemus supplies no legal terms.':
-    {
-      uz: 'Matnning ózi taşkilotingizda saqlanadi. Hujjat nomi yoki versiyasini yozing: Ensemus yuridik matnlarni bermaydi.',
-      ru: 'Сам текст хранится в вашей организации. Укажите название или версию документа: Ensemus не предоставляет юридических текстов.',
-    },
   'Switching this off stops new meetings and notes. Participants can still withdraw. Keep the notice reference available for them.':
     {
       uz: 'Óçirsangiz, yangi uçraşuv yaratib va qayd qóşib bólmaydi. Iştirokçilar roziligini baribir qaytarib ola oladi. Rozilik matni yozilgan hujjat ular uçun kórsatilgan holda qolsin.',
@@ -133,11 +115,6 @@ export const MEETINGS: Phrases = {
     uz: 'Iştirokçilar va ularning roziligi',
     ru: 'Участники и их согласие',
   },
-  'Notice reference: {reference}. Your organization holds the notice. Agreement covers storing notes and processing by any separately approved providers, not general administrator access.':
-    {
-      uz: 'Rozilik matni yozilgan hujjat: {reference}. U taşkilotingizda saqlanadi. Rozilik qaydlarni saqlaşga va alohida ruxsat etilgan xizmatlarda qayta işlaşga tegişli. Administratorlarga qaydlarni kóriş huquqini bermaydi.',
-      ru: 'Документ с текстом согласия: {reference}. Он хранится в вашей организации. Согласие распространяется на хранение заметок и их обработку отдельно разрешёнными сервисами, но не открывает администраторам общий доступ к заметкам.',
-    },
   'Not set': { uz: 'kórsatilmagan', ru: 'не указано' },
   'Your organization changed its notice after people agreed, so everyone who agreed before is asked again. Nothing new is stored or processed until they do. If you don’t agree to the new notice, withdraw, and what was stored is removed.':
     {
@@ -154,24 +131,8 @@ export const MEETINGS: Phrases = {
     ru: 'Ответ внешнего участника подтвердил организатор.',
   },
   Recording: { uz: 'Qayd etilmoqda', ru: 'Записывается' },
-  'Attest agreement to the new notice': {
-    uz: 'Iştirokçi yangi matnga rozi ekanini tasdiqlaş',
-    ru: 'Подтвердить согласие участника с новым текстом',
-  },
-  'Attest agreement': {
-    uz: 'Iştirokçi rozi ekanini tasdiqlaş',
-    ru: 'Подтвердить согласие участника',
-  },
   'I agree to the new notice': { uz: 'Yangi matnga roziman', ru: 'Даю согласие по новому тексту' },
   'I agree': { uz: 'Roziman', ru: 'Даю согласие' },
-  'Attest refusal': {
-    uz: 'Iştirokçi rozi emasligini tasdiqlaş',
-    ru: 'Подтвердить отказ участника',
-  },
-  'Attest withdrawal': {
-    uz: 'Iştirokçi roziligini qaytarib olganini tasdiqlaş',
-    ru: 'Подтвердить, что участник отозвал согласие',
-  },
   'Withdraw consent': { uz: 'Rozilikni qaytarib oliş', ru: 'Отозвать согласие' },
   'Withdraw consent: {name}': {
     uz: 'Rozilikni qaytarib oliş: {name}',
@@ -427,19 +388,10 @@ export const MEETINGS: Phrases = {
       uz: 'Nima kerakligini bir gapda yozing. Ensemus faqat ózingizga kórinadigan qoralama tayyorlaydi. Uni tekşirib, tuzatasiz va vazifa yaratiş kerakmi-yóqmi, ózingiz hal qilasiz.',
       ru: 'Напишите одним предложением, что вам нужно. Вы получите черновик, который видите только вы: проверьте его, поправьте и решите, создавать ли задачу.',
     },
-  'Suggestions come from simple fixed rules, not an AI model. Only you can read these drafts, even when an administrator is viewing the company.':
-    {
-      uz: 'Takliflarni AI modeli emas, oddiy tayyor qoidalar tuzadi. Bu qoralamalarni faqat siz óqiysiz, administrator kompaniya ma’lumotlarini kórayotganda ham ularni kórmaydi.',
-      ru: 'Подсказки составляются по простым готовым правилам, без модели ИИ. Эти черновики видны только вам, даже когда данные компании просматривает администратор.',
-    },
   'Your recent drafts': { uz: 'Sónggi qoralamalaringiz', ru: 'Ваши последние черновики' },
   'Your drafts': { uz: 'Qoralamalaringiz', ru: 'Ваши черновики' },
   'Needs your review': { uz: 'Tekşirişingiz kerak', ru: 'Нужно проверить' },
   Discarded: { uz: 'Voz keçilgan', ru: 'Черновик отменён' },
-  'No drafts yet. Each outcome you describe is kept here until you create it or discard it.': {
-    uz: 'Hozirça qoralamalar yóq. Siz yozgan har bir natija vazifaga aylangunça yoki undan voz keçguningizça şu yerda turadi.',
-    ru: 'Черновиков пока нет. Каждое ваше описание хранится здесь, пока вы не создадите по нему задачу или не откажетесь от него.',
-  },
   'What outcome do you want?': {
     uz: 'Sizga qanday natija kerak?',
     ru: 'Какой результат вам нужен?',
@@ -471,10 +423,6 @@ export const MEETINGS: Phrases = {
   'The selected person is no longer active': {
     uz: 'Tanlangan xodim endi kompaniyada işlamaydi',
     ru: 'Выбранный сотрудник больше не работает в компании',
-  },
-  'Changes saved. Review this version before creating Work.': {
-    uz: 'Ózgarişlar saqlandi. Vazifa yaratişdan oldin şu versiyani tekşiring.',
-    ru: 'Изменения сохранены. Прежде чем создать задачу, проверьте эту версию.',
   },
   'Saved preview': { uz: 'Saqlangan qoralama', ru: 'Сохранённый черновик' },
   'No date chosen': { uz: 'Sana tanlanmagan', ru: 'Дата не выбрана' },
@@ -523,20 +471,6 @@ export const MEETINGS: Phrases = {
   'how success will be checked': {
     uz: 'natija qanday tekşirilişi belgilanmagan',
     ru: 'не указано, как проверить результат',
-  },
-  'Create this Work': { uz: 'Vazifani yaratiş', ru: 'Создание задачи' },
-  'This creates the work exactly as the saved preview above shows it. Save any edits first: changes you have not saved are not included.':
-    {
-      uz: 'Vazifa yuqoridagi saqlangan qoralamada qanday bólsa, aynan şunday yaratiladi. Avval ózgarişlarni saqlang: saqlanmagani vazifaga kirmaydi.',
-      ru: 'Задача будет создана точно такой, как в сохранённом черновике выше. Сначала сохраните правки: несохранённые изменения в неё не войдут.',
-    },
-  'Confirm and create Work': {
-    uz: 'Tasdiqlaş va vazifa yaratiş',
-    ru: 'Подтвердить и создать задачу',
-  },
-  'I have reviewed the saved owner, who can see it, date and success requirements.': {
-    uz: 'Saqlangan ma’lumotlarni tekşirdim: mas’ul xodim, vazifani kimlar kóra olişi, muddat va natijaga qóyiladigan talablar.',
-    ru: 'Сохранённые данные проверены: ответственный, кому видна задача, срок и требования к результату.',
   },
   'Discard this draft': { uz: 'Qoralamadan voz keçiş', ru: 'Отказаться от черновика' },
   'Work was created from this exact preview.': {
@@ -613,16 +547,6 @@ export const MEETINGS: Phrases = {
     ru: 'Подходящий процесс (необязательно)',
   },
   'No workflow suggestion': { uz: 'Jarayon taklif qilinmagan', ru: 'Без процесса' },
-  'A suggestion for later. Confirming this preview creates ordinary Work and does not start this workflow.':
-    {
-      uz: 'Bu keyingi qadam uçun taklif. Qoralamani tasdiqlasangiz, oddiy vazifa yaratiladi, jarayon esa boşlanmaydi.',
-      ru: 'Это подсказка на будущее. После подтверждения черновика появится обычная задача, а сам процесс не запустится.',
-    },
-  'File attached; a person checks the requested name and content. Approval is required only if you select reviewer approval. A manual check adds no automatic completion test.':
-    {
-      uz: 'Fayl tanlansa, uning biriktirilgani avtomatik tekşiriladi, nomi va mazmunini esa xodim kórib çiqadi. Tasdiqlaş faqat “Vazifani tekşiruvçi tasdiqlaydi” tanlanganda talab qilinadi. Xodim ózi tekşirsa, avtomatik tekşiruv qóşilmaydi.',
-      ru: 'Если выбран файл, автоматически проверяется только то, что он прикреплён, а название и содержание проверяет сотрудник. Согласование требуется, только если выбрать «Задачу согласует проверяющий». Проверка сотрудником не добавляет автоматической проверки перед завершением.',
-    },
   'Requirement {number}': { uz: '{number}-talab', ru: 'Требование {number}' },
   'Add a requirement (optional)': {
     uz: 'Talab qóşiş (ixtiyoriy)',
@@ -649,19 +573,6 @@ export const MEETINGS: Phrases = {
     uz: 'Avval bajarilişi kerak bólgan vazifalar',
     ru: 'Задачи, которые нужно завершить сначала',
   },
-  'Browse 50 readable items at a time. Saved selections remain shown on every page. Save changes before browsing; access is checked again when you save and confirm.':
-    {
-      uz: 'Bir sahifada sizga oçiq 50 tagaça vazifa kórsatiladi. Saqlangan tanlovlaringiz har bir sahifada turadi. Keyingi sahifaga ótişdan oldin ózgarişlarni saqlang. Saqlaş va tasdiqlaşda ruxsatlar qayta tekşiriladi.',
-      ru: 'На странице показано до 50 доступных вам задач. Сохранённый выбор виден на каждой странице. Прежде чем листать дальше, сохраните изменения. При сохранении и подтверждении доступ проверяется ещё раз.',
-    },
-  'No readable Work is available to select.': {
-    uz: 'Tanlaş uçun sizga oçiq vazifalar yóq.',
-    ru: 'Доступных вам задач для выбора нет.',
-  },
-  'Browse the next prerequisites (save changes first)': {
-    uz: 'Keyingi vazifalar (avval ózgarişlarni saqlang)',
-    ru: 'Следующие задачи (сначала сохраните изменения)',
-  },
   'Saving the preview': { uz: 'Qoralama saqlanmoqda', ru: 'Черновик сохраняется' },
   'Save changes and review again': {
     uz: 'Ózgarişlarni saqlab, qayta tekşiriş',
@@ -674,31 +585,14 @@ export const MEETINGS: Phrases = {
     },
   'Create record type': { uz: 'Reyestr yaratiş', ru: 'Создать реестр' },
   'Record types': { uz: 'Reyestrlar róyxati', ru: 'Список реестров' },
-  'Open a type to see its records or add one.': {
-    uz: 'Yozuvlarni kóriş yoki yangisini qóşiş uçun reyestrni oçing.',
-    ru: 'Откройте реестр, чтобы посмотреть записи или добавить новую.',
-  },
-  '{count} fields · field layout version {version}': {
-    uz: '{count} ta maydon · maydonlar tóplami, {version}-versiya',
-    ru: {
-      one: '{count} поле · набор полей, версия {version}',
-      few: '{count} поля · набор полей, версия {version}',
-      many: '{count} полей · набор полей, версия {version}',
-    },
-  },
   'No record types yet': { uz: 'Hali reyestrlar yóq', ru: 'Реестров пока нет' },
   'Create a type, such as Suppliers or Equipment, and choose the fields your team fills in for each one.':
     {
       uz: 'Reyestr yarating, masalan, “Yetkazib beruvçilar” yoki “Uskunalar”, va jamoangiz har bir yozuvda tóldiradigan maydonlarni tanlang.',
       ru: 'Создайте реестр, например «Поставщики» или «Оборудование», и выберите поля, которые команда будет заполнять в каждой записи.',
     },
-  'An administrator can set up record types, such as Suppliers or Equipment, for your team to fill in.':
-    {
-      uz: 'Jamoangiz tóldirişi uçun administrator reyestrlar yaratişi mumkin, masalan, “Yetkazib beruvçilar” yoki “Uskunalar”.',
-      ru: 'Администратор может создать реестры, например «Поставщики» или «Оборудование», чтобы ваша команда их заполняла.',
-    },
   'Create custom type': { uz: 'Yangi reyestr', ru: 'Новый реестр' },
-  'Back to custom records': { uz: 'Reyestrlarga qaytiş', ru: 'Назад к реестрам' },
+  'Back to tables': { uz: 'Reyestrlarga qaytiş', ru: 'Назад к реестрам' },
   'Name the kind of record, such as Suppliers or Equipment, and choose the fields your team fills in. You can add more fields later.':
     {
       uz: 'Reyestrga nom bering, masalan, “Yetkazib beruvçilar” yoki “Uskunalar”, va jamoangiz tóldiradigan maydonlarni tanlang. Maydonlarni keyin ham qóşiş mumkin.',
@@ -747,10 +641,6 @@ export const MEETINGS: Phrases = {
     ru: 'Новые записи в него больше не добавляются.',
   },
   'Custom type': { uz: 'Reyestr', ru: 'Реестр' },
-  'Each record here follows the same fields. Open one to see or change it.': {
-    uz: 'Bu yerdagi barça yozuvlarning maydonlari bir xil. Kóriş yoki ózgartiriş uçun yozuvni oçing.',
-    ru: 'У всех записей здесь одинаковые поля. Откройте запись, чтобы посмотреть или изменить её.',
-  },
   'Edit type fields': { uz: 'Maydonlarni ózgartiriş', ru: 'Изменить поля' },
   'The new version is saved. Existing records are updated in the background; a record that cannot be updated keeps its earlier version.':
     {
@@ -764,10 +654,6 @@ export const MEETINGS: Phrases = {
   Fields: { uz: 'Maydonlar', ru: 'Поля' },
   'Field layout version': { uz: 'Maydonlar tóplami versiyasi', ru: 'Версия набора полей' },
   Records: { uz: 'Yozuvlar', ru: 'Записи' },
-  'Filter by': { uz: 'Qaysi maydon bóyiça', ru: 'Поле для отбора' },
-  Equals: { uz: 'Qiymati', ru: 'Значение' },
-  'Filter records': { uz: 'Yozuvlarni filtrlaş', ru: 'Отобрать записи' },
-  'Clear filter': { uz: 'Filtrni tozalaş', ru: 'Сбросить фильтр' },
   'Readable {name} records': {
     uz: '“{name}” reyestridagi sizga oçiq yozuvlar',
     ru: 'Доступные вам записи реестра «{name}»',
@@ -1103,5 +989,98 @@ export const MEETINGS: Phrases = {
   'provider:Revoke {name}': {
     uz: 'Ruxsatni bekor qiliş: {name}',
     ru: 'Отозвать разрешение: {name}',
+  },
+  'A suggestion for later. It does not start when you create the work.': {
+    uz: 'Bu keyingi qadam uçun taklif. Vazifa yaratilganda jarayon óz-ózidan boşlanmaydi.',
+    ru: 'Это предложение на потом. При создании задачи процесс сам не запустится.',
+  },
+  'Say what must be true before this counts as done, and who or what checks it.': {
+    uz: 'Vazifa bajarilgan hisoblanişi uçun nima bólişi kerakligini va buni kim yoki nima tekşirişini yozing.',
+    ru: 'Укажите, что должно быть готово, чтобы задача считалась выполненной, и кто или что это проверит.',
+  },
+  'Choose work that has to be finished before this can start. Save your changes before you go to the next page.':
+    {
+      uz: 'Bundan oldin tugaşi kerak bólgan vazifalarni tanlang. Keyingi sahifaga ótişdan oldin ózgarişlarni saqlang.',
+      ru: 'Выберите задачи, которые нужно закончить раньше этой. Перед переходом на следующую страницу сохраните изменения.',
+    },
+  'There is no other work to choose.': {
+    uz: 'Tanlaş uçun boşqa vazifa yóq.',
+    ru: 'Других задач для выбора нет.',
+  },
+  'More work to choose from (save changes first)': {
+    uz: 'Yana vazifalar (avval ózgarişlarni saqlang)',
+    ru: 'Другие задачи (сначала сохраните изменения)',
+  },
+  'Only you can see these drafts. The details suggested for you come from simple rules, not AI.': {
+    uz: 'Bu qoralamalarni faqat siz kórasiz. Tafsilotlarni AI emas, oddiy qoidalar taklif qiladi.',
+    ru: 'Эти черновики видите только вы. Подробности предлагают простые правила, а не ИИ.',
+  },
+  'No drafts yet. What you write is kept here until you create the work or discard it.': {
+    uz: 'Hozirça qoralama yóq. Yozganlaringiz vazifa yaratilgunça yoki undan voz keçguningizça şu yerda turadi.',
+    ru: 'Черновиков пока нет. Написанное хранится здесь, пока вы не создадите задачу или не откажетесь от неё.',
+  },
+  'Name of your privacy notice': {
+    uz: 'Maxfiylik haqidagi hujjatingiz nomi',
+    ru: 'Название вашего уведомления о конфиденциальности',
+  },
+  'The document people read before you keep notes about them. Write its name or version. Ensemus does not write it for you.':
+    {
+      uz: 'Iştirokçilar ular haqida qayd yozilişidan oldin óqiydigan hujjat. Nomi yoki versiyasini yozing. Uni Ensemus tuzib bermaydi.',
+      ru: 'Документ, который люди читают до того, как вы начнёте вести о них записи. Укажите название или версию. Ensemus его не составляет.',
+    },
+  'Meetings are not turned on yet.': {
+    uz: 'Uçraşuvlar hali yoqilmagan.',
+    ru: 'Встречи ещё не включены.',
+  },
+  'Turn them on in Meeting settings, below.': {
+    uz: 'Ularni quyidagi “Uçraşuv sozlamalari”da yoqing.',
+    ru: 'Включите их ниже, в настройках встреч.',
+  },
+  'Ask an owner or admin to turn them on.': {
+    uz: 'Yoqib berişni taşkilot egasi yoki administratordan sórang.',
+    ru: 'Попросите владельца или администратора включить их.',
+  },
+  'Changes saved. Check it once more, then create the work.': {
+    uz: 'Ózgarişlar saqlandi. Yana bir kórib çiqib, vazifani yarating.',
+    ru: 'Изменения сохранены. Проверьте ещё раз и создайте задачу.',
+  },
+  'Does this look right?': { uz: 'Hammasi tóǵrimi?', ru: 'Всё верно?' },
+  'This creates the work as shown above. To change something first, edit it below and save.': {
+    uz: 'Vazifa yuqorida kórsatilganidek yaratiladi. Avval biror narsani ózgartirmoqçi bólsangiz, quyida tahrirlab saqlang.',
+    ru: 'Задача будет создана такой, как показано выше. Чтобы сначала что-то изменить, отредактируйте ниже и сохраните.',
+  },
+  'Create this work': { uz: 'Vazifani yaratiş', ru: 'Создать задачу' },
+  'Yes: the owner, the date, who can see it and what done means are right.': {
+    uz: 'Ha: mas’ul xodim, muddat, kimlar kórişi va qaçon bajarilgan hisoblanişi tóǵri.',
+    ru: 'Да: ответственный, срок, кто видит задачу и что считать выполнением, указаны верно.',
+  },
+  'Privacy notice: {reference}. Your organization holds the notice. Agreement covers storing notes and processing by any separately approved providers, not general administrator access.':
+    {
+      uz: 'Maxfiylik haqidagi hujjat: {reference}. U taşkilotingizda saqlanadi. Rozilik qaydlarni saqlaşga va alohida ruxsat etilgan xizmatlarda qayta işlaşga tegişli. Administratorlarga qaydlarni kóriş huquqini bermaydi.',
+      ru: 'Уведомление о конфиденциальности: {reference}. Оно хранится в вашей организации. Согласие касается хранения записей и их обработки отдельно одобренными сервисами. Общего доступа администраторам оно не даёт.',
+    },
+  'They agreed to the new notice': {
+    uz: 'Yangi matnga rozi bóldi',
+    ru: 'Человек согласен с новым текстом',
+  },
+  'They agreed': { uz: 'Rozi bóldi', ru: 'Человек согласен' },
+  'They said no': { uz: 'Rozi bólmadi', ru: 'Человек отказался' },
+  'They changed their mind': { uz: 'Fikridan qaytdi', ru: 'Человек передумал' },
+  'Filter: {count}': { uz: 'Filtr: {count}', ru: 'Фильтр: {count}' },
+  Sort: { uz: 'Tartib', ru: 'Сортировка' },
+  Group: { uz: 'Guruhlaş', ru: 'Группировка' },
+  'Group: {column}': { uz: 'Guruh: {column}', ru: 'Группа: {column}' },
+  'A table is grouped by a column with set choices, or yes and no. This one has none.': {
+    uz: 'Reyestr tayyor variantli yoki “ha/yóq” ustuni bóyiça guruhlanadi. Bu reyestrda bunday ustun yóq.',
+    ru: 'Реестр группируется по столбцу с готовыми вариантами или «да/нет». Здесь такого столбца нет.',
+  },
+  'Hidden columns': { uz: 'Yaşirilgan ustunlar', ru: 'Скрытые столбцы' },
+  'Hidden columns: {count}': { uz: 'Yaşirilgan ustunlar: {count}', ru: 'Скрытые столбцы: {count}' },
+  'Find by name': { uz: 'Nomi bóyiça qidiriş', ru: 'Поиск по названию' },
+  'More for this table': { uz: 'Reyestr bilan boşqa amallar', ru: 'Другие действия с реестром' },
+  'Rename or archive': { uz: 'Nomini ózgartiriş yoki arxivlaş', ru: 'Переименовать или в архив' },
+  '{count} columns': {
+    uz: '{count} ta ustun',
+    ru: { one: '{count} столбец', few: '{count} столбца', many: '{count} столбцов' },
   },
 };

@@ -73,7 +73,7 @@ export function OrganizationSwitcher({ current }: { current: string }) {
           choices.organizations.map((organization) => (
             <DropdownMenuItem key={organization.id} asChild>
               <Link
-                href={`/o/${organization.id}`}
+                href={`/o/${organization.id}/assistant`}
                 prefetch={false}
                 aria-current={organization.id === current ? 'true' : undefined}
                 className="flex items-center justify-between gap-3"

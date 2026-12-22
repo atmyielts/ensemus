@@ -33,7 +33,7 @@ test.describe('Home', () => {
     await page.goto(`/o/${world.quietOrganization}`);
     await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
     await expect(page.getByText('You are not on any open work.')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Describe an outcome' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Write it in your own words' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Needs you' })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Your work' })).toHaveCount(0);
   });
@@ -143,7 +143,7 @@ test.describe('what the pages say', () => {
     await page.goto(`/o/${world.quietOrganization}/work?status=failed`);
     await expect(page.getByText('No work matches this filter.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Show all work' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Describe an outcome' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Write it in your own words' })).toHaveCount(0);
   });
 
   test('finished work does not read as if it were still going', async ({ open, world }) => {
@@ -203,7 +203,7 @@ test.describe('what the pages say', () => {
 
   test('past invitations are tucked away, and open ones are not', async ({ open, world }) => {
     const page = await open(world.alice);
-    await page.goto(`/o/${world.organization}/people`);
+    await page.goto(`/o/${world.organization}/people?show=invitations`);
     await expect(page.getByText('Accepted').first()).toBeHidden();
     await expect(page.getByText('Asking to join')).toBeVisible();
     await page.getByText(/^Past invitations/).click();
@@ -226,13 +226,13 @@ test.describe('dependencies', () => {
     await page.goto(workPath(organization, id));
     const box = section(page, 'Waits for');
     await expect(box.getByText('Nothing.', { exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Mark ready' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start now' })).toBeVisible();
 
     await box.getByLabel('Add work it waits for').selectOption({ label: first });
     await box.getByRole('button', { name: 'Add dependency' }).click();
 
     await expect(box.getByRole('link', { name: first })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Mark ready' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^(Start now|Mark ready)$/ })).toHaveCount(0);
     await expect(
       page.getByText('This cannot be marked ready until what it depends on is done.'),
     ).toBeVisible();
@@ -244,7 +244,7 @@ test.describe('dependencies', () => {
     await box.getByRole('button', { name: `Stop waiting on ${first}` }).click();
     await expect(box.getByRole('link', { name: first })).toHaveCount(0);
     await expect(box.getByText('Nothing.', { exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Mark ready' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start now' })).toBeVisible();
   });
 
   test('a loop is refused in plain words, and the page stays put', async ({ open, world }) => {
@@ -280,29 +280,27 @@ test.describe('a refused save keeps what was typed', () => {
   test('new work, with every field filled in', async ({ open, world }) => {
     const page = await open(world.alice);
     await page.goto(`/o/${world.organization}/work/new`);
-    await page.getByLabel('What should be true when this is done?').fill('   ');
+    await page.getByLabel('What needs to be done?').fill('   ');
     await page.getByLabel('Details').fill('Everything I typed, kept.');
     await page.getByLabel('Due date').fill('2031-03-04');
-    await page.getByLabel('Project').selectOption({ label: 'Spring campaign' });
+    await page.getByLabel(/^Project/).selectOption({ label: 'Spring campaign' });
+    await page.getByText('Who can see it, and when it counts as done').click();
     await page.getByRole('radio', { name: /^Confidential/ }).check();
     await page.getByLabel('A reviewer approves').check();
-    await page.getByLabel('Ensemus runs the checklist plan').check();
+    await page.getByLabel('Add a checklist and arrange the checking for me').check();
     await page.getByRole('button', { name: 'Create work' }).click();
 
     await expect(alertIn(page)).toHaveText('Please check the details and try again.');
     await expect(page.getByText('It cannot be only spaces.')).toBeVisible();
-    await expect(page.getByLabel('What should be true when this is done?')).toHaveAttribute(
-      'aria-invalid',
-      'true',
-    );
+    await expect(page.getByLabel('What needs to be done?')).toHaveAttribute('aria-invalid', 'true');
     // Goes to the problem, because the button that was pressed is a long way below it.
-    await expect(page.getByLabel('What should be true when this is done?')).toBeFocused();
+    await expect(page.getByLabel('What needs to be done?')).toBeFocused();
     await expect(page.getByLabel('Details')).toHaveValue('Everything I typed, kept.');
     await expect(page.getByLabel('Due date')).toHaveValue('2031-03-04');
-    await expect(page.getByLabel('Project')).toHaveValue(/.+/);
+    await expect(page.getByLabel(/^Project/)).toHaveValue(/.+/);
     await expect(page.getByRole('radio', { name: /^Confidential/ })).toBeChecked();
     await expect(page.getByLabel('A reviewer approves')).toBeChecked();
-    await expect(page.getByLabel('Ensemus runs the checklist plan')).toBeChecked();
+    await expect(page.getByLabel('Add a checklist and arrange the checking for me')).toBeChecked();
     await expect(page.getByLabel('Someone attaches a file')).not.toBeChecked();
   });
 
@@ -363,7 +361,7 @@ test.describe('a refused save keeps what was typed', () => {
     await expect(page.getByRole('button', { name: 'Keep my text' })).toHaveCount(0);
     await expect(save).toBeEnabled();
     // A refused save moved nothing, so the rest of the page comes back without a new version too.
-    await expect(page.getByRole('button', { name: 'Mark ready' })).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Start now' })).toBeEnabled();
     await expect(page.getByLabel('Details')).toHaveValue('What I was writing.');
     expect(await stored()).toEqual(first);
 
@@ -437,7 +435,7 @@ test.describe('a refused save keeps what was typed', () => {
     await expect(page.getByRole('button', { name: 'Create invitation' })).toHaveCount(0);
 
     const owner = await open(world.quiet);
-    await owner.goto(`/o/${world.quietOrganization}/people`);
+    await owner.goto(`/o/${world.quietOrganization}/people?show=invitations`);
     // Past the browser's own check, to stand for any refusal from the server.
     await owner.locator('form:has(input[name="email"])').evaluate((form) => {
       (form as HTMLFormElement).noValidate = true;
@@ -460,7 +458,7 @@ test.describe('submitting', () => {
     await page.goto(`/o/${world.organization}/work/new`);
     await slowPosts(page);
     const title = `Pending ${randomUUID()}`;
-    await page.getByLabel('What should be true when this is done?').fill(title);
+    await page.getByLabel('What needs to be done?').fill(title);
     const button = page.getByRole('button', { name: 'Create work' });
     await button.click();
     await expect(button).toBeDisabled();
@@ -555,7 +553,7 @@ test.describe('submitting', () => {
     await page.goto(`/o/${world.organization}/work/new`);
     const posts = await slowPosts(page, 500);
     const title = `Double click ${randomUUID()}`;
-    await page.getByLabel('What should be true when this is done?').fill(title);
+    await page.getByLabel('What needs to be done?').fill(title);
     await page.getByRole('button', { name: 'Create work' }).dblclick();
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
     expect(posts).toHaveLength(1);
@@ -567,7 +565,7 @@ test.describe('submitting', () => {
     await page.goto(`/o/${world.organization}/work/new`);
     await slowPosts(page, 500);
     const title = `Double enter ${randomUUID()}`;
-    const field = page.getByLabel('What should be true when this is done?');
+    const field = page.getByLabel('What needs to be done?');
     await field.fill(title);
     await field.press('Enter');
     await field.press('Enter');
@@ -602,6 +600,7 @@ test.describe('submitting', () => {
     const page = await open(alice);
     await page.goto(workPath(organization, id));
     await slowPosts(page, 300);
+    await page.getByText('Other steps').click();
     await page.getByRole('button', { name: 'Mark ready' }).dblclick();
     await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
     await expect(alertIn(page)).toHaveCount(0);
@@ -619,9 +618,11 @@ test.describe('submitting', () => {
     await slowPosts(page, 500);
     await page.getByLabel('Organization name').fill('Only One Ltd');
     await page.getByRole('button', { name: 'Create organization' }).dblclick();
-    await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
+    const greeting = page.getByRole('heading', { level: 1, name: /How can I help\?/ });
+    await expect(greeting).toBeVisible();
+    // With a second organization this would be the list to choose from.
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
+    await expect(greeting).toBeVisible();
   });
 
   test('stale work gives a plain message, not a crash', async ({ open, world }) => {
@@ -632,6 +633,7 @@ test.describe('submitting', () => {
     await page.route('**/events?*', (route) => route.abort());
     await page.reload();
     await submit(workPath(organization, id), alice.jar, toStatus('ready'));
+    await page.getByText('Other steps').click();
     await page.getByRole('button', { name: 'Mark ready' }).click();
     await expect(alertIn(page)).toContainText(/changed this first|not allowed/);
   });

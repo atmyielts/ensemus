@@ -127,7 +127,9 @@ describe('what forms and pages do', () => {
     const mine = mainOf((await read(`/o/${org}`, person.jar)).html);
     expect(mine).not.toContain('Everything you are on is listed above');
     expect(mine).toContain('More work is available.');
-    expect(mine).toMatch(new RegExp(`<a[^>]*href="/o/${org}/work"[^>]*>Open all work</a>`));
+    expect(mine).toMatch(
+      new RegExp(`<a[^>]*href="/o/${org}/work\\?view=list"[^>]*>Open all work</a>`),
+    );
   });
 
   describe('the sentence about a plan', () => {
@@ -158,7 +160,7 @@ describe('what forms and pages do', () => {
       title: `${title} asked`,
       criteria: 'artifact_exists',
     });
-    const { html } = await read(`/o/${org}/work`, owner.jar);
+    const { html } = await read(`/o/${org}/work?view=list`, owner.jar);
     const row = (id: string) =>
       new RegExp(`<tr[^>]*>(?:(?!</tr>)[\\s\\S])*/work/${id}"(?:(?!</tr>)[\\s\\S])*</tr>`)
         .exec(html)?.[0]
@@ -173,7 +175,7 @@ describe('what forms and pages do', () => {
     await submit(workPage(org, asked), member.jar, /name="file"/, {
       file: new File(['proof'], 'proof.txt', { type: 'text/plain' }),
     });
-    const after = (await read(`/o/${org}/work`, owner.jar)).html;
+    const after = (await read(`/o/${org}/work?view=list`, owner.jar)).html;
     expect(after).toContain('In place');
   });
 

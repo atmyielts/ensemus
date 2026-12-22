@@ -12,14 +12,14 @@ Yordamçining bitta işini, bitta versiyasini yoki kompaniyangizdagi barça yord
 
 | Nimani tóxtatmoqçisiz | Qayerda | Kim qila oladi |
 |---|---|---|
-| Yordamçining bitta işini | **Yordamçilar** bólimida óşa işning sahifasi yoki vazifadagi **Yordamçilar faoliyati** | Uni boşlagan xodim. Vazifani kóra oladigan taşkilot egalari va administratorlar ham buni vazifa sahifasidan qila oladi |
+| Yordamçining bitta işini | **Yordamçilar işi** bólimida óşa işning sahifasi yoki vazifadagi **Yordamçilar faoliyati** | Uni boşlagan xodim. Vazifani kóra oladigan taşkilot egalari va administratorlar ham buni vazifa sahifasidan qila oladi |
 | Jarayonning keyingi qadamlarini | Işga tuşirilgan jarayon sahifasi | Jarayon vazifasiga mas’ul xodim yoki uni kóra oladigan taşkilot egasi yoki administrator |
 | Yordamçining bitta versiyasini | **AI xavfsizligi sozlamalari** | Taşkilot egalari va administratorlar |
 | Kompaniyadagi barça yordamçilarni | **AI xavfsizligi sozlamalari** | Taşkilot egalari va administratorlar |
 
 ## Yordamçining bitta işini tóxtatiş
 
-**Yordamçilar** bólimida kerakli iş yonidagi **Kóriş va tóxtatiş** havolasini bosing. **Tóxtatiş** ostida **Yordamçini tóxtatiş** bólimini oçing, katakçani belgilang va **Tóxtatişni sóraş** tugmasini bosing. Bu róyxatda faqat ózingiz işga tuşirganlar kórinadi.
+**Yordamçilar işi** bólimida kerakli iş yonidagi **Kóriş va tóxtatiş** havolasini bosing. **Tóxtatiş** ostida **Yordamçini tóxtatiş** bólimini oçing, katakçani belgilang va **Tóxtatişni sóraş** tugmasini bosing. Bu róyxatda faqat ózingiz işga tuşirganlar kórinadi.
 
 Vazifa sahifasida esa **Yordamçilar faoliyati** bólimini oçing va **Yordamçini tóxtatiş** tugmasini bosing. Bunda qayta sóralmaydi. Keyinroq davom ettirmoqçi bólsangiz, óşa yerda **Tóxtatib turiş** tugmasi ham bor.
 

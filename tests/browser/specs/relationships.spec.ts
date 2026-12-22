@@ -110,7 +110,7 @@ test('a team is renamed and deleted, after saying what that does', async ({ open
   const name = `Generated team ${randomUUID()}`;
   await submit(people, world.alice.jar, /Create team/, { name });
   const page = await open(world.alice, off);
-  await page.goto(people);
+  await page.goto(`${people}?show=teams`);
   await page.getByRole('link', { name, exact: true }).click();
   await expect(page.getByText('Nobody is on it.')).toBeVisible();
   await page.getByText('Rename', { exact: true }).click();

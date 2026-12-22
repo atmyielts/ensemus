@@ -17,4 +17,4 @@ Ba’zan yordamçi tóxtab qoladi: AI modeliga ulanib bólmaydi, xizmat band bó
 
 ## Nimalar qayta işga tuşirilganini kóriş
 
-**Vazifalar** sahifasi pastidagi **Avtomatlaştiriş** havolasini, keyin **Qayta işga tuşirişlarni oçiş** havolasini bosing.
+Menyuda **Avtomatlaştiriş** bólimini, keyin **Qayta işga tuşirişlar** sahifasini oçing.

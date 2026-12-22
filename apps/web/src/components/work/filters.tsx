@@ -9,12 +9,11 @@ import {
   workListHref,
   type WorkListAddress,
   type WorkSortChoice,
-  type WorkView,
 } from '@/lib/work-list-address';
 import { WORK_STATUS_LABEL } from '@/lib/work-view';
 import { phrases, type Text } from '@/lib/text';
 
-const VIEW_WORDS: Record<WorkView, string> = phrases({
+const VIEW_WORDS = phrases({
   list: 'List',
   board: 'Board',
   calendar: 'Calendar',
@@ -36,11 +35,14 @@ export function WorkViewTabs({
   address: WorkListAddress;
 }) {
   return (
-    <nav className="workbench-tabs" aria-label={t('Ways to see this work')}>
+    <nav
+      className="flex w-fit max-w-full flex-wrap gap-1 rounded-lg bg-muted p-1"
+      aria-label={t('Ways to see this work')}
+    >
       {(['list', 'board', 'calendar'] as const).map((view) => (
         <Link
           key={view}
-          className="workbench-tab"
+          className="inline-flex min-h-8 items-center rounded-md px-3 text-sm text-muted-foreground no-underline hover:text-foreground aria-[current]:bg-card aria-[current]:text-foreground aria-[current]:shadow-sm max-[767px]:min-h-11"
           href={workListHref(base, address, { view })}
           aria-current={address.view === view ? 'page' : undefined}
         >
@@ -76,7 +78,7 @@ export function WorkFilters({
       action={`${base}/work`}
       aria-label={t('Filter work')}
     >
-      {address.view !== 'list' && <input type="hidden" name="view" value={address.view} />}
+      <input type="hidden" name="view" value={address.view} />
       {address.month && <input type="hidden" name="month" value={address.month} />}
       <Label className="min-w-40 grow">
         {t('Title contains')}

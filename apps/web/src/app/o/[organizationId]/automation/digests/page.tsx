@@ -41,7 +41,7 @@ export default async function DigestsPage({
   ];
   return (
     <>
-      <BackLink href={`/o/${organizationId}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`/o/${organizationId}/inbox`}>{t('Inbox')}</BackLink>
       <PageHead
         title={t('Your digests')}
         description={t(

@@ -218,10 +218,6 @@ export const SHARED: Phrases = {
   'Mark failed': { uz: 'Bajarilmadi deb belgilaş', ru: 'Отметить невыполненной' },
   'Back to in progress': { uz: 'Işga qaytariş', ru: 'Вернуть в работу' },
   'Confirm this is done': { uz: 'Bajarilganini tasdiqlaş', ru: 'Подтвердить выполнение' },
-  'People do this work and update its status.': {
-    uz: 'Vazifani xodimlar bajaradi va holatini ózlari yangilaydi.',
-    ru: 'Задачу выполняют сотрудники, они же обновляют её статус.',
-  },
   'The plan is running. It does not mark this work done: a person does that once the evidence is in place.':
     {
       uz: 'Reja bajarilmoqda. U vazifani “Bajarildi” deb belgilamaydi: barça tasdiqlovçi ma’lumotlar yiǵilgaç, buni xodim qiladi.',
@@ -266,4 +262,8 @@ export const SHARED: Phrases = {
     ru: 'Внутренний комментарий к обращению {ticket}. Клиент его не увидит.',
   },
   'responsible:Owner': { uz: 'Mas’ul', ru: 'Ответственный' },
+  'People do this work and say here how it is going.': {
+    uz: 'Vazifani xodimlar bajaradi va qanday borayotganini şu yerda belgilaydi.',
+    ru: 'Задачу выполняют люди и отмечают здесь, как идут дела.',
+  },
 };

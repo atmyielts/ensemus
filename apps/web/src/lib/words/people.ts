@@ -79,8 +79,10 @@ export const PEOPLE: Phrases = {
     uz: 'Taklif qilingan rol: {role}, amal qiliş muddati: {date}',
     ru: 'Приглашение с ролью «{role}», действует до {date}',
   },
-  Confirm: { uz: 'Tasdiqlaş', ru: 'Подтвердить' },
-  'Confirm {email}': { uz: 'Tasdiqlaş: {email}', ru: 'Подтвердить: {email}' },
+  'Let them join: {email}': {
+    uz: 'Qóşilişiga ruxsat beriş: {email}',
+    ru: 'Впустить: {email}',
+  },
   'Let {email} join. Someone holding this link signed in with this address, but nothing has proven the address is theirs. Only confirm if you have checked with them.':
     {
       uz: '{email} manzili bilan qóşilişga ruxsat beriladi. Kimdir şu havola orqali şu manzil bilan kirdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan sórab bilgan bólsangiz, tasdiqlang.',
@@ -303,11 +305,6 @@ export const PEOPLE: Phrases = {
     uz: 'Kompaniyangizga kiriş va xavfsizlik, ulangan xizmatlar, AI’dan foydalaniş va uning xarajatlari.',
     ru: 'Вход и безопасность в вашей компании, подключённые сервисы, использование ИИ и расходы на него.',
   },
-  'Organization controls': { uz: 'Taşkilot sozlamalari', ru: 'Управление организацией' },
-  'Changes here apply to everyone in your company. Each page explains what it affects.': {
-    uz: 'Bu yerdagi ózgarişlar kompaniyangizdagi hammaga ta’sir qiladi. Har bir sahifada nima ózgarişi tuşuntirilgan.',
-    ru: 'Изменения здесь касаются всех сотрудников компании. На каждой странице объясняется, на что они влияют.',
-  },
   'Company setup': { uz: 'Kompaniyani işga tayyorlaş', ru: 'Подготовка компании к работе' },
   'Follow the steps to prepare your workspace and rehearse your first workflow.': {
     uz: 'Taşkilotni işga tayyorlaş va birinçi jarayonni sinab kóriş qadamlari.',
@@ -422,22 +419,6 @@ export const PEOPLE: Phrases = {
       uz: 'AI modeli yoki bilimlar bazasiga manba qóşiş u tayyor yoki ulaniş işlayapti degani emas. Holatini óz sahifasida tekşiring. Vazifalar uçun AI modeli kerak emas. Ensemus’dan taşqaridagi amallar esa alohida tasdiqlanadi.',
       ru: 'Если модель или источник для базы знаний добавлены, это ещё не значит, что они готовы к работе и подключение действует. Проверьте состояние на их собственных страницах. Для работы с задачами модель ИИ не нужна, а действия за пределами Ensemus требуют отдельного согласования.',
     },
-  'Core setup was confirmed. The required records are currently present.': {
-    uz: 'Asosiy sozlaş tasdiqlangan. Hozir kerakli hamma narsa joyida.',
-    ru: 'Основная настройка подтверждена. Сейчас всё необходимое на месте.',
-  },
-  'The required records are present. Confirm core setup below.': {
-    uz: 'Kerakli hamma narsa joyida. Quyida asosiy sozlaş tugaganini tasdiqlang.',
-    ru: 'Всё необходимое на месте. Подтвердите основную настройку ниже.',
-  },
-  'Core setup was confirmed earlier. Some required records need attention now.': {
-    uz: 'Asosiy sozlaş avval tasdiqlangan. Hozir esa ayrim majburiy qadamlarga e’tibor kerak.',
-    ru: 'Основная настройка была подтверждена раньше. Сейчас некоторые обязательные шаги требуют внимания.',
-  },
-  'Complete the required steps below. The optional ones can wait.': {
-    uz: 'Quyidagi majburiy qadamlarni bajaring. Ixtiyoriylarini keyinga qoldirsangiz bóladi.',
-    ru: 'Выполните обязательные шаги ниже. Необязательные могут подождать.',
-  },
   'Acknowledge responsibilities': {
     uz: 'Tanişganimni tasdiqlaş',
     ru: 'Подтвердить ознакомление',
@@ -466,22 +447,7 @@ export const PEOPLE: Phrases = {
     uz: 'Sinov hisobotini óqiş',
     ru: 'Открыть отчёт о пробном запуске',
   },
-  'A passed rehearsal verifies the fixed scenario only. No real email, model or external provider was used.':
-    {
-      uz: 'Sinovdan ótgani faqat tayyor misol tekşirilganini bildiradi. Haqiqiy xat yuborilmadi, AI modeli va taşqi xizmatlar işlatilmadi.',
-      ru: 'Успешный пробный запуск проверяет только готовый пример. Настоящие письма не отправлялись, модель ИИ и внешние сервисы не использовались.',
-    },
   'Refresh the current status': { uz: 'Holatni yangilaş', ru: 'Обновить состояние' },
-  'Confirm core setup': { uz: 'Asosiy sozlaşni tasdiqlaş', ru: 'Подтвердить основную настройку' },
-  'This records one historical confirmation. It does not activate a model, start execution or certify an external provider.':
-    {
-      uz: 'Bu tasdiq tarixga bir marta yoziladi. U AI modelini yoqmaydi, heç narsani işga tuşirmaydi va taşqi xizmat tekşirilgan degani emas.',
-      ru: 'Подтверждение один раз сохранится в истории. Оно не включает модель ИИ, ничего не запускает и не означает, что внешний сервис проверен.',
-    },
-  'I reviewed the current records and responsibility statement.': {
-    uz: 'Hozirgi holatni va mas’uliyat haqidagi matnni kórib çiqdim.',
-    ru: 'Текущее состояние и текст об ответственности мной проверены.',
-  },
   'Add an example company to see how it looks': {
     uz: 'Qanday kórinişini biliş uçun namunaviy kompaniya qóşing',
     ru: 'Добавьте компанию-пример, чтобы увидеть, как всё выглядит',
@@ -591,72 +557,21 @@ export const PEOPLE: Phrases = {
     ru: 'Пока пропустить срок хранения',
   },
   'Invite your team': { uz: 'Jamoangizni taklif qiling', ru: 'Пригласите коллег' },
-  'A second active person or a current invitation is recorded.': {
-    uz: 'Taşkilotda sizdan taşqari yana bir faol xodim yoki amaldagi taklif bólişi kerak.',
-    ru: 'В организации нужен ещё хотя бы один действующий сотрудник или действующее приглашение.',
-  },
   'People and invitations': { uz: 'Xodimlar va takliflar', ru: 'Сотрудники и приглашения' },
   'Set up your company structure': {
     uz: 'Kompaniya tuzilmasini kiriting',
     ru: 'Настройте структуру компании',
   },
-  'At least one team or a project you can read is recorded.': {
-    uz: 'Kamida bitta jamoa yoki sizga oçiq loyiha bólişi kerak.',
-    ru: 'Нужна хотя бы одна команда или проект, к которому у вас есть доступ.',
-  },
-  'Add a trusted source (optional)': {
-    uz: 'Işonçli manba qóşing (ixtiyoriy)',
-    ru: 'Добавьте надёжный источник (необязательно)',
-  },
-  'A source has been added. Indexing, freshness and provider authorization are checked on its own page.':
-    {
-      uz: 'Kamida bitta manba qóşilgan bólişi kerak. U qidiruvga tayyormi, yangilanganmi va ulangan xizmat ruxsat berganmi, óz sahifasida tekşiriladi.',
-      ru: 'Нужен хотя бы один добавленный источник. Готов ли он к поиску, актуален ли и разрешил ли доступ подключённый сервис, проверяется на его странице.',
-    },
   'Skip a knowledge source for now': {
     uz: 'Manba qóşişni hozirça ótkazib yuboriş',
     ru: 'Пока пропустить добавление источника',
   },
-  'Add a model profile (optional)': {
-    uz: 'AI modelini qóşing (ixtiyoriy)',
-    ru: 'Добавьте модель ИИ (необязательно)',
-  },
-  'An active profile is configured. That does not prove provider connectivity, model quality or live qualification.':
-    {
-      uz: 'Kamida bitta AI modeli sozlangan va yoqilgan bólişi kerak. Bu ulaniş işlayotganini, javoblar sifatli ekanini yoki model amalda sinalganini isbotlamaydi.',
-      ru: 'Нужна хотя бы одна настроенная и включённая модель ИИ. Это не доказывает, что подключение работает, ответы качественные и модель проверена в деле.',
-    },
-  'Model profiles': { uz: 'AI modellari', ru: 'Модели ИИ' },
   'Skip model setup for now': {
     uz: 'AI modelini sozlaşni hozirça ótkazib yuboriş',
     ru: 'Пока пропустить настройку модели ИИ',
   },
   'Protect your account': { uz: 'Hisobingizni himoyalang', ru: 'Защитите свой аккаунт' },
-  'Your current account has a second factor enrolled. Setup adds no new MFA prompt to ordinary work.':
-    {
-      uz: 'Hisobingizda ikki bosqiçli kiriş yoqilgan bólişi kerak. Kompaniyani sozlaş kundalik işda qóşimça kod sóramaydi.',
-      ru: 'В вашем аккаунте должен быть включён двухэтапный вход. Настройка компании не добавляет новых запросов кода в повседневной работе.',
-    },
-  'Set up a second factor': {
-    uz: 'Ikki bosqiçli kirişni yoqiş',
-    ru: 'Включить двухэтапный вход',
-  },
-  'Rehearse the first workflow': {
-    uz: 'Birinçi jarayonni sinab kóring',
-    ru: 'Проведите пробный запуск первого процесса',
-  },
-  'Run the actual bundled client status update as a pure rehearsal. It shows possible steps, approvals and sends without performing them.':
-    {
-      uz: 'Ensemus’dagi tayyor jarayonni sinab kóring: u mijozga iş holati haqida xabar beradi. Sinovda qadamlar, tasdiqlar va yuborişlar faqat kórsatiladi, heç biri bajarilmaydi.',
-      ru: 'Попробуйте готовый процесс из Ensemus, который сообщает клиенту о ходе работы. Пробный запуск покажет возможные шаги, согласования и отправки, но ничего из этого не выполнит.',
-    },
   'Open Studio': { uz: 'Studiyani oçiş', ru: 'Открыть Студию' },
-  'Create your first Work': { uz: 'Birinçi vazifangizni yarating', ru: 'Создайте первую задачу' },
-  'At least one Work item is currently readable. Creating it does not start an assistant or send a message.':
-    {
-      uz: 'Sizga oçiq kamida bitta vazifa bólişi kerak. Vazifa yaratiş yordamçini işga tuşirmaydi va heç kimga xabar yubormaydi.',
-      ru: 'Нужна хотя бы одна задача, к которой у вас есть доступ. Создание задачи не запускает ассистента и не отправляет сообщений.',
-    },
   'Skipped for now': { uz: 'Hozirça ótkazib yuborilgan', ru: 'Пока пропущено' },
   'To do': { uz: 'Bajariş kerak', ru: 'Нужно сделать' },
   'Not available here': { uz: 'Bu yerda mavjud emas', ru: 'Здесь недоступно' },
@@ -733,11 +648,6 @@ export const PEOPLE: Phrases = {
   'What the work for them is called, such as "Website refresh".': {
     uz: 'Mijoz uçun bajariladigan işning nomi, masalan, “Saytni yangilaş”.',
     ru: 'Как называется работа для клиента, например «Обновление сайта».',
-  },
-  'Deal reference': { uz: 'Bitim raqami', ru: 'Номер сделки' },
-  'A reference from your sales records. One onboarding is allowed per deal.': {
-    uz: 'Savdo hujjatlaringizdagi raqam yoki belgi. Har bir bitim bóyiça işni faqat bir marta boşlaş mumkin.',
-    ru: 'Номер или обозначение из ваших записей о продажах. По каждой сделке начать работу можно только один раз.',
   },
   'The person who answers for this onboarding until it is done.': {
     uz: 'Bu iş tugaguniça unga javob beradigan xodim.',
@@ -910,4 +820,124 @@ export const PEOPLE: Phrases = {
       ru: 'Работа остановлена: не удалось подтвердить введённые данные или права доступа. Откройте связанную задачу и проверьте текущие сведения.',
     },
   'invitations:Waiting for an answer': { uz: 'Javob kutilayotgan takliflar', ru: 'Ожидают ответа' },
+  'People and sign-in': { uz: 'Xodimlar va kiriş', ru: 'Сотрудники и вход' },
+  'Who works here, what they may do and how they sign in.': {
+    uz: 'Kim işlaydi, nima qila oladi va tizimga qanday kiradi.',
+    ru: 'Кто здесь работает, что может делать и как входит в систему.',
+  },
+  'Assistants and AI': { uz: 'Yordamçilar va AI', ru: 'Ассистенты и ИИ' },
+  'Everyone’s assistant, the AI model behind it, what it may spend and its limits.': {
+    uz: 'Har bir xodimning yordamçisi, unga kerak AI modeli, xarajat çegarasi va qoidalar.',
+    ru: 'Ассистент для каждого, модель ИИ для него, лимит расходов и ограничения.',
+  },
+  'Other tools and companies': {
+    uz: 'Boşqa dasturlar va kompaniyalar',
+    ru: 'Другие программы и компании',
+  },
+  'Email, calendars and other services your company works with.': {
+    uz: 'Kompaniyangiz işlatadigan poçta, taqvim va boşqa xizmatlar.',
+    ru: 'Почта, календари и другие сервисы, с которыми работает компания.',
+  },
+  'Your company and its data': {
+    uz: 'Kompaniya va uning ma’lumotlari',
+    ru: 'Компания и её данные',
+  },
+  'First setup, where data is kept, and taking a copy of it.': {
+    uz: 'Dastlabki sozlaş, ma’lumotlar saqlanadigan joy va ulardan nusxa oliş.',
+    ru: 'Первая настройка, место хранения данных и их копия.',
+  },
+  'Invite at least one colleague, so work can be shared and checked.': {
+    uz: 'Kamida bitta hamkasbingizni taklif qiling. Şunda işni bólişib, bir-biringizni tekşira olasiz.',
+    ru: 'Пригласите хотя бы одного коллегу, чтобы делить работу и проверять друг друга.',
+  },
+  'Add a team or a project, so work has somewhere to belong.': {
+    uz: 'Jamoa yoki loyiha qóşing. Şunda vazifalar tartibli turadi.',
+    ru: 'Добавьте команду или проект, чтобы задачи были сгруппированы.',
+  },
+  'Add your company’s documents (optional)': {
+    uz: 'Kompaniya hujjatlarini qóşing (ixtiyoriy)',
+    ru: 'Добавьте документы компании (необязательно)',
+  },
+  'Add a document your team uses, such as a price list or a contract. Answers and drafts can rest on it once its own page says it is ready.':
+    {
+      uz: 'Jamoangiz işlatadigan hujjatni qóşing, masalan, narxlar róyxati yoki şartnoma. Óz sahifasida tayyor deb yozilgaç, javoblar va qoralamalar unga tayanadi.',
+      ru: 'Добавьте документ, которым пользуется команда, например прайс-лист или договор. Ответы и черновики смогут опираться на него, когда на его странице будет указано, что он готов.',
+    },
+  'Connect an AI model (optional)': {
+    uz: 'AI modelini ulang (ixtiyoriy)',
+    ru: 'Подключите модель ИИ (необязательно)',
+  },
+  'Assistants and answers need an AI model. You can connect one now or later. Adding one does not prove that it works: its own page shows that.':
+    {
+      uz: 'Yordamçilar işlaşi va savollarga javob beriş uçun AI modeli kerak. Uni hozir yoki keyinroq ulasangiz bóladi. Qóşilgani hali işlaşini bildirmaydi: buni óz sahifasi kórsatadi.',
+      ru: 'Ассистентам и ответам на вопросы нужна модель ИИ. Её можно подключить сейчас или позже. Добавить её ещё не значит, что она работает: это видно на её странице.',
+    },
+  'Open AI models': { uz: 'AI modellarini oçiş', ru: 'Открыть модели ИИ' },
+  'Add a second sign-in step, such as a code from your phone. It protects your account if a password leaks.':
+    {
+      uz: 'Ikkinçi kiriş bosqiçini qóşing, masalan, telefondagi kod. Parolingiz boşqa birovga ma’lum bólib qolsa ham, hisobingiz himoyada qoladi.',
+      ru: 'Добавьте второй шаг входа, например код с телефона. Он защитит аккаунт, даже если пароль кто-то узнает.',
+    },
+  'Add a second sign-in step': {
+    uz: 'Ikkinçi kiriş bosqiçini qóşiş',
+    ru: 'Добавить второй шаг входа',
+  },
+  'Try a practice run': { uz: 'Bir sinab kóring', ru: 'Попробуйте на примере' },
+  'See how a client update goes from start to finish: the steps, the approvals and what would be sent. Nothing is sent.':
+    {
+      uz: 'Mijozga xabar beriş jarayoni boşidan oxirigaça qanday ótişini kóring: qadamlar, tasdiqlar va yuboriladigan xat. Heç narsa yuborilmaydi.',
+      ru: 'Посмотрите от начала до конца, как готовится сообщение клиенту: шаги, согласования и что было бы отправлено. Ничего не отправляется.',
+    },
+  'Add your first piece of work': { uz: 'Birinçi vazifani qóşing', ru: 'Добавьте первую задачу' },
+  'Write down one thing your team needs to do, and choose who does it.': {
+    uz: 'Jamoangiz qilişi kerak bólgan bitta işni yozing va kim bajarişini tanlang.',
+    ru: 'Запишите одно дело, которое нужно сделать команде, и выберите, кто его выполнит.',
+  },
+  'Setup is finished.': { uz: 'Sozlaş tugadi.', ru: 'Настройка завершена.' },
+  'Every step you need is done. Finish setup at the bottom of this page.': {
+    uz: 'Kerakli qadamlarning hammasi bajarildi. Sahifa oxirida sozlaşni yakunlang.',
+    ru: 'Все нужные шаги сделаны. Завершите настройку внизу страницы.',
+  },
+  'Setup was finished earlier, and some steps need another look now.': {
+    uz: 'Sozlaş avval tugagan, lekin ayrim qadamlarni yana kórib çiqiş kerak.',
+    ru: 'Настройка была завершена, но некоторые шаги нужно посмотреть ещё раз.',
+  },
+  'Do these steps in any order. The optional ones can wait.': {
+    uz: 'Qadamlarni istalgan tartibda bajaring. Ixtiyoriylarini keyinga qoldirsa bóladi.',
+    ru: 'Выполняйте шаги в любом порядке. Необязательные могут подождать.',
+  },
+  'A practice run uses a made-up example. No real email, AI model or outside service is used.': {
+    uz: 'Sinovda óylab topilgan misol işlatiladi. Haqiqiy xat, AI modeli yoki taşqi xizmat qatnaşmaydi.',
+    ru: 'В пробном запуске вымышленный пример. Настоящие письма, модели ИИ и внешние сервисы не используются.',
+  },
+  'This only notes that setup is finished. Nothing starts or changes.': {
+    uz: 'Bu faqat sozlaş tugaganini belgilaydi. Heç narsa işga tuşmaydi va ózgarmaydi.',
+    ru: 'Это лишь отметка, что настройка закончена. Ничего не запускается и не меняется.',
+  },
+  'I have checked the steps above.': {
+    uz: 'Yuqoridagi qadamlarni kórib çiqdim.',
+    ru: 'Я просмотрел(а) шаги выше.',
+  },
+  'A second person has to check the brief and the email, and you are the only one here.': {
+    uz: 'Tavsif va xatni ikkinçi xodim tekşirişi kerak, hozir esa bu yerda faqat ózingizsiz.',
+    ru: 'Описание и письмо должен проверить второй человек, а вы здесь пока одни.',
+  },
+  'Invite a colleague first.': {
+    uz: 'Avval hamkasbingizni taklif qiling.',
+    ru: 'Сначала пригласите коллегу.',
+  },
+  'Your own reference for this client': {
+    uz: 'Bu mijoz uçun óz belgingiz',
+    ru: 'Ваше обозначение для этого клиента',
+  },
+  'A number or name from your sales records. Each one can be used once.': {
+    uz: 'Savdo hujjatlaringizdagi raqam yoki nom. Har birini faqat bir marta işlatiş mumkin.',
+    ru: 'Номер или название из ваших документов по продажам. Каждое можно использовать один раз.',
+  },
+  'Let them join': { uz: 'Qóşilişiga ruxsat beriş', ru: 'Впустить' },
+  'Find a person': { uz: 'Xodimni qidiriş', ru: 'Найти сотрудника' },
+  'Nobody here has that name.': {
+    uz: 'Bunday ismli xodim topilmadi.',
+    ru: 'Сотрудника с таким именем нет.',
+  },
 };

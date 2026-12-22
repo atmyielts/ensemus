@@ -32,7 +32,7 @@ Har bir qadamda uni bajaradigan sahifaga havola bor. Bajargaç, yangi belgini k�
 3. **Kompaniya tuzilmasini kiriting**. Bitta jamoa yoki siz kóra oladigan bitta loyiha yetarli. [Xodimlar va jamoalar](people-and-teams.md) va [Mijozlar va loyihalar](clients-and-projects.md) sahifalariga qarang.
 4. **Hisobingizni himoyalang**. Bu yerda faqat sizning hisobingiz tekşiriladi, şuning uçun boşqa administratorda belgi boşqaça bólişi mumkin. [Ikki bosqiçli kiriş](mfa.md) sahifasiga qarang.
 5. **Birinçi jarayonni sinab kóring**. Qanday qiliş quyida yozilgan.
-6. **Birinçi vazifangizni yarating**. Siz kóra oladigan bitta vazifa yetarli. Havola [Kerakli natijani yozib, vazifa yaratiş](outcome-composer.md) sahifasida tuşuntirilgan şaklni oçadi.
+6. **Birinçi vazifani qóşing**. Siz kóra oladigan bitta vazifa yetarli. Havola yangi vazifa şaklini oçadi. [Vazifalar](work-units.md) sahifasiga qarang.
 
 ## Keyinga qoldiriş mumkin bólgan qadamlar
 
@@ -53,7 +53,7 @@ Sinov yaxşi ótgan bólsa, bu faqat şu bitta misol oxirigaça borişini kórsa
 
 ## Sozlaş tugaganini tasdiqlaş
 
-Oltita majburiy qadamning hammasi qayd etilgaç, **Asosiy sozlaşni tasdiqlaş** bólimi paydo bóladi. Katakçani belgilang va **Asosiy sozlaşni tasdiqlaş** tugmasini bosing. Eng oxirida mas’uliyat bilan tanişganingizni tasdiqlasangiz, sozlaş ham óşa zahoti tasdiqlanadi. Oltita qadamdan keyin ixtiyoriy qadamni ótkazib yuborsangiz ham şunday bóladi.
+Oltita majburiy qadamning hammasi qayd etilgaç, **Sozlaşni yakunlaş** bólimi paydo bóladi. Katakçani belgilang va **Sozlaşni yakunlaş** tugmasini bosing. Eng oxirida mas’uliyat bilan tanişganingizni tasdiqlasangiz, sozlaş ham óşa zahoti tasdiqlanadi. Oltita qadamdan keyin ixtiyoriy qadamni ótkazib yuborsangiz ham şunday bóladi.
 
 Bu sozlaş bir marta tasdiqlangani haqidagi belgi, xolos. U heç narsani yoqmaydi va işga tuşirmaydi. Keyin biror yozuv yóqolsa, sahifada **Asosiy sozlaş avval tasdiqlangan. Hozir esa ayrim majburiy qadamlarga e’tibor kerak.** deb yoziladi.
 

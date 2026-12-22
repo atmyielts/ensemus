@@ -34,17 +34,33 @@ Daraja reyestrning ózini emas, undagi yozuvlarni himoya qiladi. Reyestr nomini 
 
 Bitta reyestrda 64 ta maydon va 16 ta boǵlaniş bólişi mumkin. Kópi bilan 8 ta maydon bóyiça filtrlaş mumkin. Reyestrlar tayyor yeçim bilan birga ham qóşilişi mumkin. Bu haqda [Tayyor jarayonlar va tayyor yeçimlar](workflows-and-packs.md) sahifasini óqing.
 
+## Tayyor jadvaldan boşlaş
+
+**Reyestrlar** sahifasida taşkilot egalari va administratorlar **Buyurtmalar**, **Materiallar** yoki **Kirim va çiqim** ostidagi **Şu jadvalni yaratiş** tugmasini bosişi mumkin. Şundan keyin u oddiy reyestr bóladi: qaysi tilda yaratsangiz, şu tilda qoladi, yozuvlarini esa kompaniyadagi hamma kóradi. Nomini ózgartiring, kerakli maydonlarni qóşing yoki arxivlang.
+
 ## Yozuv qóşiş va topiş
 
 Reyestrni oçing va **Yozuv qóşiş** tugmasini bosing. **Yozuv nomi** va boşqa maydonlarni tóldiring, **Kimga kórinadi** maydonida darajani tanlang va **Yozuv qóşiş** tugmasini bosing. Bu yerda ham **Qat’iy maxfiy** oldindan tanlangan, şuning uçun yozuvni boşqalar ham kórişi kerak bólsa, uni ózgartiring.
 
-Róyxatni qisqartiriş uçun **Qaysi maydon bóyiça** róyxatidan maydonni tanlang, **Qiymati** maydoniga qiymatni tóliq yozing va **Yozuvlarni filtrlaş** tugmasini bosing. “Ha yoki yóq” turidagi maydon uçun `true` yoki `false` deb yozing. Sanani `2026-03-31` kórinişida yozing. Yozuvlarni nomi bóyiça [Kompaniya bóyiça qidiruv](search.md) ham topadi.
+Faqat nomi bor yozuv qóşiş uçun uni jadval ostidagi **Qator qóşiş** maydoniga yozing. Yozuv reyestrning óz darajasini oladi.
 
-Tartibni ózgartiriş uçun **Saralaş** róyxatidan birini tanlang va **Yozuvlarni saralaş** tugmasini bosing: nomi bóyiça, avval yangilari yoki eskilari, yaqinda ózgarganlari yoki filtrlaş mumkin bólgan istalgan maydon bóyiça. Şu maydoni bóş yozuvlar oxirida turadi.
+Qiymatni ózgartiriş uçun katakni bosing, yangisini yozing va Enter tugmasini bosing. Escape avvalgi holiça qoldiradi, **Bekor qiliş** esa oxirgi ózgarişni ortga qaytaradi. Uzun matnlar, eski maydonli yozuvlar va siz ózgartira olmaydigan yozuvlar nomi orqali oçiladi.
+
+Jadval ustida **Filtrlaş**, **Tartib**, **Guruhlaş**, **Yaşirilgan ustunlar** va **Nomi bóyiça qidiriş** turadi. Birini oçing, keraklisini tanlang va **Yozuvlarni kórsatiş** tugmasini bosing. **Hammasini qayta kórsatiş** tanlaganlaringizni bekor qiladi.
+
+Har biri nima qiladi:
+
+- **Faqat şu şartlarga mos yozuvlar** ostida ustunni, şartni (masalan, **teng** yoki **katta yoki keyin**) va qiymatni tanlang. Tugmani har bosganda yana bitta şart uçun qator çiqadi, jami 6 tagaça. “Ha yoki yóq” ustuni uçun `true` yoki `false` deb yozing. Sanani `2026-03-31` kórinişida yozing.
+- **Guruhlarga ajratiş** yozuvlarni bitta ustundagi variantlar bóyiça ajratadi va har bir guruhning jamini kórsatadi.
+- **Yaşiriladigan ustunlar** ustunlarni faqat siz uçun olib qóyadi. Boşqalarning jadvali ózgarmaydi. Bu qiymatlarni himoya qilmaydi: yozuvni kóra oladigan odam uning hammasini kóradi.
+
+Sonli ustunlarning yiǵindisi jadval ostida turadi. Unga faqat sahifadagilar emas, siz kóra oladigan barça mos yozuvlar kiradi. Tanlaganlaringiz sahifa manzilida saqlanadi, şuning uçun uni saqlab qóyiş yoki hamkasbingizga yuboriş mumkin. Yozuvlarni nomi bóyiça [Kompaniya bóyiça qidiruv](search.md) ham topadi.
+
+Tartibni ózgartiriş uçun **Tartib** bólimini oçing, **Saralaş** róyxatidan birini tanlang va **Yozuvlarni kórsatiş** tugmasini bosing: nomi bóyiça, avval yangilari yoki eskilari, yaqinda ózgarganlari yoki filtrlaş mumkin bólgan istalgan maydon bóyiça. Şu maydoni bóş yozuvlar oxirida turadi.
 
 ## Yozuvlarni CSV fayldan import qiliş
 
-1. Reyestrni oçing va **CSV import qiliş** tugmasini bosing.
+1. Reyestrni oçing, jadval ustidagi qator oxiridagi uç nuqtani (**Reyestr bilan boşqa amallar**) bosing va **CSV import qiliş** bandini tanlang.
 2. Faylni tanlang va **Içini kórsatiş** tugmasini bosing. Hali heç narsa import qilinmaydi.
 3. **Ustunlarni moslang** bólimida **Yozuv nomi** va har bir maydon uçun ustunni tekşiring. Faylda yóq maydon uçun **Bóş qoldiriş** bandini tanlang.
 4. **Bu yozuvlarni kim kóradi** maydonida darajani tanlang. **Qat’iy maxfiy** oldindan tanlangan, reyestr darajasidan oçiqroq qilib bólmaydi.

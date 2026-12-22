@@ -25,7 +25,7 @@ export default async function AuditExportPage({
   const monthAgo = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
   return (
     <>
-      <BackLink href={`/o/${organizationId}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`/o/${organizationId}/settings`}>{t('Administration')}</BackLink>
       <PageHead
         title={t('Audit export')}
         description={t(

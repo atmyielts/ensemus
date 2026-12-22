@@ -17,7 +17,7 @@ A pack supplies record types, assistant drafts and workflow drafts. It comes wit
 
 ## Review a pack
 
-An owner or administrator opens **Automation Studio**, then **Packs**. This release offers **Sales operations**, **Marketing operations** and **HR operations**, each at versions **1.0.0** and **1.1.0**. Finance and learning packs are still being developed and are not offered.
+An owner or administrator opens **Automation**, then **Packs**. This release offers **Sales operations**, **Marketing operations** and **HR operations**, each at versions **1.0.0** and **1.1.0**. Finance and learning packs are still being developed and are not offered.
 
 1. Choose **Review what it asks for** on the version you want.
 2. Read **What this pack asks for**. Each request explains why it is needed, what it may read and what it may change.

@@ -110,6 +110,7 @@
     "./shared-inboxes": "./src/shared-inboxes.ts",
     "./shared-inbox-triage": "./src/shared-inbox-triage.ts",
     "./assistant-templates": "./src/assistant-templates.ts",
+    "./assistant-setup": "./src/assistant-setup.ts",
     "./assistant-examples": "./src/assistant-examples.ts",
     "./api-keys-and-webhooks": "./src/api-keys-and-webhooks.ts",
     "./outgoing-webhook-pass": "./src/outgoing-webhook-pass.ts",

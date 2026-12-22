@@ -51,7 +51,7 @@ export default async function ApprovalRulesPage({
   const base = `/o/${organizationId}`;
   return (
     <>
-      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`${base}/approvals`}>{t('Approvals')}</BackLink>
       <PageHead
         title={t('Approval rules')}
         description={t(

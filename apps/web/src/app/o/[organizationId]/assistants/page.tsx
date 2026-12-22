@@ -4,12 +4,15 @@ import { readAssistantsPage } from '@/components/assistants/read';
 import { AssistantsUnavailable, RunList } from '@/components/assistants/run-views';
 import { RefreshOnNews } from '@/components/live-workspace';
 import { ActionLink, Empty, ErrorNotice, PageHead } from '@/components/ui';
+import { PageCards } from '@/components/page-cards';
+import { pagesBeside } from '@/lib/workspace-map';
 import { webProductPorts } from '@/server/product-ports';
 import { getText, titled } from '@/server/language';
+import { hiddenAreas } from '@/server/skill-runtime';
 import { requireTenant } from '@/server/tenant';
 import { can } from '@ensemus/domain/policy';
 
-export const generateMetadata = titled('Assistants');
+export const generateMetadata = titled('Assistant work');
 
 // Only runs that really exist are listed. A person's own assistant has its own page (ADR-079). There is no "team assistants" heading, because
 // nothing behind them exists yet (UX-19).
@@ -30,10 +33,19 @@ export default async function AssistantsPage({
 
   const state = await readAssistantsPage(context, webProductPorts(), after ? { after } : {}, t);
 
+  // What is still going comes first, because it can be stopped here. What assistants can do is next.
+  const cards = (
+    <PageCards
+      id="assistant-parts"
+      title={t('Assistants and their skills')}
+      pages={pagesBeside(t, { base, role: context.role, hidden: hiddenAreas() }, 'assistants')}
+    />
+  );
+
   return (
     <>
       <PageHead
-        title={t('Assistants')}
+        title={t('Assistant work')}
         description={t(
           'An assistant can read your work and write drafts for you. Anything that would send, share or change something outside Ensemus waits for a person to approve it, and you can ask an assistant to stop while it works.',
         )}
@@ -41,10 +53,14 @@ export default async function AssistantsPage({
       <ErrorNotice code={error} t={t} />
       <RefreshOnNews />
       {state.kind === 'unavailable' ? (
-        <AssistantsUnavailable t={t} subject="list" workHref={`${base}/work`} />
+        <div className="stack">
+          <AssistantsUnavailable t={t} subject="list" workHref={`${base}/work`} />
+          {cards}
+        </div>
       ) : (
         <>
           <ErrorNotice code={state.brokenLink ? 'INVALID_INPUT' : undefined} t={t} />
+          {state.running.length === 0 && state.finished.length === 0 && cards}
           {state.running.length === 0 && state.finished.length === 0 ? (
             after && !state.brokenLink ? (
               <Empty
@@ -60,10 +76,12 @@ export default async function AssistantsPage({
             ) : (
               <Empty
                 title={t('No assistant work yet')}
-                action={<ActionLink href={`${base}/work`}>{t('Go to your work')}</ActionLink>}
+                action={
+                  <ActionLink href={`${base}/assistant`}>{t('Ask your assistant')}</ActionLink>
+                }
               >
                 {t(
-                  'You have not handed anything to an assistant yet. Open a piece of work and start one from there. You can then follow it step by step here, and stop it if you need to.',
+                  'You have not handed anything to an assistant yet. Ask yours, or start one from a piece of work. You can then follow it step by step here, and stop it if you need to.',
                 )}
               </Empty>
             )
@@ -78,6 +96,7 @@ export default async function AssistantsPage({
                   runs={state.running}
                 />
               )}
+              {cards}
               {state.finished.length > 0 && (
                 <RunList
                   t={t}

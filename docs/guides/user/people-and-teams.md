@@ -13,7 +13,7 @@ tests: []
 
 > **Not yet tested end to end.** This page was written from the code, and nobody has followed it on a running system yet.
 
-**People and teams** shows who is here, and how they are organized.
+**People and teams** shows who is here, and how they are organized. Its tabs are **People**, **Teams** and, for owners and admins, **Invitations**.
 
 ## Who can do what
 
@@ -78,7 +78,7 @@ Choosing a new owner this way shows you nothing about the work, and you still ca
 
 ## Teams
 
-Owners and admins can create and arrange teams.
+Open the **Teams** tab. Owners and admins can create and arrange teams.
 
 - To create one, fill in **Team name**, choose a team under **Inside another team (optional)** if it sits inside one, and press **Create team**.
 - To add someone, use **Add to** and the team's name, then press **Add**.
@@ -101,7 +101,7 @@ Everyone sees which teams there are, how they nest, and how many people each has
 | You see | What it means | What to do |
 |---|---|---|
 | An organization must keep at least one owner. | This would leave no active owner | Make someone else an owner first |
-| You do not have permission to do that. | Your role cannot do this. An admin cannot change an owner, for example | Ask an owner |
+| You do not have permission to do that. An owner or admin can change what you may do. | Your role cannot do this. An admin cannot change an owner, for example | Ask an owner |
 | A team cannot sit inside itself or inside one of its own teams. Choose a different parent. | This would make a loop of teams | Choose a different parent |
 | Someone cannot report to themselves, or to anyone who reports to them. | This would make a loop | Choose a different manager |
 | This team comes from your directory, so it changes only there. | It mirrors a Google or Microsoft group | Change the group at the provider |

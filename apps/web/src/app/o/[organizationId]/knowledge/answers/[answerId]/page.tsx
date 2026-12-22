@@ -11,6 +11,7 @@ import {
   BackLink,
   formatDateTime,
 } from '@/components/ui';
+import { AskColleague } from '@/components/knowledge/ask-colleague';
 import { answerRefusalWords } from '@/lib/knowledge-refusal';
 import { requireTenant } from '@/server/tenant';
 import { knowledgeOrNotFound as orNotFound } from '@/server/knowledge-page';
@@ -75,20 +76,29 @@ export default async function AnswerPage({
               </section>
             </>
           ) : (
-            <p className="notice">
-              {(refusal && t(refusal)) ??
-                (answer.state === 'no_evidence'
-                  ? t(
-                      'No passage in your documents answers this. Try asking more specifically, or add a document that covers it.',
-                    )
-                  : answer.state === 'refused'
+            <>
+              <p className="notice">
+                {(refusal && t(refusal)) ??
+                  (answer.state === 'no_evidence'
                     ? t(
-                        'This question could not be answered with your current access and the AI models your company allows at its level of privacy.',
+                        'No passage in your documents answers this. Try asking more specifically, or add a document that covers it.',
                       )
-                    : t(
-                        'The answer could not be finished. Check that the documents are still available, then ask again.',
-                      ))}
-            </p>
+                    : answer.state === 'refused'
+                      ? t(
+                          'This question could not be answered with your current access and the AI models your company allows at its level of privacy.',
+                        )
+                      : t(
+                          'The answer could not be finished. Check that the documents are still available, then ask again.',
+                        ))}
+              </p>
+              <AskColleague
+                t={t}
+                database={database}
+                context={context}
+                question={answer.question}
+                classification={answer.questionClassification}
+              />
+            </>
           )}
         </div>
         <aside className="card">

@@ -6,7 +6,7 @@ import { ComposeForm } from '@/components/experience/compose-form';
 import { ClientWords } from '@/components/client-words';
 import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
-export const generateMetadata = titled('Describe an outcome');
+export const generateMetadata = titled('Write it in your own words');
 export default async function ComposePage({
   params,
 }: {
@@ -19,16 +19,16 @@ export default async function ComposePage({
     base = `/o/${organizationId}`;
   return (
     <ClientWords t={t} areas={['outcome']}>
-      <BackLink href={`${base}/work`}>{t('All work')}</BackLink>
+      <BackLink href={`${base}/work?view=list`}>{t('All work')}</BackLink>
       <PageHead
-        title={t('Describe an outcome')}
+        title={t('Write it in your own words')}
         description={t(
           'Say what you want in a sentence. You get a private preview to check and edit, then decide whether to create the work.',
         )}
       />
       <p className="notice form-width">
         {t(
-          'Suggestions come from simple fixed rules, not an AI model. Only you can read these drafts, even when an administrator is viewing the company.',
+          'Only you can see these drafts. The details suggested for you come from simple rules, not AI.',
         )}
       </p>
       <ComposeForm
@@ -56,7 +56,7 @@ export default async function ComposePage({
         ) : (
           <Empty>
             {t(
-              'No drafts yet. Each outcome you describe is kept here until you create it or discard it.',
+              'No drafts yet. What you write is kept here until you create the work or discard it.',
             )}
           </Empty>
         )}

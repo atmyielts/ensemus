@@ -153,11 +153,6 @@ export const WORK_LIST: Phrases = {
     uz: 'Sizga biriktirilgan oçiq vazifa yóq',
     ru: 'У вас нет открытых задач',
   },
-  'Describe an outcome': { uz: 'Kerakli natijani yoziş', ru: 'Описать нужный результат' },
-  'You are not on any open work. Start by describing the outcome you want.': {
-    uz: 'Hozir sizda oçiq vazifa yóq. Qanday natija kerakligini yozişdan boşlang.',
-    ru: 'Сейчас вы не участвуете ни в одной открытой задаче. Начните с описания результата, который вам нужен.',
-  },
   'This view shows the decisions and work that need you next.': {
     uz: 'Sizni kutayotgan qarorlar va vazifalar şu yerda kórinadi.',
     ru: 'Здесь появляются решения и задачи, которые ждут вас.',
@@ -194,25 +189,12 @@ export const WORK_LIST: Phrases = {
   },
   'Show all work': { uz: 'Barça vazifalarni kórsatiş', ru: 'Показать все задачи' },
   '{name} (no longer active)': { uz: '{name} (kirişi yopilgan)', ru: '{name} (доступ закрыт)' },
-  'Work starts with an outcome': {
-    uz: 'Iş kerakli natijani yozişdan boşlanadi',
-    ru: 'Начните с нужного результата',
-  },
-  'No work yet. Describe the outcome you want, and you can hand it out and follow it here.': {
-    uz: 'Hali vazifa yóq. Qanday natija kerakligini yozing. Keyin vazifani xodimga topşirib, qanday borayotganini şu yerda kuzatasiz.',
-    ru: 'Задач пока нет. Опишите нужный результат, затем передайте задачу сотруднику и следите за её выполнением здесь.',
-  },
   'Nothing matches': { uz: 'Heç narsa topilmadi', ru: 'Ничего не найдено' },
   'No work matches this filter. Change it, or show everything.': {
     uz: 'Bu filtrga mos vazifa yóq. Filtrni ózgartiring yoki barça vazifalarni kórsating.',
     ru: 'Под этот фильтр не подходит ни одна задача. Измените его или покажите все задачи.',
   },
   'Next page': { uz: 'Keyingi sahifa', ru: 'Следующая страница' },
-  '{link}: rules, shared inboxes and more that work by themselves.': {
-    uz: '{link}: qoidalar, umumiy poçta qutilari va ózi işlaydigan boşqa vositalar.',
-    ru: '{link}: правила, общие почтовые ящики и другое, что работает само.',
-  },
-  Automation: { uz: 'Avtomatlaştiriş', ru: 'Автоматизация' },
   'Done when:': { uz: 'Qaçon bajarilgan hisoblanadi:', ru: 'Готово, когда:' },
   'Change several at once': {
     uz: 'Bir neça vazifani birdan ózgartiriş',
@@ -273,5 +255,36 @@ export const WORK_LIST: Phrases = {
   'Change the ticked work': {
     uz: 'Belgilangan vazifalarni ózgartiriş',
     ru: 'Изменить отмеченные задачи',
+  },
+  'Write it in your own words': { uz: 'Óz sózlaringiz bilan yoziş', ru: 'Описать своими словами' },
+  'You are not on any open work. Add the first thing you need to do.': {
+    uz: 'Hozir sizda oçiq vazifa yóq. Qiladigan birinçi işingizni qóşing.',
+    ru: 'У вас нет открытых задач. Добавьте первое дело.',
+  },
+  'No work yet': { uz: 'Hali vazifa yóq', ru: 'Задач пока нет' },
+  'Add the first thing that needs doing. You can give it to someone and follow it here.': {
+    uz: 'Qiliş kerak bólgan birinçi işni qóşing. Uni xodimga topşirib, şu yerda kuzatasiz.',
+    ru: 'Добавьте первое дело. Его можно поручить сотруднику и следить за ним здесь.',
+  },
+  'Due today': { uz: 'Bugun tugatiladi', ru: 'Срок сегодня' },
+  Later: { uz: 'Keyinroq', ru: 'Позже' },
+  'No date': { uz: 'Muddatsiz', ru: 'Без срока' },
+  'Tasks for you, and tasks you give to others, are listed here until they are done.': {
+    uz: 'Sizga berilgan va siz boşqalarga bergan vazifalar bajarilguniça şu yerda turadi.',
+    ru: 'Здесь ваши задачи и те, что вы поручили другим, пока они не выполнены.',
+  },
+  'Nothing is waiting for you.': {
+    uz: 'Sizni kutayotgan vazifa yóq.',
+    ru: 'Для вас сейчас нет задач.',
+  },
+  'You have not asked anyone for anything.': {
+    uz: 'Siz hali heç kimga vazifa bermagansiz.',
+    ru: 'Вы пока никому ничего не поручали.',
+  },
+  'What I have finished': { uz: 'Bajargan vazifalarim', ru: 'Что я выполнил(а)' },
+  'All my tasks': { uz: 'Barça vazifalarim', ru: 'Все мои задачи' },
+  'What is on you, and what you asked others to do.': {
+    uz: 'Sizga berilgan va siz boşqalarga bergan vazifalar.',
+    ru: 'Ваши задачи и то, что вы поручили другим.',
   },
 };

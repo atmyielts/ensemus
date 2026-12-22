@@ -49,9 +49,27 @@ describe('the address of a work list', () => {
       month: '2026-13',
       q: '   ',
     });
+    // It asked something of the list, so it is the list, with nothing that means nothing.
     expect(address).toEqual({ view: 'list', sort: 'newest' });
     expect(isFiltered(address)).toBe(false);
-    expect(workListHref('/o/org', address)).toBe('/o/org/work');
+    expect(workListHref('/o/org', address)).toBe('/o/org/work?view=list');
+  });
+
+  it('opens on somebody’s own tasks, and on the list as soon as it is asked anything', () => {
+    const viewOf = (raw: Record<string, string>) => readWorkListAddress(raw).view;
+    expect(viewOf({})).toBe('mine');
+    expect(viewOf({ error: 'NOT_FOUND', saved: '1' })).toBe('mine');
+    for (const asked of ['status', 'owner', 'client', 'project', 'due', 'q', 'sort', 'cursor'])
+      expect(viewOf({ [asked]: 'anything' }), asked).toBe('list');
+    for (const view of ['mine', 'given', 'list', 'board', 'calendar'])
+      expect(viewOf({ view })).toBe(view);
+    // Every view is found again at its own address.
+    for (const view of ['mine', 'given', 'list', 'board', 'calendar'] as const) {
+      const href = workListHref('/o/org', { view, sort: 'newest' });
+      expect(viewOf(Object.fromEntries(new URL(href, 'https://e.example').searchParams))).toBe(
+        view,
+      );
+    }
   });
 
   it('reads a layout as another name for the view, and the view first', () => {
@@ -60,7 +78,7 @@ describe('the address of a work list', () => {
     expect(viewOf({ layout: 'board' })).toBe('board');
     expect(viewOf({ layout: 'calendar', month: '2026-12' })).toBe('calendar');
     expect(viewOf({ layout: 'calendar', view: 'board' })).toBe('board');
-    for (const layout of ['gallery', 'constructor', '']) expect(viewOf({ layout })).toBe('list');
+    for (const layout of ['gallery', 'constructor', '']) expect(viewOf({ layout })).toBe('mine');
     expect(workListHref('/o/org', readWorkListAddress({ layout: 'board' }))).toBe(
       '/o/org/work?view=board',
     );

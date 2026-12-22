@@ -12,16 +12,10 @@ const RECENT = 3;
 
 /**
  * Your own assistant on Home (ADR-079): one box to ask in, and whatever it wrote that waits for you, ready to
- * approve where you already are. On a Home nobody has arranged, a company that has not set assistants up sees
- * nothing of it, so what waits for a decision stays first; someone who put the block there is told why.
+ * approve where you already are. Before the company has an assistant the box still takes a request and keeps it
+ * as work (ADR-080), so the first thing anybody sees here is something they can use.
  */
-export async function AssistantHome({
-  organizationId,
-  chosen,
-}: {
-  organizationId: string;
-  chosen: boolean;
-}) {
+export async function AssistantHome({ organizationId }: { organizationId: string }) {
   const t = await getText();
   const { context, database } = await requireTenant(organizationId);
   const base = `/o/${organizationId}`;
@@ -38,7 +32,6 @@ export async function AssistantHome({
         action.approverMembershipId === context.membershipId,
     );
   const rows = recent.filter((each) => !draft || each !== waiting).slice(0, RECENT);
-  if (assistant.unavailable && !chosen && recent.length === 0) return null;
   return (
     <section className="grid gap-4" aria-labelledby="my-assistant-heading">
       <h2 id="my-assistant-heading" className="m-0">
@@ -57,10 +50,17 @@ export async function AssistantHome({
           />
         </div>
       )}
-      {assistant.unavailable ? (
-        <AssistantNotReady t={t} base={base} role={context.role} why={assistant.unavailable} />
-      ) : (
-        <AskForm t={t} organizationId={organizationId} from="home" voice={assistant.voiceTyping} />
+      <AskForm
+        t={t}
+        organizationId={organizationId}
+        from="home"
+        voice={assistant.voiceTyping}
+        answers={!assistant.unavailable}
+      />
+      {assistant.unavailable && (
+        <AssistantNotReady t={t} organizationId={organizationId} why={assistant.unavailable}>
+          <p>{t('Until then, what you write here is saved as a task for you.')}</p>
+        </AssistantNotReady>
       )}
       {rows.length > 0 && (
         <>

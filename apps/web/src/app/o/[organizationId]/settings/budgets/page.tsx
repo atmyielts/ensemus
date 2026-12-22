@@ -14,7 +14,7 @@ import { formatMicrosUsd, getEntitlementsView } from '@ensemus/commercial';
 import { can } from '@ensemus/domain/policy';
 import { notFound } from 'next/navigation';
 import { SubmitButton } from '@/components/submit-button';
-import { Empty, ErrorNotice, PageHead } from '@/components/ui';
+import { ActionLink, Empty, ErrorNotice, PageHead } from '@/components/ui';
 import { creditText } from '@/lib/credits';
 import { sharingReason } from '@/lib/reason-words';
 import { monthText, numberText } from '@/lib/moment-words';
@@ -259,8 +259,15 @@ export default async function BudgetsPage({
               {t('An amount that cannot be read is shown as unavailable, never as zero.')}
             </p>
             {entitlements.features.length === 0 ? (
-              <Empty title={t('Nothing included yet')}>
-                {t('Until something is, assistants cannot run.')}
+              <Empty
+                title={t('Nothing included yet')}
+                action={
+                  <ActionLink href={`/o/${organizationId}/account/billing`} variant="secondary">
+                    {t('See your plan')}
+                  </ActionLink>
+                }
+              >
+                {t('Your plan does not include assistants yet, so they cannot run.')}
               </Empty>
             ) : (
               <ul className="list">

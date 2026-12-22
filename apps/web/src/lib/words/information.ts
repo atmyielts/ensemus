@@ -266,7 +266,6 @@ export const INFORMATION: Phrases = {
   'Source versions': { uz: 'Hujjat versiyalari', ru: 'Версии документа' },
   'Source-backed fact': { uz: 'Manbasi kórsatilgan fakt', ru: 'Факт со ссылкой на источник' },
   'Source: {title}': { uz: 'Manba: {title}', ru: 'Источник: {title}' },
-  Sources: { uz: 'Manbalar', ru: 'Источники' },
   'Start from': { uz: 'Boşlanǵiç yozuv', ru: 'Начать с записи' },
   'Start from a passage': { uz: 'Parçadan boşlang', ru: 'Начните с фрагмента' },
   'Structured claim': { uz: 'Bir neça qiymatdan iborat fakt', ru: 'Факт из нескольких значений' },
@@ -606,4 +605,10 @@ export const INFORMATION: Phrases = {
     },
   'source:Kind': { uz: 'Manba turi', ru: 'Вид источника' },
   'removed:Answers': { uz: 'Javoblar', ru: 'Ответы' },
+  'See who to ask': { uz: 'Kimdan sóraşni kóriş', ru: 'Посмотреть, к кому обратиться' },
+  'Record types, such as Suppliers or Equipment, are lists your team fills in. An owner or admin can add one.':
+    {
+      uz: 'Reyestr jamoangiz tóldiradigan róyxat, masalan, “Yetkazib beruvçilar” yoki “Uskunalar”. Uni taşkilot egasi yoki administrator qóşadi.',
+      ru: 'Реестр — это список, который заполняет ваша команда, например «Поставщики» или «Оборудование». Добавить его может владелец или администратор.',
+    },
 };

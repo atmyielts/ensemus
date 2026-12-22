@@ -10,7 +10,7 @@ Vazifaga oid hisob-faktura uçun Payme yoki Click tólov havolasini tayyorlab, m
 
 ## Kompaniyangizning ID raqamlarini qóşiş (taşkilot egalari va administratorlar uçun)
 
-1. **Vazifalar** sahifasi pastidagi **Avtomatlaştiriş** havolasini, keyin **Payme va Click havolalarini oçiş** havolasini bosing.
+1. Menyuda **Mijozlar va loyihalar** bólimini, keyin **Payme va Click havolalari** sahifasini oçing.
 2. Payme’dagi merchant ID’ni yoki Click’dagi xizmat va merchant ID’larini kabinetingizdan olib kiriting. Mijoz tólovdan keyin qaysi sahifaga qaytişini ham yozing.
 3. **Saqlaş** tugmasini bosing.
 

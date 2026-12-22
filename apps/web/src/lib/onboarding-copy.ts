@@ -40,57 +40,56 @@ export const SETUP_COPY: Record<
   },
   invite_team: {
     title: 'Invite your team',
-    description: 'A second active person or a current invitation is recorded.',
+    description: 'Invite at least one colleague, so work can be shared and checked.',
     path: '/people',
     link: 'People and invitations',
   },
   company_structure: {
     title: 'Set up your company structure',
-    description: 'At least one team or a project you can read is recorded.',
+    description: 'Add a team or a project, so work has somewhere to belong.',
     path: '/people',
     link: 'People and teams',
   },
   first_knowledge_source: {
-    title: 'Add a trusted source (optional)',
+    title: 'Add your company’s documents (optional)',
     description:
-      'A source has been added. Indexing, freshness and provider authorization are checked on its own page.',
+      'Add a document your team uses, such as a price list or a contract. Answers and drafts can rest on it once its own page says it is ready.',
     path: '/knowledge',
     link: 'Company knowledge',
     skip: 'Skip a knowledge source for now',
   },
   model_provider: {
-    title: 'Add a model profile (optional)',
+    title: 'Connect an AI model (optional)',
     description:
-      'An active profile is configured. That does not prove provider connectivity, model quality or live qualification.',
+      'Assistants and answers need an AI model. You can connect one now or later. Adding one does not prove that it works: its own page shows that.',
     path: '/settings/models',
-    link: 'Model profiles',
+    link: 'Open AI models',
     skip: 'Skip model setup for now',
   },
   second_factor: {
     title: 'Protect your account',
     description:
-      'Your current account has a second factor enrolled. Setup adds no new MFA prompt to ordinary work.',
+      'Add a second sign-in step, such as a code from your phone. It protects your account if a password leaks.',
     path: '/security/two-factor',
-    link: 'Set up a second factor',
+    link: 'Add a second sign-in step',
   },
   first_simulation: {
-    title: 'Rehearse the first workflow',
+    title: 'Try a practice run',
     description:
-      'Run the actual bundled client status update as a pure rehearsal. It shows possible steps, approvals and sends without performing them.',
+      'See how a client update goes from start to finish: the steps, the approvals and what would be sent. Nothing is sent.',
     path: '/studio',
     link: 'Open Studio',
   },
   first_work_unit: {
-    title: 'Create your first Work',
-    description:
-      'At least one Work item is currently readable. Creating it does not start an assistant or send a message.',
-    path: '/compose',
-    link: 'Describe an outcome',
+    title: 'Add your first piece of work',
+    description: 'Write down one thing your team needs to do, and choose who does it.',
+    path: '/work/new',
+    link: 'New work',
   },
 });
 export function setupStateLabel(state: OnboardingStepState) {
   return phrases({
-    done: 'Recorded',
+    done: 'Done',
     skipped: 'Skipped for now',
     to_do: 'To do',
     unavailable: 'Not available here',

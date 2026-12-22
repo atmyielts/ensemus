@@ -256,9 +256,9 @@ describe('two web replicas', () => {
       const { rows } = await su.query('select status from work.work_units where id = $1', [id]);
       expect(rows[0].status).toBe('queued');
       await expect.poll(() => stream.ended(), POLL).toBe(true);
-      expect((await there(() => visit('/', leaver.jar))).headers.get('location')).not.toBe(
-        `/o/${org}`,
-      );
+      // Whichever page of the company it would open on, it leads to none of them.
+      const front = await there(() => visit('/', leaver.jar));
+      expect(front.headers.get('location') ?? '').not.toContain(`/o/${org}`);
     });
 
     it('takes a role away at once', async () => {

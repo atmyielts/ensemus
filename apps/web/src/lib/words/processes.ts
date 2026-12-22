@@ -1070,11 +1070,6 @@ export const PROCESSES: Phrases = {
       uz: 'Siz jarayonni qólda yarata olasiz, lekin yordamçini işga tuşirişga ruxsatingiz yóq. Buni ruxsati bor xodimdan sórang.',
       ru: 'Вы можете создавать процессы вручную, но не можете запускать ассистентов. Попросите того, у кого есть такое право.',
     },
-  'No assistant has been published yet. Someone who manages assistants has to publish one that can save draft files first.':
-    {
-      uz: 'Hali birorta yordamçi e’lon qilinmagan. Avval yordamçilarni boşqaradigan xodim qoralama fayl saqlay oladigan yordamçini e’lon qilişi kerak.',
-      ru: 'Ни один ассистент пока не опубликован. Сначала тот, кто управляет ассистентами, должен опубликовать ассистента, который умеет сохранять файлы-черновики.',
-    },
   'How the process goes': { uz: 'Jarayon qanday boradi', ru: 'Как проходит процесс' },
   'For example: a client sends a brief, we draft a quote, the account lead approves it, and the signed quote is attached before we start.':
     {
@@ -1339,5 +1334,9 @@ export const PROCESSES: Phrases = {
   'A workflow can have up to 64 points. Remove one before adding another.': {
     uz: 'Jarayonda kópi bilan 64 ta qadam bólişi mumkin. Yangisini qóşişdan oldin bittasini olib taşlang.',
     ru: 'В процессе может быть не больше 64 шагов. Удалите один, чтобы добавить другой.',
+  },
+  'An assistant that can save draft files writes the workflow from your words.': {
+    uz: 'Jarayonni sózlaringiz asosida qoralama fayl saqlay oladigan yordamçi yozadi.',
+    ru: 'Процесс по вашему описанию пишет ассистент, который может сохранять черновики файлов.',
   },
 };

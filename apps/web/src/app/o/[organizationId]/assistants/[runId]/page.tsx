@@ -38,7 +38,7 @@ export default async function AssistantRunPage({
   if (!UUID.test(rawRunId)) notFound();
   const runId = canonicalId(rawRunId);
   const base = `/o/${organizationId}`;
-  const back = <BackLink href={`${base}/assistants`}>{t('Assistants')}</BackLink>;
+  const back = <BackLink href={`${base}/assistants`}>{t('Assistant work')}</BackLink>;
 
   const state = await orNotFound(readRunPage(context, webProductPorts(), runId, t));
 

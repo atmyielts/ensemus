@@ -20,12 +20,16 @@ export function PortalLinkForm({
     createPortalLinkAction.bind(null, organizationId),
     {},
   );
-  if (state.token)
+  if (state.link)
     return (
       <div className="fields" role="status">
-        <p>{t('Send this link to the contact. It is shown only now, and works for 90 days.')}</p>
         <p>
-          <code>/portal/{state.token}</code>
+          {t(
+            'Copy this address now and send it to your contact. It is shown only once, and works for 90 days.',
+          )}
+        </p>
+        <p>
+          <code>{state.link}</code>
         </p>
       </div>
     );

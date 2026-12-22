@@ -55,7 +55,7 @@ AI taşkilotingiz uçun tasdiqlangan modellar bilan işlaydi. Bu modellarga qand
 
 ## Kerakli sahifani topiş
 
-Katta ekranda sahifalarni çap tomondagi menyudan oçasiz. Telefonda **Boş sahifa**, **Vazifalar**, **Tasdiqlaş** va **Xabarlar** pastki qatorda turadi. Tóliq menyu va hisobingizni oçiş uçun **Yana** tugmasini bosing. Sizdan javob kutilayotgan bólsa, **Tasdiqlaş** va **Xabarlar** yonida soni kórinadi.
+Katta ekranda sahifalarni çap tomondagi menyudan oçasiz. Tepada **Yangi suhbat**, undan keyin har kungi işlar, **Reyestrlar**, kompaniyangiz bólimlari va **Yana** ostida qolgan hammasi turadi. Bólim içidagi sahifalar uning sarlavhasi ostida turadi. Telefonda **Yordamçim**, **Vazifalar**, **Tasdiqlaş** va **Xabarlar** pastki qatorda turadi. Tóliq menyu va hisobingizni oçiş uçun **Yana** tugmasini bosing. Sizdan javob kutilayotgan bólsa, **Tasdiqlaş** va **Xabarlar** yonida soni kórinadi.
 
 Keyingi qadamlar:
 

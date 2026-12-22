@@ -10,7 +10,7 @@ Taşkilot egalari va administratorlar tanlangan davrdagi amallar tarixini bitta 
 
 ## Yuklab oliş
 
-1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Tarix eksportini oçiş** havolasini bosing.
+1. Menyuda **Boşqaruv** bólimini, keyin **Amallar tarixi eksporti** sahifasini oçing.
 2. Birinçi va oxirgi kunni tanlang. Davr kópi bilan bir yil bóladi.
 3. **Yuklab oliş** tugmasini bosing.
 

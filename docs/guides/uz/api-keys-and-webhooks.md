@@ -10,7 +10,7 @@ Taşkilot egalari va administratorlar boşqa tizimga API kaliti berib, vazifalar
 
 ## API kalitini yaratiş
 
-1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **API kalitlari va webhooklarni oçiş** havolasini bosing.
+1. Menyuda **Boşqaruv** bólimini, keyin **API kalitlari va webhooklar** sahifasini oçing.
 2. **Yangi API kaliti** bólimida kalitga nom bering. **Vazifalarni kim nomidan óqiydi** róyxatidan xodimni tanlang.
 3. **Mening nomimdan vazifa yaratişi va izoh yozişi ham mumkin** bandini faqat boşqa tizimga şu kerak bólsa belgilang. Şunda kalit sizning nomingizdan işlaydi, tanlangan xodim esa hisobga olinmaydi.
 4. **API kalitini yaratiş** tugmasini bosing va kalitdan nusxa oling. U faqat bir marta kórsatiladi.

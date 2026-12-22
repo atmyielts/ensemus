@@ -83,7 +83,8 @@ export function LanguageSwitch({
             aria-current={language === current ? 'true' : undefined}
             className={cn(
               buttonVariants({ variant: 'ghost' }),
-              'h-9 w-full justify-between px-2 font-normal max-[767px]:h-11',
+              // The same height on a phone, so the open list ends above the tabs of a page with a short heading.
+              'h-9 w-full justify-between px-2 font-normal',
               language === current && 'font-medium',
             )}
           >

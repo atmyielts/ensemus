@@ -41,12 +41,11 @@ test.describe('private outcome and company setup native forms', () => {
         owner.getByRole('heading', { name: 'Page not found', exact: true }),
       ).toBeVisible();
       await page
-        .getByLabel(
-          'I have reviewed the saved owner, who can see it, date and success requirements.',
-          { exact: true },
-        )
+        .getByLabel('Yes: the owner, the date, who can see it and what done means are right.', {
+          exact: true,
+        })
         .check();
-      await page.getByRole('button', { name: 'Confirm and create Work', exact: true }).click();
+      await page.getByRole('button', { name: 'Create this work', exact: true }).click();
       // The saved preview already shows this title as a heading, so the heading alone cannot say the
       // Work page has arrived. The address does, and the heading is then the Work's own.
       await expect(page).toHaveURL(/\/work\/[0-9a-f-]+$/);
@@ -58,9 +57,9 @@ test.describe('private outcome and company setup native forms', () => {
       ).toBeVisible();
       await page.goto(path);
       await expect(page.getByRole('link', { name: 'Open the Work', exact: true })).toBeVisible();
-      await expect(
-        page.getByRole('button', { name: 'Confirm and create Work', exact: true }),
-      ).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Create this work', exact: true })).toHaveCount(
+        0,
+      );
     });
   test('keeps setup owner-managed, requests a real pure rehearsal and has accessible mobile forms', async ({
     open,

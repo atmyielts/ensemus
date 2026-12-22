@@ -6,6 +6,7 @@ import { ConfirmForm } from '@/components/confirm-form';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, ErrorNotice, formatDateTime, PageHead } from '@/components/ui';
 import { Label } from '@/components/ui/label';
+import { WorkPicker } from '@/components/work-picker';
 import {
   replyToClientAction,
   revokePortalLinkAction,
@@ -32,7 +33,7 @@ export default async function ClientPortalPage({
   const base = `/o/${organizationId}`;
   return (
     <>
-      <BackLink href={`${base}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`${base}/clients`}>{t('Clients and projects')}</BackLink>
       <PageHead
         title={t('Client portal')}
         description={t(
@@ -90,8 +91,13 @@ export default async function ClientPortalPage({
             </div>
           ))}
           <form action={sharePortalWorkAction.bind(null, organizationId)} className="fields">
-            <Label htmlFor="share-work">{t('Share a piece of work (its ID, from its page)')}</Label>
-            <input id="share-work" name="workUnitId" required />
+            <WorkPicker
+              t={t}
+              id="share-work"
+              label={t('Share a piece of work')}
+              database={database}
+              context={context}
+            />
             <p className="muted">
               {t('The work must belong to a client’s project, and be public or internal.')}
             </p>

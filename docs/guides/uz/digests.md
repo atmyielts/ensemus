@@ -10,7 +10,7 @@ Sizni nimalar kutayotgani haqida qisqa xulosa olib turişingiz mumkin. U har kun
 
 ## Xulosani yoqiş
 
-1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Xulosalarni oçiş** havolasini bosing.
+1. Menyuda **Xabarlar** bólimini, keyin **Xulosalaringiz** sahifasini oçing.
 2. **Elektron poçta orqali** yoki **Telegram orqali** variantini tanlang. Telegram varianti bildirişnomalar sahifasida suhbatni ulaganingizdan keyin çiqadi.
 3. Xulosa har kuni yoki haftada bir marta kelişini (haftalik bólsa, kunini ham), soatni va vaqt mintaqangizni tanlang.
 4. **Yoqiş** tugmasini bosing.

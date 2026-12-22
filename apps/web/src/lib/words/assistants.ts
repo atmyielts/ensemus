@@ -446,11 +446,6 @@ export const ASSISTANTS: Phrases = {
     uz: 'Yordamçilarga hali iş topşirilmagan',
     ru: 'Ассистентам пока ничего не поручено',
   },
-  'You have not handed anything to an assistant yet. Open a piece of work and start one from there. You can then follow it step by step here, and stop it if you need to.':
-    {
-      uz: 'Siz hali yordamçiga iş topşirmagansiz. Vazifani oçing va yordamçini şu yerdan işga tuşiring. Keyin uning işini bu sahifada qadam-baqadam kuzatişingiz va kerak bólsa tóxtatişingiz mumkin.',
-      ru: 'Вы ещё ничего не поручали ассистенту. Откройте задачу и запустите его оттуда. Здесь вы сможете следить за каждым шагом и при необходимости остановить ассистента.',
-    },
   'Not finished yet': { uz: 'Hali tugamagan', ru: 'Ещё в работе' },
   'Show more': { uz: 'Yana kórsatiş', ru: 'Показать ещё' },
   'What assistants did this month': {
@@ -1496,7 +1491,6 @@ export const ASSISTANTS: Phrases = {
   'Withdrawing version': { uz: 'Versiya foydalanişdan çiqarilmoqda', ru: 'Отзыв версии' },
   'Confirm withdrawal': { uz: 'Tasdiqlaş', ru: 'Подтвердить отзыв' },
   'Publisher keys': { uz: 'Kónikma yetkazib beruvçilar', ru: 'Поставщики навыков' },
-  Settings: { uz: 'Sozlamalar', ru: 'Настройки' },
   'Choose whose signed skill packages this company may verify. A key identifies a publisher; it grants no tools or access to company data.':
     {
       uz: 'Kompaniya kimlarning kónikmalarini qabul qilişini tanlang. Har bir yetkazib beruvçi óz kónikmalarini maxsus kalit bilan imzolaydi. Kalit kónikma kimdan kelganini tasdiqlaydi, lekin vositalarga yoki kompaniya ma’lumotlariga yól oçmaydi.',
@@ -1554,4 +1548,18 @@ export const ASSISTANTS: Phrases = {
     },
   Adding: { uz: 'Qóşilmoqda', ru: 'Добавление' },
   'Trust this publisher': { uz: 'Yetkazib beruvçini qóşiş', ru: 'Добавить поставщика' },
+  'There is no assistant to start yet.': {
+    uz: 'Işga tuşiriş uçun hali yordamçi yóq.',
+    ru: 'Пока нет ассистента, которого можно запустить.',
+  },
+  'Switch assistants on': { uz: 'Yordamçilarni yoqiş', ru: 'Включить ассистентов' },
+  'Ask an owner or admin to switch them on.': {
+    uz: 'Yoqib berişni taşkilot egasi yoki administratordan sórang.',
+    ru: 'Попросите владельца или администратора включить их.',
+  },
+  'You have not handed anything to an assistant yet. Ask yours, or start one from a piece of work. You can then follow it step by step here, and stop it if you need to.':
+    {
+      uz: 'Siz hali yordamçiga iş topşirmagansiz. Óz yordamçingizga yozing yoki uni vazifa sahifasidan işga tuşiring. Keyin işini şu yerda qadam-baqadam kuzatasiz va kerak bólsa tóxtatasiz.',
+      ru: 'Вы ещё ничего не поручали ассистенту. Напишите своему или запустите его из задачи. Потом здесь можно следить за его работой по шагам и при необходимости остановить.',
+    },
 };

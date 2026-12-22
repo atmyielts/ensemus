@@ -163,14 +163,20 @@ export function WorkQueue({
               }
               action={
                 view === 'assigned' ? (
-                  <ActionLink href={`${base}/compose`} variant="secondary">
-                    {t('Describe an outcome')}
-                  </ActionLink>
+                  <>
+                    <ActionLink href={`${base}/work/new`}>{t('New work')}</ActionLink>{' '}
+                    <ActionLink href={`${base}/compose`} variant="secondary">
+                      {t('Write it in your own words')}
+                    </ActionLink>{' '}
+                    <ActionLink href={`${base}/what-you-can-do`} variant="quiet">
+                      {t('What you can do')}
+                    </ActionLink>
+                  </>
                 ) : undefined
               }
             >
               {view === 'assigned'
-                ? t('You are not on any open work. Start by describing the outcome you want.')
+                ? t('You are not on any open work. Add the first thing you need to do.')
                 : t('This view shows the decisions and work that need you next.')}
             </Empty>
           )}
@@ -237,7 +243,7 @@ export function WorkQueue({
             : view === 'attention' && mine.attentionHasMore) && (
             <p className="queue-more">
               {t.parts('More work is available. {link}', {
-                link: <Link href={`${base}/work`}>{t('Open all work')}</Link>,
+                link: <Link href={`${base}/work?view=list`}>{t('Open all work')}</Link>,
               })}
             </p>
           )}

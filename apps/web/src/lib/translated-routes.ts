@@ -153,6 +153,7 @@ export const TRANSLATED_ROUTES = [
   '/studio/workflows/describe',
   '/studio/workflows/describe/[workUnitId]',
   '/studio/workflows/new',
+  '/what-you-can-do',
   '/work',
   '/work/[workUnitId]',
   '/work/[workUnitId]/artifacts/[artifactId]/verification',

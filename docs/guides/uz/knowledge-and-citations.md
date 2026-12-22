@@ -77,6 +77,10 @@ Ensemus savolingizdagi asosiy sózlarning hammasi uçraydigan parçalarni qidira
 
 Savol va javoblaringizni faqat ózingiz kórasiz. Javobda işlatilgan hujjat siz uçun yopilsa, javob ham yóqoladi.
 
+### Javob topilmasa
+
+Javob yozib bólmagan sahifada **Kim bilişi mumkin** róyxatidan xodimni tanlang va **Savolni yuboriş** tugmasini bosing. Savol óşa xodimning vazifasiga aylanadi va maxfiyligi saqlanib qoladi. Demak, vazifani kóra oladigan odam savolni ham óqiydi. Xodim izohlarda javob yozadi, sizga esa **Xabarlar** bólimida xabar keladi. Keyin javobni hujjat qilib qóşing, şunda keyingi odam uni ózi topadi. Tasdiqlangan model bólmasa, xuddi şu şakl **Savol beriş** sahifasida ham turadi.
+
 ## Amal bajarilmasa
 
 | Ekrandagi yozuv | Nima qiliş kerak |

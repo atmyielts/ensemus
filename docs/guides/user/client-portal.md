@@ -17,7 +17,7 @@ You can let a client see the work you share with them, and talk about it, withou
 
 ## Share work with a client
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open client portal**.
+1. In the menu, open **Clients and projects**, then **Client portal**.
 2. Under **Shared work**, enter the work's ID and press **Share with its client**. The work must be in one of the client's projects, and public or internal.
 
 The client sees its title, status and due date, kept up to date. Never internal comments, files or confidential work.

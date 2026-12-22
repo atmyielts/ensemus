@@ -59,12 +59,14 @@ import {
   offeredMoves,
   planNote,
   reopenDraftName,
+  straightMoves,
 } from '@/lib/work-view';
 import { getRuntime } from '@/server/runtime';
 import { orNotFound, requireTenant } from '@/server/tenant';
 import {
   addDependencyAction,
   assignAction,
+  carryWorkAction,
   deleteArtifactAction,
   removeDependencyAction,
   removeStoppedHiddenPrerequisitesAction,
@@ -98,10 +100,10 @@ export async function generateMetadata({
 }
 
 const STATE_NOTE: Record<WorkState, string> = phrases({
-  queued: 'Not started. Nothing runs until someone starts it.',
-  ready: 'Ready. Nothing runs until someone starts it.',
+  queued: 'Not started yet. Press Start now when you begin.',
+  ready: 'Ready to begin. Press Start when you do.',
   running: 'This is in progress.',
-  blocked: 'Blocked until someone marks it ready.',
+  blocked: 'Something is in the way. Carry on when it is out of the way.',
   awaiting_approval: 'Paused while someone reviews it.',
   verifying: 'This is being checked.',
   completed: 'This is done.',
@@ -113,6 +115,12 @@ const EVIDENCE: Record<CompletionCriterion['kind'], string> = phrases({
   artifact_exists: 'Someone attaches a file',
   reviewer_approved: 'A reviewer approves this version',
   external_receipt: 'The outside system confirms it happened',
+});
+
+const STILL_NEEDED: Record<CompletionCriterion['kind'], string> = phrases({
+  artifact_exists: 'attach a file',
+  reviewer_approved: 'get a reviewer’s approval',
+  external_receipt: 'wait for the outside system to confirm it',
 });
 
 const PRIMARY_ORDER: readonly WorkState[] = ['completed', 'verifying', 'running', 'ready'];
@@ -248,9 +256,19 @@ export default async function WorkDetailPage({
     isOwner,
     isHeldUp,
   });
+  const straight = straightMoves(status, {
+    criteria,
+    evidence: detail.evidence,
+    isOwner,
+    isHeldUp,
+    hasPlan: hasPlan || planHolds || runRequested,
+    isUnderReview: Boolean(openReview),
+  });
   const canStop = canManage && transitions.includes('cancelled');
   const needsReason = status === 'completed' || status === 'failed';
-  const primary = canRunPlan ? undefined : PRIMARY_ORDER.find((to) => buttons.includes(to));
+  const doneLeads = straight.done && status === 'running';
+  const primary =
+    canRunPlan || doneLeads ? undefined : PRIMARY_ORDER.find((to) => buttons.includes(to));
   const labelFor = (to: WorkState) =>
     to === 'running' && canRunPlan
       ? t('Start by hand')
@@ -272,6 +290,21 @@ export default async function WorkDetailPage({
   // Where the "done when" checks stand, said once in the summary and in full under Checks and reviews.
   const doneWhen = doneWhenSentence(criteria, t);
   const doneWhenState = evidenceSummary(status, criteria, detail.evidence, t);
+
+  // Whatever needs a second person says how to get one, never only that there is none.
+  const addSomeone = !canManage ? (
+    ownerName ? (
+      t('Ask {ownerName} to add someone first.', { ownerName })
+    ) : (
+      t('Ask its owner to add someone first.')
+    )
+  ) : newContributors.length > 0 ? (
+    <a href="#owner-heading">{t('Add someone to this work first.')}</a>
+  ) : can(context.role, 'member.manage') ? (
+    <Link href={`${base}/people?show=invitations`}>{t('Invite a colleague first.')}</Link>
+  ) : (
+    t('Ask an owner or admin to invite a colleague first.')
+  );
 
   // Done or failed work goes round again only with a reason, kept in its history.
   const reasonForm = (
@@ -298,6 +331,29 @@ export default async function WorkDetailPage({
     </form>
   );
 
+  const moves = (first: WorkState | undefined) =>
+    [...buttons]
+      .sort((a, b) => Number(b === first) - Number(a === first))
+      .map((to) => (
+        <form key={to} action={transitionWorkAction}>
+          {versioned}
+          <input type="hidden" name="to" value={to} />
+          <SubmitButton className={to === first ? undefined : 'secondary'}>
+            {labelFor(to)}
+          </SubmitButton>
+        </form>
+      ));
+  // For work that needs nobody else, finishing it is one press from wherever it stands.
+  const allDone = (
+    <form action={carryWorkAction}>
+      {versioned}
+      <input type="hidden" name="to" value="completed" />
+      <SubmitButton className={doneLeads ? undefined : 'secondary'}>
+        {t('This is done')}
+      </SubmitButton>
+    </form>
+  );
+
   const summary = (
     <aside aria-labelledby="state-heading">
       <Card asChild>
@@ -321,6 +377,12 @@ export default async function WorkDetailPage({
                   name={ownerName}
                   fallback={t('Unknown')}
                 />
+                {canManage && !finished && newOwners.length > 0 && (
+                  <small>
+                    {' '}
+                    <a href="#owner-heading">{t('Give it to someone else')}</a>
+                  </small>
+                )}
               </dd>
             </div>
             <div>
@@ -387,6 +449,17 @@ export default async function WorkDetailPage({
                   {t('Something under Checks and reviews is still needed.')}
                 </p>
               )}
+              {unmet.length > 0 && status === 'running' && (
+                <p className="muted">
+                  {t.parts('Before it can be marked done: {checks}.', {
+                    checks: (
+                      <a href="#verification-heading">
+                        {t.list(unmet.map(({ kind }) => t(STILL_NEEDED[kind])))}
+                      </a>
+                    ),
+                  })}
+                </p>
+              )}
               {noEvidenceAsked && transitions.includes('completed') && (
                 <p className="muted">
                   {isOwner
@@ -439,11 +512,7 @@ export default async function WorkDetailPage({
                       {t(
                         'This plan needs a review, and nobody else who can see this work can give one.',
                       )}{' '}
-                      {canManage
-                        ? t('Add someone to this work first.')
-                        : ownerName
-                          ? t('Ask {ownerName} to add someone first.', { ownerName })
-                          : t('Ask its owner to add someone first.')}
+                      {addSomeone}
                     </p>
                   ) : (
                     <div>
@@ -463,20 +532,27 @@ export default async function WorkDetailPage({
                 ) : (
                   reasonForm
                 ))
+              ) : straight.start ? (
+                <>
+                  <div className="row">
+                    <form action={carryWorkAction}>
+                      {versioned}
+                      <input type="hidden" name="to" value="running" />
+                      <SubmitButton>{t('Start now')}</SubmitButton>
+                    </form>
+                    {straight.done && allDone}
+                  </div>
+                  <details className="gap-above">
+                    <summary>{t('Other steps')}</summary>
+                    <div className="row gap-above-small">{moves(undefined)}</div>
+                  </details>
+                </>
               ) : buttons.length > 0 ? (
                 <div className={canRunPlan ? 'row gap-above' : 'row'}>
                   {/* The one next step leads; the other moves follow it, outlined. */}
-                  {[...buttons]
-                    .sort((a, b) => Number(b === primary) - Number(a === primary))
-                    .map((to) => (
-                      <form key={to} action={transitionWorkAction}>
-                        {versioned}
-                        <input type="hidden" name="to" value={to} />
-                        <SubmitButton className={to === primary ? undefined : 'secondary'}>
-                          {labelFor(to)}
-                        </SubmitButton>
-                      </form>
-                    ))}
+                  {doneLeads && allDone}
+                  {moves(primary)}
+                  {straight.done && !doneLeads && allDone}
                 </div>
               ) : status === 'cancelled' ? (
                 <div className="muted">
@@ -497,6 +573,13 @@ export default async function WorkDetailPage({
                     : t('Only the reviewer’s decision lets this carry on.')}
                 </p>
               ) : null}
+              {!finished && work.classification !== 'restricted' && (
+                <p className="link-line">
+                  <Link href={`${base}/assistant?about=${work.id}`}>
+                    {t('Ask my assistant to help')}
+                  </Link>
+                </p>
+              )}
             </section>
           )}
 
@@ -688,8 +771,11 @@ export default async function WorkDetailPage({
             {unmet.some((u) => u.kind === 'external_receipt') &&
               (actionConnections.length === 0 ? (
                 <p className="muted gap-above">
-                  {t(
-                    'No active connection can confirm this. An organization owner or admin has to add one.',
+                  {t('No connected service can confirm this yet.')}{' '}
+                  {can(context.role, 'connection.manage') ? (
+                    <Link href={`${base}/connections`}>{t('Add one under Connections.')}</Link>
+                  ) : (
+                    t('An organization owner or admin can add one.')
                   )}
                 </p>
               ) : (
@@ -758,7 +844,8 @@ export default async function WorkDetailPage({
             {canAskForReview &&
               (approvers.length === 0 ? (
                 <p className="muted gap-above">
-                  {t('Nobody else who can see this work is able to review it.')}
+                  {t('Someone else has to check this, and nobody else can see it yet.')}{' '}
+                  {addSomeone}
                 </p>
               ) : (
                 <form className="inline-form gap-above" action={requestReviewAction}>
@@ -895,7 +982,11 @@ export default async function WorkDetailPage({
           {canChange &&
             !finished &&
             (!connectorsEnabled ? (
-              <p className="muted gap-above">{t('Sending email is not turned on here.')}</p>
+              <p className="muted gap-above">
+                {t(
+                  'Sending email is not turned on here. Whoever set up Ensemus for you can turn it on.',
+                )}
+              </p>
             ) : work.classification === 'restricted' ? (
               <p className="muted gap-above">
                 {t('Restricted work cannot be emailed outside Ensemus.')}
@@ -911,9 +1002,8 @@ export default async function WorkDetailPage({
               </p>
             ) : approvers.length === 0 ? (
               <p className="muted gap-above">
-                {t(
-                  'An email needs someone else to approve it, and nobody else who can see this work is able to.',
-                )}
+                {t('Someone else has to approve an email, and nobody else can see this work yet.')}{' '}
+                {addSomeone}
               </p>
             ) : (
               <details className="gap-above">

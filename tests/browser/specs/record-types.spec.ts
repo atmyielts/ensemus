@@ -35,6 +35,8 @@ for (const javaScriptEnabled of [true, false])
     const type = await makeType(page, world.organization, name);
     const path = `/o/${world.organization}/objects/types/${type}`;
     await page.goto(path);
+    await expect(page.getByRole('link', { name: 'Import CSV', exact: true })).toBeHidden();
+    await page.getByLabel('More for this table', { exact: true }).click();
     await page.getByRole('link', { name: 'Import CSV', exact: true }).click();
 
     // One bad row holds back the whole file, and is named by its number in it.
@@ -58,8 +60,10 @@ for (const javaScriptEnabled of [true, false])
     await expect(page.getByText('2 records were imported.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Bolt', exact: true })).toHaveCount(0);
 
+    const sorting = page.locator('details', { has: page.getByLabel(/^Sort by/) });
+    await sorting.locator('summary').click();
     await page.getByLabel(/^Sort by/).selectOption('field.price');
-    await page.getByRole('button', { name: 'Sort records', exact: true }).click();
+    await sorting.getByRole('button', { name: 'Show these records', exact: true }).click();
     await expect(page.getByRole('row').nth(1)).toContainText('Washer');
     await expect(page.getByRole('row').nth(2)).toContainText('Nut');
 
@@ -75,9 +79,10 @@ for (const javaScriptEnabled of [true, false])
     await expect(page.getByRole('button', { name: 'Restore this type' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Create record', exact: true })).toHaveCount(0);
     await page.goto(`/o/${world.organization}/objects`);
-    await expect(page.getByRole('link', { name: renamed, exact: true })).toBeHidden();
+    const main = page.getByRole('main');
+    await expect(main.getByRole('link', { name: renamed })).toBeHidden();
     await page.getByText(/^Archived types \(\d+\)$/).click();
-    await page.getByRole('link', { name: renamed, exact: true }).click();
+    await main.getByRole('link', { name: renamed }).click();
     await page.getByRole('button', { name: 'Restore this type' }).click();
     await expect(page.getByRole('link', { name: 'Create record', exact: true })).toBeVisible();
   });

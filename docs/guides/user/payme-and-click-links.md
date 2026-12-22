@@ -17,7 +17,7 @@ You can draft a Payme or Click payment link for an invoice, on the piece of work
 
 ## Add your company's IDs (owners and admins)
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open Payme and Click links**.
+1. In the menu, open **Clients and projects**, then **Payme and Click links**.
 2. Enter your Payme merchant ID, or your Click service and merchant IDs, from your own merchant accounts, and the page your client returns to after paying.
 3. Press **Save**.
 

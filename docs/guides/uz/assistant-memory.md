@@ -10,7 +10,7 @@ Yordamçilar faqat kompaniyangizning tasdiqlangan faktlarini eslab qoladi. Faktl
 
 ## Yordamçilarga nima berilişini kóriş
 
-**Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Yordamçilar xotirasini oçiş** havolasini bosing.
+Menyuda **Yordamçilar** bólimini, keyin **Yordamçilar xotirasi** sahifasini oçing.
 
 ## Faktni xotiradan óçiriş
 

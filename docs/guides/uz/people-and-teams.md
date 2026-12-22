@@ -71,7 +71,7 @@ Bunda sizga vazifa haqida heç narsa kórsatilmaydi. Ózingizni tanlamasangiz, v
 
 ## Jamoalar
 
-Jamoalarni taşkilot egalari va administratorlar yaratadi va tartibga soladi.
+**Jamoalar** bólimini oçing. Jamoalarni taşkilot egalari va administratorlar yaratadi va tartibga soladi.
 
 - Jamoa yaratiş uçun **Jamoa nomi** maydonini tóldiring. Jamoa boşqa jamoaning içida bólsa, óşasini **Yuqori jamoa (ixtiyoriy)** ostida tanlang va **Jamoa yaratiş** tugmasini bosing.
 - Xodim qóşiş uçun **Jamoaga qóşiş** va jamoa nomi yozilgan maydonda xodimni tanlang, keyin **Qóşiş** tugmasini bosing.

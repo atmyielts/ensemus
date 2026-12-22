@@ -1195,11 +1195,6 @@ export const CONNECTIONS: Phrases = {
       uz: 'Ensemus kompaniyangiz uçun işlaydigan hisoblar va xizmatlar. Bu yerda kiritilgan parol va kalitlar şifrlanadi, ularni keyin heç kim óqiy olmaydi.',
       ru: 'Аккаунты и сервисы, с которыми Ensemus работает для вашей компании. Пароли и ключи, которые вы здесь вводите, шифруются, и прочитать их потом никто не может.',
     },
-  'Connecting outside services isn’t turned on for your company yet, so nothing here can send or receive anything. Ask whoever set up Ensemus for your company to turn it on. Nothing is sent or pretended in the meantime.':
-    {
-      uz: 'Kompaniyangizda taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun bu yerdan heç narsa yuborilmaydi va qabul qilinmaydi. Yoqişni Ensemus’ni boşqaradigan mutaxassisdan sórang. Ungaça heç narsa yuborilmaydi va yuborilgandek ham kórsatilmaydi.',
-      ru: 'Подключение внешних сервисов в вашей компании ещё не включено, поэтому отсюда ничего не отправляется и сюда ничего не приходит. Попросите включить его специалиста, который обслуживает Ensemus. До тех пор ничего не отправляется и не выдаётся за отправленное.',
-    },
   'Your company’s connections': {
     uz: 'Kompaniyangiz ulanişlari',
     ru: 'Подключения вашей компании',
@@ -1439,15 +1434,6 @@ export const CONNECTIONS: Phrases = {
   'Records you can read': { uz: 'Sizga oçiq yozuvlar', ru: 'Доступные вам записи' },
   'Untitled source record': { uz: 'Nomsiz yozuv', ru: 'Запись без названия' },
   'Last read {date}': { uz: 'Oxirgi yuklangan vaqti: {date}', ru: 'Загружено {date}' },
-  'No source records to show': {
-    uz: 'Kórsatiladigan yozuvlar yóq',
-    ru: 'Нет записей для показа',
-  },
-  "This view includes only selected records with a current source grant for you or your team. An administrator's role does not add access. Connector setup and sync must be available before records can appear.":
-    {
-      uz: 'Bu yerda faqat taşqi tizimda sizga yoki jamoangizga hozir oçiq bólgan tanlangan yozuvlar kórinadi. Administrator bólsangiz ham, qóşimça ruxsat berilmaydi. Yozuvlar paydo bólişi uçun avval ulanişni sozlaş va ma’lumotlarni yuklaş kerak.',
-      ru: 'Здесь видны только выбранные записи, к которым у вас или вашей команды сейчас есть доступ во внешней системе. Роль администратора дополнительного доступа не даёт. Чтобы записи появились, нужно настроить подключение и дождаться загрузки.',
-    },
   'Next records': { uz: 'Keyingi yozuvlar', ru: 'Следующие записи' },
   'External action': { uz: 'Taşqi tizimdagi amal', ru: 'Действие во внешней системе' },
   'What happened': { uz: 'Nima bóldi', ru: 'Что произошло' },
@@ -1750,5 +1736,23 @@ export const CONNECTIONS: Phrases = {
   'Tools from another system (MCP)': {
     uz: 'Boşqa tizim vositalari (MCP)',
     ru: 'Инструменты другой системы (MCP)',
+  },
+  'Connecting outside services isn’t turned on for your company yet, so nothing is sent or received. Ask whoever set up Ensemus for your company to turn it on.':
+    {
+      uz: 'Kompaniyangizda taşqi xizmatlarni ulaş hali yoqilmagan, şuning uçun heç narsa yuborilmaydi va qabul qilinmaydi. Yoqişni Ensemus’ni sozlab bergan mutaxassisdan sórang.',
+      ru: 'Подключение внешних сервисов в вашей компании ещё не включено, поэтому ничего не отправляется и не принимается. Попросите того, кто настраивал вам Ensemus, включить его.',
+    },
+  'Ask support': { uz: 'Yordam xizmatiga yoziş', ru: 'Написать в поддержку' },
+  'Nothing here yet': { uz: 'Bu yerda hali heç narsa yóq', ru: 'Здесь пока ничего нет' },
+  'Connect a tool': { uz: 'Dastur ulaş', ru: 'Подключить программу' },
+  'See your tables': { uz: 'Reyestrlarni kóriş', ru: 'Посмотреть реестры' },
+  'Records from the tools your company connects appear here once they are shared with you or your team. Being an administrator does not add access.':
+    {
+      uz: 'Kompaniyangiz ulagan dasturlardagi yozuvlar sizga yoki jamoangizga oçilgaç, şu yerda kórinadi. Administrator bóliş qóşimça ruxsat bermaydi.',
+      ru: 'Записи из подключённых программ появятся здесь, когда их откроют вам или вашей команде. Роль администратора доступа не добавляет.',
+    },
+  'Once connecting is turned on, your accounts appear here.': {
+    uz: 'Ulaş yoqilgaç, hisoblaringiz şu yerda kórinadi.',
+    ru: 'Когда подключение включат, ваши аккаунты появятся здесь.',
   },
 };

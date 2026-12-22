@@ -36,6 +36,13 @@ import {
   OBJECT_TYPE_CHANGED,
   OBJECT_MIGRATION_REQUESTED,
 } from '@ensemus/domain/product-events';
+import {
+  GRID_LIMITS,
+  NAME_COLUMN_KEY,
+  canGroupBy,
+  conditionField,
+  type RecordCondition,
+} from '@ensemus/domain/record-grid';
 import { RECORD_IMPORT_LIMITS, type ImportRecord } from '@ensemus/domain/record-import';
 import { and, asc, eq, gt, isNull, sql, type SQL } from 'drizzle-orm';
 import { AppError, busyFromDatabase, pgCode } from '../errors';
@@ -309,6 +316,27 @@ export function listObjectTypes(
       .limit(OBJECT_LIMITS.maxTypesPerOrganization);
     return Promise.all(rows.map((row) => viewType(tx, context, row)));
   });
+}
+/** The names of the first tables, for the menu on every page. Whoever may see none is given none, and no error. */
+export function listTableNames(
+  database: AppDatabase,
+  context: TenantContext,
+  limit: number,
+): Promise<readonly { id: string; name: string }[]> {
+  if (context.actorType !== 'user') return Promise.resolve([]);
+  return withTenantTx(database, context, (tx) =>
+    tx
+      .select({ id: objectTypes.id, name: objectTypes.displayName })
+      .from(objectTypes)
+      .where(
+        and(
+          eq(objectTypes.organizationId, context.organizationId),
+          eq(objectTypes.state, 'active'),
+        ),
+      )
+      .orderBy(asc(objectTypes.slug))
+      .limit(limit),
+  );
 }
 export function getObjectType(
   database: AppDatabase,
@@ -751,12 +779,125 @@ async function sortedAfter(
     rest: sql`(${value} is null or ${beyond} or (${value}=${last} and ${objectRecords.id}>${lastId}::uuid))`,
   };
 }
+/**
+ * What a table is narrowed by (ADR-083). It reads the records' own values, so any column can be asked about, and
+ * the reader's own access is applied beside it, never instead of it. The public API keeps its one indexed filter.
+ */
+function gridWhere(fields: readonly ObjectField[], conditions: readonly RecordCondition[]) {
+  if (conditions.length > GRID_LIMITS.conditions) throw new AppError('INVALID_INPUT');
+  return conditions.map((condition): SQL => {
+    const field = conditionField(fields, condition);
+    if (!field) throw new AppError('INVALID_INPUT');
+    const { test, value } = condition;
+    const json = sql`(${objectRecords.attributes}->${field.key}::text)`;
+    const text =
+      field.key === NAME_COLUMN_KEY
+        ? sql`${objectRecords.displayName}`
+        : sql`(${objectRecords.attributes}->>${field.key}::text)`;
+    if (test === 'empty') return sql`coalesce(${text},'')=''`;
+    if (test === 'filled') return sql`coalesce(${text},'')<>''`;
+    if (field.kind === 'number') {
+      const number = sql`(case when jsonb_typeof(${json})='number' then ${text}::numeric end)`;
+      const asked = sql`${value}::text::numeric`;
+      return test === 'over'
+        ? sql`${number}>${asked}`
+        : test === 'under'
+          ? sql`${number}<${asked}`
+          : sql`${number}=${asked}`;
+    }
+    if (field.kind === 'date') {
+      // The day as it was written, which is what the person reads in the cell.
+      const day = sql`left(${text},10)`;
+      return test === 'over'
+        ? sql`${day} collate "C">${value}`
+        : test === 'under'
+          ? sql`${day} collate "C"<${value}`
+          : sql`${day}=${value}`;
+    }
+    if (test === 'has') return sql`strpos(lower(${text}),lower(${value}::text))>0`;
+    const same = sql`lower(${text})=lower(${value}::text)`;
+    return test === 'is' ? same : sql`(${same}) is not true`;
+  });
+}
+const recordsOf = (context: TenantContext, viewer: Viewer, t: TypeRow, where: readonly SQL[]) =>
+  and(
+    eq(objectRecords.organizationId, context.organizationId),
+    eq(objectRecords.typeId, t.id),
+    isNull(objectRecords.deletedAt),
+    readable(viewer),
+    ...where,
+  );
+export type RecordTotals = {
+  count: number;
+  /** The sum of each number column, by its key. A column with no numbers is left out. */
+  sums: Readonly<Record<string, number>>;
+};
+/** How many records there are and what their numbers add up to, over everything this person can read. */
+export function summarizeObjectRecords(
+  database: AppDatabase,
+  context: TenantContext,
+  input: { typeId: string; where?: readonly RecordCondition[]; groupBy?: string },
+): Promise<RecordTotals & { groups: readonly (RecordTotals & { value: string | null })[] }> {
+  return withTenantTx(database, context, async (tx) => {
+    const viewer = await human(tx, context);
+    const t = await typeRow(tx, context, input.typeId);
+    const { fields } = await shape(tx, context, t);
+    const group = fields.find((field) => field.key === input.groupBy && canGroupBy(field));
+    if (input.groupBy !== undefined && !group) throw new AppError('INVALID_INPUT');
+    const numbers = fields.filter((field) => field.kind === 'number');
+    const where = recordsOf(context, viewer, t, gridWhere(fields, input.where ?? []));
+    const totals = Object.fromEntries(
+      numbers.map((field, index) => [
+        `n${index}`,
+        sql<
+          string | null
+        >`sum(case when jsonb_typeof(${objectRecords.attributes}->${field.key}::text)='number' then (${objectRecords.attributes}->>${field.key}::text)::numeric end)::text`,
+      ]),
+    );
+    const read = ({
+      count,
+      ...rest
+    }: { count: number } & Record<string, unknown>): RecordTotals => ({
+      count,
+      sums: Object.fromEntries(
+        numbers.flatMap((field, index) => {
+          const sum = rest[`n${index}`];
+          return typeof sum === 'string' ? [[field.key, Number(sum)]] : [];
+        }),
+      ),
+    });
+    const count = sql<number>`count(*)::int`;
+    const [all] = await tx
+      .select({ count, ...totals })
+      .from(objectRecords)
+      .where(where);
+    const groups = group
+      ? await tx
+          .select({
+            value: sql<
+              string | null
+            >`nullif(${objectRecords.attributes}->>${group.key}::text,'')`.as('value'),
+            count,
+            ...totals,
+          })
+          .from(objectRecords)
+          .where(where)
+          .groupBy(sql`1`)
+      : [];
+    return {
+      ...read(all ?? { count: 0 }),
+      groups: groups.map(({ value, ...row }) => ({ value, ...read(row) })),
+    };
+  });
+}
 export function listObjectRecords(
   database: AppDatabase,
   context: TenantContext,
   input: {
     typeId: string;
     filter?: { fieldKey: string; equals: string };
+    /** Every one of these has to hold. For pages: any column can be asked about. */
+    where?: readonly RecordCondition[];
     /** Without one, records come in the order of their ids, which is what the public API promises. */
     sort?: ObjectRecordSort;
     after?: string;
@@ -794,14 +935,7 @@ export function listObjectRecords(
       .select()
       .from(objectRecords)
       .where(
-        and(
-          eq(objectRecords.organizationId, context.organizationId),
-          eq(objectRecords.typeId, t.id),
-          isNull(objectRecords.deletedAt),
-          readable(viewer),
-          rest,
-          filter,
-        ),
+        and(recordsOf(context, viewer, t, gridWhere(s.fields, input.where ?? [])), rest, filter),
       )
       .orderBy(...order)
       .limit(limit + 1);

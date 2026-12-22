@@ -27,7 +27,7 @@ Eskirgan sahifada biror amal bajarsangiz, **Buni sizdan oldin boşqa xodim ózga
 
 ## Nimalar óz-ózidan yangilanmaydi
 
-- **Hamma sahifa ham ózi yangilanavermaydi.** **Boş sahifa**, **Tasdiqlaş**, **Xabarlar** va **Yordamçilar** sahifalarida sizga tegişli yangiliklar ózi çiqadi, menyudagi soni ham yangilanadi. Biror narsa yozayotgan bólsangiz yoki şakl oçiq bólsa, sahifa kutib turadi va **Hozir kórsatiş** tugmasi çiqadi. **Vazifalar** va boşqa sahifalarning kópida ularni oçgan paytingizdagi holat kórinadi. Yangisini kóriş uçun sahifani yangilang.
+- **Hamma sahifa ham ózi yangilanavermaydi.** **Boş sahifa**, **Tasdiqlaş**, **Xabarlar** va **Yordamçilar işi** sahifalarida sizga tegişli yangiliklar ózi çiqadi, menyudagi soni ham yangilanadi. Biror narsa yozayotgan bólsangiz yoki şakl oçiq bólsa, sahifa kutib turadi va **Hozir kórsatiş** tugmasi çiqadi. **Vazifalar** va boşqa sahifalarning kópida ularni oçgan paytingizdagi holat kórinadi. Yangisini kóriş uçun sahifani yangilang.
 - Ayrim ózgarişlar biroz keçroq kórinadi. Masalan, vazifaga xodim yoki avval bajarilişi kerak bólgan vazifa qóşilsa, bu taxminan bir daqiqada çiqadi. Siz yozayotgan bólsangiz yoki şakl oçiq bólsa, yangilaniş kutib turadi.
 - Işlab turganingizda ekranga tósatdan xabar çiqmaydi. Yangi xabarlar **Xabarlar** sahifasida turadi. [Bildirişnomalar va eslatmalar](notifications.md) sahifasiga qarang.
 - Vazifani hozir kim kórib turgani aytilmaydi.

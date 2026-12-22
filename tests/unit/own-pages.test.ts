@@ -26,6 +26,7 @@ describe('what a page may hold', () => {
       ...STANDARD_HOME,
       { id: 'decisions', kind: 'decisions', hidden: true },
       { id: 'clients', kind: 'clients' },
+      { id: 'start', kind: 'start' },
       { id: 'a', kind: 'shortcuts', places: ['work', 'studio/runs'] },
       { id: 'b', kind: 'records', typeId },
       { id: 'c', kind: 'note', text: 'One\r\nTwo\r\n' },
@@ -106,6 +107,11 @@ describe('Home before anyone changes it', () => {
   });
   it('keeps what is new to the first view, and gives a preview the page to itself', () => {
     expect(ids(blocksOnScreen(STANDARD_HOME, { view: 'attention' }, true))).toEqual([
+      'work',
+      'assistant',
+    ]);
+    // A page somebody made keeps its own order.
+    expect(ids(blocksOnScreen(STANDARD_HOME, { view: 'attention' }, false))).toEqual([
       'assistant',
       'work',
     ]);

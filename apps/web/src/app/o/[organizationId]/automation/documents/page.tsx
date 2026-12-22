@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { SubmitButton } from '@/components/submit-button';
 import { BackLink, ErrorNotice, PageHead } from '@/components/ui';
 import { Label } from '@/components/ui/label';
+import { WorkPicker } from '@/components/work-picker';
 import { saveDocumentAction } from '@/server/document-actions';
 import { getText, titled } from '@/server/language';
 import { requireTenant } from '@/server/tenant';
@@ -30,7 +31,7 @@ export default async function DocumentsPage({
   const t = await getText();
   const { organizationId } = await params;
   const query = await searchParams;
-  await requireTenant(organizationId);
+  const { context, database } = await requireTenant(organizationId);
   const kind = (DOCUMENT_KINDS as readonly string[]).includes(query.kind ?? '')
     ? (query.kind as DocumentKind)
     : 'contract';
@@ -41,7 +42,7 @@ export default async function DocumentsPage({
   const sample = renderDocument(kind, language, {});
   return (
     <>
-      <BackLink href={`/o/${organizationId}/automation`}>{t('Automation')}</BackLink>
+      <BackLink href={`/o/${organizationId}/clients`}>{t('Clients and projects')}</BackLink>
       <PageHead
         title={t('Document templates')}
         description={t(
@@ -90,8 +91,13 @@ export default async function DocumentsPage({
                 <input id={`doc-${field}`} name={field} maxLength={300} />
               </div>
             ))}
-            <Label htmlFor="doc-work">{t('Save it on this work (its ID, from its page)')}</Label>
-            <input id="doc-work" name="workUnitId" required />
+            <WorkPicker
+              t={t}
+              id="doc-work"
+              label={t('Save it on this work')}
+              database={database}
+              context={context}
+            />
             <p className="muted">{t('Empty fields are left as blanks to fill by hand.')}</p>
             <div>
               <SubmitButton working={t('Saving')}>{t('Save as a file on the work')}</SubmitButton>

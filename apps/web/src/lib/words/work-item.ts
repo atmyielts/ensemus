@@ -122,14 +122,6 @@ export const WORK_ITEM: Phrases = {
     uz: 'Faqat mas’ul xodim va iştirokçilar. Taşkilot egalari va administratorlari ózlari qatnaşmasa, vazifani kóra olmaydi.',
     ru: 'Только ответственный и участники задачи. Владельцы и администраторы организации её не видят, если сами в ней не участвуют.',
   },
-  'What should be true when this is done?': {
-    uz: 'Qanday natija kerak?',
-    ru: 'Какой результат нужен?',
-  },
-  'A short title, such as “The spring brochure is printed”.': {
-    uz: 'Qisqa yozing, masalan: “Bahorgi buklet çop etildi”.',
-    ru: 'Напишите коротко, например: «Весенняя брошюра напечатана».',
-  },
   'Write what should be true when this is done. It cannot be only spaces.': {
     uz: 'Qanday natija kerakligini yozing. Bu maydon bóş qolmasligi kerak.',
     ru: 'Укажите, какой результат нужен. Поле не может быть пустым.',
@@ -158,15 +150,6 @@ export const WORK_ITEM: Phrases = {
     ru: 'Внешняя система подтвердила выполнение',
   },
   'How it gets done': { uz: 'Qanday bajariladi', ru: 'Как выполнять' },
-  'Ensemus runs the checklist plan': {
-    uz: 'Ensemus vazifani tekşiruv róyxatli reja bóyiça yuritadi',
-    ru: 'Ensemus ведёт задачу по плану с чек-листом',
-  },
-  'Leave this off and people do the work and update it. Turn it on and, once someone presses Run the plan, Ensemus adds a checklist, asks for any review and sends the work for checking. A person still marks it done.':
-    {
-      uz: 'Yoqilmasa, vazifani xodimlar bajaradi va holatini ózlari yangilaydi. Yoqilsa, kimdir “Rejani işga tuşiriş” tugmasini bosgaç, Ensemus tekşiruv róyxatini qóşadi, kerak bólsa tekşiruv sóraydi va vazifani tekşiruvga yuboradi. “Bajarildi” deb baribir xodim belgilaydi.',
-      ru: 'Если не включать, задачу выполняют сотрудники и сами обновляют её статус. Если включить, то после нажатия кнопки «Запустить план» Ensemus добавит чек-лист, при необходимости запросит решение проверяющего и отправит задачу на проверку. Отметить задачу выполненной всё равно должен сотрудник.',
-    },
   'Create work': { uz: 'Vazifa yaratiş', ru: 'Создать задачу' },
   Cancel: { uz: 'Bekor qiliş', ru: 'Отмена' },
   Comments: { uz: 'Izohlar', ru: 'Комментарии' },
@@ -202,11 +185,6 @@ export const WORK_ITEM: Phrases = {
       uz: 'Vazifa tugagan yoki tóxtatib turilgan, izohlar esa uning tarixiga kiradi. Şuning uçun ularni hozir ózgartirib bólmaydi. Yangi izoh qóşişingiz mumkin.',
       ru: 'Задача завершена или приостановлена, а комментарии входят в её историю, поэтому изменить их сейчас нельзя. Новый комментарий добавить можно.',
     },
-  'Describe the outcome you want. Saving it starts nothing: it records the work, with you as its owner, and you can hand it to someone else later.':
-    {
-      uz: 'Qanday natija kerakligini yozing. Saqlasangiz, vazifa yaratiladi, lekin heç narsa işga tuşmaydi. Mas’ul siz bólasiz, keyin uni boşqa xodimga topşirişingiz mumkin.',
-      ru: 'Опишите, какой результат нужен. При сохранении задача будет создана, но ничего не запустится. Ответственным станете вы, позже задачу можно передать другому сотруднику.',
-    },
   'Does this come round again? {link}': {
     uz: 'Bu vazifa muntazam takrorlanadimi? {link}',
     ru: 'Эта задача повторяется? {link}',
@@ -215,19 +193,7 @@ export const WORK_ITEM: Phrases = {
     uz: 'Takrorlanuvçi vazifa yaratiş',
     ru: 'Настроить регулярную задачу',
   },
-  'Not started. Nothing runs until someone starts it.': {
-    uz: 'Hali boşlanmagan. Kimdir boşlamagunça heç narsa işga tuşmaydi.',
-    ru: 'Ещё не начата. Пока её не начнут, ничего не запустится.',
-  },
-  'Ready. Nothing runs until someone starts it.': {
-    uz: 'Boşlaşga tayyor. Kimdir boşlamagunça heç narsa işga tuşmaydi.',
-    ru: 'Готова к работе. Пока её не начнут, ничего не запустится.',
-  },
   'This is in progress.': { uz: 'Vazifa bajarilmoqda.', ru: 'Задача в работе.' },
-  'Blocked until someone marks it ready.': {
-    uz: 'Tósiq bor. Davom etişi uçun uni boşlaşga tayyor deb belgilaş kerak.',
-    ru: 'Есть препятствие. Чтобы продолжить, отметьте задачу готовой к работе.',
-  },
   'Paused while someone reviews it.': {
     uz: 'Tekşiruv tugagunça tóxtatib turilgan.',
     ru: 'Приостановлена на время проверки.',
@@ -434,10 +400,6 @@ export const WORK_ITEM: Phrases = {
     uz: 'Rejaning tekşiruv róyxati hisobga olinmaydi. Natija faylini biriktiring.',
     ru: 'Чек-лист плана не засчитывается. Прикрепите результат.',
   },
-  'No active connection can confirm this. An organization owner or admin has to add one.': {
-    uz: 'Buni tasdiqlay oladigan faol ulaniş yóq. Uni taşkilot egasi yoki administrator qóşişi kerak.',
-    ru: 'Нет активного подключения, которое может это подтвердить. Его должен добавить владелец или администратор организации.',
-  },
   'An email below counts once your mail server accepts it, or once someone who answers for this work says it went. The email shows whose word it rests on.':
     {
       uz: 'Quyidagi xat poçta serveri uni qabul qilganda yoki vazifaga javob beradigan xodim xat ketganini aytganda hisobga olinadi. Kimning sóziga tayanilgani xatda kórinadi.',
@@ -460,10 +422,6 @@ export const WORK_ITEM: Phrases = {
   'One review at a time.': {
     uz: 'Bir vaqtda bitta tekşiruv bóladi.',
     ru: 'Одновременно идёт только одна проверка.',
-  },
-  'Nobody else who can see this work is able to review it.': {
-    uz: 'Vazifani kóra oladiganlar orasida uni tekşira oladigan boşqa xodim yóq.',
-    ru: 'Среди тех, кому доступна задача, проверить её больше некому.',
   },
   'Ask for a review from': { uz: 'Kim tekşiradi', ru: 'Кто проверит' },
   'Request review': { uz: 'Tekşiruv sóraş', ru: 'Запросить проверку' },
@@ -508,10 +466,6 @@ export const WORK_ITEM: Phrases = {
     uz: 'Faqat oxirgi 50 tasi kórsatilmoqda.',
     ru: 'Показаны только последние 50.',
   },
-  'Sending email is not turned on here.': {
-    uz: 'Bu yerda xat yuboriş yoqilmagan.',
-    ru: 'Отправка писем здесь не включена.',
-  },
   'Restricted work cannot be emailed outside Ensemus.': {
     uz: '“Qat’iy maxfiy” vazifa bóyiça Ensemus’dan taşqariga xat yuborib bólmaydi.',
     ru: 'По задаче с уровнем «Строго конфиденциально» нельзя отправлять письма за пределы Ensemus.',
@@ -527,10 +481,6 @@ export const WORK_ITEM: Phrases = {
   'An organization owner or admin can add one.': {
     uz: 'Uni taşkilot egasi yoki administratori qóşa oladi.',
     ru: 'Его может добавить владелец или администратор организации.',
-  },
-  'An email needs someone else to approve it, and nobody else who can see this work is able to.': {
-    uz: 'Xatni boşqa xodim tasdiqlaşi kerak, lekin vazifani kóra oladiganlar orasida buni qila oladigan boşqa xodim yóq.',
-    ru: 'Письмо должен согласовать другой сотрудник, но среди тех, кому доступна задача, сделать это больше некому.',
   },
   'Propose an email': {
     uz: 'Tasdiqlaş uçun xat tayyorlaş',
@@ -679,10 +629,6 @@ export const WORK_ITEM: Phrases = {
   'The work has to be in progress before an assistant can take another message.': {
     uz: 'Yordamçiga yangi xabar yuboriş uçun vazifa “Bajarilmoqda” holatida bólişi kerak.',
     ru: 'Новое сообщение ассистенту можно отправить, только когда задача в статусе «В работе».',
-  },
-  'No assistant has been published yet. Someone who manages assistants has to publish one first.': {
-    uz: 'Hali birorta yordamçi e’lon qilinmagan. Avval yordamçilarni boşqaradigan xodim uni e’lon qilişi kerak.',
-    ru: 'Ещё ни один ассистент не опубликован. Сначала это должен сделать сотрудник, который управляет ассистентами.',
   },
   '{name} (version {versionNumber})': {
     uz: '{name} ({versionNumber}-versiya)',
@@ -838,11 +784,6 @@ export const WORK_ITEM: Phrases = {
     uz: 'óqildi: {input}, yozildi: {output}',
     ru: 'прочитано: {input}, написано: {output}',
   },
-  'No assistant has been published yet, so there is nothing to start. Someone who manages assistants has to publish one first.':
-    {
-      uz: 'Hali birorta yordamçi e’lon qilinmagan, şuning uçun işga tuşirib bólmaydi. Avval yordamçilarni boşqaradigan xodim uni e’lon qilişi kerak.',
-      ru: 'Ещё ни один ассистент не опубликован, поэтому запускать пока некого. Сначала это должен сделать сотрудник, который управляет ассистентами.',
-    },
   'Back to the work': { uz: 'Vazifaga qaytiş', ru: 'Вернуться к задаче' },
   'What assistants have done on “{title}”, and starting a new run.': {
     uz: '“{title}” vazifasida yordamçilar nima qilgani. Yordamçini şu yerdan işga tuşiriş ham mumkin.',
@@ -1247,4 +1188,95 @@ export const WORK_ITEM: Phrases = {
   },
   'Citation digest': { uz: 'Parçalarning nazorat kodi', ru: 'Контрольный код фрагментов' },
   'work:Purpose': { uz: 'Vazifa tavsifi', ru: 'Описание задачи' },
+  'What needs to be done?': { uz: 'Nima qiliş kerak?', ru: 'Что нужно сделать?' },
+  'A short title, such as “Print the spring brochure”.': {
+    uz: 'Qisqa yozing, masalan: “Bahorgi bukletni çop etiş”.',
+    ru: 'Кратко, например: «Напечатать весенний буклет».',
+  },
+  'Write what needs to be done. It cannot be only spaces.': {
+    uz: 'Nima qiliş kerakligini yozing. Faqat boş joy qoldirib bólmaydi.',
+    ru: 'Напишите, что нужно сделать. Одних пробелов недостаточно.',
+  },
+  'Who does it?': { uz: 'Kim bajaradi?', ru: 'Кто выполняет?' },
+  'They are told at once, and answer for it. You can still follow it.': {
+    uz: 'Unga darrov xabar boradi va vazifa uçun u javob beradi. Siz ham kuzatib turasiz.',
+    ru: 'Сотрудник сразу получит уведомление и будет отвечать за задачу. Вы сможете следить за ней.',
+  },
+  'I do': { uz: 'Ózim', ru: 'Я' },
+  'Who can see it, and when it counts as done': {
+    uz: 'Vazifani kim kóradi va u qaçon bajarilgan hisoblanadi',
+    ru: 'Кто видит задачу и когда она считается выполненной',
+  },
+  'Unless you change this, everyone in your company can see it, and whoever does it says when it is done.':
+    {
+      uz: 'Ózgartirmasangiz, vazifani kompaniyadagi hamma kóradi va bajarilganini uni bajargan xodim aytadi.',
+      ru: 'Если ничего не менять, задачу видят все в компании, а о выполнении сообщает тот, кто её делает.',
+    },
+  'Add a checklist and arrange the checking for me': {
+    uz: 'Tekşiruv róyxatini qóşib, tekşirişni ózi taşkil qilsin',
+    ru: 'Добавить чек-лист и организовать проверку за меня',
+  },
+  'For work with set steps. Once someone presses Run the plan, Ensemus adds a checklist, asks for any review and sends the work for checking. People still do the work, and a person marks it done.':
+    {
+      uz: 'Qadamlari aniq vazifalar uçun. Kimdir “Rejani işga tuşiriş” tugmasini bossa, Ensemus tekşiruv róyxatini qóşadi, kerak bólsa tekşiruv sóraydi va vazifani tekşiruvga yuboradi. Işni baribir xodimlar bajaradi, bajarilganini ham xodim belgilaydi.',
+      ru: 'Для задач с понятными шагами. Когда кто-нибудь нажмёт «Запустить план», Ensemus добавит чек-лист, при необходимости запросит проверку и отправит задачу на проверку. Работу всё равно делают люди, и выполненной её отмечает человек.',
+    },
+  'Write down what needs doing, and choose who does it. You can change everything except who can see it later.':
+    {
+      uz: 'Nima qiliş kerakligini yozing va kim bajarişini tanlang. Keyin kim kóra olişidan boşqa hamma narsani ózgartirsa bóladi.',
+      ru: 'Запишите, что нужно сделать, и выберите исполнителя. Потом можно изменить всё, кроме того, кто видит задачу.',
+    },
+  'Not started yet. Press Start now when you begin.': {
+    uz: 'Hali boşlanmagan. Işga kirişganda “Hozir boşlaş” tugmasini bosing.',
+    ru: 'Ещё не начато. Нажмите «Начать сейчас», когда приступите.',
+  },
+  'Ready to begin. Press Start when you do.': {
+    uz: 'Boşlaşga tayyor. Işga kirişganda “Boşlaş” tugmasini bosing.',
+    ru: 'Можно начинать. Нажмите «Начать», когда приступите.',
+  },
+  'Something is in the way. Carry on when it is out of the way.': {
+    uz: 'Işga nimadir tósqinlik qilyapti. Tósiq yóqolgaç, davom ettiring.',
+    ru: 'Что-то мешает работе. Продолжите, когда препятствие исчезнет.',
+  },
+  'attach a file': { uz: 'fayl biriktiriş', ru: 'прикрепить файл' },
+  'get a reviewer’s approval': {
+    uz: 'tekşiruvçining tasdiǵini oliş',
+    ru: 'получить одобрение проверяющего',
+  },
+  'wait for the outside system to confirm it': {
+    uz: 'taşqi tizim tasdiqlaşini kutiş',
+    ru: 'дождаться подтверждения внешней системы',
+  },
+  'Ask an owner or admin to invite a colleague first.': {
+    uz: 'Avval taşkilot egasi yoki administratordan hamkasb taklif qilişni sórang.',
+    ru: 'Сначала попросите владельца или администратора пригласить коллегу.',
+  },
+  'This is done': { uz: 'Bajarildi', ru: 'Готово' },
+  'Give it to someone else': { uz: 'Boşqa xodimga topşiriş', ru: 'Передать другому' },
+  'Before it can be marked done: {checks}.': {
+    uz: 'Bajarilgan deb belgilaşdan oldin: {checks}.',
+    ru: 'Чтобы отметить выполненной, нужно: {checks}.',
+  },
+  'Start now': { uz: 'Hozir boşlaş', ru: 'Начать сейчас' },
+  'Other steps': { uz: 'Boşqa amallar', ru: 'Другие действия' },
+  'Ask my assistant to help': {
+    uz: 'Yordamçimdan yordam sóraş',
+    ru: 'Попросить помощи у моего ассистента',
+  },
+  'No connected service can confirm this yet.': {
+    uz: 'Buni tasdiqlay oladigan ulangan xizmat hali yóq.',
+    ru: 'Пока нет подключённого сервиса, который может это подтвердить.',
+  },
+  'Someone else has to check this, and nobody else can see it yet.': {
+    uz: 'Buni boşqa xodim tekşirişi kerak, lekin vazifani hali boşqa heç kim kórmaydi.',
+    ru: 'Это должен проверить другой человек, но задачу пока больше никто не видит.',
+  },
+  'Sending email is not turned on here. Whoever set up Ensemus for you can turn it on.': {
+    uz: 'Bu yerda xat yuboriş yoqilmagan. Uni Ensemus’ni sozlab bergan mutaxassis yoqa oladi.',
+    ru: 'Отправка писем здесь не включена. Включить её может тот, кто настраивал вам Ensemus.',
+  },
+  'Someone else has to approve an email, and nobody else can see this work yet.': {
+    uz: 'Xatni boşqa xodim tasdiqlaşi kerak, lekin vazifani hali boşqa heç kim kórmaydi.',
+    ru: 'Письмо должен согласовать другой человек, но задачу пока больше никто не видит.',
+  },
 };

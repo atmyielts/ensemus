@@ -28,15 +28,15 @@ Bu yerda barça oçiq vazifalaringiz, jumladan e’tibor talab qiladiganlari ham
 
 | Ekrandagi yozuv | Bu nima degani |
 |---|---|
-| Hozir sizda oçiq vazifa yóq. Qanday natija kerakligini yozişdan boşlang. | Siz mas’ul bólgan yoki qatnaşayotgan oçiq vazifa yóq. Yangisini boşlaş uçun **Kerakli natijani yoziş** tugmasini bosing |
+| Hozir sizda oçiq vazifa yóq. Qiladigan birinçi işingizni qóşing. | Siz mas’ul bólgan yoki qatnaşayotgan oçiq vazifa yóq. Yangisini boşlaş uçun **Yangi vazifa** yoki **Óz sózlaringiz bilan yoziş** tugmasini bosing |
 | E’tiboringiz kerak bólgan narsa yóq | Sizdan qaror kutilmayapti. Keçikkan, tósiq bor yoki bajarilmay qolgan vazifangiz ham yóq |
 | Yana vazifalar bor. | Róyxat tóliq emas. Qolganlarini **Barça vazifalarni oçiş** kórsatadi |
 | Oxirgi kirişingiz: sana va vaqt. Yangilik yóq. | Oxirgi kirganingizdan beri sizga yangi vazifa topşirilmagan, siz işga tuşirgan yordamçilar ham işini tugatmagan. Heç bir yordamçi sizdan javob kutmayapti, **Kompaniya bóyiça** bólimida ham yangilik yóq |
 
 ## Nimalar kórsatilmaydi
 
-- Bu bólimlarda faqat siz mas’ul bólgan yoki qatnaşayotgan vazifalar turadi. Kórişga ruxsatingiz bor boşqa vazifalar **Vazifalar** sahifasida turadi. Ayrimlarining nomi **Kompaniya bóyiça** bólimida ham çiqişi mumkin.
-- **Bajarildi** va **Tóxtatilgan** holatidagi vazifalar kórsatilmaydi. Ularni **Vazifalar** sahifasida **Holat** filtri bilan toping.
+- Bu bólimlarda faqat siz mas’ul bólgan yoki qatnaşayotgan vazifalar turadi. Kórişga ruxsatingiz bor boşqa vazifalar **Vazifalar** sahifasining **Barça vazifalar** bólimida turadi. Ayrimlarining nomi **Kompaniya bóyiça** bólimida ham çiqişi mumkin.
+- **Bajarildi** va **Tóxtatilgan** holatidagi vazifalar kórsatilmaydi. Ularni **Vazifalar** sahifasining **Barça vazifalar** bólimida **Holat** filtri bilan toping.
 - Muammolarning hammasi kórsatilmaydi. **Kompaniya bóyiça** bólimida kópi bilan uçtasi yoziladi, qolganini **Kompaniya holatini oçiş** havolasi orqali kórasiz.
 - Hamma ózgariş darhol kórinmaydi. Ózingizga tegişli biror narsa ózgarsa, sahifa ózi yangilanadi. Siz qatnaşmayotgan vazifalardagi ózgarişlarni kóriş uçun sahifani yangilang. [Sahifaning óz-ózidan yangilanişi va qayta ulaniş](live-status.md) sahifasiga qarang.
 

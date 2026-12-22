@@ -62,7 +62,7 @@ AI features use models approved for your organization. Your organization’s pol
 
 ## Find your way around
 
-On wider screens, use the menu on the left to move between workspace pages. On phones, **Home**, **Work**, **Approvals** and **Inbox** stay in the bottom bar. Open **More** for the full menu and your account. **Approvals** and **Inbox** show a number when something is waiting for you.
+On wider screens, use the menu on the left. **New chat** is at the top, then what you do every day, your **Tables**, your company, and everything else under **More**. The pages inside an area are tabs under its title. On phones, **My assistant**, **Work**, **Approvals** and **Inbox** stay in the bottom bar. Open **More** for the full menu and your account. **Approvals** and **Inbox** show a number when something is waiting for you.
 
 Next steps:
 
@@ -92,7 +92,7 @@ Each organization is separate. What you see in one tells you nothing about anoth
 | We could not create that account, and your setup code still works. Check your details, and use a password of at least 12 characters. | The code was fine, and the details were not | Check your details, and use the same code |
 | Enter a name of up to 120 characters. | The organization name is empty or too long | Change the name |
 | Page not found. This page does not exist, or you do not have access to it. | The same answer for both, so nobody can find out what exists elsewhere. **Create an account** also answers this where sign-up is off | Check the link, or ask someone in the organization for access |
-| You do not have permission to do that. | Your role does not allow this | Ask an owner or admin |
+| You do not have permission to do that. An owner or admin can change what you may do. | Your role does not allow this | Ask an owner or admin |
 | This organization is being restored | Your administrator is restoring it from a backup. See [What happens to deleted content](deleted-content.md) | Try again later, or ask your administrator how it is going |
 
 If a page cannot be shown, you see **Something went wrong** or **This page could not be shown**, with **Try again**. Nothing you saved has been lost. If it keeps happening, open **If this keeps happening**, when it is there, and give your administrator the reference it shows.

@@ -34,9 +34,9 @@ Boşqa hisob bilan kirib qolgan bólsangiz, **Boşqa hisob bilan kiriş** havola
 
 Havolani oçgan odam taklif qilingan manzil bilan kirgan bólişi mumkin, lekin manzil haqiqatan uniki ekani hali tasdiqlanmagan. Şuning uçun u kutib turadi.
 
-1. Uni taklif qilgan xodim **Xabarlar** sahifasida **Taşkilotga qóşiliş uçun sórov keldi, uni tasdiqlaş kerak** degan xabarni kóradi. **Xodimlar va jamoalar** sahifasida taklif yonida **Qóşilişni sóramoqda** deb yoziladi.
+1. Uni taklif qilgan xodim **Xabarlar** sahifasida **Taşkilotga qóşiliş uçun sórov keldi, uni tasdiqlaş kerak** degan xabarni kóradi. **Xodimlar va jamoalar** sahifasining **Takliflar** bólimida taklif yonida **Qóşilişni sóramoqda** deb yoziladi.
 2. Óşa odamning ózidan sórab aniqlang. Taşkilot egasi ham, istalgan administrator ham tasdiqlay oladi.
-3. **Tasdiqlaş** tugmasini bosing, katakçani belgilang va yana **Tasdiqlaş** tugmasini bosing. Katakça yonida odamning manzili va şunday matn turadi: “Kimdir şu havola orqali şu manzil bilan kirdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan sórab bilgan bólsangiz, tasdiqlang.”
+3. **Qóşilişiga ruxsat beriş** tugmasini bosing, katakçani belgilang va yana **Qóşilişiga ruxsat beriş** tugmasini bosing. Katakça yonida odamning manzili va şunday matn turadi: “Kimdir şu havola orqali şu manzil bilan kirdi, lekin manzil haqiqatan uniki ekani tasdiqlanmagan. Faqat xodimning ózidan sórab bilgan bólsangiz, tasdiqlang.”
 
 Tasdiqlangandan keyin u taklif sahifasida **Ruxsatni tekşiriş** tugmasini bosib, taşkilotni oçadi. Sahifani yopib qóygan bólsa, havolani qayta oçib, óşa hisob bilan kiradi. Bitta taklif orqali taşkilotga faqat bir marta qóşiliş mumkin.
 
@@ -47,7 +47,7 @@ Har bir taklifda manzil, rol va bitta holat kórsatiladi. Yopilganlari **Avvalgi
 | Holat | Bu nima degani |
 |---|---|
 | **Kutilmoqda** | Yuborilgan, lekin hali işlatilmagan. Bekor qiliş uçun **Qaytarib oliş** tugmasini bosing |
-| **Qóşilişni sóramoqda** | Kimdir undan foydalangan va uni tasdiqlaş kerak. **Tasdiqlaş** yoki **Qaytarib oliş** tugmasini bosing |
+| **Qóşilişni sóramoqda** | Kimdir undan foydalangan va uni tasdiqlaş kerak. **Qóşilişiga ruxsat beriş** yoki **Qaytarib oliş** tugmasini bosing |
 | **Qabul qilingan** | Xodim taşkilotga qóşilgan. Endi taklifni qaytarib oliş yordam bermaydi. Xodimning kirişini yopiş uçun [Xodimlar va jamoalar](people-and-teams.md) sahifasiga qarang |
 | **Qaytarib olingan** | Kimdir uni qaytarib olgan yoki uni yuborgan xodimning taklif qiliş huquqi olib qóyilgan |
 | **Muddati tugagan** | 7 kunlik muddat ótgan |

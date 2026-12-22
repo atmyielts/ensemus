@@ -15,7 +15,7 @@ tests: [tests/integration/business-actions.test.ts, tests/stack/business-actions
 
 Business connections are available on BYOM and Sovereign installations where your operator has set up an adapter; see [Connecting other systems](connections.md).
 
-Open **Source records** in your workspace. Choose a **Record kind** and press **Apply filter**, or use **Clear filters** to return to all kinds. **Next records** opens another page when more are available. Filtering and navigation work without JavaScript.
+Open **Records from other tools** in your workspace. Choose a **Record kind** and press **Apply filter**, or use **Clear filters** to return to all kinds. **Next records** opens another page when more are available. Filtering and navigation work without JavaScript.
 
 Only selected fields last read from a connected CRM, ticketing or accounting source appear. The source must grant you access directly or through your team. Being a company administrator adds no access. An empty list can mean no selected records have synced, no source grant maps to you, or the connection is unavailable. It does not show how many hidden records exist.
 

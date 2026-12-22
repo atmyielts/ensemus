@@ -6,10 +6,12 @@ import {
   AppError,
   auditRefusal,
   canonicalId,
+  createWorkUnit,
   decideApproval,
   getApproval,
   isAuditedRefusal,
   refusalCode,
+  updateWorkUnit,
 } from '@ensemus/application';
 import {
   askMyAssistant,
@@ -20,6 +22,7 @@ import {
   setMyAssistant,
 } from '@ensemus/application/personal-assistant';
 import type { AppDatabase, TenantContext } from '@ensemus/database';
+import { audienceClass, titleOfRequest } from '@ensemus/domain/personal-assistant';
 import { errorCode } from '@ensemus/telemetry';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -85,6 +88,24 @@ export async function askAssistantAction(form: FormData) {
   });
 }
 
+/** Nobody can answer yet, so what was asked for is kept as the person's own work, ready to be done. */
+export async function saveRequestAsWorkAction(form: FormData) {
+  const { context, database, base } = await tenantOf(form);
+  const back = text(form, 'from') === 'assistant' ? `${base}/assistant` : base;
+  await act({ context, database }, back, async () => {
+    const message = text(form, 'message').trim();
+    const title = titleOfRequest(message);
+    const work = await createWorkUnit(database, context, {
+      title,
+      // A short request is its own title, and saying it twice on one page helps nobody.
+      ...(message === title ? {} : { objective: message }),
+      classification: audienceClass(text(form, 'audience') === 'private' ? 'private' : 'company'),
+      requestKey: idOf(form, 'requestKey'),
+    });
+    return `${base}/work/${work.id}`;
+  });
+}
+
 export async function replyAssistantAction(form: FormData) {
   const { context, database, base } = await tenantOf(form);
   const workUnitId = idOf(form, 'workUnitId');
@@ -99,6 +120,16 @@ export async function finishConversationAction(form: FormData) {
   await act({ context, database }, `${base}/assistant/${workUnitId}`, () =>
     finishMyConversation(database, context, workUnitId),
   );
+}
+
+/** The title only. The service refuses it while the work can no longer be changed, or has changed since. */
+export async function renameConversationAction(form: FormData) {
+  const { context, database, base } = await tenantOf(form);
+  const workUnitId = idOf(form, 'workUnitId');
+  await act({ context, database }, `${base}/assistant/${workUnitId}`, async () => {
+    const version = Number.parseInt(text(form, 'version'), 10);
+    await updateWorkUnit(database, context, workUnitId, version, { title: text(form, 'title') });
+  });
 }
 
 /** Approve or reject, from the card. Rejecting ends the work for good, so the form has to say it is meant. */

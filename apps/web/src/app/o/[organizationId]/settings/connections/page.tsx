@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { AppError, getAuthorization, type OAuthAuthorizationView } from '@ensemus/application';
 import { getMemberCapabilities, listMyConnections } from '@ensemus/application/suite-settings';
@@ -162,9 +163,11 @@ export default async function MyConnectionsPage({
             <h2 id="mine-heading">{t('Connected accounts')}</h2>
             {mine.length === 0 ? (
               <Empty title={t('No accounts connected yet')}>
-                {t(
-                  'Connect Google Workspace or Microsoft 365 below, and assistants you start can work with it.',
-                )}
+                {enabled
+                  ? t(
+                      'Connect Google Workspace or Microsoft 365 below, and assistants you start can work with it.',
+                    )
+                  : t('Once connecting is turned on, your accounts appear here.')}
               </Empty>
             ) : (
               <>
@@ -246,7 +249,8 @@ export default async function MyConnectionsPage({
             <p className="notice warn flush">
               {t(
                 'Connecting accounts isn’t turned on for your company yet. Ask whoever set up Ensemus for your company to turn it on.',
-              )}
+              )}{' '}
+              <Link href={`/o/${organizationId}/account/support`}>{t('Ask support')}</Link>
             </p>
           ) : allowed.length === 0 ? (
             <Empty title={t('Not available at your company')}>

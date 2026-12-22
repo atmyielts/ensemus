@@ -49,6 +49,10 @@ export const NOTIFICATION_TITLE_WORDS: Readonly<Record<string, { uz: string; ru:
     ru: 'Задача, за которую вы отвечаете, не выполнена',
   },
   'You were put on some work': { uz: 'Siz vazifaga qóşildingiz', ru: 'Вас добавили в задачу' },
+  'Someone commented on work you gave them': {
+    uz: 'Siz vazifa bergan hamkasbingiz izoh yozdi',
+    ru: 'Коллега оставил комментарий к задаче, которую вы ему поручили',
+  },
   'Someone mentioned you in a comment': {
     uz: 'Kimdir izohda sizni belgiladi',
     ru: 'Вас упомянули в комментарии',

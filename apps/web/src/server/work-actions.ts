@@ -40,6 +40,7 @@ import {
   setOwner,
   setTeamParent,
   setClientReaders,
+  carryWorkForward,
   transitionWorkUnit,
   unassign,
   updateWorkUnit,
@@ -106,7 +107,8 @@ async function run(
     if (error instanceof AppError && error.code === 'RESTORE_PENDING') {
       target = '/restoring';
     } else if (error instanceof AppError && error.code === 'MFA_REQUIRED' && tenant) {
-      target = stepUpPath(tenant.context.organizationId, back);
+      // The way back is a plain path, without the list it was showing.
+      target = stepUpPath(tenant.context.organizationId, back.split('?')[0] ?? back);
     } else if (error instanceof AppError) {
       target = `${back}${back.includes('?') ? '&' : '?'}error=${error.code}`;
     } else if (refusalFromDatabase(error)) {
@@ -155,6 +157,7 @@ export async function createWorkFormAction(
     objective: text(form, 'objective'),
     dueAt: text(form, 'dueAt'),
     projectId: idOf(form, 'projectId'),
+    ownerMembershipId: idOf(form, 'ownerMembershipId'),
     classification: text(form, 'classification'),
     criteria,
     executionPlan: plan === 'checklist',
@@ -173,6 +176,9 @@ export async function createWorkFormAction(
       ...(orUndefined(values.objective) ? { objective: values.objective } : {}),
       ...(values.dueAt ? { dueAt: new Date(values.dueAt) } : {}),
       ...(orUndefined(values.projectId) ? { projectId: values.projectId } : {}),
+      ...(orUndefined(values.ownerMembershipId)
+        ? { ownerMembershipId: values.ownerMembershipId }
+        : {}),
       ...(values.executionPlan ? { executionPlan: 'checklist' as const } : {}),
       ...requestKeyOf(form),
     });
@@ -251,6 +257,20 @@ export async function transitionWorkAction(form: FormData) {
       expectedVersion: int(form, 'version'),
       to,
       ...(reason ? { reason } : {}),
+    });
+  });
+}
+
+/** "Start now" and "This is done": the steps between are taken for the person, and each is recorded. */
+export async function carryWorkAction(form: FormData) {
+  const org = orgOf(form);
+  const id = idOf(form, 'id');
+  const { context, database } = await requireTenant(org);
+  await run({ context, database }, `/o/${org}/work/${id}`, async () => {
+    await carryWorkForward(database, context, {
+      id,
+      expectedVersion: int(form, 'version'),
+      to: text(form, 'to') === 'completed' ? 'completed' : 'running',
     });
   });
 }
@@ -437,7 +457,7 @@ export async function inviteAction(
 export async function revokeInvitationAction(form: FormData) {
   const org = orgOf(form);
   const { context, database } = await requireTenant(org);
-  await run({ context, database }, `/o/${org}/people`, async () => {
+  await run({ context, database }, `/o/${org}/people?show=invitations`, async () => {
     await revokeInvitation(database, context, { invitationId: idOf(form, 'invitationId') });
   });
 }
@@ -445,7 +465,7 @@ export async function revokeInvitationAction(form: FormData) {
 export async function confirmInvitationAction(form: FormData) {
   const org = orgOf(form);
   const { context, database } = await requireTenant(org);
-  await run({ context, database }, `/o/${org}/people`, async () => {
+  await run({ context, database }, `/o/${org}/people?show=invitations`, async () => {
     assertConfirmed(form);
     await confirmInvitation(database, context, { invitationId: idOf(form, 'invitationId') });
   });
@@ -465,7 +485,9 @@ export async function acceptInvitationAction(form: FormData) {
       assertServing: (organizationId, userId) =>
         getRestoreGate().assertServingInvited(organizationId, userId),
     });
-    return outcome.status === 'joined' ? `/o/${outcome.organizationId}` : `${here}?state=waiting`;
+    return outcome.status === 'joined'
+      ? `/o/${outcome.organizationId}/assistant`
+      : `${here}?state=waiting`;
   });
 }
 
@@ -522,7 +544,7 @@ export async function createTeamAction(form: FormData) {
   const org = orgOf(form);
   const { context, database } = await requireTenant(org);
   const parentId = orUndefined(idOf(form, 'parentId'));
-  await run({ context, database }, `/o/${org}/people`, async () => {
+  await run({ context, database }, `/o/${org}/people?show=teams`, async () => {
     await createTeam(database, context, {
       name: text(form, 'name'),
       ...(parentId ? { parentId } : {}),
@@ -534,7 +556,7 @@ export async function createTeamAction(form: FormData) {
 export async function addTeamMemberAction(form: FormData) {
   const org = orgOf(form);
   const { context, database } = await requireTenant(org);
-  await run({ context, database }, `/o/${org}/people`, async () => {
+  await run({ context, database }, `/o/${org}/people?show=teams`, async () => {
     await addTeamMember(database, context, {
       teamId: idOf(form, 'teamId'),
       membershipId: idOf(form, 'membershipId'),
@@ -545,7 +567,7 @@ export async function addTeamMemberAction(form: FormData) {
 export async function removeTeamMemberAction(form: FormData) {
   const org = orgOf(form);
   const { context, database } = await requireTenant(org);
-  await run({ context, database }, `/o/${org}/people`, async () => {
+  await run({ context, database }, `/o/${org}/people?show=teams`, async () => {
     await removeTeamMember(database, context, {
       teamId: idOf(form, 'teamId'),
       membershipId: idOf(form, 'membershipId'),
@@ -556,7 +578,7 @@ export async function removeTeamMemberAction(form: FormData) {
 export async function setTeamParentAction(form: FormData) {
   const org = orgOf(form);
   const { context, database } = await requireTenant(org);
-  await run({ context, database }, `/o/${org}/people`, async () => {
+  await run({ context, database }, `/o/${org}/people?show=teams`, async () => {
     await setTeamParent(database, context, {
       teamId: idOf(form, 'teamId'),
       parentId: orUndefined(idOf(form, 'parentId')) ?? null,

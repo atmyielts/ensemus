@@ -34,8 +34,9 @@ To undo everything, open **Customize**, choose **Back to the standard Home** and
 | **Your decisions** | What is waiting for you to decide |
 | **Shortcuts** | Up to 12 places of Ensemus that you tick |
 | **Note** | Your own text |
-| **Custom records** | The latest records of one type |
+| **Tables** | The latest records of one table |
 | **Recent clients** | The five newest clients you can open |
+| **First steps** | A welcome by name, and buttons for what people most often come to do. It is written in the language you chose |
 
 ## Write a note
 

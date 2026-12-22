@@ -34,7 +34,7 @@ If you act on an out-of-date page, you see **Someone else changed this first. Ch
 
 ## What it will not do
 
-- **Not every page is live.** **Home**, **Approvals**, **Inbox** and **Assistants** also bring in what is new for you, and so do the counts in the menu. If you are typing or have a form open, the page waits and offers **Show it now**. **Work** and most other pages show what was true when you opened them. Reload them to see what is new.
+- **Not every page is live.** **Home**, **Approvals**, **Inbox** and **Assistant work** also bring in what is new for you, and so do the counts in the menu. If you are typing or have a form open, the page waits and offers **Show it now**. **Work** and most other pages show what was true when you opened them. Reload them to see what is new.
 - Not every change moves the page at once. Someone added to the work, or a dependency added, can take about a minute to show, and waits while you are typing or have a form open.
 - It will not interrupt you with a message. Things that need you are in your **Inbox**. See [Notifications and reminders](notifications.md).
 - It does not say who is looking at the work.

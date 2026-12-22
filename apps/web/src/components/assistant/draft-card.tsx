@@ -92,8 +92,8 @@ export function DraftCard({
         </div>
       )}
       {waiting && mine && parsed?.success && (
-        <details className="confirm">
-          <summary>{t('Edit')}</summary>
+        <details>
+          <summary>{t('Edit this email')}</summary>
           <form className="fields" action={editDraftAction}>
             {fields}
             <input type="hidden" name="externalActionId" value={action.externalActionId} />

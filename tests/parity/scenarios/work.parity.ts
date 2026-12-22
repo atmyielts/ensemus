@@ -408,7 +408,8 @@ describeParity('work', {
     for (const each of Object.values(refused)) {
       expect(each).toEqual({
         code: 'FORBIDDEN',
-        message: 'You do not have permission to do that.',
+        message:
+          'You do not have permission to do that. An owner or admin can change what you may do.',
       });
     }
     expect(await ownerShown()).toEqual(startingOwner);

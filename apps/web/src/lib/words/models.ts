@@ -696,10 +696,6 @@ export const MODELS: Phrases = {
     ru: 'Если значение не удалось получить, показывается «Нет данных», а не ноль.',
   },
   'Nothing included yet': { uz: 'Hali heç narsa kirmagan', ru: 'Пока ничего не включено' },
-  'Until something is, assistants cannot run.': {
-    uz: 'Biror imkoniyat qóşilmaguniça yordamçilar işlay olmaydi.',
-    ru: 'Пока здесь ничего нет, ассистенты работать не могут.',
-  },
   'Model data sharing': {
     uz: 'AI modellariga ma’lumot yuboriş',
     ru: 'Передача данных моделям ИИ',
@@ -916,4 +912,9 @@ export const MODELS: Phrases = {
   'model:Choose a provider': { uz: 'Provayderni tanlang', ru: 'Выберите поставщика' },
   'model:Where it stands': { uz: 'Joriy holat', ru: 'Текущее состояние' },
   'budget:Not set': { uz: 'Belgilanmagan', ru: 'Не задан' },
+  'See your plan': { uz: 'Tarifingizni kóriş', ru: 'Посмотреть тариф' },
+  'Your plan does not include assistants yet, so they cannot run.': {
+    uz: 'Tarifingizga yordamçilar hali kirmagan, şuning uçun ular işlay olmaydi.',
+    ru: 'Ассистенты пока не входят в ваш тариф, поэтому работать не могут.',
+  },
 };

@@ -15,7 +15,7 @@ tests: [packages/domain/src/outcome-composer.test.ts, tests/integration/outcomes
 
 Say what you want in a sentence, and Ensemus turns it into a draft of a piece of work. You check the draft, change what you like, and decide whether to create the work. Everyone in the organization can use it.
 
-Open **Work** in the menu, then **Outcome drafts**. You can also press **Describe an outcome** when your **Home** or **Work** page is empty.
+Open **Work** in the menu, then **Work drafts**. You can also press **Write it in your own words** when your **Home** or **Work** page is empty.
 
 The draft comes from simple fixed rules, not an AI model. Nobody else in your organization can read your drafts, including owners and admins.
 
@@ -55,7 +55,7 @@ Press **Save changes and review again**. Save before you go to another page of w
 
 ## Create the work
 
-Read **Saved preview** once more. Changes you have not saved are not included. Tick the box and press **Confirm and create Work**. The new work opens.
+Read **Saved preview** once more. Under **Does this look right?**, tick the box and press **Create this work**. Changes you have not saved are not included. The new work opens.
 
 It starts as **Waiting to start**. No assistant, workflow or AI model runs, and nothing is sent. Your success requirements are added to its details. Ensemus itself checks only that a file is attached and that a reviewer approved. A person checks the rest. See [Evidence and completing work](evidence-and-completion.md).
 

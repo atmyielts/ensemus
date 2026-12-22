@@ -7,6 +7,8 @@ export const MAX_COMMENT_MENTIONS = 20;
 
 /** Someone was named in a comment. The target is the work, whose own page checks access when it opens. */
 export const NOTIFY_WORK_MENTIONED = 'work.mentioned';
+/** A colleague's comment on work somebody else gave them. */
+export const NOTIFY_WORK_ANSWERED = 'work.answered';
 
 export const WORK_COMMENT_ADDED = 'work.comment_added';
 export const WORK_COMMENT_EDITED = 'work.comment_edited';

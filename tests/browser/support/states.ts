@@ -193,11 +193,17 @@ export const STATES: PageState[] = [
   {
     name: 'work-list-empty',
     who: (w) => w.quiet,
-    path: (w) => `${quiet(w)}/work`,
-    shows: headed('Work', 'No work yet.'),
+    path: (w) => `${quiet(w)}/work?view=list`,
+    shows: headed('Work', 'No work yet'),
   },
   {
     name: 'work-list',
+    who: alice,
+    path: (w) => `${org(w)}/work?view=list`,
+    shows: headed('Work', 'Redesign the pricing page'),
+  },
+  {
+    name: 'work-for-me',
     who: alice,
     path: (w) => `${org(w)}/work`,
     shows: headed('Work', 'Redesign the pricing page'),
@@ -219,7 +225,7 @@ export const STATES: PageState[] = [
     name: 'work-new',
     who: alice,
     path: (w) => `${org(w)}/work/new`,
-    shows: (page) => [...heading('New work')(page), page.getByLabel('Project')],
+    shows: (page) => [...heading('New work')(page), page.getByLabel(/^Project/)],
   },
   {
     name: 'work-new-no-projects',
@@ -232,7 +238,7 @@ export const STATES: PageState[] = [
     who: alice,
     path: (w) => `${org(w)}/work/new`,
     then: async (page) => {
-      await page.getByLabel('What should be true when this is done?').fill('   ');
+      await page.getByLabel('What needs to be done?').fill('   ');
       await page.getByRole('button', { name: 'Create work' }).click();
       await page.getByText('It cannot be only spaces.').waitFor();
     },
@@ -389,6 +395,21 @@ export const STATES: PageState[] = [
     name: 'people-owner',
     who: alice,
     path: (w) => `${org(w)}/people`,
+    shows: (page) => [
+      ...heading('People and teams')(page),
+      page.getByRole('heading', { name: 'Members', exact: true }),
+    ],
+  },
+  {
+    name: 'people-teams',
+    who: alice,
+    path: (w) => `${org(w)}/people?show=teams`,
+    shows: headed('People and teams', 'Client services'),
+  },
+  {
+    name: 'people-invitations',
+    who: alice,
+    path: (w) => `${org(w)}/people?show=invitations`,
     shows: (page) => [...heading('People and teams')(page), ...heading('Invite someone')(page)],
   },
   {
@@ -400,13 +421,13 @@ export const STATES: PageState[] = [
   {
     name: 'people-empty',
     who: (w) => w.quiet,
-    path: (w) => `${quiet(w)}/people`,
+    path: (w) => `${quiet(w)}/people?show=teams`,
     shows: headed('People and teams', 'No teams yet'),
   },
   {
     name: 'people-invitation-link-shown',
     who: (w) => w.quiet,
-    path: (w) => `${quiet(w)}/people`,
+    path: (w) => `${quiet(w)}/people?show=invitations`,
     then: async (page) => {
       await page.getByLabel('Email address').fill('colleague@example.invalid');
       await page.getByRole('button', { name: 'Create invitation' }).click();

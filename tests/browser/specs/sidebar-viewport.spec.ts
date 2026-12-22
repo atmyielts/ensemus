@@ -18,7 +18,7 @@ async function insideViewport(page: Page, target: Locator) {
 }
 for (const javaScriptEnabled of [true, false])
   for (const colorScheme of javaScriptEnabled ? (['light', 'dark'] as const) : (['light'] as const))
-    test(`sidebar keeps account controls visible at720px with long profile (${javaScriptEnabled ? 'JavaScript' : 'no JavaScript'}, ${colorScheme})`, async ({
+    test(`sidebar keeps account controls visible at 480px with long profile (${javaScriptEnabled ? 'JavaScript' : 'no JavaScript'}, ${colorScheme})`, async ({
       open,
     }) => {
       const person = await generatedHttpPerson(
@@ -29,7 +29,7 @@ for (const javaScriptEnabled of [true, false])
           person,
           'Generated workspace with a deliberately long company name for sidebar layout',
         ),
-        page = await open(person, { javaScriptEnabled, width: 1440, height: 720, colorScheme }),
+        page = await open(person, { javaScriptEnabled, width: 1440, height: 480, colorScheme }),
         base = `/o/${organization}`;
       for (const path of [base, `${base}/work`]) {
         await page.goto(path);
@@ -92,6 +92,8 @@ for (const javaScriptEnabled of [true, false])
         expect(text.scroll).toBeGreaterThan(text.width);
         // Native focus scrolls the navigation, while its siblings stay in place. Tab then reaches the
         // real account and Sign out controls without scrolling the whole sidebar or changing the URL.
+        // What is not used every day is folded under More, and open when this page is one of them.
+        if (path !== base) await main.locator('summary').filter({ hasText: 'More' }).click();
         const last = main.getByRole('link').last();
         await expect(last).toHaveText('Help');
         await last.focus();
@@ -119,7 +121,7 @@ for (const javaScriptEnabled of [true, false])
         expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(1);
       }
       if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
-      await page.setViewportSize({ width: 390, height: 720 });
+      await page.setViewportSize({ width: 390, height: 560 });
       await page.goto(base);
       const menu = page.locator('details.mobile-navigation'),
         summary = menu.locator(':scope > summary'),
@@ -158,7 +160,7 @@ test('the tablet sidebar opens up the work table and keeps the preference after 
   world,
 }) => {
   const page = await open(world.alice, { width: 768, height: 820 });
-  const work = `/o/${world.organization}/work`;
+  const work = `/o/${world.organization}/work?view=list`;
   await page.goto(work);
   const sidebar = page.getByRole('complementary', { name: 'Workspace sidebar' });
   const hide = page.getByRole('button', { name: 'Collapse sidebar' });
@@ -209,3 +211,48 @@ test('the desktop navigation still works without scripts after a collapsed prefe
     .click();
   await expect(page).toHaveURL(`${base}/work`);
 });
+
+for (const [width, javaScriptEnabled] of [
+  [1280, true],
+  [320, false],
+] as const)
+  test(`the pages of an area are tabs under its title, at ${width}px`, async ({ open, world }) => {
+    const page = await open(world.alice, { width, height: 900, javaScriptEnabled });
+    const base = `/o/${world.organization}`;
+    await page.goto(`${base}/clients`);
+    const tabs = page.getByRole('navigation', { name: 'Clients and projects', exact: true });
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText('Clients and projects');
+    await tabs.getByRole('link', { name: 'Client portal', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Client portal' })).toBeVisible();
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText('Client portal');
+    if (width > 768)
+      await expect(page.locator('.workspace-location')).toContainText('Clients and projects');
+    // The way back to the first page of the area is where it was.
+    await tabs.getByRole('link', { name: 'Clients and projects', exact: true }).click();
+    await expect(page).toHaveURL(`${base}/clients`);
+    // Two of the people tabs are the same address with a different part of the page.
+    await page.goto(`${base}/people`);
+    await expect(page.getByLabel('Email address')).toBeHidden();
+    await page.getByRole('main').getByRole('link', { name: 'Invitations', exact: true }).click();
+    await expect(page.getByLabel('Email address')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Members', exact: true })).toBeHidden();
+    expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(1);
+    if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
+  });
+
+for (const [width, javaScriptEnabled] of [
+  [1280, true],
+  [320, false],
+] as const)
+  test(`everything in Ensemus is on one page at ${width}px`, async ({ open, world }) => {
+    const page = await open(world.alice, { width, javaScriptEnabled });
+    await page.goto(`/o/${world.organization}/what-you-can-do`);
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 1, name: 'What you can do' })).toBeVisible();
+    for (const name of ['Payme and Click links', 'Budgets and usage', 'Workflow drafts'])
+      await expect(main.getByRole('link', { name, exact: true })).toBeVisible();
+    expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(1);
+    if (javaScriptEnabled) expect(await axeFindings(page)).toEqual([]);
+    await main.getByRole('link', { name: 'Give someone a task', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'New work' })).toBeVisible();
+  });

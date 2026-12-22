@@ -17,7 +17,7 @@ Owners and admins can download a range of the company's audit log as one file, t
 
 ## Download it
 
-1. On **Work**, follow **Automation** at the bottom of the page, then **Open audit export**.
+1. In the menu, open **Administration**, then **Audit export**.
 2. Choose the first and last day, up to a year.
 3. Press **Download**.
 

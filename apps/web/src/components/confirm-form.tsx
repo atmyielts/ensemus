@@ -16,6 +16,7 @@ export function ConfirmForm({
   confirmLabel,
   confirmFullLabel,
   reasonLabel,
+  tone = 'danger',
   children,
 }: {
   action: (form: FormData) => Promise<void>;
@@ -28,10 +29,12 @@ export function ConfirmForm({
   confirmFullLabel?: string;
   /** Asks why, when the reason should be on the record. */
   reasonLabel?: string;
+  /** Red is for what takes something away. What only needs a second look is `plain`. */
+  tone?: 'danger' | 'plain';
   children?: ReactNode;
 }) {
   return (
-    <details className="confirm">
+    <details className={tone === 'danger' ? 'confirm' : undefined}>
       <summary aria-label={summaryLabel}>{summary}</summary>
       <form className="fields" action={action}>
         {fields}
@@ -52,7 +55,10 @@ export function ConfirmForm({
           {consequence}
         </Label>
         <div>
-          <SubmitButton className="danger" label={confirmFullLabel}>
+          <SubmitButton
+            className={tone === 'danger' ? 'danger' : undefined}
+            label={confirmFullLabel}
+          >
             {confirmLabel}
           </SubmitButton>
         </div>

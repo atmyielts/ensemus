@@ -5,7 +5,7 @@ import { WORK_STATES, type WorkState } from '@ensemus/domain/work-unit';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MONTH = /^(20\d{2})-(0[1-9]|1[0-2])$/;
 
-export const WORK_VIEWS = ['list', 'board', 'calendar'] as const;
+export const WORK_VIEWS = ['mine', 'given', 'list', 'board', 'calendar'] as const;
 export type WorkView = (typeof WORK_VIEWS)[number];
 export const WORK_SORTS = ['newest', 'due', 'status'] as const;
 export type WorkSortChoice = (typeof WORK_SORTS)[number];
@@ -34,6 +34,11 @@ const LAYOUTS: Readonly<Record<string, WorkView>> = {
 };
 
 type Raw = Record<string, string | string[] | undefined>;
+const LIST_ONLY = ['status', 'owner', 'client', 'project', 'due', 'q', 'sort', 'cursor', 'month'];
+
+/** One person's own tasks, which have no filters. */
+export const isOwn = ({ view }: Pick<WorkListAddress, 'view'>) =>
+  view === 'mine' || view === 'given';
 
 export function readWorkListAddress(raw: Raw): WorkListAddress {
   const one = (name: string) => {
@@ -49,8 +54,10 @@ export function readWorkListAddress(raw: Raw): WorkListAddress {
   const month = one('month');
   const asked = one('layout') ?? '';
   const layout = Object.hasOwn(LAYOUTS, asked) ? LAYOUTS[asked] : undefined;
+  // Work opens on somebody's own tasks (ADR-084). An address that asks anything of the list is the list.
+  const asksList = LIST_ONLY.some((name) => one(name) !== undefined);
   const address: WorkListAddress = {
-    view: choice('view', WORK_VIEWS) ?? layout ?? 'list',
+    view: choice('view', WORK_VIEWS) ?? layout ?? (asksList ? 'list' : 'mine'),
     sort: choice('sort', WORK_SORTS) ?? 'newest',
   };
   const found = {
@@ -92,6 +99,9 @@ export function workListHref(
   const { cursor: _cursor, ...kept } = address;
   const next = { ...kept, ...change };
   if (next.view !== 'calendar') delete next.month;
+  // One person's own tasks have no filters, so none is carried into an address that would not use them.
+  if (next.view === 'mine') return `${base}/work`;
+  if (next.view === 'given') return `${base}/work?view=given`;
   const query = new URLSearchParams();
   for (const [name, value] of Object.entries(next)) {
     const isDefault =
@@ -99,7 +109,7 @@ export function workListHref(
     if (value && !isDefault) query.set(name, value);
   }
   const text = query.toString();
-  return text ? `${base}/work?${text}` : `${base}/work`;
+  return `${base}/work?${text || 'view=list'}`;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;

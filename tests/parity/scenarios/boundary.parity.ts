@@ -652,7 +652,7 @@ describeParity('boundary', {
     const confirmed = await submit(peoplePage(a.organization), a.owner.jar, confirming(person), {
       confirm: 'yes',
     });
-    expect(locationOf(confirmed)).toBe(peoplePage(a.organization));
+    expect(locationOf(confirmed)).toBe(`${peoplePage(a.organization)}?show=invitations`);
 
     // In the one organization, with the role it was sent with, and nowhere else.
     const memberships = await membershipsOf(su, person);
@@ -660,7 +660,9 @@ describeParity('boundary', {
       { organization_id: a.organization, role: 'member', status: 'active' },
     ]);
     expect((await read(`/o/${a.organization}`, person.jar)).status).toBe(200);
-    expect((await visit('/', person.jar)).headers.get('location')).toBe(`/o/${a.organization}`);
+    expect((await visit('/', person.jar)).headers.get('location')).toBe(
+      `/o/${a.organization}/assistant`,
+    );
     const inRival = {
       home: (await read(`/o/${rival.organization}`, person.jar)).status,
       people: (await read(peoplePage(rival.organization), person.jar)).status,
@@ -679,7 +681,7 @@ describeParity('boundary', {
     // It works once. Opening it again only leads back to the workspace it already gave, and sending the
     // saved form again is refused.
     const reopened = await visit(here, person.jar);
-    expect(reopened.headers.get('location')).toBe(`/o/${a.organization}`);
+    expect(reopened.headers.get('location')).toBe(`/o/${a.organization}/assistant`);
     const again = await post(here, person.jar, form);
     expect(locationOf(again)).toBe(`${here}?error=INVITATION_INVALID`);
 

@@ -5,8 +5,8 @@ area: knowledge
 tickets: [UX-22, KNOW-02, SEC-03]
 modes: [cloud, byom, sovereign]
 status: written_untested
-sources: [apps/web/src/app/o/[organizationId]/search/page.tsx, apps/web/src/components/workspace-search.tsx, packages/application/src/knowledge/company-search.ts, tests/integration/client-project-person-team-pages.test.ts, tests/integration/knowledge-company-search.test.ts]
-tests: []
+sources: [apps/web/src/app/o/[organizationId]/search/page.tsx, apps/web/src/components/workspace-search.tsx, packages/application/src/knowledge/company-search.ts, tests/integration/client-project-person-team-pages.test.ts, tests/integration/knowledge-company-search.test.ts, apps/web/src/lib/jump.ts]
+tests: [tests/unit/chat-first-workspace.test.ts]
 ---
 
 # Searching your company
@@ -18,6 +18,8 @@ tests: []
 ## Search
 
 Press **Search** at the top of any page, type a name, a word or a phrase, and press **Search**. Each result says what it is and leads to its own page.
+
+While you type, pages of the menu and your latest conversations with that name are listed under **Go straight to**. Press one to open it. Ctrl+K, or Cmd+K on a Mac, opens the search from the keyboard.
 
 It finds work, clients, projects, people, teams, custom records, facts and passages in documents. An archived client or project is still found, and is marked **Archived**.
 

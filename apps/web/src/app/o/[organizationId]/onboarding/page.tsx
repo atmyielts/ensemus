@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { randomUUID } from 'node:crypto';
 import { listDirectory } from '@ensemus/application';
@@ -96,6 +97,16 @@ export default async function StartOnboardingPage({
             )}
           </p>
         )}
+        {people.length < 2 && (
+          <p className="notice warn flush">
+            {t(
+              'A second person has to check the brief and the email, and you are the only one here.',
+            )}{' '}
+            <Link href={`/o/${organizationId}/people?show=invitations`}>
+              {t('Invite a colleague first.')}
+            </Link>
+          </p>
+        )}
         {!email.length ? (
           <Empty
             title={t('Connect an email account first')}
@@ -132,12 +143,10 @@ export default async function StartOnboardingPage({
                 },
                 {
                   name: 'dealRef',
-                  label: t('Deal reference'),
+                  label: t('Your own reference for this client'),
                   required: true,
                   maxLength: 128,
-                  help: t(
-                    'A reference from your sales records. One onboarding is allowed per deal.',
-                  ),
+                  help: t('A number or name from your sales records. Each one can be used once.'),
                 },
                 {
                   name: 'ownerMembershipId',

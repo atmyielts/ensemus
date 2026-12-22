@@ -12,11 +12,20 @@ export const BLOCK_KINDS = [
   'note',
   'records',
   'clients',
+  'start',
 ] as const;
 export type BlockKind = (typeof BLOCK_KINDS)[number];
 
 /** These say one thing each, so a page holds at most one of each. Their kind is their ID. */
-export const SINGLE_KINDS = ['assistant', 'work', 'news', 'pulse', 'decisions', 'clients'] as const;
+export const SINGLE_KINDS = [
+  'assistant',
+  'work',
+  'news',
+  'pulse',
+  'decisions',
+  'clients',
+  'start',
+] as const;
 export type SingleKind = (typeof SINGLE_KINDS)[number];
 export const isSingle = (kind: string): kind is SingleKind =>
   (SINGLE_KINDS as readonly string[]).includes(kind);

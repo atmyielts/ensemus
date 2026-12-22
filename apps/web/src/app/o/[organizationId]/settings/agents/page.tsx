@@ -45,7 +45,7 @@ export default async function AgentsPage({
 
   return (
     <>
-      <BackLink href={`/o/${organizationId}/studio`}>{t('Automation Studio')}</BackLink>
+      <BackLink href={`/o/${organizationId}/assistants`}>{t('Assistant work')}</BackLink>
       <PageHead title={t('Assistant versions')} description={t(DESCRIPTION)} />
       <Card asChild>
         <section className="card" aria-labelledby="published-heading">

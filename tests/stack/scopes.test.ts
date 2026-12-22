@@ -271,7 +271,7 @@ describe('who may do what', () => {
       const moved = await submit(people(), owner.jar, moving(bottom), {
         parentId: await teamId(top),
       });
-      expect(locationOf(moved)).toBe(people());
+      expect(locationOf(moved)).toBe(`${people()}?show=teams`);
       expect(await parentOf(bottom)).toBe(await teamId(top));
       await submit(people(), owner.jar, moving(middle), { parentId: '' });
       expect(await parentOf(middle)).toBeNull();
@@ -291,7 +291,7 @@ describe('who may do what', () => {
       const { top, bottom } = await nested();
       const form = await formOn(people(), owner.jar, moving(top));
       const refused = await post(people(), owner.jar, form, { parentId: await teamId(bottom) });
-      expect(locationOf(refused)).toBe(`${people()}?error=TEAM_CYCLE`);
+      expect(locationOf(refused)).toBe(`${people()}?show=teams&error=TEAM_CYCLE`);
       expect(await parentOf(top)).toBeNull();
       expect((await read(locationOf(refused), owner.jar)).html).toContain(
         'A team cannot sit inside itself or inside one of its own teams. Choose a different parent.',
@@ -305,7 +305,7 @@ describe('who may do what', () => {
       expect(teams).not.toContain('Move ');
       const form = await formOn(people(), owner.jar, moving(bottom));
       const refused = await post(people(), member.jar, form, { parentId: await teamId(top) });
-      expect(locationOf(refused)).toBe(`${people()}?error=FORBIDDEN`);
+      expect(locationOf(refused)).toBe(`${people()}?show=teams&error=FORBIDDEN`);
       expect(await parentOf(bottom)).not.toBe(await teamId(top));
     });
 
@@ -315,7 +315,7 @@ describe('who may do what', () => {
       await submit(people(rivalOrg), rival.jar, /Create team/, { name: theirs });
       const form = await formOn(people(), owner.jar, moving(top));
       const foreign = await post(people(), owner.jar, form, { parentId: await teamId(theirs) });
-      expect(locationOf(foreign)).toBe(`${people()}?error=INVALID_INPUT`);
+      expect(locationOf(foreign)).toBe(`${people()}?show=teams&error=INVALID_INPUT`);
       expect(await parentOf(top)).toBeNull();
       // A parent from elsewhere is no mistake anyone can make on this page, so it goes on the record.
       const { rows } = await su.query(

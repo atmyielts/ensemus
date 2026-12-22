@@ -235,5 +235,5 @@ test('an actual local second factor is still challenged after explicit company c
   // The app's native challenge handoff withholds the new SSO admission until a real app code passes.
   await page.getByLabel('Verification code', { exact: true }).fill(totpFromUri(uri));
   await page.getByRole('button', { name: 'Confirm sign-in', exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`/o/${f.organization}$`));
+  await expect(page).toHaveURL(new RegExp(`/o/${f.organization}/assistant$`));
 });

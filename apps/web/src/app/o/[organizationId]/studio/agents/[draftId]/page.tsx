@@ -472,10 +472,17 @@ export default async function AgentDraftPage({
                 </form>
               ) : (
                 <p className="muted gap-above">
-                  {t(
-                    !qualifyingRuns.length
-                      ? 'Run the rehearsal marked “needed for review” on this version first.'
-                      : 'Nobody else can review it yet. Invite another owner or administrator to review assistants like this one.',
+                  {!qualifyingRuns.length ? (
+                    t('Run the rehearsal marked “needed for review” on this version first.')
+                  ) : (
+                    <>
+                      {t(
+                        'Because of what it may do, a second owner or admin has to check this one.',
+                      )}{' '}
+                      <Link href={`/o/${organizationId}/people?show=invitations`}>
+                        {t('Invite someone')}
+                      </Link>
+                    </>
                   )}
                 </p>
               )}

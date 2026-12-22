@@ -62,7 +62,7 @@ const RECORD_KINDS: Readonly<Record<string, string>> = phrases({
   studio_process_draft: 'Workflow draft',
   pack_installation: 'Installed pack',
   pack_item: 'Part of a pack',
-  'custom-objects': 'Custom records',
+  'custom-objects': 'Tables',
   custom_object_type: 'Custom record type',
   custom_object_version: 'Custom record type version',
   custom_object_record: 'Custom record',

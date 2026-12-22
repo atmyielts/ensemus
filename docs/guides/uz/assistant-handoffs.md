@@ -10,7 +10,7 @@ Bir yordamçi işini tugatgaç, uni işga tuşirgan xodim vazifani keyingi yorda
 
 ## Topşirişni rejalaştiriş (taşkilot egalari va administratorlar)
 
-1. **Vazifalar** sahifasining pastidagi **Avtomatlaştiriş**, keyin **Topşirişlarni oçiş** havolasini bosing.
+1. Menyuda **Avtomatlaştiriş** bólimini, keyin **Vazifani yordamçidan yordamçiga topşiriş** sahifasini oçing.
 2. **Yangi topşiriş** bólimida avval işlaydigan yordamçini va undan keyin davom ettiradigan yordamçini tanlang.
 3. **Topşirişni saqlaş** tugmasini bosing.
 

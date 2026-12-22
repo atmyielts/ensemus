@@ -1,6 +1,7 @@
 'use server';
 import {
   AppError,
+  createWorkUnit,
   canonicalId,
   idSchema,
   auditRefusal,
@@ -25,6 +26,7 @@ import { startClientOnboarding } from '@ensemus/application/knowledge/onboarding
 import { reviewMcpTool, listMcpTools } from '@ensemus/application/knowledge/mcp';
 import { simulateProvider } from '@ensemus/application/knowledge/egress';
 import * as contracts from '@ensemus/contracts/knowledge';
+import { titleOfRequest } from '@ensemus/domain/personal-assistant';
 import { MAX_DOCUMENT_BYTES } from '@ensemus/domain/knowledge';
 import { errorCode } from '@ensemus/telemetry';
 import { revalidatePath } from 'next/cache';
@@ -174,6 +176,26 @@ export async function askKnowledgeAction(_state: KnowledgeFormState, form: FormD
     );
     return `/o/${org}/knowledge/answers/${row.answerId}`;
   });
+}
+/** A question for a person instead of the documents (ADR-083). It is work like any other, with its question kept. */
+export async function askColleagueAction(form: FormData) {
+  const org = identifier(form, 'organizationId');
+  const state = await run(form, async (tenant) => {
+    const { question, classification } = parse(contracts.askQuestionSchema, {
+      question: text(form, 'question'),
+      classification: text(form, 'classification'),
+    });
+    const title = titleOfRequest(question);
+    const work = await createWorkUnit(tenant.database, tenant.context, {
+      title,
+      ...(question === title ? {} : { objective: question }),
+      ownerMembershipId: identifier(form, 'membershipId'),
+      classification,
+      requestKey: identifier(form, 'requestKey'),
+    });
+    return `/o/${org}/work/${work.id}`;
+  });
+  redirect(`/o/${org}/work?error=${encodeURIComponent(state.code ?? 'INVALID_INPUT')}`);
 }
 export async function uploadKnowledgeVersionAction(_state: KnowledgeFormState, form: FormData) {
   return run(form, async (tenant, org) => {

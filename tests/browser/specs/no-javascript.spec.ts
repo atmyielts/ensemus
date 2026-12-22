@@ -22,7 +22,7 @@ test('someone new can sign up, create an organization, and sign out and back in'
 
   await page.getByLabel('Organization name').fill('No Script Ltd');
   await page.getByRole('button', { name: 'Create organization' }).click();
-  await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /How can I help\?/ })).toBeVisible();
 
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('heading', { name: 'Sign in to Ensemus' })).toBeVisible();
@@ -35,7 +35,7 @@ test('someone new can sign up, create an organization, and sign out and back in'
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /How can I help\?/ })).toBeVisible();
 });
 
 test('new work is created, and a refused one comes back with what was typed', async ({
@@ -44,8 +44,9 @@ test('new work is created, and a refused one comes back with what was typed', as
 }) => {
   const page = await open(world.alice, off);
   await page.goto(`/o/${world.organization}/work/new`);
-  await page.getByLabel('What should be true when this is done?').fill('   ');
+  await page.getByLabel('What needs to be done?').fill('   ');
   await page.getByLabel('Details').fill('Kept without any scripts.');
+  await page.getByText('Who can see it, and when it counts as done').click();
   await page.getByLabel('A reviewer approves').check();
   await page.getByRole('button', { name: 'Create work' }).click();
 
@@ -56,7 +57,7 @@ test('new work is created, and a refused one comes back with what was typed', as
   await expect(page.getByLabel('A reviewer approves')).toBeChecked();
 
   const title = `No script work ${randomUUID()}`;
-  await page.getByLabel('What should be true when this is done?').fill(title);
+  await page.getByLabel('What needs to be done?').fill(title);
   await page.getByRole('button', { name: 'Create work' }).click();
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
 });
@@ -66,6 +67,7 @@ test('work moves through its statuses, and the page shows the new one', async ({
   const id = await createWork(alice, organization, { title: `No script moves ${randomUUID()}` });
   const page = await open(alice, off);
   await page.goto(workPath(organization, id));
+  await page.getByText('Other steps').click();
   await page.getByRole('button', { name: 'Mark ready' }).click();
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await page.getByRole('button', { name: 'Send for checking' }).click();
@@ -137,7 +139,7 @@ test('a file goes up, and an approval is decided', async ({ open, world }) => {
 
 test('the invitation link appears, and only there', async ({ open, world }) => {
   const page = await open(world.quiet, off);
-  await page.goto(`/o/${world.quietOrganization}/people`);
+  await page.goto(`/o/${world.quietOrganization}/people?show=invitations`);
   await page.getByLabel('Email address').fill(`invitee-${randomUUID()}@example.invalid`);
   await page.getByRole('button', { name: 'Create invitation' }).click();
   await expect(page.getByLabel('Invitation link')).toHaveValue(/\/invite\/[A-Za-z0-9_-]{43}$/);
@@ -155,6 +157,8 @@ test('every section of an organization shows its content, not a loading message'
     ['/work/new', 'New work'],
     ['/approvals', 'Approvals'],
     ['/people', 'People and teams'],
+    ['/people?show=teams', 'People and teams'],
+    ['/objects', 'Tables'],
     ['/clients', 'Clients and projects'],
     ['/inbox', 'Inbox'],
   ];
@@ -167,7 +171,7 @@ test('every section of an organization shows its content, not a loading message'
 
 test('the status filter works', async ({ open, world }) => {
   const page = await open(world.alice, off);
-  await page.goto(`/o/${world.organization}/work`);
+  await page.goto(`/o/${world.organization}/work?view=list`);
   await page
     .getByRole('combobox', { name: 'Status', exact: true })
     .selectOption({ label: 'Failed' });

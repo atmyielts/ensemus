@@ -56,10 +56,10 @@ describe('Slice 1 by someone who joined', () => {
       people(),
       owner.jar,
       (form: Form) =>
-        form.html.includes(`Confirm ${person.email}`) && form.hidden.has('invitationId'),
+        form.html.includes(`Let them join: ${person.email}`) && form.hidden.has('invitationId'),
       { confirm: 'yes' },
     );
-    expect(locationOf(confirmed)).toBe(people());
+    expect(locationOf(confirmed)).toBe(`${people()}?show=invitations`);
   }
 
   beforeAll(async () => {
@@ -84,7 +84,7 @@ describe('Slice 1 by someone who joined', () => {
     expect(roles).toEqual([{ role: 'member', status: 'active' }]);
 
     // Read: an ordinary member, landing in the organization they joined.
-    expect((await visit('/', joined.jar)).headers.get('location')).toBe(`/o/${org}`);
+    expect((await visit('/', joined.jar)).headers.get('location')).toBe(`/o/${org}/assistant`);
     const home = await read(`/o/${org}`, joined.jar);
     expect(home.status).toBe(200);
     expect(home.html).toContain(organization);
@@ -98,7 +98,7 @@ describe('Slice 1 by someone who joined', () => {
       criteria: ['artifact_exists', 'reviewer_approved'],
     });
     const page = workPage(org, id);
-    expect((await read(`/o/${org}/work`, joined.jar)).html).toContain(title);
+    expect((await read(`/o/${org}/work?view=list`, joined.jar)).html).toContain(title);
     await move(joined, org, id, 'ready');
 
     // Outbox, dispatcher, workflow: pressing Run only records the request.

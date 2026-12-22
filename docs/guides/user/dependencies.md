@@ -62,7 +62,7 @@ Hidden work that can still finish keeps holding your work. Ask someone who can s
 | That would make these pieces of work wait for each other forever, so it was not added. | This would make work wait on itself, directly or through other work. Nothing was added | Remove the dependency that closes the loop, or choose different work |
 | This work waits for other work that is not done yet. Finish that first, then try again. | Something it depends on is not **Done**, possibly something you cannot see | Finish it, or stop waiting on it |
 | That cannot be done while the work has this status. Reload to see where it stands. | It has moved past the point where a dependency can be added, or it is finished | Mark it blocked first if it is **In progress**, or leave it |
-| You do not have permission to do that. | You can see this work, but cannot change it | Ask its accountable owner, or an owner or admin |
+| You do not have permission to do that. An owner or admin can change what you may do. | You can see this work, but cannot change it | Ask its accountable owner, or an owner or admin |
 | We could not find that. It may have been removed, or it is not shared with you. | The other work does not exist, or you cannot see it. Nothing was changed | Ask someone who can see it |
 
 ## What another organization can see
