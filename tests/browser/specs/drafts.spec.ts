@@ -32,6 +32,8 @@ async function openWorkFromList(page: Page, organization: string, id: string, ti
   await page.getByRole('link', { name: 'Work', exact: true }).click();
   // Home also shows a link with this title, but it opens an inline preview.
   await expect(page.getByRole('heading', { level: 1, name: 'Work', exact: true })).toBeVisible();
+  // Work opens on what is yours to do. The table of all work is its own tab.
+  await page.getByRole('link', { name: 'All work', exact: true }).click();
   await page.getByRole('table').getByRole('link', { name: title, exact: true }).click();
   await expect(page).toHaveURL(workPath(organization, id));
   await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();

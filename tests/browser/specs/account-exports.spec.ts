@@ -12,6 +12,8 @@ import { organizationWithAdmin } from '../support/people';
  * No account label starts another, so the start is enough to tell them apart.
  */
 const destination = (label: string) => ({ name: new RegExp(`^${label}`) });
+// The row in the page, which says what the page is for after its name. The area's tab has the name alone.
+const row = (label: string) => ({ name: new RegExp(`^${label} `) });
 const pair = () => {
   const keys = generateKeyPairSync('x25519');
   return {
@@ -35,7 +37,7 @@ test.describe('real account exports in paused service', () => {
       await expect(
         page.getByRole('heading', { name: 'Your organization is suspended', exact: true }),
       ).toBeVisible();
-      await page.getByRole('link', destination('Export your data')).click();
+      await page.getByRole('link', row('Export your data')).click();
       await expect(
         page.getByRole('heading', { name: 'Export your data', exact: true }),
       ).toBeVisible();
@@ -123,7 +125,7 @@ test.describe('real account exports in paused service', () => {
     const admin = await open(administered.admin);
     await admin.goto(`/o/${administered.organization}/account`);
     await expect(
-      admin.locator('#main').getByRole('link', destination('Billing and subscription')),
+      admin.locator('#main').getByRole('link', row('Billing and subscription')),
     ).toBeVisible();
     await expect(admin.getByRole('link', destination('Export your data'))).toHaveCount(0);
     await expect(admin.getByRole('link', destination('Leave Ensemus'))).toHaveCount(0);

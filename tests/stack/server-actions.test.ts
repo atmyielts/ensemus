@@ -190,7 +190,7 @@ describe('Server Actions through real forms', () => {
     const html = await page.text();
     expect(page.status).toBe(200);
     expect(html).toContain(name);
-    expect(html).toContain('My work');
+    expect(html).toContain('How can I help?');
     expect(html).toMatch(/class="account-name"[^>]*>Form/);
   });
 

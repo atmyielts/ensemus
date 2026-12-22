@@ -7,7 +7,7 @@ test('retention rules and legal holds work without JavaScript', async ({ open, w
   await page.goto(`/o/${world.organization}/account`);
   await page
     .locator('#main')
-    .getByRole('link', { name: /^Data retention\b/ })
+    .getByRole('link', { name: /^Data retention / })
     .click();
   await expect(page.getByRole('heading', { name: 'Data retention', exact: true })).toBeVisible();
   await page.getByLabel('Sign-off reference').fill(randomUUID());
@@ -16,7 +16,7 @@ test('retention rules and legal holds work without JavaScript', async ({ open, w
   await page.getByRole('link', { name: 'Account', exact: true }).click();
   await page
     .locator('#main')
-    .getByRole('link', { name: /^Legal holds\b/ })
+    .getByRole('link', { name: /^Legal holds / })
     .click();
   await page.getByLabel('Matter reference').fill(randomUUID());
   await page.getByLabel('Records to preserve').selectOption('organization:');
@@ -59,7 +59,7 @@ test('administrators can discover retention but not owner-only legal holds', asy
   await expect(page.getByRole('link', { name: /^Legal holds\b/ })).toHaveCount(0);
   await page
     .locator('#main')
-    .getByRole('link', { name: /^Data retention\b/ })
+    .getByRole('link', { name: /^Data retention / })
     .click();
   await expect(page.getByRole('heading', { name: 'Data retention', exact: true })).toBeVisible();
   expect((await page.goto(`/o/${organization}/account/legal-holds`))?.status()).toBe(404);
